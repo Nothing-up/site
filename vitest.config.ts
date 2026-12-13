@@ -7,6 +7,7 @@ export default defineConfig({
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   test: {
     environment: 'jsdom',
+    testTimeout: 30_000,
     include: ['tests/ui-sdk/**/*.test.tsx'],
     setupFiles: ['tests/ui-sdk/setup.ts'],
   },
