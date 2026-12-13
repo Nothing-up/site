@@ -1,0 +1,66 @@
+/* The Information Network, the Reach's media page (16 November): the cards reuse the lab grid, with the
+   category pill on the head row and the rank in the house's place. */
+
+.netgrid { align-items: start; }
+
+.netcard .labhead { align-items: center; }
+.netcard .labhead .pill { margin-inline-start: auto; flex: none; font-size: var(--fs-xs); }
+.netcard .labmakes { font-weight: var(--fw-semi); }
+.netcard .labfoot span:last-child { color: var(--accent); }
+
+/* The press desk (16 November, grown 17 November): the outlets from Postgres, a country filter, a
+   reach column that sorts by audience, and the state of each contact. A table rather than cards:
+   it is a worklist across nineteen countries. */
+.deskstats { display: flex; flex-wrap: wrap; gap: 14px; align-items: baseline; margin: 12px 0 6px;
+             font-size: var(--fs-sm); color: var(--muted); }
+.deskstats b { color: var(--text); font-variant-numeric: tabular-nums; }
+.deskstats .deskbuilt { margin-inline-start: auto; font-size: var(--fs-xs); }
+.deskfilters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0 14px; }
+.deskfilters .qchip.ison { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.desksearch { margin-inline-start: auto; min-width: 200px; }
+.desktable { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+.desktable th { text-align: start; font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .06em;
+                color: var(--muted); border-bottom: 1px solid var(--line); padding: 6px 10px 6px 0; }
+.desktable td { padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.desktable tr:hover td { background: var(--raise); }
+.desktable .deskrank { color: var(--muted); font-variant-numeric: tabular-nums; width: 34px; }
+.desktable .deskname { font-weight: var(--fw-semi); }
+.desktable a { color: var(--accent); text-decoration: none; }
+.desktable a:hover { text-decoration: underline; }
+.desktable th .desksort { background: none; border: 0; padding: 0; margin: 0; font: inherit;
+                          letter-spacing: inherit; text-transform: inherit; color: inherit; cursor: pointer; }
+.desktable th .desksort:hover { color: var(--accent); }
+.desktable th[aria-sort='ascending'] .desksort, .desktable th[aria-sort='descending'] .desksort { color: var(--accent); }
+.deskyes { color: var(--moss); white-space: nowrap; }
+.deskno { color: var(--muted); }
+@media (max-width: 640px) {
+  .desktable th:nth-child(3), .desktable td:nth-child(3) { display: none; }
+  .deskstats .deskbuilt { margin-inline-start: 0; }
+}
+
+/* The launch strip (16 November): the four Mondays, above the desk they are sent from. */
+.launchstrip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 14px 0 8px; }
+.launchweek { border: 1px solid var(--line); border-inline-start: 3px solid var(--accent); border-radius: var(--r-sm);
+              padding: 9px 11px; background: var(--panel); }
+.launchdate { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .07em; color: var(--accent); }
+.launchtitle { font-weight: var(--fw-semi); margin: 4px 0 3px; line-height: 1.25; }
+.launchline { font-size: var(--fs-xs); color: var(--muted); line-height: 1.4; }
+.launchnote { margin: 0 0 14px; }
+@media (max-width: 900px) { .launchstrip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .launchstrip { grid-template-columns: 1fr; } }
+
+/* A table wider than the phone scrolls itself, rather than widening the page under it. */
+.desk { min-width: 0; }
+.deskscroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.deskscroll .desktable { min-width: 620px; }
+@media (max-width: 640px) {
+  .deskscroll .desktable { min-width: 420px; }
+  .deskfilters .desksearch { margin-inline-start: 0; width: 100%; }
+}
+.deskpack { font-size: var(--fs-sm); color: var(--muted); margin: 8px 0 4px; }
+
+/* The network's other rooms (17 November): the museum and the cultural icons moved in beside the sources
+   when the Information Network became Masaq' Reach's second tab. */
+.netrooms { margin-top: 22px; }
+.netrooms .band { margin-top: 0; }
+.netrooms .factionsgrid { margin-top: 8px; }

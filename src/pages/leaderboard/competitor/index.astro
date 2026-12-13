@@ -1,0 +1,24 @@
+---
+// The outside models with a page of their own (2 December, the UI audit's second round: this address mounted the
+// model island with no model, so it said "reading the model…" for ever). Now it is their list, each a link to its page.
+import Layout from '../../../layouts/Layout.astro';
+import { COMPETITORS, competitorHref } from '../../../data/competitors';
+---
+<Layout carved title="Competitors" description="The outside models Nothing Up reads on its own tests, each with a page of its readings.">
+  <main id="main-content" class="competitors">
+    <h1>Competitors <span class="q">the outside models we read on our own tests, each with a page of its readings</span></h1>
+    <ul class="competitor-list">
+      {COMPETITORS.map((id) => {
+        const [lab, name] = id.split('/');
+        return <li><a href={competitorHref(id)}><b>{name}</b> <span>{lab}</span></a></li>;
+      })}
+    </ul>
+  </main>
+</Layout>
+<style>
+  main.competitors .competitor-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 0; max-width: 720px; border-top: 1px solid var(--line); }
+  main.competitors .competitor-list a { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 6px; border-bottom: 1px solid var(--line); color: var(--text); text-decoration: none; }
+  main.competitors .competitor-list a:hover, main.competitors .competitor-list a:focus-visible { background: color-mix(in srgb, var(--brass, #b08d4a) 6%, transparent); }
+  main.competitors .competitor-list b { font-family: var(--display); font-size: var(--fs-lg); font-weight: var(--fw-medium); }
+  main.competitors .competitor-list span { color: var(--muted); font-size: var(--fs-sm); }
+</style>

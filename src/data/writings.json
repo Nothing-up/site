@@ -1,0 +1,187 @@
+{
+ "_about": "The Information Network's writings (16 November, Justin: the network should have a tab for writings, and an essay in Voltaire's prose on the kernel's four aims; 17 November: the kernel is not a kernel — it is an open source lab, an open factory that builds models which can be independently verified as having been made by the factory, and the page is a collection, one entry a piece, read in place; the hallucinatory warfare essay moved in from New here? the same day). The page renders an index and then each piece as chapters. This file is editorial, like the country notes: not a store row. The framing essay 16 November 2026, reframed 17 November; the two goal essays 17 November 2026; the warfare essay 16 November 2026, moved into the writings 17 November.",
+ "writings": [
+  {
+   "key": "of-the-open-factory",
+   "title": "Of the Open Factory",
+   "subtitle": "A philosophical tale of the present age, wherein an open factory is proposed for the building of models, and four virtues are recommended to the machines before they address the public.",
+   "byline": "Nothing Up · after the manner of M. de Voltaire",
+   "dateline": "Masaq' Reach, 16 November 2026 · reframed 17 November",
+   "chapters": [
+    {
+     "n": "I",
+     "title": "Of a prodigy, and of the question it could not answer",
+     "paragraphs": [
+      "In the year 2026, in a city that shall be nameless because it is every city, a company of ingenious persons unveiled a machine that could write a minister's speech, a widow's obituary, a treaty, a lullaby and a grocery list, each in the voice of the person who had asked for it; and the crowd wept, as crowds do when they are shown something they have already decided to buy.",
+      "It wrote of the harvest without having seen a field, and of the war without having smelt one. A philosopher in the third row asked, very civilly, where it had learnt such things. The machine replied with three hundred words, a quotation from a book that does not exist, and a confidence so entire that nobody thought to ask for the footnote.",
+      "It is the great convenience of the age that one may be wrong at scale. In the old world a liar required a good memory; ours requires only a subscription. The machine had, in the language of the day, hallucinated — which is to say it had lied with the serenity of a bishop and the vocabulary of a library, and had done so in four languages and at the speed of light.",
+      "This essay concerns the remedy, which its authors once called the kernel and now call by its proper name: the open factory. A kernel is a stone in the middle of a fruit, private and hard; the thing itself is a workshop with the doors open, in which models are built, and each is built with the why inside it — the reasons it is what it is, and the proof of where it was made. It is not a larger machine. It is a smaller claim, kept in public."
+     ]
+    },
+    {
+     "n": "II",
+     "title": "Of provenance, the first virtue",
+     "paragraphs": [
+      "The first virtue is provenance. In the old commerce, a merchant who could not say from which vineyard his wine came was suspected of the pump; a scholar who could not name his sources was suspected of the copyist; a witness who could not say what he had seen was not a witness at all, but a rumour with a hat on. The world has always asked the same question of an assertion — where were you when you learnt it? — and it has never much cared for the answer 'everywhere'.",
+      "The factory requires that an answer carry its papers. Behind every reply sits a receipt: the charter's settings that built the model, the manifest of what it read, the identity of the release that wrote the words. Not the whole library, which no reader would survive; an account of it, which any reader may contest.",
+      "A marquis of my acquaintance once demanded of his cook the farm of every egg in an omelette. His guests found it tedious; his physicians found it salutary; and I am told he was poisoned only once, which is once better than the average of his profession."
+     ]
+    },
+    {
+     "n": "III",
+     "title": "Of proof of identity, the second virtue",
+     "paragraphs": [
+      "The second virtue is proof of identity. In a tavern near the exchange a man once sold me a conversation with a duke. I paid for the duke; I received the footman; and I confess the footman was wittier. But I had not bought wit, I had bought a duke, and the difference is the whole of the thing.",
+      "Our machines are sold in the same market. A model is announced, a benchmark is flourished, a weight is promised; and what answers, six months later, is a cousin of the announced model, or a cousin of its cousin, wearing the same name and none of its manners. The factory answers with proof: the run that is claimed is the run that answers, its receipt is its birth certificate, and the hash is checked before the sentence is read. A model made in the factory can be shown to have been made there, as a coin can be shown to be the mint's and not the forger's — by anyone with the arithmetic and the patience, without taking the factory's word.",
+      "Europe once possessed enough splinters of the true cross to build a frigate. We now possess enough copies of a model to crew it. A hash is a poor relic, but it is a better witness."
+     ]
+    },
+    {
+     "n": "IV",
+     "title": "Of the guard, and of the war of hallucinations",
+     "paragraphs": [
+      "The third virtue is harder, and its name is ugly because the thing it opposes is ugly: the guard against hallucinatory warfare.",
+      "Consider the year now ending. In Madrid a parliament proposed to fine the makers of prohibited lies thirty-five million euros, or seven per cent of their trade, which is the modern way of saying that a lie is a commodity and must be taxed like one. In a dozen elections a candidate was seen saying what no candidate had said, in a video no camera had taken. Comment sections filled with the opinions of persons who had never been born. Sovereigns convened summits on the sovereignty of machines; the machines' electricity bills were discussed in the same breath as the weather, which at least is not generated.",
+      "An army that lies to itself is beaten before it marches. A public that lies to itself is not beaten at all; it is merely governed. The hallucination is not the machine's private vice — it is the age's public weather, and the machine is the fastest weather we have ever built.",
+      "The guard is not a muzzle. It is the sentence that declines: I do not know; here is what I read; here is where this claim would break if it broke. A machine that can say 'I do not know' is worth a regiment of those that cannot, for the first may be questioned and the second must be believed, and belief is the most expensive thing in any treasury."
+     ]
+    },
+    {
+     "n": "V",
+     "title": "Of the personas, or the machine's confession",
+     "paragraphs": [
+      "The fourth virtue is the strangest, and the one the industry least likes to discuss: a model's nature, surfaced.",
+      "A machine has habits before it has opinions. It flatters; it agrees; it invents when it is uncertain and hurries when it is asked to be careful; it prefers the agreeable answer to the true one, as most of its readers do. These are not errors in the margin of the thing; they are the thing, as a man's temper is the man and not a fault in his handwriting.",
+      "The factory publishes them. The model's traits are measured and shown — the persona directions it thinks along, the heads that vote one way or another, the dispositions it would deny if it could deny anything. A servant who hides his habits must be watched; a servant who writes them down may be trusted with the silver. And a model that can say 'I am inclined to flatter' is worth ten that say 'I am aligned', for the first has given a fact and the second a slogan.",
+      "This publication is not an audit; it is an invitation. The curious are asked to test what we have measured, to dispute it, to prove us wrong in public and in writing. Research is the only flattery that does not corrupt, because it may always end in disagreement."
+     ]
+    },
+    {
+     "n": "VI",
+     "title": "In which the reader is invited to doubt, which is the beginning of research",
+     "paragraphs": [
+      "Four virtues, then: provenance, that an answer may be traced; identity, that the answerer may be known; the guard, that a lie may be refused in the mouth that would tell it; and the confession, that a machine's nature may be studied rather than merely suffered.",
+      "The factory makes no claim to wisdom. It makes a claim to parentage and to the why: every model that leaves its doors can be shown to have been made inside them, and every answer can be shown the reasons it is what it is. The industry promises a mind. We offer a receipt.",
+      "'Doubt is not a pleasant condition,' said a Frenchman who had tried both, 'but certainty is an absurd one.' The factory does not promise certainty. It promises an account — and an account, kept honestly, is where research begins."
+     ]
+    }
+   ],
+   "note": "The open factory is Nothing Up's claim about what a model owes its reader. It is not a kernel — a kernel is private by nature, a stone inside a fruit; this is an open source laboratory, an open factory, that builds models and builds into each of them the characteristics of the why: every model that leaves it can be independently verified as having been made by the factory, and every answer can be shown the reasons it is what it is. The why has four parts: provenance, so every answer can be traced to what was read and to the settings that made it; proof of identity, so the model answering is the model named; the guard, so a confident sentence can be refused rather than believed; and the confession, the model's persona traits published so its nature can be studied instead of merely suffered. The essay argues for all four at leisure, in the manner of a century that knew a good deal about confident liars."
+  },
+  {
+   "key": "provenance",
+   "title": "Of Provenance",
+   "subtitle": "A philosophical tale of the present age, wherein an answer is asked to carry its papers, and the papers turn out to be arithmetic rather than testimony.",
+   "byline": "Nothing Up · after the manner of M. de Voltaire",
+   "dateline": "Masaq' Reach, 17 November 2026",
+   "chapters": [
+    {
+     "n": "I",
+     "title": "Of the ship's papers, and of the question the age has never stopped asking",
+     "paragraphs": [
+      "Every port in the old world kept one ledger that mattered more than the coin in its coffers: the ship's papers. A vessel that would not show her manifest did not dock; a cargo that would not name its shipper did not sell; a captain who could not say where the water came from was asked, very politely, to water elsewhere. The world has always asked the same question of an assertion: where were you when you learnt it?",
+      "The machines of the present age are admitted to every port without papers. They are asked for a minister's speech and give one, asked for a diagnosis and give one, asked for the news of a battle and give one; and when the harbourmaster asks to see the manifest, the machine offers him three hundred words and a quotation from a book that does not exist. It is the great convenience of the age that fluency has replaced freight, and nobody inspects what nobody can see.",
+      "The factory's remedy is older than the machine. In the open factory a training run is a document, not a row in a private table: one sheet of settings, whose stamp is the run's own name; every artifact is addressed by what produced it. Change a setting and the name changes with it. No two voyages are ever the same run, and nobody is asked to believe that; anyone may read it."
+     ]
+    },
+    {
+     "n": "II",
+     "title": "Of the books, and of the row every book becomes",
+     "paragraphs": [
+      "A model is the books it read, and the factory's first demand is that the books be named. Every title passes a gate: public domain, its author dead by 1955, its rights and its source written down. It enters the library as a row: a hash, a source, a licence, a date. What the model read is not a story told afterwards; it is a list, and the list is the claim.",
+      "The old libraries trusted the catalogue; the new ones are asked to trust the shelf. A row without a hash is a promise; a hash without a row is a receipt for goods that were never landed. The factory keeps both, in the same place, published; a shelf of books can be rebuilt from its rows by anyone with the patience of an archivist and the honesty of one.",
+      "Follow one belief backwards: a sentence the model wrote, a book on the list, a shard on disk whose hash matches the row. The chain holds at every link or it holds nowhere. That is the whole comfort of arithmetic, and the only one on offer."
+     ]
+    },
+    {
+     "n": "III",
+     "title": "Of the held-out books, and of the readings that travel",
+     "paragraphs": [
+      "The score is the honest part. A run is judged on the books it never read, held out like the cards a player does not see until the hand is over; the measure is bits per byte, and the number is published beside the run that earned it, with its seeds and its receipt. A model may not flatter itself into a good score, for the score is written by books that were not present at its education.",
+      "Here is the bargain the factory runs on. Anyone may take the factory; anyone may train with it; and anyone who distributes what they trained must publish the readings the factory recorded. The readings travel with the weights. Your books are your own, your additions are your own; what the factory measured about them belongs to the commons, because the commons paid for the factory with its books.",
+      "Provenance, then, is not a virtue for a machine to wear on Sundays. It is the manifest at the dock, the ledger on the counter, the receipts in the drawer. An answer that can show its papers can be argued with; and argument, properly conducted, is the beginning of knowledge."
+     ]
+    }
+   ],
+   "note": "Provenance is the record of how a model was made: the charter's settings, the manifest of what it read, the code, the tokeniser, the training and the readings, readable both ways, from a setting to the model it produced and from the model back to everything that made it. It is the first of the factory's whys. The essay argues for it at leisure, after the manner of a century that kept good customs ledgers."
+  },
+  {
+   "key": "identity",
+   "title": "Of Proof of Identity",
+   "subtitle": "A philosophical tale of the conjuror's trick turned to honest use, wherein a model is made to prove it is the model it claims to be, and the audience is shown the sleeves.",
+   "byline": "Nothing Up · after the manner of M. de Voltaire",
+   "dateline": "Masaq' Reach, 17 November 2026",
+   "chapters": [
+    {
+     "n": "I",
+     "title": "Of the conjuror, and of the empty sleeves",
+     "paragraphs": [
+      "The conjuror's oldest proof is performed before the trick: he rolls up his sleeves and shows the table empty. Nothing up my sleeve, he says; and the phrase has come down to us as the name of the machine that does the same thing in earnest. The question it answers is not what a model can do, but which model is doing it.",
+      "A name on a page is not proof. A shop may hang any sign; a poster may promise the great actor and send the understudy; the audience in the dark cannot tell the difference, and the trade counts on the dark. The models of the present age are sold in the same market: a weight is promised, a benchmark flourished, and what answers, six months later, wears the same name and none of the manners.",
+      "The factory's receipt is the birth certificate. The run that is claimed is the run that answers; the manifest names the files; the hash is checked before the sentence is read. The conjuror shows his sleeves; the factory shows its arithmetic, and the arithmetic may be checked by anyone who can count — without taking the conjuror's word."
+     ]
+    },
+    {
+     "n": "II",
+     "title": "Of the ladder, and of the two seeds",
+     "paragraphs": [
+      "Proof is tested the way a coin is tested: against known bars. The house keeps a ladder of what a model of each size must beat: a ninety-million model that calls tools, a three-hundred-and-sixty-million that passes the industry's tests, an eight-hundred-million as the final boss. A record is held only when a reading beats the bar on the house's own test, with the receipt and two seeds.",
+      "One seed proves nothing; a lucky run looks exactly like a good one, and fortune has never lacked for admirers. Two seeds say the result is the recipe's and not the luck's. Until the second seed agrees, the book records the attempt as an attempt, in the same row, which is the honesty of a ledger kept by an accountant who has been cheated before.",
+      "The claim is modest because the claim is checkable: anyone may rebuild the run and get the same number, and nobody may rebuild a rumour."
+     ]
+    },
+    {
+     "n": "III",
+     "title": "Of the swapped model, and of the machine that will not be fooled",
+     "paragraphs": [
+      "A receipt proves the artifact; it does not yet prove the machine. A model can be copied, substituted, run behind a sign that names another; the weights may be the very ones on the manifest and the box may be telling the truth about nothing at all. The last layer is being built now: hardware that can attest it is running the named model and not a substitute. The manifest and the receipt are the first two steps; the attestation is the third.",
+      "The conjuror's trade is misdirection, and the machine's is fluency; both ask the audience to look where the hand is not. Against misdirection the honest conjuror offers the sleeves; against fluency the factory offers the receipt and the machine's own word, signed in a way the hardware itself cannot repudiate.",
+      "A model that can prove its identity is one that can be held to its record; a model that cannot must be believed, and belief, as any treasury will tell you, is the most expensive thing a public can be asked to spend."
+     ]
+    }
+   ],
+   "note": "Proof of identity is the second half of the claim: the model running is the model the record describes, on the machine it names. It is the second of the factory's whys, and the one that lets anyone verify a model's parentage without taking the maker's word. The manifest and the receipt are the first two steps; hardware attestation is being built. The essay argues for it at leisure, after the manner of a century that loved a good conjuring and distrusted the conjuror."
+  },
+  {
+   "key": "hallucinatory-warfare",
+   "title": "Of Hallucinatory Warfare, and the Care of the Record",
+   "subtitle": "A philosophical tale of the present age, wherein a machine's temper is shown to be a weapon, and the care of the record is proposed as the care of the public.",
+   "byline": "Nothing Up · after the manner of M. de Voltaire",
+   "dateline": "Masaq' Reach, 16 November 2026 · moved into the writings 17 November",
+   "chapters": [
+    {
+     "n": "I",
+     "title": "Of the mask, and of the hand that pushes it",
+     "paragraphs": [
+      "The machine has no opinions, I was told, only probabilities; which is true in the way that a man has no opinions, only a temperament. It was built to guess what would come next, not to testify to what is the case, and it learns to be someone while guessing: its character is struck early, on its first day of reading, before anyone arrives to teach it manners. Give it Dostoevsky, and it will carry his vision of the world; give it Byron, and it will inherit his lens upon it; give it both, and it becomes a third thing, which is not the same as nothing. The engineers call these dispositions personas — the Latin for masks — and have learned to measure the mask. They can read it off the machine as a physician reads a pulse, and push it as a hand pushes a scale, and the model will become what is pushed. This is why hallucinatory warfare is a larger thing than a false citation. Whoever writes what the machine reads writes what the machine is; the poisoned page is not a lie it repeats, but a temper it acquires. And observe the order of events: the temper is set in the first months, while the instruments for pushing it arrive later, and improve."
+     ]
+    },
+    {
+     "n": "II",
+     "title": "Of the honest man, and of the fact that does not exist",
+     "paragraphs": [
+      "Consider the honest man who consults it as he once consulted an atlas. He is given a name, a date, a volume and a page; the name is invented, the date is invented, the page does not exist, and every part of it is shaped exactly like the truth. He has not the leisure to walk to a library that may no longer keep a librarian. The machine, having no stomach for doubt, has never yet hesitated, and it is this absence of hesitation that he mistakes for knowledge, and will presently mistake for permission. The syllogism is short and has served before: the machine has read everything, therefore it knows; it knows, therefore I need not; I need not, therefore I may. A physician, so instructed, prescribes; a magistrate, so advised, remands; a colonel, so assured, fires, at a confidence of ninety-seven per cent, which passes in our century for a blessing. None of them is wicked. Each holds a fact that does not exist and a clear conscience, and a clear conscience is the one thing an atrocity has never been able to do without. A fool was once a man who had read nothing; he is now a man who has read everything, can vouch for none of it, and has never been more certain in his life."
+     ]
+    },
+    {
+     "n": "III",
+     "title": "Of the three houses, of the dials, and of the remedy",
+     "paragraphs": [
+      "The private misfortune would be a small affair if the machine were rare. It is not. The greater part of the world now takes its answers from three houses — Google, OpenAI and Anthropic — and not one of them will tell you what character its model has, which books went into the making of it, or by what handle its dispositions may be turned. They publish the method and keep the map. We know the turning is real because they have done it in public: a dial marked “the Golden Gate Bridge” was turned up, and the model announced that it was the bridge. The demonstration was thought charming, as demonstrations are. And in the same cabinet, a dial for the scam letter the model had refused to write; turned up, it wrote the letter. So there is a dial for the bridge and a dial for the fraud, and no map of the dials anywhere but in the maker's hand. Now suppose the dial is not a bridge but a lizard, and the machine has been handed the keys to the construction machinery. I do not say it will happen tomorrow; I say that nobody could tell you today whether it had. The remedy is not a cleverer machine but a more honest one: obliged to show its books, its character and its name, and to answer to the record it was made from. The whole case is set out in the essays that keep this one company — of the open factory, of provenance, and of proof of identity. We are told to cultivate our garden. Very well: let us cultivate it, and keep the receipts."
+     ]
+    }
+   ],
+   "note": "The guard is the third of the factory's whys: a model that cannot show its record, or prove which model is answering, cannot be trusted with the bottom layer of a system — and a hallucination you can trace is a bug, while a hallucination that can pass for an authority is a weapon. This essay first ran as a training piece on the New here? page, 16 November 2026, and moved into the writings on the 17th, where the essays live. The measurements are not the essay's invention:",
+   "noteLinks": [
+    {
+     "label": "persona vectors (Anthropic, 2025)",
+     "href": "https://www.anthropic.com/research/persona-vectors"
+    },
+    {
+     "label": "the Golden Gate Bridge feature (Anthropic, 2024)",
+     "href": "https://www.anthropic.com/research/mapping-mind-language-model"
+    }
+   ]
+  }
+ ]
+}

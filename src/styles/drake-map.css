@@ -1,0 +1,563 @@
+/* 16th-century Drake Age-of-Sail interactive world chart */
+
+.drakemapwrap {
+  position: relative;
+  margin-bottom: 16px;
+  background: var(--panel);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+}
+
+.drakemapwrap.expanded {
+  position: fixed;
+  inset: 16px;
+  z-index: 60;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.85);
+}
+
+.drakemapwrap.expanded .drakemapstage {
+  flex: 1;
+  max-height: none;
+  aspect-ratio: auto;
+}
+
+.drakemapbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--raise);
+}
+
+.drakemaptitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.drakemapmodes {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--panel);
+}
+
+.drakemapmode {
+  padding: 3px 10px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: var(--fs-xs);
+  cursor: pointer;
+  transition: background-color var(--t-field) var(--ease-field), color var(--t-field) var(--ease-field);
+}
+
+.drakemapmode:hover,
+.drakemapmode:focus-visible {
+  color: var(--text);
+  outline: none;
+}
+
+.drakemapmode.on {
+  background: color-mix(in srgb, var(--accent) 22%, var(--raise));
+  color: var(--accent);
+  font-weight: var(--fw-semi);
+}
+
+.drakemaplatin {
+  font-family: var(--display);
+  font-size: var(--fs-sm);
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+
+.drakemaphint {
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+
+.drakemapcontrols {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.drakemappresets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.drakemappreset {
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--panel);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: var(--fs-xs);
+  cursor: pointer;
+  transition: border-color var(--t-field) var(--ease-field), color var(--t-field) var(--ease-field);
+}
+
+.drakemappreset:hover,
+.drakemappreset:focus-visible {
+  border-color: var(--accent);
+  color: var(--text);
+  outline: none;
+}
+
+.drakemapzoom {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--panel);
+}
+
+.drakemapzoom button {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.drakemapzoom button:hover:not(:disabled),
+.drakemapzoom button:focus-visible {
+  background: color-mix(in srgb, var(--brass) 18%, transparent);
+  color: var(--accent);
+  outline: none;
+}
+
+.drakemapzoom button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.drakemapreadout {
+  min-width: 34px;
+  text-align: center;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.drakemapstage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 15 / 8;
+  max-height: 540px;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.drakemapstage.dragging {
+  cursor: grabbing;
+}
+
+.drakemapsvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.drake-land {
+  transition: fill 0.14s ease, stroke 0.14s ease;
+}
+
+.drake-land-uncharted {
+  fill: #171511;
+  stroke: #342d22;
+}
+
+.drake-land-charted {
+  cursor: pointer;
+  stroke: #b8925a;
+}
+
+.drake-tier-base { fill: #322819; }
+.drake-tier-mid { fill: #49381f; }
+.drake-tier-major { fill: #644b24; }
+
+/* Risk boardgame mode palettes: Armies (crimson/bronze), Treasury (emerald/gold), Openness (verdigris/amber/crimson) */
+.risk-armies-0 { fill: #251a19; }
+.risk-armies-1 { fill: #4a231e; }
+.risk-armies-2 { fill: #752e22; }
+.risk-armies-3 { fill: #a63a24; }
+
+.risk-money-0 { fill: #1d221d; }
+.risk-money-1 { fill: #243b2a; }
+.risk-money-2 { fill: #2d5938; }
+.risk-money-3 { fill: #3c7a49; }
+
+.risk-open { fill: #244d3c; }
+.risk-mixed { fill: #5e4721; }
+.risk-closed { fill: #6b2727; }
+
+/* Risk-style circular/pill brass war-room tokens stamped on territories */
+.drake-token {
+  cursor: pointer;
+}
+
+.drake-token rect {
+  fill: #0d131a;
+  fill-opacity: 0.9;
+  stroke: #d4aa6a;
+  stroke-width: 1.1;
+  transition: fill 0.12s ease, stroke 0.12s ease;
+}
+
+.drake-token-armies rect {
+  fill: #2a100d;
+  stroke: #e87a5a;
+}
+
+.drake-token-treasury rect {
+  fill: #0e2416;
+  stroke: #72c484;
+}
+
+.drake-token-openness rect {
+  fill: #131c24;
+  stroke: #b8925a;
+}
+
+.drake-token text {
+  fill: #f6ead2;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.drake-token:hover rect,
+.drake-token.selected rect {
+  fill: #e5b96c;
+  stroke: #fff7e0;
+}
+
+.drake-token:hover text,
+.drake-token.selected text {
+  fill: #0b0f14;
+}
+
+.drakemapdockstats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 8px 9px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--raise);
+}
+
+.drakemapdockstats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.drakemapdockstats .k {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.drakemapdockstats b {
+  color: var(--text);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semi);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.drake-land-charted:hover,
+.drake-land-charted:focus-visible,
+.drake-land-charted.selected {
+  fill: #c9994a;
+  stroke: #f6e7c1;
+  outline: none;
+}
+
+.drake-beacon {
+  cursor: pointer;
+}
+
+.drake-beacon-dot {
+  fill: #e5b96c;
+  stroke: #0e141c;
+  transition: transform 0.12s ease, fill 0.12s ease;
+}
+
+.drake-beacon:hover .drake-beacon-dot,
+.drake-beacon:focus-visible .drake-beacon-dot,
+.drake-beacon.selected .drake-beacon-dot {
+  fill: #fff1cc;
+}
+
+.drake-label {
+  fill: #e8dcc4;
+  fill-opacity: 0.78;
+  font-family: Georgia, serif;
+  letter-spacing: 0.14em;
+  paint-order: stroke;
+  stroke: #0a0f16;
+  stroke-width: 1.4px;
+  stroke-linejoin: round;
+}
+
+.drake-label.on {
+  fill: #fff4d6;
+  fill-opacity: 1;
+}
+
+.drakemapdock {
+  position: absolute;
+  top: 14px;
+  inset-inline-end: 14px;
+  z-index: 12;
+  width: min(290px, calc(100% - 28px));
+  padding: 12px 13px;
+  background: color-mix(in srgb, var(--panel) 96%, #000);
+  border-radius: var(--r-sm);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.drakemapdockhead {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.drakemapdockhead .flag {
+  width: 22px;
+  height: 15px;
+  flex: none;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45);
+}
+
+.drakemapdocktitle {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.drakemapdocktitle b {
+  font-family: var(--display);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-medium);
+  color: var(--text);
+  line-height: 1.15;
+}
+
+.drakemapdocktitle span {
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+
+.drakemapdockclose {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--raise);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.drakemapdockclose:hover,
+.drakemapdockclose:focus-visible {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.drakemapdocklabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.drakemapdockopen {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--line));
+  border-radius: var(--r-sm);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent);
+  font-size: var(--fs-xs);
+  text-decoration: none;
+  transition: background-color var(--t-field) var(--ease-field), border-color var(--t-field) var(--ease-field);
+}
+
+.drakemapdockopen:hover,
+.drakemapdockopen:focus-visible {
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+  border-color: var(--accent);
+}
+
+.drakemapplaybtn {
+  padding: 4px 10px;
+  border-radius: var(--r-sm);
+  border: 1px solid #e5b96c;
+  background: linear-gradient(180deg, rgba(215, 176, 104, 0.28), rgba(167, 124, 52, 0.22));
+  color: #f3d79b;
+  font-family: Georgia, serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.drakemapplaybtn:hover,
+.drakemapplaybtn:focus-visible {
+  background: linear-gradient(180deg, rgba(229, 185, 108, 0.42), rgba(167, 124, 52, 0.34));
+  color: #fff3d2;
+}
+
+.drakemapdockplay {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 10px;
+  border-radius: var(--r-sm);
+  border: 1px solid #e5b96c;
+  background: linear-gradient(180deg, #d7b068, #a77c34);
+  color: #191109;
+  font-family: Georgia, serif;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.drakemapdockplay:hover {
+  filter: brightness(1.08);
+}
+
+.drakemaplegend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  padding: 7px 14px;
+  border-top: 1px solid var(--line);
+  background: var(--raise);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+
+.drakemaplegitem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.drakemaplegitem .sw {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  border: 1px solid #b8925a;
+}
+
+.drakemaplegitem .sw-major { background: #644b24; }
+.drakemaplegitem .sw-mid { background: #49381f; }
+.drakemaplegitem .sw-base { background: #322819; }
+.drakemaplegitem .sw-armies-3 { background: #a63a24; }
+.drakemaplegitem .sw-armies-2 { background: #752e22; }
+.drakemaplegitem .sw-armies-1 { background: #4a231e; }
+.drakemaplegitem .sw-armies-0 { background: #251a19; }
+.drakemaplegitem .sw-money-3 { background: #3c7a49; }
+.drakemaplegitem .sw-money-2 { background: #2d5938; }
+.drakemaplegitem .sw-money-1 { background: #243b2a; }
+.drakemaplegitem .sw-money-0 { background: #1d221d; }
+.drakemaplegitem .sw-open { background: #244d3c; }
+.drakemaplegitem .sw-mixed { background: #5e4721; }
+.drakemaplegitem .sw-closed { background: #6b2727; }
+.drakemaplegitem .sw-beacon {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #e5b96c;
+  border-color: #0e141c;
+}
+
+.drakemaptip {
+  position: absolute;
+  z-index: 10;
+  pointer-events: none;
+  min-width: 180px;
+  max-width: 240px;
+  padding: 9px 11px;
+  background: color-mix(in srgb, var(--panel) 95%, #000);
+  border-radius: var(--r-sm);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+.drakemaptiphead {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text);
+  font-family: var(--display);
+  font-size: var(--fs-md);
+}
+
+.drakemaptiphead .flag {
+  width: 18px;
+  height: 12px;
+  flex: none;
+}
+
+.drakemaptipmeta {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+
+.drakemaptiplabs {
+  margin-top: 4px;
+  color: var(--accent);
+  font-size: var(--fs-xs);
+  line-height: 1.35;
+}
+
+.drakemaptipcta {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+}

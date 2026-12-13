@@ -1,0 +1,42 @@
+/* The models of Nothing Up (17 November, Justin: "a card representing Ned Kelly ... opening that
+   card opens the different ship sizes"): a card a model on the shipyard, and the model's own page above
+   its ships by size. */
+.shipmodels { margin: 4px 0 14px; }
+.modelcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 14px; margin-top: 10px; }
+.modelcard {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--panel);
+  color: var(--text);
+  text-decoration: none;
+}
+.modelcard:hover, .modelcard:focus-visible { border-color: var(--accent); }
+/* 19 November, the carving: a model card is the kit's .bay.field; its name and its sentence are in the display face */
+.modelcard.bay { border-color: var(--brass-dim); border-radius: var(--r-carve); }
+.modelcard.bay h3 { font-family: var(--display); font-size: var(--fs-2xl); font-weight: var(--fw-medium); line-height: 1.1; }
+.modelcard.bay p { color: var(--cream-2); font-family: var(--display); font-size: var(--fs-md); line-height: 1.42; }
+.modelcard.bay .s { font-family: var(--display); font-size: var(--fs-md); text-transform: none; font-variant-caps: all-small-caps; letter-spacing: .14em; }
+.modelart { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--black); }
+.modelbody { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px 14px; }
+.modelbody h3 { margin: 0; font-size: var(--fs-lg); font-weight: var(--fw-bold); color: var(--text); text-transform: none; letter-spacing: 0; }
+.modelbody p { margin: 0; color: var(--muted); font-size: var(--fs-sm); line-height: 1.45; }
+.modelbody .modelships { color: var(--cream-2); font-size: var(--fs-xs); letter-spacing: .04em; opacity: .82; }
+.modelbody .s { margin-top: 2px; color: var(--accent); font-size: var(--fs-xs); letter-spacing: .04em; text-transform: uppercase; }
+
+.modelhero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; align-items: stretch; margin: 12px 0 6px; }
+.modelheroart { display: block; width: 100%; height: 100%; min-height: 200px; max-height: 300px; object-fit: cover; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--black); }
+.modelhero .note { margin: 0; }
+@media (max-width: 900px) { .modelhero { grid-template-columns: 1fr; } .modelheroart { max-height: 240px; } }
+
+/* The model page's campaign (17 November, Justin: "the conent must also be updated"): the sizes as the
+   campaign they are, under the concept plate. */
+.modelherobody { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.modelherobody .note { margin: 0; }
+.modelherobody .band { margin: 4px 0 0; }
+.modelcampaign { margin: 0; padding: 0; display: grid; gap: 5px; list-style: none; }
+.modelcampaign li { display: flex; gap: 8px; color: var(--muted); font-size: var(--fs-sm); line-height: 1.45; }
+.modelcampaign li::before { content: "—"; flex: none; color: var(--accent); }

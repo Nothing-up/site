@@ -1,0 +1,173 @@
+{
+ "voices": {
+  "7bb00590": "v-7bb00590.mp3",
+  "451053c6": "v-451053c6.mp3",
+  "7a452c44": "v-7a452c44.mp3",
+  "94acec2c": "v-94acec2c.mp3",
+  "568c1e38": "v-568c1e38.mp3",
+  "dc984c48": "v-dc984c48.mp3",
+  "e4fd76ce": "v-e4fd76ce.mp3",
+  "01d9adc2": "v-01d9adc2.mp3",
+  "0ce7a384": "v-0ce7a384.mp3",
+  "8384a19c": "v-8384a19c.mp3",
+  "3de85cf9": "v-3de85cf9.mp3",
+  "b19623e4": "v-b19623e4.mp3",
+  "cb3217f6": "v-cb3217f6.mp3",
+  "929c5ca0": "v-929c5ca0.mp3",
+  "e6cbef2c": "v-e6cbef2c.mp3",
+  "1c0466e4": "v-1c0466e4.mp3",
+  "2cce5f47": "v-2cce5f47.mp3",
+  "2b512416": "v-2b512416.mp3",
+  "8814a209": "v-8814a209.mp3",
+  "0fe36d34": "v-0fe36d34.mp3",
+  "1fc5812b": "v-1fc5812b.mp3",
+  "4faaf3e4": "v-4faaf3e4.mp3",
+  "39116e6c": "v-39116e6c.mp3",
+  "d0c10eab": "v-d0c10eab.mp3",
+  "40717c1a": "v-40717c1a.mp3",
+  "82997d75": "v-82997d75.mp3",
+  "928ddba0": "v-928ddba0.mp3",
+  "ee76149b": "v-ee76149b.mp3",
+  "eec56846": "v-eec56846.mp3",
+  "aff79044": "v-aff79044.mp3",
+  "839e13e4": "v-839e13e4.mp3",
+  "ebbb65d8": "v-ebbb65d8.mp3",
+  "f77e73dc": "v-f77e73dc.mp3",
+  "93f7e56e": "v-93f7e56e.mp3",
+  "6700776c": "v-6700776c.mp3",
+  "525fee2d": "v-525fee2d.mp3",
+  "99c2b57e": "v-99c2b57e.mp3",
+  "86302abc": "v-86302abc.mp3",
+  "11eab74d": "v-11eab74d.mp3",
+  "c820d0ae": "v-c820d0ae.mp3",
+  "b973054d": "v-b973054d.mp3",
+  "588bb457": "v-588bb457.mp3",
+  "4c98a6d6": "v-4c98a6d6.mp3",
+  "c9ca4f7b": "v-c9ca4f7b.mp3",
+  "52ec9268": "v-52ec9268.mp3",
+  "58441b19": "v-58441b19.mp3",
+  "3459ce15": "v-3459ce15.mp3",
+  "c6d30b76": "v-c6d30b76.mp3",
+  "af62be02": "v-af62be02.mp3",
+  "1e4e26a7": "v-1e4e26a7.mp3",
+  "36116396": "v-36116396.mp3",
+  "375cea70": "v-375cea70.mp3",
+  "ffa87e6b": "v-ffa87e6b.mp3",
+  "668867df": "v-668867df.mp3",
+  "1a45aa27": "v-1a45aa27.mp3",
+  "4997ee3a": "v-4997ee3a.mp3",
+  "7f26d851": "v-7f26d851.mp3",
+  "ab12df5c": "v-ab12df5c.mp3",
+  "706fcf36": "v-706fcf36.mp3",
+  "a7a92e25": "v-a7a92e25.mp3",
+  "c193b610": "v-c193b610.mp3",
+  "876ea1f6": "v-876ea1f6.mp3",
+  "6a29b0a3": "v-6a29b0a3.mp3",
+  "8cd0277a": "v-8cd0277a.mp3",
+  "d2735bf7": "v-d2735bf7.mp3",
+  "154bfcd2": "v-154bfcd2.mp3",
+  "c54dcca0": "v-c54dcca0.mp3",
+  "a305591e": "v-a305591e.mp3",
+  "8206c066": "v-8206c066.mp3",
+  "e1c3af56": "v-e1c3af56.mp3",
+  "1a73f679": "v-1a73f679.mp3",
+  "244ffbe5": "v-244ffbe5.mp3",
+  "e5d0cc89": "v-e5d0cc89.mp3",
+  "738b6702": "v-738b6702.mp3",
+  "5250580b": "v-5250580b.mp3",
+  "9808e448": "v-9808e448.mp3",
+  "a8da369c": "v-a8da369c.mp3",
+  "e6f49016": "v-e6f49016.mp3",
+  "2359bb21": "v-2359bb21.mp3",
+  "6cbd347b": "v-6cbd347b.mp3",
+  "c5a01602": "v-c5a01602.mp3",
+  "a5bf9add": "v-a5bf9add.mp3",
+  "69f9b01b": "v-69f9b01b.mp3",
+  "1df788d0": "v-1df788d0.mp3",
+  "cb50db51": "v-cb50db51.mp3",
+  "e7b9d22d": "v-e7b9d22d.mp3",
+  "0a594c81": "v-0a594c81.mp3",
+  "3f3a9d2b": "v-3f3a9d2b.mp3"
+ },
+ "sounds": {
+  "cannon_large": [
+   "cannon_large-1.mp3",
+   "cannon_large-2.mp3",
+   "cannon_large-3.mp3"
+  ],
+  "cannon_small": [
+   "cannon_small-1.mp3",
+   "cannon_small-2.mp3",
+   "cannon_small-3.mp3"
+  ],
+  "musket": [
+   "musket-1.mp3",
+   "musket-2.mp3",
+   "musket-3.mp3"
+  ],
+  "steel": [
+   "steel-1.mp3",
+   "steel-2.mp3",
+   "steel-3.mp3"
+  ],
+  "explosion": [
+   "explosion-1.mp3"
+  ],
+  "groan": [
+   "groan-1.mp3"
+  ],
+  "splash": [
+   "splash-1.mp3",
+   "splash-2.mp3",
+   "splash-3.mp3"
+  ],
+  "hit_wood": [
+   "hit_wood-1.mp3",
+   "hit_wood-2.mp3",
+   "hit_wood-3.mp3"
+  ],
+  "mast": [
+   "mast-1.mp3"
+  ],
+  "chop": [
+   "chop-1.mp3",
+   "chop-2.mp3"
+  ],
+  "coins": [
+   "coins-1.mp3",
+   "coins-2.mp3"
+  ],
+  "hammer": [
+   "hammer-1.mp3",
+   "hammer-2.mp3"
+  ],
+  "creak": [
+   "creak-1.mp3",
+   "creak-2.mp3",
+   "creak-3.mp3"
+  ],
+  "bell": [
+   "bell-1.mp3"
+  ],
+  "whistle": [
+   "whistle-1.mp3"
+  ],
+  "drum": [
+   "drum-1.mp3"
+  ],
+  "gulls": [
+   "gulls-1.mp3",
+   "gulls-2.mp3",
+   "gulls-3.mp3"
+  ],
+  "sea": [
+   "sea-1.mp3"
+  ],
+  "wind": [
+   "wind-1.mp3"
+  ],
+  "fire": [
+   "fire-1.mp3"
+  ]
+ }
+}

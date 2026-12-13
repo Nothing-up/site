@@ -1,0 +1,10 @@
+---
+// The regulated and vertical market (16 November): the country estimates behind the fifth category on the
+// market page. A static page; the data is frontend/src/data/regulated-market.json.
+import Layout from '../../../../layouts/Layout.astro';
+import RegulatedMarket from '../../../../components/islands/RegulatedMarket';
+---
+
+<Layout carved>
+  <main id="main-content"><RegulatedMarket client:load /></main>
+</Layout>

@@ -1,0 +1,41 @@
+/* /lms (25 November): the reviewer's desk. A quiet list of work waiting for a person, not another dashboard. */
+.lmsqueue { display: grid; gap: 16px; max-width: 1060px; }
+.lmshead { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; border-bottom: 1px solid color-mix(in srgb, var(--brass) 22%, transparent); padding-bottom: 10px; }
+.lmshead h1 { margin: 0; font-family: var(--display); font-size: var(--fs-2xl); font-weight: var(--fw-medium); color: var(--parchment); }
+.lmslede { margin: 4px 0 0; color: var(--vellum); font-size: var(--fs-sm); max-width: 76ch; }
+.lmsrefresh { color: var(--brass); font-size: var(--fs-sm); text-decoration: none; }
+.lmsrefresh:hover { text-decoration: underline; }
+.lmspanel { display: grid; gap: 10px; border: 1px solid color-mix(in srgb, var(--brass) 20%, transparent); border-radius: 9px; padding: 12px 14px; background: color-mix(in srgb, var(--wood-2) 45%, transparent); }
+.lmspanel h2 { margin: 0; font-family: var(--display); font-size: var(--fs-lg); font-weight: var(--fw-medium); color: var(--parchment); }
+.lmscount { color: var(--ash); font-family: var(--sans); font-size: var(--fs-sm); margin-inline-start: 6px; }
+.lmslogin { color: var(--vellum); font-size: var(--fs-sm); }
+.lmslogin a { color: var(--brass); }
+.lmscard { display: grid; gap: 8px; border-top: 1px solid color-mix(in srgb, var(--brass) 14%, transparent); padding-top: 10px; }
+.lmscard header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.lmscard h3 { margin: 0; font-family: var(--display); font-size: var(--fs-md); font-weight: var(--fw-medium); color: var(--parchment); }
+.lmsid { color: var(--ash); font-family: var(--sans); font-size: var(--fs-xs); }
+.lmswho { margin: 2px 0 0; color: var(--ash); font-size: var(--fs-xs); }
+.lmsstatus { color: var(--brass); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .08em; }
+.lmsreflection { margin: 0; padding: 9px 11px; border: 1px solid color-mix(in srgb, var(--brass) 15%, transparent); border-radius: 6px; background: color-mix(in srgb, var(--black) 28%, transparent); color: var(--vellum); font-family: var(--sans); font-size: var(--fs-sm); line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.lmsevidence summary { color: var(--ash); font-size: var(--fs-xs); cursor: pointer; }
+.lmsevidence pre { margin: 6px 0 0; padding: 8px; max-height: 260px; overflow: auto; background: color-mix(in srgb, var(--black) 35%, transparent); color: var(--sand); font-family: var(--mono); font-size: var(--fs-xs); }
+.lmsartifact { margin: 0; font-size: var(--fs-sm); }
+.lmsartifact a { color: var(--brass); }
+.lmsempty { margin: 0; color: var(--ash); font-size: var(--fs-sm); font-style: italic; }
+.lmsreview { display: grid; grid-template-columns: max-content 1fr max-content; gap: 8px; align-items: end; }
+.lmsreview label { display: grid; gap: 3px; color: var(--ash); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .06em; }
+.lmsreview :is(select,[data-slot="select-trigger"]), .lmsreview textarea { font: inherit; color: var(--vellum); background: color-mix(in srgb, var(--black) 30%, transparent); border: 1px solid color-mix(in srgb, var(--brass) 25%, transparent); border-radius: 5px; padding: 5px 7px; }
+.lmsreview textarea { min-height: 42px; resize: vertical; }
+.lmsreview button { font: inherit; font-size: var(--fs-sm); color: var(--parchment); background: color-mix(in srgb, var(--brass) 18%, transparent); border: 1px solid color-mix(in srgb, var(--brass) 45%, transparent); border-radius: 6px; padding: 7px 12px; cursor: pointer; }
+.lmsreview button:disabled { opacity: .55; cursor: default; }
+.lmserror { margin: 0; color: var(--sand-6); font-size: var(--fs-sm); }
+.lmsrecent { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.lmsrecent li { border-top: 1px solid color-mix(in srgb, var(--brass) 12%, transparent); padding-top: 7px; color: var(--vellum); font-size: var(--fs-sm); }
+.lmsrecent b { color: var(--parchment); font-weight: var(--fw-semi); }
+.lmsdecision { margin-inline-start: 8px; font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .06em; color: var(--ash); }
+.lmsdecision.verified { color: var(--verdigris); }
+.lmsdecision.revise { color: var(--brass); }
+.lmsdecision.not_yet { color: var(--sand-6); }
+.lmswhen { display: block; color: var(--ash); font-size: var(--fs-xs); margin-top: 2px; }
+.lmsrecent p { margin: 4px 0 0; color: var(--sand); font-size: var(--fs-sm); }
+@media (max-width: 720px) { .lmsreview { grid-template-columns: 1fr; } .lmshead { display: grid; } }

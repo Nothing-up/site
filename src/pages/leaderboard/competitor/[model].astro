@@ -1,0 +1,21 @@
+---
+// Direct competitor routes: the model id contains a slash, so the links encode it (`mlx-community%2FQwen3-4B-4bit`)
+// and the route is generated with the same encoded segment. Without these paths a direct load of a competitor page is
+// a 404 (10 November). The page hands the island its id in the list's own case (2 December): Netlify serves the
+// address lowercased, and `/api/competitor` looks the model up exactly, so every page read "no model".
+import Layout from '../../../layouts/Layout.astro';
+import Competitor from '../../../components/islands/Competitor';
+import foreign from '../../../data/foreign.json';
+import { COMPETITORS } from '../../../data/competitors';
+
+export function getStaticPaths() {
+  // every foreign ship has this route too: the island sends a model with no chain tests on to its
+  // foreign page instead of 404ing (SmolLM2-360M, Gemma 3 270M, the base twins)
+  const all = [...new Set([...COMPETITORS, ...Object.keys((foreign as any).models || {})])];
+  return all.map((m) => ({ params: { model: encodeURIComponent(m) }, props: { id: m } }));
+}
+const { id } = Astro.props as { id?: string };
+---
+<Layout carved>
+  <main id="main-content"><Competitor client:load model={id} /></main>
+</Layout>

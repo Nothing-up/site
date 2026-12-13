@@ -1,0 +1,71 @@
+---
+// One row of tabs, rendered at build time for the static pages (UI.md, "Navigation": the tab standard). TabNav.tsx
+// draws the same row for the islands, from the same classes. A tab is a link (`href`) or, with `panels`, a button
+// that switches a panel on the page, the tab being the address (lib/tabs.ts `initTabPanels`, called by the page).
+// The keyboard is `installTabKeys`, installed once by the layout.
+//
+// `level="tab"` is a page's own tabs under its title (the `line` variant, pinned); `level="sub"` a second row under
+// a tab (the pill); `level="nav"` is the header's two ways in: a plain nav of links, not a tab row.
+import { tabCls, tabsCls, type TabLevel } from '../lib/ui';
+import type { TabItem } from '../lib/nav';
+
+export interface PanelTab extends TabItem {
+  /** The panel's id: makes this a button that switches that panel in place. */
+  panel?: string;
+  /** The hash this tab owns (`overview` is `#overview`), and old hashes that still land (space separated). */
+  address?: string;
+  aliases?: string;
+}
+
+interface Props {
+  items: PanelTab[];
+  level?: TabLevel;
+  id?: string;
+  class?: string;
+  ariaLabel?: string;
+}
+
+const { items, level = 'tab', id, class: extra = '', ariaLabel } = Astro.props;
+const tabs = level !== 'nav';
+// a row with no tab open still has to be reachable from the keyboard
+const entry = items.some((t) => t.active) ? null : items[0]?.key;
+---
+<nav
+  class={tabsCls(level, extra)}
+  data-orientation="horizontal"
+  data-level={level}
+  data-variant={level === 'tab' ? 'line' : 'default'}
+  id={id}
+  aria-label={ariaLabel}
+  role={tabs ? 'tablist' : undefined}
+>
+  {items.map((t) => t.panel ? (
+    <button
+      type="button"
+      class={`${tabCls('')} bg-transparent [font-family:inherit]`}
+      role="tab"
+      id={t.key}
+      aria-selected={t.active}
+      aria-controls={t.panel}
+      tabindex={t.active || t.key === entry ? 0 : -1}
+      data-state={t.active ? 'active' : 'inactive'}
+      data-address={t.address ?? t.key}
+      data-aliases={t.aliases}
+      title={t.title}
+      {...(t.data ?? {})}
+    >{t.label}</button>
+  ) : (
+    <a
+      class={tabCls('')}
+      role={tabs ? 'tab' : undefined}
+      aria-selected={tabs ? t.active : undefined}
+      aria-current={!tabs && t.active ? 'page' : undefined}
+      tabindex={tabs ? (t.active || t.key === entry ? 0 : -1) : undefined}
+      data-state={t.active ? 'active' : 'inactive'}
+      href={t.href}
+      title={t.title}
+      data-nav={t.key}
+      {...(t.data ?? {})}
+    >{t.label}</a>
+  ))}
+</nav>

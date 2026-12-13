@@ -1,0 +1,294 @@
+{
+  "_about": "The enterprise AI dollar, 2026, as Menlo Ventures measures it: $279.3bn of enterprise spending, split into the building of the models ($102.5bn) and the using of them ($176.8bn); the using side splits into model APIs and applications, and the applications into the work they do. Every width is that report's figure; the API line is the remainder of deployment spend after the app market. Nothing is modelled except that subtraction.",
+  "total_usd_bn": 279.3,
+  "nodes": [
+    {
+      "name": "Enterprise AI spend",
+      "stage": 0,
+      "itemStyle": {
+        "color": "#c9a24a",
+        "borderColor": "#0f1116"
+      }
+    },
+    {
+      "name": "Building models",
+      "stage": 1,
+      "itemStyle": {
+        "color": "#6f8fa8",
+        "borderColor": "#0f1116"
+      }
+    },
+    {
+      "name": "Using AI",
+      "stage": 1,
+      "itemStyle": {
+        "color": "#6f8fa8",
+        "borderColor": "#0f1116"
+      }
+    },
+    {
+      "name": "Model APIs",
+      "stage": 2,
+      "itemStyle": {
+        "color": "#7d9b76",
+        "borderColor": "#0f1116"
+      }
+    },
+    {
+      "name": "Applications",
+      "stage": 2,
+      "itemStyle": {
+        "color": "#7d9b76",
+        "borderColor": "#0f1116"
+      }
+    },
+    {
+      "name": "Coding",
+      "stage": 3,
+      "itemStyle": {
+        "color": "#a27f9b",
+        "borderColor": "#0f1116"
+      }
+    },
+    {
+      "name": "Chatbots & assistants",
+      "stage": 3,
+      "itemStyle": {
+        "color": "#a27f9b",
+        "borderColor": "#0f1116"
+      }
+    },
+    {
+      "name": "Healthcare",
+      "stage": 3,
+      "itemStyle": {
+        "color": "#a27f9b",
+        "borderColor": "#0f1116"
+      }
+    },
+    {
+      "name": "Other applications",
+      "stage": 3,
+      "itemStyle": {
+        "color": "#a27f9b",
+        "borderColor": "#0f1116"
+      }
+    }
+  ],
+  "links": [
+    {
+      "source": "Enterprise AI spend",
+      "target": "Building models",
+      "value": 102.5
+    },
+    {
+      "source": "Enterprise AI spend",
+      "target": "Using AI",
+      "value": 176.8
+    },
+    {
+      "source": "Using AI",
+      "target": "Model APIs",
+      "value": 99.5
+    },
+    {
+      "source": "Using AI",
+      "target": "Applications",
+      "value": 77.3
+    },
+    {
+      "source": "Applications",
+      "target": "Coding",
+      "value": 34.0
+    },
+    {
+      "source": "Applications",
+      "target": "Chatbots & assistants",
+      "value": 25.0
+    },
+    {
+      "source": "Applications",
+      "target": "Healthcare",
+      "value": 3.7
+    },
+    {
+      "source": "Applications",
+      "target": "Other applications",
+      "value": 14.6
+    }
+  ],
+  "country_slice": {
+    "_about": "The regulated and vertical slice behind the industry stage, country by country: the estimated 2026 spend of health, finance, legal and public-sector buyers, and our reading of the mix in each market. Each country shows its three biggest verticals in the chart; the fourth is drawn as the rest. The spends are the regulated page's own figures ($113.7bn across 19 factions); the mixes are estimates, not measured splits.",
+    "total_usd_bn": 113.7,
+    "verticals": [
+      {
+        "key": "health",
+        "label": "Health"
+      },
+      {
+        "key": "finance",
+        "label": "Finance"
+      },
+      {
+        "key": "legal",
+        "label": "Legal"
+      },
+      {
+        "key": "public",
+        "label": "Public sector"
+      }
+    ],
+    "countries": [
+      {
+        "code": "us",
+        "name": "United States",
+        "spend": 38.0,
+        "mix": {
+          "health": 32,
+          "finance": 38,
+          "legal": 16,
+          "public": 14
+        },
+        "note": "finance leads; the deepest regulated buyer base",
+        "short": "US"
+      },
+      {
+        "code": "cn",
+        "name": "China",
+        "spend": 22.0,
+        "mix": {
+          "health": 26,
+          "finance": 24,
+          "legal": 8,
+          "public": 42
+        },
+        "note": "the state is the buyer: public-sector programmes lead",
+        "short": "China"
+      },
+      {
+        "code": "de",
+        "name": "Germany",
+        "spend": 8.0,
+        "mix": {
+          "health": 36,
+          "finance": 22,
+          "legal": 12,
+          "public": 30
+        },
+        "note": "health and public, under the social-insurance model",
+        "short": "Germany"
+      },
+      {
+        "code": "gb",
+        "name": "United Kingdom",
+        "spend": 7.0,
+        "mix": {
+          "health": 26,
+          "finance": 42,
+          "legal": 18,
+          "public": 14
+        },
+        "note": "finance leads, on London",
+        "short": "UK"
+      },
+      {
+        "code": "jp",
+        "name": "Japan",
+        "spend": 6.5,
+        "mix": {
+          "health": 40,
+          "finance": 22,
+          "legal": 12,
+          "public": 26
+        },
+        "note": "health leads, on an ageing population",
+        "short": "Japan"
+      },
+      {
+        "code": "fr",
+        "name": "France",
+        "spend": 5.5,
+        "mix": {
+          "health": 28,
+          "finance": 22,
+          "legal": 12,
+          "public": 38
+        },
+        "note": "public-sector programmes lead",
+        "short": "France"
+      },
+      {
+        "code": "kr",
+        "name": "South Korea",
+        "spend": 4.0,
+        "mix": {
+          "health": 32,
+          "finance": 30,
+          "legal": 12,
+          "public": 26
+        },
+        "note": "health and finance, close together",
+        "short": "S. Korea"
+      },
+      {
+        "code": "in",
+        "name": "India",
+        "spend": 3.5,
+        "mix": {
+          "health": 30,
+          "finance": 30,
+          "legal": 12,
+          "public": 28
+        },
+        "note": "finance and health, with public programmes close behind",
+        "short": "India"
+      },
+      {
+        "code": null,
+        "name": "Other countries",
+        "spend": 19.2,
+        "mix": {
+          "health": 34,
+          "finance": 28,
+          "legal": 14,
+          "public": 24
+        },
+        "note": "the eleven smaller factions, read together",
+        "short": "Other"
+      }
+    ]
+  },
+  "as_of": "2026-09-30",
+  "sources": [
+    {
+      "key": "menlo",
+      "label": "Menlo Ventures, 2026: The State of Enterprise AI (3 November 2026)",
+      "url": "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/",
+      "note": "Enterprise AI deployment spend $176.8bn by September 2026; $102.5bn building models; the application market $77.3bn, of which coding $34.0bn and chatbots and assistants $25.0bn (76%), healthcare $3.7bn from independent apps. The API line ($99.5bn) is the remainder of deployment spend after applications \u2014 the one figure here we derive rather than read."
+    },
+    {
+      "key": "idc",
+      "label": "IDC, AI infrastructure spending forecast, 2026",
+      "url": "https://www.idc.com/resource-center/blog/ai-infrastructure-spending-holds-near-90-billion-in-q1-2026-as-arm-overtakes-x86-in-accelerated-servers-2026-forecast-raised-to-497-billion/",
+      "note": "AI infrastructure is $497bn in 2026 \u2014 a wider universe than the enterprise spend above, because it counts cloud capex. It is the compute line we do not draw as a slice of this flow."
+    },
+    {
+      "key": "gartner",
+      "label": "Gartner, AI software spending forecast, 2026",
+      "url": "https://www.saastr.com/gartner-ai-software-spending-to-grow-60-to-453b-in-2026-and-its-still-early/",
+      "note": "AI software is $453bn in 2026, applications included \u2014 again a wider universe than the tooling share of the enterprise dollar, so it is not drawn as a slice."
+    },
+    {
+      "key": "labels",
+      "label": "Research and Markets, Data Annotation and Labeling Market Report 2026",
+      "url": "https://www.researchandmarkets.com/reports/5953361/data-annotation-labeling-market-report",
+      "note": "The labelling market is a few billion dollars a year, two orders of magnitude below compute: the reason data cannot be an equal third of the dollar, and why we stopped drawing it as one."
+    },
+    {
+      "key": "regulated",
+      "label": "Our regulated country estimates (the country flow below)",
+      "url": "/orbitals/masaq/market/regulated",
+      "note": "The country-by-country slice is this site's own bottom-up estimate \u2014 $113.7bn of regulated and vertical spend across 19 factions. Its method, weights and sources are on the regulated page."
+    }
+  ]
+}

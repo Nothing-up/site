@@ -1,0 +1,203 @@
+---
+// New here? (reworked 30 November): built around the three questions a newcomer arrives with —
+// how language models work, what they mean for their country, and how to build their own —
+// with an immediate interactive country snapshot, unlocked browser bench, featured Risk Australia
+// callout, and scannable safety & provenance proof cards.
+import Layout from '../../layouts/Layout.astro';
+import '@/styles/new-here.css';
+import NewHereTabs from '../../components/NewHereTabs.astro';
+import CountrySnapshot from '../../components/islands/CountrySnapshot';
+import { btnCls } from '../../lib/ui';
+import { PUBLIC_EDITION } from '../../lib/edition';
+---
+
+<Layout carved>
+  <main id="main-content">
+    <NewHereTabs active="overview" />
+
+    <div class="newhere" id="the-tour">
+      {/* 1. Three plain-English doors matching the three visitor questions */}
+      <div class="newheredoors full" id="learn-and-build">
+        <section class="newheredoor bay pad field" id="read" aria-labelledby="door-read">
+          <p class="doorkicker"><span class="platenum" aria-hidden="true">I</span> Understand</p>
+          <h2 id="door-read">How language models work</h2>
+          <p>
+            Start from zero: how a model predicts words, why small models can beat giants on real tasks, and how to
+            check whether an answer can be trusted. Read the short lessons or open the full book.
+          </p>
+          <div class="newhereacts">
+            <a class={btnCls('default')} href="/new-here/training">Start the course</a>
+            <a class={btnCls('outline')} href="/book/read">Read the book</a>
+          </div>
+        </section>
+
+        <section class="newheredoor bay pad field" id="explore" aria-labelledby="door-explore">
+          <p class="doorkicker"><span class="platenum" aria-hidden="true">II</span> Your country</p>
+          <h2 id="door-explore">What AI means for your country</h2>
+          <p>
+            Language models run on electricity, silicon supply chains, and law. Look up your country&apos;s compute,
+            energy mix, and local labs — or play Sovereign Australia to see sovereignty pressures first-hand.
+          </p>
+          <div class="newhereacts">
+            <a class={btnCls('default')} href="#your-country">Check your country</a>
+            <a class={btnCls('outline')} href="/play/masaq-risk">Play Sovereign Australia</a>
+          </div>
+        </section>
+
+        <section class="newheredoor bay pad field" id="build" aria-labelledby="door-build">
+          <p class="doorkicker"><span class="platenum" aria-hidden="true">III</span> Build your own</p>
+          <h2 id="door-build">Train a model yourself</h2>
+          {/* the public site has no Ends of Invention (lib/edition.ts), so its door promises only what is here
+              (2 December, the UI audit's second round: this door and the ladder's last rung led to a 404) */}
+          <p>
+            Go from reading to building: run the Factory locally on Mac, Windows, or SSH for $0, or configure a custom
+            sovereign run across our audited Library wings.
+          </p>
+          <div class="newhereacts">
+            <a class={btnCls('default')} href="/factory">Open the Factory</a>
+            <a class={btnCls('outline')} href="/library/wings">See the wings</a>
+          </div>
+        </section>
+      </div>
+
+      {/* 2. Immediate 15-second interactive hook: pick any charted country */}
+      <div class="full">
+        <CountrySnapshot client:load />
+      </div>
+
+      {/* 3. Clear 3-rung Build Ladder */}
+      <section class="panel" id="build-ladder" aria-labelledby="ladder-title">
+        <p class="doorkicker">How to build your own</p>
+        <h2 id="ladder-title">{PUBLIC_EDITION ? 'Three steps from first principles to a model of your own' : 'Three steps from first principles to a 0.3B model'}</h2>
+        <div class="nhladder">
+          <div class="nhrung">
+            <span class="nhrung-n">01</span>
+            <div>
+              <h3>Understand the mechanics <span class="note">10 min</span></h3>
+              <p>
+                Short lessons drawn straight from the book — token prediction, attention heads, and how a small
+                model like <b>Ned Kelly 7M</b> calls live browser tools.
+              </p>
+              <a href="/new-here/training">Open the lessons →</a>
+            </div>
+          </div>
+          <div class="nhrung">
+            <span class="nhrung-n">02</span>
+            <div>
+              <h3>Run the Factory locally <span class="note">$0 · Mac, PC or SSH</span></h3>
+              <p>
+                Download the native desktop app for Apple Silicon (MLX) or Windows (CUDA), or run <code>thorp tui</code>{' '}
+                over SSH—watch loss drop, test prompts, and seal your own Model Passport on local hardware.
+              </p>
+              <a href="/factory">Open Local Factory →</a>
+            </div>
+          </div>
+          {PUBLIC_EDITION ? (
+            <div class="nhrung">
+              <span class="nhrung-n">03</span>
+              <div>
+                <h3>See what a model reads <span class="note">the Library</span></h3>
+                <p>
+                  Our audited Library wings (English, reasoning, tools, chat, Australian safety standards) are the
+                  shelves our own ships are trained on: each wing, its rooms, and the share each ship reads.
+                </p>
+                <a href="/library/wings">Browse the wings →</a>
+              </div>
+            </div>
+          ) : (
+            <div class="nhrung">
+              <span class="nhrung-n">03</span>
+              <div>
+                <h3>Design a custom 0.3B model <span class="note">The Factory</span></h3>
+                <p>
+                  Slice and dice our audited Library wings (English, reasoning, tools, chat, Australian safety standards)
+                  and choose from our supported architectures. Open for non-commercial use; commercialisation requires
+                  written agreement with the charity.
+                </p>
+                <a href="/factory">Open the Factory →</a>
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* 4. Featured Risk Australia callout */}
+      <section class="panel nhrisk" id="risk-australia" aria-labelledby="risk-title">
+        <p class="doorkicker">Featured interactive · 2 minutes to try</p>
+        <h2 id="risk-title">Play Sovereign Australia against Edith Cowan</h2>
+        <p>
+          Want to feel what AI sovereignty actually involves? Play as Australia across 70 charted nations and 18 rounds
+          against <b>Edith Cowan</b>. You start with <b>85% US hyperscaler dependency</b>, a <b>38% clean grid</b>, and
+          critical minerals as your bargaining chip.
+        </p>
+        <ul class="nhrisk-list">
+          <li><b>3 strategic orders per round:</b> negotiate silicon &amp; subsea deals, commission clean megawatts, and build sovereign data centres.</li>
+          <li><b>Win by reaching Sovereign Sufficiency:</b> ≥ 1.0 GW sovereign compute, ≥ 75% clean grid, onshore models with ≥ 80% consent integrity, and US dependency ≤ 20%.</li>
+        </ul>
+        <div class="newhereacts">
+          <a class={btnCls('default')} href="/play/masaq-risk">Play Sovereign Australia →</a>
+          <a class={btnCls('outline')} href="/press/risk-australia">How to play</a>
+        </div>
+      </section>
+
+      {/* 5. Scannable Safety & Provenance proof cards */}
+      <section class="panel full" id="the-two-goals" aria-labelledby="proof-title">
+        <p class="doorkicker">Why Nothing Up is built this way</p>
+        <h2 id="proof-title">Safety, provenance &amp; checkable receipts</h2>
+        <div class="nhproofgrid">
+          <article class="nhproof">
+            <h3>Signed passports &amp; provenance</h3>
+            <p>
+              Every model carries a signed passport naming its corpus manifest, SHA-256 hashes, rights ledger, and
+              evaluation receipts — so anyone can check what it read, not take a lab&apos;s word for it.
+            </p>
+            <a href="/leaderboard">See live leaderboard →</a>
+          </article>
+          <article class="nhproof">
+            <h3>Australian safety standards</h3>
+            <p>
+              Our safety wing trains on Australian Classification Board levels (G to RC) and child safety material.
+              Mid-run, <b>Edith Cowan 70M</b> already scores <b>40.6% exact / 67.1% within one band</b> — ahead of
+              models 5× her size.
+            </p>
+            <a href="/press/models">See model results →</a>
+          </article>
+          <article class="nhproof">
+            <h3>The kill switch &amp; charitable charter</h3>
+            <p>
+              Nothing Up is an Australian company limited by guarantee for charitable purposes. Under Charter Article
+              Three we retain and disclose the power to halt or withdraw any model we release.
+            </p>
+            <a href="/purpose">Read the Charter →</a>
+          </article>
+          <article class="nhproof">
+            <h3>The deeper story</h3>
+            <p>
+              Explore our press pack, read the full essays on truth and provenance, or see
+              how Iain M. Banks&apos; Culture shaped our design and moral compass.
+            </p>
+            <div class="nhprooflinks">
+              <a href="/press">Press pack →</a>
+              <a href="/writings">Writings →</a>
+              <a href="/new-here/culture">The Culture →</a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    // Legacy hash redirects from older tabs
+    const start = (): void => {
+      const h = decodeURIComponent(location.hash.slice(1));
+      const [head, sub] = h.split('/');
+      if (head === 'charter' || head === 'the-charter') location.replace('/purpose#charter');
+      else if (head === 'the-book') location.replace('/book');
+      else if (head === 'the-culture') location.replace('/new-here/culture');
+      else if (head === 'nature' || head === 'the-nature') location.replace('/new-here/training/nature');
+      else if (head === 'training' || head === 'the-training-course') location.replace('/new-here/training' + (sub ? '/' + sub : ''));
+    };
+    document.addEventListener('astro:page-load', start);
+  </script>
+</Layout>

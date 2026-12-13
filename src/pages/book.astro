@@ -1,0 +1,57 @@
+---
+// Dedicated book page (/book, 30 November): promotes the book out of New here into its own landing page with
+// cover & doors, living-book specs, instant sample excerpts, tailored reading paths, interactive 5-part Table of
+// Contents, illustrated diagrams gallery, Book JSON-LD structured data, and Open Graph book cover metadata.
+// The reader stays at /book/read, and /new-here#the-book forwards here.
+import Layout from '../layouts/Layout.astro';
+import BookPage from '../components/islands/BookPage';
+import { BOOK } from '../lib/firstCards';
+import { BOOK_STATS } from '../data/bookToc';
+
+const siteOrigin = (Astro.site?.href || 'https://nothingup.org').replace(/\/+$/, '');
+const bookSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Book',
+  name: BOOK.title,
+  alternateName: 'Nothing Up My Sleeve',
+  description: BOOK.standfirst,
+  bookEdition: BOOK.version,
+  bookFormat: 'https://schema.org/EBook',
+  datePublished: BOOK.published,
+  inLanguage: 'en',
+  isAccessibleForFree: true,
+  numberOfPages: BOOK.chapters,
+  wordCount: BOOK_STATS.totalWords,
+  url: `${siteOrigin}/book`,
+  image: `${siteOrigin}${BOOK.cover}`,
+  author: [
+    { '@type': 'Person', name: 'Fable' },
+    { '@type': 'Person', name: 'Justin Trollip' },
+  ],
+  publisher: {
+    '@type': 'Organization',
+    name: 'Nothing Up',
+    url: siteOrigin,
+  },
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'AUD',
+    availability: 'https://schema.org/InStock',
+    url: `${siteOrigin}${BOOK.file}`,
+  },
+};
+---
+
+<Layout
+  carved
+  title={`${BOOK.title} (${BOOK.version}) — The Book · Nothing Up`}
+  description={`${BOOK.standfirst} Read all 5 parts (${BOOK_STATS.chapters} chapters, ${BOOK_STATS.diagrams} diagrams) in your browser, download the free EPUB, or send it to your Kindle.`}
+  image={BOOK.cover}
+  ogType="book"
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(bookSchema)} />
+  <main id="main-content">
+    <BookPage client:load />
+  </main>
+</Layout>

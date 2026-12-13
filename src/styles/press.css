@@ -1,0 +1,300 @@
+/* The Press Pack (v2.0): four cards at /press opening four focused dossiers under the Information Network. */
+
+.presshub { display: grid; gap: 18px; }
+.presshub-lead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+.presshub-summary { max-width: 78ch; margin: 0; font-size: var(--fs-md); line-height: 1.55; color: var(--text); }
+.presshub-meta { font-size: var(--fs-xs); color: var(--muted); white-space: nowrap; }
+.presshub-meta a { color: var(--accent); text-decoration: none; }
+.presshub-meta a:hover { text-decoration: underline; }
+
+.presscards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.presscard {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: var(--r-sm);
+  background: var(--panel);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color .15s ease, background .15s ease;
+}
+.presscard:hover {
+  border-color: var(--accent);
+  background: var(--raise);
+  text-decoration: none;
+}
+.presscard-plate {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--black, #090806);
+}
+.presscard-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.presscard-plate::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(to bottom, transparent 58%, var(--panel)),
+    radial-gradient(ellipse at 50% 45%, transparent 55%, color-mix(in srgb, var(--black, #090806) 52%, transparent));
+  transition: background .15s ease;
+}
+.presscard:hover .presscard-plate::before {
+  background:
+    linear-gradient(to bottom, transparent 58%, var(--raise)),
+    radial-gradient(ellipse at 50% 45%, transparent 55%, color-mix(in srgb, var(--black, #090806) 40%, transparent));
+}
+@media (hover: hover) {
+  .presscard-art {
+    filter: brightness(.86) saturate(.92);
+    transition: filter var(--t-field, .2s) var(--ease-field, ease);
+  }
+  .presscard:hover .presscard-art,
+  .presscard:focus-visible .presscard-art {
+    filter: none;
+  }
+}
+.presscard-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1 1 auto;
+  padding: 12px 18px 16px;
+}
+.presscard-kicker {
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--accent);
+}
+.presscard-title {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semi);
+  color: var(--text);
+  line-height: 1.25;
+}
+.presscard-summary {
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--muted);
+}
+.presscard-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+.presscard-go { color: var(--accent); white-space: nowrap; font-weight: var(--fw-semi); }
+
+/* Individual press dossier pages (/press/charter, /press/models, /press/factory, /press/risk-australia) */
+.press {
+  display: block;
+  max-width: 78ch;
+  width: 100%;
+  margin: 0 auto;
+  padding-bottom: 32px;
+}
+.pressback {
+  display: inline-block;
+  margin-bottom: 12px;
+  font-size: var(--fs-sm);
+  color: var(--accent);
+  text-decoration: none;
+}
+.pressback:hover { text-decoration: underline; }
+.presshead {
+  display: block;
+  padding: 0 0 14px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 18px;
+}
+.presskicker {
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--accent);
+  margin: 0 0 6px;
+}
+.presshead .pagetitle {
+  display: block;
+  margin: 0 0 8px;
+  border-bottom: 0;
+  padding-bottom: 0;
+  color: var(--text);
+  font-size: 1.45rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.presssubject {
+  font-size: var(--fs-md);
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.5;
+}
+.presslead { font-size: 1.04rem; line-height: 1.6; margin: 0 0 12px; }
+.press section { margin: 26px 0 0; }
+.press h2 {
+  margin: 0 0 10px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 6px;
+  font-size: var(--fs-md);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--accent);
+}
+.press h3 { margin: 18px 0 6px; font-size: 1.05rem; color: var(--text); }
+.press p { line-height: 1.6; }
+.press ul { margin: 6px 0 12px; padding-left: 20px; }
+.press li { margin-bottom: 6px; line-height: 1.55; }
+
+.presstable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+  margin: 10px 0 4px;
+}
+.presstable th {
+  text-align: left;
+  vertical-align: top;
+  padding: 7px 14px 7px 0;
+  width: 30%;
+  color: var(--muted);
+  font-weight: var(--fw-semi);
+  border-bottom: 1px solid var(--line);
+}
+.presstable td {
+  padding: 7px 10px 7px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.presstable thead th {
+  width: auto;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+.presstable tr.pressrow-hi td {
+  font-weight: var(--fw-semi);
+  color: var(--text);
+  background: var(--raise);
+}
+
+.presscallout {
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: var(--r-sm);
+  background: var(--panel);
+  padding: 12px 14px;
+  margin: 14px 0;
+}
+.presscallout h3 { margin: 0 0 6px; }
+.presscallout p { margin: 0; font-size: var(--fs-sm); }
+.presscallout p + p { margin-top: 8px; }
+
+.presssteps { display: grid; gap: 10px; margin: 12px 0; }
+.pressstep {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--panel);
+}
+.pressstep-n {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semi);
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.pressstep-title { font-weight: var(--fw-semi); color: var(--text); margin-bottom: 3px; }
+.pressstep-detail { font-size: var(--fs-sm); color: var(--muted); line-height: 1.5; margin: 0; }
+
+.pressship {
+  border-inline-start: 3px solid var(--accent);
+  padding: 2px 0 2px 14px;
+  margin: 22px 0;
+}
+.pressship-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 12px;
+  margin-bottom: 6px;
+}
+.pressship-head h3 { margin: 0; font-size: 1.15rem; }
+.pressship-badge {
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: var(--r-pill);
+  padding: 1px 8px;
+}
+.pressship-role { font-size: var(--fs-sm); color: var(--muted); margin: 0 0 8px; }
+
+.presscta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 1px solid var(--accent);
+  border-radius: var(--r-sm);
+  color: var(--accent);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semi);
+  text-decoration: none;
+  margin-top: 8px;
+}
+.presscta:hover { background: var(--accent); color: var(--bg); text-decoration: none; }
+
+.presscols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.presscols h3 { margin-top: 4px; }
+
+.presspager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 30px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-sm);
+}
+.presspager a { color: var(--accent); text-decoration: none; }
+.presspager a:hover { text-decoration: underline; }
+
+@media (max-width: 760px) {
+  .presscards, .presscols { grid-template-columns: 1fr; }
+  .presstable th { width: 40%; }
+}

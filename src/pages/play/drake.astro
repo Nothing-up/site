@@ -1,0 +1,27 @@
+---
+// Drake's World among the games (28 November 2026, the frame port): it brings its own screen in its own sandboxed
+// frame, and joins the shared engine for the registry, the plays kit (its plays go to the shared store too) and gamepads.
+// /drake is the same page and stays: the chat console's "Full page" opens it.
+import Layout from '../../layouts/Layout.astro';
+import { DrakeGamePage } from '../../components/DrakeGameFrame';
+import { GAMES, gameById } from '@thorp/games/registry';
+import '@/styles/tool-cards.css';
+
+const game = gameById('drake')!;
+const others = GAMES.filter((g) => g.id !== 'drake');
+---
+
+<Layout carved title="Drake’s World — Nothing Up" description={game.blurb}>
+  <main id="main-content" class="drakepage">
+    <h1>Drake’s World <span class="q">the Sea Dogs campaign: twelve missions, 1567 to 1588. Mouse and keyboard, touch, or a gamepad; press ? in a mission for the controls.</span></h1>
+    <DrakeGamePage client:only="react" />
+    <p class="more">More games: {others.map((g, i) => <>{i ? ' · ' : ''}<a href={g.href}>{g.title}</a></>)} · <a href="/play">All games</a></p>
+  </main>
+</Layout>
+
+<style>
+  .drakepage { padding: 12px 16px 24px; max-width: 1400px; margin: 0 auto; }
+  .drakepage h1 { margin: 0 0 10px; font-size: var(--fs-xl, 22px); }
+  .drakepage h1 .q { display: block; font-size: var(--fs-sm, 13px); font-weight: 400; opacity: .8; }
+  .drakepage .more { text-align: center; font-size: var(--fs-sm, 13px); opacity: .85; margin-top: 14px; }
+</style>

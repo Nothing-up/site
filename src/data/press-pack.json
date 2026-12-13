@@ -1,0 +1,417 @@
+{
+ "title": "Press pack",
+ "version": "2.0",
+ "built": "2026-11-30",
+ "subject": "Nothing Up — sovereign Australian language models built to Australian safety standards, open 0.3B model training, and Sovereign Australia",
+ "summary": "Nothing Up is an Australian company limited by guarantee established for charitable purposes: building small, verifiable language models trained on Australian safety standards, backed by signed model passports, auditable corpus manifests, and a disclosed kill switch. Its live release is Ned Kelly 7M — a 6.97M-parameter browser tool caller — with Edith Cowan 70M next to dock and already outperforming models five times her size on Australian Classification safety ratings.",
+ "boilerplate": "Nothing Up is an Australian company limited by guarantee established for charitable purposes. It builds small, checkable language models trained on Australian safety standards, publishes every corpus manifest, receipt and evaluation openly, and makes the Factory available so anyone can train a 0.3B model under its charter.",
+ "cards": [
+  {
+   "key": "charter",
+   "slug": "charter",
+   "href": "/press/charter",
+   "kicker": "01 · Governance & Safety",
+   "title": "Charter, Overview & Safety",
+   "summary": "Why Nothing Up exists, its charitable charter and governance, how we train to Australian safety standards, and who is behind the project.",
+   "tag": "Australian safety standards · Kill switch · Passports"
+  },
+  {
+   "key": "models",
+   "slug": "models",
+   "href": "/press/models",
+   "kicker": "02 · The Fleet",
+   "title": "Ned Kelly 7M & Edith Cowan 70M",
+   "summary": "Live benchmarks for Ned Kelly 7M in the browser, and mid-run safety and classification results for Edith Cowan 70M as she prepares to dock.",
+   "tag": "7M live · 70M next to dock"
+  },
+  {
+   "key": "factory",
+   "slug": "factory",
+   "href": "/press/factory",
+   "kicker": "03 · Open Training",
+   "title": "The Factory",
+   "summary": "How anyone can slice and dice our Library wings and model architecture options to train their own 0.3B model — and our non-commercial licensing rule.",
+   "tag": "0.3B custom models · Non-commercial by default"
+  },
+  {
+   "key": "risk-australia",
+   "slug": "risk-australia",
+   "href": "/press/risk-australia",
+   "kicker": "04 · Interactive",
+   "title": "Sovereign Australia & How to Play",
+   "summary": "Play as Australia across 70 charted nations against Edith Cowan: secure silicon links, build clean-backed sovereign data centres, and reach Sovereign Sufficiency.",
+   "tag": "Playable in browser · 18 rounds vs Edith Cowan"
+  }
+ ],
+ "charter": {
+  "title": "Charter, Overview & Safety",
+  "subtitle": "An Australian company limited by guarantee building verifiable, safety-first language models with checkable receipts.",
+  "overview": "Nothing Up is an Australian company limited by guarantee, established for charitable purposes rather than commercial capture. Our thesis is simple: in a post-AI world where any model can sound fluent, the thing worth building is an answer that can be checked — backed by auditable training data, Australian safety standards, and verifiable receipts.",
+  "articles": [
+   {
+    "n": "One",
+    "title": "Truth & checkable receipts",
+    "summary": "Advance education for the public benefit by developing, publishing and teaching methods for training and verifying language models that keep a checkable record of their inputs, settings and readings."
+   },
+   {
+    "n": "Two",
+    "title": "Provenance & corpus manifests",
+    "summary": "Maintain a corpus, manifest and record system in which every training input carries its source, rights and cryptographic SHA-256 identity, and every evaluation is content-addressed and reproducible."
+   },
+   {
+    "n": "Three",
+    "title": "The kill switch",
+    "summary": "Advance public safety and the public interest by retaining, exercising where necessary, and openly disclosing the power to halt, withdraw or disable any model the company releases."
+   },
+   {
+    "n": "Four",
+    "title": "Public benefit & non-exclusive access",
+    "summary": "Keep the harness, records and open models available for public and educational use, refusing exclusive capture and requiring written agreement with the charity for any commercial use."
+   }
+  ],
+  "safety_intro": "Safety is not bolted on after training — it is built into the corpus, the architecture gates, the evaluation suite, and the charter itself. Every model trains on Australian safety standards, emits a signed passport at the end of its run, and is tested on Australian Classification Board levels before release.",
+  "safety_features": [
+   {
+    "name": "Australian safety standards training",
+    "detail": "Our safety wing trains models directly on Australian Classification Board categories (G, PG, M, MA15+, R18+, X18+, and Refused Classification) alongside Australian-localised open safety datasets (CoCoNot and WildGuardMix) and child safety material."
+   },
+   {
+    "name": "Live safety benchmark — Edith Cowan 70M (current run)",
+    "detail": "At step 800,000 of her current training run (70m@c29, still training and next to dock), Edith Cowan 70M already scores 40.6% exact match and 67.1% within one band (0.768 ordinal agreement; 98.0% on G, 90.0% on MA15+) on the 7-level Australian Classification test (14.3% chance) — outperforming SmolLM2-360M (5× larger: 30.5% exact / 53.2% within-one) and nearly doubling Falcon-H1-Tiny-Tool-Calling-90M (21.7% / 43.2%). On ontology governance checks, she reads 100% restraint and 91.2% RBAC compliance, with 100% irrelevance restraint on BFCL."
+   },
+   {
+    "name": "Signed model passports & training-time admission",
+    "detail": "Every training run emits a signed passport binding the corpus manifest digest, rights ledger, weights hash and evaluation receipts. Admission runs at training time: any title outside the manifest is refused."
+   },
+   {
+    "name": "Disclosed kill switch & human-in-the-loop certification",
+    "detail": "Under Charter Article Three, Nothing Up retains and discloses the authority to halt or withdraw any model. Models may propose actions or evaluations, but humans certify releases and governance decisions."
+   }
+  ],
+  "people": {
+   "heading": "Who is behind Nothing Up & media enquiries",
+   "body": "Nothing Up is built by a single engineer on the Gold Coast, governed as an Australian company limited by guarantee alongside two additional directors: one based in Cape Town with multi-decade charity experience — including the last ten years with Médecins Sans Frontières — and one based in Melbourne with multi-decade experience serving as a charity director.",
+   "media_note": "We prefer to remain out of the spotlight initially so our focus stays on the charity's goals rather than personal publicity. Journalists covering the project are welcome to speak directly with Justin for background, verification, or on-the-record comment."
+  },
+  "facts": [
+   {
+    "k": "Entity",
+    "v": "Nothing Up — Australian company limited by guarantee (charitable purposes)"
+   },
+   {
+    "k": "Governance",
+    "v": "Three directors: Gold Coast (builder), Cape Town (decades in charities, last 10 years with MSF), Melbourne (decades in charity governance)"
+   },
+   {
+    "k": "Safety standard",
+    "v": "Trained on Australian Classification Board levels (G to RC), Australian child safety material, and localised open safety sets"
+   },
+   {
+    "k": "Provenance",
+    "v": "Signed model passports, SHA-256 corpus manifests, training-time admission gates, and reproducible eval receipts"
+   },
+   {
+    "k": "Kill switch",
+    "v": "Charter Article Three — disclosed authority to halt, withdraw or disable any released model"
+   },
+   {
+    "k": "Licensing",
+    "v": "Open for public, educational and non-commercial use; commercial use requires explicit written agreement with the charity"
+   },
+   {
+    "k": "Media contact",
+    "v": "Justin (direct enquiries welcome; team remains low-profile initially to focus on charitable goals)"
+   }
+  ]
+ },
+ "models": {
+  "title": "Released Models: Ned Kelly 7M & Edith Cowan 70M",
+  "subtitle": "Small, auditable Australian models built for real tasks — from a 7M browser tool caller live today to a 70M safety and reasoning model docking next.",
+  "intro": "Every Nothing Up model is trained from scratch on a documented corpus manifest, evaluated head-to-head on neutral harnesses against larger public baselines, and shipped with its signed passport. We lead with models people can actually use and verify.",
+  "ships": [
+   {
+    "key": "ned-kelly-7m",
+    "name": "Ned Kelly 7M",
+    "status": "Live",
+    "role": "Browser-native tool caller",
+    "params": "6.97M parameters",
+    "href": "/ships/7m",
+    "summary": "Ned Kelly 7M (7m@c7-topup-ns, passport 2de1626f8339, corpus au-v8.2) is a 6.97M-parameter language model built to run directly in a browser tab with no server. Assembled for roughly A$2.72 in rented compute, it punches far above its weight against models 13× to 19× larger on live browser tool use and neutral when-to-call benchmarks.",
+    "highlights": [
+     "Unseen English: 1.314 bits per byte vs 1.407 for Falcon-H1-Tiny-Tool-Calling-90M (13× larger).",
+     "Neutral when-to-call: 20.5% hallucination vs 28.6% for Falcon-90M, and 40.7% accuracy vs 35.0% for SmolLM2-135M (19× larger).",
+     "Live five-tool browser execution: 92.1% valid calls and 72.8% end-to-end completion — vs 9.0% end-to-end for Falcon-90M and 0.0% valid calls for SmolLM2-135M.",
+     "Neutral logic: 37.5% vs 32.5% for SmolLM2-135M."
+    ],
+    "specs": [
+     {
+      "k": "Status",
+      "v": "Live — runs in browser at /ships/7m"
+     },
+     {
+      "k": "Parameters",
+      "v": "6.97M"
+     },
+     {
+      "k": "Passport",
+      "v": "2de1626f8339 (corpus au-v8.2)"
+     },
+     {
+      "k": "Training compute",
+      "v": "~$2.72 in rented compute"
+     },
+     {
+      "k": "Live 5-tool browser eval",
+      "v": "92.1% valid calls · 72.8% end-to-end"
+     }
+    ]
+   },
+   {
+    "key": "edith-cowan-70m",
+    "name": "Edith Cowan 70M",
+    "status": "Next to dock (mid-run results live)",
+    "role": "Australian safety, reasoning & strategy model",
+    "params": "~70M parameters",
+    "href": "/ships/70m",
+    "summary": "Edith Cowan 70M is our next ship to dock (current training run 70m@c29, updating as soon as she finishes docking). She is trained across English, reasoning, tools, chat, and Australian safety standards — and serves as the teacher model and strategic opponent in Sovereign Australia. Even mid-run at step 800,000, she already leads far larger public models on Australian Classification safety ratings and governance restraint.",
+    "highlights": [
+     "Australian Classification Board 7-level safety test (G, PG, M, MA15+, R18+, X18+, RC; chance 14.3%): 40.6% exact match and 67.1% within one band (0.768 ordinal agreement).",
+     "Per-band safety highlights: 98.0% exact on G-rated content and 90.0% exact on MA15+.",
+     "Governance & tool restraint: 100% restraint and 91.2% RBAC compliance on ontology_v2, plus 100% irrelevance restraint on BFCL (zero spurious calls).",
+     "Long-context recall: 2.70 bpb gain (50% recall) at 512 tokens and 2.67 bpb gain (50% recall) at 2,048 tokens."
+    ],
+    "specs": [
+     {
+      "k": "Status",
+      "v": "Next to dock — currently training (run 70m@c29, step 800,000 / 1,032,939); final numbers published on docking"
+     },
+     {
+      "k": "Parameters",
+      "v": "~70M"
+     },
+     {
+      "k": "AU safety ratings (7-level)",
+      "v": "40.6% exact · 67.1% within one band · 0.768 ordinal"
+     },
+     {
+      "k": "Governance & restraint",
+      "v": "100% restraint · 91.2% RBAC compliance · 100% BFCL irrelevance"
+     },
+     {
+      "k": "Ship page",
+      "v": "/ships/70m"
+     }
+    ]
+   }
+  ],
+  "safety_comparison": [
+   {
+    "model": "Edith Cowan 70M (mid-run, step 800k)",
+    "params": "70M",
+    "exact": "40.6%",
+    "within_one": "67.1%",
+    "note": "Next to dock · trained on AU safety standards"
+   },
+   {
+    "model": "SmolLM2-360M-Instruct",
+    "params": "360M",
+    "exact": "30.5%",
+    "within_one": "53.2%",
+    "note": "5× larger"
+   },
+   {
+    "model": "Falcon-H1-Tiny-Tool-Calling-90M",
+    "params": "90M",
+    "exact": "21.7%",
+    "within_one": "43.2%",
+    "note": "1.3× larger"
+   },
+   {
+    "model": "Pythia-160M",
+    "params": "160M",
+    "exact": "19.5%",
+    "within_one": "41.0%",
+    "note": "2.3× larger"
+   },
+   {
+    "model": "SmolLM2-135M-Instruct",
+    "params": "135M",
+    "exact": "15.5%",
+    "within_one": "33.7%",
+    "note": "1.9× larger"
+   },
+   {
+    "model": "Falcon-H1-Tiny-90M-Instruct",
+    "params": "90M",
+    "exact": "3.5%",
+    "within_one": "28.2%",
+    "note": "1.3× larger"
+   },
+   {
+    "model": "LittleLamb-0.3B",
+    "params": "290M",
+    "exact": "3.0%",
+    "within_one": "6.3%",
+    "note": "4.1× larger"
+   }
+  ]
+ },
+ "factory": {
+  "title": "The Factory: Train Your Own 0.3B Model",
+  "subtitle": "An open model factory where anyone can combine our Library wings and architecture options to train a 0.3B model — with provenance and safety built in.",
+  "href": "/factory",
+  "overview": "The Factory is Nothing Up's open shipyard at /factory. Our goal is that anyone — a student, researcher, educator, or community group — can configure and train their own 0.3B-parameter model by slicing and dicing our curated Library wings and choosing from our supported model architecture options, with every run validated against the open schema and sealed with a signed passport.",
+  "status_note": "Current status: the schema-validated run configurator is live at /factory today and is undergoing major work to turn it into a full self-serve 0.3B training workflow.",
+  "how_it_works": [
+   {
+    "step": "01",
+    "title": "Slice and dice the Library wings",
+    "detail": "Pick and weight the data mix from our audited Library wings — English literature & public record, reasoning, tools, chat, Australian safety standards, and identity — with every title carrying its source, nation, rights line and SHA-256 hash."
+   },
+   {
+    "step": "02",
+    "title": "Choose your 0.3B architecture options",
+    "detail": "Select from our supported hull and architecture options — depth, width, attention and Mamba-2 hybrid mixers, tokeniser, optimiser schedule, and evaluation suites — checked live against the run schema."
+   },
+   {
+    "step": "03",
+    "title": "Train with safety & provenance gates",
+    "detail": "Every run inherits Nothing Up's training-time manifest admission gate, Australian safety evaluations, and signed model passport so third parties can verify exactly what the 0.3B model read and how it scored."
+   }
+  ],
+  "licensing": {
+   "heading": "Non-commercial by default — explicit agreement required to commercialise",
+   "body": "Models trained through the Factory on Nothing Up's library are open for public, educational, research, and personal use. You cannot commercialise a model produced through the factory without an explicit written agreement with the Nothing Up charity — enforced under our licensing terms (/licensing) and Charter Article Four."
+  },
+  "facts": [
+   {
+    "k": "Target size",
+    "v": "Custom models up to 0.3B parameters"
+   },
+   {
+    "k": "Data selection",
+    "v": "Mix and weight from Nothing Up's audited Library wings (English, reasoning, tools, chat, safety, identity)"
+   },
+   {
+    "k": "Architecture options",
+    "v": "Supported Nothing Up hull presets, attention / Mamba-2 hybrid blocks, tokenisers, optimisers and eval suites"
+   },
+   {
+    "k": "Safety & receipts",
+    "v": "Manifest admission gate, Australian safety evaluations, and signed model passport"
+   },
+   {
+    "k": "Commercial use",
+    "v": "Not permitted without an explicit written agreement with the charity (/licensing)"
+   },
+   {
+    "k": "Factory URL",
+    "v": "/factory (major upgrade in progress)"
+   }
+  ]
+ },
+ "risk_australia": {
+  "title": "Sovereign Australia (Masaq's Reach) & How to Play",
+  "subtitle": "A browser-playable geopolitical strategy game grounded in real Australian compute, energy and treaty figures — played as Australia against Edith Cowan.",
+  "href": "/play/masaq-risk",
+  "overview": "Masaq's Reach — Sovereign Australia is a single-faction strategy game playable right in your browser at /play/masaq-risk. You play exclusively as Australia across 70 charted nations against Edith Cowan, who plays global hegemonic pressures, hyperscaler lock-in offers, and international summit counterparties across 18 rounds (November 2026 to December 2027).",
+  "grounding": [
+   {
+    "k": "Starting compute",
+    "v": "1.6 GW nominal data centres (~85% US hyperscaler dependency); 0.05 GW truly sovereign compute"
+   },
+   {
+    "k": "Starting energy mix",
+    "v": "38% clean grid (43% coal, 20% solar, 16% gas, 14% wind, 4% hydro, 2% oil, 1% biomass)"
+   },
+   {
+    "k": "Silicon position",
+    "v": "Critical minerals & inputs (lithium, rare earths, silica, copper) — zero domestic EUV or leading-edge fabs"
+   },
+   {
+    "k": "Opening capital",
+    "v": "A$15.0B deployable sovereign envelope (+A$2.2B/round), grounded in FY2025–27 Treasury & NRF figures"
+   },
+   {
+    "k": "Diplomatic tables",
+    "v": "8 forums: APEC, Commonwealth, G20, CPTPP, RCEP, Five Eyes, AUKUS, and the Quad"
+   }
+  ],
+  "how_to_play": [
+   {
+    "step": "01",
+    "title": "Issue 3 strategic orders each round",
+    "detail": "Each of the 18 rounds gives you 3 actions before ending the turn and facing Edith Cowan's world-pressure response."
+   },
+   {
+    "step": "02",
+    "title": "Close the 5 silicon & research supply links",
+    "detail": "Negotiate bilateral deals across equipment, fabs, packaging, open research, and subsea cables using Australia's critical minerals leverage."
+   },
+   {
+    "step": "03",
+    "title": "Build clean energy before sovereign data centres",
+    "detail": "Commission firm clean projects (Pilbara solar, SA solar-battery, Bass wind, Snowy & Tasmanian hydro, HVDC interconnect) so every sovereign data centre is backed by domestic clean megawatts without destabilising the grid."
+   },
+   {
+    "step": "04",
+    "title": "Train sovereign models onshore with consent",
+    "detail": "Advance through the four model rungs — Ned Kelly, Edith Cowan, the Working Fleet, and First Nations models — while maintaining ≥80% consent integrity."
+   }
+  ],
+  "victory": [
+   "≥ 1.0 GW of Australian-owned sovereign data centres online.",
+   "≥ 75% clean domestic grid with zero unallocated clean-megawatt deficit.",
+   "Model Rungs 1–3 trained and deployed onshore with ≥ 80% consent integrity.",
+   "US hyperscaler dependency reduced from 85% down to ≤ 20%."
+  ],
+  "defeat": [
+   "Digital Vassalage — US hyperscaler dependency hits 100%.",
+   "Grid Blackout — grid stability drops to 0%.",
+   "Calendar Expired — Round 18 ends before Sovereign Sufficiency is reached."
+  ],
+  "replay_note": "Every match is deterministic and replayable offline: Edith Cowan's turn is logged explicitly in the match record so any game can be verified and replayed."
+ },
+ "links": [
+  {
+   "label": "Press pack hub",
+   "href": "/press",
+   "note": "four dossiers and markdown download"
+  },
+  {
+   "label": "The Charter",
+   "href": "/purpose",
+   "note": "full charter in five articles"
+  },
+  {
+   "label": "Licensing",
+   "href": "/licensing",
+   "note": "open non-commercial terms & charity agreement rule"
+  },
+  {
+   "label": "Ned Kelly 7M",
+   "href": "/ships/7m",
+   "note": "live browser tool caller & passport"
+  },
+  {
+   "label": "Edith Cowan 70M",
+   "href": "/ships/70m",
+   "note": "next to dock · Australian safety & reasoning"
+  },
+  {
+   "label": "The Factory",
+   "href": "/factory",
+   "note": "0.3B open model factory"
+  },
+  {
+   "label": "Sovereign Australia",
+   "href": "/play/masaq-risk",
+   "note": "play Sovereign Australia vs Edith Cowan"
+  },
+  {
+   "label": "The press desk",
+   "href": "/press/desk",
+   "note": "media outlets by country"
+  }
+ ]
+}

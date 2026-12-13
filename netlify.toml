@@ -1,0 +1,21 @@
+[build]
+  command = "PUBLIC_EDITION=1 pnpm exec astro build"
+  publish = "dist-public"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[redirects]]
+  from = "/library/images"
+  to = "/library"
+  status = 301
+
+[[redirects]]
+  from = "/library/images/"
+  to = "/library"
+  status = 301
+
+[[redirects]]
+  from = "/api/*"
+  to = "https://thorp-dash.wittyflower-2ced4800.australiasoutheast.azurecontainerapps.io/api/:splat"
+  status = 200

@@ -1,0 +1,248 @@
+/* The Broadside (22 November; components/Broadside.tsx): the news set as a printed sheet. Ink on cream, one red for the kickers
+   (the old two-colour printing), Garamond for the type that is read and the sans for the type that is looked up. It is the
+   console palette that is already on :root and no new colour. The sheet lights under the hand and does not move: a story
+   takes a tint and its picture comes to full colour; a press is brighter (global.css, "The snap"). */
+
+.bscard, .broadside {
+  --bs-paper: var(--cream-5);
+  --bs-paper-2: var(--cream-4);
+  --bs-rule: var(--vellum);
+  --bs-ink: var(--wood-2);
+  --bs-soft: var(--wood-12);
+  --bs-faint: var(--wood-19);
+  --bs-red: var(--rust-3);
+  --bs-light: color-mix(in srgb, var(--brass-4) 12%, transparent);
+  color: var(--bs-ink);
+}
+
+/* ---- a story, the part every page is made of ---- */
+.bsstory { display: block; position: relative; text-decoration: none; color: inherit; padding: 10px 8px; margin: 0 -8px;
+  border-bottom: 1px solid var(--bs-rule); border-radius: 2px; transition: background-color var(--t-field) var(--ease-field); }
+.bsstory:last-child { border-bottom: 0; }
+/* a story is a link, and the carved pages' link rule (main a, in the teal) is heavier than a class: as the cards do (UI.md, "The carving"),
+   the story keeps its ink and takes no underline */
+.bscard a.bsstory, .broadside a.bsstory { color: inherit; text-decoration: none; }
+.bshead { color: var(--bs-ink); }
+.bsstory:hover, .bsstory:focus-visible { background: var(--bs-light); }
+.bsstory:focus-visible { outline: 2px solid var(--brass-4); outline-offset: -2px; }
+.bstext { display: block; min-width: 0; }
+.bshead { display: block; font-family: var(--display); font-weight: var(--fw-bold); line-height: 1.2; letter-spacing: -.005em;
+  text-wrap: balance; overflow-wrap: anywhere; }
+.bsmeta { display: block; margin-top: 5px; font-size: var(--fs-2xs); letter-spacing: .1em; text-transform: uppercase; color: var(--bs-faint); }
+.bsmeta b { font-weight: var(--fw-semi); color: var(--bs-soft); }
+.bsreadmark { color: var(--bs-faint); }
+.bssnip { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: 7px;
+  font-family: var(--display); font-size: var(--fs-lg); line-height: 1.45; color: var(--bs-soft); }
+/* a story already read: its headline steps back */
+.bsstory.read .bshead { color: var(--bs-faint); }
+
+/* the picture: a printed plate, a shade under at rest and in full colour under the hand (where there is a hand) */
+.bspic { display: block; overflow: hidden; background: var(--bs-paper-2); border: 1px solid var(--bs-rule); }
+.bspic img { display: block; width: 100%; height: 100%; object-fit: cover; filter: sepia(.22) saturate(.86) contrast(1.04); }
+@media (hover: hover) {
+  .bsstory:hover .bspic img, .bsstory:focus-visible .bspic img { filter: none; transition: filter var(--t-field) var(--ease-field); }
+}
+.bspic-lead { aspect-ratio: 16 / 9; margin-bottom: 14px; }
+.bspic-major { aspect-ratio: 3 / 2; margin-bottom: 9px; }
+.bsalso .bspic-major { aspect-ratio: 16 / 9; }
+.bspic-row { aspect-ratio: 3 / 2; }
+
+/* four sizes of story: the lead, a major one, a row and a brief */
+.bs-lead .bshead { font-size: clamp(28px, 3.6vw, 46px); line-height: 1.08; }
+.bs-lead .bssnip { font-size: var(--fs-xl); -webkit-line-clamp: 4; }
+.bs-major .bshead { font-size: var(--fs-2xl); }
+.bs-row .bshead { font-size: var(--fs-xl); }
+.bs-row.pictured { display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: 4px 14px; align-items: start; }
+.bs-row.pictured .bspic { order: 2; }
+.bs-brief { padding: 7px 8px; }
+.bs-brief .bshead { font-size: var(--fs-lg); font-weight: var(--fw-semi); line-height: 1.25; }
+.bs-brief .bsmeta { margin-top: 3px; }
+
+/* ---- the card in the terminal: the front page in miniature ---- */
+.bscard { padding: 12px 16px 10px; background: var(--bs-paper); border: 1px solid var(--bs-rule); border-radius: 3px;
+  box-shadow: inset 0 0 0 3px var(--bs-paper), inset 0 0 0 4px var(--bs-rule); }
+.bscardmast { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px;
+  padding-bottom: 9px; border-bottom: 3px double var(--bs-ink); }
+.bscardmast .bsship { width: 46px; height: auto; color: var(--bs-ink); }
+.bscardtitle { display: grid; gap: 3px; min-width: 0; }
+.bscardflag { font-family: var(--display); font-size: var(--fs-2xl); font-weight: var(--fw-bold); line-height: 1; letter-spacing: .04em;
+  font-variant-caps: small-caps; }
+.bscardline { font-size: var(--fs-2xs); letter-spacing: .1em; text-transform: uppercase; color: var(--bs-red); }
+.bsopen { min-height: 34px; padding: 7px 13px; border: 0; border-radius: 2px; background: var(--bs-ink); color: var(--bs-paper);
+  font: inherit; font-size: var(--fs-2xs); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; cursor: pointer;
+  transition: background-color var(--t-field) var(--ease-field); }
+.bsopen:hover, .bsopen:focus-visible { background: var(--bs-red); }
+.bsopen:focus-visible { outline: 2px solid var(--brass-4); outline-offset: 2px; }
+.bscardlead { margin: 8px 0 2px; }
+.bscardlead .bsstory { border-bottom: 1px solid var(--bs-rule); }
+/* the card's lead keeps its picture beside the headline, not above it: a card is a front page in miniature, not a poster */
+.bscardlead .bsstory.pictured { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 4px 16px; align-items: start; }
+.bscardlead .bsstory.pictured .bspic { order: 2; margin: 0; }
+.bscardlead .bs-major .bshead { font-size: var(--fs-2xl); line-height: 1.15; }
+@media (max-width: 480px) { .bscardlead .bsstory.pictured { grid-template-columns: minmax(0, 1fr) 110px; gap: 4px 12px; } }
+.bsnote, .bsnone { margin: 0; padding: 8px 0; font-size: var(--fs-sm); font-style: italic; color: var(--bs-faint); }
+.bsdeclined .bsnote { padding: 12px 0 8px; color: var(--bs-soft); font-style: normal; }
+.bscardfoot { margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--bs-rule); font-size: var(--fs-2xs); letter-spacing: .08em;
+  text-transform: uppercase; color: var(--bs-faint); }
+.bsadmit { text-transform: none; letter-spacing: .02em; }
+.bslist { max-height: 300px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--bs-rule) transparent;
+  padding-inline: 8px; margin-inline: -8px; }
+
+/* the sections, as tabs: a rule under the open one, in the red */
+.bstabs { display: flex; flex-wrap: wrap; gap: 2px; margin: 8px 0 4px; border-bottom: 1px solid var(--bs-rule); }
+.bstab { min-height: 32px; padding: 6px 11px 5px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--bs-soft);
+  font: inherit; font-size: var(--fs-xs); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; white-space: nowrap;
+  transition: color var(--t-field) var(--ease-field), border-color var(--t-field) var(--ease-field); }
+.bstab:hover, .bstab:focus-visible { color: var(--bs-ink); border-bottom-color: var(--bs-rule); }
+.bstab[data-state="active"] { color: var(--bs-ink); border-bottom-color: var(--bs-red); }
+.bstab:focus-visible { outline: 2px solid var(--brass-4); outline-offset: -2px; }
+.bscount { margin-inline-start: 6px; color: var(--bs-faint); font-variant-numeric: tabular-nums; }
+
+/* the five editions */
+.bseditions { display: inline-flex; align-items: center; gap: 4px; }
+.bseditionslabel { margin-inline-end: 4px; font-size: var(--fs-2xs); letter-spacing: .14em; text-transform: uppercase; color: var(--bs-faint); }
+.bsedition { min-width: 36px; height: 28px; padding: 0 7px; border: 1px solid var(--bs-rule); border-radius: 2px; background: transparent;
+  color: var(--bs-soft); font: inherit; font-size: var(--fs-xs); cursor: pointer; font-variant-numeric: tabular-nums;
+  transition: border-color var(--t-field) var(--ease-field), background-color var(--t-field) var(--ease-field), color var(--t-field) var(--ease-field); }
+.bsedition i { font-style: normal; opacity: .65; }
+.bsedition:hover, .bsedition:focus-visible { border-color: var(--bs-ink); color: var(--bs-ink); }
+.bsedition[aria-pressed="true"] { background: var(--bs-ink); border-color: var(--bs-ink); color: var(--bs-paper); }
+.bsedition:focus-visible { outline: 2px solid var(--brass-4); outline-offset: 2px; }
+
+/* ---- the sheet ---- */
+.bsveil { position: fixed; inset: 0; z-index: var(--z-modal, 200); display: flex; align-items: center; justify-content: center; padding: 20px;
+  background: color-mix(in srgb, var(--wood-black) 82%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  animation: bsveilin var(--t-drawer-out) var(--ease-field) both; }
+@keyframes bsveilin { from { opacity: 0; } }
+@keyframes bsrise { from { opacity: 0; transform: translateY(14px); } }
+.broadside { width: min(1180px, 100%); max-height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 0 44px 26px;
+  background: radial-gradient(ellipse 80% 30% at 50% 0, var(--cream-6), transparent 70%), var(--bs-paper);
+  border-radius: 3px; outline: none; scrollbar-width: thin; scrollbar-color: var(--bs-rule) transparent;
+  box-shadow: 0 40px 120px color-mix(in srgb, var(--black) 60%, transparent), inset 0 0 0 1px var(--cream-6), inset 0 0 90px color-mix(in srgb, var(--cream-4) 34%, transparent);
+  animation: bsrise var(--t-drawer-in) var(--ease-field) both; }
+
+/* the bar: pinned at the top; it carries the name once the masthead has gone, then the pages, the editions, print and close */
+.bsbar { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 10px; margin: 0 -44px; padding: 8px 44px;
+  background: color-mix(in srgb, var(--bs-paper) 94%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--bs-rule); }
+.bsbarname { display: none; align-items: center; gap: 8px; font-family: var(--display); font-size: var(--fs-xl); font-weight: var(--fw-bold); white-space: nowrap; }
+.bsbarname .bsship { width: 30px; height: auto; }
+.bsbar.compact .bsbarname { display: inline-flex; }
+.bsbar .bstabs.bsviews { flex: 1 1 auto; min-width: 0; margin: 0; border-bottom: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.bsbar .bstabs.bsviews::-webkit-scrollbar { display: none; }
+.bsicon { width: 32px; height: 32px; flex: none; border: 1px solid transparent; border-radius: 2px; background: none; color: var(--bs-soft);
+  font: inherit; font-size: 18px; line-height: 1; cursor: pointer;
+  transition: border-color var(--t-field) var(--ease-field), color var(--t-field) var(--ease-field); }
+.bsicon:hover, .bsicon:focus-visible { border-color: var(--bs-rule); color: var(--bs-ink); }
+.bsicon:focus-visible { outline: 2px solid var(--brass-4); outline-offset: 1px; }
+.bsmasteditions { display: none; }
+
+/* the masthead: the ship, the name, the motto, the dateline */
+.bsmast { padding: 22px 0 14px; text-align: center; border-bottom: 3px double var(--bs-ink); }
+.bsflag { display: flex; align-items: center; justify-content: center; gap: clamp(12px, 3vw, 34px); }
+.bsflag h2 { margin: 0; font-family: var(--display); font-size: clamp(42px, 7.4vw, 88px); font-weight: var(--fw-bold); line-height: 1;
+  letter-spacing: .03em; font-variant-caps: small-caps; text-wrap: balance; }
+.bsflag .bsship { width: clamp(50px, 8vw, 104px); height: auto; color: var(--bs-ink); flex: none; }
+.bsshipr { transform: scaleX(-1); }
+.bsrule { display: flex; align-items: center; gap: 12px; max-width: 640px; margin: 10px auto 6px; color: var(--bs-red); }
+.bsrule::before, .bsrule::after { content: ""; flex: 1; height: 3px; border-top: 1px solid var(--bs-ink); border-bottom: 1px solid var(--bs-ink); }
+.bsrule i { font-style: normal; font-size: 18px; line-height: 1; }
+.bsmotto { font-family: var(--display); font-style: italic; font-size: var(--fs-xl); letter-spacing: .06em; color: var(--bs-red); }
+.bsdateline { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; margin-top: 14px; padding-top: 9px;
+  border-top: 1px solid var(--bs-ink); font-size: var(--fs-2xs); letter-spacing: .14em; text-transform: uppercase; color: var(--bs-soft); }
+
+/* the front page: the lead, and the top of each section beside it */
+.bsmain { padding-top: 20px; }
+.bsfront { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 0 30px; padding-bottom: 14px; border-bottom: 1px solid var(--bs-ink); }
+.bsfront > .bsstory { border-bottom: 0; }
+.bsalso { padding-inline-start: 26px; border-inline-start: 1px solid var(--bs-ink); align-content: start; }
+.bsalso .bsstory { padding-block: 12px; }
+.bsalso .bsstory:last-child { border-bottom: 0; }
+.bskicker { margin: 0 0 4px; font-family: inherit; font-size: var(--fs-2xs); font-weight: var(--fw-semi); letter-spacing: .24em; text-transform: uppercase; color: var(--bs-red); }
+/* a lead with no picture: the headline across the top of the page, and the stack of the rest in columns beneath it */
+.bsfront.textonly { grid-template-columns: 1fr; }
+.bsfront.textonly > .bs-lead { padding: 4px 3% 16px; text-align: center; }
+.bsfront.textonly > .bs-lead .bshead { max-width: 24ch; margin-inline: auto; font-size: clamp(32px, 5vw, 62px); line-height: 1.05; }
+.bsfront.textonly > .bs-lead .bssnip { max-width: 62ch; margin-inline: auto; }
+.bsfront.textonly .bsalso { padding: 14px 0 0; border-inline-start: 0; border-top: 1px solid var(--bs-ink);
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 26px; }
+.bsfront.textonly .bsalso .bskicker { grid-column: 1 / -1; }
+.bsfront.textonly .bsalso .bsstory { border-bottom: 0; }
+.bsfront.textonly .bsalso .bsstory:not(:first-of-type) { border-inline-start: 1px solid var(--bs-rule); padding-inline-start: 22px; margin-inline-start: 0; }
+.bscols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 6px; }
+.bscol { padding: 14px 22px 0; border-inline-start: 1px solid var(--bs-rule); min-width: 0; }
+.bscol:first-child { border-inline-start: 0; padding-inline-start: 0; }
+.bscol:last-child { padding-inline-end: 0; }
+.bssecthead { margin: 0 0 4px; font-size: var(--fs-xs); font-weight: var(--fw-semi); letter-spacing: .24em; text-transform: uppercase; }
+.bssecthead button { padding: 4px 0; border: 0; background: none; color: var(--bs-red); font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer;
+  transition: color var(--t-field) var(--ease-field); }
+.bssecthead button:hover, .bssecthead button:focus-visible { color: var(--bs-ink); }
+.bssecthead button:focus-visible { outline: 2px solid var(--brass-4); outline-offset: 2px; }
+
+/* a page for a section: its stories two across, the lead of it across both */
+.bspagehead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 2px 0 6px; padding-bottom: 8px;
+  border-bottom: 1px solid var(--bs-ink); font-family: var(--display); font-size: var(--fs-3xl); font-weight: var(--fw-bold); }
+.bspagehead span { font-family: var(--sans); font-size: var(--fs-2xs); font-weight: var(--fw-normal); letter-spacing: .14em; text-transform: uppercase; color: var(--bs-faint); }
+.bspagegrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 38px; }
+.bspagegrid > .bs-lead { grid-column: 1 / -1; }
+.bspagegrid > .bsstory { break-inside: avoid; }
+
+/* a window with nothing in it */
+.bsquiet { padding: 36px 0 22px; text-align: center; }
+.bsquiet h3 { margin: 8px 0 6px; font-family: var(--display); font-size: var(--fs-3xl); }
+.bsquiet p { max-width: 46ch; margin: 0 auto 14px; color: var(--bs-soft); }
+.bsquietship { width: 92px; height: auto; color: var(--bs-faint); opacity: .7; }
+.bsquietsmall { padding: 18px 0; }
+
+.bsfoot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-top: 24px; padding-top: 10px; border-top: 3px double var(--bs-ink);
+  font-size: var(--fs-2xs); letter-spacing: .1em; text-transform: uppercase; color: var(--bs-faint); }
+.bskeys { margin-inline-start: auto; }
+
+/* ---- a phone: the sheet fills the screen, a page at a time, the bar one row you swipe along ---- */
+@media (max-width: 760px) {
+  .bsveil { padding: 0; }
+  .broadside { width: 100%; height: 100%; max-height: 100dvh; padding: 0 16px 22px; border-radius: 0; }
+  .bsbar { margin: 0 -16px; padding: 6px 12px 6px 16px; gap: 6px; }
+  .bsbareditions, .bsbarname { display: none !important; }
+  .bsmasteditions { display: inline-flex; margin-top: 12px; }
+  .bsmast { padding-top: 16px; }
+  .bsdateline { flex-direction: column; align-items: center; text-align: center; }
+  .bsfront { grid-template-columns: 1fr; }
+  .bsalso { padding-inline-start: 0; border-inline-start: 0; border-top: 1px solid var(--bs-ink); margin-top: 6px; padding-top: 10px; }
+  .bscols { grid-template-columns: 1fr; }
+  .bscol { padding-inline: 0; border-inline-start: 0; border-top: 1px solid var(--bs-rule); }
+  .bscol:first-child { border-top: 0; }
+  .bspagegrid { grid-template-columns: 1fr; }
+  .bskeys { display: none; }
+  .bscardmast { grid-template-columns: auto minmax(0, 1fr); }
+  .bsopen { grid-column: 1 / -1; width: 100%; }
+}
+/* a finger, not a pointer: the controls are as tall as a thumb */
+@media (pointer: coarse) {
+  .bsedition { height: 36px; min-width: 42px; }
+  .bstab { min-height: 40px; }
+  .bsicon { width: 40px; height: 40px; }
+  .bsopen { min-height: 40px; }
+  .bssecthead button { padding-block: 10px; }
+}
+@media (max-width: 480px) {
+  .bs-row.pictured { grid-template-columns: minmax(0, 1fr) 84px; gap: 4px 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bsveil, .broadside { animation: none; }
+}
+
+/* ---- printed: the sheet alone, black on white (components/Broadside.tsx copies it to .bsprintroot and prints that) ---- */
+.bsprintroot { display: none; }
+@media print {
+  body.bsprinting > *:not(.bsprintroot) { display: none !important; }
+  body.bsprinting .bsprintroot { display: block; }
+  .bsprintroot .broadside { width: auto; max-height: none; overflow: visible; padding: 0; background: #fff; color: #000; border-radius: 0; box-shadow: none; animation: none;
+    --bs-paper: #fff; --bs-paper-2: #fff; --bs-rule: #999; --bs-ink: #000; --bs-soft: #222; --bs-faint: #555; --bs-red: #000; }
+  .bsprintroot .bsbar, .bsprintroot .bsmasteditions, .bsprintroot .bskeys { display: none !important; }
+  .bsprintroot .bsstory { break-inside: avoid; }
+  .bsprintroot .bspic img { filter: grayscale(1) contrast(1.1); }
+  .bsprintroot .bssnip { -webkit-line-clamp: unset; display: block; }
+  @page { margin: 14mm; }
+}

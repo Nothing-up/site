@@ -1,0 +1,29 @@
+/* The country cards of Masaq' Reach (/orbitals/masaq/countries): each carries Contact's reading of the
+   country from frontend/src/data/country-notes.json (`contact`): a ship-style name, what is admired and
+   what is of concern. A file of its own because global.css carries other sessions' edits. */
+.harbours.shipyardgrid.contactgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.shipyardgrid .contactcard { min-height: 0; }
+.contactnote { max-width: 86ch; }
+.contactcard .yardplate { gap: 8px; height: 100%; align-content: start; }
+.contactcard .yardplate .nm { font-size: clamp(1.2rem, 1.5vw, 1.6rem); }
+.contactname {
+  display: block; margin: 0 0 4px;
+  color: var(--brass-hi);
+  font-family: var(--serif);
+  font-style: italic; font-size: var(--fs-lg); line-height: 1.35; text-wrap: balance;
+}
+.contactline {
+  display: block; padding-inline-start: 12px; border-inline-start: 2px solid var(--brass-dim);
+  color: var(--cream-4); font-size: var(--fs-md); line-height: 1.6; text-wrap: pretty;
+}
+.contactline .k {
+  display: block; margin-bottom: 2px;
+  font-size: var(--fs-2xs); letter-spacing: .16em; text-transform: uppercase; color: var(--brass);
+}
+/* the concern is said as plainly as the praise: a cooler rule, not a warning colour */
+.contactline.concern { border-inline-start-color: var(--slate-3); }
+.contactline.concern .k { color: var(--steel); }
+.contactcard .yardplate .job { margin-top: 4px; }
+@media (max-width: 760px) {
+  .contactline { font-size: var(--fs-base); }
+}

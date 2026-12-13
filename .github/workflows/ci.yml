@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: pnpm install --no-frozen-lockfile
+      - run: ASTRO_TELEMETRY_DISABLED=1 pnpm exec astro sync
+      - run: pnpm exec tsc --noEmit
+      - run: pnpm run test:public
+      - run: pnpm run test:ui
+      - run: PUBLIC_EDITION=1 pnpm exec astro build

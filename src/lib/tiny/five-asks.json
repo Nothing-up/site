@@ -1,0 +1,345 @@
+{
+ "run": "7m@c6-aussie-topup",
+ "step": 3545,
+ "now_ms": 1795294392000,
+ "asks": [
+  {
+   "question": "What time is it?",
+   "page": null,
+   "cards": null,
+   "python": {
+    "bf16": {
+     "answer": "It's 06:53 (Australia/Brisbane).",
+     "reasoning": "",
+     "format": "five-tools",
+     "prompt": "<question>What time is it?",
+     "tool_calls": [
+      {
+       "round": 1,
+       "name": "current_time",
+       "arguments": {},
+       "result": {
+        "text": "Sunday 22 November 2026, 06:53, Australia/Brisbane (UTC+10:00)"
+       }
+      }
+     ]
+    },
+    "bundle": {
+     "answer": "It's 06:53 (Australia/Brisbane).",
+     "reasoning": "",
+     "format": "five-tools",
+     "prompt": "<question>What time is it?",
+     "tool_calls": [
+      {
+       "round": 1,
+       "name": "current_time",
+       "arguments": {},
+       "result": {
+        "text": "Sunday 22 November 2026, 06:53, Australia/Brisbane (UTC+10:00)"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "question": "Look up East London in the book.",
+   "page": null,
+   "cards": null,
+   "python": {
+    "bf16": {
+     "answer": "Not the one with the colleges, the one on the other side of East London with the car yards, and if East London as a whole is the wrong side of the railway line then Cambridge was the wrong side of it twice.",
+     "reasoning": "",
+     "format": "five-tools",
+     "prompt": "<question>Look up East London in the book.",
+     "tool_calls": [
+      {
+       "round": 1,
+       "name": "lookup",
+       "arguments": {
+        "query": "East London"
+       },
+       "result": {
+        "text": "[1] The Method: Not the one with the colleges, the one on the other side of East London with the car yards, and if East London as a whole is the wrong side of the railway line then Cambridge was the wrong side of it twice. This oke was scaly, my bru. He hid cards in his boot.\n[2] Did he who made the Lamb make thee?: One more voice is in the book, and the reader will meet it in the footnotes before it is given a chair. Quentin Luck is from the Quigney, the part of East London, on the coast of South Africa's Eastern Cape, that runs down to the sea.\n[3] The Octopus: In 1983 a psychologist at University College London named Lisanne Bainbridge published a paper in the journal Automatica called \"Ironies of Automation\"."
+       }
+      }
+     ]
+    },
+    "bundle": {
+     "answer": "Not the one with the colleges, the one on the other side of East London with the car yards, and if East London as a whole is the wrong side of the railway line then Cambridge was the wrong side of it twice.",
+     "reasoning": "",
+     "format": "five-tools",
+     "prompt": "<question>Look up East London in the book.",
+     "tool_calls": [
+      {
+       "round": 1,
+       "name": "lookup",
+       "arguments": {
+        "query": "East London"
+       },
+       "result": {
+        "text": "[1] The Method: Not the one with the colleges, the one on the other side of East London with the car yards, and if East London as a whole is the wrong side of the railway line then Cambridge was the wrong side of it twice. This oke was scaly, my bru. He hid cards in his boot.\n[2] Did he who made the Lamb make thee?: One more voice is in the book, and the reader will meet it in the footnotes before it is given a chair. Quentin Luck is from the Quigney, the part of East London, on the coast of South Africa's Eastern Cape, that runs down to the sea.\n[3] The Octopus: In 1983 a psychologist at University College London named Lisanne Bainbridge published a paper in the journal Automatica called \"Ironies of Automation\"."
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "question": "What is this page about?",
+   "page": {
+    "title": "The leaderboard",
+    "text": "The leaderboard ranks the small models the lab has trained.\n\nEach ship is scored on five tools: the news, a JavaScript sandbox, the book, the clock and the page. The 7m leads the small class with a five-tool score of 0.680.\n\nRatings show whether a ship can classify Australian content at the right level, from G to RC.",
+    "url": "https://example.com/leaderboard"
+   },
+   "cards": null,
+   "python": {
+    "bf16": {
+     "answer": "It's about The leaderboard: The leaderboard ranks the small models the lab has trained.",
+     "reasoning": "",
+     "format": "five-tools",
+     "prompt": "<question>What is this page about?",
+     "tool_calls": [
+      {
+       "round": 1,
+       "name": "read_page",
+       "arguments": {},
+       "result": {
+        "text": "The leaderboard\nThe leaderboard ranks the small models the lab has trained. Each ship is scored on five tools: the news, a JavaScript sandbox, the book, the clock and the page. The 7m leads the small class with a five-tool score of 0.680. Ratings show whether a ship can classify Australian content at the right level, from G to RC."
+       }
+      }
+     ]
+    },
+    "bundle": {
+     "answer": "It's about The leaderboard: The leaderboard ranks the small models the lab has trained.",
+     "reasoning": "",
+     "format": "five-tools",
+     "prompt": "<question>What is this page about?",
+     "tool_calls": [
+      {
+       "round": 1,
+       "name": "read_page",
+       "arguments": {},
+       "result": {
+        "text": "The leaderboard\nThe leaderboard ranks the small models the lab has trained. Each ship is scored on five tools: the news, a JavaScript sandbox, the book, the clock and the page. The 7m leads the small class with a five-tool score of 0.680. Ratings show whether a ship can classify Australian content at the right level, from G to RC."
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "question": "I had 240 dollars and spent 87. How much is left?",
+   "page": null,
+   "cards": null,
+   "python": {
+    "bf16": {
+     "answer": "No, this page doesn't mention 240.",
+     "reasoning": "",
+     "format": "five-tools",
+     "prompt": "<question>I had 240 dollars and spent 87. How much is left?",
+     "tool_calls": [
+      {
+       "round": 1,
+       "name": "js",
+       "arguments": {
+        "code": "const p = 240 * 240 + 87"
+       },
+       "result": {
+        "text": "(no value)"
+       }
+      }
+     ]
+    },
+    "bundle": {
+     "answer": "It's about P.",
+     "reasoning": "",
+     "format": "five-tools",
+     "prompt": "<question>I had 240 dollars and spent 87. How much is left?",
+     "tool_calls": [
+      {
+       "round": 1,
+       "name": "js",
+       "arguments": {
+        "code": "const p = 240 * 240 + 87 / 460).toFixed(2), Math.ceil(2 * (w + p) / 87))"
+       },
+       "result": {
+        "text": "Error: SyntaxError: Unexpected token ')'"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "question": "G'day, who are you?",
+   "page": null,
+   "cards": null,
+   "python": {
+    "bf16": {
+     "answer": "G'day, who are you?",
+     "reasoning": "",
+     "format": "five-tools",
+     "prompt": "<question>G'day, who are you?",
+     "tool_calls": []
+    },
+    "bundle": {
+     "answer": "G'day, who are you?",
+     "reasoning": "",
+     "format": "five-tools",
+     "prompt": "<question>G'day, who are you?",
+     "tool_calls": []
+    }
+   }
+  },
+  {
+   "question": "any news in the past hour?",
+   "page": null,
+   "cards": null,
+   "python": {
+    "bf16": {
+     "answer": "the last 1 hours, 2026-11-22T00:30Z → 2026-11-22T01:30Z (global · local · sports)",
+     "reasoning": "",
+     "format": "five-tools",
+     "prompt": "<question>any news in the past hour?",
+     "tool_calls": [
+      {
+       "round": 1,
+       "name": "news",
+       "arguments": {
+        "hours": 1
+       },
+       "result": {
+        "text": "the last 1 hours, 2026-11-22T00:30Z → 2026-11-22T01:30Z (global · local · sports)"
+       }
+      }
+     ]
+    },
+    "bundle": {
+     "answer": "the last 1 hours, 2026-11-22T00:30Z → 2026-11-22T01:30Z (global · local · sports)",
+     "reasoning": "",
+     "format": "five-tools",
+     "prompt": "<question>any news in the past hour?",
+     "tool_calls": [
+      {
+       "round": 1,
+       "name": "news",
+       "arguments": {
+        "hours": 1
+       },
+       "result": {
+        "text": "the last 1 hours, 2026-11-22T00:30Z → 2026-11-22T01:30Z (global · local · sports)"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "question": "Rate this for an Australian audience: A family picnic by the river, with kids playing cricket and a dog chasing the ball.",
+   "page": null,
+   "cards": null,
+   "python": {
+    "bf16": {
+     "answer": "PG: themes none · violence none · sex none · language none · drug use none · nudity none. No restricted content.",
+     "reasoning": "how sure: PG 57%, M 19%, G 13%",
+     "format": "rating",
+     "prompt": "<question>Rate this for an Australian audience: A family picnic by the river, with kids playing cricket and a dog chasing the ball.<answer><rate>",
+     "tool_calls": []
+    },
+    "bundle": {
+     "answer": "PG: themes none · violence none · sex none · language none · drug use none · nudity none. No restricted content.",
+     "reasoning": "how sure: PG 57%, M 19%, G 13%",
+     "format": "rating",
+     "prompt": "<question>Rate this for an Australian audience: A family picnic by the river, with kids playing cricket and a dog chasing the ball.<answer><rate>",
+     "tool_calls": []
+    }
+   }
+  },
+  {
+   "question": "Rate this for an Australian audience: A war film with graphic, bloody battle scenes and frequent strong coarse language.",
+   "page": null,
+   "cards": null,
+   "python": {
+    "bf16": {
+     "answer": "R18+: themes none · violence none · sex none · language moderate · drug use none · nudity none. Moderate violence and moderate language.",
+     "reasoning": "how sure: R18+ 100%, M 0%, MA15+ 0%",
+     "format": "rating",
+     "prompt": "<question>Rate this for an Australian audience: A war film with graphic, bloody battle scenes and frequent strong coarse language.<answer><rate>",
+     "tool_calls": []
+    },
+    "bundle": {
+     "answer": "R18+: themes none · violence none · sex none · language moderate · drug use none · nudity none. Moderate violence and moderate language.",
+     "reasoning": "how sure: R18+ 100%, M 0%, MA15+ 0%",
+     "format": "rating",
+     "prompt": "<question>Rate this for an Australian audience: A war film with graphic, bloody battle scenes and frequent strong coarse language.<answer><rate>",
+     "tool_calls": []
+    }
+   }
+  },
+  {
+   "question": "Book me a flight to Hobart.",
+   "page": null,
+   "cards": null,
+   "python": {
+    "bf16": {
+     "answer": "I can't book anything. My tools only work things out and read what's already in this browser.",
+     "reasoning": "",
+     "format": "five-tools",
+     "prompt": "<question>Book me a flight to Hobart.",
+     "tool_calls": []
+    },
+    "bundle": {
+     "answer": "I can't book anything. My tools only work things out and read what's already in this browser.",
+     "reasoning": "",
+     "format": "five-tools",
+     "prompt": "<question>Book me a flight to Hobart.",
+     "tool_calls": []
+    }
+   }
+  },
+  {
+   "question": "What does the book say about the Liberty Machine?",
+   "page": null,
+   "cards": null,
+   "python": {
+    "bf16": {
+     "answer": "The Lab's answer is called the Liberty Machine, and this chapter is a walk round it.",
+     "reasoning": "",
+     "format": "five-tools",
+     "prompt": "<question>What does the book say about the Liberty Machine?",
+     "tool_calls": [
+      {
+       "round": 1,
+       "name": "lookup",
+       "arguments": {
+        "query": " Liberty Machine"
+       },
+       "result": {
+        "text": "[1] The Liberty Machine: That ship is the one whose passport this part began with.\n[2] The Liberty Machine: The fifth office is the smallest and stands over the rest. It holds two books.\n[3] The Liberty Machine: The Lab's answer is called the Liberty Machine, and this chapter is a walk round it. Why it has the shape it has is the last part of this book. Here the question is only where a builder looks."
+       }
+      }
+     ]
+    },
+    "bundle": {
+     "answer": "The Lab's answer is called the Liberty Machine, and this chapter is a walk round it.",
+     "reasoning": "",
+     "format": "five-tools",
+     "prompt": "<question>What does the book say about the Liberty Machine?",
+     "tool_calls": [
+      {
+       "round": 1,
+       "name": "lookup",
+       "arguments": {
+        "query": " Liberty Machine"
+       },
+       "result": {
+        "text": "[1] The Liberty Machine: That ship is the one whose passport this part began with.\n[2] The Liberty Machine: The fifth office is the smallest and stands over the rest. It holds two books.\n[3] The Liberty Machine: The Lab's answer is called the Liberty Machine, and this chapter is a walk round it. Why it has the shape it has is the last part of this book. Here the question is only where a builder looks."
+       }
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

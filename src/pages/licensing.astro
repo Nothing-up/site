@@ -1,0 +1,106 @@
+---
+// The licensing page: what is free, what asks first, and where the texts live. Written in the
+// project's plain voice; the record stays English (like the policies), a translation is only a view.
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout carved>
+  <main id="main-content" class="licensing">
+    <p class="licensingkicker">The licensing</p>
+    <h1>What you may do, what asks first</h1>
+    <p class="licensinglead">
+      The code is <strong>Apache-2.0</strong>. The corpus and the ships are <strong>CC BY-NC 4.0</strong>.
+      Build anything with the first; ask before you commercially release a model trained on the second.
+      That is the whole rule.
+    </p>
+
+    <section class="licensingside">
+      <h2>The code: build anything</h2>
+      <p>
+        The harness, the CLI, the dashboard and the site's code are under the Apache License, Version
+        2.0. Use them, change them, sell what you build with them, for any purpose, with no approval
+        asked. A licence on code cannot reach what a model learns anyway, and we want it that way: the
+        conjurer's hands are empty.
+      </p>
+    </section>
+
+    <section class="licensingside">
+      <h2>The corpus and the ships: train anything, then ask</h2>
+      <p>
+        The corpus and its lists, the synthetic lessons, the game and site content, the browser model
+        weights and the book are under Creative Commons Attribution-NonCommercial 4.0 International.
+        Train anything on them, share what you make, for any non-commercial purpose, with attribution.
+      </p>
+      <p>
+        Releasing a model commercially, when that model was trained on this corpus, is a commercial use
+        of the licensed material. The NC term says that use needs the licensor's prior written approval,
+        and the licensor is the organisation. Ask before you launch, not after: the approval, or the
+        refusal, is written and signed, like every other record here.
+      </p>
+    </section>
+
+    <section class="licensingside">
+      <h2>What is not ours stays its holder's</h2>
+      <p>
+        Every corpus row carries its rights row, and the manifests record it. Where a work belongs to
+        someone else, it stays under that someone's terms; the licence above covers only what the
+        organisation can grant.
+      </p>
+    </section>
+
+    <section class="licensingside">
+      <h2>The texts</h2>
+      <p>
+        <a href="https://github.com/Nothing-up/site/blob/main/LICENSE">LICENSE</a>
+        is the Apache-2.0 text for the code, <a href="https://github.com/Nothing-up/site/blob/main/LICENSE-DATA">LICENSE-DATA</a>
+        is the CC BY-NC 4.0 text for the corpus and ships, and <a href="https://github.com/Nothing-up/site/blob/main/NOTICE.md">NOTICE</a>
+        is the map between them. Commercial approval requests go to the organisation at <a href="https://github.com/Nothing-up">github.com/Nothing-up</a>;
+        an email address for approvals will be published with the organisation's registration.
+      </p>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .licensing {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 48px 20px 64px;
+  }
+  .licensingkicker {
+    margin: 0 0 8px;
+    font-size: var(--fs-sm);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  /* the title is the site's page title (global.css, main > h1); only the space under it is this page's */
+  .licensing h1 { margin-bottom: 20px; }
+  .licensinglead {
+    font-size: var(--fs-lg);
+    line-height: 1.6;
+    color: var(--text);
+    margin: 0 0 28px;
+  }
+  .licensingside {
+    margin: 0 0 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  .licensingside h2 {
+    margin: 0 0 10px;
+    font-size: var(--fs-lg);
+    color: var(--text);
+  }
+  .licensingside p {
+    margin: 0 0 10px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .licensingside p:last-child {
+    margin-bottom: 0;
+  }
+  .licensingside a {
+    color: var(--blue);
+  }
+</style>

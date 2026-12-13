@@ -1,0 +1,26 @@
+---
+/**
+ * The harbours (home) and the ships: the ladder of sizes grouped into harbours, one size's page, one
+ * ship's page, and every run. Each route is its own React island (frontend/src/components/islands),
+ * filled from server.py's JSON API; the reader stays here because its book links live across them.
+ */
+import Layout from '../layouts/Layout.astro';
+import Harbours from '../components/islands/Harbours';
+import SizePage from '../components/islands/SizePage';
+import ShipPage from '../components/islands/ShipPage';
+import RunsPage from '../components/islands/RunsPage';
+import Reader from '../components/Reader.astro';
+import { PUBLIC_EDITION } from '../lib/edition';
+---
+
+<Layout carved title="Nothing Up">
+  <main id="main-content">
+    <Harbours client:load />
+    {/* our ships' and runs' islands, and the reader for their books: only Ends of Invention's addresses open them, so the
+        public edition (lib/edition.ts) mounts none of them; idle hydration keeps / fast while preserving hash routes */}
+    {!PUBLIC_EDITION && <SizePage client:idle />}
+    {!PUBLIC_EDITION && <ShipPage client:idle />}
+    {!PUBLIC_EDITION && <RunsPage client:idle />}
+  </main>
+  {!PUBLIC_EDITION && <Reader />}
+</Layout>

@@ -1,0 +1,20 @@
+---
+// One world record's own page (20 November): each card on /leaderboard opens its record here, at
+// /leaderboard/records/<id>. The route is built for the three ids the record book holds; the page itself reads
+// /api/records, so its text is the record book's, not a copy. The list of ids lives in lib/records.ts, where the
+// cards and the breadcrumb trail read it too.
+import Layout from '../../../layouts/Layout.astro';
+import RecordPage from '../../../components/islands/RecordPage';
+import { RECORD_PAGES } from '../../../lib/records';
+
+export function getStaticPaths() {
+  return RECORD_PAGES.map((record) => ({ params: { id: record.id } }));
+}
+
+const id = Astro.params.id as string;
+---
+<Layout carved>
+  <main id="main-content">
+    <RecordPage client:load recordId={id} />
+  </main>
+</Layout>

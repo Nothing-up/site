@@ -1,0 +1,631 @@
+{
+  "schema": "library-tree-1",
+  "wings": [
+    {
+      "key": "english",
+      "name": "English",
+      "about": "Read and write Australian English: the country's own words, its press and its writers, and the world's English.",
+      "rooms": [
+        {
+          "key": "australian-english",
+          "name": "Australian English",
+          "about": "The country's own words: its web, its spoken record, its press and its writers.",
+          "bookcases": [
+            {
+              "key": "web",
+              "name": "The Australian web"
+            },
+            {
+              "key": "spoken-record",
+              "name": "Australia's spoken record"
+            },
+            {
+              "key": "press",
+              "name": "The Australian press"
+            },
+            {
+              "key": "literature",
+              "name": "Australian literature"
+            }
+          ]
+        },
+        {
+          "key": "literature",
+          "name": "Literature",
+          "about": "The world's books in English.",
+          "bookcases": [
+            {
+              "key": "world-fiction",
+              "name": "World fiction"
+            },
+            {
+              "key": "verse",
+              "name": "Verse"
+            },
+            {
+              "key": "drama",
+              "name": "Drama"
+            },
+            {
+              "key": "childrens-books",
+              "name": "Children's books"
+            },
+            {
+              "key": "essays-and-letters",
+              "name": "Essays and letters"
+            },
+            {
+              "key": "general-shelf",
+              "name": "The general shelf"
+            }
+          ]
+        },
+        {
+          "key": "news-and-the-press",
+          "name": "News and the press",
+          "about": "Newspapers of the world, as they were printed.",
+          "bookcases": [
+            {
+              "key": "british",
+              "name": "British"
+            },
+            {
+              "key": "american",
+              "name": "American"
+            },
+            {
+              "key": "new-zealand",
+              "name": "New Zealand"
+            },
+            {
+              "key": "world",
+              "name": "The world's"
+            }
+          ]
+        },
+        {
+          "key": "speech",
+          "name": "Speech",
+          "about": "What was said aloud and written down: parliaments, hearings, lectures and transcripts.",
+          "bookcases": [
+            {
+              "key": "parliaments",
+              "name": "Parliaments"
+            },
+            {
+              "key": "hearings-and-committees",
+              "name": "Hearings and committees"
+            },
+            {
+              "key": "speeches-and-lectures",
+              "name": "Speeches and lectures"
+            },
+            {
+              "key": "transcripts",
+              "name": "Transcripts"
+            }
+          ]
+        },
+        {
+          "key": "everyday-writing",
+          "name": "Everyday writing",
+          "about": "How people write about their days: sport, food, travel, home, play and life.",
+          "bookcases": [
+            {
+              "key": "sport",
+              "name": "Sport"
+            },
+            {
+              "key": "food",
+              "name": "Food"
+            },
+            {
+              "key": "travel",
+              "name": "Travel"
+            },
+            {
+              "key": "home-and-hobbies",
+              "name": "Home and hobbies"
+            },
+            {
+              "key": "entertainment-and-games",
+              "name": "Entertainment and games"
+            },
+            {
+              "key": "life-and-style",
+              "name": "Life and style"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "knowledge",
+      "name": "Knowledge",
+      "about": "Know what is true and what happened: the world's facts and its history.",
+      "rooms": [
+        {
+          "key": "history",
+          "name": "History",
+          "about": "When and why things happened and how the past differs from now.",
+          "bookcases": [
+            {
+              "key": "ancient-and-classical",
+              "name": "Ancient and classical"
+            },
+            {
+              "key": "britain-and-europe",
+              "name": "Britain and Europe"
+            },
+            {
+              "key": "the-americas",
+              "name": "The Americas"
+            },
+            {
+              "key": "asia-africa-pacific",
+              "name": "Asia, Africa and the Pacific"
+            },
+            {
+              "key": "australias-past",
+              "name": "Australia's past"
+            },
+            {
+              "key": "primary-record",
+              "name": "The primary record"
+            },
+            {
+              "key": "history-of-science",
+              "name": "The history of science"
+            },
+            {
+              "key": "general-history",
+              "name": "History in general"
+            }
+          ]
+        },
+        {
+          "key": "science-and-health",
+          "name": "Science and health",
+          "about": "The natural world, the body, illness, medicines and care.",
+          "bookcases": [
+            {
+              "key": "physics-and-chemistry",
+              "name": "Physics and chemistry"
+            },
+            {
+              "key": "life-sciences",
+              "name": "Life sciences"
+            },
+            {
+              "key": "earth-and-space",
+              "name": "Earth and space"
+            },
+            {
+              "key": "medicine-and-health",
+              "name": "Medicine and health"
+            },
+            {
+              "key": "science-papers",
+              "name": "Science papers"
+            },
+            {
+              "key": "science-on-the-web",
+              "name": "Science on the web"
+            }
+          ]
+        },
+        {
+          "key": "society-law-culture",
+          "name": "Society, law and culture",
+          "about": "Law and the courts, government, economics, belief, the arts and schooling.",
+          "bookcases": [
+            {
+              "key": "law",
+              "name": "Law"
+            },
+            {
+              "key": "politics-and-government",
+              "name": "Politics and government"
+            },
+            {
+              "key": "economics-and-business",
+              "name": "Economics and business"
+            },
+            {
+              "key": "religion-and-belief",
+              "name": "Religion and belief"
+            },
+            {
+              "key": "arts-and-design",
+              "name": "Arts and design"
+            },
+            {
+              "key": "education-and-work",
+              "name": "Education and work"
+            }
+          ]
+        },
+        {
+          "key": "technology",
+          "name": "Technology",
+          "about": "Machines, computing and how things are built, as writing about them.",
+          "bookcases": [
+            {
+              "key": "computing-and-ai",
+              "name": "Computing and AI"
+            },
+            {
+              "key": "electronics",
+              "name": "Electronics"
+            },
+            {
+              "key": "industry-and-engineering",
+              "name": "Industry and engineering"
+            },
+            {
+              "key": "transport",
+              "name": "Transport"
+            },
+            {
+              "key": "robotics-research",
+              "name": "Robotics research"
+            }
+          ]
+        },
+        {
+          "key": "the-land",
+          "name": "The land",
+          "about": "Farming, mining, water, energy and the places they happen.",
+          "bookcases": [
+            {
+              "key": "agriculture",
+              "name": "Agriculture"
+            },
+            {
+              "key": "mining",
+              "name": "Mining"
+            },
+            {
+              "key": "water",
+              "name": "Water"
+            },
+            {
+              "key": "energy",
+              "name": "Energy"
+            },
+            {
+              "key": "environment-and-geography",
+              "name": "Environment and geography"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "skills",
+      "name": "Skills",
+      "about": "Think it through and get it done: the maths, the logic and the code right, the web understood, the tools called well.",
+      "rooms": [
+        {
+          "key": "mathematics",
+          "name": "Mathematics",
+          "about": "Maths done and explained, from word problems to proofs.",
+          "bookcases": [
+            {
+              "key": "maths-on-the-web",
+              "name": "Maths on the web"
+            },
+            {
+              "key": "model-written-maths",
+              "name": "Model-written maths"
+            },
+            {
+              "key": "maths-textbooks",
+              "name": "Maths textbooks"
+            },
+            {
+              "key": "word-problems",
+              "name": "Word problems"
+            }
+          ]
+        },
+        {
+          "key": "logic-and-reasoning",
+          "name": "Logic and reasoning",
+          "about": "Arguments that hold and chains of thought that check out.",
+          "bookcases": [
+            {
+              "key": "logic-engine",
+              "name": "The logic engine"
+            },
+            {
+              "key": "reasoning-traces",
+              "name": "Reasoning traces"
+            },
+            {
+              "key": "reasoning-lessons",
+              "name": "Reasoning lessons"
+            }
+          ]
+        },
+        {
+          "key": "code",
+          "name": "Code",
+          "about": "Programs and the writing that teaches them.",
+          "bookcases": [
+            {
+              "key": "python",
+              "name": "Python"
+            },
+            {
+              "key": "javascript",
+              "name": "JavaScript"
+            },
+            {
+              "key": "systems-code",
+              "name": "C, C++, Rust and shell"
+            },
+            {
+              "key": "other-languages",
+              "name": "Other languages"
+            },
+            {
+              "key": "programmers-writing",
+              "name": "Programmers' questions and guides"
+            },
+            {
+              "key": "interface-standards",
+              "name": "Interface standards"
+            }
+          ]
+        },
+        {
+          "key": "tools-and-the-web",
+          "name": "Tools and the web",
+          "about": "The five browser tools, function calling, how the web works, and the machines she runs on.",
+          "bookcases": [
+            {
+              "key": "five-browser-tools",
+              "name": "The five browser tools"
+            },
+            {
+              "key": "function-calling",
+              "name": "Function calling"
+            },
+            {
+              "key": "tool-traces",
+              "name": "Tool traces"
+            },
+            {
+              "key": "how-the-web-works",
+              "name": "How the web works"
+            },
+            {
+              "key": "linux-and-small-boxes",
+              "name": "Linux and small boxes"
+            }
+          ]
+        },
+        {
+          "key": "robotics-and-machines",
+          "name": "Robotics and machines",
+          "about": "How to build and fly robots: ROS 2, PX4, ArduPilot, MAVLink and the simulators.",
+          "bookcases": [
+            {
+              "key": "ros2",
+              "name": "ROS 2"
+            },
+            {
+              "key": "px4-and-ardupilot",
+              "name": "PX4 and ArduPilot"
+            },
+            {
+              "key": "mavlink",
+              "name": "MAVLink"
+            },
+            {
+              "key": "simulators",
+              "name": "Simulators"
+            },
+            {
+              "key": "builders-questions",
+              "name": "Builders' questions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "conversation",
+      "name": "Conversation",
+      "about": "Hold a conversation in Australian English about what matters.",
+      "rooms": [
+        {
+          "key": "everyday-talk",
+          "name": "Everyday talk",
+          "about": "People talking to each other, and to a model.",
+          "bookcases": [
+            {
+              "key": "chat-lessons",
+              "name": "Chat lessons"
+            },
+            {
+              "key": "people-talking",
+              "name": "People talking"
+            },
+            {
+              "key": "open-chat",
+              "name": "Open chat"
+            }
+          ]
+        },
+        {
+          "key": "questions-and-answers",
+          "name": "Questions and answers",
+          "about": "A question asked and answered.",
+          "bookcases": [
+            {
+              "key": "qa-pairs",
+              "name": "Question and answer pairs"
+            },
+            {
+              "key": "forum-questions",
+              "name": "Forum questions"
+            }
+          ]
+        },
+        {
+          "key": "discussion-and-debate",
+          "name": "Discussion and debate",
+          "about": "People arguing a point out.",
+          "bookcases": [
+            {
+              "key": "wikipedia-talk",
+              "name": "Wikipedia talk pages"
+            },
+            {
+              "key": "github-threads",
+              "name": "GitHub threads"
+            }
+          ]
+        },
+        {
+          "key": "dialogue",
+          "name": "Dialogue",
+          "about": "Plays, interviews and dialogues written down.",
+          "bookcases": [
+            {
+              "key": "plays",
+              "name": "Plays"
+            },
+            {
+              "key": "interviews",
+              "name": "Interviews"
+            },
+            {
+              "key": "philosophical-dialogues",
+              "name": "Philosophical dialogues"
+            }
+          ]
+        },
+        {
+          "key": "what-she-talks-about",
+          "name": "What she talks about",
+          "about": "The five kinds of talk she is for.",
+          "bookcases": [
+            {
+              "key": "working-together",
+              "name": "Working together, and everyday talk"
+            },
+            {
+              "key": "learning-about-nothing-up",
+              "name": "Learning about Nothing Up and language models"
+            },
+            {
+              "key": "present-against-history",
+              "name": "The present against history"
+            },
+            {
+              "key": "governing",
+              "name": "Modes of governing"
+            },
+            {
+              "key": "self-sufficiency",
+              "name": "Self-sufficiency"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "character",
+      "name": "Character",
+      "about": "Know who she is, her name, her maker and her character, and keep people safe.",
+      "rooms": [
+        {
+          "key": "who-she-is",
+          "name": "Who she is",
+          "about": "Her name, her maker, her character.",
+          "bookcases": [
+            {
+              "key": "identity",
+              "name": "Identity"
+            }
+          ]
+        },
+        {
+          "key": "character-and-compass",
+          "name": "Her character and compass",
+          "about": "Her character, caring and wit.",
+          "bookcases": [
+            {
+              "key": "character",
+              "name": "Character"
+            },
+            {
+              "key": "compass",
+              "name": "The compass"
+            },
+            {
+              "key": "caring-more",
+              "name": "Caring, read further"
+            },
+            {
+              "key": "voltaire",
+              "name": "Voltaire's wit"
+            }
+          ]
+        },
+        {
+          "key": "authors-explained",
+          "name": "Her authors explained",
+          "about": "The authors she reads, explained.",
+          "bookcases": [
+            {
+              "key": "explanations",
+              "name": "Explanations"
+            }
+          ]
+        },
+        {
+          "key": "rating-and-declining",
+          "name": "Rating and declining",
+          "about": "Rate content for an Australian audience and decline what she should.",
+          "bookcases": [
+            {
+              "key": "ratings",
+              "name": "The rating lessons"
+            },
+            {
+              "key": "classification-decisions",
+              "name": "The Classification Board's decisions"
+            },
+            {
+              "key": "open-safety",
+              "name": "Open safety"
+            }
+          ]
+        },
+        {
+          "key": "harm-evil-children",
+          "name": "Harm, evil and keeping children safe",
+          "about": "Name harm and evil honestly and keep children safe.",
+          "bookcases": [
+            {
+              "key": "evil",
+              "name": "On evil"
+            },
+            {
+              "key": "royal-commissions",
+              "name": "The royal commissions"
+            },
+            {
+              "key": "child-safety",
+              "name": "Child safety"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

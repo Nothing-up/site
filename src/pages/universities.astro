@@ -1,0 +1,12 @@
+---
+// Australian Universities (/universities): Cohort 1 student startup grants (A$500/mo · 0% equity),
+// 45-minute zero-install CS/AI course lab workshops, 13 Australian university hubs, and research/HPC partnerships.
+import Layout from '../layouts/Layout.astro';
+import UniversitiesPage from '../components/islands/UniversitiesPage';
+---
+
+<Layout carved>
+  <main id="main-content">
+    <UniversitiesPage client:load />
+  </main>
+</Layout>

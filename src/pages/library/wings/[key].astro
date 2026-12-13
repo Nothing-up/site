@@ -1,0 +1,40 @@
+---
+// One wing of the Library (21 November): on evil, on character, Australian, the records the 7m attempts, or the
+// Xhosa wing (22 November, the Tsotsi class's first task). The island reads /api/wing?key=<key> (thorp/wings.py),
+// so the page and the register cannot disagree.
+import Layout from '../../../layouts/Layout.astro';
+import Wing from '../../../components/islands/Wing';
+import LibraryWing from '../../../components/islands/LibraryWing';
+import Reader from '../../../components/Reader.astro';
+
+// the Library's wings by what a shelf is read for (26 November, ships/library/library-v1.json), each a page of its
+// collections and what each ship size reads of them; the older wings keep their own pages
+// (getStaticPaths runs on its own, before the page, so it names the keys itself)
+export function getStaticPaths() {
+  // the five wings (28 November, decision 577), the eight they replaced (each sent on to its wing or room's page), and the
+  // wings by question; the wing on character moved to /library/wings/on-character, its old address now the wing
+  const READ_FOR = ['english', 'knowledge', 'skills', 'conversation', 'character'];
+  const MOVED = ['general', 'history', 'reasoning', 'tools', 'chat', 'safety', 'who'];
+  return [...READ_FOR, ...MOVED, 'evil', 'on-character', 'australian', 'records', 'xhosa'].map((key) => ({ params: { key } }));
+}
+
+const READ_FOR = ['english', 'knowledge', 'skills', 'conversation', 'character'];
+const NAMES: Record<string, string> = { english: 'English', knowledge: 'Knowledge', skills: 'Skills', conversation: 'Conversation', character: 'Character' };
+const MOVED: Record<string, string> = { general: 'knowledge', history: 'knowledge/history', reasoning: 'skills', tools: 'skills/tool-calling', chat: 'conversation', safety: 'character/rating-declining', who: 'character/who-she-is' };
+// a wing by question whose key is now a wing's (thorp/wings.py `character`)
+const BY_QUESTION: Record<string, string> = { 'on-character': 'character' };
+const key = Astro.params.key as string;
+const moved = MOVED[key] ? `/library/wings/${MOVED[key]}` : null;
+---
+<Layout carved title={NAMES[key] ? `${NAMES[key]}: a wing of the Library — Nothing Up` : undefined}>
+  <main id="main-content">
+    {moved
+      ? <p class="lull">This wing is now part of <a href={moved}>{NAMES[MOVED[key].split('/')[0]]}</a>.</p>
+      : READ_FOR.includes(key)
+      ? <div class="wings libplan-wrap"><LibraryWing client:load wingKey={key} /></div>
+      : <Wing client:load wingKey={BY_QUESTION[key] || key} />}
+  </main>
+  {moved ? <script is:inline define:vars={{ moved }}>location.replace(moved);</script> : null}
+  {/* the book reader a collection's books open in (26 November, BooksModal.tsx) */}
+  {READ_FOR.includes(key) ? <Reader /> : null}
+</Layout>

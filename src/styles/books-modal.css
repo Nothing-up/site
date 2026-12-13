@@ -1,0 +1,86 @@
+/* A collection's books in a window (26 November, BooksModal.tsx): a carved panel over a dimmed page; each book a line
+   with its rights as a pill (free to give in moss, read-here-only in brass, closed in sand) and its two actions. */
+.bm { position: fixed; inset: 0; margin: auto; height: fit-content; padding: 0; border: 0; background: transparent; color: var(--text);
+  width: min(1100px, calc(100vw - 24px)); max-height: calc(100dvh - 32px); outline: none; }
+/* ui-sdk's Dialog (10 December) dims the page with its own backdrop part, not ::backdrop */
+.bm-backdrop { position: fixed; inset: 0; background: color-mix(in srgb, var(--wood-black) 72%, transparent); }
+.bm-frame { padding: 18px 20px 16px; background: var(--panel); display: flex; flex-direction: column; max-height: calc(100dvh - 32px); }
+.bm-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.bm-head h2 { margin: 4px 0 0; }
+.bm-x { background: none; border: 1px solid var(--wood-8); color: var(--vellum); font-size: 22px; line-height: 1; width: 36px; height: 36px; cursor: pointer; }
+.bm-x:hover { border-color: var(--accent); color: var(--accent); }
+.bm-x:focus-visible, .bm-act:focus-visible, .bm-more:focus-visible, .bm-q:focus-visible, .bm-list :is(select,[data-slot="select-trigger"]):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bm-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0 6px; }
+.bm-path { font-size: var(--fs-xs); color: var(--sand); overflow-wrap: anywhere; }
+.bm-list { display: flex; gap: 6px; align-items: center; }
+.bm-list .lp-sub { display: inline; }
+.bm-list :is(select,[data-slot="select-trigger"]), .bm-q { background: var(--wood-2); color: var(--text); border: 1px solid var(--wood-8); padding: 6px 8px; font: inherit; font-size: var(--fs-sm); }
+.bm-q { flex: 1 1 220px; min-width: 0; }
+.bm-count { margin: 0 0 8px; }
+.bm-books { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1 1 auto; min-height: 120px; border-top: 1px solid var(--wood-5); }
+.bm-book { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--wood-5); }
+.bm-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.bm-title { color: var(--vellum); font-weight: var(--fw-semi); overflow-wrap: anywhere; }
+.bm-rights { align-self: flex-start; margin-top: 3px; padding: 1px 8px; border: 1px solid; font-size: var(--fs-2xs); }
+.bm-free { color: var(--good); border-color: color-mix(in srgb, var(--good) 60%, transparent); }
+.bm-readonly { color: var(--brass); border-color: color-mix(in srgb, var(--brass) 60%, transparent); }
+.bm-closed { color: var(--sand-dim); border-color: color-mix(in srgb, var(--sand-dim) 50%, transparent); }
+.bm-acts { display: flex; gap: 6px; align-items: flex-start; flex: none; }
+.bm-act { background: none; border: 1px solid var(--accent); color: var(--accent); padding: 4px 12px; font: inherit; font-size: var(--fs-sm); cursor: pointer; text-decoration: none; }
+.bm-act:hover { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.bm-more { margin: 10px 0 0; align-self: center; background: none; border: 1px solid var(--wood-8); color: var(--vellum); padding: 6px 14px; cursor: pointer; }
+.bm-more:hover { border-color: var(--accent); }
+.bm-foot { margin: 10px 0 0; }
+.lw-books { background: none; border: 0; border-bottom: 1px dotted var(--accent); padding: 0; color: var(--accent); font: inherit; cursor: pointer; }
+.lw-books:hover { color: var(--text); }
+.lw-books:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 560px) {
+  .bm-frame { padding: 14px 12px 12px; }
+  .bm-book { flex-direction: column; gap: 6px; }
+}
+
+/* Where a wing's and a collection's text comes from (26 November, LibraryWing.tsx `Sources`): a source a line, named
+   from the catalogue with its publisher and licence, its share as a bar. */
+.lw-from { margin: 0 0 18px; }
+.lw-h3 { margin: 4px 0 6px; font-size: var(--fs-sm); font-weight: normal; }
+ul.lw-sources { list-style: none; padding: 0; margin: 6px 0 12px; display: grid; gap: 6px; max-width: 760px; }
+ul.lw-sources .lw-src { display: grid; grid-template-columns: minmax(180px, 1.4fr) 1fr 56px; gap: 12px; align-items: center; font-size: var(--fs-sm); }
+.lw-srcname { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; color: var(--vellum); }
+.lw-srcname a { color: var(--vellum); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent); }
+.lw-srcname a:hover { color: var(--accent); }
+.lw-srcname a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lw-srcname .lp-sub { display: block; text-align: left; }
+.lw-srcpct { text-align: right; display: inline; }
+/* a source's name opens its page here; the arrow opens its publisher (27 November) */
+.lw-srcline { display: block; }
+.lw-srcname a.lw-out { text-decoration: none; color: var(--sand); font-size: var(--fs-xs); padding: 0 4px; }
+.lw-srcname a.lw-out:hover { color: var(--accent); }
+ul.lw-sources + .lw-more { margin: -4px 0 12px; }
+@media (max-width: 560px) {
+  ul.lw-sources .lw-src { grid-template-columns: 1fr 64px 48px; gap: 8px; }
+}
+
+/* the books as a table (26 November, Justin: "should show authors name and then also published date and in a table so
+   we can sort by published date and author"): a header a column sorts the whole collection on the server */
+.bm-scroll { overflow: auto; flex: 1 1 auto; min-height: 140px; border-top: 1px solid var(--wood-5); }
+.bm-table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+.bm-table thead th { position: sticky; top: 0; z-index: 1; background: var(--panel); text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--wood-8); color: var(--brass); font-family: var(--display); font-variant-caps: all-small-caps; letter-spacing: .1em; font-weight: normal; white-space: nowrap; }
+.bm-table td { padding: 8px 10px 8px 0; border-bottom: 1px solid var(--wood-5); vertical-align: top; }
+.bm-table td.bm-title { min-width: 200px; color: var(--vellum); font-weight: var(--fw-semi); }
+.bm-table td.bm-title .lp-sub { display: block; font-weight: normal; }
+.bm-year { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bm-table .bm-acts { white-space: nowrap; }
+.bm-sort { background: none; border: 0; padding: 0; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; }
+.bm-sort:hover { color: var(--accent); }
+.bm-sort:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Volumes or publications (26 November, Publications.tsx): a web collection is read by volume or by the site its
+   pages came from; the tabs are the record book's pills */
+.bm-tabs { display: flex; gap: 6px; margin: 10px 0 2px; }
+.bm-tab { background: none; border: 1px solid var(--wood-8); color: var(--vellum); padding: 4px 14px; font: inherit; font-size: var(--fs-sm); cursor: pointer; }
+.bm-tab.on { border-color: var(--accent); color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.bm-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bm-back { margin: 0; }
+.bm-url a { color: var(--vellum); overflow-wrap: anywhere; font-weight: normal; }
+.bm-url a:hover { color: var(--accent); }

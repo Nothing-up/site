@@ -1,0 +1,61 @@
+/* The Ned Kelly class on our own house's Models tab (16 November): six hulls and the three records it
+   attempts, where an outside house would show its fleet. The leaderboard's record book carries the
+   methodology and the field; this is the class, said plainly. */
+
+.labclass-tag { margin: 2px 0 0; max-width: 78ch; color: var(--text); font-size: var(--fs-md); line-height: 1.55; }
+
+.labclass-sizes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 14px 0 2px;
+}
+.labclass-size {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--raise);
+  color: var(--text);
+  text-decoration: none;
+}
+.labclass-size b { font-size: var(--fs-lg); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.labclass-size .labclass-params { color: var(--muted); font-size: var(--fs-xs); font-variant-numeric: tabular-nums; }
+.labclass-size .labclass-role { color: var(--muted); font-size: var(--fs-xs); line-height: 1.4; }
+a.labclass-size:hover, a.labclass-size:focus-visible { border-color: var(--accent); }
+a.labclass-size:hover b { color: var(--accent); }
+.labclass-size.planned { border-style: dashed; opacity: .66; }
+
+.labclass-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin: 20px 0 8px; }
+.labclass-h a { color: var(--accent); font-size: var(--fs-sm); text-decoration: none; }
+.labclass-h a:hover { text-decoration: underline; }
+
+.labclass-records { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.labclass-records a {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  color: var(--text);
+  text-decoration: none;
+}
+.labclass-records a:hover, .labclass-records a:focus-visible { border-color: var(--accent); }
+.labclass-n {
+  flex: none;
+  width: 20px;
+  color: var(--accent);
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+.labclass-title { flex: 1 1 auto; min-width: 0; font-size: var(--fs-sm); line-height: 1.4; }
+.labclass-holder { display: block; color: var(--muted); font-size: var(--fs-xs); }
+.labclass-records .labclass-title + span { flex: none; }
+
+@media (max-width: 600px) {
+  .labclass-sizes { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+  .labclass-title { font-size: var(--fs-xs); }
+}

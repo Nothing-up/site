@@ -1,0 +1,12 @@
+---
+// Fine-Tune Studio (/factory/finetune): Nothing Up bases + open Hugging Face models.
+import Layout from '../../layouts/Layout.astro';
+import FactoryModes from '../../components/FactoryModes.astro';
+import { FineTuneStudio } from '@nothingup/factory-ui';
+---
+<Layout carved title="Fine-Tune — The Factory — Nothing Up">
+  <FactoryModes current="finetune" />
+  <main id="main-content">
+    <FineTuneStudio client:load />
+  </main>
+</Layout>

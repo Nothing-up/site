@@ -1,0 +1,24 @@
+/* The model market (17 November, Justin: "migrate all the models to this page ... sorted by 'if the products
+   free, you're the product' categories ... closed ... filtered into verticals they sell into and
+   functionality"): the open weights grouped by who pays, the closed ones filtered and listed. */
+.mmarket { display: flex; flex-direction: column; gap: 14px; }
+.mmsection { margin-top: 4px; }
+.mmgroup { margin-top: 10px; }
+.mmsub { margin: 10px 0 0; padding: 4px 2px; color: var(--accent); font-size: var(--fs-xs); letter-spacing: .08em; text-transform: uppercase; font-weight: var(--fw-semi); }
+.mmsub span { color: var(--muted); font-weight: var(--fw-normal); }
+.mmtable { margin-top: 6px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); overflow: hidden; }
+.mmrow { display: grid; grid-template-columns: 22px 150px 110px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 12px; border-top: 1px solid var(--line); }
+.mmtable .mmrow:first-child { border-top: 0; }
+.mmrow .flag { width: 22px; height: 15px; align-self: center; box-shadow: 0 0 0 1px color-mix(in srgb, var(--black) 35%, transparent); }
+.mmname { color: var(--text); font-size: var(--fs-sm); font-weight: var(--fw-semi); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mmlab { color: var(--muted); font-size: var(--fs-xs); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mmnote { color: var(--muted); font-size: var(--fs-sm); line-height: 1.4; }
+.mmpills { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
+.mmfilters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0 2px; }
+.mmfilters .k { color: var(--muted); font-size: var(--fs-xs); letter-spacing: .04em; text-transform: uppercase; margin-inline-start: 6px; }
+@media (max-width: 900px) {
+  .mmrow { grid-template-columns: 22px 130px minmax(0, 1fr); }
+  .mmlab { display: none; }
+  .mmnote { grid-column: 2 / -1; }
+  .mmpills { grid-column: 2 / -1; justify-content: flex-start; }
+}

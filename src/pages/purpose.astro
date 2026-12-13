@@ -1,0 +1,147 @@
+---
+// The purpose (19 November, Justin: the home's purpose card "doesn't switch, it opens a new page for /purpose and
+// within that page the manifesto/charter must be moved into that new page"). The charter in full: the mission in
+// five articles, the company's objects, which the licensing page and the footer answer to. The charter was New
+// here's last tab until today; /new-here#charter is sent to /purpose#charter. (The purpose statement that opened
+// the page, with its three parts and the proof ladder, was taken off the same day: Justin, "can remove this
+// section".) The charter is read in the reading pane (components/ReadingPane.tsx, 19 November): the Kindle layout
+// every long-form text wears, with the book's type and the reader's own text size. Since 22 November it wears the
+// pane's two charter modifiers: `fullscreen`, so the charter can open over the whole window, and `parchment`, its
+// old page rather than e-ink (Justin: "more weathered, kinda like how the US constitution would look like today").
+// 12 December: the page, its crumb and the home's first door are all named "The Charter"; the statement it opened
+// with is the title's subtitle, where a reader still meets it without the page answering to three names.
+import Layout from '../layouts/Layout.astro';
+import ReadingPane from '../components/ReadingPane';
+import '@/styles/purpose.css';
+---
+
+<Layout carved>
+  <main id="main-content" class="purposepage">
+    <h1>The Charter <span class="q">truth in a post-AI world: the company’s purpose, in five articles</span></h1>
+
+    <div id="charter">
+    <ReadingPane client:load fullscreen parchment title="The charter, in five articles" notes={{ doc: 'charter', where: 'the charter', title: 'The Charter of Nothing Up' }}>
+      <header class="charterhead">
+        <p class="charterkicker">The mission · the company's objects</p>
+        <h2>The Charter of Nothing Up</h2>
+        <p class="chartersub">A company limited by guarantee, established for charitable purposes, and not for the comfort of its founders.</p>
+      </header>
+      <p class="charterintro">
+        The charter is the company's purpose, set where a stranger can read it. Four purposes and a
+        governance clause, written for the world we live in now in the voice of the man who would have
+        enjoyed it most. The <a href="/licensing">licensing page</a> enforces it, the ledger records it,
+        and the board's kill-switch policy answers to it.
+      </p>
+
+      <blockquote class="charterepigraph">
+        Doubt is not a pleasant condition, but certainty is absurd. <span>Voltaire</span>
+      </blockquote>
+
+      <p>
+        We are told that we live in the best of all possible worlds. The proof is the assistant: it sits
+        in the corner of every screen, it answers in complete sentences, in ninety languages, at three in
+        the morning, and it cannot say what it read. The men who sell it call this intelligence. We call
+        it a witness with no memory and an excellent tailor.
+      </p>
+      <p>
+        It is the old trade in oracles with new plumbing. The ancient world kept its answers in a cave and
+        its fees in a temple; ours keeps its answers in a data centre and its fees in a subscription. The
+        god is the same; the invoice is more regular.
+      </p>
+      <p>
+        We do not say the machine is a fraud. It is a prodigy, and we shall use it. But a prodigy without
+        a receipt is a miracle, and miracles are the business of the Church, not of a company limited by
+        guarantee. Our purposes are four. We write them here in the vulgar tongue and in the legal one, in
+        the hope that neither corrupts the other.
+      </p>
+
+      <h3>One: Of truth, in the world after the machine</h3>
+      <p>
+        The machine has made a new kind of sentence possible: the sentence that is fluent, confident,
+        cheap and unchecked. It is produced in the time it takes to read it, and it spreads faster than
+        the correction. The remedy is not more eloquence; the world has eloquence enough. It is the
+        receipt. We shall teach the stranger at his laptop to ask the only question that matters: how do
+        you know?
+      </p>
+      <p class="charterclause">
+        The Company is established to advance education for the public benefit by developing, publishing
+        and teaching methods for the training, use and verification of language models that keep a
+        checkable record of their inputs, settings and readings, and by making the results of that work
+        available to the public.
+      </p>
+
+      <h3>Two: Of provenance</h3>
+      <p>
+        A witness who cannot say what he saw is not a witness; he is a rumour with a hat. The model that
+        cannot say what it read is a rumour with a shareholder letter. We shall keep the manifest, the
+        hash, the ledger and the receipt, and we shall publish them. Not from virtue; from method. The
+        corpus is a list of titles, each title a row, each row a rights line, each run a recipe. It is
+        tedious. So is double-entry bookkeeping, and the banks have not yet apologised for it.
+      </p>
+      <p class="charterclause">
+        The Company is established to advance education and public knowledge by maintaining a corpus,
+        manifest and record system in which every training input carries its source, rights and
+        cryptographic identity, and every evaluation is content-addressed and reproducible, and by
+        publishing that system and its receipts.
+      </p>
+
+      <h3>Three: Of the kill switch</h3>
+      <p>
+        We are told that a model cannot be recalled, that once it is released it is everywhere, that the
+        only safety is to release it carefully. This is the doctrine of the man who has sold you a dog
+        that will not come back. It is also the doctrine of every government that has said the people
+        cannot be trusted with a vote. We decline it. We shall keep the word that stops the machine, and
+        we shall publish that we keep it.
+      </p>
+      <p>
+        An app that will not close is not an app; it is a landlord. A model that cannot be withdrawn is
+        not a tool; it is a tenant with a lease in perpetuity.
+      </p>
+      <p class="charterclause">
+        The Company is established to advance public safety and the public interest by retaining,
+        exercising where necessary, and disclosing the power to halt, withdraw or disable any model the
+        Company releases, and by declining any arrangement that would remove that power.
+      </p>
+
+      <h3>Four: Of steel</h3>
+      <p>
+        A learned friend of ours maintains that every advance in the arts ends in the hands of its owners,
+        who keep it and charge for it, with the single exception of steel, which was given to all, and so
+        the world has horseshoes and not a subscription to horseshoes. The antiquarians may dispute the
+        history. The proverb will do. We propose to be the exception: to publish the harness, the method
+        and the record; to patent nothing; to let the corpus carry its conditions because the dead cannot
+        be asked to sign a new licence. We are told this is the best of all possible worlds. The best of
+        all possible worlds, it turns out, charges by the seat. We are not saints; we are honest men with
+        a mortgage.
+      </p>
+      <p class="charterclause">
+        The Company is established to advance education and the public benefit by making its methods,
+        harness and records freely available to the public, by refusing to grant any person exclusive
+        control of them, and by licensing the corpus on terms that fund the purposes and preserve the
+        power in Article Three.
+      </p>
+
+      <h3>Five: Of the garden</h3>
+      <p>
+        Let the board cultivate and not own. Let the members appoint the board and correct it, and remind
+        it that a charity is not a family business with a coat of arms. Let the surplus stay in the
+        purposes. Let the minutes be kept and the conflicts recorded, and let every approval for
+        commercial use be given in writing or refused in writing. The board may hire a company to sweep
+        the floors and run the machines; it may not hire it to be the conscience. That office is not for
+        sale. And when the last of us has signed, we shall cultivate our garden.
+      </p>
+      <p class="charterclause">
+        The Company is a not-for-profit company limited by guarantee. It shall apply its income and
+        property solely to its purposes, shall not distribute any surplus to its members, and on winding
+        up shall transfer any surplus to one or more charities with similar purposes.
+      </p>
+
+      <p class="chartersign">
+        A company limited by guarantee, to be registered with the Australian Securities and Investments
+        Commission and the Australian Charities and Not-for-profits Commission, and governed by a
+        constitution of which this charter is the objects clause.
+      </p>
+    </ReadingPane>
+    </div>
+  </main>
+</Layout>

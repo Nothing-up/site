@@ -1,0 +1,13 @@
+---
+// The provider ballot page (16 November): public to a provider with its ballot key. No dashboard login is
+// needed; the key opens only that provider's credits and votes. Justin's side stays on S5.
+import Layout from '../layouts/Layout.astro';
+import ProviderChamber from '../components/islands/ProviderChamber';
+---
+
+<Layout>
+  <main id="main-content">
+    <h1>Provider chamber <span class="q">verified compute buys voice, not money; a vote costs votes² credits</span></h1>
+    <ProviderChamber client:load publicPage />
+  </main>
+</Layout>

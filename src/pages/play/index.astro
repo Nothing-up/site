@@ -1,0 +1,126 @@
+---
+// /play: the games (27 November 2026), listed from src/game/registry.ts. Most were designed by children answering five
+// questions (src/game/README.md has the interview); a new one is `pnpm new-game <id> "<Title>"`.
+import Layout from '../../layouts/Layout.astro';
+import { GAMES } from '@thorp/games/registry';
+
+// Each game's plate (2 December, the UI audit's fourth round: the cards were plain text where every other index on the
+// site is carved): a picture the game already draws, so nothing is made for the index. The Harbour uses Inky's night
+// sky, as its own sea does.
+const PLATES: Record<string, string> = {
+  drake: '/art/drake-rts/hero-armada.webp',
+  'masaq-risk': '/art/masaq-reach.webp',
+  'rock-giant': '/art/rockgiant/title.webp',
+  kraken: '/art/kraken/deep.webp',
+  harbour: '/art/kraken/sky.webp',
+};
+---
+
+<Layout carved app title="Games — Nothing Up" description="The games: Drake's World, Rock Giant, Inky the Kraken and the rest, most of them designed by children.">
+  <main id="main-content" class="playpage">
+    <h1>Games <span class="q">most of them designed by children answering five questions. They all run on one small engine, so a new one is quick to add.</span></h1>
+    <ul class="games">
+      {GAMES.map((g) => (
+        <li>
+          <a href={g.href} class="bay field">
+            {PLATES[g.id] ? <span class="gameplate"><img src={PLATES[g.id]} alt="" loading="lazy" decoding="async" /></span> : null}
+            <b>{g.title}</b>
+            <span class="ages">for {g.ages}</span>
+            <span class="blurb">{g.blurb}</span>
+            <span class="go">Play {g.title} →</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <section class="keep" id="keep">
+      <h2>Keep my things safe</h2>
+      <p>Gems, stickers, best times, drawings, recorded voices and made levels are kept in this browser only. A browser can clear them, so save them as a file now and then, and load the file back here (on this device or another) if they ever go.</p>
+      <p class="homescreen" hidden>On an iPad or iPhone, the safest place for the games is the home screen: tap <b>Share</b>, then <b>Add to Home Screen</b>. They then open full screen, work offline, and Safari will not clear their things.</p>
+      <p class="keep-row">
+        <button type="button" class="tc-btn" id="keep-save">Save my things</button>
+        <label class="tc-btn keep-load">Load my things<input type="file" id="keep-file" accept="application/json,.json" hidden /></label>
+        <span id="keep-note" role="status"></span>
+      </p>
+    </section>
+    <p class="saveall" id="saveall" hidden>
+      <button type="button" class="tc-btn" id="saveall-btn">Save all plays</button>
+      <span id="saveall-note"></span>
+    </p>
+  </main>
+</Layout>
+
+<script>
+  // the playtest kit: every game's plays kept in this browser, handed over as one file (src/game/README.md); and a
+  // child's things (gems, stickers, drawings, voices) saved and loaded as a file (engine/keep.ts). Wired on every
+  // astro:page-load, since the site moves between pages without reloading them.
+  import { allPlays, dayStamp, downloadPlays } from '@thorp/games/engine/plays';
+  import { countThings, loadThings, safariTab, saveThings } from '@thorp/games/engine/keep';
+  import { offlineGames } from '@thorp/games/engine/offline';
+
+  offlineGames();
+
+  async function showKept() {
+    const note = document.getElementById('keep-note');
+    if (!note) return;
+    const n = await countThings().catch(() => 0);
+    note.textContent = n ? `${n} thing${n === 1 ? '' : 's'} kept in this browser.` : 'Nothing kept in this browser yet.';
+  }
+
+  function wire() {
+    const saveall = document.getElementById('saveall');
+    if (!saveall || saveall.dataset.wired) return;
+    saveall.dataset.wired = '1';
+    const plays = allPlays();
+    if (plays.length) {
+      const games = new Set(plays.map((p) => p.game)).size;
+      saveall.hidden = false;
+      document.getElementById('saveall-note')!.textContent = `${plays.length} play${plays.length === 1 ? '' : 's'} of ${games} game${games === 1 ? '' : 's'} kept in this browser, to send for tuning.`;
+      document.getElementById('saveall-btn')!.addEventListener('click', () => downloadPlays(allPlays(), `all-plays-${dayStamp()}.json`));
+    }
+    for (const p of document.querySelectorAll<HTMLElement>('.keep .homescreen')) p.hidden = !safariTab();
+    void showKept();
+    document.getElementById('keep-save')!.addEventListener('click', () => { void saveThings(); });
+    const file = document.getElementById('keep-file') as HTMLInputElement;
+    file.addEventListener('change', async () => {
+      const f = file.files?.[0];
+      file.value = '';
+      if (!f) return;
+      const note = document.getElementById('keep-note')!;
+      try {
+        const n = await loadThings(f);
+        note.textContent = `Loaded ${n} thing${n === 1 ? '' : 's'}. They are in the games now.`;
+      } catch (e) {
+        note.textContent = e instanceof Error ? e.message : 'That file could not be read.';
+      }
+    });
+  }
+
+  document.addEventListener('astro:page-load', wire);
+  wire();
+</script>
+
+<style>
+  .playpage { padding: 12px 16px 24px; max-width: 1100px; margin: 0 auto; }
+  .playpage h1 { margin: 0 0 14px; font-size: var(--fs-xl, 22px); }
+  .playpage h1 .q { display: block; font-size: var(--fs-sm, 13px); font-weight: 400; opacity: .8; }
+  .games { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  /* the carved frame is the kit's .bay and .field (styles/carving.css); the card adds its plate and its words */
+  .games a { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 12px 14px 16px; text-decoration: none; color: inherit; }
+  .games .gameplate { display: block; margin: -2px -4px 6px; aspect-ratio: 16 / 9; overflow: hidden; background: var(--black, #000); border-bottom: 1px solid var(--line, rgba(200,170,110,.35)); }
+  .games .gameplate img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .games b { font-family: var(--display); font-size: var(--fs-2xl, 22px); font-weight: var(--fw-medium, 500); }
+  .games .ages { font-size: 12px; opacity: .7; }
+  .games .blurb { font-size: 14px; line-height: 1.45; flex: 1; }
+  .games .go { font-weight: 600; font-size: 14px; }
+  .saveall { margin-top: 18px; display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; font-size: 13px; opacity: .9; }
+  .saveall[hidden] { display: none; }
+  .keep { margin-top: 28px; padding: 16px; border-radius: 12px; border: 1px solid var(--line, rgba(200,170,110,.35)); }
+  .keep h2 { margin: 0 0 8px; font-size: 18px; }
+  .keep p { font-size: 14px; line-height: 1.5; margin: 0 0 10px; }
+  .keep .homescreen[hidden] { display: none; }
+  .keep-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .keep-load { cursor: pointer; }
+  #keep-note { font-size: 13px; opacity: .85; }
+</style>
+
+

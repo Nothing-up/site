@@ -1,0 +1,30 @@
+---
+// One room of the Library at its own address (12 December 2026): /library/knowledge/history. The room's books, its
+// bookcases and sources, with the filters (LibraryRoom.tsx). The rooms are the tree's (ships/library/tree-v1.json,
+// written by backend/scripts/make/library_tree.py export), so a room added there gets its page.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import Layout from '../../../layouts/Layout.astro';
+import LibraryRoom from '../../../components/islands/LibraryRoom';
+import Reader from '../../../components/Reader.astro';
+
+type Tree = { wings: { key: string; name: string; rooms: { key: string; name: string }[] }[] };
+// (getStaticPaths runs before the page's own script, so each reads the document itself; `astro dev` and `astro build`
+// both run in frontend/, and the document sits in the repository's ships/library)
+const read = (): Tree => JSON.parse(readFileSync(join(process.cwd(), 'src', 'data', 'library', 'tree-v1.json'), 'utf8'));
+
+export function getStaticPaths() {
+  const doc: Tree = JSON.parse(readFileSync(join(process.cwd(), 'src', 'data', 'library', 'tree-v1.json'), 'utf8'));
+  return doc.wings.flatMap((w) => w.rooms.map((r) => ({ params: { wing: w.key, room: r.key } })));
+}
+
+const { wing, room } = Astro.params as { wing: string; room: string };
+const w = read().wings.find((x) => x.key === wing);
+const r = w?.rooms.find((x) => x.key === room);
+---
+<Layout carved title={`${r?.name || room}: a room of ${w?.name || wing} — the Library — Nothing Up`}>
+  <main id="main-content">
+    <LibraryRoom client:load wingKey={wing} roomKey={room} wingName={w?.name} roomName={r?.name} roomAbout={r?.about} />
+  </main>
+  <Reader />
+</Layout>

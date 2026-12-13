@@ -1,0 +1,52 @@
+---
+// Masaq' Reach's sub-paths under /orbitals/masaq: the Models view, its size bands and the embeddings ontology
+// beneath it (/models/embeddings, 15 November), and one page per house. /embeddings stays as the old address. /masaq/... and /labs/... stay as aliases; the islands read the route.
+import Layout from '../../../layouts/Layout.astro';
+import Labs from '../../../components/islands/Labs';
+import LabPage from '../../../components/islands/LabPage';
+import ForumPage from '../../../components/islands/ForumPage';
+import labData from '../../../data/labs.json';
+import factionRegistry from '../../../data/faction-registry.json';
+import groupingsData from '../../../data/groupings.json';
+import { ALL_BAND_ROUTE_KEYS } from '../../../scripts/views/bands';
+// the houses come from frontend/src/data/labs.json, written from thorp.labs.listed() by
+// `python -m thorp.dash.lab_keys`: the cards and the routes are one list, so a card cannot link a
+// missing page (12 November: the houses left thorp/labs.py for s4.labs)
+export function getStaticPaths() {
+  const houses = labData.houses as [string, string][];
+  const registry = (factionRegistry.factions as { country: string }[]).map((f) => f.country);
+  const paths: string[] = [
+    'countries', 'factions', 'hub', 'labs', 'research', 'models', 'models/embeddings', 'embeddings',
+    // the Reach's calendar of the groupings' events (21 November)
+    'calendar',
+    // the forum pages (17 November, Justin: "for each of the forums we need a forum page"): the index and
+    // one page a grouping, under the factions view
+    'forum',
+    // a country's pages (13 November): /us, /us/labs, /us/research, /us/models; The Hub is not a country
+    ...[...new Set([...houses.map(([country]) => country), ...registry])].filter((cc) => cc !== 'hub').flatMap((cc) => [cc, `${cc}/labs`, `${cc}/icons`, `${cc}/research`, `${cc}/education`, `${cc}/models`, `${cc}/startups`, `${cc}/commercials`, `${cc}/vendors`, `${cc}/legal`]),
+    ...houses.map(([country, key]) => `${country}/${key}`),
+    ...houses.map(([country, key]) => `${country}/${key}/models`),
+  ];
+  for (const band of ALL_BAND_ROUTE_KEYS) paths.push(`models/${band}`);
+  // a forum page for each grouping, and the unaligned last
+  // and its three views (21 November, Justin: "a tab for meetings/conferences ... a tab for overview and then a tab
+  // for the market breakdown"): the overview at the forum's own address, /meetings and /trade beside it
+  // every grouping in the seed (21 November: the trade agreements and alliances joined the forums), and the Ungrouped last
+  for (const f of [...(groupingsData.alliances as { key: string }[]).map((a) => a.key), 'unaligned']) paths.push(`forum/${f}`, `forum/${f}/meetings`, `forum/${f}/trade`);
+  return paths.map((path) => ({ params: { path } }));
+}
+// the forum's own addresses (forum, forum/<alliance>, its meetings and trade) are the only ones the forum view shows
+const here = String(Astro.params.path || '');
+const isForum = here === 'forum' || here.startsWith('forum/');
+---
+
+{/* Each view reads the address once, when it loads, and shows itself or nothing (useRoute), so a page mounts only the
+    views its address can show (2 December, the UI audit's fourth round: every country and lab page loaded the forum's
+    pages, meetings and agreements, about 370 KB, for nothing). The forum's addresses get the forum; the rest get the
+    labs and a lab's own page. The labs view stays on both, as it was. */}
+<Layout carved>
+  <main id="main-content">
+    <Labs client:load />
+    {isForum ? <ForumPage client:load /> : <LabPage client:load />}
+  </main>
+</Layout>

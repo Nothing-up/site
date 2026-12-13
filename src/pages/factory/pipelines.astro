@@ -1,0 +1,15 @@
+---
+// Content & Regional Shard Pipelines Studio (/factory/pipelines).
+// Logged-in builders compose regional or custom domain pipelines and push tokenised `.npy` + `.bytes` tar chunks
+// straight into Hugging Face shard buckets (`hf://buckets/...`).
+import Layout from '../../layouts/Layout.astro';
+import FactoryModes from '../../components/FactoryModes.astro';
+import { PipelinesStudio } from '@nothingup/factory-ui';
+---
+
+<Layout carved title="Pipelines — The Factory — Nothing Up">
+  <FactoryModes current="pipelines" />
+  <main id="main-content">
+    <PipelinesStudio client:load />
+  </main>
+</Layout>

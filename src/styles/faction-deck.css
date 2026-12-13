@@ -1,0 +1,23 @@
+/* The faction dossier deck (16 November): seven cards in the popout, one selected and expanded below. */
+.factdeck { margin-top: 14px; }
+.factdeckpanel { margin-top: 9px; padding: 13px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); max-height: 48vh; overflow: auto; }
+.factdeckbody p { margin: 7px 0; }
+.factdeckstats { display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: 1px; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; background: var(--line); margin: 0 0 9px; }
+.factdeckstats > div { background: var(--raise); padding: 8px 9px; }
+.factdeckstats b { display: block; font-size: 1.2em; font-variant-numeric: tabular-nums; }
+.factdeckstats span { display: block; margin-top: 2px; font-size: .7em; line-height: 1.25; color: var(--muted); }
+.factdeckread p { margin: 6px 0; }
+.factdecknote { margin: 8px 0 3px; }
+.factdecknote summary { cursor: pointer; color: var(--accent); font-size: .8em; }
+.factdecknote summary span { color: var(--muted); margin-inline-start: 6px; }
+.factdecknote p { font-size: .92em; }
+.factdeckbar { display: flex; height: 18px; border-radius: 4px; overflow: hidden; background: var(--raise); margin: 2px 0 10px; }
+.factdeckbar span { display: block; min-width: 2px; }
+.factdecklegend { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 4px 12px; list-style: none; padding: 0; margin: 0; font-size: .8em; }
+.factdecklegend li { display: flex; align-items: center; gap: 5px; color: var(--muted); }
+.factdecklegend i { width: 8px; height: 8px; border-radius: 2px; flex: none; }
+.factdecklegend b { color: var(--text); margin-inline-start: auto; }
+.factdecklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; font-size: .84em; }
+.factdecklist li { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--line); padding-bottom: 3px; }
+.factdecklist span { color: var(--muted); }
+.factionmodalbox { max-height: 88vh; overflow: auto; }

@@ -1,0 +1,2407 @@
+{
+ "_about": "One entry a forum: the overview paragraph for its page, and the trade within it relating to AI -- the chips, the models, the data centres and the energy -- one row a member, keyed by the country codes the Reach routes use. 17 November 2026, Justin: \"for each of the forums we need a forum page, so I can click on a forum and have an overview and the trade within that forum relating to AI, both in terms of chips, models, but antyhign else like data centres and energy\". The readings are ours, checked 17 November 2026; where a fact moves fast it is phrased to stay true. The facets beside each row -- the chips sub-category, the model sub-category, the data-centre power and the energy mix -- live in frontend/src/data/country-ai.json, one entry a country (17 November).",
+ "forums": {
+  "apec": {
+   "overview": "The Pacific's big forum: twenty-one economies from Santiago to Seoul, no tariffs of its own, and most of the world's AI supply chain inside it. When people say the chip supply chain is a Pacific thing, they mean this card — American design, Taiwanese fabrication, Korean memory, Japanese equipment, and the assembly, the ports and the data-centre capacity of everyone else.",
+   "chips": [
+    {
+     "cc": "us",
+     "note": "Nvidia and AMD design the leading AI accelerators, and US firms took 53% of world chip sales in 2025; Washington's licences decide who abroad may buy the H200 and MI325X.",
+     "src": [
+      {
+       "label": "SIA: 2026 State of the Industry Report (27 July 2026)",
+       "href": "https://www.semiconductors.org/2026-state-of-the-industry-report-historic-growth-amid-intensifying-global-competition/"
+      },
+      {
+       "label": "US Bureau of Industry and Security: Commerce revises licence review policy for semiconductors exported to China (13 January 2026)",
+       "href": "https://bis.gov/press-release/department-commerce-revises-license-review-policy-semiconductors-exported-china"
+      }
+     ]
+    },
+    {
+     "cc": "cn",
+     "note": "SMIC makes 7nm-class chips without EUV and Huawei's Ascend line runs on them; Beijing aims to lift advanced output from under 20,000 wafers to 100,000, though equipment curbs bite.",
+     "src": [
+      {
+       "label": "TrendForce (citing Nikkei): China reportedly aims to boost 7nm/5nm output fivefold (25 Feb 2026)",
+       "href": "https://www.trendforce.com/news/2026/02/25/news-china-reportedly-aims-to-boost-7nm-5nm-output-fivefold"
+      }
+     ]
+    },
+    {
+     "cc": "jp",
+     "note": "Japanese firms make almost 88% of coater/developers, Shin-Etsu and SUMCO lead in wafers, JSR and TOK in photoresist; Rapidus verified a 2nm prototype in Hokkaido in 2025.",
+     "src": [
+      {
+       "label": "US International Trade Administration: Japan Country Commercial Guide, Semiconductors (20 Nov 2025)",
+       "href": "https://trade.gov/country-commercial-guides/japan-semiconductors"
+      },
+      {
+       "label": "The Register: Japan's Rapidus says 2nm chip tech on track for 2027 (18 Jul 2025)",
+       "href": "https://www.theregister.com/on-prem/2025/07/18/japans-rapidus-says-2nm-chip-tech-on-track-for-2027/1407362"
+      }
+     ]
+    },
+    {
+     "cc": "kr",
+     "note": "SK hynix and Samsung shipped about 79% of the high-bandwidth memory every AI accelerator reads from, SK hynix alone 62% in mid-2025.",
+     "src": [
+      {
+       "label": "Counterpoint Research: Q2 2025 HBM market shipments share (24 Sep 2025)",
+       "href": "https://counterpointresearch.com/cn/insights/2025-q2-hbm-market-shipments-share"
+      }
+     ]
+    },
+    {
+     "cc": "tw",
+     "note": "TSMC makes nearly every leading AI accelerator, Nvidia's Blackwell included, and the CoWoS packaging around it; 74% of its wafer revenue is at 7nm and below.",
+     "src": [
+      {
+       "label": "Tom's Hardware (Counterpoint data): Why TSMC grew four times faster than its foundry rivals in 2025 (6 Apr 2026)",
+       "href": "https://www.tomshardware.com/tech-industry/why-tsmc-grew-four-times-faster-than-its-foundry-rivals-in-2025"
+      }
+     ]
+    },
+    {
+     "cc": "ca",
+     "note": "IBM's Bromont plant in Quebec, one of North America's largest, assembles and tests chips with Ottawa's backing; Canadian-founded Tenstorrent keeps its largest design office in Toronto.",
+     "src": [
+      {
+       "label": "IBM Canada: IBM, Government of Canada, Government of Quebec sign agreements to strengthen Canada's semiconductor industry (26 April 2024)",
+       "href": "https://canada.newsroom.ibm.com/2024-04-26-IBM,-Government-of-Canada,-Government-of-Quebec-Sign-Agreements-to-Strengthen-Canadas-Semiconductor-Industry"
+      },
+      {
+       "label": "BetaKit: Tenstorrent secures $1.5 billion USD at $6.2-billion valuation (19 October 2026)",
+       "href": "https://betakit.com/tenstorrent-secures-1-5-billion-usd-at-6-2-billion-valuation-to-challenge-gpu-dominance/"
+      }
+     ]
+    },
+    {
+     "cc": "au",
+     "note": "The world's biggest lithium miner (92,000 of 290,000 tonnes in 2025) and a rare-earths supplier, tied to US buyers by the October 2025 critical-minerals framework.",
+     "src": [
+      {
+       "label": "USGS: Mineral Commodity Summaries 2026, Lithium (Feb 2026)",
+       "href": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-lithium.pdf"
+      },
+      {
+       "label": "The White House: United States-Australia Framework for Securing of Supply in the Mining and Processing of Critical Minerals and Rare Earths (20 Oct 2025)",
+       "href": "https://www.whitehouse.gov/briefings-statements/2025/10/united-states-australia-framework-for-securing-of-supply-in-the-mining-and-processing-of-critical-minerals-and-rare-earths/"
+      }
+     ]
+    },
+    {
+     "cc": "sg",
+     "note": "Micron's US$7bn HBM packaging plant (first output early 2027) and Silicon Box's chiplet factory at Tampines make the island a packaging hub for AI chips.",
+     "src": [
+      {
+       "label": "The Star: Micron strengthens Singapore footprint with US$24bil investment in AI-driven manufacturing (7 Nov 2026)",
+       "href": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/11/07/micron-strengthens-singapore-footprint-with-us24bil-investment-in-ai-driven-manufacturing"
+      },
+      {
+       "label": "EDB Singapore: Silicon Box launches world's most advanced semiconductor interconnection facility in Singapore (20 Jul 2023)",
+       "href": "https://www.edb.gov.sg/en/news-and-insights/silicon-box-launches-world-most-advanced-semiconductor-interconnection-facility-in-singapore"
+      }
+     ]
+    },
+    {
+     "cc": "mx",
+     "note": "Skyworks assembles and tests RF chips in Mexicali; there is no fab yet, and Plan México names semiconductors a strategic sector, aiming to double chip exports by 2030.",
+     "src": [
+      {
+       "label": "Skyworks: Global operations, Mexicali, Baja California (accessed 21 November 2026)",
+       "href": "https://www.skyworksinc.com/Operations"
+      },
+      {
+       "label": "Milken Institute: From maquiladoras to microchips, expanding Mexico's semiconductor manufacturing (4 June 2025)",
+       "href": "https://milkeninstitute.org/article/maquiladoras-microchips-expanding-mexicos-semiconductor-manufacturing"
+      }
+     ]
+    },
+    {
+     "cc": "nz",
+     "note": "No chip industry: New Zealand buys its silicon and aims to be a 'sophisticated adopter', offering clean power instead, as AWS's wind-backed Auckland region shows.",
+     "src": [
+      {
+       "label": "RNZ: Government unveils its first-ever national artificial intelligence strategy (8 Jul 2025)",
+       "href": "https://www.rnz.co.nz/news/top/566320/government-unveils-its-first-ever-national-artificial-intelligence-strategy"
+      },
+      {
+       "label": "AWS: AWS Asia Pacific (New Zealand) Region is now open (2025)",
+       "href": "https://aws.amazon.com/local/new-zealand/"
+      }
+     ]
+    },
+    {
+     "cc": "hk",
+     "note": "A free-port chip exchange: over half of China's chip imports pass through Hong Kong, and MRDI's Yuen Long pilot lines are starting on silicon carbide and gallium nitride.",
+     "src": [
+      {
+       "label": "The Next Web (Bloomberg review of official data): Hong Kong becomes China's AI chip trade hub (4 Jul 2026)",
+       "href": "https://thenextweb.com/news/hong-kong-china-ai-chip-trade-hub"
+      },
+      {
+       "label": "Semiconductor Today: Hong Kong MRDI pilot lines for wide-bandgap chips (19 Oct 2026)",
+       "href": "https://semiconductor-today.com/news_items/2026/oct/mrdi-191026.shtml"
+      }
+     ]
+    },
+    {
+     "cc": "id",
+     "note": "Small for now: one assembly-and-test plant in Batam and a few chip-design firms; a US$500m Batam project broke ground in October 2026, though key materials are still imported.",
+     "src": [
+      {
+       "label": "ANTARA: Indonesia boosts semiconductor sector to strengthen competitiveness (28 Jan 2026)",
+       "href": "https://en.antaranews.com/news/401918/indonesia-boosts-semiconductor-sector-to-strengthen-competitiveness"
+      },
+      {
+       "label": "The Star: US firms break ground on US$500 million semiconductor project in Batam (28 Oct 2026)",
+       "href": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/10/28/us-firms-break-ground-on-us500-million-semiconductor-project-in-batam"
+      }
+     ]
+    },
+    {
+     "cc": "my",
+     "note": "About 13% of the world's chip assembly, test and packaging; Intel's Penang advanced-packaging plant opens in 2026, and an Arm partnership aims at Malaysian-designed chips by 2030.",
+     "src": [
+      {
+       "label": "Malay Mail: Malaysia's chip ambitions, from assembly hub to semiconductor powerhouse (4 Sep 2026)",
+       "href": "https://www.malaymail.com/news/malaysia/2026/09/04/malaysias-chip-ambitions-from-assembly-hub-to-semiconductor-powerhouse/233222"
+      },
+      {
+       "label": "Tech Wire Asia: Intel Malaysia advanced packaging for AI chips (24 Sep 2026)",
+       "href": "https://techwireasia.com/2026/09/intel-malaysia-advanced-packaging-ai-chips/"
+      }
+     ]
+    },
+    {
+     "cc": "th",
+     "note": "A long-standing assembly and test base, with Infineon's new Samut Prakan power-module plant; the September 2026 national strategy prepares wafer production by 2030.",
+     "src": [
+      {
+       "label": "TNGlobal: Thailand unveils national semiconductor strategy, US$80 billion by 2050 (25 Sep 2026)",
+       "href": "https://technode.global/2026/09/25/thailand-semiconductor-strategy-80-billion-investment/"
+      }
+     ]
+    },
+    {
+     "cc": "vn",
+     "note": "Intel's largest assembly and test plant anywhere is in Ho Chi Minh City; Viettel broke ground on Vietnam's first domestic chip fab at Hoa Lac in January 2026.",
+     "src": [
+      {
+       "label": "Vietstock: Intel marks 20 years of Vietnam factory as largest in its network (13 Jun 2026)",
+       "href": "https://en.vietstock.vn/2026/06/intel-marks-20-years-of-vietnam-factory-as-largest-in-its-network-974-635542.htm"
+      },
+      {
+       "label": "TrendForce: Vietnam breaks ground on first domestic chip plant, trial production by 2027 (22 Jan 2026)",
+       "href": "https://www.trendforce.com/news/2026/01/22/news-vietnam-breaks-ground-on-first-domestic-chip-plant-reportedly-aims-trial-production-by-2027/"
+      }
+     ]
+    },
+    {
+     "cc": "ph",
+     "note": "A back-end base: semiconductors were about 32% of goods exports in 2024, mostly assembly and test for multinationals; design and fabrication remain harder to attract.",
+     "src": [
+      {
+       "label": "Philstar: Philippines among Southeast Asia's rising semiconductor hubs (Moody's) (3 Sep 2025)",
+       "href": "https://www.philstar.com/business/2025/09/03/2469958/philippines-among-southeast-asias-rising-semiconductor-hubs"
+      }
+     ]
+    },
+    {
+     "cc": "ru",
+     "note": "Baikal and MCST design processors at home, but foreign foundries stopped making them under sanctions in 2022; Baikal has sold 85,000 since 2012 and seeks a new foundry.",
+     "src": [
+      {
+       "label": "Notebookcheck: Baikal Electronics hits 85,000 processor milestone (5 May 2025)",
+       "href": "https://www.notebookcheck.net/Baikal-Electronics-hits-85-000-processor-milestone-as-new-microcontroller-goes-into-production.1010401.0.html"
+      },
+      {
+       "label": "Meduza: Foreign manufacturers stop delivering 'Russian' Baikal and Elbrus microchips to Russia (19 Dec 2022)",
+       "href": "https://meduza.io/en/news/2022/12/19/foreign-manufacturers-stop-delivering-russian-baikal-and-elbrus-microchips-to-russia"
+      }
+     ]
+    },
+    {
+     "cc": "cl",
+     "note": "No chips are made here, but Chile mines about a quarter of the world's copper and a fifth of its lithium, for the wiring, grids and batteries behind every data hall.",
+     "src": [
+      {
+       "label": "USGS National Minerals Information Center: Chile (2024 data)",
+       "href": "https://www.usgs.gov/centers/national-minerals-information-center/chile"
+      }
+     ]
+    },
+    {
+     "cc": "pe",
+     "note": "Nothing is fabricated here, but Peru mines about an eighth of the world's copper and ranks second in silver and zinc, metals the chip and power trades consume.",
+     "src": [
+      {
+       "label": "USGS National Minerals Information Center: Peru (2024 data)",
+       "href": "https://www.usgs.gov/centers/national-minerals-information-center/peru"
+      }
+     ]
+    },
+    {
+     "cc": "bn",
+     "note": "No chip industry: Brunei buys its silicon in; its industrial bet is Hengyi's refinery and petrochemical complex at Pulau Muara Besar.",
+     "src": [
+      {
+       "label": "ERIA: Energy Outlook and Saving Potential, Chapter 2 Brunei Darussalam",
+       "href": "https://www.eria.org/uploads/02-Chapter-2-Brunei-Darussalam.pdf"
+      }
+     ]
+    },
+    {
+     "cc": "pg",
+     "note": "No chip industry; what it has is copper and gold, with the nationally owned Ok Tedi mine producing 106,000 tonnes of copper in 2025.",
+     "src": [
+      {
+       "label": "Ok Tedi Mining: Ok Tedi reports strong 2025 performance results for PNG (22 Jan 2026)",
+       "href": "https://www.oktedi.com/?p=9692"
+      }
+     ]
+    }
+   ],
+   "models": [
+    {
+     "cc": "us",
+     "note": "Closed frontier: GPT, Claude and Gemini come from here, with a strong open line such as OpenAI's gpt-oss; China has closed the gap to a few points.",
+     "src": [
+      {
+       "label": "Stanford HAI: Inside the AI Index, 12 takeaways from the 2026 report (13 April 2026)",
+       "href": "https://hai.stanford.edu/news/inside-the-ai-index-12-takeaways-from-the-2026-report"
+      },
+      {
+       "label": "OpenAI: Introducing gpt-oss (5 August 2025)",
+       "href": "https://openai.com/index/introducing-gpt-oss/"
+      }
+     ]
+    },
+    {
+     "cc": "cn",
+     "note": "The open-weight lead: Alibaba's Qwen overtook Meta's Llama as the most-downloaded family on Hugging Face, with DeepSeek, Zhipu's GLM and Moonshot's Kimi close behind.",
+     "src": [
+      {
+       "label": "MIT Technology Review: What's next for Chinese open-source AI (12 Feb 2026)",
+       "href": "https://www.technologyreview.com/2026/02/12/1132811/whats-next-for-chinese-open-source-ai/"
+      },
+      {
+       "label": "The Decoder: China captured the global lead in open-weight AI development during 2025, Stanford analysis shows (10 Jan 2026)",
+       "href": "https://the-decoder.com/china-captured-the-global-lead-in-open-weight-ai-development-during-2025-stanford-analysis-shows/"
+      }
+     ]
+    },
+    {
+     "cc": "jp",
+     "note": "NTT's tsuzumi 2, built from scratch, runs on a single GPU, and Preferred Networks' PLaMo 2 8B matches its own earlier 100B model in Japanese.",
+     "src": [
+      {
+       "label": "NTT: Launch of tsuzumi 2 (20 Oct 2025)",
+       "href": "https://group.ntt/en/newsrelease/2025/10/20/251020a.html"
+      },
+      {
+       "label": "arXiv (Preferred Networks): PLaMo 2 Technical Report (Sep 2025)",
+       "href": "https://arxiv.org/abs/2509.04897"
+      }
+     ]
+    },
+    {
+     "cc": "kr",
+     "note": "LG's Exaone 4.0 (32B, plus a 1.2B on-device model), SK Telecom and Upstage, maker of Solar, are the three teams left in the national foundation-model programme.",
+     "src": [
+      {
+       "label": "Korea Times: Naver Cloud, NC AI cut from national AI foundation model race (15 Jan 2026)",
+       "href": "https://www.koreatimes.co.kr/business/tech-science/20260115/naver-cloud-nc-ai-cut-from-national-ai-foundation-model-race"
+      },
+      {
+       "label": "LG AI Research: EXAONE 4.0 release (15 Jul 2025)",
+       "href": "https://www.lgresearch.ai/blog/view?seq=576"
+      }
+     ]
+    },
+    {
+     "cc": "tw",
+     "note": "TAIDE, the state's Traditional Chinese model from the NSTC and NCHC, is now an 8B built on Llama 3.1, downloaded over 170,000 times.",
+     "src": [
+      {
+       "label": "TechNews (Taiwan): TAIDE 8B launched (13 Feb 2025)",
+       "href": "https://technews.tw/2025/02/13/taide-8b-launched/"
+      }
+     ]
+    },
+    {
+     "cc": "ca",
+     "note": "Cohere builds closed enterprise models; its Command A runs Ottawa's CANChat, and in October 2026 the government agreed to take a stake of up to C$1.6bn.",
+     "src": [
+      {
+       "label": "The Logic: Cohere's Command A integrated into CANChat (5 February 2026)",
+       "href": "https://thelogic.co/news/cohere-federal-government-contract-canchat-ai/"
+      },
+      {
+       "label": "The Logic: Cohere raises up to $7 billion, Ottawa to invest up to $1.6 billion (29 October 2026)",
+       "href": "https://thelogic.co/news/cohere-raises-7-billion-ai/"
+      }
+     ]
+    },
+    {
+     "cc": "au",
+     "note": "Research-led, with young builders such as Melbourne's Maincode, whose Matilda foundation model was trained in Australia; no frontier lab or open-weights family yet.",
+     "src": [
+      {
+       "label": "Information Age (ACS): Maincode debuts Matilda AI after ditching 'sovereign' label (15 Oct 2025)",
+       "href": "https://ia.acs.org.au/article/2025/maincode-debuts-matilda-ai-after-ditching--sovereign--label.html"
+      }
+     ]
+    },
+    {
+     "cc": "sg",
+     "note": "AI Singapore's SEA-LION: open weights tuned for Southeast Asian languages; Qwen-SEA-LION-v4 (November 2025), built on Qwen3-32B, leads SEA-HELM among open models under 200B.",
+     "src": [
+      {
+       "label": "Alibaba Cloud: Alibaba's Qwen powers AI Singapore's latest LLM (24 Nov 2025)",
+       "href": "https://www.alibabacloud.com/press-room/alibaba-qwen-powers-ai-singapore-latest-llm"
+      }
+     ]
+    },
+    {
+     "cc": "mx",
+     "note": "No frontier lab yet; the state's AI Factory builds public-service tools, and the Coatlicue supercomputer at IPN Zacatenco, due within two years, will train models for health, farming and security.",
+     "src": [
+      {
+       "label": "Infobae: La primera fábrica de IA en México tendrá la supercomputadora más poderosa de América Latina (5 May 2026)",
+       "href": "https://www.infobae.com/mexico/2026/05/05/la-primera-fabrica-de-ia-en-mexico-tendra-la-supercomputadora-mas-poderosa-de-america-latina-y-servira-para-estos-fines/"
+      },
+      {
+       "label": "Mexico News Daily: Mexico's ambitious AI project set to launch (30 July 2025)",
+       "href": "https://mexiconewsdaily.com/business/mexicos-ambitious-ai-project-set-to-launch/"
+      }
+     ]
+    },
+    {
+     "cc": "nz",
+     "note": "No model family by design: the 2025 strategy backs adoption, while Te Hiku Media's te reo Māori speech models, 92% accurate, show what local data can do.",
+     "src": [
+      {
+       "label": "RNZ: Government unveils its first-ever national artificial intelligence strategy (8 Jul 2025)",
+       "href": "https://www.rnz.co.nz/news/top/566320/government-unveils-its-first-ever-national-artificial-intelligence-strategy"
+      },
+      {
+       "label": "NVIDIA Blog: Māori Speech AI Model Helps Preserve and Promote New Zealand Indigenous Language (16 Jan 2024)",
+       "href": "https://blogs.nvidia.com/blog/te-hiku-media-maori-speech-ai/"
+      }
+     ]
+    },
+    {
+     "cc": "hk",
+     "note": "HKGAI V1, a DeepSeek-based model from the HKUST-led research centre, serves government desks; Zhipu and MiniMax listed on the Hong Kong exchange in January 2026.",
+     "src": [
+      {
+       "label": "Hong Kong Government (LegCo reply): HKGAI V1 and HKPilot (2 Apr 2025)",
+       "href": "https://www.info.gov.hk/gia/general/202504/02/P2025040200265.htm"
+      },
+      {
+       "label": "Caixin Global: Chinese AI startup MiniMax pops in Hong Kong debut (9 Jan 2026)",
+       "href": "https://www.caixinglobal.com/2026-01-09/chinese-ai-startup-minimax-pops-in-hong-kong-debut-102402143.html"
+      }
+     ]
+    },
+    {
+     "cc": "id",
+     "note": "Sahabat-AI from GoTo and Indosat: open Indonesian models up to 70 billion parameters, speaking Javanese, Sundanese, Balinese and Batak as well as Bahasa Indonesia.",
+     "src": [
+      {
+       "label": "GoTo: Sahabat-AI gets smarter, Indosat and GoTo launch new 70-billion parameter model (2 Jun 2025)",
+       "href": "https://www.gotocompany.com/en/news/press/sahabat-ai-gets-smarter-indosat-and-goto-launch-new-70-billion-parameter-model-with-multilingual-chat-service"
+      }
+     ]
+    },
+    {
+     "cc": "my",
+     "note": "YTL AI Labs' ILMU, built with Universiti Malaya and served through a closed API since August 2025; Mesolitica's open MaLLaM Malay models came first.",
+     "src": [
+      {
+       "label": "W.Media: ILMU, deep dive into Malaysia's first homegrown LLM with Prof Chan (25 Sep 2025)",
+       "href": "https://w.media/ilmu-deep-dive-into-malaysias-first-homegrown-llm-with-prof-chan/"
+      },
+      {
+       "label": "The Edge Malaysia: ILMUchat launch (25 Jun 2026)",
+       "href": "https://theedgemalaysia.com/node/808329"
+      }
+     ]
+    },
+    {
+     "cc": "th",
+     "note": "SCB 10X's open Typhoon family, built on Gemma, and NSTDA's national ThaiLLM (8B and 30B, April 2026), which carries Typhoon, OpenThaiGPT and Pathumma variants.",
+     "src": [
+      {
+       "label": "Google DeepMind Gemmaverse: Typhoon",
+       "href": "https://deepmind.google/models/gemma/gemmaverse/typhoon/"
+      },
+      {
+       "label": "The Nation: ThaiLLM launched to strengthen Thailand's national AI capacity (20 Apr 2026)",
+       "href": "https://www.nationthailand.com/business/tech/40065259"
+      }
+     ]
+    },
+    {
+     "cc": "vn",
+     "note": "Viettel's VT-Super-120B, a Vietnamese model on NVIDIA's open Nemotron 3 Super (May 2026), follows VinAI's open PhoBERT and PhoGPT; Qualcomm bought VinAI's generative-AI arm in 2025.",
+     "src": [
+      {
+       "label": "Nhan Dan: Viettel trains a large-scale Vietnamese AI model (4 Jun 2026)",
+       "href": "https://nhandan.vn/viettel-huan-luyen-mot-mo-hinh-ai-tieng-viet-quy-mo-lon-post967012.html"
+      },
+      {
+       "label": "Qualcomm: Qualcomm expands generative AI capabilities with acquisition of VinAI division (Apr 2025)",
+       "href": "https://www.qualcomm.com/news/releases/2025/04/qualcomm-expands-generative-ai-capabilities-with-acquisition-of-"
+      }
+     ]
+    },
+    {
+     "cc": "ph",
+     "note": "No national family yet: DOST's new AI centre, NAICRI (February 2026), bets on a sovereign Filipino dataset rather than a race to build large models.",
+     "src": [
+      {
+       "label": "GMA News: DOST launches AI research hub, says PH not behind in AI adaptation (26 Feb 2026)",
+       "href": "https://www.gmanetwork.com/news/scitech/science/978046/dost-launches-ai-research-hub-says-ph-not-behind-in-ai-adaptation/story"
+      }
+     ]
+    },
+    {
+     "cc": "ru",
+     "note": "Yandex's YandexGPT 5 and Sber's GigaChat serve the Russian market; Sber opened GigaChat Lightning and Ultra Preview weights under the MIT licence in November 2025.",
+     "src": [
+      {
+       "label": "Yandex Cloud: YandexGPT 5 available in Yandex Cloud (25 Feb 2025)",
+       "href": "https://yandex.cloud/ru-kz/blog/posts/2025/02/yandex-gpt-5-0"
+      },
+      {
+       "label": "IT Brief UK: Sber unveils open-source AI suite for Russian-language media (21 Nov 2025)",
+       "href": "https://itbrief.co.uk/story/sber-unveils-open-source-ai-suite-for-russian-language-media"
+      }
+     ]
+    },
+    {
+     "cc": "cl",
+     "note": "CENIA's Latam-GPT, launched in February 2026 with more than 30 institutions across the region, is an open-weights model trained on Latin American text for about US$550,000.",
+     "src": [
+      {
+       "label": "Marca Chile: América Latina ya cuenta con su primer modelo de inteligencia artificial (10 February 2026)",
+       "href": "https://www.marcachile.cl/en/america-latina-ya-cuenta-con-su-primer-modelo-de-inteligencia-artificial/"
+      },
+      {
+       "label": "European Commission, Open Source Observatory: Chile launches open-source AI model Latam-GPT (2026)",
+       "href": "https://interoperable-europe.ec.europa.eu/collection/open-source-observatory-osor/news/chile-launches-open-source-ai-model-latam-gpt"
+      }
+     ]
+    },
+    {
+     "cc": "pe",
+     "note": "No national model yet; a Peruvian, Omar Flórez, led Latam-GPT's technical work, and the 2025 regulation of Law 31814 sets a promotion-first, risk-based frame for AI.",
+     "src": [
+      {
+       "label": "El Peruano: Lanzan modelo de inteligencia artificial LatamGPT con el contexto latinoamericano (11 February 2026)",
+       "href": "https://elperuano.pe/noticia/288984-lanzan-modelo-de-inteligencia-artificial-latamgpt-con-el-contexto-latinoamericano"
+      },
+      {
+       "label": "CMS: AI laws and regulation in Peru (expert guide)",
+       "href": "https://cms.law/en/int/expert-guides/ai-regulation-scanner/peru"
+      }
+     ]
+    },
+    {
+     "cc": "bn",
+     "note": "None of its own yet, but Digital Brunei 2030 (June 2026) plans a Brunei-context national large language model, under AITI's 2025 AI ethics guide.",
+     "src": [
+      {
+       "label": "Asia News Network: Digital Brunei 2030 roadmap launched (4 Jun 2026)",
+       "href": "https://asianews.network/?p=278553"
+      },
+      {
+       "label": "AITI: Guide on Artificial Intelligence Governance and Ethics for Brunei Darussalam (11 Apr 2025)",
+       "href": "https://www.aiti.gov.bn/news/2025/guide-on-artificial-intelligence-governance-and-ethics-for-brunei-darussalam/"
+      }
+     ]
+    },
+    {
+     "cc": "pg",
+     "note": "No models of its own; a draft national sovereign digital and AI strategy (March 2026) plans to run AI on national rails such as SevisPass.",
+     "src": [
+      {
+       "label": "PNG Department of ICT: PNG releases draft National Sovereign Digital Transformation and AI Strategy for public consultation (24 Mar 2026)",
+       "href": "https://www.ict.gov.pg/png-releases-draft-national-sovereign-digital-transformation-and-ai-strategy-for-public-consultation/"
+      }
+     ]
+    }
+   ],
+   "datacentres": [
+    {
+     "cc": "us",
+     "note": "The world's largest buildout: about 47 GW live, 94% of the Americas' total, and a record pipeline under construction led by Northern Virginia and West Texas.",
+     "src": [
+      {
+       "label": "Cushman & Wakefield: Americas Data Center Update, H1 2026 (14 September 2026)",
+       "href": "https://www.cushmanwakefield.com/es-cl/insights/americas-data-center-update"
+      },
+      {
+       "label": "Cushman & Wakefield: Americas data center market shifts to managed growth, H2 2025 (26 February 2026)",
+       "href": "https://www.cushmanwakefield.com/en/united-states/news/2026/02/americas-data-center-market-shifts-to-managed-growth"
+      },
+      {
+       "label": "Our World in Data, from Ember (2026): Share of electricity production by source, 2025 data (updated 30 June 2026)",
+       "href": "https://ourworldindata.org/grapher/share-elec-by-source"
+      }
+     ]
+    },
+    {
+     "cc": "cn",
+     "note": "About 32 GW at the end of 2025 and heading past 60 GW by 2030, steered by 'East Data, West Computing' to western hubs such as Ulanqab in Inner Mongolia.",
+     "src": [
+      {
+       "label": "Rystad Energy: China's data center capacity set to top 60 GW by 2030 (2026)",
+       "href": "https://www.rystadenergy.com/news/chinas-data-center-capacity-doubling-of-power"
+      },
+      {
+       "label": "Our World in Data (Ember and Energy Institute data): Share of electricity production by source, China 2025",
+       "href": "https://ourworldindata.org/grapher/share-elec-by-source.csv?v=1&csvType=filtered&useColumnShortNames=false&country=CHN~JPN~KOR~TWN~RUS~HKG&time=2023..latest"
+      }
+     ]
+    },
+    {
+     "cc": "jp",
+     "note": "Tokyo holds over 1 GW, a third of it in Inzai, but its planned power is allocated into the 2030s; the state steers new halls to Hokkaido and Kyushu.",
+     "src": [
+      {
+       "label": "Real Estate Asia (Cushman & Wakefield data): Tokyo data centre capacity grows 2% in H1 2025",
+       "href": "https://realestateasia.com/industrial/news/tokyo-data-centre-capacity-grows-2-in-h1"
+      },
+      {
+       "label": "JLL: Japan's data centre market expands beyond Tokyo and Osaka (23 Sep 2025)",
+       "href": "https://www.jll.com/en-jp/insights/japan-s-data-centre-market-expands-beyond-tokyo-and-osaka"
+      },
+      {
+       "label": "W.Media (Cushman & Wakefield APAC Data Centre Update H2 2025): Tokyo is 77% of Japan's operational stock (3 Mar 2026)",
+       "href": "https://w.media/?p=38245"
+      }
+     ]
+    },
+    {
+     "cc": "kr",
+     "note": "Seoul holds about 600 MW of halls, up 16% in 2025; SK and AWS are building an AI campus in Ulsan planned to reach 1 GW.",
+     "src": [
+      {
+       "label": "W.Media (Cushman & Wakefield APAC Data Centre Update H2 2025): North East Asia data center market enters AI-driven growth phase (3 Mar 2026)",
+       "href": "https://w.media/?p=38245"
+      },
+      {
+       "label": "W.Media: A closer look at South Korea's data center market in 2025 (1 Aug 2025)",
+       "href": "https://w.media/a-closer-look-at-south-koreas-data-center-market-in-2025/"
+      },
+      {
+       "label": "Our World in Data (Ember and Energy Institute data): Share of electricity production by source, South Korea 2025",
+       "href": "https://ourworldindata.org/grapher/share-elec-by-source.csv?v=1&csvType=filtered&useColumnShortNames=false&country=CHN~JPN~KOR~TWN~RUS~HKG&time=2023..latest"
+      }
+     ]
+    },
+    {
+     "cc": "tw",
+     "note": "Small at home, about 280 MW and mostly around Taipei, where the grid is tight; Taiwanese firms assemble about 90% of the world's AI servers.",
+     "src": [
+      {
+       "label": "W.Media: The rise of Taiwan, from semiconductor superpower to AI hub (9 Apr 2026)",
+       "href": "https://w.media/special-feature-the-rise-of-taiwan-from-semiconductor-superpower-to-ai-hub/"
+      },
+      {
+       "label": "Our World in Data (Ember and Energy Institute data): Share of electricity production by source, Taiwan 2025",
+       "href": "https://ourworldindata.org/grapher/share-elec-by-source.csv?v=1&csvType=filtered&useColumnShortNames=false&country=CHN~JPN~KOR~TWN~RUS~HKG&time=2023..latest"
+      }
+     ]
+    },
+    {
+     "cc": "ca",
+     "note": "About 1.4 GW live, chiefly in Quebec, Ontario and Alberta, with 3.5 to 4 GW announced; power is the binding constraint, and Hydro-Québec has proposed a dearer data-centre tariff.",
+     "src": [
+      {
+       "label": "BLG: Data centres in Canada, the current state (July 2026)",
+       "href": "https://www.blg.com/en/insights/2026/07/data-centres-in-canada-current-state"
+      },
+      {
+       "label": "BCG: Data centres are the new critical infrastructure. Does Canada want its own? (8 July 2026)",
+       "href": "https://www.bcg.com/publications/2026/data-centres-are-the-new-critical-infrastructure-does-canada-want-its-own"
+      },
+      {
+       "label": "Our World in Data, from Ember (2026): Share of electricity production by source, 2025 data (updated 30 June 2026)",
+       "href": "https://ourworldindata.org/grapher/share-elec-by-source"
+      }
+     ]
+    },
+    {
+     "cc": "au",
+     "note": "About 1.6 GW live across 163 sites; Sydney leads, but Melbourne's 10.7 GW pipeline now tops it, and Queensland, Tasmania and WA court the next wave.",
+     "src": [
+      {
+       "label": "W.Media: Australian DC pipeline reaches 26.8GW as development shifts beyond Sydney (30 Oct 2026)",
+       "href": "https://w.media/?p=44973"
+      },
+      {
+       "label": "Cushman & Wakefield: APAC data centre development pipeline hits record in 2025 (27 Mar 2026)",
+       "href": "https://www.cushmanwakefield.com/en/Singapore/news/2026/03/apac-data-centre-development-pipeline-hits-record-in-2025"
+      },
+      {
+       "label": "Our World in Data (Ember data): Share of electricity production by source, Australia, 2025",
+       "href": "https://ourworldindata.org/grapher/share-elec-by-source?country=AUS"
+      }
+     ]
+    },
+    {
+     "cc": "sg",
+     "note": "More than 70 data centres and about 1.4 GW, grown only by government allocation: at least 300 MW more from 2024, plus 200 MW for green-powered operators.",
+     "src": [
+      {
+       "label": "EDB Singapore: Singapore to expand data centre capacity by at least one third, pushes for green energy use (30 May 2024)",
+       "href": "https://www.edb.gov.sg/en/news-and-insights/singapore-to-expand-data-centre-capacity-by-at-least-one-third-pushes-for-green-energy-use"
+      },
+      {
+       "label": "Cushman & Wakefield: APAC data centre development pipeline hits record in 2025 (27 Mar 2026)",
+       "href": "https://www.cushmanwakefield.com/en/Singapore/news/2026/03/apac-data-centre-development-pipeline-hits-record-in-2025"
+      },
+      {
+       "label": "Our World in Data (Ember data): Share of electricity production by source, Singapore, 2025",
+       "href": "https://ourworldindata.org/grapher/share-elec-by-source?country=SGP"
+      }
+     ]
+    },
+    {
+     "cc": "mx",
+     "note": "About 279 MW live, nearly three-quarters in Querétaro, where ODATA energised a 200 MW campus in 2025; a grid running near its limits is the brake.",
+     "src": [
+      {
+       "label": "The Rio Times: Mexico's data centers and the power grid, citing MEXDC and SENER (13 August 2026)",
+       "href": "https://www.riotimesonline.com/mexico-data-centers-power-grid-tmec/"
+      },
+      {
+       "label": "ODATA (Aligned): ODATA announces energization of Mexico's largest data center campus in Querétaro (27 February 2025)",
+       "href": "https://aligneddc.com/press-release/odata-announces-energization-of-mexicos-largest-data-center-campus-solving-energy-scarcity-for-the-development-of-data-centers-in-queretaro/"
+      },
+      {
+       "label": "Our World in Data, from Ember (2026): Share of electricity production by source, 2025 data (updated 30 June 2026)",
+       "href": "https://ourworldindata.org/grapher/share-elec-by-source"
+      }
+     ]
+    },
+    {
+     "cc": "nz",
+     "note": "About 104 MW across 56 sites in 2025, and growing: Datagrid won consent in March 2026 for a 280 MW AI campus at Makarewa in Southland.",
+     "src": [
+      {
+       "label": "W.Media: NZTech calls for ministerial group to steer data centre growth (12 Oct 2025)",
+       "href": "https://w.media/?p=19907"
+      },
+      {
+       "label": "W.Media: Datagrid secures approval for New Zealand's first AI factory in Southland (11 Mar 2026)",
+       "href": "https://w.media/datagrid-secures-approval-for-new-zealands-first-ai-factory-in-southland/"
+      },
+      {
+       "label": "Our World in Data (Ember data): Share of electricity production by source, New Zealand, 2025",
+       "href": "https://ourworldindata.org/grapher/share-elec-by-source?country=NZL"
+      }
+     ]
+    },
+    {
+     "cc": "hk",
+     "note": "About 690 MW of halls with 650 MW more coming; Runze's Sandy Ridge campus, sold in March 2026, needs about 220 MW and would multiply the city's computing power 36-fold.",
+     "src": [
+      {
+       "label": "Real Estate Asia (CBRE data): Limited supply and AI demand shape Hong Kong data centre outlook (Q1 2026)",
+       "href": "https://realestateasia.com/indonesian/node/514607489"
+      },
+      {
+       "label": "JLL: Sandy Ridge data centre site sold for HKD 581 million (6 Mar 2026)",
+       "href": "https://www.jll.com/en-hk/insights/sandy-ridge-data-centre-site-sold-for-hkd-581-million"
+      },
+      {
+       "label": "Our World in Data (Ember and Energy Institute data): Share of electricity production by source, Hong Kong 2024",
+       "href": "https://ourworldindata.org/grapher/share-elec-by-source.csv?v=1&csvType=filtered&useColumnShortNames=false&country=CHN~JPN~KOR~TWN~RUS~HKG&time=2023..latest"
+      }
+     ]
+    },
+    {
+     "cc": "id",
+     "note": "About 650 MW live by the operators' own count, centred on Jakarta; Batam is the AI build, with DayOne's 450 MW campus and Firmus's NVIDIA AI factory.",
+     "src": [
+      {
+       "label": "Katadata: Kapasitas pusat data Indonesia bisa tembus 1,7 GW akhir 2026 (20 Aug 2026)",
+       "href": "https://katadata.co.id/amp/digital/teknologi/6a86cb59b7ad6/kapasitas-pusat-data-indonesia-bisa-tembus-1-7-gw-akhir-2026"
+      },
+      {
+       "label": "Katadata: Indonesia kebanjiran proyek AI, data center 2.170 MW diburu empat pemain global (31 Aug 2026)",
+       "href": "https://katadata.co.id/digital/teknologi/6a955d2909221/indonesia-kebanjiran-proyek-ai-data-center-2170-mw-diburu-empat-pemain-global"
+      },
+      {
+       "label": "Our World in Data (Ember data): Share of electricity production by source",
+       "href": "https://ourworldindata.org/grapher/share-elec-by-source?country=~IDN"
+      }
+     ]
+    },
+    {
+     "cc": "my",
+     "note": "Johor's live capacity reached 1,110 MW in mid-2026, third in Asia-Pacific, with under 1% vacancy; rising power and water tariffs are narrowing its edge over Singapore.",
+     "src": [
+      {
+       "label": "Cushman & Wakefield: APAC data centre H1 2026 update (5 Aug 2026)",
+       "href": "https://www.cushmanwakefield.com/en/singapore/news/2026/08/apac-dc-h1-2026"
+      },
+      {
+       "label": "New Straits Times: Johor data centre boom hits capacity wall (31 Aug 2026)",
+       "href": "https://www.nst.com.my/amp/business/economy/2026/08/1522642/johor-data-centre-boom-hits-capacity-wall"
+      },
+      {
+       "label": "Our World in Data (Ember data): Share of electricity production by source",
+       "href": "https://ourworldindata.org/grapher/share-elec-by-source?country=~MYS"
+      }
+     ]
+    },
+    {
+     "cc": "th",
+     "note": "About 216 MW live, two-thirds in Bangkok and most of the rest in Chonburi; AWS, Google and ByteDance have pledged billions, and grid readiness is the limit.",
+     "src": [
+      {
+       "label": "TNGlobal (BMI): Thailand data center capacity set to quadruple as hyperscalers drive growth (23 Jun 2026)",
+       "href": "https://technode.global/2026/06/23/thailand-data-center-capacity-set-to-quadruple-as-hyperscalers-drive-growth-bmi/"
+      },
+      {
+       "label": "Our World in Data (Ember data): Share of electricity production by source",
+       "href": "https://ourworldindata.org/grapher/share-elec-by-source?country=~THA"
+      },
+      {
+       "label": "Ember: Thailand electricity data (2026)",
+       "href": "https://ember-energy.org/countries-and-regions/thailand/"
+      }
+     ]
+    },
+    {
+     "cc": "vn",
+     "note": "About 148 MW live, nearly all in Hanoi and Ho Chi Minh City and run mainly by state-linked telecoms; a 2026 move to commercial power tariffs raised costs by over half.",
+     "src": [
+      {
+       "label": "TNGlobal (BMI): Vietnam emerges as SEA's next data center contender (20 Jul 2026)",
+       "href": "https://technode.global/2026/07/20/vietnam-emerges-as-seas-next-data-center-contender-amid-regional-capacity-shift-bmi/"
+      },
+      {
+       "label": "Our World in Data (Ember data): Share of electricity production by source",
+       "href": "https://ourworldindata.org/grapher/share-elec-by-source?country=~VNM"
+      }
+     ]
+    },
+    {
+     "cc": "ph",
+     "note": "About 140 MW live across 44 sites, led by PLDT's 50 MW VITRO Santa Rosa; STT's 124 MW Fairview campus is the big build, and power cost is the constraint.",
+     "src": [
+      {
+       "label": "TNGlobal (BMI): Philippines data center pipeline expands as AI demand drives larger campuses (28 Sep 2026)",
+       "href": "https://technode.global/2026/09/28/philippines-data-center-pipeline-expands-as-ai-demand-drives-larger-campuses-bmi/"
+      },
+      {
+       "label": "Our World in Data (Ember data): Share of electricity production by source",
+       "href": "https://ourworldindata.org/grapher/share-elec-by-source?country=~PHL"
+      }
+     ]
+    },
+    {
+     "cc": "ru",
+     "note": "About 86,000 commercial racks, three-quarters around Moscow, where new grid connections are now almost impossible; 38 projects were paused over three years.",
+     "src": [
+      {
+       "label": "IXcellerate (iKS-Consulting data): Russian data center market, deferred demand (1 Oct 2025)",
+       "href": "https://www.ixcellerate.com/news/russian-data-center-market-deferred-demand-and-new-challenges-of-digital-transformation/"
+      },
+      {
+       "label": "The Moscow Times: Russia puts $2.3bln of data center projects on hold (24 Jun 2026)",
+       "href": "https://www.themoscowtimes.com/2026/06/24/russia-puts-23bln-of-data-center-projects-on-hold-as-high-rates-and-power-shortages-bite-a93090"
+      },
+      {
+       "label": "Our World in Data (Ember and Energy Institute data): Share of electricity production by source, Russia 2025",
+       "href": "https://ourworldindata.org/grapher/share-elec-by-source.csv?v=1&csvType=filtered&useColumnShortNames=false&country=CHN~JPN~KOR~TWN~RUS~HKG&time=2023..latest"
+      }
+     ]
+    },
+    {
+     "cc": "cl",
+     "note": "Santiago's live capacity rose from 182 to 279 MW in late 2025 and is nearly full; AWS's US$4bn Chile region opened to its first customers in November 2026.",
+     "src": [
+      {
+       "label": "Cushman & Wakefield: Santiago data center market update, H2 2025 (25 March 2026)",
+       "href": "https://www.cushmanwakefield.com/en/chile/insights/data-center-market-update"
+      },
+      {
+       "label": "Amazon: AWS South America (Chile) Region now operational for select customers (11 November 2026)",
+       "href": "https://www.aboutamazon.com/news/aws/aws-south-america-chile-region-launch"
+      },
+      {
+       "label": "Our World in Data, from Ember (2026): Share of electricity production by source, 2025 data (updated 30 June 2026)",
+       "href": "https://ourworldindata.org/grapher/share-elec-by-source"
+      }
+     ]
+    },
+    {
+     "cc": "pe",
+     "note": "About 33 MW live in Lima, two-thirds of it in Lurín, where GTD and Cirion build 20 to 25 MW halls; the market is still below 50 MW, well behind Chile.",
+     "src": [
+      {
+       "label": "Gestión: Data centers en Lima ya superan los 65,000 m2, citing Binswanger (16 April 2026)",
+       "href": "https://gestion.pe/economia/empresas/data-centers-en-lima-ya-superan-los-65000-m2-donde-se-ubican-y-hacia-donde-se-expanden-noticia/"
+      },
+      {
+       "label": "Our World in Data, from Ember (2026): Share of electricity production by source, 2025 data (updated 30 June 2026)",
+       "href": "https://ourworldindata.org/grapher/share-elec-by-source"
+      }
+     ]
+    },
+    {
+     "cc": "bn",
+     "note": "Small and state-led: UNN's Tier III colocation hall now runs GPU servers for the BruHealth AI platform, and Digital Brunei 2030 plans an AI-capable data centre.",
+     "src": [
+      {
+       "label": "UNN: UNN and EVYD collaborate to launch Brunei's first national AI application platform (8 Dec 2025)",
+       "href": "https://unn.com.bn/unn-and-evyd-collaborate-to-launch-bruneis-first-national-ai-application-platform"
+      },
+      {
+       "label": "Asia News Network: Digital Brunei 2030 roadmap launched (4 Jun 2026)",
+       "href": "https://asianews.network/?p=278553"
+      },
+      {
+       "label": "W.Media: UNN breaks ground on 51,000 sq ft, 200-rack data center in Brunei (4 Aug 2023)",
+       "href": "https://w.media/?p=25004"
+      }
+     ]
+    },
+    {
+     "cc": "pg",
+     "note": "A few small halls: DataCo's in Port Moresby and Madang and Datec's new Kumul Cloud Infinity with Nvidia H200s, linked to Australia by the Coral Sea Cable.",
+     "src": [
+      {
+       "label": "Business Advantage PNG: PNG DataCo chief executive on NTN, Oracle and the possibilities of AI (5 Feb 2026)",
+       "href": "https://www.businessadvantagepng.com/png-dataco-chief-executive-on-ntn-oracle-and-the-possibilities-of-ai/"
+      },
+      {
+       "label": "Developing Telecoms: Datec launches PNG's first sovereign cloud and AI data centre (25 Aug 2026)",
+       "href": "https://www.developingtelecoms.com/telecom-technology/data-centres-networks/20726-datec-launches-pngs-first-sovereign-cloud-and-ai-data-centre.html"
+      },
+      {
+       "label": "PNG DataCo: presentation to PNG Innovation Conference, two data centres with about 1.5 MW total (10 Nov 2023)",
+       "href": "https://www.businessadvantagepng.com/wp-content/uploads/2023/11/2.-PNG-DATA-CO-PNG-Innovation-Conf.-10-Nov-23-Final.pdf"
+      }
+     ]
+    }
+   ],
+   "energy": [
+    {
+     "cc": "us",
+     "note": "Gas makes two-fifths of the power and nuclear a sixth; the hyperscalers now sign their own, as Meta did for all of Constellation's Clinton reactor from 2027.",
+     "src": [
+      {
+       "label": "US EIA: Short-Term Energy Outlook, electricity (10 November 2026)",
+       "href": "https://www.eia.gov/outlooks/steo/report/elec_coal_renew.php"
+      },
+      {
+       "label": "Constellation: Constellation, Meta sign 20-year deal for clean, reliable nuclear energy in Illinois (3 June 2025)",
+       "href": "https://www.constellationenergy.com/news/2025/constellation-meta-sign-20-year-deal-for-clean-reliable-nuclear-energy-in-illinois.html.html"
+      },
+      {
+       "label": "Cushman & Wakefield: Americas Data Center Update, H1 2026 (14 September 2026)",
+       "href": "https://www.cushmanwakefield.com/es-cl/insights/americas-data-center-update"
+      }
+     ]
+    },
+    {
+     "cc": "cn",
+     "note": "Coal still carries over half the load, but wind and solar reached 22% of power in 2025 and clean sources 42%, in line with the world average.",
+     "src": [
+      {
+       "label": "Ember: China country profile (2025 data)",
+       "href": "https://ember-energy.org/countries-and-regions/china/"
+      },
+      {
+       "label": "Our World in Data (Ember and Energy Institute data): Share of electricity production by source, China 2025",
+       "href": "https://ourworldindata.org/grapher/share-elec-by-source.csv?v=1&csvType=filtered&useColumnShortNames=false&country=CHN~JPN~KOR~TWN~RUS~HKG&time=2023..latest"
+      },
+      {
+       "label": "Rystad Energy: China's data center capacity set to top 60 GW by 2030 (2026)",
+       "href": "https://www.rystadenergy.com/news/chinas-data-center-capacity-doubling-of-power"
+      }
+     ]
+    },
+    {
+     "cc": "jp",
+     "note": "Imported gas and coal carry about two-thirds; reactor restarts have lifted nuclear to 9%, and solar is near a tenth.",
+     "src": [
+      {
+       "label": "Ember: Japan country profile (2025 data)",
+       "href": "https://ember-energy.org/countries-and-regions/japan/"
+      },
+      {
+       "label": "Our World in Data (Ember and Energy Institute data): Share of electricity production by source, Japan 2025",
+       "href": "https://ourworldindata.org/grapher/share-elec-by-source.csv?v=1&csvType=filtered&useColumnShortNames=false&country=CHN~JPN~KOR~TWN~RUS~HKG&time=2023..latest"
+      },
+      {
+       "label": "W.Media (Cushman & Wakefield APAC Data Centre Update H2 2025): Tokyo is 77% of Japan's operational stock (3 Mar 2026)",
+       "href": "https://w.media/?p=38245"
+      }
+     ]
+    },
+    {
+     "cc": "kr",
+     "note": "Nuclear, coal and imported gas each carry close to a third; wind and solar together are about 7%.",
+     "src": [
+      {
+       "label": "Ember: South Korea country profile (2025 data)",
+       "href": "https://ember-energy.org/countries-and-regions/south-korea/"
+      },
+      {
+       "label": "Our World in Data (Ember and Energy Institute data): Share of electricity production by source, South Korea 2025",
+       "href": "https://ourworldindata.org/grapher/share-elec-by-source.csv?v=1&csvType=filtered&useColumnShortNames=false&country=CHN~JPN~KOR~TWN~RUS~HKG&time=2023..latest"
+      },
+      {
+       "label": "W.Media (Cushman & Wakefield H2 2025): Seoul 601 MW operational (3 Mar 2026)",
+       "href": "https://w.media/?p=38245"
+      }
+     ]
+    },
+    {
+     "cc": "tw",
+     "note": "Gas now carries nearly half and coal over a third; the last reactor, Maanshan, shut in May 2025, and an August restart referendum missed its turnout threshold.",
+     "src": [
+      {
+       "label": "World Nuclear News: Taiwan's pro-nuclear vote fails to hit turnout threshold (26 Aug 2025)",
+       "href": "https://wnn.world-nuclear.org/articles/low-turnout-invalidates-taiwan-referendum-result"
+      },
+      {
+       "label": "Our World in Data (Ember and Energy Institute data): Share of electricity production by source, Taiwan 2025",
+       "href": "https://ourworldindata.org/grapher/share-elec-by-source.csv?v=1&csvType=filtered&useColumnShortNames=false&country=CHN~JPN~KOR~TWN~RUS~HKG&time=2023..latest"
+      },
+      {
+       "label": "W.Media (Mordor Intelligence data): Taiwan 280.9 MW installed in 2025 (9 Apr 2026)",
+       "href": "https://w.media/special-feature-the-rise-of-taiwan-from-semiconductor-superpower-to-ai-hub/"
+      }
+     ]
+    },
+    {
+     "cc": "ca",
+     "note": "Hydro makes over half the power and nuclear an eighth, so 77% of Canada's electricity was low-carbon in 2025, one of the cleanest large grids anywhere.",
+     "src": [
+      {
+       "label": "Ember: Canada country page, 2025 data (updated 22 April 2026)",
+       "href": "https://ember-energy.org/countries-and-regions/canada/"
+      },
+      {
+       "label": "Our World in Data, from Ember (2026): Share of electricity production by source, 2025 data (updated 30 June 2026)",
+       "href": "https://ourworldindata.org/grapher/share-elec-by-source"
+      },
+      {
+       "label": "BLG: Data centres in Canada, the current state (July 2026)",
+       "href": "https://www.blg.com/en/insights/2026/07/data-centres-in-canada-current-state"
+      }
+     ]
+    },
+    {
+     "cc": "au",
+     "note": "Coal still made 43% of power in 2025, but solar (20%) and wind (14%) together now supply a third of it.",
+     "src": [
+      {
+       "label": "Ember: Australia country profile (2025 data)",
+       "href": "https://ember-energy.org/countries-and-regions/australia/"
+      },
+      {
+       "label": "DCCEEW / energy.gov.au: Australian electricity generation, fuel mix calendar year 2025 (2026)",
+       "href": "https://www.energy.gov.au/energy-data/australian-energy-statistics/data-charts/australian-electricity-generation-fuel-mix-calendar-year-2022"
+      },
+      {
+       "label": "W.Media / DC Byte: 1.6GW operational across 163 facilities (30 Oct 2026)",
+       "href": "https://w.media/?p=44973"
+      }
+     ]
+    },
+    {
+     "cc": "sg",
+     "note": "Over nine-tenths of power comes from gas imported from Malaysia and Indonesia; Singapore has conditionally approved 9.25 GW of low-carbon power imports from five neighbours.",
+     "src": [
+      {
+       "label": "Ember: Regional grids key to Singapore's energy future (30 Apr 2024)",
+       "href": "https://ember-energy.org/latest-insights/regional-grids-key-to-singapores-energy-future/"
+      },
+      {
+       "label": "Singapore Ministry (meti.gov.sg, formerly MTI): Low-Carbon Electricity Import (as of Aug 2026)",
+       "href": "https://www.meti.gov.sg/energy-and-carbon/energy-supply/low-carbon-electricity-import"
+      },
+      {
+       "label": "EDB Singapore: 1.4 GW across more than 70 data centres (30 May 2024)",
+       "href": "https://www.edb.gov.sg/en/news-and-insights/singapore-to-expand-data-centre-capacity-by-at-least-one-third-pushes-for-green-energy-use"
+      }
+     ]
+    },
+    {
+     "cc": "mx",
+     "note": "Gas makes three-fifths of the power, much of it piped from the United States at record volumes; oil still makes about a tenth.",
+     "src": [
+      {
+       "label": "Our World in Data, from Ember (2026): Share of electricity production by source, 2025 data (updated 30 June 2026)",
+       "href": "https://ourworldindata.org/grapher/share-elec-by-source"
+      },
+      {
+       "label": "US EIA: U.S. natural gas pipeline exports to Mexico reach new records (20 October 2025)",
+       "href": "https://www.eia.gov/todayinenergy/detail.php?id=66404"
+      },
+      {
+       "label": "The Rio Times: Mexico's data centers and the power grid, citing MEXDC (13 August 2026)",
+       "href": "https://www.riotimesonline.com/mexico-data-centers-power-grid-tmec/"
+      }
+     ]
+    },
+    {
+     "cc": "nz",
+     "note": "88.5% renewable in 2025, from hydro, geothermal and wind, but falling gas leaves dry winters tight, and Transpower wants new generation built faster.",
+     "src": [
+      {
+       "label": "Our World in Data (Ember data): Share of electricity production by source, New Zealand, 2025",
+       "href": "https://ourworldindata.org/grapher/share-elec-by-source?country=NZL"
+      },
+      {
+       "label": "Transpower: Gas decline increases urgency for new electricity generation (30 Jun 2025)",
+       "href": "https://www.transpower.co.nz/news/gas-decline-increases-urgency-new-electricity-generation-transpower"
+      },
+      {
+       "label": "W.Media / NZTech: 104 MW deployable capacity, 56 facilities (12 Oct 2025)",
+       "href": "https://w.media/?p=19907"
+      }
+     ]
+    },
+    {
+     "cc": "hk",
+     "note": "Gas and coal burn at home, and about a quarter of its electricity is nuclear power bought from Daya Bay in Guangdong; zero-carbon is to reach 60-70% by 2035.",
+     "src": [
+      {
+       "label": "The Standard: Mainland imported zero-carbon power to reach 70pc by 2035, Tse Chin-wan (26 Jan 2026)",
+       "href": "https://www.thestandard.com.hk/news/article/322684/Mainland-imported-zero-carbon-power-to-reach-70pc-by-2035-Tse-Chin-wan"
+      },
+      {
+       "label": "Our World in Data (Ember and Energy Institute data): Share of electricity production by source, Hong Kong 2024",
+       "href": "https://ourworldindata.org/grapher/share-elec-by-source.csv?v=1&csvType=filtered&useColumnShortNames=false&country=CHN~JPN~KOR~TWN~RUS~HKG&time=2023..latest"
+      },
+      {
+       "label": "Real Estate Asia (CBRE data): Hong Kong 687 MW as of Q1 2026",
+       "href": "https://realestateasia.com/indonesian/node/514607489"
+      }
+     ]
+    },
+    {
+     "cc": "id",
+     "note": "Coal makes three-fifths of power and grew again in 2024; geothermal, hydro and bioenergy carry most of the clean fifth, and solar is still under 1%.",
+     "src": [
+      {
+       "label": "Ember: Indonesia electricity data (2026)",
+       "href": "https://ember-energy.org/countries-and-regions/indonesia/"
+      },
+      {
+       "label": "Our World in Data (Ember data): Share of electricity production by source",
+       "href": "https://ourworldindata.org/grapher/share-elec-by-source?country=~IDN"
+      },
+      {
+       "label": "Katadata: Kapasitas pusat data Indonesia bisa tembus 1,7 GW akhir 2026 (20 Aug 2026)",
+       "href": "https://katadata.co.id/amp/digital/teknologi/6a86cb59b7ad6/kapasitas-pusat-data-indonesia-bisa-tembus-1-7-gw-akhir-2026"
+      }
+     ]
+    },
+    {
+     "cc": "my",
+     "note": "Coal and gas make four-fifths of power and hydro most of the rest; solar is about 2%, and data-centre load is the new argument.",
+     "src": [
+      {
+       "label": "Ember: Malaysia electricity data (2026)",
+       "href": "https://ember-energy.org/countries-and-regions/malaysia/"
+      },
+      {
+       "label": "Our World in Data (Ember data): Share of electricity production by source",
+       "href": "https://ourworldindata.org/grapher/share-elec-by-source?country=~MYS"
+      },
+      {
+       "label": "Cushman & Wakefield: APAC data centre H1 2026 update (5 Aug 2026)",
+       "href": "https://www.cushmanwakefield.com/en/singapore/news/2026/08/apac-dc-h1-2026"
+      }
+     ]
+    },
+    {
+     "cc": "th",
+     "note": "Gas makes two-thirds of power, so LNG prices set the bill; solar nearly doubled to 5% in 2025.",
+     "src": [
+      {
+       "label": "Our World in Data (Ember data): Share of electricity production by source",
+       "href": "https://ourworldindata.org/grapher/share-elec-by-source?country=~THA"
+      },
+      {
+       "label": "TNGlobal (BMI): Thailand data center capacity set to quadruple as hyperscalers drive growth (23 Jun 2026)",
+       "href": "https://technode.global/2026/06/23/thailand-data-center-capacity-set-to-quadruple-as-hyperscalers-drive-growth-bmi/"
+      },
+      {
+       "label": "Ember: Thailand electricity data (2026)",
+       "href": "https://ember-energy.org/countries-and-regions/thailand/"
+      }
+     ]
+    },
+    {
+     "cc": "vn",
+     "note": "Coal and hydro make four-fifths of power, solar and wind about 12%; new LNG plants and grid upgrades are the next build.",
+     "src": [
+      {
+       "label": "Ember: Viet Nam electricity data (2026)",
+       "href": "https://ember-energy.org/countries-and-regions/viet-nam/"
+      },
+      {
+       "label": "TNGlobal (BMI): Vietnam emerges as SEA's next data center contender (20 Jul 2026)",
+       "href": "https://technode.global/2026/07/20/vietnam-emerges-as-seas-next-data-center-contender-amid-regional-capacity-shift-bmi/"
+      },
+      {
+       "label": "Our World in Data (Ember data): Share of electricity production by source",
+       "href": "https://ourworldindata.org/grapher/share-elec-by-source?country=~VNM"
+      }
+     ]
+    },
+    {
+     "cc": "ph",
+     "note": "Coal makes nearly three-fifths of power; geothermal and hydro carry most of the clean share, with solar and wind about 4%.",
+     "src": [
+      {
+       "label": "Ember: Philippines electricity data (2026)",
+       "href": "https://ember-energy.org/countries-and-regions/philippines/"
+      },
+      {
+       "label": "Our World in Data (Ember data): Share of electricity production by source",
+       "href": "https://ourworldindata.org/grapher/share-elec-by-source?country=~PHL"
+      },
+      {
+       "label": "TNGlobal (BMI): Philippines data center pipeline expands as AI demand drives larger campuses (28 Sep 2026)",
+       "href": "https://technode.global/2026/09/28/philippines-data-center-pipeline-expands-as-ai-demand-drives-larger-campuses-bmi/"
+      }
+     ]
+    },
+    {
+     "cc": "ru",
+     "note": "Gas carries nearly half; nuclear, coal and hydro about a sixth each, and wind and solar under 1%.",
+     "src": [
+      {
+       "label": "Ember: Russia country profile (2025 data)",
+       "href": "https://ember-energy.org/countries-and-regions/russia/"
+      },
+      {
+       "label": "Our World in Data (Ember and Energy Institute data): Share of electricity production by source, Russia 2025",
+       "href": "https://ourworldindata.org/grapher/share-elec-by-source.csv?v=1&csvType=filtered&useColumnShortNames=false&country=CHN~JPN~KOR~TWN~RUS~HKG&time=2023..latest"
+      },
+      {
+       "label": "IXcellerate (iKS-Consulting): 85,800 commercial racks by end-2025 (1 Oct 2025)",
+       "href": "https://www.ixcellerate.com/news/russian-data-center-market-deferred-demand-and-new-challenges-of-digital-transformation/"
+      }
+     ]
+    },
+    {
+     "cc": "cl",
+     "note": "Sun and wind made 38% of the power in 2025, but over 6 TWh was curtailed for want of lines and demand, and coal still made about a sixth.",
+     "src": [
+      {
+       "label": "Ember: Chile country page, 2025 data",
+       "href": "https://ember-energy.org/countries-and-regions/chile/"
+      },
+      {
+       "label": "pv magazine: Solar and wind curtailment on the rise in Chile (10 September 2026)",
+       "href": "https://www.pv-magazine.com/2026/09/10/solar-and-wind-curtailment-on-the-rise-in-chile/"
+      },
+      {
+       "label": "Cushman & Wakefield: Santiago data center market update, H2 2025 (25 March 2026)",
+       "href": "https://www.cushmanwakefield.com/en/chile/insights/data-center-market-update"
+      }
+     ]
+    },
+    {
+     "cc": "pe",
+     "note": "Andean hydro made 56% of the power in 2025 and Camisea gas most of the rest; a March 2026 pipeline incident forced gas rationing and costlier diesel back-up.",
+     "src": [
+      {
+       "label": "Our World in Data, from Ember (2026): Share of electricity production by source, 2025 data (updated 30 June 2026)",
+       "href": "https://ourworldindata.org/grapher/share-elec-by-source"
+      },
+      {
+       "label": "The Rio Times: Peru energy and Camisea gas explained, citing Minem and Osinergmin (11 November 2026)",
+       "href": "https://www.riotimesonline.com/peru-energy-camisea-gas-explained-2026/"
+      },
+      {
+       "label": "Gestión: Data centers en Lima ya superan los 65,000 m2, citing Binswanger (16 April 2026)",
+       "href": "https://gestion.pe/economia/empresas/data-centers-en-lima-ya-superan-los-65000-m2-donde-se-ubican-y-hacia-donde-se-expanden-noticia/"
+      }
+     ]
+    },
+    {
+     "cc": "bn",
+     "note": "Gas makes about four-fifths of Brunei's power; nearly all the rest is coal burned by the Hengyi refinery's own plant, and solar is just starting.",
+     "src": [
+      {
+       "label": "Our World in Data (Ember data): Share of electricity production by source, Brunei, 2024",
+       "href": "https://ourworldindata.org/grapher/share-elec-by-source?country=BRN"
+      },
+      {
+       "label": "ERIA: Energy Outlook and Saving Potential, Chapter 2 Brunei Darussalam (own-use coal generation for Hengyi)",
+       "href": "https://www.eria.org/uploads/02-Chapter-2-Brunei-Darussalam.pdf"
+      },
+      {
+       "label": "W.Media: UNN breaks ground on 51,000 sq ft, 200-rack data center in Brunei (4 Aug 2023)",
+       "href": "https://w.media/?p=25004"
+      }
+     ]
+    },
+    {
+     "cc": "pg",
+     "note": "Oil and diesel still make over half of PNG's power, hydro and gas most of the rest, and only about a fifth of people are on the grid.",
+     "src": [
+      {
+       "label": "Our World in Data (Ember data): Share of electricity production by source, Papua New Guinea, 2024",
+       "href": "https://ourworldindata.org/grapher/share-elec-by-source?country=PNG"
+      },
+      {
+       "label": "World Bank: World Bank announces transformative energy access project to benefit 400,000 Papua New Guineans (29 Nov 2024)",
+       "href": "https://www.worldbank.org/en/news/press-release/2024/11/29/world-bank-announces-transformative-energy-access-project-to-benefit-400-000-papua-new-guineans"
+      },
+      {
+       "label": "PNG DataCo: presentation to PNG Innovation Conference, two data centres with about 1.5 MW total (10 Nov 2023)",
+       "href": "https://www.businessadvantagepng.com/wp-content/uploads/2023/11/2.-PNG-DATA-CO-PNG-Innovation-Conf.-10-Nov-23-Final.pdf"
+      }
+     ]
+    }
+   ],
+   "dominant": {
+    "chips": "the United States designs and Taiwan fabricates: two members hold the two ends of the chain, and the rest of the forum's chip trade hangs off them.",
+    "models": "the United States, whose closed frontier sets the price; China's open weights are the only real rival.",
+    "datacentres": "the United States, with China the only other builder at that scale.",
+    "energy": "China, whose buildout dwarfs the rest, and the United States, whose gas and nuclear answer it."
+   },
+   "rules": [
+    "No binding AI rules of its own: APEC is a talking shop, so the rules that bite are the members' own — US export controls, Japanese and Korean licensing, and each economy's data law.",
+    "The forum's AI work is a set of voluntary principles and a cross-border privacy framework that the members may adopt, not a statute that they must.",
+    "Data moves under each member's own regime: Singapore's PDPA, Japan's APPI, Korea's PIPA, and the US, which has no federal privacy law at all."
+   ],
+   "tariffs": [
+    "No tariffs of its own: trade runs on the members' WTO schedules and their bilateral deals, and the ITA has zeroed most ICT goods in the big economies.",
+    "The exception that matters is the US-China tariff wall on advanced chips, a national measure the forum cannot discipline — 25% to 100% depending on the item and the list.",
+    "The forum's real tariff work is Customs mutual recognition and paperless trade, which saves days rather than points of duty."
+   ]
+  },
+  "g7": {
+   "overview": "The advanced economies' forum: the democracies with the most money, meeting to keep it that way. For AI it is less a market than a rule-writing club — the AI Act in Europe, the AI Safety Institute in London, the export controls in Washington — and the shareholders of most of the model houses.",
+   "chips": [
+    {
+     "cc": "us",
+     "note": "Nvidia, AMD, Applied Materials and Lam: design and tools, plus the export licences."
+    },
+    {
+     "cc": "jp",
+     "note": "Tokyo Electron, Advantest and Shin-Etsu: the equipment and materials the fabs cannot run without."
+    },
+    {
+     "cc": "de",
+     "note": "Infineon and Bosch in power and automotive silicon; Zeiss and Trumpf make the optics ASML's machines need."
+    },
+    {
+     "cc": "fr",
+     "note": "STMicroelectronics and CEA-Leti, and the packaging research behind Europe's chip act."
+    },
+    {
+     "cc": "it",
+     "note": "STMicroelectronics' Italian fabs and packaging, with the EU's pilot line at Catania."
+    },
+    {
+     "cc": "gb",
+     "note": "Arm's instruction sets run most edge AI; Graphcore and others build the accelerators."
+    },
+    {
+     "cc": "ca",
+     "note": "Tenstorrent's designs and a photonics cluster."
+    }
+   ],
+   "models": [
+    {
+     "cc": "us",
+     "note": "GPT, Claude and Gemini: the closed frontier, plus the open line."
+    },
+    {
+     "cc": "gb",
+     "note": "DeepMind inside Google; Stability's open image models; a research base that supplies everyone."
+    },
+    {
+     "cc": "fr",
+     "note": "Mistral: the one European frontier lab with open weights and a real business."
+    },
+    {
+     "cc": "de",
+     "note": "Aleph Alpha's Pharia line, built for European institutions."
+    },
+    {
+     "cc": "jp",
+     "note": "PLaMo and Sarashina from the small-machine school."
+    },
+    {
+     "cc": "ca",
+     "note": "Cohere and a deep research bench."
+    },
+    {
+     "cc": "it",
+     "note": "iGenius' Italia, trained on Cineca's Leonardo."
+    }
+   ],
+   "datacentres": [
+    {
+     "cc": "us",
+     "note": "The largest buildout, with nuclear and gas deals."
+    },
+    {
+     "cc": "gb",
+     "note": "Slough and London, the oldest hub in Europe."
+    },
+    {
+     "cc": "de",
+     "note": "Frankfurt, the continent's switching centre."
+    },
+    {
+     "cc": "fr",
+     "note": "Paris and the north, powered by the nuclear fleet."
+    },
+    {
+     "cc": "jp",
+     "note": "Tokyo and Osaka, land-short."
+    },
+    {
+     "cc": "ca",
+     "note": "Quebec and Ontario on hydro."
+    },
+    {
+     "cc": "it",
+     "note": "Milan and Turin, smaller and later."
+    }
+   ],
+   "energy": [
+    {
+     "cc": "us",
+     "note": "Gas and nuclear."
+    },
+    {
+     "cc": "fr",
+     "note": "Nuclear: the cleanest grid in the G7."
+    },
+    {
+     "cc": "ca",
+     "note": "Hydro and nuclear."
+    },
+    {
+     "cc": "gb",
+     "note": "Offshore wind and a nuclear rebuild."
+    },
+    {
+     "cc": "de",
+     "note": "Renewables, and a grid that pays for the switch."
+    },
+    {
+     "cc": "jp",
+     "note": "Imports and reactor restarts."
+    },
+    {
+     "cc": "it",
+     "note": "Solar and gas."
+    }
+   ],
+   "dominant": {
+    "chips": "the United States for design and Japan for the equipment the fabs cannot run without.",
+    "models": "the United States, with France's Mistral the only European name in the same conversation.",
+    "datacentres": "the United States, with Germany and the UK the largest halls outside it.",
+    "energy": "France, whose nuclear fleet is the cleanest big grid in the group, and the United States for sheer capacity."
+   },
+   "rules": [
+    "The rule-writing club: the EU AI Act for the European members, the UK's AI Safety Institute and its tests, US export controls, and the Hiroshima AI Process code of conduct — voluntary, and the closest the group has to a shared rulebook.",
+    "Data moves under GDPR and its equivalents; the group's transparency pledges on model reporting are the only common provenance duty.",
+    "The rules are enforced nationally: a model that is legal in Tokyo is not automatically legal in Paris, and the group has not made it so."
+   ],
+   "tariffs": [
+    "Zero between the members in practice — the EU's customs union, the UK-EU trade agreement, and the US-Canada-Mexico agreement cover the trade.",
+    "The group's leverage is export control, not tariff: the US, Japan and the Netherlands coordinate the controls on advanced chipmaking tools.",
+    "What tariffs exist on chips are national — US Section 301 duties, EU anti-dumping on some components — not G7-wide instruments."
+   ]
+  },
+  "brics": {
+   "overview": "The emerging economies' forum: half the world's people under one loose roof, and the West's rival table. Its AI trade is real but uneven — China supplies the hardware and the open models, India the engineers and the market, the Gulf the money and the data centres, and the rest the minerals, the energy and the votes.",
+   "chips": [
+    {
+     "cc": "cn",
+     "note": "SMIC's fabs and Huawei's Ascend accelerators: the domestic stack under export controls."
+    },
+    {
+     "cc": "in",
+     "note": "Design and engineers, no leading-edge fab; the market is the leverage."
+    },
+    {
+     "cc": "ae",
+     "note": "G42's Cerebras deal and the US licences that made it possible."
+    },
+    {
+     "cc": "br",
+     "note": "Design houses and a minerals trade."
+    },
+    {
+     "cc": "ru",
+     "note": "A domestic design line, cut off from the leading tools."
+    },
+    {
+     "cc": "za",
+     "note": "Minerals and a small design community."
+    }
+   ],
+   "models": [
+    {
+     "cc": "cn",
+     "note": "Qwen, DeepSeek and GLM: the open-weight families the whole forum builds on."
+    },
+    {
+     "cc": "in",
+     "note": "Sarvam and Krutrim: models for a country's languages, founder-led."
+    },
+    {
+     "cc": "br",
+     "note": "Maritaca's open Portuguese models."
+    },
+    {
+     "cc": "ru",
+     "note": "Yandex's models, kept domestic."
+    },
+    {
+     "cc": "za",
+     "note": "MzansiLM and Lelapa: small, open, for eleven languages."
+    },
+    {
+     "cc": "ae",
+     "note": "Falcon and Jais: the Gulf's own weights, openly published."
+    }
+   ],
+   "datacentres": [
+    {
+     "cc": "cn",
+     "note": "State-directed buildout in the western provinces."
+    },
+    {
+     "cc": "in",
+     "note": "Mumbai and Chennai; the fastest-growing order book in the forum."
+    },
+    {
+     "cc": "ae",
+     "note": "G42's halls and the Stargate UAE project."
+    },
+    {
+     "cc": "br",
+     "note": "São Paulo, the region's hub."
+    },
+    {
+     "cc": "ru",
+     "note": "Domestic halls, cut off from western parts."
+    },
+    {
+     "cc": "za",
+     "note": "Johannesburg and Cape Town, small and grid-limited."
+    }
+   ],
+   "energy": [
+    {
+     "cc": "cn",
+     "note": "Coal and the fastest renewable build in history."
+    },
+    {
+     "cc": "in",
+     "note": "Coal under the load, solar at speed; the grid is the argument."
+    },
+    {
+     "cc": "br",
+     "note": "Hydro, mostly."
+    },
+    {
+     "cc": "ru",
+     "note": "Gas and nuclear."
+    },
+    {
+     "cc": "za",
+     "note": "Coal and the Koeberg nuclear station."
+    },
+    {
+     "cc": "ae",
+     "note": "Gas, solar and Barakah's reactors."
+    }
+   ],
+   "dominant": {
+    "chips": "China, whose domestic fabs and Ascend line are the forum's only serious bid; the UAE buys its way in.",
+    "models": "China, whose open-weight families everyone else in the forum builds on.",
+    "datacentres": "China for scale and India for pace.",
+    "energy": "China, with India and the Gulf the fastest-growing demand."
+   },
+   "rules": [
+    "No common rulebook: China's algorithm registration and data laws, India's DPDP Act, the UAE's AI charter, Russia's data-localisation rules. Each is a sovereign choice and they disagree.",
+    "What the members share is a preference for sovereignty over openness: data stays home, the model is a national champion, and the foreign platform is asked to localise or leave.",
+    "The forum's AI statements are declarations of intent; the enforcement is national, and uneven."
+   ],
+   "tariffs": [
+    "No common tariff: each member's own schedule, and intra-BRICS trade gets little preference beyond the Gulf's customs union and India's bilateral deals.",
+    "On chips the tariff is not the weapon — export controls, investment screening and local-content rules are — and the members that can buy accelerators mostly do.",
+    "The Gulf's 5% common external tariff is the one customs union inside the forum."
+   ]
+  },
+  "eu": {
+   "overview": "The twenty-seven that run as one; on this card, the five with AI industries. The union's trade in AI is really three trades: Dutch machines that make the world's chips, German and French industrial AI, and a rulebook that everyone else has to price in.",
+   "chips": [
+    {
+     "cc": "nl",
+     "note": "ASML's EUV machines: the chokepoint every advanced fab in the world depends on."
+    },
+    {
+     "cc": "de",
+     "note": "Infineon and Bosch; Zeiss and Trumpf supply ASML's optics and lasers."
+    },
+    {
+     "cc": "fr",
+     "note": "STMicroelectronics and CEA-Leti's packaging research."
+    },
+    {
+     "cc": "it",
+     "note": "ST's Catania fabs and the EU pilot line for wide-bandgap chips."
+    },
+    {
+     "cc": "es",
+     "note": "Design and the public supercomputer, not a fab."
+    }
+   ],
+   "models": [
+    {
+     "cc": "fr",
+     "note": "Mistral, the union's frontier hope, open weights and all."
+    },
+    {
+     "cc": "de",
+     "note": "Aleph Alpha's Pharia, for institutions that cannot buy American."
+    },
+    {
+     "cc": "nl",
+     "note": "GPT-NL and TNO's public model work."
+    },
+    {
+     "cc": "es",
+     "note": "BSC's Salamandra and ALIA-40B, open and Apache-licensed."
+    },
+    {
+     "cc": "it",
+     "note": "iGenius' Italia on Leonardo."
+    }
+   ],
+   "datacentres": [
+    {
+     "cc": "nl",
+     "note": "Amsterdam and the AMS-IX: Europe's switching centre."
+    },
+    {
+     "cc": "de",
+     "note": "Frankfurt: the continent's biggest hall cluster."
+    },
+    {
+     "cc": "fr",
+     "note": "Paris and the north, on nuclear power."
+    },
+    {
+     "cc": "es",
+     "note": "Madrid and Barcelona, smaller and cheaper."
+    },
+    {
+     "cc": "it",
+     "note": "Milan and Turin, later to the party."
+    }
+   ],
+   "energy": [
+    {
+     "cc": "fr",
+     "note": "Nuclear: the cheapest clean power in the union."
+    },
+    {
+     "cc": "de",
+     "note": "Renewables and a grid built for the switch."
+    },
+    {
+     "cc": "nl",
+     "note": "Gas and offshore wind."
+    },
+    {
+     "cc": "es",
+     "note": "Solar: the best sun in the union."
+    },
+    {
+     "cc": "it",
+     "note": "Solar and gas."
+    }
+   ],
+   "dominant": {
+    "chips": "the Netherlands, whose ASML machines every advanced fab depends on, and Germany, which makes the optics inside them.",
+    "models": "France, with Mistral the union's frontier hope; Germany's Aleph Alpha the institutional alternative.",
+    "datacentres": "Germany (Frankfurt) and the Netherlands (Amsterdam).",
+    "energy": "France's nuclear fleet, the cheapest clean power in the union."
+   },
+   "rules": [
+    "The densest rulebook in the world: the AI Act with its risk tiers and general-purpose-model duties, GDPR, the Data Act, the Chips Act, the Digital Services Act and the Digital Markets Act.",
+    "Everything the union's houses build is priced in compliance, and the union exports the rules through the Brussels effect: a model built anywhere is shaped by what Europe will accept.",
+    "Enforcement is national — the AI Office at the centre, the member states' supervisors at the edge — and the first fines are the test of whether the tiers are real."
+   ],
+   "tariffs": [
+    "A customs union: zero tariffs inside, one common external tariff outside, mostly 0% on ICT under the ITA with duties on some components.",
+    "The AI-relevant barrier is not the tariff but the rules of origin and the approvals: a chip assembled outside may still be an EU good if enough of its value was added inside.",
+    "Anti-dumping and subsidy rules, not duties, are the union's live instruments against imported chips and the state support behind them."
+   ]
+  },
+  "asean": {
+   "overview": "The ten Southeast Asian states' community: a market of nearly seven hundred million people, a young workforce and a data-centre boom next door to Singapore. Its AI trade is a chain of parts rather than a pyramid — Singapore packages and finances, Johor builds the halls, Thailand, Vietnam and Indonesia build the models for their own languages, and the smallest members build the rails.",
+   "chips": [
+    {
+     "cc": "sg",
+     "note": "Silicon Box's advanced packaging, GlobalFoundries' mature-node fabs, and the ports that move the finished parts."
+    },
+    {
+     "cc": "my",
+     "note": "Penang's test and assembly base, long the region's back end for foreign fabs."
+    },
+    {
+     "cc": "th",
+     "note": "Assembly and packaging for foreign fabs, with a design cluster growing in the EEC."
+    },
+    {
+     "cc": "vn",
+     "note": "A design and assembly base, with a domestic fab as the stated ambition."
+    },
+    {
+     "cc": "id",
+     "note": "Almost none: design and packaging are imported; the market is the leverage."
+    },
+    {
+     "cc": "ph",
+     "note": "Design and test services inside the outsourcing industry; no fabs."
+    },
+    {
+     "cc": "bn",
+     "note": "None: the state buys its silicon in."
+    },
+    {
+     "cc": "kh",
+     "note": "None: the market builds on foreign parts."
+    },
+    {
+     "cc": "la",
+     "note": "None: landlocked, and dependent on the neighbours' cables."
+    },
+    {
+     "cc": "mm",
+     "note": "None, and the industry that had begun is shrinking."
+    }
+   ],
+   "models": [
+    {
+     "cc": "sg",
+     "note": "AI Singapore's Sea-Lion: the community's open weights, in ten languages."
+    },
+    {
+     "cc": "th",
+     "note": "SCB 10X's Typhoon family: open Thai models, tuned for the script and the tone."
+    },
+    {
+     "cc": "my",
+     "note": "Mesolitica's MaLLaM line: the open Malay family."
+    },
+    {
+     "cc": "id",
+     "note": "Sahabat-AI: the open Indonesian model from GoTo and Indosat."
+    },
+    {
+     "cc": "vn",
+     "note": "VinAI's open Vietnamese tools, PhoBERT among them."
+    },
+    {
+     "cc": "ph",
+     "note": "No family of note: the market is served by imports."
+    },
+    {
+     "cc": "bn",
+     "note": "None: the state's services are built on foreign models."
+    },
+    {
+     "cc": "kh",
+     "note": "None: the startups build on foreign APIs."
+    },
+    {
+     "cc": "la",
+     "note": "None: the language data is still being collected."
+    },
+    {
+     "cc": "mm",
+     "note": "None: the work continues in exile and in small rooms."
+    }
+   ],
+   "datacentres": [
+    {
+     "cc": "sg",
+     "note": "The region's densest hub, capped for sustainability; every new megawatt is a negotiation."
+    },
+    {
+     "cc": "my",
+     "note": "Johor and Cyberjaya: the fastest halls in the region, next to Singapore."
+    },
+    {
+     "cc": "id",
+     "note": "Jakarta and Batam, the second close to Singapore's cables."
+    },
+    {
+     "cc": "th",
+     "note": "Bangkok and Rayong, growing and power-limited."
+    },
+    {
+     "cc": "vn",
+     "note": "Ho Chi Minh City and Da Nang, early and power-hungry."
+    },
+    {
+     "cc": "ph",
+     "note": "Manila and Clark, small and expensive."
+    },
+    {
+     "cc": "bn",
+     "note": "The state's own halls, small and sovereign."
+    },
+    {
+     "cc": "kh",
+     "note": "Phnom Penh, small, with power the constraint."
+    },
+    {
+     "cc": "la",
+     "note": "Vientiane and the hydro valleys: the forum's cheapest clean power, waiting on the cables, the grid and the latency."
+    },
+    {
+     "cc": "mm",
+     "note": "Naypyidaw and Yangon, small and shrinking."
+    }
+   ],
+   "energy": [
+    {
+     "cc": "sg",
+     "note": "Almost entirely gas, with imports from Malaysia and Laos under regional deals."
+    },
+    {
+     "cc": "my",
+     "note": "Gas and coal, with solar rising; Johor's grid is the new argument."
+    },
+    {
+     "cc": "id",
+     "note": "Coal under the load, geothermal and solar on top; the grid across the islands is the argument."
+    },
+    {
+     "cc": "th",
+     "note": "Gas and a large solar build; the EEC's demand is the new argument."
+    },
+    {
+     "cc": "vn",
+     "note": "Coal and hydro, with solar at speed; the grid is the next buildout."
+    },
+    {
+     "cc": "ph",
+     "note": "Coal and geothermal, with solar rising; the grid is the constraint."
+    },
+    {
+     "cc": "bn",
+     "note": "Oil and gas: the money behind everything else."
+    },
+    {
+     "cc": "kh",
+     "note": "Hydro and coal, with the grid still the limit."
+    },
+    {
+     "cc": "la",
+     "note": "Hydro, mostly — the country's one abundant resource, most of it contracted for export to Thailand and Vietnam; the data-centre argument is to keep some of it."
+    },
+    {
+     "cc": "mm",
+     "note": "Gas and hydro; the grid is the casualty."
+    }
+   ],
+   "dominant": {
+    "chips": "Singapore — packaging, mature-node fabs and the ports — with Malaysia and Vietnam assembling and testing around it.",
+    "models": "Singapore's Sea-Lion, with Thailand's Typhoon, Malaysia's MaLLaM and Indonesia's Sahabat-AI the region's own; none of them is frontier.",
+    "datacentres": "Singapore, with Johor in Malaysia growing fastest next door — and Laos, whose hydro is the cheapest clean power in the forum, still waiting on the cables and the grid.",
+    "energy": "Singapore on gas imports and regional grid deals, with Laos' hydro feeding the neighbours."
+   },
+   "rules": [
+    "No single AI law: the ASEAN AI governance guide is voluntary, and each member's own law bites — Singapore's model governance framework, Thailand's PDPA, Indonesia's PDP law, Vietnam's cybersecurity decree.",
+    "The forum's value is the guide and the habit of consultation, which let a model built for one member be adapted rather than rebuilt for the next.",
+    "Data localisation is the live disagreement: Indonesia and Vietnam ask for it, Singapore and Malaysia mostly do not."
+   ],
+   "tariffs": [
+    "AFTA's trade-in-goods agreement has zeroed intra-ASEAN tariffs on most goods, and RCEP's schedule covers much of the rest; external tariffs vary by member.",
+    "Singapore's external tariff is effectively zero; Vietnam and Thailand carry higher schedules on some electronics, and the non-tariff barriers — licensing, local content — matter more than the duty.",
+    "The forum's real friction is customs and rules of origin, not the rate: a part can cross three members before it becomes a product."
+   ]
+  },
+  "gcc": {
+   "overview": "The Gulf's council: oil money, sovereign funds, and a great deal of new compute. The two members on this card are buying their way into the AI supply chain — with chips, data centres and, increasingly, their own models.",
+   "chips": [
+    {
+     "cc": "ae",
+     "note": "G42's Cerebras partnership and the US export licences it needed."
+    },
+    {
+     "cc": "sa",
+     "note": "HUMAIN's Nvidia deals; the sovereign fund buying into the chain."
+    },
+    {
+     "cc": "bh",
+     "note": "Buys in: the state's silicon is imported."
+    },
+    {
+     "cc": "kw",
+     "note": "Buys in."
+    },
+    {
+     "cc": "om",
+     "note": "Buys in."
+    },
+    {
+     "cc": "qa",
+     "note": "Buys in."
+    }
+   ],
+   "models": [
+    {
+     "cc": "ae",
+     "note": "Falcon (TII) and Jais (G42), both openly published."
+    },
+    {
+     "cc": "sa",
+     "note": "ALLaM, SDAIA's Arabic model."
+    },
+    {
+     "cc": "qa",
+     "note": "QCRI's Fanar: the Arabic-first model, openly published."
+    },
+    {
+     "cc": "bh",
+     "note": "None of its own; the state's Arabic assistants are built on others."
+    },
+    {
+     "cc": "kw",
+     "note": "None of its own."
+    },
+    {
+     "cc": "om",
+     "note": "None of its own."
+    }
+   ],
+   "datacentres": [
+    {
+     "cc": "ae",
+     "note": "Khazna and G42's halls; Stargate UAE."
+    },
+    {
+     "cc": "sa",
+     "note": "NEOM and HUMAIN's buildout."
+    },
+    {
+     "cc": "qa",
+     "note": "Doha, small, on the cheapest gas in the world."
+    },
+    {
+     "cc": "kw",
+     "note": "Kuwait City, small and state-led."
+    },
+    {
+     "cc": "bh",
+     "note": "Manama, small, with the first hyperscale region in the Gulf."
+    },
+    {
+     "cc": "om",
+     "note": "Muscat, small, sold on cables and land."
+    }
+   ],
+   "energy": [
+    {
+     "cc": "ae",
+     "note": "Gas, solar and Barakah's four reactors."
+    },
+    {
+     "cc": "sa",
+     "note": "Oil and gas, with solar and green hydrogen at NEOM."
+    },
+    {
+     "cc": "qa",
+     "note": "Gas, almost entirely."
+    },
+    {
+     "cc": "kw",
+     "note": "Oil and gas."
+    },
+    {
+     "cc": "bh",
+     "note": "Gas, and the oil that funds it."
+    },
+    {
+     "cc": "om",
+     "note": "Gas, with solar rising."
+    }
+   ],
+   "dominant": {
+    "chips": "the UAE, whose G42 deals made it the Gulf's chip broker; the rest buy in.",
+    "models": "the UAE's Falcon and Jais, with Qatar's Fanar the Gulf's third and its most Arabic.",
+    "datacentres": "the UAE, with Saudi Arabia's buildout the challenger and the small states buying region.",
+    "energy": "Qatar's gas and Saudi Arabia's oil; the rest run on the same hydrocarbons."
+   },
+   "rules": [
+    "A customs union with a shared external tariff, but no shared AI law: the UAE's AI charter and G42's compliance regime, Saudi Arabia's SDAIA rules and its personal-data law.",
+    "The rules are young, and the state is the customer: a national champion that behaves is regulated lightly, and a foreign platform is asked to localise.",
+    "Data localisation is the default, and the sovereign datacentre is the policy."
+   ],
+   "tariffs": [
+    "The GCC customs union: a 5% common external tariff on most goods, zero inside the union.",
+    "Imported accelerators land at 5% and are then absorbed by the state buyer; the real gate is the US export licence, not the duty.",
+    "There is no tariff on data or on models, which is why the Gulf's strategy is to import the compute and build the halls."
+   ]
+  },
+  "unaligned": {
+   "overview": "Not a forum: the countries outside every grouping of ours, each of them aligned elsewhere — Switzerland in EFTA and Schengen, Norway in the EEA and NATO, Turkey in NATO and the EU's customs union, Israel bilaterally to Washington — and the Hub's houses, which belong to no one country and are broken out below by what each does. The bodies they sit in instead (NATO, the OECD, the G20, the Council of Europe, the Five Eyes) are overlays, not forums: too broad to draw as a card, and shown on each country's own page.",
+   "chips": [
+    {
+     "cc": "il",
+     "note": "Mobileye and Nvidia's Israeli design teams; Tower Semiconductor's fabs."
+    }
+   ],
+   "models": [
+    {
+     "cc": "il",
+     "note": "AI21's Jamba, the hybrid line, and Dicta's Hebrew models."
+    }
+   ],
+   "datacentres": [
+    {
+     "cc": "il",
+     "note": "The Mediterranean landing for the subsea cables."
+    }
+   ],
+   "energy": [
+    {
+     "cc": "il",
+     "note": "Gas and solar."
+    }
+   ],
+   "dominant": {
+    "chips": "Israel — Mobileye, Nvidia's design teams and Tower's fabs.",
+    "models": "Israel — AI21 and Dicta.",
+    "datacentres": "Israel, the Mediterranean cable landing.",
+    "energy": "Israel, on gas and solar."
+   },
+   "rules": [
+    "Israel's own: a privacy-protection law from 1981 with a 2024 amendment, a national AI programme in the innovation authority, and the OECD AI principles it has signed.",
+    "No bloc's rulebook applies, and the export side is governed by the Wassenaar arrangement and the country's agreements with the United States.",
+    "The rules are light and the enforcement is sectoral — finance and health supervise themselves more closely than the general market."
+   ],
+   "tariffs": [
+    "No customs union: Israel's own schedule, with free-trade agreements with the EU, the US and others that zero most technology goods.",
+    "Chip imports come in duty-free under those agreements; the export side is governed by the Wassenaar arrangement and US agreements rather than by a tariff.",
+    "There is no tariff on data or models, and no bloc to set one."
+   ]
+  },
+  "commonwealth": {
+   "overview": "The Commonwealth: fifty-six states, most of them once part of the British Empire, held together now by language, law and habit rather than by any tariff. For AI it is a market with one working language and a shared legal grammar: a model built for London reads Lagos, Mumbai and Sydney without translation, which is a quieter advantage than it sounds.",
+   "chips": [
+    {
+     "cc": "gb",
+     "note": "Arm's instruction sets run most edge AI; the design houses and the fabs' tools are London-listed."
+    },
+    {
+     "cc": "in",
+     "note": "Design and engineers; no leading-edge fab, and the market is the leverage."
+    },
+    {
+     "cc": "my",
+     "note": "Penang's test and assembly base, long the back end for foreign fabs."
+    },
+    {
+     "cc": "sg",
+     "note": "Silicon Box's advanced packaging and GlobalFoundries' mature-node fabs."
+    },
+    {
+     "cc": "au",
+     "note": "Lithium, rare earths and the other inputs, with the data centres to go with them."
+    },
+    {
+     "cc": "za",
+     "note": "Minerals and a small design community."
+    },
+    {
+     "cc": "ca",
+     "note": "Tenstorrent's designs and a photonics cluster."
+    },
+    {
+     "cc": "nz",
+     "note": "Small here: renewable power and a market, not a fab."
+    },
+    {
+     "cc": "bn",
+     "note": "None: the state buys its silicon in."
+    }
+   ],
+   "models": [
+    {
+     "cc": "gb",
+     "note": "DeepMind inside Google; Stability's open image models; a research base that supplies everyone."
+    },
+    {
+     "cc": "ca",
+     "note": "Cohere sells closed enterprise models; Canadian research feeds the open line."
+    },
+    {
+     "cc": "in",
+     "note": "Airavata, Sarvam and Krutrim: models for a country's languages, public and founder-led."
+    },
+    {
+     "cc": "sg",
+     "note": "AI Singapore's Sea-Lion: the region's own weights, in ten languages."
+    },
+    {
+     "cc": "za",
+     "note": "MzansiLM and Lelapa: small, open, for eleven languages."
+    },
+    {
+     "cc": "my",
+     "note": "Mesolitica's MaLLaM line: the open Malay family."
+    },
+    {
+     "cc": "au",
+     "note": "Maincoder and the research houses; a small open line."
+    },
+    {
+     "cc": "nz",
+     "note": "Te Hiku's Māori speech models, built on the community's terms."
+    },
+    {
+     "cc": "bn",
+     "note": "None: the state's services are built on foreign models."
+    }
+   ],
+   "datacentres": [
+    {
+     "cc": "gb",
+     "note": "Slough and London, the oldest hub in Europe."
+    },
+    {
+     "cc": "ca",
+     "note": "Quebec and Ontario, sold on hydro."
+    },
+    {
+     "cc": "in",
+     "note": "Mumbai and Chennai; the fastest-growing order book in the forum."
+    },
+    {
+     "cc": "au",
+     "note": "Melbourne and Sydney fill; the mining provinces court the next wave."
+    },
+    {
+     "cc": "sg",
+     "note": "The region's densest hub, capped for sustainability."
+    },
+    {
+     "cc": "my",
+     "note": "Johor and Cyberjaya, the fastest halls in the region."
+    },
+    {
+     "cc": "za",
+     "note": "Johannesburg and Cape Town, small and grid-limited."
+    },
+    {
+     "cc": "nz",
+     "note": "Small and slow to approve, with renewables as the argument."
+    },
+    {
+     "cc": "bn",
+     "note": "The state's own halls, small and sovereign."
+    }
+   ],
+   "energy": [
+    {
+     "cc": "gb",
+     "note": "Offshore wind and a nuclear rebuild."
+    },
+    {
+     "cc": "ca",
+     "note": "Hydro and nuclear: the cleanest large grid in the forum."
+    },
+    {
+     "cc": "in",
+     "note": "Coal under the load, solar at speed; the grid is the argument."
+    },
+    {
+     "cc": "au",
+     "note": "Sun, wind and the transmission to move them: the most renewable grid in the forum."
+    },
+    {
+     "cc": "sg",
+     "note": "Almost entirely gas, importing from Malaysia and Laos."
+    },
+    {
+     "cc": "my",
+     "note": "Gas and coal, with solar rising."
+    },
+    {
+     "cc": "za",
+     "note": "Coal and the Koeberg nuclear station."
+    },
+    {
+     "cc": "nz",
+     "note": "Hydro and geothermal: already mostly renewable."
+    },
+    {
+     "cc": "bn",
+     "note": "Oil and gas: the money behind everything else."
+    }
+   ],
+   "rules": [
+    "No common AI law: the English common law is the shared grammar, and the rules that bite are national — the UK's AI Safety Institute and its tests, India's DPDP Act, Singapore's model governance framework, South Africa's POPIA.",
+    "The Commonwealth's own declarations on AI and cyber are political rather than binding; they set a vocabulary, not a statute.",
+    "Data moves under each member's law, and the adequacy decisions — the UK's, the EU's on the UK — are the real border."
+   ],
+   "tariffs": [
+    "No customs union: Commonwealth preference died with Britain's entry into the EEC, and what remains is a web of bilateral deals and English-law contracts.",
+    "The tariffs that matter are the members' own — India's higher schedules, Singapore's zero — and the ITA's zero on most ICT goods.",
+    "The real friction is not the duty but the paperwork: rules of origin, data-sending rules and the professional qualifications that do not travel as well as the goods."
+   ],
+   "dominant": {
+    "chips": "Britain (Arm's designs) and the packaging houses of Malaysia and Singapore; the rest supply the minerals.",
+    "models": "Britain's DeepMind and the open lines of India, Singapore, South Africa and Malaysia — the Anglophone world writing its own weights.",
+    "datacentres": "Britain and Canada, with India's order book and Singapore's hub behind them.",
+    "energy": "Canada's hydro and Australia's sun, against India's coal and Singapore's gas."
+   }
+  },
+  "african-union": {
+   "overview": "The continent's political union: fifty-five states, and the AfCFTA that is meant to make them one market over the next decade. For AI it is the largest bloc with the least compute — and the one whose strategy is most explicit that the continent should own its data, its languages, and eventually its models.",
+   "chips": [
+    {
+     "cc": "za",
+     "note": "Minerals and a small design community; no leading-edge fab."
+    },
+    {
+     "cc": "eg",
+     "note": "Buys in: the silicon is imported."
+    }
+   ],
+   "models": [
+    {
+     "cc": "za",
+     "note": "MzansiLM and Lelapa: small, open, for eleven languages."
+    },
+    {
+     "cc": "eg",
+     "note": "No family of note; the state's work is Arabic-first and borrowed."
+    }
+   ],
+   "datacentres": [
+    {
+     "cc": "za",
+     "note": "Johannesburg and Cape Town, small and grid-limited."
+    },
+    {
+     "cc": "eg",
+     "note": "Cairo, small, on gas and the Nile."
+    }
+   ],
+   "energy": [
+    {
+     "cc": "za",
+     "note": "Coal and the Koeberg nuclear station."
+    },
+    {
+     "cc": "eg",
+     "note": "Gas, the Nile's hydro and a fast solar build."
+    }
+   ],
+   "rules": [
+    "The AU adopted a Continental AI Strategy in 2024: a common frame, national implementation, and an explicit demand that the continent's data and languages be treated as its own resources.",
+    "The binding law is national — South Africa's POPIA, Egypt's data-protection act — and the Malabo Convention on cyber security and data is the continental instrument.",
+    "The AfCFTA's protocols on digital trade and competition are being negotiated; they are the rules that will matter to a model sold across the continent."
+   ],
+   "tariffs": [
+    "The AfCFTA is dismantling tariffs on 90% of goods in phases; the regional blocs — SADC, COMESA, the EAC — do the work underneath it.",
+    "On chips and data centres, the tariff is not the barrier: import duties are small, and the non-tariff barriers — power, cables, customs time — are the real cost.",
+    "There is no continental tariff on data or models, and no agreement that would create one; the digital protocols are the place that would happen."
+   ],
+   "dominant": {
+    "chips": "South Africa's minerals and Egypt's buyers — the continent supplies the inputs and imports the silicon.",
+    "models": "South Africa's open-language lines; no member has a frontier model.",
+    "datacentres": "South Africa and Egypt, both small and both grid-limited.",
+    "energy": "South Africa's coal and Egypt's gas, with the continent's solar build the bright spot."
+   }
+  },
+  "mercosur": {
+   "overview": "The southern cone's common market: Brazil and Argentina at the table, a parliament and a court, and a common external tariff around the two largest economies in South America. In AI it is a services market with strong research and no fabs — the models are Portuguese and Spanish, the compute is rented, and the chips are imported.",
+   "chips": [
+    {
+     "cc": "br",
+     "note": "Design houses and the minerals trade; no leading-edge fab."
+    },
+    {
+     "cc": "ar",
+     "note": "Design and research; the chips are bought in."
+    }
+   ],
+   "models": [
+    {
+     "cc": "br",
+     "note": "Maritaca's Sabiá line and Tucano: the open Portuguese models."
+    },
+    {
+     "cc": "ar",
+     "note": "Public research and a strong mathematics bench; no model family."
+    }
+   ],
+   "datacentres": [
+    {
+     "cc": "br",
+     "note": "São Paulo, the region's hub."
+    },
+    {
+     "cc": "ar",
+     "note": "Buenos Aires, small and power-limited."
+    }
+   ],
+   "energy": [
+    {
+     "cc": "br",
+     "note": "Hydro, mostly — the cleanest large grid in the southern cone."
+    },
+    {
+     "cc": "ar",
+     "note": "Gas and hydro, with nuclear beside them."
+    }
+   ],
+   "rules": [
+    "No common AI law: Brazil's AI bill (PL 2338) is the region's most advanced and Argentina's data-protection bill is still moving.",
+    "Mercosur's digital agenda covers e-commerce and data flows; it does not yet bind the members on AI.",
+    "The common external tariff is the only common economic law that bites on the hardware."
+   ],
+   "tariffs": [
+    "A customs union: zero inside, a common external tariff outside, with a long list of national exceptions.",
+    "The Mercosur–EU agreement, if it lands, would change the tariff map for both — and for the compute the region imports.",
+    "There is no tariff on data or models; the friction is customs time and the cost of imported hardware."
+   ],
+   "dominant": {
+    "chips": "Brazil's design houses and minerals; Argentina's research bench behind them.",
+    "models": "Brazil's open Portuguese line — Maritaca's Sabiá and Tucano — with Argentina's public research the second string.",
+    "datacentres": "São Paulo, with Buenos Aires the smaller second hub.",
+    "energy": "Brazil's hydro, and Argentina's gas and nuclear beside it."
+   }
+  },
+  "g20": {
+   "overview": "The G20 brings together nineteen countries, the European Union and the African Union to coordinate policy on the world economy, finance, trade, health and climate. It works by consensus through a finance track, a sherpa track and ministers' meetings, holds an annual leaders' summit, has no permanent staff, and its agreements are not binding in law.",
+   "dominant": {},
+   "chips": [],
+   "models": [],
+   "datacentres": [],
+   "energy": [],
+   "rules": [],
+   "tariffs": []
+  },
+  "cptpp": {
+   "overview": "A free trade agreement among twelve economies around the Pacific, plus the United Kingdom since 2024. It keeps most of the rules of the original Trans-Pacific Partnership in 30 chapters, with 22 provisions suspended. Its Commission of ministers meets each year to run the agreement and decide who may join.",
+   "dominant": {},
+   "chips": [],
+   "models": [],
+   "datacentres": [],
+   "energy": [],
+   "rules": [],
+   "tariffs": []
+  },
+  "rcep": {
+   "overview": "A free trade agreement led by ASEAN that joins its ten members with China, Japan, South Korea, Australia and New Zealand. Its fifteen members make up about 30% of world GDP. It cuts tariffs, sets common rules of origin, and holds ministers' and leaders' meetings to run the agreement.",
+   "dominant": {},
+   "chips": [],
+   "models": [],
+   "datacentres": [],
+   "energy": [],
+   "rules": [],
+   "tariffs": []
+  },
+  "usmca": {
+   "overview": "The free trade agreement of North America, which replaced NAFTA in 2020. It sets tariff-free trade for goods that meet its rules of origin, and carries a full chapter on digital trade. Its Free Trade Commission of ministers holds a joint review every six years.",
+   "dominant": {},
+   "chips": [],
+   "models": [],
+   "datacentres": [],
+   "energy": [],
+   "rules": [],
+   "tariffs": []
+  },
+  "efta": {
+   "overview": "The European Free Trade Association is the intergovernmental organisation of Iceland, Liechtenstein, Norway and Switzerland. It negotiates and runs free trade agreements as a bloc, a network of 35, while three of its members, not Switzerland, take part in the EU's Internal Market through the EEA Agreement. The EFTA Council is its highest body, and ministers meet each June.",
+   "dominant": {},
+   "chips": [],
+   "models": [],
+   "datacentres": [],
+   "energy": [],
+   "rules": [],
+   "tariffs": []
+  },
+  "eea": {
+   "overview": "The European Economic Area joins the EU's 27 member states with Iceland, Liechtenstein and Norway in one Internal Market, with free movement of goods, services, persons and capital. EU single-market law reaches the three by decisions of the EEA Joint Committee; agriculture and fisheries policy, the customs union and trade policy stay outside.",
+   "dominant": {},
+   "chips": [],
+   "models": [],
+   "datacentres": [],
+   "energy": [],
+   "rules": [],
+   "tariffs": []
+  },
+  "nato": {
+   "overview": "NATO is the defence alliance of 32 countries in Europe and North America, bound by the North Atlantic Treaty's Article 5: an armed attack on one is an attack on all. Article 5 has been invoked once, after the attacks of 11 September 2001. Allies plan, spend and train together for collective defence.",
+   "dominant": {},
+   "chips": [],
+   "models": [],
+   "datacentres": [],
+   "energy": [],
+   "rules": [],
+   "tariffs": []
+  },
+  "five-eyes": {
+   "overview": "The Five Eyes is an intelligence-sharing alliance of Australia, Canada, New Zealand, the United Kingdom and the United States, rooted in the 1946 UKUSA signals agreement. Its national cyber agencies publish joint security guidance, and its home affairs and security ministers have met yearly at the Five Country Ministerial since 2013.",
+   "dominant": {},
+   "chips": [],
+   "models": [],
+   "datacentres": [],
+   "energy": [],
+   "rules": [],
+   "tariffs": []
+  },
+  "aukus": {
+   "overview": "AUKUS is a trilateral security partnership. Its first pillar helps Australia acquire nuclear-powered submarines; its second, Advanced Capabilities, develops shared military technology, from AI and autonomy to quantum, cyber and hypersonics.",
+   "dominant": {},
+   "chips": [],
+   "models": [],
+   "datacentres": [],
+   "energy": [],
+   "rules": [],
+   "tariffs": []
+  },
+  "quad": {
+   "overview": "The Quad is an informal partnership of Australia, India, Japan and the United States, with no treaty, secretariat or binding defence commitment. Its leaders and foreign ministers work on maritime security, critical technology, health, disaster relief and infrastructure for the Indo-Pacific.",
+   "dominant": {},
+   "chips": [],
+   "models": [],
+   "datacentres": [],
+   "energy": [],
+   "rules": [],
+   "tariffs": []
+  }
+ }
+}

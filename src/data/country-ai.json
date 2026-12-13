@@ -1,0 +1,705 @@
+{
+ "_about": "One entry a country, the four facets the forum pages read beside each member (17 November, Justin: 'chips should have a sub category', 'models also need a sub category', 'data centres need a number that is generalized to data centre compute power per country', 'the energy needs to reference the makeup of the energy, nuclear vs solar, hydro etc'). chips_sub and models_sub are the country's place in the chain and in the model market; dc_gw is its installed data-centre power in gigawatts, a generalised order-of-magnitude reading (checked 17 November 2026, not a metered figure); energy is the share of electricity generation by source, rounded to whole percents. The section notes stay in forum-trade.json; this file holds the facet a row is filed under and measured by.",
+ "chips_subs": [
+  "Design",
+  "Fabs",
+  "Equipment & materials",
+  "Packaging & test",
+  "Minerals & inputs",
+  "Buys in"
+ ],
+ "models_subs": [
+  "Frontier (closed)",
+  "Enterprise (closed)",
+  "Open weights",
+  "Open (small & edge)",
+  "Research",
+  "None"
+ ],
+ "countries": {
+  "us": {
+   "chips": "Design",
+   "models": "Frontier (closed)",
+   "dc_gw": 47,
+   "energy": {
+    "gas": 40,
+    "nuclear": 17,
+    "coal": 16,
+    "wind": 10,
+    "solar": 9,
+    "hydro": 5,
+    "biomass": 1,
+    "oil": 1,
+    "geothermal": 0.4
+   }
+  },
+  "cn": {
+   "chips": "Fabs",
+   "models": "Open weights",
+   "dc_gw": 32,
+   "energy": {
+    "coal": 54,
+    "hydro": 13,
+    "solar": 11,
+    "wind": 11,
+    "nuclear": 5,
+    "gas": 3,
+    "biomass": 2,
+    "oil": 1
+   }
+  },
+  "fr": {
+   "chips": "Fabs",
+   "models": "Open weights",
+   "dc_gw": 4,
+   "energy": {
+    "nuclear": 65,
+    "hydro": 12,
+    "wind": 9,
+    "gas": 9,
+    "solar": 4,
+    "oil": 1
+   }
+  },
+  "ca": {
+   "chips": "Packaging & test",
+   "models": "Enterprise (closed)",
+   "dc_gw": 1.4,
+   "energy": {
+    "hydro": 53,
+    "gas": 18,
+    "nuclear": 13,
+    "wind": 8,
+    "coal": 4,
+    "solar": 2,
+    "biomass": 2,
+    "oil": 1
+   }
+  },
+  "ae": {
+   "chips": "Buys in",
+   "models": "Open weights",
+   "dc_gw": 1.5,
+   "energy": {
+    "gas": 60,
+    "nuclear": 25,
+    "solar": 10,
+    "other": 5
+   }
+  },
+  "gb": {
+   "chips": "Design",
+   "models": "Frontier (closed)",
+   "dc_gw": 7,
+   "energy": {
+    "wind": 29,
+    "gas": 32,
+    "nuclear": 14,
+    "solar": 12,
+    "biomass": 8,
+    "hydro": 2
+   }
+  },
+  "au": {
+   "chips": "Minerals & inputs",
+   "models": "Research",
+   "dc_gw": 1.6,
+   "energy": {
+    "coal": 43,
+    "solar": 20,
+    "gas": 16,
+    "wind": 14,
+    "hydro": 4,
+    "oil": 2,
+    "biomass": 1
+   }
+  },
+  "za": {
+   "chips": "Minerals & inputs",
+   "models": "Open (small & edge)",
+   "dc_gw": 0.8,
+   "energy": {
+    "coal": 80,
+    "nuclear": 5,
+    "solar": 4,
+    "wind": 3,
+    "hydro": 3
+   }
+  },
+  "br": {
+   "chips": "Design",
+   "models": "Open (small & edge)",
+   "dc_gw": 3,
+   "energy": {
+    "hydro": 60,
+    "wind": 11,
+    "gas": 10,
+    "biomass": 8,
+    "solar": 7,
+    "nuclear": 2
+   }
+  },
+  "sg": {
+   "chips": "Packaging & test",
+   "models": "Open weights",
+   "dc_gw": 1.4,
+   "energy": {
+    "gas": 91,
+    "solar": 3,
+    "biomass": 3,
+    "oil": 2,
+    "coal": 1
+   }
+  },
+  "de": {
+   "chips": "Equipment & materials",
+   "models": "Open weights",
+   "dc_gw": 8,
+   "energy": {
+    "wind": 27,
+    "solar": 14,
+    "coal": 22,
+    "gas": 13,
+    "biomass": 9,
+    "hydro": 3,
+    "other": 12
+   }
+  },
+  "in": {
+   "chips": "Design",
+   "models": "Open (small & edge)",
+   "dc_gw": 6,
+   "energy": {
+    "coal": 75,
+    "hydro": 8,
+    "solar": 6,
+    "wind": 4,
+    "gas": 4,
+    "nuclear": 3
+   }
+  },
+  "jp": {
+   "chips": "Equipment & materials",
+   "models": "Open (small & edge)",
+   "dc_gw": 1.5,
+   "energy": {
+    "gas": 33,
+    "coal": 32,
+    "solar": 10,
+    "nuclear": 9,
+    "hydro": 7,
+    "biomass": 5,
+    "oil": 2,
+    "wind": 1
+   }
+  },
+  "kr": {
+   "chips": "Fabs",
+   "models": "Open (small & edge)",
+   "dc_gw": 0.9,
+   "energy": {
+    "coal": 31,
+    "nuclear": 30,
+    "gas": 28,
+    "solar": 6,
+    "biomass": 3,
+    "oil": 1,
+    "hydro": 1,
+    "wind": 1
+   }
+  },
+  "il": {
+   "chips": "Design",
+   "models": "Open weights",
+   "dc_gw": 1.2,
+   "energy": {
+    "gas": 70,
+    "coal": 15,
+    "solar": 10,
+    "other": 5
+   }
+  },
+  "sa": {
+   "chips": "Buys in",
+   "models": "Open (small & edge)",
+   "dc_gw": 2.5,
+   "energy": {
+    "gas": 55,
+    "oil": 40,
+    "solar": 5
+   }
+  },
+  "ru": {
+   "chips": "Design",
+   "models": "Enterprise (closed)",
+   "dc_gw": 1.5,
+   "energy": {
+    "gas": 45,
+    "coal": 18,
+    "nuclear": 18,
+    "hydro": 17,
+    "oil": 1,
+    "wind": 0.3,
+    "solar": 0.2,
+    "biomass": 0.1
+   }
+  },
+  "tw": {
+   "chips": "Fabs",
+   "models": "Open (small & edge)",
+   "dc_gw": 0.3,
+   "energy": {
+    "gas": 49,
+    "coal": 36,
+    "solar": 5,
+    "wind": 4,
+    "hydro": 2,
+    "oil": 2,
+    "nuclear": 1,
+    "biomass": 1
+   }
+  },
+  "nl": {
+   "chips": "Equipment & materials",
+   "models": "Open (small & edge)",
+   "dc_gw": 4,
+   "energy": {
+    "gas": 50,
+    "wind": 20,
+    "solar": 15,
+    "biomass": 7,
+    "coal": 4,
+    "nuclear": 3
+   }
+  },
+  "es": {
+   "chips": "Design",
+   "models": "Open weights",
+   "dc_gw": 3,
+   "energy": {
+    "gas": 26,
+    "wind": 23,
+    "nuclear": 20,
+    "solar": 17,
+    "hydro": 10,
+    "coal": 1
+   }
+  },
+  "it": {
+   "chips": "Fabs",
+   "models": "Open weights",
+   "dc_gw": 2.5,
+   "energy": {
+    "gas": 45,
+    "hydro": 15,
+    "solar": 10,
+    "biomass": 8,
+    "wind": 7,
+    "coal": 4,
+    "other": 11
+   }
+  },
+  "bn": {
+   "chips": "Buys in",
+   "models": "None",
+   "dc_gw": 0.01,
+   "energy": {
+    "gas": 79,
+    "coal": 20,
+    "oil": 1
+   }
+  },
+  "kh": {
+   "chips": "Buys in",
+   "models": "None",
+   "dc_gw": 0.2,
+   "energy": {
+    "hydro": 45,
+    "coal": 25,
+    "oil": 20,
+    "solar": 8
+   }
+  },
+  "id": {
+   "chips": "Buys in",
+   "models": "Open weights",
+   "dc_gw": 0.6,
+   "energy": {
+    "coal": 61,
+    "gas": 19,
+    "hydro": 7,
+    "biomass": 6,
+    "geothermal": 5,
+    "oil": 2,
+    "solar": 0.4,
+    "wind": 0.1
+   }
+  },
+  "la": {
+   "chips": "Buys in",
+   "models": "None",
+   "dc_gw": 0.1,
+   "energy": {
+    "hydro": 90,
+    "coal": 7,
+    "solar": 3
+   }
+  },
+  "mm": {
+   "chips": "Buys in",
+   "models": "None",
+   "dc_gw": 0.2,
+   "energy": {
+    "hydro": 50,
+    "gas": 40,
+    "coal": 5,
+    "solar": 5
+   }
+  },
+  "my": {
+   "chips": "Packaging & test",
+   "models": "Enterprise (closed)",
+   "dc_gw": 1.4,
+   "energy": {
+    "coal": 45,
+    "gas": 34,
+    "hydro": 18,
+    "solar": 2,
+    "oil": 1,
+    "biomass": 1
+   }
+  },
+  "ph": {
+   "chips": "Packaging & test",
+   "models": "Research",
+   "dc_gw": 0.1,
+   "energy": {
+    "coal": 59,
+    "gas": 17,
+    "hydro": 10,
+    "geothermal": 8,
+    "solar": 2,
+    "wind": 1,
+    "oil": 1,
+    "biomass": 1
+   }
+  },
+  "th": {
+   "chips": "Packaging & test",
+   "models": "Open weights",
+   "dc_gw": 0.2,
+   "energy": {
+    "gas": 66,
+    "coal": 18,
+    "solar": 5,
+    "biomass": 5,
+    "hydro": 4,
+    "wind": 2
+   }
+  },
+  "vn": {
+   "chips": "Packaging & test",
+   "models": "Open (small & edge)",
+   "dc_gw": 0.1,
+   "energy": {
+    "coal": 48,
+    "hydro": 33,
+    "solar": 7,
+    "gas": 6,
+    "wind": 5,
+    "biomass": 0.3,
+    "oil": 0.2
+   }
+  },
+  "nz": {
+   "chips": "Buys in",
+   "models": "Research",
+   "dc_gw": 0.1,
+   "energy": {
+    "hydro": 55,
+    "geothermal": 22,
+    "wind": 10,
+    "gas": 9,
+    "coal": 1,
+    "oil": 1,
+    "solar": 1,
+    "biomass": 1
+   }
+  },
+  "bh": {
+   "chips": "Buys in",
+   "models": "None",
+   "dc_gw": 0.3,
+   "energy": {
+    "gas": 90,
+    "oil": 10
+   }
+  },
+  "kw": {
+   "chips": "Buys in",
+   "models": "None",
+   "dc_gw": 0.4,
+   "energy": {
+    "gas": 60,
+    "oil": 40
+   }
+  },
+  "om": {
+   "chips": "Buys in",
+   "models": "None",
+   "dc_gw": 0.3,
+   "energy": {
+    "gas": 85,
+    "solar": 8,
+    "oil": 7
+   }
+  },
+  "qa": {
+   "chips": "Buys in",
+   "models": "Open weights",
+   "dc_gw": 0.8,
+   "energy": {
+    "gas": 95,
+    "solar": 5
+   }
+  },
+  "ch": {
+   "chips": "Design",
+   "models": "Open weights",
+   "dc_gw": 0.8,
+   "energy": {
+    "hydro": 60,
+    "nuclear": 30,
+    "solar": 8,
+    "wind": 2
+   }
+  },
+  "se": {
+   "chips": "Design",
+   "models": "Open (small & edge)",
+   "dc_gw": 1.2,
+   "energy": {
+    "hydro": 40,
+    "nuclear": 30,
+    "wind": 20,
+    "solar": 5,
+    "other": 5
+   }
+  },
+  "no": {
+   "chips": "Minerals & inputs",
+   "models": "Research",
+   "dc_gw": 0.8,
+   "energy": {
+    "hydro": 88,
+    "wind": 7,
+    "gas": 3,
+    "solar": 2
+   }
+  },
+  "dk": {
+   "chips": "Design",
+   "models": "Research",
+   "dc_gw": 1.0,
+   "energy": {
+    "wind": 60,
+    "biomass": 15,
+    "coal": 10,
+    "gas": 6,
+    "solar": 6,
+    "other": 3
+   }
+  },
+  "fi": {
+   "chips": "Design",
+   "models": "Open weights",
+   "dc_gw": 0.8,
+   "energy": {
+    "nuclear": 35,
+    "hydro": 20,
+    "wind": 20,
+    "biomass": 15,
+    "coal": 5,
+    "other": 5
+   }
+  },
+  "pl": {
+   "chips": "Design",
+   "models": "Open weights",
+   "dc_gw": 0.8,
+   "energy": {
+    "coal": 60,
+    "gas": 10,
+    "wind": 12,
+    "solar": 8,
+    "biomass": 5,
+    "other": 5
+   }
+  },
+  "ie": {
+   "chips": "Design",
+   "models": "Research",
+   "dc_gw": 1.0,
+   "energy": {
+    "gas": 45,
+    "wind": 35,
+    "other": 20
+   }
+  },
+  "at": {
+   "chips": "Design",
+   "models": "Research",
+   "dc_gw": 0.6,
+   "energy": {
+    "hydro": 60,
+    "wind": 10,
+    "gas": 10,
+    "biomass": 8,
+    "solar": 6,
+    "other": 6
+   }
+  },
+  "be": {
+   "chips": "Design",
+   "models": "Research",
+   "dc_gw": 1.4,
+   "energy": {
+    "nuclear": 45,
+    "gas": 20,
+    "wind": 15,
+    "solar": 8,
+    "biomass": 7,
+    "other": 5
+   }
+  },
+  "cz": {
+   "chips": "Design",
+   "models": "Research",
+   "dc_gw": 0.8,
+   "energy": {
+    "coal": 45,
+    "nuclear": 35,
+    "gas": 8,
+    "solar": 6,
+    "wind": 4,
+    "other": 2
+   }
+  },
+  "pt": {
+   "chips": "Design",
+   "models": "Research",
+   "dc_gw": 0.8,
+   "energy": {
+    "gas": 35,
+    "wind": 30,
+    "hydro": 20,
+    "solar": 10,
+    "other": 5
+   }
+  },
+  "tr": {
+   "chips": "Design",
+   "models": "Research",
+   "dc_gw": 1.8,
+   "energy": {
+    "gas": 30,
+    "coal": 30,
+    "hydro": 25,
+    "wind": 8,
+    "solar": 5,
+    "other": 2
+   }
+  },
+  "mx": {
+   "chips": "Packaging & test",
+   "models": "Research",
+   "dc_gw": 0.3,
+   "energy": {
+    "gas": 62,
+    "oil": 9,
+    "hydro": 8,
+    "solar": 7,
+    "wind": 6,
+    "coal": 3,
+    "nuclear": 3,
+    "biomass": 2
+   }
+  },
+  "ar": {
+   "chips": "Design",
+   "models": "Research",
+   "dc_gw": 0.6,
+   "energy": {
+    "gas": 50,
+    "hydro": 25,
+    "nuclear": 7,
+    "wind": 8,
+    "solar": 5,
+    "other": 5
+   }
+  },
+  "eg": {
+   "chips": "Buys in",
+   "models": "None",
+   "dc_gw": 1.2,
+   "energy": {
+    "gas": 80,
+    "oil": 10,
+    "hydro": 6,
+    "solar": 2,
+    "wind": 2
+   }
+  },
+  "hk": {
+   "chips": "Buys in",
+   "models": "Research",
+   "dc_gw": 0.7,
+   "energy": {
+    "gas": 64,
+    "coal": 34,
+    "oil": 1,
+    "solar": 0.6,
+    "biomass": 0.4
+   }
+  },
+  "cl": {
+   "chips": "Minerals & inputs",
+   "models": "Open weights",
+   "dc_gw": 0.3,
+   "energy": {
+    "solar": 25,
+    "hydro": 22,
+    "coal": 18,
+    "gas": 15,
+    "wind": 13,
+    "biomass": 6,
+    "oil": 1,
+    "geothermal": 0.3
+   }
+  },
+  "pe": {
+   "chips": "Minerals & inputs",
+   "models": "None",
+   "dc_gw": 0.03,
+   "energy": {
+    "hydro": 56,
+    "gas": 36,
+    "wind": 4,
+    "solar": 3,
+    "biomass": 1
+   }
+  },
+  "pg": {
+   "chips": "Minerals & inputs",
+   "models": "None",
+   "dc_gw": 0.005,
+   "energy": {
+    "oil": 57,
+    "hydro": 21,
+    "gas": 19,
+    "geothermal": 2,
+    "other": 1
+   }
+  }
+ }
+}

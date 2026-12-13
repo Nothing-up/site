@@ -1,0 +1,516 @@
+/* Carved styles for the unified Industry Standards & Tracked Models Leaderboard (/leaderboard).
+   Follows carving.css: ornament on the frame (.bay), crisp plain tables inside, brass & moss accents,
+   glow without motion. */
+
+.fleetlb {
+  display: grid;
+  gap: 16px;
+  margin: 22px 0 36px;
+}
+
+.fleetlb-header {
+  display: grid;
+  gap: 6px;
+}
+
+.fleetlb-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+}
+
+.fleetlb-stat {
+  padding: 12px 16px;
+  display: grid;
+  gap: 2px;
+}
+
+.fleetlb-stat-val {
+  font-family: var(--display);
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-medium);
+  color: var(--parchment);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.fleetlb-stat-val.good {
+  color: var(--good);
+}
+
+.fleetlb-stat-lbl {
+  font-size: var(--fs-xs);
+  color: var(--sand);
+}
+
+.fleetlb-controls {
+  display: grid;
+  gap: 10px;
+  padding: 14px 18px;
+}
+
+.fleetlb-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.fleetlb-bar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.fleetlb-bar-label {
+  font-family: var(--display);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.12em;
+  color: var(--brass);
+  font-size: var(--fs-sm);
+  margin-inline-end: 2px;
+}
+
+.fleetlb-pill {
+  appearance: none;
+  background: color-mix(in srgb, var(--wood-3) 65%, transparent);
+  border: 1px solid var(--line);
+  border-radius: var(--r-carve);
+  color: var(--vellum);
+  font-size: var(--fs-xs);
+  padding: 4px 10px;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  transition: border-color var(--t-field) var(--ease-field), background-color var(--t-field) var(--ease-field), color var(--t-field) var(--ease-field);
+}
+
+.fleetlb-pill:hover,
+.fleetlb-pill:focus-visible {
+  border-color: var(--brass);
+  color: var(--parchment);
+}
+
+.fleetlb-pill[aria-pressed="true"],
+.fleetlb-pill.active {
+  border-color: var(--brass);
+  background: color-mix(in srgb, var(--brass) 18%, var(--wood-3));
+  color: var(--parchment);
+  font-weight: var(--fw-medium);
+}
+
+.fleetlb-search {
+  margin-inline-start: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.fleetlb-input {
+  background: var(--wood-black);
+  border: 1px solid var(--line);
+  border-radius: var(--r-carve);
+  color: var(--parchment);
+  font-size: var(--fs-xs);
+  padding: 5px 10px;
+  min-width: 200px;
+}
+
+.fleetlb-input:focus {
+  border-color: var(--brass);
+  outline: none;
+}
+
+.fleetlb-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-xs);
+  color: var(--sand);
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Matrix table: sticky model column + horizontally scrollable benchmark columns */
+.fleetlb-matrix-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--r-carve);
+  background: color-mix(in srgb, var(--wood-black) 55%, var(--panel));
+}
+
+.fleetlb-matrix {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.fleetlb-matrix th,
+.fleetlb-matrix td {
+  padding: 7px 10px;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.fleetlb-matrix thead th {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--wood-2);
+  color: var(--sand);
+  font-weight: var(--fw-medium);
+  text-align: right;
+  border-bottom: 1px solid var(--brass-dim);
+}
+
+.fleetlb-matrix thead th:first-child,
+.fleetlb-matrix tbody td:first-child {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 4;
+  text-align: left;
+  background: var(--panel);
+  border-inline-end: 1px solid var(--brass-dim);
+  min-width: 210px;
+  max-width: 260px;
+}
+
+.fleetlb-matrix thead th:first-child {
+  z-index: 5;
+  background: var(--wood-2);
+}
+
+.fleetlb-matrix tbody tr.is-ship td {
+  background: color-mix(in srgb, var(--good) 7%, var(--panel));
+}
+
+.fleetlb-matrix tbody tr.is-ship td:first-child {
+  background: color-mix(in srgb, var(--good) 11%, var(--panel));
+}
+
+.fleetlb-matrix tbody tr:hover td {
+  background: color-mix(in srgb, var(--brass) 9%, var(--panel));
+}
+
+.fleetlb-matrix tbody tr:hover td:first-child {
+  background: color-mix(in srgb, var(--brass) 13%, var(--panel));
+}
+
+.fleetlb-matrix td.num {
+  text-align: right;
+}
+
+.fleetlb-matrix td.lead {
+  color: var(--good);
+  font-weight: var(--fw-semi);
+}
+
+.fleetlb-matrix td.empty {
+  color: color-mix(in srgb, var(--sand) 45%, transparent);
+}
+
+.fleetlb-th-btn {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-align: inherit;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+}
+
+.fleetlb-th-btn.left {
+  align-items: flex-start;
+}
+
+.fleetlb-th-btn:hover {
+  color: var(--parchment);
+}
+
+.fleetlb-th-btn.sorted {
+  color: var(--brass-hi);
+}
+
+.fleetlb-th-sub {
+  font-size: var(--fs-2xs);
+  color: var(--muted);
+  font-weight: var(--fw-normal);
+}
+
+.fleetlb-model-cell {
+  display: grid;
+  gap: 1px;
+}
+
+.fleetlb-model-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fleetlb-model-btn {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--parchment);
+  font: inherit;
+  font-weight: var(--fw-semi);
+  cursor: pointer;
+  text-align: left;
+}
+
+.fleetlb-model-btn:hover {
+  color: var(--brass-hi);
+  text-decoration: underline;
+}
+
+.fleetlb-badge {
+  display: inline-block;
+  padding: 0 5px;
+  border-radius: var(--r-carve);
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid var(--line);
+  color: var(--sand);
+}
+
+.fleetlb-badge.ship {
+  color: var(--good);
+  border-color: color-mix(in srgb, var(--good) 55%, transparent);
+}
+
+.fleetlb-badge.std {
+  color: var(--brass);
+  border-color: color-mix(in srgb, var(--brass) 45%, transparent);
+}
+
+.fleetlb-model-sub {
+  font-size: var(--fs-2xs);
+  color: var(--sand);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Benchmark cards grid ("By Benchmark" view) */
+.fleetlb-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.fleetlb-bcard {
+  padding: 14px 16px;
+  display: grid;
+  gap: 8px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.fleetlb-bcard.selected {
+  border-color: var(--brass);
+  box-shadow: 0 0 0 1px var(--brass), 0 0 24px -8px var(--brass-hi);
+}
+
+.fleetlb-bcard-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.fleetlb-bcard-title {
+  margin: 0;
+  font-family: var(--display);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-medium);
+  color: var(--parchment);
+  line-height: 1.2;
+}
+
+.fleetlb-bcard-pub {
+  font-size: var(--fs-2xs);
+  color: var(--sand);
+}
+
+.fleetlb-bcard-desc {
+  margin: 0;
+  font-size: var(--fs-xs);
+  color: var(--vellum);
+  line-height: 1.4;
+}
+
+.fleetlb-bcard-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.fleetlb-detail {
+  padding: 16px 20px;
+  display: grid;
+  gap: 12px;
+}
+
+.fleetlb-detail-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.fleetlb-detail-title {
+  margin: 0;
+  font-family: var(--display);
+  font-size: var(--fs-2xl);
+  color: var(--parchment);
+}
+
+@media (max-width: 720px) {
+  .fleetlb-search {
+    margin-inline-start: 0;
+    width: 100%;
+  }
+  .fleetlb-input {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+}
+
+/* Compare (10 December): a tick on each model row, the picks in a tray along the bottom, and the picked models side by
+   side with the tests down the side */
+.fleetlb-pick {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: var(--brass);
+  cursor: pointer;
+}
+.fleetlb-pick:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+.fleetlb-matrix tbody tr.is-picked td,
+.fleetlb-matrix tbody tr.is-picked td:first-child {
+  background: color-mix(in srgb, var(--brass) 12%, var(--panel));
+}
+.fleetlb-pill:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  border-color: var(--line);
+  color: var(--vellum);
+}
+.fleetlb-compare-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.fleetlb-compare-table thead th {
+  text-align: left;
+  vertical-align: top;
+  min-width: 150px;
+}
+.fleetlb-compare-table thead th.is-ship {
+  background: color-mix(in srgb, var(--good) 12%, var(--wood-2));
+}
+.fleetlb-compare-col {
+  display: grid;
+  gap: 2px;
+}
+.fleetlb-compare-wins {
+  font-size: var(--fs-2xs);
+  color: var(--sand);
+}
+.fleetlb-compare-wins.lead {
+  color: var(--good);
+  font-weight: var(--fw-semi);
+}
+.fleetlb-compare-table td.num {
+  text-align: left;
+}
+.fleetlb-compare-cell {
+  display: grid;
+  gap: 1px;
+}
+.fleetlb-compare-table tr.fleetlb-compare-cat th {
+  position: static;
+  text-align: left;
+  background: var(--wood-3);
+  color: var(--brass);
+  font-family: var(--display);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.1em;
+  font-weight: var(--fw-normal);
+}
+.fleetlb-compare-x {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0 3px;
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--fs-sm);
+  line-height: 1;
+  cursor: pointer;
+}
+.fleetlb-compare-x:hover,
+.fleetlb-compare-x:focus-visible {
+  color: var(--parchment);
+}
+.fleetlb-tray {
+  position: sticky;
+  bottom: calc(var(--consolebar-h, 60px) + 8px);
+  z-index: 6;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 8px 12px;
+  background: var(--wood-2);
+  border: 1px solid var(--brass-dim);
+  border-radius: var(--r-carve);
+  box-shadow: 0 12px 30px -12px var(--black);
+}
+.fleetlb-tray-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fleetlb-tray-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 4px 2px 9px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-carve);
+  background: var(--wood-black);
+  color: var(--parchment);
+  font-size: var(--fs-xs);
+}
+.fleetlb-tray-note {
+  margin-inline-start: auto;
+  font-size: var(--fs-2xs);
+}

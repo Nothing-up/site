@@ -1,0 +1,120 @@
+---
+// The decision book (18 November). The record used to be DECISIONS.md at the repository root; it lives in
+// S5 Postgres now — s5.decision_book and s5.decisions, one row a decision, in document order — and this page
+// is the way to read it: every decision, searchable, each one naming the policy it backs. The Liberty
+// Machine's S5 band points here from each policy's statement.
+import Layout from '../layouts/Layout.astro';
+import Decisions from '../components/islands/Decisions';
+import { PUBLIC_EDITION } from '../lib/edition';
+---
+
+<Layout>
+  <main id="main-content" class="decisionpage">
+    <h1>The decision book</h1>
+    <p class="decisionlead">
+      Every decision Nothing Up has made, in the order it was made: the title carries the date and, where
+      there is one, Justin's words. The book is <b>S5 Postgres</b> — one row a decision in <code>s5.decisions</code>,
+      written by <code>thorp decisions add</code> — and each decision may name the policy it backs, so a rule on the
+      Liberty Machine can be read with the decision behind it rather than taken on trust.
+      {PUBLIC_EDITION ? '' : ' The record was one markdown file until 18 November; it is not a file any more, and there is no exporter back to one.'}
+    </p>
+    <Decisions client:load />
+  </main>
+</Layout>
+
+<style is:global>
+  .decisionpage {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 28px 20px 60px;
+  }
+  .decisionlead {
+    max-width: 78ch;
+    color: var(--slate-5);
+    margin-bottom: 20px;
+  }
+  .decisions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .decbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--slate-1);
+    padding-bottom: 10px;
+  }
+  .decsearch {
+    flex: 1 1 320px;
+    background: var(--panel);
+    border: 1px solid var(--slate-1);
+    border-radius: 8px;
+    color: inherit;
+    padding: 9px 12px;
+    font: inherit;
+  }
+  .deccols {
+    display: grid;
+    grid-template-columns: minmax(280px, 1fr) minmax(320px, 1.5fr);
+    gap: 22px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .deccols { grid-template-columns: 1fr; }
+  }
+  .declist {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 68vh;
+    overflow-y: auto;
+  }
+  .declist li { margin: 0 0 2px; }
+  .declist a {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    color: inherit;
+    text-decoration: none;
+    padding: 7px 9px;
+    border-radius: 7px;
+    line-height: 1.35;
+  }
+  .declist a:hover { background: var(--raise); }
+  .declist li.on a { background: var(--sky-2); box-shadow: inset 2px 0 0 var(--sky-10); }
+  .decn {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    min-width: 2.4em;
+    font-size: 0.86em;
+  }
+  .decpol {
+    margin-left: auto;
+    color: var(--sky-9);
+    border: 1px solid var(--slate-1);
+    border-radius: 999px;
+    padding: 0 7px;
+    font-size: 0.76em;
+    white-space: nowrap;
+  }
+  .decpane {
+    border-left: 1px solid var(--slate-1);
+    padding-left: 22px;
+    min-height: 40vh;
+  }
+  @media (max-width: 860px) {
+    .decpane { border-left: 0; border-top: 1px solid var(--slate-1); padding: 16px 0 0; }
+  }
+  .decpane h2 { margin: 0 0 4px; font-size: 1.18em; line-height: 1.3; }
+  .decmeta { color: var(--muted); font-size: 0.86em; margin: 0 0 14px; }
+  .decnav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-top: 1px solid var(--slate-1);
+    padding-top: 10px;
+  }
+</style>

@@ -1,0 +1,2509 @@
+{
+  "_about": "The details of each trade agreement and alliance (21 November 2026): its sections, each line sourced, and its members with the year each joined; every source was opened.",
+  "details": {
+    "nato": {
+      "key": "nato",
+      "sections": [
+        {
+          "title": "The commitment",
+          "lines": [
+            {
+              "text": "Under Article 5 of the North Atlantic Treaty, signed on 4 April 1949, an armed attack on any Ally in Europe or North America is an attack on all.",
+              "src": [
+                "nato-d-treaty"
+              ]
+            },
+            {
+              "text": "Each Ally then takes the action it deems necessary, which may include armed force, to restore and maintain the security of the North Atlantic area.",
+              "src": [
+                "nato-d-treaty"
+              ]
+            },
+            {
+              "text": "Under Article 10 the Allies may, by unanimous agreement, invite another European state, which joins by depositing its instrument of accession with the United States.",
+              "src": [
+                "nato-d-treaty"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Spending and forces",
+          "lines": [
+            {
+              "text": "At the Wales Summit on 5 September 2014, Allies below 2% of GDP on defence agreed to aim for it within a decade, with 20% of budgets on major equipment.",
+              "src": [
+                "nato-d-wales"
+              ]
+            },
+            {
+              "text": "At The Hague on 25 June 2025, Allies pledged 5% of GDP a year by 2035: at least 3.5% on core defence and up to 1.5% on resilience and industry.",
+              "src": [
+                "nato-d-hague"
+              ]
+            },
+            {
+              "text": "Allies are to submit annual plans showing a credible path to the 3.5% core goal, and the trajectory and balance of spending are to be reviewed in 2029.",
+              "src": [
+                "nato-d-hague"
+              ]
+            },
+            {
+              "text": "Direct contributions to Ukraine's defence and its defence industry count toward Allies' spending under the Hague pledge.",
+              "src": [
+                "nato-d-hague"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Technology and AI",
+          "lines": [
+            {
+              "text": "NATO's first Artificial Intelligence Strategy, of October 2021, set six Principles of Responsible Use, among them lawfulness, explainability and traceability, governability and bias mitigation.",
+              "src": [
+                "nato-d-ai2021"
+              ]
+            },
+            {
+              "text": "A revised AI strategy, published on 10 July 2024, aims to speed AI adoption across Allied capabilities and to guard against AI-enabled disinformation and other hostile uses.",
+              "src": [
+                "nato-d-ai2024"
+              ]
+            },
+            {
+              "text": "DIANA, NATO's innovation accelerator, agreed at the June 2021 Brussels Summit and based in London, runs dual-use challenges through 16 accelerator sites and 200+ test centres.",
+              "src": [
+                "nato-d-diana"
+              ]
+            },
+            {
+              "text": "The €1 billion NATO Innovation Fund invests in defence and security start-ups; 23 Allies backed it when its team was chosen in July 2023, and it now lists 24.",
+              "src": [
+                "nato-d-nif",
+                "nato-d-niffund"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Membership",
+          "lines": [
+            {
+              "text": "Twelve countries founded NATO in 1949; Greece and Türkiye joined in 1952, Germany in 1955 and Spain in 1982.",
+              "src": [
+                "nato-d-members"
+              ]
+            },
+            {
+              "text": "Fourteen Central and Eastern European states joined between 1999 and 2020, from Czechia, Hungary and Poland in 1999 to North Macedonia in 2020.",
+              "src": [
+                "nato-d-members"
+              ]
+            },
+            {
+              "text": "Finland and Sweden applied in May 2022; Finland became the 31st Ally on 4 April 2023 and Sweden the 32nd on 7 March 2024.",
+              "src": [
+                "nato-d-members",
+                "nato-d-finland",
+                "nato-d-sweden"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Disagreements",
+          "lines": [
+            {
+              "text": "Sweden's accession waited more than 18 months: Türkiye ratified in January 2024, and Hungary's parliament came last, voting 188 to 6 on 26 February 2024.",
+              "src": [
+                "nato-d-hungary-ap"
+              ]
+            },
+            {
+              "text": "Hungary's Prime Minister Viktor Orbán said Swedish politicians' criticism of Hungarian democracy had soured relations and made his party's lawmakers reluctant.",
+              "src": [
+                "nato-d-hungary-ap"
+              ]
+            },
+            {
+              "text": "Spain, spending about 1.28% of GDP on defence, called a 5% commitment \"counterproductive\" and asked for it to be optional or for an exemption.",
+              "src": [
+                "nato-d-spain-aj"
+              ]
+            },
+            {
+              "text": "After letters with Secretary General Mark Rutte, Spain said the target's wording no longer included \"all allies\" and that 2.1% of GDP would meet its goals.",
+              "src": [
+                "nato-d-spain-ap"
+              ]
+            }
+          ]
+        }
+      ],
+      "members": [
+        {
+          "cc": "al",
+          "name": "Albania",
+          "since": 2009,
+          "src": [
+            "nato-d-members"
+          ]
+        },
+        {
+          "cc": "be",
+          "name": "Belgium",
+          "since": 1949,
+          "src": [
+            "nato-d-members"
+          ]
+        },
+        {
+          "cc": "bg",
+          "name": "Bulgaria",
+          "since": 2004,
+          "src": [
+            "nato-d-members"
+          ]
+        },
+        {
+          "cc": "ca",
+          "name": "Canada",
+          "since": 1949,
+          "src": [
+            "nato-d-members"
+          ]
+        },
+        {
+          "cc": "hr",
+          "name": "Croatia",
+          "since": 2009,
+          "src": [
+            "nato-d-members"
+          ]
+        },
+        {
+          "cc": "cz",
+          "name": "Czechia",
+          "since": 1999,
+          "src": [
+            "nato-d-members"
+          ]
+        },
+        {
+          "cc": "dk",
+          "name": "Denmark",
+          "since": 1949,
+          "src": [
+            "nato-d-members"
+          ]
+        },
+        {
+          "cc": "ee",
+          "name": "Estonia",
+          "since": 2004,
+          "src": [
+            "nato-d-members"
+          ]
+        },
+        {
+          "cc": "fi",
+          "name": "Finland",
+          "since": 2023,
+          "src": [
+            "nato-d-members",
+            "nato-d-finland"
+          ]
+        },
+        {
+          "cc": "fr",
+          "name": "France",
+          "since": 1949,
+          "src": [
+            "nato-d-members"
+          ]
+        },
+        {
+          "cc": "de",
+          "name": "Germany",
+          "since": 1955,
+          "src": [
+            "nato-d-members"
+          ]
+        },
+        {
+          "cc": "gr",
+          "name": "Greece",
+          "since": 1952,
+          "src": [
+            "nato-d-members"
+          ]
+        },
+        {
+          "cc": "hu",
+          "name": "Hungary",
+          "since": 1999,
+          "src": [
+            "nato-d-members"
+          ]
+        },
+        {
+          "cc": "is",
+          "name": "Iceland",
+          "since": 1949,
+          "src": [
+            "nato-d-members"
+          ]
+        },
+        {
+          "cc": "it",
+          "name": "Italy",
+          "since": 1949,
+          "src": [
+            "nato-d-members"
+          ]
+        },
+        {
+          "cc": "lv",
+          "name": "Latvia",
+          "since": 2004,
+          "src": [
+            "nato-d-members"
+          ]
+        },
+        {
+          "cc": "lt",
+          "name": "Lithuania",
+          "since": 2004,
+          "src": [
+            "nato-d-members"
+          ]
+        },
+        {
+          "cc": "lu",
+          "name": "Luxembourg",
+          "since": 1949,
+          "src": [
+            "nato-d-members"
+          ]
+        },
+        {
+          "cc": "me",
+          "name": "Montenegro",
+          "since": 2017,
+          "src": [
+            "nato-d-members"
+          ]
+        },
+        {
+          "cc": "nl",
+          "name": "Netherlands",
+          "since": 1949,
+          "src": [
+            "nato-d-members"
+          ]
+        },
+        {
+          "cc": "mk",
+          "name": "North Macedonia",
+          "since": 2020,
+          "src": [
+            "nato-d-members"
+          ]
+        },
+        {
+          "cc": "no",
+          "name": "Norway",
+          "since": 1949,
+          "src": [
+            "nato-d-members"
+          ]
+        },
+        {
+          "cc": "pl",
+          "name": "Poland",
+          "since": 1999,
+          "src": [
+            "nato-d-members"
+          ]
+        },
+        {
+          "cc": "pt",
+          "name": "Portugal",
+          "since": 1949,
+          "src": [
+            "nato-d-members"
+          ]
+        },
+        {
+          "cc": "ro",
+          "name": "Romania",
+          "since": 2004,
+          "src": [
+            "nato-d-members"
+          ]
+        },
+        {
+          "cc": "sk",
+          "name": "Slovakia",
+          "since": 2004,
+          "src": [
+            "nato-d-members"
+          ]
+        },
+        {
+          "cc": "si",
+          "name": "Slovenia",
+          "since": 2004,
+          "src": [
+            "nato-d-members"
+          ]
+        },
+        {
+          "cc": "es",
+          "name": "Spain",
+          "since": 1982,
+          "src": [
+            "nato-d-members"
+          ]
+        },
+        {
+          "cc": "se",
+          "name": "Sweden",
+          "since": 2024,
+          "src": [
+            "nato-d-members",
+            "nato-d-sweden"
+          ]
+        },
+        {
+          "cc": "tr",
+          "name": "Türkiye",
+          "since": 1952,
+          "src": [
+            "nato-d-members"
+          ]
+        },
+        {
+          "cc": "gb",
+          "name": "United Kingdom",
+          "since": 1949,
+          "src": [
+            "nato-d-members"
+          ]
+        },
+        {
+          "cc": "us",
+          "name": "United States",
+          "since": 1949,
+          "src": [
+            "nato-d-members"
+          ]
+        }
+      ],
+      "unconfirmed": [
+        "The NATO Innovation Fund's launch at the 2022 Madrid Summit (seen only in search snippets of NATO pages, not opened); the fund's own site gives no launch date.",
+        "NATO's members page names no current applicants or aspirants, so none are listed.",
+        "The 2021 AI Strategy's full text is not public; only NATO's summary was opened."
+      ]
+    },
+    "five-eyes": {
+      "key": "five-eyes",
+      "sections": [
+        {
+          "title": "The commitment",
+          "lines": [
+            {
+              "text": "The UKUSA Agreement, signed on 5 March 1946 by the British and American signals intelligence boards, set the terms of their intelligence sharing; it grew from the 1943 BRUSA agreement.",
+              "src": [
+                "five-eyes-d-gchq"
+              ]
+            },
+            {
+              "text": "Canada joined UKUSA in 1949, and Australia and New Zealand in 1956, forming the partnership known as the Five Eyes.",
+              "src": [
+                "five-eyes-d-gchq"
+              ]
+            },
+            {
+              "text": "The agreement was not officially acknowledged for decades; its files were first released to the UK National Archives in 2010.",
+              "src": [
+                "five-eyes-d-gchq"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Ministers and meetings",
+          "lines": [
+            {
+              "text": "Home affairs, interior and security ministers of the five meet as the Five Country Ministerial; London hosted on 8–9 September 2025 and Sydney on 25–26 August 2026.",
+              "src": [
+                "five-eyes-d-fcm2025",
+                "five-eyes-d-fcm2026"
+              ]
+            },
+            {
+              "text": "The 2025 communiqué named AI-generated child sexual abuse material as an evolving harm and said emerging technologies present \"both risks and opportunities.\"",
+              "src": [
+                "five-eyes-d-fcm2025"
+              ]
+            },
+            {
+              "text": "In 2026 the ministers committed to timely access to frontier AI models for security and cyber work, and said \"lawful access to data remains essential.\"",
+              "src": [
+                "five-eyes-d-fcm2026"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Technology and AI",
+          "lines": [
+            {
+              "text": "The UK's National Cyber Security Centre published Guidelines for Secure AI System Development on 27 November 2023, covering secure design, development, deployment, operation and maintenance.",
+              "src": [
+                "five-eyes-d-ncsc-ai"
+              ]
+            },
+            {
+              "text": "On 15 April 2024 the NSA's AI Security Center and cyber agencies of all five countries issued \"Deploying AI Systems Securely\" for externally developed AI systems.",
+              "src": [
+                "five-eyes-d-deploy"
+              ]
+            },
+            {
+              "text": "In May 2025 US, Australian, New Zealand and UK agencies co-sealed \"AI Data Security\", on risks from the data supply chain, maliciously modified data and data drift.",
+              "src": [
+                "five-eyes-d-aidata",
+                "five-eyes-d-aidata-cisa"
+              ]
+            },
+            {
+              "text": "On 28 October 2024 the five countries' security services launched Secure Innovation, shared advice for emerging-technology companies, researchers and investors facing state threats.",
+              "src": [
+                "five-eyes-d-csis"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Membership",
+          "lines": [
+            {
+              "text": "The United Kingdom and the United States founded the partnership in 1946; Canada followed in 1949, and Australia and New Zealand in 1956.",
+              "src": [
+                "five-eyes-d-gchq"
+              ]
+            },
+            {
+              "text": "Joint AI guidance carries the seals of agencies from every member, such as Canada's Centre for Cyber Security and New Zealand's National Cyber Security Centre.",
+              "src": [
+                "five-eyes-d-deploy"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Disagreements",
+          "lines": [
+            {
+              "text": "In April 2021 New Zealand's foreign minister Nanaia Mahuta said her country was \"uncomfortable with expanding the remit\" of the Five Eyes beyond intelligence sharing.",
+              "src": [
+                "five-eyes-d-nz-aj"
+              ]
+            },
+            {
+              "text": "Australia reportedly felt New Zealand was undermining collective pressure on Beijing, though most disagreements stayed private.",
+              "src": [
+                "five-eyes-d-nz-aj"
+              ]
+            },
+            {
+              "text": "In November 2025 CNN reported, citing sources, that Britain had paused sharing intelligence on suspected Caribbean drug vessels over concern about lethal US strikes.",
+              "src": [
+                "five-eyes-d-uk-rnz"
+              ]
+            },
+            {
+              "text": "Canada said its Caribbean operation was \"separate and distinct\" from the US strikes, while keeping its partnership with the US Coast Guard.",
+              "src": [
+                "five-eyes-d-uk-rnz"
+              ]
+            }
+          ]
+        }
+      ],
+      "members": [
+        {
+          "cc": "au",
+          "name": "Australia",
+          "since": 1956,
+          "src": [
+            "five-eyes-d-gchq"
+          ]
+        },
+        {
+          "cc": "ca",
+          "name": "Canada",
+          "since": 1949,
+          "src": [
+            "five-eyes-d-gchq"
+          ]
+        },
+        {
+          "cc": "nz",
+          "name": "New Zealand",
+          "since": 1956,
+          "src": [
+            "five-eyes-d-gchq"
+          ]
+        },
+        {
+          "cc": "gb",
+          "name": "United Kingdom",
+          "since": 1946,
+          "src": [
+            "five-eyes-d-gchq"
+          ]
+        },
+        {
+          "cc": "us",
+          "name": "United States",
+          "since": 1946,
+          "src": [
+            "five-eyes-d-gchq"
+          ]
+        }
+      ],
+      "unconfirmed": [
+        "Canada's join year: GCHQ gives 1949; NSA material (seen only in search snippets; nsa.gov returned 403) gives 1948.",
+        "The second section is titled \"Ministers and meetings\" in place of \"Spending and forces\": the Five Eyes has no spending target or joint forces.",
+        "Whether Canada's Cyber Centre co-sealed the May 2025 AI Data Security sheet: the PDF's author list as extracted names US, Australian, New Zealand and UK agencies only, but the text was partly garbled.",
+        "Downing Street's response to the November 2025 report (quoted in search snippets, not on the RNZ page opened); the UK government did not confirm the pause.",
+        "The Five Country Ministerial's start year: neither communiqué opened states it; homeaffairs.gov.au returned 403.",
+        "The October 2023 Palo Alto Five Eyes summit and its Five Principles of Secure Innovation: the MI5 and NZSIS pages could not be read."
+      ]
+    },
+    "aukus": {
+      "key": "aukus",
+      "sections": [
+        {
+          "title": "The commitment",
+          "lines": [
+            {
+              "text": "Announced on 15 September 2021, AUKUS is an enhanced trilateral security partnership of Australia, the United Kingdom and the United States to deepen information and technology sharing.",
+              "src": [
+                "aukus-d-2021"
+              ]
+            },
+            {
+              "text": "Its first initiative, Pillar I, is to help Australia acquire conventionally armed, nuclear-powered submarines while meeting its obligations as a non-nuclear-weapon state.",
+              "src": [
+                "aukus-d-2021",
+                "aukus-d-2024"
+              ]
+            },
+            {
+              "text": "The AUKUS naval nuclear propulsion agreement, signed in August 2024 and in force from 17 January 2025, allows transfers of nuclear material and reactors and runs to 2075.",
+              "src": [
+                "aukus-d-crs",
+                "aukus-d-2024"
+              ]
+            },
+            {
+              "text": "It superseded the 2022 information-exchange agreement, in force from 8 February 2022, which allowed only exchanges of naval nuclear propulsion information.",
+              "src": [
+                "aukus-d-crs"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Spending and forces",
+          "lines": [
+            {
+              "text": "A rotational force of US and UK submarines at HMAS Stirling, Submarine Rotational Force-West, is to be established in 2027.",
+              "src": [
+                "aukus-d-2026",
+                "aukus-d-2024"
+              ]
+            },
+            {
+              "text": "In May 2026 ministers welcomed a plan for Australia to acquire three in-service Virginia-class submarines, and noted SSN-AUKUS design progress.",
+              "src": [
+                "aukus-d-2026"
+              ]
+            },
+            {
+              "text": "By September 2024 the UK had allocated nearly £4 billion for SSN-AUKUS, the US US$17.5 billion for its submarine industrial base, and Australia over A$30 billion.",
+              "src": [
+                "aukus-d-2024"
+              ]
+            },
+            {
+              "text": "Australia plans up to A$8 billion at SRF-West, A$3.9 billion for a South Australian construction yard and A$12 billion for the Henderson Defence Precinct.",
+              "src": [
+                "aukus-d-2026"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Technology and AI",
+          "lines": [
+            {
+              "text": "The 2021 statement named cyber, artificial intelligence, quantum technologies and additional undersea capabilities as the first areas of AUKUS technology work.",
+              "src": [
+                "aukus-d-2021"
+              ]
+            },
+            {
+              "text": "Under Pillar II the partners deploy AI algorithms across shared military systems to process sonar-buoy data, and test autonomous systems in Maritime Big Play exercises.",
+              "src": [
+                "aukus-d-2024"
+              ]
+            },
+            {
+              "text": "In early 2024 the first Defence Investors Network met and an electronic warfare innovation challenge opened, alongside export-control reforms for licence-free defence trade.",
+              "src": [
+                "aukus-d-apr2024"
+              ]
+            },
+            {
+              "text": "The first Pillar II Signature Project, announced on 30 May 2026, develops payloads and enabling systems for partners' uncrewed undersea vehicles, with delivery from 2027.",
+              "src": [
+                "aukus-d-2026"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Membership",
+          "lines": [
+            {
+              "text": "Australia, the United Kingdom and the United States have been AUKUS's members since 2021.",
+              "src": [
+                "aukus-d-2021",
+                "aukus-d-2026"
+              ]
+            },
+            {
+              "text": "Japan was named in April 2024 as under consideration for Pillar II projects, and now explores maritime-autonomy interoperability with the partners.",
+              "src": [
+                "aukus-d-apr2024",
+                "aukus-d-2024"
+              ]
+            },
+            {
+              "text": "The partners have consulted Canada, New Zealand and the Republic of Korea on possible Pillar II collaboration.",
+              "src": [
+                "aukus-d-2024"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Disagreements",
+          "lines": [
+            {
+              "text": "France recalled its ambassadors to the US and Australia on 17 September 2021 after Australia cancelled a French submarine deal, calling it \"unacceptable behaviour.\"",
+              "src": [
+                "aukus-d-france-aj"
+              ]
+            },
+            {
+              "text": "China said in March 2023 the deal violated the purpose of the Non-Proliferation Treaty; Australia's Penny Wong called the criticism \"not grounded in fact.\"",
+              "src": [
+                "aukus-d-china-nbc"
+              ]
+            },
+            {
+              "text": "The Pentagon reviewed AUKUS from June 2025 under Elbridge Colby; in December it said the review found ways to put it on \"the strongest possible footing.\"",
+              "src": [
+                "aukus-d-review-rnz"
+              ]
+            },
+            {
+              "text": "The review's recommendations were not published; Australia said it was \"working through it,\" and on 10 December 2025 ministers pledged \"full steam ahead.\"",
+              "src": [
+                "aukus-d-review-rnz",
+                "aukus-d-dec2025"
+              ]
+            }
+          ]
+        }
+      ],
+      "members": [
+        {
+          "cc": "au",
+          "name": "Australia",
+          "since": 2021,
+          "src": [
+            "aukus-d-2021"
+          ]
+        },
+        {
+          "cc": "gb",
+          "name": "United Kingdom",
+          "since": 2021,
+          "src": [
+            "aukus-d-2021"
+          ]
+        },
+        {
+          "cc": "us",
+          "name": "United States",
+          "since": 2021,
+          "src": [
+            "aukus-d-2021"
+          ]
+        }
+      ],
+      "unconfirmed": [
+        "The exact signing day of the 2024 propulsion agreement (5 August 2024 in search snippets); the pages opened say only August 2024.",
+        "The March 2023 \"optimal pathway\" phase dates (e.g. SSN-AUKUS delivery in the late 2030s/early 2040s): asa.gov.au and minister.defence.gov.au timed out.",
+        "The exact day the US review began in June 2025, and what changes, if any, it asked for.",
+        "The UK–Australia bilateral treaty of July 2025 on SSN-AUKUS (seen only in a search snippet).",
+        "Named Pillar II AI programmes such as RAAIT: no opened page named them."
+      ]
+    },
+    "quad": {
+      "key": "quad",
+      "sections": [
+        {
+          "title": "The commitment",
+          "lines": [
+            {
+              "text": "Australia, India, Japan and the United States first came together in 2004 as a core group to surge humanitarian aid after the Indian Ocean tsunami.",
+              "src": [
+                "quad-d-wilmington",
+                "quad-d-csis"
+              ]
+            },
+            {
+              "text": "Leaders held the Quad's first-ever leader-level summit on 12 March 2021 and issued the joint statement \"The Spirit of the Quad.\"",
+              "src": [
+                "quad-d-2021"
+              ]
+            },
+            {
+              "text": "In Washington on 1 July 2025 foreign ministers reaffirmed the Quad and launched a Critical Minerals Initiative; joint statements do not name China.",
+              "src": [
+                "quad-d-ap2025"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Pledges and initiatives",
+          "lines": [
+            {
+              "text": "Partners committed over $140 million to Pacific undersea cables, aiming for every Pacific island country to have primary cable connectivity by the end of 2025.",
+              "src": [
+                "quad-d-wilmington"
+              ]
+            },
+            {
+              "text": "About $20 million was pledged for the Pacific's first Open RAN network, in Palau, announced at Hiroshima in 2023 and launched by 2024.",
+              "src": [
+                "quad-d-hiroshima",
+                "quad-d-wilmington"
+              ]
+            },
+            {
+              "text": "The Critical Minerals Initiative Framework, adopted in May 2026, envisages mobilising up to US$20 billion in public and private support for mining, processing and recycling.",
+              "src": [
+                "quad-d-iea"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Technology and AI",
+          "lines": [
+            {
+              "text": "The 2021 summit launched a critical- and emerging-technology working group to cooperate on international standards and \"innovative technologies of the future.\"",
+              "src": [
+                "quad-d-2021"
+              ]
+            },
+            {
+              "text": "At Hiroshima on 20 May 2023 leaders issued Quad Principles on Critical and Emerging Technology Standards and launched the private-sector Quad Investors Network.",
+              "src": [
+                "quad-d-hiroshima"
+              ]
+            },
+            {
+              "text": "At Wilmington on 21 September 2024 they welcomed a Memorandum of Cooperation for a Semiconductor Supply Chains Contingency Network, and AI-ENGAGE research on AI in agriculture.",
+              "src": [
+                "quad-d-wilmington"
+              ]
+            },
+            {
+              "text": "The 2025 Critical Minerals Initiative warns that relying on one country for processing exposes industries to \"economic coercion\" and supply disruption.",
+              "src": [
+                "quad-d-iea",
+                "quad-d-ap2025"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Membership",
+          "lines": [
+            {
+              "text": "The four first met formally as the Quadrilateral Security Dialogue in 2007; the dialogue lapsed when Australia's new government withdrew in 2008.",
+              "src": [
+                "quad-d-csis"
+              ]
+            },
+            {
+              "text": "Officials revived it on the sidelines of the East Asia Summit in Manila on 12 November 2017.",
+              "src": [
+                "quad-d-csis"
+              ]
+            },
+            {
+              "text": "Leaders met six times, twice virtually, between 2021 and the Wilmington summit of September 2024.",
+              "src": [
+                "quad-d-wilmington"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Disagreements",
+          "lines": [
+            {
+              "text": "The 2017 readouts differed: India's omitted freedom of navigation and maritime security, and only Australia and the US used the word \"quadrilateral.\"",
+              "src": [
+                "quad-d-csis"
+              ]
+            },
+            {
+              "text": "Amid US tariffs on India over Russian oil and a dispute over India–Pakistan mediation, President Trump reportedly dropped plans to attend India's 2025 summit.",
+              "src": [
+                "quad-d-dawn"
+              ]
+            },
+            {
+              "text": "No leaders' summit has been held since 2024; at New Delhi on 26 May 2026 ministers said they \"look forward\" to one, and Australia is to chair next.",
+              "src": [
+                "quad-d-star"
+              ]
+            }
+          ]
+        }
+      ],
+      "members": [
+        {
+          "cc": "au",
+          "name": "Australia",
+          "since": 2007,
+          "src": [
+            "quad-d-csis"
+          ]
+        },
+        {
+          "cc": "in",
+          "name": "India",
+          "since": 2007,
+          "src": [
+            "quad-d-csis"
+          ]
+        },
+        {
+          "cc": "jp",
+          "name": "Japan",
+          "since": 2007,
+          "src": [
+            "quad-d-csis"
+          ]
+        },
+        {
+          "cc": "us",
+          "name": "United States",
+          "since": 2007,
+          "src": [
+            "quad-d-csis"
+          ]
+        }
+      ],
+      "unconfirmed": [
+        "\"since\" is 2007, the first formal Quad dialogue; the four also worked together as a tsunami core group from 2004, and the present Quad dates from the 2017 revival.",
+        "The second section is titled \"Pledges and initiatives\" in place of \"Spending and forces\": the Quad has no spending targets or joint forces.",
+        "The full text of the 26 May 2026 New Delhi joint statement: the Australian and Japanese government copies timed out or returned 403; it is cited through SCMP as republished by The Star.",
+        "The reason for the missing 2025 summit: NYT-based reports point to trade and the Pakistan dispute; ThePrint (not opened) cited scheduling.",
+        "Why Australia withdrew in 2008: the CSIS page gives no reason."
+      ]
+    },
+    "cptpp": {
+      "key": "cptpp",
+      "sections": [
+        {
+          "title": "Digital trade",
+          "lines": [
+            {
+              "text": "Chapter 14 (Electronic Commerce), carried over from the 2016 TPP text, bars customs duties on electronic transmissions under Article 14.3.",
+              "src": [
+                "cptpp-d-ch14",
+                "cptpp-d-text"
+              ]
+            },
+            {
+              "text": "Article 14.11 requires parties to allow cross-border transfers of information, including personal information, unless a measure serves a legitimate public policy objective and is no more restrictive than needed.",
+              "src": [
+                "cptpp-d-ch14"
+              ]
+            },
+            {
+              "text": "Article 14.13 forbids requiring a covered person to use or locate computing facilities in a party's territory, under the same public-policy test; financial services fall under Chapter 11 instead.",
+              "src": [
+                "cptpp-d-ch14"
+              ]
+            },
+            {
+              "text": "Article 14.17 bars demanding source code of mass-market software as a condition of import or sale, but excludes software used for critical infrastructure.",
+              "src": [
+                "cptpp-d-ch14"
+              ]
+            },
+            {
+              "text": "No Chapter 14 article was among the provisions suspended in 2018, the chapter has no article on AI, and ministers agreed to negotiate electronic commerce from early 2026.",
+              "src": [
+                "cptpp-d-text",
+                "cptpp-d-ch14",
+                "cptpp-d-melb"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Goods and tariffs",
+          "lines": [
+            {
+              "text": "The CPTPP incorporates the TPP's tariff schedules and rules by reference, suspending a list of provisions, most of them in intellectual property, after the United States left.",
+              "src": [
+                "cptpp-d-text"
+              ]
+            },
+            {
+              "text": "The British government says over 99% of the UK's current goods exports to CPTPP members are eligible for zero tariffs.",
+              "src": [
+                "cptpp-d-ukfull"
+              ]
+            },
+            {
+              "text": "Its rules of origin let goods qualify for lower tariffs when built from parts made in other CPTPP countries.",
+              "src": [
+                "cptpp-d-ukjoin"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Rules and disputes",
+          "lines": [
+            {
+              "text": "Chapter 28 sets state-to-state panels; in its New Zealand–Canada dairy quota case, begun 12 May 2022, the panel reported in September 2023.",
+              "src": [
+                "cptpp-d-dairy"
+              ]
+            },
+            {
+              "text": "After New Zealand sought compensation in October 2024, the two notified a mutually satisfactory solution on 18 July 2025.",
+              "src": [
+                "cptpp-d-dairy"
+              ]
+            },
+            {
+              "text": "The first General Review concluded in November 2025 and ministers endorsed its recommendations; Article 6 of the CPTPP also provides for review of its operation.",
+              "src": [
+                "cptpp-d-melb",
+                "cptpp-d-text"
+              ]
+            },
+            {
+              "text": "Any party may withdraw on six months' written notice to the Depositary under Article 4; the agreement stays in force for the rest.",
+              "src": [
+                "cptpp-d-text"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Membership",
+          "lines": [
+            {
+              "text": "Signed on 8 March 2018, it entered into force on 30 December 2018 for six states, then Viet Nam (2019), Peru (2021), Malaysia (2022), Chile and Brunei (2023).",
+              "src": [
+                "cptpp-d-status"
+              ]
+            },
+            {
+              "text": "The United Kingdom, the first state to accede, became a member on 15 December 2024; Canada brought the UK's accession into force last, on 1 September 2026.",
+              "src": [
+                "cptpp-d-ukjoin",
+                "cptpp-d-ukfull"
+              ]
+            },
+            {
+              "text": "Costa Rica's accession negotiations were substantially concluded on 6 May 2026, with the legal instrument of accession still to be verified.",
+              "src": [
+                "cptpp-d-cr-may"
+              ]
+            },
+            {
+              "text": "Ministers launched Uruguay's accession process in November 2025 and began preparatory discussions with the UAE, the Philippines and Indonesia in June 2026.",
+              "src": [
+                "cptpp-d-melb",
+                "cptpp-d-june26"
+              ]
+            },
+            {
+              "text": "China applied on 16 September 2021 and Taiwan, as a separate customs territory, on 22 September 2021; neither application has an accession working group.",
+              "src": [
+                "cptpp-d-apf",
+                "cptpp-d-june26"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Disagreements",
+          "lines": [
+            {
+              "text": "The United States withdrew as a TPP signatory by presidential memorandum on 23 January 2017, leaving eleven states to rescue the deal as the CPTPP.",
+              "src": [
+                "cptpp-d-us",
+                "cptpp-d-text"
+              ]
+            },
+            {
+              "text": "Costa Rica's President Laura Fernández shelved accession on 28 October 2026, citing farm livelihoods and a secretive negotiation, and dismissed her trade minister.",
+              "src": [
+                "cptpp-d-cr-oct"
+              ]
+            },
+            {
+              "text": "On 13 November 2026 Costa Rica told all twelve parties it would not sign the Accession Protocol or attend the ministerial meeting in Viet Nam.",
+              "src": [
+                "cptpp-d-cr-letter",
+                "cptpp-d-cr-semanario"
+              ]
+            },
+            {
+              "text": "China's bid raises questions over Chapter 14 data rules and state-owned enterprises, and members are divided over how to weigh China's and Taiwan's applications.",
+              "src": [
+                "cptpp-d-apf"
+              ]
+            }
+          ]
+        }
+      ],
+      "members": [
+        {
+          "cc": "au",
+          "name": "Australia",
+          "since": 2018,
+          "src": [
+            "cptpp-d-status"
+          ]
+        },
+        {
+          "cc": "ca",
+          "name": "Canada",
+          "since": 2018,
+          "src": [
+            "cptpp-d-status"
+          ]
+        },
+        {
+          "cc": "jp",
+          "name": "Japan",
+          "since": 2018,
+          "src": [
+            "cptpp-d-status"
+          ]
+        },
+        {
+          "cc": "mx",
+          "name": "Mexico",
+          "since": 2018,
+          "src": [
+            "cptpp-d-status"
+          ]
+        },
+        {
+          "cc": "nz",
+          "name": "New Zealand",
+          "since": 2018,
+          "src": [
+            "cptpp-d-status"
+          ]
+        },
+        {
+          "cc": "sg",
+          "name": "Singapore",
+          "since": 2018,
+          "src": [
+            "cptpp-d-status"
+          ]
+        },
+        {
+          "cc": "vn",
+          "name": "Viet Nam",
+          "since": 2019,
+          "src": [
+            "cptpp-d-status"
+          ]
+        },
+        {
+          "cc": "pe",
+          "name": "Peru",
+          "since": 2021,
+          "src": [
+            "cptpp-d-status"
+          ]
+        },
+        {
+          "cc": "my",
+          "name": "Malaysia",
+          "since": 2022,
+          "src": [
+            "cptpp-d-status"
+          ]
+        },
+        {
+          "cc": "cl",
+          "name": "Chile",
+          "since": 2023,
+          "src": [
+            "cptpp-d-status"
+          ]
+        },
+        {
+          "cc": "bn",
+          "name": "Brunei",
+          "since": 2023,
+          "src": [
+            "cptpp-d-status"
+          ]
+        },
+        {
+          "cc": "gb",
+          "name": "United Kingdom",
+          "since": 2024,
+          "src": [
+            "cptpp-d-ukjoin"
+          ]
+        }
+      ],
+      "unconfirmed": [
+        "The date the UK's accession entered into force with Mexico (reported as 22 June 2026); the Mexican and Mexico Business News pages did not load.",
+        "Japan's entry-into-force date: the NZ depositary table was read as 30 December 2019 by the fetch tool, which looks like a transcription error; 2018 is used, matching the other original parties.",
+        "Whether Chapter 14 carries any transitional delay for Malaysia or Viet Nam on Articles 14.11 and 14.13 (only 14.8's deferral for Brunei and Viet Nam was confirmed).",
+        "The current state of the China and Taiwan applications after 2024; the 2025 and 2026 Commission statements opened do not mention them.",
+        "Whether Costa Rica's decision is final; the November 2026 Viet Nam ministerial meeting had not yet reported."
+      ]
+    },
+    "rcep": {
+      "key": "rcep",
+      "sections": [
+        {
+          "title": "Digital trade",
+          "lines": [
+            {
+              "text": "Chapter 12 (Electronic Commerce) keeps each party's current practice of not imposing customs duties on electronic transmissions, tied to WTO ministerial decisions and adjustable with them (Article 12.11).",
+              "src": [
+                "rcep-d-text"
+              ]
+            },
+            {
+              "text": "Article 12.15 says a party shall not prevent cross-border data transfers for a covered person's business; Article 12.14 bars local computing-facility requirements as a condition of doing business.",
+              "src": [
+                "rcep-d-text"
+              ]
+            },
+            {
+              "text": "Both allow public-policy measures whose necessity is decided by the implementing party, and security measures that 'shall not be disputed by other Parties'.",
+              "src": [
+                "rcep-d-text"
+              ]
+            },
+            {
+              "text": "Cambodia, Laos and Myanmar have five years, plus three if needed, and Viet Nam five, before applying the data-transfer and localisation rules.",
+              "src": [
+                "rcep-d-text"
+              ]
+            },
+            {
+              "text": "Source code, digital products and data in financial services are left to a dialogue under Article 12.16; the chapter has no provision on AI.",
+              "src": [
+                "rcep-d-text"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Goods and tariffs",
+          "lines": [
+            {
+              "text": "Each party reduces or eliminates customs duties on originating goods according to its own schedule in Annex I (Article 2.4).",
+              "src": [
+                "rcep-d-text"
+              ]
+            },
+            {
+              "text": "Article 3.4 counts materials from any party as originating where final processing happens, with a review on extending cumulation to be concluded within five years.",
+              "src": [
+                "rcep-d-text"
+              ]
+            },
+            {
+              "text": "In September 2026 ministers agreed to work toward a 2027 upgrade review, naming the digital economy, green transformation and fair competition as possible new areas.",
+              "src": [
+                "rcep-d-awg"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Rules and disputes",
+          "lines": [
+            {
+              "text": "Chapter 19 provides state-to-state dispute settlement for the agreement, but non-violation complaints are not permitted.",
+              "src": [
+                "rcep-d-text"
+              ]
+            },
+            {
+              "text": "No party may use Chapter 19 for e-commerce matters; differences go to consultations and the RCEP Joint Committee until a general review extends it (Article 12.17).",
+              "src": [
+                "rcep-d-text"
+              ]
+            },
+            {
+              "text": "Article 20.8 requires a general review five years after entry into force and every five years after, unless the parties agree otherwise.",
+              "src": [
+                "rcep-d-text"
+              ]
+            },
+            {
+              "text": "A party may withdraw by written notice, taking effect six months later unless the parties agree a different period (Article 20.7).",
+              "src": [
+                "rcep-d-text"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Membership",
+          "lines": [
+            {
+              "text": "Signed on 15 November 2020, RCEP entered into force on 1 January 2022 for ten states, then Korea (1 February) and Malaysia (18 March 2022).",
+              "src": [
+                "rcep-d-eif",
+                "rcep-d-text"
+              ]
+            },
+            {
+              "text": "It entered into force for Indonesia on 2 January 2023 and for the Philippines on 2 June 2023.",
+              "src": [
+                "rcep-d-eif"
+              ]
+            },
+            {
+              "text": "Accession opened 18 months after entry into force, but immediately for India as an original negotiating state (Article 20.9).",
+              "src": [
+                "rcep-d-text"
+              ]
+            },
+            {
+              "text": "Hong Kong applied in January 2022; by September 2025 Hong Kong, Sri Lanka, Chile and Bangladesh were seeking to join.",
+              "src": [
+                "rcep-d-hk",
+                "rcep-d-star"
+              ]
+            },
+            {
+              "text": "On 21 September 2026 in Manila, ministers agreed accession working groups for Bangladesh, Chile, Hong Kong and Sri Lanka, and took note of Uruguay's interest.",
+              "src": [
+                "rcep-d-awg",
+                "rcep-d-hk"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Disagreements",
+          "lines": [
+            {
+              "text": "India left on 4 November 2019, Prime Minister Modi saying the deal did not address India's concerns, amid fears over Chinese goods and farm imports.",
+              "src": [
+                "rcep-d-india"
+              ]
+            },
+            {
+              "text": "Myanmar's status is contested: the Philippine Tariff Commission's list of parties omits it, while a law-firm note says Myanmar extended RCEP tariff cuts in May 2025.",
+              "src": [
+                "rcep-d-eif",
+                "rcep-d-myanmar"
+              ]
+            },
+            {
+              "text": "Analysts note its data rules are less strict than the CPTPP's, with self-judged exceptions and no dispute settlement for e-commerce, a gap for China's CPTPP bid.",
+              "src": [
+                "rcep-d-text",
+                "cptpp-d-apf"
+              ]
+            }
+          ]
+        }
+      ],
+      "members": [
+        {
+          "cc": "au",
+          "name": "Australia",
+          "since": 2022,
+          "src": [
+            "rcep-d-eif"
+          ]
+        },
+        {
+          "cc": "bn",
+          "name": "Brunei",
+          "since": 2022,
+          "src": [
+            "rcep-d-eif"
+          ]
+        },
+        {
+          "cc": "kh",
+          "name": "Cambodia",
+          "since": 2022,
+          "src": [
+            "rcep-d-eif"
+          ]
+        },
+        {
+          "cc": "cn",
+          "name": "China",
+          "since": 2022,
+          "src": [
+            "rcep-d-eif"
+          ]
+        },
+        {
+          "cc": "jp",
+          "name": "Japan",
+          "since": 2022,
+          "src": [
+            "rcep-d-eif"
+          ]
+        },
+        {
+          "cc": "la",
+          "name": "Laos",
+          "since": 2022,
+          "src": [
+            "rcep-d-eif"
+          ]
+        },
+        {
+          "cc": "nz",
+          "name": "New Zealand",
+          "since": 2022,
+          "src": [
+            "rcep-d-eif"
+          ]
+        },
+        {
+          "cc": "sg",
+          "name": "Singapore",
+          "since": 2022,
+          "src": [
+            "rcep-d-eif"
+          ]
+        },
+        {
+          "cc": "th",
+          "name": "Thailand",
+          "since": 2022,
+          "src": [
+            "rcep-d-eif"
+          ]
+        },
+        {
+          "cc": "vn",
+          "name": "Viet Nam",
+          "since": 2022,
+          "src": [
+            "rcep-d-eif"
+          ]
+        },
+        {
+          "cc": "kr",
+          "name": "South Korea",
+          "since": 2022,
+          "src": [
+            "rcep-d-eif"
+          ]
+        },
+        {
+          "cc": "my",
+          "name": "Malaysia",
+          "since": 2022,
+          "src": [
+            "rcep-d-eif"
+          ]
+        },
+        {
+          "cc": "id",
+          "name": "Indonesia",
+          "since": 2023,
+          "src": [
+            "rcep-d-eif"
+          ]
+        },
+        {
+          "cc": "ph",
+          "name": "Philippines",
+          "since": 2023,
+          "src": [
+            "rcep-d-eif"
+          ]
+        }
+      ],
+      "unconfirmed": [
+        "Myanmar is left out of members: its 2021 ratification under military rule was objected to by some parties, and no depositary record opened confirms it is in force for Myanmar.",
+        "The text of the 21 September 2026 Joint Media Statement; the DFAT and ASEAN Secretariat pages did not load, so the decision rests on CGTN and China Daily HK.",
+        "Whether one ad hoc working group or one per applicant was set up (CGTN says groups, DFAT's snippet says an Ad Hoc Accession Working Group).",
+        "The application dates of Sri Lanka, Chile and Bangladesh."
+      ]
+    },
+    "usmca": {
+      "key": "usmca",
+      "sections": [
+        {
+          "title": "Digital trade",
+          "lines": [
+            {
+              "text": "Chapter 19 (Digital Trade) bars customs duties, fees or other charges on digital products transmitted electronically between the parties (Article 19.3).",
+              "src": [
+                "usmca-d-ch19"
+              ]
+            },
+            {
+              "text": "Article 19.11 says no party shall prohibit or restrict cross-border transfers of information, including personal information, save necessary, non-discriminatory public-policy measures.",
+              "src": [
+                "usmca-d-ch19"
+              ]
+            },
+            {
+              "text": "Article 19.12 bars requiring local computing facilities as a condition of doing business, and carries no public-policy exception of its own.",
+              "src": [
+                "usmca-d-ch19"
+              ]
+            },
+            {
+              "text": "Article 19.16 bars demanding source code or 'an algorithm expressed in that source code', though regulators may require it for a specific investigation.",
+              "src": [
+                "usmca-d-ch19"
+              ]
+            },
+            {
+              "text": "Article 19.17 shields interactive computer services from liability as content providers, applying to Mexico after three years; the chapter has no AI article.",
+              "src": [
+                "usmca-d-ch19"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Goods and tariffs",
+          "lines": [
+            {
+              "text": "Passenger vehicles and light trucks need 75% regional value content, up from NAFTA's 62.5%, and 40–45% labour value content at $16 an hour.",
+              "src": [
+                "usmca-d-crs-autos"
+              ]
+            },
+            {
+              "text": "US Section 232 tariffs still apply to the non-US content of vehicles that meet USMCA rules of origin.",
+              "src": [
+                "usmca-d-crs-autos"
+              ]
+            },
+            {
+              "text": "Canada's trade service says CUSMA-compliant goods are not fully exempt from US Section 232 tariffs on steel, aluminium, copper and autos.",
+              "src": [
+                "usmca-d-tcs"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Rules and disputes",
+          "lines": [
+            {
+              "text": "Chapter 31 panels have heard cases on Canada's dairy quotas, US solar safeguards, auto rules of origin and Mexico's genetically engineered corn.",
+              "src": [
+                "usmca-d-ch31"
+              ]
+            },
+            {
+              "text": "Article 34.7 sets a 16-year term to 1 July 2036, renewable if all three confirm in writing at a joint review on the sixth anniversary.",
+              "src": [
+                "usmca-d-crs-review"
+              ]
+            },
+            {
+              "text": "At the 1 July 2026 joint review the United States did not agree to renew, so annual joint reviews now follow; the agreement stays in force.",
+              "src": [
+                "usmca-d-crs-review",
+                "usmca-d-reuters"
+              ]
+            },
+            {
+              "text": "Separately, any party may withdraw on six months' written notice under Article 34.6.",
+              "src": [
+                "usmca-d-crs-review"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Membership",
+          "lines": [
+            {
+              "text": "The agreement entered into force on 1 July 2020 for Canada, Mexico and the United States, replacing NAFTA.",
+              "src": [
+                "usmca-d-crs-autos"
+              ]
+            },
+            {
+              "text": "Canada and Mexico affirmed their support for renewal at the 2026 joint review.",
+              "src": [
+                "usmca-d-crs-review"
+              ]
+            },
+            {
+              "text": "The United States opened bilateral talks with Mexico the week of 20 July 2026; no US–Canada review talks had been announced by late September.",
+              "src": [
+                "usmca-d-reuters",
+                "usmca-d-crs-review"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Disagreements",
+          "lines": [
+            {
+              "text": "US Trade Representative Greer said the US 'did not agree to renew the USMCA in its current form', seeking tighter auto rules and economic security against China.",
+              "src": [
+                "usmca-d-reuters"
+              ]
+            },
+            {
+              "text": "Mexico's Marcelo Ebrard said Mexico 'wouldn't allow our (auto) industry to be at a disadvantage'; Canada's Dominic LeBlanc pressed on US metals, autos and lumber tariffs.",
+              "src": [
+                "usmca-d-reuters"
+              ]
+            },
+            {
+              "text": "The US sought USMCA consultations over Canada's digital services tax on 30 August 2024; Canada rescinded the tax on 29 June 2025 to resume trade talks.",
+              "src": [
+                "usmca-d-dst-ustr",
+                "usmca-d-dst-ca"
+              ]
+            },
+            {
+              "text": "USTR lists Canada's Online Streaming Act as a trade barrier; Canada's cultural exemption (Article 32.6) lets others answer with measures of equivalent commercial effect.",
+              "src": [
+                "usmca-d-streaming"
+              ]
+            }
+          ]
+        }
+      ],
+      "members": [
+        {
+          "cc": "us",
+          "name": "United States",
+          "since": 2020,
+          "src": [
+            "usmca-d-crs-autos"
+          ]
+        },
+        {
+          "cc": "ca",
+          "name": "Canada",
+          "since": 2020,
+          "src": [
+            "usmca-d-crs-autos"
+          ]
+        },
+        {
+          "cc": "mx",
+          "name": "Mexico",
+          "since": 2020,
+          "src": [
+            "usmca-d-crs-autos"
+          ]
+        }
+      ],
+      "unconfirmed": [
+        "The text of Article 34.7 itself; USTR's Chapter 34 PDF returned 404, so the term and review rules are taken from CRS report R48787.",
+        "The outcome of the Chapter 31 panels listed (USTR's page posts the reports without stating rulings).",
+        "Canada's guidance mentions US Section 338 tariffs on some Canadian imports; not verified elsewhere, so left out.",
+        "Whether US–Canada review negotiations have begun since September 2026."
+      ]
+    },
+    "efta": {
+      "key": "efta",
+      "sections": [
+        {
+          "title": "Digital trade",
+          "lines": [
+            {
+              "text": "The EFTA Convention, revised at Vaduz on 21 June 2001 and in force from 1 June 2002, covers goods, services, investment, intellectual property and movement of persons among members.",
+              "src": [
+                "efta-d-convention"
+              ]
+            },
+            {
+              "text": "The EFTA–Singapore Digital Economy Agreement, signed in Bern on 25 September 2025, adds a digital economy chapter to their 2003 free trade agreement.",
+              "src": [
+                "efta-d-dea",
+                "efta-d-sgsign"
+              ]
+            },
+            {
+              "text": "Its Article 36-M bars data localisation and forced use of local computing facilities, with a public-policy exception and a review within three years.",
+              "src": [
+                "efta-d-dea"
+              ]
+            },
+            {
+              "text": "It bars customs duties on electronic transmissions (36-D) and source-code demands (36-P), and Article 36-W commits to AI cooperation and risk-based frameworks.",
+              "src": [
+                "efta-d-dea"
+              ]
+            },
+            {
+              "text": "EFTA's agreements with Moldova (2023) and its modernised one with Ukraine (2025) have electronic commerce chapters; the India and Mercosur chapter lists show none.",
+              "src": [
+                "efta-d-moldova",
+                "efta-d-ukraine",
+                "efta-d-india",
+                "efta-d-mercosur"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Goods and tariffs",
+          "lines": [
+            {
+              "text": "EFTA's free trade network page lists 35 free trade agreements, with talks with Mexico ongoing.",
+              "src": [
+                "efta-d-network"
+              ]
+            },
+            {
+              "text": "The EFTA–India TEPA, signed 10 March 2024, entered into force 1 October 2025 with an aim to mobilise USD 100 billion of investment over fifteen years.",
+              "src": [
+                "efta-d-india-eif",
+                "efta-d-india"
+              ]
+            },
+            {
+              "text": "The EFTA–Mercosur agreement, signed 16 September 2025, applies with Brazil and Iceland from 1 October 2026 and Uruguay and Norway from 1 November 2026.",
+              "src": [
+                "efta-d-mercosur"
+              ]
+            },
+            {
+              "text": "Under it, 96% of Swiss exports to Mercosur would become duty-free, while Switzerland grants 25 import quotas for sensitive farm goods.",
+              "src": [
+                "efta-d-swissmercosur"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Rules and disputes",
+          "lines": [
+            {
+              "text": "The Convention mirrors the EEA Agreement and EU–Swiss bilateral deals, and members extend to each other benefits from new agreements with the EU.",
+              "src": [
+                "efta-d-convention"
+              ]
+            },
+            {
+              "text": "The Convention contains no government procurement obligations; members rely on the WTO Government Procurement Agreement instead.",
+              "src": [
+                "efta-d-convention"
+              ]
+            },
+            {
+              "text": "The India TEPA includes a dispute settlement chapter, and the Singapore DEA enters into force for each EFTA state three months after it ratifies.",
+              "src": [
+                "efta-d-india",
+                "efta-d-dea"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Membership",
+          "lines": [
+            {
+              "text": "EFTA was founded in 1960 by Austria, Denmark, Norway, Portugal, Sweden, Switzerland and the United Kingdom.",
+              "src": [
+                "efta-d-history"
+              ]
+            },
+            {
+              "text": "Iceland joined in 1970 and Liechtenstein in 1991; Denmark and the UK left in 1972, Portugal in 1985, and Austria, Finland and Sweden in 1995.",
+              "src": [
+                "efta-d-history"
+              ]
+            },
+            {
+              "text": "Of the four members, Switzerland alone is outside the EEA Agreement.",
+              "src": [
+                "eea-d-basic"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Disagreements",
+          "lines": [
+            {
+              "text": "On 17 June 2026 Switzerland's National Council rejected approval of the Mercosur agreement 96 to 86, with nine abstentions, after farm-support measures failed.",
+              "src": [
+                "efta-d-swissmercosur"
+              ]
+            },
+            {
+              "text": "Opponents raised a referendum, and the agreement is still pending for Argentina, Paraguay, Liechtenstein and Switzerland.",
+              "src": [
+                "efta-d-swissmercosur",
+                "efta-d-mercosur"
+              ]
+            },
+            {
+              "text": "The Singapore digital agreement is in force only for Norway; ratification by Iceland, Liechtenstein and Switzerland is pending.",
+              "src": [
+                "efta-d-sg"
+              ]
+            }
+          ]
+        }
+      ],
+      "members": [
+        {
+          "cc": "no",
+          "name": "Norway",
+          "since": 1960,
+          "src": [
+            "efta-d-history"
+          ]
+        },
+        {
+          "cc": "ch",
+          "name": "Switzerland",
+          "since": 1960,
+          "src": [
+            "efta-d-history"
+          ]
+        },
+        {
+          "cc": "is",
+          "name": "Iceland",
+          "since": 1970,
+          "src": [
+            "efta-d-history"
+          ]
+        },
+        {
+          "cc": "li",
+          "name": "Liechtenstein",
+          "since": 1991,
+          "src": [
+            "efta-d-history"
+          ]
+        }
+      ],
+      "unconfirmed": [
+        "Whether the EFTA Convention itself contains electronic commerce provisions; the Convention text page returned 404.",
+        "What the EFTA–Ukraine e-commerce chapter contains, and whether the modernised agreement is in force.",
+        "A Swiss referendum against the EFTA–Malaysia agreement (60,347 signatures reported on 5 October 2026); the Malay Mail page returned 403.",
+        "Whether the TEPA investment pledge is binding (India's framing) or an objective (the communiqué's wording)."
+      ]
+    },
+    "eea": {
+      "key": "eea",
+      "sections": [
+        {
+          "title": "Digital trade",
+          "lines": [
+            {
+              "text": "New EU acts apply in the EEA only once an EEA Joint Committee decision adds them to the Agreement's annexes or protocols.",
+              "src": [
+                "eea-d-basic"
+              ]
+            },
+            {
+              "text": "The GDPR was incorporated by Joint Committee Decision 154/2018, adopted 6 July 2018 and in force in the EEA from 20 July 2018.",
+              "src": [
+                "eea-d-gdpr"
+              ]
+            },
+            {
+              "text": "The Data Governance Act was incorporated by Decision 307/2025 of 5 December 2025; entry into force awaits national constitutional requirements, which Norway met on 24 June 2026.",
+              "src": [
+                "eea-d-dga",
+                "eea-d-council"
+              ]
+            },
+            {
+              "text": "For the Data Act, applicable in the EU since 12 September 2025, a draft decision was sent to the Commission on 6 November 2026.",
+              "src": [
+                "eea-d-dataact"
+              ]
+            },
+            {
+              "text": "The Digital Services Act, Digital Markets Act and AI Act remain under scrutiny by Iceland, Liechtenstein and Norway, with no Joint Committee decision listed.",
+              "src": [
+                "eea-d-dsa",
+                "eea-d-dma",
+                "eea-d-aiact"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Goods and tariffs",
+          "lines": [
+            {
+              "text": "The Agreement extends the EU single market's four freedoms, goods, capital, services and persons, plus competition and state aid rules, to Iceland, Liechtenstein and Norway.",
+              "src": [
+                "eea-d-basic"
+              ]
+            },
+            {
+              "text": "It excludes the common agriculture and fisheries policies, the customs union, common trade policy and economic and monetary union.",
+              "src": [
+                "eea-d-basic"
+              ]
+            },
+            {
+              "text": "Trade in farm and fish products is covered only by specific provisions, not by the single market's general rules.",
+              "src": [
+                "eea-d-basic"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Rules and disputes",
+          "lines": [
+            {
+              "text": "The EEA runs on two independent pillars, EU and EFTA, linked by joint bodies such as the EEA Council and Joint Committee, without transferring legislative powers.",
+              "src": [
+                "eea-d-pillars",
+                "eea-d-basic"
+              ]
+            },
+            {
+              "text": "The EFTA Surveillance Authority checks that the three EEA EFTA states meet their obligations; the EFTA Court hears infringement cases and gives advisory opinions.",
+              "src": [
+                "eea-d-basic"
+              ]
+            },
+            {
+              "text": "Where a decision needs national parliamentary approval, it enters into force only after the last such state notifies the EFTA Secretariat.",
+              "src": [
+                "eea-d-basic",
+                "eea-d-dga"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Membership",
+          "lines": [
+            {
+              "text": "The Agreement was signed in Porto on 2 May 1992 and entered into force on 1 January 1994; Liechtenstein joined on 1 May 1995.",
+              "src": [
+                "eea-d-basic"
+              ]
+            },
+            {
+              "text": "Switzerland is an EFTA state but not an EEA party.",
+              "src": [
+                "eea-d-basic"
+              ]
+            },
+            {
+              "text": "Croatia's EEA enlargement agreement applied provisionally from 12 April 2014 and entered into force on 19 February 2025, making a 30-country EEA.",
+              "src": [
+                "eea-d-agreement"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Disagreements",
+          "lines": [
+            {
+              "text": "Iceland, Liechtenstein and Norway 'can neither sit nor vote' in the European Parliament or Council, shaping EU law only through expert groups and comments.",
+              "src": [
+                "eea-d-basic"
+              ]
+            },
+            {
+              "text": "On 8 April 2026, 595 EU acts awaited incorporation, and 26 decisions were waiting past six months on constitutional requirements.",
+              "src": [
+                "eea-d-council"
+              ]
+            },
+            {
+              "text": "Norway's Centre Party left the coalition on 30 January 2025 rather than adopt EU energy directives, saying Norway must take back national control.",
+              "src": [
+                "eea-d-norway"
+              ]
+            },
+            {
+              "text": "The EU's main platform and AI laws, adopted in 2022 and 2024, were still not incorporated for the EEA EFTA states as of November 2026.",
+              "src": [
+                "eea-d-dsa",
+                "eea-d-dma",
+                "eea-d-aiact"
+              ]
+            }
+          ]
+        }
+      ],
+      "members": [
+        {
+          "cc": "eu",
+          "name": "European Union",
+          "since": 1994,
+          "src": [
+            "eea-d-basic",
+            "eea-d-agreement"
+          ]
+        },
+        {
+          "cc": "is",
+          "name": "Iceland",
+          "since": 1994,
+          "src": [
+            "eea-d-basic"
+          ]
+        },
+        {
+          "cc": "no",
+          "name": "Norway",
+          "since": 1994,
+          "src": [
+            "eea-d-basic"
+          ]
+        },
+        {
+          "cc": "li",
+          "name": "Liechtenstein",
+          "since": 1995,
+          "src": [
+            "eea-d-basic"
+          ]
+        }
+      ],
+      "unconfirmed": [
+        "The EEA-Lex pages for the DSA, DMA and AI Act list every status option; 'under scrutiny' is taken from each page's status description, not a highlighted label.",
+        "Each EU member state is also an EEA contracting party; their individual EEA dates (e.g. Croatia 2014 provisionally, 2025 in force) are folded into the 'eu' row.",
+        "Whether the Data Governance Act decision has entered into force after Iceland and Liechtenstein completed their procedures.",
+        "Article numbers for incorporation (Article 102) and constitutional requirements (Article 103) are named on EEA-Lex but not on the basic-features page."
+      ]
+    }
+  },
+  "sources": [
+    {
+      "key": "nato-d-treaty",
+      "label": "NATO: The North Atlantic Treaty (4 April 1949)",
+      "href": "https://www.nato.int/cps/en/natohq/official_texts_17120.htm"
+    },
+    {
+      "key": "nato-d-members",
+      "label": "NATO: Member countries",
+      "href": "https://www.nato.int/cps/en/natohq/topics_52044.htm"
+    },
+    {
+      "key": "nato-d-wales",
+      "label": "NATO: Wales Summit Declaration (5 September 2014)",
+      "href": "https://www.nato.int/cps/en/natohq/official_texts_112964.htm"
+    },
+    {
+      "key": "nato-d-hague",
+      "label": "NATO: The Hague Summit Declaration (25 June 2025)",
+      "href": "https://www.nato.int/cps/en/natohq/official_texts_236705.htm"
+    },
+    {
+      "key": "nato-d-ai2021",
+      "label": "NATO: Summary of the NATO Artificial Intelligence Strategy (22 October 2021)",
+      "href": "https://www.nato.int/cps/en/natohq/official_texts_187617.htm"
+    },
+    {
+      "key": "nato-d-ai2024",
+      "label": "NATO: Summary of NATO's revised Artificial Intelligence strategy (10 July 2024)",
+      "href": "https://www.nato.int/cps/en/natohq/official_texts_227237.htm"
+    },
+    {
+      "key": "nato-d-diana",
+      "label": "NATO: Defence Innovation Accelerator for the North Atlantic (DIANA)",
+      "href": "https://www.nato.int/cps/en/natohq/topics_216199.htm"
+    },
+    {
+      "key": "nato-d-nif",
+      "label": "NATO: Allies select investment team for the NATO Innovation Fund (10 July 2023)",
+      "href": "https://www.nato.int/cps/en/natohq/news_217106.htm"
+    },
+    {
+      "key": "nato-d-niffund",
+      "label": "NATO Innovation Fund: home page",
+      "href": "https://www.nif.fund/"
+    },
+    {
+      "key": "nato-d-finland",
+      "label": "NATO: Finland joins NATO as 31st Ally (4 April 2023)",
+      "href": "https://www.nato.int/cps/en/natohq/news_213448.htm"
+    },
+    {
+      "key": "nato-d-sweden",
+      "label": "NATO: Sweden officially joins NATO (7 March 2024)",
+      "href": "https://www.nato.int/cps/en/natohq/news_223446.htm"
+    },
+    {
+      "key": "nato-d-hungary-ap",
+      "label": "AP via PBS NewsHour: Hungary's parliament ratifies Sweden's bid to join NATO (26 February 2024)",
+      "href": "https://www.pbs.org/newshour/world/hungarys-parliament-ratifies-swedens-bid-to-join-nato"
+    },
+    {
+      "key": "nato-d-spain-aj",
+      "label": "Al Jazeera: Spain rejects NATO's 5% defence spending hike as 'counterproductive' (19 June 2025)",
+      "href": "https://www.aljazeera.com/economy/2025/6/19/spain-rejects-natos-5-defence-spending-hike-as-counterproductive"
+    },
+    {
+      "key": "nato-d-spain-ap",
+      "label": "AP via News4JAX: Spain reaches deal with NATO ahead of summit to be excluded from 5% defense spending goal (22 June 2025)",
+      "href": "https://www.news4jax.com/news/world/2025/06/22/spain-reaches-deal-with-nato-ahead-of-summit-to-be-excluded-from-5-defense-spending-goal/"
+    },
+    {
+      "key": "five-eyes-d-gchq",
+      "label": "GCHQ: A brief history of UKUSA",
+      "href": "https://www.gchq.gov.uk/information/brief-history-of-ukusa"
+    },
+    {
+      "key": "five-eyes-d-fcm2025",
+      "label": "UK Government: Five Country Ministerial 2025 communiqué (9 September 2025)",
+      "href": "https://www.gov.uk/government/publications/five-country-ministerial-2025-communique-and-statement/five-country-ministerial-2025-communique"
+    },
+    {
+      "key": "five-eyes-d-fcm2026",
+      "label": "UK Government: Five Country Ministerial communiqué 2026 (26 August 2026)",
+      "href": "https://www.gov.uk/government/publications/five-country-ministerial-communique-2026/five-country-ministerial-communique-2026"
+    },
+    {
+      "key": "five-eyes-d-ncsc-ai",
+      "label": "UK NCSC: Guidelines for secure AI system development (27 November 2023)",
+      "href": "https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development"
+    },
+    {
+      "key": "five-eyes-d-deploy",
+      "label": "CISA: Joint guidance on deploying AI systems securely (15 April 2024)",
+      "href": "https://www.cisa.gov/news-events/alerts/2024/04/15/joint-guidance-deploying-ai-systems-securely"
+    },
+    {
+      "key": "five-eyes-d-aidata",
+      "label": "NSA, CISA, FBI and partners: AI Data Security, Best Practices for Securing Data Used to Train & Operate AI Systems (May 2025)",
+      "href": "https://www.ic3.gov/CSA/2025/250522.pdf"
+    },
+    {
+      "key": "five-eyes-d-aidata-cisa",
+      "label": "CISA: New best practices guide for securing AI data released (22 May 2025)",
+      "href": "https://www.cisa.gov/news-events/alerts/2025/05/22/new-best-practices-guide-securing-ai-data-released"
+    },
+    {
+      "key": "five-eyes-d-csis",
+      "label": "CSIS (Canada): Five Eyes intelligence partners launch shared security advice initiative for tech companies, researchers and investors (28 October 2024)",
+      "href": "https://www.canada.ca/en/security-intelligence-service/news/2024/10/five-eyes-intelligence-partners-launch-shared-security-advice-initiative-for-tech-companies-researchers-and-investors.html"
+    },
+    {
+      "key": "five-eyes-d-nz-aj",
+      "label": "Al Jazeera: New Zealand says it will set China policy, not US-led Five Eyes (19 April 2021)",
+      "href": "https://www.aljazeera.com/news/2021/4/19/new-zealand-says-it-will-set-china-policy-not-us-led-five-eyes"
+    },
+    {
+      "key": "five-eyes-d-uk-rnz",
+      "label": "RNZ (from CNN): UK suspends some intelligence sharing with US over boat strike concerns (12 November 2025)",
+      "href": "https://www.rnz.co.nz/news/world/578569/uk-suspends-some-intelligence-sharing-with-us-over-boat-strike-concerns-in-major-break"
+    },
+    {
+      "key": "aukus-d-2021",
+      "label": "The White House (archived): Joint Leaders Statement on AUKUS (15 September 2021)",
+      "href": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2021/09/15/joint-leaders-statement-on-aukus/"
+    },
+    {
+      "key": "aukus-d-2024",
+      "label": "The White House (archived): Joint Leaders Statement to mark the third anniversary of AUKUS (17 September 2024)",
+      "href": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2024/09/17/joint-leaders-statement-to-mark-the-third-anniversary-of-aukus/"
+    },
+    {
+      "key": "aukus-d-apr2024",
+      "label": "UK Government: AUKUS Defence Ministers' joint statement (8 April 2024)",
+      "href": "https://www.gov.uk/government/publications/aukus-defence-ministers-joint-statement-april-2024/aukus-defence-ministers-joint-statement-april-2024"
+    },
+    {
+      "key": "aukus-d-crs",
+      "label": "Congressional Research Service (via EveryCRSReport): AUKUS Nuclear Cooperation (5 February 2026)",
+      "href": "https://www.everycrsreport.com/files/2026-02-05_IF11999_a50a66ac2b991aa4bf0cb72238e45ce690da76c8.html"
+    },
+    {
+      "key": "aukus-d-dec2025",
+      "label": "UK Government: AUKUS Defence Ministers' Meeting trilateral joint statement (10 December 2025)",
+      "href": "https://www.gov.uk/government/news/aukus-defence-ministers-meeting-trilateral-joint-statement-10-december-2025"
+    },
+    {
+      "key": "aukus-d-2026",
+      "label": "UK Government: AUKUS Defence Ministerial joint statement (30 May 2026)",
+      "href": "https://www.gov.uk/government/publications/aukus-defence-ministerial-joint-statement-30-may-2026/aukus-defence-ministerial-joint-statement-30-may-2026"
+    },
+    {
+      "key": "aukus-d-review-rnz",
+      "label": "RNZ: US says Pentagon review sees opportunities to strengthen AUKUS submarine deal (5 December 2025)",
+      "href": "https://www.rnz.co.nz/news/world/580971/us-says-pentagon-review-sees-opportunities-to-strengthen-aukus-submarine-deal"
+    },
+    {
+      "key": "aukus-d-france-aj",
+      "label": "Al Jazeera: France recalls US, Australia envoys over submarine deal (17 September 2021)",
+      "href": "https://www.aljazeera.com/news/2021/9/17/france-recalls-us-australia-envoys-over-submarine-deal"
+    },
+    {
+      "key": "aukus-d-china-nbc",
+      "label": "NBC News: China says AUKUS submarine deal poses nuclear proliferation risks (14 March 2023)",
+      "href": "https://www.nbcnews.com/news/world/aukus-submarine-deal-nuclear-proliferation-risks-china-rcna74805"
+    },
+    {
+      "key": "quad-d-2021",
+      "label": "The White House (archived): Quad Leaders' Joint Statement, \"The Spirit of the Quad\" (12 March 2021)",
+      "href": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2021/03/12/quad-leaders-joint-statement-the-spirit-of-the-quad/"
+    },
+    {
+      "key": "quad-d-hiroshima",
+      "label": "The White House (archived): Quad Leaders' Joint Statement, Hiroshima (20 May 2023)",
+      "href": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2023/05/20/quad-leaders-joint-statement/"
+    },
+    {
+      "key": "quad-d-wilmington",
+      "label": "The White House (archived): The Wilmington Declaration, joint statement from the leaders of Australia, India, Japan and the United States (21 September 2024)",
+      "href": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2024/09/21/the-wilmington-declaration-joint-statement-from-the-leaders-of-australia-india-japan-and-the-united-states/"
+    },
+    {
+      "key": "quad-d-csis",
+      "label": "CSIS: The Quadrilateral Security Dialogue and the Maritime Silk Road Initiative",
+      "href": "https://www.csis.org/analysis/quadrilateral-security-dialogue-and-maritime-silk-road-initiative"
+    },
+    {
+      "key": "quad-d-ap2025",
+      "label": "AP via KSAT: US, Indo-Pacific partners agree to strengthen maritime, critical minerals cooperation (1 July 2025)",
+      "href": "https://www.ksat.com/news/politics/2025/07/02/us-indo-pacific-partners-agree-to-strengthen-maritime-critical-minerals-cooperation/"
+    },
+    {
+      "key": "quad-d-iea",
+      "label": "IEA: Quad Critical Minerals Initiative (policy entry)",
+      "href": "https://www.iea.org/policies/29656-quad-critical-minerals-initiative"
+    },
+    {
+      "key": "quad-d-dawn",
+      "label": "Dawn (from The New York Times): Trump scraps India visit for Quad summit amid deteriorating ties (30 August 2025)",
+      "href": "https://www.dawn.com/news/1938474/trump-scraps-india-visit-for-quad-summit-amid-deteriorating-ties-report"
+    },
+    {
+      "key": "quad-d-star",
+      "label": "The Star (from SCMP): Quad foreign ministers fight for relevance in New Delhi as leaders' summit remains elusive (28 May 2026)",
+      "href": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/05/28/quad-foreign-ministers-fight-for-relevance-in-new-delhi-as-leaders-summit-remains-elusive"
+    },
+    {
+      "key": "cptpp-d-ch14",
+      "label": "Global Affairs Canada: TPP text, Chapter 14 Electronic Commerce (incorporated into the CPTPP)",
+      "href": "https://www.international.gc.ca/trade-commerce/trade-agreements-accords-commerciaux/agr-acc/tpp-ptp/text-texte/14.aspx?lang=eng"
+    },
+    {
+      "key": "cptpp-d-text",
+      "label": "New Zealand MFAT: Comprehensive and Progressive Agreement for Trans-Pacific Partnership, text and annex of suspended provisions (2018)",
+      "href": "https://www.mfat.govt.nz/assets/Trade-agreements/CPTPP/Comprehensive-and-Progressive-Agreement-for-Trans-Pacific-Partnership-CPTPP-English.pdf"
+    },
+    {
+      "key": "cptpp-d-status",
+      "label": "New Zealand MFAT: CPTPP treaty status, signature, ratification and entry into force",
+      "href": "https://www.mfat.govt.nz/en/about-us/who-we-are/treaties/comprehensive-and-progressive-agreement-for-tpp"
+    },
+    {
+      "key": "cptpp-d-ukjoin",
+      "label": "GOV.UK: £2 billion boost to growth as UK joins major trade group (15 December 2024)",
+      "href": "https://www.gov.uk/government/news/2-billion-boost-to-growth-as-uk-joins-major-trade-group"
+    },
+    {
+      "key": "cptpp-d-ukfull",
+      "label": "GOV.UK: UK secures full access to £13 trillion CPTPP trading bloc (1 September 2026)",
+      "href": "https://www.gov.uk/government/news/uk-secures-full-access-to-13-trillion-cptpp-trading-bloc"
+    },
+    {
+      "key": "cptpp-d-melb",
+      "label": "GOV.UK: CPTPP joint ministerial statement, Melbourne (21 November 2025)",
+      "href": "https://www.gov.uk/government/publications/cptpp-joint-ministerial-statement-in-melbourne-21-november-2025/comprehensive-and-progressive-agreement-for-trans-pacific-partnership-cptpp-joint-ministerial-statement-21-november-2025"
+    },
+    {
+      "key": "cptpp-d-cr-may",
+      "label": "GOV.UK: Joint ministerial statement on Costa Rica's accession process to the CPTPP (6 May 2026)",
+      "href": "https://www.gov.uk/government/publications/conclusion-of-costa-ricas-cptpp-accession-working-group/joint-ministerial-statement-on-costa-ricas-accession-process-to-the-cptpp-6-may-2026"
+    },
+    {
+      "key": "cptpp-d-june26",
+      "label": "GOV.UK: CPTPP joint ministerial statement on expansion, implementation and co-operation (26 June 2026)",
+      "href": "https://www.gov.uk/government/publications/cptpp-joint-ministerial-statement-from-the-10th-commission-meeting-26-june-2026/comprehensive-and-progressive-agreement-for-trans-pacific-partnership-cptpp-joint-ministerial-statement-on-expansion-implementation-and-co-operatio"
+    },
+    {
+      "key": "cptpp-d-cr-oct",
+      "label": "Teletica: Laura Fernández rechaza Acuerdo Transpacífico y despide a ministra de Comercio Exterior (28 October 2026)",
+      "href": "https://www.teletica.com/politica/laura-fernandez-rechaza-acuerdo-transpacifico-y-despide-a-ministra-de-comercio-exterior_420089"
+    },
+    {
+      "key": "cptpp-d-cr-letter",
+      "label": "COMEX Costa Rica: letter DM-COR-CAE-0818-2026 to CPTPP ministers, via Semanario Universidad (13 November 2026)",
+      "href": "https://semanariouniversidad.com/wp-content/uploads/2026/11/DM-COR-CAE-0818-2026-DM-1037-26-S-1-1.pdf"
+    },
+    {
+      "key": "cptpp-d-cr-semanario",
+      "label": "Semanario Universidad: Pasaron más de dos semanas sin que Gobierno diera a países del CPTPP aviso formal (16 November 2026)",
+      "href": "https://semanariouniversidad.com/pais/pasaron-mas-de-dos-semanas-sin-que-gobierno-diera-a-paises-del-cptpp-aviso-formal-sobre-decision-de-desechar-acuerdos-de-ultimos-cuatro-anos/"
+    },
+    {
+      "key": "cptpp-d-apf",
+      "label": "Asia Pacific Foundation of Canada: The CPTPP bids of China and Taiwan, issues and implications (15 November 2022)",
+      "href": "https://www.asiapacific.ca/publication/cptpp-bids-of-china-and-taiwan-issues-and-implications"
+    },
+    {
+      "key": "cptpp-d-us",
+      "label": "Federal Register: Withdrawal of the United States from the Trans-Pacific Partnership negotiations and agreement (25 January 2017)",
+      "href": "https://www.govinfo.gov/content/pkg/FR-2017-01-25/html/2017-01845.htm"
+    },
+    {
+      "key": "cptpp-d-dairy",
+      "label": "New Zealand MFAT: CPTPP dispute, Canada dairy tariff rate quotas",
+      "href": "https://www.mfat.govt.nz/CPTPPCanadaTRQ"
+    },
+    {
+      "key": "rcep-d-text",
+      "label": "Centre for International Law, NUS: 2020 RCEP Agreement, unofficial text",
+      "href": "https://cil.nus.edu.sg/wp-content/uploads/2022/04/2020-RCEP-Agreement.pdf"
+    },
+    {
+      "key": "rcep-d-eif",
+      "label": "Philippine Tariff Commission: RCEP Agreement, signing and entry into force",
+      "href": "https://finder.tariffcommission.gov.ph/rcep"
+    },
+    {
+      "key": "rcep-d-india",
+      "label": "Reuters via Investing.com: India decided not to join RCEP trade deal, says PM Modi (4 November 2019)",
+      "href": "https://ph.investing.com/news/world-news/india-decided-not-to-join-rcep-trade-deal-pm-modi-78275"
+    },
+    {
+      "key": "rcep-d-myanmar",
+      "label": "DFDL: Myanmar implements RCEP tariff reductions (2025)",
+      "href": "https://www.dfdl.com/insights/legal-and-tax-updates/myanmar-implements-rcep-tariff-reductions/"
+    },
+    {
+      "key": "rcep-d-awg",
+      "label": "CGTN: RCEP enters new phase of expansion and upgrading (2 October 2026)",
+      "href": "https://news.cgtn.com/news/2026-10-02/RCEP-enters-new-phase-of-expansion-and-upgrading-1QTyNROvSHS/p.html"
+    },
+    {
+      "key": "rcep-d-star",
+      "label": "The Star: All Asean countries in support of Hong Kong, Sri Lanka, Chile and Bangladesh joining RCEP (25 September 2025)",
+      "href": "https://www.thestar.com.my/news/nation/2025/09/25/all-asean-countries-in-support-of-hong-kong-sri-lanka-chile-and-bangladesh-joining-rcep"
+    },
+    {
+      "key": "rcep-d-hk",
+      "label": "China Daily Hong Kong: Hong Kong welcomes RCEP accession working group (22 September 2026)",
+      "href": "https://www.chinadailyhk.com/hk/article/639967"
+    },
+    {
+      "key": "usmca-d-ch19",
+      "label": "USTR: USMCA Chapter 19, Digital Trade (text)",
+      "href": "https://ustr.gov/sites/default/files/files/agreements/FTA/USMCA/Text/19-Digital-Trade.pdf"
+    },
+    {
+      "key": "usmca-d-crs-review",
+      "label": "Congressional Research Service: USMCA Joint Review, process and role of Congress, R48787 (29 September 2026)",
+      "href": "https://www.everycrsreport.com/reports/R48787.html"
+    },
+    {
+      "key": "usmca-d-reuters",
+      "label": "Reuters via Insurance Journal: US declines to extend North American trade deal (2 July 2026)",
+      "href": "https://amp.insurancejournal.com/news/national/2026/07/02/876152.htm"
+    },
+    {
+      "key": "usmca-d-crs-autos",
+      "label": "Congressional Research Service: USMCA automotive rules of origin, IF12082 (23 June 2026)",
+      "href": "https://www.everycrsreport.com/files/2026-06-23_IF12082_c7df55ceb9c1ff92e7db2ea0d6faee9d3c9f3fb2.html"
+    },
+    {
+      "key": "usmca-d-tcs",
+      "label": "Trade Commissioner Service of Canada: Understanding CUSMA compliance (modified 7 October 2026)",
+      "href": "https://www.tradecommissioner.gc.ca/en/market-industry-info/search-country-region/country/canada-united-states-export/us-tariffs/understanding-cusma-compliance.html"
+    },
+    {
+      "key": "usmca-d-dst-ustr",
+      "label": "USTR: United States requests USMCA dispute settlement consultations on Canada's digital services tax (30 August 2024)",
+      "href": "https://ustr.gov/about-us/policy-offices/press-office/press-releases/2024/august/united-states-requests-usmca-dispute-settlement-consultations-canadas-digital-services-tax"
+    },
+    {
+      "key": "usmca-d-dst-ca",
+      "label": "Department of Finance Canada: Canada rescinds digital services tax to advance broader trade negotiations with the United States (29 June 2025)",
+      "href": "https://www.canada.ca/en/department-finance/news/2025/06/canada-rescinds-digital-services-tax-to-advance-broader-trade-negotiations-with-the-united-states.html"
+    },
+    {
+      "key": "usmca-d-streaming",
+      "label": "Congressional Research Service: Canada's Online Streaming Act, background and issues for Congress, IN12716 (23 July 2026)",
+      "href": "https://www.everycrsreport.com/files/2026-07-23_IN12716_1b3d55784138785dd6e8f61dd7b211036ab7d33a.html"
+    },
+    {
+      "key": "usmca-d-ch31",
+      "label": "USTR: USMCA Chapter 31 disputes",
+      "href": "https://ustr.gov/issue-areas/enforcement/dispute-settlement-proceedings/fta-dispute-settlement/usmca/chapter-31-disputes"
+    },
+    {
+      "key": "efta-d-history",
+      "label": "EFTA: History of EFTA",
+      "href": "https://www.efta.int/about-efta/history"
+    },
+    {
+      "key": "efta-d-convention",
+      "label": "EFTA: Detailed overview of the EFTA Convention",
+      "href": "https://www.efta.int/legal-texts/efta-convention/detailed-overview-of-the-efta-convention"
+    },
+    {
+      "key": "efta-d-network",
+      "label": "EFTA: Free trade network",
+      "href": "https://www.efta.int/trade-relations/free-trade-network"
+    },
+    {
+      "key": "efta-d-sg",
+      "label": "EFTA: Singapore, free trade agreement and Digital Economy Agreement status",
+      "href": "https://www.efta.int/trade-relations/free-trade-network/singapore"
+    },
+    {
+      "key": "efta-d-sgsign",
+      "label": "EFTA: EFTA and Singapore sign Digital Economy Agreement, joint communiqué (25 September 2025)",
+      "href": "https://www.efta.int/media-resources/news/efta-and-singapore-sign-digital-economy-agreement-joint-communique"
+    },
+    {
+      "key": "efta-d-dea",
+      "label": "EFTA: Digital Economy Agreement between the EFTA States and Singapore, text (Bern, 25 September 2025)",
+      "href": "https://www.efta.int/sites/default/files/documents/legal-texts/free-trade-relations/singapore/EFTA-SG%20-%20Digital%20Economy%20Agreement.pdf"
+    },
+    {
+      "key": "efta-d-india",
+      "label": "EFTA: India, Trade and Economic Partnership Agreement",
+      "href": "https://www.efta.int/trade-relations/free-trade-network/india"
+    },
+    {
+      "key": "efta-d-india-eif",
+      "label": "EFTA: EFTA–India Trade and Economic Partnership Agreement enters into force, joint communiqué (1 October 2025)",
+      "href": "https://www.efta.int/media-resources/news/efta-india-trade-and-economic-partnership-agreement-enters-force-joint"
+    },
+    {
+      "key": "efta-d-mercosur",
+      "label": "EFTA: Mercosur, free trade agreement",
+      "href": "https://www.efta.int/trade-relations/free-trade-network/mercosur"
+    },
+    {
+      "key": "efta-d-ukraine",
+      "label": "EFTA: EFTA and Ukraine sign new modernised free trade agreement (8 April 2025)",
+      "href": "https://www.efta.int/media-resources/news/efta-and-ukraine-sign-new-modernised-free-trade-agreement"
+    },
+    {
+      "key": "efta-d-moldova",
+      "label": "EFTA: EFTA–Moldova free trade agreement now in force for all parties (1 April 2025)",
+      "href": "https://www.efta.int/media-resources/news/efta-moldova-free-trade-agreement-now-force-all-parties"
+    },
+    {
+      "key": "efta-d-swissmercosur",
+      "label": "Swissinfo: Swiss House rejects Mercosur free trade deal (17 June 2026)",
+      "href": "https://www.swissinfo.ch/eng/agribusiness/swiss-house-rejects-mercosur-free-trade-deal/91605066"
+    },
+    {
+      "key": "eea-d-basic",
+      "label": "EFTA: The basic features of the EEA Agreement",
+      "href": "https://www.efta.int/eea/eea-agreement/eea-basic-features"
+    },
+    {
+      "key": "eea-d-agreement",
+      "label": "EFTA: EEA Agreement",
+      "href": "https://www.efta.int/eea/eea-agreement"
+    },
+    {
+      "key": "eea-d-pillars",
+      "label": "EFTA: EEA institutions, two-pillar structure",
+      "href": "https://www.efta.int/eea-relations-eu/eea-institutions-two-pillar-structure"
+    },
+    {
+      "key": "eea-d-gdpr",
+      "label": "EFTA EEA-Lex: Regulation (EU) 2016/679, General Data Protection Regulation",
+      "href": "https://www.efta.int/eea-lex/32016r0679"
+    },
+    {
+      "key": "eea-d-dga",
+      "label": "EFTA EEA-Lex: Regulation (EU) 2022/868, Data Governance Act",
+      "href": "https://www.efta.int/eea-lex/32022r0868"
+    },
+    {
+      "key": "eea-d-dataact",
+      "label": "EFTA EEA-Lex: Regulation (EU) 2023/2854, Data Act",
+      "href": "https://www.efta.int/eea-lex/32023r2854"
+    },
+    {
+      "key": "eea-d-dsa",
+      "label": "EFTA EEA-Lex: Regulation (EU) 2022/2065, Digital Services Act",
+      "href": "https://www.efta.int/eea-lex/32022r2065"
+    },
+    {
+      "key": "eea-d-dma",
+      "label": "EFTA EEA-Lex: Regulation (EU) 2022/1925, Digital Markets Act",
+      "href": "https://www.efta.int/eea-lex/32022r1925"
+    },
+    {
+      "key": "eea-d-aiact",
+      "label": "EFTA EEA-Lex: Regulation (EU) 2024/1689, Artificial Intelligence Act",
+      "href": "https://www.efta.int/eea-lex/32024R1689"
+    },
+    {
+      "key": "eea-d-council",
+      "label": "Council of the EEA: Progress report by the EEA Joint Committee, EEE 1603/26 (18 May 2026)",
+      "href": "https://data.consilium.europa.eu/doc/document/ST-1603-2026-INIT/en/pdf"
+    },
+    {
+      "key": "eea-d-norway",
+      "label": "Reuters via BusinessDay: Norway coalition government collapses over EU energy policy (30 January 2025)",
+      "href": "https://www.businessday.co.za/bd/world/europe/2025-01-30-norway-coalition-government-collapses-over-eu-energy-policy/"
+    }
+  ]
+}

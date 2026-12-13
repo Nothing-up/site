@@ -1,0 +1,29 @@
+/* A country's two-paragraph note at the top of its Masaq' Reach page (frontend/src/data/country-notes.json). */
+.countrynote {
+  max-width: 70ch;
+  margin: 4px 0 18px;
+  padding: 2px 0 2px 16px;
+  border-inline-start: 3px solid var(--line);
+}
+.countrynote p {
+  margin: 0 0 12px;
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: var(--fs-lg);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.countrynote p:last-child { margin-bottom: 0; }
+@media (max-width: 700px) {
+  .countrynote { padding-inline-start: 12px; margin-bottom: 14px; }
+  .countrynote p { font-size: var(--fs-base); line-height: 1.55; }
+}
+/* closed by default: a one-line summary opens it (14 November) */
+.countrynote > summary { cursor: pointer; list-style: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 4px 0; }
+.countrynote > summary::-webkit-details-marker { display: none; }
+.countrynote > summary::before { content: '▸'; color: var(--muted); width: 1em; transition: transform .15s; }
+.countrynote[open] > summary::before { transform: rotate(90deg); }
+.countrynote > summary .cn-title { color: var(--text); font-size: var(--fs-base); font-weight: var(--fw-semi); }
+.countrynote > summary .cn-hint { color: var(--muted); font-size: var(--fs-sm); }
+.countrynote > summary:hover .cn-title { color: var(--accent); }
+.countrynote[open] > summary { margin-bottom: 10px; }

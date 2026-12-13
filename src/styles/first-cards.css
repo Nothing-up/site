@@ -1,0 +1,109 @@
+/* The book's page and reader (islands/Book.tsx), the Kindle dialog (KindleDialog.tsx) and the join page
+   (islands/Join.tsx), 13 November. The home's new-here card (Home.tsx) has its own styles in home.css. The site's own colours
+   (global.css :root) and nothing new: the book is brass on the dark panel, like the harbour cards' names. */
+
+.bookeyebrow { font-size: var(--fs-xs); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.bookacts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 4px; }
+.bookacts svg { width: 14px; height: 14px; }
+
+/* ---- the book's page ---- */
+.bookhero { display: grid; grid-template-columns: minmax(160px, 260px) minmax(0, 1fr); gap: 28px; align-items: start; max-width: 1000px; }
+@media (max-width: 640px) { .bookhero { grid-template-columns: 1fr; } .bookcover { max-width: 200px; } }
+.bookcover { width: 100%; height: auto; border-radius: var(--r-md); border: 1px solid var(--line); box-shadow: 0 10px 30px color-mix(in srgb, var(--black) 35%, transparent); }
+.bookwords { display: grid; gap: 12px; }
+.booktitle { margin: 0; font-size: 2rem; line-height: 1.15; font-weight: var(--fw-bold); color: var(--accent); }
+.bookstand { margin: 0; font-size: var(--fs-lg); line-height: 1.55; color: var(--text); font-style: italic; max-width: 62ch; }
+.bookby { margin: 0; color: var(--muted); font-size: var(--fs-md); }
+.booknote { margin: 4px 0 0; color: var(--muted); font-size: var(--fs-md); line-height: 1.5; max-width: 62ch; }
+
+/* ---- the reader ----
+   Its bar and page are the reading pane's (components/ReadingPane.tsx, styles/reading.css); what is the book's own
+   is here: the epub's tables, footnotes and diagrams. The page picker, the wait and the turn of the page are
+   every pane's, in reading.css (27 November). */
+/* tables are the book's own: the epub's tables keep the site's sans and scroll rather than break the measure */
+.readstage table { border-collapse: collapse; font-size: .82em; margin: 1em 0; display: block; overflow-x: auto; max-width: 100%; font-family: var(--sans); }
+.readstage td, .readstage th { border: 1px solid var(--line); padding: 4px 8px; vertical-align: top; }
+/* the diagrams are drawn black on white for the Kindle: keep them on a light card so they read on the dark page */
+.readstage figure.diagram { background: var(--white); padding: 8px; border-radius: var(--r-md); }
+.readstage ol.toc { list-style: none; padding-inline-start: 0; }
+.readstage ol.toc ol { list-style: none; padding-inline-start: 1.2em; font-size: .92em; }
+.readstage ol.toc li { margin: .35em 0; }
+.readstage sup.noteref { font-size: .7em; line-height: 0; }
+.readstage sup.noteref a { text-decoration: none; padding: 0 2px; font-family: var(--sans); font-weight: var(--fw-semi); }
+/* the footnotes stay in the page for a reader with no script, but are opened at the foot of the screen */
+.readstage section.footnotes { display: none; }
+.readstage .cover img { max-height: 70vh; }
+.readnote { position: fixed; inset: auto; margin: 0; inset-inline-start: 50%; bottom: 72px; transform: translateX(-50%); z-index: 40; width: min(68ch, calc(100vw - 32px)); max-height: 45vh; overflow: auto;
+  background: var(--panel); border: 1px solid var(--accent); border-radius: var(--r-md); padding: 14px 40px 12px 16px; box-shadow: 0 12px 40px color-mix(in srgb, var(--black) 50%, transparent);
+  color: var(--text); line-height: 1.55; font-family: var(--serif); font-size: var(--fs-lg); }
+.readnote:focus { outline: none; }
+.readnote p { margin: 0 0 .7em; }
+.readnote .fnnum { font-weight: var(--fw-bold); color: var(--accent); margin-inline-end: 4px; }
+.readnoteclose { position: absolute; top: 8px; inset-inline-end: 8px; background: none; border: 0; color: var(--muted); cursor: pointer; padding: 4px; line-height: 0; border-radius: var(--r-sm); }
+.readnoteclose:hover { color: var(--text); background: var(--raise); }
+.readnoteclose svg { width: 16px; height: 16px; }
+
+/* ---- the Kindle dialog ---- */
+.kindledialog { background: var(--panel); color: var(--text); border: 1px solid var(--line); }
+.kindledialog [data-slot="dialog-close"] { color: var(--muted); }
+.kindledialog [data-slot="dialog-close"]:hover { color: var(--text); }
+.kindledialog a.inline-flex { color: var(--muted); text-decoration: none; }
+.kindledialog a.inline-flex:hover { color: var(--accent); }
+.kindledialog a.inline-flex.bg-primary, .kindledialog a.inline-flex.bg-primary:hover { color: var(--bg); font-weight: var(--fw-semi); }
+.kindlesteps { margin: 4px 0 0; padding-inline-start: 1.2em; display: grid; gap: 16px; }
+.kindlesteps li { display: grid; gap: 8px; justify-items: start; }
+.kindlesteps li > b { font-weight: var(--fw-semi); color: var(--text); }
+.kindlefield { display: grid; gap: 4px; width: 100%; font-size: var(--fs-sm); color: var(--muted); }
+.kindlekeep { display: flex; align-items: center; gap: 8px; font-size: var(--fs-sm); color: var(--muted); cursor: pointer; }
+.kindlenote { color: var(--muted); font-size: var(--fs-sm); line-height: 1.5; margin: 0; }
+.kindlenote a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.kindlenote a:hover { color: var(--text); }
+
+/* ---- the join page ---- */
+.joinlead { margin: 0; max-width: 70ch; font-size: var(--fs-lg); line-height: 1.55; }
+.factions { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+@media (min-width: 1400px) { .factions { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .factions { grid-template-columns: 1fr; } }
+.faction { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; scroll-margin-top: 80px; }
+.faction.taken { border-color: var(--accent); }
+.faction:target { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.factionhead { display: flex; align-items: center; gap: 10px; }
+.factionhead h2 { margin: 0; font-size: var(--fs-xl); font-weight: var(--fw-bold); color: var(--text); text-transform: none; letter-spacing: 0; }
+.factionmark { display: inline-grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: var(--r-md); background: var(--raise); color: var(--accent); }
+.factionmark svg { width: 18px; height: 18px; }
+.factionyours { margin-inline-start: auto; font-size: var(--fs-xs); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.factionbrings { margin: 0; font-weight: var(--fw-semi); }
+.factionabout { margin: 0; color: var(--muted); line-height: 1.5; font-size: var(--fs-md); }
+.factionacts { display: flex; gap: 8px; margin-top: auto; padding-top: 6px; flex-wrap: wrap; }
+.joinnote { margin: 0; color: var(--muted); font-size: var(--fs-sm); max-width: 80ch; line-height: 1.5; }
+.joinsub { margin: 10px 0 0; font-size: var(--fs-lg); font-weight: var(--fw-semi); text-transform: none; letter-spacing: 0; }
+.starts { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.start { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; row-gap: 4px; padding: 14px 16px; text-align: start; font: inherit; color: inherit; background: inherit; }
+.start .factionmark { grid-row: span 2; }
+.start b { color: var(--text); }
+.start span:not(.factionmark) { color: var(--muted); font-size: var(--fs-md); line-height: 1.5; }
+
+/* ---- buttons that are links ----
+   `main a` is blue (global.css), which would win over a button's own colour on these <a> buttons; and a filled
+   (brass) button keeps dark ink, hovered or not, so it never goes brass on brass. */
+main :is(.welcome, .bookhero, .readbar, .readpage, .factions, .kindlesteps) a.inline-flex { color: var(--muted); text-decoration: none; }
+main :is(.welcome, .bookhero, .readbar, .readpage, .factions, .kindlesteps) a.inline-flex:hover { color: var(--accent); }
+:is(.welcome, .bookhero, .factions, .kindlesteps) :is(a, button).inline-flex.bg-primary,
+:is(.welcome, .bookhero, .factions, .kindlesteps) :is(a, button).inline-flex.bg-primary:hover { color: var(--bg); font-weight: var(--fw-semi); }
+
+
+/* The researcher's extra doors (16 November): a paper, or a checkpoint in their own lab. */
+.factionresearch { margin-top: 0; padding-top: 0; }
+
+/* The line a visitor meets before the join button: the investor card is explicit that no money is taken yet. */
+.factionterms {
+  display: grid;
+  gap: 3px;
+  margin: 2px 0 4px;
+  padding: 8px 10px;
+  border-inline-start: 3px solid var(--accent);
+  border-radius: var(--r-sm);
+  background: var(--raise);
+}
+.factionterms b { color: var(--text); font-size: var(--fs-sm); font-weight: var(--fw-semi); }
+.factionterms span { color: var(--muted); font-size: var(--fs-xs); line-height: 1.45; }

@@ -1,0 +1,152 @@
+---
+// The Ned Kelly in the browser (16 November, Justin: "we just need to be able to have the ned kelly
+// in the browser, that's the main thing"). The checkpoint's weights are static
+// assets; the forward pass is TypeScript (src/lib/nedkelly); nothing is sent to the server.
+import Layout from '../layouts/Layout.astro';
+import NedKellyRunner from '../components/islands/NedKellyRunner';
+---
+
+<Layout title="Ned Kelly — Nothing Up">
+  <main id="main-content">
+    <h1>Ned Kelly, in this tab</h1>
+    <p class="nkr-lead">
+      The class that answers <em>what happened in the last N hours</em> and makes one tool call. Its job is the move
+      — 1, 4, 8, 16 or 24 hours, or a decline — read from the words and the clock. Here the move is read by the
+      model itself, in JavaScript, from weights this page fetches once: 1.4 MiB at 400k, 12.8 MiB at 7m.
+    </p>
+
+    <NedKellyRunner client:only="react" />
+
+    <section class="panel">
+      <h2>What is actually running <span class="note">the hull, and why it is small</span></h2>
+      <p>
+        The 400k is 362,598 parameters: six blocks of 48 dimensions, each running attention and a Mamba-2
+        state-space mixer side by side and summing them, then a SwiGLU feed-forward. A 2,048-piece
+        SentencePiece vocabulary is tied to the output, so a third of the parameters are the embedding.
+      </p>
+      <p>
+        What the class claims is published as a claim base at <a href="/kb/">/kb/</a>: one claim at a time, each with
+        a label a machine can follow and a hash that says whether it is the claim we published.
+      </p>
+      <p>
+        The browser reads the same tensor names the trainer wrote. The parity script
+        (<code>frontend/scripts/nedkelly-parity.mjs</code>) checks this page's reader against the MLX model's own
+        logits — the bundle carries three readings for exactly that — and they agree to about 5 × 10<sup>-6</sup>.
+      </p>
+    </section>
+  </main>
+</Layout>
+
+<style is:global>
+  .nkr-lead {
+    max-width: 62ch;
+    margin-bottom: 1.25rem;
+  }
+  .nkr {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+    margin: 0 0 1.75rem;
+    background: var(--panel);
+    color: var(--text);
+    max-width: 62rem;
+  }
+  .nkr-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: end;
+  }
+  .nkr-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.8rem;
+  }
+  .nkr-field > span {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    opacity: 0.65;
+  }
+  .nkr-field input,
+  .nkr-field select {
+    font: inherit;
+    padding: 0.45rem 0.55rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--text);
+    min-width: 17rem;
+  }
+  .nkr-grow {
+    flex: 1 1 22rem;
+  }
+  .nkr-grow input {
+    width: 100%;
+  }
+  .nkr-run {
+    font: inherit;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .nkr-run:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .nkr-warn {
+    margin: 0.85rem 0 0;
+    padding: 0.5rem 0.7rem;
+    border-left: 3px solid var(--brass-4);
+    background: var(--wood-4);
+    font-size: 0.82rem;
+    color: var(--text);
+  }
+  .nkr-error {
+    margin-top: 0.75rem;
+    color: var(--rust-1);
+  }
+  .nkr-out {
+    margin-top: 1rem;
+  }
+  .nkr-move {
+    margin: 0 0 0.5rem;
+  }
+  .nkr-note {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 0.4rem;
+    max-width: 70ch;
+  }
+  .nkr-table {
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    min-width: 20rem;
+  }
+  .nkr-table th,
+  .nkr-table td {
+    text-align: left;
+    padding: 0.3rem 1.2rem 0.3rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .nkr-table th {
+    font-weight: var(--fw-semi);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.65;
+  }
+  .nkr-table tr.is-move td {
+    font-weight: var(--fw-semi);
+  }
+  .nkr-foot {
+    margin: 0.9rem 0 0;
+    font-size: 0.78rem;
+    opacity: 0.7;
+  }
+</style>

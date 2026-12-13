@@ -1,0 +1,10 @@
+[
+ {
+  "kind": "voice",
+  "files": "*.mp3",
+  "model": "hexgrad/Kokoro-82M",
+  "voice": "af_heart",
+  "licence": "Apache-2.0",
+  "note": "Synthetic. A person's recording saved under the same file name replaces any line."
+ }
+]

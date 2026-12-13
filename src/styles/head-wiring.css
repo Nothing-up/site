@@ -1,0 +1,129 @@
+/* The wiring of an outside model's heads (components/islands/HeadWiring.tsx): a country's model families */
+.wiringfams { margin: 8px 0 24px; }
+.wiringfam { border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); padding: 14px 16px; margin-top: 10px; }
+.wiringfam .wf-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
+.wiringfam .wf-name { font-size: var(--fs-lg); font-weight: var(--fw-semi); }
+.wiringfam .wf-blurb { color: var(--muted); font-size: var(--fs-md); }
+.wiringfam .wf-members { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.wiringfam .wf-members button:disabled { opacity: 0.45; cursor: default; }
+.wiring .wf-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-top: 14px; }
+.wiring .wf-tile { background: var(--raise); border-radius: var(--r-md); padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
+.wiring .wf-tile .k, .wiring .wf-controls .k, .wiring .wf-facts .k { color: var(--muted); font-size: var(--fs-sm); }
+.wiring .wf-tile b { font-size: var(--fs-xl); font-weight: var(--fw-semi); font-variant-numeric: tabular-nums; }
+.wiring .wf-tile .s, .wiring .wf-controls .s, .wiring .wf-detail .s { color: var(--muted); font-size: var(--fs-sm); }
+.wiring .wf-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; }
+.wiring .wf-controls .k { margin-inline-start: 8px; }
+.wiring .wf-controls .k:first-child { margin-inline-start: 0; }
+.wiring .wf-grid { margin-top: 10px; overflow-x: auto; }
+.wiring .wf-grid svg { min-width: 620px; max-width: 980px; display: block; }
+.wiring .wf-controls .k { text-transform: none; letter-spacing: 0; }
+.wiring .wf-colhead { fill: var(--muted); font-size: var(--fs-xs); }
+.wiring .wf-bandbg { fill: var(--raise); }
+.wiring .wf-bandname { fill: var(--text); font-size: var(--fs-md); font-weight: var(--fw-semi); }
+.wiring .wf-bandsum { fill: var(--muted); font-size: var(--fs-xs); }
+.wiring .wf-layer { fill: var(--muted); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+.wiring .wf-says { fill: var(--text); font-size: var(--fs-sm); font-family: var(--mono); }
+.wiring .wf-says.faint { fill: var(--track); }
+.wiring .wf-right { fill: var(--muted); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+.wiring .wf-letter { fill: var(--card-ink); font-size: var(--fs-xs); font-weight: var(--fw-semi); pointer-events: none; }
+.wiring .wf-mix { fill: var(--muted); font-size: var(--fs-xs); pointer-events: none; }
+.wiring .wf-cell { cursor: pointer; outline: none; }
+.wiring .wf-cell:focus-visible rect { stroke: var(--accent); stroke-width: 2; }
+.wiring .wf-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font-size: var(--fs-sm); color: var(--muted); }
+.wiring .wf-legend > span { display: inline-flex; align-items: center; gap: 6px; }
+.wiring .wf-sw { min-width: 20px; height: 16px; padding: 0 4px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; color: var(--card-ink); font-size: var(--fs-2xs); font-weight: var(--fw-semi); box-sizing: border-box; }
+.wiring .wf-bar { width: 16px; height: 8px; border-radius: 2px; display: inline-block; }
+.wiring .wf-detail { margin-top: 12px; border: 1px solid var(--line); border-radius: var(--r-md); padding: 12px 14px; background: var(--bg); }
+.wiring .wf-dhead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: var(--fs-base); }
+.wiring .wf-detail p { margin: 6px 0 0; }
+.wiring .wf-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-top: 10px; }
+.wiring .wf-facts > div { display: flex; flex-direction: column; gap: 2px; }
+.wiring .wf-facts > div.wide { grid-column: 1 / -1; }
+.wiring .wf-facts b { font-size: var(--fs-md); font-weight: var(--fw-semi); font-variant-numeric: tabular-nums; }
+.wiring .wf-notes { margin-top: 12px; }
+/* the prompt and its answer (14 November, Justin: "the user types in a chat prompt and then clicks send") */
+.wiring .wf-ask { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; }
+.wiring .wf-ask > .k { color: var(--muted); font-size: var(--fs-sm); }
+.wiring .wf-askrow { display: flex; gap: 8px; align-items: flex-end; }
+.wiring .wf-askrow textarea { flex: 1; min-width: 0; box-sizing: border-box; font: inherit; color: var(--text); background: var(--raise); border: 1px solid var(--line); border-radius: var(--r-md); padding: 8px 10px; resize: vertical; }
+.wiring .wf-askrow button { font: inherit; cursor: pointer; padding: 6px 14px; }
+.wiring .wf-examples { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.wiring .wf-examples .s { color: var(--muted); font-size: var(--fs-sm); }
+.wiring .wf-example { font: inherit; font-size: var(--fs-sm); cursor: pointer; color: var(--blue); background: none; border: 1px solid var(--line); border-radius: var(--r-pill); padding: 2px 8px; }
+.wiring .wf-example:hover { background: var(--raise); }
+.wiring .wf-err { color: var(--bad); font-size: var(--fs-sm); }
+.wiring .wf-answer { margin-top: 12px; border: 1px solid var(--line); border-radius: var(--r-md); padding: 10px 12px; background: var(--bg); }
+.wiring .wf-answer .s { color: var(--muted); font-size: var(--fs-sm); }
+.wiring .wf-answer p { margin: 6px 0 0; line-height: 1.9; white-space: pre-wrap; }
+.wiring .wf-prompttext { color: var(--muted); }
+.wiring .wf-tok { font: inherit; color: var(--text); background: none; border: none; border-radius: 4px; padding: 1px 0; cursor: pointer; white-space: pre-wrap; }
+.wiring .wf-tok:hover { background: var(--raise); }
+.wiring .wf-tok.on { background: var(--accent); color: var(--card-ink); }
+.wiring .wf-tile b.mono { font-family: var(--mono); font-size: var(--fs-lg); }
+.wiring .wf-layer.held, .wiring .wf-says.held { fill: var(--accent); }
+/* words an induction head copied from earlier in the text, underlined (14 November) */
+.wiring .wf-tok.copied { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.wiring .wf-tok.on.copied { text-decoration-color: var(--card-ink) !important; }
+.wiring p.wf-prompttext { margin: 6px 0 0; font-size: var(--fs-md); }
+.wiring .wf-wait { color: var(--muted); font-size: var(--fs-sm); min-height: 1em; }
+/* each tile's meaning, a paragraph that opens on hover and on keyboard focus (14 November) */
+.wiring .wf-tile { position: relative; cursor: help; outline: none; }
+.wiring .wf-tile:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
+.wiring .wf-tipmark { display: inline-flex; align-items: center; justify-content: center; width: 13px; height: 13px; margin-inline-start: 3px; border: 1px solid var(--track); border-radius: 50%; font-size: var(--fs-2xs); color: var(--muted); vertical-align: 1px; }
+.wiring .wf-tip { position: absolute; top: calc(100% + 6px); inset-inline-start: 0; z-index: 30; width: min(320px, 80vw); padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); box-shadow: 0 8px 24px color-mix(in srgb, var(--black) 45%, transparent); color: var(--text); font-family: var(--serif); font-size: var(--fs-md); line-height: 1.55; font-weight: var(--fw-normal); opacity: 0; visibility: hidden; transform: translateY(-2px); transition: opacity .12s, transform .12s, visibility .12s; pointer-events: none; }
+.wiring .wf-tile:hover .wf-tip, .wiring .wf-tile:focus .wf-tip, .wiring .wf-tile:focus-within .wf-tip { opacity: 1; visibility: visible; transform: none; }
+/* the last tiles open leftwards, so the paragraph stays on the page */
+.wiring .wf-tile:nth-child(n+4) .wf-tip { inset-inline-start: auto; inset-inline-end: 0; }
+.wiring .wf-calls { font-size: var(--fs-xs); }
+/* the playback (14 November, Justin: "watch as adam and socrates form their view of the world") */
+.wiring .wf-q { margin-top: 12px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-md); line-height: 1.8; font-size: var(--fs-md); }
+.wiring .wf-q .k { color: var(--muted); font-size: var(--fs-sm); margin-inline-end: 4px; }
+.wiring .wf-q span:not(.k) { border-radius: 4px; transition: background .2s; }
+.wiring .wf-q span.src, .wiring .wf-tok.src { background: var(--sand-7); color: var(--wood-6); }
+.wiring .wf-play { display: grid; grid-template-columns: 170px minmax(0, 1fr) 200px; gap: 16px; margin-top: 12px; }
+.wiring .wf-play .k { color: var(--muted); font-size: var(--fs-sm); margin-bottom: 6px; }
+.wiring .wf-play .s { color: var(--muted); font-size: var(--fs-sm); }
+.wiring .wf-band { display: flex; gap: 6px; align-items: stretch; margin-bottom: 4px; }
+.wiring .wf-bandlabel { width: 74px; font-size: var(--fs-2xs); color: var(--muted); display: flex; align-items: center; }
+.wiring .wf-rungs { flex: 1; display: flex; flex-direction: column; gap: 2px; padding: 3px; border-radius: 4px; background: var(--bg); }
+.wiring .wf-rung { height: 8px; border-radius: 2px; background: var(--raise); transition: background .12s; }
+.wiring .wf-rung.swept { background: var(--track); }
+.wiring .wf-rung.lit { background: var(--brass-9); }
+.wiring .wf-event { min-height: 220px; border: 1px solid var(--line); border-radius: var(--r-md); padding: 10px 12px; background: var(--bg); }
+.wiring .wf-word { font-size: var(--fs-lg); font-weight: var(--fw-semi); margin-bottom: 6px; font-family: var(--mono); }
+.wiring .wf-call { padding: 6px 0; border-top: 1px solid var(--line); }
+.wiring .wf-call:first-of-type { border-top: none; }
+.wiring .wf-tag { display: inline-block; font-size: var(--fs-sm); padding: 1px 8px; border-radius: var(--r-pill); background: var(--wood-edge); color: var(--brass-pale); }
+.wiring .wf-callline { margin-top: 4px; font-size: var(--fs-md); line-height: 1.5; }
+.wiring .wf-callline b { font-weight: var(--fw-semi); }
+.wiring .wf-meters { display: grid; grid-template-columns: 70px 1fr; gap: 3px 8px; align-items: center; margin-top: 5px; }
+.wiring .wf-meter { height: 6px; border-radius: 3px; background: var(--raise); overflow: hidden; display: block; }
+.wiring .wf-meter > span { display: block; height: 100%; }
+.wiring .wf-boardrow { display: grid; grid-template-columns: 38px 1fr 34px; gap: 6px; align-items: center; height: 20px; font-variant-numeric: tabular-nums; font-size: var(--fs-sm); }
+.wiring .wf-boardrow .id { color: var(--muted); }
+.wiring .wf-boardrow .bar { height: 8px; border-radius: 2px; display: flex; overflow: hidden; transition: width .25s; }
+.wiring .wf-boardrow .n { text-align: end; }
+.wiring .wf-boardkey { display: flex; gap: 12px; margin-top: 6px; font-size: var(--fs-xs); color: var(--muted); }
+.wiring .wf-boardkey i { display: inline-block; width: 10px; height: 8px; border-radius: 2px; margin-inline-end: 4px; }
+.wiring .wf-controls2 { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.wiring .wf-controls2 button { font: inherit; cursor: pointer; padding: 3px 12px; }
+.wiring .wf-controls2 input[type=range] { flex: 1; min-width: 80px; }
+.wiring .wf-controls2 .pos { margin-inline-start: 0; min-width: 64px; text-align: end; font-variant-numeric: tabular-nums; color: var(--muted); font-size: var(--fs-sm); }
+.wiring .wf-controls2 :is(select,[data-slot="select-trigger"]) { font: inherit; color: var(--text); background: var(--raise); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 2px 6px; }
+.wiring .wf-answer2 { margin-top: 12px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg); line-height: 1.9; white-space: pre-wrap; }
+.wiring .wf-tok.fut { opacity: .3; }
+@media (max-width: 760px) {
+  .wiring .wf-play { grid-template-columns: 1fr; }
+  .wiring .wf-event { min-height: 0; }
+}
+/* the two acts: the question read, then the answer written (14 November) */
+.wiring .wf-acts { display: flex; gap: 8px; margin-top: 14px; }
+.wiring .wf-act { font: inherit; cursor: pointer; color: var(--muted); background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-md); padding: 6px 12px; }
+.wiring .wf-act .s { font-size: var(--fs-sm); margin-inline-start: 4px; }
+.wiring .wf-act.on { color: var(--text); border-color: var(--accent); background: var(--raise); }
+.wiring .wf-qw { font: inherit; color: var(--text); background: none; border: none; padding: 1px 0; border-radius: 4px; cursor: pointer; white-space: pre-wrap; }
+.wiring .wf-qw:hover { background: var(--raise); }
+.wiring .wf-qw.now { background: var(--accent); color: var(--card-ink); }
+.wiring .wf-qw.fut { opacity: .35; }
+.wiring .wf-qw.src { background: var(--sand-7); color: var(--wood-6); }
+.wiring .wf-later { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); font-size: var(--fs-md); line-height: 1.5; color: var(--text); }

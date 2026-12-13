@@ -1,0 +1,1023 @@
+{
+ "_about": "The market and academic supplement to the nine registry factions (16 November): the funding split and disclosed rounds for their original house, and the extra houses needed to read commercial shape, academic share and average lab size. Public reporting to 12 November 2026; estimates, not audited cap tables. Where a house is publicly funded or a listed company, an empty rounds list is the fact, not a gap.",
+ "funding": {
+  "pfn": {
+   "government": 0,
+   "private": 100,
+   "kind": "private",
+   "note": "Venture-backed and corporate-backed; no government equity.",
+   "basis": "Public reporting and company statements to 12 November 2026; an estimate, not an audited cap table.",
+   "rounds": []
+  },
+  "aleph-alpha": {
+   "government": 10,
+   "private": 90,
+   "kind": "private",
+   "note": "Venture and strategic backing from German industry and investors; no controlling government equity.",
+   "basis": "Public reporting and company statements to 12 November 2026; an estimate, not an audited cap table.",
+   "rounds": [
+    {
+     "date": "2023-11",
+     "round": "Series B",
+     "amount": "$500M",
+     "investors": "SAP, Bosch, Schwarz Group and others",
+     "valuation": "—"
+    }
+   ]
+  },
+  "sarvam": {
+   "government": 0,
+   "private": 100,
+   "kind": "private",
+   "note": "Venture-backed; Indian and global investors, no government equity.",
+   "basis": "Public reporting and company statements to 12 November 2026; an estimate, not an audited cap table.",
+   "rounds": [
+    {
+     "date": "2023-06",
+     "round": "Series A",
+     "amount": "$41M",
+     "investors": "Lightspeed, Peak XV and others",
+     "valuation": "—"
+    }
+   ]
+  },
+  "sakana": {
+   "government": 0,
+   "private": 100,
+   "kind": "private",
+   "note": "Venture-backed; no government equity.",
+   "basis": "Public reporting and company statements to 12 November 2026; an estimate, not an audited cap table.",
+   "rounds": [
+    {
+     "date": "2024-09",
+     "round": "Series A",
+     "amount": "$30M",
+     "investors": "Lux Capital, Khosla Ventures and others",
+     "valuation": "—"
+    }
+   ]
+  },
+  "upstage": {
+   "government": 0,
+   "private": 100,
+   "kind": "private",
+   "note": "Venture-backed; no government equity.",
+   "basis": "Public reporting and company statements to 12 November 2026; an estimate, not an audited cap table.",
+   "rounds": [
+    {
+     "date": "2024-07",
+     "round": "Series B",
+     "amount": "$72M",
+     "investors": "Korea Development Bank and others",
+     "valuation": "—"
+    }
+   ]
+  },
+  "ai21": {
+   "government": 0,
+   "private": 100,
+   "kind": "private",
+   "note": "Venture-backed; no government equity.",
+   "basis": "Public reporting and company statements to 12 November 2026; an estimate, not an audited cap table.",
+   "rounds": [
+    {
+     "date": "2023-08",
+     "round": "Series C",
+     "amount": "$155M",
+     "investors": "Google, Nvidia and others",
+     "valuation": "—"
+    }
+   ]
+  },
+  "sdaia": {
+   "government": 100,
+   "private": 0,
+   "kind": "government",
+   "note": "A government body: the state funds the models directly; there is no private round to disclose.",
+   "basis": "Public reporting and institutional statements to 12 November 2026; an estimate, not an audited cap table.",
+   "rounds": []
+  },
+  "yandex": {
+   "government": 0,
+   "private": 100,
+   "kind": "public company",
+   "note": "A publicly listed company: no direct government equity; the state is a customer and a regulator, not a shareholder in the lab.",
+   "basis": "Public reporting and company statements to 12 November 2026; an estimate, not an audited cap table.",
+   "rounds": []
+  },
+  "taide": {
+   "government": 100,
+   "private": 0,
+   "kind": "government",
+   "note": "A publicly funded research project; no private round to disclose.",
+   "basis": "Public reporting and institutional statements to 12 November 2026; an estimate, not an audited cap table.",
+   "rounds": []
+  },
+  "asml": {
+   "government": 0,
+   "private": 100,
+   "kind": "public company",
+   "note": "A publicly listed company: no direct government equity; public programmes are customers, not funders.",
+   "basis": "Public reporting and company statements to 12 November 2026; an estimate, not an audited cap table.",
+   "rounds": []
+  },
+  "aspire": {
+   "government": 100,
+   "private": 0,
+   "kind": "government",
+   "note": "National research infrastructure, publicly funded; no private round to disclose.",
+   "basis": "Public reporting and institutional statements to 12 November 2026; an estimate, not an audited cap table.",
+   "rounds": []
+  },
+  "samsung-sail": {
+   "government": 0,
+   "private": 100,
+   "kind": "private",
+   "note": "A corporate research lab inside Samsung; no separate venture round to disclose.",
+   "basis": "Public reporting and company statements to 12 November 2026; an estimate, not an audited cap table.",
+   "rounds": []
+  },
+  "sapient": {
+   "government": 0,
+   "private": 100,
+   "kind": "private",
+   "note": "A private Singapore company; $22M seed reported in January 2025, no government equity.",
+   "basis": "Public reporting and company statements to 12 November 2026; an estimate, not an audited cap table.",
+   "rounds": [
+    {
+     "date": "2025-01",
+     "round": "Seed",
+     "amount": "$22M",
+     "investors": "Seed investors",
+     "valuation": "—"
+    }
+   ]
+  },
+  "soul-machines": {
+   "government": 0,
+   "private": 100,
+   "kind": "private",
+   "note": "Venture- and corporate-backed; no government equity.",
+   "basis": "Public reporting and company statements to 16 November 2026; an estimate, not an audited cap table.",
+   "rounds": []
+  },
+  "bsc": {
+   "government": 0,
+   "private": 100,
+   "kind": "private",
+   "note": "A public-private consortium of Spanish research centres and companies; no single government shareholder.",
+   "basis": "Public reporting and consortium statements to 16 November 2026; an estimate, not an audited cap table.",
+   "rounds": []
+  }
+ },
+ "houses": [
+  {
+   "key": "g42",
+   "name": "G42",
+   "short": "G42 · Inception",
+   "site": "https://www.g42.ai",
+   "hq": "Abu Dhabi",
+   "founded": "2018",
+   "blurb": "the state-linked AI group: G42 builds Arabic-first models and the compute behind them, with Inception as its model house.",
+   "open": false,
+   "focus": "enterprise",
+   "category": "lab",
+   "kind": "company",
+   "flagship": [
+    "Jais-30B",
+    "Jais 2"
+   ],
+   "funding": {
+    "government": 50,
+    "private": 50,
+    "kind": "strategic",
+    "note": "A state-linked group with both public and private capital; Microsoft's 2024 investment is the disclosed private anchor.",
+    "basis": "Public reporting and company statements to 12 November 2026; an estimate, not an audited cap table.",
+    "rounds": [
+     {
+      "date": "2024-04",
+      "round": "Strategic investment",
+      "amount": "$1.5B",
+      "investors": "Microsoft",
+      "valuation": "—"
+     }
+    ]
+   },
+   "country": "ae",
+   "country_name": "United Arab Emirates"
+  },
+  {
+   "key": "csiro",
+   "name": "CSIRO",
+   "short": "CSIRO · Data61",
+   "site": "https://www.csiro.au",
+   "hq": "Canberra",
+   "founded": "1926",
+   "blurb": "the public research house: CSIRO and Data61 build the national data and AI infrastructure, and publish the methods.",
+   "open": true,
+   "focus": "research",
+   "category": "research",
+   "kind": "national institute",
+   "flagship": [
+    "Data61 AI"
+   ],
+   "funding": {
+    "government": 100,
+    "private": 0,
+    "kind": "government",
+    "note": "Publicly funded national science agency; no private round to disclose.",
+    "basis": "Public reporting and institutional statements to 12 November 2026; an estimate, not an audited cap table.",
+    "rounds": []
+   },
+   "country": "au",
+   "country_name": "Australia"
+  },
+  {
+   "key": "unimelb",
+   "name": "University of Melbourne",
+   "short": "Melbourne · AI",
+   "site": "https://www.unimelb.edu.au",
+   "hq": "Melbourne",
+   "founded": "1853",
+   "blurb": "the university house: Melbourne's AI group trains and evaluates small models and the languages of the region.",
+   "open": true,
+   "focus": "research",
+   "category": "research",
+   "kind": "university group",
+   "flagship": [
+    "Melbourne AI"
+   ],
+   "funding": {
+    "government": 100,
+    "private": 0,
+    "kind": "government",
+    "note": "Public university; no private round to disclose.",
+    "basis": "Public reporting and institutional statements to 12 November 2026; an estimate, not an audited cap table.",
+    "rounds": []
+   },
+   "country": "au",
+   "country_name": "Australia"
+  },
+  {
+   "key": "ceia-ufg",
+   "name": "CEIA · UFG",
+   "short": "CEIA · UFG",
+   "site": "https://ceia.ufg.br",
+   "hq": "Goiânia",
+   "founded": "2013",
+   "blurb": "the Cerrado research house: CEIA builds Portuguese and Portuguese-English models and the evaluation that goes with them.",
+   "open": true,
+   "focus": "research",
+   "category": "research",
+   "kind": "university group",
+   "flagship": [
+    "Gervásio"
+   ],
+   "funding": {
+    "government": 100,
+    "private": 0,
+    "kind": "government",
+    "note": "Public university research centre; no private round to disclose.",
+    "basis": "Public reporting and institutional statements to 12 November 2026; an estimate, not an audited cap table.",
+    "rounds": []
+   },
+   "country": "br",
+   "country_name": "Brazil"
+  },
+  {
+   "key": "itau-ai",
+   "name": "Itaú AI",
+   "short": "Itaú AI",
+   "site": "https://www.itau.com.br",
+   "hq": "São Paulo",
+   "founded": "2024",
+   "blurb": "the bank house: Itaú's AI lab builds Portuguese models and agents for financial services.",
+   "open": false,
+   "focus": "enterprise",
+   "category": "lab",
+   "kind": "company",
+   "flagship": [
+    "Itaú AI"
+   ],
+   "funding": {
+    "government": 0,
+    "private": 100,
+    "kind": "private",
+    "note": "A corporate lab inside a publicly listed bank; no separate venture round to disclose.",
+    "basis": "Public reporting and company statements to 12 November 2026; an estimate, not an audited cap table.",
+    "rounds": []
+   },
+   "country": "br",
+   "country_name": "Brazil"
+  },
+  {
+   "key": "vector",
+   "name": "Vector Institute",
+   "short": "Vector · Toronto",
+   "site": "https://vectorinstitute.ai",
+   "hq": "Toronto",
+   "founded": "2017",
+   "blurb": "the institute house: Vector connects Ontario's universities and hospitals to the model makers, and publishes the evaluations.",
+   "open": true,
+   "focus": "research",
+   "category": "research",
+   "kind": "research institute",
+   "flagship": [
+    "Vector AI"
+   ],
+   "funding": {
+    "government": 100,
+    "private": 0,
+    "kind": "government",
+    "note": "Publicly and philanthropically funded research institute; no private round to disclose.",
+    "basis": "Public reporting and institutional statements to 12 November 2026; an estimate, not an audited cap table.",
+    "rounds": []
+   },
+   "country": "ca",
+   "country_name": "Canada"
+  },
+  {
+   "key": "inria",
+   "name": "Inria",
+   "short": "Inria · Paris",
+   "site": "https://www.inria.fr",
+   "hq": "Paris",
+   "founded": "1967",
+   "blurb": "the public research house: Inria's teams build the open methods and small models the French ecosystem trains on.",
+   "open": true,
+   "focus": "research",
+   "category": "research",
+   "kind": "national institute",
+   "flagship": [
+    "Inria AI"
+   ],
+   "funding": {
+    "government": 100,
+    "private": 0,
+    "kind": "government",
+    "note": "Public research institute; no private round to disclose.",
+    "basis": "Public reporting and institutional statements to 12 November 2026; an estimate, not an audited cap table.",
+    "rounds": []
+   },
+   "country": "fr",
+   "country_name": "France"
+  },
+  {
+   "key": "lighton",
+   "name": "LightOn",
+   "short": "LightOn",
+   "site": "https://www.lighton.ai",
+   "hq": "Paris",
+   "founded": "2016",
+   "blurb": "the sovereign-enterprise house: LightOn puts open models behind European institutions' own walls.",
+   "open": false,
+   "focus": "enterprise",
+   "category": "lab",
+   "kind": "company",
+   "flagship": [
+    "Paradigm"
+   ],
+   "funding": {
+    "government": 0,
+    "private": 100,
+    "kind": "private",
+    "note": "Venture-backed; no government equity.",
+    "basis": "Public reporting and company statements to 12 November 2026; an estimate, not an audited cap table.",
+    "rounds": [
+     {
+      "date": "2023-01",
+      "round": "Series A",
+      "amount": "$11M",
+      "investors": "European investors",
+      "valuation": "—"
+     }
+    ]
+   },
+   "country": "fr",
+   "country_name": "France"
+  },
+  {
+   "key": "deepmind",
+   "name": "Google DeepMind",
+   "short": "DeepMind",
+   "site": "https://deepmind.google",
+   "hq": "London",
+   "founded": "2010",
+   "blurb": "the frontier house: DeepMind built the Gemini line in London, and keeps the frontier weights closed.",
+   "open": false,
+   "focus": "frontier",
+   "category": "lab",
+   "kind": "company",
+   "flagship": [
+    "Gemini 4"
+   ],
+   "funding": {
+    "government": 0,
+    "private": 100,
+    "kind": "public company",
+    "note": "A subsidiary of Alphabet; the acquisition is the disclosed capital event, not a venture round.",
+    "basis": "Public reporting and company statements to 12 November 2026; an estimate, not an audited cap table.",
+    "rounds": [
+     {
+      "date": "2014-01",
+      "round": "Acquisition",
+      "amount": "$650M",
+      "investors": "Google",
+      "valuation": "—"
+     }
+    ]
+   },
+   "country": "gb",
+   "country_name": "United Kingdom"
+  },
+  {
+   "key": "edinburgh",
+   "name": "University of Edinburgh",
+   "short": "Edinburgh · ILCC",
+   "site": "https://www.ed.ac.uk",
+   "hq": "Edinburgh",
+   "founded": "1582",
+   "blurb": "the old university house: Edinburgh's language researchers train the small open models and the data behind them.",
+   "open": true,
+   "focus": "research",
+   "category": "research",
+   "kind": "university group",
+   "flagship": [
+    "Edinburgh AI"
+   ],
+   "funding": {
+    "government": 100,
+    "private": 0,
+    "kind": "government",
+    "note": "Public university; no private round to disclose.",
+    "basis": "Public reporting and institutional statements to 12 November 2026; an estimate, not an audited cap table.",
+    "rounds": []
+   },
+   "country": "gb",
+   "country_name": "United Kingdom"
+  },
+  {
+   "key": "dfki",
+   "name": "DFKI",
+   "short": "DFKI",
+   "site": "https://www.dfki.de",
+   "hq": "Kaiserslautern",
+   "founded": "1988",
+   "blurb": "the applied research house: DFKI builds the German-language models and the industrial methods around them.",
+   "open": true,
+   "focus": "research",
+   "category": "research",
+   "kind": "research institute",
+   "flagship": [
+    "DFKI AI"
+   ],
+   "funding": {
+    "government": 100,
+    "private": 0,
+    "kind": "government",
+    "note": "Public-private research institute with public core funding; no venture round to disclose.",
+    "basis": "Public reporting and institutional statements to 12 November 2026; an estimate, not an audited cap table.",
+    "rounds": []
+   },
+   "country": "de",
+   "country_name": "Germany"
+  },
+  {
+   "key": "tuebingen-ai",
+   "name": "Tübingen AI Center",
+   "short": "Tübingen AI",
+   "site": "https://tuebingen.ai",
+   "hq": "Tübingen",
+   "founded": "2019",
+   "blurb": "the university house: Tübingen trains small open models and studies what they learn.",
+   "open": true,
+   "focus": "research",
+   "category": "research",
+   "kind": "university group",
+   "flagship": [
+    "Tübingen AI"
+   ],
+   "funding": {
+    "government": 100,
+    "private": 0,
+    "kind": "government",
+    "note": "Public university centre; no private round to disclose.",
+    "basis": "Public reporting and institutional statements to 12 November 2026; an estimate, not an audited cap table.",
+    "rounds": []
+   },
+   "country": "de",
+   "country_name": "Germany"
+  },
+  {
+   "key": "ai4bharat",
+   "name": "AI4Bharat",
+   "short": "AI4Bharat",
+   "site": "https://ai4bharat.org",
+   "hq": "Chennai",
+   "founded": "2019",
+   "blurb": "the many-tongues research house: AI4Bharat builds the open data, speech and small models for Indian languages.",
+   "open": true,
+   "focus": "research",
+   "category": "research",
+   "kind": "university group",
+   "flagship": [
+    "IndicBERT",
+    "Bhasha"
+   ],
+   "funding": {
+    "government": 100,
+    "private": 0,
+    "kind": "government",
+    "note": "Public university and philanthropic research group; no private round to disclose.",
+    "basis": "Public reporting and institutional statements to 12 November 2026; an estimate, not an audited cap table.",
+    "rounds": []
+   },
+   "country": "in",
+   "country_name": "India"
+  },
+  {
+   "key": "krutrim",
+   "name": "Krutrim",
+   "short": "Krutrim",
+   "site": "https://www.olakrutrim.com",
+   "hq": "Bengaluru",
+   "founded": "2023",
+   "blurb": "the full-stack house: Krutrim builds Indian-language models and the compute under them.",
+   "open": false,
+   "focus": "enterprise",
+   "category": "lab",
+   "kind": "company",
+   "flagship": [
+    "Krutrim"
+   ],
+   "funding": {
+    "government": 0,
+    "private": 100,
+    "kind": "private",
+    "note": "Venture-backed; no government equity.",
+    "basis": "Public reporting and company statements to 12 November 2026; an estimate, not an audited cap table.",
+    "rounds": [
+     {
+      "date": "2024-01",
+      "round": "Seed",
+      "amount": "$50M",
+      "investors": "Ola and family offices",
+      "valuation": "—"
+     }
+    ]
+   },
+   "country": "in",
+   "country_name": "India"
+  },
+  {
+   "key": "riken-aip",
+   "name": "RIKEN AIP",
+   "short": "RIKEN AIP",
+   "site": "https://aip.riken.jp",
+   "hq": "Tokyo",
+   "founded": "2016",
+   "blurb": "the national research house: RIKEN AIP builds the Japanese-language methods and the evaluation the field uses.",
+   "open": true,
+   "focus": "research",
+   "category": "research",
+   "kind": "national institute",
+   "flagship": [
+    "RIKEN AI"
+   ],
+   "funding": {
+    "government": 100,
+    "private": 0,
+    "kind": "government",
+    "note": "Public research institute; no private round to disclose.",
+    "basis": "Public reporting and institutional statements to 12 November 2026; an estimate, not an audited cap table.",
+    "rounds": []
+   },
+   "country": "jp",
+   "country_name": "Japan"
+  },
+  {
+   "key": "pfn",
+   "name": "Preferred Networks",
+   "short": "Preferred Networks",
+   "site": "https://www.preferred.jp",
+   "hq": "Tokyo",
+   "founded": "2014",
+   "blurb": "the industrial research house: Preferred Networks builds the small Japanese models and the chips they run on.",
+   "open": false,
+   "focus": "enterprise",
+   "category": "lab",
+   "kind": "company",
+   "flagship": [
+    "PLaMo"
+   ],
+   "funding": {
+    "government": 0,
+    "private": 100,
+    "kind": "private",
+    "note": "Venture-backed and corporate-backed; no government equity.",
+    "basis": "Public reporting and company statements to 12 November 2026; an estimate, not an audited cap table.",
+    "rounds": []
+   },
+   "country": "jp",
+   "country_name": "Japan"
+  },
+  {
+   "key": "kaist-ai",
+   "name": "KAIST AI",
+   "short": "KAIST AI",
+   "site": "https://ai.kaist.ac.kr",
+   "hq": "Daejeon",
+   "founded": "2020",
+   "blurb": "the university house: KAIST trains the Korean-language models and the agents that use them.",
+   "open": true,
+   "focus": "research",
+   "category": "research",
+   "kind": "university group",
+   "flagship": [
+    "KAIST AI"
+   ],
+   "funding": {
+    "government": 100,
+    "private": 0,
+    "kind": "government",
+    "note": "Public university; no private round to disclose.",
+    "basis": "Public reporting and institutional statements to 12 November 2026; an estimate, not an audited cap table.",
+    "rounds": []
+   },
+   "country": "kr",
+   "country_name": "South Korea"
+  },
+  {
+   "key": "naver",
+   "name": "NAVER",
+   "short": "NAVER · HyperCLOVA",
+   "site": "https://www.naver.com",
+   "hq": "Seongnam",
+   "founded": "1999",
+   "blurb": "the platform house: NAVER built HyperCLOVA X for Korean services and keeps the weights inside its platform.",
+   "open": false,
+   "focus": "enterprise",
+   "category": "lab",
+   "kind": "public company",
+   "flagship": [
+    "HyperCLOVA X"
+   ],
+   "funding": {
+    "government": 0,
+    "private": 100,
+    "kind": "public company",
+    "note": "A publicly listed company; no separate venture round to disclose.",
+    "basis": "Public reporting and company statements to 12 November 2026; an estimate, not an audited cap table.",
+    "rounds": []
+   },
+   "country": "kr",
+   "country_name": "South Korea"
+  },
+  {
+   "key": "technion",
+   "name": "Technion",
+   "short": "Technion · AI",
+   "site": "https://www.technion.ac.il",
+   "hq": "Haifa",
+   "founded": "1912",
+   "blurb": "the technical university house: Technion's AI group builds the Hebrew and Arabic models and the evaluations.",
+   "open": true,
+   "focus": "research",
+   "category": "research",
+   "kind": "university group",
+   "flagship": [
+    "Technion AI"
+   ],
+   "funding": {
+    "government": 100,
+    "private": 0,
+    "kind": "government",
+    "note": "Public university; no private round to disclose.",
+    "basis": "Public reporting and institutional statements to 12 November 2026; an estimate, not an audited cap table.",
+    "rounds": []
+   },
+   "country": "il",
+   "country_name": "Israel"
+  },
+  {
+   "key": "reka",
+   "name": "Reka AI",
+   "short": "Reka",
+   "site": "https://www.reka.ai",
+   "hq": "Tel Aviv",
+   "founded": "2022",
+   "blurb": "the multimodal house: Reka builds models that read video, audio and text, and licenses them to enterprises.",
+   "open": false,
+   "focus": "enterprise",
+   "category": "lab",
+   "kind": "company",
+   "flagship": [
+    "Reka Core"
+   ],
+   "funding": {
+    "government": 0,
+    "private": 100,
+    "kind": "private",
+    "note": "Venture-backed; no government equity.",
+    "basis": "Public reporting and company statements to 12 November 2026; an estimate, not an audited cap table.",
+    "rounds": []
+   },
+   "country": "il",
+   "country_name": "Israel"
+  },
+  {
+   "key": "humain",
+   "name": "HUMAIN",
+   "short": "HUMAIN",
+   "site": "https://www.humain.ai",
+   "hq": "Riyadh",
+   "founded": "2025",
+   "blurb": "the sovereign AI house: HUMAIN is the PIF-backed company building Saudi models and the compute under them.",
+   "open": false,
+   "focus": "frontier",
+   "category": "lab",
+   "kind": "company",
+   "flagship": [
+    "HUMAIN"
+   ],
+   "funding": {
+    "government": 100,
+    "private": 0,
+    "kind": "government",
+    "note": "A sovereign wealth fund company: PIF and Aramco capital, with Aramco contributing about $2.6B in 2026. The capital is public and strategic, not a private venture round.",
+    "basis": "Public reporting and company statements to 12 November 2026; an estimate, not an audited cap table.",
+    "rounds": [
+     {
+      "date": "2026-11",
+      "round": "Aramco investment",
+      "amount": "$2.6B",
+      "investors": "Aramco (49%); PIF retains 51%",
+      "valuation": "—"
+     }
+    ]
+   },
+   "country": "sa",
+   "country_name": "Saudi Arabia"
+  },
+  {
+   "key": "kaust",
+   "name": "KAUST",
+   "short": "KAUST · AI",
+   "site": "https://www.kaust.edu.sa",
+   "hq": "Thuwal",
+   "founded": "2009",
+   "blurb": "the university house: KAUST builds Arabic and scientific models and the data behind them.",
+   "open": true,
+   "focus": "research",
+   "category": "research",
+   "kind": "university group",
+   "flagship": [
+    "KAUST AI"
+   ],
+   "funding": {
+    "government": 100,
+    "private": 0,
+    "kind": "government",
+    "note": "Public university; no private round to disclose.",
+    "basis": "Public reporting and institutional statements to 12 November 2026; an estimate, not an audited cap table.",
+    "rounds": []
+   },
+   "country": "sa",
+   "country_name": "Saudi Arabia"
+  },
+  {
+   "key": "sber-ai",
+   "name": "Sber AI",
+   "short": "Sber · GigaChat",
+   "site": "https://www.sber.ru",
+   "hq": "Moscow",
+   "founded": "2023",
+   "blurb": "the state-bank house: Sber built GigaChat for Russian services and keeps the weights inside the state perimeter.",
+   "open": false,
+   "focus": "enterprise",
+   "category": "lab",
+   "kind": "company",
+   "flagship": [
+    "GigaChat"
+   ],
+   "funding": {
+    "government": 50,
+    "private": 50,
+    "kind": "state-linked",
+    "note": "A state-linked bank: public and private capital, with the state as the controlling anchor.",
+    "basis": "Public reporting and company statements to 12 November 2026; an estimate, not an audited cap table.",
+    "rounds": []
+   },
+   "country": "ru",
+   "country_name": "Russia"
+  },
+  {
+   "key": "hse",
+   "name": "HSE University",
+   "short": "HSE · AI",
+   "site": "https://www.hse.ru",
+   "hq": "Moscow",
+   "founded": "1992",
+   "blurb": "the university house: HSE's AI teams build the Russian-language evaluations and small models.",
+   "open": true,
+   "focus": "research",
+   "category": "research",
+   "kind": "university group",
+   "flagship": [
+    "HSE AI"
+   ],
+   "funding": {
+    "government": 100,
+    "private": 0,
+    "kind": "government",
+    "note": "Public university; no private round to disclose.",
+    "basis": "Public reporting and institutional statements to 12 November 2026; an estimate, not an audited cap table.",
+    "rounds": []
+   },
+   "country": "ru",
+   "country_name": "Russia"
+  },
+  {
+   "key": "academia-sinica",
+   "name": "Academia Sinica",
+   "short": "Academia Sinica · AI",
+   "site": "https://www.sinica.edu.tw",
+   "hq": "Taipei",
+   "founded": "1928",
+   "blurb": "the national research house: Academia Sinica builds the Traditional Chinese data and the small models.",
+   "open": true,
+   "focus": "research",
+   "category": "research",
+   "kind": "national institute",
+   "flagship": [
+    "Sinica AI"
+   ],
+   "funding": {
+    "government": 100,
+    "private": 0,
+    "kind": "government",
+    "note": "Public research institute; no private round to disclose.",
+    "basis": "Public reporting and institutional statements to 12 November 2026; an estimate, not an audited cap table.",
+    "rounds": []
+   },
+   "country": "tw",
+   "country_name": "Taiwan"
+  },
+  {
+   "key": "mediatek",
+   "name": "MediaTek",
+   "short": "MediaTek · AI",
+   "site": "https://www.mediatek.com",
+   "hq": "Hsinchu",
+   "founded": "1997",
+   "blurb": "the chip house: MediaTek builds the silicon and the small models that run on the edge.",
+   "open": false,
+   "focus": "enterprise",
+   "category": "lab",
+   "kind": "public company",
+   "flagship": [
+    "MediaTek AI"
+   ],
+   "funding": {
+    "government": 0,
+    "private": 100,
+    "kind": "public company",
+    "note": "A publicly listed company; no separate venture round to disclose.",
+    "basis": "Public reporting and company statements to 12 November 2026; an estimate, not an audited cap table.",
+    "rounds": []
+   },
+   "country": "tw",
+   "country_name": "Taiwan"
+  },
+  {
+   "key": "uva",
+   "name": "University of Amsterdam",
+   "short": "UvA · AI",
+   "site": "https://www.uva.nl",
+   "hq": "Amsterdam",
+   "founded": "1632",
+   "blurb": "the university house: UvA's AI group builds the Dutch-language models and the evaluation.",
+   "open": true,
+   "focus": "research",
+   "category": "research",
+   "kind": "university group",
+   "flagship": [
+    "UvA AI"
+   ],
+   "funding": {
+    "government": 100,
+    "private": 0,
+    "kind": "government",
+    "note": "Public university; no private round to disclose.",
+    "basis": "Public reporting and institutional statements to 12 November 2026; an estimate, not an audited cap table.",
+    "rounds": []
+   },
+   "country": "nl",
+   "country_name": "Netherlands"
+  },
+  {
+   "key": "nlesc",
+   "name": "Netherlands eScience Center",
+   "short": "eScience Center",
+   "site": "https://www.esciencecenter.nl",
+   "hq": "Amsterdam",
+   "founded": "2012",
+   "blurb": "the national infrastructure house: eScience builds the Dutch data and the small models that serve it.",
+   "open": true,
+   "focus": "research",
+   "category": "research",
+   "kind": "national infrastructure",
+   "flagship": [
+    "eScience AI"
+   ],
+   "funding": {
+    "government": 100,
+    "private": 0,
+    "kind": "government",
+    "note": "Public research infrastructure; no private round to disclose.",
+    "basis": "Public reporting and institutional statements to 12 November 2026; an estimate, not an audited cap table.",
+    "rounds": []
+   },
+   "country": "nl",
+   "country_name": "Netherlands"
+  },
+  {
+   "key": "sea-ai",
+   "name": "Sea AI Lab",
+   "short": "Sea AI Lab",
+   "site": "https://www.sea.com",
+   "hq": "Singapore",
+   "founded": "2020",
+   "blurb": "the platform research house: Sea AI Lab builds the small models and the evaluation behind Sea's services.",
+   "open": true,
+   "focus": "research",
+   "category": "research",
+   "kind": "company",
+   "flagship": [
+    "Sea AI"
+   ],
+   "funding": {
+    "government": 0,
+    "private": 100,
+    "kind": "private",
+    "note": "A corporate lab inside a publicly listed company; no separate venture round to disclose.",
+    "basis": "Public reporting and company statements to 12 November 2026; an estimate, not an audited cap table.",
+    "rounds": []
+   },
+   "country": "sg",
+   "country_name": "Singapore"
+  },
+  {
+   "key": "ai-singapore",
+   "name": "AI Singapore",
+   "short": "AI Singapore",
+   "site": "https://aisingapore.org",
+   "hq": "Singapore",
+   "founded": "2017",
+   "blurb": "the national programme house: AI Singapore builds the open Southeast Asian models and the data.",
+   "open": true,
+   "focus": "research",
+   "category": "research",
+   "kind": "national infrastructure",
+   "flagship": [
+    "SEA-LION"
+   ],
+   "funding": {
+    "government": 100,
+    "private": 0,
+    "kind": "government",
+    "note": "A national programme; no private round to disclose.",
+    "basis": "Public reporting and institutional statements to 12 November 2026; an estimate, not an audited cap table.",
+    "rounds": []
+   },
+   "country": "sg",
+   "country_name": "Singapore"
+  },
+  {
+   "key": "up",
+   "name": "University of Pretoria",
+   "short": "UP · AI",
+   "site": "https://www.up.ac.za",
+   "hq": "Pretoria",
+   "founded": "1908",
+   "blurb": "the university house: Pretoria's AI group builds the South African language data and the small models.",
+   "open": true,
+   "focus": "research",
+   "category": "research",
+   "kind": "university group",
+   "flagship": [
+    "UP AI"
+   ],
+   "funding": {
+    "government": 100,
+    "private": 0,
+    "kind": "government",
+    "note": "Public university; no private round to disclose.",
+    "basis": "Public reporting and institutional statements to 12 November 2026; an estimate, not an audited cap table.",
+    "rounds": []
+   },
+   "country": "za",
+   "country_name": "South Africa"
+  }
+ ]
+}

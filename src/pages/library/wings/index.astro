@@ -1,0 +1,17 @@
+---
+// The Library's wings: the five wings and their rooms (28 November). The wings by question (On evil, On character,
+// Australian, Records, Xhosa) left this page on 28 November (Justin: "remove this section Wings by question");
+// their own pages stay at /library/wings/<key>.
+import Layout from '../../../layouts/Layout.astro';
+import LibraryPlan from '../../../components/islands/LibraryPlan';
+import { TabNav } from '../../../components/TabNav';
+import { libraryTabs } from '../../../lib/libraryTabs';
+---
+<Layout carved>
+  <main id="main-content">
+    <div class="wings libplan-wrap">
+      <TabNav id="librarynav" ariaLabel="Library sections" items={libraryTabs('books')} />
+      <LibraryPlan client:load />
+    </div>
+  </main>
+</Layout>

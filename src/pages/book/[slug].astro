@@ -1,0 +1,449 @@
+---
+// One chapter of the book at its own address (2 December): `/book/the-octopus`, never `/book/22-the-octopus`.
+// The address is the title's slug, which the manifest owns (`bookManifest.ts`); the number in the file name is a
+// filing number and is not the reader's business. The page reads the chapter and its sidecar from disk at build
+// and on every request of the dev server, as the Training reads the same two files for a lesson, so an edit to
+// the book is an edit to this page and to the epub. The unknown address is not built at all: Astro serves its
+// 404, and the branch below keeps the same answer if this page is ever rendered on demand.
+//
+// The body is set server-side, not by an island: there is no state in a chapter, and every `## ` heading needs
+// its id in the first byte for a `#anchor` link (the sidecars cite them as `@anchor`) to work on arrival.
+import Layout from '../../layouts/Layout.astro';
+import { BOOK } from '../../lib/firstCards';
+import { chapterBySlug, chapters } from '../../lib/bookManifest';
+import { inlineHtml, loadChapterFile, plainText } from '../../lib/bookChapter';
+
+export function getStaticPaths() {
+  return chapters().map((chapter) => ({ params: { slug: chapter.slug } }));
+}
+
+const slug = Astro.params.slug ?? '';
+const chapter = chapterBySlug(slug) ?? null;
+const parsed = chapter ? loadChapterFile(chapter.file) : null;
+const all = chapters();
+const at = chapter ? all.findIndex((entry) => entry.slug === chapter.slug) : -1;
+const previous = at > 0 ? all[at - 1] : null;
+const next = at >= 0 && at < all.length - 1 ? all[at + 1] : null;
+const prefix = chapter ? `book-${chapter.slug}` : 'book';
+const render = (text: string): string => inlineHtml(text, parsed?.notes ?? [], prefix);
+
+// what a shared link says: the chapter's own opening, at the length a search result keeps
+const opening = parsed?.blocks.find((block) => block.kind === 'para');
+const lede = opening && opening.kind === 'para' ? plainText(opening.text) : '';
+const description = lede
+  ? `${lede.slice(0, 157).replace(/\s+\S*$/, '')}${lede.length > 157 ? '…' : ''}`
+  : `A chapter of ${BOOK.title}, the book behind Nothing Up.`;
+
+if (!chapter) Astro.response.status = 404;
+---
+
+<Layout
+  carved
+  title={chapter ? `${chapter.title} — ${BOOK.title}` : `Chapter not found — ${BOOK.title}`}
+  description={description}
+  image={BOOK.cover}
+  ogType="article"
+>
+  {chapter && parsed ? (
+    <main id="main-content" class="chapterpage">
+      <article class="chapter" aria-labelledby={`${prefix}-title`}>
+        <header class="chapterhead">
+          <nav class="chaptertrail" aria-label="The chapter’s place in the book">
+            <a href="/book">{BOOK.title}</a>
+            <span class="chaptertrailsep" aria-hidden="true">›</span>
+            <span>{chapter.partRoman ? `Part ${chapter.partRoman} · ` : ''}{chapter.partTitle}</span>
+          </nav>
+          <h1 class="chaptertitle" id={`${prefix}-title`}>{chapter.title}</h1>
+          <p class="chapterbyline">
+            A chapter of <a href="/book">{BOOK.title}</a> · {BOOK.byline}
+          </p>
+        </header>
+
+        <div class="chapterprose">
+          {parsed.blocks.map((block) => {
+            if (block.kind === 'heading') {
+              return block.level === 2 ? (
+                <h2 id={block.id} class="chapterheading">
+                  <a href={`#${block.id}`}><span set:html={render(block.text)} /></a>
+                </h2>
+              ) : (
+                <h3 id={block.id} class="chaptersubheading"><span set:html={render(block.text)} /></h3>
+              );
+            }
+            if (block.kind === 'para') return <p set:html={render(block.text)} />;
+            if (block.kind === 'epigraph') return <blockquote class="chapterepigraph" set:html={render(block.text)} />;
+            if (block.kind === 'code') return <pre class="chaptercode"><code>{block.text}</code></pre>;
+            if (block.kind === 'diagram') {
+              return (
+                <figure class="chapterdiagram">
+                  {block.src ? (
+                    <img src={block.src} alt={`A diagram from ${chapter.title}`} loading="lazy" decoding="async" />
+                  ) : (
+                    <p class="chapterdiagrammissing">
+                      This chapter’s diagram has been edited since the last epub build, so its picture has not been
+                      drawn yet.
+                    </p>
+                  )}
+                </figure>
+              );
+            }
+            if (block.kind === 'table') {
+              return (
+                <div class="chaptertablewrap">
+                  <table class="chaptertable">
+                    <thead>
+                      <tr>{block.head.map((cell) => <th scope="col" set:html={render(cell)} />)}</tr>
+                    </thead>
+                    <tbody>
+                      {block.rows.map((row) => (
+                        <tr>{row.map((cell) => <td set:html={render(cell)} />)}</tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              );
+            }
+            return block.ordered ? (
+              <ol class="chapterlist">{block.items.map((item) => <li set:html={render(item)} />)}</ol>
+            ) : (
+              <ul class="chapterlist">{block.items.map((item) => <li set:html={render(item)} />)}</ul>
+            );
+          })}
+        </div>
+
+        {parsed.notes.length > 0 && (
+          <section class="chapternotes" aria-labelledby={`${prefix}-notes`}>
+            <h2 class="chapternoteshead" id={`${prefix}-notes`}>Notes</h2>
+            <ol class="chapternotelist">
+              {parsed.notes.map((note) => (
+                <li id={`${prefix}-note-${note.n}`}>
+                  {note.body.map((paragraph) => <p set:html={render(paragraph)} />)}
+                  <a class="chapternoteback" href={`#${prefix}-mark-${note.n}`}>Return to the marker</a>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+
+        <footer class="chapterfoot">
+          <a href="/book">The book’s own page</a>
+          <a href="/book/read">The reader</a>
+          <a href={BOOK.file}>The epub</a>
+        </footer>
+
+        <nav class="chapterturn" aria-label="The book’s chapters">
+          {previous ? (
+            <a class="chapterturnlink" href={`/book/${previous.slug}`}>
+              <span class="chapterturnkicker">← Previous</span>
+              <span class="chapterturntitle">{previous.title}</span>
+              <span class="chapterturnpart">
+                {previous.partRoman ? `Part ${previous.partRoman} · ` : ''}{previous.partTitle}
+              </span>
+            </a>
+          ) : <span class="chapterturnempty" aria-hidden="true" />}
+          {next ? (
+            <a class="chapterturnlink next" href={`/book/${next.slug}`}>
+              <span class="chapterturnkicker">Next →</span>
+              <span class="chapterturntitle">{next.title}</span>
+              <span class="chapterturnpart">
+                {next.partRoman ? `Part ${next.partRoman} · ` : ''}{next.partTitle}
+              </span>
+            </a>
+          ) : <span class="chapterturnempty" aria-hidden="true" />}
+        </nav>
+      </article>
+    </main>
+  ) : (
+    <main id="main-content" class="chapterpage chapternotfound">
+      <h1>Nothing up this sleeve</h1>
+      <p>
+        There is no chapter at <code>/book/{slug}</code>. <a href="/book">The book’s own page</a> lists the parts
+        and the chapters that exist.
+      </p>
+    </main>
+  )}
+</Layout>
+
+<style is:global>
+  /* The page is a reading, not a dashboard: one column at a book's measure, the display face on the title and
+     the sections, brass on the rules and the notes, the book's serif on the prose. The rules are global because
+     the prose arrives from `set:html` and so carries none of Astro's scoped attributes. */
+  .chapterpage {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 30px 20px 64px;
+    display: block;
+  }
+  .chapter {
+    max-width: 74ch;
+    margin: 0 auto;
+  }
+
+  /* ---- the chapter's own title page ---- */
+  .chapterhead {
+    margin: 0 0 30px;
+    padding: 0 0 20px;
+    background: var(--scale) bottom left / 100% 7px no-repeat;
+    border-bottom: 1px solid var(--brass-dim);
+  }
+  .chaptertrail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px;
+    font-size: var(--fs-xs);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .chaptertrail a,
+  .chaptertrail a:hover {
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .chaptertrail a:hover { color: var(--accent); }
+  .chaptertrailsep { color: var(--brass-dim); }
+  .chaptertitle {
+    margin: 14px 0 8px;
+    font-family: var(--display);
+    font-size: clamp(34px, 5.2vw, 56px);
+    font-weight: var(--fw-medium);
+    line-height: 1.04;
+    letter-spacing: .004em;
+    color: var(--cream-5);
+    text-wrap: balance;
+  }
+  .chapterbyline {
+    margin: 0;
+    color: var(--muted);
+    font-family: var(--display);
+    font-size: var(--fs-lg);
+    font-style: italic;
+  }
+  .chapterbyline a,
+  .chapterbyline a:hover { color: var(--accent); text-decoration: none; }
+
+  /* ---- the chapter itself ---- */
+  .chapterprose {
+    font-family: var(--serif-book);
+    font-size: clamp(17px, 1.15rem, 20px);
+    line-height: 1.72;
+    color: var(--cream-4);
+  }
+  .chapterprose p {
+    margin: 0 0 1.1em;
+    text-wrap: pretty;
+  }
+  .chapterprose a,
+  .chapterprose a:hover {
+    color: var(--verdigris);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--verdigris) 45%, transparent);
+    text-underline-offset: 2px;
+  }
+  .chapterprose a:hover { text-decoration-color: var(--verdigris); }
+  .chapterprose strong { color: var(--cream-6); font-weight: var(--fw-semi); }
+  .chapterprose em { font-style: italic; }
+  .chapterprose code {
+    padding: .08em .3em;
+    border: 1px solid var(--line);
+    border-radius: var(--r-sm);
+    background: var(--raise);
+    color: var(--brass-pale);
+    font-family: var(--mono);
+    font-size: .84em;
+  }
+  .chapterprose .chapterheading,
+  .chapterprose .chaptersubheading {
+    color: var(--accent);
+    font-family: var(--display);
+    font-weight: var(--fw-medium);
+    line-height: 1.18;
+    letter-spacing: .004em;
+    text-wrap: balance;
+    scroll-margin-top: 24px;
+  }
+  .chapterprose .chapterheading { margin: 2.1em 0 .55em; font-size: clamp(24px, 2.4vw, 31px); }
+  .chapterprose .chaptersubheading { margin: 1.7em 0 .45em; font-size: clamp(20px, 1.9vw, 24px); color: var(--brass-pale); }
+  .chapterprose .chapterheading a,
+  .chapterprose .chapterheading a:hover { color: inherit; text-decoration: none; }
+  .chapterprose .chapterheading a:hover { color: var(--brass-glow); text-decoration: underline; text-underline-offset: .18em; }
+  .chapterepigraph {
+    margin: 0 0 1.9em;
+    padding: 18px 22px;
+    border-left: 2px solid var(--brass);
+    border-radius: 0 var(--r-md) var(--r-md) 0;
+    background: color-mix(in srgb, var(--brass) 5%, var(--panel));
+    color: var(--cream-2);
+    font-family: var(--display);
+    font-size: clamp(19px, 1.4rem, 23px);
+    font-style: italic;
+    line-height: 1.5;
+  }
+  .chapterprose .chaptercode code {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+  }
+  .chaptercode {
+    margin: 1.5em 0;
+    padding: 14px 16px;
+    overflow-x: auto;
+    border: 1px solid var(--brass-dim);
+    border-radius: var(--r-md);
+    background: var(--raise);
+    color: var(--cream-4);
+    font: .8rem/1.55 var(--mono);
+  }
+  .chapterdiagram {
+    margin: 1.8em 0;
+    padding: 12px;
+    border: 1px solid var(--brass-dim);
+    border-radius: var(--r-md);
+    background: var(--parchment);
+  }
+  .chapterdiagram img { display: block; width: 100%; height: auto; border-radius: 1px; }
+  .chapterdiagrammissing {
+    margin: 0;
+    padding: 18px;
+    color: var(--wood-black);
+    font-family: var(--display);
+    font-size: var(--fs-lg);
+    font-style: italic;
+  }
+  .chaptertablewrap {
+    margin: 1.6em 0;
+    overflow-x: auto;
+    border: 1px solid var(--brass-dim);
+    border-radius: var(--r-md);
+    background: var(--panel);
+  }
+  .chaptertable {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--sans);
+    font-size: .82rem;
+    line-height: 1.45;
+  }
+  .chaptertable th,
+  .chaptertable td {
+    padding: 9px 11px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+    text-align: left;
+  }
+  .chaptertable thead th {
+    background: var(--raise);
+    color: var(--brass-pale);
+    font-weight: var(--fw-semi);
+    letter-spacing: .02em;
+  }
+  .chaptertable tbody tr:last-child td { border-bottom: 0; }
+  .chapterlist { margin: 1.1em 0; padding-left: 1.4em; }
+  .chapterlist li { margin: .35em 0; }
+
+  /* a footnote marker in the prose, and the note it goes to */
+  .chapternote { font-size: .68em; line-height: 0; }
+  .chapternote a,
+  .chapternote a:hover {
+    padding: 0 2px;
+    color: var(--accent);
+    font-family: var(--sans);
+    font-weight: var(--fw-semi);
+    text-decoration: none;
+  }
+  .chapterpeek { border-bottom: 1px dotted var(--brass-dim); color: var(--cream-3); }
+  .chapternotes {
+    margin: 3em 0 0;
+    padding-top: 18px;
+    border-top: 1px solid var(--brass-dim);
+  }
+  .chapternoteshead {
+    margin: 0 0 12px;
+    color: var(--accent);
+    font-family: var(--display);
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-medium);
+    font-variant-caps: all-small-caps;
+    letter-spacing: .12em;
+  }
+  .chapternotelist {
+    margin: 0;
+    padding-left: 1.5em;
+    color: var(--cream-2);
+    font-family: var(--serif-book);
+    font-size: .88rem;
+    line-height: 1.6;
+  }
+  .chapternotelist li { margin: 0 0 .8em; scroll-margin-top: 24px; }
+  .chapternotelist li::marker { color: var(--brass); font-family: var(--sans); font-size: .9em; }
+  .chapternotelist p { margin: 0 0 .4em; }
+  .chapternoteback {
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: var(--fs-xs);
+    letter-spacing: .04em;
+    text-decoration: none;
+  }
+  .chapternoteback:hover { color: var(--accent); }
+
+  /* ---- the doors out ---- */
+  .chapterfoot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin: 2.4em 0 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: var(--fs-sm);
+  }
+  .chapterfoot a,
+  .chapterfoot a:hover { color: var(--muted); text-decoration: none; }
+  .chapterfoot a:hover { color: var(--accent); }
+  .chapterturn {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 26px 0 0;
+  }
+  .chapterturnlink {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--panel);
+    color: var(--text);
+    text-decoration: none;
+    transition: border-color var(--t-field) var(--ease-field), color var(--t-field) var(--ease-field);
+  }
+  .chapterturnlink:hover { border-color: var(--brass-dim); color: var(--brass-glow); text-decoration: none; }
+  .chapterturnlink.next { text-align: right; }
+  .chapterturnkicker {
+    color: var(--muted);
+    font-size: var(--fs-xs);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .chapterturntitle { font-family: var(--display); font-size: var(--fs-xl); line-height: 1.2; }
+  .chapterturnpart { color: var(--muted); font-size: var(--fs-xs); }
+  .chapterturnempty { display: block; }
+  @media (max-width: 560px) {
+    .chapterpage { padding: 22px 16px 48px; }
+    .chapterturn { grid-template-columns: 1fr; }
+    .chapterturnlink.next { text-align: left; }
+  }
+
+  /* ---- the branch the route never builds ---- */
+  .chapternotfound { max-width: 40rem; }
+  .chapternotfound h1 {
+    margin: 0 0 12px;
+    font-family: var(--display);
+    font-size: var(--fs-3xl);
+    font-weight: var(--fw-medium);
+  }
+</style>

@@ -1,0 +1,11 @@
+---
+// The Library's front page (12 December 2026): the five wings and their rooms (LibraryHome.tsx). What the ships read, the
+// working lists and the languages moved to /library/lab, the page this one used to be.
+import Layout from '../layouts/Layout.astro';
+import LibraryHome from '../components/islands/LibraryHome';
+---
+<Layout carved title="The Library — Nothing Up">
+  <main id="main-content">
+    <LibraryHome client:load />
+  </main>
+</Layout>

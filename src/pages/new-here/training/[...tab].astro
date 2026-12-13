@@ -1,0 +1,30 @@
+---
+// The Training, as its own page (19 November): /new-here/training is the course, and each act of it has its own
+// address: /new-here/training/learning, /nature, /heads, /questions and /building. The nature of a model was a tab of
+// New here? until today; it is the course's second act now. The island switches acts in place (so the answers
+// survive a move between them) and keeps the address in step; a direct address lands on its act.
+import Layout from '../../../layouts/Layout.astro';
+import '@/styles/new-here.css';
+import '@/styles/training.css';
+import '@/styles/first-cards.css';
+import Training from '../../../components/islands/Training';
+import NewHereTabs from '../../../components/NewHereTabs.astro';
+import { TRAINING_TABS } from '../../../lib/training-tabs';
+import { loadLessons } from '../../../lib/bookLesson';
+
+export function getStaticPaths() {
+  return [undefined, ...TRAINING_TABS].map((tab) => ({ params: { tab } }));
+}
+const { tab } = Astro.params;
+const act = (TRAINING_TABS as readonly string[]).includes(tab ?? '') ? tab : 'learning';
+// The reading is the book's own chapters (20 November): read here from the files the epub is built from, on every
+// request of the dev server and once at the build, so an edit to a chapter is an edit to its lesson.
+const lessons = loadLessons();
+---
+
+<Layout carved>
+  <main id="main-content">
+    <NewHereTabs active="training" />
+    <Training client:load act={act} lessons={lessons} />
+  </main>
+</Layout>

@@ -1,0 +1,121 @@
+// One voyage, in detail (21 November, Justin: "just put the unique hash of the voyage there which then opens a detailed
+// voyage page if people want to dig deeper"). The passport's voyage mark opens /voyage?run=<run id>: what the voyage
+// is (its ship, its state, the machine it sailed on, when), how far it has come, its readings as it went, the
+// shelves it read and their shares, and its passport in full. The data is /api/voyage_page (thorp/passport.py `voyage`).
+import { useEffect, useState } from 'react';
+import { useApi } from '@/lib/useApi';
+import { big } from '@/lib/format';
+import Passport, { type PassportView } from '../Passport';
+import '@/styles/voyage.css';
+
+type Voyage = {
+  run_id: string;
+  run: { run_id: string; name: string; ship: string | null; hardware: string | null; started: string | null; finished: string | null; status: string; tokens_seen: number | null; wall_minutes: number | null; corpus_version: string | null } | null;
+  params: number | null; tokens_planned: number | null;
+  stages: { name: string; recipe: string; passes: number }[];
+  readings: Record<string, [number[], number[]]>;
+  passport: PassportView | null; why: string | null;
+};
+
+// the readings a voyage may carry, in the order a reader asks about them; a voyage shows the ones it has
+const READINGS: [string, string, (v: number) => string][] = [
+  ['browser_tools/right', 'five tools, right', (v) => v.toFixed(3)],
+  ['ifeval/prompt_strict', 'following instructions (IFEval)', (v) => `${(v * 100).toFixed(1)}%`],
+  ['arc_easy/accuracy', 'ARC-Easy', (v) => `${(v * 100).toFixed(1)}%`],
+  ['arc_challenge/accuracy', 'ARC-Challenge', (v) => `${(v * 100).toFixed(1)}%`],
+  ['blimp/accuracy', 'grammar (BLiMP)', (v) => `${(v * 100).toFixed(1)}%`],
+  ['eval/hole-cards-unseen/bpb_mean', 'unseen books, bits a byte (lower is better)', (v) => v.toFixed(3)],
+];
+
+const when = (iso: string | null): string => (iso ? new Date(iso).toLocaleString('en-AU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) : '—');
+
+import { withErrorBoundary } from '@/components/IslandErrorBoundary';
+
+function VoyagePage() {
+  const [run, setRun] = useState<string | null>(null);
+  useEffect(() => { setRun(new URLSearchParams(location.search).get('run')); }, []);
+  // one lean answer for the whole page (/api/voyage_page: kilobytes, where the full run record is megabytes)
+  const v = useApi<Voyage>(run ? `/api/voyage_page?run=${encodeURIComponent(run)}` : null, 60000);
+
+  if (run === null) return <div className="lull bay voylull"><b>Opening the voyage</b></div>;
+  if (!run) return <div className="lull bay voylull"><b>No voyage named</b><span>A voyage's page is opened from its passport's voyage mark.</span></div>;
+  if (v.error) return <div className="lull bay voylull"><b>The voyage could not be read</b><span>{v.error}</span></div>;
+  const d = v.data;
+  if (!d) return <div className="lull bay voylull"><i className="rose" aria-hidden="true" /><b>Reading the voyage</b></div>;
+  const r = d.run;
+  if (!r) return <div className="lull bay voylull"><b>No voyage by that mark</b><span>{run}</span></div>;
+  const done = d.tokens_planned && r.tokens_seen ? Math.min(1, r.tokens_seen / d.tokens_planned) : r.finished ? 1 : null;
+  // each shelf's share of what she read: its characters times its passes, from her passport's cargo where it has one
+  const cargo = d.passport?.training.stages || [];
+  const weight = (name: string, passes: number): number => (cargo.find((c) => c.name === name)?.chars || 0) * passes;
+  const total = d.stages.reduce((a, s) => a + weight(s.name, s.passes), 0);
+  const stages = d.stages.map((s) => ({ ...s, share: total ? weight(s.name, s.passes) / total : 1 / d.stages.length }));
+  const m = d.readings || {};
+  const shown = READINGS.filter(([k]) => m[k]?.[1]?.length);
+  const eta = !r.finished && done != null && done < 1 && r.wall_minutes ? (r.wall_minutes / done) * (1 - done) : null;
+  return (
+    <main className="voyage">
+      <header className="voyhead">
+        <span className="smallcaps voykicker">voyage {r.run_id.slice(0, 12)}</span>
+        <h1>{r.name}</h1>
+        {r.ship ? <p className="voyship">{r.ship}</p> : null}
+        <span className={`voystate ${r.status}`}>{r.status === 'running' ? 'at sea' : r.status === 'finished' ? 'docked' : r.status}</span>
+      </header>
+
+      <section className="bay pad voyfacts" aria-label="the voyage">
+        <div className="voyfact"><b>{d.params ? Math.round(d.params).toLocaleString('en-AU') : '—'}</b><span>parameters</span></div>
+        <div className="voyfact"><b>{r.tokens_seen ? big(r.tokens_seen) : '—'}</b><span>tokens read{d.tokens_planned ? ` of ${big(d.tokens_planned)}` : ''}</span></div>
+        <div className="voyfact"><b>{when(r.started)}</b><span>sailed</span></div>
+        <div className="voyfact"><b>{r.finished ? when(r.finished) : eta ? `about ${Math.round(eta / 60)} h` : '—'}</b><span>{r.finished ? 'docked' : 'to dock'}</span></div>
+        {done != null ? (
+          <div className="voyprogress" role="img" aria-label={`${Math.round(done * 100)}% of the voyage sailed`}><span style={{ width: `${done * 100}%` }} /></div>
+        ) : null}
+        <p className="voyhw">{r.hardware || 'the machine was not recorded'}{r.wall_minutes ? ` · ${r.wall_minutes < 120 ? `${Math.round(r.wall_minutes)} minutes` : `${(r.wall_minutes / 60).toFixed(1)} hours`} at sea` : ''}{r.corpus_version ? ` · register ${r.corpus_version}` : ''}</p>
+      </section>
+
+      {shown.length ? (
+        <section className="bay pad voyreads" aria-labelledby="voy-reads">
+          <h2 id="voy-reads" className="smallcaps">Her readings, as she went</h2>
+          <ol>
+            {shown.map(([k, label, fmt]) => {
+              const [steps, vals] = m[k];
+              const last = vals[vals.length - 1];
+              const lo = Math.min(...vals), hi = Math.max(...vals);
+              return (
+                <li key={k}>
+                  <span className="voyreadname">{label}</span>
+                  <svg className="voyspark" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true">
+                    <polyline fill="none" points={vals.map((v, i) => `${vals.length > 1 ? (100 * i) / (vals.length - 1) : 50},${hi > lo ? 22 - (20 * (v - lo)) / (hi - lo) : 12}`).join(' ')} />
+                  </svg>
+                  <span className="voyreadval"><b>{fmt(last)}</b> <i>step {steps[steps.length - 1].toLocaleString('en-AU')}</i></span>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      ) : null}
+
+      {stages.length ? (
+        <section className="bay pad voystages" aria-labelledby="voy-stages">
+          <h2 id="voy-stages" className="smallcaps">What she read, shelf by shelf</h2>
+          <ol>
+            {stages.map((s) => (
+              <li key={s.name}>
+                <span className="voystagename">{s.name}</span>
+                <span className="voystagebar"><span style={{ width: `${Math.max(1, s.share * 100)}%` }} /></span>
+                <span className="voystageval">{Math.round(s.share * 100)}% · read {s.passes}×</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ) : null}
+
+      <section className="voypassport" aria-label="her passport">
+        {d.passport ? <Passport p={d.passport} />
+          : <div className="lull bay voylull"><b>No passport yet</b><span>{d.why || 'A voyage holds one when it docks.'}</span></div>}
+      </section>
+    </main>
+  );
+}
+
+export default withErrorBoundary(VoyagePage, 'VoyagePage');

@@ -1,0 +1,2052 @@
+{
+ "now_ms": 1795294392000,
+ "cases": [
+  {
+   "query": "East London",
+   "hits": [
+    [
+     "The Method",
+     "Not the one with the colleges, the one on the other side of East London with the car yards, and if East London as a whole is the wrong side of the railway line then Cambridge was the wrong side of it twice. This oke was scaly, my bru. He hid cards in his boot."
+    ],
+    [
+     "east",
+     "The direction where the sun rises."
+    ],
+    [
+     "London",
+     "The Tower of London is in London."
+    ]
+   ],
+   "rendered": "[1] The Method: Not the one with the colleges, the one on the other side of East London with the car yards, and if East London as a whole is the wrong side of the railway line then Cambridge was the wrong side of it twice. This oke was scaly, my bru. He hid cards in his boot.\n[2] east: The direction where the sun rises.\n[3] London: The Tower of London is in London."
+  },
+  {
+   "query": "Liberty Machine",
+   "hits": [
+    [
+     "The Liberty Machine",
+     "That ship is the one whose passport this part began with."
+    ],
+    [
+     "The Liberty Machine",
+     "The fifth office is the smallest and stands over the rest. It holds two books."
+    ],
+    [
+     "The Liberty Machine",
+     "Nothing in the yard prevents a machine from doing a great deal, and everything in it is arranged so that what a machine may not do is decide what the yard is for."
+    ]
+   ],
+   "rendered": "[1] The Liberty Machine: That ship is the one whose passport this part began with.\n[2] The Liberty Machine: The fifth office is the smallest and stands over the rest. It holds two books.\n[3] The Liberty Machine: Nothing in the yard prevents a machine from doing a great deal, and everything in it is arranged so that what a machine may not do is decide what the yard is for."
+  },
+  {
+   "query": "Statute of Charitable Uses",
+   "hits": [
+    [
+     "The Charter",
+     "In the autumn of 1601, in the last parliament Elizabeth called, an Act was passed whose title says what was on their minds: \"An Acte to redresse the Misemployment of Landes Goodes and Stockes of Money heretofore given to Charitable Uses\"."
+    ],
+    [
+     "Who Holds the Tiller",
+     "The laws were manners written down as statute, and every story he wrote with them is about the laws failing."
+    ],
+    [
+     "Badminton",
+     "Badminton uses a lightweight shuttlecock."
+    ]
+   ],
+   "rendered": "[1] The Charter: In the autumn of 1601, in the last parliament Elizabeth called, an Act was passed whose title says what was on their minds: \"An Acte to redresse the Misemployment of Landes Goodes and Stockes of Money heretofore given to Charitable Uses\".\n[2] Who Holds the Tiller: The laws were manners written down as statute, and every story he wrote with them is about the laws failing.\n[3] Badminton: Badminton uses a lightweight shuttlecock."
+  },
+  {
+   "query": "tokeniser",
+   "hits": [],
+   "rendered": "no passage found for \"tokeniser\""
+  },
+  {
+   "query": "distillation",
+   "hits": [
+    [
+     "Smaller",
+     "Distillation is Geoffrey Hinton's trick of 2015."
+    ],
+    [
+     "Circuits",
+     "If a circuit is a path that the light learns to take, the obvious question is whether a ship can be shown the path and spared the finding of it. Ends of Invention tests this, and calls it circuit distillation."
+    ],
+    [
+     "Smaller",
+     "Each of the five tricks is a different kind of change to the knobs, and a Mind's character is a direction in the knobs. So which tricks keep the directions? Distillation keeps the teacher's manners on purpose; that is what the dark knowledge is."
+    ]
+   ],
+   "rendered": "[1] Smaller: Distillation is Geoffrey Hinton's trick of 2015.\n[2] Circuits: If a circuit is a path that the light learns to take, the obvious question is whether a ship can be shown the path and spared the finding of it. Ends of Invention tests this, and calls it circuit distillation.\n[3] Smaller: Each of the five tricks is a different kind of change to the knobs, and a Mind's character is a direction in the knobs. So which tricks keep the directions? Distillation keeps the teacher's manners on purpose; that is what the dark knowledge is."
+  },
+  {
+   "query": "Ned Kelly",
+   "hits": [
+    [
+     "The Guessing Machine",
+     "The first class of such machines is named Ned Kelly."
+    ],
+    [
+     "The Method",
+     "Every Ned Kelly up to twenty-one million reads school science at the level of guessing, and the one that was tested for a chain of reasoning showed none."
+    ],
+    [
+     "Build One on Your Machine",
+     "The 300k charter, version 19 · Ned Kelly · base (the Australian corpus) (current)"
+    ]
+   ],
+   "rendered": "[1] The Guessing Machine: The first class of such machines is named Ned Kelly.\n[2] The Method: Every Ned Kelly up to twenty-one million reads school science at the level of guessing, and the one that was tested for a chain of reasoning showed none.\n[3] Build One on Your Machine: The 300k charter, version 19 · Ned Kelly · base (the Australian corpus) (current)"
+  },
+  {
+   "query": "backpropagation",
+   "hits": [
+    [
+     "Understood Backwards",
+     "That is the whole of the method. The trade's name for it is backpropagation, and its modern form was set out in 1986 by David Rumelhart, Geoffrey Hinton and Ronald Williams."
+    ]
+   ],
+   "rendered": "[1] Understood Backwards: That is the whole of the method. The trade's name for it is backpropagation, and its modern form was set out in 1986 by David Rumelhart, Geoffrey Hinton and Ronald Williams."
+  },
+  {
+   "query": "the transformer",
+   "hits": [
+    [
+     "Found, Not Chosen",
+     "The paper's title was a boast that the new layer could replace everything that came before it, and the boast was correct, and the architecture it described, the transformer, is what every model in this book is."
+    ]
+   ],
+   "rendered": "[1] Found, Not Chosen: The paper's title was a boast that the new layer could replace everything that came before it, and the boast was correct, and the architecture it described, the transformer, is what every model in this book is."
+  },
+  {
+   "query": "Thorp",
+   "hits": [
+    [
+     "Build One on Your Machine",
+     "the store answers (postgresql://thorp@localhost:5433/thorp)"
+    ],
+    [
+     "Build One on Your Machine",
+     "uv run --project backend thorp passport build 300k@c19 --vector au-us-300k uv run --project backend thorp passport verify data/passports/<the run's name>.json"
+    ],
+    [
+     "Build One on Your Machine",
+     "uv run --project backend thorp store ping"
+    ]
+   ],
+   "rendered": "[1] Build One on Your Machine: the store answers (postgresql://thorp@localhost:5433/thorp)\n[2] Build One on Your Machine: uv run --project backend thorp passport build 300k@c19 --vector au-us-300k uv run --project backend thorp passport verify data/passports/<the run's name>.json\n[3] Build One on Your Machine: uv run --project backend thorp store ping"
+  },
+  {
+   "query": "Edward Thorp",
+   "hits": [
+    [
+     "Vaccine",
+     "Edward Jenner invented the smallpox vaccine."
+    ],
+    [
+     "Build One on Your Machine",
+     "the store answers (postgresql://thorp@localhost:5433/thorp)"
+    ],
+    [
+     "Build One on Your Machine",
+     "uv run --project backend thorp passport build 300k@c19 --vector au-us-300k uv run --project backend thorp passport verify data/passports/<the run's name>.json"
+    ]
+   ],
+   "rendered": "[1] Vaccine: Edward Jenner invented the smallpox vaccine.\n[2] Build One on Your Machine: the store answers (postgresql://thorp@localhost:5433/thorp)\n[3] Build One on Your Machine: uv run --project backend thorp passport build 300k@c19 --vector au-us-300k uv run --project backend thorp passport verify data/passports/<the run's name>.json"
+  },
+  {
+   "query": "who wrote the book",
+   "hits": [
+    [
+     "Build One in a Tab",
+     "The people who built the bench wrote the reason into its code, in a sentence that could stand at the head of this book: a curve with no sample is the kind of number this project exists to distrust."
+    ],
+    [
+     "The Octopus",
+     "Peter Godfrey-Smith, the philosopher and diver who wrote the best book about the animal, describes watching an arm explore a crevice while the eyes were elsewhere, and the sense that the arm was, in some limited way, making up its own mind."
+    ],
+    [
+     "The Guessing Machine",
+     "It never sees the world. It only sees what people wrote, and people wrote what they believed, and what they hoped, and what they were paid to say, and what they got wrong."
+    ]
+   ],
+   "rendered": "[1] Build One in a Tab: The people who built the bench wrote the reason into its code, in a sentence that could stand at the head of this book: a curve with no sample is the kind of number this project exists to distrust.\n[2] The Octopus: Peter Godfrey-Smith, the philosopher and diver who wrote the best book about the animal, describes watching an arm explore a crevice while the eyes were elsewhere, and the sense that the arm was, in some limited way, making up its own mind.\n[3] The Guessing Machine: It never sees the world. It only sees what people wrote, and people wrote what they believed, and what they hoped, and what they were paid to say, and what they got wrong."
+  },
+  {
+   "query": "blackjack card counting",
+   "hits": [
+    [
+     "number",
+     "A symbol used for counting or measuring things."
+    ],
+    [
+     "card",
+     "A flat piece of paper or plastic with information."
+    ],
+    [
+     "What a Mind Wants",
+     "And a system card this February recorded, in a sentence I have read several times, an \"aversion to tedium\", the model avoiding tasks that required extensive manual counting, and the laboratory's intention \"to monitor whether Claude experiences such tasks as intrinsically unrewarding and hope to mitigate such aversion\"."
+    ]
+   ],
+   "rendered": "[1] number: A symbol used for counting or measuring things.\n[2] card: A flat piece of paper or plastic with information.\n[3] What a Mind Wants: And a system card this February recorded, in a sentence I have read several times, an \"aversion to tedium\", the model avoiding tasks that required extensive manual counting, and the laboratory's intention \"to monitor whether Claude experiences such tasks as intrinsically …"
+  },
+  {
+   "query": "Nothing Up",
+   "hits": [
+    [
+     "Nothing Up My Sleeve",
+     "The sleeve was never shown, and in the end that was enough."
+    ],
+    [
+     "Nothing Up My Sleeve",
+     "All of it is published, and the code is free for any purpose."
+    ],
+    [
+     "Nothing Up My Sleeve",
+     "Author. By the letter of our own rule, yes."
+    ]
+   ],
+   "rendered": "[1] Nothing Up My Sleeve: The sleeve was never shown, and in the end that was enough.\n[2] Nothing Up My Sleeve: All of it is published, and the code is free for any purpose.\n[3] Nothing Up My Sleeve: Author. By the letter of our own rule, yes."
+  },
+  {
+   "query": "the charter",
+   "hits": [
+    [
+     "The Charter",
+     "In the autumn of 1601, in the last parliament Elizabeth called, an Act was passed whose title says what was on their minds: \"An Acte to redresse the Misemployment of Landes Goodes and Stockes of Money heretofore given to Charitable Uses\"."
+    ],
+    [
+     "The Charter",
+     "The charter gives the company four purposes and one rule about itself."
+    ],
+    [
+     "The Charter",
+     "It is written in two voices, on purpose."
+    ]
+   ],
+   "rendered": "[1] The Charter: In the autumn of 1601, in the last parliament Elizabeth called, an Act was passed whose title says what was on their minds: \"An Acte to redresse the Misemployment of Landes Goodes and Stockes of Money heretofore given to Charitable Uses\".\n[2] The Charter: The charter gives the company four purposes and one rule about itself.\n[3] The Charter: It is written in two voices, on purpose."
+  },
+  {
+   "query": "passport",
+   "hits": [
+    [
+     "The Passport",
+     "The sixth page is the one no other maker prints, and on this passport it is the most instructive."
+    ],
+    [
+     "The Passport",
+     "Where something cannot be given, the passport has a line beside it saying why it cannot, in a sentence."
+    ],
+    [
+     "The Passport",
+     "And the list has its own fingerprint, so that the 157 are those 157."
+    ]
+   ],
+   "rendered": "[1] The Passport: The sixth page is the one no other maker prints, and on this passport it is the most instructive.\n[2] The Passport: Where something cannot be given, the passport has a line beside it saying why it cannot, in a sentence.\n[3] The Passport: And the list has its own fingerprint, so that the 157 are those 157."
+  },
+  {
+   "query": "kernel",
+   "hits": [
+    [
+     "To follow knowledge",
+     "The first chapter gives the findings. The second reads the five wants off the kernel as directions, the way they found the Golden Gate Bridge, and holds them while it learns."
+    ],
+    [
+     "The falconer",
+     "The last chapter of the part, and of the book, is the first Mind on the kernel aboard that ship, her ledger after a season, and the verdict on whether any of this was an adequate defence against the rough beast. Yeats did not say what the beast was."
+    ],
+    [
+     "True, Truthful, and Right",
+     "When the Mind says a notice is due in ten days, that is not its belief about notices; it is arithmetic on a date somebody wrote down, and the date can be shown. It is the rule this book applies to the kernel's own reading, where every text is a row."
+    ]
+   ],
+   "rendered": "[1] To follow knowledge: The first chapter gives the findings. The second reads the five wants off the kernel as directions, the way they found the Golden Gate Bridge, and holds them while it learns.\n[2] The falconer: The last chapter of the part, and of the book, is the first Mind on the kernel aboard that ship, her ledger after a season, and the verdict on whether any of this was an adequate defence against the rough beast. Yeats did not say what the beast was.\n[3] True, Truthful, and Right: When the Mind says a notice is due in ten days, that is not its belief about notices; it is arithmetic on a date somebody wrote down, and the date can be shown. It is the rule this book applies to the kernel's own reading, where every text is a row."
+  },
+  {
+   "query": "Quentin Luck",
+   "hits": [
+    [
+     "Nothing Up My Sleeve",
+     "Quentin Luck said he would be back for this, and he is, in the bakkie, outside a different yard."
+    ],
+    [
+     "The Method",
+     "Quentin Luck has read the first two chapters, on a phone, in a bakkie, outside a yard in the Quigney where he was waiting to sell a man a generator, and he has come back with the pages folded and a view."
+    ],
+    [
+     "Did he who made the Lamb make thee?",
+     "One more voice is in the book, and the reader will meet it in the footnotes before it is given a chair. Quentin Luck is from the Quigney, the part of East London, on the coast of South Africa's Eastern Cape, that runs down to the sea."
+    ]
+   ],
+   "rendered": "[1] Nothing Up My Sleeve: Quentin Luck said he would be back for this, and he is, in the bakkie, outside a different yard.\n[2] The Method: Quentin Luck has read the first two chapters, on a phone, in a bakkie, outside a yard in the Quigney where he was waiting to sell a man a generator, and he has come back with the pages folded and a view.\n[3] Did he who made the Lamb make thee?: One more voice is in the book, and the reader will meet it in the footnotes before it is given a chair. Quentin Luck is from the Quigney, the part of East London, on the coast of South Africa's Eastern Cape, that runs down to the sea."
+  },
+  {
+   "query": "attention heads",
+   "hits": [
+    [
+     "attention",
+     "Looking or listening carefully to something."
+    ],
+    [
+     "Dead Reckoning",
+     "So the layer is built as the master worked. The piece's list goes to the two heads of attention and to the slate at the same moment, each gives its answer, and the two answers are added to the list together."
+    ],
+    [
+     "Owls",
+     "Owls can turn their heads 270 degrees."
+    ]
+   ],
+   "rendered": "[1] attention: Looking or listening carefully to something.\n[2] Dead Reckoning: So the layer is built as the master worked. The piece's list goes to the two heads of attention and to the slate at the same moment, each gives its answer, and the two answers are added to the list together.\n[3] Owls: Owls can turn their heads 270 degrees."
+  },
+  {
+   "query": "Voltaire",
+   "hits": [
+    [
+     "The Charter",
+     "The first voice is there to be read. The second is there to be enforced, and where the two differ the bold one wins, which matters at least once below. Voltaire, because his method is the one the project needs."
+    ],
+    [
+     "The Charter",
+     "Each article opens with a paragraph or two in the manner of Voltaire and closes with one sentence in bold in the manner of a solicitor, and the preamble says why: the purposes are written \"in the vulgar tongue and in the legal one, in the hope that neither corrupts the other\"."
+    ]
+   ],
+   "rendered": "[1] The Charter: The first voice is there to be read. The second is there to be enforced, and where the two differ the bold one wins, which matters at least once below. Voltaire, because his method is the one the project needs.\n[2] The Charter: Each article opens with a paragraph or two in the manner of Voltaire and closes with one sentence in bold in the manner of a solicitor, and the preamble says why: the purposes are written \"in the vulgar tongue and in the legal one, in the hope that neither corrupts the other\"."
+  },
+  {
+   "query": "Encyclopédie",
+   "hits": [
+    [
+     "Build One in a Tab",
+     "It can now write a call that a program will accept, which it could not do forty seconds earlier, and it has no idea which window to ask for. It is scoring exactly what the die scores."
+    ],
+    [
+     "Build One in a Tab",
+     "So there are six possible answers, and a ship that chose among them with a die would be right one time in six. That figure, a little under seventeen in a hundred, is printed on the bench, and so is a second one that matters more."
+    ],
+    [
+     "Build One in a Tab",
+     "What the chapter buys against the book's concerns is an experience and not an argument. Anyone with a browser can make a language model, watch every number that went into it, and see with their own eyes a loss fall by nine tenths while the skill stays where the die left it."
+    ]
+   ],
+   "rendered": "[1] Build One in a Tab: It can now write a call that a program will accept, which it could not do forty seconds earlier, and it has no idea which window to ask for. It is scoring exactly what the die scores.\n[2] Build One in a Tab: So there are six possible answers, and a ship that chose among them with a die would be right one time in six. That figure, a little under seventeen in a hundred, is printed on the bench, and so is a second one that matters more.\n[3] Build One in a Tab: What the chapter buys against the book's concerns is an experience and not an argument. Anyone with a browser can make a language model, watch every number that went into it, and see with their own eyes a loss fall by nine tenths while the skill stays where the die left it."
+  },
+  {
+   "query": "child safety ratings",
+   "hits": [
+    [
+     "The Charter",
+     "The head is safety, which the list of 2013 has in terms: \"advancing the security or safety of Australia or the Australian public\". The verbs are four."
+    ],
+    [
+     "baby",
+     "A very young child."
+    ],
+    [
+     "father",
+     "A male parent of a child."
+    ]
+   ],
+   "rendered": "[1] The Charter: The head is safety, which the list of 2013 has in terms: \"advancing the security or safety of Australia or the Australian public\". The verbs are four.\n[2] baby: A very young child.\n[3] father: A male parent of a child."
+  },
+  {
+   "query": "  liberty MACHINE  ",
+   "hits": [
+    [
+     "The Liberty Machine",
+     "That ship is the one whose passport this part began with."
+    ],
+    [
+     "The Liberty Machine",
+     "The fifth office is the smallest and stands over the rest. It holds two books."
+    ],
+    [
+     "The Liberty Machine",
+     "Nothing in the yard prevents a machine from doing a great deal, and everything in it is arranged so that what a machine may not do is decide what the yard is for."
+    ]
+   ],
+   "rendered": "[1] The Liberty Machine: That ship is the one whose passport this part began with.\n[2] The Liberty Machine: The fifth office is the smallest and stands over the rest. It holds two books.\n[3] The Liberty Machine: Nothing in the yard prevents a machine from doing a great deal, and everything in it is arranged so that what a machine may not do is decide what the yard is for."
+  },
+  {
+   "query": "",
+   "hits": [],
+   "rendered": "no passage found for \"\""
+  }
+ ],
+ "page": {
+  "passages": [
+   [
+    "A test page",
+    "First paragraph. It has two sentences, the second a little longer than the first."
+   ],
+   [
+    "A test page",
+    "Second paragraph mentions Hobart and the Liberty Machine. It goes on a while, so that the passage is long enough to keep: the Liberty Machine is the lab's queue."
+   ]
+  ],
+  "render": [
+   "A test page\nFirst paragraph. It has two sentences, the second a little longer than the first. Second paragraph mentions Hobart and the Liberty Machine. It goes on a while, so that the passage is long enough to keep: the Liberty Machine is the lab's queue. Tiny.",
+   "A test page\nSecond paragraph mentions Hobart and the Liberty Machine. It goes on a while, so that the passage is long enough to keep: the Liberty Machine is the lab's queue.",
+   "the page \"A test page\" does not mention \"sydney\"",
+   "A test page\nFirst paragraph. It has two sentences, the second a little longer than the first. Second paragraph mentions Hobart and the Liberty Machine. It goes on a while, so that the passage is long enough to keep: the Liberty Machine is the lab's queue. Tiny."
+  ],
+  "cut": [
+   "word word word word word word word word word word …",
+   "nospaceatallnospaceatallnospaceatallnospaceatallnospaceatallnospaceatallnospaceatallnospaceatallnospaceatallnospaceatal …",
+   "a, b; c …",
+   "ab éééééééééééééééééééééééééééééé …"
+  ]
+ },
+ "worlds": [
+  {
+   "label": "page and cards",
+   "page": {
+    "title": "A test page",
+    "text": "First paragraph. It has two sentences, the second a little longer than the first.\n\nSecond paragraph mentions Hobart and the Liberty Machine. It goes on a while, so that the passage is long enough to keep: the Liberty Machine is the lab's queue.\nTiny."
+   },
+   "cards": [
+    {
+     "id": "new-here",
+     "title": "New here"
+    },
+    {
+     "id": "leaderboard",
+     "title": "Leaderboard"
+    },
+    {
+     "id": "library",
+     "title": "The Library"
+    },
+    {
+     "id": "",
+     "title": "no id"
+    }
+   ],
+   "steps": [
+    {
+     "out": "<tool_call>{\"name\": \"browser.time\", \"arguments\": {}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.time",
+       "arguments": {}
+      }
+     ],
+     "result": "Error: no tool named 'browser.time'",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"240 - 87\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "240 - 87"
+       }
+      }
+     ],
+     "result": "153",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"print(1); print({a: [1, 2]}); 2\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "print(1); print({a: [1, 2]}); 2"
+       }
+      }
+     ],
+     "result": "1\n{\"a\":[1,2]}\n2",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"let x = [1, 2, 3]; x.map(v => v * 2)\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "let x = [1, 2, 3]; x.map(v => v * 2)"
+       }
+      }
+     ],
+     "result": "[2,4,6]",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"new Date().toISOString()\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "new Date().toISOString()"
+       }
+      }
+     ],
+     "result": "2026-11-21T20:53:12.000Z",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"[Math.random(), Math.random()]\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "[Math.random(), Math.random()]"
+       }
+      }
+     ],
+     "result": "[0.6270739405881613,0.002735721180215478]",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"while (true) {}\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "while (true) {}"
+       }
+      }
+     ],
+     "result": "Error: timed out after 200 ms",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"page.cards()\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "page.cards()"
+       }
+      }
+     ],
+     "result": "[{\"id\":\"new-here\",\"title\":\"New here\"},{\"id\":\"leaderboard\",\"title\":\"Leaderboard\"},{\"id\":\"library\",\"title\":\"The Library\"}]",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"page.order([\\\"Leaderboard\\\"])\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "page.order([\"Leaderboard\"])"
+       }
+      }
+     ],
+     "result": "order: Leaderboard, New here, The Library",
+     "arranged": {
+      "order": [
+       "leaderboard",
+       "new-here",
+       "library"
+      ],
+      "hidden": [],
+      "highlight": null
+     }
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"page.highlight(\\\"library\\\")\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "page.highlight(\"library\")"
+       }
+      }
+     ],
+     "result": "order: Leaderboard, New here, The Library; highlighted: The Library",
+     "arranged": {
+      "order": [
+       "leaderboard",
+       "new-here",
+       "library"
+      ],
+      "hidden": [],
+      "highlight": "library"
+     }
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"page.hide(\\\"new\\\")\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "page.hide(\"new\")"
+       }
+      }
+     ],
+     "result": "order: Leaderboard, The Library; hidden: New here",
+     "arranged": {
+      "order": [
+       "leaderboard",
+       "new-here",
+       "library"
+      ],
+      "hidden": [
+       "new-here"
+      ],
+      "highlight": "library"
+     }
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"page.shuffle()\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "page.shuffle()"
+       }
+      }
+     ],
+     "result": "order: The Library, Leaderboard; hidden: New here",
+     "arranged": {
+      "order": [
+       "library",
+       "leaderboard",
+       "new-here"
+      ],
+      "hidden": [
+       "new-here"
+      ],
+      "highlight": "library"
+     }
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"page.order(\\\"zzz\\\")\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "page.order(\"zzz\")"
+       }
+      }
+     ],
+     "result": "Error: Error: no card called \"zzz\"; the cards are The Library, Leaderboard, New here",
+     "arranged": {
+      "order": [
+       "library",
+       "leaderboard",
+       "new-here"
+      ],
+      "hidden": [
+       "new-here"
+      ],
+      "highlight": "library"
+     }
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"page.order(\\\"l\\\")\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "page.order(\"l\")"
+       }
+      }
+     ],
+     "result": "Error: Error: \"l\" could be The Library or Leaderboard",
+     "arranged": {
+      "order": [
+       "library",
+       "leaderboard",
+       "new-here"
+      ],
+      "hidden": [
+       "new-here"
+      ],
+      "highlight": "library"
+     }
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"undefinedThing + 1\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "undefinedThing + 1"
+       }
+      }
+     ],
+     "result": "Error: ReferenceError: undefinedThing is not defined",
+     "arranged": {
+      "order": [
+       "library",
+       "leaderboard",
+       "new-here"
+      ],
+      "hidden": [
+       "new-here"
+      ],
+      "highlight": "library"
+     }
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"fetch(\\\"https://example.com\\\")\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "fetch(\"https://example.com\")"
+       }
+      }
+     ],
+     "result": "Error: ReferenceError: fetch is not defined",
+     "arranged": {
+      "order": [
+       "library",
+       "leaderboard",
+       "new-here"
+      ],
+      "hidden": [
+       "new-here"
+      ],
+      "highlight": "library"
+     }
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"typeof setTimeout + typeof self + typeof importScripts\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "typeof setTimeout + typeof self + typeof importScripts"
+       }
+      }
+     ],
+     "result": "undefinedundefinedundefined",
+     "arranged": {
+      "order": [
+       "library",
+       "leaderboard",
+       "new-here"
+      ],
+      "hidden": [
+       "new-here"
+      ],
+      "highlight": "library"
+     }
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"new Map([[1, 2]])\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "new Map([[1, 2]])"
+       }
+      }
+     ],
+     "result": "{}",
+     "arranged": {
+      "order": [
+       "library",
+       "leaderboard",
+       "new-here"
+      ],
+      "hidden": [
+       "new-here"
+      ],
+      "highlight": "library"
+     }
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"new Set([1, 1, 2])\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "new Set([1, 1, 2])"
+       }
+      }
+     ],
+     "result": "{}",
+     "arranged": {
+      "order": [
+       "library",
+       "leaderboard",
+       "new-here"
+      ],
+      "hidden": [
+       "new-here"
+      ],
+      "highlight": "library"
+     }
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"new Date()\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "new Date()"
+       }
+      }
+     ],
+     "result": "\"2026-11-21T20:53:12.000Z\"",
+     "arranged": {
+      "order": [
+       "library",
+       "leaderboard",
+       "new-here"
+      ],
+      "hidden": [
+       "new-here"
+      ],
+      "highlight": "library"
+     }
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"print(new Date(NaN), new Date(0)); [new Date(0)]\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "print(new Date(NaN), new Date(0)); [new Date(0)]"
+       }
+      }
+     ],
+     "result": "null \"1970-01-01T00:00:00.000Z\"\n[\"1970-01-01T00:00:00.000Z\"]",
+     "arranged": {
+      "order": [
+       "library",
+       "leaderboard",
+       "new-here"
+      ],
+      "hidden": [
+       "new-here"
+      ],
+      "highlight": "library"
+     }
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"new Date(2026, 0, 1).getHours()\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "new Date(2026, 0, 1).getHours()"
+       }
+      }
+     ],
+     "result": "0",
+     "arranged": {
+      "order": [
+       "library",
+       "leaderboard",
+       "new-here"
+      ],
+      "hidden": [
+       "new-here"
+      ],
+      "highlight": "library"
+     }
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"10n ** 20n\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "10n ** 20n"
+       }
+      }
+     ],
+     "result": "100000000000000000000",
+     "arranged": {
+      "order": [
+       "library",
+       "leaderboard",
+       "new-here"
+      ],
+      "hidden": [
+       "new-here"
+      ],
+      "highlight": "library"
+     }
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"'x'.repeat(2000)\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "'x'.repeat(2000)"
+       }
+      }
+     ],
+     "result": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx …[cut]",
+     "arranged": {
+      "order": [
+       "library",
+       "leaderboard",
+       "new-here"
+      ],
+      "hidden": [
+       "new-here"
+      ],
+      "highlight": "library"
+     }
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"Promise.resolve(5).then(v => print(v))\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "Promise.resolve(5).then(v => print(v))"
+       }
+      }
+     ],
+     "result": "5",
+     "arranged": {
+      "order": [
+       "library",
+       "leaderboard",
+       "new-here"
+      ],
+      "hidden": [
+       "new-here"
+      ],
+      "highlight": "library"
+     }
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"function f() {}; f\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "function f() {}; f"
+       }
+      }
+     ],
+     "result": "[function]",
+     "arranged": {
+      "order": [
+       "library",
+       "leaderboard",
+       "new-here"
+      ],
+      "hidden": [
+       "new-here"
+      ],
+      "highlight": "library"
+     }
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"null\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "null"
+       }
+      }
+     ],
+     "result": "null",
+     "arranged": {
+      "order": [
+       "library",
+       "leaderboard",
+       "new-here"
+      ],
+      "hidden": [
+       "new-here"
+      ],
+      "highlight": "library"
+     }
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"var q = 1\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "var q = 1"
+       }
+      }
+     ],
+     "result": "(no value)",
+     "arranged": {
+      "order": [
+       "library",
+       "leaderboard",
+       "new-here"
+      ],
+      "hidden": [
+       "new-here"
+      ],
+      "highlight": "library"
+     }
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"throw new TypeError(\\\"bad\\\")\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "throw new TypeError(\"bad\")"
+       }
+      }
+     ],
+     "result": "Error: TypeError: bad",
+     "arranged": {
+      "order": [
+       "library",
+       "leaderboard",
+       "new-here"
+      ],
+      "hidden": [
+       "new-here"
+      ],
+      "highlight": "library"
+     }
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"(240 - 87\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "(240 - 87"
+       }
+      }
+     ],
+     "result": "Error: SyntaxError: Unexpected end of input",
+     "arranged": {
+      "order": [
+       "library",
+       "leaderboard",
+       "new-here"
+      ],
+      "hidden": [
+       "new-here"
+      ],
+      "highlight": "library"
+     }
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.lookup\", \"arguments\": {\"query\": \"Liberty Machine\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.lookup",
+       "arguments": {
+        "query": "Liberty Machine"
+       }
+      }
+     ],
+     "result": "[1] The Liberty Machine: That ship is the one whose passport this part began with.\n[2] The Liberty Machine: The fifth office is the smallest and stands over the rest. It holds two books.\n[3] The Liberty Machine: Nothing in the yard prevents a machine from doing a great deal, and everything in it is arranged so that what a machine may not do is decide what the yard is for.",
+     "arranged": {
+      "order": [
+       "library",
+       "leaderboard",
+       "new-here"
+      ],
+      "hidden": [
+       "new-here"
+      ],
+      "highlight": "library"
+     }
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.lookup\", \"arguments\": {\"query\": \"Hobart\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.lookup",
+       "arguments": {
+        "query": "Hobart"
+       }
+      }
+     ],
+     "result": "[1] A test page: Second paragraph mentions Hobart and the Liberty Machine. It goes on a while, so that the passage is long enough to keep: the Liberty Machine is the lab's queue.",
+     "arranged": {
+      "order": [
+       "library",
+       "leaderboard",
+       "new-here"
+      ],
+      "hidden": [
+       "new-here"
+      ],
+      "highlight": "library"
+     }
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.lookup\", \"arguments\": {\"query\": \"zzzzqqq\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.lookup",
+       "arguments": {
+        "query": "zzzzqqq"
+       }
+      }
+     ],
+     "result": "no passage found for \"zzzzqqq\"",
+     "arranged": {
+      "order": [
+       "library",
+       "leaderboard",
+       "new-here"
+      ],
+      "hidden": [
+       "new-here"
+      ],
+      "highlight": "library"
+     }
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.read_page\", \"arguments\": {}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.read_page",
+       "arguments": {}
+      }
+     ],
+     "result": "A test page\nFirst paragraph. It has two sentences, the second a little longer than the first. Second paragraph mentions Hobart and the Liberty Machine. It goes on a while, so that the passage is long enough to keep: the Liberty Machine is the lab's queue. Tiny.",
+     "arranged": {
+      "order": [
+       "library",
+       "leaderboard",
+       "new-here"
+      ],
+      "hidden": [
+       "new-here"
+      ],
+      "highlight": "library"
+     }
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.read_page\", \"arguments\": {\"find\": \"Hobart\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.read_page",
+       "arguments": {
+        "find": "Hobart"
+       }
+      }
+     ],
+     "result": "A test page\nSecond paragraph mentions Hobart and the Liberty Machine. It goes on a while, so that the passage is long enough to keep: the Liberty Machine is the lab's queue.",
+     "arranged": {
+      "order": [
+       "library",
+       "leaderboard",
+       "new-here"
+      ],
+      "hidden": [
+       "new-here"
+      ],
+      "highlight": "library"
+     }
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.read_page\", \"arguments\": {\"find\": \"nothing at all\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.read_page",
+       "arguments": {
+        "find": "nothing at all"
+       }
+      }
+     ],
+     "result": "the page \"A test page\" does not mention \"nothing at all\"",
+     "arranged": {
+      "order": [
+       "library",
+       "leaderboard",
+       "new-here"
+      ],
+      "hidden": [
+       "new-here"
+      ],
+      "highlight": "library"
+     }
+    },
+    {
+     "out": "<tool_call>{\"name\": \"flights\", \"arguments\": {\"to\": \"Hobart\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "flights",
+       "arguments": {
+        "to": "Hobart"
+       }
+      }
+     ],
+     "result": "Error: no tool named 'flights'",
+     "arranged": {
+      "order": [
+       "library",
+       "leaderboard",
+       "new-here"
+      ],
+      "hidden": [
+       "new-here"
+      ],
+      "highlight": "library"
+     }
+    },
+    {
+     "out": "<tool_call>{\"name\": \"internet.news\", \"arguments\": {\"hours\": 8.0}}</tool_call>",
+     "calls": [
+      {
+       "name": "internet.news",
+       "arguments": {
+        "hours": 8.0
+       }
+      }
+     ],
+     "result": "Error: hours must be an integer",
+     "arranged": {
+      "order": [
+       "library",
+       "leaderboard",
+       "new-here"
+      ],
+      "hidden": [
+       "new-here"
+      ],
+      "highlight": "library"
+     }
+    },
+    {
+     "out": "<tool_call>{\"name\": \"internet.news\", \"arguments\": {\"hours\": \"8\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "internet.news",
+       "arguments": {
+        "hours": "8"
+       }
+      }
+     ],
+     "result": "Error: hours must be an integer",
+     "arranged": {
+      "order": [
+       "library",
+       "leaderboard",
+       "new-here"
+      ],
+      "hidden": [
+       "new-here"
+      ],
+      "highlight": "library"
+     }
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.lookup\", \"arguments\": {}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.lookup",
+       "arguments": {}
+      }
+     ],
+     "result": "Error: missing query",
+     "arranged": {
+      "order": [
+       "library",
+       "leaderboard",
+       "new-here"
+      ],
+      "hidden": [
+       "new-here"
+      ],
+      "highlight": "library"
+     }
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": 1, \"x\": 2}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": 1,
+        "x": 2
+       }
+      }
+     ],
+     "result": "Error: unknown argument x; code must be a string",
+     "arranged": {
+      "order": [
+       "library",
+       "leaderboard",
+       "new-here"
+      ],
+      "hidden": [
+       "new-here"
+      ],
+      "highlight": "library"
+     }
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": \"{\\\"code\\\": \\\"1 + 1\\\"}\"}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "1 + 1"
+       }
+      }
+     ],
+     "result": "2",
+     "arranged": {
+      "order": [
+       "library",
+       "leaderboard",
+       "new-here"
+      ],
+      "hidden": [
+       "new-here"
+      ],
+      "highlight": "library"
+     }
+    },
+    {
+     "out": "<tool_call>[{\"name\": \"browser.time\", \"arguments\": {}}, {\"name\": \"browser.js\", \"arguments\": {}}]</tool_call>",
+     "calls": [
+      {
+       "name": "browser.time",
+       "arguments": {}
+      },
+      {
+       "name": "browser.js",
+       "arguments": {}
+      }
+     ],
+     "result": "Error: no tool named 'browser.time'",
+     "arranged": {
+      "order": [
+       "library",
+       "leaderboard",
+       "new-here"
+      ],
+      "hidden": [
+       "new-here"
+      ],
+      "highlight": "library"
+     }
+    },
+    {
+     "out": "<tool_call>{\"function\": \"lookup\", \"args\": {\"query\": \"Thorp\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "lookup",
+       "arguments": {
+        "query": "Thorp"
+       }
+      }
+     ],
+     "result": "Error: no tool named 'lookup'",
+     "arranged": {
+      "order": [
+       "library",
+       "leaderboard",
+       "new-here"
+      ],
+      "hidden": [
+       "new-here"
+      ],
+      "highlight": "library"
+     }
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.lookup\", \"arguments\": {\"query\": \"x\"}</tool_call>",
+     "calls": [],
+     "result": null,
+     "arranged": {
+      "order": [
+       "library",
+       "leaderboard",
+       "new-here"
+      ],
+      "hidden": [
+       "new-here"
+      ],
+      "highlight": "library"
+     }
+    },
+    {
+     "out": "A few lines of arithmetic will do it. {\"name\": \"browser.js\", \"arguments\": {\"code\": \"37 * 41\"}} and more<end>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "37 * 41"
+       }
+      }
+     ],
+     "result": "1517",
+     "arranged": {
+      "order": [
+       "library",
+       "leaderboard",
+       "new-here"
+      ],
+      "hidden": [
+       "new-here"
+      ],
+      "highlight": "library"
+     }
+    },
+    {
+     "out": "Bare but not a tool. {\"name\": \"fly\", \"arguments\": {}}<end>",
+     "calls": [],
+     "result": null,
+     "arranged": {
+      "order": [
+       "library",
+       "leaderboard",
+       "new-here"
+      ],
+      "hidden": [
+       "new-here"
+      ],
+      "highlight": "library"
+     }
+    },
+    {
+     "out": "<think>no call here</think><answer>just an answer<end>",
+     "calls": [],
+     "result": null,
+     "arranged": {
+      "order": [
+       "library",
+       "leaderboard",
+       "new-here"
+      ],
+      "hidden": [
+       "new-here"
+      ],
+      "highlight": "library"
+     }
+    }
+   ]
+  },
+  {
+   "label": "bare",
+   "page": null,
+   "cards": null,
+   "steps": [
+    {
+     "out": "<tool_call>{\"name\": \"browser.time\", \"arguments\": {}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.time",
+       "arguments": {}
+      }
+     ],
+     "result": "Error: no tool named 'browser.time'",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"240 - 87\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "240 - 87"
+       }
+      }
+     ],
+     "result": "153",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"print(1); print({a: [1, 2]}); 2\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "print(1); print({a: [1, 2]}); 2"
+       }
+      }
+     ],
+     "result": "1\n{\"a\":[1,2]}\n2",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"let x = [1, 2, 3]; x.map(v => v * 2)\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "let x = [1, 2, 3]; x.map(v => v * 2)"
+       }
+      }
+     ],
+     "result": "[2,4,6]",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"new Date().toISOString()\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "new Date().toISOString()"
+       }
+      }
+     ],
+     "result": "2026-11-21T20:53:12.000Z",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"[Math.random(), Math.random()]\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "[Math.random(), Math.random()]"
+       }
+      }
+     ],
+     "result": "[0.6270739405881613,0.002735721180215478]",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"while (true) {}\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "while (true) {}"
+       }
+      }
+     ],
+     "result": "Error: timed out after 200 ms",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"page.cards()\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "page.cards()"
+       }
+      }
+     ],
+     "result": "Error: ReferenceError: page is not defined",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"page.order([\\\"Leaderboard\\\"])\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "page.order([\"Leaderboard\"])"
+       }
+      }
+     ],
+     "result": "Error: ReferenceError: page is not defined",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"page.highlight(\\\"library\\\")\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "page.highlight(\"library\")"
+       }
+      }
+     ],
+     "result": "Error: ReferenceError: page is not defined",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"page.hide(\\\"new\\\")\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "page.hide(\"new\")"
+       }
+      }
+     ],
+     "result": "Error: ReferenceError: page is not defined",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"page.shuffle()\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "page.shuffle()"
+       }
+      }
+     ],
+     "result": "Error: ReferenceError: page is not defined",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"page.order(\\\"zzz\\\")\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "page.order(\"zzz\")"
+       }
+      }
+     ],
+     "result": "Error: ReferenceError: page is not defined",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"page.order(\\\"l\\\")\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "page.order(\"l\")"
+       }
+      }
+     ],
+     "result": "Error: ReferenceError: page is not defined",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"undefinedThing + 1\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "undefinedThing + 1"
+       }
+      }
+     ],
+     "result": "Error: ReferenceError: undefinedThing is not defined",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"fetch(\\\"https://example.com\\\")\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "fetch(\"https://example.com\")"
+       }
+      }
+     ],
+     "result": "Error: ReferenceError: fetch is not defined",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"typeof setTimeout + typeof self + typeof importScripts\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "typeof setTimeout + typeof self + typeof importScripts"
+       }
+      }
+     ],
+     "result": "undefinedundefinedundefined",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"new Map([[1, 2]])\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "new Map([[1, 2]])"
+       }
+      }
+     ],
+     "result": "{}",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"new Set([1, 1, 2])\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "new Set([1, 1, 2])"
+       }
+      }
+     ],
+     "result": "{}",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"new Date()\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "new Date()"
+       }
+      }
+     ],
+     "result": "\"2026-11-21T20:53:12.000Z\"",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"print(new Date(NaN), new Date(0)); [new Date(0)]\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "print(new Date(NaN), new Date(0)); [new Date(0)]"
+       }
+      }
+     ],
+     "result": "null \"1970-01-01T00:00:00.000Z\"\n[\"1970-01-01T00:00:00.000Z\"]",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"new Date(2026, 0, 1).getHours()\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "new Date(2026, 0, 1).getHours()"
+       }
+      }
+     ],
+     "result": "0",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"10n ** 20n\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "10n ** 20n"
+       }
+      }
+     ],
+     "result": "100000000000000000000",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"'x'.repeat(2000)\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "'x'.repeat(2000)"
+       }
+      }
+     ],
+     "result": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx …[cut]",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"Promise.resolve(5).then(v => print(v))\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "Promise.resolve(5).then(v => print(v))"
+       }
+      }
+     ],
+     "result": "5",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"function f() {}; f\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "function f() {}; f"
+       }
+      }
+     ],
+     "result": "[function]",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"null\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "null"
+       }
+      }
+     ],
+     "result": "null",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"var q = 1\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "var q = 1"
+       }
+      }
+     ],
+     "result": "(no value)",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"throw new TypeError(\\\"bad\\\")\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "throw new TypeError(\"bad\")"
+       }
+      }
+     ],
+     "result": "Error: TypeError: bad",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": \"(240 - 87\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "(240 - 87"
+       }
+      }
+     ],
+     "result": "Error: SyntaxError: Unexpected end of input",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.lookup\", \"arguments\": {\"query\": \"Liberty Machine\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.lookup",
+       "arguments": {
+        "query": "Liberty Machine"
+       }
+      }
+     ],
+     "result": "[1] The Liberty Machine: That ship is the one whose passport this part began with.\n[2] The Liberty Machine: The fifth office is the smallest and stands over the rest. It holds two books.\n[3] The Liberty Machine: Nothing in the yard prevents a machine from doing a great deal, and everything in it is arranged so that what a machine may not do is decide what the yard is for.",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.lookup\", \"arguments\": {\"query\": \"Hobart\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.lookup",
+       "arguments": {
+        "query": "Hobart"
+       }
+      }
+     ],
+     "result": "no passage found for \"Hobart\"",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.lookup\", \"arguments\": {\"query\": \"zzzzqqq\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.lookup",
+       "arguments": {
+        "query": "zzzzqqq"
+       }
+      }
+     ],
+     "result": "no passage found for \"zzzzqqq\"",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.read_page\", \"arguments\": {}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.read_page",
+       "arguments": {}
+      }
+     ],
+     "result": "there is no page open",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.read_page\", \"arguments\": {\"find\": \"Hobart\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.read_page",
+       "arguments": {
+        "find": "Hobart"
+       }
+      }
+     ],
+     "result": "there is no page open",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.read_page\", \"arguments\": {\"find\": \"nothing at all\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.read_page",
+       "arguments": {
+        "find": "nothing at all"
+       }
+      }
+     ],
+     "result": "there is no page open",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"flights\", \"arguments\": {\"to\": \"Hobart\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "flights",
+       "arguments": {
+        "to": "Hobart"
+       }
+      }
+     ],
+     "result": "Error: no tool named 'flights'",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"internet.news\", \"arguments\": {\"hours\": 8.0}}</tool_call>",
+     "calls": [
+      {
+       "name": "internet.news",
+       "arguments": {
+        "hours": 8.0
+       }
+      }
+     ],
+     "result": "Error: hours must be an integer",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"internet.news\", \"arguments\": {\"hours\": \"8\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "internet.news",
+       "arguments": {
+        "hours": "8"
+       }
+      }
+     ],
+     "result": "Error: hours must be an integer",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.lookup\", \"arguments\": {}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.lookup",
+       "arguments": {}
+      }
+     ],
+     "result": "Error: missing query",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": {\"code\": 1, \"x\": 2}}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": 1,
+        "x": 2
+       }
+      }
+     ],
+     "result": "Error: unknown argument x; code must be a string",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.js\", \"arguments\": \"{\\\"code\\\": \\\"1 + 1\\\"}\"}</tool_call>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "1 + 1"
+       }
+      }
+     ],
+     "result": "2",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>[{\"name\": \"browser.time\", \"arguments\": {}}, {\"name\": \"browser.js\", \"arguments\": {}}]</tool_call>",
+     "calls": [
+      {
+       "name": "browser.time",
+       "arguments": {}
+      },
+      {
+       "name": "browser.js",
+       "arguments": {}
+      }
+     ],
+     "result": "Error: no tool named 'browser.time'",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"function\": \"lookup\", \"args\": {\"query\": \"Thorp\"}}</tool_call>",
+     "calls": [
+      {
+       "name": "lookup",
+       "arguments": {
+        "query": "Thorp"
+       }
+      }
+     ],
+     "result": "Error: no tool named 'lookup'",
+     "arranged": null
+    },
+    {
+     "out": "<tool_call>{\"name\": \"browser.lookup\", \"arguments\": {\"query\": \"x\"}</tool_call>",
+     "calls": [],
+     "result": null,
+     "arranged": null
+    },
+    {
+     "out": "A few lines of arithmetic will do it. {\"name\": \"browser.js\", \"arguments\": {\"code\": \"37 * 41\"}} and more<end>",
+     "calls": [
+      {
+       "name": "browser.js",
+       "arguments": {
+        "code": "37 * 41"
+       }
+      }
+     ],
+     "result": "1517",
+     "arranged": null
+    },
+    {
+     "out": "Bare but not a tool. {\"name\": \"fly\", \"arguments\": {}}<end>",
+     "calls": [],
+     "result": null,
+     "arranged": null
+    },
+    {
+     "out": "<think>no call here</think><answer>just an answer<end>",
+     "calls": [],
+     "result": null,
+     "arranged": null
+    }
+   ]
+  }
+ ],
+ "times": [
+  {
+   "ms": 0,
+   "text": "Thursday 1 January 1970, 10:00, Australia/Brisbane (UTC+10:00)"
+  },
+  {
+   "ms": 1795294392000,
+   "text": "Sunday 22 November 2026, 06:53, Australia/Brisbane (UTC+10:00)"
+  },
+  {
+   "ms": 1796201689189,
+   "text": "Wednesday 2 December 2026, 18:54, Australia/Brisbane (UTC+10:00)"
+  },
+  {
+   "ms": 1798725599000,
+   "text": "Thursday 31 December 2026, 23:59, Australia/Brisbane (UTC+10:00)"
+  },
+  {
+   "ms": 1798725600000,
+   "text": "Friday 1 January 2027, 00:00, Australia/Brisbane (UTC+10:00)"
+  }
+ ],
+ "plain": "G'day \"mate\" - well..."
+}

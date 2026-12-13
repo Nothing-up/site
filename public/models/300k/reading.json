@@ -1,0 +1,149 @@
+{
+ "about": "held out of every lesson; from interval-v1.jsonl's hold split",
+ "items": [
+  {
+   "prompt": "<question>time: 2026-11-17T10:02+08:00\nplace: Australia/Perth\nhour: 10\nask: news this afternoon?",
+   "hours": 0,
+   "tz": "Australia/Perth",
+   "utterance": "news this afternoon?"
+  },
+  {
+   "prompt": "<question>time: 2026-11-10T18:02+08:00\nplace: Australia/Perth\nhour: 18\nask: summarise the last hour",
+   "hours": 1,
+   "tz": "Australia/Perth",
+   "utterance": "summarise the last hour"
+  },
+  {
+   "prompt": "<question>time: 2026-11-16T15:41+11:00\nplace: Australia/Melbourne\nhour: 15\nask: news this afternoon?",
+   "hours": 4,
+   "tz": "Australia/Melbourne",
+   "utterance": "news this afternoon?"
+  },
+  {
+   "prompt": "<question>time: 2026-11-11T12:17+08:00\nplace: Australia/Perth\nhour: 12\nask: what did I miss today?",
+   "hours": 8,
+   "tz": "Australia/Perth",
+   "utterance": "what did I miss today?"
+  },
+  {
+   "prompt": "<question>time: 2026-11-11T04:17+10:00\nplace: Australia/Brisbane\nhour: 4\nask: summarise the the past 16 hours",
+   "hours": 16,
+   "tz": "Australia/Brisbane",
+   "utterance": "summarise the the past 16 hours"
+  },
+  {
+   "prompt": "<question>time: 2026-11-14T10:17+11:00\nplace: Australia/Sydney\nhour: 10\nask: summarise the over the last 24 hours",
+   "hours": 24,
+   "tz": "Australia/Sydney",
+   "utterance": "summarise the over the last 24 hours"
+  },
+  {
+   "prompt": "<question>time: 2026-11-12T02:41+11:00\nplace: Australia/Sydney\nhour: 2\nask: news this afternoon?",
+   "hours": 0,
+   "tz": "Australia/Sydney",
+   "utterance": "news this afternoon?"
+  },
+  {
+   "prompt": "<question>time: 2026-11-17T08:02+10:00\nplace: Australia/Brisbane\nhour: 8\nask: summarise the last hour",
+   "hours": 1,
+   "tz": "Australia/Brisbane",
+   "utterance": "summarise the last hour"
+  },
+  {
+   "prompt": "<question>time: 2026-11-18T14:41+11:00\nplace: Australia/Sydney\nhour: 14\nask: news this afternoon?",
+   "hours": 4,
+   "tz": "Australia/Sydney",
+   "utterance": "news this afternoon?"
+  },
+  {
+   "prompt": "<question>time: 2026-11-15T10:02+11:00\nplace: Australia/Melbourne\nhour: 10\nask: catch me up on last night",
+   "hours": 8,
+   "tz": "Australia/Melbourne",
+   "utterance": "catch me up on last night"
+  },
+  {
+   "prompt": "<question>time: 2026-11-12T18:02+10:00\nplace: Australia/Brisbane\nhour: 18\nask: anything all day?",
+   "hours": 16,
+   "tz": "Australia/Brisbane",
+   "utterance": "anything all day?"
+  },
+  {
+   "prompt": "<question>time: 2026-11-17T00:02+10:30\nplace: Australia/Adelaide\nhour: 0\nask: give me yesterday's news",
+   "hours": 24,
+   "tz": "Australia/Adelaide",
+   "utterance": "give me yesterday's news"
+  },
+  {
+   "prompt": "<question>time: 2026-11-12T00:17+10:00\nplace: Australia/Brisbane\nhour: 0\nask: what did I miss overnight?",
+   "hours": 0,
+   "tz": "Australia/Brisbane",
+   "utterance": "what did I miss overnight?"
+  },
+  {
+   "prompt": "<question>time: 2026-11-11T13:17+11:00\nplace: Australia/Sydney\nhour: 13\nask: any news in the past hour?",
+   "hours": 1,
+   "tz": "Australia/Sydney",
+   "utterance": "any news in the past hour?"
+  },
+  {
+   "prompt": "<question>time: 2026-11-17T06:41+11:00\nplace: Australia/Sydney\nhour: 6\nask: what did I miss this morning?",
+   "hours": 4,
+   "tz": "Australia/Sydney",
+   "utterance": "what did I miss this morning?"
+  },
+  {
+   "prompt": "<question>time: 2026-11-15T18:41+11:00\nplace: Australia/Sydney\nhour: 18\nask: what did I miss today?",
+   "hours": 8,
+   "tz": "Australia/Sydney",
+   "utterance": "what did I miss today?"
+  },
+  {
+   "prompt": "<question>time: 2026-11-11T21:02+11:00\nplace: Australia/Sydney\nhour: 21\nask: give me the whole day's news",
+   "hours": 16,
+   "tz": "Australia/Sydney",
+   "utterance": "give me the whole day's news"
+  },
+  {
+   "prompt": "<question>time: 2026-11-17T02:17+10:00\nplace: Australia/Brisbane\nhour: 2\nask: summarise the over the past 24 hours",
+   "hours": 24,
+   "tz": "Australia/Brisbane",
+   "utterance": "summarise the over the past 24 hours"
+  },
+  {
+   "prompt": "<question>time: 2026-11-13T06:17+08:00\nplace: Australia/Perth\nhour: 6\nask: anything this week?",
+   "hours": 0,
+   "tz": "Australia/Perth",
+   "utterance": "anything this week?"
+  },
+  {
+   "prompt": "<question>time: 2026-11-10T16:02+11:00\nplace: Australia/Melbourne\nhour: 16\nask: what happened in the last hour?",
+   "hours": 1,
+   "tz": "Australia/Melbourne",
+   "utterance": "what happened in the last hour?"
+  },
+  {
+   "prompt": "<question>time: 2026-11-12T17:41+10:30\nplace: Australia/Adelaide\nhour: 17\nask: news since dinner?",
+   "hours": 4,
+   "tz": "Australia/Adelaide",
+   "utterance": "news since dinner?"
+  },
+  {
+   "prompt": "<question>time: 2026-11-16T08:17+10:00\nplace: Australia/Brisbane\nhour: 8\nask: anything all day?",
+   "hours": 8,
+   "tz": "Australia/Brisbane",
+   "utterance": "anything all day?"
+  },
+  {
+   "prompt": "<question>time: 2026-11-18T03:41+08:00\nplace: Australia/Perth\nhour: 3\nask: give me the news from the the last 16 hours",
+   "hours": 16,
+   "tz": "Australia/Perth",
+   "utterance": "give me the news from the the last 16 hours"
+  },
+  {
+   "prompt": "<question>time: 2026-11-17T22:41+08:00\nplace: Australia/Perth\nhour: 22\nask: what happened in the last day?",
+   "hours": 24,
+   "tz": "Australia/Perth",
+   "utterance": "what happened in the last day?"
+  }
+ ]
+}

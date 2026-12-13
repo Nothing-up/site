@@ -1,0 +1,13 @@
+---
+// The Library as the lab reads it (12 December 2026): what the ships read now, the languages, and the working lists
+// voyages have read or are scored on. This is the page /library was before the Library opened on its wings.
+import Layout from '../../layouts/Layout.astro';
+import Library from '../../components/islands/Library';
+import Reader from '../../components/Reader.astro';
+---
+<Layout carved title="The lab's view of the Library — Nothing Up">
+  <main id="main-content">
+    <Library client:load initialPath="/library" />
+  </main>
+  <Reader />
+</Layout>

@@ -1,0 +1,297 @@
+/* The New here page (16 November): the book, the training, the Culture and the two goals. Tokens only. */
+
+/* a jump into either panel lands under the pinned row, not beneath it (the row pins at ~93px on a
+   desktop and ~130px on a phone, and is ~45px tall) */
+#the-tour, #the-book, #the-training, #the-culture, #the-two-goals, #learn-and-build, #read, #build, #explore, #your-country, #build-ladder, #risk-australia { scroll-margin-top: 150px; }
+
+.newherelead {
+  max-width: 74ch;
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: var(--fs-lg);
+  line-height: 1.55;
+}
+
+.newhere {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.newhere .panel { min-width: 0; }
+.newhere .panel p { line-height: 1.55; }
+.newhere .panel p b { color: var(--text); }
+
+/* the book (BookHero, islands/Book.tsx): its own styles are first-cards.css; inside a panel it takes the panel's width */
+.newhere #the-book { grid-column: 1 / -1; }
+.newhere #the-book .bookhero { max-width: none; gap: 22px; margin-top: 8px; }
+/* the cover narrower than the book page's own; below 640px first-cards.css stacks it over the words */
+@media (min-width: 641px) { .newhere #the-book .bookhero { grid-template-columns: minmax(120px, 190px) minmax(0, 1fr); } }
+.newhere #the-book .bookstand { font-size: var(--fs-md); }
+.newhere #the-book .booktitle { font-size: 1.5rem; }
+/* the book's doors are buttons: keep their ink, not `main a`'s blue */
+main #the-book .bookacts a.inline-flex { color: var(--muted); text-decoration: none; }
+main #the-book .bookacts a.inline-flex:hover { color: var(--accent); }
+main #the-book .bookacts a.inline-flex.bg-primary, main #the-book .bookacts a.inline-flex.bg-primary:hover { color: var(--bg); font-weight: var(--fw-semi); }
+
+.newhereacts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+.newheresteps {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-inline-start: 1.25em;
+  color: var(--muted);
+  font-size: var(--fs-md);
+  line-height: 1.5;
+}
+.newheresteps li::marker { color: var(--accent); font-weight: var(--fw-semi); }
+.newheresteps b { color: var(--text); }
+main .newhere .newheresteps a { color: var(--accent); }
+
+/* the training piece's door (16 November), under the tour's steps */
+.newheremore { margin: 12px 0 0; color: var(--muted); font-size: var(--fs-md); line-height: 1.5; }
+.newheremore b { color: var(--text); }
+main .newhere .newheremore a { color: var(--accent); }
+
+/* `main a` is blue; the page's buttons keep the site's tones. */
+main .newhere a.inline-flex { color: var(--muted); text-decoration: none; }
+main .newhere a.inline-flex:hover { color: var(--accent); }
+main .newhere a.inline-flex.bg-primary,
+main .newhere a.inline-flex.bg-primary:hover { color: var(--bg); font-weight: var(--fw-semi); }
+
+/* the learning door (19 November): the Overview opens on the journey from learning to building your own model.
+   A carved door (.bay.pad.field) spanning the row; its title and sentence are cut in the display face. */
+.newheredoor { display: flex; flex-direction: column; gap: 10px; min-width: 0; height: 100%; }
+.newheredoor .doorkicker {
+  margin: 0; color: var(--brass); font-family: var(--display); font-size: var(--fs-md);
+  font-variant-caps: all-small-caps; letter-spacing: .14em;
+}
+.newheredoor h2 {
+  margin: 0; color: var(--text); font-family: var(--display); font-size: var(--fs-2xl);
+  font-weight: var(--fw-medium); line-height: 1.12;
+}
+.newheredoor p:not(.doorkicker) { margin: 0; color: var(--cream-2, var(--muted)); font-family: var(--display); font-size: var(--fs-lg); line-height: 1.45; }
+.newheredoor .newhereacts { margin-top: auto; padding-top: 6px; }
+.newhere { align-items: stretch; }
+.newhere .panel { align-self: start; }
+
+.newhere .full { grid-column: 1 / -1; }
+
+@media (max-width: 900px) {
+  .newhere { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) {
+  #the-tour, #the-book, #the-training, #the-culture, #the-two-goals, #learn-and-build { scroll-margin-top: 195px; }
+}
+
+/* the three doors (20 November): read, build, explore, a carved door each, in one row; stacked below 900px */
+.newheredoors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.newheredoors .newheredoor h2 { font-size: var(--fs-xl); }
+.newheredoors .doorkicker { display: flex; align-items: baseline; gap: 8px; }
+.newheredoors .doorkicker .platenum { font-size: var(--fs-md); }
+/* highlight the door when targeted by a hash link such as /new-here#build */
+.newheredoor:target {
+  border-color: var(--brass-hi, var(--accent));
+  box-shadow: 0 0 0 1px var(--brass-hi, var(--accent)), 0 10px 28px color-mix(in srgb, var(--brass, var(--accent)) 18%, transparent);
+}
+@media (max-width: 1040px) { .newheredoors { grid-template-columns: minmax(0, 1fr); } }
+
+/* interactive country snapshot on /new-here (30 November) */
+.nhcountry { display: grid; gap: 14px; }
+.nhcountry-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 18px; }
+.nhcountry-head h2 { margin: 2px 0 0; }
+.nhcountry-pick { display: grid; gap: 4px; font-size: var(--fs-xs); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.nhcountry-pick :is(select,[data-slot="select-trigger"]) {
+  min-width: 200px; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--r-sm);
+  background: var(--bg); color: var(--text); font: inherit; font-size: var(--fs-sm); text-transform: none; letter-spacing: 0;
+}
+.nhcountry-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.nhcountry-chips .qchip.ison { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.nhcountry-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.nhcountry-stat {
+  display: grid; gap: 3px; align-content: start;
+  padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--raise);
+}
+.nhcountry-k { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.nhcountry-v { font-size: var(--fs-lg); font-weight: var(--fw-semi); color: var(--text); }
+.nhcountry-sub { font-size: var(--fs-xs); color: var(--muted); }
+.nhcountry-lead { margin: 0; font-size: var(--fs-md); color: var(--muted); line-height: 1.55; max-width: 78ch; }
+@media (max-width: 860px) { .nhcountry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .nhcountry-grid { grid-template-columns: 1fr; } }
+
+/* 3-rung build ladder & Risk Australia callout */
+.nhladder { display: grid; gap: 12px; margin-top: 10px; }
+.nhrung {
+  display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 10px; align-items: start;
+  padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--raise);
+}
+.nhrung-n { color: var(--accent); font-weight: var(--fw-semi); font-variant-numeric: tabular-nums; font-size: var(--fs-md); }
+.nhrung h3 { margin: 0 0 4px; font-size: var(--fs-md); color: var(--text); }
+.nhrung p { margin: 0 0 6px; font-size: var(--fs-sm); color: var(--muted); line-height: 1.5; }
+.nhrung a { font-size: var(--fs-sm); color: var(--accent); text-decoration: none; font-weight: var(--fw-semi); }
+.nhrung a:hover { text-decoration: underline; }
+
+.nhrisk { border-inline-start: 3px solid var(--accent); }
+.nhrisk-list { margin: 8px 0 12px; padding-inline-start: 1.25em; color: var(--muted); font-size: var(--fs-sm); line-height: 1.55; }
+.nhrisk-list li { margin-bottom: 6px; }
+.nhrisk-list b { color: var(--text); }
+
+/* 4 scannable safety & provenance proof cards */
+.nhproofgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
+.nhproof {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--raise);
+}
+.nhproof h3 { margin: 0; font-size: var(--fs-md); color: var(--text); }
+.nhproof p { margin: 0; font-size: var(--fs-sm); color: var(--muted); line-height: 1.5; }
+.nhproof a { margin-top: auto; font-size: var(--fs-sm); color: var(--accent); text-decoration: none; font-weight: var(--fw-semi); }
+.nhproof a:hover { text-decoration: underline; }
+.nhprooflinks { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px 12px; }
+@media (max-width: 1040px) { .nhproofgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .nhproofgrid { grid-template-columns: 1fr; } }
+
+/* the Culture's own page (20 November, /new-here/culture): the homage, the permission, the compass, the borrowings */
+.nhculture { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; align-items: start; }
+.nhculture > .panel { grid-column: 1 / -1; min-width: 0; }
+#the-books, #the-compass, #borrowed, #the-look, #permission { scroll-margin-top: 150px; }
+.nhcultlead { display: flex; flex-direction: column; gap: 10px; height: 100%; }
+.nhcultlead .doorkicker { display: flex; align-items: baseline; gap: 8px; margin: 0; color: var(--brass); font-family: var(--display);
+  font-size: var(--fs-md); font-variant-caps: all-small-caps; letter-spacing: .14em; }
+.nhcultlead h2 { margin: 0; font-family: var(--display); font-size: var(--fs-3xl); font-weight: var(--fw-medium); line-height: 1.1; color: var(--text); }
+.nhcultlead p:not(.doorkicker) { margin: 0; font-family: var(--display); font-size: var(--fs-lg); line-height: 1.5; color: var(--cream-2, var(--muted)); }
+.nhcultlead .newhereacts { margin-top: auto; padding-top: 6px; }
+/* the permission: said plainly, a dashed frame, as a sealed wing's label is */
+.nhpermission { border-style: dashed; height: 100%; }
+.nhpermission h2 { font-size: var(--fs-2xl); margin-bottom: 10px; }
+.nhpermission p { margin: 0 0 10px; line-height: 1.55; }
+.nhpermission p b { color: var(--text); }
+/* the compass: an article a row, its echo in the display face */
+.nhcompass { display: grid; gap: 0; margin: 4px 0 0; padding: 0; list-style: none; }
+.nhcompass li { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); column-gap: 18px; padding: 12px 0; background: var(--incised); }
+.nhcompass li:first-child { background: none; }
+.nhcompass .smallcaps { grid-column: 1; font-size: var(--fs-md); }
+.nhcompass b { grid-column: 1; font-family: var(--display); font-size: var(--fs-lg); font-weight: var(--fw-medium); color: var(--text); }
+.nhcompass p { grid-column: 2; grid-row: 1 / span 2; margin: 0; font-family: var(--display); font-size: var(--fs-lg); line-height: 1.5; color: var(--cream-2, var(--muted)); }
+/* what we borrowed: a ledger, our name and its source */
+.nhborrowed { display: grid; margin: 4px 0 0; }
+.nhborrowed > div { display: grid; grid-template-columns: 13em minmax(0, 1fr); column-gap: 18px; padding: 8px 0; background: var(--incised); }
+.nhborrowed > div:first-child { background: none; }
+.nhborrowed dt { font-family: var(--display); font-size: var(--fs-lg); font-weight: var(--fw-medium); }
+.nhborrowed dd { margin: 0; color: var(--muted); line-height: 1.5; }
+main .nhborrowed dt a { color: var(--text); text-decoration: none; transition: color var(--t-field) var(--ease-field); }
+main .nhborrowed dt a:hover { color: var(--brass-glow); }
+main .nhculture a.inline-flex { color: var(--muted); text-decoration: none; }
+main .nhculture a.inline-flex:hover { color: var(--accent); }
+main .nhculture a.inline-flex.bg-primary, main .nhculture a.inline-flex.bg-primary:hover { color: var(--bg); font-weight: var(--fw-semi); }
+@media (max-width: 900px) { .nhculture { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) {
+  .nhcompass li, .nhborrowed > div { grid-template-columns: minmax(0, 1fr); }
+  .nhcompass p { grid-column: 1; grid-row: auto; margin-top: 4px; }
+}
+
+/* The Culture series gallery (25 November, /new-here/culture): ten scenes, one from each book, with Amazon links */
+.nhbooks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 12px;
+}
+.nhbook {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--panel);
+  transition: border-color var(--t-field) var(--ease-field);
+}
+.nhbook:hover, .nhbook:focus-within { border-color: var(--brass-dim, var(--accent)); }
+.nhbookplate {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--black);
+}
+.nhbookplate::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, transparent 58%, var(--panel)),
+    radial-gradient(ellipse at 50% 45%, transparent 55%, color-mix(in srgb, var(--black) 55%, transparent));
+}
+.nhbookart {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (hover: hover) {
+  .nhbookart { filter: brightness(.86) saturate(.92); transition: filter var(--t-field) var(--ease-field); }
+  .nhbook:hover .nhbookart, .nhbook:focus-within .nhbookart { filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nhbook, .nhbookart { transition: none; }
+}
+.nhbookbody {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 16px 14px;
+  min-width: 0;
+}
+.nhbookkicker {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  color: var(--brass);
+  font-family: var(--display);
+  font-size: var(--fs-sm);
+  font-variant-caps: all-small-caps;
+  letter-spacing: .12em;
+}
+.nhbookbody h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-medium);
+  font-style: italic;
+  line-height: 1.18;
+}
+main .nhbookbody h3 a {
+  color: var(--text);
+  text-decoration: none;
+  transition: color var(--t-field) var(--ease-field);
+}
+main .nhbookbody h3 a:hover { color: var(--brass-glow, var(--accent)); }
+.nhbookscene {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-md);
+  line-height: 1.5;
+}
+main .nhbooklink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: auto;
+  padding-top: 6px;
+  color: var(--brass, var(--accent));
+  font-size: var(--fs-sm);
+  text-decoration: none;
+  letter-spacing: .04em;
+  transition: color var(--t-field) var(--ease-field);
+}
+main .nhbooklink:hover { color: var(--brass-glow, var(--text)); text-decoration: underline; }
+@media (max-width: 780px) {
+  .nhbooks { grid-template-columns: minmax(0, 1fr); }
+}

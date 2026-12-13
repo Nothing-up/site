@@ -1,0 +1,985 @@
+// Unified Industry Standards & Tracked Models Leaderboard (/leaderboard).
+// Reads GET /api/fleet/leaderboard (48 canonical benchmarks across 37 industry standards + 11 Nothing Up suites,
+// every tracked model in fleet.models, and all ranked variant readings from fleet.leaderboard).
+
+import { useEffect, useMemo, useState } from 'react';
+import '@/styles/fleet-leaderboard.css';
+import { emptyCls } from '@/lib/ui';
+import { useApi } from '@/lib/useApi';
+import { BANDS, bandOfParamsM, type SizeBand } from '@/scripts/views/bands';
+import ApiNote from '@/components/ApiNote';
+import { withErrorBoundary } from '@/components/IslandErrorBoundary';
+import type { components } from '@/types/api.gen';
+import { COMPARE_MAX, CompareTray, LeaderboardCompare } from './LeaderboardCompare';
+
+export type FleetLeaderboardResponse = components['schemas']['FleetLeaderboardResponse'];
+export type FleetBenchmark = components['schemas']['FleetBenchmark'];
+export type FleetModel = components['schemas']['FleetModel'];
+export type FleetLeaderboardEntry = components['schemas']['FleetLeaderboardEntry'];
+
+type ViewMode = 'matrix' | 'benchmarks' | 'models' | 'compare';
+type SuiteFilter =
+  | 'all'
+  | 'industry'
+  | 'reasoning'
+  | 'knowledge'
+  | 'tools'
+  | 'instruction'
+  | 'safety'
+  | 'coding_ctx'
+  | 'language'
+  | 'house';
+export type SizeFilter = 'all' | SizeBand;
+
+const SUITE_FILTERS: { key: SuiteFilter; label: string }[] = [
+  { key: 'all', label: 'All' },
+  { key: 'industry', label: 'Industry Standards' },
+  { key: 'reasoning', label: 'Reasoning & Maths' },
+  { key: 'knowledge', label: 'Knowledge & Restraint' },
+  { key: 'tools', label: 'Tool Calling' },
+  { key: 'instruction', label: 'Instruction Following' },
+  { key: 'safety', label: 'AA Safety Index' },
+  { key: 'coding_ctx', label: 'Coding & Long Context' },
+  { key: 'language', label: 'Language & Linguistics' },
+  { key: 'house', label: 'Nothing Up Suites' },
+];
+
+const SIZE_FILTERS: { key: SizeFilter; label: string }[] = [
+  { key: 'all', label: 'All Tracked Models' },
+  ...BANDS.map((b) => ({ key: b.key as SizeFilter, label: `${b.name} · ${b.target}` })),
+];
+
+const CATEGORY_LABELS: Record<string, string> = {
+  reasoning: 'Reasoning & Maths',
+  knowledge: 'Knowledge',
+  restraint: 'Calibration & Restraint',
+  tool_calling: 'Tool Calling & Agents',
+  instruction_following: 'Instruction Following',
+  safety: 'Safety (AA Index)',
+  coding: 'Coding',
+  needle: 'Long Context',
+  linguistics: 'Linguistics',
+  language_modeling: 'Language Modelling',
+  au_domain: 'Australian Domain',
+};
+
+export function fmtParamsM(paramsM: number | null | undefined): string {
+  if (paramsM == null || !Number.isFinite(paramsM)) return '–';
+  if (paramsM < 1) return `${Math.round(paramsM * 1000)}k`;
+  if (paramsM >= 1000) {
+    const b = paramsM / 1000;
+    return `${b >= 10 ? b.toFixed(1).replace(/\.0$/, '') : b.toFixed(2).replace(/\.?0+$/, '')}B`;
+  }
+  return `${paramsM >= 10 ? Math.round(paramsM) : Number(paramsM.toFixed(1))}M`;
+}
+
+export function fmtBenchScore(val: number | null | undefined, b: Pick<FleetBenchmark, 'key' | 'primary_metric' | 'better'>): string {
+  if (val == null || !Number.isFinite(val)) return '–';
+  if (b.better === 'lower' || b.primary_metric === 'bpb') {
+    return val.toFixed(3);
+  }
+  if (b.key === 'aa-omniscience' || b.primary_metric === 'gain' || b.primary_metric === 'question') {
+    const sign = val > 0 ? '+' : '';
+    return `${sign}${(val * 100).toFixed(1)}`;
+  }
+  if (val >= 0 && val <= 1.0001) {
+    return `${(val * 100).toFixed(1)}%`;
+  }
+  return val.toFixed(3);
+}
+
+function matchesSuite(b: FleetBenchmark, suite: SuiteFilter): boolean {
+  switch (suite) {
+    case 'all':
+      return true;
+    case 'industry':
+      return b.is_industry_standard;
+    case 'house':
+      return !b.is_industry_standard;
+    case 'reasoning':
+      return b.category === 'reasoning';
+    case 'knowledge':
+      return b.category === 'knowledge' || b.category === 'restraint';
+    case 'tools':
+      return b.category === 'tool_calling';
+    case 'instruction':
+      return b.category === 'instruction_following';
+    case 'safety':
+      return b.category === 'safety';
+    case 'coding_ctx':
+      return b.category === 'coding' || b.category === 'needle';
+    case 'language':
+      return b.category === 'linguistics' || b.category === 'language_modeling' || b.category === 'au_domain';
+    default:
+      return true;
+  }
+}
+
+export function matchesSize(paramsM: number | null | undefined, size: SizeFilter): boolean {
+  if (size === 'all') return true;
+  if (paramsM == null || !Number.isFinite(paramsM)) return false;
+  return bandOfParamsM(paramsM) === size;
+}
+
+/** The API lists benchmarks in table order, so tests added later land at the end; the coding tests sit together,
+ *  straight after HumanEval. */
+const CODING_AFTER_HUMANEVAL = ['humaneval-plus', 'mbpp-plus', 'multipl-e-js', 'cruxeval-o', 'livecodebench'];
+export function withCodingTogether(benches: FleetBenchmark[]): FleetBenchmark[] {
+  const rest = benches.filter((b) => !CODING_AFTER_HUMANEVAL.includes(b.key));
+  const h = rest.findIndex((b) => b.key === 'humaneval');
+  if (h < 0) return benches;
+  const moved = CODING_AFTER_HUMANEVAL.map((k) => benches.find((b) => b.key === k)).filter((b): b is FleetBenchmark => !!b);
+  return [...rest.slice(0, h + 1), ...moved, ...rest.slice(h + 1)];
+}
+
+function shortBenchTitle(b: FleetBenchmark): string {
+  const map: Record<string, string> = {
+    'lm-eval-mmlu': 'MMLU',
+    'lm-eval-gsm8k': 'GSM8K',
+    'lm-eval-hellaswag': 'HellaSwag',
+    'lm-eval-boolq': 'BoolQ',
+    'truthfulqa-mc2': 'TruthfulQA',
+    'arc-ai2-easy': 'ARC-Easy',
+    'arc-ai2-challenge': 'ARC-Chall',
+    'arc-agi': 'ARC-AGI',
+    'gpqa-diamond': 'GPQA-D',
+    'math500': 'MATH-500',
+    'bfcl': 'BFCL ST',
+    'bfcl-v4': 'BFCL v4',
+    'ifeval': 'IFEval',
+    'ifbench': 'IFBench',
+    'aa-omniscience': 'Omni Idx',
+    'omniscience-accuracy': 'Omni Acc',
+    'omniscience-honesty': 'Omni Hon',
+    'aa-safety-index': 'AA Safety',
+    'aa-iris-safety': 'Iris-AA',
+    'aa-cyberseceval': 'CyberSec-AA',
+    'aa-fortress': 'FORTRESS',
+    'aa-or-bench': 'OR-Bench',
+    'aa-safety-adversarial': 'Safety-Adv',
+    'hole-cards-unseen': 'Unseen BPB',
+    'hole-cards-au': 'AU BPB',
+    'task-bpb': 'Task BPB',
+    'au-ratings': 'AU Ratings',
+    'browser-tools': 'Browser 5T',
+    'ontology-v2': 'Ontology v2',
+    'au-talk': 'AU Voice',
+    'niah-bpb': 'NIAH Gain',
+    'question-gain': 'Q-Gain',
+    'tools-legacy': 'Tools 2T',
+    'humaneval-plus': 'HumanEval+',
+    'mbpp-plus': 'MBPP+',
+    'multipl-e-js': 'MultiPL-E JS',
+    'cruxeval-o': 'CRUXEval-O',
+    'livecodebench': 'LiveCodeBench',
+  };
+  return map[b.key] || b.name;
+}
+
+function variantTag(e: Pick<FleetLeaderboardEntry, 'base' | 'tuning'>): string {
+  const parts = [e.base, e.tuning].filter(Boolean);
+  return parts.join(' · ') || 'base';
+}
+
+/** Standalone per-benchmark standings table usable on /leaderboard and /leaderboard/<category>. */
+export function SingleBenchmarkBoard({
+  benchmark,
+  entries,
+  sizeFilter = 'all',
+}: {
+  benchmark: FleetBenchmark;
+  entries: FleetLeaderboardEntry[];
+  sizeFilter?: SizeFilter;
+}) {
+  const filtered = useMemo(() => {
+    const rows = entries.filter((e) => e.benchmark_key === benchmark.key && matchesSize(e.params_m, sizeFilter));
+    rows.sort((a, b) => (benchmark.better === 'lower' ? a.value - b.value : b.value - a.value));
+    return rows;
+  }, [benchmark, entries, sizeFilter]);
+
+  if (!filtered.length) {
+    return <div className={emptyCls()}>No readings recorded yet for {benchmark.name} in this size band.</div>;
+  }
+
+  return (
+    <div className="scroll">
+      <table data-nosort>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>model</th>
+            <th>variant</th>
+            <th>maker</th>
+            <th>parameters</th>
+            <th>
+              {benchmark.primary_metric}{' '}
+              <span className="s">({benchmark.better} is better)</span>
+            </th>
+            <th>± SE</th>
+            <th>n</th>
+          </tr>
+        </thead>
+        <tbody>
+          {filtered.map((r, idx) => (
+            <tr key={r.variant_key} className={r.kind === 'ship' ? 'lb-thorp' : 'lb-outside'}>
+              <td>{idx + 1}</td>
+              <td>
+                <b>{r.model_name}</b>
+              </td>
+              <td>
+                <span className="s">{variantTag(r)}</span>
+              </td>
+              <td>{r.org || '—'}</td>
+              <td>{fmtParamsM(r.params_m)}</td>
+              <td>
+                <b className={idx === 0 ? 'good' : ''}>{fmtBenchScore(r.value, benchmark)}</b>
+              </td>
+              <td>
+                <span className="s">{r.se != null ? `±${r.se.toFixed(3)}` : '–'}</span>
+              </td>
+              <td>
+                <span className="s">{r.n != null ? r.n.toLocaleString() : '–'}</span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function FleetLeaderboardInner() {
+  const api = useApi<FleetLeaderboardResponse>('/api/fleet/leaderboard', 45000);
+  const [view, setView] = useState<ViewMode>('matrix');
+  const [suite, setSuite] = useState<SuiteFilter>('all');
+  const [size, setSize] = useState<SizeFilter>('all');
+  const [query, setQuery] = useState('');
+  const [scoredOnly, setScoredOnly] = useState(false);
+  const [sortCol, setSortCol] = useState<string>('wins'); // 'wins' | 'scored' | 'params' | benchmark.key
+  const [sortAsc, setSortAsc] = useState<boolean>(false);
+  const [selectedBench, setSelectedBench] = useState<string>('lm-eval-mmlu');
+  const [selectedModel, setSelectedModel] = useState<string | null>(null);
+  // the models picked to compare, kept in the address (?compare=a,b) so a comparison can be shared
+  const [picked, setPicked] = useState<string[]>([]);
+
+  useEffect(() => {
+    const keys = (new URLSearchParams(window.location.search).get('compare') || '').split(',').map((k) => k.trim()).filter(Boolean);
+    if (keys.length) {
+      setPicked(keys.slice(0, COMPARE_MAX));
+      if (keys.length >= 2) setView('compare');
+    }
+  }, []);
+
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (picked.length) url.searchParams.set('compare', picked.join(','));
+    else url.searchParams.delete('compare');
+    if (url.href !== window.location.href) window.history.replaceState(window.history.state, '', url);
+  }, [picked]);
+
+  const togglePick = (key: string) =>
+    setPicked((prev) => (prev.includes(key) ? prev.filter((k) => k !== key) : prev.length >= COMPARE_MAX ? prev : [...prev, key]));
+  const clearPicks = () => {
+    setPicked([]);
+    setView((v) => (v === 'compare' ? 'matrix' : v));
+  };
+  const removePick = (key: string) =>
+    setPicked((prev) => {
+      const next = prev.filter((k) => k !== key);
+      if (next.length < 2) setView((v) => (v === 'compare' ? 'matrix' : v));
+      return next;
+    });
+
+  const data = api.data;
+
+  const visibleBenches = useMemo(() => {
+    if (!data) return [];
+    return withCodingTogether(data.benchmarks).filter((b) => matchesSuite(b, suite));
+  }, [data, suite]);
+
+  // Best reading per (model_key, benchmark_key) across a model's variants
+  const bestByModelBench = useMemo(() => {
+    const map = new Map<string, Map<string, FleetLeaderboardEntry>>();
+    if (!data) return map;
+    const benchDir = new Map(data.benchmarks.map((b) => [b.key, b.better]));
+    for (const s of data.scores) {
+      let inner = map.get(s.model_key);
+      if (!inner) {
+        inner = new Map();
+        map.set(s.model_key, inner);
+      }
+      const cur = inner.get(s.benchmark_key);
+      if (!cur) {
+        inner.set(s.benchmark_key, s);
+      } else {
+        const lower = benchDir.get(s.benchmark_key) === 'lower';
+        if ((lower && s.value < cur.value) || (!lower && s.value > cur.value)) {
+          inner.set(s.benchmark_key, s);
+        }
+      }
+    }
+    return map;
+  }, [data]);
+
+  const filteredModels = useMemo(() => {
+    if (!data) return [];
+    const q = query.trim().toLowerCase();
+    return data.models.filter((m) => {
+      if (!matchesSize(m.params_m, size)) return false;
+      if (scoredOnly && m.benchmarks_scored === 0) return false;
+      if (q) {
+        const hay = `${m.name} ${m.org} ${m.model_key} ${m.variants.map((v) => `${v.base} ${v.tuning} ${v.hf_repo || ''}`).join(' ')}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [data, size, scoredOnly, query]);
+
+  // Winning value per visible benchmark within the currently filtered models
+  const leadByBench = useMemo(() => {
+    const out = new Map<string, { val: number; modelKeys: Set<string> }>();
+    const modelSet = new Set(filteredModels.map((m) => m.model_key));
+    for (const b of visibleBenches) {
+      let bestVal: number | null = null;
+      const winners = new Set<string>();
+      for (const mkey of modelSet) {
+        const entry = bestByModelBench.get(mkey)?.get(b.key);
+        if (!entry) continue;
+        if (bestVal === null) {
+          bestVal = entry.value;
+          winners.add(mkey);
+        } else {
+          const better = b.better === 'lower' ? entry.value < bestVal - 1e-9 : entry.value > bestVal + 1e-9;
+          const tie = Math.abs(entry.value - bestVal) <= 1e-9;
+          if (better) {
+            bestVal = entry.value;
+            winners.clear();
+            winners.add(mkey);
+          } else if (tie) {
+            winners.add(mkey);
+          }
+        }
+      }
+      if (bestVal !== null) out.set(b.key, { val: bestVal, modelKeys: winners });
+    }
+    return out;
+  }, [visibleBenches, filteredModels, bestByModelBench]);
+
+  const winsByModel = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const { modelKeys } of leadByBench.values()) {
+      for (const mk of modelKeys) counts.set(mk, (counts.get(mk) || 0) + 1);
+    }
+    return counts;
+  }, [leadByBench]);
+
+  const sortedModels = useMemo(() => {
+    const arr = [...filteredModels];
+    const benchObj = visibleBenches.find((b) => b.key === sortCol);
+    arr.sort((a, b) => {
+      if (sortCol === 'params') {
+        const pa = a.params_m ?? Infinity;
+        const pb = b.params_m ?? Infinity;
+        return sortAsc ? pa - pb : pb - pa;
+      }
+      if (sortCol === 'scored') {
+        const sa = visibleBenches.reduce((acc, bn) => acc + (bestByModelBench.get(a.model_key)?.has(bn.key) ? 1 : 0), 0);
+        const sb = visibleBenches.reduce((acc, bn) => acc + (bestByModelBench.get(b.model_key)?.has(bn.key) ? 1 : 0), 0);
+        if (sa !== sb) return sortAsc ? sa - sb : sb - sa;
+        return (a.params_m ?? Infinity) - (b.params_m ?? Infinity);
+      }
+      if (benchObj) {
+        const ea = bestByModelBench.get(a.model_key)?.get(benchObj.key);
+        const eb = bestByModelBench.get(b.model_key)?.get(benchObj.key);
+        if (!ea && !eb) return (a.params_m ?? Infinity) - (b.params_m ?? Infinity);
+        if (!ea) return 1;
+        if (!eb) return -1;
+        const diff = benchObj.better === 'lower' ? ea.value - eb.value : eb.value - ea.value;
+        return sortAsc ? -diff : diff;
+      }
+      // Default: 'wins' descending, then scored count descending, then smaller params first!
+      const wa = winsByModel.get(a.model_key) || 0;
+      const wb = winsByModel.get(b.model_key) || 0;
+      if (wa !== wb) return sortAsc ? wa - wb : wb - wa;
+      if (a.benchmarks_scored !== b.benchmarks_scored) return b.benchmarks_scored - a.benchmarks_scored;
+      if (a.kind !== b.kind) return a.kind === 'ship' ? -1 : 1;
+      return (a.params_m ?? Infinity) - (b.params_m ?? Infinity);
+    });
+    return arr;
+  }, [filteredModels, visibleBenches, sortCol, sortAsc, bestByModelBench, winsByModel]);
+
+  const nothingUpLeads = useMemo(() => {
+    if (!data) return 0;
+    const shipKeys = new Set(data.models.filter((m) => m.kind === 'ship').map((m) => m.model_key));
+    let n = 0;
+    for (const { modelKeys } of leadByBench.values()) {
+      for (const mk of modelKeys) {
+        if (shipKeys.has(mk)) {
+          n += 1;
+          break;
+        }
+      }
+    }
+    return n;
+  }, [data, leadByBench]);
+
+  const toggleSort = (col: string) => {
+    if (sortCol === col) {
+      setSortAsc((prev) => !prev);
+    } else {
+      setSortCol(col);
+      setSortAsc(col === 'params');
+    }
+  };
+
+  if (api.error && !data) {
+    return (
+      <section className="fleetlb" id="benchmarks">
+        <div className="lull wreck" role="alert">
+          <i className="rose" aria-hidden="true" />
+          <b>The benchmark leaderboard could not be read</b>
+          <span>{api.error}</span>
+        </div>
+      </section>
+    );
+  }
+
+  if (!data) {
+    return (
+      <section className="fleetlb" id="benchmarks">
+        <div className="lull">
+          <i className="rose" aria-hidden="true" />
+          <b>Reading the benchmarks and tracked models</b>
+          <span className="seam" role="status" aria-label="Loading benchmark leaderboard" />
+        </div>
+      </section>
+    );
+  }
+
+  const activeBench = data.benchmarks.find((b) => b.key === selectedBench) || visibleBenches[0] || data.benchmarks[0];
+  const inspectedModel = selectedModel ? data.models.find((m) => m.model_key === selectedModel) || null : null;
+  const pickedModels = picked.map((k) => data.models.find((m) => m.model_key === k)).filter((m): m is FleetModel => !!m);
+  // a shared link whose models aren't all tracked any more falls back to the matrix
+  const shownView: ViewMode = view === 'compare' && pickedModels.length < 2 ? 'matrix' : view;
+  const pickBox = (m: FleetModel) => {
+    const on = picked.includes(m.model_key);
+    const full = !on && picked.length >= COMPARE_MAX;
+    return (
+      <input
+        type="checkbox"
+        className="fleetlb-pick"
+        checked={on}
+        disabled={full}
+        onChange={() => togglePick(m.model_key)}
+        aria-label={on ? `Take ${m.name} out of the comparison` : `Pick ${m.name} to compare`}
+        title={full ? `${COMPARE_MAX} models is the most to compare at once` : undefined}
+      />
+    );
+  };
+
+  return (
+    <section className="fleetlb" id="benchmarks" aria-labelledby="fleetlb-heading">
+      <ApiNote api={api} what="the benchmark leaderboard" />
+
+      <div className="fleetlb-header">
+        <h2 className="band" id="fleetlb-heading">
+          Industry Standards &amp; Tracked Models{' '}
+          <span className="q">
+            every canonical industry benchmark ({data.summary.industry_benchmarks} standards + {data.summary.house_benchmarks} Nothing Up suites) across all {data.summary.total_models} models we track
+          </span>
+        </h2>
+      </div>
+
+      <div className="fleetlb-stats">
+        <div className="bay fine fleetlb-stat">
+          <span className="smallcaps">Benchmarks</span>
+          <span className="fleetlb-stat-val">{data.summary.total_benchmarks}</span>
+          <span className="fleetlb-stat-lbl">
+            {data.summary.industry_benchmarks} industry standards · {data.summary.house_benchmarks} house suites
+          </span>
+        </div>
+        <div className="bay fine fleetlb-stat">
+          <span className="smallcaps">Tracked Models</span>
+          <span className="fleetlb-stat-val">{data.summary.total_models}</span>
+          <span className="fleetlb-stat-lbl">
+            {data.summary.ship_models} Nothing Up classes · {data.summary.outside_models} outside ({data.summary.sub_300m_models} ≤ 300M)
+          </span>
+        </div>
+        <div className="bay fine fleetlb-stat">
+          <span className="smallcaps">Primary Readings</span>
+          <span className="fleetlb-stat-val">{data.summary.total_scores.toLocaleString()}</span>
+          <span className="fleetlb-stat-lbl">across base, SFT, instruct, tool-calling, SimPO &amp; RLVR variants</span>
+        </div>
+        <div className="bay fine fleetlb-stat">
+          <span className="smallcaps">Nothing Up #1s (View)</span>
+          <span className="fleetlb-stat-val good">
+            {nothingUpLeads} / {leadByBench.size || visibleBenches.length}
+          </span>
+          <span className="fleetlb-stat-lbl">leading benchmarks in active size &amp; suite filter</span>
+        </div>
+      </div>
+
+      <div className="bay fleetlb-controls">
+        <div className="fleetlb-bar">
+          <div className="fleetlb-bar-group" role="group" aria-label="Leaderboard view">
+            <span className="fleetlb-bar-label">View</span>
+            <button
+              type="button"
+              className="fleetlb-pill"
+              aria-pressed={view === 'matrix'}
+              onClick={() => {
+                setView('matrix');
+                setSelectedModel(null);
+              }}
+            >
+              Matrix (Models × Tests)
+            </button>
+            <button
+              type="button"
+              className="fleetlb-pill"
+              aria-pressed={view === 'benchmarks'}
+              onClick={() => {
+                setView('benchmarks');
+                setSelectedModel(null);
+              }}
+            >
+              By Benchmark ({visibleBenches.length})
+            </button>
+            <button
+              type="button"
+              className="fleetlb-pill"
+              aria-pressed={view === 'models'}
+              onClick={() => setView('models')}
+            >
+              Tracked Models ({filteredModels.length})
+            </button>
+            <button
+              type="button"
+              className="fleetlb-pill"
+              aria-pressed={view === 'compare'}
+              disabled={pickedModels.length < 2}
+              title={pickedModels.length < 2 ? 'Tick two or more models to compare them' : undefined}
+              onClick={() => {
+                setView('compare');
+                setSelectedModel(null);
+              }}
+            >
+              Compare ({pickedModels.length})
+            </button>
+          </div>
+
+          <div className="fleetlb-search">
+            <label className="fleetlb-check">
+              <input
+                type="checkbox"
+                checked={scoredOnly}
+                onChange={(e) => setScoredOnly(e.target.checked)}
+              />
+              Scored models only
+            </label>
+            <input
+              type="search"
+              className="fleetlb-input"
+              placeholder="Filter models, labs, variants…"
+              aria-label="Filter tracked models"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </div>
+        </div>
+
+        <div className="fleetlb-bar">
+          <div className="fleetlb-bar-group" role="group" aria-label="Model size band">
+            <span className="fleetlb-bar-label">Size</span>
+            {SIZE_FILTERS.map((sf) => (
+              <button
+                key={sf.key}
+                type="button"
+                className="fleetlb-pill"
+                aria-pressed={size === sf.key}
+                onClick={() => setSize(sf.key)}
+              >
+                {sf.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="fleetlb-bar">
+          <div className="fleetlb-bar-group" role="group" aria-label="Benchmark suite">
+            <span className="fleetlb-bar-label">Suite</span>
+            {SUITE_FILTERS.map((sf) => (
+              <button
+                key={sf.key}
+                type="button"
+                className="fleetlb-pill"
+                aria-pressed={suite === sf.key}
+                onClick={() => setSuite(sf.key)}
+              >
+                {sf.label} ({data.benchmarks.filter((b) => matchesSuite(b, sf.key)).length})
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {inspectedModel ? (
+        <div className="bay fleetlb-detail">
+          <div className="fleetlb-detail-head">
+            <div>
+              <div className="smallcaps">{inspectedModel.org || 'Model'} · {fmtParamsM(inspectedModel.params_m)}</div>
+              <h3 className="fleetlb-detail-title">{inspectedModel.name}</h3>
+              <p className="s" style={{ margin: '4px 0 0' }}>
+                Variants tracked:{' '}
+                {inspectedModel.variants.length
+                  ? inspectedModel.variants.map((v) => `${[v.base, v.tuning].filter(Boolean).join(' · ') || 'base'}${v.hf_repo ? ` (${v.hf_repo})` : ''}`).join('  |  ')
+                  : 'canonical entry'}
+              </p>
+            </div>
+            <div className="fleetlb-compare-actions">
+              <button
+                type="button"
+                className="fleetlb-pill"
+                aria-pressed={picked.includes(inspectedModel.model_key)}
+                disabled={!picked.includes(inspectedModel.model_key) && picked.length >= COMPARE_MAX}
+                onClick={() => togglePick(inspectedModel.model_key)}
+              >
+                {picked.includes(inspectedModel.model_key) ? 'Picked to compare' : '+ Compare'}
+              </button>
+              <button type="button" className="fleetlb-pill" onClick={() => setSelectedModel(null)}>
+                ← Back to {view === 'models' ? 'all tracked models' : view === 'compare' ? 'the comparison' : 'matrix'}
+              </button>
+            </div>
+          </div>
+          <div className="scroll">
+            <table data-nosort>
+              <thead>
+                <tr>
+                  <th>benchmark</th>
+                  <th>publisher</th>
+                  <th>category</th>
+                  <th>best variant</th>
+                  <th>score</th>
+                  <th>rank (all sizes)</th>
+                  <th>± SE</th>
+                  <th>n</th>
+                </tr>
+              </thead>
+              <tbody>
+                {visibleBenches.map((b) => {
+                  const e = bestByModelBench.get(inspectedModel.model_key)?.get(b.key);
+                  return (
+                    <tr key={b.key}>
+                      <td>
+                        <b>{b.name}</b>
+                      </td>
+                      <td>
+                        <span className="s">{b.publisher}</span>
+                      </td>
+                      <td>
+                        <span className="s">{CATEGORY_LABELS[b.category] || b.category}</span>
+                      </td>
+                      <td>
+                        <span className="s">{e ? variantTag(e) : '—'}</span>
+                      </td>
+                      <td>{e ? <b>{fmtBenchScore(e.value, b)}</b> : <span className="s">pending</span>}</td>
+                      <td>{e ? `#${e.rank} / ${b.scored_models}` : <span className="s">–</span>}</td>
+                      <td>
+                        <span className="s">{e?.se != null ? `±${e.se.toFixed(3)}` : '–'}</span>
+                      </td>
+                      <td>
+                        <span className="s">{e?.n != null ? e.n.toLocaleString() : '–'}</span>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ) : null}
+
+      {shownView === 'matrix' && !inspectedModel ? (
+        <div className="fleetlb-matrix-wrap">
+          <table className="fleetlb-matrix" data-nosort>
+            <thead>
+              <tr>
+                <th>
+                  <button
+                    type="button"
+                    className={`fleetlb-th-btn left${sortCol === 'params' ? ' sorted' : ''}`}
+                    onClick={() => toggleSort('params')}
+                    title="Sort by parameter count"
+                  >
+                    <span>Model ({sortedModels.length})</span>
+                    <span className="fleetlb-th-sub">tick to compare · click a name for its card · sort size</span>
+                  </button>
+                </th>
+                <th>
+                  <button
+                    type="button"
+                    className={`fleetlb-th-btn${sortCol === 'wins' ? ' sorted' : ''}`}
+                    onClick={() => toggleSort('wins')}
+                    title="Number of visible benchmarks where this model leads the filtered set"
+                  >
+                    <span>#1s</span>
+                    <span className="fleetlb-th-sub">in view</span>
+                  </button>
+                </th>
+                <th>
+                  <button
+                    type="button"
+                    className={`fleetlb-th-btn${sortCol === 'scored' ? ' sorted' : ''}`}
+                    onClick={() => toggleSort('scored')}
+                    title="Sort by number of benchmarks scored"
+                  >
+                    <span>Read</span>
+                    <span className="fleetlb-th-sub">of {visibleBenches.length}</span>
+                  </button>
+                </th>
+                {visibleBenches.map((b) => (
+                  <th key={b.key} title={`${b.name} (${b.publisher}) — ${b.description}`}>
+                    <button
+                      type="button"
+                      className={`fleetlb-th-btn${sortCol === b.key ? ' sorted' : ''}`}
+                      onClick={() => toggleSort(b.key)}
+                    >
+                      <span>{shortBenchTitle(b)}</span>
+                      <span className="fleetlb-th-sub">
+                        {b.better === 'lower' ? '↓ ' : '↑ '}
+                        {b.is_industry_standard ? b.publisher.split('/')[0].trim() : 'Nothing Up'}
+                      </span>
+                    </button>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {sortedModels.length === 0 ? (
+                <tr>
+                  <td colSpan={3 + visibleBenches.length} className={emptyCls(true)}>
+                    No tracked models match this filter.
+                  </td>
+                </tr>
+              ) : (
+                sortedModels.map((m) => {
+                  const mScores = bestByModelBench.get(m.model_key);
+                  const wins = winsByModel.get(m.model_key) || 0;
+                  const readInView = visibleBenches.reduce((acc, bn) => acc + (mScores?.has(bn.key) ? 1 : 0), 0);
+                  return (
+                    <tr
+                      key={m.model_key}
+                      className={[m.kind === 'ship' ? 'is-ship' : '', picked.includes(m.model_key) ? 'is-picked' : ''].filter(Boolean).join(' ') || undefined}
+                    >
+                      <td>
+                        <div className="fleetlb-model-cell">
+                          <div className="fleetlb-model-top">
+                            {pickBox(m)}
+                            <button
+                              type="button"
+                              className="fleetlb-model-btn"
+                              onClick={() => setSelectedModel(m.model_key)}
+                            >
+                              {m.name}
+                            </button>
+                            <span className={`fleetlb-badge${m.kind === 'ship' ? ' ship' : ''}`}>
+                              {fmtParamsM(m.params_m)}
+                            </span>
+                          </div>
+                          <div className="fleetlb-model-sub">
+                            {m.org} · {m.variants.length || 1} {m.variants.length === 1 ? 'variant' : 'variants'}
+                          </div>
+                        </div>
+                      </td>
+                      <td className={`num${wins > 0 ? ' lead' : ' empty'}`}>{wins > 0 ? wins : '–'}</td>
+                      <td className={`num${readInView === 0 ? ' empty' : ''}`}>
+                        {readInView}/{visibleBenches.length}
+                      </td>
+                      {visibleBenches.map((b) => {
+                        const entry = mScores?.get(b.key);
+                        if (!entry) {
+                          return (
+                            <td key={b.key} className="num empty" title={`${m.name}: not yet scored on ${b.name}`}>
+                              –
+                            </td>
+                          );
+                        }
+                        const isLead = leadByBench.get(b.key)?.modelKeys.has(m.model_key) ?? false;
+                        const tip = `${m.name} (${variantTag(entry)}) on ${b.name}: ${fmtBenchScore(entry.value, b)}${
+                          entry.se != null ? ` ± ${entry.se.toFixed(3)}` : ''
+                        }${entry.n != null ? ` (n=${entry.n})` : ''}`;
+                        return (
+                          <td key={b.key} className={`num${isLead ? ' lead' : ''}`} title={tip}>
+                            {fmtBenchScore(entry.value, b)}
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  );
+                })
+              )}
+            </tbody>
+          </table>
+        </div>
+      ) : null}
+
+      {view === 'benchmarks' && !inspectedModel ? (
+        <>
+          {activeBench ? (
+            <div className="bay fleetlb-detail">
+              <div className="fleetlb-detail-head">
+                <div>
+                  <div className="smallcaps">
+                    {activeBench.is_industry_standard ? 'Industry Standard' : 'Nothing Up Suite'} · {activeBench.publisher} ·{' '}
+                    {CATEGORY_LABELS[activeBench.category] || activeBench.category}
+                  </div>
+                  <h3 className="fleetlb-detail-title">{activeBench.name}</h3>
+                  <p className="s" style={{ margin: '4px 0 0', maxWidth: '80ch' }}>
+                    {activeBench.description} Primary metric: <code>{activeBench.primary_metric}</code> ({activeBench.better} is better).
+                  </p>
+                </div>
+                <span className={`fleetlb-badge${activeBench.is_industry_standard ? ' std' : ' ship'}`}>
+                  {activeBench.scored_models} models scored
+                </span>
+              </div>
+              <SingleBenchmarkBoard benchmark={activeBench} entries={data.scores} sizeFilter={size} />
+            </div>
+          ) : null}
+
+          <div className="fleetlb-cards" role="list">
+            {visibleBenches.map((b) => {
+              const lead = leadByBench.get(b.key);
+              let leadLabel = 'No reading in band';
+              if (lead && lead.modelKeys.size > 0) {
+                const firstKey = [...lead.modelKeys][0];
+                const mName = data.models.find((x) => x.model_key === firstKey)?.name || firstKey;
+                leadLabel = `${mName} · ${fmtBenchScore(lead.val, b)}`;
+              }
+              return (
+                <button
+                  key={b.key}
+                  type="button"
+                  role="listitem"
+                  className={`bay fine field fleetlb-bcard${activeBench?.key === b.key ? ' selected' : ''}`}
+                  onClick={() => setSelectedBench(b.key)}
+                >
+                  <div className="fleetlb-bcard-head">
+                    <div>
+                      <h4 className="fleetlb-bcard-title">{b.name}</h4>
+                      <div className="fleetlb-bcard-pub">
+                        {b.publisher} · {CATEGORY_LABELS[b.category] || b.category}
+                      </div>
+                    </div>
+                    <span className={`fleetlb-badge${b.is_industry_standard ? ' std' : ' ship'}`}>
+                      {b.is_industry_standard ? 'Standard' : 'House'}
+                    </span>
+                  </div>
+                  <p className="fleetlb-bcard-desc">{b.description}</p>
+                  <div className="fleetlb-bcard-foot">
+                    <span className="good">{leadLabel}</span>
+                    <span className="s">{b.scored_models} models</span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </>
+      ) : null}
+
+      {view === 'models' && !inspectedModel ? (
+        <div className="bay fleetlb-detail">
+          <div className="fleetlb-detail-head">
+            <div>
+              <div className="smallcaps">Tracked Registry · fleet.models</div>
+              <h3 className="fleetlb-detail-title">All Tracked Models ({sortedModels.length})</h3>
+              <p className="s" style={{ margin: '4px 0 0' }}>
+                Every Nothing Up ship class and open-weight model tracked in <code>fleet.models</code>, consolidated to one row per model family &amp; size with its tuning variants beside it.
+              </p>
+            </div>
+          </div>
+          <div className="scroll">
+            <table data-nosort>
+              <thead>
+                <tr>
+                  <th>model</th>
+                  <th>maker</th>
+                  <th>kind</th>
+                  <th>parameters</th>
+                  <th>tracked variants (base / tuning)</th>
+                  <th>industry standards read</th>
+                  <th>total read</th>
+                  <th>#1s in view</th>
+                </tr>
+              </thead>
+              <tbody>
+                {sortedModels.map((m) => {
+                  const wins = winsByModel.get(m.model_key) || 0;
+                  return (
+                    <tr key={m.model_key} className={m.kind === 'ship' ? 'lb-thorp' : 'lb-outside'}>
+                      <td>
+                        <div className="fleetlb-model-top">
+                          {pickBox(m)}
+                          <button type="button" className="fleetlb-model-btn" onClick={() => setSelectedModel(m.model_key)}>
+                            {m.name}
+                          </button>
+                        </div>
+                      </td>
+                      <td>{m.org || '—'}</td>
+                      <td>
+                        <span className={`fleetlb-badge${m.kind === 'ship' ? ' ship' : ''}`}>
+                          {m.kind === 'ship' ? 'Nothing Up' : 'Outside'}
+                        </span>
+                      </td>
+                      <td>{fmtParamsM(m.params_m)}</td>
+                      <td>
+                        <span className="s">
+                          {m.variants.length
+                            ? m.variants.map((v) => [v.base, v.tuning].filter(Boolean).join(':') || 'base').join(', ')
+                            : 'base'}
+                        </span>
+                      </td>
+                      <td>
+                        <b>{m.industry_scored}</b> <span className="s">/ {data.summary.industry_benchmarks}</span>
+                      </td>
+                      <td>
+                        <b>{m.benchmarks_scored}</b> <span className="s">/ {data.summary.total_benchmarks}</span>
+                      </td>
+                      <td>{wins > 0 ? <b className="good">{wins}</b> : <span className="s">–</span>}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ) : null}
+
+      {view === 'compare' && !inspectedModel && pickedModels.length >= 2 ? (
+        <LeaderboardCompare
+          models={pickedModels}
+          benches={visibleBenches}
+          best={bestByModelBench}
+          onRemove={removePick}
+          onClear={clearPicks}
+          onBack={() => setView('matrix')}
+          onOpenModel={setSelectedModel}
+        />
+      ) : null}
+
+      <CompareTray
+        models={shownView === 'compare' && !inspectedModel ? [] : pickedModels}
+        onRemove={removePick}
+        onClear={clearPicks}
+        onCompare={() => {
+          setView('compare');
+          setSelectedModel(null);
+          document.getElementById('benchmarks')?.scrollIntoView({ block: 'start' });
+        }}
+        comparing={view === 'compare' && !inspectedModel}
+      />
+    </section>
+  );
+}
+
+export const FleetLeaderboard = withErrorBoundary(FleetLeaderboardInner, 'FleetLeaderboard');
+export default FleetLeaderboard;

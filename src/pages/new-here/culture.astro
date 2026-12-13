@@ -1,0 +1,257 @@
+---
+// New here's third door, the Culture (20 November, Justin: "explore the culture should have its own dedicated page
+// explaining the homage to Banks' Culture and the charter is heavily influenced by his moral compass, explain that we
+// don't have the Banks foundation['s] permission but will be reaching out to them to ask their blessing to use
+// references to Banks' works in our mission and goals"). The page names the rights holder as the estate of Iain
+// Banks; Justin's word was "foundation", to be corrected here if he knows the body by that name.
+// It took over the Overview's old Culture panel (the style: Risso, Drake, the Culture); an old #the-culture link
+// is sent here. Nothing here quotes Banks: the borrowing is named and paraphrased, never reproduced.
+import Layout from '../../layouts/Layout.astro';
+import '@/styles/new-here.css';
+import NewHereTabs from '../../components/NewHereTabs.astro';
+import { btnCls } from '../../lib/ui';
+import { PUBLIC_EDITION } from '../../lib/edition';
+import { artSrc } from '../../scripts/views/helpers';
+
+// Scenes from all ten Culture books (nine novels and a book of stories), each paired with a fal-generated plate
+// (backend/thorp/dash/art/generate_art.py CULTURE_BOOKS) and a link to its Amazon page.
+const CULTURE_BOOKS: {
+  num: string;
+  year: number;
+  title: string;
+  art: string;
+  scene: string;
+  amazon: string;
+}[] = [
+  {
+    num: 'I',
+    year: 1987,
+    title: 'Consider Phlebas',
+    art: 'culture-consider-phlebas',
+    scene: 'The fourteen-kilometre Megaship Ends of Invention ploughing across the dark sea of Vavatch Orbital before the ring is destroyed.',
+    amazon: 'https://www.amazon.com/dp/1857231384',
+  },
+  {
+    num: 'II',
+    year: 1988,
+    title: 'The Player of Games',
+    art: 'culture-player-of-games',
+    scene: 'The final match of Azad in the Castle of Fire on Eä, played across glowing crystalline tiers as the planet’s firestorm closes in.',
+    amazon: 'https://www.amazon.com/dp/1857231465',
+  },
+  {
+    num: 'III',
+    year: 1990,
+    title: 'Use of Weapons',
+    art: 'culture-use-of-weapons',
+    scene: 'Cheradenine Zakalwe on a rain-slicked bridge in a ruined fortress city, where Special Circumstances sends one man to tilt a world.',
+    amazon: 'https://www.amazon.com/dp/0356521656',
+  },
+  {
+    num: 'IV',
+    year: 1991,
+    title: 'The State of the Art',
+    art: 'culture-state-of-the-art',
+    scene: 'The General Contact Unit Arbitrary hanging unseen above 1977 Earth, debating whether to make contact or leave the planet as a control.',
+    amazon: 'https://www.amazon.com/dp/0356196690',
+  },
+  {
+    num: 'V',
+    year: 1996,
+    title: 'Excession',
+    art: 'culture-excession',
+    scene: 'The perfectly black sphere of the Excession beside a dying star, as the eccentric GSV Sleeper Service unveils its hidden fleet.',
+    amazon: 'https://www.amazon.com/dp/185723457X',
+  },
+  {
+    num: 'VI',
+    year: 1998,
+    title: 'Inversions',
+    art: 'culture-inversions',
+    scene: 'A physician and a royal bodyguard working in the shadows of a medieval court — the Culture seen only by the quiet nudge it leaves behind.',
+    amazon: 'https://www.amazon.com/dp/1857237633',
+  },
+  {
+    num: 'VII',
+    year: 2000,
+    title: 'Look to Windward',
+    art: 'culture-look-to-windward',
+    scene: 'Masaq’ Orbital on the night the light of the Twin Novae arrives, as Ziller conducts his symphony for the dead beneath the Hub’s sky.',
+    amazon: 'https://www.amazon.com/dp/1857239814',
+  },
+  {
+    num: 'VIII',
+    year: 2008,
+    title: 'Matter',
+    art: 'culture-matter',
+    scene: 'Inside the Shellworld Sursamen: fourteen concentric worlds nested one inside the next, lit by captive rollstars crawling across the ceiling.',
+    amazon: 'https://www.amazon.com/dp/1841494178',
+  },
+  {
+    num: 'IX',
+    year: 2010,
+    title: 'Surface Detail',
+    art: 'culture-surface-detail',
+    scene: 'The Abominator-class warship Falling Outside the Normal Moral Constraints tearing through a war fought over the fate of virtual Hells.',
+    amazon: 'https://www.amazon.com/dp/0316123404',
+  },
+  {
+    num: 'X',
+    year: 2012,
+    title: 'The Hydrogen Sonata',
+    art: 'culture-hydrogen-sonata',
+    scene: 'Vyr Cossont playing the eleven-stringed Antagonistic Undecagonstring in the final days before the Gzilt ascend into the Sublime.',
+    amazon: 'https://www.amazon.com/dp/0356501509',
+  },
+];
+
+// what the site borrows, and where it comes from: a row each (`theirs` is HTML only to set a book's title in italics)
+const BORROWED: { ours: string; href: string; theirs: string }[] = [
+  { ours: 'The Culture', href: '/orbitals/masaq', theirs: 'the civilisation of Banks’ Culture novels, from <i>Consider Phlebas</i> (1987) to <i>The Hydrogen Sonata</i> (2012)' },
+  { ours: "Masaq' Reach", href: '/orbitals/masaq', theirs: 'Masaq’ Orbital, the ring world of <i>Look to Windward</i>' },
+  { ours: 'The Hub', href: '/orbitals/hub', theirs: 'the Hub, the Mind that runs Masaq’ Orbital' },
+  { ours: 'Sleeper Service', href: '/sleeper-service', theirs: 'the ship of that name in <i>Excession</i>, which keeps its own gallery' },
+  { ours: 'Contact', href: '/orbitals/masaq/factions', theirs: 'the Culture’s section that meets other civilisations' },
+  { ours: 'So Much for Subtlety', href: '/orbitals/masaq/market', theirs: 'named in the manner of the Culture’s ships, whose names are dry jokes' },
+  { ours: 'The Factory', href: '/factory', theirs: 'our open shipyard for building and checking models' },
+  { ours: 'Mind', href: '/book/read', theirs: 'Banks’ word for the intelligences that run his ships and habitats; the book uses it instead of “AI”' },
+];
+
+// the charter's five articles (/purpose), and the part of Banks' moral compass each one leans on
+const COMPASS: { article: string; title: string; echo: string }[] = [
+  { article: 'One', title: 'Of truth', echo: 'The Culture keeps no secrets from its own people: what it knows, anyone in it may look up. A model’s answer should be the same, open to the question “how do you know?”' },
+  { article: 'Two', title: 'Of provenance', echo: 'A Mind can account for itself. The charter asks the same of a model: every book it read, every setting and every reading kept and published, so that it can account for what it says.' },
+  { article: 'Three', title: 'Of the kill switch', echo: 'The Culture is powerful and uneasy about it, and the novels never let that unease rest. The charter keeps the power to stop a model and says in public that it keeps it: a power that is admitted can be argued with.' },
+  { article: 'Four', title: 'Of steel', echo: 'The Culture has no money and no owners: what is made is there for everyone. The charter publishes the method, the harness and the record, and patents nothing.' },
+  { article: 'Five', title: 'Of the garden', echo: 'The Minds look after the Culture; they do not own it. The board is asked to cultivate rather than own, and its conscience is not for sale.' },
+];
+---
+
+<Layout carved>
+  <main id="main-content">
+    <NewHereTabs active="culture" />
+
+    <div class="nhculture">
+      <section class="bay pad nhcultlead" aria-labelledby="cult-h">
+        <p class="doorkicker"><span class="platenum" aria-hidden="true">III</span> Explore</p>
+        <h2 id="cult-h">An homage to Iain M. Banks’ Culture</h2>
+        <p>
+          The Culture is the civilisation at the heart of nine novels and a book of stories by Iain M. Banks: a post-scarcity society with no
+          money and no masters, looked after by vast, wry and mostly kind machine intelligences he called Minds. This
+          site is set in that world, in its first days. Its places, its ships and its manners are borrowed from him, and
+          so, more importantly, is the moral compass under our charter.
+        </p>
+        <div class="newhereacts">
+          <a class={btnCls('default')} href="/orbitals/masaq">Enter Masaq' Reach</a>
+          <a class={btnCls('outline')} href="/orbitals/hub">The Hub</a>
+          <a class={btnCls('outline')} href="/sleeper-service">The museum</a>
+        </div>
+      </section>
+
+      <section class="bay pad nhpermission" id="permission" aria-labelledby="perm-h">
+        <h2 id="perm-h" class="inscribed">Without permission, yet</h2>
+        <p>
+          The Culture, its Minds, its ships and its orbitals are Iain Banks’ creation, and the rights to them sit with
+          his estate. <b>We do not have the estate’s permission to use these references.</b> We are writing to them to
+          ask for their blessing to use references to Banks’ works in our mission and goals.
+        </p>
+        <p class="note">
+          Until they answer, every name here is an homage: credited to Banks, never claimed as ours, and never sold.
+          Nothing on this site quotes his books.
+        </p>
+      </section>
+
+      <section class="panel" id="the-books" aria-labelledby="books-h">
+        <h2 id="books-h">The Culture series <span class="note">ten scenes, one from each book — read Banks himself</span></h2>
+        <div class="nhbooks">
+          {CULTURE_BOOKS.map((book) => (
+            <article class="nhbook">
+              <a
+                class="nhbookplate"
+                href={book.amazon}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${book.title} (${book.year}) on Amazon`}
+              >
+                <img
+                  class="nhbookart"
+                  src={artSrc(book.art)}
+                  alt={`${book.title}: ${book.scene}`}
+                  width="1024"
+                  height="576"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <div class="nhbookbody">
+                <p class="nhbookkicker">
+                  <span class="platenum" aria-hidden="true">{book.num}</span>
+                  <span>{book.year}</span>
+                </p>
+                <h3>
+                  <a href={book.amazon} target="_blank" rel="noopener noreferrer">{book.title}</a>
+                </h3>
+                <p class="nhbookscene">{book.scene}</p>
+                <a
+                  class="nhbooklink"
+                  href={book.amazon}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View on Amazon <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="panel" id="the-compass" aria-labelledby="compass-h">
+        <h2 id="compass-h">The compass under the charter <span class="note">each of the five articles, and the part of the Culture’s moral compass it leans on</span></h2>
+        <ol class="nhcompass">
+          {COMPASS.map((c) => (
+            <li>
+              <span class="smallcaps">Article {c.article}</span>
+              <b>{c.title}</b>
+              <p>{c.echo}</p>
+            </li>
+          ))}
+        </ol>
+        <div class="newhereacts">
+          <a class={btnCls('outline')} href="/purpose#charter">Read the charter</a>
+        </div>
+      </section>
+
+      <section class="panel" id="borrowed" aria-labelledby="borrowed-h">
+        <h2 id="borrowed-h">What we borrowed <span class="note">a name of ours, and where it comes from in Banks</span></h2>
+        <dl class="nhborrowed">
+          {BORROWED.map((b) => (
+            <div>
+              <dt><a href={b.href}>{b.ours}</a></dt>
+              <dd set:html={b.theirs} />
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section class="panel" id="the-look" aria-labelledby="look-h">
+        <h2 id="look-h">How the site wears it <span class="note">why the UI is a game, and why the game is a way of thinking</span></h2>
+        <p>
+          The style is Eduardo Risso’s noir: heavy ink and one light source. The inspiration is Drake and the merchant
+          ships that went looking for new worlds. The world is the Culture in its first days: a young, hopeful
+          civilisation whose own forms appear only as an orbital ring where a moon would be, a distant habitat, a
+          small silver drone at rest on the chart.
+        </p>
+        <p>
+          The orbitals, ships and voyages are not decoration. They are the map: a model is a ship, an experiment is a
+          voyage, a charter is a decision, a reading is a landfall. The metaphors make the work easy to follow, and
+          they make it fun. Curiosity is the leaning we want to build in, and the UI should reward it.
+        </p>
+        <p>
+          The Culture is also a moral frame: a civilisation that maps new worlds without claiming to own them. The
+          factory is for everybody. The UI should feel like a place to explore, not a form to fill.
+        </p>
+      </section>
+    </div>
+  </main>
+</Layout>

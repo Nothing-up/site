@@ -1,0 +1,299 @@
+---
+// The shared shell every page wraps itself in: the <head>, the global styles and the header nav
+// (UI.md, "Navigation"). The multi-page split gives each route its own page; this layout is the one
+// place the chrome lives. ClientRouter wires Astro's View Transitions so page-to-page navigation is
+// instant and animated (Astro's idiomatic multi-page navigation).
+import { ClientRouter } from 'astro:transitions';
+import '../styles/ui.css';
+import '../styles/global.css';
+// the carving kit (styles/carving.css): after global.css, so a carved page's rules win where they meet its own
+import '../styles/carving.css';
+import Header from '../components/Header.astro';
+import CommandPalette from '../components/islands/CommandPalette';
+import ChatConsole from '../components/islands/ChatConsole';
+import SiteTranslator from '../components/islands/SiteTranslator';
+import TranslationModal from '../components/islands/TranslationModal';
+import Overlays from '../components/islands/Overlays';
+import ApiStatus from '../components/islands/ApiStatus';
+import { crumbsFor, pageTitleFor } from '../lib/crumbs';
+import { FOOTER_PLACES } from '../lib/nav';
+import garamondWoff2 from '@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-normal.woff2?url';
+import { PRIVATE_PATTERNS, PRIVATE_PREFIXES, PUBLIC_EDITION } from '../lib/edition';
+
+// The four places' marks (16 November, Justin: "masaq reach, the hub, ends of invention and sleeper service
+// all need a small image like a flag ... and the favicon when on those pages"). One mark a place, a 32px SVG
+// in public/places; the breadcrumb trail draws the same file (lib/crumbs.ts), so the tab and the trail agree.
+// The legacy addresses get their place's mark too, and every other page keeps the site's own favicon.
+const PLACE_ICONS: [string, string][] = [
+  ['/orbitals/masaq', '/places/masaq.svg'],
+  ['/orbitals/hub', '/places/hub.svg'],
+  ['/ends-of-invention', '/places/ends-of-invention.svg'],
+  ['/demiton', '/places/ends-of-invention.svg'],
+  ['/sleeper-service', '/places/sleeper-service.svg'],
+  ['/orbitals/sleeper-service', '/places/sleeper-service.svg'],
+];
+const iconFor = (path: string): string => {
+  const p = (path.split('?')[0].replace(/\/+$/, '') || '/') || '/';
+  return PLACE_ICONS.find(([base]) => p === base || p.startsWith(base + '/'))?.[1] || '/favicon-32.png';
+};
+const pageIcon = iconFor(Astro.url.pathname);
+// The carved ground is the default across the whole site so no page clashes with the brass chrome;
+// pass carved={false} only to explicitly opt out.
+// `app`: the games' pages (28 November) link the games' web app manifest, so they can go on a tablet's home screen and run offline
+const { carved = true, title, description, image, ogType = 'website', footer = true, app = false } = Astro.props as { carved?: boolean; title?: string; description?: string; image?: string; ogType?: string; footer?: boolean; app?: boolean };
+const pageTitle = title || pageTitleFor(Astro.url.pathname);
+// What a shared link says (27 November, the public-launch audit's fix 5): one of 97 pages passed a description and
+// none had a share card, so a link pasted into a chat or a search result showed a bare title. A page's own
+// description wins; otherwise its place's, then the site's. The card image and the canonical address need the
+// site's origin (astro.config.mjs `site`, SITE_URL), so they are written only where it is known.
+const SITE_LINE = 'Truth in a post-AI world: Nothing Up builds small, open language models and shows its working — the books they read, the tests they sit and the records they set.';
+const PLACE_LINES: [string, string][] = [
+  ['/leaderboard', 'The Nothing Up Leaderboard & World Records: every industry-standard and house benchmark scored across every model we track, in the open.'],
+  ['/library', 'The Library: every book Nothing Up’s models read or are scored on, by language, source and licence.'],
+  ['/orbitals/masaq', 'Masaq’ Reach: the world’s AI labs, research houses and models, country by country, each claim sourced.'],
+  ['/masaq', 'Masaq’ Reach: the world’s AI labs, research houses and models, country by country, each claim sourced.'],
+  ['/labs', 'Masaq’ Reach: the world’s AI labs, research houses and models, country by country, each claim sourced.'],
+  ['/sleeper-service', 'Sleeper Service, Nothing Up’s museum: the texts and findings behind its models.'],
+  ['/new-here', 'New here? Begin with the book, follow the training to build a model of your own, or take a tour.'],
+  ['/book', 'Nothing Up, the book behind the lab: free to read here, to download, or to send to a Kindle.'],
+  ['/licensing', 'What on Nothing Up is free to use, and what asks first.'],
+];
+const here = (Astro.url.pathname.replace(/\/+$/, '') || '/');
+// A page below its place's root says which page it is before the place's line (2 December, the UI audit's third
+// round: 240 pages shared one description), so a shared link to Australia's labs does not read like the Reach's front.
+const placeLine = PLACE_LINES.find(([base]) => here === base || here.startsWith(base + '/'));
+const pageName = pageTitle.replace(/ — Nothing Up$/, '');
+const pageDescription = description
+  || (placeLine ? (here === placeLine[0] || pageName === 'Nothing Up' ? placeLine[1] : `${pageName}. ${placeLine[1]}`) : null)
+  || SITE_LINE;
+const site = Astro.site;
+const canonical = site ? new URL(Astro.url.pathname, site).href : null;
+const shareImage = site ? new URL(image || '/share-card.jpg', site).href : null;
+const customImage = !!image;
+const trail = PUBLIC_EDITION && site ? crumbsFor(Astro.url.pathname) : [];
+const breadcrumbLd = PUBLIC_EDITION && site && trail.length >= 2
+  ? JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: trail.map((c, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: c.label,
+        item: new URL(c.href, site).href,
+      })),
+    }).replace(/</g, '\\u003c')
+  : null;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    {canonical ? <link rel="canonical" href={canonical} /> : null}
+    <meta property="og:site_name" content="Nothing Up" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    {canonical ? <meta property="og:url" content={canonical} /> : null}
+    {shareImage ? <meta property="og:image" content={shareImage} /> : null}
+    {shareImage && !customImage ? <meta property="og:image:width" content="1024" /> : null}
+    {shareImage && !customImage ? <meta property="og:image:height" content="576" /> : null}
+    <meta name="twitter:card" content={shareImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    {shareImage ? <meta name="twitter:image" content={shareImage} /> : null}
+    {breadcrumbLd ? <script type="application/ld+json" set:html={breadcrumbLd} /> : null}
+    <slot name="head" />
+    {PUBLIC_EDITION ? null : <meta name="robots" content="noindex, nofollow" />}
+    <link rel="preload" href={garamondWoff2} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href={pageIcon} />
+    <link rel="apple-touch-icon" sizes="180x180" href={app ? '/games/icon-180.png' : '/favicon-180.png'} />
+    {app && <link rel="manifest" href="/play.webmanifest" />}
+    {app && <meta name="theme-color" content="#120c18" />}
+    {app && <meta name="apple-mobile-web-app-capable" content="yes" />}
+    {app && <meta name="mobile-web-app-capable" content="yes" />}
+    {app && <meta name="apple-mobile-web-app-title" content="Games" />}
+  </head>
+  <body class={carved ? 'carved' : undefined}>
+    <a class="skiplink" href="#main-content">Skip to main content</a>
+    <Header />
+    {PUBLIC_EDITION && <ApiStatus client:load transition:persist="apistatus" />}
+    <!-- The page's own ground, between the fixed chrome above and the terminal below (25 November, Justin:
+         "in between the header and the chat terminal, everything should be fixed ... whatever's between the
+         header and the chat terminal should be fixed wherever practical"). The header (which now carries the
+         breadcrumb trail) and the terminal stay where they are; this pane is what scrolls, so a long page no
+         longer drags the chrome or slides its last line under the terminal's bar. The homepage's cards are
+         sized to this pane and scroll here when a window is too short for them (styles/home.css). -->
+    <div class="pagebody" id="pagebody" transition:name="pagebody" transition:animate="none">
+      <slot />
+      <!-- the site footer: the licensing page (what is free, what asks first) and the source, on every page
+           unless the page is a single fitting sheet (the leaderboard's front page, 25 November) -->
+      {footer && (
+        <footer class="sitefooter">
+          {/* every public place, one line (2 December, the UI audit's fix 4: the footer was Licensing and GitHub only) */}
+          <nav class="sitefooter-places" aria-label="Every place">
+            {FOOTER_PLACES.map(([href, label]) => <a href={href}>{label}</a>)}
+          </nav>
+          <a href="/licensing">Licensing</a>
+          <a href="https://github.com/Nothing-up">GitHub</a>
+        </footer>
+      )}
+    </div>
+    <!-- ⌘K, on every page: type a place, go to it (components/islands/CommandPalette); chatting is the terminal's ⌘J -->
+    <CommandPalette client:idle transition:persist="palette" />
+    <!-- the chat console: a carved drawer that slides up from the bottom of every page (⌘J) -->
+    <ChatConsole client:idle transition:persist="console" />
+    <!-- the site's language (13 November, Justin): the Liberty Machine holds the choice made in the console's settings and
+         PLaMo 3 Translate puts the page into it in this browser. The public edition has no API behind it, so there the
+         languages are the store's list as built and the choice is the visitor's own (lib/siteLanguage.ts, 20 November). -->
+    <SiteTranslator client:load transition:persist="translator" />
+    <TranslationModal client:load transition:persist="transmodal" />
+    <!-- the site's one confirm question (lib/ask.ts) as a ui-sdk Alert Dialog -->
+    <Overlays client:load transition:persist="overlays" />
+    <ClientRouter />
+    <!-- the keyboard of every tab row on every page (lib/tabs.ts): arrows, Home and End; installed once -->
+    <script>
+      import { installTabKeys } from '../lib/tabs';
+      installTabKeys();
+      // The terminal's rail is the foot of the frame (25 November): its real height, not the token's guess, is
+      // what the page's scrolling pane leaves beneath itself (CSS keeps a matching default before this runs).
+      const bar = document.querySelector<HTMLElement>('.consolebar');
+      if (bar) {
+        const set = (): void => document.documentElement.style.setProperty('--consolebar-h', `${Math.round(bar.getBoundingClientRect().height)}px`);
+        set();
+        if ('ResizeObserver' in window) new ResizeObserver(set).observe(bar);
+      }
+      // iOS Safari shows a control's :active (the press, global.css "The snap") only where a touch listener is
+      document.addEventListener('touchstart', () => {}, { passive: true });
+    </script>
+    <!-- The public edition (lib/edition.ts) has no Ends of Invention and no settings. The header, the trail, the palette and the
+         cards leave their links out already; an island that writes a link from the API's data (a competitor's page
+         naming our ship) cannot know, so any link into a left-out address is unlinked here, as it appears. -->
+    {PUBLIC_EDITION && (
+      <script is:inline define:vars={{ prefixes: PRIVATE_PREFIXES, patterns: PRIVATE_PATTERNS }}>
+        (() => {
+          if (window.__thorpPublicLinks) return;
+          window.__thorpPublicLinks = true;
+          const hidden = (href) => {
+            if (!href) return false;
+            let u;
+            try { u = new URL(href, location.href); } catch { return false; }
+            if (u.origin !== location.origin) return false;
+            const p = (u.pathname.length > 1 ? u.pathname.replace(/\/+$/, '') : u.pathname) || '/';
+            return prefixes.some((b) => p === b || p.startsWith(b + '/')) || patterns.some((s) => new RegExp(s).test(p));
+          };
+          const unlink = (root) => {
+            if (!root || !root.querySelectorAll) return;
+            const links = root.matches && root.matches('a[href]') ? [root] : [];
+            for (const a of [...links, ...root.querySelectorAll('a[href]')]) {
+              if (!hidden(a.getAttribute('href'))) continue;
+              a.removeAttribute('href');
+              a.setAttribute('data-offedition', '');
+              a.setAttribute('aria-disabled', 'true');
+            }
+          };
+          new MutationObserver((records) => {
+            for (const r of records) {
+              if (r.type === 'attributes') unlink(r.target);
+              else for (const n of r.addedNodes) unlink(n);
+            }
+          }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });
+          unlink(document);
+          // and a click that lands before the observer has run goes nowhere
+          document.addEventListener('click', (e) => {
+            const a = e.target instanceof Element ? e.target.closest('a[href]') : null;
+            if (a && hidden(a.getAttribute('href'))) { e.preventDefault(); e.stopPropagation(); }
+          }, true);
+        })();
+      </script>
+    )}
+    <!-- The tab's icon is the place's mark while the page is in one of the four places (16 November): the
+         layout sets it for the page it renders, and this keeps it honest when the router or an island changes
+         the address without a new document. -->
+    <script is:inline define:vars={{ placeIcons: PLACE_ICONS, fallback: '/favicon-32.png' }}>
+      (() => {
+        if (window.__thorpFavicon) return;
+        window.__thorpFavicon = true;
+        const hrefFor = () => {
+          const raw = location.hash && location.hash.startsWith('#/') ? location.hash.slice(1) : location.pathname;
+          const p = (raw.split('?')[0].replace(/\/+$/, '') || '/') || '/';
+          const hit = placeIcons.find(([base]) => p === base || p.startsWith(base + '/'));
+          return hit ? hit[1] : fallback;
+        };
+        const set = () => {
+          const href = hrefFor();
+          let el = document.querySelector('link[rel="icon"]');
+          if (!el) { el = document.createElement('link'); el.setAttribute('rel', 'icon'); document.head.appendChild(el); }
+          if (el.getAttribute('href') !== href) el.setAttribute('href', href);
+          const mainEl = document.querySelector('main');
+          if (mainEl && !mainEl.id) mainEl.id = 'main-content';
+        };
+        set();
+        for (const ev of ['astro:page-load', 'thorp:navigate', 'popstate']) addEventListener(ev, set);
+      })();
+    </script>
+    <!-- One row, one active tab: an island may push a new address without a page load (a canonical
+         size address, a discoveries tab), so re-light the header from the live address. The prefixes
+         come from lib/nav.ts via Header.astro (data-match), so there is still one source of truth. -->
+    <script is:inline>
+      (() => {
+        const light = () => {
+          const raw = location.hash && location.hash.startsWith('#/') ? location.hash.slice(1) : location.pathname;
+          const clean = raw.replace(/^#/, '').split('?')[0];
+          const path = (clean.length > 1 ? clean.replace(/\/+$/, '') : clean) || '/';
+          const tabs = Array.from(document.querySelectorAll('#mainnav a[data-nav]'));
+          if (!tabs.length) return;
+          let active = null;
+          for (const tab of tabs) {
+            const prefixes = (tab.getAttribute('data-match') || '').split(',').filter(Boolean);
+            if (prefixes.some((p) => path === p || path.startsWith(p + '/'))) { active = tab; break; }
+          }
+          // settings is the cog's page, not one of the ways in: no tab is lit there (nor on its tabs)
+          const settings = path === '/settings' || path.startsWith('/settings/');
+          if (!active && !settings) active = tabs.find((tab) => tab.getAttribute('data-nav') === 'places') || null;
+          const cog = document.getElementById('settingscog');
+          if (cog) { if (settings) cog.setAttribute('aria-current', 'page'); else cog.removeAttribute('aria-current'); }
+          for (const tab of tabs) {
+            const on = tab === active;
+            tab.setAttribute('data-state', on ? 'active' : 'inactive');
+            if (on) tab.setAttribute('aria-current', 'page'); else tab.removeAttribute('aria-current');
+          }
+          // the breadcrumb trail follows the same live address (components/islands/Breadcrumbs)
+          window.dispatchEvent(new Event('thorp:navigate'));
+        };
+        if (!window.__thorpMainNav) {
+          window.__thorpMainNav = true;
+          const push = history.pushState;
+          history.pushState = function (...args) { const out = push.apply(this, args); light(); return out; };
+          const replace = history.replaceState;
+          history.replaceState = function (...args) { const out = replace.apply(this, args); light(); return out; };
+          addEventListener('popstate', light);
+          addEventListener('hashchange', light);
+          document.addEventListener('astro:page-load', light);
+        }
+        light();
+      })();
+    </script>
+    <!-- A page's tab row slides sideways on a phone (global.css, 2 December): bring the open tab into view, once the
+         page and its islands have drawn. Only the row scrolls, never the page. -->
+    <script is:inline>
+      (() => {
+        const centre = () => {
+          for (const row of document.querySelectorAll('.pintabs')) {
+            if (row.scrollWidth <= row.clientWidth) continue;
+            const on = row.querySelector('[data-state="active"], [aria-selected="true"], [aria-current="page"]');
+            if (on) row.scrollLeft = Math.max(0, on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2);
+          }
+        };
+        const soon = () => { centre(); setTimeout(centre, 400); setTimeout(centre, 1500); };
+        if (!window.__thorpTabRow) {
+          window.__thorpTabRow = true;
+          document.addEventListener('astro:page-load', soon);
+        }
+        soon();
+      })();
+    </script>
+  </body>
+</html>

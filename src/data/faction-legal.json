@@ -1,0 +1,317 @@
+{
+ "_about": "The legal pyramid, 16 November 2026: a simple, comparable reading of the binding force of each faction's AI law. Tier 1 is a horizontal AI act or binding AI-specific rules in force; tier 2 is sectoral, privacy, competition or platform law doing the work with no horizontal AI act; tier 3 is a voluntary framework (guidelines, standards, testing); tier 4 is no national AI framework of consequence. It is a reading of legal force, not of how well a law works or how free a country is. Sources are on each entry.",
+ "us": {
+  "tier": 2,
+  "label": "Sectoral and state law",
+  "note": "No federal horizontal AI act: the FTC, sectoral regulators and a growing patchwork of state laws reach AI, while NIST's AI Risk Management Framework is voluntary.",
+  "sources": [
+   "https://www.nist.gov/itl/ai-risk-management-framework",
+   "https://www.ftc.gov/"
+  ],
+  "points": [
+   "No federal horizontal AI act; the FTC and sectoral regulators apply existing law.",
+   "A growing state patchwork, from Colorado’s AI Act to California’s transparency rules.",
+   "NIST’s AI Risk Management Framework is voluntary, not binding.",
+   "The December 2025 executive order pushes agencies to clear state-law obstacles.",
+   "Copyright, provenance and election deepfakes are left to courts and the states."
+  ]
+ },
+ "cn": {
+  "tier": 1,
+  "label": "Binding AI-specific rules",
+  "note": "No single AI act, but binding generative-AI measures, algorithm-recommendation rules and deep-synthesis rules are in force, administered by the Cyberspace Administration.",
+  "sources": [
+   "https://www.chinalawtranslate.com/en/generative-ai-interim/"
+  ],
+  "points": [
+   "Binding generative-AI measures since August 2023, plus algorithm and deep-synthesis rules.",
+   "Public services must uphold “core socialist values” and file with the Cyberspace Administration.",
+   "Synthetic content must be labelled; platforms carry liability for what they host.",
+   "No single horizontal AI act: the rules are sectoral and amended quickly.",
+   "Enforcement is administrative and opaque, with little independent appeal."
+  ]
+ },
+ "fr": {
+  "tier": 1,
+  "label": "EU AI Act",
+  "note": "The EU AI Act applies directly; France also has its own data-protection and platform rules, and the Act's obligations are phased in.",
+  "sources": [
+   "https://artificialintelligenceact.eu/"
+  ],
+  "points": [
+   "The EU AI Act applies directly, with its risk tiers phased in from 2025.",
+   "The CNIL enforces data protection and the Act’s transparency duties.",
+   "French copyright and media law sit beside the Act, not under it.",
+   "Market-surveillance authorities, not a single AI regulator, enforce the Act.",
+   "The Act’s high-risk obligations are the strongest binding layer in the country."
+  ]
+ },
+ "ca": {
+  "tier": 2,
+  "label": "Sectoral law",
+  "note": "AIDA died in January 2025; privacy, competition and sectoral law reach AI, and there is no federal horizontal act in force.",
+  "sources": [
+   "https://ised-isde.canada.ca/site/ai-strategy/"
+  ],
+  "points": [
+   "AIDA died in January 2025; there is no federal horizontal AI act.",
+   "PIPEDA, competition and sectoral law reach AI, with a voluntary code beside them.",
+   "The federal AI strategy funds compute and research rather than regulation.",
+   "Quebec and Ontario have their own privacy and procurement rules.",
+   "The publishers’ copyright suit is doing more than statute to shape the field."
+  ]
+ },
+ "ae": {
+  "tier": 3,
+  "label": "Voluntary framework",
+  "note": "The UAE has AI principles, charters and a national strategy, but no binding horizontal AI act; its AI ministry and G42 carry the policy.",
+  "sources": [
+   "https://ai.gov.ae/"
+  ],
+  "points": [
+   "AI principles, a charter and a national strategy, but no binding horizontal act.",
+   "The Ministry of AI and the Advanced Technology Research Council set policy.",
+   "G42 and state-linked firms carry both the models and the security interest.",
+   "Free-zone rules and sectoral regulators fill the gaps.",
+   "There is no independent press or court to test the state’s AI claims."
+  ]
+ },
+ "gb": {
+  "tier": 2,
+  "label": "Sectoral regulators",
+  "note": "No AI act: the UK's pro-innovation approach leaves AI to existing sectoral regulators, with the AI Security Institute and voluntary guidance.",
+  "sources": [
+   "https://www.gov.uk/government/publications/ai-regulation-a-pro-innovation-approach"
+  ],
+  "points": [
+   "No AI act: the pro-innovation approach leaves AI to existing sectoral regulators.",
+   "The AI Security Institute tests frontier models, but has no statutory power to compel.",
+   "Ofcom, the FCA, the ICO and the CMA each cover their own sector.",
+   "The copyright consultation ended without a settled rule; Getty v Stability is on appeal.",
+   "The Bletchley process is diplomacy, not domestic law."
+  ]
+ },
+ "au": {
+  "tier": 3,
+  "label": "Voluntary framework",
+  "note": "No federal AI act; the government's guardrails are voluntary, and mandatory rules for high-risk AI were announced in November 2026 with no bill yet.",
+  "sources": [
+   "https://www.industry.gov.au/publications/guarding-ai"
+  ],
+  "points": [
+   "No federal AI act; the guardrails are voluntary.",
+   "Mandatory high-risk rules were announced in November 2026, with no bill yet.",
+   "The Privacy Act and sectoral regulators reach some AI uses.",
+   "First Nations data governance is stronger than the AI law, and separate from it.",
+   "The copyright and AI consultation is still unresolved."
+  ]
+ },
+ "za": {
+  "tier": 4,
+  "label": "No national AI framework",
+  "note": "There is no national AI act or policy in force; POPIA and sectoral law apply, and the April 2026 draft policy was withdrawn.",
+  "sources": [
+   "https://www.dcdt.gov.za/"
+  ],
+  "points": [
+   "No national AI act or policy in force.",
+   "POPIA and sectoral law apply, but no AI-specific regulator exists.",
+   "The April 2026 draft policy was withdrawn after citing invented references.",
+   "A redraft is not expected before Cabinet in March 2027.",
+   "The absence is the policy: the state is not steering the field."
+  ]
+ },
+ "br": {
+  "tier": 3,
+  "label": "Voluntary and pending",
+  "note": "No AI act in force; the LGPD, the data regulator and a pending AI bill do the work, and the national AI plan is policy rather than statute.",
+  "sources": [
+   "https://www.gov.br/"
+  ],
+  "points": [
+   "No AI act in force; the AI bill is still moving through Congress.",
+   "The LGPD and the data regulator (ANPD) reach training and personal data.",
+   "The Brazilian AI Plan is policy and loans, not statute.",
+   "Sectoral regulators cover health, finance and elections.",
+   "A TikTok data centre is in court over Indigenous consultation, outside AI law."
+  ]
+ },
+ "sg": {
+  "tier": 3,
+  "label": "Voluntary framework",
+  "note": "AI Verify and Project Moonshot are voluntary testing regimes; Singapore has no general AI act and prefers sectoral law and guidance.",
+  "sources": [
+   "https://aiverifyfoundation.sg/",
+   "https://practiceguides.chambers.com/practice-guides/artificial-intelligence-2026/singapore/trends-and-developments"
+  ],
+  "points": [
+   "AI Verify and Project Moonshot are voluntary testing regimes.",
+   "No general AI act; sectoral law and guidance do the work.",
+   "The Model AI Governance Framework is soft law, revised for agentic AI in 2026.",
+   "IMDA and the AI Verify Foundation set the tone, not a statute.",
+   "The state’s speech laws are a separate and sharper instrument."
+  ]
+ },
+ "de": {
+  "tier": 1,
+  "label": "EU AI Act",
+  "note": "The EU AI Act applies directly, with German data-protection and sectoral law beside it; the Act's risk tiers are binding.",
+  "sources": [
+   "https://artificialintelligenceact.eu/"
+  ],
+  "points": [
+   "The EU AI Act applies directly, with its risk tiers phased in from 2025.",
+   "German data-protection law (BDSG) and sectoral regulators sit beside it.",
+   "Market-surveillance authorities enforce the Act; there is no single AI regulator.",
+   "The Act’s high-risk duties are binding on providers and deployers.",
+   "The copyright and text-and-data-mining rules remain contested."
+  ]
+ },
+ "in": {
+  "tier": 2,
+  "label": "Sectoral and platform law",
+  "note": "No AI act; the IT Act, the platform rules and the data-protection law reach AI, and the India AI Mission is policy rather than statute.",
+  "sources": [
+   "https://www.meity.gov.in/"
+  ],
+  "points": [
+   "No AI act; the IT Act and the platform rules reach AI services.",
+   "The DPDP Act 2023 covers personal data, with rules still being notified.",
+   "The India AI Mission funds compute and datasets; it is policy, not statute.",
+   "Sectoral regulators cover finance, health and telecoms.",
+   "Election and deepfake rules are ad hoc and platform-led."
+  ]
+ },
+ "jp": {
+  "tier": 3,
+  "label": "Voluntary framework",
+  "note": "No AI act; the government's AI guidelines and the copyright law's training exception do the work, and the approach is explicitly soft-law.",
+  "sources": [
+   "https://www8.cao.go.jp/cstp/ai/"
+  ],
+  "points": [
+   "No AI act; the government’s AI guidelines are soft law.",
+   "The Copyright Act’s Article 30-4 permits training on works without permission.",
+   "The Personal Information Protection Commission covers data, not models.",
+   "Sectoral ministries guide their industries rather than enforce an AI statute.",
+   "The AI Basic Plan is a strategy, not a law with penalties."
+  ]
+ },
+ "kr": {
+  "tier": 1,
+  "label": "AI Basic Act",
+  "note": "The AI Basic Act passed in December 2024 and is in force from January 2026, with transparency duties for generative AI and a lighter touch for small firms.",
+  "sources": [
+   "https://www.msit.go.kr/eng/"
+  ],
+  "points": [
+   "The AI Basic Act passed in December 2024 and is in force from January 2026.",
+   "Generative AI providers owe transparency duties; small firms get lighter treatment.",
+   "The Ministry of Science and ICT (MSIT) is the lead regulator.",
+   "High-risk AI duties are phased, with a grace period for smaller operators.",
+   "The Act is a framework law; sectoral regulators still fill the detail."
+  ]
+ },
+ "il": {
+  "tier": 2,
+  "label": "Sectoral law",
+  "note": "No AI act; privacy, sectoral and security law reach AI, and the export-control regime is the main external check.",
+  "sources": [
+   "https://www.gov.il/en/departments/the_privacy_protection_authority"
+  ],
+  "points": [
+   "No AI act; privacy, sectoral and security law reach AI.",
+   "The Privacy Protection Authority covers data and some automated decisions.",
+   "The export-control regime is the main external check on surveillance tools.",
+   "Sectoral regulators cover finance, health and telecoms.",
+   "There is no AI-specific regulator or transparency statute."
+  ]
+ },
+ "sa": {
+  "tier": 3,
+  "label": "Voluntary framework",
+  "note": "SDAIA publishes AI principles and a national strategy, but there is no binding horizontal AI act; the state's ownership is the stronger regulator.",
+  "sources": [
+   "https://sdaia.gov.sa/"
+  ],
+  "points": [
+   "SDAIA publishes AI principles and a national strategy, but there is no binding act.",
+   "The state owns the gate: SDAIA, HUMAIN and the PIF set the direction.",
+   "Sectoral regulators cover data, finance and health.",
+   "There is no independent press or court to test the state’s AI claims.",
+   "The National Data Governance framework is the closest binding instrument."
+  ]
+ },
+ "ru": {
+  "tier": 4,
+  "label": "No binding AI law",
+  "note": "There is a national AI strategy and a voluntary code, but no binding horizontal AI act; the state's control of media and platforms is the operative regime.",
+  "sources": [
+   "https://www.government.ru/"
+  ],
+  "points": [
+   "No binding horizontal AI act; a national strategy and a voluntary code.",
+   "The state controls the largest platforms and the media environment.",
+   "Sectoral law covers data, security and “foreign agent” speech.",
+   "Sanctions have cut the labs off from imported chips and open models.",
+   "There is no independent regulator, court or press to check the output."
+  ]
+ },
+ "tw": {
+  "tier": 3,
+  "label": "Voluntary and draft",
+  "note": "No AI act in force; Taiwan has guidelines and a draft AI Basic Act, and its data-protection and sectoral law reach the rest.",
+  "sources": [
+   "https://www.nstc.gov.tw/"
+  ],
+  "points": [
+   "No AI act in force; a draft AI Basic Act is still in the legislature.",
+   "The Personal Data Protection Act and sectoral regulators cover data and finance.",
+   "The National Science and Technology Council coordinates AI policy.",
+   "The draft would add risk tiers and transparency duties if passed.",
+   "China’s disinformation pressure is the practical test, not the statute."
+  ]
+ },
+ "nl": {
+  "tier": 1,
+  "label": "EU AI Act",
+  "note": "The EU AI Act applies directly; the Netherlands adds its own data-protection and platform supervision, and ASML's export licence is a separate legal lever.",
+  "sources": [
+   "https://artificialintelligenceact.eu/",
+   "https://www.asml.com"
+  ],
+  "points": [
+   "The EU AI Act applies directly, with its risk tiers phased in from 2025.",
+   "The Dutch Data Protection Authority (AP) enforces data protection and AI transparency.",
+   "Market-surveillance authorities enforce the Act’s product-safety duties.",
+   "ASML’s export licence is a separate legal lever with global reach.",
+   "The Act’s high-risk duties are binding, but enforcement is still staffing up."
+  ]
+ },
+ "nz": {
+  "tier": 3,
+  "label": "Voluntary framework",
+  "note": "No AI act. The Algorithm Charter is voluntary, the Privacy Act 2020 covers personal data, and Te Tiriti o Waitangi shapes data governance; there is no AI-specific regulator.",
+  "sources": [
+   "https://www.digital.govt.nz/standards-and-guidance/technology-and-architecture/algorithm-charter/",
+   "https://www.privacy.org.nz"
+  ]
+ },
+ "es": {
+  "tier": 1,
+  "label": "EU AI Act and a national bill",
+  "note": "The EU AI Act applies directly; Spain has AESIA, Europe's first dedicated AI supervisor, and a national AI bill approved by the cabinet in May 2026 that would add its own fines and public-sector duties.",
+  "points": [
+   "The EU AI Act applies directly, with its risk tiers phased in from 2025.",
+   "AESIA, created in 2023 and based in A Coruña, was Europe's first dedicated AI supervisor.",
+   "The cabinet's May 2026 bill would fine prohibited uses up to €35M or 7% of turnover.",
+   "It would also put an AI delegate in every public body and an inventory of public systems.",
+   "Enforcement is shared with the AEPD and sectoral regulators; the bill still faces parliament."
+  ],
+  "sources": [
+   "https://artificialintelligenceact.eu/",
+   "https://www.aesia.gob.es/",
+   "https://www.rtve.es/noticias/20260526/gobierno-ley-inteligencia-artificial-sanciones/17085538.shtml"
+  ]
+ }
+}

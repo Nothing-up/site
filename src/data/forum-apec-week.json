@@ -1,0 +1,931 @@
+{
+  "_about": "APEC leaders' week in Shenzhen, 16 to 19 November 2026, as the APEC forum page's fresco (21 November, Justin: \"there's just been a conference there so it would be awesome for a button which highlights that we have a chat terminal and that a user can use Ned Kelly to see what's been happening on the apec ... the intricacy of the sistine chapel\"). Every line carries the keys of the sources that state it; a line only one source gives says whose report it is. Not included because the sources disagree or only a summary said it: a global AI body proposed in Shenzhen (that was Gyeongju, 2025), an Albanese pledge on AI standards, Trump's 20 November press conference, an Albanese visit to Beijing. Read 21 November 2026. The voices' plates (21 November, Justin: \"a fal card for each major leader but base them on a people from drakes age of sail\") draw each leader as a figure of Drake's age from the same shore, never the leader's own likeness; each plate says whom it draws. The meetings before (21 November, Justin: \"how far back should we go for past meetings for APEC? Perhaps 5 years\"): 2021 to 2025, read from apec.org's declarations and the governments' readouts; AI first appears in a leaders' declaration in 2024.",
+  "title": "A week at APEC, in AI",
+  "dates": "16 to 19 November 2026 · Shenzhen, China",
+  "lede": "Twenty-one economies met in Shenzhen. The leaders agreed a declaration together, but not who should govern AI.",
+  "sources": [
+    {
+      "key": "m",
+      "label": "Ministry of Foreign Affairs of the PRC: President Xi Jinping chairs the 33rd APEC Economic Leaders' Meeting (19 November)",
+      "href": "https://www.fmprc.gov.cn/eng/xw/zyxw/202611/t20261119_12063183.html"
+    },
+    {
+      "key": "c",
+      "label": "CNBC: Trump arrives in China for historic meeting with Xi, Putin (18 November)",
+      "href": "https://www.cnbc.com/2026/11/18/trump-xi-putin-china-apec.html"
+    },
+    {
+      "key": "n",
+      "label": "Nikkei Asia: APEC live, how events in Shenzhen unfolded",
+      "href": "https://asia.nikkei.com/politics/international-relations/apec/apec-live-how-events-in-shenzhen-unfolded"
+    },
+    {
+      "key": "l",
+      "label": "Latin Times: APEC summit ends with a declaration, and no agreement on who should govern AI",
+      "href": "https://www.latintimes.com/apec-shenzhen-declaration-us-china-ai-governance-601553"
+    },
+    {
+      "key": "b",
+      "label": "China Briefing: Shenzhen APEC 2026, Trump–Xi talks and takeaways for business",
+      "href": "https://www.china-briefing.com/news/apec-2026-in-shenzhen-what-the-leaders-meeting-and-trump-xi-talks-mean-for-business/"
+    },
+    {
+      "key": "w",
+      "label": "Wikipedia: APEC China 2026",
+      "href": "https://en.wikipedia.org/wiki/APEC_China_2026"
+    },
+    {
+      "key": "o",
+      "label": "The 2026 APEC Leaders' Shenzhen Outlook, the official English text (Ministry of Foreign Affairs of the PRC, 19 November)",
+      "href": "https://www.fmprc.gov.cn/mfa_eng/xw/zyxw/202611/t20261119_12063280.html"
+    },
+    {
+      "key": "i",
+      "label": "APEC Artificial Intelligence (AI) Initiative (2026–2030), with the 2025 APEC Leaders' Gyeongju Declaration (APEC)",
+      "href": "https://www.apec.org/meeting-papers/leaders-declarations/2025/2025-apec-leaders--gyeongju-declaration/apec-artificial-intelligence-(ai)-initiative-(2026-2030)"
+    },
+    {
+      "key": "v",
+      "label": "VCCL Africa: APEC 2026 Shenzhen summit, AI adoption outpaces safety frameworks (18 November)",
+      "href": "https://vcclafrica.com/apec-2026-shenzhen-summit-ai-adoption-outpaces-safety-frameworks-across-asia-pacific/"
+    },
+    {
+      "key": "z",
+      "label": "Wikipedia: Nantou (historic town), the seat of Xin'an county from 1573",
+      "href": "https://en.wikipedia.org/wiki/Nantou_(historic_town)"
+    },
+    {
+      "key": "k1",
+      "label": "The Korea Times: Lee urges APEC leaders to help reopen dialogue with North Korea; his role for Seoul on AI, energy and inclusive growth (19 November 2026)",
+      "href": "https://www.koreatimes.co.kr/foreignaffairs/20261119/lee-outlines-koreas-role-in-apec-cooperation-on-ai-energy-inclusive-growth"
+    },
+    {
+      "key": "k2",
+      "label": "The Korea Times (Yonhap): Korea calls for APEC cooperation on energy supply chains, AI (4 November 2026)",
+      "href": "https://www.koreatimes.co.kr/foreignaffairs/20261104/korea-calls-for-apec-cooperation-on-energy-supply-chains-ai"
+    },
+    {
+      "key": "a25d",
+      "label": "APEC: 2025 APEC Leaders' Gyeongju Declaration (1 November 2025)",
+      "href": "https://www.apec.org/meeting-papers/leaders-declarations/2025/2025-apec-leaders--gyeongju-declaration"
+    },
+    {
+      "key": "a25ai",
+      "label": "APEC: APEC Artificial Intelligence (AI) Initiative (2026-2030) (1 November 2025)",
+      "href": "https://www.apec.org/meeting-papers/leaders-declarations/2025/2025-apec-leaders--gyeongju-declaration/apec-artificial-intelligence-(ai)-initiative-(2026-2030)"
+    },
+    {
+      "key": "a25n",
+      "label": "APEC: APEC Leaders Issue Gyeongju Declaration (1 November 2025)",
+      "href": "https://www.apec.org/press/news-releases/2025/apec-leaders-issue-gyeongju-declaration"
+    },
+    {
+      "key": "kh25",
+      "label": "The Korea Herald: 2025 communique omits long-standing pledges to free, open trade and multilateralism (1 November 2025)",
+      "href": "https://www.koreaherald.com/article/10606644"
+    },
+    {
+      "key": "mfa25s",
+      "label": "PRC Ministry of Foreign Affairs: Xi Jinping, 'Jointly Forging a Sustainable and Brighter Future', remarks at Session II of the 32nd AELM (1 November 2025)",
+      "href": "https://www.mfa.gov.cn/eng/zy/jj/2025/xjpcx32apecbdhgjxgsfw/202511/t20251101_11745402.html"
+    },
+    {
+      "key": "rt25",
+      "label": "Reuters (via Yahoo News): China's Xi pushes for global AI body at APEC in counter to US (1 November 2025)",
+      "href": "https://www.yahoo.com/news/articles/chinas-xi-pushes-global-ai-045049885.html"
+    },
+    {
+      "key": "aj25",
+      "label": "Al Jazeera: Trump-Xi meeting in Busan: Key takeaways from the summit (30 October 2025)",
+      "href": "https://www.aljazeera.com/news/2025/10/30/trump-xi-meeting-in-busan-key-takeaways-from-the-summit"
+    },
+    {
+      "key": "mfa25x",
+      "label": "PRC Ministry of Foreign Affairs: President Xi Jinping Meets with U.S. President Donald J. Trump in Busan (30 October 2025)",
+      "href": "https://www.mfa.gov.cn/eng/xw/zyxw/202510/t20251030_11743886.html"
+    },
+    {
+      "key": "wh25f",
+      "label": "The White House: Fact Sheet: President Donald J. Trump Strikes Deal on Economic and Trade Relations with China (1 November 2025)",
+      "href": "https://www.whitehouse.gov/fact-sheets/2025/11/fact-sheet-president-donald-j-trump-strikes-deal-on-economic-and-trade-relations-with-china/"
+    },
+    {
+      "key": "a24d",
+      "label": "APEC: 2024 APEC Leaders' Machu Picchu Declaration (16 November 2024)",
+      "href": "https://www.apec.org/meeting-papers/leaders-declarations/2024/2024-apec-leaders'-machu-picchu-declaration"
+    },
+    {
+      "key": "a24lr",
+      "label": "APEC: Lima Roadmap to Promote the Transition to the Formal and Global Economies (2025-2040) (16 November 2024)",
+      "href": "https://www.apec.org/meeting-papers/leaders-declarations/2024/2024-apec-leaders'-machu-picchu-declaration/lima-roadmap-to-promote-the-transition-to-the-formal-and-global-economies-(2025-2040)"
+    },
+    {
+      "key": "a24w",
+      "label": "APEC: APEC Leaders' Week in Peru: Members Join Together to \"Empower, Include, Grow\" (10 November 2024)",
+      "href": "https://www.apec.org/press/news-releases/2024/apec-leaders--week-in-peru--members-join-together-to--empower--include--grow"
+    },
+    {
+      "key": "wh24x",
+      "label": "The White House (archived): Readout of President Joe Biden's Meeting with President Xi Jinping of the People's Republic of China (16 November 2024)",
+      "href": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2024/11/16/readout-of-president-joe-bidens-meeting-with-president-xi-jinping-of-the-peoples-republic-of-china-3"
+    },
+    {
+      "key": "npr24",
+      "label": "NPR (via KPBS): Biden and Xi take a first step to limit AI and nuclear decisions at their last meeting (16 November 2024)",
+      "href": "https://www.kpbs.org/news/politics/2024/11/16/biden-and-xi-take-a-first-step-to-limit-ai-and-nuclear-decisions-at-their-last-meeting"
+    },
+    {
+      "key": "a23d",
+      "label": "APEC: 2023 APEC Leaders' Golden Gate Declaration (17 November 2023)",
+      "href": "https://www.apec.org/meeting-papers/leaders-declarations/2023/2023-leaders-declaration"
+    },
+    {
+      "key": "a23c",
+      "label": "APEC: Chair's Statement on the APEC Economic Leaders' Meeting (17 November 2023)",
+      "href": "https://www.apec.org/meeting-papers/leaders-declarations/2023/2023-leaders-declaration/chair-s-statement-on-the-apec-economic-leaders-meeting"
+    },
+    {
+      "key": "wh23f",
+      "label": "The White House (archived): Fact Sheet: President Biden Welcomes Asia-Pacific Leaders to San Francisco (17 November 2023)",
+      "href": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2023/11/17/fact-sheet-president-biden-welcomes-asia-pacific-leaders-to-san-francisco-drives-inclusive-and-sustainable-economic-growth-at-home-and-throughout-apec/"
+    },
+    {
+      "key": "wh23x",
+      "label": "The White House (archived): Readout of President Joe Biden's Meeting with President Xi Jinping of the People's Republic of China (15 November 2023)",
+      "href": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2023/11/15/readout-of-president-joe-bidens-meeting-with-president-xi-jinping-of-the-peoples-republic-of-china/"
+    },
+    {
+      "key": "mfa23x",
+      "label": "PRC Ministry of Foreign Affairs: President Xi Jinping Meets with U.S. President Joe Biden (15 November 2023)",
+      "href": "https://www.mfa.gov.cn/eng/zy/jj/2022_144280/xjpfmgjxzmyshwtscxapec/202311/t20231116_11181442.html"
+    },
+    {
+      "key": "a22d",
+      "label": "APEC: 2022 Leaders' Declaration (19 November 2022)",
+      "href": "https://www.apec.org/meeting-papers/leaders-declarations/2022/2022-leaders-declaration"
+    },
+    {
+      "key": "a22g",
+      "label": "APEC: Bangkok Goals on Bio-Circular-Green (BCG) Economy (19 November 2022)",
+      "href": "https://www.apec.org/meeting-papers/leaders-declarations/2022/2022-leaders-declaration/bangkok-goals-on-bio-circular-green-(bcg)-economy"
+    },
+    {
+      "key": "a22n",
+      "label": "APEC: APEC Leaders Issue 2022 Declaration and the Bangkok Goals on the Bio-Circular-Green Economy (19 November 2022)",
+      "href": "https://www.apec.org/press/news-releases/2022/apec-leaders-issue-2022-declaration-and-the-bangkok-goals-on-the-bio-circular-green-economy"
+    },
+    {
+      "key": "a21d",
+      "label": "APEC: 2021 Leaders' Declaration (12 November 2021)",
+      "href": "https://www.apec.org/meeting-papers/leaders-declarations/2021/2021-leaders-declaration"
+    },
+    {
+      "key": "a21p",
+      "label": "APEC: Annex: Aotearoa Plan of Action (12 November 2021)",
+      "href": "https://www.apec.org/meeting-papers/leaders-declarations/2021/2021-leaders-declaration/annex-aotearoa-plan-of-action"
+    },
+    {
+      "key": "a21n",
+      "label": "APEC: APEC Leaders Issue Declaration (12 November 2021)",
+      "href": "https://www.apec.org/press/news-releases/2021/apec-leaders-issue-declaration"
+    },
+    {
+      "key": "wh21",
+      "label": "The White House (archived): Readout of President Joe Biden's Participation in the APEC Virtual Leaders' Meeting (12 November 2021)",
+      "href": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2021/11/12/readout-of-president-joe-bidens-participation-in-the-apec-virtual-leaders-meeting/"
+    },
+    {
+      "key": "who23",
+      "label": "WHO: statement on the fifteenth meeting of the IHR Emergency Committee on the COVID-19 pandemic (5 May 2023)",
+      "href": "https://www.who.int/europe/news/item/05-05-2023-statement-on-the-fifteenth-meeting-of-the-international-health-regulations-(2005)-emergency-committee-regarding-the-coronavirus-disease-(covid-19)-pandemic"
+    }
+  ],
+  "days": [
+    {
+      "num": "I",
+      "date": "Monday 16 November",
+      "title": "The table is laid",
+      "lines": [
+        {
+          "text": "China's foreign ministry says Donald Trump, Xi Jinping and Vladimir Putin will hold in-depth talks in Shenzhen.",
+          "src": [
+            "c"
+          ]
+        },
+        {
+          "text": "Washington adds licence requirements for advanced AI chips sold to firms in Singapore, Thailand, Malaysia, Indonesia and Brazil, by China Briefing's report.",
+          "src": [
+            "b"
+          ]
+        }
+      ]
+    },
+    {
+      "num": "II",
+      "date": "Tuesday 17 November",
+      "title": "The CEOs gather",
+      "lines": [
+        {
+          "text": "The APEC CEO Summit opens and runs for two days.",
+          "src": [
+            "w",
+            "b",
+            "n"
+          ]
+        },
+        {
+          "text": "On the sidelines Xi meets Canada's Mark Carney and Vietnam's To Lam.",
+          "src": [
+            "c",
+            "w"
+          ]
+        }
+      ]
+    },
+    {
+      "num": "III",
+      "date": "Wednesday 18 November",
+      "title": "Xi to the CEOs, and Trump lands",
+      "lines": [
+        {
+          "text": "Xi tells the CEO Summit to deepen cooperation in the digital economy and artificial intelligence.",
+          "src": [
+            "c"
+          ]
+        },
+        {
+          "text": "Xi and Putin meet before Trump lands in the afternoon; Xi greets him on the tarmac, and the leaders dine together that evening.",
+          "src": [
+            "c",
+            "n"
+          ]
+        }
+      ]
+    }
+  ],
+  "summit": {
+    "num": "IV",
+    "date": "Thursday 19 November",
+    "title": "The leaders' day",
+    "lines": [
+      {
+        "text": "Xi chairs the 33rd APEC Economic Leaders' Meeting and calls the digital economy and AI the engines of growth.",
+        "src": [
+          "m"
+        ]
+      },
+      {
+        "text": "Trump tells the leaders AI regulation must be carefully managed and must not stifle the industry.",
+        "src": [
+          "n",
+          "l"
+        ]
+      },
+      {
+        "text": "At Kylin Villa, Trump and Xi agree to draft an action plan for stable relations; China's readout says AI should remain under human control.",
+        "src": [
+          "n",
+          "b",
+          "l"
+        ]
+      },
+      {
+        "text": "Trump, Xi and Putin then meet as three, from 4:16 to 6:01 in the afternoon.",
+        "src": [
+          "n"
+        ]
+      },
+      {
+        "text": "All 21 economies adopt the 2026 APEC Leaders' Shenzhen Outlook by consensus. It sets no shared rule on who should govern AI.",
+        "src": [
+          "o",
+          "m",
+          "l",
+          "b"
+        ]
+      },
+      {
+        "text": "Viet Nam takes up APEC for 2027.",
+        "src": [
+          "m"
+        ]
+      }
+    ]
+  },
+  "voices": [
+    {
+      "who": "Xi Jinping",
+      "where": "China, the host",
+      "line": "“The digital economy and artificial intelligence (AI) are the engines of innovation-driven growth.”",
+      "src": [
+        "m"
+      ],
+      "art": "apec-voice-cn",
+      "figure": "drawn as the Wanli Emperor, on the Ming throne through all of Drake's voyages"
+    },
+    {
+      "who": "Donald Trump",
+      "where": "United States",
+      "line": "Says the United States opposes “any form of globalist regulation” of superintelligence.",
+      "src": [
+        "l"
+      ],
+      "art": "apec-voice-us",
+      "figure": "drawn as Walter Raleigh, whose 1584 patent was England's first claim in America"
+    },
+    {
+      "who": "Lee Jae Myung",
+      "where": "South Korea",
+      "line": "The benefits of the AI revolution should become innovation for everyone.",
+      "src": [
+        "w"
+      ],
+      "art": "apec-voice-kr",
+      "figure": "drawn as Admiral Yi Sun-sin of the turtle ships"
+    },
+    {
+      "who": "Anthony Albanese",
+      "where": "Australia",
+      "line": "Told the CEOs that Shenzhen, which he first saw in 1998, shows the region's success.",
+      "src": [
+        "n",
+        "w"
+      ],
+      "art": "apec-voice-au",
+      "figure": "drawn as Pedro Fernandes de Queirós, who in 1606 named a southern land Austrialia"
+    }
+  ],
+  "ask": {
+    "lead": "Ned Kelly, our 9m still at sea, keeps the week's reports and reads you back the line that fits your question. Ask him about AI; he is not yet good at who met whom.",
+    "questions": [
+      {
+        "label": "What did Xi and Trump say about AI?",
+        "q": "What did Xi and Trump say about AI at APEC? https://www.latintimes.com/apec-shenzhen-declaration-us-china-ai-governance-601553"
+      },
+      {
+        "label": "What did Trump say about AI?",
+        "q": "What did Trump say about AI at APEC? https://www.latintimes.com/apec-shenzhen-declaration-us-china-ai-governance-601553"
+      },
+      {
+        "label": "What did the leaders agree?",
+        "q": "What did the APEC leaders agree in Shenzhen? https://www.china-briefing.com/news/apec-2026-in-shenzhen-what-the-leaders-meeting-and-trump-xi-talks-mean-for-business/"
+      }
+    ]
+  },
+  "outlook": {
+    "_about": "The Shenzhen Outlook weighed (21 November, Justin: \"a modal for the shenzen document which takes the 5 biggest pros and 5 biggest negatives from the shenzen document\"). Read whole from the official English text (23 paragraphs: a preamble, Trade and Investment, Connectivity, Innovation, Economic Growth, a close). Our reading: each strength and weakness names the paragraphs it rests on and the sources that say so.",
+    "kicker": "Adopted by consensus, 19 November 2026 · 23 paragraphs",
+    "title": "The Shenzhen Outlook, weighed",
+    "lede": "APEC's leaders' document for 2026, Building an Asia-Pacific Community to Prosper Together: its five biggest strengths and its five biggest weaknesses, read from the text itself.",
+    "pros": [
+      {
+        "title": "One text, all twenty-one",
+        "text": "The United States, China and nineteen other economies agreed a single text by consensus, in a week when they were openly divided over AI.",
+        "para": "",
+        "src": [
+          "m",
+          "l"
+        ]
+      },
+      {
+        "title": "AI is on APEC's books to 2030",
+        "text": "It commends the APEC AI Initiative (2026–2030) and endorses a statement on digital and emerging technologies for jobs, backing “human-centric innovation, responsible approaches”.",
+        "para": "¶13",
+        "src": [
+          "o"
+        ]
+      },
+      {
+        "title": "Data that flows, and is protected",
+        "text": "It pairs cooperation on data flowing across borders with data protection and privacy, and asks economies to tackle data breaches, online scams and deliberate misuse.",
+        "para": "¶12",
+        "src": [
+          "o"
+        ]
+      },
+      {
+        "title": "People first",
+        "text": "It promises digital skills and literacy, bridging digital divides, protecting workers' rights under international labour standards, and digital tools for small firms.",
+        "para": "¶12, ¶14, ¶19",
+        "src": [
+          "o"
+        ]
+      },
+      {
+        "title": "Power and cables for the AI age",
+        "text": "It backs reliable, affordable energy for digital and emerging technologies, grids that cross borders, and the quick repair of grids and submarine cables.",
+        "para": "¶16",
+        "src": [
+          "o"
+        ]
+      }
+    ],
+    "cons": [
+      {
+        "title": "Nothing binds",
+        "text": "APEC works on “voluntary, non-binding” principles and the text keeps to encourage, welcome and note: what it changes depends on what each economy does.",
+        "para": "¶3",
+        "src": [
+          "o",
+          "b"
+        ]
+      },
+      {
+        "title": "AI is named, not governed",
+        "text": "“Artificial intelligence” never appears, and “AI” only inside two titles. No safety rules, no line on human control, no body to govern it: the US–China split over that was left out.",
+        "para": "¶13, ¶21",
+        "src": [
+          "o",
+          "l"
+        ]
+      },
+      {
+        "title": "No numbers",
+        "text": "No deadlines, targets, money or monitoring anywhere in it, and no timetable for the region's free-trade area.",
+        "para": "¶5",
+        "src": [
+          "o",
+          "l",
+          "b"
+        ]
+      },
+      {
+        "title": "Silent on chips and the trade fight",
+        "text": "No word on semiconductors, export controls, tariffs, the WTO or the multilateral trading system, in the week Washington tightened licences on AI chips.",
+        "para": "",
+        "src": [
+          "o",
+          "b"
+        ]
+      },
+      {
+        "title": "Climate left out",
+        "text": "No mention of climate change, emissions or the Paris Agreement; “each economy will choose an energy system mix”, with low-emission sources listed after conventional ones.",
+        "para": "¶16",
+        "src": [
+          "o"
+        ]
+      }
+    ],
+    "note": "Our reading of the document. The ¶ marks are its own paragraph numbers; the numbered marks open the sources.",
+    "docSrc": "o",
+    "button": {
+      "title": "The Shenzhen Outlook, weighed",
+      "sub": "its five biggest strengths and five biggest weaknesses"
+    }
+  },
+  "aiInitiative": {
+    "_about": "The APEC AI Initiative (2026–2030) weighed (21 November, Justin: \"we also need a document for APEC AI Initiative (2026–2030) with the 5 biggest pros and 5 biggest cons\"). Read whole from APEC's text: six paragraphs, adopted with the Gyeongju Declaration (Korea's year, November 2025) and commended in the Shenzhen Outlook ¶13. Our reading; each point names the paragraphs it rests on.",
+    "docSrc": "i",
+    "button": {
+      "title": "The APEC AI Initiative (2026–2030), weighed",
+      "sub": "APEC's five-year plan for AI: five strengths, five weaknesses"
+    },
+    "kicker": "Adopted at Gyeongju, November 2025 · runs 2026 to 2030 · six paragraphs",
+    "title": "The APEC AI Initiative, weighed",
+    "lede": "APEC's five-year plan for AI, adopted under Korea's chair at Gyeongju and commended by the leaders at Shenzhen: its five biggest strengths and its five biggest weaknesses, read from the text itself.",
+    "pros": [
+      {
+        "title": "A clock and a check",
+        "text": "It runs from 2026 to 2030, with progress reviewed every year at a joint meeting of APEC's digital and telecoms groups and a final review in 2030.",
+        "para": "¶5",
+        "src": [
+          "i"
+        ]
+      },
+      {
+        "title": "Skills at every level",
+        "text": "It asks for AI tools in public services and training for the people who run them, AI literacy for businesses down to the smallest, lifelong learning, and support for workers through the transition.",
+        "para": "¶4 B.i–iii",
+        "src": [
+          "i"
+        ]
+      },
+      {
+        "title": "Local knowledge, culture and languages",
+        "text": "Its capacity-building is to bridge gaps in AI capacity between economies and to integrate local knowledge, culture and languages.",
+        "para": "¶4 B.v",
+        "src": [
+          "i"
+        ]
+      },
+      {
+        "title": "One centre, with its own money",
+        "text": "It welcomes Korea's Asia-Pacific AI Center, self-funded and independently run by Korea: the one concrete resource the plan carries.",
+        "para": "¶4 B.v",
+        "src": [
+          "i"
+        ]
+      },
+      {
+        "title": "Infrastructure, built efficiently",
+        "text": "It asks economies to upgrade digital infrastructure in an energy- and resource-efficient way and to invite investment in secure, resilient AI infrastructure.",
+        "para": "¶4 C",
+        "src": [
+          "i"
+        ]
+      }
+    ],
+    "cons": [
+      {
+        "title": "Voluntary from end to end",
+        "text": "Its verbs are encourage, explore and where appropriate; the firmest promises are about holding meetings and writing reports, not about outcomes.",
+        "para": "¶4, ¶5",
+        "src": [
+          "i",
+          "v"
+        ]
+      },
+      {
+        "title": "No targets, no money",
+        "text": "No indicator, benchmark or budget anywhere, and no secretariat: the work is left to existing APEC groups that are encouraged to take it up.",
+        "para": "¶5",
+        "src": [
+          "i"
+        ]
+      },
+      {
+        "title": "Safety is a word, not a test",
+        "text": "It speaks of secure, trustworthy and reliable AI but sets no testing or evaluation, says nothing of advanced AI's risks, and mentions human-centred approaches only for the workforce.",
+        "para": "¶2, ¶4 A.iv",
+        "src": [
+          "i",
+          "v"
+        ]
+      },
+      {
+        "title": "People's rights left out",
+        "text": "No privacy or data protection, no copyright, nothing on deepfakes or where content came from; data appears only as demand for infrastructure.",
+        "para": "¶4 C.i",
+        "src": [
+          "i"
+        ]
+      },
+      {
+        "title": "The hard questions skipped",
+        "text": "No word on military use, chips or export controls, open-source models, or how much power AI will draw beyond asking for efficiency.",
+        "para": "",
+        "src": [
+          "i"
+        ]
+      }
+    ],
+    "note": "Our reading of the Initiative. The ¶ marks are its own paragraph and item numbers; the numbered marks open the sources."
+  },
+  "plate": {
+    "art": "apec-meeting-shenzhen",
+    "caption": "Shenzhen drawn as Nantou, the walled town that became the seat of Xin'an county in 1573 and is the old heart of today's city",
+    "src": [
+      "z"
+    ]
+  },
+  "latest": {
+    "kicker": "The latest meeting",
+    "title": "Shenzhen, 16 to 19 November 2026",
+    "text": "A week at APEC, in AI: the four days, the leaders' words, the Shenzhen Outlook and the AI Initiative weighed, and Ned Kelly to ask."
+  },
+  "gyeongju": {
+    "_about": "The meeting before Shenzhen (21 November, Justin: \"can you add to APEC something about Korea's Asia-Pacific AI Center\"): Gyeongju 2025, where the AI Initiative was adopted under Korea's leadership and Korea's Asia-Pacific AI Center was welcomed. Read 21 November 2026; no launch date, budget or location for the Center is published in any source we read.",
+    "kicker": "31 October – 1 November 2025 · Gyeongju, Republic of Korea",
+    "title": "Gyeongju, the year before",
+    "lede": "Under Korea's chair, APEC's leaders adopted the AI Initiative that Shenzhen commended a year later, and welcomed Korea's own Asia-Pacific AI Center.",
+    "plate": {
+      "art": "apec-meeting-gyeongju",
+      "caption": "Gyeongju, the old Silla capital, drawn with the grassed tomb mounds of its kings"
+    },
+    "center": {
+      "title": "Korea's Asia-Pacific AI Center",
+      "lines": [
+        {
+          "text": "The AI Initiative welcomes Korea's decision, as the 2025 host, to set up an Asia-Pacific AI Center, self-funded and run independently by Korea, to help close the gaps in AI capacity across the region.",
+          "src": [
+            "i"
+          ]
+        },
+        {
+          "text": "Korea led the Initiative itself: its Second Vice Foreign Minister, Kim Jina, told the ministers' meeting on 3 November 2026 that Korea would build innovation platforms, a global AI hub and the Asia-Pacific AI Center among them.",
+          "src": [
+            "k2"
+          ]
+        },
+        {
+          "text": "In Shenzhen on 19 November, President Lee Jae Myung said the Center, now being established, will be a hub for the region's AI cooperation, drawing on the members' own expertise.",
+          "src": [
+            "k1"
+          ]
+        },
+        {
+          "text": "No launch date, budget or location for the Center has been published in anything we read.",
+          "src": []
+        }
+      ]
+    },
+    "theme": "Building a Sustainable Tomorrow: Connect, Innovate, Prosper",
+    "meeting": {
+      "title": "The leaders' meeting",
+      "lines": [
+        {
+          "text": "Leaders endorsed the APEC AI Initiative (2026–2030): AI transformation, \"building AI capacities at all levels\", and investment in resilient AI infrastructure.",
+          "src": [
+            "a25d",
+            "a25ai",
+            "a25n"
+          ]
+        },
+        {
+          "text": "Korea's presidential office called it the first global agreement on AI cooperation joined by both the United States and China.",
+          "src": [
+            "kh25"
+          ]
+        },
+        {
+          "text": "The Declaration stressed \"trust and confidence in the digital and AI ecosystem\" and the \"increasing importance of data to the digital economy\".",
+          "src": [
+            "a25d"
+          ]
+        },
+        {
+          "text": "President Xi told leaders \"China has proposed the establishment of a World Artificial Intelligence Cooperation Organization\"; Reuters noted Washington rejects regulating AI in international bodies.",
+          "src": [
+            "mfa25s",
+            "rt25"
+          ]
+        },
+        {
+          "text": "Beside the summit, in Busan on 30 October, Presidents Trump and Xi agreed a one-year truce; China paused new rare-earth controls, the US its affiliates export rule.",
+          "src": [
+            "aj25",
+            "wh25f",
+            "mfa25x"
+          ]
+        },
+        {
+          "text": "The Declaration did not mention the WTO or multilateralism, which leaders' texts had backed from 2021 to 2024; the Korea Herald linked this to trade tensions.",
+          "src": [
+            "kh25"
+          ]
+        }
+      ],
+      "documents": [
+        {
+          "name": "2025 APEC Leaders' Gyeongju Declaration",
+          "href": "https://www.apec.org/meeting-papers/leaders-declarations/2025/2025-apec-leaders--gyeongju-declaration"
+        },
+        {
+          "name": "APEC Artificial Intelligence (AI) Initiative (2026-2030)",
+          "href": "https://www.apec.org/meeting-papers/leaders-declarations/2025/2025-apec-leaders--gyeongju-declaration/apec-artificial-intelligence-(ai)-initiative-(2026-2030)"
+        },
+        {
+          "name": "APEC Collaborative Framework for Demographic Changes",
+          "href": "https://www.apec.org/meeting-papers/leaders-declarations/2025/2025-apec-leaders--gyeongju-declaration/apec-collaborative-framework-for-demographic-changes"
+        }
+      ]
+    }
+  },
+  "past": [
+    {
+      "year": 2024,
+      "kicker": "15–16 November 2024 · Lima, Peru",
+      "title": "Lima",
+      "theme": "Empower. Include. Grow.",
+      "mode": "in person",
+      "art": "apec-meeting-lima",
+      "documents": [
+        {
+          "name": "2024 APEC Leaders' Machu Picchu Declaration",
+          "href": "https://www.apec.org/meeting-papers/leaders-declarations/2024/2024-apec-leaders'-machu-picchu-declaration"
+        },
+        {
+          "name": "Ichma Statement on A New Look at the Free Trade Area of the Asia-Pacific Agenda",
+          "href": "https://www.apec.org/meeting-papers/leaders-declarations/2024/2024-apec-leaders'-machu-picchu-declaration/ichma-statement-on-a-new-look-at-the--free-trade-area-of-the-asia-pacific-agenda"
+        },
+        {
+          "name": "Lima Roadmap to Promote the Transition to the Formal and Global Economies (2025-2040)",
+          "href": "https://www.apec.org/meeting-papers/leaders-declarations/2024/2024-apec-leaders'-machu-picchu-declaration/lima-roadmap-to-promote-the-transition-to-the-formal-and-global-economies-(2025-2040)"
+        },
+        {
+          "name": "Chair's Statement",
+          "href": "https://www.apec.org/meeting-papers/leaders-declarations/2024/2024-apec-leaders'-machu-picchu-declaration/chair-s-statement"
+        }
+      ],
+      "lines": [
+        {
+          "text": "Peru made \"innovation and digitalization\" one of three priorities, to help informal workers and firms move into the formal, global economy.",
+          "src": [
+            "a24w",
+            "a24d"
+          ]
+        },
+        {
+          "text": "The Machu Picchu Declaration recognized \"the potential of Artificial Intelligence (AI) for driving innovation\", the first of these five leaders' declarations to name AI.",
+          "src": [
+            "a24d",
+            "a23d",
+            "a22d",
+            "a21d"
+          ]
+        },
+        {
+          "text": "Leaders backed data flows \"while recognizing the importance of privacy and personal data protection\" and pledged to reduce digital divides, including the gender gap.",
+          "src": [
+            "a24d"
+          ]
+        },
+        {
+          "text": "The Lima Roadmap (2025–2040) commits economies to \"Bridge the digital divides by strengthening digital infrastructure\" and advance digital financial inclusion.",
+          "src": [
+            "a24lr"
+          ]
+        },
+        {
+          "text": "Meeting in Lima on 16 November, Presidents Biden and Xi \"affirmed the need to maintain human control over the decision to use nuclear weapons\".",
+          "src": [
+            "wh24x",
+            "npr24"
+          ]
+        },
+        {
+          "text": "They differed on technology: Xi said \"'Small yard, high fences' is not what a major country should pursue\"; the US said it would keep protecting advanced technologies.",
+          "src": [
+            "npr24",
+            "wh24x"
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "kicker": "16–17 November 2023 · San Francisco, United States",
+      "title": "San Francisco",
+      "theme": "Creating a Resilient and Sustainable Future for All",
+      "mode": "in person",
+      "art": "apec-meeting-sanfrancisco",
+      "documents": [
+        {
+          "name": "2023 APEC Leaders' Golden Gate Declaration",
+          "href": "https://www.apec.org/meeting-papers/leaders-declarations/2023/2023-leaders-declaration"
+        },
+        {
+          "name": "San Francisco Principles on Integrating Inclusivity and Sustainability into Trade and Investment Policy",
+          "href": "https://www.apec.org/meeting-papers/leaders-declarations/2023/2023-leaders-declaration/san-francisco-principles-on-integrating-inclusivity-and-sustainability-into-trade-and-investment-policy"
+        },
+        {
+          "name": "Chair's Statement on the APEC Economic Leaders' Meeting",
+          "href": "https://www.apec.org/meeting-papers/leaders-declarations/2023/2023-leaders-declaration/chair-s-statement-on-the-apec-economic-leaders-meeting"
+        }
+      ],
+      "lines": [
+        {
+          "text": "The Golden Gate Declaration welcomed \"a continued international discussion on governance for digital technology\" and set halving the gender digital divide by 2030.",
+          "src": [
+            "a23d"
+          ]
+        },
+        {
+          "text": "The White House said the US host year launched a Digital Pacific Agenda for emerging digital technologies; the Declaration itself does not mention AI.",
+          "src": [
+            "wh23f",
+            "a23d"
+          ]
+        },
+        {
+          "text": "At Woodside on 15 November, Biden and Xi \"affirmed the need to address the risks of advanced AI systems\" through US–China government talks, the White House said.",
+          "src": [
+            "wh23x"
+          ]
+        },
+        {
+          "text": "China's readout listed AI among areas for cooperation and objected to US \"export control, investment screening and unilateral sanctions\".",
+          "src": [
+            "mfa23x"
+          ]
+        },
+        {
+          "text": "Biden said the US would keep acting to stop advanced US technologies being used against its national security, while not unduly limiting trade.",
+          "src": [
+            "wh23x"
+          ]
+        },
+        {
+          "text": "In the Chair's Statement, some leaders objected to language on Ukraine and Gaza, holding that APEC is not a forum for geopolitical issues.",
+          "src": [
+            "a23c"
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "kicker": "18–19 November 2022 · Bangkok, Thailand",
+      "title": "Bangkok",
+      "theme": "Open. Connect. Balance.",
+      "mode": "in person",
+      "art": "apec-meeting-bangkok",
+      "documents": [
+        {
+          "name": "2022 Leaders' Declaration",
+          "href": "https://www.apec.org/meeting-papers/leaders-declarations/2022/2022-leaders-declaration"
+        },
+        {
+          "name": "Bangkok Goals on Bio-Circular-Green (BCG) Economy",
+          "href": "https://www.apec.org/meeting-papers/leaders-declarations/2022/2022-leaders-declaration/bangkok-goals-on-bio-circular-green-(bcg)-economy"
+        }
+      ],
+      "lines": [
+        {
+          "text": "Leaders endorsed the Bangkok Goals on the Bio-Circular-Green Economy, which call for \"further leveraging science, technology, innovation and digitalisation\".",
+          "src": [
+            "a22n",
+            "a22g"
+          ]
+        },
+        {
+          "text": "The Declaration said \"Digital technology and innovation have a greater role to play\" in inclusive and sustainable growth.",
+          "src": [
+            "a22d"
+          ]
+        },
+        {
+          "text": "Leaders pledged to \"bridge digital divides between and within economies\" and to support digital skills, digital literacy and the flow of data.",
+          "src": [
+            "a22d"
+          ]
+        },
+        {
+          "text": "Under the APEC Internet and Digital Economy Roadmap, they asked APEC to \"incubate more cutting-edge and comprehensive cooperation initiatives on digital economy\".",
+          "src": [
+            "a22d"
+          ]
+        },
+        {
+          "text": "On Ukraine, \"Most members strongly condemned the war\", while the Declaration recorded \"other views and different assessments of the situation and sanctions\".",
+          "src": [
+            "a22d"
+          ]
+        }
+      ],
+      "pandemic": true
+    },
+    {
+      "year": 2021,
+      "kicker": "12 November 2021 · Virtual, hosted by New Zealand",
+      "title": "Aotearoa, online",
+      "theme": "Join, Work, Grow. Together. (Haumi ē, Hui ē, Tāiki ē)",
+      "mode": "virtual",
+      "art": "apec-meeting-2021",
+      "documents": [
+        {
+          "name": "2021 Leaders' Declaration",
+          "href": "https://www.apec.org/meeting-papers/leaders-declarations/2021/2021-leaders-declaration"
+        },
+        {
+          "name": "Annex: Aotearoa Plan of Action",
+          "href": "https://www.apec.org/meeting-papers/leaders-declarations/2021/2021-leaders-declaration/annex-aotearoa-plan-of-action"
+        }
+      ],
+      "lines": [
+        {
+          "text": "Meeting online, leaders endorsed the Aotearoa Plan of Action to deliver the Putrajaya Vision 2040, including to \"Cooperate on facilitating the flow of data\".",
+          "src": [
+            "a21n",
+            "a21p",
+            "wh21"
+          ]
+        },
+        {
+          "text": "The Declaration noted \"a remarkable acceleration in digital adoption and transformation\" and pledged to accelerate the APEC Internet and Digital Economy Roadmap.",
+          "src": [
+            "a21d"
+          ]
+        },
+        {
+          "text": "Leaders aimed to \"narrow the digital divide by promoting digital skills\" and to digitalise border processes and paperless trade.",
+          "src": [
+            "a21d"
+          ]
+        },
+        {
+          "text": "The Plan of Action asks economies to \"Adopt new and emerging technologies to stimulate growth, connectivity and digital transformation\".",
+          "src": [
+            "a21p"
+          ]
+        },
+        {
+          "text": "The White House said President Biden called for \"an open, interoperable, reliable, and secure Internet\" and shared digital economy standards.",
+          "src": [
+            "wh21"
+          ]
+        }
+      ],
+      "pandemic": true
+    }
+  ],
+  "pandemic": {
+    "mark": "Held in the pandemic",
+    "note": "Met while the WHO's COVID-19 emergency stood, from 30 January 2020 to 5 May 2023.",
+    "src": [
+      "who23"
+    ],
+    "until": "2023-05-05"
+  }
+}

@@ -1,0 +1,168 @@
+/* The Library's language cards (LanguageCards.tsx, 20 November): the home page's card (home.css) in a grid, with a
+   ledger of what the library holds in the language by what it is for. */
+.langcards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+  margin: 6px 0 22px;
+}
+.langcards .homecard { height: auto; }
+.langcards .cardface.front { height: auto; text-decoration: none; }
+/* a plate of its own height, not the home card's fill-the-column picture: a slim banner since 27 November, so twelve
+   languages are a glance rather than a long scroll, and none at all on a phone */
+.langcards .langplate { flex: none; aspect-ratio: 3 / 1; }
+.langcards .langplate .homeart { object-position: center 40%; }
+.langcards .cardnone { font-style: italic; text-transform: none; letter-spacing: 0; color: var(--muted); }
+@media (max-width: 560px) {
+  .langcards { gap: 10px; }
+  .langcards .langplate { display: none; }
+  .langcards .homehead { padding: 10px 14px; }
+  .langcards .homebody { padding: 8px 14px 12px; }
+}
+.langcards .homehead { padding: 13px 16px 15px; }
+.langcards .homecard h2 { font-size: var(--fs-xl); }
+.langcards .langcode { font-family: var(--mono, monospace); font-size: var(--fs-xs); font-weight: normal; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.langcards .homebody { padding: 10px 16px 16px; gap: 8px; }
+.langcards .langsum { font-size: var(--fs-md); color: var(--cream-2); font-variant-numeric: tabular-nums; }
+.cardledger { border-top: 1px solid var(--line); }
+.cardrow {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 2px 5px;
+  border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+.cardrow b { flex: none; font-family: var(--display); font-size: var(--fs-md); font-weight: var(--fw-medium); color: var(--text); }
+.cardrow .lead { order: 1; flex: 1 1 10px; min-width: 10px; align-self: baseline; border-bottom: 1px dotted var(--ash); }
+.cardrow .val { order: 2; flex: 0 1 auto; min-width: 0; text-align: end; font-size: var(--fs-sm); color: var(--text); }
+.cardrow .val i { font-style: normal; color: var(--muted); }
+.cardrow.none b, .cardrow.none .val { color: var(--muted); }
+.cardrow.none .val { font-style: italic; font-family: var(--display); }
+.cardsub {
+  padding: 9px 2px 3px;
+  font-size: var(--fs-xs);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+main .langcards a.cardface { color: inherit; text-decoration: none; }
+@media (hover: hover) {
+  .langcards .homeart { filter: brightness(.84) saturate(.9); transition: filter var(--t-field) var(--ease-field); }
+  .langcards .homecard:hover .homeart, .langcards .homecard:focus-within .homeart { filter: none; }
+}
+@media (prefers-reduced-motion: reduce) { .langcards .homeart { transition: none; } }
+
+/* The leaderboard's record cards (Records.tsx, 20 November): the same card, three across, and each a link to its
+   record's own page. The card is the home page's card; the arrow is the way in. */
+.recordcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 6px 0 22px; }
+.recordcards .homecard { height: auto; }
+.recordcards .cardface.front {
+  height: auto; width: 100%; padding: 0; border: 0; border-radius: 0; text-align: start; font: inherit; color: inherit;
+}
+.recordcards .homehead { padding: 13px 16px 15px; }
+.recordcards .homecard h2 { font-size: var(--fs-xl); }
+.recordcards .langplate { flex: none; aspect-ratio: 16 / 9; }
+.recordcards .homebody { padding: 10px 16px 16px; gap: 8px; }
+.recordcards .langsum { font-size: var(--fs-md); line-height: 1.4; color: var(--cream-2); }
+.recordcards .recordgo { align-self: center; margin: 0 0 12px; }
+@media (hover: hover) {
+  .recordcards .homeart { filter: brightness(.84) saturate(.9); transition: filter var(--t-field) var(--ease-field); }
+  .recordcards .homecard:hover .homeart, .recordcards .homecard:focus-within .homeart { filter: none; }
+}
+@media (prefers-reduced-motion: reduce) { .recordcards .homeart { transition: none; } }
+
+/* The Library's source cards (SourceCards.tsx, 20 November): the same card; the heading is the link to the collection. */
+.sourcecards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin: 10px 0 14px; }
+.sourcecards .homecard { height: auto; }
+.sourcecards .cardface.front { height: auto; cursor: default; }
+.sourcecards .homehead { padding: 13px 16px 15px; }
+.sourcecards .homecard h2 { font-size: var(--fs-xl); }
+.sourcecards .homecard h2 a { color: inherit; text-decoration: none; }
+.sourcecards .homecard h2 a:hover { color: var(--accent); }
+.sourcecards .langplate { flex: none; aspect-ratio: 16 / 9; }
+.sourcecards .homebody { padding: 10px 16px 16px; gap: 8px; }
+.sourcecards .langsum { font-size: var(--fs-base); line-height: 1.4; color: var(--cream-2); }
+.clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.sourcecards .srclicence { margin: 0; font-family: inherit; font-size: var(--fs-xs); line-height: 1.4; color: var(--muted); -webkit-line-clamp: 2; }
+.sourcecards .srclicence b { font-weight: normal; letter-spacing: .12em; text-transform: uppercase; color: var(--brass); }
+.srcstate.on { color: var(--accent); }
+.sourcecards .sourcecard[data-state="gated"] .homeart { filter: grayscale(.6) brightness(.7); }
+.sourcecards .cardval a { color: inherit; }
+@media (hover: hover) {
+  .sourcecards .homeart { filter: brightness(.84) saturate(.9); transition: filter var(--t-field) var(--ease-field); }
+  .sourcecards .homecard:hover .homeart { filter: none; }
+  .sourcecards .sourcecard[data-state="gated"]:hover .homeart { filter: grayscale(.3) brightness(.85); }
+}
+@media (prefers-reduced-motion: reduce) { .sourcecards .homeart { transition: none; } }
+
+/* The Library's publisher cards (PublisherCards in SourceCards.tsx, 20 November): the same plated card, one a house;
+   the card opens its sources in a full-width row under it (dense flow back-fills the rest of the card's row). */
+.pubcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); grid-auto-flow: row dense; gap: 16px; margin: 10px 0 14px; }
+.pubcards .homecard { height: auto; }
+.pubcards .cardface.front { height: auto; cursor: default; }
+.pubcards .homehead { padding: 13px 16px 15px; }
+.pubcards .homecard h2 { font-size: var(--fs-xl); }
+.pubcards .langplate { flex: none; aspect-ratio: 3 / 1; cursor: pointer; display: block; } /* a slim banner since 27 November */
+.pubcards .langplate .homeart { object-position: center 40%; }
+.pubcards .homebody { padding: 10px 16px 16px; gap: 8px; }
+.pubopen { all: unset; cursor: pointer; color: inherit; }
+.pubopen:hover, .pubopen:focus-visible { color: var(--accent); }
+.pubopen:focus-visible, .pubgo:focus-visible { outline: 1px solid var(--brass); outline-offset: 3px; }
+.pubfoot { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: 4px; }
+.pubgo { font: inherit; font-size: var(--fs-sm); color: var(--text); background: none; border: 1px solid var(--line); padding: 5px 10px; cursor: pointer; }
+.pubgo:hover { color: var(--accent); border-color: var(--brass-dim); }
+.pubhouse { font-size: var(--fs-sm); color: var(--muted); }
+.pubhouse:hover { color: var(--accent); }
+.pubcards .pubcard.on .cardface.front { outline: 1px solid var(--brass); outline-offset: -7px; }
+.pubcards .pubcard.on .pubgo { color: var(--accent); border-color: var(--brass-dim); }
+.pubcards .pubcard[data-state="gated"] .homeart { filter: grayscale(.6) brightness(.7); }
+.pubsources { grid-column: 1 / -1; border: 1px solid var(--brass-dim); border-width: 1px 0; padding: 4px 0 2px; }
+.pubsources .sourcecards { margin: 10px 0; }
+@media (hover: hover) {
+  .pubcards .homeart { filter: brightness(.84) saturate(.9); transition: filter var(--t-field) var(--ease-field); }
+  .pubcards .homecard:hover .homeart, .pubcards .pubcard.on .homeart { filter: none; }
+}
+@media (prefers-reduced-motion: reduce) { .pubcards .homeart { transition: none; } }
+/* Held out's three cards (HeldOut.tsx, 20 November) reuse the publisher cards; the opened sets sit in a row of their own. */
+.heldcards .pubsources .heldgrid { margin: 10px 0; }
+
+/* 20 November: each record card is a link to that record's own page, not a tab; the arrow says so */
+.recordcards a.cardface { color: inherit; text-decoration: none; }
+.recordcards a.cardface:hover .homeart { filter: none; }
+
+/* The Sources tab's lead and tail (27 November, PublisherCards): a bar of where the words come from, with its key; a box
+   that finds a publisher or a source; and the houses with nothing gathered yet as a fold of short rows. Seven colours
+   a reader can tell apart, then the rest in sand. */
+.pubshare { margin: 6px 0 14px; }
+.pubshare figcaption { margin-bottom: 6px; }
+.pubbar { display: flex; height: 22px; border: 1px solid var(--line); overflow: hidden; }
+.pubseg { display: flex; align-items: center; justify-content: center; min-width: 2px; text-decoration: none; overflow: hidden; }
+.pubseg span { font-size: 10px; font-weight: 600; color: #15110c; white-space: nowrap; }
+.pubc0 { background: var(--brass); } .pubc1 { background: var(--verdigris); } .pubc2 { background: var(--moss); }
+.pubc3 { background: var(--rust-6); } .pubc4 { background: var(--cream-3); } .pubc5 { background: var(--sky-6); }
+.pubc6 { background: var(--sky-5); } .pubcrest { background: var(--wood-8); }
+.pubkey { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--fs-xs); color: var(--muted); }
+.pubkey i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: middle; }
+.pubkey b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.pubfind { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 6px; }
+.pubfind input { flex: 1 1 220px; max-width: 340px; min-height: 34px; padding: 0 10px; background: var(--raise); border: 1px solid var(--line); color: var(--text); font: inherit; font-size: var(--fs-sm); }
+.pubfind input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.pubwaiting { margin: 6px 0 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+.pubwaiting > summary { cursor: pointer; min-height: 32px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.pubwaiting > summary b { color: var(--accent); font-weight: normal; letter-spacing: .08em; text-transform: uppercase; font-size: var(--fs-sm); }
+.pubwaiting ul { list-style: none; padding: 0; margin: 8px 0 0; }
+.pubwaiting li { display: grid; grid-template-columns: minmax(160px, 1fr) minmax(0, 2fr) auto; gap: 4px 16px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-sm); scroll-margin-top: 80px; }
+.pubwname { color: var(--text); font-weight: 600; }
+.pubwname .pubhouse { font-weight: normal; margin-left: 6px; }
+.pubwsrc a { color: var(--cream-2); }
+.pubwstate { color: var(--muted); font-size: var(--fs-xs); white-space: nowrap; }
+.pubwstate.gated { color: var(--sand); }
+@media (max-width: 560px) {
+  .pubcards { gap: 10px; }
+  .pubcards .langplate { display: none; }
+  .pubcards .homehead { padding: 10px 14px; }
+  .pubcards .homebody { padding: 8px 14px 12px; }
+  .pubwaiting li { grid-template-columns: 1fr; }
+}

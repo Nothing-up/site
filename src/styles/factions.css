@@ -1,0 +1,543 @@
+/* The factions at /orbitals/masaq (16 November): the cards are just the image, with an expand control in
+   the top right; the Contact reading opens in the shared qmodal instead of sitting under every card. */
+
+.factionsgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.factioncard {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--panel);
+}
+
+.factionopen { position: relative; display: block; width: 100%; height: 100%; }
+.factionopen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .22s ease;
+}
+.factioncard:hover .factionopen img,
+.factioncard:focus-within .factionopen img { transform: scale(1.035); }
+.factioncard:hover, .factioncard:focus-within { border-color: var(--accent); }
+
+/* the name sits on the image, over a soft foot so the light plates stay readable */
+.factionopen::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 48%;
+  background: linear-gradient(to top, color-mix(in srgb, var(--black) 78%, transparent), transparent);
+  pointer-events: none;
+}
+.factionname {
+  position: absolute;
+  inset-inline-start: 12px;
+  inset-inline-end: 46px;
+  bottom: 10px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--white);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semi);
+  line-height: 1.2;
+  text-shadow: 0 1px 3px color-mix(in srgb, var(--black) 80%, transparent);
+}
+.factionname .flag { width: 20px; height: 14px; flex: none; box-shadow: 0 0 0 1px color-mix(in srgb, var(--black) 35%, transparent); }
+
+.factionexpand {
+  position: absolute;
+  top: 7px;
+  inset-inline-end: 7px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+  opacity: .92;
+}
+.factionexpand svg { width: 14px; height: 14px; }
+.factionexpand:hover, .factionexpand:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--bg); outline: none; }
+
+.factionmodalbox { width: min(560px, 100%); }
+.factionmodalhead { display: flex; align-items: center; gap: 10px; padding-inline-end: 26px; }
+.factionmodalhead .flag { width: 26px; height: 18px; }
+.factionmodalhead h2 { margin: 0; color: var(--text); font-size: var(--fs-xl); text-transform: none; letter-spacing: 0; }
+.factionmodalname { color: var(--accent); font-style: italic; font-size: var(--fs-md); }
+.factionmodalbox p b { color: var(--text); }
+.factionmodalcounts { margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--line); color: var(--muted); font-size: var(--fs-sm); }
+.factionmodalopen { display: inline-block; margin-top: 4px; color: var(--accent); text-decoration: none; font-size: var(--fs-sm); }
+.factionmodalopen:hover { text-decoration: underline; }
+
+@media (max-width: 700px) {
+  .factionsgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+}
+
+@media (max-width: 460px) {
+  .factionsgrid { grid-template-columns: 1fr; gap: 8px; }
+  .factionexpand { width: 26px; height: 26px; top: 5px; inset-inline-end: 5px; }
+  .factionname { font-size: var(--fs-sm); bottom: 8px; inset-inline-start: 9px; }
+}
+
+
+.factionlean { display: grid; gap: 6px; margin: 10px 0 0; padding: 9px 10px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--raise); }
+.leanrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.leank { margin-inline-end: 2px; color: var(--muted); font-size: var(--fs-xs); letter-spacing: .04em; text-transform: uppercase; }
+.leantag { display: inline-flex; align-items: baseline; gap: 4px; padding: 1px 7px; border: 1px solid var(--line); border-radius: var(--r-pill); color: var(--muted); font-size: var(--fs-xs); }
+.leantag b { font-weight: var(--fw-semi); }
+.lean-open, .lean-low, .lean-strong { border-color: color-mix(in srgb, var(--good) 45%, var(--line)); }
+.lean-open b, .lean-low b, .lean-strong b { color: var(--good); }
+.lean-mixed, .lean-medium, .lean-partial { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.lean-mixed b, .lean-medium b, .lean-partial b { color: var(--accent); }
+.lean-closed, .lean-high, .lean-weak { border-color: color-mix(in srgb, var(--bad) 45%, var(--line)); }
+.lean-closed b, .lean-high b, .lean-weak b { color: var(--bad); }
+.factionleannote { margin: 0; color: var(--muted); font-size: var(--fs-xs); line-height: 1.5; }
+
+/* The economic-grouping flip cards (17 November, Justin: "let's have those trade groups as cards, that then
+   turn over like in the homepage and then all the members on the back of the card to click on"; the groups
+   became the political-economic forums the same day): the homepage cards' flip (Home.tsx / home.css), sized
+   for the landing's grid. The .aflip wrapper rotates; each face hides its own back, the back face pre-rotated
+   so it reads right when the wrapper turns. */
+.alliancegrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+
+.alliancecard {
+  aspect-ratio: 16 / 9;
+  min-width: 0;
+  overflow: hidden;
+  /* the frame is the kit's .bay.fine (19 November, the carving: UI.md); it lights as .field does */
+  perspective: 1000px;
+}
+.alliancecard .aflip {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform var(--t-flip) var(--ease-flip);
+}
+.alliancecard.flipped .aflip { transform: rotateY(180deg); }
+.alliancecard .cardface { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.alliancecard .cardface.front {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  min-width: 0;
+  background: var(--panel);
+  cursor: pointer;
+}
+.alliancecard .cardface.front:focus-visible { outline: 1px solid var(--brass-glow); outline-offset: -6px; box-shadow: none; }
+.alliancecard .cardface.back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--panel);
+  overflow: auto;
+}
+.alliancecard .abody { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px 12px; min-width: 0; }
+.alliancecard .cardface.back .abody { flex: 1; }
+/* The front is the plate and nothing else (17 November, Justin: "we should maximise the cards we can show
+   on page to really focus on the beautiful images"): the grouping's quarter of the quay fills the card,
+   with the flags, name and count over a gradient at its foot. */
+.alliancecard .groupart {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--black);
+}
+.alliancecard .agrad {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 62%;
+  background: linear-gradient(to top, color-mix(in srgb, var(--black) 88%, transparent), color-mix(in srgb, var(--black) 30%, transparent) 48%, transparent);
+  pointer-events: none;
+}
+.alliancecard .agroupbody {
+  position: absolute;
+  inset-inline: 10px;
+  inset-block-end: 8px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.alliancecard .agroupbody h2 {
+  padding: 0;
+  font-family: var(--display);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-medium);
+  line-height: 1.1;
+  color: var(--cream-6);
+  text-shadow: 0 1px 3px color-mix(in srgb, var(--black) 90%, transparent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.alliancecard .aflags { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; }
+.alliancecard .aflag { display: inline-flex; line-height: 0; }
+.alliancecard .aflags .flag { width: 13px; height: 9px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--black) 55%, transparent); transition: transform .12s ease; }
+.alliancecard .aflag:hover .flag, .alliancecard .aflag:focus-visible .flag { transform: scale(1.35); }
+.alliancecard h2 {
+  margin: 0;
+  padding-inline-end: 26px;
+  font-family: var(--display);
+  font-size: var(--fs-2xl);
+  line-height: 1.12;
+  font-weight: var(--fw-medium);
+  color: var(--text);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.alliancecard p { margin: 0; color: var(--muted); font-size: var(--fs-sm); line-height: 1.45; }
+
+/* the small turn hint, over the front's corner, and the members' flags like bunting under the reading */
+.alliancecard .flipmark {
+  position: absolute;
+  top: 10px;
+  inset-inline-end: 10px;
+  z-index: 3;
+  display: inline-flex;
+  padding: 5px;
+  border: 1px solid color-mix(in srgb, var(--brass-pale) 35%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--black) 45%, transparent);
+  color: var(--white);
+  cursor: pointer;
+}
+.alliancecard .flipmark:hover, .alliancecard .flipmark:focus-visible { background: color-mix(in srgb, var(--black) 75%, transparent); border-color: var(--accent); outline: none; }
+.alliancecard .flipmark svg { width: 14px; height: 14px; display: block; }
+.alliancecard .aflags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; }
+.alliancecard .acount { margin-top: 2px; color: color-mix(in srgb, var(--cream-5) 85%, transparent); font-family: var(--display); font-size: var(--fs-md); letter-spacing: .12em; font-variant-caps: all-small-caps; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 2px color-mix(in srgb, var(--black) 90%, transparent); }
+
+/* the back: the members as doors, with the turn-back control */
+.alliancecard .backhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.alliancecard .backhead h2 { padding-inline-end: 0; }
+.alliancecard .flipback {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--raise);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  cursor: pointer;
+}
+.alliancecard .flipback:hover, .alliancecard .flipback:focus-visible { border-color: var(--accent); color: var(--text); }
+.alliancecard .flipback svg { width: 12px; height: 12px; }
+/* the members are a ledger's lines, as the home's back is: a rule between them, a brass index down the edge of the one in hand */
+.alliancecard .amembers { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.alliancecard .amember { display: flex; align-items: center; gap: 4px; min-width: 0; border-bottom: 1px solid var(--line); }
+.alliancecard .amember > a {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 6px;
+  color: var(--text);
+  text-decoration: none;
+  transition: background-color var(--t-field) var(--ease-field), box-shadow var(--t-field) var(--ease-field);
+}
+.alliancecard .amember > a:hover, .alliancecard .amember > a:focus-visible {
+  background: color-mix(in srgb, var(--brass) 8%, transparent);
+  box-shadow: inset 2px 0 var(--brass);
+  outline: none;
+}
+.alliancecard .amember .flag { width: 20px; height: 14px; flex: none; box-shadow: 0 0 0 1px color-mix(in srgb, var(--black) 35%, transparent); }
+.alliancecard .amember b { font-family: var(--display); font-size: var(--fs-lg); font-weight: var(--fw-medium); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.alliancecard .amember span { margin-inline-start: auto; color: var(--muted); font-size: var(--fs-xs); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.alliancecard .amemberexpand {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--panel);
+  color: var(--muted);
+  cursor: pointer;
+}
+.alliancecard .amemberexpand:hover, .alliancecard .amemberexpand:focus-visible { border-color: var(--accent); color: var(--text); outline: none; }
+.alliancecard .amemberexpand svg { width: 13px; height: 13px; }
+
+@media (max-width: 1000px) { .alliancegrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+@media (max-width: 460px) { .alliancegrid { grid-template-columns: 1fr; gap: 8px; } }
+@media (prefers-reduced-motion: reduce) { .alliancecard .aflip { transition: none; } }
+
+/* A country with no scenic plate yet (16 November): its flag, held on the dark card, rather than a repeated
+   atlas plate. The name below the flag still says which faction it is. */
+.factionopen img.flagplate {
+  object-fit: contain;
+  padding: 15%;
+  background: radial-gradient(circle at 50% 45%, var(--raise), var(--panel) 70%);
+  transform: none;
+}
+.factioncard:hover .factionopen img.flagplate,
+.factioncard:focus-within .factionopen img.flagplate { transform: none; }
+
+/* The forum page's door on the back of a grouping card (17 November) */
+.alliancecard .aforum { display: inline-block; margin-top: 2px; color: var(--accent); font-size: var(--fs-sm); text-decoration: none; }
+.alliancecard .aforum:hover { text-decoration: underline; }
+
+/* The picker's continents (17 November, Justin: the picker "should allow picking by continent"): a row a
+   continent, its own chip first, then its countries' chips. */
+
+/* The country page's overlays (17 November): the bodies a faction sits in that are not forums. */
+.overlayline { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 2px 0 10px; }
+.overlayline .k { color: var(--muted); font-size: var(--fs-xs); letter-spacing: .04em; text-transform: uppercase; margin-inline-end: 4px; }
+.overlayline a { text-decoration: none; }
+.overlayline a:hover, .overlayline a:focus-visible { border-color: var(--accent); color: var(--text); }
+
+/* Inline quick-jump search bar on Masaq' Reach landing */
+.reachjump { margin: 8px 0 14px; display: flex; flex-direction: column; gap: 10px; }
+.reachjumpbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--panel);
+  border-radius: var(--r-sm);
+}
+.reachjumpbox:focus-within { border-color: var(--accent); }
+.reachjumpicon { width: 15px; height: 15px; flex: none; color: var(--muted); }
+.reachjumpinput {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: var(--fs-sm);
+  outline: none;
+}
+.reachjumpinput::placeholder { color: var(--muted); }
+.reachjumpclear {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--raise);
+  color: var(--muted);
+  cursor: pointer;
+}
+.reachjumpclear:hover, .reachjumpclear:focus-visible { border-color: var(--accent); color: var(--text); }
+.reachjumpclear svg { width: 13px; height: 13px; }
+.reachjumpresults {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px 16px;
+  background: var(--panel);
+  border-radius: var(--r-sm);
+}
+.reachjumpgroup { display: flex; flex-direction: column; gap: 8px; }
+.reachjumplabel {
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.reachjumplablist {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 8px;
+}
+.reachjumplab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--raise);
+  color: var(--text);
+  text-decoration: none;
+  font-size: var(--fs-sm);
+  min-width: 0;
+  transition: border-color var(--t-field) var(--ease-field), background-color var(--t-field) var(--ease-field);
+}
+.reachjumplab:hover, .reachjumplab:focus-visible { border-color: var(--accent); background: color-mix(in srgb, var(--brass) 10%, var(--raise)); outline: none; }
+.reachjumplab .flag { width: 18px; height: 12px; flex: none; }
+.reachjumplab b { font-weight: var(--fw-semi); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.reachjumpmeta { color: var(--muted); font-size: var(--fs-xs); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.reachjumparrow { margin-inline-start: auto; color: var(--accent); font-size: var(--fs-xs); flex: none; }
+.reachjumpblocs { display: flex; flex-wrap: wrap; gap: 7px; }
+.reachjumpempty { margin: 0; color: var(--muted); font-size: var(--fs-sm); }
+
+/* Selected Bloc shelf directly below the Hand of Cards */
+.blocshelf {
+  margin-top: 18px;
+  padding: 16px 18px 18px;
+  background: var(--panel);
+  border-radius: var(--r-sm);
+}
+.blocshelfhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.blocshelftitle {
+  margin: 0;
+  font-family: var(--display);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-medium);
+  color: var(--text);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.blocshelfcount { color: var(--muted); font-size: var(--fs-sm); font-family: inherit; font-weight: var(--fw-normal); }
+.blocshelfabout { margin: 4px 0 0; color: var(--muted); font-size: var(--fs-sm); line-height: 1.45; max-width: 68ch; }
+.blocshelflink {
+  flex: none;
+  align-self: center;
+  padding: 6px 12px;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--line));
+  border-radius: var(--r-sm);
+  color: var(--accent);
+  font-size: var(--fs-sm);
+  text-decoration: none;
+  transition: background-color var(--t-field) var(--ease-field), border-color var(--t-field) var(--ease-field);
+}
+.blocshelflink:hover, .blocshelflink:focus-visible { background: color-mix(in srgb, var(--accent) 12%, transparent); border-color: var(--accent); outline: none; }
+
+/* Scannable Countries directory & direct 1-click lab chips */
+.countrydirwrap, .labsdirwrap { margin-top: 14px; }
+.countrydir {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+.countrytile {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 11px 12px;
+  background: var(--raise);
+  border-radius: var(--r-sm);
+  min-width: 0;
+}
+.countrytilehead {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.countrytilelink {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  text-decoration: none;
+}
+.countrytilelink:hover .countrytilename, .countrytilelink:focus-visible .countrytilename { color: var(--accent); }
+.countrytilelink .flag { width: 20px; height: 14px; flex: none; box-shadow: 0 0 0 1px color-mix(in srgb, var(--black) 35%, transparent); }
+.countrytilename {
+  font-family: var(--display);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.countrytilecount {
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+  flex: none;
+}
+.countrytileexpand {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--panel);
+  color: var(--muted);
+  cursor: pointer;
+}
+.countrytileexpand:hover, .countrytileexpand:focus-visible { border-color: var(--accent); color: var(--text); outline: none; }
+.countrytileexpand svg { width: 12px; height: 12px; }
+.countrytilelabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.labchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--panel);
+  color: var(--text);
+  font-size: var(--fs-xs);
+  text-decoration: none;
+  transition: border-color var(--t-field) var(--ease-field), color var(--t-field) var(--ease-field), background-color var(--t-field) var(--ease-field);
+}
+.labchip:hover, .labchip:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--brass) 10%, var(--panel));
+  outline: none;
+}
+.labchipext { color: var(--muted); font-size: 10px; }
+.labchipmore { color: var(--muted); border-style: dashed; }
+.labchipmore:hover, .labchipmore:focus-visible { color: var(--accent); border-style: solid; }
+
+.reachcountryselect {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--panel);
+  color: var(--text);
+  font-family: inherit;
+  font-size: var(--fs-xs);
+  cursor: pointer;
+}
+.reachcountryselect:hover, .reachcountryselect:focus-visible { border-color: var(--accent); outline: none; }
+
+@media (max-width: 600px) {
+  .countrydir { grid-template-columns: 1fr; }
+  .blocshelf { padding: 12px; }
+}

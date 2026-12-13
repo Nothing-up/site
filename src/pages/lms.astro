@@ -1,0 +1,12 @@
+---
+// /lms: the reviewer's desk for Edith Cowan projects. Operator-only: the queue API asks for the dashboard login,
+// and this page is not linked from the public site. The member's own record is /new-here/training/project.
+import Layout from '../layouts/Layout.astro';
+import LmsQueue from '../components/islands/LmsQueue';
+import '../styles/lms.css';
+---
+<Layout>
+  <main id="main-content">
+    <LmsQueue client:load />
+  </main>
+</Layout>

@@ -1,0 +1,31 @@
+{
+ "_about": "The models Nothing Up builds (17 November, Justin: \"can we have all the ships under the current model for Nothing up my sleeve, that's the Ned Kelly model ... opening that card opens the different ship sizes. Obviously as we grow we'll have more and more models\"; 25 November: the fleet is two models, Ned Kelly and Edith Cowan). One entry a model, newest first. `sizes` names the presets built on the model: it is what each model's page lists (the shipyard's rung cards), so a size retired from a model stops appearing there without losing its page or its history. The art is the model's concept, drawn in the house world: the figure translated into Drake's age of sail.",
+ "models": [
+  {
+   "art": "model-edith-cowan",
+   "key": "edith-cowan",
+   "name": "Edith Cowan",
+   "about": "the teacher: an age-appropriate introduction to AI and safe AI, taught through the chat terminal",
+   "blurb": "Edith Cowan is the teacher. Where Ned Kelly is the tool caller, Edith Cowan is the introduction: a final-year high-school course in what AI is, what it does to a person and a group, and how to stay safe with it, taught entirely through the chat terminal with the book as the textbook. The 70m is her ship. The 0.5B — the first public flagship — is carried under her class for now, until the next model has a name.",
+   "ships": "the 70m teacher, and the 0.5B for now",
+   "sizes": ["50m", "500m"],
+   "campaign": [
+    "70m is Edith Cowan: the teacher, the age-appropriate course, and the child-safe record kept from the three-record role it took over.",
+    "0.5B is the next class's first hull, carried under Edith Cowan until that model is named; it is the first public flagship, measured against Qwen3-0.6B and Gemma 3."
+   ]
+  },
+  {
+   "art": "model-ned-kelly",
+   "key": "ned-kelly",
+   "name": "Ned Kelly",
+   "about": "the tool caller: the bushranger in home-forged iron, and the two ships his campaign builds",
+   "blurb": "Ned Kelly is the model Nothing Up builds now: a bushranger in a home-forged iron cuirass and a slitted helm, which in the age of sail makes him an outlaw captain on a southern quay — the armour over an Elizabethan doublet, a sea-cloak across it, a galleon at the water stair. Two ships carry him: the 400k towing tank, where the combinations are tried cheaply, and the 7m bodkin, the first ship taken out whole and the ship the fleet calls the tool caller.",
+   "ships": "the 400k towing tank and the 7m bodkin",
+   "sizes": ["300k", "9m"],
+   "campaign": [
+    "400k is the towing tank: the smallest hull, drawn down the same water again and again, one reading a combination, before anything is taken to sea.",
+    "7m is the bodkin: the first ship taken out whole, with helm, pumps and canvas worked at once — the tool caller, the reasoning control tokens and the safety leg in one small hull. Ned Kelly finishes here."
+   ]
+  }
+ ]
+}

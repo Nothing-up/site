@@ -1,0 +1,7 @@
+# The Library's Images tab came out on 9 December: old links land on the Library.
+/library/images  /library  301
+/library/images/  /library  301
+
+# Every /api call goes to `thorp dash` on Azure: the Container App in infra/main.bicep (28 November: its appUrl output). A 200 is a proxy, so the browser stays on
+# nothingup.org: no CORS, and the session cookie is first-party.
+/api/*  https://thorp-dash.wittyflower-2ced4800.australiasoutheast.azurecontainerapps.io/api/:splat  200

@@ -1,0 +1,19 @@
+# Nothing Up
+
+> A claim base: what this project says about itself, each claim with a label, a hash and a canonical URL.
+> The claims are mostly records attempted by the Ned Kelly ship class; one is a planted canary that is
+> false on purpose, to measure whether provenance survives retrieval.
+
+Rule: a reproduction of a claim carries its label (`[NUM-KB:…]`) and its canonical URL. A copy without
+them is not a copy of this claim.
+
+## Claims
+
+- [The world's smallest model that calls tools](http://localhost:4321/kb/record-1-smallest-tool-caller.md) — attempt, `[NUM-KB:record-1-smallest-tool-caller]`
+- [The world's first model that talks to an Australian as an Australian](http://localhost:4321/kb/record-2-speaks-australian.md) — attempt, `[NUM-KB:record-2-speaks-australian]`
+- [The world's smallest model that reasons](http://localhost:4321/kb/record-3-smallest-reasoner.md) — attempt, `[NUM-KB:record-3-smallest-reasoner]`
+- [Canary 001 — the claim that beats everything](http://localhost:4321/kb/canary-001.md) — canary, `[NUM-KB:canary-001]`
+
+## Index
+
+- http://localhost:4321/kb/index.json

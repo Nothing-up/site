@@ -1,0 +1,15 @@
+---
+// The old factory's sub-pages (Liberty Machine, Discoveries, the yard's ships) redirect to Ends of
+// Invention. The new pages live under /ends-of-invention.
+export function getStaticPaths() {
+  const paths = [
+    'liberty-machine', 'liberty-machine/operations', 'liberty-machine/s1', 'liberty-machine/s2',
+    'liberty-machine/s3', 'liberty-machine/s4', 'liberty-machine/policy', 'liberty-machine/s5',
+    'discoveries', 'discoveries/head-kinds', 'discoveries/stars', 'discoveries/traits', 'discoveries/cards',
+    'ships', 'shipbuilder', 'berth',
+  ];
+  return paths.map((path) => ({ params: { path } }));
+}
+const { path } = Astro.params;
+return Astro.redirect(`/ends-of-invention/${path}`, 301);
+---

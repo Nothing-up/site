@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- The Hub: the factionless orbital, a ring with no pennant, and the star at its centre: the houses
+       that belong to no one country. -->
+  <rect width="32" height="32" rx="6" fill="#14171c"/>
+  <ellipse cx="16" cy="16" rx="11" ry="4.4" fill="none" stroke="#c9a24a" stroke-width="1.6" transform="rotate(-16 16 16)"/>
+  <path d="M16 7.2l1.5 6.3 6.3 1.5-6.3 1.5L16 22.8l-1.5-6.3L8.2 15l6.3-1.5z" fill="#f2e6cf"/>
+</svg>

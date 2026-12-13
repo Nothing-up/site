@@ -1,0 +1,74 @@
+---
+// One page for any cartridge game (27 November 2026): the title, a line about it, and the shared host
+// (src/game/engine/host.ts) mounted from the registry. A game marked trust 'outside', or any game at ?sandbox, runs from
+// its bundle in a sandboxed frame instead. #checkpoint (or #boss) starts each play at the game's checkpoint.
+//
+// The site moves between pages without reloading them (Astro's ClientRouter), so a page's script runs only the first
+// time. The game is therefore started on every `astro:page-load` and stopped on `astro:before-swap` (28 November 2026:
+// going from one game to another left the second on "Loading…" until a refresh, and the first still running unseen).
+import Layout from '../layouts/Layout.astro';
+import { GAMES, gameById } from '@thorp/games/registry';
+
+interface Props { id: string }
+const { id } = Astro.props;
+const game = gameById(id)!;
+const others = GAMES.filter((g) => g.id !== id);
+---
+
+<Layout carved app title={`${game.title} — Nothing Up`} description={game.blurb}>
+  <main id="main-content" class="gamepage">
+    <h1>{game.title} <span class="q">{game.blurb} For {game.ages}.</span></h1>
+    <div class="gamehost" data-game={game.id}><p class="loading">Loading {game.title}…</p></div>
+    <p class="homescreen" hidden>On an iPad or iPhone: tap <b>Share</b>, then <b>Add to Home Screen</b>. The games then open full screen, work offline, and Safari will not clear the gems and stickers.</p>
+    <p class="more">More games: {others.map((g, i) => <>{i ? ' · ' : ''}<a href={g.href}>{g.title}</a></>)} · <a href="/play">All games</a> · <a href="/play#keep">Keep my things safe</a></p>
+  </main>
+</Layout>
+
+<script>
+  import { gameById } from '@thorp/games/registry';
+  import { mountGame, type GameHandle } from '@thorp/games/engine/host';
+  import { mountSandboxed } from '@thorp/games/engine/sandbox';
+  import { offlineGames } from '@thorp/games/engine/offline';
+  import { safariTab } from '@thorp/games/engine/keep';
+
+  offlineGames();
+
+  /** The games running on this page, to stop when the page goes. */
+  let running: (() => void)[] = [];
+
+  function stop() {
+    for (const f of running) { try { f(); } catch { /* already gone */ } }
+    running = [];
+  }
+
+  function start() {
+    for (const el of document.querySelectorAll<HTMLElement>('.gamehost[data-game]')) {
+      if (el.dataset.mounted) continue;
+      const g = gameById(el.dataset.game || '');
+      if (!g) continue;
+      el.dataset.mounted = '1';
+      const sandbox = g.trust === 'outside' || new URLSearchParams(location.search).has('sandbox');
+      const fail = (e: unknown) => { el.textContent = `${g.title} could not start: ${e instanceof Error ? e.message : String(e)}. Try reloading the page.`; };
+      let gone = false;
+      let handle: GameHandle | (() => void) | null = null;
+      running.push(() => { gone = true; if (typeof handle === 'function') handle(); else handle?.destroy(); });
+      if (sandbox) mountSandboxed(g.id, el).then((h) => { if (gone) h(); else handle = h; }).catch(fail);
+      else if (g.load) g.load().then((m) => { if (!gone) handle = mountGame(m.default, el, { atCheckpoint: ['#boss', '#checkpoint'].includes(location.hash) }); }).catch(fail);
+    }
+    for (const p of document.querySelectorAll<HTMLElement>('.gamepage .homescreen')) p.hidden = !safariTab();
+  }
+
+  document.addEventListener('astro:before-swap', stop);
+  document.addEventListener('astro:page-load', start);
+  start();
+</script>
+
+<style>
+  .gamepage { padding: 12px 16px 24px; max-width: 1400px; margin: 0 auto; }
+  .gamepage h1 { margin: 0 0 10px; font-size: var(--fs-xl, 22px); }
+  .gamepage h1 .q { display: block; font-size: var(--fs-sm, 13px); font-weight: 400; opacity: .8; }
+  .gamepage .loading { padding: 40px; text-align: center; opacity: .7; }
+  .gamepage .homescreen { text-align: center; font-size: var(--fs-sm, 13px); margin: 12px auto 0; max-width: 640px; opacity: .9; }
+  .gamepage .homescreen[hidden] { display: none; }
+  .gamepage .more { text-align: center; font-size: var(--fs-sm, 13px); opacity: .85; margin-top: 14px; }
+</style>

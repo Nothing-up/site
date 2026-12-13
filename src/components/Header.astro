@@ -1,0 +1,59 @@
+---
+// The shared header: the wordmark, the two ways in, the settings cog and, under them, where the page sits
+// (the breadcrumb trail, 25 November, Justin: "breadcrumbs should be in the header"). The tabs themselves
+// are the shared row's `nav` level (Tabs.astro's classes), drawn by the MainNav island so its links are ui-sdk's and
+// the console's model can follow them (10 December); their order, labels and active rule live in lib/nav.ts, so
+// the header and every page's section tabs cannot disagree (UI.md, "Navigation"). It is carved as the
+// site's chrome on every page, carved or not (styles/carving.css, "the chrome").
+import MainNav from './islands/MainNav';
+import Breadcrumbs from './islands/Breadcrumbs';
+import { MAIN_TABS, mainTabFor, navPath } from '../lib/nav';
+import SettingsMenu from './islands/SettingsMenu';
+import LanguagePicker from './islands/LanguagePicker';
+
+// settings is not one of the ways in: on it (and on any of its tabs) the cog is lit and no tab is
+const onSettings = (p: string): boolean => p === '/settings' || p.startsWith('/settings/');
+const atSettings = onSettings(navPath(Astro.url.pathname));
+const active = atSettings ? null : mainTabFor(Astro.url.pathname);
+const items = MAIN_TABS.map((t) => ({
+  key: t.key,
+  label: t.label,
+  href: t.href,
+  title: t.title,
+  active: t.key === active,
+  // the header's script re-lights the row after an island pushes a new address
+  data: { 'data-match': t.match.join(',') },
+}));
+---
+<header>
+  <div class="brand"><a href="/" id="home" title="the home"><img class="brandmark" src="/flags/demiton-mark.png" alt="" width="20" height="20" decoding="async" />Nothing Up</a></div>
+  <!-- the ways in: Home (the Charter, the Factory and the Library) and the leaderboard (UI.md,
+       "Navigation"). The Culture's places are reached from the Culture tab and its crumb's menu; the
+       Liberty Machine is inside Ends of Invention, so it is reached from the yard, not from here. -->
+  <MainNav client:load items={items} id="mainnav" className="ml-auto" ariaLabel="Main" />
+  <!-- the site's language, in its own name, on every page (20 November): the cog's choice, not a second one
+       (islands/LanguagePicker). The public edition shows it too (Justin: "Yes, show it"); there it is the visitor's own -->
+  <LanguagePicker client:load transition:persist="language" />
+  <!-- the palette's way in, for anyone who does not know the shortcut yet (⌘K) -->
+  <button class="cog palettebtn" id="palettebtn" type="button" title="go to a page (⌘K)" aria-label="go to a page (Command K)">
+    <span class="key">⌘K</span>
+  </button>
+  <!-- settings: on local builds, opens the operator settings and login; on internet builds, opens browser-model
+       settings (/settings) and The Muse (/muse). Language stays in the picker above. -->
+  <SettingsMenu client:load atSettings={atSettings} transition:persist="settings" />
+  <!-- where this page sits, from the orbitals down (lib/crumbs.ts): one trail, inside the header on every page
+       (25 November, Justin: "breadcrumbs should be in the header"). It persists with the header's islands, so it
+       stays mounted as the router moves between pages; it reads the new address itself. -->
+  <Breadcrumbs client:load initialPath={Astro.url.pathname} transition:persist="trail" />
+</header>
+<script is:inline>
+  // the palette's button asks the island for the palette by name; the shortcut needs no button. Delegated
+  // from the document so it survives a View Transition, which replaces the header element.
+  if (!window.__thorpPaletteBtn) {
+    window.__thorpPaletteBtn = true;
+    document.addEventListener('click', (e) => {
+      const b = e.target instanceof Element ? e.target.closest('#palettebtn') : null;
+      if (b) window.dispatchEvent(new CustomEvent('thorp:palette'));
+    });
+  }
+</script>

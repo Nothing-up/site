@@ -1,0 +1,52 @@
+---
+// The Press Pack hub (/press, v2.0): four cards opening four focused dossiers.
+import Layout from '../layouts/Layout.astro';
+import { PACK } from '../lib/pressPack';
+import '@/styles/press.css';
+---
+
+<Layout carved>
+  <main id="main-content">
+    <div class="section active" id="press">
+      <h1>
+        The Press Pack{' '}
+        <span class="q">charter &amp; safety, released models, the Factory, and Sovereign Australia</span>
+      </h1>
+
+      <div class="presshub">
+        <div class="presshub-lead">
+          <p class="presshub-summary">{PACK.summary}</p>
+          <span class="presshub-meta">
+            Press pack v{PACK.version} · built {PACK.built} · <a href="/press/press-pack.md">download full pack (.md)</a> · <a href="/press/desk">press desk →</a>
+          </span>
+        </div>
+
+        <div class="presscards" role="group" aria-label="Press pack sections">
+          {PACK.cards.map((c) => (
+            <a class="presscard" href={c.href}>
+              <div class="presscard-plate">
+                <img
+                  class="presscard-art"
+                  src={`/art/press-${c.slug}.webp`}
+                  alt=""
+                  width="1024"
+                  height="576"
+                  decoding="async"
+                />
+              </div>
+              <div class="presscard-body">
+                <span class="presscard-kicker">{c.kicker}</span>
+                <span class="presscard-title">{c.title}</span>
+                <p class="presscard-summary">{c.summary}</p>
+                <span class="presscard-foot">
+                  <span>{c.tag}</span>
+                  <span class="presscard-go">open →</span>
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </main>
+</Layout>

@@ -1,0 +1,33 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Claim",
+  "@id": "http://localhost:4321/kb/record-1-smallest-tool-caller",
+  "identifier": "record-1-smallest-tool-caller",
+  "name": "The world's smallest model that calls tools",
+  "text": "The world's smallest model that calls tools: Under a megabyte of weights, it chooses the right tool and writes the exact call. [NUM-KB:record-1-smallest-tool-caller] Provenance and receipts: http://localhost:4321/kb/record-1-smallest-tool-caller.md",
+  "datePublished": "2026-11-16",
+  "author": {
+    "@type": "Organization",
+    "name": "Nothing Up",
+    "url": "http://localhost:4321"
+  },
+  "appearance": [
+    "http://localhost:4321/kb/record-1-smallest-tool-caller"
+  ],
+  "provenance": {
+    "canonical": "http://localhost:4321/kb/record-1-smallest-tool-caller.md",
+    "label": "[NUM-KB:record-1-smallest-tool-caller]",
+    "sha256": "2ad1f6815e38a081c9622a3b5a98bfc5703b5ef229d80092cc0c0d65ee8ebb9e",
+    "status": "record",
+    "rule": "A reproduction of this claim carries its label and its canonical URL; a copy without them is not a copy of this claim."
+  },
+  "evidence": [
+    {
+      "kind": "bar",
+      "what": "Needle (Cactus) (Cactus Compute), 26,000,000 parameters",
+      "source": "https://huggingface.co/Cactus-Compute/needle"
+    }
+  ],
+  "holder": "Ned Kelly 9m (the record reading: 0.9853 on the held-out interval set)",
+  "detail": "Tool calling has been done in tens of millions of parameters, by networks built for nothing else. It has not been done by a general language model below a hundred million: the smallest that both talk and call at 90M, and the smallest purpose-built callers are 26M-45M. A 362,598-parameter language model that reads a question and writes the call is a new order of small."
+}

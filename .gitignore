@@ -1,0 +1,8 @@
+node_modules/
+.astro/
+dist/
+dist-public/
+.npm-cache/
+.pnpm-store/
+.DS_Store
+.env

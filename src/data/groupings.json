@@ -1,0 +1,383 @@
+{
+ "_about": "One entry an economic grouping, biggest first by the grouping's total member GDP (nominal, rough 2025 figures). The criterion is political-economic: the unions, communities and forums that shape how a nation's economy is run, not its trade agreements. A faction is set under EVERY grouping it belongs to -- Germany and France sit in both the European Union and the G7, Singapore in ASEAN and APEC -- so each card lists that grouping's real membership; 17 November, Justin: \"which countries are missing from the G7? we need to add them\". A faction in none of them sits in the unaligned group, last, written by the code not this file so a new country can never be lost. Each grouping has a kind (21 November, Justin: \"rebuild http://localhost:4321/orbitals/masaq so its a filter for Forums, Unions and regional blocs, Trade agreements and Alliances\"): forum, union, trade or alliance; `kinds` names them in order. The Ungrouped are the factions in no forum and no union.",
+ "unaligned": {
+  "name": "The Ungrouped",
+  "about": "the countries outside every forum of ours, each aligned somewhere we do not model — Switzerland to EFTA and Schengen, Norway to the EEA and NATO, Turkey to NATO and the EU's customs union, Israel to Washington — and The Hub, whose houses belong to no one country and fold in here. The country pages list the overlays each one sits in: NATO, the OECD, the G20, the Council of Europe and the rest.",
+  "full": "the countries outside every forum of ours, each aligned elsewhere"
+ },
+ "alliances": [
+  {
+   "key": "apec",
+   "name": "APEC",
+   "full": "the Asia-Pacific Economic Cooperation forum",
+   "members": [
+    "us",
+    "cn",
+    "jp",
+    "kr",
+    "tw",
+    "ca",
+    "au",
+    "sg",
+    "mx",
+    "nz",
+    "hk",
+    "id",
+    "my",
+    "th",
+    "vn",
+    "ph",
+    "ru",
+    "cl",
+    "pe",
+    "bn",
+    "pg"
+   ],
+   "about": "the Pacific's big forum: twenty-one economies from Seoul to Santiago, no tariffs but a great deal of talking",
+   "kind": "forum"
+  },
+  {
+   "key": "g7",
+   "name": "The G7",
+   "full": "the Group of Seven",
+   "members": [
+    "us",
+    "ca",
+    "gb",
+    "jp",
+    "de",
+    "fr",
+    "it"
+   ],
+   "about": "the advanced economies' forum: the democracies with the most money, meeting to keep it that way",
+   "kind": "forum"
+  },
+  {
+   "key": "brics",
+   "name": "BRICS",
+   "full": "Brazil, Russia, India, China, South Africa, and the newer members",
+   "members": [
+    "cn",
+    "in",
+    "br",
+    "ru",
+    "za",
+    "ae"
+   ],
+   "about": "the emerging economies' forum: half the world's people under one loose roof, the West's rival table",
+   "kind": "forum"
+  },
+  {
+   "key": "eu",
+   "name": "The European Union",
+   "full": "the European Union's single market",
+   "members": [
+    "de",
+    "fr",
+    "nl",
+    "es",
+    "it",
+    "se",
+    "dk",
+    "fi",
+    "ie",
+    "at",
+    "be",
+    "cz",
+    "pt",
+    "pl"
+   ],
+   "about": "the twenty-seven that run as one, Germany, France, the Netherlands and Spain among them",
+   "kind": "union"
+  },
+  {
+   "key": "commonwealth",
+   "name": "The Commonwealth",
+   "full": "the Commonwealth of Nations",
+   "about": "the old sea-lanes' club: fifty-six states that mostly once answered to London, still trading on one language, one common law and one accountant's shorthand",
+   "members": [
+    "gb",
+    "ca",
+    "au",
+    "nz",
+    "in",
+    "za",
+    "sg",
+    "my",
+    "bn"
+   ],
+   "kind": "union"
+  },
+  {
+   "key": "asean",
+   "name": "ASEAN",
+   "full": "the Association of Southeast Asian Nations",
+   "members": [
+    "bn",
+    "kh",
+    "id",
+    "la",
+    "mm",
+    "my",
+    "ph",
+    "sg",
+    "th",
+    "vn"
+   ],
+   "about": "the ten Southeast Asian states' community, Singapore's political home",
+   "kind": "union"
+  },
+  {
+   "key": "african-union",
+   "name": "The African Union",
+   "full": "the African Union and the AfCFTA",
+   "about": "the continent's political union, fifty-five states wide, with the AfCFTA as the market it is still building",
+   "members": [
+    "za",
+    "eg"
+   ],
+   "kind": "union"
+  },
+  {
+   "key": "mercosur",
+   "name": "Mercosur",
+   "full": "Mercado Común del Sur, the southern common market",
+   "about": "the southern cone's customs union: a parliament, a court, a common external tariff and two economies that trade with the world more than with each other",
+   "members": [
+    "br",
+    "ar"
+   ],
+   "kind": "union"
+  },
+  {
+   "key": "gcc",
+   "name": "GCC",
+   "full": "the Gulf Cooperation Council",
+   "members": [
+    "ae",
+    "sa",
+    "bh",
+    "kw",
+    "om",
+    "qa"
+   ],
+   "about": "the Gulf's council: oil money, sovereign funds, and a great deal of new compute",
+   "kind": "union"
+  },
+  {
+   "key": "g20",
+   "name": "G20",
+   "full": "Group of Twenty",
+   "members": [
+    "ar",
+    "au",
+    "br",
+    "ca",
+    "cn",
+    "fr",
+    "de",
+    "in",
+    "id",
+    "it",
+    "jp",
+    "kr",
+    "mx",
+    "ru",
+    "sa",
+    "za",
+    "tr",
+    "gb",
+    "us",
+    "eu",
+    "au-union"
+   ],
+   "about": "The G20 brings together nineteen countries, the European Union and the African Union to coordinate policy on the world economy, finance, trade, health and climate. It works by consensus through a finance track, a sherpa track and ministers' meetings, holds an annual leaders' summit, has no permanent staff, and its agreements are not binding in law.",
+   "kind": "forum"
+  },
+  {
+   "key": "cptpp",
+   "name": "CPTPP",
+   "full": "Comprehensive and Progressive Agreement for Trans-Pacific Partnership",
+   "members": [
+    "au",
+    "bn",
+    "ca",
+    "cl",
+    "jp",
+    "my",
+    "mx",
+    "nz",
+    "pe",
+    "sg",
+    "vn",
+    "gb"
+   ],
+   "about": "A free trade agreement among twelve economies around the Pacific, plus the United Kingdom since 2024. It keeps most of the rules of the original Trans-Pacific Partnership in 30 chapters, with 22 provisions suspended. Its Commission of ministers meets each year to run the agreement and decide who may join.",
+   "kind": "trade"
+  },
+  {
+   "key": "rcep",
+   "name": "RCEP",
+   "full": "Regional Comprehensive Economic Partnership",
+   "members": [
+    "bn",
+    "kh",
+    "id",
+    "la",
+    "my",
+    "mm",
+    "ph",
+    "sg",
+    "th",
+    "vn",
+    "cn",
+    "jp",
+    "kr",
+    "au",
+    "nz"
+   ],
+   "about": "A free trade agreement led by ASEAN that joins its ten members with China, Japan, South Korea, Australia and New Zealand. Its fifteen members make up about 30% of world GDP. It cuts tariffs, sets common rules of origin, and holds ministers' and leaders' meetings to run the agreement.",
+   "kind": "trade"
+  },
+  {
+   "key": "usmca",
+   "name": "USMCA",
+   "full": "United States–Mexico–Canada Agreement (CUSMA in Canada, T-MEC in Mexico)",
+   "members": [
+    "us",
+    "mx",
+    "ca"
+   ],
+   "about": "The free trade agreement of North America, which replaced NAFTA in 2020. It sets tariff-free trade for goods that meet its rules of origin, and carries a full chapter on digital trade. Its Free Trade Commission of ministers holds a joint review every six years.",
+   "kind": "trade"
+  },
+  {
+   "key": "efta",
+   "name": "EFTA",
+   "full": "European Free Trade Association",
+   "members": [
+    "is",
+    "li",
+    "no",
+    "ch"
+   ],
+   "about": "The European Free Trade Association is the intergovernmental organisation of Iceland, Liechtenstein, Norway and Switzerland. It negotiates and runs free trade agreements as a bloc, a network of 35, while three of its members, not Switzerland, take part in the EU's Internal Market through the EEA Agreement. The EFTA Council is its highest body, and ministers meet each June.",
+   "kind": "trade"
+  },
+  {
+   "key": "eea",
+   "name": "EEA",
+   "full": "European Economic Area",
+   "members": [
+    "eu",
+    "is",
+    "li",
+    "no"
+   ],
+   "about": "The European Economic Area joins the EU's 27 member states with Iceland, Liechtenstein and Norway in one Internal Market, with free movement of goods, services, persons and capital. EU single-market law reaches the three by decisions of the EEA Joint Committee; agriculture and fisheries policy, the customs union and trade policy stay outside.",
+   "kind": "trade"
+  },
+  {
+   "key": "nato",
+   "name": "NATO",
+   "full": "North Atlantic Treaty Organization",
+   "members": [
+    "al",
+    "be",
+    "bg",
+    "ca",
+    "hr",
+    "cz",
+    "dk",
+    "ee",
+    "fi",
+    "fr",
+    "de",
+    "gr",
+    "hu",
+    "is",
+    "it",
+    "lv",
+    "lt",
+    "lu",
+    "me",
+    "nl",
+    "mk",
+    "no",
+    "pl",
+    "pt",
+    "ro",
+    "sk",
+    "si",
+    "es",
+    "se",
+    "tr",
+    "gb",
+    "us"
+   ],
+   "about": "NATO is the defence alliance of 32 countries in Europe and North America, bound by the North Atlantic Treaty's Article 5: an armed attack on one is an attack on all. Article 5 has been invoked once, after the attacks of 11 September 2001. Allies plan, spend and train together for collective defence.",
+   "kind": "alliance"
+  },
+  {
+   "key": "five-eyes",
+   "name": "Five Eyes",
+   "full": "Five Eyes intelligence alliance (UKUSA)",
+   "members": [
+    "au",
+    "ca",
+    "nz",
+    "gb",
+    "us"
+   ],
+   "about": "The Five Eyes is an intelligence-sharing alliance of Australia, Canada, New Zealand, the United Kingdom and the United States, rooted in the 1946 UKUSA signals agreement. Its national cyber agencies publish joint security guidance, and its home affairs and security ministers have met yearly at the Five Country Ministerial since 2013.",
+   "kind": "alliance"
+  },
+  {
+   "key": "aukus",
+   "name": "AUKUS",
+   "full": "Australia–United Kingdom–United States trilateral security partnership",
+   "members": [
+    "au",
+    "gb",
+    "us"
+   ],
+   "about": "AUKUS is a trilateral security partnership. Its first pillar helps Australia acquire nuclear-powered submarines; its second, Advanced Capabilities, develops shared military technology, from AI and autonomy to quantum, cyber and hypersonics.",
+   "kind": "alliance"
+  },
+  {
+   "key": "quad",
+   "name": "the Quad",
+   "full": "Quadrilateral Security Dialogue (Australia, India, Japan, United States)",
+   "members": [
+    "au",
+    "in",
+    "jp",
+    "us"
+   ],
+   "about": "The Quad is an informal partnership of Australia, India, Japan and the United States, with no treaty, secretariat or binding defence commitment. Its leaders and foreign ministers work on maritime security, critical technology, health, disaster relief and infrastructure for the Indo-Pacific.",
+   "kind": "alliance"
+  }
+ ],
+ "kinds": [
+  {
+   "key": "forum",
+   "label": "Forums",
+   "about": "summits where leaders meet and agree statements, with no binding treaty and little or no secretariat"
+  },
+  {
+   "key": "union",
+   "label": "Unions and regional blocs",
+   "about": "founded by treaty, with standing institutions and rules their members must follow"
+  },
+  {
+   "key": "trade",
+   "label": "Trade agreements",
+   "about": "treaties on tariffs, trade and the digital economy, with no leaders' summit of their own"
+  },
+  {
+   "key": "alliance",
+   "label": "Alliances",
+   "about": "security and intelligence pacts"
+  }
+ ]
+}

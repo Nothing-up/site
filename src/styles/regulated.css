@@ -1,0 +1,48 @@
+/* The regulated and vertical market page (16 November): the country estimates behind the fifth category. */
+
+.reglead { max-width: 84ch; margin: 0 0 14px; color: var(--muted); font-size: var(--fs-lg); line-height: 1.55; }
+.regstats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; border: 1px solid var(--line); border-radius: var(--r-sm); overflow: hidden; background: var(--line); margin-bottom: 14px; }
+.regstat { background: var(--panel); padding: 12px 14px; }
+.regstat b { display: block; color: var(--text); font-size: var(--fs-lg); line-height: 1.25; }
+.regstat span { display: block; margin-top: 3px; color: var(--muted); font-size: var(--fs-xs); line-height: 1.35; }
+
+.regmix { display: grid; gap: 6px; max-width: 720px; margin: 0 0 16px; }
+.regmixrow { display: grid; grid-template-columns: 110px minmax(0, 1fr) 44px; align-items: center; gap: 10px; color: var(--muted); font-size: var(--fs-xs); }
+.regmixbar { display: block; height: 7px; border-radius: var(--r-pill); background: var(--raise); overflow: hidden; }
+.regmixbar i { display: block; height: 100%; background: var(--accent); }
+.regmixrow b { color: var(--text); font-variant-numeric: tabular-nums; text-align: end; }
+
+.regtablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-sm); }
+.regtable { width: 100%; min-width: 840px; border-collapse: collapse; font-size: var(--fs-sm); }
+.regtable th, .regtable td { padding: 8px 9px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: start; }
+.regtable th { color: var(--muted); font-size: var(--fs-xs); font-weight: var(--fw-semi); letter-spacing: .04em; text-transform: uppercase; background: var(--raise); }
+.regtable th span { color: var(--muted); font-weight: var(--fw-normal); text-transform: none; letter-spacing: 0; }
+.regtable td { color: var(--text); }
+.regtable tbody tr:hover { background: var(--raise); }
+.regtable .num { text-align: end; font-variant-numeric: tabular-nums; }
+.regtable th.num { text-align: end; }
+.regrank { color: var(--accent); font: var(--fw-semi) var(--fs-xs)/1 var(--mono); }
+.regname { display: flex; align-items: center; gap: 7px; font-weight: var(--fw-semi); white-space: nowrap; }
+.regname .flag { width: 20px; height: 14px; }
+.regnote { display: block; max-width: 54ch; margin-top: 3px; color: var(--muted); font-size: var(--fs-xs); line-height: 1.4; }
+.regtable td:last-child { min-width: 120px; }
+.regbar { display: block; height: 5px; margin-bottom: 3px; border-radius: var(--r-pill); background: var(--raise); overflow: hidden; }
+.regbar i { display: block; height: 100%; background: var(--accent); }
+
+.regmethod { margin-top: 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--raise); }
+.regmethod summary { cursor: pointer; color: var(--accent); font-size: var(--fs-sm); font-weight: var(--fw-semi); }
+.regmethod summary span { margin-inline-start: 8px; color: var(--muted); font-weight: var(--fw-normal); }
+.regmethod p { max-width: 84ch; margin: 8px 0 0; color: var(--muted); font-size: var(--fs-sm); line-height: 1.55; }
+.regmethod b { color: var(--text); }
+.regsources { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.regsources a { color: var(--accent); font-size: var(--fs-xs); text-decoration: none; }
+.regsources a:hover { text-decoration: underline; }
+.regnext { margin-top: 14px; }
+.regnext p { margin: 0; max-width: 84ch; line-height: 1.55; }
+
+@media (max-width: 800px) {
+  .regstats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .regmixrow { grid-template-columns: 78px minmax(0, 1fr) 36px; }
+}

@@ -1,0 +1,44 @@
+/* A source's own page (20 November, /library/sources/<key>, SourcePage in islands/SourceCards.tsx). Carved from the
+   kit: the head is a bay round its plate, the ledger is the cards' own, the terms a ruled list; the books table is
+   left a plain table. */
+.srcpage { display: grid; gap: 16px; margin-top: 14px; }
+.srcpage .srchead { display: grid; grid-template-columns: minmax(200px, 340px) minmax(0, 1fr); overflow: hidden; }
+.srcpage .srcplate { height: 100%; min-height: 220px; margin: 0; border-radius: 0; }
+.srcpage .srcplate .homeart { width: 100%; height: 100%; object-fit: cover; }
+.srcpage .srcwords { display: grid; align-content: start; gap: 10px; padding: 20px 24px 22px; }
+.srcpage .srckicker { margin: 0; font-size: var(--fs-md); }
+main .srcpage .srckicker a { color: var(--brass); text-decoration: none; }
+main .srcpage .srckicker a:hover { color: var(--brass-glow); }
+.srcpage .srcholds { margin: 0; font-family: var(--display); font-size: var(--fs-lg); line-height: 1.5; color: var(--cream-2, var(--muted)); }
+.srcpage .srcwords .cardledger { margin-top: 4px; }
+.srcpage .srcwhere { margin: 2px 0 0; font-size: var(--fs-md); }
+.srcpage .srcdl { display: grid; margin: 4px 0 0; }
+.srcpage .srcdl > div { display: grid; grid-template-columns: 10em minmax(0, 1fr); column-gap: 18px; padding: 8px 0; background: var(--incised); }
+.srcpage .srcdl > div:first-child { background: none; }
+.srcpage .srcdl dt { color: var(--brass); font-family: var(--display); font-size: var(--fs-md); font-variant-caps: all-small-caps; letter-spacing: .14em; }
+.srcpage .srcdl dd { margin: 0; line-height: 1.5; }
+.srcpage .srcfinding { display: grid; gap: 8px; }
+.srcpage .srcfinding .smallcaps, .srcpage .srcfinding p { margin: 0; }
+.srcpage .srcfinding p:not(.note):not(.smallcaps) { font-family: var(--display); font-size: var(--fs-lg); line-height: 1.5; }
+.srcpage .srckin { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 4px 0 0; padding: 0; list-style: none; }
+.srcpage .srckin a { font-family: var(--display); font-size: var(--fs-lg); }
+.srcpage .srcbooks .num { text-align: end; }
+.srcpage .srcmore { padding: 0; border: 0; background: none; color: var(--accent); cursor: pointer; font: inherit; }
+.srcpage .srcmore:hover { color: var(--brass-glow); }
+/* the card's heading opens the page; the ↗ beside it the collection's own site */
+.sourcecard .homehead h2 .srcout { margin-inline-start: 6px; color: var(--sand-dim); text-decoration: none; font-size: .8em; }
+.sourcecard .homehead h2 .srcout:hover { color: var(--brass-glow); }
+@media (max-width: 760px) {
+  .srcpage .srchead { grid-template-columns: minmax(0, 1fr); }
+  .srcpage .srcplate { min-height: 180px; max-height: 240px; }
+  .srcpage .srcdl > div { grid-template-columns: minmax(0, 1fr); }
+}
+/* a source's name and the finding's title are inscribed headings, not a panel's small-capital label: the Library
+   cuts its own headings by ID (`.carved #shelves h2`), so these name it to outweigh it */
+#shelves .srcpage h2.inscribed {
+  font-family: var(--display); font-variant-caps: normal; text-transform: none; letter-spacing: .005em;
+  font-weight: var(--fw-medium); line-height: 1.12; color: var(--text);
+}
+#shelves .srcpage .srcwords h2.inscribed { font-size: var(--fs-3xl); }
+#shelves .srcpage .srcfinding h2.inscribed { font-size: var(--fs-2xl); }
+.srcpage .srcbooks { width: 100%; }

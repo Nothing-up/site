@@ -1,0 +1,45 @@
+---
+// The harbour sub-paths as real routes, so a direct load works in dev (production also falls back
+// here). The islands read the route; only the one that answers it renders.
+import Layout from '../../layouts/Layout.astro';
+import Harbours from '../../components/islands/Harbours';
+import SizePage from '../../components/islands/SizePage';
+import ShipPage from '../../components/islands/ShipPage';
+import RunsPage from '../../components/islands/RunsPage';
+import Reader from '../../components/Reader.astro';
+import { PUBLIC_EDITION } from '../../lib/edition';
+import { ALL_BAND_ROUTE_KEYS } from '../../scripts/views/bands';
+
+export function getStaticPaths() {
+  // the Orbitals' keys now; the three old harbour keys stay as addresses so an old link lands on the
+  // right one (the island reads the alias and replaces the address)
+  const harbours = ['schimint', 'vavatch-end', 'masaq-reach'];
+  const aliases = ['phaleron', 'piraeus', 'zayton'];
+  const paths: string[] = [];
+  for (const h of harbours) {
+    paths.push(h, `${h}/ships`, `${h}/shipbuilder`);
+  }
+  for (const old of aliases) {
+    paths.push(old, `${old}/ships`, `${old}/shipbuilder`);
+  }
+  // Ends of Invention, our own orbital (12 November): its fleet page, and its two berths are the other harbour pages
+  paths.push('demiton', 'demiton/ships');
+  // the Reach's four size bands open the outside ships in each
+  for (const band of ALL_BAND_ROUTE_KEYS) {
+    paths.push(`masaq-reach/${band}`);
+    paths.push(`zayton/${band}`);
+  }
+  return paths.map((path) => ({ params: { path } }));
+}
+---
+<Layout carved>
+  <main id="main-content">
+    <Harbours client:load />
+    {/* our ships' and runs' islands, and the reader for their books: only Ends of Invention's addresses open them, so the
+        public edition (lib/edition.ts) mounts none of them */}
+    {!PUBLIC_EDITION && <SizePage client:load />}
+    {!PUBLIC_EDITION && <ShipPage client:load />}
+    {!PUBLIC_EDITION && <RunsPage client:load />}
+  </main>
+  {!PUBLIC_EDITION && <Reader />}
+</Layout>

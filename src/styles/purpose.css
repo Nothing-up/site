@@ -1,0 +1,40 @@
+/* The purpose page (19 November): the charter (17 November, on New here until the 19th), the mission in five
+   articles, as the company's objects. It is read in the reading pane (ReadingPane.tsx, styles/reading.css), so its
+   type, measure and size are the book's; what is the charter's own is here, in ems so it follows the reader's size:
+   its head, the site's note in front of it, and the operative clauses, which carry a rule so the legal object reads
+   apart from the argument. */
+#charter { margin-top: 14px; scroll-margin-top: 80px; }
+
+.charterhead { display: grid; gap: 6px; padding-bottom: 14px; margin: 0 0 22px; border-bottom: 1px solid var(--line); }
+.reading .charterhead h2 { margin: 0; color: var(--accent); font-size: 1.7em; line-height: 1.15; letter-spacing: -.01em; }
+.reading p.charterkicker {
+  margin: 0;
+  color: var(--accent);
+  font-family: var(--sans);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semi);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.reading p.chartersub { margin: 0; color: var(--muted); font-size: 1.05em; font-style: italic; line-height: 1.5; }
+
+/* the site's note in front of the charter speaks in the site's sans, as an essay's plain note does */
+.reading p.charterintro {
+  margin: 0 0 24px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-inline-start: 2px solid var(--accent);
+  border-radius: var(--r-sm);
+  background: var(--raise);
+  font-family: var(--sans);
+  font-size: var(--fs-md);
+  line-height: 1.6;
+}
+/* `main a`'s blue carries nine :not()s, so only !important keeps this link brass */
+main .reading .charterintro a { color: var(--accent); }
+
+.reading blockquote.charterepigraph { border-inline-start-color: var(--accent); }
+.charterepigraph span { display: block; margin-top: .3em; font-size: .85em; font-style: normal; }
+
+.reading .charterclause { padding-inline-start: .8em; border-inline-start: 2px solid var(--line); font-weight: var(--fw-semi); }
+.reading .chartersign { margin-top: 1.4em; padding-top: .8em; border-top: 1px solid var(--line); color: var(--muted); font-size: .85em; }

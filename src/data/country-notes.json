@@ -1,0 +1,825 @@
+{
+ "_about": "One entry a country, keyed by the two-letter code the Reach routes use (/orbitals/masaq/<cc>). Two paragraphs each, written in a Bill Bryson manner (warm, wry, concrete; not his words). Every claim is meant to be checkable: `sources` lists where. Edit here; the country pages read this file. Written 13 November 2026. `contact` is the country's card on /orbitals/masaq/countries (13 November, Justin: complimentary to the country, but not shy of the truth about concerning aspects): `name`, a ship-style name of our own in the manner of Banks' Culture (never one of Banks' ships), `admired` and `concern`, each claim in `contact_sources`.",
+ "us": {
+  "paragraphs": [
+   "Begin with the United States, since everybody else does, if only to see what they are arguing with. The American approach to language models is the American approach to most things: assemble a great many enormously ambitious companies, give them more money than seems wise, and see who is left standing. A team at Google published the Transformer paper in 2017, and Google, OpenAI, Anthropic and Meta all keep their headquarters in the San Francisco Bay Area, so that in principle you could call on all four between breakfast and a late lunch, traffic permitting, which on the 101 it never does.",
+   "The state, for the most part, watches from the stands. The money is private, or comes from a handful of very large public companies, and the frontier models are mostly kept closed, like the family silver. There are exceptions, and they are rather endearing. OpenAI, whose name has long invited wry remarks, released its open-weight gpt-oss models in August 2025, its first since GPT-2 in 2019. The Allen Institute for AI, a nonprofit founded by Paul Allen in 2014, publishes its OLMo models along with the data and code that made them, and in 2025 the National Science Foundation put $75 million into its open-model work. EleutherAI, a band of volunteers who organised themselves online in 2020, built The Pile. All of it is done in English, the language the largest share of the web is written in, which spares American labs the bother of wondering whether they have enough text."
+  ],
+  "sources": [
+   "https://arxiv.org/abs/1706.03762",
+   "https://www.theregister.com/2025/08/05/openai_open_gpt/",
+   "https://allenai.org/blog/hello-olmo-a-truly-open-llm-43f7e7359222",
+   "https://geekwire.com/2025/allen-institute-for-ai-lands-152m-from-nvidia-and-nsf-to-lead-national-ai-project",
+   "https://en.wikipedia.org/wiki/EleutherAI"
+  ],
+  "contact": {
+   "name": "Rather More Money Than Seems Wise",
+   "admired": "It built most of the machinery the rest of the world now uses, from the Transformer, published at Google in 2017, onwards, and still gives a good deal of it away: Meta’s Llama, OpenAI’s gpt-oss and Ai2’s OLMo, which publishes its data and code as well.",
+   "concern": "Data centres drew about 4.4% of American electricity in 2023 and may draw 6.7 to 12% by 2028. Washington revoked its AI safety order in January 2025 and in December set the Justice Department against state AI laws, leaving the courts to settle what training on other people’s work costs: Anthropic agreed to pay authors $1.5 billion over pirated books, and The New York Times’ case against OpenAI is still undecided."
+  },
+  "contact_sources": [
+   "https://www.energy.gov/articles/doe-releases-new-report-evaluating-increase-electricity-demand-data-centers",
+   "https://www.govinfo.gov/content/pkg/FR-2025-01-28/html/2025-01901.htm",
+   "https://www.whitehouse.gov/presidential-actions/2025/12/eliminating-state-law-obstruction-of-national-artificial-intelligence-policy/",
+   "https://authorsguild.org/news/court-grants-final-approval-anthropic-copyright-settlement/",
+   "https://axios.com/2026/09/08/nyt-openai-microsoft-copyright-lawsuit"
+  ]
+ },
+ "cn": {
+  "paragraphs": [
+   "China’s approach is easier to describe than to believe: the labs give their weights away, and the state sets the rules. Every Chinese house in the Reach publishes open weights of some kind, which is an unusual habit in an industry where most companies guard their models as if they were recipes for Coca-Cola. Three of the biggest, Alibaba, Ant Group and DeepSeek, are in Hangzhou, a city once better known for its West Lake. DeepSeek was spun out in 2023 from High-Flyer, a quantitative hedge fund, and released its R1 reasoning model in January 2025 under the MIT licence, about as permissive as licences get. By 2025 Alibaba’s Qwen had overtaken Meta’s Llama as the most-downloaded model family on Hugging Face, and Moonshot’s Kimi K2 had put an open trillion-parameter model on the table.",
+   "The state’s part is less to pay than to point. In 2017 the State Council published a plan, with the staged timetable that such plans enjoy, for China to become the world’s leading centre of AI innovation by 2030. In 2023 it followed with rules, in force from 15 August, requiring public-facing generative AI services to hold to the “core socialist values”, which, from an engineer’s point of view, is a training-data problem of unusual delicacy. The Beijing Academy of AI had already claimed, in 2021, a 1.75-trillion-parameter model called WuDao 2.0. And the language itself presents its own question: a script of several thousand everyday characters rather than twenty-six letters, which keeps the designers of tokenisers humble."
+  ],
+  "sources": [
+   "https://penchan.co/en/market/ai/china-models/deepseek/",
+   "https://en.wikipedia.org/wiki/Interim_Measures_for_the_Management_of_Generative_AI_Services",
+   "https://digichina.stanford.edu/work/chinas-plan-to-lead-in-ai-purpose-prospects-and-problems",
+   "https://www.alignmentforum.org/posts/2dG7vXDZjd6crkdLa/beijing-academy-of-artificial-intelligence-announces-1-75",
+   "https://simonwillison.net/2025/Jul/11/kimi-k2/",
+   "https://www.scmp.com/tech/big-tech/article/3349552/alibabas-qwen-family-captures-over-50-global-open-source-downloads-report-finds"
+  ],
+  "contact": {
+   "name": "Gives Its Weights Away, Keeps Its Counsel",
+   "admired": "No country publishes open weights more freely: DeepSeek released R1 under the MIT licence, and Alibaba’s Qwen, by 2025 the most-downloaded open family on Hugging Face, comes in a size for nearly every deck. Much of the world’s open small fleet was built in Hangzhou.",
+   "concern": "Public generative services must uphold the “core socialist values” and file with the Cyberspace Administration, and the result is in the weights, not only the apps: DeepSeek’s models deflect questions about Tiananmen even when run at home, and a US government evaluation in September 2025 found they echoed Chinese Communist Party narratives four times as often as American models."
+  },
+  "contact_sources": [
+   "https://en.wikipedia.org/wiki/Interim_Measures_for_the_Management_of_Generative_AI_Services",
+   "https://www.theguardian.com/technology/2025/jan/28/we-tried-out-deepseek-it-works-well-until-we-asked-it-about-tiananmen-square-and-taiwan",
+   "https://arxiv.org/abs/2505.12625",
+   "https://www.nist.gov/news-events/news/2025/09/caisi-evaluation-deepseek-ai-models-finds-shortcomings-and-risks"
+  ]
+ },
+ "fr": {
+  "paragraphs": [
+   "France approaches language models as it approaches most things involving language: with passion, with a certain loftiness, and with the faint suggestion that someone ought to be in charge. The Académie française, forty members known as the immortals, has been advising on the French language since 1635, and the prospect of a machine that speaks English first was never going to be received with a shrug. The national champion is Mistral AI, of Paris, started in 2023 by researchers who had left Google and Meta. It introduced its first model, Mistral 7B, in September 2023 by posting a bare torrent link, under the Apache 2.0 licence. In September 2025 ASML, the Dutch maker of chip-making machines, led a €1.7 billion round that valued the company at €11.7 billion.",
+   "The state’s hand is lighter, but you can see it. BLOOM, the 176-billion-parameter model built in 2022 by Hugging Face and over a thousand volunteer researchers, spoke 46 languages and was trained on the Jean Zay supercomputer on a French public grant. Kyutai, a nonprofit lab launched in Paris in November 2023 with about €300 million from Xavier Niel, Rodolphe Saadé and Eric Schmidt, taught a model called Moshi to talk, announced it in July 2024 and released it openly. Public and philanthropic money, in other words, spent on work that anyone may take away and use, which is generous, and also rather good for the reputation of the country in which the spending took place."
+  ],
+  "sources": [
+   "https://thenextweb.com/news/mistral-releases-first-generative-ai-model",
+   "https://mistral.ai/it/news/mistral-ai-raises-1-7-b-to-accelerate-technological-progress-with-ai/",
+   "https://news.bloomberglaw.com/private-equity/asml-pumps-1-3-billion-into-mistral-in-boost-for-european-ai",
+   "https://www.jmlr.org/papers/volume25/23-0581/23-0581.pdf",
+   "https://fortune.com/europe/2024/07/04/ai-lab-french-billionaire-xavier-niel-takes-on-chatgpt-reveals-voice-assistant-with-thick-french-accent/",
+   "https://www.maddyness.com/2024/07/03/premiere-mondiale-avec-kyutai-niel-saade-et-schmidt-donnent-naissance-a-moshi/"
+  ],
+  "contact": {
+   "name": "Someone Ought To Be In Charge",
+   "admired": "It builds models that anyone may take away. Mistral introduced its first as a bare torrent link under Apache 2.0, and its Large 3 flagship is open again; public and philanthropic money paid for BLOOM’s 46 languages and for Kyutai’s Moshi, given to everyone.",
+   "concern": "In 2023 France, with Germany and Italy, opposed binding EU rules for foundation models while its former digital minister, Cédric O, was a Mistral co-founder and shareholder, which drew questions of conflict of interest. In 2026 Mediapart reported that Mistral Large 3 could recite much of Le Petit Prince, and independent publishers are preparing formal notices."
+  },
+  "contact_sources": [
+   "https://techcrunch.com/2023/11/16/mistral-eu-ai-act/",
+   "https://corporateeurope.org/en/2024/03/trojan-horses-how-european-startups-teamed-big-tech-gut-ai-act",
+   "https://mistral.ai/news/mistral-3",
+   "https://next.ink/brief-article/mistral-aussi-entraine-ses-ia-sur-des-contenus-dont-elle-na-pas-les-droits/",
+   "https://www.livreshebdo.fr/article/livres-pirates-des-editeurs-independants-sunissent-pour-attaquer-les-ia-en-justice"
+  ]
+ },
+ "ca": {
+  "paragraphs": [
+   "Canada has a talent for quietly doing the important work while the neighbours make the noise. Geoffrey Hinton in Toronto and Yoshua Bengio in Montreal kept faith with neural networks through the long years when almost nobody else did, and shared the 2018 Turing Award, with Yann LeCun, for it. In 2017 Ottawa gave C$125 million to CIFAR to launch the Pan-Canadian AI Strategy, which CIFAR describes as the first national AI strategy in the world, and which spread the money among institutes in Toronto, Montreal and Edmonton. Mila, in Montreal, is the one in this orbital. It is a research institute and not a model vendor, so it builds knowledge rather than ships.",
+   "The shipbuilder is Cohere, of Toronto, co-founded in 2019 by Aidan Gomez, who had been a University of Toronto undergraduate on an internship at Google Brain when he helped write the Transformer paper. Cohere sells to companies rather than the public, and its Command models are sold, not given away. The state is more present than elsewhere: Ottawa announced up to C$240 million toward a Cohere data centre in 2024, the first award from a C$2 billion sovereign compute strategy, and finalised it in March 2025. Cohere’s research arm, in a country with two official languages, decided that two was modest, and in 2024 released Aya, an open model for 101 languages, built with more than 3,000 researchers in 119 countries."
+  ],
+  "sources": [
+   "https://ised-isde.canada.ca/site/ai-strategy/",
+   "https://www.canada.ca/en/department-finance/news/2024/12/remarks-by-the-deputy-prime-minister-announcing-240-million-for-cohere-to-scale-up-ai-compute-capacity.html",
+   "https://www.canada.ca/en/innovation-science-economic-development/news/2025/03/government-of-canada-finalizes-investment-to-support-canadian-born-ai-leader-cohere.html",
+   "https://arxiv.org/abs/1706.03762",
+   "https://venturebeat.com/ai/cohere-for-ai-launches-open-source-llm-for-101-languages"
+  ],
+  "contact": {
+   "name": "Kept Faith Through The Long Winter",
+   "admired": "It kept faith with neural networks when almost nobody else did: Geoffrey Hinton in Toronto and Yoshua Bengio in Montreal shared the 2018 Turing Award, and in 2017 Ottawa launched one of the first national AI strategies. Cohere’s Aya 101 was built with thousands of volunteers for 101 languages and released under Apache 2.0.",
+   "concern": "It raises the talent and others take it home: Element AI, co-founded by Bengio, was sold to America’s ServiceNow for about US$230 million, well below its earlier valuation, and Cohere has agreed to merge with Germany’s Aleph Alpha. There has been no federal AI law since AIDA died in January 2025, and fourteen publishers are suing Cohere for copyright infringement in New York."
+  },
+  "contact_sources": [
+   "https://www.cs.toronto.edu/~hinton/bio.html",
+   "https://ised-isde.canada.ca/site/ai-strategy/",
+   "https://huggingface.co/CohereForAI/aya-101/tree/main",
+   "https://betakit.com/servicenow-closes-230-million-usd-acquisition-of-montreals-element-ai/",
+   "https://siliconangle.com/2026/09/16/cohere-and-aleph-alpha-agree-to-merge-in-reported-20b-deal/",
+   "https://www.michaelgeist.ca/2026/06/ai-for-all-details-to-follow-government-releases-a-big-spending-ai-strategy-that-is-still-short-on-the-specifics-that-matter/",
+   "https://pressgazette.co.uk/media_law/news-publishers-cohere-ai-copyright-lawsuit-motion-to-dismiss/"
+  ]
+ },
+ "ae": {
+  "paragraphs": [
+   "The United Arab Emirates has gone about language models in much the way it has gone about skyscrapers: decide that it wants one, and work out the rest on the way up. The vehicle is the Technology Innovation Institute in Abu Dhabi, a government institute paid for by the emirate through its Advanced Technology Research Council. Its model is called Falcon, after a bird that appears on the national emblem and has been a working partner of the region for a very long time. Falcon 40B was released in May 2023 and made free of royalties for commercial use on the thirty-first of that month. Its makers described it as the top-ranked open model in the world at the time.",
+   "The rest of the apparatus is just as deliberate. The government appointed a minister for artificial intelligence in 2017. In 2019 it founded the Mohamed bin Zayed University of Artificial Intelligence, a graduate university devoted to the subject and nothing else. And in August 2023 Inception, a G42 company, with that university and the chip-maker Cerebras, released Jais, a 13-billion-parameter model for Arabic and English, named for Jebel Jais, the highest mountain in the country. Arabic is written right to left and spoken in dialects that differ a good deal from the written standard, so the model had rather more to do than its English-only cousins."
+  ],
+  "sources": [
+   "https://wam.ae/en/details/1395303164058",
+   "https://www.mediaoffice.abudhabi/en/technology/technology-innovation-institute-launches-open-source-falcon-40b-almodel-for-research-and-commercial-use/",
+   "https://www.cerebras.ai/blog/jais-a-new-pinnacle-in-open-arabic-nlp",
+   "https://inceptionai.ai/2023/08/30/meet-jais-the-worlds-most-advanced-arabic-llm-open-sourced-by-g42/index.html",
+   "https://trendsresearch.org/?p=83312"
+  ],
+  "contact": {
+   "name": "Works Out The Rest On The Way Up",
+   "admired": "When it wants something it builds it, and then gives it away: Abu Dhabi’s Technology Innovation Institute made Falcon free of royalties in 2023, Jais was built for Arabic as well as English, and in 2019 the country founded a graduate university for artificial intelligence alone.",
+   "concern": "The models and the security state share a chair: G42 is chaired by Sheikh Tahnoon bin Zayed, the national security adviser, and in 2020 confirmed it was the registered shareholder of ToTok, an app the New York Times reported was a government spying tool. Freedom House scores the country 18 out of 100, Not Free, with political parties banned."
+  },
+  "contact_sources": [
+   "https://www.mediaoffice.abudhabi/en/technology/technology-innovation-institute-launches-open-source-falcon-40b-almodel-for-research-and-commercial-use/",
+   "https://www.cerebras.ai/blog/jais-a-new-pinnacle-in-open-arabic-nlp",
+   "https://www.tii.ae/about-us",
+   "https://www.nytimes.com/2023/11/27/us/politics/ai-us-uae-china-security-g42.html",
+   "https://www.nytimes.com/2019/12/22/us/politics/totok-app-uae.html",
+   "https://www.voanews.com/amp/middle-east_co-creator-defends-suspected-uae-spying-app-called-totok/6182006.html",
+   "https://freedomhouse.org/country/united-arab-emirates/freedom-world/2026"
+  ]
+ },
+ "gb": {
+  "paragraphs": [
+   "Britain’s part in the story of language models is that of a country that thinks of something first and then, with great good manners, lets somebody else take it home. DeepMind was founded in London in 2010, sold to Google in 2014 and merged with Google Brain in 2023, so that the best-known British laboratory is now a department of an American company. The Reach’s British houses are known less for chatbots than for other things done with the same machinery. Stability AI, in London, released the open-weight image model Stable Diffusion in August 2022. Wayve teaches cars to drive and, lately, to explain what they are doing. Flower trains a model across many sites at once, so that nobody has to hand over their data.",
+   "Where Britain has really specialised is in being the place where the rules get discussed. The Alan Turing Institute, the national institute for data science and AI, was founded in 2015 and named, quite properly, for the man himself. In November 2023 the government held its AI Safety Summit at Bletchley Park, where Turing and his colleagues broke Enigma, and 28 countries and the European Union, the United States and China among them, signed the Bletchley Declaration on the risks of frontier AI. The AI Safety Institute was renamed the AI Security Institute in February 2025. One feels that the country, having inherited a great deal of excellent scenery for this sort of occasion, was bound to use it."
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Google_DeepMind",
+   "https://petapixel.com/2022/08/23/open-source-ai-image-generator-stable-diffusion-released-to-the-public/",
+   "https://www.infosecurity-magazine.com/news/28-countries-bletchley-declaration",
+   "https://techcrunch.com/2025/02/13/uk-drops-safety-from-its-ai-body-now-called-ai-security-institute-inks-mou-with-anthropic"
+  ],
+  "contact": {
+   "name": "Thought Of It First, Very Politely",
+   "admired": "It keeps thinking of things first: DeepMind was founded in London in 2010, Stable Diffusion’s open weights came from London in 2022, and in 2023 it gathered 28 countries and the European Union, the United States and China among them, at Bletchley Park to sign the first declaration on the risks of frontier AI.",
+   "concern": "It sells what it starts: DeepMind went to Google in 2014. Its 2024 consultation on AI and copyright drew 11,520 responses and a silent album from more than 1,000 musicians, and there is still no settled rule; the Getty v Stability case is on appeal. The Alan Turing Institute, its national institute for AI, lost its chief executive in 2025 after a staff whistleblowing complaint."
+  },
+  "contact_sources": [
+   "https://en.wikipedia.org/wiki/Google_DeepMind",
+   "https://petapixel.com/2022/08/23/open-source-ai-image-generator-stable-diffusion-released-to-the-public/",
+   "https://www.infosecurity-magazine.com/news/28-countries-bletchley-declaration",
+   "https://www.gov.uk/government/publications/report-and-impact-assessment-on-copyright-and-artificial-intelligence/report-on-copyright-and-artificial-intelligence",
+   "https://www.aljazeera.com/news/2025/2/25/music-stars-release-silent-album-in-protest-against-uk-ai-copyright-plans",
+   "https://www.burges-salmon.com/articles/102o9ee/getty-images-v-stability-ai-court-of-appeal-hearing/",
+   "https://www.theguardian.com/technology/2025/sep/04/head-of-alan-turing-institute-jean-innes-resigns"
+  ]
+ },
+ "au": {
+  "paragraphs": [
+   "Australia’s relationship with language models begins with an awkward piece of arithmetic. At the time of colonisation some 250 Aboriginal and Torres Strait Islander languages were spoken on the continent. The national survey of 2018–19 found at least 123 still in use, and only 14 of those strong. What survives is kept in places that sound more like libraries than laboratories: AIATSIS in Canberra, the PARADISEC archive run by three universities, the Living Archive at Charles Darwin University, and the Language Data Commons of Australia, which tries to link them all. Much of the material is governed by the wishes of the communities it came from, so that the question for a model-builder is not only whether the text exists but who gets to say yes.",
+   "Meanwhile, a country of some 27 million people has set about building its own models, with the energy of a place that has long been a long way from everything. Maincode, in Melbourne, announced Matilda in August 2025 as built from scratch. Sovereign Australia AI, in Canberra, is working on Australis. And Southern Cross AI has a project called JoeyLLM, which for the benefit of the non-Australian reader is named for the baby kangaroo, and whose planned sizes are Baby Joey, at about a billion parameters, and Little Joey, at about seven. It is hard not to feel that a country that names its models like this has already grasped something that the rest of the industry is still working on, namely that nobody should take a language model too seriously."
+  ],
+  "sources": [
+   "https://aiatsis.gov.au/research/aiatsis-centre-australian-languages/national-indigenous-languages-surveys/third-national",
+   "https://www.naa.gov.au/students-and-teachers/learning-resources/learning-resource-themes/first-australians/history/map-indigenous-languages",
+   "https://ia.acs.org.au/article/2025/maincode-debuts-matilda-ai-after-ditching--sovereign--label.html",
+   "https://www.forbes.com.au/covers/entrepreneurs/not-bogan-ai-inside-the-push-to-build-a-sovereign-australian-brain/",
+   "https://huggingface.co/spaces/JoeyLLM/README/blob/main/README.md"
+  ],
+  "contact": {
+   "name": "Asks Who Gets To Say Yes",
+   "admired": "It asks the question most of the trade skips: who gets to say yes. Its First Nations language archives are kept on the terms of the communities they came from, and in October 2025 the government refused to let AI companies train on Australians’ copyrighted work without asking.",
+   "concern": "Of more than 250 First Nations languages, only 12 traditional ones are still learned by children. The country builds on borrowed compute: in October 2026 its national facility told a parliamentary committee it had 120 next-generation GPUs, against demand about three times its capacity. Mandatory rules for frontier AI were announced only on 10 November 2026, with no bill yet."
+  },
+  "contact_sources": [
+   "https://aiatsis.gov.au/research/aiatsis-centre-australian-languages/national-indigenous-languages-surveys/third-national",
+   "https://www.itnews.com.au/news/government-rules-out-ai-training-exemption-in-copyright-laws-621309",
+   "https://ia.acs.org.au/article/2026/australia-s-top-supercomputer-may-see--closure--if-not-replaced.html",
+   "https://piperalderman.com.au/insight/mandatory-ai-safety-and-security-protections-for-frontier-ai-australia-sets-its-direction/"
+  ]
+ },
+ "za": {
+  "paragraphs": [
+   "South Africa has eleven spoken official languages, and since July 2023 a twelfth in South African Sign Language, and its Constitution asks that they all be treated equitably, which is a fine thing to put in a constitution and a demanding thing to put in a training run. In May 2026 a group at the University of Cape Town released MzansiLM, a model of 125 million parameters trained from scratch on a corpus of all eleven spoken languages, nine of which the researchers count as low-resource. It is small, by the standards of the trade, but it is open, and it is for them. The national side of the business is SADiLaR, a government-funded centre hosted by North-West University in Potchefstroom, which launched in August 2019 and collects the corpora and tools that everyone else builds on.",
+   "The rest is a story of people doing a great deal with very little. Masakhane, whose name means “we build together” in isiZulu, began in 2019 out of the Deep Learning Indaba, started by Jade Abbott and Laura Martinus, and grew into a pan-African collective that builds datasets, benchmarks and models for African languages in the open. Lelapa AI, in Johannesburg, released InkubaLM in 2024: a model of 400 million parameters, trained from scratch on 2.4 billion tokens in isiZulu, isiXhosa, Yoruba, Hausa and Swahili, with English and French as company. For people who have been told for years that their languages are too small to bother with, this is a rather good answer."
+  ],
+  "sources": [
+   "https://www.polity.org.za/article/south-african-sign-language-is-now-the-countrys-12th-official-language-2023-07-19",
+   "https://arxiv.org/html/2603.20732",
+   "https://iol.co.za/ios/news/2026-05-06-uct-researchers-develop-ai-model-for-all-11-south-african-languages/",
+   "https://sadilar.org/en/new-infrastructure/",
+   "https://venturebeat.com/ai/the-masakhane-project-wants-machine-translation-and-ai-to-transform-africa",
+   "https://arxiv.org/html/2408.17024v1"
+  ],
+  "contact": {
+   "name": "Eleven Languages, None Of Them Small",
+   "admired": "It builds for languages the rest of the trade calls too small to bother with. South Africans helped begin Masakhane, the pan-African collective that builds open datasets and models for African languages, out of the Deep Learning Indaba in 2019; the University of Cape Town’s MzansiLM covers all eleven spoken official languages; Lelapa AI trained InkubaLM from scratch on five African languages.",
+   "concern": "Africa has 18% of the world’s people and under 1% of its data-centre capacity, and Lelapa AI says its best minds leave for GPUs and funding abroad. The country still has no national AI policy: the April 2026 draft was withdrawn after it was found to cite references that do not exist, apparently generated by AI, and a redraft will not reach Cabinet before March 2027."
+  },
+  "contact_sources": [
+   "https://venturebeat.com/ai/the-masakhane-project-wants-machine-translation-and-ai-to-transform-africa",
+   "https://arxiv.org/html/2603.20732",
+   "https://huggingface.co/lelapa/InkubaLM-0.4B",
+   "https://www.weforum.org/stories/2025/12/investing-in-green-compute-in-africa/",
+   "https://lelapa.ai/blog/locked-out-by-design",
+   "https://allafrica.com/stories/202604270143.html",
+   "https://businessexplainer.co.za/tech/ai/2026/11/03/cabinet-date-for-sas-ai-policy-pushed-back-again/"
+  ]
+ },
+ "br": {
+  "paragraphs": [
+   "Brazil has more than two hundred million people who speak Portuguese, and a quiet suspicion that the big models, which are trained mostly on English text, speak it a little as if from a phrasebook. The state has taken an interest. The Brazilian AI Plan, launched in 2024, is reported at some R$23 billion through 2028. It includes a major upgrade to the Santos Dumont supercomputer in Petrópolis and a call for a language model of the country’s own, in Portuguese. This is a government that has decided that a language model is, like a road or a port, a piece of national equipment, and that it would be unwise to rent one indefinitely from abroad.",
+   "The principal builder is Maritaca AI, in Campinas, whose models are called Sabiá. The first, Sabiá-65B, was made by taking LLaMA and pretraining it further on Portuguese text, which is a modest way to begin a national project. Later generations were trained on Brazilian material. The sabiá, a thrush, was made Brazil’s official national bird by decree in 2002, and is the bird in a famous nineteenth-century poem of exile, so the company has borrowed a little national sentiment along with the name. Birds, it turns out, are a theme: the open Portuguese models called Tucano, trained on the 200-billion-token GigaVerbo corpus, are named for the toucan, and come, a little unexpectedly, from the University of Bonn, in Germany, where a project backed by the German federal government and the state of North Rhine-Westphalia has taken Portuguese as its cause. Anyone who has seen a toucan will see the justification for the name."
+  ],
+  "sources": [
+   "https://itforum.com.br/?p=9604805",
+   "https://www.datacenterdynamics.com/br/not%C3%ADcias/brasil-quer-criar-modelo-proprio-de-inteligencia-artificial/",
+   "https://arxiv.org/pdf/2304.07880v3.pdf",
+   "https://www2.camara.leg.br/legin/fed/decret_sn/2002/decreto-51564-3-outubro-2002-602027-publicacaooriginal-123470-pe.html",
+   "https://huggingface.co/papers/2411.07854",
+   "https://arxiv.org/html/2603.03543",
+   "https://lamarr-institute.org/publication/tucano-2-cool-better-open-source-llms-for-portuguese/"
+  ],
+  "contact": {
+   "name": "Would Rather Not Rent Its Own Language",
+   "admired": "It treats a model in its own language as national equipment, like a road or a port: the Brazilian AI Plan sets aside some R$23 billion to 2028, much of it as loans. In 2024 its data regulator made Meta stop training on Brazilians’ posts until they were told and could opt out.",
+   "concern": "Its flagship models are closed and say little about how they were made: Maritaca’s Sabiá is sold only through its API, without naming its base model or data. The national plan treats Portuguese as the only language to train on, leaving aside the 295 Indigenous languages the 2022 census counted, and a TikTok data centre in Ceará is in court over the Anacé people’s right to be consulted."
+  },
+  "contact_sources": [
+   "https://itforum.com.br/?p=9604805",
+   "https://teletime.com.br/30/08/2024/anpd-aprova-plano-de-conformidade-da-meta-e-derruba-medida-preventiva/",
+   "https://www.maritaca.ai/en/pricing",
+   "https://arxiv.org/html/2410.12049v4",
+   "https://arxiv.org/abs/2411.01259",
+   "https://anda.ibge.gov.br/en/agencia-news/2184-news-agency/news/44866-2022-census-brazil-has-391-indigenous-ethnicities-and-295-indigenous-languages",
+   "https://www.mobiletime.com.br/noticias/14/09/2026/ce-tiktok-data-center/"
+  ]
+ },
+ "sg": {
+  "paragraphs": [
+   "Singapore is a city-state of six million people with no hinterland and a habit of turning that into an advantage. Its national AI programme, AI Singapore, began in 2017; in April 2025 it released SEA-LION v3, a pair of open models (Llama-SEA-LION-v3-8B-IT and Gemma-SEA-LION-v3-9B-IT) covering eleven Southeast Asian languages, from Burmese and Khmer to Tamil and Vietnamese. The country also bought itself some compute: Aspire 2B, with more than 1,500 Nvidia H200s and about 115 petaflops, was built to make the island less dependent on machines rented abroad.",
+   "The governance is characteristically tidy and voluntary. AI Verify, launched in 2022, was one of the first government-built testing frameworks for AI; Project Moonshot extended it to applications built on large language models, and the Model AI Governance Framework for Agentic AI arrived in January 2026. What Singapore has not done is pass a general AI act: it prefers sectoral law and guidance, and that preference is both its caution and its limit. The result is a useful regional public good built on other people's base models — SEA-LION v3 continues Llama and Gemma — and a bet that being the trustworthy broker in Southeast Asia is worth more than being the biggest lab."
+  ],
+  "sources": [
+   "https://arxiv.org/abs/2504.05747",
+   "https://www.straitstimes.com/business/spore-ai-model-sea-lion-to-offer-more-features-as-businesses-adopt-it-for-south-east-asia-use",
+   "https://www.ithome.com.tw/news/176667",
+   "https://aiverifyfoundation.sg/",
+   "https://practiceguides.chambers.com/practice-guides/artificial-intelligence-2026/singapore/trends-and-developments"
+  ],
+  "contact": {
+   "name": "A Small Harbour, Many Tongues",
+   "admired": "It builds for the languages around it. AI Singapore's SEA-LION v3 is an open pair of 8B and 9B models covering eleven Southeast Asian languages, released in April 2025, and AI Verify (2022) and Project Moonshot put government-built testing tools in everyone's hands. Aspire 2B's 1,500 H200s buy the island some compute of its own.",
+   "concern": "The models are adapted, not from scratch: SEA-LION v3 continues Llama 3.1 and Gemma 3, so the base is imported. Singapore still has no general AI act; AI Verify is voluntary, and its compute, though growing, is a fraction of the US and China. It may be the region's trustworthy broker rather than a frontier lab, and the difference matters."
+  },
+  "contact_sources": [
+   "https://arxiv.org/abs/2504.05747",
+   "https://www.straitstimes.com/business/spore-ai-model-sea-lion-to-offer-more-features-as-businesses-adopt-it-for-south-east-asia-use",
+   "https://www.ithome.com.tw/news/176667",
+   "https://aiverifyfoundation.sg/",
+   "https://practiceguides.chambers.com/practice-guides/artificial-intelligence-2026/singapore/trends-and-developments"
+  ]
+ },
+ "de": {
+  "paragraphs": [
+   "Germany's first instinct is to make the model a piece of public infrastructure, like a railway or a standards body. The house in the Reach is Aleph Alpha, founded in Heidelberg in 2019, which built its Luminous and Pharia models for European institutions and enterprises and then published the 7B Pharia-1 weights. That is a smaller gift than a frontier model, but it is a gift with a purpose: a model a German ministry or a Mittelstand firm can run on its own premises, under its own law.",
+   "The law is the EU AI Act, which entered into force in August 2024 and reaches its obligations in stages. Germany argued for rules it could live with, and the result is the most elaborate provenance and risk-classification regime in the world, even as the frontier models are rented from America. The industrial base is the point and the limit: the country is very good at the machines that use a model, and still not at the model that would make the machines independent."
+  ],
+  "sources": [
+   "https://huggingface.co/Aleph-Alpha/Pharia-1-LLM-7B-control",
+   "https://aleph-alpha.com",
+   "https://artificialintelligenceact.eu/"
+  ],
+  "contact": {
+   "name": "The Fine Print Is The Product",
+   "admired": "It builds for sovereignty and the ledger: Aleph Alpha's Pharia-1-LLM-7B was released with open weights, and Germany wrote the EU AI Act's risk tiers into the continent's law.",
+   "concern": "The open model is small and the frontier is elsewhere; the Act's obligations arrive in stages, and the country's industrial base is as invested in the machines that use models as in making them."
+  },
+  "contact_sources": [
+   "https://huggingface.co/Aleph-Alpha/Pharia-1-LLM-7B-control",
+   "https://aleph-alpha.com",
+   "https://artificialintelligenceact.eu/"
+  ]
+ },
+ "in": {
+  "paragraphs": [
+   "India's problem is not a shortage of languages but a shortage of everything else. Sarvam AI, founded in Bengaluru in 2023, released the 2B Sarvam-1 and the larger Sarvam-M, and the AI4Bharat group at IIT Madras has spent years building the corpora and benchmarks that make Indian-language work possible at all. The country has twenty-two scheduled languages and a few hundred million people who move between three of them before lunch.",
+   "The India AI Mission, approved in 2024 with about ₹10,372 crore, is trying to buy compute and datasets for the public good, which is the right order of operations. But there is no AI act, the platforms are governed by general IT rules, and the misinformation problem in a country of 1.4 billion people is not a side effect of the technology; it is the main event. The models are small, the queue for GPUs is long, and the languages are many, which is either a recipe for dependence or the best reason in the world to build."
+  ],
+  "sources": [
+   "https://huggingface.co/sarvamai",
+   "https://www.sarvam.ai",
+   "https://ai4bharat.org",
+   "https://www.indiaai.gov.in/"
+  ],
+  "contact": {
+   "name": "A Thousand Tongues, One Queue",
+   "admired": "It builds open small models for languages the big labs treat as a translation problem: Sarvam's 2B and 24B models, and AI4Bharat's corpora and benchmarks, are public goods.",
+   "concern": "The compute queue is long, the languages are many, and the state has platform rules but no AI act; misinformation in a country of 1.4 billion is not a side effect."
+  },
+  "contact_sources": [
+   "https://huggingface.co/sarvamai",
+   "https://www.sarvam.ai",
+   "https://ai4bharat.org",
+   "https://www.indiaai.gov.in/"
+  ]
+ },
+ "jp": {
+  "paragraphs": [
+   "Japan has a long love affair with small, well-made machines, and its language-model strategy has the same shape. Preferred Networks is the house in the Reach: its PLaMo 3 Translate 0.8B, released in November 2026, is a translation-specialised model small enough for a phone and open enough to download. Sakana AI, founded in Tokyo in 2023, is the other name worth knowing: it evolves and merges models rather than training a giant from scratch, and its TinySwallow-1.5B is a small model for Japanese that anyone can run.",
+   "The country's copyright law is unusually friendly to learning from the web, which is a real advantage, and its robotics and manufacturing base gives a model somewhere useful to go. But the frontier is rented from America, the biggest domestic models sit inside large corporations, and a shrinking population is not the sort of problem a chatbot solves. Japan is very good at making a small thing well; the question is whether the small thing can be sovereign."
+  ],
+  "sources": [
+   "https://huggingface.co/SakanaAI",
+   "https://sakana.ai",
+   "https://www.preferred.jp/en/",
+   "https://www.japaneselawtranslation.go.jp/en/laws/view/4232"
+  ],
+  "contact": {
+   "name": "A Garden Of Small Machines",
+   "admired": "It makes small, careful models: Preferred Networks' PLaMo 3 Translate 0.8B and Sakana's TinySwallow-1.5B are open, and the copyright law gives them room to learn.",
+   "concern": "The frontier is rented from America, the largest domestic models are corporate, and a shrinking population is not a problem a chatbot solves."
+  },
+  "contact_sources": [
+   "https://huggingface.co/SakanaAI",
+   "https://sakana.ai",
+   "https://www.preferred.jp/en/",
+   "https://www.japaneselawtranslation.go.jp/en/laws/view/4232"
+  ]
+ },
+ "kr": {
+  "paragraphs": [
+   "South Korea does fast follows better than almost anyone, and its language models are no exception. Upstage, founded in Seoul in 2020, released Solar 10.7B as an open model built to fit a single GPU, a deliberate answer to the assumption that a useful model must be enormous. NAVER's HyperCLOVA X is the closed, domestic counterweight, built for Korean speakers and woven into the country's platforms.",
+   "The AI Basic Act, passed in December 2024 and in force from January 2026, gives the country one of the first general AI statutes in the world, with transparency duties for generative systems and a lighter touch for small firms. The chaebol still set the pace, the chips and the frontier bases are imported, and the law is new enough that its teeth are not yet known. It is a careful law on a fast ship, which is not the worst combination."
+  ],
+  "sources": [
+   "https://huggingface.co/upstage",
+   "https://www.upstage.ai",
+   "https://www.navercorp.com",
+   "https://www.msit.go.kr/eng/"
+  ],
+  "contact": {
+   "name": "A Fast Ship, A Careful Law",
+   "admired": "Solar 10.7B was built to fit a single GPU and given away; the AI Basic Act is one of the first general AI statutes, with transparency duties for generative systems.",
+   "concern": "The frontier depends on imported chips and bases, the chaebol set the pace, and the Act's teeth are new."
+  },
+  "contact_sources": [
+   "https://huggingface.co/upstage",
+   "https://www.upstage.ai",
+   "https://www.navercorp.com",
+   "https://www.msit.go.kr/eng/"
+  ]
+ },
+ "il": {
+  "paragraphs": [
+   "Israel's contribution to the field is disproportionate to its size, and unusually close to the security business. AI21 Labs, founded in Tel Aviv in 2017, built the Jurassic line and then Jamba, a hybrid of state-space and attention layers that is genuinely different from a Transformer; the Jamba 1.5 Mini weights are open. The country's deep-tech base, its universities and its venture money make it a serious lab country.",
+   "The same base sells surveillance and cyber tools, and the information war in the region is not a hypothetical. There is no AI act, the export-control regime is the main external check, and the line between a model that helps a hospital and one that helps a checkpoint is drawn by the customer. A sharp instrument is useful; it is also sharp."
+  ],
+  "sources": [
+   "https://huggingface.co/ai21labs",
+   "https://www.ai21.com"
+  ],
+  "contact": {
+   "name": "A Small Lab, A Sharp Instrument",
+   "admired": "Jamba's hybrid state-space and attention design is a real alternative to the Transformer, and the Jamba 1.5 Mini weights are open.",
+   "concern": "The same deep-tech base sells surveillance and cyber tools, the information war is live, and there is no AI act."
+  },
+  "contact_sources": [
+   "https://huggingface.co/ai21labs",
+   "https://www.ai21.com"
+  ]
+ },
+ "sa": {
+  "paragraphs": [
+   "Saudi Arabia has decided that a language model is a national asset, and it has the money to act on the decision. SDAIA, the Saudi Authority for Data and Artificial Intelligence, built ALLaM for Arabic and English and released the 7B weights; HUMAIN, the Public Investment Fund's AI company, is buying compute at a scale that makes a small lab's eyes water. The point is less the model than the seat at the table.",
+   "The state owns the gate. There is no independent press to test what the model says, the absolute monarchy sets the boundaries, and the compute is being bought faster than the data institutions can grow. An open model from a closed society is a useful thing, and a limited one: the weights travel, the accountability does not."
+  ],
+  "sources": [
+   "https://huggingface.co/ALLaM-AI",
+   "https://sdaia.gov.sa",
+   "https://www.humain.ai"
+  ],
+  "contact": {
+   "name": "A Gate, Not A Garden",
+   "admired": "ALLaM's 7B weights are open, and HUMAIN is buying compute at sovereign scale; the country is building a seat at the table, not just a model.",
+   "concern": "The state owns the gate, there is no independent press, and the compute is growing faster than the institutions that would hold it to account."
+  },
+  "contact_sources": [
+   "https://huggingface.co/ALLaM-AI",
+   "https://sdaia.gov.sa",
+   "https://www.humain.ai"
+  ]
+ },
+ "ru": {
+  "paragraphs": [
+   "Russia's language models are a case study in doing a great deal behind a closed door. Yandex, the search company, built YandexGPT for its own services; Sber built GigaChat; both are closed, both are woven into platforms that most of the country already uses. The engineering is real, and the sanctions have made the hardware harder to get without making the ambition smaller.",
+   "The state media is the loudest room in the house, and the information environment is the point. There is no independent oversight, the war in Ukraine has made the propaganda machine faster and more synthetic, and the labs' access to the open fleet is cut off. A model can be technically interesting and politically captured at the same time; Russia is the clearest case."
+  ],
+  "sources": [
+   "https://yandex.com/company",
+   "https://sberbank.com",
+   "https://www.reuters.com/technology/"
+  ],
+  "contact": {
+   "name": "The Loudest Room In The House",
+   "admired": "Yandex and Sber built domestic models under sanctions, and the engineering is real: YandexGPT and GigaChat run services used by millions.",
+   "concern": "The state media is the loudest room, the war has accelerated synthetic propaganda, and there is no independent oversight."
+  },
+  "contact_sources": [
+   "https://yandex.com/company",
+   "https://sberbank.com",
+   "https://www.reuters.com/technology/"
+  ]
+ },
+ "tw": {
+  "paragraphs": [
+   "Taiwan's language-model story is the story of a small island that would rather not depend on a large neighbour's idea of what Chinese means. TAIDE, a public project involving Taiwan AI Labs and the National Science and Technology Council, fine-tunes open bases for Traditional Chinese and publishes the results; TAIDE-LX-7B is on the open shelf. It is not a frontier model, and it is not trying to be.",
+   "The country's semiconductor industry makes the machines that make the models, which is a strange kind of leverage. The pressure from China is constant and largely informational, and Taiwan's civic-tech community is one of the best answers to it. There is no AI act, the compute is small, and the model is a way of keeping a copy of the language that is not edited elsewhere."
+  ],
+  "sources": [
+   "https://huggingface.co/taide",
+   "https://taide.tw"
+  ],
+  "contact": {
+   "name": "The Island Keeps Its Own Copy",
+   "admired": "TAIDE fine-tunes open bases for Traditional Chinese and publishes the results; a small democracy is keeping its own copy of the language.",
+   "concern": "The compute is small, the disinformation pressure from China is constant, and there is no AI act."
+  },
+  "contact_sources": [
+   "https://huggingface.co/taide",
+   "https://taide.tw"
+  ]
+ },
+ "nl": {
+  "paragraphs": [
+   "The Netherlands is in this list for a reason that has nothing to do with a language model. ASML, in Veldhoven, makes the extreme-ultraviolet lithography machines without which no leading-edge chip is printed; the country is a chokepoint in the supply chain before a model is trained. It is also the lead investor in Mistral's last round, through ASML, which is a neat way for a machine-maker to buy a seat in the model business.",
+   "There is no Dutch frontier lab, and the country's importance is the machine, not the model. The EU AI Act gives it the same provenance regime as Germany and France, and the export-control question is the one that matters: a chokepoint is leverage, and leverage is also a vulnerability. The Netherlands is the machine behind the machine, which is a powerful and uncomfortable place to stand."
+  ],
+  "sources": [
+   "https://www.asml.com",
+   "https://www.government.nl/topics/artificial-intelligence",
+   "https://artificialintelligenceact.eu/"
+  ],
+  "contact": {
+   "name": "The Machine Behind The Machine",
+   "admired": "ASML's EUV machines are the chokepoint before any frontier model is trained, and its investment in Mistral bought the country a seat in the model business.",
+   "concern": "It makes the machines, not a model family; a chokepoint is leverage and a vulnerability, and the export-control question is the one that matters."
+  },
+  "contact_sources": [
+   "https://www.asml.com",
+   "https://www.government.nl/topics/artificial-intelligence",
+   "https://artificialintelligenceact.eu/"
+  ]
+ },
+ "nz": {
+  "paragraphs": [
+   "New Zealand is small, far away, and has been thinking about the machinery of the state for a long time. In 2020 it published an Algorithm Charter: a voluntary promise by public agencies to explain how algorithms are used, to keep a human in the loop for decisions that affect people, and to publish their use. It is not a law, and it is more than most countries had at the time. Te Hiku Media, a Māori broadcaster and technology group, built Papa Reo, a speech-to-text system for te reo Māori on the community's own terms, which is a better answer to data sovereignty than most AI strategies manage.",
+   "The commercial base is thin but distinctive. Soul Machines, in Auckland, put a face and a voice on an agent and sold it to banks, health services and public bodies; the universities and the AI Forum do the research and the convening. There is no AI act and no national compute of consequence, so the country rents much of its capability from Australia and America, and the Treaty of Waitangi makes the question of who owns the data sharper than the market size would suggest. It is a long white cloud with a long memory, and not much room for a frontier run."
+  ],
+  "sources": [
+   "https://www.digital.govt.nz/standards-and-guidance/technology-and-architecture/algorithm-charter/",
+   "https://tehiku.nz/te-hiku-tech/papa-reo/",
+   "https://www.soulmachines.com",
+   "https://www.privacy.org.nz",
+   "https://www.mbie.govt.nz"
+  ],
+  "contact": {
+   "name": "A Small Country With A Long Memory",
+   "admired": "It wrote the Algorithm Charter in 2020, before most countries had a rule at all, and Te Hiku Media built Māori speech recognition on the community's own terms. Soul Machines put a face and a voice on an agent and sold it to banks and public services.",
+   "concern": "There is no AI act and no national compute of consequence; the charter is voluntary, and much of the capability is rented from Australia and America. The Treaty makes data sovereignty the real question, and the market is too small to answer it alone."
+  },
+  "contact_sources": [
+   "https://www.digital.govt.nz/standards-and-guidance/technology-and-architecture/algorithm-charter/",
+   "https://tehiku.nz/te-hiku-tech/papa-reo/",
+   "https://www.soulmachines.com",
+   "https://www.privacy.org.nz",
+   "https://www.mbie.govt.nz"
+  ]
+ },
+ "es": {
+  "paragraphs": [
+   "Spain came to this late and brought a supercomputer. The Barcelona Supercomputing Center keeps MareNostrum 5 in a former chapel on the Torre Girona campus, which is the most Spanish arrangement imaginable: a machine the size of a bus at prayer under a painted ceiling. From that chapel came Salamandra, the 2B and 7B models built with public money in Spanish, Catalan, Basque, Galician and English, and then ALIA-40B in May 2026, its weights open and Apache-licensed. The state put some six hundred million euros behind its national AI strategy and set up AESIA in A Coruña, Europe's first dedicated AI supervisor, before most countries had decided who was in charge. In May 2026 the cabinet approved an AI bill with fines of up to thirty-five million euros. It is still a bill, and a general election in November has a way of rearranging the furniture.",
+   "The commercial picture is thinner and stranger. In San Sebastián, Multiverse Computing turned the mathematics of quantum entanglement into a compression business, tensor networks that halve a model rather than train a smaller, duller one, and in 2026 raised five hundred and seventy million dollars at a reported 2.3 billion valuation, which makes it Spain's first AI unicorn, a sentence that would have read as a hallucination in 2020. Barcelona and Madrid have the usual clusters of startups and consultancies, and the Spanish language offers a market of five hundred million speakers, most of whom live somewhere else with its own ambitions and its own models. What Spain does not have is compute at scale, or a frontier model, and its best work is open, which is partly principle and partly the only distribution a country of forty-seven million can afford."
+  ],
+  "sources": [
+   "https://www.bsc.es/",
+   "https://huggingface.co/BSC-LT/ALIA-40b-instruct-2605-GGUF",
+   "https://www.aesia.gob.es/",
+   "https://www.rtve.es/noticias/20260526/gobierno-ley-inteligencia-artificial-sanciones/17085538.shtml",
+   "https://multiversecomputing.com/resources/multiverse-computing-announces-series-c-fundraising-targeting-up-to-usd570m-eur500m-to-power"
+  ],
+  "contact": {
+   "name": "A Conversation in Four Languages",
+   "admired": "It built Salamandra and ALIA-40B with public money on MareNostrum and gave the weights away under Apache, in Spanish, Catalan, Basque, Galician and English; it made AESIA before most countries had a regulator at all; and in San Sebastián, Multiverse turned quantum physics into a compression business and became Spain's first AI unicorn.",
+   "concern": "The AI bill is still a bill and an election has intervened. There is no frontier model and no compute of its own at scale, the clusters are Barcelona and Madrid and not much else, and a language market of five hundred million speakers is not the same as a market Spain controls."
+  },
+  "contact_sources": [
+   "https://www.bsc.es/",
+   "https://huggingface.co/BSC-LT/ALIA-40b-instruct-2605-GGUF",
+   "https://www.aesia.gob.es/",
+   "https://www.rtve.es/noticias/20260526/gobierno-ley-inteligencia-artificial-sanciones/17085538.shtml",
+   "https://multiversecomputing.com/resources/multiverse-computing-announces-series-c-fundraising-targeting-up-to-usd570m-eur500m-to-power"
+  ]
+ },
+ "it": {
+  "paragraphs": [
+   "Italy was the first country in the West to look at a chatbot and reach for the switch. In March 2023 the Garante, the data-protection authority, ordered OpenAI to stop processing Italians' data and ChatGPT went dark for a month, the first such block anywhere; in December 2024 the same office fined OpenAI fifteen million euros. It had already put its name to the Rome Call for AI Ethics in February 2020, at the Vatican, before most governments had written a policy at all. A national AI strategy followed in 2022, Italy held the G7's presidency in 2024 and made AI a fixture of it, and an AI bill has been working through parliament since 2025 with rules for health, work and national security. Italians, it turns out, are not relaxed about any of this; they have been remarkably prompt about it.",
+   "The industry is smaller than the regulation, which is unusual and not entirely a complaint. In Milan, iGenius announced Italia, a model for Italian-language public services and industry, and trained it on Leonardo, the EuroHPC supercomputer Cineca runs in Bologna, which is how a country without a hyperscaler buys itself one. Almawave sells language models and speech tools to enterprises, Expert.ai has been doing Italian natural language processing since before the boom had a name, and Cineca rents out the compute the others use. There is no frontier model in the country and not much of a domestic market for one; there is a great deal of taste, a lot of small firms, and an excellent view of the Alps."
+  ],
+  "contact": {
+   "name": "A Certain Reluctance To Hurry",
+   "admired": "It moved first and it meant it: the Garante's ChatGPT block in March 2023 was the first in the West, the fifteen-million-euro fine followed, and the Rome Call for AI Ethics was signed at the Vatican in 2020, before almost anyone else had a document. Cineca's Leonardo gives Italian researchers real compute, and iGenius put Italia on it.",
+   "concern": "Regulating first is not the same as building first. There is no frontier model in the country, the AI bill has been in parliament for longer than it takes to train a small model, and the state's instinct, to pause and ask and check, is admirable in a supervisor and expensive in a builder."
+  }
+ },
+ "bn": {
+  "paragraphs": [
+   "Brunei is the smallest member of ASEAN and behaves as if it knows it: the state owns most of what matters, the economy runs on oil and gas, and the digital-economy strategy is a plan to spend the oil money on something that outlasts it. The digital ID, the online services and a sovereign datacentre are the country's AI policy in practice: a state asking contractors to put the country on the network and keep the data inside the sultanate.",
+   "The house is Imagine, a Bandar Seri Begawan firm building portals, payments and AI assistants for banks and agencies, with the country's research kept close — University Brunei Darussalam's labs, the state's own halls. There is no model family and no pretence of one; there is a small, well-funded state modernising its own plumbing, which is more than most do."
+  ],
+  "contact": {
+   "name": "Quiet Money, Please",
+   "admired": "It funds its own modernisation and keeps the data at home: a digital ID, online services and a sovereign datacentre, in a country of half a million people.",
+   "concern": "Small, oil-funded and dependent on a handful of contractors; the AI is imported and the talent is thinner than the ambition."
+  }
+ },
+ "kh": {
+  "paragraphs": [
+   "Cambodia's AI policy is the digital-economy framework the government adopted in 2021, a long list of things to do before a country can have an AI industry; the doing is slower. The country's advantage is that its data is younger: mobile money, e-commerce and a young population moving online faster than the institutions can follow.",
+   "There is no Cambodian model family and little compute; the ministry's labs and the universities run the data work, and the startups are mostly building on foreign APIs. A hundred-odd languages have no Khmer entry in the big corpora; the language data is being collected in the same way every small language gets collected, slowly, by people who care."
+  ],
+  "contact": {
+   "name": "A Plan, Carefully Kept",
+   "admired": "It wrote the framework down and is building the rails a digital economy actually needs — the Bakong payment system is real and in use.",
+   "concern": "The plan is easier to write than to staff: no compute, no model family, and the AI is imported wholesale."
+  }
+ },
+ "id": {
+  "paragraphs": [
+   "Indonesia is the largest market in ASEAN and the most awkward to serve: seventeen thousand islands and more than seven hundred living languages, of which the model builders can afford perhaps two. The state's approach has been to get out of the way and let the platform companies scale, with a national AI strategy that reads as an invitation to invest.",
+   "The house is GoTo, the ride-hailing and payments giant, which with the telco Indosat built Sahabat-AI, an open Indonesian model, in 2024, and the result is the region's most convincing argument that a big language market will produce its own weights. The compute is still rented from Singapore and the chips are imported; the demand is not."
+  ],
+  "contact": {
+   "name": "Seven Hundred Languages And A Ferry",
+   "admired": "It is the biggest market in the region and it built its own open model rather than waiting: Sahabat-AI is Indonesian, and GoTo's payments and ride-hailing business is the data behind it.",
+   "concern": "The archipelago's compute is rented from Singapore, the chips are imported, and a model for seven hundred languages will not be trained on seven hundred languages."
+  }
+ },
+ "la": {
+  "paragraphs": [
+   "Laos is the region's smallest economy and its most dependent: landlocked, hydro-powered and wedged between China and Vietnam, it has taken the Chinese route of building the infrastructure first — the railway, the special economic zones, the fibre — and hoping the industry follows.",
+   "The technology ministry owns the digital policy and there is no Lao model family; the AI work is in the universities and the telecoms, and the language data is being collected in the same way every small language gets collected: slowly, by hand, by people who care. The hydro is the argument for the data-centre industry the country keeps saying it wants — the cheapest clean power in the forum — though most of it is already contracted for export to Thailand and Vietnam, and the cables and the grid are the real constraints."
+  ],
+  "contact": {
+   "name": "The Long Slow Hand",
+   "admired": "It built the railway and the fibre and the electricity first — the boring infrastructure an AI economy needs — and its hydro power is genuinely clean.",
+   "concern": "Landlocked and dependent on two neighbours for cables and chips; the talent goes to Bangkok and the data is collected by volunteers."
+  }
+ },
+ "mm": {
+  "paragraphs": [
+   "Myanmar's digital economy was the region's fastest-growing until 2021, and since the coup the story has been one of attrition: the mobile operators have sold up, the international cables are watched, and the AI work that continues is quiet, small and often offshore.",
+   "The state keeps the policy, the universities keep the research, and the diaspora keeps the ambition; there is no model family and not much of a domestic market left to train one on. It is the forum's hardest case, and it is on the map because ASEAN's smallest members count too."
+  ],
+  "contact": {
+   "name": "The Quiet Ledger",
+   "admired": "A generation of engineers, a language of thirty-odd million, and a diaspora that keeps building while the country is closed — the language-data work continues in small rooms.",
+   "concern": "The coup, the sold-off operators and the watched cables: the infrastructure an AI industry needs is being dismantled faster than it is built."
+  }
+ },
+ "my": {
+  "paragraphs": [
+   "Malaysia has done the unglamorous thing well: the state wrote a national AI roadmap and a data-centre policy to match, and the private sector built the models — Mesolitica's MaLLaM line is the open Malay family, trained on a language the big American labs treat as a rounding error.",
+   "The bet is on being the region's data centre: Johor sits next to Singapore, electricity is cheaper, and the new halls are going up faster than anywhere else in the country. The risk is the same one Singapore has: the racks need power and water, and the neighbours' cables are the only way in."
+  ],
+  "contact": {
+   "name": "The Neighbour's Advantage",
+   "admired": "It saw that Singapore's constraint — land, power, water — was Johor's opportunity, and wrote a data-centre policy that made the halls possible, while Mesolitica built the open Malay models.",
+   "concern": "The data-centre boom is rented to foreign operators; the models are small; and the water and the power are the same ones the country needs."
+  }
+ },
+ "ph": {
+  "paragraphs": [
+   "The Philippines' AI story is its people: the country supplies the world with English-speaking data annotators, transcribers and, lately, the low-cost AI-adjacent services that big firms outsource. The national AI strategy is explicit that the comparative advantage is labour, and the ambition is to move that labour up the stack.",
+   "There is no Philippine model family of note; DOST-ASTI keeps the public research and the compute, and the universities turn out the engineers who leave for Singapore, Dubai or the bigger ASEAN shops. A hundred and eighty languages and a domestic market that speaks the world's language is a strange advantage: it makes the country easy to serve and hard to build for."
+  ],
+  "contact": {
+   "name": "The World's Back Office",
+   "admired": "It is the region's English-speaking workforce and its data-labour engine, and the national AI strategy is honest about it — the plan is to climb from labels to models.",
+   "concern": "The country builds other people's data and loses its own engineers; the compute is foreign and the model families are imports."
+  }
+ },
+ "th": {
+  "paragraphs": [
+   "Thailand has the region's most complete AI stack outside Singapore: a national AI strategy, a supercomputer, and companies that build for the Thai language rather than around it. The state's Eastern Economic Corridor is the industrial half; the banks are the customers.",
+   "SCB 10X, the innovation arm of Siam Commercial Bank, released the Typhoon family — open Thai models, tuned for the script and the tone — and that is the most visible Thai AI export. The country's advantage is a large, fairly prosperous, non-English-speaking market that no American lab wants to serve well."
+  ],
+  "contact": {
+   "name": "The Script's Own Ship",
+   "admired": "It built for its own language: Typhoon is open, Thai-trained, and it exists because the big labs saw a market too small to bother with.",
+   "concern": "The compute is rented and the chips imported; a tourist economy and an ageing population are the demand, and the data-centre buildout is the neighbours'."
+  }
+ },
+ "vn": {
+  "paragraphs": [
+   "Vietnam decided the fastest route to an AI industry was engineers, not models: the country turns out computer-science graduates at a rate the region cannot match, and the national AI strategy is a training target with a chip fab attached.",
+   "VinAI, the research house spun out of Vingroup's automotive work, built PhoBERT and the Vietnamese language tools that the rest of the country's AI builds on; the country's first model families are open and its first data centres are being built on the coast. The ambition — a semiconductor industry of its own — is the thing to watch."
+  ],
+  "contact": {
+   "name": "The Engineer's Gambit",
+   "admired": "It bet on people first: a deep bench of engineers, open Vietnamese language tools like PhoBERT, and a national plan that ties the training to the factories.",
+   "concern": "The fab is an ambition, not a fact; the talent leaves for the bigger ASEAN shops; and the compute is imported."
+  }
+ },
+ "bh": {
+  "paragraphs": [
+   "Bahrain is the Gulf's oldest digital government and its smallest market: the iGA has been putting services online since before the smartphone, and the country's AI policy is an extension of that — the state buys the tools and runs them itself. The AWS region in Bahrain, opened in 2019, made it the first Gulf state with a hyperscale region, which is a bigger fact than any model.",
+   "There is no Bahraini model family; the language work is Arabic-first and borrowed, and the country's advantage is that it was early, small and therefore able to move. The downside of being small is the same everywhere: the talent goes to Dubai or Riyadh, and the state is the only customer that matters."
+  ],
+  "contact": {
+   "name": "Early, Small, and There First",
+   "admired": "It put its government online before its neighbours, hosted the Gulf's first hyperscale region, and now runs the state's AI as a service.",
+   "concern": "Small market, one customer (the state), and the talent drains to the bigger Gulf cities."
+  }
+ },
+ "kw": {
+  "paragraphs": [
+   "Kuwait has the money and the least urgency: the state is the economy, the private sector is small, and the digital programme has been slower than its neighbours'. The AI strategy exists on paper; the procurement is the argument, and the parliament is the bottleneck.",
+   "There is no Kuwaiti model family and little public compute; the state's services run on foreign platforms, and the small companies that do AI work for banks and oil sell into a market of a few million. The country's advantage is the sovereign fund and the willingness to write cheques; the disadvantage is that everything must pass through the state."
+  ],
+  "contact": {
+   "name": "The Patient Cheque",
+   "admired": "The sovereign fund can buy whatever the strategy needs, and the state's services are being digitised with real money behind them.",
+   "concern": "Slow procurement and a parliament that stalls: the strategy is older than the results, and the talent prefers Dubai."
+  }
+ },
+ "om": {
+  "paragraphs": [
+   "Oman is the GCC's quiet reformer: the digital economy programme is real, the state is the buyer, and the country's advantage is geography — the cables land at Muscat, and the land is big enough for the solar and the data centres the neighbours lack room for.",
+   "There is no Omani model family; the AI work is in the universities and the state's digital unit, and the plan is to sell the country as the Gulf's green-compute and cable-landing site while the bigger members buy the chips."
+  ],
+  "contact": {
+   "name": "The Quiet Landfall",
+   "admired": "It is laying the cables, the solar and the welcome mat — the parts of an AI economy that need patience rather than capital.",
+   "concern": "Small market, thin talent, and the strategy depends on the neighbours' demand."
+  }
+ },
+ "qa": {
+  "paragraphs": [
+   "Qatar bought the shortcut: Education City, the American universities, and a research institute with the money to hire — QCRI, which has been doing Arabic language technology for a decade and a half. In 2024 it released Fanar, an Arabic-first model with the script and the dialects built in, the most serious Arabic model to come out of the Gulf.",
+   "The state's AI strategy is funded and centralised; the energy is the cheapest gas in the world, which is the argument for the data centres; and the country's soft power is the model, not the fabs. The risk is that one institute is not an industry."
+  ],
+  "contact": {
+   "name": "The Arabic-First Ship",
+   "admired": "QCRI's Fanar is the Gulf's most serious Arabic model, built by a research institute that had been collecting the language for fifteen years.",
+   "concern": "One institute is not an industry; the compute is imported, and the market is a few hundred thousand citizens plus the expatriates who build it."
+  }
+ },
+ "ch": {
+  "paragraphs": [
+   "Switzerland does not have an AI strategy so much as a set of excellent institutions with a strategy between them: ETH Zurich and EPFL, the supercomputer Alps at CSCS in Lugano, and the Swiss AI Initiative that binds them. The country's neutrality is the product: it will host the compute and the models, and everyone can use them.",
+   "Apertus, the initiative's open model, is trained in the open and published with its data and its recipes, which is the Swiss argument in a sentence: if the world is going to have foundation models, a small neutral country should show how to make one that no one has to trust."
+  ],
+  "contact": {
+   "name": "Neutral Ground, Firmly Held",
+   "admired": "It publishes the weights, the data and the recipe, and it puts a national supercomputer behind them: openness as a foreign policy.",
+   "concern": "Small and slow to decide, and the compute is a single machine in one canton."
+  }
+ },
+ "se": {
+  "paragraphs": [
+   "Sweden's bet is collective: AI Sweden pools the state, the universities and the firms into one programme, and the country's data policy is the most permissive in the union for training. The result is a small, well-networked scene rather than a frontier lab.",
+   "The models are small and often open; the firms sell industrial AI into Volvo, Ericsson and the banks. It is the Nordic model applied to software: high trust, shared infrastructure, and no one getting very rich very quickly."
+  ],
+  "contact": {
+   "name": "The Shared Workshop",
+   "admired": "It shares the compute, the data and the research across firms and universities, and its data policy lets models train on Swedish text.",
+   "concern": "No frontier model and a small market; the talent is hired away by the American labs."
+  }
+ },
+ "no": {
+  "paragraphs": [
+   "Norway's advantage is the cheapest hydro power in Europe and a small, well-funded research system; its handicap is that the country sells the power rather than using it for compute. NORA, the national AI research school, is where the work is done and the people are trained.",
+   "There is no Norwegian frontier model; the firms do industrial AI for energy, shipping and fish farming, and the state's sovereign fund is the patient capital behind it. The data centres are arriving, drawn by the power, which is the Norwegian AI strategy whether or not anyone wrote it down."
+  ],
+  "contact": {
+   "name": "The Quiet Waterfall",
+   "admired": "Cheap clean power and a research school that trains the people: the two things a data-centre economy actually needs.",
+   "concern": "It exports the power and imports the models, and the talent follows the exports."
+  }
+ },
+ "dk": {
+  "paragraphs": [
+   "Denmark is small, rich and unusually good at applied AI: the university department at DTU turns out the people, and the firms — Novo Nordisk's data science, the wind industry's forecasting, the shipping lines — are the customers. The country's AI strategy is mostly a list of things the state will not get in the way of.",
+   "There is no Danish model family of note; the language is small and the best Danish models are fine-tunes of imports. The data centres are coming for the wind power, and the state's job is to make sure the grid can carry them."
+  ],
+  "contact": {
+   "name": "Small, Rich, and Applied",
+   "admired": "It turns research into products faster than its size suggests, and the wind and pharma industries are real AI customers.",
+   "concern": "A small language, no model of its own, and the compute is rented or imported."
+  }
+ },
+ "fi": {
+  "paragraphs": [
+   "Finland decided early that a small country should own its language in the model age: the Poro and Viking lines, trained with the state's compute and published openly, are the most serious Finnish and Nordic models there are. Silo AI built them and sold the company to AMD, which is the Finnish exit story in one line.",
+   "The country's AI strategy is the most straightforward in Europe: teach a million people what AI is, publish the models, and let the firms sell the integration. It has no frontier ambitions and no illusions about the compute it does not have."
+  ],
+  "contact": {
+   "name": "The Language Kept",
+   "admired": "Poro and Viking are open, Nordic-trained and built with public compute: a small language with its own weights.",
+   "concern": "The best house has been bought by a chipmaker, and the frontier is far away."
+  }
+ },
+ "pl": {
+  "paragraphs": [
+   "Poland's AI scene is the largest in central Europe and the most open: SpeakLeash, a volunteer collective, built Bielik on donated compute and published it, and the Polish language now has a model family of its own. The state's strategy is newer than the community.",
+   "The country's advantage is people: Polish engineers staff the German and American labs, and the ones who stayed are building a domestic industry on open weights. The compute is rented and the chips imported, as everywhere in the region."
+  ],
+  "contact": {
+   "name": "The Volunteer Fleet",
+   "admired": "Bielik is open, Polish and built by volunteers on donated compute — a language that would otherwise be a rounding error, with its own weights.",
+   "concern": "The compute is rented and the state arrived late; the best engineers are hired abroad."
+  }
+ },
+ "ie": {
+  "paragraphs": [
+   "Ireland's AI industry is mostly American: the Dublin offices of the big platforms are the country's AI employers, and the state's job is to keep them there with tax and data rules. The research base is smaller than the industry it serves.",
+   "Insight, the SFI data-analytics centre, is the public core: recommender systems, language technology and the data work behind the platforms. There is no Irish model family; the language is too small and the platforms do not need one."
+  ],
+  "contact": {
+   "name": "The Landing Office",
+   "admired": "It is where the American platforms land in Europe, and the research centre keeps a real bench of data scientists under them.",
+   "concern": "The industry is rented from abroad, the research base is thin, and the state's leverage is tax rather than talent."
+  }
+ },
+ "at": {
+  "paragraphs": [
+   "Austria's AI story is smaller than its neighbours' and more careful: the state's AI strategy is a framework of ethics and procurement rules rather than a compute programme, and the research is concentrated in Vienna's technical institutes.",
+   "SBA Research does the security and privacy work, which is the part of AI Austria is actually good at. There is no Austrian model, and the data centres are the neighbours'."
+  ],
+  "contact": {
+   "name": "The Careful House",
+   "admired": "It does the unglamorous security and privacy research that makes other people's AI safe to use, and it wrote the rules down first.",
+   "concern": "No compute, no model family, and the scene is small enough to fit in one institute."
+  }
+ },
+ "be": {
+  "paragraphs": [
+   "Belgium is where the European institutions sit and where a good deal of the EU's AI rulebook is argued, so its AI industry is smaller than its influence. The Flemish and Walloon research groups are strong; the firms are mostly integrators.",
+   "ML6 is the clearest example: an enterprise AI house that builds the systems the ports, the banks and the manufacturers use. There is no Belgian model family; the country's product is the rules and the integration."
+  ],
+  "contact": {
+   "name": "The Rulebook and the Workshop",
+   "admired": "It builds the enterprise AI that industry actually runs, in the capital of the EU's rulebook.",
+   "concern": "No model family and a small market; the influence is regulatory, not industrial."
+  }
+ },
+ "cz": {
+  "paragraphs": [
+   "Czechia's AI strength is documents: Rossum's models read invoices and shipping papers in dozens of languages, and the company is the country's most visible AI export. The research base is the technical universities, and the state's strategy is a fund rather than a programme.",
+   "The country's advantage is cost and engineering: Prague is cheaper than Munich and the talent is good. There is no Czech model family; the language is too small and the market is documents, not chat."
+  ],
+  "contact": {
+   "name": "The Paper's Own Ship",
+   "admired": "Its document models are a real business — the invoices of Europe, read in dozens of languages — and the engineering is excellent.",
+   "concern": "A narrow vertical, no model family, and the talent is hired away by the German labs."
+  }
+ },
+ "pt": {
+  "paragraphs": [
+   "Portugal has turned itself into a European tech beachhead: cheap, well-educated, English-speaking, and close to Brazil's market. The AI industry is mostly international firms' engineering centres, with a few real products.",
+   "Unbabel is the best of the domestic ones: translation, quality estimation and the language work the EU needs. There is no Portuguese model family of note; the country's advantage is people and price, and its risk is that both remain the product."
+  ],
+  "contact": {
+   "name": "The Beachead",
+   "admired": "It built a real language business, and it offers the continent its engineers, its prices and its Brazilian bridge.",
+   "concern": "The industry is mostly other people's engineering centres; there is no model family and the wages stay low."
+  }
+ },
+ "tr": {
+  "paragraphs": [
+   "Turkey's AI programme is state-led and national in the old sense: the research institutes, the defence industry and the universities, with the language as the flag. The country has the region's largest tech workforce and a government that wants a domestic model.",
+   "BİLGEM's language work is the public core; the private scene is young and mostly services. The compute is imported and the chips are the constraint, as everywhere outside the top two."
+  ],
+  "contact": {
+   "name": "The National Bench",
+   "admired": "A state research system that takes its own language seriously, with the engineers to staff it.",
+   "concern": "The compute and chips are imported, and the state's model is not competitive with the frontier."
+  }
+ },
+ "mx": {
+  "paragraphs": [
+   "Mexico's AI economy is the near-shoring story: the American firms put their engineering and their annotation work south of the border, and the country supplies the people. The research base is small and concentrated in a few institutes.",
+   "CIMAT, the mathematics research centre in Guanajuato, is the public core; the private scene is mostly services for the US market. There is no Mexican model family, and the Spanish-language market is served by the Spanish and the Americans."
+  ],
+  "contact": {
+   "name": "The Near Shore",
+   "admired": "It has the engineers the American market wants next door, and a real mathematics institute behind them.",
+   "concern": "Near-shoring is rented work; the research base is thin and the models are imports."
+  }
+ },
+ "ar": {
+  "paragraphs": [
+   "Argentina has the strongest mathematics and computer-science tradition in Latin America and the worst funding for it: the public institutes train excellent people who then leave for Spain, the US or Brazil. The country's AI policy is a set of programmes rather than an industry.",
+   "The Sadosky Foundation is the public face, running the data-science training and the links to the universities. There is no Argentine model family; the Spanish-language market is served elsewhere and the talent is the export."
+  ],
+  "contact": {
+   "name": "The Export of Mathematicians",
+   "admired": "A deep mathematical tradition and public programmes that train the region's best engineers.",
+   "concern": "The funding is thin and the talent leaves; there is no model family and no compute."
+  }
+ },
+ "eg": {
+  "paragraphs": [
+   "Egypt's AI strategy is the state's, written with the World Bank and the Gulf money behind it: a national council, a data-centre programme and a push to be the region's outsourcing hub. The country's advantage is its graduates and its prices.",
+   "The universities are strong in engineering and weak in compute; the data centres are being built, and the language work is Arabic-first. There is no Egyptian model family, and the Gulf's money is the patient capital."
+  ],
+  "contact": {
+   "name": "The Patient Graduate",
+   "admired": "A huge supply of engineers, a national strategy with Gulf money behind it, and the Arabic language at the centre.",
+   "concern": "The compute is donated or rented, the models are imports, and the graduates leave."
+  }
+ }
+}

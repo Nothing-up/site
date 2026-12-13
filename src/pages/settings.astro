@@ -1,0 +1,11 @@
+---
+// Settings (/settings): user-facing account, passkeys, hosted Nothing Up training defaults,
+// usage, model exports, and on-device browser models. Local operator controls live under /admin/settings.
+import Layout from '../layouts/Layout.astro';
+import UserSettings from '../components/islands/UserSettings';
+---
+<Layout>
+  <main id="main-content">
+    <UserSettings client:load />
+  </main>
+</Layout>

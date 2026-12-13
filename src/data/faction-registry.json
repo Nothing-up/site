@@ -1,0 +1,784 @@
+{
+ "_about": "The houses added on 16 November 2026 beside the ones already in s4.labs: one representative house for each new faction, and ASPIRE 2B beside Sapient in Singapore. These are registry houses: their faction card opens the faction's page, and their house card opens the house's own door (external), not a lab page. Written with the country notes; move a house into s4.labs when its profile and readings land.",
+ "factions": [
+  {
+   "country": "de",
+   "name": "Germany",
+   "house": {
+    "key": "aleph-alpha",
+    "name": "Aleph Alpha",
+    "short": "Aleph Alpha",
+    "site": "https://aleph-alpha.com",
+    "hq": "Heidelberg",
+    "founded": "2019",
+    "blurb": "the sovereignty house: Aleph Alpha builds models for European institutions and publishes the Pharia line's weights.",
+    "open": true,
+    "focus": "enterprise",
+    "category": "lab",
+    "kind": "company",
+    "flagship": [
+     "Pharia-1-LLM-7B"
+    ]
+   }
+  },
+  {
+   "country": "in",
+   "name": "India",
+   "house": {
+    "key": "sarvam",
+    "name": "Sarvam AI",
+    "short": "Sarvam",
+    "site": "https://www.sarvam.ai",
+    "hq": "Bengaluru",
+    "founded": "2023",
+    "blurb": "the many-tongues house: Sarvam builds open small models and speech tools for Indian languages.",
+    "open": true,
+    "focus": "open fleet",
+    "category": "lab",
+    "kind": "company",
+    "flagship": [
+     "Sarvam-1",
+     "Sarvam-M"
+    ]
+   }
+  },
+  {
+   "country": "jp",
+   "name": "Japan",
+   "house": {
+    "key": "pfn",
+    "name": "Preferred Networks",
+    "short": "PFN · PLaMo",
+    "site": "https://www.preferred.jp/en/",
+    "hq": "Tokyo",
+    "founded": "2014",
+    "blurb": "the small-machine house: Preferred Networks builds the PLaMo line and a translation model that fits on a phone.",
+    "open": true,
+    "focus": "open fleet",
+    "category": "lab",
+    "kind": "company",
+    "flagship": [
+     "PLaMo 3 Translate 0.8B"
+    ]
+   }
+  },
+  {
+   "country": "kr",
+   "name": "South Korea",
+   "house": {
+    "key": "upstage",
+    "name": "Upstage",
+    "short": "Upstage",
+    "site": "https://www.upstage.ai",
+    "hq": "Seoul",
+    "founded": "2020",
+    "blurb": "the small-ship house: Upstage's Solar models are built to fit a single GPU, and the first was given away.",
+    "open": true,
+    "focus": "open fleet",
+    "category": "lab",
+    "kind": "company",
+    "flagship": [
+     "Solar 10.7B"
+    ]
+   }
+  },
+  {
+   "country": "il",
+   "name": "Israel",
+   "house": {
+    "key": "ai21",
+    "name": "AI21 Labs",
+    "short": "AI21",
+    "site": "https://www.ai21.com",
+    "hq": "Tel Aviv",
+    "founded": "2017",
+    "blurb": "the hybrid house: AI21's Jamba mixes state-space and attention layers, and its Mini weights are open.",
+    "open": true,
+    "focus": "enterprise",
+    "category": "lab",
+    "kind": "company",
+    "flagship": [
+     "Jamba 1.5 Mini"
+    ]
+   }
+  },
+  {
+   "country": "sa",
+   "name": "Saudi Arabia",
+   "house": {
+    "key": "sdaia",
+    "name": "SDAIA",
+    "short": "SDAIA · ALLaM",
+    "site": "https://sdaia.gov.sa",
+    "hq": "Riyadh",
+    "founded": "2019",
+    "blurb": "the state house: SDAIA built ALLaM for Arabic and English, and gave the 7B weights away.",
+    "open": true,
+    "focus": "open fleet",
+    "category": "lab",
+    "kind": "national infrastructure",
+    "flagship": [
+     "ALLaM-7B"
+    ]
+   }
+  },
+  {
+   "country": "ru",
+   "name": "Russia",
+   "house": {
+    "key": "yandex",
+    "name": "Yandex",
+    "short": "Yandex",
+    "site": "https://yandex.com/company",
+    "hq": "Moscow",
+    "founded": "1997",
+    "blurb": "the search house: Yandex built YandexGPT for its own services, and keeps the weights.",
+    "open": false,
+    "focus": "enterprise",
+    "category": "lab",
+    "kind": "company",
+    "flagship": [
+     "YandexGPT"
+    ]
+   }
+  },
+  {
+   "country": "tw",
+   "name": "Taiwan",
+   "house": {
+    "key": "taide",
+    "name": "TAIDE",
+    "short": "TAIDE",
+    "site": "https://taide.tw",
+    "hq": "Taipei",
+    "founded": "2023",
+    "blurb": "the island's own copy: TAIDE fine-tunes open bases for Traditional Chinese, and publishes the result.",
+    "open": true,
+    "focus": "open fleet",
+    "category": "lab",
+    "kind": "public research project",
+    "flagship": [
+     "TAIDE-LX-7B"
+    ]
+   }
+  },
+  {
+   "country": "nl",
+   "name": "Netherlands",
+   "house": {
+    "key": "asml",
+    "name": "ASML",
+    "short": "ASML",
+    "site": "https://www.asml.com",
+    "hq": "Veldhoven",
+    "founded": "1984",
+    "blurb": "the machine house: ASML makes the EUV lithography machines every leading-edge chip is printed with.",
+    "open": false,
+    "focus": "research",
+    "category": "lab",
+    "kind": "infrastructure",
+    "flagship": []
+   }
+  },
+  {
+   "country": "sg",
+   "name": "Singapore",
+   "house": {
+    "key": "aspire",
+    "name": "ASPIRE 2B",
+    "short": "ASPIRE 2B",
+    "site": "https://www.nscc.sg/",
+    "hq": "Singapore",
+    "founded": "2025",
+    "blurb": "the national compute house: Singapore's ASPIRE 2B puts more than 1,500 H200s behind public AI research.",
+    "open": false,
+    "focus": "research",
+    "category": "lab",
+    "kind": "national infrastructure",
+    "flagship": []
+   }
+  },
+  {
+   "country": "nz",
+   "name": "New Zealand",
+   "house": {
+    "key": "soul-machines",
+    "name": "Soul Machines",
+    "short": "Soul Machines",
+    "site": "https://www.soulmachines.com",
+    "hq": "Auckland",
+    "founded": "2016",
+    "blurb": "the digital-human house: Soul Machines puts a face and a voice on an agent, for banks, health and public services.",
+    "open": false,
+    "focus": "agents",
+    "category": "lab",
+    "kind": "company",
+    "flagship": [
+     "Digital People"
+    ]
+   }
+  },
+  {
+   "country": "es",
+   "name": "Spain",
+   "house": {
+    "key": "bsc",
+    "name": "Barcelona Supercomputing Center",
+    "short": "BSC",
+    "site": "https://www.bsc.es",
+    "hq": "Barcelona",
+    "founded": "2005",
+    "blurb": "the public chapel: BSC's language technologies group built Salamandra and ALIA-40B on MareNostrum, in Spanish, Catalan, Basque and Galician, and published the weights.",
+    "open": true,
+    "focus": "research",
+    "category": "research",
+    "kind": "national infrastructure",
+    "flagship": [
+     "Salamandra-7B",
+     "ALIA-40B"
+    ]
+   }
+  },
+  {
+   "country": "it",
+   "name": "Italy",
+   "house": {
+    "key": "igenius",
+    "name": "iGenius",
+    "short": "iGenius",
+    "site": "https://i-genius.ai",
+    "hq": "Milan",
+    "founded": "2016",
+    "blurb": "the sovereignty house: iGenius builds Italia, a model for Italian public administration and industry, and trained it on Cineca's Leonardo.",
+    "open": true,
+    "focus": "enterprise",
+    "category": "lab",
+    "kind": "company",
+    "flagship": [
+     "Italia"
+    ]
+   }
+  },
+  {
+   "country": "bn",
+   "name": "Brunei",
+   "house": {
+    "key": "imagine",
+    "name": "Imagine Sdn Bhd",
+    "short": "Imagine",
+    "site": "https://imagine.com.bn",
+    "hq": "Bandar Seri Begawan",
+    "founded": "2017",
+    "blurb": "the sultanate's house: Imagine builds the digital services and AI tools Brunei's government and banks run on.",
+    "open": false,
+    "focus": "enterprise",
+    "category": "lab",
+    "kind": "company",
+    "flagship": []
+   }
+  },
+  {
+   "country": "kh",
+   "name": "Cambodia",
+   "house": {
+    "key": "mptc",
+    "name": "MPTC",
+    "short": "MPTC",
+    "site": "https://www.mptc.gov.kh",
+    "hq": "Phnom Penh",
+    "founded": "1996",
+    "blurb": "the state's house: the Ministry of Post and Telecommunications wrote the digital-economy framework and the AI roadmap the country's work runs on.",
+    "open": false,
+    "focus": "research",
+    "category": "research",
+    "kind": "national infrastructure",
+    "flagship": []
+   }
+  },
+  {
+   "country": "id",
+   "name": "Indonesia",
+   "house": {
+    "key": "goto",
+    "name": "GoTo",
+    "short": "GoTo",
+    "site": "https://www.gotocompany.com",
+    "hq": "Jakarta",
+    "founded": "2021",
+    "blurb": "the archipelago's house: GoTo and Indosat built Sahabat-AI, an open Indonesian model, for a country of more than seven hundred languages.",
+    "open": true,
+    "focus": "open fleet",
+    "category": "lab",
+    "kind": "company",
+    "flagship": [
+     "Sahabat-AI"
+    ]
+   }
+  },
+  {
+   "country": "la",
+   "name": "Laos",
+   "house": {
+    "key": "mtc",
+    "name": "MTC",
+    "short": "MTC",
+    "site": "https://www.mtc.gov.la",
+    "hq": "Vientiane",
+    "founded": "2021",
+    "blurb": "the state's house: Laos' technology ministry runs the national digital policy and the data work under it.",
+    "open": false,
+    "focus": "research",
+    "category": "research",
+    "kind": "national infrastructure",
+    "flagship": []
+   }
+  },
+  {
+   "country": "mm",
+   "name": "Myanmar",
+   "house": {
+    "key": "motc",
+    "name": "MoTC",
+    "short": "MoTC",
+    "site": "https://www.motc.gov.mm",
+    "hq": "Naypyidaw",
+    "founded": "2016",
+    "blurb": "the state's house: Myanmar's communications ministry holds the digital policy, in a country where the industry has been shrinking.",
+    "open": false,
+    "focus": "research",
+    "category": "research",
+    "kind": "national infrastructure",
+    "flagship": []
+   }
+  },
+  {
+   "country": "my",
+   "name": "Malaysia",
+   "house": {
+    "key": "mesolitica",
+    "name": "Mesolitica",
+    "short": "Mesolitica",
+    "site": "https://www.mesolitica.com",
+    "hq": "Kuala Lumpur",
+    "founded": "2019",
+    "blurb": "the strait's house: Mesolitica's MaLLaM line is the open Malay model family, built in Kuala Lumpur.",
+    "open": true,
+    "focus": "open fleet",
+    "category": "lab",
+    "kind": "company",
+    "flagship": [
+     "MaLLaM"
+    ]
+   }
+  },
+  {
+   "country": "ph",
+   "name": "Philippines",
+   "house": {
+    "key": "asti",
+    "name": "DOST-ASTI",
+    "short": "DOST-ASTI",
+    "site": "https://asti.dost.gov.ph",
+    "hq": "Quezon City",
+    "founded": "1987",
+    "blurb": "the islands' public house: DOST-ASTI builds the language data, tools and compute the country's AI work runs on.",
+    "open": false,
+    "focus": "research",
+    "category": "research",
+    "kind": "national infrastructure",
+    "flagship": []
+   }
+  },
+  {
+   "country": "th",
+   "name": "Thailand",
+   "house": {
+    "key": "scb10x",
+    "name": "SCB 10X",
+    "short": "SCB 10X",
+    "site": "https://www.scb10x.com",
+    "hq": "Bangkok",
+    "founded": "2020",
+    "blurb": "the elephant house: SCB 10X's Typhoon models are the open Thai line, built for the script and the tone of the language.",
+    "open": true,
+    "focus": "open fleet",
+    "category": "lab",
+    "kind": "company",
+    "flagship": [
+     "Typhoon"
+    ]
+   }
+  },
+  {
+   "country": "vn",
+   "name": "Vietnam",
+   "house": {
+    "key": "vinai",
+    "name": "VinAI",
+    "short": "VinAI",
+    "site": "https://www.vinai.io",
+    "hq": "Hanoi",
+    "founded": "2019",
+    "blurb": "the workshop house: VinAI built PhoBERT and the Vietnamese language tools the country's AI work stands on.",
+    "open": true,
+    "focus": "research",
+    "category": "lab",
+    "kind": "company",
+    "flagship": [
+     "PhoBERT"
+    ]
+   }
+  },
+  {
+   "country": "bh",
+   "name": "Bahrain",
+   "house": {
+    "key": "iga",
+    "name": "iGA",
+    "short": "iGA",
+    "site": "https://www.iga.gov.bh",
+    "hq": "Manama",
+    "founded": "2007",
+    "blurb": "the state's house: Bahrain's Information & eGovernment Authority runs the national portal and the AI services the ministries use.",
+    "open": false,
+    "focus": "research",
+    "category": "research",
+    "kind": "national infrastructure",
+    "flagship": []
+   }
+  },
+  {
+   "country": "kw",
+   "name": "Kuwait",
+   "house": {
+    "key": "cait",
+    "name": "CAIT",
+    "short": "CAIT",
+    "site": "https://www.cait.gov.kw",
+    "hq": "Kuwait City",
+    "founded": "2006",
+    "blurb": "the state's house: Kuwait's Central Agency for Information Technology runs the government's digital programme and the AI it buys.",
+    "open": false,
+    "focus": "research",
+    "category": "research",
+    "kind": "national infrastructure",
+    "flagship": []
+   }
+  },
+  {
+   "country": "om",
+   "name": "Oman",
+   "house": {
+    "key": "mtcit",
+    "name": "MTCIT",
+    "short": "MTCIT",
+    "site": "https://www.mtcit.gov.om",
+    "hq": "Muscat",
+    "founded": "2021",
+    "blurb": "the state's house: Oman's technology ministry runs the digital economy programme and the country's AI plan.",
+    "open": false,
+    "focus": "research",
+    "category": "research",
+    "kind": "national infrastructure",
+    "flagship": []
+   }
+  },
+  {
+   "country": "qa",
+   "name": "Qatar",
+   "house": {
+    "key": "qcri",
+    "name": "QCRI",
+    "short": "QCRI",
+    "site": "https://www.qcri.org.qa",
+    "hq": "Doha",
+    "founded": "2010",
+    "blurb": "the scholar's house: QCRI's Arabic language research produced Fanar, the Gulf's open Arabic model.",
+    "open": true,
+    "focus": "research",
+    "category": "lab",
+    "kind": "research institute",
+    "flagship": [
+     "Fanar"
+    ]
+   }
+  },
+  {
+   "country": "ch",
+   "name": "Switzerland",
+   "house": {
+    "key": "swissai",
+    "name": "Swiss AI Initiative",
+    "short": "Swiss AI",
+    "site": "https://www.swiss-ai.org",
+    "hq": "Lugano",
+    "founded": "2024",
+    "blurb": "the confederation's house: the Swiss AI Initiative trains open models on Alps, the national supercomputer at CSCS.",
+    "open": true,
+    "focus": "research",
+    "category": "research",
+    "kind": "national infrastructure",
+    "flagship": [
+     "Apertus"
+    ]
+   }
+  },
+  {
+   "country": "se",
+   "name": "Sweden",
+   "house": {
+    "key": "aisweden",
+    "name": "AI Sweden",
+    "short": "AI Sweden",
+    "site": "https://www.ai.se",
+    "hq": "Gothenburg",
+    "founded": "2019",
+    "blurb": "the national house: AI Sweden pools the state, the universities and the firms into one shared research programme.",
+    "open": false,
+    "focus": "research",
+    "category": "research",
+    "kind": "national infrastructure",
+    "flagship": []
+   }
+  },
+  {
+   "country": "no",
+   "name": "Norway",
+   "house": {
+    "key": "nora",
+    "name": "NORA",
+    "short": "NORA",
+    "site": "https://www.nora.ai",
+    "hq": "Oslo",
+    "founded": "2018",
+    "blurb": "the northern house: NORA is the national research school and network for AI, funded by the research council.",
+    "open": false,
+    "focus": "research",
+    "category": "research",
+    "kind": "national infrastructure",
+    "flagship": []
+   }
+  },
+  {
+   "country": "dk",
+   "name": "Denmark",
+   "house": {
+    "key": "dtuai",
+    "name": "DTU Compute",
+    "short": "DTU",
+    "site": "https://www.compute.dtu.dk",
+    "hq": "Kongens Lyngby",
+    "founded": "2000",
+    "blurb": "the technical house: DTU Compute is the university department where Denmark's AI research and its spin-outs begin.",
+    "open": false,
+    "focus": "research",
+    "category": "research",
+    "kind": "university group",
+    "flagship": []
+   }
+  },
+  {
+   "country": "fi",
+   "name": "Finland",
+   "house": {
+    "key": "silo",
+    "name": "Silo AI",
+    "short": "Silo",
+    "site": "https://www.silo.ai",
+    "hq": "Helsinki",
+    "founded": "2017",
+    "blurb": "the northern house: Silo AI built open multilingual models and the largest private AI lab in the Nordics, before AMD bought it.",
+    "open": true,
+    "focus": "open fleet",
+    "category": "lab",
+    "kind": "company",
+    "flagship": [
+     "Poro",
+     "Viking"
+    ]
+   }
+  },
+  {
+   "country": "pl",
+   "name": "Poland",
+   "house": {
+    "key": "speakleash",
+    "name": "SpeakLeash",
+    "short": "SpeakLeash",
+    "site": "https://speakleash.org",
+    "hq": "Kraków",
+    "founded": "2023",
+    "blurb": "the open house: SpeakLeash is the volunteer collective behind Bielik, the open Polish model family.",
+    "open": true,
+    "focus": "open fleet",
+    "category": "lab",
+    "kind": "collective",
+    "flagship": [
+     "Bielik"
+    ]
+   }
+  },
+  {
+   "country": "ie",
+   "name": "Ireland",
+   "house": {
+    "key": "insight",
+    "name": "Insight",
+    "short": "Insight",
+    "site": "https://www.insight-centre.org",
+    "hq": "Dublin",
+    "founded": "2013",
+    "blurb": "the research house: Insight, the SFI centre for data analytics, is where Ireland's AI research is concentrated.",
+    "open": false,
+    "focus": "research",
+    "category": "research",
+    "kind": "university group",
+    "flagship": []
+   }
+  },
+  {
+   "country": "at",
+   "name": "Austria",
+   "house": {
+    "key": "sba",
+    "name": "SBA Research",
+    "short": "SBA",
+    "site": "https://www.sba-research.org",
+    "hq": "Vienna",
+    "founded": "2006",
+    "blurb": "the security house: SBA Research is Austria's AI-security institute, and the state's AI strategy leans on it.",
+    "open": false,
+    "focus": "research",
+    "category": "research",
+    "kind": "university group",
+    "flagship": []
+   }
+  },
+  {
+   "country": "be",
+   "name": "Belgium",
+   "house": {
+    "key": "ml6",
+    "name": "ML6",
+    "short": "ML6",
+    "site": "https://www.ml6.eu",
+    "hq": "Ghent",
+    "founded": "2014",
+    "blurb": "the Flemish house: ML6 builds the enterprise AI that Belgian industry actually runs.",
+    "open": false,
+    "focus": "enterprise",
+    "category": "lab",
+    "kind": "company",
+    "flagship": []
+   }
+  },
+  {
+   "country": "cz",
+   "name": "Czechia",
+   "house": {
+    "key": "rossum",
+    "name": "Rossum",
+    "short": "Rossum",
+    "site": "https://rossum.ai",
+    "hq": "Prague",
+    "founded": "2017",
+    "blurb": "the documents house: Rossum's parsing models read the invoices that European business runs on.",
+    "open": false,
+    "focus": "enterprise",
+    "category": "lab",
+    "kind": "company",
+    "flagship": []
+   }
+  },
+  {
+   "country": "pt",
+   "name": "Portugal",
+   "house": {
+    "key": "unbabel",
+    "name": "Unbabel",
+    "short": "Unbabel",
+    "site": "https://unbabel.com",
+    "hq": "Lisbon",
+    "founded": "2013",
+    "blurb": "the language house: Unbabel's translation models put Portuguese and the world's languages on the same page.",
+    "open": false,
+    "focus": "enterprise",
+    "category": "lab",
+    "kind": "company",
+    "flagship": []
+   }
+  },
+  {
+   "country": "tr",
+   "name": "Turkey",
+   "house": {
+    "key": "tubitak",
+    "name": "TÜBİTAK BİLGEM",
+    "short": "BİLGEM",
+    "site": "https://bilgem.tubitak.gov.tr",
+    "hq": "Ankara",
+    "founded": "1963",
+    "blurb": "the state's house: TÜBİTAK's BİLGEM does the national research, including Turkey's own language models.",
+    "open": false,
+    "focus": "research",
+    "category": "research",
+    "kind": "national infrastructure",
+    "flagship": []
+   }
+  },
+  {
+   "country": "mx",
+   "name": "Mexico",
+   "house": {
+    "key": "cimat",
+    "name": "CIMAT",
+    "short": "CIMAT",
+    "site": "https://www.cimat.mx",
+    "hq": "Guanajuato",
+    "founded": "1980",
+    "blurb": "the mathematical house: CIMAT's research groups are where Mexico's AI science and its talent come from.",
+    "open": false,
+    "focus": "research",
+    "category": "research",
+    "kind": "university group",
+    "flagship": []
+   }
+  },
+  {
+   "country": "ar",
+   "name": "Argentina",
+   "house": {
+    "key": "sadosky",
+    "name": "Fundación Sadosky",
+    "short": "Sadosky",
+    "site": "https://www.fundacionsadosky.org.ar",
+    "hq": "Buenos Aires",
+    "founded": "2009",
+    "blurb": "the public house: the Sadosky Foundation runs Argentina's AI and data-science programmes with the universities.",
+    "open": false,
+    "focus": "research",
+    "category": "research",
+    "kind": "national infrastructure",
+    "flagship": []
+   }
+  },
+  {
+   "country": "eg",
+   "name": "Egypt",
+   "house": {
+    "key": "mcit",
+    "name": "MCIT",
+    "short": "MCIT",
+    "site": "https://www.mcit.gov.eg",
+    "hq": "Cairo",
+    "founded": "1999",
+    "blurb": "the state's house: Egypt's communications ministry runs the national AI strategy and the data work behind it.",
+    "open": false,
+    "focus": "research",
+    "category": "research",
+    "kind": "national infrastructure",
+    "flagship": []
+   }
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+  "name": "Nothing Up Games",
+  "short_name": "Games",
+  "description": "Rock Giant, Inky the Kraken and the other games, most of them designed by children. They work offline once opened.",
+  "start_url": "/play",
+  "scope": "/",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#120c18",
+  "theme_color": "#120c18",
+  "icons": [
+    {
+      "src": "/games/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/games/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Inky the Kraken",
+      "short_name": "Inky",
+      "description": "Throw the sailors, ink the crab, win the crown",
+      "url": "/play/kraken",
+      "icons": [
+        {
+          "src": "/games/icon-inky-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Rumble the Rock Giant",
+      "short_name": "Rumble",
+      "description": "Smash the town, beat the Colossus and the dragon",
+      "url": "/play/rock-giant",
+      "icons": [
+        {
+          "src": "/games/icon-rumble-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "The Harbour",
+      "short_name": "Harbour",
+      "description": "Both brothers together",
+      "url": "/play/harbour",
+      "icons": [
+        {
+          "src": "/games/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

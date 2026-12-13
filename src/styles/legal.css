@@ -1,0 +1,78 @@
+/* The legal pyramid (16 November): four bands of decreasing legal force, the faction's band marked.
+   It is the fourth tab on every country page; the rating is a tier, not a verdict. */
+
+.legalsheet { display: grid; gap: 12px; min-width: 0; }
+.legalhead { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.legalkicker { display: block; color: var(--muted); font-size: var(--fs-xs); letter-spacing: .12em; text-transform: uppercase; }
+.legalhead h2 { margin: 2px 0 0; color: var(--text); font-size: var(--fs-xl); }
+.legalverdict { margin-inline-start: 8px; color: var(--accent); font-size: var(--fs-md); font-weight: var(--fw-medium); }
+.legaltier { flex: none; padding: 5px 10px; border: 1px solid var(--line); border-radius: var(--r-pill); color: var(--muted); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+.legaltier.tier-1 { border-color: color-mix(in srgb, var(--good) 50%, var(--line)); color: var(--good); }
+.legaltier.tier-2 { border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); color: var(--accent); }
+.legaltier.tier-3 { border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); color: var(--accent); }
+.legaltier.tier-4 { border-color: color-mix(in srgb, var(--bad) 50%, var(--line)); color: var(--bad); }
+
+.legalpyramid { display: flex; flex-direction: column; align-items: center; gap: 4px; width: min(680px, 100%); margin: 4px auto 2px; }
+.legalband {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--raise);
+  color: var(--muted);
+  text-align: center;
+  opacity: .62;
+  clip-path: polygon(7% 0, 93% 0, 100% 100%, 0 100%);
+}
+.legalband b { color: var(--text); font-size: var(--fs-sm); }
+.legalband span { font-size: var(--fs-xs); line-height: 1.35; }
+.legalband em { margin-top: 2px; color: var(--bg); font-size: var(--fs-2xs); font-style: normal; letter-spacing: .08em; text-transform: uppercase; }
+.legalband.on { background: var(--accent); border-color: var(--accent); color: var(--bg); opacity: 1; }
+.legalband.on b, .legalband.on span { color: var(--bg); }
+.legalband.on em { color: var(--bg); }
+.legalband.tier-1.on { background: var(--good); border-color: var(--good); }
+.legalband.tier-4.on { background: var(--bad); border-color: var(--bad); }
+
+.legalnote { margin: 2px 0 0; max-width: 76ch; color: var(--text); font-size: var(--fs-md); line-height: 1.55; }
+.legalsources { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; padding-top: 8px; border-top: 1px solid var(--line); }
+.legalsources .k { color: var(--muted); font-size: var(--fs-xs); letter-spacing: .08em; text-transform: uppercase; }
+.legalsources a { color: var(--accent); font-size: var(--fs-xs); text-decoration: none; }
+.legalsources a:hover { text-decoration: underline; }
+.legalcaveat { margin: 0; color: var(--muted); font-size: var(--fs-xs); line-height: 1.5; }
+.legalcaveat b { color: var(--text); }
+
+@media (max-width: 600px) {
+  .legalband { padding: 7px 8px; }
+  .legalband span { font-size: var(--fs-2xs); }
+  .legalverdict { display: block; margin: 3px 0 0; }
+}
+
+/* Hover or tap the pyramid for the five points (16 November): a small card beside it, below it on narrow screens. */
+.legalpyramidwrap { position: relative; display: grid; justify-items: center; gap: 6px; width: min(680px, 100%); margin: 4px auto 2px; }
+.legalpyramid { width: 100%; cursor: help; outline: none; }
+.legalpyramid:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; border-radius: var(--r-sm); }
+.legalhint { color: var(--muted); font-size: var(--fs-xs); letter-spacing: .03em; }
+.legalpoints {
+  position: absolute;
+  z-index: 30;
+  top: 0;
+  inset-inline-start: calc(100% + 12px);
+  width: min(360px, 80vw);
+  padding: 12px 14px;
+  border: 1px solid var(--accent);
+  border-radius: var(--r-sm);
+  background: var(--panel);
+  box-shadow: 0 14px 44px color-mix(in srgb, var(--black) 55%, transparent);
+}
+.legalpoints > b { display: block; color: var(--accent); font-size: var(--fs-sm); }
+.legalpoints ul { display: grid; gap: 5px; margin: 7px 0 0; padding-inline-start: 1.1em; }
+.legalpoints li { color: var(--muted); font-size: var(--fs-xs); line-height: 1.45; }
+.legalpoints li::marker { color: var(--accent); }
+
+@media (max-width: 1100px) {
+  .legalpoints { top: calc(100% + 8px); inset-inline-start: 0; width: 100%; }
+}

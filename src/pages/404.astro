@@ -1,0 +1,25 @@
+---
+// The page a wrong address lands on (27 November, the public-launch audit's fix 5): Netlify served its own stock 404,
+// with none of the site's chrome and no way back in. Astro writes this as 404.html, which the host serves for any
+// address it has no file for.
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Not found — Nothing Up" description="This address is not on Nothing Up.">
+  <main id="main-content" class="notfound">
+    <h1>Nothing up this sleeve</h1>
+    <p>There is no page at this address. It may have moved, or it may be one of the pages kept off the public site.</p>
+    <ul>
+      <li><a href="/">The front page</a></li>
+      <li><a href="/leaderboard">The Ned Kelly World Records</a></li>
+      <li><a href="/library">The Library</a></li>
+      <li><a href="/new-here">New here?</a></li>
+    </ul>
+  </main>
+</Layout>
+
+<style>
+  .notfound { max-width: 40rem; margin: 0 auto; padding: 48px 16px; }
+  .notfound h1 { margin: 0 0 12px; }
+  .notfound ul { margin: 16px 0 0; padding-left: 1.2em; line-height: 1.9; }
+</style>

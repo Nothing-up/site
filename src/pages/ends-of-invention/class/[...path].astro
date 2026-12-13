@@ -1,0 +1,20 @@
+---
+// A class's ships, under the yard (22 November, Justin: "/ends-of-invention/ned-kelly moves to
+// /ends-of-invention/class/ned-kelly, and a second class, Tsotsi, joins it"). One path a class of ours,
+// so /ends-of-invention/class/ned-kelly and /ends-of-invention/class/tsotsi resolve in dev as well as in
+// production. The class's page is the Harbours island's, the same one /shipyard/<key> opens: the figure,
+// its campaign, a card a size.
+import Layout from '../../../layouts/Layout.astro';
+import Harbours from '../../../components/islands/Harbours';
+import Reader from '../../../components/Reader.astro';
+import shipModels from '../../../data/ship-models.json';
+
+export function getStaticPaths() {
+  const models = (shipModels as { models: { key: string }[] }).models.map((m) => m.key);
+  return models.map((path) => ({ params: { path } }));
+}
+---
+<Layout carved>
+  <main id="main-content"><Harbours client:load /></main>
+  <Reader />
+</Layout>

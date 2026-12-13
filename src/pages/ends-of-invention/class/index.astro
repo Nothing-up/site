@@ -1,0 +1,37 @@
+---
+// The classes, under the yard (22 November, Justin: "add another one [class] provisionally called Tsotsi"):
+// one card a class Nothing Up builds, oldest first. The first is Ned Kelly; Tsotsi, the bilingual class, is
+// provisional. A card opens that class's page (/ends-of-invention/class/<key>), which lists its ships by size.
+import Layout from '../../../layouts/Layout.astro';
+import { artSrc } from '../../../scripts/views/helpers';
+import { crumbCls } from '../../../lib/ui';
+import shipModels from '../../../data/ship-models.json';
+import '../../../styles/models.css';
+
+const models = (shipModels as { models: { key: string; name: string; about: string; blurb: string; ships?: string; art: string }[] }).models;
+---
+<Layout carved>
+  <main id="main-content">
+    <div class="section active">
+      <h1>
+        <a class={crumbCls('back')} href="/ends-of-invention">← the yard</a>{' '}
+        Our ships <span class="q">the classes Nothing Up builds — one card a class, its concept in the house world, opening the ships it is built at</span>
+      </h1>
+      <section class="shipmodels">
+        <div class="modelcards" role="group" aria-label="the classes">
+          {models.map((m) => (
+            <a class="modelcard bay field" href={`/ends-of-invention/class/${m.key}`} title={m.about}>
+              <img class="modelart" src={artSrc(m.art)} alt="" loading="lazy" />
+              <div class="modelbody">
+                <h3>{m.name}</h3>
+                <p>{m.blurb}</p>
+                {m.ships ? <span class="modelships">{m.ships}</span> : null}
+                <span class="s">the ships by size →</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    </div>
+  </main>
+</Layout>

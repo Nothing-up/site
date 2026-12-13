@@ -1,0 +1,10 @@
+---
+// One voyage, in detail (21 November): /voyage?run=<run id>, opened from a passport's voyage mark.
+import Layout from '../layouts/Layout.astro';
+import VoyagePage from '../components/islands/VoyagePage';
+---
+<Layout carved>
+  <main id="main-content">
+    <VoyagePage client:load />
+  </main>
+</Layout>

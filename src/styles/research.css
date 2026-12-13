@@ -1,0 +1,64 @@
+/* Research access (16 November): the two doors from /join, and the sizes we can put in a lab. Tokens only. */
+
+.researchlead {
+  max-width: 76ch;
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: var(--fs-lg);
+  line-height: 1.55;
+}
+
+.researchgrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+  margin-bottom: 16px;
+}
+
+.researchgrid .panel { min-width: 0; }
+.researchgrid .panel p { line-height: 1.55; }
+.researchacts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+.researchsizes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.researchsize {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--raise);
+}
+
+.researchsizehead { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.researchsizehead b { color: var(--accent); font-size: var(--fs-xl); font-weight: var(--fw-bold); font-variant-numeric: tabular-nums; }
+.researchsizehead span { color: var(--muted); font-size: var(--fs-xs); letter-spacing: .06em; text-transform: uppercase; }
+.researchsize p { margin: 0; color: var(--muted); font-size: var(--fs-sm); line-height: 1.45; }
+.researchsize a { margin-top: auto; }
+
+.researchterms { display: grid; gap: 8px; margin: 0; padding-inline-start: 1.2em; color: var(--muted); line-height: 1.55; }
+.researchterms li::marker { color: var(--accent); }
+.researchterms b { color: var(--text); }
+
+/* `main a` is blue; the page's buttons keep the site's tones. */
+main .researchgrid a.inline-flex,
+main .researchsizes a.inline-flex,
+main section.panel a.inline-flex { color: var(--muted); text-decoration: none; }
+main .researchgrid a.inline-flex:hover,
+main .researchsizes a.inline-flex:hover,
+main section.panel a.inline-flex:hover { color: var(--accent); }
+main .researchgrid a.inline-flex.bg-primary,
+main .researchsizes a.inline-flex.bg-primary,
+main section.panel a.inline-flex.bg-primary { color: var(--bg); font-weight: var(--fw-semi); }
+
+@media (max-width: 900px) {
+  .researchgrid { grid-template-columns: 1fr; }
+}
+

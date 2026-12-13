@@ -1,0 +1,83 @@
+---
+// Press pack 01: Charter, Overview & Safety (/press/charter)
+import Layout from '../../layouts/Layout.astro';
+import { PACK } from '../../lib/pressPack';
+import '@/styles/press.css';
+
+const ch = PACK.charter;
+---
+
+<Layout carved>
+  <main id="main-content">
+    <div class="section active" id="press">
+      <h1>
+        The Press Pack{' '}
+        <span class="q">charter, overview &amp; safety</span>
+      </h1>
+
+      <article class="press">
+        <a class="pressback" href="/press">← All press pack dossiers</a>
+
+        <div class="presshead">
+          <p class="presskicker">01 · Governance &amp; Safety · Press pack v{PACK.version}</p>
+          <h2 class="pagetitle">{ch.title}</h2>
+          <p class="presssubject">{ch.subtitle}</p>
+        </div>
+
+        <p class="presslead">{ch.overview}</p>
+
+        <section>
+          <h2>Safety features &amp; Australian safety standards</h2>
+          <p>{ch.safety_intro}</p>
+          {ch.safety_features.map((sf) => (
+            <div class="presscallout">
+              <h3>{sf.name}</h3>
+              <p>{sf.detail}</p>
+            </div>
+          ))}
+        </section>
+
+        <section>
+          <h2>The Charter</h2>
+          <p>
+            Nothing Up operates under a public charter with four core objects. Read the full text at{' '}
+            <a href="/purpose">/purpose</a> and the commercial licensing boundary at <a href="/licensing">/licensing</a>.
+          </p>
+          <div class="presssteps">
+            {ch.articles.map((a) => (
+              <div class="pressstep">
+                <span class="pressstep-n">{a.n}</span>
+                <div>
+                  <div class="pressstep-title">{a.title}</div>
+                  <p class="pressstep-detail">{a.summary}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section>
+          <h2>{ch.people.heading}</h2>
+          <p>{ch.people.body}</p>
+          <p>{ch.people.media_note}</p>
+        </section>
+
+        <section>
+          <h2>Quick facts</h2>
+          <table class="presstable">
+            <tbody>
+              {ch.facts.map((f) => (
+                <tr><th>{f.k}</th><td>{f.v}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+
+        <nav class="presspager" aria-label="Press pack navigation">
+          <a href="/press">← Press pack hub</a>
+          <a href="/press/models">Next: Ned Kelly 7M &amp; Edith Cowan 70M →</a>
+        </nav>
+      </article>
+    </div>
+  </main>
+</Layout>

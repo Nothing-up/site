@@ -1,0 +1,36 @@
+/* One voyage, in detail (21 November): the carving kit's bays, the voyage's facts, its readings, its shelves, its passport */
+.voyage { display: grid; gap: 16px; max-width: 980px; margin: 0 auto; padding: 18px 16px 48px; }
+.voyhead { display: grid; gap: 4px; }
+.voykicker { color: var(--sand); font-family: var(--font-mono, ui-monospace, monospace); letter-spacing: .06em; }
+.voyhead h1 { margin: 0; font-family: var(--font-display); font-size: clamp(1.5rem, 3.4vw, 2.2rem); color: var(--cream); overflow-wrap: anywhere; }
+.voyship { margin: 0; color: var(--cream-2); }
+.voystate { justify-self: start; padding: 2px 10px; border: 1px solid var(--brass-dim); border-radius: var(--r-carve); color: var(--brass-pale); font-size: var(--fs-sm); }
+.voystate.running { border-color: var(--brass); color: var(--brass-glow); }
+.voyfacts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.voyfact { display: grid; gap: 2px; }
+.voyfact b { font-size: var(--fs-lg, 1.2rem); color: var(--cream); font-variant-numeric: tabular-nums; }
+.voyfact span { font-size: var(--fs-sm); color: var(--sand); }
+.voyprogress { grid-column: 1 / -1; height: 6px; border: 1px solid var(--brass-dim); border-radius: var(--r-carve); overflow: hidden; }
+.voyprogress span { display: block; height: 100%; background: var(--brass); }
+.voyhw { grid-column: 1 / -1; margin: 0; font-size: var(--fs-sm); color: var(--sand); }
+.voyreads h2, .voystages h2 { margin: 0 0 8px; font-size: var(--fs-sm); color: var(--brass-pale); }
+.voyreads ol, .voystages ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.voyreads li { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(80px, 1fr) auto; align-items: center; gap: 12px; }
+.voyreadname { color: var(--cream-2); }
+.voyspark { width: 100%; height: 24px; }
+.voyspark polyline { stroke: var(--brass); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.voyreadval { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.voyreadval b { color: var(--cream); }
+.voyreadval i { font-style: normal; font-size: var(--fs-sm); color: var(--sand); }
+.voystages li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(80px, 1.2fr) auto; align-items: center; gap: 12px; }
+.voystagename { color: var(--cream-2); overflow-wrap: anywhere; }
+.voystagebar { height: 8px; border: 1px solid var(--brass-dim); border-radius: var(--r-carve); overflow: hidden; }
+.voystagebar span { display: block; height: 100%; background: var(--brass-dim); }
+.voystageval { font-size: var(--fs-sm); color: var(--sand); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.voypassport { max-width: 520px; }
+.voylull { margin: 24px auto; max-width: 640px; }
+@media (max-width: 640px) {
+  .voyfacts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .voyreads li, .voystages li { grid-template-columns: minmax(0, 1fr) auto; }
+  .voyspark, .voystagebar { grid-column: 1 / -1; grid-row: 2; }
+}

@@ -1,0 +1,253 @@
+{
+  "_about": "The AI accelerator trade at its 2026 run-rate, counted once at the seller: $400bn a year, split by type (merchant GPU, custom ASIC, other accelerators) and by the creator that sells the chip. The company figures are in `creators`; the shares are the analysts' ranges in `sources`; the total is our sum, not an audited market total. The unit slice is JPMorgan's forecast, not ours. Every width is an estimate and the note under the chart says which parts are reported and which are read.",
+  "total_usd_bn": 400,
+  "as_of": "2026-11-17",
+  "basis": "2026 run-rate, counted at the seller",
+  "nodes": [
+    {
+      "name": "Merchant GPU",
+      "stage": 0,
+      "label": { "position": "left" },
+      "itemStyle": { "color": "#6f8fa8", "borderColor": "#0f1116" }
+    },
+    {
+      "name": "Custom ASIC",
+      "stage": 0,
+      "label": { "position": "left" },
+      "itemStyle": { "color": "#7d9b76", "borderColor": "#0f1116" }
+    },
+    {
+      "name": "Other accelerators",
+      "stage": 0,
+      "label": { "position": "left" },
+      "itemStyle": { "color": "#5b616b", "borderColor": "#0f1116" }
+    },
+    {
+      "name": "NVIDIA",
+      "stage": 1,
+      "itemStyle": { "color": "#c9a24a", "borderColor": "#0f1116" }
+    },
+    {
+      "name": "AMD",
+      "stage": 1,
+      "itemStyle": { "color": "#8fa8bf", "borderColor": "#0f1116" }
+    },
+    {
+      "name": "Broadcom & Marvell",
+      "stage": 1,
+      "itemStyle": { "color": "#9bb58f", "borderColor": "#0f1116" }
+    },
+    {
+      "name": "Huawei",
+      "stage": 1,
+      "itemStyle": { "color": "#b58b5a", "borderColor": "#0f1116" }
+    },
+    {
+      "name": "Intel & others",
+      "stage": 1,
+      "itemStyle": { "color": "#77808f", "borderColor": "#0f1116" }
+    }
+  ],
+  "links": [
+    {
+      "source": "Merchant GPU",
+      "target": "NVIDIA",
+      "value": 320.0
+    },
+    {
+      "source": "Merchant GPU",
+      "target": "AMD",
+      "value": 20.0
+    },
+    {
+      "source": "Custom ASIC",
+      "target": "Broadcom & Marvell",
+      "value": 43.8,
+      "note": "Broadcom $42.3bn for the XPUs behind Google's TPU, Meta's MTIA, OpenAI and Anthropic; Marvell $1.5bn for the custom silicon behind AWS and Microsoft."
+    },
+    {
+      "source": "Custom ASIC",
+      "target": "Huawei",
+      "value": 12.0,
+      "note": "Ascend, sold mostly in China; the FT's 2026 revenue estimate."
+    },
+    {
+      "source": "Other accelerators",
+      "target": "Intel & others",
+      "value": 4.2,
+      "note": "Intel's Gaudi ($2.0bn) and the $2.2bn rounding line for Cerebras, Groq, SambaNova, Cambricon and the rest."
+    }
+  ],
+  "units": {
+    "years": [
+      { "year": "2025", "gpu": 6.9, "asic": 3.2, "total": 10.1 },
+      { "year": "2026", "gpu": 9.5, "asic": 6.8, "total": 16.3 },
+      { "year": "2027", "gpu": 10.9, "asic": 12.5, "total": 23.4 }
+    ],
+    "note": "JPMorgan: 16.3m accelerators in 2026, up 62%, with NVIDIA and AMD GPUs at 58% of units and custom ASICs at 42%; in 2027 it expects 10.9m GPUs and 12.5m custom chips. The 2025 split is JPMorgan's 68% GPU share for that year; its total is the 62% growth applied backwards."
+  },
+  "creators": [
+    {
+      "key": "nvidia",
+      "name": "NVIDIA",
+      "figure": "$89.0bn",
+      "period": "Q2 FY2027, to 26 July 2026",
+      "counts": "data-centre revenue, including networking and systems",
+      "note": "the quarter was $96.2bn in total; Q3 is guided to $108.0bn",
+      "chart": "the NVIDIA node",
+      "source": "nvidia-q2"
+    },
+    {
+      "key": "amd",
+      "name": "AMD",
+      "figure": "$8.5bn",
+      "period": "Q3 2026, to 27 September 2026",
+      "counts": "data-centre revenue: EPYC CPUs and Instinct GPUs",
+      "note": "up 97% on the year; the MI450 ramp is the growth",
+      "chart": "the AMD node",
+      "source": "amd"
+    },
+    {
+      "key": "broadcom",
+      "name": "Broadcom",
+      "figure": "$16.7bn",
+      "period": "Q3 FY2026, to 2 August 2026",
+      "counts": "AI semiconductor revenue: custom XPUs and AI networking",
+      "note": "up 221% on the year; Q4 guided to $21.7bn; FY2026 $58bn, 73% custom XPU",
+      "chart": "inside Broadcom & Marvell",
+      "source": "broadcom"
+    },
+    {
+      "key": "marvell",
+      "name": "Marvell",
+      "figure": "~$1.5bn",
+      "period": "FY2026",
+      "counts": "custom silicon: the XPUs behind AWS and Microsoft",
+      "note": "about 18% of Marvell's sales; growth above 20% guided for FY2027",
+      "chart": "inside Broadcom & Marvell",
+      "source": "marvell"
+    },
+    {
+      "key": "huawei",
+      "name": "Huawei",
+      "figure": "~$12bn",
+      "period": "2026 estimate",
+      "counts": "Ascend AI chips, China",
+      "note": "up from $7.5bn in 2025; the FT's figure, on orders already taken",
+      "chart": "the Huawei node",
+      "source": "huawei"
+    },
+    {
+      "key": "intel",
+      "name": "Intel",
+      "figure": "~$2bn",
+      "period": "2025 estimate",
+      "counts": "Gaudi accelerators",
+      "note": "Silicon Analysts' estimate; the smallest of the merchant lines",
+      "chart": "inside Intel & others",
+      "source": "silicon"
+    },
+    {
+      "key": "google",
+      "name": "Google",
+      "figure": "$9.4bn",
+      "period": "2H 2026, TD Cowen",
+      "counts": "TPU systems sold outside Google's own cloud",
+      "note": "most TPU revenue is recognised in 2027; Wells Fargo puts Q3 alone at about $9bn",
+      "chart": "not drawn: counted at Broadcom",
+      "source": "google"
+    },
+    {
+      "key": "amazon",
+      "name": "Amazon",
+      "figure": "$20bn+",
+      "period": "run-rate, Q1 2026",
+      "counts": "Graviton, Trainium and Nitro, mostly inside AWS",
+      "note": "about $50bn if sold as a stand-alone chip business; $225bn of Trainium commitments",
+      "chart": "not drawn: counted at Marvell",
+      "source": "amazon"
+    }
+  ],
+  "method": [
+    "The total is our sum, not a published market figure: $320.0bn NVIDIA + $20.0bn AMD + $42.3bn Broadcom + $1.5bn Marvell + $12.0bn Huawei + $2.0bn Intel + $2.2bn everyone else = $400.0bn.",
+    "NVIDIA: 90% of Q2 FY2027 data-centre revenue ($89.0bn), annualised. The 90% is our reading: NVIDIA does not split accelerators from networking and systems.",
+    "AMD: 60% of Q3 2026 data-centre revenue ($8.5bn), annualised. The 60% is our reading: the segment includes EPYC server CPUs.",
+    "Broadcom: 73% of FY2026 AI revenue ($58bn), the company's custom-XPU share; the other 27% is AI networking. Marvell: its ~$1.5bn custom-silicon business at the FY2026 run-rate.",
+    "Huawei: the FT's ~$12bn 2026 AI-chip revenue estimate. Intel: Silicon Analysts' ~$2bn 2025 estimate for Gaudi. Everyone else: a $2.2bn rounding line for Cerebras, Groq, SambaNova, Cambricon and the rest.",
+    "The shares sit inside the analysts' ranges: NVIDIA 75–81% of AI accelerator revenue in H1 2026, AMD 5–8%, custom ASIC 10–15% (Silicon Analysts). The unit slice is JPMorgan's: 16.3m accelerators in 2026, 58% GPU; 10.9m GPUs and 12.5m custom chips in 2027."
+  ],
+  "sources": [
+    {
+      "key": "nvidia-q2",
+      "label": "NVIDIA, second-quarter fiscal 2027 results (26 August 2026)",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2027",
+      "note": "Data-centre revenue $89.0bn, total revenue $96.2bn, Q3 guidance $108.0bn. The data-centre line includes networking and systems; the 90% accelerator share in the model is our reading."
+    },
+    {
+      "key": "nvidia-fy26",
+      "label": "NVIDIA, fourth-quarter and fiscal 2026 results (25 February 2026)",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026",
+      "note": "Fiscal 2026 data-centre revenue $193.7bn, total revenue $215.9bn. The year ended 25 January 2026."
+    },
+    {
+      "key": "amd",
+      "label": "AMD, third-quarter 2026 results (3 November 2026)",
+      "url": "https://ir.amd.com/financial-information/sec-filings/content/0000002488-26-000188/q32026991.htm",
+      "note": "Data-centre segment revenue $8.5bn, up 97% on the year. The segment includes EPYC server CPUs; the 60% accelerator share in the model is our reading."
+    },
+    {
+      "key": "broadcom",
+      "label": "Broadcom, third-quarter fiscal 2026 results (2 September 2026)",
+      "url": "https://broadcom.gcs-web.com/news-releases/news-release-details/broadcom-inc-announces-third-quarter-fiscal-year-2026-financial",
+      "note": "AI semiconductor revenue $16.7bn, up 221% on the year. The $58bn fiscal 2026 AI revenue and the 73% custom-XPU mix are from the company's Q3 call; the rest is AI networking."
+    },
+    {
+      "key": "marvell",
+      "label": "Marvell's investor day and custom silicon (Investing.com, 14 August 2026)",
+      "url": "https://www.investing.com/analysis/marvells-investor-day-is-custom-silicon-the-next-multibilliondollar-business-200685832",
+      "note": "Custom silicon is about $1.5bn a year, close to 18% of FY2026 sales, with growth above 20% guided for FY2027."
+    },
+    {
+      "key": "huawei",
+      "label": "Financial Times on Huawei's AI chip revenue, via Capacity (1 May 2026)",
+      "url": "https://capacityglobal.com/news/huawei-targets-jump-in-ai-chip-revenue/",
+      "note": "Huawei expects about $12bn of AI chip revenue in 2026, up from $7.5bn in 2025, on Ascend 950PR orders already taken."
+    },
+    {
+      "key": "jpm",
+      "label": "JPMorgan's accelerator shipment forecast, via BlockBeats (22 June 2026)",
+      "url": "https://en.theblockbeats.news/flash/352440",
+      "note": "16.3m accelerators in 2026, up 62%, with NVIDIA and AMD GPUs at 58% of units and custom ASICs at 42%; in 2027, 12.5m custom chips against 10.9m GPUs."
+    },
+    {
+      "key": "silicon",
+      "label": "Silicon Analysts, the AI data-centre value chain (6 August 2026)",
+      "url": "https://siliconanalysts.com/research/ai-data-center-value-chain",
+      "note": "NVIDIA's share of AI accelerator revenue is 75–81% in H1 2026; AMD's data-centre revenue was $16.6bn in 2025; Intel's AI accelerators about $2bn; Broadcom's FY2025 AI revenue $20bn; Marvell's custom silicon about $2bn; Google spends about $8bn a year with Broadcom on TPU development."
+    },
+    {
+      "key": "silicon-share",
+      "label": "Silicon Analysts, NVIDIA's AI accelerator market share (21 February 2026)",
+      "url": "https://siliconanalysts.com/analysis/nvidia-ai-accelerator-market-share-2024-2026",
+      "note": "The 2026 estimate: a $200bn+ market, NVIDIA at 75%, AMD at 6–8%, custom silicon at 10–15%, Intel at 1–3%. These are the ranges the chip model uses."
+    },
+    {
+      "key": "google",
+      "label": "Google's TPU sales, via PrimeXBT and the Chinese press (27 October 2026)",
+      "url": "https://primexbt.com/news/google-enlists-oracle-to-sell-its-tpu-ai-chips-to-outside-customers/",
+      "note": "TD Cowen expects $9.4bn of TPU sales in 2H 2026 and $62.5bn in 2027; Wells Fargo puts Q3 alone at about $9bn and 2027 at $99bn. Alphabet says most TPU revenue is recognised in 2027."
+    },
+    {
+      "key": "amazon",
+      "label": "Amazon, Andy Jassy on the chips business (28 April 2026)",
+      "url": "https://www.aboutamazon.com/news/company-news/amazon-ceo-andy-jassy-amazon-chips-business-q1-2026-earnings",
+      "note": "The chips business — Graviton, Trainium and Nitro — is above a $20bn annual run-rate, with about $50bn if sold as a stand-alone chip business; Trainium has more than $225bn of commitments."
+    },
+    {
+      "key": "idc",
+      "label": "IDC, AI infrastructure spending forecast, 2026",
+      "url": "https://www.idc.com/resource-center/blog/ai-infrastructure-spending-holds-near-90-billion-in-q1-2026-as-arm-overtakes-x86-in-accelerated-servers-2026-forecast-raised-to-497-billion/",
+      "note": "AI infrastructure is $497bn in 2026, a wider universe that counts servers, networking, power and buildings; our $400bn is the chip layer, not the whole factory."
+    }
+  ]
+}

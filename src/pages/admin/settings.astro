@@ -1,0 +1,10 @@
+---
+// Local operator infrastructure console (/admin/settings): excluded from public builds via PRIVATE_PREFIXES.
+import Layout from '../../layouts/Layout.astro';
+import Settings from '../../components/islands/Settings';
+---
+<Layout>
+  <main id="main-content">
+    <Settings client:load />
+  </main>
+</Layout>

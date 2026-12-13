@@ -1,0 +1,386 @@
+/* The reading surface (16 November): prose read at a measure, in a book's type. The book's reader
+   (/book/read), the charter (/purpose) and the Information Network's writings all wear `.reading`, so they cannot
+   drift: the measure, the serif, the heading scale and the blockquote are written once here. Since 19 November
+   they also share the reading pane (components/ReadingPane.tsx): the Kindle layout, a pinned bar with the text
+   size over the page, styled at the foot of this file. What is the book's own
+   -- the epub's footnotes, its table of contents, its diagrams, its page-turner -- stays in first-cards.css
+   under .readstage; what is an essay's own stays in writings.css under .essay. */
+
+.reading {
+  max-width: 68ch;
+  width: 100%;
+  margin: 0 auto;
+  color: var(--text);
+  line-height: 1.65;
+  font-family: var(--serif);
+}
+
+.reading h1 {
+  margin: .4em 0 .6em;
+  color: var(--accent);
+  font-size: 1.6em;
+  font-weight: var(--fw-bold);
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.reading h2 { margin: 1.6em 0 .5em; font-size: 1.2em; font-weight: var(--fw-semi); line-height: 1.3; text-transform: none; letter-spacing: 0; }
+.reading h3 { margin: 1.3em 0 .4em; font-size: 1.05em; font-weight: var(--fw-semi); text-transform: none; letter-spacing: 0; }
+.reading p { margin: 0 0 1em; }
+.reading a { color: var(--blue); }
+.reading blockquote { margin: 1em 0; padding: 0 0 0 1em; border-inline-start: 2px solid var(--line); color: var(--muted); font-style: italic; }
+.reading figure { margin: 1.2em 0; text-align: center; }
+.reading figure img, .reading img { max-width: 100%; height: auto; border-radius: var(--r-sm); }
+.reading figcaption { margin-top: .4em; color: var(--muted); font-size: .85em; }
+.reading pre { white-space: pre-wrap; font-size: .8em; }
+
+/* ---- the reading pane (components/ReadingPane.tsx, 19 November): the Kindle layout for any long-form text ----
+   A bar pinned under the site's header (its trail is the header's last row), with what is being read and the text size; then the page, at the
+   size the reader picked. Its tools are ghost buttons; links in the bar keep the bar's ink, not `main a`'s blue. */
+/* The pane is a sheet of e-ink paper (19 November, Justin: "the kindle pane needs to be in the kindle e ink colour"):
+   the site's own colour names are re-pointed at the paper and the ink inside it, so everything set in the pane (the
+   bar's buttons and picker, an essay's note, the charter's clauses, links) turns greyscale without its own rule. */
+/* 19 November, the carving: the pane stays a sheet of e-ink paper, an object on the dark ground; on a carved page it
+   gets a brass edge and a shadow, as a plate on a desk (the paper's own tokens below are untouched) */
+:where(.carved) .readingpane { box-shadow: 0 0 0 1px var(--brass-dim), 0 22px 50px -22px var(--black); }
+.readingpane {
+  min-width: 0;
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 0 28px;
+  border: 1px solid var(--eink-rule);
+  border-radius: var(--r-md);
+  --bg: var(--eink-paper); --panel: var(--eink-paper); --raise: var(--eink-raise); --line: var(--eink-rule);
+  --text: var(--eink-ink); --muted: var(--eink-soft); --accent: var(--eink-ink); --blue: var(--eink-ink);
+  background: var(--eink-paper);
+  color: var(--eink-ink);
+  color-scheme: light;
+}
+@media (max-width: 640px) { .readingpane { padding: 0 16px; border-radius: 0; border-inline: 0; } }
+/* links on paper are ink, underlined, as on a Kindle */
+/* (`main a` drops underlines with nine :not()s, so only !important puts this one back) */
+main .readingpane .readpage a { text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+.readbar {
+  position: sticky;
+  top: var(--pin-top, 93px);
+  margin: 0 -28px;
+  padding-inline: 28px;
+  border-radius: var(--r-md) var(--r-md) 0 0;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding-block: 8px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-md);
+}
+.readbar svg { width: 14px; height: 14px; }
+.readingtitle {
+  min-width: 0;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.readtools { display: flex; gap: 2px; margin-inline-start: auto; }
+/* a ghost button has no background class of its own, so the browser's grey would show */
+.readtools button { background: transparent; border: 0; }
+.readpage { padding: 22px 0 40px; }
+main .readbar a.inline-flex { color: var(--muted); text-decoration: none; }
+main .readbar a.inline-flex:hover { color: var(--accent); }
+
+@media (max-width: 640px) { .readbar { margin: 0 -16px; padding-inline: 16px; border-radius: 0; } }
+/* the full-page control's word: the icon says it on a narrow screen, the word everywhere else */
+.readtoolword { margin-inline-start: 4px; }
+@media (max-width: 480px) { .readtoolword { display: none; } }
+
+/* ---- the full page (22 November, Justin: "the charter should be able to expanded to full page") ----
+   The sheet leaves the document and covers the window, its bar pinned at the very top and the page behind it held
+   still (ReadingPane.tsx locks the root's scroll and takes Escape). z-index 400 keeps it over the site's header (5)
+   and trail (4) but under the notes' floating bars and the settings menu (500) and the note editor (600). The
+   measure widens a shade now that the column has room, but only a shade: a wide sheet of old paper, not a wider
+   line of type. */
+.readingpane.expanded {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal, 200);
+  width: auto;
+  max-width: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.readingpane.expanded:focus { outline: none; }
+
+/* ---- every pane's: the part or page picker in the bar, the wait, and the turn of the page (27 November: moved
+   from first-cards.css, where only the book's own reader had them, so a Library book wears them too) ---- */
+.readwhere { flex: 1 1 220px; min-width: 0; }
+.readwhere :is(select,[data-slot="select-trigger"]) { width: 100%; }
+.readwait { color: var(--muted); }
+.readturn { display: flex; justify-content: space-between; align-items: center; gap: 10px; max-width: 68ch; width: 100%; margin: 0 auto; flex-wrap: wrap; }
+.readturn button { max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.readturn svg { width: 14px; height: 14px; flex: none; }
+.readcount { color: var(--muted); font-size: var(--fs-sm); }
+@media (max-width: 520px) { .readturn button { max-width: 100%; flex: 1 1 100%; } .readcount { order: -1; width: 100%; text-align: center; } }
+
+/* ---- a Library book (BookReader.tsx, 27 November): plain register text set as a book. Paragraphs indent and
+   justify as on a Kindle; a block of short lines (verse, a contents list) keeps its lines; the title page centres. */
+.bookread { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
+.bookread p { margin: 0; text-indent: 1.3em; text-align: justify; orphans: 2; widows: 2; }
+.bookread h2 { text-align: center; margin: 1.8em 0 .8em; font-size: 1em; letter-spacing: .08em; }
+.bookread h2 + p, .bookread .verse + p { text-indent: 0; }
+.bookread p.verse { white-space: pre-wrap; text-indent: 0; text-align: left; margin: .8em 0; }
+/* a packed volume's pieces and an arXiv paper set from its LaTeX (lib/readingBlocks.ts, 11 December) */
+.bookread h3.bookh3 { margin: 1.6em 0 .6em; font-size: 1em; font-weight: var(--fw-semi); text-indent: 0; }
+.bookread p.bookbyline { text-indent: 0; text-align: left; color: var(--muted); font-family: var(--sans); font-size: .72em; line-height: 1.5; margin: .2em 0 1.2em; overflow-wrap: anywhere; }
+.bookread pre.bookdisplay { white-space: pre-wrap; overflow-wrap: anywhere; margin: .9em 0; padding: .6em .9em; border-inline-start: 2px solid var(--line); font-size: .78em; line-height: 1.5; color: var(--text); }
+.bookread hr.bookpiece { border: 0; border-top: 1px solid var(--line); margin: 2.4em 25%; }
+.booktitlepage { text-align: center; margin: 1em 0 2.4em; padding-bottom: 1.6em; border-bottom: 1px solid var(--line); }
+.booktitlepage h1 { margin: 0 0 .4em; }
+.booktitlepage .bookby { margin: 0; text-indent: 0; text-align: center; color: var(--muted); font-family: var(--sans); font-size: .7em; letter-spacing: .1em; text-transform: uppercase; }
+/* a research-only book's question before its text (BookReader.tsx, 9 December) */
+.bookresearch { max-width: 34em; margin: 3em auto; text-align: center; }
+.bookresearch p { text-indent: 0; }
+.bookresearchact { display: flex; gap: .8em; justify-content: center; margin-top: 1.6em; font-family: var(--sans); }
+.bookread .bookend { text-align: center; text-indent: 0; margin: 2em 0 0; color: var(--muted); }
+.bookturn { padding: 4px 0 40px; }
+/* a chapter's opening heading: its number small and spaced, its name beneath in the book's own size */
+.bookread h2.bookchapter { display: flex; flex-direction: column; gap: .35em; margin: 1.2em 0 1.6em; font-size: .85em; letter-spacing: .14em; text-transform: uppercase; }
+.bookread h2.bookchapter .bookchaptername { font-size: 1.45em; letter-spacing: 0; text-transform: none; font-weight: var(--fw-semi); }
+/* the chapter being read, in the bar beside Contents; the contents as a list that drops from the bar (27 November) */
+.bookwhere { flex: 1 1 120px; min-width: 0; color: var(--muted); font-size: var(--fs-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.booktoc { position: fixed; top: 52px; inset-inline-end: max(16px, calc((100vw - 76ch) / 2)); z-index: 4; width: min(420px, calc(100vw - 32px));
+  max-height: calc(100dvh - 72px); overflow-y: auto; overscroll-behavior: contain; background: var(--bg); scrollbar-color: var(--line) transparent; border: 1px solid var(--line);
+  box-shadow: 0 14px 34px -14px color-mix(in srgb, var(--black) 55%, transparent); font-family: var(--sans); font-size: var(--fs-sm); }
+.booktoc ol { list-style: none; margin: 0; padding: 6px 0; }
+.booktoc button { display: block; width: 100%; text-align: start; padding: 8px 16px; min-height: 36px; background: none; border: 0; color: var(--text); font: inherit; cursor: pointer; }
+.booktoc button:hover { background: var(--raise); }
+.booktoc button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.booktoc button[aria-current="true"] { font-weight: var(--fw-semi); box-shadow: inset 3px 0 0 var(--accent); }
+@media (max-width: 640px) { .booktoc { inset-inline: 8px; width: auto; top: 96px; } }
+.readingpane.expanded .readbar { top: 0; border-radius: 0; }
+.readingpane.expanded .readpage { padding-block: 34px 84px; max-width: min(76ch, 94vw); }
+
+/* ---- aged parchment (22 November, Justin: "more weathered, kinda like how the US constitution would look like
+   today") ---- The charter stops being a Kindle sheet and becomes an old one: a warm vellum, browned iron-gall ink,
+   foxing spots and damp stains, and the page's edges darkened where two hundred years of hands have been. The grime
+   is two layers — an SVG turbulence tiled as fine fibre, then a handful of soft blotches — so it reads as the
+   paper's own unevenness rather than as a pattern. The pane's dark carved ground still shows round it, as a plate
+   on a desk. Every colour here is a re-pointing of the pane's own tokens, so the prose, the bar, the clauses and
+   the notes follow the page without a rule of their own. */
+.readingpane.parchment {
+  --eink-paper: #ddc79a;
+  --eink-ink: #43301a;
+  --eink-soft: #70573a;
+  --eink-rule: #a98d5c;
+  --eink-raise: #d4ba88;
+  --eink-mark: #c3a468;
+  --accent: #5a3814;
+  --text: var(--eink-ink);
+  --muted: var(--eink-soft);
+  border-color: #9c7f4d;
+  background-color: var(--eink-paper);
+  background-image:
+    /* the fibre: a fractal speckle, tiled at 240px, a few per cent of ink */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='0' intercept='.36'/%3E%3CfeFuncG type='linear' slope='0' intercept='.24'/%3E%3CfeFuncB type='linear' slope='0' intercept='.11'/%3E%3CfeFuncA type='table' tableValues='0 .13'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),
+    /* foxing: the little brown age spots, scattered and never twice the same size */
+    radial-gradient(circle at 8% 11%, rgba(100, 62, 22, .26) 0 1.3%, transparent 2.1%),
+    radial-gradient(circle at 69% 6%, rgba(100, 62, 22, .20) 0 .8%, transparent 1.5%),
+    radial-gradient(circle at 91% 58%, rgba(100, 62, 22, .18) 0 1.1%, transparent 1.9%),
+    radial-gradient(circle at 21% 71%, rgba(100, 62, 22, .22) 0 1.7%, transparent 2.7%),
+    radial-gradient(circle at 51% 94%, rgba(100, 62, 22, .16) 0 .9%, transparent 1.7%),
+    radial-gradient(circle at 38% 33%, rgba(100, 62, 22, .12) 0 .6%, transparent 1.1%),
+    radial-gradient(circle at 82% 84%, rgba(100, 62, 22, .14) 0 .7%, transparent 1.4%),
+    radial-gradient(circle at 14% 44%, rgba(100, 62, 22, .10) 0 .45%, transparent .9%),
+    radial-gradient(circle at 63% 52%, rgba(100, 62, 22, .09) 0 .5%, transparent 1%),
+    /* the flecks: a few small, harder specks, as foxing starts */
+    radial-gradient(circle at 33% 18%, rgba(90, 54, 18, .30) 0 .28%, transparent .46%),
+    radial-gradient(circle at 77% 46%, rgba(90, 54, 18, .24) 0 .20%, transparent .36%),
+    radial-gradient(circle at 45% 63%, rgba(90, 54, 18, .20) 0 .16%, transparent .30%),
+    radial-gradient(circle at 62% 78%, rgba(90, 54, 18, .22) 0 .22%, transparent .38%),
+    /* damp: broad, soft tide marks where the sheet has taken water, and the ring one left behind */
+    radial-gradient(ellipse 40% 26% at 74% 26%, rgba(104, 66, 24, .15), transparent 66%),
+    radial-gradient(ellipse 46% 38% at 16% 64%, rgba(104, 66, 24, .13), transparent 70%),
+    radial-gradient(ellipse 34% 46% at 99% 42%, rgba(100, 62, 22, .15), transparent 68%),
+    radial-gradient(ellipse 60% 26% at 50% 104%, rgba(88, 54, 18, .20), transparent 72%),
+    radial-gradient(ellipse 30% 17% at 86% 12%, transparent 60%, rgba(100, 62, 22, .13) 70%, transparent 84%),
+    /* the worn, paler middle where the page has been read */
+    radial-gradient(ellipse 68% 58% at 50% 46%, rgba(255, 246, 220, .20), transparent 62%),
+    linear-gradient(115deg, transparent 38%, rgba(118, 82, 34, .07) 56%, transparent 72%),
+    linear-gradient(180deg, rgba(118, 82, 34, .10), transparent 14% 85%, rgba(86, 52, 18, .16)),
+    /* the edges: the sheet's slow browning, darkest in the corners */
+    radial-gradient(ellipse 130% 130% at 50% 42%, transparent 46%, rgba(82, 50, 16, .34) 100%);
+  box-shadow:
+    0 0 0 1px rgba(166, 132, 74, .55),
+    inset 0 0 0 1px rgba(255, 247, 225, .4),
+    inset 0 0 90px 30px rgba(72, 44, 14, .34),
+    inset 0 0 240px 70px rgba(72, 44, 14, .18),
+    0 26px 64px -28px rgba(0, 0, 0, .85);
+}
+/* the bar is the top of the same sheet: a shade of its own tone, so the words scrolling under it never show through */
+.readingpane.parchment .readbar {
+  background: color-mix(in srgb, var(--eink-paper) 90%, #8f7440);
+  border-bottom-color: color-mix(in srgb, var(--eink-rule) 64%, transparent);
+}
+
+/* ---- highlights and notes (ReadingNotes.tsx, 19 November) ----
+   Marks are painted with the CSS Custom Highlight API, a Kindle's grey: a highlight is shaded, a note is shaded and
+   underlined. The floating bars sit on the paper too. */
+::highlight(reading-mark) { background-color: var(--eink-mark); color: var(--eink-ink); }
+::highlight(reading-note) { background-color: var(--eink-mark); color: var(--eink-ink); text-decoration: underline dotted var(--eink-ink); text-underline-offset: 3px; }
+.readpage { cursor: text; }
+
+.readoffer, .readnoteedit {
+  position: fixed;
+  inset: auto; /* the note editor is a ui-sdk dialog in the top layer (10 December): its top and left are set inline */
+  margin: 0;
+  z-index: 600;
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid var(--eink-ink);
+  border-radius: var(--r-md);
+  background: var(--eink-paper);
+  color: var(--eink-ink);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--black) 35%, transparent);
+  font-family: var(--sans);
+  font-size: var(--fs-md);
+}
+.readoffer button, .readnoteedit button, .readnotesacts button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.readoffer button:hover, .readnoteedit button:hover, .readnotesacts button:hover { background: var(--eink-raise); }
+.readoffer svg, .readnoteedit svg, .readnotesacts svg { width: 14px; height: 14px; }
+.readnoteedit { width: min(320px, calc(100vw - 16px)); flex-direction: column; gap: 6px; padding: 10px; }
+.readnoteedit q { color: var(--eink-soft); font-family: var(--serif); font-style: italic; font-size: var(--fs-sm); line-height: 1.4; }
+.readnoteedit textarea {
+  width: 100%;
+  resize: vertical;
+  padding: 6px 8px;
+  border: 1px solid var(--eink-rule);
+  border-radius: var(--r-sm);
+  background: var(--white);
+  color: var(--eink-ink);
+  font: inherit;
+}
+.readnoteedit textarea:focus-visible { outline: 2px solid var(--eink-ink); outline-offset: 0; }
+.readnoteeditacts { display: flex; justify-content: flex-end; gap: 4px; }
+.readnoteeditacts .save { background: var(--eink-ink); color: var(--eink-paper); }
+.readnoteeditacts .save:hover { background: var(--eink-soft); }
+
+.readnotes {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border: 1px solid var(--eink-rule);
+  border-radius: var(--r-sm);
+  background: var(--eink-raise);
+  font-size: var(--fs-md);
+}
+.readnoteshead { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.readnoteshead span { color: var(--eink-soft); font-size: var(--fs-sm); margin-inline-end: auto; }
+.readnoteslist { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; max-height: 42vh; overflow-y: auto; }
+.readnoteslist li { display: grid; gap: 3px; padding: 8px 0 0; border-top: 1px solid var(--eink-rule); }
+.readnoteslist q { font-family: var(--serif); font-style: italic; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.readnoteslist p { margin: 0; }
+.readnoteslist li.lost q { color: var(--eink-soft); }
+.readnotesacts { display: flex; align-items: center; gap: 4px; color: var(--eink-soft); font-size: var(--fs-sm); }
+.readnotesacts em { font-style: normal; }
+.readnotesnone { margin: 8px 0 0; color: var(--eink-soft); }
+
+/* a field in the pane (the book's page picker) is ink on paper: the site's fields are white on a dark scheme */
+.readingpane :is(:is(select,[data-slot="select-trigger"]), input) { color: var(--eink-ink); color-scheme: light; border-color: var(--eink-rule); }
+.readnotestrouble { margin: 8px 0 0; padding: 6px 8px; border: 1px solid var(--eink-ink); border-radius: var(--r-sm); font-weight: var(--fw-semi); }
+
+/* ---- 12 December 2026, the reader the review asked for --------------------------------------------------------
+   One row of 44px controls on a phone, a size popover instead of two loose A buttons, a progress line at the foot
+   of the bar, code set as code, a record view for traces, and Details for the provenance that used to be chapter
+   one. The book's prose keeps its measure and its indent; under 480px it stops justifying, because 36 characters
+   a line with justify leaves rivers. */
+.readbar { flex-wrap: nowrap; gap: 4px; min-height: 56px; padding-block: 6px; position: sticky; }
+.readbar button { min-width: 44px; min-height: 44px; padding: 0 6px; display: inline-flex; align-items: center; justify-content: center; }
+.readingtitle { flex: 1 1 auto; font-size: 12px; letter-spacing: .05em; }
+.readtools { gap: 0; flex: none; }
+.readtypewrap { position: relative; flex: none; }
+.readtype { position: absolute; top: calc(100% + 6px); right: 0; z-index: 12; display: flex; align-items: center; gap: 2px; padding: 5px; border: 1px solid var(--eink-rule); border-radius: 9px; background: var(--eink-paper); box-shadow: 0 10px 26px -12px rgba(0, 0, 0, .55); }
+.readtype .readtypesize { min-width: 40px; text-align: center; color: var(--eink-soft); font-size: 12px; font-variant-numeric: tabular-nums; }
+.readtype button { min-width: 40px; min-height: 40px; color: var(--eink-ink); }
+.readprogress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: color-mix(in srgb, var(--eink-ink) 12%, transparent); overflow: hidden; }
+.readprogress i { display: block; height: 100%; background: var(--eink-ink); transition: width .2s ease; }
+.bookwhere { flex: 0 1 auto; max-width: 28%; }
+@media (max-width: 700px) { .readtoolword { display: none; } .bookwhere { display: none; } .readbar { gap: 2px; } }
+@media (max-width: 480px) {
+  .readbar { padding-inline: 8px; margin: 0 -16px; }
+  .readingtitle { font-size: 11px; }
+}
+
+/* a fenced code block: monospace, its own ground, a copy button */
+.bookcode { margin: 1.15em 0; border: 1px solid var(--eink-rule); border-radius: 7px; background: color-mix(in srgb, var(--eink-ink) 5%, var(--eink-paper)); overflow: hidden; }
+.bookcode-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 10px; border-bottom: 1px solid var(--eink-rule); color: var(--eink-soft); font-family: var(--sans); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+.bookcode-head button { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0 8px; border: 1px solid var(--eink-rule); border-radius: 5px; background: transparent; color: var(--eink-ink); font: inherit; font-size: 10px; letter-spacing: .06em; cursor: pointer; text-transform: uppercase; }
+.bookcode-head svg { width: 12px; height: 12px; }
+.bookcode pre { margin: 0; padding: 12px; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; line-height: 1.62; white-space: pre; tab-size: 2; -webkit-overflow-scrolling: touch; }
+.bookcode code { font: inherit; background: none; padding: 0; }
+.bookread .bookcode, .bookread .bookcode * { text-align: left; }
+
+/* the record view: a trace's question, answer, tools, reasoning, calls and responses */
+.trec { max-width: 76ch; margin: 0 auto; color: var(--eink-ink); }
+.trec-head { margin: 0 0 1.4em; padding-bottom: 1.2em; border-bottom: 1px solid var(--eink-rule); }
+.trec-kicker { display: block; margin-bottom: .6em; color: var(--eink-soft); font-family: var(--sans); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; }
+.trec-head h1 { margin: 0 0 .35em; font-family: var(--serif); font-size: 1.55em; line-height: 1.18; font-weight: var(--fw-semi); }
+.trec-meta { margin: 0; color: var(--eink-soft); font-family: var(--sans); font-size: 12px; }
+.trec-answer { margin: 0 0 1.4em; padding: 12px 14px; border-left: 3px solid var(--eink-ink); background: color-mix(in srgb, var(--eink-ink) 6%, var(--eink-paper)); }
+.trec-answer p { margin: .35em 0 0; font-family: var(--serif); font-size: 1.08em; line-height: 1.55; }
+.trec-block { margin: 0 0 1.1em; border: 1px solid var(--eink-rule); border-radius: 6px; background: color-mix(in srgb, var(--eink-ink) 3%, var(--eink-paper)); }
+.trec-block summary { cursor: pointer; padding: 9px 12px; font-family: var(--sans); font-size: 12px; font-weight: var(--fw-semi); }
+.trec-block > p, .trec-tools { margin: 0; padding: 4px 14px 14px; color: var(--eink-ink); font-family: var(--sans); font-size: 12.5px; line-height: 1.6; }
+.trec-count { margin-left: 6px; color: var(--eink-soft); font-weight: var(--fw-regular); }
+.trec-tools { list-style: none; }
+.trec-tools li { padding: 6px 0; border-top: 1px solid color-mix(in srgb, var(--eink-ink) 12%, transparent); }
+.trec-tools b { display: block; font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
+.trec-tools span { color: var(--eink-soft); font-size: 12px; }
+.trec-calls h2 { margin: 1.4em 0 .6em; font-family: var(--serif); font-size: 1.2em; font-weight: var(--fw-semi); }
+.trec-call { margin: 0 0 12px; border: 1px solid var(--eink-rule); border-radius: 6px; overflow: hidden; }
+.trec-callhead { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 6px 10px; background: color-mix(in srgb, var(--eink-ink) 7%, var(--eink-paper)); border-bottom: 1px solid var(--eink-rule); font-family: var(--sans); font-size: 11.5px; }
+.trec-callhead b { font-family: ui-monospace, Menlo, monospace; }
+.trec-callhead span { color: var(--eink-soft); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+.trec-call pre { margin: 0; padding: 10px 12px; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; line-height: 1.55; background: transparent; }
+.trec-call .smallcaps { display: block; padding: 6px 12px 0; font-size: 9.5px; color: var(--eink-soft); }
+.trec-call pre.trec-response { border-top: 1px dashed var(--eink-rule); margin-top: 6px; background: color-mix(in srgb, var(--eink-ink) 4%, var(--eink-paper)); }
+.trec-raw pre { margin: 0; padding: 10px 12px 14px; max-height: 420px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-family: ui-monospace, Menlo, monospace; font-size: 11px; line-height: 1.5; }
+
+/* Details: the provenance that used to be the first page */
+.bookdetails { max-width: 76ch; margin: 0 auto 1.6em; padding: 12px 14px; border: 1px solid var(--eink-rule); border-radius: 6px; font-family: var(--sans); font-size: 12px; }
+.bookdetails h2 { margin: 0 0 .6em; font-family: var(--serif); font-size: 1.15em; }
+.bookdetails dl { display: grid; gap: 6px; margin: 0; }
+.bookdetails dl > div { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 10px; }
+.bookdetails dt { color: var(--eink-soft); }
+.bookdetails dd { margin: 0; overflow-wrap: anywhere; }
+.bookdetails code { font-family: ui-monospace, Menlo, monospace; font-size: 11px; }
+
+@media (max-width: 480px) {
+  .bookread p { text-align: left; hyphens: manual; text-indent: 1.1em; }
+  .bookread h1, .bookread h2, .bookread h3 { text-align: left; }
+  .trec { max-width: none; }
+  .trec-head h1 { font-size: 1.35em; }
+  .bookdetails dl > div { grid-template-columns: 74px minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .readprogress i { transition: none; } }
+.bookread p code, .bookread h2 code, .bookread h3 code, .bookread li code { padding: 1px 4px; border-radius: 3px; background: color-mix(in srgb, var(--eink-ink) 8%, var(--eink-paper)); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .84em; overflow-wrap: anywhere; }
+.readbar > button { background: transparent; border: 0; }

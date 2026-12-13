@@ -1,0 +1,122 @@
+---
+// The post-training data (18 November). The library model holds the corpora by stage — pretrain, the tool stages,
+// the cheater — and this page is how they are navigated and checked: what each stage reads, how much of it is in
+// the library, and the held-out set its reading uses.
+import Layout from '../layouts/Layout.astro';
+import PostTraining from '../components/islands/PostTraining';
+---
+
+<Layout>
+  <main id="main-content" class="ptpage">
+    <h1>Post-training data</h1>
+    <p class="ptlead">
+      A base version's post-training is a <b>stage</b>: the tool set, the generalisation shelf, the instruction
+      shelf, the cheater (off unless it is turned on). Each stage names a corpus, and a corpus resolves through the
+      library — its shelves, their books, and the register they are recorded against. Click a row for a sample.
+    </p>
+    <PostTraining client:load />
+  </main>
+</Layout>
+
+<style is:global>
+  .ptpage {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 28px 20px 60px;
+  }
+  /* the title is the site's page title (global.css, main > h1); only the space under it is this page's */
+  .ptpage h1 { margin-bottom: 8px; }
+  .ptlead {
+    max-width: 78ch;
+    line-height: 1.6;
+    color: var(--grey-1);
+  }
+  .pt-sizes {
+    display: flex;
+    gap: 6px;
+    margin: 20px 0 12px;
+  }
+  .pt-size {
+    border: 1px solid var(--rule, var(--cream-4));
+    background: transparent;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    font: inherit;
+  }
+  .pt-size.on {
+    background: var(--ink, var(--panel));
+    color: var(--paper, var(--white));
+    border-color: var(--ink, var(--panel));
+  }
+  .pt-base h2 {
+    font-size: var(--fs-xl);
+    margin: 26px 0 8px;
+  }
+  .pt-status {
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-normal);
+    color: var(--grey-4);
+    margin-left: 8px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .pt-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--fs-base);
+  }
+  .pt-table th {
+    text-align: left;
+    font-weight: var(--fw-semi);
+    font-size: var(--fs-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--grey-4);
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--rule, var(--cream-4));
+  }
+  .pt-table td {
+    padding: 8px;
+    border-bottom: 1px solid var(--cream-5);
+    vertical-align: top;
+  }
+  .pt-row {
+    cursor: pointer;
+  }
+  .pt-row:hover td {
+    background: var(--card-face);
+  }
+  .pt-table .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .pt-off {
+    margin-left: 6px;
+    font-size: var(--fs-xs);
+    color: var(--rust-3);
+    border: 1px solid var(--rust-10);
+    border-radius: 3px;
+    padding: 0 4px;
+  }
+  .pt-shelf {
+    font-size: var(--fs-md);
+  }
+  .pt-sample {
+    margin: 4px 0 8px 16px;
+    color: var(--grey-1);
+    font-size: var(--fs-sm);
+  }
+  .pt-nations {
+    font-size: var(--fs-sm);
+    color: var(--grey-4);
+  }
+  .pt-heldout {
+    margin: 8px 0 0;
+    font-size: var(--fs-md);
+    color: var(--grey-1);
+  }
+  .pt-muted {
+    color: var(--grey-4);
+  }
+</style>

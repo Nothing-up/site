@@ -1,0 +1,20 @@
+---
+// One language of the Library, at its own address (15 November: "the library should have cards for the languages we
+// support ... and then from there the user can navigate into the language and see all the books by type and year").
+// The page is the same shell; the island reads the code from the address.
+import Layout from '../../../layouts/Layout.astro';
+import Library from '../../../components/islands/Library';
+import Reader from '../../../components/Reader.astro';
+
+export function getStaticPaths() {
+  // the codes the library holds books in (the browse payload's languages); a code added later answers in production
+  // through the dash's section fallback, and its card appears on /library the moment its books are read
+  return ['en', 'grc', 'la', 'sux', 'de', 'it', 'el', 'he', 'zh', 'pt', 'fr'].map((code) => ({ params: { code } }));
+}
+---
+<Layout carved>
+  <main id="main-content">
+    <Library client:load initialPath={Astro.url.pathname} />
+  </main>
+  <Reader />
+</Layout>

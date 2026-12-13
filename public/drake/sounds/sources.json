@@ -1,0 +1,360 @@
+[
+ {
+  "kind": "voice",
+  "files": "v-*.mp3",
+  "model": "hexgrad/Kokoro-82M",
+  "licence": "Apache-2.0",
+  "note": "Synthetic. A person's recording saved under the same file name replaces any line."
+ },
+ {
+  "kind": "effect",
+  "file": "cannon_large-1.mp3",
+  "name": "cannon_large",
+  "from": "cannon_fire_1.ogg",
+  "page": "https://opengameart.org/content/battle-at-sea",
+  "author": "Thimras",
+  "licence": "CC0"
+ },
+ {
+  "kind": "effect",
+  "file": "cannon_large-2.mp3",
+  "name": "cannon_large",
+  "from": "x_naval/qubodup-NavalBattleSoundSet-cc0/ogg/GunShot.ogg",
+  "page": "https://opengameart.org/content/tiny-naval-battle-sounds-set",
+  "author": "qubodup (from US military and pdsounds recordings)",
+  "licence": "CC0"
+ },
+ {
+  "kind": "effect",
+  "file": "cannon_large-3.mp3",
+  "name": "cannon_large",
+  "from": "x_bangs/cannon_02.ogg",
+  "page": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+  "author": "rubberduck",
+  "licence": "CC0"
+ },
+ {
+  "kind": "effect",
+  "file": "cannon_small-1.mp3",
+  "name": "cannon_small",
+  "from": "x_bangs/cannon_01.ogg",
+  "page": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+  "author": "rubberduck",
+  "licence": "CC0"
+ },
+ {
+  "kind": "effect",
+  "file": "cannon_small-2.mp3",
+  "name": "cannon_small",
+  "from": "x_bangs/cannon_04.ogg",
+  "page": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+  "author": "rubberduck",
+  "licence": "CC0"
+ },
+ {
+  "kind": "effect",
+  "file": "cannon_small-3.mp3",
+  "name": "cannon_small",
+  "from": "x_bangs/cannon_03.ogg",
+  "page": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+  "author": "rubberduck",
+  "licence": "CC0"
+ },
+ {
+  "kind": "effect",
+  "file": "musket-1.mp3",
+  "name": "musket",
+  "from": "black_powder.wav",
+  "page": "https://opengameart.org/content/gunshots",
+  "author": "kurt",
+  "licence": "CC0"
+ },
+ {
+  "kind": "effect",
+  "file": "musket-2.mp3",
+  "name": "musket",
+  "from": "black_powder.wav",
+  "page": "https://opengameart.org/content/gunshots",
+  "author": "kurt",
+  "licence": "CC0"
+ },
+ {
+  "kind": "effect",
+  "file": "musket-3.mp3",
+  "name": "musket",
+  "from": "black_powder.wav",
+  "page": "https://opengameart.org/content/gunshots",
+  "author": "kurt",
+  "licence": "CC0"
+ },
+ {
+  "kind": "effect",
+  "file": "steel-1.mp3",
+  "name": "steel",
+  "from": "x_swords/sword_clash.1.ogg",
+  "page": "https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes",
+  "author": "StarNinjas",
+  "licence": "CC0"
+ },
+ {
+  "kind": "effect",
+  "file": "steel-2.mp3",
+  "name": "steel",
+  "from": "x_swords/sword_clash.2.ogg",
+  "page": "https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes",
+  "author": "StarNinjas",
+  "licence": "CC0"
+ },
+ {
+  "kind": "effect",
+  "file": "steel-3.mp3",
+  "name": "steel",
+  "from": "x_swords/sword_clash.3.ogg",
+  "page": "https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes",
+  "author": "StarNinjas",
+  "licence": "CC0"
+ },
+ {
+  "kind": "effect",
+  "file": "explosion-1.mp3",
+  "name": "explosion",
+  "from": "ship_destroyed_short.ogg",
+  "page": "https://opengameart.org/content/battle-at-sea",
+  "author": "Thimras",
+  "licence": "CC0"
+ },
+ {
+  "kind": "effect",
+  "file": "groan-1.mp3",
+  "name": "groan",
+  "from": "ship_destroyed_short.ogg",
+  "page": "https://opengameart.org/content/battle-at-sea",
+  "author": "Thimras",
+  "licence": "CC0"
+ },
+ {
+  "kind": "effect",
+  "file": "splash-1.mp3",
+  "name": "splash",
+  "from": "cannon_miss_1.ogg",
+  "page": "https://opengameart.org/content/battle-at-sea",
+  "author": "Thimras",
+  "licence": "CC0"
+ },
+ {
+  "kind": "effect",
+  "file": "splash-2.mp3",
+  "name": "splash",
+  "from": "x_naval/qubodup-NavalBattleSoundSet-cc0/ogg/Splash.ogg",
+  "page": "https://opengameart.org/content/tiny-naval-battle-sounds-set",
+  "author": "qubodup (from US military and pdsounds recordings)",
+  "licence": "CC0"
+ },
+ {
+  "kind": "effect",
+  "file": "splash-3.mp3",
+  "name": "splash",
+  "from": "x_naval/qubodup-NavalBattleSoundSet-cc0/ogg/WaterSurfaceExplosion03.ogg",
+  "page": "https://opengameart.org/content/tiny-naval-battle-sounds-set",
+  "author": "qubodup (from US military and pdsounds recordings)",
+  "licence": "CC0"
+ },
+ {
+  "kind": "effect",
+  "file": "hit_wood-1.mp3",
+  "name": "hit_wood",
+  "from": "cannon_hit_ship_short.ogg",
+  "page": "https://opengameart.org/content/battle-at-sea",
+  "author": "Thimras",
+  "licence": "CC0"
+ },
+ {
+  "kind": "effect",
+  "file": "hit_wood-2.mp3",
+  "name": "hit_wood",
+  "from": "cannon_hit_1.ogg",
+  "page": "https://opengameart.org/content/battle-at-sea",
+  "author": "Thimras",
+  "licence": "CC0"
+ },
+ {
+  "kind": "effect",
+  "file": "hit_wood-3.mp3",
+  "name": "hit_wood",
+  "from": "x_wood_metal/wood_breaking_01.ogg",
+  "page": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+  "author": "rubberduck",
+  "licence": "CC0"
+ },
+ {
+  "kind": "effect",
+  "file": "mast-1.mp3",
+  "name": "mast",
+  "from": "ship_ram_ship_shortened.ogg",
+  "page": "https://opengameart.org/content/battle-at-sea",
+  "author": "Thimras",
+  "licence": "CC0"
+ },
+ {
+  "kind": "effect",
+  "file": "chop-1.mp3",
+  "name": "chop",
+  "from": "x_kenney_rpg/OGG/chop.ogg",
+  "page": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney",
+  "licence": "CC0"
+ },
+ {
+  "kind": "effect",
+  "file": "chop-2.mp3",
+  "name": "chop",
+  "from": "chop_tree_fall.ogg",
+  "page": "https://opengameart.org/content/tree-chop-fall-thud",
+  "author": "kheetor",
+  "licence": "CC0"
+ },
+ {
+  "kind": "effect",
+  "file": "coins-1.mp3",
+  "name": "coins",
+  "from": "x_kenney_rpg/OGG/handleCoins.ogg",
+  "page": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney",
+  "licence": "CC0"
+ },
+ {
+  "kind": "effect",
+  "file": "coins-2.mp3",
+  "name": "coins",
+  "from": "x_kenney_rpg/OGG/handleCoins2.ogg",
+  "page": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney",
+  "licence": "CC0"
+ },
+ {
+  "kind": "effect",
+  "file": "hammer-1.mp3",
+  "name": "hammer",
+  "from": "x_wood_metal/wood_hammer_01.ogg",
+  "page": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+  "author": "rubberduck",
+  "licence": "CC0"
+ },
+ {
+  "kind": "effect",
+  "file": "hammer-2.mp3",
+  "name": "hammer",
+  "from": "x_wood_metal/wood_hammer_02.ogg",
+  "page": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+  "author": "rubberduck",
+  "licence": "CC0"
+ },
+ {
+  "kind": "effect",
+  "file": "creak-1.mp3",
+  "name": "creak",
+  "from": "x_kenney_rpg/OGG/creak1.ogg",
+  "page": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney",
+  "licence": "CC0"
+ },
+ {
+  "kind": "effect",
+  "file": "creak-2.mp3",
+  "name": "creak",
+  "from": "x_kenney_rpg/OGG/creak2.ogg",
+  "page": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney",
+  "licence": "CC0"
+ },
+ {
+  "kind": "effect",
+  "file": "creak-3.mp3",
+  "name": "creak",
+  "from": "x_kenney_rpg/OGG/creak3.ogg",
+  "page": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney",
+  "licence": "CC0"
+ },
+ {
+  "kind": "effect",
+  "file": "bell-1.mp3",
+  "name": "bell",
+  "from": "bell_15cm.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Striking_a_bell_15cm_large.ogg",
+  "author": "stephan (pdsounds)",
+  "licence": "Public domain"
+ },
+ {
+  "kind": "effect",
+  "file": "whistle-1.mp3",
+  "name": "whistle",
+  "from": "pipe_aboard.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pipeaboard.ogg",
+  "author": "US Department of Defense",
+  "licence": "Public domain"
+ },
+ {
+  "kind": "effect",
+  "file": "drum-1.mp3",
+  "name": "drum",
+  "from": "drum_cadence_a.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Drum_-_Cadence_A.ogg",
+  "author": "US Navy Band",
+  "licence": "Public domain"
+ },
+ {
+  "kind": "effect",
+  "file": "gulls-1.mp3",
+  "name": "gulls",
+  "from": "gull_western.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Western_Gull_Golden_Gate_National_Recreation_Area.ogg",
+  "author": "National Park Service",
+  "licence": "Public domain"
+ },
+ {
+  "kind": "effect",
+  "file": "gulls-2.mp3",
+  "name": "gulls",
+  "from": "gull_1.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Gull_1.ogg",
+  "author": "avphillips (pdsounds)",
+  "licence": "Public domain"
+ },
+ {
+  "kind": "effect",
+  "file": "gulls-3.mp3",
+  "name": "gulls",
+  "from": "gull_1.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Gull_1.ogg",
+  "author": "avphillips (pdsounds)",
+  "licence": "Public domain"
+ },
+ {
+  "kind": "effect",
+  "file": "sea-1.mp3",
+  "name": "sea",
+  "from": "pebble_beach.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:On_a_pebble_beach.ogg",
+  "author": "earthcalling (pdsounds)",
+  "licence": "Public domain"
+ },
+ {
+  "kind": "effect",
+  "file": "wind-1.mp3",
+  "name": "wind",
+  "from": "wind_loop.ogg",
+  "page": "https://opengameart.org/content/wind-whoosh-loop",
+  "author": "SketchMan3",
+  "licence": "CC0"
+ },
+ {
+  "kind": "effect",
+  "file": "fire-1.mp3",
+  "name": "fire",
+  "from": "fire_grass.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Dry_grass_burning_in_open_fireplace.ogg",
+  "author": "ezwa (pdsounds)",
+  "licence": "Public domain"
+ }
+]

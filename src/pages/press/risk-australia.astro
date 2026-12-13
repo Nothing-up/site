@@ -1,0 +1,86 @@
+---
+// Press pack 04: Sovereign Australia (Masaq's Reach) & How to Play (/press/risk-australia)
+import Layout from '../../layouts/Layout.astro';
+import { PACK } from '../../lib/pressPack';
+import '@/styles/press.css';
+
+const rk = PACK.risk_australia;
+---
+
+<Layout carved>
+  <main id="main-content">
+    <div class="section active" id="press">
+      <h1>
+        The Press Pack{' '}
+        <span class="q">Sovereign Australia &amp; how to play</span>
+      </h1>
+
+      <article class="press">
+        <a class="pressback" href="/press">← All press pack dossiers</a>
+
+        <div class="presshead">
+          <p class="presskicker">04 · Interactive · Press pack v{PACK.version}</p>
+          <h2 class="pagetitle">{rk.title}</h2>
+          <p class="presssubject">{rk.subtitle}</p>
+        </div>
+
+        <p class="presslead">{rk.overview}</p>
+        <a class="presscta" href={rk.href}>Play Sovereign Australia now →</a>
+
+        <section>
+          <h2>How to play</h2>
+          <div class="presssteps">
+            {rk.how_to_play.map((s) => (
+              <div class="pressstep">
+                <span class="pressstep-n">{s.step}</span>
+                <div>
+                  <div class="pressstep-title">{s.title}</div>
+                  <p class="pressstep-detail">{s.detail}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section>
+          <h2>Win &amp; lose conditions</h2>
+          <div class="presscols">
+            <div>
+              <h3>Victory (Sovereign Sufficiency)</h3>
+              <ul>
+                {rk.victory.map((v) => (
+                  <li>{v}</li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3>Defeat</h3>
+              <ul>
+                {rk.defeat.map((d) => (
+                  <li>{d}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2>Grounded in real Australian figures</h2>
+          <table class="presstable">
+            <tbody>
+              {rk.grounding.map((g) => (
+                <tr><th>{g.k}</th><td>{g.v}</td></tr>
+              ))}
+            </tbody>
+          </table>
+          <p>{rk.replay_note}</p>
+        </section>
+
+        <nav class="presspager" aria-label="Press pack navigation">
+          <a href="/press/factory">← The Factory</a>
+          <a href="/press">Back to Press pack hub →</a>
+        </nav>
+      </article>
+    </div>
+  </main>
+</Layout>

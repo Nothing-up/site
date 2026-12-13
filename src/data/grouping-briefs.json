@@ -1,0 +1,1413 @@
+{
+  "_about": "Each newer grouping in brief (21 November 2026): founded, what it does on AI and the digital economy, its main business and disagreements, its latest meeting; every line names its sources, every source was opened.",
+  "groupings": {
+    "g20": {
+      "key": "g20",
+      "founded": {
+        "text": "1999, as a forum of finance ministers and central bank governors after the Asian financial crisis; raised to leaders' level in 2008, during the global financial crisis.",
+        "src": [
+          "g20-cfr"
+        ]
+      },
+      "lines": [
+        {
+          "text": "At Tsukuba in June 2019, G20 trade and digital ministers backed human-centred AI guided by the G20 AI Principles, drawn from the OECD Recommendation on AI.",
+          "src": [
+            "g20-tsukuba"
+          ]
+        },
+        {
+          "text": "New Delhi (2023) committed to a \"pro-innovation regulatory/governance approach\" to AI and a framework for digital public infrastructure; Rio (2024) recognised the United Nations' role in AI cooperation.",
+          "src": [
+            "g20-delhi",
+            "g20-rio"
+          ]
+        },
+        {
+          "text": "South Africa's 2025 presidency ran a Task Force on AI, Data Governance and Innovation for Sustainable Development, which met in Cape Town on 30 September 2025.",
+          "src": [
+            "g20-aitf"
+          ]
+        },
+        {
+          "text": "Johannesburg's leaders welcomed the AI for Africa Initiative, a voluntary G20–African Union platform for compute, skills and datasets, and UNESCO's Technology Policy Assistance Facility for AI policy.",
+          "src": [
+            "g20-jhb",
+            "g20-aitf"
+          ]
+        },
+        {
+          "text": "The United States boycotted the Johannesburg summit and did not join its declaration; President Trump then said South Africa would not be invited to the 2026 summit.",
+          "src": [
+            "g20-ap",
+            "g20-atl"
+          ]
+        },
+        {
+          "text": "The 2026 US presidency narrowed the agenda to deregulation, energy and \"new technologies and innovations\", naming no AI track; its Miami summit is due 14–15 December 2026.",
+          "src": [
+            "g20-state",
+            "g20-cfr2",
+            "g20-cbs"
+          ]
+        }
+      ],
+      "latest": {
+        "kicker": "22–23 November 2025 · Johannesburg, South Africa",
+        "title": "Johannesburg",
+        "lines": [
+          {
+            "text": "The first G20 leaders' summit held in Africa met at the Nasrec Expo Centre under the theme \"Solidarity, Equality, Sustainability\", adopting its declaration on the opening day.",
+            "src": [
+              "g20-sanews",
+              "g20-jhb"
+            ]
+          },
+          {
+            "text": "Leaders reaffirmed \"AI for good and for all\", welcomed the AI for Africa Initiative and recognised digital public infrastructure for an equitable digital transformation.",
+            "src": [
+              "g20-jhb"
+            ]
+          },
+          {
+            "text": "No US delegation attended; South Africa declined to hand the presidency's gavel to a junior US embassy official, and the US took over the presidency on 1 December 2025.",
+            "src": [
+              "g20-ap",
+              "g20-state"
+            ]
+          }
+        ]
+      },
+      "changes": [
+        {
+          "text": "The African Union joined as a permanent member at the New Delhi summit, 9 September 2023.",
+          "src": [
+            "g20-delhi"
+          ]
+        },
+        {
+          "text": "South Africa remains a member, but the 2026 US presidency said in November 2025 that it would not be invited to the Miami summit.",
+          "src": [
+            "g20-ap"
+          ]
+        }
+      ],
+      "place": "A merchants' exchange of the 1580s in the manner of Antwerp's bourse: an arcaded stone courtyard where traders from many lands bargain over bales, ledgers and weighing scales, ships' masts beyond the roofs.",
+      "members_src": [
+        "g20-cfr",
+        "g20-delhi"
+      ]
+    },
+    "cptpp": {
+      "key": "cptpp",
+      "founded": {
+        "text": "Signed in Santiago, Chile, on 8 March 2018; in force on 30 December 2018 for the first six to ratify (Canada, Australia, Japan, Mexico, New Zealand, Singapore).",
+        "src": [
+          "cptpp-ca-about"
+        ]
+      },
+      "lines": [
+        {
+          "text": "Its Chapter 14 on electronic commerce requires parties to allow cross-border data transfer for business, and bars rules forcing firms to use local servers or hand over source code.",
+          "src": [
+            "cptpp-ca-ch14",
+            "cptpp-ca-ecom"
+          ]
+        },
+        {
+          "text": "The first General Review, concluded at Melbourne in November 2025, opened new e-commerce negotiations from 2026 that could cover artificial intelligence, digital identities, online safety, e-payments and data flows.",
+          "src": [
+            "cptpp-ca-9th"
+          ]
+        },
+        {
+          "text": "Inaugural Trade and Investment Dialogues with ASEAN and the EU began on 20 November 2025, both covering digital trade; the EU dialogue noted cross-border data transfers with appropriate safeguards.",
+          "src": [
+            "cptpp-ca-9th"
+          ]
+        },
+        {
+          "text": "Its main business is cutting tariffs and setting shared trade rules; in 2026 members created a working group on rules of origin, customs and trade facilitation to curb transshipment.",
+          "src": [
+            "cptpp-ca-about",
+            "cptpp-gb-10th"
+          ]
+        },
+        {
+          "text": "Expansion is moving: Costa Rica's terms are settled, Uruguay has an accession working group, and preparatory talks have begun with the UAE, the Philippines and Indonesia, with no outcome guaranteed.",
+          "src": [
+            "cptpp-gb-costarica",
+            "cptpp-gb-10th",
+            "cptpp-ca-9th"
+          ]
+        },
+        {
+          "text": "China and Taiwan both applied in September 2021; joining needs consensus, no accession process has opened for either, and the 2025 and 2026 statements do not name them.",
+          "src": [
+            "cptpp-apf-china-taiwan",
+            "cptpp-ca-9th",
+            "cptpp-gb-10th"
+          ]
+        }
+      ],
+      "latest": {
+        "kicker": "26 June 2026 · online, convened by Vietnam",
+        "title": "10th CPTPP Commission meeting (online)",
+        "lines": [
+          {
+            "text": "Ministers met virtually under Vietnam's 2026 chair and adopted a joint statement on expansion, implementation and co-operation.",
+            "src": [
+              "cptpp-gb-10th",
+              "cptpp-ca-commission"
+            ]
+          },
+          {
+            "text": "They agreed to formalise Costa Rica's accession as soon as possible, told Uruguay's working group to speed up, and opened preparatory talks with the UAE, the Philippines and Indonesia.",
+            "src": [
+              "cptpp-gb-10th"
+            ]
+          },
+          {
+            "text": "They tasked officials to accelerate work on upgrading the agreement, and set up an ad hoc working group on rules of origin, customs and trade facilitation.",
+            "src": [
+              "cptpp-gb-10th"
+            ]
+          }
+        ]
+      },
+      "changes": [
+        {
+          "text": "The United Kingdom joined on 15 December 2024, the first accession; the agreement applied between the UK and every other party once Canada's ratification took effect on 1 September 2026.",
+          "src": [
+            "cptpp-gb-joins",
+            "cptpp-gb-full",
+            "cptpp-nz-accession"
+          ]
+        },
+        {
+          "text": "Costa Rica's accession negotiations were substantially concluded on 6 May 2026; its legal instrument of accession was still being prepared, so it is not yet a party.",
+          "src": [
+            "cptpp-gb-costarica",
+            "cptpp-gb-10th"
+          ]
+        }
+      ],
+      "place": "A broad Pacific roadstead at dawn in the 1590s: a tall galleon and a Chinese junk riding at anchor side by side, chests and bales stacked on a long timber wharf, open ocean stretching away to a low line of islands.",
+      "members_src": [
+        "cptpp-gb-joins",
+        "cptpp-gb-full",
+        "cptpp-ca-about"
+      ]
+    },
+    "rcep": {
+      "key": "rcep",
+      "founded": {
+        "text": "Signed on 15 November 2020 at a virtual leaders' summit hosted by Vietnam; in force from 1 January 2022 for the first parties to ratify.",
+        "src": [
+          "rcep-nz-timeline",
+          "rcep-ap-2020"
+        ]
+      },
+      "lines": [
+        {
+          "text": "Its Chapter 12 on electronic commerce bars rules forcing firms to use local servers and bars blocking business data transfers, but leaves wide room for public-policy and security measures.",
+          "src": [
+            "rcep-register-ecom",
+            "rcep-vn-moit-ecom"
+          ]
+        },
+        {
+          "text": "Unlike the CPTPP, Chapter 12 has no source-code rule and cannot be taken to the agreement's dispute settlement; parties agreed only to talk about source code and data.",
+          "src": [
+            "rcep-vn-moit-ecom"
+          ]
+        },
+        {
+          "text": "Work on the 2027 General Review began in September 2026, with the digital economy, green transformation and fair competition named as possible new areas for an upgrade.",
+          "src": [
+            "rcep-sunstar-2026",
+            "rcep-cgtn-2026"
+          ]
+        },
+        {
+          "text": "Its main business is tariff cuts and shared rules of origin across a market of over two billion people, with a push to help small firms use the agreement.",
+          "src": [
+            "rcep-star-summit-2025",
+            "rcep-sunstar-2026"
+          ]
+        },
+        {
+          "text": "In September 2026 ministers set up an accession working group for Bangladesh, Chile, Hong Kong (China) and Sri Lanka, and noted Uruguay's February 2026 interest.",
+          "src": [
+            "rcep-sunstar-2026",
+            "rcep-cgtn-2026"
+          ]
+        },
+        {
+          "text": "India negotiated but dropped out before signing amid domestic opposition, and the United States is not a member; Myanmar's place remains disputed by some members.",
+          "src": [
+            "rcep-ap-2020",
+            "rcep-ap-myanmar"
+          ]
+        }
+      ],
+      "latest": {
+        "kicker": "27 October 2025 · Kuala Lumpur, Malaysia",
+        "title": "Kuala Lumpur (5th RCEP Leaders' Summit)",
+        "lines": [
+          {
+            "text": "Malaysia hosted the first gathering of RCEP leaders since the agreement was signed online five years earlier during the pandemic.",
+            "src": [
+              "rcep-star-summit-2025"
+            ]
+          },
+          {
+            "text": "Leaders told officials to speed up acceptance of Hong Kong, Sri Lanka, Chile and Bangladesh, and to set up an effective RCEP Secretariat.",
+            "src": [
+              "rcep-portcalls-2025",
+              "rcep-star-summit-2025"
+            ]
+          },
+          {
+            "text": "They named digital transformation and supply-chain vulnerabilities as challenges, and began preparing the 2027 General Review.",
+            "src": [
+              "rcep-portcalls-2025"
+            ]
+          }
+        ]
+      },
+      "changes": [
+        {
+          "text": "No country has joined or left since 2022. The agreement entered into force for the Philippines on 2 June 2023.",
+          "src": [
+            "rcep-star-ph-2023"
+          ]
+        },
+        {
+          "text": "Myanmar signed, but New Zealand said in 2022 it would not recognise Myanmar's ratification after the military takeover, and that the agreement does not apply between them at this time.",
+          "src": [
+            "rcep-ap-myanmar"
+          ]
+        }
+      ],
+      "place": "A crowded river-mouth port in Southeast Asia in the 1590s: Chinese junks, slender outrigger prahus and a Japanese trading ship moored together beside teak warehouses on stilts, sacks of pepper and bolts of silk stacked on the landing.",
+      "members_src": [
+        "rcep-ap-2020",
+        "rcep-star-summit-2025"
+      ]
+    },
+    "usmca": {
+      "key": "usmca",
+      "founded": {
+        "text": "Signed by the three leaders in Buenos Aires on 30 November 2018, at the G20; in force on 1 July 2020, replacing NAFTA.",
+        "src": [
+          "usmca-ap-2018",
+          "usmca-ustr-eif",
+          "usmca-ustr-page"
+        ]
+      },
+      "lines": [
+        {
+          "text": "Chapter 19 on digital trade bans duties on electronic transmissions, bars data-localisation rules and forced disclosure of source code or algorithms, and protects free cross-border data transfer.",
+          "src": [
+            "usmca-ca-ch19"
+          ]
+        },
+        {
+          "text": "It also limits platforms' liability for content their users post, a provision Mexico was given three years to apply, and asks governments to publish open data in machine-readable form.",
+          "src": [
+            "usmca-ca-ch19"
+          ]
+        },
+        {
+          "text": "Canada saw the 2026 review as a chance to adapt it to digital trade, AI and energy; in June 2025 it dropped its digital services tax to restart US talks.",
+          "src": [
+            "usmca-ca-review",
+            "usmca-ca-dst"
+          ]
+        },
+        {
+          "text": "Since 2025 the United States has put tariffs on its partners, mostly sparing goods that meet USMCA rules of origin, while sector tariffs on steel, aluminium and autos apply regardless.",
+          "src": [
+            "usmca-ap-2025",
+            "usmca-ca-tci"
+          ]
+        },
+        {
+          "text": "The US Supreme Court struck down the emergency-powers tariffs in February 2026; in August the US put 50% tariffs on Canadian goods with no USMCA exemption, and Canada answered dollar-for-dollar.",
+          "src": [
+            "usmca-ap-scotus",
+            "usmca-cov-338",
+            "usmca-ca-counter"
+          ]
+        },
+        {
+          "text": "Talks have split: the United States and Mexico have held bilateral rounds on autos, steel, labour and e-payments, while Canada suspended talks in August 2026 over terms it called unacceptable.",
+          "src": [
+            "usmca-ustr-mx-march",
+            "usmca-ustr-mx-july",
+            "usmca-ca-counter"
+          ]
+        }
+      ],
+      "latest": {
+        "kicker": "1 July 2026 · online",
+        "title": "First USMCA joint review (Free Trade Commission, online)",
+        "lines": [
+          {
+            "text": "The three parties' trade ministers met virtually for the first six-year joint review, and the United States did not agree to renew the agreement in its current form.",
+            "src": [
+              "usmca-ustr-review"
+            ]
+          },
+          {
+            "text": "The agreement remains fully in force until 2036, and Canada said it would keep working with both partners on bilateral and trilateral tracks.",
+            "src": [
+              "usmca-ca-advisory"
+            ]
+          },
+          {
+            "text": "A third US–Mexico round followed in Mexico City in late July, with a fourth set for Washington in September 2026.",
+            "src": [
+              "usmca-ustr-review",
+              "usmca-ustr-mx-july"
+            ]
+          }
+        ]
+      },
+      "changes": [
+        {
+          "text": "No change in members. At the first joint review on 1 July 2026 the United States did not agree to renew the agreement, which stays in force until 2036.",
+          "src": [
+            "usmca-ustr-review",
+            "usmca-ca-advisory"
+          ]
+        }
+      ],
+      "place": "The silver road north from Mexico City in the 1590s: a dusty mule track crossing a high plain toward a stone waystation, ox-carts loaded with silver bars and bales of cloth standing in its yard, blue mountains on the horizon.",
+      "members_src": [
+        "usmca-ustr-page",
+        "usmca-ap-2018"
+      ]
+    },
+    "efta": {
+      "key": "efta",
+      "founded": {
+        "text": "1960, by the Stockholm Convention (the EFTA Convention); replaced by the Vaduz Agreement, signed 21 June 2001 and in force from 1 June 2002.",
+        "src": [
+          "efta-seco"
+        ]
+      },
+      "lines": [
+        {
+          "text": "In 2021 EFTA finalised a model chapter on e-commerce, which it seeks to include in its future free trade agreements.",
+          "src": [
+            "efta-ar2021"
+          ]
+        },
+        {
+          "text": "EFTA and Singapore signed a Digital Economy Agreement in Bern on 25 September 2025; it entered into force for Norway and Singapore on 1 March 2026.",
+          "src": [
+            "efta-dea-sign",
+            "efta-sg-page"
+          ]
+        },
+        {
+          "text": "The Singapore agreement covers cross-border data flows, source code, cybersecurity and digital identities, and its AI article backs cooperation and risk-based, interoperable frameworks.",
+          "src": [
+            "efta-dea-text"
+          ]
+        },
+        {
+          "text": "Its main business is trade: the India TEPA took effect on 1 October 2025, and FTAs with Mercosur (16 September 2025) and Viet Nam (18 October 2026) were signed.",
+          "src": [
+            "efta-tepa",
+            "efta-mercosur-news",
+            "efta-vietnam"
+          ]
+        },
+        {
+          "text": "In June 2026 ministers named Canada, Mexico and Korea as priorities for modernising agreements and sought structured dialogue with the CPTPP.",
+          "src": [
+            "efta-comm2026"
+          ]
+        },
+        {
+          "text": "The four do not always move together: Switzerland is outside the EEA, and Iceland, Liechtenstein and Switzerland had yet to ratify the Singapore digital agreement.",
+          "src": [
+            "efta-eea",
+            "efta-sg-page"
+          ]
+        }
+      ],
+      "latest": {
+        "kicker": "22 June 2026 · Reykjavík, Iceland",
+        "title": "Reykjavík",
+        "lines": [
+          {
+            "text": "Chaired by Iceland's foreign minister, Þorgerður Katrín Gunnarsdóttir, ministers welcomed the Mercosur FTA, the Singapore Digital Economy Agreement and the India TEPA's entry into force.",
+            "src": [
+              "efta-comm2026"
+            ]
+          },
+          {
+            "text": "With Viet Nam's deputy trade minister they announced the conclusion of FTA talks, and Iceland, Norway and Switzerland signed updated agricultural agreements with Palestine.",
+            "src": [
+              "efta-comm2026",
+              "efta-palestine"
+            ]
+          },
+          {
+            "text": "Ministers urged swift incorporation of EEA-relevant EU acts and heard an update on Switzerland's Bilateral Agreements III package with the EU.",
+            "src": [
+              "efta-comm2026"
+            ]
+          }
+        ]
+      },
+      "changes": "No joiners or leavers since 2022.",
+      "place": "A timber-gabled merchants' wharf in a northern fjord harbour, stockfish drying on wooden racks, a fluyt and small trading ships at anchor, snow-capped mountains and a high mule road across a pass behind.",
+      "members_src": [
+        "efta-seco",
+        "efta-comm2026"
+      ]
+    },
+    "eea": {
+      "key": "eea",
+      "founded": {
+        "text": "EEA Agreement signed at Oporto, Portugal, in 1992; in force 1 January 1994; Liechtenstein a full participant from 1995.",
+        "src": [
+          "eea-history",
+          "eea-efta-eea"
+        ]
+      },
+      "lines": [
+        {
+          "text": "The GDPR was incorporated by EEA Joint Committee Decision 154/2018, adopted on 6 July 2018, and entered into force in the EEA on 20 July 2018.",
+          "src": [
+            "eea-gdpr"
+          ]
+        },
+        {
+          "text": "The AI Act, adopted by the EU on 13 June 2024, was still listed in November 2026 as under scrutiny by the EEA EFTA States.",
+          "src": [
+            "eea-aiact"
+          ]
+        },
+        {
+          "text": "For the Data Act, a draft Joint Committee decision was sent to the Commission on 6 November 2026; it awaited adoption.",
+          "src": [
+            "eea-dataact"
+          ]
+        },
+        {
+          "text": "On 17 November 2026 the EEA Council stressed incorporating the AI Act and the upcoming Digital Services and Digital Markets Acts, and welcomed the EU's Digital Omnibus on AI.",
+          "src": [
+            "eea-council63"
+          ]
+        },
+        {
+          "text": "Its main business is one rulebook for 30 states: an EU act binds Iceland, Liechtenstein and Norway only after a Joint Committee decision and, where needed, parliamentary approval.",
+          "src": [
+            "eea-eealaw",
+            "eea-council63"
+          ]
+        },
+        {
+          "text": "In November 2026 the Council said the backlog of acts awaiting incorporation \"remains high\", and regretted the mackerel stock's deterioration with no agreed sharing deal among coastal states.",
+          "src": [
+            "eea-council63"
+          ]
+        }
+      ],
+      "latest": {
+        "kicker": "17 November 2026 · Brussels, Belgium",
+        "title": "Brussels",
+        "lines": [
+          {
+            "text": "The 63rd EEA Council, chaired by Liechtenstein's Sabine Monauni, held an orientation debate on harnessing digitalisation for the Internal Market's competitiveness and growth.",
+            "src": [
+              "eea-council63",
+              "eea-council63-news"
+            ]
+          },
+          {
+            "text": "It took note of the Tech Sovereignty package and Digital Networks Act, and acknowledged the Digital Omnibus folding data rules into a single new Data Act.",
+            "src": [
+              "eea-council63"
+            ]
+          },
+          {
+            "text": "Members condemned Russia's attacks on Ukraine's civilian and energy infrastructure; the next EEA Council is planned for spring 2027.",
+            "src": [
+              "eea-council63",
+              "eea-council63-news"
+            ]
+          }
+        ]
+      },
+      "changes": "No joiners or leavers since 2022; the EEA counts 30 states (27 EU members plus Iceland, Liechtenstein and Norway).",
+      "place": "A broad river crossing below a walled trading town: a stone bridge and toll-house where carts and river barges pass, bales and barrels from north and south stacked together on one quay.",
+      "members_src": [
+        "eea-efta-eea",
+        "eea-eurostat",
+        "eea-council63"
+      ]
+    },
+    "nato": {
+      "key": "nato",
+      "founded": {
+        "text": "4 April 1949, when twelve countries signed the North Atlantic Treaty in Washington, D.C.",
+        "src": [
+          "nato-treaty"
+        ]
+      },
+      "lines": [
+        {
+          "text": "NATO's AI Strategy (22 October 2021) set six Principles of Responsible Use, among them lawfulness, accountability, explainability, governability and bias mitigation.",
+          "src": [
+            "nato-ai21"
+          ]
+        },
+        {
+          "text": "The revised AI Strategy of 10 July 2024 aims to speed AI adoption, improve interoperability and guard against adversarial AI use, including disinformation.",
+          "src": [
+            "nato-ai24"
+          ]
+        },
+        {
+          "text": "DIANA, agreed at Brussels in 2021, runs dual-use technology challenges from London, with about 16 accelerator sites and over 200 test centres; ten challenges ran in 2025.",
+          "src": [
+            "nato-diana"
+          ]
+        },
+        {
+          "text": "The NATO Innovation Fund, a €1 billion venture fund backed by 24 Allies, invests in deep technology for defence, security and resilience.",
+          "src": [
+            "nato-nif"
+          ]
+        },
+        {
+          "text": "At The Hague in June 2025 Allies pledged 5% of GDP a year on defence by 2035: at least 3.5% on core needs, up to 1.5% on resilience.",
+          "src": [
+            "nato-hague"
+          ]
+        },
+        {
+          "text": "Spain said it had secured an exemption and would spend 2.1% of GDP; at Ankara President Trump again criticised Spain's spending and renewed his talk of annexing Greenland.",
+          "src": [
+            "nato-ap-spain",
+            "nato-ac-ankara"
+          ]
+        }
+      ],
+      "latest": {
+        "kicker": "7–8 July 2026 · Ankara, Türkiye",
+        "title": "Ankara",
+        "lines": [
+          {
+            "text": "The Ankara Summit Declaration reaffirmed Article 5 and the Hague spending commitment, noting European Allies and Canada raised core defence investment by over $139 billion in 2025.",
+            "src": [
+              "nato-ankara"
+            ]
+          },
+          {
+            "text": "Allies named \"powerful AI models\" and an interoperable transatlantic warfighting cloud as priorities, endorsed an Innovation Scale-Up Package and launched a NATO Front Door for Industry.",
+            "src": [
+              "nato-ankara",
+              "nato-ankov"
+            ]
+          },
+          {
+            "text": "Allies pledged €70 billion of military support for Ukraine in 2026 and over $50 billion in new procurement; Albania is expected to host the next summit.",
+            "src": [
+              "nato-ankara",
+              "nato-ac-ankara"
+            ]
+          }
+        ]
+      },
+      "changes": [
+        {
+          "text": "Finland joined in 2023 and Sweden in 2024, bringing the Alliance to 32 members.",
+          "src": [
+            "nato-members"
+          ]
+        }
+      ],
+      "place": "A North Atlantic harbour mouth at dusk, a chain of signal beacons burning on the headlands one after another, warships riding at anchor behind a boom across the channel.",
+      "members_src": [
+        "nato-members"
+      ]
+    },
+    "five-eyes": {
+      "key": "five-eyes",
+      "founded": {
+        "text": "1946: the British–US communications intelligence agreement, later UKUSA, signed on 5 March 1946; Canada joined in 1949, Australia and New Zealand in 1956.",
+        "src": [
+          "five-eyes-gchq"
+        ]
+      },
+      "lines": [
+        {
+          "text": "On 15 April 2024 the NSA's AI Security Center, with partner agencies from all five countries, issued the joint guidance \"Deploying AI Systems Securely\".",
+          "src": [
+            "five-eyes-cisa-2024"
+          ]
+        },
+        {
+          "text": "In May 2025 \"AI Data Security\" set out risks from data supply chains, poisoned data and data drift; its named authors are US, Australian, New Zealand and UK agencies.",
+          "src": [
+            "five-eyes-aidata",
+            "five-eyes-cisa-2025"
+          ]
+        },
+        {
+          "text": "On 1 May 2026 cyber agencies of all five countries published \"Careful Adoption of Agentic AI Services\".",
+          "src": [
+            "five-eyes-ncscnz-agentic"
+          ]
+        },
+        {
+          "text": "At Sydney in August 2026 ministers made AI and national security a priority, including timely access to frontier models and which models may need extra government scrutiny.",
+          "src": [
+            "five-eyes-fcm2026"
+          ]
+        },
+        {
+          "text": "Its core is signals intelligence: the UK and US signed in 1946, Canada joined in 1949, and Australia and New Zealand in 1956.",
+          "src": [
+            "five-eyes-gchq"
+          ]
+        },
+        {
+          "text": "Partners have differed: in August 2025 the US said Britain had dropped an Apple encryption \"back door\" demand, and Britain reportedly paused Caribbean boat intelligence over US strikes.",
+          "src": [
+            "five-eyes-aljazeera-apple",
+            "five-eyes-rnz-cnn"
+          ]
+        }
+      ],
+      "latest": {
+        "kicker": "25–26 August 2026 · Sydney, Australia",
+        "title": "Sydney",
+        "lines": [
+          {
+            "text": "Home affairs, interior and security ministers met under Australia's chair, setting priorities on state threats, terrorism, major-event security, organised crime, and AI and national security.",
+            "src": [
+              "five-eyes-fcm2026"
+            ]
+          },
+          {
+            "text": "They recognised private and secure communications while holding that \"lawful access to data remains essential\" for serious crime investigations.",
+            "src": [
+              "five-eyes-fcm2026"
+            ]
+          },
+          {
+            "text": "They prepared for the 2028 and 2032 Olympic Games, including counter-drone and counter-intelligence work, and targeted online scam centres and synthetic drugs.",
+            "src": [
+              "five-eyes-fcm2026"
+            ]
+          }
+        ]
+      },
+      "changes": "No joiners or leavers since 2022.",
+      "place": "A candlelit cipher room high in a stone tower above a grey sea: intercepted letters, a heated knife lifting a wax seal, cipher wheels, quills and a chart of distant coasts.",
+      "members_src": [
+        "five-eyes-canada",
+        "five-eyes-gchq",
+        "five-eyes-fcm2026"
+      ]
+    },
+    "aukus": {
+      "key": "aukus",
+      "founded": {
+        "text": "15 September 2021, by a joint leaders' statement of Australia, the United Kingdom and the United States.",
+        "src": [
+          "aukus-2021"
+        ]
+      },
+      "lines": [
+        {
+          "text": "Pillar II covers eight areas: undersea capabilities, quantum, artificial intelligence and autonomy, advanced cyber, hypersonic and counter-hypersonic capabilities, electronic warfare, innovation and information sharing.",
+          "src": [
+            "aukus-2022"
+          ]
+        },
+        {
+          "text": "Its AI work runs through RAAIT, Resilient and Autonomous Artificial Intelligence Technologies: trials in the UK in April 2023 and in Australia, testing autonomous vehicles against electronic attack.",
+          "src": [
+            "aukus-raait"
+          ]
+        },
+        {
+          "text": "In May 2026 ministers named the first Pillar II signature project, payloads and systems for uncrewed undersea vehicles, delivering from 2027, and agreed to narrow export-licence exclusions.",
+          "src": [
+            "aukus-dmm26",
+            "aukus-navalnews"
+          ]
+        },
+        {
+          "text": "Under Pillar I, Australia is now to acquire three in-service Virginia-class submarines, and a rotational UK and US submarine force at HMAS Stirling begins in 2027.",
+          "src": [
+            "aukus-dmm26"
+          ]
+        },
+        {
+          "text": "A Pentagon review announced in June 2025 concluded in December 2025, finding ways to put AUKUS on the \"strongest possible footing\"; Britain declared \"Our reviews are done.\"",
+          "src": [
+            "aukus-reuters",
+            "aukus-ukdec25"
+          ]
+        },
+        {
+          "text": "The May 2026 statement left out the earlier option of two more Virginia-class boats and gave no new delivery timeline, leaving open questions on Pillar I.",
+          "src": [
+            "aukus-navalnews"
+          ]
+        }
+      ],
+      "latest": {
+        "kicker": "30 May 2026 · Singapore",
+        "title": "Singapore",
+        "lines": [
+          {
+            "text": "Defence ministers Richard Marles, Pete Hegseth and John Healey met at the US Embassy in Singapore, the most recent trilateral AUKUS meeting found.",
+            "src": [
+              "aukus-dmm26"
+            ]
+          },
+          {
+            "text": "They launched the first Pillar II signature project, on uncrewed undersea vehicles, with delivery from 2027.",
+            "src": [
+              "aukus-dmm26"
+            ]
+          },
+          {
+            "text": "They finalised arrangements for Submarine Rotational Force–West in 2027 and switched Australia's Virginia-class purchase to three in-service boats.",
+            "src": [
+              "aukus-dmm26",
+              "aukus-navalnews"
+            ]
+          }
+        ]
+      },
+      "changes": [],
+      "place": "A royal dockyard on a tidal river in the 1580s: a great hull rising on the stocks in a dry dock, with a cartographer's and instrument-maker's bench of compasses, astrolabes and sounding leads beside it.",
+      "members_src": [
+        "aukus-2021",
+        "aukus-dmm26"
+      ]
+    },
+    "quad": {
+      "key": "quad",
+      "founded": {
+        "text": "2004, when the four first came together to send help after the Indian Ocean tsunami; leaders have met at summits since March 2021.",
+        "src": [
+          "quad-wilm",
+          "quad-2021"
+        ]
+      },
+      "lines": [
+        {
+          "text": "The Critical and Emerging Technology Working Group, launched at the March 2021 summit, coordinates on technology standards, telecoms supplier diversity and critical technology supply chains.",
+          "src": [
+            "quad-2021"
+          ]
+        },
+        {
+          "text": "At Wilmington in September 2024 leaders signed a memorandum for a Semiconductor Supply Chains Contingency Network and pledged the Pacific's first Open RAN, in Palau.",
+          "src": [
+            "quad-wilm"
+          ]
+        },
+        {
+          "text": "Foreign ministers in Atlanta on 31 October 2026 pledged over $85 million for trusted AI across the Indo-Pacific and an effort to spot semiconductor supply-chain weaknesses early.",
+          "src": [
+            "quad-air",
+            "quad-reuters-atl"
+          ]
+        },
+        {
+          "text": "Manila's leaders launched a Quad Super Intelligence Accelerator for trusted AI access; \"Super Intelligence\" is the US term, meaning AI for Australia, India and Japan.",
+          "src": [
+            "quad-manila"
+          ]
+        },
+        {
+          "text": "India's 2025 leaders' summit never took place amid diplomatic tensions, and by May 2026 the grouping was described as \"essentially leaderless at the top level\".",
+          "src": [
+            "quad-aj",
+            "quad-wilm"
+          ]
+        },
+        {
+          "text": "Its 2026 statements opposed economic coercion and \"arbitrary export restrictions\" without naming China.",
+          "src": [
+            "quad-reuters-atl",
+            "quad-manila"
+          ]
+        }
+      ],
+      "latest": {
+        "kicker": "17 November 2026 · Manila, Philippines",
+        "title": "Manila",
+        "lines": [
+          {
+            "text": "President Trump and Prime Ministers Albanese, Modi and Takaichi met in Manila, their first leaders' summit since Wilmington in September 2024.",
+            "src": [
+              "quad-manila",
+              "quad-aj"
+            ]
+          },
+          {
+            "text": "They launched the Super Intelligence Accelerator, enhanced cybersecurity cooperation, undersea and electricity cable work, and a maritime surveillance collaboration with a first P-8 and P-3C exercise in 2027.",
+            "src": [
+              "quad-manila"
+            ]
+          },
+          {
+            "text": "An inaugural Quad Business Leaders' Forum is planned for early 2027; the joint release names no host for the next leaders' summit.",
+            "src": [
+              "quad-manila"
+            ]
+          }
+        ]
+      },
+      "changes": [],
+      "place": "Four ocean-going ships, of four different builds, converging under full sail on open blue water off a monsoon coast, a lone lighthouse on a headland marking safe passage.",
+      "members_src": [
+        "quad-wilm",
+        "quad-manila"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "key": "g20-cfr",
+      "label": "Council on Foreign Relations: What Does the G20 Do? (backgrounder)",
+      "href": "https://www.cfr.org/backgrounder/what-does-g20-do"
+    },
+    {
+      "key": "g20-tsukuba",
+      "label": "G20 Information Centre: G20 Ministerial Statement on Trade and Digital Economy, Tsukuba (9 June 2019)",
+      "href": "https://g20.utoronto.ca/2019/2019-g20-trade.html"
+    },
+    {
+      "key": "g20-delhi",
+      "label": "G20 Information Centre: G20 New Delhi Leaders' Declaration (9 September 2023)",
+      "href": "https://g20.utoronto.ca/2023/230909-declaration.html"
+    },
+    {
+      "key": "g20-rio",
+      "label": "G20 Information Centre: G20 Rio de Janeiro Leaders' Declaration (18 November 2024)",
+      "href": "https://g20.utoronto.ca/2024/241118-declaration.html"
+    },
+    {
+      "key": "g20-aitf",
+      "label": "G20 Information Centre: Chair's Statement, AI Task Force on Artificial Intelligence, Data Governance and Innovation for Sustainable Development, Cape Town (30 September 2025)",
+      "href": "https://g20.utoronto.ca/2025/250930-ai-taskforce.html"
+    },
+    {
+      "key": "g20-jhb",
+      "label": "G20 Information Centre: G20 South Africa Summit Leaders' Declaration, Johannesburg (22 November 2025)",
+      "href": "https://g20.utoronto.ca/2025/251122-declaration.html"
+    },
+    {
+      "key": "g20-sanews",
+      "label": "SAnews (South African Government News Agency): G20 Leaders' Summit declaration 'revolutionary' for Africa, Global South (22 November 2025)",
+      "href": "https://www.sanews.gov.za/south-africa/g20-leaders-summit-declaration-revolutionary-africa-global-south"
+    },
+    {
+      "key": "g20-ap",
+      "label": "AP via PBS NewsHour: Trump says he's barring South Africa from participating in next year's G20 summit (26 November 2025)",
+      "href": "https://www.pbs.org/newshour/politics/trump-says-hes-barring-south-africa-from-participating-in-next-years-g20-summit"
+    },
+    {
+      "key": "g20-atl",
+      "label": "Atlantic Council: The G20 is moving forward on global AI governance, and the US risks being left out (2 December 2025)",
+      "href": "https://www.atlanticcouncil.org/blogs/new-atlanticist/the-g20-is-moving-forward-on-global-ai-governance-and-the-us-risks-being-left-out/"
+    },
+    {
+      "key": "g20-state",
+      "label": "US Department of State (via G20 Information Centre): The United States assumes the G20 Presidency (1 December 2025)",
+      "href": "https://g20.utoronto.ca/2026/251201-us-assumes-presidency.html"
+    },
+    {
+      "key": "g20-cfr2",
+      "label": "Council on Foreign Relations: The U.S. G20 Presidency, a Narrow Agenda in 2026 (19 December 2025)",
+      "href": "https://www.cfr.org/articles/us-g20-presidency-narrow-agenda-2026"
+    },
+    {
+      "key": "g20-cbs",
+      "label": "CBS News: Trump announces plans to host 2026 G20 summit at his Doral resort (5 September 2025)",
+      "href": "https://www.cbsnews.com/news/trump-g20-summit-2026-doral-resort-florida"
+    },
+    {
+      "key": "nato-treaty",
+      "label": "NATO: The North Atlantic Treaty / Collective defence and Article 5",
+      "href": "https://www.nato.int/cps/en/natohq/topics_110496.htm"
+    },
+    {
+      "key": "nato-members",
+      "label": "NATO: Member countries",
+      "href": "https://www.nato.int/cps/en/natohq/topics_52044.htm"
+    },
+    {
+      "key": "nato-ai21",
+      "label": "NATO: Summary of the NATO Artificial Intelligence Strategy (22 October 2021)",
+      "href": "https://www.nato.int/cps/en/natohq/official_texts_187617.htm"
+    },
+    {
+      "key": "nato-ai24",
+      "label": "NATO: Summary of NATO's revised Artificial Intelligence Strategy (10 July 2024)",
+      "href": "https://www.nato.int/cps/en/natohq/official_texts_227237.htm"
+    },
+    {
+      "key": "nato-diana",
+      "label": "NATO: Defence Innovation Accelerator for the North Atlantic (DIANA)",
+      "href": "https://www.nato.int/cps/en/natohq/topics_216199.htm"
+    },
+    {
+      "key": "nato-nif",
+      "label": "NATO Innovation Fund: About",
+      "href": "https://www.nif.fund/about/"
+    },
+    {
+      "key": "nato-hague",
+      "label": "NATO: The Hague Summit Declaration (25 June 2025)",
+      "href": "https://www.nato.int/cps/en/natohq/official_texts_236705.htm"
+    },
+    {
+      "key": "nato-ap-spain",
+      "label": "AP via News4JAX: Spain reaches deal with NATO ahead of summit to be excluded from 5% defense spending goal (22 June 2025)",
+      "href": "https://www.news4jax.com/news/world/2025/06/22/spain-reaches-deal-with-nato-ahead-of-summit-to-be-excluded-from-5-defense-spending-goal/"
+    },
+    {
+      "key": "nato-ankara",
+      "label": "NATO: The Ankara Summit Declaration (8 July 2026)",
+      "href": "https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2026/07/08/the-ankara-summit-declaration"
+    },
+    {
+      "key": "nato-ankov",
+      "label": "NATO: Overview, 2026 NATO Summit in Ankara (7–8 July 2026)",
+      "href": "https://www.nato.int/en/news-and-events/events/2026/07/overview---2026-nato-summit-in-ankara-"
+    },
+    {
+      "key": "nato-ac-ankara",
+      "label": "Atlantic Council: Eleven takeaways from the NATO Summit in Ankara (9 July 2026)",
+      "href": "https://www.atlanticcouncil.org/?p=934228"
+    },
+    {
+      "key": "quad-2021",
+      "label": "The White House (archived): Fact Sheet, Quad Summit (12 March 2021)",
+      "href": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2021/03/12/fact-sheet-quad-summit/"
+    },
+    {
+      "key": "quad-wilm",
+      "label": "The White House (archived): The Wilmington Declaration, Joint Statement from the Leaders of Australia, India, Japan and the United States (21 September 2024)",
+      "href": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2024/09/21/the-wilmington-declaration-joint-statement-from-the-leaders-of-australia-india-japan-and-the-united-states"
+    },
+    {
+      "key": "quad-aj",
+      "label": "Al Jazeera: As Trump woos China, the Quad grouping drifts towards irrelevance (26 May 2026)",
+      "href": "https://www.aljazeera.com/news/2026/5/26/as-trump-woos-china-the-quad-alliance-drifts-toward-irrelevance"
+    },
+    {
+      "key": "quad-reuters-atl",
+      "label": "Reuters via Devdiscourse: Indo-Pacific Quad ministers work on supply chains, denounce arbitrary export restrictions (31 October 2026)",
+      "href": "https://www.devdiscourse.com/article/international/4000193-indo-pacific-quad-ministers-work-on-supply-chains-denounce-arbitrary-export-restrictions"
+    },
+    {
+      "key": "quad-air",
+      "label": "News On AIR (All India Radio): Quad ministers pledge over $85 million to support trusted AI across Indo-Pacific (31 October 2026)",
+      "href": "https://newsonair.gov.in/quad-ministers-pledge-over-85-million-to-support-trusted-ai-across-indo-pacific/"
+    },
+    {
+      "key": "quad-manila",
+      "label": "Prime Minister of Australia: Quad Leaders' Summit Joint Press Release, Manila (17 November 2026)",
+      "href": "https://www.pm.gov.au/media/quad-leaders-summit-joint-press-release"
+    },
+    {
+      "key": "aukus-2021",
+      "label": "The White House (archived): Joint Leaders Statement on AUKUS (15 September 2021)",
+      "href": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2021/09/15/joint-leaders-statement-on-aukus/"
+    },
+    {
+      "key": "aukus-2022",
+      "label": "The White House (archived): Fact Sheet, Implementation of the Australia–United Kingdom–United States Partnership (AUKUS) (5 April 2022)",
+      "href": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2022/04/05/fact-sheet-implementation-of-the-australia-united-kingdom-united-states-partnership-aukus/"
+    },
+    {
+      "key": "aukus-raait",
+      "label": "GOV.UK: AUKUS trial advances AI and autonomy collaboration (5 February 2024)",
+      "href": "https://www.gov.uk/government/news/aukus-trial-advances-ai-and-autonomy-collaboration"
+    },
+    {
+      "key": "aukus-reuters",
+      "label": "Reuters via The Star: US says Pentagon review sees opportunities to strengthen AUKUS submarine deal (5 December 2025)",
+      "href": "https://www.thestar.com.my/news/world/2025/12/05/us-says-pentagon-review-sees-opportunities-to-strengthen-aukus-submarine-deal"
+    },
+    {
+      "key": "aukus-ukdec25",
+      "label": "GOV.UK: UK 'all in' on AUKUS submarine and tech delivery as partnership powers full steam ahead (10 December 2025)",
+      "href": "https://www.gov.uk/government/news/uk-all-in-on-aukus-submarine-and-tech-delivery-as-partnership-powers-full-steam-ahead"
+    },
+    {
+      "key": "aukus-dmm26",
+      "label": "GOV.UK: AUKUS Defence Ministerial Joint Statement, Singapore (30 May 2026)",
+      "href": "https://www.gov.uk/government/publications/aukus-defence-ministerial-joint-statement-30-may-2026/aukus-defence-ministerial-joint-statement-30-may-2026"
+    },
+    {
+      "key": "aukus-navalnews",
+      "label": "Naval News: AUKUS partners announce changes to submarine agreement, launch joint development for underwater drone payloads (31 May 2026)",
+      "href": "https://www.navalnews.com/naval-news/2026/05/aukus-partners-announce-changes-to-submarine-agreement/"
+    },
+    {
+      "key": "cptpp-gb-10th",
+      "label": "GOV.UK: CPTPP joint ministerial statement on expansion, implementation and co-operation, 10th Commission meeting (26 June 2026)",
+      "href": "https://www.gov.uk/government/publications/cptpp-joint-ministerial-statement-from-the-10th-commission-meeting-26-june-2026/comprehensive-and-progressive-agreement-for-trans-pacific-partnership-cptpp-joint-ministerial-statement-on-expansion-implementation-and-co-operatio"
+    },
+    {
+      "key": "cptpp-gb-costarica",
+      "label": "GOV.UK: Joint ministerial statement on Costa Rica's accession process to the CPTPP (6 May 2026)",
+      "href": "https://www.gov.uk/government/publications/conclusion-of-costa-ricas-cptpp-accession-working-group/joint-ministerial-statement-on-costa-ricas-accession-process-to-the-cptpp-6-may-2026"
+    },
+    {
+      "key": "cptpp-gb-joins",
+      "label": "GOV.UK: £2 billion boost to growth as UK joins major trade group (15 December 2024)",
+      "href": "https://www.gov.uk/government/news/2-billion-boost-to-growth-as-uk-joins-major-trade-group"
+    },
+    {
+      "key": "cptpp-gb-full",
+      "label": "GOV.UK: UK secures full access to £13 trillion CPTPP trading bloc (1 September 2026)",
+      "href": "https://www.gov.uk/government/news/uk-secures-full-access-to-13-trillion-cptpp-trading-bloc"
+    },
+    {
+      "key": "cptpp-ca-commission",
+      "label": "Global Affairs Canada: Meetings of the CPTPP Commission (backgrounder)",
+      "href": "https://www.international.gc.ca/trade-commerce/trade-agreements-accords-commerciaux/agr-acc/cptpp-ptpgp/backgrounder_commission-document_information_commission.aspx?lang=eng"
+    },
+    {
+      "key": "cptpp-ca-9th",
+      "label": "Global Affairs Canada: Joint Ministerial Statement on the occasion of the Ninth Commission Meeting of the CPTPP (21 November 2025)",
+      "href": "https://www.international.gc.ca/trade-commerce/trade-agreements-accords-commerciaux/agr-acc/cptpp-ptpgp/2025-11-21-statement-declaration.aspx?lang=eng"
+    },
+    {
+      "key": "cptpp-ca-about",
+      "label": "Global Affairs Canada: About the CPTPP",
+      "href": "https://international.gc.ca/trade-commerce/trade-agreements-accords-commerciaux/agr-acc/cptpp-ptpgp/backgrounder-document_information.aspx?lang=eng"
+    },
+    {
+      "key": "cptpp-ca-ch14",
+      "label": "Global Affairs Canada: Consolidated TPP text, Chapter 14, Electronic Commerce (incorporated in the CPTPP)",
+      "href": "https://www.international.gc.ca/trade-commerce/trade-agreements-accords-commerciaux/agr-acc/tpp-ptp/text-texte/14.aspx?lang=eng"
+    },
+    {
+      "key": "cptpp-ca-ecom",
+      "label": "Global Affairs Canada: What does the CPTPP mean for electronic commerce? (2018)",
+      "href": "https://www.international.gc.ca/trade-commerce/trade-agreements-accords-commerciaux/agr-acc/cptpp-ptpgp/sectors-secteurs/electronic_commerce-commerce_electronique.aspx?lang=eng"
+    },
+    {
+      "key": "cptpp-nz-accession",
+      "label": "New Zealand MFAT: CPTPP accession",
+      "href": "https://www.mfat.govt.nz/en/trade/free-trade-agreements/free-trade-agreements-in-force/cptpp/cptpp-accession"
+    },
+    {
+      "key": "cptpp-apf-china-taiwan",
+      "label": "Asia Pacific Foundation of Canada: The CPTPP bids of China and Taiwan: issues and implications, an update (16 January 2024)",
+      "href": "https://www.asiapacific.ca/publication/cptpp-bids-of-china-and-taiwan-issues-and-implications-update"
+    },
+    {
+      "key": "cptpp-vns-hanoi",
+      "label": "Viet Nam News: Việt Nam to host CPTPP meetings to deepen trade, investment ties with EU, ASEAN (20 November 2026)",
+      "href": "https://vietnamnews.vn/economy/1804837/viet-nam-to-host-cptpp-meetings-to-deepen-trade-investment-ties-with-eu-asean.html"
+    },
+    {
+      "key": "rcep-nz-timeline",
+      "label": "New Zealand MFAT: RCEP next steps and timeline",
+      "href": "https://www.mfat.govt.nz/en/trade/free-trade-agreements/free-trade-agreements-in-force/regional-comprehensive-economic-partnership-rcep/next-steps-and-timeline"
+    },
+    {
+      "key": "rcep-ap-2020",
+      "label": "Euronews / AP: Asia-Pacific countries including China sign world's biggest trade pact (15 November 2020)",
+      "href": "https://www.euronews.com/2020/11/15/asia-pacific-countries-including-china-sign-world-s-biggest-trade-pact"
+    },
+    {
+      "key": "rcep-ap-myanmar",
+      "label": "AP (via Spectrum News): New Zealand won't engage Myanmar in largest free trade bloc (17 February 2022)",
+      "href": "https://mynews13.com/fl/orlando/ap-top-news/2022/02/17/new-zealand-wont-engage-myanmar-in-largest-free-trade-bloc"
+    },
+    {
+      "key": "rcep-star-ph-2023",
+      "label": "The Star / Xinhua: RCEP entering into force marks \"milestone\" for Philippines (2 June 2023)",
+      "href": "https://thestar.com.my/aseanplus/aseanplus-news/2023/06/02/rcep-entering-into-force-marks-milestone-for-philippines-says-official"
+    },
+    {
+      "key": "rcep-register-ecom",
+      "label": "The Register: RCEP trade pact's e-commerce chapter on data flows and localisation (16 November 2020)",
+      "href": "https://www.theregister.com/2020/11/16/regional_comprehensive_economic_partnership_data_sharing/"
+    },
+    {
+      "key": "rcep-vn-moit-ecom",
+      "label": "Viet Nam Ministry of Industry and Trade: Differences between CPTPP and RCEP agreements on the e-commerce chapter (15 September 2025)",
+      "href": "https://vntr.moit.gov.vn/news/differences-between-cptpp-and-rcep-agreements-on-e-commerce-chapter"
+    },
+    {
+      "key": "rcep-star-summit-2025",
+      "label": "The Star: 5th RCEP Leaders' Summit: a renewed commitment to Asia-Pacific cooperation (27 October 2025)",
+      "href": "https://www.thestar.com.my/news/nation/2025/10/27/5th-rcep-leaders-summit-a-renewed-commitment-to-asia-pacific-cooperation"
+    },
+    {
+      "key": "rcep-portcalls-2025",
+      "label": "PortCalls Asia: RCEP leaders order concrete steps to boost ties amid tariff volatility (October 2025)",
+      "href": "https://portcalls.com/rcep-leaders-order-concrete-steps-to-boost-ties-amid-tariff-volatility"
+    },
+    {
+      "key": "rcep-sunstar-2026",
+      "label": "SunStar: RCEP starts work on upgrade (23 September 2026)",
+      "href": "https://www.sunstar.com.ph/cebu/rcep-starts-work-on-upgrade"
+    },
+    {
+      "key": "rcep-cgtn-2026",
+      "label": "CGTN: RCEP enters new phase of expansion and upgrading (2 October 2026)",
+      "href": "https://news.cgtn.com/news/2026-10-02/RCEP-enters-new-phase-of-expansion-and-upgrading-1QTyNROvSHS/p.html"
+    },
+    {
+      "key": "rcep-star-xinhua-2026",
+      "label": "The Star / Xinhua: RCEP ministers agree to strengthen implementation, build economic resilience (23 September 2026)",
+      "href": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/09/23/rcep-ministers-agree-to-strengthen-implementation-build-economic-resilience"
+    },
+    {
+      "key": "usmca-ap-2018",
+      "label": "PBS NewsHour / AP: Trump signs new trade pact with Canada, Mexico leaders (30 November 2018)",
+      "href": "https://www.pbs.org/newshour/economy/trump-signs-new-trade-pact-with-canada-mexico-leaders"
+    },
+    {
+      "key": "usmca-ustr-eif",
+      "label": "USTR: USMCA to enter into force July 1 after United States takes final procedural steps for implementation (24 April 2020)",
+      "href": "https://ustr.gov/about-us/policy-offices/press-office/press-releases/2020/april/usmca-enter-force-july-1-after-united-states-takes-final-procedural-steps-implementation"
+    },
+    {
+      "key": "usmca-ustr-page",
+      "label": "USTR: United States-Mexico-Canada Agreement",
+      "href": "https://ustr.gov/trade-agreements/free-trade-agreements/united-states-mexico-canada-agreement"
+    },
+    {
+      "key": "usmca-ustr-review",
+      "label": "USTR: Ambassador Greer issues statement on the USMCA Joint Review (1 July 2026)",
+      "href": "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/july/ambassador-greer-issues-statement-usmca-joint-review"
+    },
+    {
+      "key": "usmca-ustr-mx-march",
+      "label": "USTR: The United States and Mexico launch review process of the USMCA (5 March 2026)",
+      "href": "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/march/united-states-and-mexico-launch-review-process-usmca"
+    },
+    {
+      "key": "usmca-ustr-mx-july",
+      "label": "USTR: Joint statement from Ambassador Jamieson Greer and Mexican Secretary of Economy Marcelo Ebrard (23 July 2026)",
+      "href": "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/july/joint-statement-ambassador-jamieson-greer-and-mexican-secretary-economy-marcelo-ebrard"
+    },
+    {
+      "key": "usmca-ca-ch19",
+      "label": "Global Affairs Canada: CUSMA text, Chapter 19, Digital Trade",
+      "href": "https://www.international.gc.ca/trade-commerce/trade-agreements-accords-commerciaux/agr-acc/cusma-aceum/text-texte/19.aspx?lang=eng"
+    },
+    {
+      "key": "usmca-ca-review",
+      "label": "Global Affairs Canada: Joint Review of the Canada-United States-Mexico Agreement (updated 29 June 2026)",
+      "href": "https://www.international.gc.ca/trade-commerce/trade-agreements-accords-commerciaux/agr-acc/cusma-aceum/joint-review-examen-conjoint.aspx?lang=eng"
+    },
+    {
+      "key": "usmca-ca-advisory",
+      "label": "Global Affairs Canada: Advisory Committee on Canada–U.S. Economic Relations meets following CUSMA Joint Review trilateral meeting (15 July 2026)",
+      "href": "https://www.canada.ca/en/global-affairs/news/2026/07/advisory-committee-on-canadaus-economic-relations-meets-following-cusma-joint-review-trilateral-meeting.html"
+    },
+    {
+      "key": "usmca-ca-tci",
+      "label": "Trade Commissioner Service (Canada): Understanding CUSMA compliance (updated 7 October 2026)",
+      "href": "https://www.tradecommissioner.gc.ca/en/market-industry-info/search-country-region/country/canada-united-states-export/us-tariffs/understanding-cusma-compliance.html"
+    },
+    {
+      "key": "usmca-ca-counter",
+      "label": "Department of Finance Canada: Canada announces targeted countermeasures and substantive support for workers and businesses in response to U.S. tariffs (25 August 2026)",
+      "href": "https://www.canada.ca/en/department-finance/news/2026/08/canada-announces-targeted-countermeasures-and-substantive-support-for-workers-and-businesses-in-response-to-us-tariffs.html"
+    },
+    {
+      "key": "usmca-ca-dst",
+      "label": "Department of Finance Canada: Canada rescinds digital services tax to advance broader trade negotiations with the United States (29 June 2025)",
+      "href": "https://www.canada.ca/en/department-finance/news/2025/06/canada-rescinds-digital-services-tax-to-advance-broader-trade-negotiations-with-the-united-states.html"
+    },
+    {
+      "key": "usmca-ap-2025",
+      "label": "Euronews / AP: Despite tough talk, most Canadian and Mexican goods dodge new Trump tariffs (6 August 2025)",
+      "href": "https://www.euronews.com/2025/08/06/despite-tough-talk-most-canadian-mexican-goods-dodge-new-trump-tariffs"
+    },
+    {
+      "key": "usmca-ap-scotus",
+      "label": "BNN Bloomberg / AP: US global tariffs struck down by Supreme Court in major rebuke of Trump's economic agenda (20 February 2026)",
+      "href": "https://www.bnnbloomberg.ca/tariffs/2026/02/21/us-global-tariffs-struck-down-by-supreme-court-in-major-rebuke-of-trumps-economic-agenda/"
+    },
+    {
+      "key": "usmca-cov-338",
+      "label": "Covington & Burling: Section 338 tariffs on Canada take effect as Canada announces retaliatory response (31 August 2026)",
+      "href": "https://www.cov.com/en/news-and-insights/insights/2026/08/section-338-tariffs-on-canada-take-effect-as-canada-announces-retaliatory-response"
+    },
+    {
+      "key": "efta-comm2026",
+      "label": "EFTA: EFTA Ministerial Meeting, Reykjavík, communiqué (22 June 2026)",
+      "href": "https://www.efta.int/sites/default/files/uploads/2026-06/26-661%20-%20EFTA%20Ministerial%20Meeting%202026%20Communique.pdf"
+    },
+    {
+      "key": "efta-palestine",
+      "label": "EFTA: Updated bilateral agricultural agreements signed with the Palestinian Authority (23 June 2026)",
+      "href": "https://www.efta.int/node/308946"
+    },
+    {
+      "key": "efta-council-june",
+      "label": "EFTA: EFTA Council meeting, Geneva (9 June 2026)",
+      "href": "https://www.efta.int/node/308696"
+    },
+    {
+      "key": "efta-seco",
+      "label": "SECO (Swiss government): European Free Trade Association (EFTA)",
+      "href": "https://www.seco.admin.ch/en/european-free-trade-association-efta"
+    },
+    {
+      "key": "efta-about",
+      "label": "EFTA: About EFTA",
+      "href": "https://www.efta.int/about-efta"
+    },
+    {
+      "key": "efta-eea",
+      "label": "EFTA: The EEA Agreement",
+      "href": "https://www.efta.int/eea"
+    },
+    {
+      "key": "efta-ar2021",
+      "label": "EFTA: Annual Report 2021 (2022)",
+      "href": "https://www.efta.int/sites/default/files/publications/Annual%20Reports/EFTA_Annual_Report_2021.pdf"
+    },
+    {
+      "key": "efta-dea-sign",
+      "label": "EFTA: EFTA and Singapore sign Digital Economy Agreement, joint communiqué (25 September 2025)",
+      "href": "https://www.efta.int/media-resources/news/efta-and-singapore-sign-digital-economy-agreement-joint-communique"
+    },
+    {
+      "key": "efta-sg-page",
+      "label": "EFTA: Free trade network, Singapore",
+      "href": "https://www.efta.int/trade-relations/free-trade-network/singapore"
+    },
+    {
+      "key": "efta-dea-text",
+      "label": "EFTA: EFTA–Singapore Digital Economy Agreement, legal text (2025)",
+      "href": "https://www.efta.int/sites/default/files/documents/legal-texts/free-trade-relations/singapore/EFTA-SG%20-%20Digital%20Economy%20Agreement.pdf"
+    },
+    {
+      "key": "efta-tepa",
+      "label": "EFTA: EFTA–India Trade and Economic Partnership Agreement enters into force, joint communiqué (1 October 2025)",
+      "href": "https://www.efta.int/media-resources/news/efta-india-trade-and-economic-partnership-agreement-enters-force-joint"
+    },
+    {
+      "key": "efta-mercosur-news",
+      "label": "EFTA: EFTA and MERCOSUR sign Free Trade Agreement, joint communiqué (16 September 2025)",
+      "href": "https://www.efta.int/media-resources/news/efta-and-mercosur-sign-free-trade-agreement-joint-communique"
+    },
+    {
+      "key": "efta-vietnam",
+      "label": "EFTA: EFTA and Viet Nam sign Free Trade Agreement (18 October 2026)",
+      "href": "https://www.efta.int/media-resources/news/efta-and-viet-nam-sign-free-trade-agreement"
+    },
+    {
+      "key": "eea-efta-eea",
+      "label": "EFTA: The EEA Agreement",
+      "href": "https://www.efta.int/eea"
+    },
+    {
+      "key": "eea-history",
+      "label": "EFTA: History of EFTA",
+      "href": "https://www.efta.int/about-efta/history"
+    },
+    {
+      "key": "eea-eealaw",
+      "label": "EFTA: How EU law becomes EEA law",
+      "href": "https://www.efta.int/eealaw"
+    },
+    {
+      "key": "eea-gdpr",
+      "label": "EFTA: General Data Protection Regulation (GDPR) entered into force in the EEA (20 July 2018)",
+      "href": "https://www.efta.int/media-resources/news/general-data-protection-regulation-gdpr-entered-force-eea"
+    },
+    {
+      "key": "eea-aiact",
+      "label": "EFTA EEA-Lex: Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+      "href": "https://www.efta.int/eea-lex/32024R1689"
+    },
+    {
+      "key": "eea-dataact",
+      "label": "EFTA EEA-Lex: Regulation (EU) 2023/2854 (Data Act)",
+      "href": "https://www.efta.int/eea-lex/32023R2854"
+    },
+    {
+      "key": "eea-council63",
+      "label": "Council of the EEA: Conclusions of the 63rd meeting of the EEA Council, Brussels (17 November 2026)",
+      "href": "https://data.consilium.europa.eu/doc/document/ST-1608-2026-REV-1/en/pdf"
+    },
+    {
+      "key": "eea-council63-news",
+      "label": "EFTA: 63rd meeting of the EEA Council (17 November 2026)",
+      "href": "https://www.efta.int/node/310112"
+    },
+    {
+      "key": "eea-eurostat",
+      "label": "Eurostat: Glossary, European Union (EU)",
+      "href": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:European_Union_(EU)"
+    },
+    {
+      "key": "five-eyes-gchq",
+      "label": "GCHQ: A brief history of UKUSA",
+      "href": "https://www.gchq.gov.uk/information/brief-history-of-ukusa"
+    },
+    {
+      "key": "five-eyes-canada",
+      "label": "Public Safety Canada: International forums, Five Country Ministerial and Five Eyes",
+      "href": "https://www.passengerprotect-protectiondespassagers.gc.ca/cnt/ntnl-scrt/fv-cntry-mnstrl-en.aspx"
+    },
+    {
+      "key": "five-eyes-cisa-2024",
+      "label": "CISA: Joint Guidance on Deploying AI Systems Securely (15 April 2024)",
+      "href": "https://cisa.gov/news-events/alerts/2024/04/15/joint-guidance-deploying-ai-systems-securely"
+    },
+    {
+      "key": "five-eyes-aidata",
+      "label": "NSA AISC and partners: AI Data Security, joint cybersecurity information sheet (May 2025)",
+      "href": "https://www.ic3.gov/CSA/2025/250522.pdf"
+    },
+    {
+      "key": "five-eyes-cisa-2025",
+      "label": "CISA: New Best Practices Guide for Securing AI Data Released (22 May 2025)",
+      "href": "https://www.cisa.gov/news-events/alerts/2025/05/22/new-best-practices-guide-securing-ai-data-released"
+    },
+    {
+      "key": "five-eyes-ncscnz-agentic",
+      "label": "NCSC New Zealand: Careful Adoption of Agentic AI Services, joint guidance (1 May 2026)",
+      "href": "https://www.ncsc.govt.nz/protect-your-organisation/careful-adoption-of-agentic-ai-services/"
+    },
+    {
+      "key": "five-eyes-fcm2026",
+      "label": "UK Government: Five Country Ministerial communiqué 2026, Sydney (26 August 2026)",
+      "href": "https://www.gov.uk/government/publications/five-country-ministerial-communique-2026/five-country-ministerial-communique-2026"
+    },
+    {
+      "key": "five-eyes-aljazeera-apple",
+      "label": "Al Jazeera: UK agrees to drop mandate for Apple 'back door', US spy chief says (19 August 2025)",
+      "href": "https://www.aljazeera.com/economy/2025/8/19/uk-drops-mandate-for-apple-back-door-us-spy-chief-says"
+    },
+    {
+      "key": "five-eyes-rnz-cnn",
+      "label": "RNZ (from CNN): UK suspends some intelligence sharing with US over boat strike concerns (12 November 2025)",
+      "href": "https://www.rnz.co.nz/news/world/578569/uk-suspends-some-intelligence-sharing-with-us-over-boat-strike-concerns-in-major-break"
+    }
+  ]
+}

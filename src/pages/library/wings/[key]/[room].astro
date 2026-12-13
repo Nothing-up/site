@@ -1,0 +1,33 @@
+---
+// One room of a Library wing at its own address (11 December, Justin: "in the UI we need to be able to navigate to
+// rooms"): /library/wings/knowledge/history. The island is the wing's own (LibraryWing.tsx) cut to the room's
+// collections; it reads /api/wings/library, so the page and the register cannot disagree. The static build lists the
+// rooms from ships/library/library-v1.json, the document the API serves, so a room added there gets its page.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import Layout from '../../../../layouts/Layout.astro';
+import LibraryWing from '../../../../components/islands/LibraryWing';
+import Reader from '../../../../components/Reader.astro';
+
+export function getStaticPaths() {
+  type Doc = { wings: { key: string; rooms?: { key: string }[]; collections: { room?: string }[] }[] };
+  // `astro dev` and `astro build` both run in frontend/; the document sits in the repository's ships/library
+  const doc: Doc = JSON.parse(readFileSync(join(process.cwd(), 'src', 'data', 'library', 'library-v1.json'), 'utf8'));
+  return doc.wings.flatMap((w) => {
+    const rooms = (w.rooms || []).map((r) => r.key);
+    // the wing's holding shelf, while anything sits on it (decision 580)
+    if (w.collections.some((c) => c.room === 'unsorted')) rooms.push('unsorted');
+    return rooms.map((room) => ({ params: { key: w.key, room } }));
+  });
+}
+
+const NAMES: Record<string, string> = { english: 'English', knowledge: 'Knowledge', skills: 'Skills', conversation: 'Conversation', character: 'Character' };
+const { key, room } = Astro.params as { key: string; room: string };
+---
+<Layout carved title={`A room of ${NAMES[key] || key} — the Library — Nothing Up`}>
+  <main id="main-content">
+    <div class="wings libplan-wrap"><LibraryWing client:load wingKey={key} roomKey={room} /></div>
+  </main>
+  {/* the book reader a collection's books open in (BooksModal.tsx) */}
+  <Reader />
+</Layout>

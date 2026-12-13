@@ -1,0 +1,19 @@
+---
+// The Liberty Machine's five systems, a page each (12 November), under Ends of Invention's address:
+// /ends-of-invention/liberty-machine is the overview (the five cards), /ends-of-invention/liberty-machine/operations
+// … /policy a system's own page (S5's was /s5 until 13 November, and redirects); /control and /acquisition answer as S3's and S1's. The old flat and
+// /governance addresses redirect here (astro.config.mjs). The island reads the route (useRoute).
+import Layout from '../../../layouts/Layout.astro';
+import Governance from '../../../components/islands/Governance';
+import Reader from '../../../components/Reader.astro';
+
+export function getStaticPaths() {
+  return ['operations', 's2', 's3', 's4', 'policy', 'control', 'acquisition', 'operations/browser', 'operations/email', 'operations/phone'].map((path) => ({ params: { path } }));
+}
+---
+<Layout carved>
+  <main id="main-content">
+    <Governance client:load initialPath={Astro.url.pathname} />
+  </main>
+  <Reader />
+</Layout>

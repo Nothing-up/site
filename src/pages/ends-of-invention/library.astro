@@ -1,0 +1,13 @@
+---
+// The Library, under the yard (20 November): the same island as /library, opened at its branches. A branch,
+// a source or a language opens at its own /library/... address, which is where the Library's links point.
+import Layout from '../../layouts/Layout.astro';
+import Library from '../../components/islands/Library';
+import Reader from '../../components/Reader.astro';
+---
+<Layout carved>
+  <main id="main-content">
+    <Library client:load initialPath="/library" />
+  </main>
+  <Reader />
+</Layout>

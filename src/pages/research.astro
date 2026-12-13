@@ -1,0 +1,81 @@
+---
+// Research access (16 November): the researcher's two doors from /join — submit a paper, or ask for a
+// checkpoint at one of the sizes we can put in a lab. It is a public page: the exchange happens in the
+// public repository, and the checkpoint's terms are agreed in the issue.
+import Layout from '../layouts/Layout.astro';
+import '@/styles/research.css';
+import { RESEARCH_SIZES, checkpointHref, paperHref } from '../lib/firstCards';
+import { btnCls } from '../lib/ui';
+---
+
+<Layout carved>
+  <main id="main-content">
+    <h1>Research <span class="q">submit a paper, or run one of our checkpoints in your own lab</span></h1>
+    <p class="researchlead">
+      Nothing Up is a small kernel built in the open. Researchers can send a paper for us to read, or ask
+      for a checkpoint at one of the sizes we can put in a lab. Both start in the public repository, so the question,
+      the answer and the terms stay visible.
+    </p>
+
+    <div class="researchgrid">
+      <section class="panel">
+        <h2>Submit a paper <span class="note">we read work on small models, evaluation, data and methods</span></h2>
+        <p>
+          Send a link to the paper and one paragraph on what it tests. We read replications, negative results and
+          methods as readily as positive ones; a paper that tells us a test is wrong is as useful as one that tells
+          us a ship is good.
+        </p>
+        <p>
+          If it fits, we put the test on the fleet and read it the way we read everything: the same books, the same
+          bars, the same public record. You do not have to be a member of the lab to send one.
+        </p>
+        <div class="researchacts">
+          <a class={btnCls('default')} href={paperHref()} target="_blank" rel="noreferrer">Open a paper issue</a>
+          <a class={btnCls('outline')} href="/leaderboard">See the boards</a>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Run a model locally <span class="note">the checkpoint, its run id and its record, in your lab</span></h2>
+        <p>
+          Our checkpoints are research artifacts, not a packaged release. We can put one in a researcher's hands at <b>300k, 1m, 9m, 21m or 50m</b>. Each comes with the run id, the spec, the tokeniser and the provenance
+          record; the run card gives the exact command for the repo's code on MLX (Apple silicon) or torch (CUDA).
+        </p>
+        <p>
+          The 50m is the largest we can offer today; the 100m and 350m are still being built. A checkpoint is a
+          directory with its <span class="mono">state.json</span> and weights, loaded by the <span class="mono">thorp</span> code at the commit the run names — not a one-click download.
+        </p>
+        <div class="researchacts">
+          <a class={btnCls('default')} href={checkpointHref('50m')} target="_blank" rel="noreferrer">Ask for a checkpoint</a>
+          <a class={btnCls('outline')} href="/book">Read how it was made</a>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>The sizes we can put in your lab <span class="note">one card each; ask for the one your question needs</span></h2>
+      <div class="researchsizes">
+        {RESEARCH_SIZES.map((s) => (
+          <article class="researchsize bay fine">
+            <div class="researchsizehead"><b>{s.name}</b><span>{s.role}</span></div>
+            <p>{s.note}</p>
+            <a class={btnCls('outline')} href={checkpointHref(s.name)} target="_blank" rel="noreferrer">Ask for {s.name}</a>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>What we ask <span class="note">the terms are agreed in the issue, not buried here</span></h2>
+      <ul class="researchterms">
+        <li><b>Cite the run id.</b> It is the model's identity: the spec, the data and the code state behind it.</li>
+        <li><b>Do not redistribute the checkpoint.</b> It is a research artifact; ask us before it travels further.</li>
+        <li><b>Share the reading.</b> Tell us what you measured and what happened, including the result that did not work.</li>
+        <li><b>No paper is required to ask for a checkpoint.</b> A question, a use and a place to run it are enough.</li>
+      </ul>
+      <div class="researchacts">
+        <a class={btnCls('default')} href="/join#researcher">Take the researcher's side</a>
+      </div>
+    </section>
+  </main>
+</Layout>

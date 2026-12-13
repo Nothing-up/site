@@ -1,0 +1,254 @@
+/* The forum pages (17 November, Justin: "for each of the forums we need a forum page ... an overview and the
+   trade within that forum relating to AI, both in terms of chips, models, but antyhign else like data
+   centres and energy"): the index of the forums, and one forum's page -- its plate and overview, its member
+   flags, and the four trade sections as rows of flag, name, note (and for the models, the live count). */
+
+.forumindex {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+.forumidea {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--panel);
+  text-decoration: none;
+  color: var(--text);
+}
+.forumidea:hover, .forumidea:focus-visible { border-color: var(--accent); }
+.forumart { display: block; width: 100%; aspect-ratio: 16 / 7; object-fit: cover; background: var(--black); }
+.forumideabody { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px 14px; }
+.forumideabody h2 { margin: 0; font-size: var(--fs-lg); font-weight: var(--fw-bold); color: var(--text); text-transform: none; letter-spacing: 0; }
+.forumideabody p { margin: 0; color: var(--muted); font-size: var(--fs-sm); line-height: 1.45; }
+.forumideabody .s { margin-top: 2px; color: var(--muted); font-size: var(--fs-xs); letter-spacing: .04em; text-transform: uppercase; }
+
+/* The forums' row, named (21 November, the audit): "The forums" cut in small capitals before it, the row drawn as
+   the page's other tab row is (a lit word over a brass rule, not a grey strip of pills), and the two rows sharing the
+   column's full width so they read as one menu with two levels. Fixed here for the forum pages, as UI.md asks of a
+   shared row under a carving; the shared TabNav is not touched. */
+.forumrowwrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 2px 0 4px;
+  padding: 2px 0 6px;
+  background: var(--incised);
+  background-position: 0 100%;
+}
+.forumrowlabel { flex: none; font-size: var(--fs-base); }
+.forumviewswrap { margin-top: 0; }
+.forumrowwrap :is(#forumrow, #forumviews) { flex: 1 1 auto; min-width: 0; height: auto; margin: 0; padding: 0; gap: 2px; justify-content: flex-start; background: transparent; border-radius: 0; }
+.forumrowwrap :is(#forumrow, #forumviews) [role="tab"] {
+  height: auto;
+  padding: 5px 9px 6px;
+  border: 0;
+  border-radius: var(--r-carve);
+  background: transparent;
+  box-shadow: none;
+  color: var(--muted);
+  transition: color var(--t-field) var(--ease-field), box-shadow var(--t-field) var(--ease-field);
+}
+.forumrowwrap :is(#forumrow, #forumviews) [role="tab"]:hover, .forumrowwrap :is(#forumrow, #forumviews) [role="tab"]:focus-visible { color: var(--text); }
+.forumrowwrap :is(#forumrow, #forumviews) [role="tab"][aria-selected="true"] { color: var(--brass-pale); box-shadow: inset 0 -2px var(--brass); }
+
+/* one forum's page: the plate and the overview side by side, two bays of one height, then the trade as rows */
+.forumhero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 16px;
+  margin: 16px 0 6px;
+  align-items: stretch;
+}
+.forumheroplate { overflow: hidden; min-height: 260px; background: var(--black); }
+.forumheroart {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+  object-fit: cover;
+  background: var(--black);
+}
+.forumherobody { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.forumkicker { font-size: var(--fs-base); }
+.forumoverview { margin: 0; color: var(--text); font-family: var(--display); font-size: var(--fs-lg); line-height: 1.5; }
+/* the members: a ledger of flags, each lit under the hand; not pills, not underlined */
+.forumflags { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.forumflag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+  color: var(--text);
+  font-size: var(--fs-sm);
+  text-decoration: none;
+  transition: color var(--t-field) var(--ease-field);
+}
+.forumflag:hover, .forumflag:focus-visible { color: var(--brass-pale); outline: none; }
+.forumflags .flag { width: 18px; height: 12px; flex: none; box-shadow: 0 0 0 1px color-mix(in srgb, var(--black) 35%, transparent); }
+
+.forumtrade { margin-top: 22px; }
+.forumtrade .band { margin-top: 0; }
+.tradetable { margin-top: 8px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); overflow: hidden; }
+.traderow {
+  display: grid;
+  grid-template-columns: 22px 140px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 9px 12px;
+  border-top: 1px solid var(--line);
+}
+.traderow:first-child { border-top: 0; }
+.traderow .flag { width: 22px; height: 15px; align-self: center; box-shadow: 0 0 0 1px color-mix(in srgb, var(--black) 35%, transparent); }
+.traderoy { color: var(--text); font-size: var(--fs-sm); font-weight: var(--fw-semi); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.traderoy:hover { color: var(--accent); text-decoration: underline; }
+.tradenote { color: var(--muted); font-size: var(--fs-sm); line-height: 1.45; }
+.trademodels { color: var(--accent); font-size: var(--fs-xs); white-space: nowrap; text-decoration: none; }
+.trademodels:hover { text-decoration: underline; }
+
+@media (max-width: 900px) {
+  .forumhero { grid-template-columns: 1fr; }
+  .forumheroart { max-height: 240px; }
+  .traderow { grid-template-columns: 22px 120px minmax(0, 1fr); }
+  .traderow .trademodels { grid-column: 2 / -1; }
+}
+@media (max-width: 560px) {
+  .traderow { grid-template-columns: 22px minmax(0, 1fr); }
+  .traderow .tradenote { grid-column: 2; }
+  .trademodels { grid-column: 2; }
+}
+
+/* The Hub broken out under the Unaligned (17 November, Justin: "in the unaligned, we need to break out
+   the hub's entities into their categories under the unaligned"): a subsection a category, a row a house. */
+.hubsection { margin-top: 24px; }
+.hubcat { margin-top: 14px; }
+.hubcathead { margin-top: 0; font-size: var(--fs-sm); }
+.hubtable .hubrow {
+  display: grid;
+  grid-template-columns: 46px 160px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 12px;
+  border-top: 1px solid var(--line);
+}
+.hubtable .hubrow:first-child { border-top: 0; }
+.hubthumb { width: 46px; height: 30px; object-fit: cover; border-radius: var(--r-sm); background: var(--raise); display: block; }
+.hubname { color: var(--text); font-size: var(--fs-sm); font-weight: var(--fw-semi); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hubname:hover { color: var(--accent); text-decoration: underline; }
+.hubblurb { color: var(--muted); font-size: var(--fs-sm); line-height: 1.4; }
+.hubkind { color: var(--muted); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+@media (max-width: 700px) {
+  .hubtable .hubrow { grid-template-columns: 46px minmax(0, 1fr); }
+  .hubblurb, .hubkind { grid-column: 2; }
+}
+
+/* The standard category plates and the dominant-player panel (17 November, Justin: "for the four categories
+   we need a standard image for all of them and then ... talk about the dominant player in the group in all
+   of those four areas across all forums"): one image a category, shared by every forum, beside its heading;
+   the dominant players sit under the overview as four short readings. */
+.forumcathead { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; align-items: center; }
+.forumcathead h2 { margin: 0; }
+.forumcatart {
+  display: block;
+  width: 150px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--black);
+}
+
+/* the dominant players: inside the overview's bay, under an incised rule, a ledger of name and note */
+.forumdominant {
+  display: grid;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 12px;
+  background: var(--incised);
+}
+.forumdominanthead { font-size: var(--fs-base); }
+.forumdominantrow { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px; align-items: baseline; }
+.forumdominantrow b { color: var(--text); font-family: var(--display); font-size: var(--fs-base); font-weight: var(--fw-medium); }
+.forumdominantrow span { color: var(--muted); font-size: var(--fs-sm); line-height: 1.4; }
+
+@media (max-width: 560px) {
+  .forumcathead { grid-template-columns: 1fr; }
+  .forumcatart { width: 100%; }
+  .forumdominantrow { grid-template-columns: 1fr; gap: 2px; }
+}
+
+/* The four facets under each section (17 November, Justin: "chips should have a sub category", "models also
+   need a sub category", "data centres need a number that is generalized to data centre compute power per
+   country", "the energy needs to reference the makeup of the energy, nuclear vs solar, hydro etc"). */
+.tradegroup { margin-top: 10px; }
+.tradesub {
+  margin-top: 10px;
+  padding: 4px 2px;
+  color: var(--accent);
+  font-size: var(--fs-xs);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  font-weight: var(--fw-semi);
+}
+.tradesub span { color: var(--muted); font-weight: var(--fw-normal); }
+.tradenumber { color: var(--text); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.energyrow .tradenote { display: flex; flex-direction: column; gap: 5px; }
+.energymixwrap { display: flex; flex-direction: column; gap: 3px; }
+.energybar { display: flex; height: 7px; border-radius: 4px; overflow: hidden; background: var(--raise); }
+.energybar span { display: block; height: 100%; }
+.energymix { color: var(--muted); font-size: var(--fs-xs); letter-spacing: .02em; }
+.eb-nuclear { background: var(--sky-5); }
+.eb-hydro { background: var(--sky-3); }
+.eb-wind { background: var(--verdigris); }
+.eb-solar { background: var(--accent); }
+.eb-geothermal { background: var(--rust-7); }
+.eb-biomass { background: var(--green-3); }
+.eb-gas { background: var(--brass-10); }
+.eb-coal { background: var(--eink-soft); }
+.eb-oil { background: var(--brass-5); }
+.eb-other { background: var(--grey-3); }
+
+/* The rules and the tariffs (17 November, Justin: "we need to add rules and tariffs to the forum pages"): the
+   members' rulebook and border, as short readings under their standard plates. */
+.rulerows {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--panel);
+  list-style: none;
+}
+.rulerow { display: flex; gap: 8px; color: var(--muted); font-size: var(--fs-sm); line-height: 1.45; }
+.rulerow::before { content: "—"; flex: none; color: var(--accent); }
+
+/* The sections collapse (17 November, Justin: "4 categories need to be expandable and collapsible"): the
+   plate and the heading are the summary, the chevron turns when a section opens. */
+.forumtrade > summary { cursor: pointer; list-style: none; }
+.forumtrade > summary::-webkit-details-marker { display: none; }
+.forumcathead { grid-template-columns: 150px minmax(0, 1fr) auto; }
+.forumchev { color: var(--muted); font-size: var(--fs-sm); line-height: 1; transition: transform .2s ease; }
+.forumtrade[open] > summary .forumchev { transform: rotate(90deg); }
+.forumtrade > summary:hover .forumchev { color: var(--accent); }
+
+/* on a phone the forums' label stands over its row, not beside a row that wraps to five lines (21 November) */
+@media (max-width: 700px) {
+  .forumrowwrap { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .forumrowwrap :is(#forumrow, #forumviews) [role="tab"] { padding-inline: 7px; }
+  .forumheroplate, .forumheroart { min-height: 200px; }
+}
+
+/* a forum with no meeting written up (21 November): the kit's lull, in a bay */
+.forumlull { margin: 18px 0 10px; }
+.forumlull a { margin-top: 6px; color: var(--brass-hi); }
+
+/* a trade row's sources (21 November): small brass marks after the note, each opening its source */
+.rowsrc { margin-left: 3px; font-size: 10px; line-height: 0; }
+.rowsrc a { color: var(--brass-hi); text-decoration: none; }
+.rowsrc a:hover, .rowsrc a:focus-visible { color: var(--brass-glow); text-decoration: underline; }
+span.traderoy { color: var(--text); }

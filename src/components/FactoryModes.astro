@@ -1,0 +1,125 @@
+---
+// The Factory's intent-based navigation strip (7 December):
+// Try before you buy | Train from scratch | Fine-tune   ...   Pipelines (right-aligned utility).
+import { factoryModes, type FactoryMode } from '@nothingup/factory-ui';
+
+interface Props {
+  current: FactoryMode;
+}
+
+const { current } = Astro.props;
+const modes = factoryModes();
+const primaryModes = modes.filter((m) => !m.utility);
+const utilityModes = modes.filter((m) => m.utility);
+const activeMode = modes.find((m) => m.id === current);
+---
+
+<nav class="ff-modes" aria-label="Factory mode">
+  <span class="ff-modes-kicker">Factory</span>
+  <div class="ff-modes-group">
+    {
+      primaryModes.map((mode) => (
+        <a
+          href={mode.href}
+          class:list={['ff-mode', { current: mode.id === current, pending: !mode.built }]}
+          aria-current={mode.id === current ? 'page' : undefined}
+          title={mode.summary}
+        >
+          {mode.label}
+        </a>
+      ))
+    }
+  </div>
+  <div class="ff-modes-right">
+    {
+      utilityModes.map((mode) => (
+        <a
+          href={mode.href}
+          class:list={['ff-mode ff-mode-util', { current: mode.id === current }]}
+          aria-current={mode.id === current ? 'page' : undefined}
+          title={mode.summary}
+        >
+          {mode.label}
+        </a>
+      ))
+    }
+  </div>
+</nav>
+{activeMode && (
+  <div class="ff-modes-subbar" aria-live="polite">
+    <span>{activeMode.summary}</span>
+  </div>
+)}
+
+<style>
+  .ff-modes {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 9px 16px;
+    border-bottom: 1px solid rgba(201, 162, 74, 0.16);
+    background: rgba(11, 10, 9, 0.96);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  .ff-modes-kicker {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #6b5628;
+    margin-right: 6px;
+  }
+  .ff-modes-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .ff-modes-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-left: 12px;
+    border-left: 1px solid rgba(201, 162, 74, 0.18);
+  }
+  .ff-mode {
+    font-size: 11.5px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #a8977a;
+    padding: 5px 12px;
+    border: 1px solid transparent;
+    transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+  }
+  .ff-mode:hover {
+    color: #e8dcc4;
+    border-color: rgba(201, 162, 74, 0.3);
+  }
+  .ff-mode.current {
+    color: #fff8ec;
+    border-color: #c9a24a;
+    background: rgba(201, 162, 74, 0.1);
+  }
+  .ff-mode-util {
+    color: #c9a24a;
+    border-color: rgba(201, 162, 74, 0.2);
+  }
+  .ff-modes-subbar {
+    padding: 5px 16px;
+    background: rgba(11, 10, 9, 0.85);
+    border-bottom: 1px solid rgba(201, 162, 74, 0.14);
+    font-size: 11px;
+    color: #8b7a5e;
+    letter-spacing: 0.02em;
+  }
+  @media (max-width: 780px) {
+    .ff-modes-right {
+      margin-left: 0;
+      padding-left: 0;
+      border-left: 0;
+    }
+  }
+</style>

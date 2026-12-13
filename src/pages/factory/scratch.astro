@@ -1,0 +1,21 @@
+---
+// Train From Scratch (/factory/scratch): Simple | Advanced unified surface.
+import Layout from '../../layouts/Layout.astro';
+import FactoryModes from '../../components/FactoryModes.astro';
+import { TrainFromScratch, defaultRunSchema, type JsonSchema, type HintKind } from '@nothingup/factory-ui';
+
+const schema = defaultRunSchema as unknown as JsonSchema;
+const schemaVersion = 1;
+const hints: { specs: number; values: Record<string, string[]>; kinds: Record<string, HintKind> } = {
+  specs: 0,
+  values: {},
+  kinds: {},
+};
+const examples: { file: string; flat: Record<string, unknown>; skipped: string[] }[] = [];
+---
+<Layout carved title="Train From Scratch — The Factory — Nothing Up">
+  <FactoryModes current="scratch" />
+  <main id="main-content">
+    <TrainFromScratch client:load schema={schema} schemaVersion={schemaVersion} hints={hints} examples={examples} />
+  </main>
+</Layout>

@@ -1,0 +1,47 @@
+/* The site's two models in Settings, the notice where one is missing, and their cards in the Models section
+   (components/islands/UiModelsSetting.tsx, lib/uiModels.ts). */
+.uimline { display: grid; gap: 4px; padding: 6px 0; font-size: var(--fs-md); }
+.uimline + .uimline { border-top: 1px solid var(--line); }
+.uimrole { color: var(--muted); font-size: var(--fs-xs); letter-spacing: .06em; text-transform: uppercase; }
+.uimnow { color: var(--text); overflow-wrap: anywhere; }
+.uimmissing { color: var(--accent); }
+.uimhint, .uimdim { color: var(--muted); font-size: var(--fs-sm); margin: 0; }
+.uimacts { display: inline-flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.uimacts a { color: var(--accent); text-decoration: none; font-size: var(--fs-sm); }
+.uimbtn {
+  background: var(--raise); color: var(--text); border: 1px solid var(--line);
+  border-radius: 6px; padding: 3px 9px; font: inherit; font-size: var(--fs-sm); cursor: pointer;
+}
+.uimbtn:hover, .uimbtn:focus-visible { border-color: var(--accent); color: var(--accent); }
+.uimbtn.ghost { background: none; }
+.uimpick { display: grid; gap: 6px; margin-top: 4px; padding: 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
+.uimlist { display: grid; gap: 4px; max-height: 220px; overflow-y: auto; }
+.uimmodel {
+  display: grid; gap: 1px; text-align: start; background: none; color: inherit; font: inherit; font-size: var(--fs-md);
+  border: 1px solid var(--line); border-radius: 5px; padding: 5px 8px; cursor: pointer; overflow-wrap: anywhere;
+}
+.uimmodel:hover, .uimmodel:focus-visible { border-color: var(--accent); }
+.uimmodel.on { border-color: var(--good); }
+.uimcode { display: flex; gap: 6px; align-items: center; min-width: 0; }
+.uimcode code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; font-size: var(--fs-sm); padding: 3px 6px; background: var(--raise); border-radius: 4px; }
+.uimcode button { background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 4px; font: inherit; font-size: var(--fs-xs); padding: 2px 6px; cursor: pointer; }
+.uimnotice { font-size: var(--fs-md); line-height: 1.5; color: var(--text); }
+.uimnotice .uimacts { margin-inline-start: 4px; }
+
+/* the Models section's cards: /orbitals/masaq/models#ui-models */
+.uimodels { margin: 4px 0 22px; scroll-margin-top: 80px; }
+.uimodels > h2 { margin: 0 0 6px; }
+.uimodels > p { max-width: 80ch; color: var(--muted); margin: 0 0 12px; }
+.uimgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.uimcard {
+  display: grid; gap: 10px; align-content: start; padding: 16px 18px; border-radius: 4px;
+  border: 1px solid var(--brass-dim); background: linear-gradient(180deg, var(--wood-2) 0%, var(--wood-black) 100%);
+}
+.uimcard .uimrole { color: var(--brass); }
+.uimcard h3 { margin: 0; font-size: 1.35rem; color: var(--parchment); }
+.uimcard h3 span { font-size: var(--fs-sm); font-weight: var(--fw-normal); color: var(--sand-4); margin-inline-start: 6px; }
+.uimcard dl { display: grid; gap: 8px; margin: 0; }
+.uimcard dt { font-size: var(--fs-2xs); letter-spacing: .16em; text-transform: uppercase; color: var(--brass); }
+.uimcard dd { margin: 0; color: var(--cream-4); font-size: var(--fs-md); line-height: 1.6; }
+.uimcard .uimacts a { font-size: var(--fs-md); }
+@media (max-width: 860px) { .uimgrid { grid-template-columns: 1fr; } }

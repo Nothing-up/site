@@ -1,0 +1,19 @@
+---
+// The three shipyard sections as real routes (dev has no server fallback; production falls back to
+// shipyard/index.html). The island opens the SOP at the matching tab.
+import Layout from '../../layouts/Layout.astro';
+import Harbours from '../../components/islands/Harbours';
+import Reader from '../../components/Reader.astro';
+
+// A model's page too (17 November, Justin: "opening that card opens the different ship sizes"): one
+// path a model of ours, so /shipyard/ned-kelly resolves in dev as well as in production.
+import shipModels from '../../data/ship-models.json';
+export function getStaticPaths() {
+  const models = (shipModels as { models: { key: string }[] }).models.map((m) => m.key);
+  return ['training', 'fitting', 'raiding', 'berth', ...models].map((path) => ({ params: { path } }));
+}
+---
+<Layout carved>
+  <main id="main-content"><Harbours client:load /></main>
+  <Reader />
+</Layout>

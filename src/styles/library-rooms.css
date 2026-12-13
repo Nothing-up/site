@@ -1,0 +1,274 @@
+/* The Library by wing, room and bookcase (12 December 2026): the front page, a wing's rooms, a room's books with its
+   filters. Cards are the carving kit's bays; everything else is the site's tokens. */
+.lr { max-width: 1240px; margin: 0 auto; padding: 18px 16px 56px; }
+.lr-head { margin: 14px 0 18px; }
+.lr-head h1 { margin: 6px 0 10px; }
+.lr-kicker { margin-bottom: 4px; }
+.lr-line { max-width: 78ch; color: var(--vellum); margin: 0 0 8px; }
+.lr-about { color: var(--vellum); margin: 6px 0 8px; max-width: 62ch; }
+.lr-hold { color: var(--sand-dim); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; margin: 0 0 8px; }
+.lr-n { color: var(--sand-dim); font-size: var(--fs-xs); font-variant-numeric: tabular-nums; margin-left: 6px; }
+.lr-dim { opacity: .55; }
+.lr-foot { margin-top: 22px; max-width: 90ch; }
+
+/* the five wings, and a wing's five rooms, as cards */
+.lr-wings, .lr-roomcards { list-style: none; margin: 18px 0 8px; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+.lr-wing, .lr-room { display: flex; flex-direction: column; }
+.lr-wing-name, .lr-room-name { margin: 0; font-family: var(--display); font-weight: var(--fw-medium); font-size: var(--fs-xl); }
+.lr-wing-name a, .lr-room-name a { color: inherit; text-decoration: none; }
+.lr-wing-name a:hover, .lr-room-name a:hover { color: var(--brass-pale); }
+.lr-rooms, .lr-cases { list-style: none; margin: 10px 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.lr-rooms a, .lr-cases a { display: inline-block; padding: 3px 11px; border: 1px solid var(--wood-8); border-radius: var(--r-pill); color: var(--vellum); font-size: var(--fs-sm); text-decoration: none; }
+.lr-rooms a:hover, .lr-cases a:hover { border-color: var(--accent); }
+.lr-cases li { display: inline-flex; align-items: baseline; gap: 6px; }
+.lr-empty a { opacity: .6; }
+.lr-open { margin-top: auto; align-self: flex-start; color: var(--accent); font-weight: var(--fw-semi); text-decoration: none; }
+.lr-open:hover { color: var(--brass-pale); }
+
+/* a licence mix as one thin bar; the legend names the four colours once */
+.lr-licbar { display: flex; height: 7px; border-radius: 4px; overflow: hidden; background: var(--wood-5); gap: 1px; }
+.lr-lic { display: inline-block; min-width: 2px; }
+.lr-lic-free { background: var(--good, #7fb069); }
+.lr-lic-credit { background: var(--brass, #c9a15a); }
+.lr-lic-noncommercial { background: var(--accent, #b0764a); }
+.lr-lic-unrecorded { background: var(--wood-8, #5a4a3a); }
+.lr-legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0 0; }
+.lr-legend i { width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+
+/* the wing and room switchers */
+.lr-nav { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0 0 14px; }
+.lr-nav a { padding: 4px 13px; border: 1px solid var(--wood-8); border-radius: var(--r-pill); color: var(--vellum); font-size: var(--fs-sm); text-decoration: none; }
+.lr-nav a:hover { border-color: var(--accent); }
+.lr-nav a[aria-current='page'] { background: color-mix(in srgb, var(--accent) 18%, transparent); border-color: var(--accent); }
+.lr-nav-rooms { margin-top: -4px; }
+
+/* a room: bookcases, sources, then filters beside the books */
+.lr-cases-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0 0 12px; }
+.lr-case { background: none; border: 1px solid var(--wood-8); border-radius: var(--r-pill); color: var(--vellum); padding: 3px 12px; font-size: var(--fs-sm); cursor: pointer; }
+.lr-case[aria-pressed='true'] { background: color-mix(in srgb, var(--accent) 18%, transparent); border-color: var(--accent); }
+.lr-case:focus-visible, .lr-sort:focus-visible, .lr-act:focus-visible, .lr-more:focus-visible, .lr-active button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lr-sources { margin: 0 0 16px; }
+.lr-sources summary { cursor: pointer; }
+.lr-sources ul { list-style: none; margin: 8px 0 0; padding: 0; columns: 2 320px; column-gap: 28px; }
+.lr-sources li { break-inside: avoid; padding: 3px 0; border-bottom: 1px solid var(--wood-5); font-size: var(--fs-sm); }
+.lr-by { margin-left: 8px; padding: 0 8px; border: 1px solid var(--wood-8); border-radius: var(--r-pill); font-size: var(--fs-2xs); color: var(--sand-dim); }
+.lr-by-model { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 60%, transparent); }
+
+.lr-body { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 22px; align-items: start; }
+@media (max-width: 1000px) { .lr-body { grid-template-columns: 1fr; } }
+.lr-filters { position: sticky; top: 58px; display: grid; gap: 14px; }
+@media (max-width: 1000px) { .lr-filters { position: static; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); } .lr-search { grid-column: 1 / -1; } }
+.lr-search { display: grid; gap: 4px; }
+.lr-search input, .lr-years input { width: 100%; background: var(--wood-3, transparent); color: var(--vellum); border: 1px solid var(--wood-8); border-radius: 6px; padding: 6px 9px; font: inherit; }
+.lr-facet { border: 0; margin: 0; padding: 0; display: grid; gap: 4px; }
+.lr-facet legend { padding: 0; margin-bottom: 4px; }
+.lr-facet label { display: flex; align-items: baseline; gap: 8px; font-size: var(--fs-sm); color: var(--vellum); cursor: pointer; }
+.lr-facet label > span:nth-of-type(1) { flex: 1; }
+.lr-years div { display: flex; align-items: center; gap: 6px; }
+.lr-years input { width: 50%; }
+.lr-years p, .lr-cases .lp-sub { font-size: var(--fs-xs); margin: 4px 0 0; }
+
+.lr-resulthead { margin: 0 0 8px; }
+.lr-active { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.lr-active button { background: color-mix(in srgb, var(--accent) 14%, transparent); border: 1px solid var(--accent); border-radius: var(--r-pill); color: var(--vellum); padding: 2px 10px; font-size: var(--fs-sm); cursor: pointer; }
+.lr-active .lr-clear { background: none; border-color: var(--wood-8); color: var(--sand-dim); }
+.lr-tablewrap { overflow-x: auto; }
+.lr-table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+.lr-table th { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--wood-8); font-weight: var(--fw-semi); white-space: nowrap; }
+.lr-table td { padding: 8px 10px; border-bottom: 1px solid var(--wood-5); vertical-align: top; }
+.lr-sort { background: none; border: 0; color: inherit; font: inherit; font-weight: inherit; cursor: pointer; padding: 0; }
+.lr-title { min-width: 220px; overflow-wrap: anywhere; }
+.lr-title .lp-sub { display: block; }
+.lr-year { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lr-pill { display: inline-block; max-width: 200px; padding: 1px 9px; border: 1px solid var(--wood-8); border-radius: 12px; font-size: var(--fs-xs); line-height: 1.35; }
+.lr-pill-free { color: var(--good, #7fb069); border-color: color-mix(in srgb, var(--good, #7fb069) 60%, transparent); }
+.lr-pill-credit { color: var(--brass, #c9a15a); border-color: color-mix(in srgb, var(--brass, #c9a15a) 60%, transparent); }
+.lr-pill-noncommercial { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 60%, transparent); }
+.lr-acts { white-space: nowrap; display: flex; gap: 6px; }
+.lr-act { background: none; border: 1px solid var(--accent); border-radius: var(--r-pill); color: var(--accent); padding: 2px 11px; font: inherit; font-size: var(--fs-xs); font-weight: var(--fw-semi); cursor: pointer; text-decoration: none; }
+.lr-act:hover { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.lr-more { margin: 14px 0 0; background: none; border: 1px solid var(--accent); border-radius: var(--r-pill); color: var(--accent); padding: 6px 18px; font: inherit; cursor: pointer; }
+.lr-more:disabled { opacity: .6; cursor: progress; }
+.lr-none { color: var(--sand-dim); padding: 18px 4px; }
+
+/* the sources left out of every room, on the front page */
+.lr-unsorted { margin: 18px 0 0; max-width: 90ch; }
+.lr-unsorted summary { cursor: pointer; }
+.lr-unsorted ul { list-style: none; margin: 8px 0 0; padding: 0; }
+.lr-unsorted li { padding: 4px 0; border-bottom: 1px solid var(--wood-5); font-size: var(--fs-sm); }
+
+/* ---- 12 December 2026, the reading room ---------------------------------------------------------------------
+   The UX review found the room laying itself out at 691px inside a 390px viewport: a `1fr` grid track took its
+   min-content from the six-column table, the table's wrapper could not shrink, and .pagebody clipped the 301px that
+   hung over. The chain below makes every step shrinkable; the mobile list and the filter sheet replace the table and
+   the rail below 1000px, so the first Read is always in the viewport. */
+
+.lr, .lr-body, .lr-results, .lr-tablewrap { min-width: 0; }
+.lr-head h1 { overflow-wrap: anywhere; }
+.lr-hold { margin: 2px 0 0; }
+.lr-nav-rooms { scrollbar-width: none; }
+.lr-nav-rooms::-webkit-scrollbar { display: none; }
+
+/* the room's two jobs: works to read, everything the corpus holds */
+.lr-modes { display: inline-flex; gap: 4px; padding: 3px; margin: 2px 0 12px; border: 1px solid var(--wood-8); border-radius: 999px; max-width: 100%; }
+.lr-modes button { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 6px 14px; border: 0; border-radius: 999px; background: none; color: var(--vellum); font: inherit; font-size: var(--fs-sm); cursor: pointer; white-space: nowrap; }
+.lr-modes button[aria-selected='true'] { background: var(--accent); color: var(--bg); }
+.lr-start { max-width: 78ch; margin: 2px 0 12px; padding: 10px 12px; border-left: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 7%, transparent); color: var(--vellum); font-size: var(--fs-sm); }
+.lr-recent { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 12px; }
+.lr-recent > .smallcaps { margin-right: 2px; }
+.lr-recentbl { min-height: 36px; padding: 4px 11px; border: 1px solid var(--wood-8); border-radius: var(--r-pill); background: none; color: var(--vellum); font: inherit; font-size: var(--fs-sm); text-align: left; cursor: pointer; }
+.lr-recentbl:hover { border-color: var(--accent); }
+.lr-stocked { margin: 0 0 12px; color: var(--sand-dim); font-size: var(--fs-xs); }
+/* the general shelf is the room's whole stock, not one of its shelves (12 December) */
+.lr-staging { margin: 0 0 12px; color: var(--sand-dim); font-size: var(--fs-xs); font-style: italic; }
+.lr-case-record { border-style: dashed; }
+.lr-case-clear { color: var(--sand-dim); }
+
+/* the result head and its controls stay with the list */
+.lr-sticky { position: sticky; top: 0; z-index: 3; margin: 0 0 10px; padding: 8px 0 10px; background: var(--bg); border-bottom: 1px solid var(--wood-5); }
+.lr-resulthead { line-height: 1.45; }
+.lr-viewtools { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.lr-filterbtn { display: none; align-items: center; min-height: 40px; padding: 6px 14px; border: 1px solid var(--accent); border-radius: var(--r-pill); background: none; color: var(--accent); font: inherit; font-size: var(--fs-sm); font-weight: var(--fw-semi); cursor: pointer; }
+.lr-sortpick { margin-left: auto; }
+.lr-sortpick select { height: 40px; min-width: 116px; padding: 0 10px; border: 1px solid var(--wood-8); border-radius: 7px; background: var(--wood-3, transparent); color: var(--vellum); font: inherit; font-size: var(--fs-sm); }
+.lr-mobilesearch { display: none; margin-top: 8px; }
+.lr-mobilesearch input { width: 100%; height: 44px; padding: 0 12px; border: 1px solid var(--wood-8); border-radius: 8px; background: var(--wood-3, transparent); color: var(--vellum); font: inherit; }
+.lr-filterbtn:focus-visible, .lr-sortpick select:focus-visible, .lr-mobilesearch input:focus-visible, .lr-item-main:focus-visible, .lr-item-read:focus-visible, .lr-item-kindle:focus-visible, .lr-pager button:focus-visible, .lr-pager input:focus-visible, .lr-modes button:focus-visible, .lr-sheet button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lr-sticky .lr-active { margin-bottom: 2px; }
+
+/* the title is a link to the reader, not only the button at the end of the row */
+.lr-titlelink { display: inline; padding: 0; border: 0; background: none; color: var(--vellum); font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; }
+.lr-titlelink:hover { color: var(--brass-pale); text-decoration: underline; text-underline-offset: 2px; }
+.lr-acts .lr-act { min-height: 36px; display: inline-flex; align-items: center; }
+
+/* the mobile list (shown below 1000px, where the table is a database dump) */
+.lr-list { display: none; list-style: none; margin: 0; padding: 0; }
+.lr-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; align-items: start; padding: 12px 0; border-bottom: 1px solid var(--wood-5); }
+.lr-item-main { min-width: 0; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.lr-item-title { display: block; color: var(--vellum); font-size: var(--fs-md); font-weight: var(--fw-medium); line-height: 1.3; overflow-wrap: anywhere; }
+.lr-item-meta { display: block; margin-top: 4px; color: var(--sand-dim); font-size: var(--fs-xs); line-height: 1.45; }
+.lr-item-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.lr-item-read { min-height: 44px; min-width: 66px; padding: 0 14px; border: 1px solid var(--accent); border-radius: var(--r-pill); background: none; color: var(--accent); font: inherit; font-size: var(--fs-sm); font-weight: var(--fw-semi); cursor: pointer; }
+.lr-item-read:hover { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.lr-item-kindle { min-height: 36px; display: inline-flex; align-items: center; color: var(--sand-dim); font-size: var(--fs-xs); }
+.lr-item .lr-pill { max-width: 132px; font-size: var(--fs-2xs); }
+.lr-group { list-style: none; }
+.lr-grouphead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 18px 0 0; padding: 8px 0 6px; border-bottom: 1px solid var(--wood-8); color: var(--vellum); font-family: var(--display); font-size: var(--fs-md); font-weight: var(--fw-medium); }
+.lr-grouphead span { color: var(--sand-dim); font-family: var(--sans); font-size: var(--fs-xs); font-weight: var(--fw-regular); white-space: nowrap; }
+.lr-grouprows { list-style: none; margin: 0; padding: 0; }
+.lr-skeleton span { display: block; height: 12px; border-radius: 5px; background: var(--wood-5); animation: lr-pulse 1.4s ease-in-out infinite; }
+.lr-skeleton span:first-child { width: 72%; margin-bottom: 8px; }
+.lr-skeleton span:last-child { width: 44%; }
+@keyframes lr-pulse { 0%, 100% { opacity: .45; } 50% { opacity: .9; } }
+@media (prefers-reduced-motion: reduce) { .lr-skeleton span { animation: none; } }
+
+/* pages, with a way to reach the end of 49k rows */
+.lr-pager { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 16px 0 0; font-size: var(--fs-sm); }
+.lr-pager button { min-height: 40px; padding: 4px 12px; border: 1px solid var(--wood-8); border-radius: var(--r-pill); background: none; color: var(--vellum); font: inherit; font-size: var(--fs-sm); cursor: pointer; }
+.lr-pager button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.lr-pager button:disabled { opacity: .45; cursor: default; }
+.lr-pages { color: var(--sand-dim); }
+.lr-jump { display: inline-flex; align-items: center; gap: 6px; color: var(--sand-dim); }
+.lr-jump input { width: 76px; height: 40px; padding: 0 8px; border: 1px solid var(--wood-8); border-radius: 7px; background: var(--wood-3, transparent); color: var(--vellum); font: inherit; }
+.lr-sources-foot { margin-top: 22px; }
+
+/* the filter sheet: the rail is a desktop thing; a phone gets a sheet */
+.lr-sheet { width: 100%; max-width: 560px; max-height: 88dvh; margin: auto auto 0; padding: 0; border: 1px solid var(--wood-8); border-bottom: 0; border-radius: 16px 16px 0 0; background: var(--bg); color: var(--text); box-shadow: 0 -18px 50px -18px var(--black); }
+.lr-sheet::backdrop { background: color-mix(in srgb, var(--black) 62%, transparent); }
+.lr-sheet-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; background: var(--bg); border-bottom: 1px solid var(--wood-5); }
+.lr-sheet-head b { font-family: var(--display); font-size: var(--fs-lg); }
+.lr-sheet-close { width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: var(--vellum); font-size: 26px; line-height: 1; cursor: pointer; }
+.lr-sheet-body { max-height: calc(88dvh - 150px); overflow-y: auto; padding: 14px 16px; display: grid; gap: 16px; }
+.lr-sheet-body .lr-search { grid-column: auto; }
+.lr-sheet-foot { position: sticky; bottom: 0; display: flex; gap: 10px; justify-content: flex-end; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--wood-5); }
+.lr-apply { min-height: 44px; padding: 0 18px; border: 1px solid var(--accent); border-radius: var(--r-pill); background: var(--accent); color: var(--bg); font: inherit; font-weight: var(--fw-semi); cursor: pointer; }
+.lr-sheet .lr-active { margin: 0; }
+
+/* a checkbox a thumb can hit, and a label row that is a target */
+.lr-facet label { min-height: 38px; align-items: center; }
+.lr-facet input[type='checkbox'] { width: 18px; height: 18px; flex: none; accent-color: var(--accent); }
+.lr-search input, .lr-years input { min-height: 44px; }
+
+@media (max-width: 1000px) {
+  .lr { padding: 12px 14px 64px; }
+  .lr-head { margin: 8px 0 12px; }
+  .lr-head h1 { font-size: 34px; }
+  .lr-line { font-size: var(--fs-sm); }
+  .lr-nav-rooms { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+  .lr-nav-rooms a { flex: none; min-height: 40px; display: inline-flex; align-items: center; }
+  .lr-cases-row { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  .lr-cases-row::-webkit-scrollbar { display: none; }
+  .lr-case { flex: none; min-height: 40px; }
+  .lr-body { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .lr-filters { display: none; }
+  .lr-filterbtn { display: inline-flex; }
+  .lr-mobilesearch { display: block; }
+  .lr-tablewrap { display: none; }
+  .lr-list { display: block; }
+  .lr-sortpick { margin-left: 0; }
+  .lr-sortpick select { min-width: 104px; }
+  .lr-results { min-width: 0; }
+  .lr-sticky { margin-inline: -14px; padding-inline: 14px; }
+  .lr-grouphead { font-size: var(--fs-sm); }
+  .lr-sheet { max-width: none; }
+}
+@media (max-width: 520px) {
+  .lr-item { grid-template-columns: minmax(0, 1fr) auto; }
+  .lr-item-title { font-size: 15px; }
+  .lr-item-side { gap: 4px; }
+  .lr-item .lr-pill { display: none; }
+  .lr-pager { justify-content: space-between; }
+  .lr-pages { order: -1; width: 100%; text-align: center; }
+  .lr-modes { width: 100%; }
+  .lr-modes button { flex: 1; justify-content: center; padding-inline: 8px; }
+}
+
+/* the page frame's main is a grid: its auto track took the room's min-content (the tab row) and made the room 670px
+   wide inside a 390px page. One minmax(0,1fr) track, and the tab row scrolls itself instead of widening the page. */
+main:has(.lr) { grid-template-columns: minmax(0, 1fr); }
+main > astro-island { min-width: 0; display: block; }
+.lr #librarynav { max-width: 100%; min-width: 0; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
+.lr #librarynav::-webkit-scrollbar { display: none; }
+
+/* the label utility is not global (books-modal.css carries it for the shelves); the room needs it for its own
+   screen-reader labels and for the mobile search field. */
+.lr .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.lr-roomsmenu { display: none; margin: 0 0 12px; }
+.lr-roomsmenu summary { min-height: 40px; display: flex; align-items: center; color: var(--vellum); font-size: var(--fs-sm); cursor: pointer; }
+.lr-roomsmenu .lr-nav { margin: 8px 0 0; }
+
+@media (max-width: 700px) {
+  .lr-nav-rooms { display: none; }
+  .lr-roomsmenu { display: block; }
+}
+@media (max-width: 1000px) {
+  .lr-sticky { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 8px; }
+  .lr-resulthead { grid-column: 1; }
+  .lr-resulthead .lp-sub { display: none; }
+  .lr-viewtools { grid-column: 2; margin: 0; }
+  .lr-mobilesearch { grid-column: 1 / -1; margin-top: 2px; }
+  .lr-sticky .lr-active { grid-column: 1 / -1; }
+  .lr-start { display: none; }
+}
+.lr-sheet .lr-clear { min-height: 44px; padding: 0 16px; border: 1px solid var(--wood-8); border-radius: var(--r-pill); background: none; color: var(--vellum); font: inherit; font-size: var(--fs-sm); cursor: pointer; }
+@media (max-width: 700px) { .lr-startlabel { display: none; } }
+
+/* 12 December: every control in the room is at least 44px on a phone (the review's minimum) */
+.lr-case, .lr-nav a, .lr-modes button, .lr-filterbtn, .lr-sortpick select, .lr-pager button, .lr-jump input,
+.lr-recentbl, .lr-roomsmenu summary, .lr-act, .lr-item-kindle, .lr-sheet-close { min-height: 44px; }
+.lr-facet label { min-height: 44px; }
+.lr-acts .lr-act { display: inline-flex; align-items: center; }
+.lr-nav a { display: inline-flex; align-items: center; }
+.lr-acts .lr-act { min-height: 44px; }
+/* Continue reading is a single line of recent works, not a second list above the first */
+.lr-recent { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.lr-recent::-webkit-scrollbar { display: none; }
+.lr-recent > .smallcaps { flex: none; }
+.lr-recentbl { flex: none; display: inline-flex; align-items: center; gap: 4px; max-width: min(78vw, 340px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lr-recentbl b { overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 700px) { .lr-recent { display: none; } }
+
+/* the source list can be long (the Land has 14); keep it inside the sticky rail instead of pushing the rail taller
+   than the window. The mobile sheet scrolls as a whole, so it is not capped there. */
+.lr-facet-scroll { max-height: 250px; overflow-y: auto; padding-right: 4px; scrollbar-width: thin; }
+@media (max-width: 1000px) { .lr-facet-scroll { max-height: none; overflow: visible; padding-right: 0; } }

@@ -1,0 +1,473 @@
+/* APEC's week in Shenzhen as a fresco (21 November, Justin: "the intircacy of the sistene chapel attention to
+   detail"). Cut from the carving kit (UI.md, "The carving"): the chapel gives the programme (the days along the
+   spine, the leaders' day the great panel, the voices either side, every line footnoted), the kit gives the parts
+   (bays with strapwork corners, the graduated rule, small capitals, one radius). Re-cut the same day after the audit:
+   the first cut had pills, rounded corners, arched niches and rosettes, which the carving's rules forbid. */
+
+.aw { margin: 18px 0 10px; padding: 26px 30px 22px; }
+
+/* the head: a kicker in small capitals, the title, the lede, and the graduated rule under them */
+.aw-head { text-align: center; margin: 2px auto 20px; max-width: 760px; }
+.aw-kicker { display: block; font-size: var(--fs-base); }
+.aw-head h2 {
+  margin: 4px 0 4px;
+  font-family: var(--display);
+  font-size: 30px;
+  font-weight: var(--fw-medium);
+  letter-spacing: .01em;
+  text-transform: none;
+  color: var(--text);
+}
+.aw-lede { margin: 0; color: var(--muted); font-family: var(--display); font-size: var(--fs-lg); font-style: italic; line-height: 1.45; }
+.aw-rule { width: min(460px, 82%); margin: 14px auto 0; }
+
+/* the vault: the voices either side of the spine */
+.aw-vault {
+  display: grid;
+  grid-template-columns: minmax(150px, .72fr) minmax(0, 3fr) minmax(150px, .72fr);
+  gap: 14px;
+  align-items: stretch;
+}
+.aw-side { display: flex; flex-direction: column; gap: 14px; }
+
+/* A voice is a card that turns, as the home page's cards do (21 November, Justin: "leaders quotes need to be
+   spinnable cards, like how the cards on the homepage work"). The front is the leader drawn as a figure of Drake's
+   age (Justin: "a fal card for each major leader but base them on a people from drakes age of sail") with the name
+   under it; the back is the leader's own words, footnoted, and whom the plate draws. The frame is the kit's bay and
+   lights as .field does; the card turns on a click or Enter, never on hover. The back sits over the front, so the
+   card keeps the front's size at every angle. */
+.aw-voice { flex: 1; display: flex; min-width: 0; min-height: 240px; overflow: hidden; perspective: 1000px; }
+.aw-flip {
+  position: relative;
+  display: flex;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform var(--t-flip) var(--ease-flip);
+}
+.aw-voice.flipped .aw-flip { transform: rotateY(180deg); }
+.aw-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.aw-front { position: relative; display: flex; flex-direction: column; width: 100%; min-width: 0; background: var(--panel); cursor: pointer; }
+.aw-front:focus-visible { outline: 1px solid var(--brass-glow); outline-offset: -7px; }
+.aw-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 16px 14px;
+  overflow: auto;
+  background: color-mix(in srgb, var(--bg) 55%, var(--panel));
+  text-align: center;
+}
+
+/* the front: the plate, cropped square (its painted edge cut away), and the name under a graduated rule */
+.aw-plate { position: relative; flex: 1 1 auto; min-height: 150px; overflow: hidden; background: var(--black); }
+.aw-plate img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; transform: scale(1.07); }
+.aw-voicename { position: relative; display: flex; flex-direction: column; gap: 1px; padding: 10px 40px 11px 12px; text-align: left; background: var(--incised); }
+.aw-voicename b, .aw-backhead b { font-family: var(--display); font-size: var(--fs-lg); font-weight: var(--fw-medium); font-variant-caps: all-small-caps; letter-spacing: .1em; color: var(--brass-pale); }
+.aw-voicename span { color: var(--muted); font-size: var(--fs-xs); letter-spacing: .12em; text-transform: uppercase; }
+.aw-flipmark {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  translate: 0 -50%;
+  display: inline-flex;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-carve);
+  color: var(--muted);
+  pointer-events: none;
+  transition: color var(--t-field) var(--ease-field), border-color var(--t-field) var(--ease-field);
+}
+.aw-flipmark svg { width: 13px; height: 13px; display: block; }
+.aw-front:hover .aw-flipmark, .aw-front:focus-visible .aw-flipmark { color: var(--brass-pale); border-color: var(--brass-dim); }
+
+/* the back: the name and the turn-back control over a graduated rule, the words, and whom the plate draws */
+.aw-backhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 9px; text-align: left; background: var(--scale); }
+.aw-flipback {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-carve);
+  background: var(--raise);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  cursor: pointer;
+  transition: border-color var(--t-field) var(--ease-field), color var(--t-field) var(--ease-field);
+}
+.aw-flipback:hover, .aw-flipback:focus-visible { outline: none; border-color: var(--brass); color: var(--text); }
+.aw-flipback svg { width: 12px; height: 12px; }
+.aw-back blockquote { margin: auto 0; color: var(--text); font-family: var(--display); font-size: var(--fs-lg); font-style: italic; line-height: 1.45; }
+.aw-figure { display: block; padding-top: 9px; color: var(--muted); font-family: var(--display); font-size: var(--fs-sm); font-style: italic; line-height: 1.35; background: var(--incised); }
+
+/* the spine: the three days, then the great panel */
+.aw-spine { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.aw-days { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+
+.aw-panel { padding: 15px 16px 13px; background: color-mix(in srgb, var(--bg) 55%, var(--panel)); }
+.aw-panelhead { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; align-items: baseline; margin-bottom: 9px; padding-bottom: 8px; background: var(--scale); }
+.aw-num { grid-row: span 2; font-family: var(--display); font-size: var(--fs-xl); font-weight: var(--fw-semi); letter-spacing: .16em; color: var(--brass); }
+.aw-date { color: var(--brass-hi); font-size: var(--fs-xs); letter-spacing: .16em; text-transform: uppercase; }
+.aw-panelhead h3 { margin: 2px 0 0; font-family: var(--display); font-size: var(--fs-xl); font-weight: var(--fw-medium); color: var(--text); text-transform: none; letter-spacing: 0; }
+
+.aw-lines { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+.aw-lines li {
+  position: relative;
+  padding-left: 15px;
+  color: var(--text);
+  font-family: var(--display);
+  font-size: var(--fs-base);
+  line-height: 1.45;
+}
+/* a brass lozenge before each line */
+.aw-lines li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: .62em;
+  width: 5px;
+  height: 5px;
+  background: var(--brass);
+  transform: rotate(45deg);
+}
+
+/* the great panel: the leaders' day, its lines in two columns */
+.aw-great { padding: 20px 22px 18px; background: color-mix(in srgb, var(--brass) 5%, color-mix(in srgb, var(--bg) 55%, var(--panel))); }
+.aw-great .aw-num { font-size: var(--fs-2xl); }
+.aw-great .aw-panelhead { column-gap: 14px; margin-bottom: 12px; }
+.aw-great .aw-panelhead h3 { font-size: var(--fs-2xl); }
+.aw-great .aw-lines { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; row-gap: 9px; }
+
+/* the footnote marks */
+.aw-cite { margin-left: 2px; font-family: var(--sans); font-size: 10px; font-style: normal; line-height: 0; }
+.aw-cite a { color: var(--brass-hi); text-decoration: none; }
+.aw-cite a:hover, .aw-cite a:focus-visible { color: var(--brass-glow); text-decoration: underline; }
+
+/* the ask: the page's one lit thing, a brass plaque, and the questions Ned Kelly can answer */
+.aw-ask {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px 18px;
+  align-items: center;
+  margin-top: 20px;
+  padding-top: 18px;
+  background: var(--incised);
+}
+.aw-askmain {
+  grid-row: span 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 18px 11px 14px;
+  border: 1px solid var(--brass-glow);
+  border-radius: var(--r-carve);
+  background: linear-gradient(180deg, var(--brass-pale), var(--brass) 55%, var(--brass-dim));
+  color: var(--wood-black);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brass) 20%, transparent), 0 8px 22px -10px var(--brass);
+  transition: box-shadow var(--t-field) var(--ease-field), filter var(--t-field) var(--ease-field);
+}
+.aw-askmain:hover, .aw-askmain:focus-visible {
+  outline: none;
+  filter: brightness(1.06);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brass) 38%, transparent), 0 10px 28px -8px var(--brass-hi);
+}
+.aw-askmain svg { width: 26px; height: 26px; flex: none; }
+.aw-askmain span { display: flex; flex-direction: column; gap: 1px; }
+.aw-askmain b { font-family: var(--display); font-size: var(--fs-xl); font-weight: var(--fw-bold); }
+.aw-askmain small { font-size: var(--fs-xs); opacity: .78; }
+.aw-asklead { margin: 0; color: var(--muted); font-family: var(--display); font-size: var(--fs-base); font-style: italic; line-height: 1.45; }
+.aw-askchips { display: flex; flex-wrap: wrap; gap: 8px; }
+.aw-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 1px solid var(--brass-dim);
+  border-radius: var(--r-carve);
+  background: transparent;
+  color: var(--text);
+  font-size: var(--fs-sm);
+  cursor: pointer;
+  transition: border-color var(--t-field) var(--ease-field), background-color var(--t-field) var(--ease-field);
+}
+.aw-chip svg { width: 14px; height: 14px; color: var(--brass); }
+.aw-chip:hover, .aw-chip:focus-visible { outline: none; border-color: var(--brass); background: color-mix(in srgb, var(--brass) 10%, transparent); }
+
+/* the sources, small, in two columns under the work */
+.aw-sources { margin-top: 18px; padding-top: 12px; background: var(--incised); }
+.aw-sourceshead { color: var(--muted); font-size: var(--fs-xs); letter-spacing: .16em; text-transform: uppercase; }
+.aw-sources ol { margin: 6px 0 0; padding-left: 20px; columns: 2; column-gap: 26px; color: var(--muted); font-size: var(--fs-sm); line-height: 1.5; }
+.aw-sources li { break-inside: avoid; }
+.aw-sources li:target { color: var(--brass-pale); }
+.aw-sources a { color: var(--muted); }
+.aw-sources a:hover { color: var(--text); }
+
+@media (max-width: 1100px) {
+  .aw-days { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  .aw { padding: 22px 16px 18px; }
+  .aw-vault { grid-template-columns: 1fr; }
+  .aw-spine { order: -1; }
+  .aw-side { flex-direction: row; }
+  .aw-side .aw-voice { flex: 1 1 0; min-width: 0; }
+  .aw-plate { min-height: 220px; }
+  .aw-great .aw-lines { grid-template-columns: 1fr; }
+  .aw-ask { grid-template-columns: 1fr; }
+  .aw-askmain { grid-row: auto; justify-self: start; }
+  .aw-sources ol { columns: 1; }
+}
+@media (max-width: 520px) {
+  .aw-side { flex-direction: column; }
+  /* one card a row: sized by its plate, not by a share of a column that has no height of its own */
+  .aw-side .aw-voice { flex: none; min-height: 0; }
+  .aw-plate { min-height: 0; aspect-ratio: 1 / 1; }
+  .aw-head h2 { font-size: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aw-askmain, .aw-chip, .aw-flip, .aw-flipmark, .aw-flipback { transition: none; }
+}
+
+/* the spine fills the vault's height beside the voices: the leaders' day takes what is left */
+.aw-spine .aw-great { flex: 1; }
+
+/* ---- the Shenzhen Outlook, weighed (21 November, Justin: "a modal for the shenzen document which takes the 5
+   biggest pros and 5 biggest negatives") ---- */
+.aw-outlook { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 12px; background: var(--incised); }
+.ao-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px 7px 11px;
+  border: 1px solid var(--brass-dim);
+  border-radius: var(--r-carve);
+  background: color-mix(in srgb, var(--brass) 6%, transparent);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--t-field) var(--ease-field), background-color var(--t-field) var(--ease-field);
+}
+.ao-open:hover, .ao-open:focus-visible { outline: none; border-color: var(--brass); background: color-mix(in srgb, var(--brass) 12%, transparent); }
+.ao-open svg { width: 20px; height: 20px; flex: none; color: var(--brass); }
+.ao-open span { display: flex; flex-direction: column; gap: 1px; }
+.ao-open b { font-family: var(--display); font-size: var(--fs-lg); font-weight: var(--fw-medium); }
+.ao-open small { color: var(--muted); font-size: var(--fs-xs); }
+
+/* the dialog: the shared Radix content, re-cut as a bay over the darkened room (the carving's dialog radius) */
+[data-slot="dialog-content"].ao-dialog {
+  display: block;
+  width: min(1040px, calc(100% - 2rem));
+  max-width: min(1040px, calc(100% - 2rem));
+  max-height: 88vh;
+  overflow: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-carve-lg);
+  background: transparent;
+  box-shadow: 0 30px 80px -20px var(--black);
+}
+[data-slot="dialog-content"].ao-dialog > [data-slot="dialog-close"] { top: 14px; right: 14px; z-index: 3; padding: 4px; border: 1px solid var(--line); border-radius: var(--r-carve); background: var(--panel); color: var(--muted); opacity: 1; transition: color var(--t-field) var(--ease-field), border-color var(--t-field) var(--ease-field); }
+[data-slot="dialog-content"].ao-dialog > [data-slot="dialog-close"]:hover, [data-slot="dialog-content"].ao-dialog > [data-slot="dialog-close"]:focus-visible { color: var(--text); border-color: var(--brass); }
+.ao-bay { padding: 26px 30px 20px; border-radius: var(--r-carve-lg); }
+.ao-head { text-align: center; max-width: 720px; margin: 0 auto 20px; }
+.ao-kicker { display: block; font-size: var(--fs-base); }
+.ao-title { margin: 4px 0 6px; font-family: var(--display); font-size: 28px; font-weight: var(--fw-medium); color: var(--text); }
+.ao-lede { margin: 0; color: var(--muted); font-family: var(--display); font-size: var(--fs-lg); font-style: italic; line-height: 1.45; }
+.ao-rule { width: min(420px, 80%); margin: 14px auto 0; }
+
+.ao-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.ao-col { padding: 14px 16px 6px; border: 1px solid var(--line); border-radius: var(--r-carve); background: color-mix(in srgb, var(--bg) 55%, var(--panel)); }
+.ao-pro { box-shadow: inset 0 2px 0 color-mix(in srgb, var(--good) 70%, transparent); }
+.ao-con { box-shadow: inset 0 2px 0 color-mix(in srgb, var(--bad) 70%, transparent); }
+.ao-colhead { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; padding-bottom: 9px; font-size: var(--fs-lg); background: var(--scale); }
+.ao-colhead svg { width: 17px; height: 17px; }
+.ao-pro .ao-colhead svg { color: var(--good); }
+.ao-con .ao-colhead svg { color: var(--bad); }
+.ao-points { margin: 0; padding: 0; list-style: none; }
+.ao-points li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 8px; padding: 10px 0 11px; background: var(--incised); }
+.ao-points li:first-child { background: none; padding-top: 2px; }
+.ao-n { font-family: var(--display); font-size: var(--fs-base); font-weight: var(--fw-semi); letter-spacing: .12em; color: var(--brass); padding-top: 2px; }
+.ao-points b { display: block; margin-bottom: 3px; font-family: var(--display); font-size: var(--fs-lg); font-weight: var(--fw-medium); color: var(--text); }
+.ao-points p { margin: 0; color: var(--muted); font-size: var(--fs-sm); line-height: 1.5; }
+.ao-para { color: var(--brass-hi); font-size: var(--fs-xs); white-space: nowrap; }
+.ao-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 18px; margin-top: 16px; padding-top: 12px; color: var(--muted); font-size: var(--fs-xs); background: var(--incised); }
+.ao-foot a { color: var(--brass-hi); }
+
+@media (max-width: 760px) {
+  .ao-cols { grid-template-columns: 1fr; }
+  .ao-bay { padding: 22px 16px 16px; }
+  .ao-title { font-size: 23px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ao-open { transition: none; }
+}
+
+/* ---- the forum's views (21 November): the place, the overview's door to the latest meeting, Gyeongju ---- */
+/* the place: the meeting's city as a plate across the fresco, under its head */
+.aw-place { margin: 0 0 16px; overflow: hidden; background: var(--black); }
+.aw-place img { display: block; width: 100%; aspect-ratio: 21 / 7; object-fit: cover; object-position: 50% 55%; }
+.aw-place figcaption { padding: 8px 14px 9px; color: var(--muted); font-family: var(--display); font-size: var(--fs-sm); font-style: italic; background: var(--panel); }
+
+/* the overview's door: a bay that lights under the hand, the plate on the left, the way in on the right */
+.aw-latest {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  margin: 16px 0 6px;
+  overflow: hidden;
+  color: var(--text);
+  text-decoration: none;
+}
+.aw-latestplate { display: block; min-height: 150px; background: var(--black); }
+.aw-latestplate img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.aw-latestbody { display: flex; flex-direction: column; justify-content: center; gap: 5px; padding: 16px 22px; }
+.aw-latestkicker { font-size: var(--fs-base); }
+.aw-latestbody b { font-family: var(--display); font-size: var(--fs-2xl); font-weight: var(--fw-medium); }
+.aw-latesttext { color: var(--muted); font-family: var(--display); font-size: var(--fs-lg); font-style: italic; line-height: 1.45; }
+.aw-latestgo { margin-top: 4px; color: var(--brass-hi); font-size: var(--fs-sm); transition: color var(--t-field) var(--ease-field); }
+.aw-latest:hover .aw-latestgo, .aw-latest:focus-visible .aw-latestgo { color: var(--brass-glow); }
+
+/* Gyeongju: its plate beside Korea's Center */
+.aw-gyeongju { margin-top: 22px; }
+.aw-gyrow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
+.aw-gyplate { margin: 0; display: flex; flex-direction: column; }
+.aw-gyplate img { flex: 1; aspect-ratio: auto; min-height: 240px; height: 100%; }
+.aw-center .aw-num { font-size: var(--fs-lg); }
+
+@media (max-width: 760px) {
+  .aw-latest { grid-template-columns: 1fr; }
+  .aw-latestplate { aspect-ratio: 16 / 7; min-height: 0; }
+  .aw-gyrow { grid-template-columns: 1fr; }
+  .aw-place img { aspect-ratio: 16 / 8; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aw-latestgo { transition: none; }
+}
+
+/* ---- the meetings before (21 November): 2021 to 2024, newest first, each its city on the same ocean ---- */
+.aw-past { margin-top: 26px; }
+.aw-pastcard { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr); margin-top: 14px; overflow: hidden; }
+.aw-pastplate { margin: 0; min-height: 220px; background: var(--black); }
+.aw-pastplate img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.aw-pastbody { display: flex; flex-direction: column; gap: 6px; padding: 16px 20px 16px; background: color-mix(in srgb, var(--bg) 55%, var(--panel)); }
+.aw-pastbody .aw-kicker { font-size: var(--fs-base); }
+.aw-pastbody h3 { margin: 0; font-family: var(--display); font-size: var(--fs-2xl); font-weight: var(--fw-medium); color: var(--text); text-transform: none; letter-spacing: 0; }
+.aw-pasttheme { margin: 0 0 4px; color: var(--muted); font-family: var(--display); font-size: var(--fs-base); font-style: italic; }
+.aw-pastdocs { margin: 6px 0 0; padding-top: 9px; color: var(--muted); font-size: var(--fs-sm); line-height: 1.5; background: var(--incised); }
+.aw-pastdocs .smallcaps { font-size: var(--fs-sm); }
+.aw-pastdocs a { color: var(--brass-hi); }
+@media (max-width: 760px) {
+  .aw-pastcard { grid-template-columns: 1fr; }
+  .aw-pastplate { min-height: 0; aspect-ratio: 16 / 8; }
+}
+.aw-gymeeting { margin-top: 14px; }
+.aw-twocol { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+@media (max-width: 900px) { .aw-twocol { grid-template-columns: 1fr; } }
+
+/* ---- APEC's Meetings as a hand (21 November, Justin: "should also use the card display accordian navigable via
+   year the meeting was held"): a strip of years, a hand of meeting cards, the one meeting open below ---- */
+.aw-years { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 16px 0 2px; }
+.aw-year {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 5px 12px 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-carve);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color var(--t-field) var(--ease-field), color var(--t-field) var(--ease-field);
+}
+.aw-year b { font-family: var(--display); font-size: var(--fs-lg); font-weight: var(--fw-medium); color: var(--text); }
+.aw-year span { font-size: var(--fs-sm); }
+.aw-year:hover, .aw-year:focus-visible { outline: none; border-color: var(--brass-dim); color: var(--text); }
+.aw-year.on { border-color: var(--brass); color: var(--brass-pale); box-shadow: inset 0 -2px var(--brass); }
+.aw-year.on b { color: var(--brass-pale); }
+
+/* a meeting as a playing card: its city on the ocean, the year large, the city and the theme at its foot */
+.mtgcard { position: relative; height: 100%; overflow: hidden; background: var(--black); box-shadow: 0 18px 40px -18px var(--black); }
+.handcard.on .mtgcard { box-shadow: 0 0 0 1px var(--brass), 0 0 26px -6px var(--brass-hi), 0 24px 48px -18px var(--black); }
+.handcard.featured .mtgcard { outline: 1px solid var(--brass-hi); outline-offset: 3px; }
+.mtgcard img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+.mtgshade { position: absolute; inset: auto 0 0 0; height: 60%; background: linear-gradient(to top, color-mix(in srgb, var(--black) 90%, transparent), transparent); }
+.mtgbody { position: absolute; inset-inline: 14px; bottom: 14px; z-index: 1; display: flex; flex-direction: column; gap: 2px; }
+.mtgyear { font-family: var(--display); font-size: 38px; line-height: 1; color: var(--brass-pale); letter-spacing: .02em; }
+.mtgbody b { font-family: var(--display); font-size: var(--fs-xl); font-weight: var(--fw-medium); color: var(--text); }
+.mtgtheme { color: var(--muted); font-family: var(--display); font-size: var(--fs-sm); font-style: italic; line-height: 1.35; }
+
+.aw-meetingopen { margin-top: 8px; }
+.aw-meetingopen > .aw-pastcard { margin-top: 0; }
+.aw-sourcesalone { margin-top: 18px; }
+@media (prefers-reduced-motion: reduce) { .aw-year { transition: none; } }
+
+/* ---- the pandemic years (21 November, Justin: "make the covid pandemic a key theme in the art work and the styel for
+   those meetings"): a muted plate, a dashed cordon inside the frame, and the mark with the WHO's dates ---- */
+.mtgcard.pandemic img, .aw-pastcard.pandemic .aw-pastplate img { filter: saturate(.4) brightness(.82) contrast(1.05); }
+.mtgcard.pandemic::before, .aw-pastcard.pandemic::before { border: 1px dashed color-mix(in srgb, var(--brass) 55%, transparent); inset: 6px; }
+.aw-pastcard.pandemic .aw-pastbody { background:
+  repeating-linear-gradient(135deg, color-mix(in srgb, var(--brass) 4%, transparent) 0 2px, transparent 2px 9px),
+  color-mix(in srgb, var(--bg) 60%, var(--panel)); }
+.aw-pandemic { display: block; margin: 2px 0 2px; padding: 5px 10px 6px; border: 1px dashed var(--brass-dim); border-radius: var(--r-carve); color: var(--muted); font-family: var(--display); font-size: var(--fs-sm); font-style: italic; }
+.aw-yearmark { display: inline-block; width: 7px; height: 7px; margin-left: 2px; border: 1px dashed var(--brass-hi); border-radius: 50%; align-self: center; }
+
+/* ---- a grouping's brief (21 November): founded, its AI and digital work, its latest meeting, its sources ---- */
+.gbrief { margin: 16px 0 6px; }
+.gbfounded { margin: 0 0 12px; color: var(--text); font-family: var(--display); font-size: var(--fs-lg); }
+.gbfounded .smallcaps { margin-right: 6px; font-size: var(--fs-base); }
+.gblatest { margin-top: 14px; padding-top: 12px; background: var(--incised); }
+.gblatest .smallcaps { display: block; font-size: var(--fs-base); }
+.gblatest b { font-family: var(--display); font-size: var(--fs-xl); font-weight: var(--fw-medium); }
+.gbkicker { margin-left: 6px; color: var(--muted); font-size: var(--fs-sm); }
+.gblatest .aw-lines { margin-top: 8px; }
+
+/* ---- a trade agreement's or an alliance's third tab (21 November): its sections and its members ---- */
+.gdetails { margin-top: 16px; }
+.gdsections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.gdsection .aw-panelhead { grid-template-columns: 1fr; }
+.gdsection .aw-date { font-size: var(--fs-sm); }
+.gdmembers { margin-top: 14px; }
+.gdmhead { display: block; margin-bottom: 8px; font-size: var(--fs-base); }
+.gdmlist { margin: 0; padding: 0; list-style: none; columns: 3; column-gap: 24px; }
+.gdmlist li { display: flex; align-items: center; gap: 7px; padding: 4px 0; break-inside: avoid; font-size: var(--fs-sm); }
+.gdmlist .flag { width: 18px; height: 12px; flex: none; box-shadow: 0 0 0 1px color-mix(in srgb, var(--black) 35%, transparent); }
+.gdmname { color: var(--text); }
+.gdmsince { margin-left: auto; color: var(--muted); font-size: var(--fs-xs); white-space: nowrap; }
+@media (max-width: 900px) { .gdsections { grid-template-columns: 1fr; } .gdmlist { columns: 2; } }
+@media (max-width: 520px) { .gdmlist { columns: 1; } }
+
+/* ---- Masaq' Reach's Calendar (21 November): the coming meetings, then the held ones by month ---- */
+.rcal { margin-top: 8px; }
+.rcblock { margin-top: 14px; }
+.rchead { display: block; margin: 0 0 8px; font-size: var(--fs-lg); }
+.rcmonth { padding-top: 10px; margin-top: 8px; background: var(--incised); }
+.rcmonth:first-of-type { background: none; margin-top: 0; padding-top: 0; }
+.rcmonthhead { display: block; color: var(--brass-hi); font-size: var(--fs-xs); letter-spacing: .16em; text-transform: uppercase; margin-bottom: 4px; }
+.rclist { margin: 0; padding: 0; list-style: none; }
+.rcrow { display: grid; grid-template-columns: 150px 170px minmax(0, 1fr) auto; gap: 4px 14px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
+.rcrow:last-child { border-bottom: 0; }
+.rcdate { color: var(--muted); font-size: var(--fs-sm); }
+.rcgroup { color: var(--text); font-family: var(--display); font-size: var(--fs-base); text-decoration: none; }
+.rcgroup:hover { color: var(--brass-pale); }
+.rctitle { color: var(--text); font-family: var(--display); font-size: var(--fs-lg); text-decoration: none; }
+.rctitle span { color: var(--muted); font-size: var(--fs-sm); }
+.rctitle:hover { color: var(--brass-pale); }
+.rcstatus { color: var(--muted); font-size: var(--fs-xs); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.rcrow.pandemic .rcstatus { color: var(--brass-hi); border: 1px dashed var(--brass-dim); border-radius: var(--r-carve); padding: 1px 6px; }
+.rcnote { grid-column: 3 / -1; color: var(--muted); font-family: var(--display); font-size: var(--fs-sm); font-style: italic; }
+.rcempty { margin: 0; color: var(--muted); font-family: var(--display); font-style: italic; }
+@media (max-width: 760px) {
+  .rcrow { grid-template-columns: 1fr auto; }
+  .rcdate, .rcgroup { grid-column: 1; }
+  .rctitle, .rcnote { grid-column: 1 / -1; }
+}
+
+/* ---- a grouping's agreements beside its timeline (21 November) ---- */
+.ag-row { margin-bottom: 6px; }
+.ag-row .aw-year span { text-transform: lowercase; }
+.agreement { margin-top: 14px; }

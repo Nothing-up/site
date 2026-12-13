@@ -1,0 +1,353 @@
+{
+ "_about": "An editorial reading of each faction, 16 November 2026. It is not a score of a country or its people: openness is what the leading labs publish; state narrative is how far the state steers what a public model may say; market persuasion is how much money is made by holding attention and producing synthetic content; provenance is whether the state or the leading labs require a source, a watermark or a model identity. A country can be high on state and low on market, or the reverse; that is the point of keeping them apart. Sources are in the country note.",
+ "us": {
+  "openness": "mixed",
+  "state": "low",
+  "market": "high",
+  "provenance": "partial",
+  "note": "Open weights from Meta and Ai2 sit beside closed frontier labs; the First Amendment limits state steering, while advertising and engagement pay for synthetic persuasion. No federal provenance law."
+ },
+ "cn": {
+  "openness": "mixed",
+  "state": "high",
+  "market": "high",
+  "provenance": "partial",
+  "note": "DeepSeek and Qwen publish weights, but public generative services must uphold state narratives; the state and the platform market push in the same direction, and the labelling rules are state-administered."
+ },
+ "fr": {
+  "openness": "mixed",
+  "state": "medium",
+  "market": "medium",
+  "provenance": "strong",
+  "note": "Mistral opens some weights and keeps its frontier; the EU AI Act's transparency and copyright duties are the strongest provenance regime here."
+ },
+ "ca": {
+  "openness": "mixed",
+  "state": "low",
+  "market": "medium",
+  "provenance": "partial",
+  "note": "Cohere sells closed Command models while its Aya line is open; there is no federal AI law, and the publishers' suit is the sharpest pressure."
+ },
+ "ae": {
+  "openness": "open",
+  "state": "high",
+  "market": "medium",
+  "provenance": "weak",
+  "note": "Falcon, Jais and LLM360 give the weights away; G42 and the security state share a chair, and there is no independent press to test the output."
+ },
+ "gb": {
+  "openness": "mixed",
+  "state": "low",
+  "market": "high",
+  "provenance": "partial",
+  "note": "DeepMind is closed and Stability was open; the research base is strong, but the state has preferred consultation to statute and the market is a large advertiser."
+ },
+ "au": {
+  "openness": "mixed",
+  "state": "low",
+  "market": "medium",
+  "provenance": "partial",
+  "note": "Maincode and JoeyLLM publish open models; First Nations data governance is unusually careful, but there is no federal AI act and the media market is concentrated."
+ },
+ "za": {
+  "openness": "open",
+  "state": "low",
+  "market": "low",
+  "provenance": "weak",
+  "note": "Masakhane and Lelapa publish open work for African languages; the state is absent rather than controlling, and compute is the binding limit."
+ },
+ "br": {
+  "openness": "mixed",
+  "state": "medium",
+  "market": "medium",
+  "provenance": "partial",
+  "note": "Maritaca's Sabiá is closed and the national plan is public; the data regulator has acted on Meta, but there is no AI act and Indigenous languages are still outside the plan."
+ },
+ "sg": {
+  "openness": "open",
+  "state": "medium",
+  "market": "high",
+  "provenance": "partial",
+  "note": "SEA-LION is open and AI Verify is voluntary; the state guides rather than commands, and the island is a regional commercial hub with a light touch on speech."
+ },
+ "de": {
+  "openness": "mixed",
+  "state": "medium",
+  "market": "high",
+  "provenance": "strong",
+  "note": "Aleph Alpha's Pharia-1 is open and the EU AI Act is the law; the industrial base and the advertising market are large, and the frontier is still rented."
+ },
+ "in": {
+  "openness": "mixed",
+  "state": "medium",
+  "market": "high",
+  "provenance": "weak",
+  "note": "Sarvam and AI4Bharat publish open work in many languages; the platform rules are real but there is no AI act, and misinformation travels at the speed of a billion phones."
+ },
+ "jp": {
+  "openness": "mixed",
+  "state": "low",
+  "market": "high",
+  "provenance": "partial",
+  "note": "Preferred Networks' PLaMo 3 Translate 0.8B and Sakana's TinySwallow are open; the copyright law is permissive, the frontier is American, and the media market is corporate."
+ },
+ "kr": {
+  "openness": "mixed",
+  "state": "medium",
+  "market": "high",
+  "provenance": "partial",
+  "note": "Upstage's Solar is open and NAVER's HyperCLOVA is closed; the AI Basic Act adds transparency duties, while the chaebol and the platform market set the pace."
+ },
+ "il": {
+  "openness": "mixed",
+  "state": "medium",
+  "market": "high",
+  "provenance": "partial",
+  "note": "AI21's Jamba Mini is open; the same deep-tech base sells surveillance and cyber tools, the information war is live, and there is no AI act."
+ },
+ "sa": {
+  "openness": "open",
+  "state": "high",
+  "market": "medium",
+  "provenance": "weak",
+  "note": "ALLaM's weights are open and the state owns the gate; there is no independent press, and the compute is being bought at sovereign scale."
+ },
+ "ru": {
+  "openness": "closed",
+  "state": "high",
+  "market": "medium",
+  "provenance": "weak",
+  "note": "YandexGPT and GigaChat are closed, the state media is the loudest room, and sanctions have cut the labs off from the open fleet."
+ },
+ "tw": {
+  "openness": "open",
+  "state": "medium",
+  "market": "medium",
+  "provenance": "partial",
+  "note": "TAIDE publishes its Traditional Chinese models; the state is small and democratic but under constant disinformation pressure, and there is no AI act."
+ },
+ "nl": {
+  "openness": "closed",
+  "state": "low",
+  "market": "medium",
+  "provenance": "strong",
+  "note": "ASML makes the machines, not a model family; the Netherlands is a chokepoint in the supply chain, with the EU AI Act and a strong rule-of-law regime."
+ },
+ "nz": {
+  "openness": "mixed",
+  "state": "medium",
+  "market": "medium",
+  "provenance": "partial",
+  "note": "The Algorithm Charter is voluntary and the Privacy Act is real; Te Hiku's Māori data work is a strong provenance story, but there is no AI act, little compute, and much of the capability is rented from Australia and America."
+ },
+ "es": {
+  "openness": "mixed",
+  "state": "medium",
+  "market": "medium",
+  "provenance": "strong",
+  "note": "Salamandra and ALIA-40B are open and Apache-licensed, and Multiverse publishes its compressed line, but much of Spanish enterprise AI is closed and bought in. The state is a funder and a regulator rather than a censor; the EU AI Act's transparency duties give provenance real force, and the national bill would add more if it passes."
+ },
+ "it": {
+  "openness": "mixed",
+  "state": "medium",
+  "market": "medium",
+  "provenance": "strong",
+  "note": "iGenius publishes Italia's weights and Cineca's Leonardo is public compute, but the frontier is bought in. The Garante has been the sharpest regulator in Europe, the 2023 block and the 2024 fine, and the AI bill would add a national agency; provenance is the EU AI Act's strongest duty."
+ },
+ "bn": {
+  "openness": "closed",
+  "state": "high",
+  "market": "medium",
+  "provenance": "weak",
+  "note": "The state owns the data and the services; there is no open model and no pretence of a market. The sovereign datacentre is the policy: keep Bruneians' data inside the sultanate and buy the AI in."
+ },
+ "kh": {
+  "openness": "closed",
+  "state": "medium",
+  "market": "low",
+  "provenance": "weak",
+  "note": "The ministry keeps the policy and the universities keep the research; there is no model family and no compute. The digital rails are real (Bakong), the AI itself is bought in, and the data-protection law is still young."
+ },
+ "id": {
+  "openness": "open",
+  "state": "low",
+  "market": "medium",
+  "provenance": "partial",
+  "note": "Sahabat-AI is open and Apache-licensed, and the state leaves the platforms to it; the market is large and young. The personal-data law gives provenance some backing, but the compute and the chips are rented from abroad."
+ },
+ "la": {
+  "openness": "closed",
+  "state": "high",
+  "market": "low",
+  "provenance": "weak",
+  "note": "The state owns the policy and there is no open model; the AI is imported and the data work is thin. The one real asset is hydro power, and it is exported rather than used for compute."
+ },
+ "mm": {
+  "openness": "closed",
+  "state": "high",
+  "market": "low",
+  "provenance": "weak",
+  "note": "The state keeps the policy and the networks are watched; there is no model family and the market that would pay for one is shrinking. The engineers and the language data are real, and many of them are abroad."
+ },
+ "my": {
+  "openness": "mixed",
+  "state": "medium",
+  "market": "medium",
+  "provenance": "partial",
+  "note": "MaLLaM is open and the state wrote a data-centre policy that is doing real work, but much of the enterprise AI is closed and bought in. The personal-data law and the new AI governance guidance give provenance some force."
+ },
+ "ph": {
+  "openness": "closed",
+  "state": "medium",
+  "market": "medium",
+  "provenance": "partial",
+  "note": "The public research is open by default but small, the enterprise market is closed and imported, and the state's role is to fund and to train rather than to steer. The data-privacy law gives provenance a foundation."
+ },
+ "th": {
+  "openness": "open",
+  "state": "medium",
+  "market": "medium",
+  "provenance": "partial",
+  "note": "Typhoon is open and Thai-trained, and the national strategy put a supercomputer behind the work. The state is a funder rather than a censor; the PDPA gives provenance real force, and the banks are the customers who pay for it."
+ },
+ "vn": {
+  "openness": "mixed",
+  "state": "medium",
+  "market": "medium",
+  "provenance": "partial",
+  "note": "PhoBERT and the research line are open, while the enterprise market is closed and the state steers the strategy. The cybersecurity decree gives the state a firm hand; the personal-data decree gives provenance some footing."
+ },
+ "bh": {
+  "openness": "closed",
+  "state": "high",
+  "market": "low",
+  "provenance": "partial",
+  "note": "The state owns the services and buys the AI; there is no open model and no private market of size. The hyperscale region and the personal-data law give provenance a little footing, but the state is the whole buyer."
+ },
+ "kw": {
+  "openness": "closed",
+  "state": "high",
+  "market": "low",
+  "provenance": "weak",
+  "note": "The state owns the programme and the market is thin; there is no model family and little public compute. The sovereign fund is the policy, and the data-protection rules are young."
+ },
+ "om": {
+  "openness": "closed",
+  "state": "medium",
+  "market": "low",
+  "provenance": "weak",
+  "note": "The state runs the programme and the market is small; the country's bet is infrastructure and land rather than models. The personal-data law is new and the compute is imported."
+ },
+ "qa": {
+  "openness": "open",
+  "state": "medium",
+  "market": "low",
+  "provenance": "partial",
+  "note": "Fanar is openly published and QCRI keeps the language data; the state funds the research rather than censoring it. The market is small and the compute is imported, but the Arabic-first line is the region's best."
+ },
+ "ch": {
+  "openness": "open",
+  "state": "medium",
+  "market": "medium",
+  "provenance": "strong",
+  "note": "Apertus is open and fully documented; the state funds the compute rather than the censorship, and the data-protection law gives provenance real force."
+ },
+ "se": {
+  "openness": "mixed",
+  "state": "medium",
+  "market": "medium",
+  "provenance": "strong",
+  "note": "The shared programme publishes what it can, the firms keep their weights, and the EU AI Act's duties give provenance force."
+ },
+ "no": {
+  "openness": "mixed",
+  "state": "medium",
+  "market": "low",
+  "provenance": "strong",
+  "note": "The research is open where it is public, the industry keeps its own; the state funds and regulates at arm's length, and the data law is solid."
+ },
+ "dk": {
+  "openness": "mixed",
+  "state": "medium",
+  "market": "medium",
+  "provenance": "strong",
+  "note": "The research is public and the industry's models are private; the EU AI Act and a strong data authority give provenance real force."
+ },
+ "fi": {
+  "openness": "open",
+  "state": "medium",
+  "market": "medium",
+  "provenance": "strong",
+  "note": "The Nordic models are open and documented; the state funds the compute, and the EU AI Act gives provenance its teeth."
+ },
+ "pl": {
+  "openness": "open",
+  "state": "medium",
+  "market": "low",
+  "provenance": "partial",
+  "note": "Bielik is open and documented; the state is a funder, the market is young, and the data law is the EU's."
+ },
+ "ie": {
+  "openness": "closed",
+  "state": "medium",
+  "market": "medium",
+  "provenance": "strong",
+  "note": "The platforms' models are closed and the public research is small; the data-protection authority is one of the strongest in Europe, which is the provenance story."
+ },
+ "at": {
+  "openness": "mixed",
+  "state": "medium",
+  "market": "low",
+  "provenance": "strong",
+  "note": "The public research is open, the market is small, and the EU AI Act plus a strong data authority give provenance force."
+ },
+ "be": {
+  "openness": "closed",
+  "state": "medium",
+  "market": "medium",
+  "provenance": "strong",
+  "note": "Enterprise models are closed and bought in; the EU AI Act's duties give provenance real force, and the data authority is one of the continent's strongest."
+ },
+ "cz": {
+  "openness": "closed",
+  "state": "medium",
+  "market": "medium",
+  "provenance": "strong",
+  "note": "The product is closed and the models are small; the EU AI Act's transparency duties give provenance force, and the data authority is active."
+ },
+ "pt": {
+  "openness": "closed",
+  "state": "medium",
+  "market": "medium",
+  "provenance": "strong",
+  "note": "The product is closed and the research is small; the EU AI Act gives provenance its force."
+ },
+ "tr": {
+  "openness": "mixed",
+  "state": "high",
+  "market": "low",
+  "provenance": "weak",
+  "note": "The state funds the research and steers the language; the market is young, and the data law is younger."
+ },
+ "mx": {
+  "openness": "mixed",
+  "state": "medium",
+  "market": "low",
+  "provenance": "weak",
+  "note": "The research is public and small, the industry is rented from the north, and the data law is new."
+ },
+ "ar": {
+  "openness": "mixed",
+  "state": "medium",
+  "market": "low",
+  "provenance": "weak",
+  "note": "The public research is open and small, the private market is thin, and data protection is patchy."
+ },
+ "eg": {
+  "openness": "closed",
+  "state": "high",
+  "market": "low",
+  "provenance": "weak",
+  "note": "The state owns the strategy and the institutions; the market is young and the data law is new."
+ }
+}

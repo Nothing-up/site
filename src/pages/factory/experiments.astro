@@ -1,0 +1,13 @@
+---
+// Experiments Lab (/factory/experiments):
+// Hard-capped multi-arm bake-offs (Hull Screen, Tokeniser A/B, Data Mix, LR Sweep) with winner promotion.
+import Layout from '../../layouts/Layout.astro';
+import FactoryModes from '../../components/FactoryModes.astro';
+import { ExperimentsStudio } from '@nothingup/factory-ui';
+---
+<Layout carved title="Experiments — The Factory — Nothing Up">
+  <FactoryModes current="experiments" />
+  <main id="main-content">
+    <ExperimentsStudio client:load />
+  </main>
+</Layout>

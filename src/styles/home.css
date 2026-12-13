@@ -1,0 +1,459 @@
+/* The home page's three-role selector and three doors (Home.tsx, 13 December): visitors choose their role and the
+   three engraved plates update to match. The site's own tokens only. */
+
+/* The role bar, the three plates, and the direct-doors line share the pane: the wrapper takes the pane's height
+   and the plates take everything the role bar and footer line leave. */
+.homewrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: calc(100vh - var(--consolebar-h, 60px) - var(--header-h, 65px) - 16px - 2px);
+  height: calc(100dvh - var(--consolebar-h, 60px) - var(--header-h, 65px) - 16px - 2px);
+  min-height: 480px;
+}
+.homewrap > .home { flex: 1 1 auto; height: auto; min-height: 310px; }
+
+/* ---- The character / role bar above the three plates ---- */
+.homeroster {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.homeroster-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 2px;
+}
+
+.homeroster-label {
+  font-family: var(--display);
+  font-size: var(--fs-md);
+  font-variant-caps: all-small-caps;
+  letter-spacing: .14em;
+  color: var(--brass);
+}
+
+.homeroster-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-family: var(--sans);
+}
+
+.homeroster-hint kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-carve);
+  background: var(--raise);
+  color: var(--vellum);
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
+  line-height: 1;
+}
+
+.homeroster-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.rolecard {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 14px;
+  text-align: left;
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    border-color var(--t-field) var(--ease-field),
+    background-color var(--t-field) var(--ease-field),
+    box-shadow var(--t-field) var(--ease-field),
+    filter var(--t-in) var(--ease-field);
+}
+
+.rolecard:hover {
+  --t-field: var(--t-in);
+  background: var(--raise);
+}
+
+.rolecard:active {
+  filter: brightness(var(--press-light));
+}
+
+.rolecard:focus-visible {
+  outline: 1px solid var(--brass-glow);
+  outline-offset: -4px;
+}
+
+/* Active role: lit brass border, warm inner wash, bright corner brackets and glowing medallion. */
+.rolecard.active {
+  border-color: var(--brass);
+  background: color-mix(in srgb, var(--brass) 13%, var(--raise));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--brass) 32%, transparent),
+    0 0 24px -10px color-mix(in srgb, var(--brass-glow) 60%, transparent);
+}
+
+.rolecard.active::before {
+  border-color: color-mix(in srgb, var(--brass) 48%, transparent);
+}
+
+.rolecard.active::after {
+  background: var(--brass-glow);
+}
+
+.roleemblem {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-carve);
+  background: var(--bg);
+  color: var(--muted);
+  transition: color var(--t-field) var(--ease-field), border-color var(--t-field) var(--ease-field), background-color var(--t-field) var(--ease-field);
+}
+
+.roleemblem svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+}
+
+.rolecard:hover .roleemblem,
+.rolecard:focus-visible .roleemblem {
+  border-color: var(--brass-dim);
+  color: var(--brass-hi);
+}
+
+.rolecard.active .roleemblem {
+  border-color: var(--brass);
+  background: color-mix(in srgb, var(--brass) 18%, var(--bg));
+  color: var(--brass-glow);
+}
+
+.rolecopy {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.rolename {
+  font-family: var(--display);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-medium);
+  line-height: 1.12;
+  color: var(--vellum);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rolecard.active .rolename {
+  color: var(--cream-6);
+}
+
+.roletag {
+  font-family: var(--sans);
+  font-size: var(--fs-xs);
+  line-height: 1.3;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rolecard.active .roletag {
+  color: var(--cream-2);
+}
+
+.rolekey {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-carve);
+  background: var(--bg);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
+  line-height: 1;
+  transition: color var(--t-field) var(--ease-field), border-color var(--t-field) var(--ease-field), background-color var(--t-field) var(--ease-field);
+}
+
+.rolecard.active .rolekey {
+  border-color: var(--brass);
+  background: color-mix(in srgb, var(--brass) 22%, var(--bg));
+  color: var(--brass-glow);
+}
+
+/* Tactile card deal when switching roles (the Culture's manners: things glow, they do not slide). */
+@keyframes homedeal {
+  from {
+    opacity: .38;
+    filter: brightness(1.1);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+  }
+}
+
+.homecard.homedeal {
+  animation: homedeal 200ms var(--ease-field) both;
+}
+
+.home {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 16px;
+  align-items: stretch;
+  /* the cards fill the page's own pane down to the chat console's bar (25 November: the pane is the scrolling
+     ground between the fixed header and the fixed terminal). The header (with the breadcrumb trail in it) is
+     measured into --header-h by the trail island; the terminal's rail is --consolebar-h; the rest is main's
+     top padding and the hair under the bar. A window too short for the cards' own min-height scrolls the pane
+     instead of hiding their feet under the terminal. */
+  height: calc(100vh - var(--consolebar-h, 60px) - var(--header-h, 65px) - 16px - 2px);
+  height: calc(100dvh - var(--consolebar-h, 60px) - var(--header-h, 65px) - 16px - 2px);
+  min-height: 340px;
+}
+
+/* home view: no bottom padding under the cards, they run to the console */
+main:has(.homeview) { padding-bottom: 0; }
+
+.homecard {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+  /* the frame (its two hairlines and four corners) is the kit's .bay, and the card lights under the hand as the
+     kit's .field does (styles/carving.css). The home's cards are links now; the faces' own layout (.cardface) is
+     shared with the other decks (the record book, the language cards, the Reach's hands). */
+}
+
+.cardface { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.cardface.front {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  min-width: 0;
+  background: var(--panel);
+  cursor: pointer;
+}
+/* the whole card is the control: its focus is the card lighting (.field) and a fine line inside the frame */
+.cardface.front:focus-visible { outline: 1px solid var(--brass-glow); outline-offset: -7px; box-shadow: none; }
+.cardface.back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--panel);
+  overflow: auto;
+}
+/* the back's body fills the card so its action buttons sit on the bottom edge */
+.cardface.back .homebody { flex: 1; }
+
+/* The front's heading row, at the top of the card above the picture (19 November, Justin: "have the headings
+   appear at the top of the cards as headings"), with a small mark at its end: an arrow on a door that opens a
+   page, a turn hint on a card that flips (12 December). */
+.homehead {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 15px 18px 18px;
+  min-width: 0;
+  /* the rule under the heading is a graduated scale, not a plain line (the carving) */
+  background: var(--scale);
+}
+.flipmark {
+  display: inline-flex;
+  flex: none;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--muted);
+  pointer-events: none;
+  transition: color var(--t-field) var(--ease-field), border-color var(--t-field) var(--ease-field);
+}
+.flipmark svg { width: 14px; height: 14px; display: block; }
+.cardface.front:hover .flipmark, .cardface.front:focus-visible .flipmark { color: var(--accent); border-color: var(--brass-dim); }
+.backhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 -18px; padding: 0 18px 18px; background: var(--scale); }
+.flipback {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--raise);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  cursor: pointer;
+}
+.flipback:hover, .flipback:focus-visible { border-color: var(--accent); color: var(--text); }
+.flipback svg { width: 12px; height: 12px; }
+
+/* The art stretches to fill the card (17 November, Justin: "the pictures should be stretched so the cards take
+   up all the screen"): the front is a column, and the picture takes every pixel the heading and the two
+   sentences leave, cropping the 4:3 art (object-fit: cover) rather than distorting it. */
+/* The plate (19 November, the carving): the picture sits in a frame of its own, so the shade can be drawn over it.
+   The shade sinks the picture's foot into the card's ground and darkens its corners, which is Risso's black taking
+   the edge of the panel. The bay's inner hairline already crosses the picture's edge; a second line cut inside the
+   picture was tried the same day and taken out, three parallel lines down each side being one too many. */
+.homeplate {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--black);
+}
+.homeart {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* A plate not drawn yet (9 December): the name set small in the plate's place, so the card keeps its shape and the
+   page asks for no picture that is not there. */
+.homeart.platetext {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12%;
+  text-align: center;
+  font-family: var(--display);
+  font-variant: small-caps;
+  letter-spacing: .08em;
+  color: color-mix(in srgb, var(--text) 45%, transparent);
+  font-size: var(--fs-lg);
+  line-height: 1.3;
+}
+.homeplate::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(to bottom, color-mix(in srgb, var(--panel) 55%, transparent), transparent 16%, transparent 62%, var(--panel)),
+    radial-gradient(ellipse at 50% 45%, transparent 55%, color-mix(in srgb, var(--black) 55%, transparent));
+}
+/* One light (the carving): a card at rest is a shade under the lit one. Only where there is a pointer to light
+   it with; a touch screen shows every plate at full light. */
+@media (hover: hover) {
+  .homeart { filter: brightness(.84) saturate(.9); transition: filter var(--t-field) var(--ease-field); }
+  .homecard:hover .homeart, .homecard:focus-within .homeart { filter: none; }
+}
+
+.homebody {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 10px;
+  padding: 6px 18px 18px;
+  min-width: 0;
+}
+/* the back has no picture above its body: it keeps the heading row's own top */
+.cardface.back .homebody { padding-top: 15px; }
+
+/* the heading is cut in the display face, its plate number before it (the kit's .inscribed and .platenum) */
+.homecard h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 11px;
+  margin: 0;
+  min-width: 0;
+  font-family: var(--display);
+  font-size: var(--fs-2xl);
+  line-height: 1.12;
+  font-weight: var(--fw-medium);
+  color: var(--text);
+  text-transform: none;
+  letter-spacing: .005em;
+  text-shadow: 0 -1px 0 color-mix(in srgb, var(--black) 85%, transparent);
+}
+
+/* the two sentences read as a book's page does: the display face at the reading size */
+.homecard p {
+  margin: 0;
+  color: var(--cream-2);
+  font-family: var(--display);
+  font-size: var(--fs-lg);
+  line-height: 1.42;
+}
+
+/* The line under the plates (12 December): a newcomer's three ways in, one click, where the New here card's front
+   used to say them. A sentence in the display face, its doors in brass; the whole line is quiet, because the three
+   plates are the page. */
+.homestart {
+  flex: none;
+  margin: 0;
+  padding: 0 2px;
+  color: var(--muted);
+  font-family: var(--display);
+  font-size: var(--fs-base);
+  line-height: 1.4;
+}
+main .homestart a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--brass-dim); }
+main .homestart a:hover, main .homestart a:focus-visible { color: var(--brass-glow); border-bottom-color: currentColor; }
+
+/* The three doors are simple fronts (12 December): a heading, a plate and two sentences. They need less width than
+   the flips' rows and buttons did, so they keep three columns all the way to the phone and stack there (820px). */
+
+@media (max-width: 820px) {
+  .homewrap { height: auto; min-height: 0; }
+  .homeroster-grid { grid-template-columns: 1fr; gap: 8px; }
+  .homeroster-hint, .rolekey { display: none; }
+  .rolecard { padding: 9px 12px; }
+  .roletag { white-space: normal; }
+  .home, .homewrap > .home { grid-template-columns: 1fr; height: auto; min-height: 0; }
+  /* one column: the cards stack, so the page scrolls whatever the picture does and the phone gets the wide band */
+  .homeplate { flex: none; aspect-ratio: 2 / 1; }
+}
+
+@media (hover: none) {
+  .homeroster-hint, .rolekey { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .homeart, .flipmark, .rolecard, .roleemblem, .rolekey { transition: none; }
+  .homecard.homedeal { animation: none; }
+}
+
+/* the three doors are links (LinkCard, 19 November): the card keeps the site's ink, not `main a`'s blue */
+main .home a.cardface { color: inherit; text-decoration: none; }
