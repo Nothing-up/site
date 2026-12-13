@@ -1,5 +1,6 @@
 node_modules/
 .astro/
+.netlify/
 dist/
 dist-public/
 .npm-cache/
