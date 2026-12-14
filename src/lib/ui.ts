@@ -35,9 +35,17 @@ export function pillCls(tones = ''): string {
   return cn('pill', badgeVariants({ variant: tone ? TONES[tone] : 'outline' }), 'font-normal', words.filter(w => w !== tone));
 }
 
-/** Button. `outline` is the dashboard's one look; `ghost` for a quiet one beside it. */
+/** Button. `outline` is the dashboard's one look; `ghost` for a quiet one beside it; `default` for primary CTA. */
 export function btnCls(variant: 'outline' | 'ghost' | 'default' = 'outline', extra = ''): string {
-  return cn(buttonVariants({ variant, size: 'xs' }), 'text-sm font-normal text-muted-foreground hover:text-primary', extra);
+  return cn(
+    buttonVariants({ variant, size: 'xs' }),
+    variant === 'default'
+      ? 'text-sm font-semibold text-primary-foreground hover:text-primary-foreground'
+      : variant === 'ghost'
+        ? 'bg-transparent text-sm font-normal text-muted-foreground hover:text-primary'
+        : 'text-sm font-normal text-muted-foreground hover:text-primary',
+    extra,
+  );
 }
 
 /** Toggle, one of a group (a ToggleGroup item): selected when it carries data-state="on". */
