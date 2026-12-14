@@ -25,7 +25,7 @@ const libraryBranchShell = {
       // These are pages of their own, not branches: the wings (21 November), and since 12 December the five wings'
       // rooms (/library/english), the lab's view (/library/lab) and the sections the static build lists. Any other
       // single-segment address is a branch, and gets the lab's shell (the page /library was before 12 December).
-      if (req.url && (req.method === 'GET' || req.method === 'HEAD') && /^\/library\/(?!(?:wings|lab|discoveries|english|knowledge|skills|conversation|character|sources|held-out|passport|language)\/?(?:[?#]|$))[^/?#]+\/?(?:\?.*)?$/.test(req.url)) {
+      if (req.url && (req.method === 'GET' || req.method === 'HEAD') && /^\/library\/(?!(?:wings|lab|discoveries|museum|english|knowledge|skills|conversation|character|sources|held-out|passport|language)\/?(?:[?#]|$))[^/?#]+\/?(?:\?.*)?$/.test(req.url)) {
         req.url = '/library/lab';
       }
       next();
@@ -57,7 +57,10 @@ const retiredOrbitalRedirects = {
       let target = null;
       if (p === '/muse') target = '/settings/privacy';
       else if (p === '/orbitals') target = '/';
-      else if (p === '/orbitals/sleeper-service' || p.startsWith('/orbitals/sleeper-service/')) target = p.replace(/^\/orbitals/, '');
+      else if (p === '/sleeper-service/discoveries' || p.startsWith('/sleeper-service/discoveries/')) target = p.replace(/^\/sleeper-service\/discoveries/, '/library/discoveries');
+      else if (p === '/discoveries' || p.startsWith('/discoveries/')) target = p.replace(/^\/discoveries/, '/library/discoveries');
+      else if (p === '/sleeper-service' || p.startsWith('/sleeper-service/')) target = p.replace(/^\/sleeper-service/, '/library/museum');
+      else if (p === '/orbitals/sleeper-service' || p.startsWith('/orbitals/sleeper-service/')) target = p.replace(/^\/orbitals\/sleeper-service/, '/library/museum');
       else if (p === '/orbitals/network' || p === '/orbitals/network/desk' || p === '/orbitals/masaq/network' || p === '/orbitals/masaq/network/desk') target = '/press/desk';
       else if (p === '/orbitals/network/writings' || p === '/orbitals/masaq/network/writings') target = '/writings';
       else if (p === '/orbitals/hub' || p.startsWith('/orbitals/hub/')) target = p.replace(/^\/orbitals\/hub/, '/open-source');
@@ -106,8 +109,15 @@ export default defineConfig({
                 // the first language choice does not re-optimise the deps under an open tab (504 Outdated Optimize Dep)
                 '@wllama/wllama', '@wllama/wllama/esm/wasm-from-cdn.js'],
     },
-    // THORP_API points a second dev server at another API (a dash on :8788 started from a branch that has new routes)
-    server: { proxy: { '/api': process.env.THORP_API || 'http://localhost:8787' } },
+    // THORP_API overrides the API target (defaults to the live Azure Container App; set THORP_API=http://localhost:8787 for a local server)
+    server: {
+      proxy: {
+        '/api': {
+          target: process.env.THORP_API || 'https://thorp-dash.wittyflower-2ced4800.australiasoutheast.azurecontainerapps.io',
+          changeOrigin: true,
+        },
+      },
+    },
     build: { chunkSizeWarningLimit: 5000 },  // ECharts is split into several large modules, on purpose
   },
 });

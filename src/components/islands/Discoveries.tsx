@@ -29,6 +29,7 @@ import Chips from '../Chips';
 import { isChipTab, type ChipTab } from '@/lib/chipResearch';
 import { axisBySlug, ourSection } from '@/lib/fieldMap';
 import { TabNav } from '../TabNav';
+import { libraryTabs } from '@/lib/libraryTabs';
 import type { LadderData, LeaderboardData, SmokingQwenData } from '@/lib/apiTypes';
 import {
   cardDeckHtml,
@@ -151,17 +152,17 @@ const parse = (route: string): Parsed => {
   const oldMasaq = bits[0] === 'orbitals' && bits[1] === 'masaq' && bits[2] === 'discoveries';
   const oldFactory = bits[0] === 'orbitals' && (bits[1] === 'demiton' || bits[1] === 'ends-of-invention') && bits[2] === 'discoveries';
   const factory = (bits[0] === 'demiton' || bits[0] === 'ends-of-invention') && bits[1] === 'discoveries';
-  // the fleet's discoveries moved into Sleeper Service's museum (16 November)
+  // Discoveries live under the Library (/library/discoveries); legacy /sleeper-service/discoveries still parses
+  const library = bits[0] === 'library' && bits[1] === 'discoveries';
   const sleeper = bits[0] === 'sleeper-service' && bits[1] === 'discoveries';
-  if (oldMasaq || ((oldFactory || factory || sleeper) && (bits[3] === 'head-kinds' || bits[2] === 'head-kinds'))) {
+  if (oldMasaq || ((oldFactory || factory || sleeper || library) && (bits[3] === 'head-kinds' || bits[2] === 'head-kinds'))) {
     const sub = oldMasaq ? bits[3] : oldFactory ? bits[4] : bits[3];
     const m = (MASAQ_SUBS as readonly string[]).includes(sub || '') ? (sub as MasaqSub) : 'kinds';
     return { view: 'masaq', sub: 'skills', trick: null, chain: null, domain: null, masaq: m };
   }
   // Ends of Invention's discoveries read as the old /discoveries did: the same tabs, tricks, chains and doors under its base
   if (oldFactory) bits.splice(0, 3, 'discoveries');
-  else if (factory) bits.splice(0, 2, 'discoveries');
-  else if (sleeper) bits.splice(0, 2, 'discoveries');
+  else if (factory || sleeper || library) bits.splice(0, 2, 'discoveries');
   const at = (i: number): string | undefined => (bits[i] ? decodeURIComponent(bits[i]) : undefined);
   // the field on two axes (13 November): /<axis>, then /<axis>/<category> (lib/fieldMap.ts)
   if (bits[0] === 'discoveries' && axisBySlug(bits[1])) {
@@ -658,10 +659,11 @@ function Discoveries() {
   return (
     <div {...sectionProps('discoveries')} onClick={onClick}>
       <SectionNav />
+      <TabNav id="librarynav" ariaLabel="Library sections" items={libraryTabs('discoveries')} />
       <ApiNote api={disc} what="the discoveries" />
       {view === 'landing' ? (
         <h1>
-          <a className={crumbCls('back')} href="/ends-of-invention">← The Factory</a>{' '}
+          <a className={crumbCls('back')} href="/library">← The Library</a>{' '}
           Discoveries{' '}
           <span className="q">what our own fleet has found: the jobs and where the ships do them, the skills on the ladder, the tests that judge them, and the stars our ships have lit. The head kinds research has named, and the census's cards beyond the sixteen, are under <a href={MB}>Head kinds</a>; Qwen3 4B's own census is on its page</span>
         </h1>

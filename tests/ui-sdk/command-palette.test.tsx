@@ -51,6 +51,9 @@ describe('CommandPalette destinations', () => {
       '/library/sources',
       '/library/lab',
       '/library/held-out',
+      '/library/discoveries',
+      '/library/museum',
+      '/library/museum/lenders',
       '/post-training',
       '/universities',
       '/partners/compute',
@@ -63,8 +66,6 @@ describe('CommandPalette destinations', () => {
       '/countries/directory',
       '/countries/calendar',
       '/open-source',
-      '/sleeper-service',
-      '/sleeper-service/lenders',
       '/play',
       '/ned-kelly',
       '/kb',
@@ -97,12 +98,12 @@ describe('CommandPalette destinations', () => {
       expect(hrefs.has(recordHref(r.id)), `missing record ${r.id}`).toBe(true);
     }
 
-    // All Sleeper Service museum wings and exhibits
+    // All Museum wings and exhibits under /library/museum
     for (const key of Object.keys((museum as { wings: Record<string, string> }).wings)) {
-      expect(hrefs.has(`/sleeper-service/wings/${key}`), `missing museum wing ${key}`).toBe(true);
+      expect(hrefs.has(`/library/museum/wings/${key}`), `missing museum wing ${key}`).toBe(true);
     }
     for (const key of Object.keys((museum as { exhibits: Record<string, string> }).exhibits)) {
-      expect(hrefs.has(`/sleeper-service/exhibits/${key}`), `missing museum exhibit ${key}`).toBe(true);
+      expect(hrefs.has(`/library/museum/exhibits/${key}`), `missing museum exhibit ${key}`).toBe(true);
     }
 
     // All essays in writings.json
@@ -128,7 +129,7 @@ describe('CommandPalette destinations', () => {
 
     // Museum exhibit (searchOnly) is findable
     const mabo = filterDestinations(DESTINATIONS, 'Mabo');
-    expect(mabo.some((d) => d.href === '/sleeper-service/exhibits/mabo-papers')).toBe(true);
+    expect(mabo.some((d) => d.href === '/library/museum/exhibits/mabo-papers')).toBe(true);
 
     // Merged local Factory keywords still find /factory
     const mlx = filterDestinations(DESTINATIONS, 'mlx');

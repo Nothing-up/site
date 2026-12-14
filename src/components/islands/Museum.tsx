@@ -18,9 +18,12 @@ import { btnCls, cardCls, crumbCls, emptyCls, pillCls } from '@/lib/ui';
 import { sectionProps, useApi, routePath } from '@/lib/useApi';
 import { artSrc, flagImg } from '@/scripts/views/helpers';
 import { PUBLIC_EDITION } from '@/lib/edition';
+import { TabNav } from '@/components/TabNav';
+import { libraryTabs } from '@/lib/libraryTabs';
 import MuseumReader from './MuseumReader';
 
-export const MEMORY = '/sleeper-service';
+export const MEMORY = '/library/museum';
+const MUSEUM_TITLE = 'The Museum';
 // named for the Sleeper Service, the General Systems Vehicle of Banks' Excession that turned its vast spaces into
 // tableaux, scenes of the past held perfectly still (13 November, Justin chose it: "the name has to banks culture
 // series inspired")
@@ -129,9 +132,9 @@ function Hall({ m }: { m: MuseumData }) {
   return (
     <>
       <h1>
-        <a className={crumbCls('back')} href="/">← home</a>{' '}
-        {m.name}{' '}
-        <span className="q">the museum Orbital: the documents the world agreed to keep ({m.source}), hung by era, with the threshold drawn across the floor at {m.threshold}. Every label is ours; every object is on loan from the library or archive that holds it</span>
+        <a className={crumbCls('back')} href="/library">← The Library</a>{' '}
+        {MUSEUM_TITLE}{' '}
+        <span className="q">the documents the world agreed to keep ({m.source}), hung by era, with the threshold drawn across the floor at {m.threshold}. Every label is ours; every object is on loan from the library or archive that holds it</span>
       </h1>
       <section className={cardCls(false, 'panel museumhall bay')}>
         <img className="hallplate" src={artSrc('sleeper-service-hall')} alt="" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
@@ -176,7 +179,7 @@ function WingPage({ m, w }: { m: MuseumData; w: Wing }) {
   return (
     <>
       <h1>
-        <a className={crumbCls('back')} href={MEMORY}>← {m.name}</a>{' '}
+        <a className={crumbCls('back')} href={MEMORY}>← {MUSEUM_TITLE}</a>{' '}
         {w.name}{' '}
         <span className="q">{w.kind === 'era' ? years(w) : w.kind === 'country' ? 'a country wing' : 'an exhibition'}: {w.blurb}</span>
       </h1>
@@ -199,7 +202,7 @@ function ExhibitPage({ m, e }: { m: MuseumData; e: Exhibit }) {
   return (
     <>
       <h1>
-        <a className={crumbCls('back')} href={era ? wingHref(era.key) : MEMORY}>← {era ? era.name : m.name}</a>{' '}
+        <a className={crumbCls('back')} href={era ? wingHref(era.key) : MEMORY}>← {era ? era.name : MUSEUM_TITLE}</a>{' '}
         {e.title}{' '}
         <span className="q">{e.dates} · {e.medium}</span>
       </h1>
@@ -212,7 +215,7 @@ function Lenders({ m }: { m: MuseumData }) {
   return (
     <>
       <h1>
-        <a className={crumbCls('back')} href={MEMORY}>← {m.name}</a>{' '}
+        <a className={crumbCls('back')} href={MEMORY}>← {MUSEUM_TITLE}</a>{' '}
         The Lenders room{' '}
         <span className="q">every exhibit is on loan from the library, archive or museum that holds it; the credit line on each label names them</span>
       </h1>
@@ -242,7 +245,7 @@ function Museum() {
   if (!on) return null;
   const [kind, key, sub] = path.slice(MEMORY.length).split('/').filter(Boolean);
   let body;
-  if (error) body = <div className={emptyCls()}>Sleeper Service could not be read: {error}.{PUBLIC_EDITION ? null : <> Restart <span className="mono">thorp dash</span> if it was just changed.</>}</div>;
+  if (error) body = <div className={emptyCls()}>The Museum could not be read: {error}.{PUBLIC_EDITION ? null : <> Restart <span className="mono">thorp dash</span> if it was just changed.</>}</div>;
   else if (!m) body = <div className={emptyCls()}>opening the doors…</div>;
   else if (kind === 'wings' && key) {
     const w = m.wings.find((x) => x.key === key);
@@ -254,7 +257,12 @@ function Museum() {
       : <ExhibitPage m={m} e={e} />;
   } else if (kind === 'lenders') body = <Lenders m={m} />;
   else body = <Hall m={m} />;
-  return <div {...sectionProps('sleeper-service')}>{body}</div>;
+  return (
+    <div {...sectionProps('sleeper-service')}>
+      <TabNav id="librarynav" ariaLabel="Library sections" items={libraryTabs('museum')} />
+      {body}
+    </div>
+  );
 }
 
 export default withErrorBoundary(Museum, 'Museum');

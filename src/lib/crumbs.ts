@@ -71,7 +71,7 @@ const COUNTRIES_MENU: MenuItem[] = [
   { label: 'Compute market', href: '/market', note: 'language-model market, chips and models', group: 'Market & compute' },
   { label: 'Compute partners', href: '/partners/compute', note: 'Australian sovereign data centres & Cohort 1 GPU pool' },
   { label: 'Partner Portal', href: '/partner', note: 'live GPU utilisation, credits, governance & team access' },
-  { label: 'Sleeper Service', href: '/sleeper-service', note: 'the museum', group: 'Archive', icon: '/places/sleeper-service.svg' },
+  { label: 'Museum', href: '/library/museum', note: 'UNESCO Memory of the World exhibits & lenders', group: 'Archive', icon: '/places/sleeper-service.svg' },
 ];
 
 const FACTORY_MENU: MenuItem[] = [
@@ -113,14 +113,13 @@ const MARKET: Crumb = { label: 'Compute market', href: '/market', menu: COUNTRIE
 const PRESS: Crumb = { label: 'Press', href: '/press', menu: PRESS_MENU };
 const FACTORY: Crumb = { label: 'The Factory', href: '/factory', menu: FACTORY_MENU, icon: '/places/ends-of-invention.svg' };
 const DEMITON: Crumb = { label: 'The Factory', href: '/ends-of-invention', menu: DEMITON_MENU, icon: '/places/ends-of-invention.svg' };
-// Sleeper Service's quick ways on (13 November): the hall, its wings in their order, and the Lenders room
+// Museum quick ways on: the entrance hall, its wings in their order, and the Lenders room
 const MEMORY_MENU: MenuItem[] = [
-  { label: 'The entrance hall', href: '/sleeper-service', group: 'The museum' },
-  { label: 'Discoveries', href: '/library/discoveries', note: 'what our fleet found' },
-  ...Object.entries(MUSEUM.wings).map(([k, name]) => ({ label: name, href: `/sleeper-service/wings/${k}` })),
-  { label: 'The Lenders room', href: '/sleeper-service/lenders' },
+  { label: 'The entrance hall', href: '/library/museum', group: 'The Museum' },
+  ...Object.entries(MUSEUM.wings).map(([k, name]) => ({ label: name, href: `/library/museum/wings/${k}` })),
+  { label: 'The Lenders room', href: '/library/museum/lenders' },
 ];
-const MEMORY: Crumb = { label: 'Sleeper Service', href: '/sleeper-service', menu: MEMORY_MENU, icon: '/places/sleeper-service.svg' };
+const MEMORY: Crumb = { label: 'Museum', href: '/library/museum', menu: MEMORY_MENU, icon: '/places/sleeper-service.svg' };
 // Expeditions' quick ways on (12 November, Justin: "make it open with three cards the Current Charter,
 // Expeditions, Queue ... instead of using the tabs use the breadcrumbs nav"): the landing's three doors
 // live on the crumb, so the pages themselves show no section tab row.
@@ -131,10 +130,12 @@ const EXPEDITIONS_MENU: MenuItem[] = [
 ];
 const EXPEDITIONS: Crumb = { label: 'Expeditions', href: '/expeditions', menu: EXPEDITIONS_MENU };
 const LIBRARY_MENU: MenuItem[] = [
-  { label: 'Overview', href: '/library', group: 'The Library' },
-  { label: 'Wings', href: '/library/wings', note: 'curated shelves' },
+  { label: 'Wings', href: '/library', group: 'The Library' },
   { label: 'Sources', href: '/library/sources', note: 'the collections and their publishers' },
+  { label: 'The lab', href: '/library/lab', note: 'what the ships read, working lists and languages' },
+  { label: 'Held out', href: '/library/held-out', note: 'evaluation texts held out from training' },
   { label: 'Discoveries', href: '/library/discoveries', note: 'what our fleet found, and the field on two axes' },
+  { label: 'Museum', href: '/library/museum', note: 'UNESCO Memory of the World exhibits and lenders' },
 ];
 const LIBRARY: Crumb = { label: 'Library', href: '/library', menu: LIBRARY_MENU };
 const GAMES_MENU: MenuItem[] = [
@@ -508,16 +509,20 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
     return out;
   }
 
-  // Sleeper Service, the museum at /sleeper-service
+  // Legacy /sleeper-service paths resolve under Home › Library › Museum
   if (a === 'sleeper-service') {
-    out.push(HOME, MEMORY);
+    out.push(HOME, LIBRARY, MEMORY);
     if (!b) return out;
-    if (b === 'discoveries') add('Discoveries', '/sleeper-service/discoveries');
-    else if (b === 'wings' && c) add(MUSEUM.wings[c as keyof typeof MUSEUM.wings] || labelOf(c), `/sleeper-service/wings/${c}`);
+    if (b === 'discoveries') {
+      out.pop();
+      add('Discoveries', '/library/discoveries');
+      return out;
+    }
+    if (b === 'wings' && c) add(MUSEUM.wings[c as keyof typeof MUSEUM.wings] || labelOf(c), `/library/museum/wings/${c}`);
     else if (b === 'exhibits' && c) {
-      add(MUSEUM.exhibits[c as keyof typeof MUSEUM.exhibits] || labelOf(c), `/sleeper-service/exhibits/${c}`);
-      if (d === 'read') add('The text', `/sleeper-service/exhibits/${c}/read`);
-    } else if (b === 'lenders') add('The Lenders room', '/sleeper-service/lenders');
+      add(MUSEUM.exhibits[c as keyof typeof MUSEUM.exhibits] || labelOf(c), `/library/museum/exhibits/${c}`);
+      if (d === 'read') add('The text', `/library/museum/exhibits/${c}/read`);
+    } else if (b === 'lenders') add('The Lenders room', '/library/museum/lenders');
     return out;
   }
 
@@ -525,10 +530,10 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
     out.push(HOME);
     if (!b) { out.push(COUNTRIES); return out; }
     if (b === 'sleeper-service') {
-      out.push(MEMORY);
-      if (c === 'wings' && d) add(MUSEUM.wings[d as keyof typeof MUSEUM.wings] || labelOf(d), `/sleeper-service/wings/${d}`);
-      else if (c === 'exhibits' && d) add(MUSEUM.exhibits[d as keyof typeof MUSEUM.exhibits] || labelOf(d), `/sleeper-service/exhibits/${d}`);
-      else if (c === 'lenders') add('The Lenders room', '/sleeper-service/lenders');
+      out.push(LIBRARY, MEMORY);
+      if (c === 'wings' && d) add(MUSEUM.wings[d as keyof typeof MUSEUM.wings] || labelOf(d), `/library/museum/wings/${d}`);
+      else if (c === 'exhibits' && d) add(MUSEUM.exhibits[d as keyof typeof MUSEUM.exhibits] || labelOf(d), `/library/museum/exhibits/${d}`);
+      else if (c === 'lenders') add('The Lenders room', '/library/museum/lenders');
       return out;
     }
     if (b === 'demiton' || b === 'ends-of-invention') {
@@ -582,6 +587,16 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
     if (b === 'discoveries') {
       add('Discoveries', '/library/discoveries');
       if (c && c !== 'overview') tail(2, '/library/discoveries');
+      return out;
+    }
+    if (b === 'museum') {
+      out.push(MEMORY);
+      if (!c) return out;
+      if (c === 'wings' && d) add(MUSEUM.wings[d as keyof typeof MUSEUM.wings] || labelOf(d), `/library/museum/wings/${d}`);
+      else if (c === 'exhibits' && d) {
+        add(MUSEUM.exhibits[d as keyof typeof MUSEUM.exhibits] || labelOf(d), `/library/museum/exhibits/${d}`);
+        if (parts[4] === 'read') add('The text', `/library/museum/exhibits/${d}/read`);
+      } else if (c === 'lenders') add('The Lenders room', '/library/museum/lenders');
       return out;
     }
     if (b) add(b === 'images' ? 'Images' : labelOf(b), `/library/${b}`);

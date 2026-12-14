@@ -94,6 +94,8 @@ test('every dropdown menu href resolves to a valid trail with no broken fallback
     '/press/desk',
     '/press/insights',
     '/writings',
+    '/library/museum',
+    '/library/discoveries',
     '/sleeper-service',
     '/ends-of-invention',
     '/expeditions',
@@ -214,6 +216,22 @@ test('regressions: Countries, Open source, Market, Spain, New here, Library, and
   const libWing = crumbsFor('/library/wings/evil', false);
   const libCrumb = libWing.find((c) => c.label === 'Library');
   assert.ok(libCrumb?.menu?.some((m) => m.href === '/library/sources'), 'Library crumb should have quick-switch menu');
+  assert.ok(libCrumb?.menu?.some((m) => m.href === '/library/museum'), 'Library crumb should include Museum');
+  assert.ok(libCrumb?.menu?.some((m) => m.href === '/library/discoveries'), 'Library crumb should include Discoveries');
+
+  // Museum lives under Library (and legacy /sleeper-service maps there too)
+  assert.deepEqual(
+    crumbsFor('/library/museum', false).map((c) => c.label),
+    ['Home', 'Library', 'Museum'],
+  );
+  assert.deepEqual(
+    crumbsFor('/library/museum/lenders', false).map((c) => c.label),
+    ['Home', 'Library', 'Museum', 'The Lenders room'],
+  );
+  assert.deepEqual(
+    crumbsFor('/sleeper-service', false).map((c) => c.label),
+    ['Home', 'Library', 'Museum'],
+  );
 
   const game = crumbsFor('/play/drake', false);
   const gamesCrumb = game.find((c) => c.label === 'Games');
@@ -253,6 +271,9 @@ test('PUBLIC_EDITION never leaks private paths in crumbs or dropdown menus', () 
     '/licensing',
     '/research',
     '/library/wings/evil',
+    '/library/discoveries',
+    '/library/museum',
+    '/library/museum/lenders',
     '/sleeper-service',
     '/countries/au/models',
     '/open-source',

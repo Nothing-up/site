@@ -45,7 +45,7 @@ const activeMode = modes.find((m) => m.id === current);
     }
   </div>
 </nav>
-{activeMode && (
+{activeMode && current !== 'local' && (
   <div class="ff-modes-subbar" aria-live="polite">
     <span>{activeMode.summary}</span>
   </div>

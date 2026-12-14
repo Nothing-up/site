@@ -422,7 +422,7 @@ function ForumPage() {
       </>) : null}
 
       <p className="note labnote">
-        All countries and labs are at <a href="/countries">Countries &amp; Labs →</a>; the press desk is at <a href="/press/desk">the press desk →</a>, the museum is at <a href="/sleeper-service">Sleeper Service →</a>, and cross-border open-source collectives are at <a href="/open-source">Open source →</a>.
+        All countries and labs are at <a href="/countries">Countries &amp; Labs →</a>; the press desk is at <a href="/press/desk">the press desk →</a>, the museum is at <a href="/library/museum">The Museum →</a>, and cross-border open-source collectives are at <a href="/open-source">Open source →</a>.
       </p>
     </div>
   );
