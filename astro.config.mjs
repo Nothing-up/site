@@ -4,7 +4,7 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
-import publicEdition from './integrations/public-edition.mjs';
+import postBuild from './scripts/post-build.mjs';
 import { syncBook } from './scripts/sync-book.mjs';
 import { readdirSync } from 'node:fs';
 
@@ -87,7 +87,7 @@ export default defineConfig({
   build: { assets: 'assets' },
   devToolbar: { enabled: false },
   server: { port: 4321 },
-  integrations: [react(), publicEdition()],
+  integrations: [react(), postBuild()],
   vite: {
     plugins: [retiredOrbitalRedirects, libraryBranchShell, tailwindcss()],
     define: { 'import.meta.env.PUBLIC_EDITION': JSON.stringify('1'), 'import.meta.env.ART_PLATES': JSON.stringify(ART_PLATES) },

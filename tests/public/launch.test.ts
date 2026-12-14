@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { languageStats, libraryDigest, sourceCounts, stageOf, type ShelfBook } from '../../src/lib/libraryStats.ts';
 import { snapshotFile, snapshotRead } from '../../src/lib/snapshot.ts';
 import { isPrivatePath } from '../../src/lib/edition.ts';
-import { stripComments, writeCrawlFiles } from '../../integrations/public-edition.mjs';
+import { stripComments, writeCrawlFiles } from '../../scripts/post-build.mjs';
 
 const book = (id: string, lang: string, source: string, words: number, year: number | null = 1900): ShelfBook =>
   [id, 't', 'a', lang, source, 'novel', 'lay', year, 'published', null, words, [], 'r', 'r'];

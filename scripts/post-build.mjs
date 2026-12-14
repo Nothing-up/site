@@ -1,4 +1,4 @@
-// Post-build step for the public site: strips authoring HTML comments (keeping Astro/React hydration markers)
+// Post-build Astro hook: strips authoring HTML comments (keeping Astro/React hydration markers)
 // and generates robots.txt and sitemap.xml for the built routes.
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
@@ -9,7 +9,6 @@ const walk = (dir) => readdirSync(dir).flatMap((name) => {
   return statSync(p).isDirectory() ? walk(p) : [p];
 });
 
-/** The address a built page answers: `book/index.html` is /book, `404.html` is /404. */
 const routeOf = (root, file) => {
   const rel = relative(root, file).split(sep).join('/');
   if (rel === 'index.html') return '/';
@@ -36,10 +35,10 @@ export function writeCrawlFiles(root, routes, site) {
   return { pages: pages.length, sitemap: true };
 }
 
-export default function publicEdition() {
+export default function postBuild() {
   let site = '';
   return {
-    name: 'nothingup-public-site',
+    name: 'nothingup-post-build',
     hooks: {
       'astro:config:done': ({ config }) => {
         site = config.site ? String(config.site) : '';
@@ -56,9 +55,9 @@ export default function publicEdition() {
             writeFileSync(f, after);
           }
         }
-        logger.info(`public site: authoring comments removed (${Math.round(saved / 1024)} kB)`);
+        logger.info(`post-build: authoring comments removed (${Math.round(saved / 1024)} kB)`);
         const crawl = writeCrawlFiles(root, html.map((f) => routeOf(root, f)), site);
-        logger.info(`public site: robots.txt${crawl.sitemap ? ` and sitemap of ${crawl.pages} pages for ${site}` : ' (no site set, so no sitemap)'}`);
+        logger.info(`post-build: robots.txt${crawl.sitemap ? ` and sitemap of ${crawl.pages} pages for ${site}` : ' (no site set, so no sitemap)'}`);
       },
     },
   };
