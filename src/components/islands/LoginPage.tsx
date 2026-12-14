@@ -104,7 +104,7 @@ function LoginPage() {
   if (!login.logged_in && enrollToken) {
     return <EnrollCard token={enrollToken} onDone={() => setEnrollToken('')} />;
   }
-  if (!login.logged_in) return <LoginForm what="the expeditions and the Liberty Machine" />;
+  if (!login.logged_in) return <LoginForm what="the expeditions" />;
   return (
     <div style={{ maxWidth: 420, margin: '48px auto', display: 'grid', gap: 16, fontSize: 'var(--fs-base)' }}>
       <div style={{ display: 'grid', gap: 10 }}>

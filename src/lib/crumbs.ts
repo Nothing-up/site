@@ -8,7 +8,7 @@
 // their pages now live.
 // Pure: no DOM, no React.
 
-import { LIBERTY_MACHINE_SYSTEMS, libertyMachineHref, libertyMachineKeyOf, navPath } from './nav';
+import { navPath } from './nav';
 import { PUBLIC_EDITION, isPrivatePath } from './edition';
 import MUSEUM from '../data/museum.json';
 import labData from '../data/labs.json';
@@ -52,7 +52,6 @@ const DEMITON_MENU: MenuItem[] = [
   { label: 'Shipyard', href: '/shipyard', note: 'every ship of the fleet' },
   { label: 'Library', href: '/library' },
   { label: 'Sources', href: '/library/sources', note: 'the collections and their publishers' },
-  { label: 'Liberty Machine', href: '/ends-of-invention/liberty-machine' },
   { label: 'Expeditions', href: '/expeditions', group: 'At sea' },
   { label: 'Current Charter', href: '/expeditions/charter' },
   { label: 'Queue', href: '/expeditions/queue' },
@@ -190,14 +189,6 @@ const countryMenu = (section: string): MenuItem[] => [
     }))),
   { label: 'All factions', href: '/orbitals/masaq/factions', group: 'The Reach' },
 ];
-
-// The Liberty Machine is breadcrumb-controlled: it has no section tabs, so its crumb carries the
-// overview and the five systems (12 November).
-const LIBERTY_MACHINE_MENU: MenuItem[] = [
-  { label: 'Overview', href: '/ends-of-invention/liberty-machine', group: 'The Liberty Machine' },
-  ...LIBERTY_MACHINE_SYSTEMS.map((s) => ({ label: `${s.label} ${s.name}`, href: libertyMachineHref(s.key) })),
-];
-const LIBERTY_MACHINE: Crumb = { label: 'Liberty Machine', href: '/ends-of-invention/liberty-machine', menu: LIBERTY_MACHINE_MENU };
 
 // a class's address by its slug or its size (router.ts CLASS_RENAMES): the trail names it the same way
 const CLASS: Record<string, string> = {
@@ -402,12 +393,6 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
     }
     out.push(HOME, NEW_HERE, DEMITON);
     if (!b) return out;
-    if (b === 'liberty-machine') {
-      out.push(LIBERTY_MACHINE);
-      const sys = c ? libertyMachineKeyOf(c) : null;
-      if (sys) add(labelOf(sys), libertyMachineHref(sys));
-      return out;
-    }
     if (b === 'class') {
       add('Our ships', '/ends-of-invention/class');
       if (c) add(classNameOf(c), `/ends-of-invention/class/${c}`);
@@ -549,12 +534,6 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
     }
     if (b === 'demiton' || b === 'ends-of-invention') {
       out.push(DEMITON);
-      if (c === 'liberty-machine') {
-        out.push(LIBERTY_MACHINE);
-        const sys = d ? libertyMachineKeyOf(d) : null;
-        if (sys) add(labelOf(sys), libertyMachineHref(sys));
-        return out;
-      }
       // the berth's old address forwards to the shipyard, which lists the fleet itself (15 November)
       if (c === 'berth') out.push(SHIPYARD);
       else if (c === 'ships') add('Every ship', '/ships');
@@ -630,15 +609,6 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
     }
     add(labelOf(b), `/expeditions/${b}`);
     if (c && c !== 'overview') add(labelOf(c), `/expeditions/${b}/${c}`);
-    return out;
-  }
-
-  // the Liberty Machine sits under Ends of Invention (12 November); its crumb's menu is the navigation and the
-  // page shows no section tabs. The old flat addresses answer the same trail.
-  if (a === 'liberty-machine' || a === 'governance' || a === 'vsm') {
-    out.push(HOME, NEW_HERE, DEMITON, LIBERTY_MACHINE);
-    const sys = b ? libertyMachineKeyOf(b) : null;
-    if (sys) add(labelOf(sys), libertyMachineHref(sys));
     return out;
   }
 
@@ -744,10 +714,10 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
     add('Post-training', '/post-training');
     return out;
   }
-  // Decision book (backed by S5 Policy in the Liberty Machine)
+  // Decision book
   if (a === 'decisions') {
     out.push(HOME);
-    if (!publicEdition) out.push(NEW_HERE, DEMITON, LIBERTY_MACHINE);
+    if (!publicEdition) out.push(NEW_HERE, DEMITON);
     add('Decisions', '/decisions');
     return out;
   }

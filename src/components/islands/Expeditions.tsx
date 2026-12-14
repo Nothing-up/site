@@ -647,7 +647,6 @@ function QueueStepDialog({ row, onClose, nav }: { row: QueueRow; onClose: () => 
               <VRow k="system">S4 intelligence<span className="s"> · S2 schedules it</span></VRow>
               <VRow k="cadence">{intel.every > 0 ? `after every ${intel.every} line${intel.every === 1 ? '' : 's'} have ended` : 'S5 has switched it off'}</VRow>
               <VRow k="does">a turn of the planning cycle, with the judge</VRow>
-              <VRow k="page"><a href="/ends-of-invention/liberty-machine/s4">S4 intelligence →</a></VRow>
             </VSection> : null}
 
             <VSection title="The goal it serves">

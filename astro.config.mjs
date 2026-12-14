@@ -67,55 +67,18 @@ export default defineConfig({
   devToolbar: { enabled: false },
   server: { port: 4321 },
   integrations: [react(), libraryDigest(), publicEdition({ enabled: PUBLIC })],
-  // The Liberty Machine lives under Demiton (12 November, Justin: "for this url .../liberty-machine it
-  // should be behind the demiton orbital url structure") and was called VSM before that: every old
-  // address 301s into the orbital's tree. S1's page is 'operations'.
-  // Every one of them lands in Demiton, so the public edition has none.
+  // Legacy orbital/class redirects for the private dev build; the public edition has none.
   redirects: PUBLIC ? {} : {
     // the factory left the orbitals (16 November): the old Demiton addresses keep working
     '/orbitals/demiton': '/ends-of-invention',
     // a class's page moved under /class (22 November): /ends-of-invention/ned-kelly is now /ends-of-invention/class/ned-kelly
     '/ends-of-invention/ned-kelly': '/ends-of-invention/class/ned-kelly',
     '/orbitals/ends-of-invention': '/ends-of-invention',
-    '/orbitals/demiton/liberty-machine': '/ends-of-invention/liberty-machine',
     '/orbitals/demiton/discoveries': '/ends-of-invention/discoveries',
     // Sleeper Service is the museum, not an orbital (16 November)
     '/orbitals/sleeper-service': '/sleeper-service',
     // the Hub is its own orbital now, not a view under Masaq' Reach
     '/orbitals/masaq/hub': '/orbitals/hub',
-    '/liberty-machine': '/ends-of-invention/liberty-machine',
-    '/liberty-machine/s1': '/ends-of-invention/liberty-machine/operations',
-    '/liberty-machine/s2': '/ends-of-invention/liberty-machine/s2',
-    '/liberty-machine/s3': '/ends-of-invention/liberty-machine/s3',
-    '/liberty-machine/s4': '/ends-of-invention/liberty-machine/s4',
-    '/liberty-machine/s5': '/ends-of-invention/liberty-machine/policy',
-    '/liberty-machine/control': '/ends-of-invention/liberty-machine/s3',
-    // S5's page leads with feedback and is called by its word, as S1's is (13 November, Justin: /policy)
-    '/liberty-machine/policy': '/ends-of-invention/liberty-machine/policy',
-    '/ends-of-invention/liberty-machine/s5': '/ends-of-invention/liberty-machine/policy',
-    '/liberty-machine/acquisition': '/ends-of-invention/liberty-machine/operations',
-    '/liberty-machine/operations': '/ends-of-invention/liberty-machine/operations',
-    '/liberty-machine/operations/browser': '/ends-of-invention/liberty-machine/operations/browser',
-    '/liberty-machine/operations/email': '/ends-of-invention/liberty-machine/operations/email',
-    '/liberty-machine/operations/phone': '/ends-of-invention/liberty-machine/operations/phone',
-    '/vsm': '/ends-of-invention/liberty-machine',
-    '/vsm/s1': '/ends-of-invention/liberty-machine/operations',
-    '/vsm/s2': '/ends-of-invention/liberty-machine/s2',
-    '/vsm/s3': '/ends-of-invention/liberty-machine/s3',
-    '/vsm/s4': '/ends-of-invention/liberty-machine/s4',
-    '/vsm/s5': '/ends-of-invention/liberty-machine/policy',
-    '/vsm/control': '/ends-of-invention/liberty-machine/s3',
-    '/vsm/acquisition': '/ends-of-invention/liberty-machine/operations',
-    '/vsm/s1/browser': '/ends-of-invention/liberty-machine/operations/browser',
-    '/vsm/operations': '/ends-of-invention/liberty-machine/operations',
-    '/governance': '/ends-of-invention/liberty-machine',
-    '/governance/s1': '/ends-of-invention/liberty-machine/operations',
-    '/governance/s2': '/ends-of-invention/liberty-machine/s2',
-    '/governance/s3': '/ends-of-invention/liberty-machine/s3',
-    '/governance/s4': '/ends-of-invention/liberty-machine/s4',
-    '/governance/s5': '/ends-of-invention/liberty-machine/policy',
-    '/governance/control': '/ends-of-invention/liberty-machine/s3',
-    '/governance/acquisition': '/ends-of-invention/liberty-machine/operations',
   },
   vite: {
     plugins: [libraryBranchShell, tailwindcss(), ...(PUBLIC ? [educationWithheld] : [])],

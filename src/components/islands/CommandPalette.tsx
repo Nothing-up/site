@@ -17,7 +17,6 @@ import foreign from '@/data/foreign.json';
 import groupings from '@/data/groupings.json';
 import { loadReachSubset } from '@/lib/reach';
 import { fmtParams } from '@/lib/format';
-import { LIBERTY_MACHINE_SYSTEMS, libertyMachineHref } from '@/lib/nav';
 import { TEST_CATEGORIES } from '@/lib/testCategories';
 import { AXES, DISCOVERIES, KINDS, OBJECTS, OURS, slugOf } from '@/lib/fieldMap';
 import { TRICKS, WAYPOINTS } from '@/lib/fieldTricks';
@@ -215,13 +214,7 @@ export const DESTINATIONS: Dest[] = [
   })),
   { group: 'The factory', label: 'Every expedition', href: '/expeditions/expeditions', note: 'the open preparations and the settled record' },
   { group: 'The factory', label: 'The queue', href: '/expeditions/queue', note: 'what sails next, in order' },
-  { group: 'The factory', label: 'Liberty Machine', href: '/ends-of-invention/liberty-machine', note: 'how the fleet governs itself' },
   { group: 'The factory', label: 'Provider chamber', href: '/provider-chamber', note: 'verified compute earns a quadratic voice; providers open their ballot with a key' },
-  ...LIBERTY_MACHINE_SYSTEMS.map((s) => ({
-    group: 'The factory', label: `${s.label} ${s.name}`, href: libertyMachineHref(s.key),
-    note: s.key === 's5' ? 'the feedback the systems send up, sorted for S4' : 'a system of the Liberty Machine',
-    keywords: s.key === 's5' ? 'feedback inbox taxonomy proposals' : undefined,
-  })),
 
   { group: 'The ships', label: 'Every ship', href: '/ships', note: 'every ship of our fleet, and every run' },
   { group: 'The ships', label: 'Ned Kelly towing tank · 400k', href: '/ships/400k', note: 'the Ned Kelly 400k: the towing tank', keywords: 'ned kelly towing tank 400k smallest class' },

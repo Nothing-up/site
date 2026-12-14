@@ -1212,10 +1212,10 @@ export function queueSummaryHtml(d: QueuePayload | null | undefined, ov?: Overvi
         ? `<span class="qwarn">no helm</span>`
         : '–';
   const s2Sub = lints.length
-    ? `<a href="/ends-of-invention/liberty-machine/s2">Inspect in S2 →</a>`
+    ? `S2 queue collision detected`
     : helm
-      ? `${esc(helm.name || 'S2')}${helm.since ? ` · since ${esc(String(helm.since).slice(11, 16))}` : ''} · <a href="/ends-of-invention/liberty-machine/s2">S2 →</a>`
-      : `<a href="/ends-of-invention/liberty-machine/s2">Check S2 coordinator →</a>`;
+      ? `${esc(helm.name || 'S2')}${helm.since ? ` · since ${esc(String(helm.since).slice(11, 16))}` : ''}`
+      : `S2 coordinator idle`;
 
   const hired = rows.map((r) => r.abroad).filter((a): a is QueueAbroadInfo => Boolean(a));
   const spent = hired.reduce((s, a) => s + (Number(a.spent) || 0), 0);

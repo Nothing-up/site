@@ -139,53 +139,7 @@ export function sectionNavFor(path: string): SectionNav | null {
   if (p === '/') return null;  // the home is the three cards; it has no section row
   if (at(p, '/shipyard') || at(p, '/orbitals') || at(p, '/harbours') || at(p, '/harbors') || at(p, '/ships')
     || at(p, '/sizes') || at(p, '/classes') || at(p, '/rung') || at(p, '/foreign') || at(p, '/labs')) return placesSection(p);
-  if (at(p, '/ends-of-invention/liberty-machine') || at(p, '/governance') || at(p, '/vsm')) return null;
   if (at(p, '/expeditions') || at(p, '/voyages')) return null;
   return null;
 }
-
-/** The Liberty Machine's own pages: the overview (the five cards) and one page a system. The old addresses answer:
- *  /ends-of-invention/liberty-machine/control is S3's, /ends-of-invention/liberty-machine/acquisition S1's, and /governance the Liberty Machine's. */
-export const LIBERTY_MACHINE_SYSTEMS: { key: 's1' | 's2' | 's3' | 's4' | 's5'; label: string; name: string }[] = [
-  { key: 's1', label: 'S1', name: 'Operations' },
-  { key: 's2', label: 'S2', name: 'Coordination' },
-  { key: 's3', label: 'S3', name: 'Control' },
-  { key: 's4', label: 'S4', name: 'Intelligence' },
-  { key: 's5', label: 'S5', name: 'Policy' },
-];
-
-/** The systems whose address is a word, not their S-number: S1 is Operations (12 November, Justin: "this url ...
- *  should not be s1 but rather ... operations") and S5 is Policy (13 November, Justin chose /policy for the page that
- *  leads with feedback). S2 to S4 keep their number. */
-export const LIBERTY_MACHINE_SLUG: Partial<Record<'s1' | 's2' | 's3' | 's4' | 's5', string>> = { s1: 'operations', s5: 'policy' };
-
-/** One system's address. */
-export const libertyMachineHref = (key: string): string =>
-  `/ends-of-invention/liberty-machine/${LIBERTY_MACHINE_SLUG[key as 's1'] || key}`;
-
-/** The system a segment after the machine names: its word (operations, policy), an old alias (acquisition is
- *  S1's, control S3's) or its S-number; null for none. */
-export const libertyMachineKeyOf = (seg: string): 's1' | 's2' | 's3' | 's4' | 's5' | null => {
-  if (seg === 'operations' || seg === 'acquisition') return 's1';
-  if (seg === 'control') return 's3';
-  if (seg === 'policy') return 's5';
-  if (/^s[1-5]$/.test(seg)) return seg as 's1' | 's2' | 's3' | 's4' | 's5';
-  return null;
-};
-
-export const libertyMachineSystemOf = (path: string): 's1' | 's2' | 's3' | 's4' | 's5' | null => {
-  // both addresses are read: /liberty-machine (12 November, Justin's own) and the Ends of Invention alias
-  // /ends-of-invention/liberty-machine. The segment after the machine names the system, so a prefix
-  // can be added or moved without a regular expression that a replacement can break.
-  let p = navPath(path);
-  for (const prefix of ['/governance', '/vsm', '/ends-of-invention/liberty-machine']) {
-    if (p === prefix || p.startsWith(prefix + '/')) {
-      p = '/liberty-machine' + p.slice(prefix.length);
-      break;
-    }
-  }
-  const parts = p.split('/').filter(Boolean);
-  if (parts[0] !== 'liberty-machine') return null;
-  return libertyMachineKeyOf(parts[1] || '');
-};
 

@@ -506,7 +506,7 @@ function Settings() {
                 ) : (
                   <Failed what="the places" error={d.paths.error} />
                 )}
-                <p className="note mt">The rules a voyage sails under are not here: the policies and their switches are on <a href="/ends-of-invention/liberty-machine/policy">the Liberty Machine, S5</a>, and the standing queue and its seats on <a href="/expeditions/queue">Expeditions, Queue</a>.</p>
+                <p className="note mt">The rules a voyage sails under live in the private Liberty Machine app, and the standing queue and its seats are on <a href="/expeditions/queue">Expeditions, Queue</a>.</p>
               </section>
             ) : null}
 

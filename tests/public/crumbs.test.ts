@@ -94,7 +94,6 @@ test('every dropdown menu href resolves to a valid trail with no broken fallback
     '/writings',
     '/sleeper-service',
     '/ends-of-invention',
-    '/ends-of-invention/liberty-machine',
     '/expeditions',
     '/library',
     '/new-here',

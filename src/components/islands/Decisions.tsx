@@ -27,7 +27,6 @@ interface Page {
 }
 
 const PER_PAGE = 20;
-const S5 = '/ends-of-invention/liberty-machine/policy';
 
 const slugOf = (): string | null =>
   typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('slug');
@@ -132,7 +131,7 @@ function Decisions() {
                 {one.data.policy_key ? (
                   <>
                     {' · backs '}
-                    <a href={S5}>{one.data.policy_key}</a>
+                    <code>{one.data.policy_key}</code>
                   </>
                 ) : null}
               </p>

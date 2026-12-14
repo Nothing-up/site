@@ -42,19 +42,6 @@ const YARD_SECTIONS: YardSection[] = [
     },
   },
   {
-    key: 'liberty-machine',
-    name: 'Liberty Machine',
-    href: '/ends-of-invention/liberty-machine',
-    art: 'demiton-liberty-machine',
-    tag: 'vsm',
-    ownerOnly: true,
-    summary: 'How the fleet governs itself: operations, coordination, control and its audit, intelligence, and policy.',
-    rows: () => [
-      ['Systems', 'S1 – S5'],
-      ['Charter', 'Viable System'],
-    ],
-  },
-  {
     key: 'our-ships',
     name: 'Our ships',
     href: '/ends-of-invention/class',
@@ -126,13 +113,13 @@ export default function EndsOfInventionHand({
         </div>
         <h1 className="yard-title">The Factory</h1>
         <p className="yard-tag">
-          The yard and the fleet it builds, from the 400k to the 500m — its voyages, governance, classes, library, and factory.
+          The yard and the fleet it builds, from the 400k to the 500m — its voyages, classes, library, and factory.
         </p>
       </header>
 
       <div className="yardcards yardhand">
         <ForumHand
-          key={loggedIn ? 'yard-5' : 'yard-3'}
+          key={loggedIn ? 'yard-4' : 'yard-3'}
           inOrder
           featured={lead}
           label="The Factory, as a hand of cards"
@@ -187,7 +174,7 @@ export default function EndsOfInventionHand({
 
       {!loggedIn ? (
         <p className="yard-login">
-          <a href={`/login?next=${encodeURIComponent('/ends-of-invention')}`}>Log in</a> to see the Queue and the Liberty Machine.
+          <a href={`/login?next=${encodeURIComponent('/ends-of-invention')}`}>Log in</a> to see the Queue.
         </p>
       ) : null}
     </section>

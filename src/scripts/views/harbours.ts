@@ -480,7 +480,6 @@ export function demitonShipsHtml(ladder: HarbourLadder | null | undefined, logge
   // demiton orbital": what our fleet found, a card of Ends of Invention's own), the library, then the shipyard: 01–05.
   const sections: [string, string, string, string][] = [
     ['Expeditions', 'the voyages we send out: what is queued, what is running and what came back', '/expeditions', 'demiton-expeditions'],
-    ['Liberty Machine', 'how the fleet governs itself: operations, coordination, control and its audit, intelligence, and the policy Justin signs', '/ends-of-invention/liberty-machine', 'demiton-liberty-machine'],
     // the yard's three pages of its own (20 November, Justin: "we need three sub pages, the ned kelly ships, the
     // library and then a page for the factory"): the shipyard's list of the fleet is the classes' page now, as
     // every ship of ours is a class (Ned Kelly, and Tsotsi provisional), and the Factory lays out a run by hand
@@ -489,12 +488,9 @@ export function demitonShipsHtml(ladder: HarbourLadder | null | undefined, logge
     ['Library', 'the books and sources our ships read, and what each one holds', '/ends-of-invention/library', 'demiton-library'],
     ['Factory', 'lay a ship out by hand: drag its parts onto the keel, and take away a run document the queue accepts', '/factory', 'demiton-shipyard'],
   ];
-  // the expeditions and the Liberty Machine are for a logged-in browser only (13 November, Justin: "this page
-  // http://localhost:4321/ends-of-invention should not show expeditions and liberty machine unless i'm logged in"):
-  // logged out, Ends of Invention shows its other cards and a way to log in (lib/login.ts)
-  const shown = loggedIn ? sections : sections.filter(([, , href]) => href !== '/expeditions' && !href.includes('/liberty-machine'));
-  const login = loggedIn ? '' : `<div class="demitonlogin" style="grid-column:1/-1"><a href="/login?next=${encodeURIComponent('/ends-of-invention')}">Log in</a> to see the expeditions and the Liberty Machine.</div>`;
-  const links = `<div class="harbours shipyardgrid demitonyard ${shown.length === 5 ? 'five' : 'three'}" style="grid-column:1/-1">${shown.map(([name, about, href, art], i) =>
+  const shown = loggedIn ? sections : sections.filter(([, , href]) => href !== '/expeditions');
+  const login = loggedIn ? '' : `<div class="demitonlogin" style="grid-column:1/-1"><a href="/login?next=${encodeURIComponent('/ends-of-invention')}">Log in</a> to see the expeditions.</div>`;
+  const links = `<div class="harbours shipyardgrid demitonyard ${shown.length === 4 ? 'four' : 'three'}" style="grid-column:1/-1">${shown.map(([name, about, href, art], i) =>
     `<a class="${cardCls(true, 'card harbourcard shipyardcard bay')}" href="${esc(href)}">${artImg(art, 'cardart ship')}
       <div class="yardplate">
         <span class="yardnum">${String(i + 1).padStart(2, '0')}</span>
