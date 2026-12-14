@@ -62,7 +62,7 @@ const retiredOrbitalRedirects = {
       else if (p === '/sleeper-service' || p.startsWith('/sleeper-service/')) target = p.replace(/^\/sleeper-service/, '/library/museum');
       else if (p === '/orbitals/sleeper-service' || p.startsWith('/orbitals/sleeper-service/')) target = p.replace(/^\/orbitals\/sleeper-service/, '/library/museum');
       else if (p === '/orbitals/network' || p === '/orbitals/network/desk' || p === '/orbitals/masaq/network' || p === '/orbitals/masaq/network/desk') target = '/press/desk';
-      else if (p === '/orbitals/network/writings' || p === '/orbitals/masaq/network/writings') target = '/writings';
+      else if (p === '/writings' || p.startsWith('/writings/') || p === '/new-here/warfare' || p === '/orbitals/network/writings' || p === '/orbitals/masaq/network/writings') target = '/book';
       else if (p === '/orbitals/hub' || p.startsWith('/orbitals/hub/')) target = p.replace(/^\/orbitals\/hub/, '/open-source');
       else if (p === '/orbitals/masaq/hub' || p.startsWith('/orbitals/masaq/hub/')) target = p.replace(/^\/orbitals\/masaq\/hub/, '/open-source');
       else if (p === '/orbitals/masaq/market' || p.startsWith('/orbitals/masaq/market/')) target = p.replace(/^\/orbitals\/masaq\/market/, '/market');

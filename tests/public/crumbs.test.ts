@@ -93,7 +93,6 @@ test('every dropdown menu href resolves to a valid trail with no broken fallback
     '/press',
     '/press/desk',
     '/press/insights',
-    '/writings',
     '/library/museum',
     '/library/discoveries',
     '/sleeper-service',
@@ -155,7 +154,7 @@ test('regressions: Countries, Open source, Market, Spain, New here, Library, and
   );
   assert.deepEqual(
     crumbsFor('/writings', false).map((c) => c.label),
-    ['Home', 'Writings'],
+    ['Home', 'The book'],
   );
   assert.deepEqual(
     crumbsFor('/library', false).map((c) => c.label),

@@ -13,7 +13,7 @@
 /orbitals/sleeper-service/*  /library/museum/:splat  301
 /orbitals/network  /press/desk  301
 /orbitals/network/desk  /press/desk  301
-/orbitals/network/writings  /writings  301
+/orbitals/network/writings  /book  301
 /orbitals/hub  /open-source  301
 /orbitals/hub/  /open-source  301
 /orbitals/hub/*  /open-source/:splat  301
@@ -26,7 +26,7 @@
 /orbitals/masaq/press/  /press/insights  301
 /orbitals/masaq/network  /press/desk  301
 /orbitals/masaq/network/desk  /press/desk  301
-/orbitals/masaq/network/writings  /writings  301
+/orbitals/masaq/network/writings  /book  301
 /orbitals/masaq/countries  /countries/directory  301
 /orbitals/masaq/factions  /countries/directory  301
 /orbitals/masaq  /countries  301
@@ -37,6 +37,13 @@
 /masaq  /countries  301
 /masaq/  /countries  301
 /masaq/*  /countries/:splat  301
+
+# Retired /writings routes: all writing lives in the book.
+/writings  /book  301
+/writings/  /book  301
+/writings/*  /book  301
+/new-here/warfare  /book  301
+/new-here/warfare/  /book  301
 
 # Discoveries and Museum moved into the Library (keep discoveries rules before /sleeper-service/*).
 /discoveries  /library/discoveries  301

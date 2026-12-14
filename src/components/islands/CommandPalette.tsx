@@ -18,7 +18,6 @@ import foreign from '@/data/foreign.json';
 import groupings from '@/data/groupings.json';
 import factionRegistry from '@/data/faction-registry.json';
 import museum from '@/data/museum.json';
-import writingsData from '@/data/writings.json';
 import { api } from '@/lib/api';
 import { loadReachSubset } from '@/lib/reach';
 import { fmtParams } from '@/lib/format';
@@ -196,7 +195,6 @@ const REGISTRY_COUNTRIES: [string, string][] = (
 
 const MUSEUM_WINGS = Object.entries((museum as { wings: Record<string, string> }).wings);
 const MUSEUM_EXHIBITS = Object.entries((museum as { exhibits: Record<string, string> }).exhibits);
-const WRITINGS = (writingsData as { writings: { key: string; title: string; subtitle: string }[] }).writings;
 
 export const DESTINATIONS: Dest[] = [
   // Purpose: what this is for — the home page, the Charter, the book, governance and the ways in.
@@ -319,27 +317,17 @@ export const DESTINATIONS: Dest[] = [
     searchOnly: true,
   })),
 
-  { group: 'Press & writings', label: 'The press pack', href: '/press', note: 'four fact-checked dossiers for journalists and critics, plus markdown download', keywords: 'press pack media kit journalists faq records launch embargo' },
+  { group: 'Press', label: 'The press pack', href: '/press', note: 'four fact-checked dossiers for journalists and critics, plus markdown download', keywords: 'press pack media kit journalists faq records launch embargo' },
   ...PACK.cards.map((c) => ({
-    group: 'Press & writings',
+    group: 'Press',
     label: `Press · ${c.title}`,
     href: c.href,
     note: c.summary,
     keywords: `${c.key} ${c.kicker} ${c.tag} press pack dossier`,
     key: c.key,
   })),
-  { group: 'Press & writings', label: 'The press desk', href: '/press/desk', note: 'every outlet the launch can reach, by country, with the state of each contact', keywords: 'press desk media outlets contacts email x launch campaign journalists pr' },
-  { group: 'Press & writings', label: 'Press & Story Insights', href: '/press/insights', note: 'journalist story referral links, embeddable grid simulator and electorate-level reader insights', keywords: 'press insights referral links embed electorate journalists' },
-  { group: 'Press & writings', label: 'Writings', href: '/writings', note: 'essays on the open factory, provenance, identity and the guard, in the manner of Voltaire', keywords: 'writings essay voltaire factory provenance identity guard personas hallucinatory warfare' },
-  ...WRITINGS.map((w) => ({
-    group: 'Press & writings',
-    label: w.title,
-    href: `/writings#essay-${w.key}`,
-    note: w.subtitle,
-    keywords: `essay writings voltaire ${w.key}`,
-    key: w.key,
-    searchOnly: true,
-  })),
+  { group: 'Press', label: 'The press desk', href: '/press/desk', note: 'every outlet the launch can reach, by country, with the state of each contact', keywords: 'press desk media outlets contacts email x launch campaign journalists pr' },
+  { group: 'Press', label: 'Press & Story Insights', href: '/press/insights', note: 'journalist story referral links, embeddable grid simulator and electorate-level reader insights', keywords: 'press insights referral links embed electorate journalists' },
 
   // the forums (21 November, Justin: "command k should be able to search APEC and the other forums"): the index, and
   // one row a forum from data/groupings.json, found by its name, its full name or its key; APEC also by its week

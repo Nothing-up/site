@@ -2,7 +2,6 @@ import { describe, expect, it, vi } from 'vitest';
 import { GAMES } from '@nothingup/games/registry';
 import factionRegistry from '@/data/faction-registry.json';
 import museum from '@/data/museum.json';
-import writingsData from '@/data/writings.json';
 import { PACK } from '@/lib/pressPack';
 import { RECORD_PAGES, recordHref } from '@/lib/records';
 
@@ -76,7 +75,6 @@ describe('CommandPalette destinations', () => {
       '/settings/privacy',
       '/book',
       '/book/read',
-      '/writings',
       '/leaderboard',
       '/leaderboard/thorp',
     ]) {
@@ -106,17 +104,13 @@ describe('CommandPalette destinations', () => {
       expect(hrefs.has(`/library/museum/exhibits/${key}`), `missing museum exhibit ${key}`).toBe(true);
     }
 
-    // All essays in writings.json
-    for (const w of (writingsData as { writings: { key: string }[] }).writings) {
-      expect(hrefs.has(`/writings#essay-${w.key}`), `missing writing ${w.key}`).toBe(true);
-    }
-
     // All countries in faction-registry.json
     for (const f of (factionRegistry as { factions: { country: string }[] }).factions) {
       expect(hrefs.has(`/countries/${f.country}/labs`), `missing country ${f.country}`).toBe(true);
     }
 
     expect(hrefs.has('/muse')).toBe(false);
+    expect(hrefs.has('/writings')).toBe(false);
   });
 
   it('hides searchOnly destinations on an empty query and surfaces them when searched', () => {

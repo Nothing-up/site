@@ -61,7 +61,6 @@ export const FOOTER_PLACES: readonly [string, string][] = [
   ['/purpose', 'Charter'],
   ['/new-here', 'New here'],
   ['/press', 'Press'],
-  ['/writings', 'Writings'],
 ];
 
 /** A path as the router reads it: no query, no leading hash, no trailing slash. */

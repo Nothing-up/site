@@ -86,7 +86,6 @@ const FACTORY_MENU: MenuItem[] = [
 const PRESS_MENU: MenuItem[] = [
   { label: 'The press pack', href: '/press', note: 'four fact-checked dossiers and markdown download', group: 'Press' },
   { label: 'The press desk', href: '/press/desk', note: 'every outlet the launch can reach, by country' },
-  { label: 'Writings', href: '/writings', note: 'essays on truth, provenance, and the open factory' },
 ];
 
 const HOME: Crumb = { label: 'Home', href: '/' };
@@ -365,7 +364,7 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
   if (a === 'orbitals' && b === 'network') {
     if (c === 'writings') {
       out.push(HOME);
-      add('Writings', '/writings');
+      add('The book', '/book');
       return out;
     }
     out.push(HOME, PRESS);
@@ -450,7 +449,7 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
     // Legacy /orbitals/masaq/network addresses: map straight to standalone destinations.
     if (x === 'network') {
       if (y === 'writings') {
-        add('Writings', '/writings');
+        add('The book', '/book');
         return out;
       }
       out.push(PRESS);
@@ -880,10 +879,10 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
     return out;
   }
 
-  // Standalone Writings (/writings), retired from the Information Network on 13 December.
+  // Retired /writings redirects to /book.
   if (a === 'writings') {
     out.push(HOME);
-    add('Writings', '/writings');
+    add('The book', '/book');
     return out;
   }
 
