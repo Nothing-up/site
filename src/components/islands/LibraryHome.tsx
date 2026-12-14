@@ -63,7 +63,7 @@ function LibraryHome() {
           <p className="lp-sub lr-foot">
             {num(t.library.documents)} documents are held; {num(t.library.placed_documents)} are in a bookcase.{' '}
             {num(t.library.awaiting_documents)} are {unsorted.length ? <a href="#unsorted">not in a room</a> : 'waiting to be sorted into one'}. A book can sit in more than one room.
-            {' '}<a href="/library/sources">Browse by publisher</a> · <a href="/library/lab">What the ships read</a>
+            {' '}<a href="/library/sources">Browse by publisher</a>
           </p>
           {unsorted.length ? (
             <details id="unsorted" className="lr-unsorted">

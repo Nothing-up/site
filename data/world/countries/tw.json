@@ -1,0 +1,53 @@
+{
+  "cc": "tw",
+  "chips": "Fabs",
+  "models": "Open (small & edge)",
+  "blocs": [
+    "apec"
+  ],
+  "dc_gw": {
+    "value": 0.3,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://huggingface.co/taide",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 11,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "gas": 49,
+    "coal": 36,
+    "solar": 5,
+    "wind": 4,
+    "hydro": 2,
+    "oil": 2,
+    "nuclear": 1,
+    "biomass": 1
+  },
+  "au_trade_agreements": [
+    {
+      "id": "au_tw_jemtc",
+      "short": "AU–TW JEMTC",
+      "status": "framework",
+      "year": "Annual Bilateral"
+    }
+  ],
+  "contact": {
+    "name": "The Island Keeps Its Own Copy",
+    "admired": "TAIDE fine-tunes open bases for Traditional Chinese and publishes the results; a small democracy is keeping its own copy of the language.",
+    "concern": "The compute is small, the disinformation pressure from China is constant, and there is no AI act."
+  },
+  "sources": [
+    "https://huggingface.co/taide",
+    "https://taide.tw"
+  ]
+}

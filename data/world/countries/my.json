@@ -1,0 +1,70 @@
+{
+  "cc": "my",
+  "chips": "Packaging & test",
+  "models": "Enterprise (closed)",
+  "blocs": [
+    "apec",
+    "commonwealth",
+    "asean",
+    "cptpp",
+    "rcep"
+  ],
+  "dc_gw": {
+    "value": 1.4,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 20,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "coal": 45,
+    "gas": 34,
+    "hydro": 18,
+    "solar": 2,
+    "oil": 1,
+    "biomass": 1
+  },
+  "au_trade_agreements": [
+    {
+      "id": "mafta",
+      "short": "MAFTA",
+      "status": "in_force",
+      "year": "2013"
+    },
+    {
+      "id": "cptpp",
+      "short": "CPTPP",
+      "status": "in_force",
+      "year": "2018 (UK 2024)"
+    },
+    {
+      "id": "rcep",
+      "short": "RCEP",
+      "status": "in_force",
+      "year": "2022"
+    },
+    {
+      "id": "aanzfta",
+      "short": "AANZFTA",
+      "status": "in_force",
+      "year": "2010 (Upgraded 2025)"
+    }
+  ],
+  "contact": {
+    "name": "The Neighbour's Advantage",
+    "admired": "It saw that Singapore's constraint — land, power, water — was Johor's opportunity, and wrote a data-centre policy that made the halls possible, while Mesolitica built the open Malay models.",
+    "concern": "The data-centre boom is rented to foreign operators; the models are small; and the water and the power are the same ones the country needs."
+  },
+  "sources": []
+}

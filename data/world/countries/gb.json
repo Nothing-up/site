@@ -1,0 +1,71 @@
+{
+  "cc": "gb",
+  "chips": "Design",
+  "models": "Frontier (closed)",
+  "blocs": [
+    "g7",
+    "commonwealth",
+    "g20",
+    "cptpp",
+    "nato",
+    "five-eyes",
+    "aukus"
+  ],
+  "dc_gw": {
+    "value": 7,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://en.wikipedia.org/wiki/Google_DeepMind",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 43,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "wind": 29,
+    "gas": 32,
+    "nuclear": 14,
+    "solar": 12,
+    "biomass": 8,
+    "hydro": 2
+  },
+  "au_trade_agreements": [
+    {
+      "id": "a_ukfta",
+      "short": "A-UKFTA",
+      "status": "in_force",
+      "year": "2023"
+    },
+    {
+      "id": "cptpp",
+      "short": "CPTPP",
+      "status": "in_force",
+      "year": "2018 (UK 2024)"
+    },
+    {
+      "id": "aukus_five_eyes",
+      "short": "AUKUS P2 · Five Eyes",
+      "status": "in_force",
+      "year": "2021 / 2024"
+    }
+  ],
+  "contact": {
+    "name": "Thought Of It First, Very Politely",
+    "admired": "It keeps thinking of things first: DeepMind was founded in London in 2010, Stable Diffusion’s open weights came from London in 2022, and in 2023 it gathered 28 countries and the European Union, the United States and China among them, at Bletchley Park to sign the first declaration on the risks of frontier AI.",
+    "concern": "It sells what it starts: DeepMind went to Google in 2014. Its 2024 consultation on AI and copyright drew 11,520 responses and a silent album from more than 1,000 musicians, and there is still no settled rule; the Getty v Stability case is on appeal. The Alan Turing Institute, its national institute for AI, lost its chief executive in 2025 after a staff whistleblowing complaint."
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Google_DeepMind",
+    "https://petapixel.com/2022/08/23/open-source-ai-image-generator-stable-diffusion-released-to-the-public/",
+    "https://www.infosecurity-magazine.com/news/28-countries-bletchley-declaration",
+    "https://techcrunch.com/2025/02/13/uk-drops-safety-from-its-ai-body-now-called-ai-security-institute-inks-mou-with-anthropic"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "cc": "mm",
+  "chips": "Buys in",
+  "models": "None",
+  "blocs": [
+    "asean",
+    "rcep"
+  ],
+  "dc_gw": {
+    "value": 0.2,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 55,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "hydro": 50,
+    "gas": 40,
+    "coal": 5,
+    "solar": 5
+  },
+  "au_trade_agreements": [
+    {
+      "id": "rcep",
+      "short": "RCEP",
+      "status": "in_force",
+      "year": "2022"
+    },
+    {
+      "id": "aanzfta",
+      "short": "AANZFTA",
+      "status": "in_force",
+      "year": "2010 (Upgraded 2025)"
+    }
+  ],
+  "contact": {
+    "name": "The Quiet Ledger",
+    "admired": "A generation of engineers, a language of thirty-odd million, and a diaspora that keeps building while the country is closed — the language-data work continues in small rooms.",
+    "concern": "The coup, the sold-off operators and the watched cables: the infrastructure an AI industry needs is being dismantled faster than it is built."
+  },
+  "sources": []
+}

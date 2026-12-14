@@ -1,0 +1,56 @@
+{
+  "cc": "ru",
+  "chips": "Design",
+  "models": "Enterprise (closed)",
+  "blocs": [
+    "apec",
+    "brics",
+    "g20"
+  ],
+  "dc_gw": {
+    "value": 1.5,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://yandex.com/company",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 18,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "gas": 45,
+    "coal": 18,
+    "nuclear": 18,
+    "hydro": 17,
+    "oil": 1,
+    "wind": 0.3,
+    "solar": 0.2,
+    "biomass": 0.1
+  },
+  "au_trade_agreements": [
+    {
+      "id": "ru_sanctions",
+      "short": "Sanctioned (2022)",
+      "status": "sanctioned",
+      "year": "2022–present"
+    }
+  ],
+  "contact": {
+    "name": "The Loudest Room In The House",
+    "admired": "Yandex and Sber built domestic models under sanctions, and the engineering is real: YandexGPT and GigaChat run services used by millions.",
+    "concern": "The state media is the loudest room, the war has accelerated synthetic propaganda, and there is no independent oversight."
+  },
+  "sources": [
+    "https://yandex.com/company",
+    "https://sberbank.com",
+    "https://www.reuters.com/technology/"
+  ]
+}

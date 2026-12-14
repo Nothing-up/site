@@ -1,0 +1,44 @@
+{
+  "cc": "bh",
+  "chips": "Buys in",
+  "models": "None",
+  "blocs": [
+    "gcc"
+  ],
+  "dc_gw": {
+    "value": 0.3,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 0,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "gas": 90,
+    "oil": 10
+  },
+  "au_trade_agreements": [
+    {
+      "id": "gcc_fta_talks",
+      "short": "GCC FTA (Talks)",
+      "status": "negotiating",
+      "year": "Negotiating"
+    }
+  ],
+  "contact": {
+    "name": "Early, Small, and There First",
+    "admired": "It put its government online before its neighbours, hosted the Gulf's first hyperscale region, and now runs the state's AI as a service.",
+    "concern": "Small market, one customer (the state), and the talent drains to the bigger Gulf cities."
+  },
+  "sources": []
+}

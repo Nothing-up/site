@@ -1,0 +1,49 @@
+{
+  "cc": "tr",
+  "chips": "Design",
+  "models": "Research",
+  "blocs": [
+    "g20",
+    "nato"
+  ],
+  "dc_gw": {
+    "value": 1.8,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 38,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "gas": 30,
+    "coal": 30,
+    "hydro": 25,
+    "wind": 8,
+    "solar": 5,
+    "other": 2
+  },
+  "au_trade_agreements": [
+    {
+      "id": "g20_mercosur_commonwealth",
+      "short": "G20 / Commonwealth",
+      "status": "framework",
+      "year": "Ongoing"
+    }
+  ],
+  "contact": {
+    "name": "The National Bench",
+    "admired": "A state research system that takes its own language seriously, with the engineers to staff it.",
+    "concern": "The compute and chips are imported, and the state's model is not competitive with the frontier."
+  },
+  "sources": []
+}

@@ -21,7 +21,6 @@
     "optimize-art": "node scripts/optimize-art.mjs",
     "drake": "node scripts/build-drake.mjs",
     "masaq-risk": "node scripts/build-masaq-risk.mjs",
-    "reach:sync": "node scripts/sync-reach-data.mjs",
     "games": "node scripts/build-games.mjs",
     "test:games": "node --test 'tests/rockgiant/*.test.ts' 'tests/games/*.test.ts'",
     "snapshot": "node scripts/api-snapshot.mjs",

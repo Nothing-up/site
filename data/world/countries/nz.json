@@ -1,0 +1,84 @@
+{
+  "cc": "nz",
+  "chips": "Buys in",
+  "models": "Research",
+  "blocs": [
+    "apec",
+    "commonwealth",
+    "cptpp",
+    "rcep",
+    "five-eyes"
+  ],
+  "dc_gw": {
+    "value": 0.1,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://www.digital.govt.nz/standards-and-guidance/technology-and-architecture/algorithm-charter/",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 88,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "hydro": 55,
+    "geothermal": 22,
+    "wind": 10,
+    "gas": 9,
+    "coal": 1,
+    "oil": 1,
+    "solar": 1,
+    "biomass": 1
+  },
+  "au_trade_agreements": [
+    {
+      "id": "anzcerta",
+      "short": "ANZCERTA (CER)",
+      "status": "in_force",
+      "year": "1983"
+    },
+    {
+      "id": "cptpp",
+      "short": "CPTPP",
+      "status": "in_force",
+      "year": "2018 (UK 2024)"
+    },
+    {
+      "id": "rcep",
+      "short": "RCEP",
+      "status": "in_force",
+      "year": "2022"
+    },
+    {
+      "id": "aanzfta",
+      "short": "AANZFTA",
+      "status": "in_force",
+      "year": "2010 (Upgraded 2025)"
+    },
+    {
+      "id": "aukus_five_eyes",
+      "short": "AUKUS P2 · Five Eyes",
+      "status": "in_force",
+      "year": "2021 / 2024"
+    }
+  ],
+  "contact": {
+    "name": "A Small Country With A Long Memory",
+    "admired": "It wrote the Algorithm Charter in 2020, before most countries had a rule at all, and Te Hiku Media built Māori speech recognition on the community's own terms. Soul Machines put a face and a voice on an agent and sold it to banks and public services.",
+    "concern": "There is no AI act and no national compute of consequence; the charter is voluntary, and much of the capability is rented from Australia and America. The Treaty makes data sovereignty the real question, and the market is too small to answer it alone."
+  },
+  "sources": [
+    "https://www.digital.govt.nz/standards-and-guidance/technology-and-architecture/algorithm-charter/",
+    "https://tehiku.nz/te-hiku-tech/papa-reo/",
+    "https://www.soulmachines.com",
+    "https://www.privacy.org.nz",
+    "https://www.mbie.govt.nz"
+  ]
+}

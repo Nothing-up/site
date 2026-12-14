@@ -1,0 +1,44 @@
+{
+  "cc": "kw",
+  "chips": "Buys in",
+  "models": "None",
+  "blocs": [
+    "gcc"
+  ],
+  "dc_gw": {
+    "value": 0.4,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 0,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "gas": 60,
+    "oil": 40
+  },
+  "au_trade_agreements": [
+    {
+      "id": "gcc_fta_talks",
+      "short": "GCC FTA (Talks)",
+      "status": "negotiating",
+      "year": "Negotiating"
+    }
+  ],
+  "contact": {
+    "name": "The Patient Cheque",
+    "admired": "The sovereign fund can buy whatever the strategy needs, and the state's services are being digitised with real money behind them.",
+    "concern": "Slow procurement and a parliament that stalls: the strategy is older than the results, and the talent prefers Dubai."
+  },
+  "sources": []
+}

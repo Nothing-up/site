@@ -1,0 +1,58 @@
+{
+  "cc": "br",
+  "chips": "Design",
+  "models": "Open (small & edge)",
+  "blocs": [
+    "brics",
+    "mercosur",
+    "g20"
+  ],
+  "dc_gw": {
+    "value": 3,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://itforum.com.br/?p=9604805",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 78,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "hydro": 60,
+    "wind": 11,
+    "gas": 10,
+    "biomass": 8,
+    "solar": 7,
+    "nuclear": 2
+  },
+  "au_trade_agreements": [
+    {
+      "id": "g20_mercosur_commonwealth",
+      "short": "G20 / Commonwealth",
+      "status": "framework",
+      "year": "Ongoing"
+    }
+  ],
+  "contact": {
+    "name": "Would Rather Not Rent Its Own Language",
+    "admired": "It treats a model in its own language as national equipment, like a road or a port: the Brazilian AI Plan sets aside some R$23 billion to 2028, much of it as loans. In 2024 its data regulator made Meta stop training on Brazilians’ posts until they were told and could opt out.",
+    "concern": "Its flagship models are closed and say little about how they were made: Maritaca’s Sabiá is sold only through its API, without naming its base model or data. The national plan treats Portuguese as the only language to train on, leaving aside the 295 Indigenous languages the 2022 census counted, and a TikTok data centre in Ceará is in court over the Anacé people’s right to be consulted."
+  },
+  "sources": [
+    "https://itforum.com.br/?p=9604805",
+    "https://www.datacenterdynamics.com/br/not%C3%ADcias/brasil-quer-criar-modelo-proprio-de-inteligencia-artificial/",
+    "https://arxiv.org/pdf/2304.07880v3.pdf",
+    "https://www2.camara.leg.br/legin/fed/decret_sn/2002/decreto-51564-3-outubro-2002-602027-publicacaooriginal-123470-pe.html",
+    "https://huggingface.co/papers/2411.07854",
+    "https://arxiv.org/html/2603.03543",
+    "https://lamarr-institute.org/publication/tucano-2-cool-better-open-source-llms-for-portuguese/"
+  ]
+}

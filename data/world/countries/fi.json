@@ -1,0 +1,49 @@
+{
+  "cc": "fi",
+  "chips": "Design",
+  "models": "Open weights",
+  "blocs": [
+    "eu",
+    "nato"
+  ],
+  "dc_gw": {
+    "value": 0.8,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 40,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "nuclear": 35,
+    "hydro": 20,
+    "wind": 20,
+    "biomass": 15,
+    "coal": 5,
+    "other": 5
+  },
+  "au_trade_agreements": [
+    {
+      "id": "eu_au_minerals_fta",
+      "short": "EU–AU Minerals MOU",
+      "status": "in_force",
+      "year": "2024 (FTA negotiating)"
+    }
+  ],
+  "contact": {
+    "name": "The Language Kept",
+    "admired": "Poro and Viking are open, Nordic-trained and built with public compute: a small language with its own weights.",
+    "concern": "The best house has been bought by a chipmaker, and the frontier is far away."
+  },
+  "sources": []
+}

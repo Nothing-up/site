@@ -1,0 +1,48 @@
+{
+  "cc": "no",
+  "chips": "Minerals & inputs",
+  "models": "Research",
+  "blocs": [
+    "efta",
+    "eea",
+    "nato"
+  ],
+  "dc_gw": {
+    "value": 0.8,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 97,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "hydro": 88,
+    "wind": 7,
+    "gas": 3,
+    "solar": 2
+  },
+  "au_trade_agreements": [
+    {
+      "id": "efta_dialogue",
+      "short": "EFTA Dialogue",
+      "status": "framework",
+      "year": "Ongoing"
+    }
+  ],
+  "contact": {
+    "name": "The Quiet Waterfall",
+    "admired": "Cheap clean power and a research school that trains the people: the two things a data-centre economy actually needs.",
+    "concern": "It exports the power and imports the models, and the talent follows the exports."
+  },
+  "sources": []
+}

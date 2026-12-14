@@ -1,0 +1,56 @@
+{
+  "cc": "de",
+  "chips": "Equipment & materials",
+  "models": "Open weights",
+  "blocs": [
+    "g7",
+    "eu",
+    "g20",
+    "nato"
+  ],
+  "dc_gw": {
+    "value": 8,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://huggingface.co/Aleph-Alpha/Pharia-1-LLM-7B-control",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 44,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "wind": 27,
+    "solar": 14,
+    "coal": 22,
+    "gas": 13,
+    "biomass": 9,
+    "hydro": 3,
+    "other": 12
+  },
+  "au_trade_agreements": [
+    {
+      "id": "eu_au_minerals_fta",
+      "short": "EU–AU Minerals MOU",
+      "status": "in_force",
+      "year": "2024 (FTA negotiating)"
+    }
+  ],
+  "contact": {
+    "name": "The Fine Print Is The Product",
+    "admired": "It builds for sovereignty and the ledger: Aleph Alpha's Pharia-1-LLM-7B was released with open weights, and Germany wrote the EU AI Act's risk tiers into the continent's law.",
+    "concern": "The open model is small and the frontier is elsewhere; the Act's obligations arrive in stages, and the country's industrial base is as invested in the machines that use models as in making them."
+  },
+  "sources": [
+    "https://huggingface.co/Aleph-Alpha/Pharia-1-LLM-7B-control",
+    "https://aleph-alpha.com",
+    "https://artificialintelligenceact.eu/"
+  ]
+}

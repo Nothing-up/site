@@ -1,0 +1,58 @@
+{
+  "cc": "fr",
+  "chips": "Fabs",
+  "models": "Open weights",
+  "blocs": [
+    "g7",
+    "eu",
+    "g20",
+    "nato"
+  ],
+  "dc_gw": {
+    "value": 4,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://thenextweb.com/news/mistral-releases-first-generative-ai-model",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 25,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "nuclear": 65,
+    "hydro": 12,
+    "wind": 9,
+    "gas": 9,
+    "solar": 4,
+    "oil": 1
+  },
+  "au_trade_agreements": [
+    {
+      "id": "eu_au_minerals_fta",
+      "short": "EU–AU Minerals MOU",
+      "status": "in_force",
+      "year": "2024 (FTA negotiating)"
+    }
+  ],
+  "contact": {
+    "name": "Someone Ought To Be In Charge",
+    "admired": "It builds models that anyone may take away. Mistral introduced its first as a bare torrent link under Apache 2.0, and its Large 3 flagship is open again; public and philanthropic money paid for BLOOM’s 46 languages and for Kyutai’s Moshi, given to everyone.",
+    "concern": "In 2023 France, with Germany and Italy, opposed binding EU rules for foundation models while its former digital minister, Cédric O, was a Mistral co-founder and shareholder, which drew questions of conflict of interest. In 2026 Mediapart reported that Mistral Large 3 could recite much of Le Petit Prince, and independent publishers are preparing formal notices."
+  },
+  "sources": [
+    "https://thenextweb.com/news/mistral-releases-first-generative-ai-model",
+    "https://mistral.ai/it/news/mistral-ai-raises-1-7-b-to-accelerate-technological-progress-with-ai/",
+    "https://news.bloomberglaw.com/private-equity/asml-pumps-1-3-billion-into-mistral-in-boost-for-european-ai",
+    "https://www.jmlr.org/papers/volume25/23-0581/23-0581.pdf",
+    "https://fortune.com/europe/2024/07/04/ai-lab-french-billionaire-xavier-niel-takes-on-chatgpt-reveals-voice-assistant-with-thick-french-accent/",
+    "https://www.maddyness.com/2024/07/03/premiere-mondiale-avec-kyutai-niel-saade-et-schmidt-donnent-naissance-a-moshi/"
+  ]
+}

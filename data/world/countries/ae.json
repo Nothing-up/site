@@ -1,0 +1,53 @@
+{
+  "cc": "ae",
+  "chips": "Buys in",
+  "models": "Open weights",
+  "blocs": [
+    "brics",
+    "gcc"
+  ],
+  "dc_gw": {
+    "value": 1.5,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://wam.ae/en/details/1395303164058",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 10,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "gas": 60,
+    "nuclear": 25,
+    "solar": 10,
+    "other": 5
+  },
+  "au_trade_agreements": [
+    {
+      "id": "au_uae_cepa",
+      "short": "AU–UAE CEPA",
+      "status": "in_force",
+      "year": "2025"
+    }
+  ],
+  "contact": {
+    "name": "Works Out The Rest On The Way Up",
+    "admired": "When it wants something it builds it, and then gives it away: Abu Dhabi’s Technology Innovation Institute made Falcon free of royalties in 2023, Jais was built for Arabic as well as English, and in 2019 the country founded a graduate university for artificial intelligence alone.",
+    "concern": "The models and the security state share a chair: G42 is chaired by Sheikh Tahnoon bin Zayed, the national security adviser, and in 2020 confirmed it was the registered shareholder of ToTok, an app the New York Times reported was a government spying tool. Freedom House scores the country 18 out of 100, Not Free, with political parties banned."
+  },
+  "sources": [
+    "https://wam.ae/en/details/1395303164058",
+    "https://www.mediaoffice.abudhabi/en/technology/technology-innovation-institute-launches-open-source-falcon-40b-almodel-for-research-and-commercial-use/",
+    "https://www.cerebras.ai/blog/jais-a-new-pinnacle-in-open-arabic-nlp",
+    "https://inceptionai.ai/2023/08/30/meet-jais-the-worlds-most-advanced-arabic-llm-open-sourced-by-g42/index.html",
+    "https://trendsresearch.org/?p=83312"
+  ]
+}

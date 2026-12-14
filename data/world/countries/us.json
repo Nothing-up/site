@@ -1,0 +1,82 @@
+{
+  "cc": "us",
+  "chips": "Design",
+  "models": "Frontier (closed)",
+  "blocs": [
+    "apec",
+    "g7",
+    "g20",
+    "usmca",
+    "nato",
+    "five-eyes",
+    "aukus",
+    "quad"
+  ],
+  "dc_gw": {
+    "value": 47,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://arxiv.org/abs/1706.03762",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 24,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "gas": 40,
+    "nuclear": 17,
+    "coal": 16,
+    "wind": 10,
+    "solar": 9,
+    "hydro": 5,
+    "biomass": 1,
+    "oil": 1,
+    "geothermal": 0.4
+  },
+  "au_trade_agreements": [
+    {
+      "id": "ausfta",
+      "short": "AUSFTA",
+      "status": "in_force",
+      "year": "2005"
+    },
+    {
+      "id": "us_au_minerals_compact",
+      "short": "US–AU Minerals Compact",
+      "status": "in_force",
+      "year": "2023"
+    },
+    {
+      "id": "aukus_five_eyes",
+      "short": "AUKUS P2 · Five Eyes",
+      "status": "in_force",
+      "year": "2021 / 2024"
+    },
+    {
+      "id": "quad_tech_minerals",
+      "short": "Quad Tech Pact",
+      "status": "framework",
+      "year": "2021"
+    }
+  ],
+  "contact": {
+    "name": "Rather More Money Than Seems Wise",
+    "admired": "It built most of the machinery the rest of the world now uses, from the Transformer, published at Google in 2017, onwards, and still gives a good deal of it away: Meta’s Llama, OpenAI’s gpt-oss and Ai2’s OLMo, which publishes its data and code as well.",
+    "concern": "Data centres drew about 4.4% of American electricity in 2023 and may draw 6.7 to 12% by 2028. Washington revoked its AI safety order in January 2025 and in December set the Justice Department against state AI laws, leaving the courts to settle what training on other people’s work costs: Anthropic agreed to pay authors $1.5 billion over pirated books, and The New York Times’ case against OpenAI is still undecided."
+  },
+  "sources": [
+    "https://arxiv.org/abs/1706.03762",
+    "https://www.theregister.com/2025/08/05/openai_open_gpt/",
+    "https://allenai.org/blog/hello-olmo-a-truly-open-llm-43f7e7359222",
+    "https://geekwire.com/2025/allen-institute-for-ai-lands-152m-from-nvidia-and-nsf-to-lead-national-ai-project",
+    "https://en.wikipedia.org/wiki/EleutherAI"
+  ]
+}

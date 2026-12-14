@@ -1,0 +1,63 @@
+{
+  "cc": "kr",
+  "chips": "Fabs",
+  "models": "Open (small & edge)",
+  "blocs": [
+    "apec",
+    "g20",
+    "rcep"
+  ],
+  "dc_gw": {
+    "value": 0.9,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://huggingface.co/upstage",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 8,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "coal": 31,
+    "nuclear": 30,
+    "gas": 28,
+    "solar": 6,
+    "biomass": 3,
+    "oil": 1,
+    "hydro": 1,
+    "wind": 1
+  },
+  "au_trade_agreements": [
+    {
+      "id": "kafta",
+      "short": "KAFTA",
+      "status": "in_force",
+      "year": "2014"
+    },
+    {
+      "id": "rcep",
+      "short": "RCEP",
+      "status": "in_force",
+      "year": "2022"
+    }
+  ],
+  "contact": {
+    "name": "A Fast Ship, A Careful Law",
+    "admired": "Solar 10.7B was built to fit a single GPU and given away; the AI Basic Act is one of the first general AI statutes, with transparency duties for generative systems.",
+    "concern": "The frontier depends on imported chips and bases, the chaebol set the pace, and the Act's teeth are new."
+  },
+  "sources": [
+    "https://huggingface.co/upstage",
+    "https://www.upstage.ai",
+    "https://www.navercorp.com",
+    "https://www.msit.go.kr/eng/"
+  ]
+}

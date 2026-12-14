@@ -1,0 +1,96 @@
+{
+  "country": "au",
+  "checked": "2026-11-30",
+  "projects": [
+    {
+      "id": "waratah_bess",
+      "name": "Waratah Super Battery",
+      "suburb": "Munmorah / Lake Macquarie, NSW",
+      "capacity_mw": {
+        "value": 850,
+        "unit": "MW",
+        "kind": "official",
+        "label": "Grid-scale battery replacing Eraring transmission headroom",
+        "source": "EnergyCo NSW",
+        "url": "https://www.energyco.nsw.gov.au/our-projects/waratah-super-battery",
+        "checked": "2026-11-30"
+      },
+      "status": "funded_commissioning",
+      "online_year": 2026,
+      "clean_gw_firm": 0.15,
+      "clean_pct_gain": 3
+    },
+    {
+      "id": "melbourne_reh",
+      "name": "Melbourne Renewable Energy Hub",
+      "suburb": "Plumpton / Melbourne West, VIC",
+      "capacity_mw": {
+        "value": 600,
+        "unit": "MW",
+        "kind": "official",
+        "label": "SEC Victoria & Equis grid-scale battery hub",
+        "source": "SEC Victoria",
+        "url": "https://www.secvictoria.com.au/projects/melbourne-renewable-energy-hub",
+        "checked": "2026-11-30"
+      },
+      "status": "funded_commissioning",
+      "online_year": 2027,
+      "clean_gw_firm": 0.15,
+      "clean_pct_gain": 4
+    },
+    {
+      "id": "eraring_bess",
+      "name": "Eraring Big Battery",
+      "suburb": "Lake Macquarie, NSW",
+      "capacity_mw": {
+        "value": 700,
+        "unit": "MW",
+        "kind": "reported",
+        "label": "Origin Energy grid battery on Eraring coal site",
+        "source": "Origin Energy",
+        "url": "https://www.originenergy.com.au/about/who-we-are/what-we-do/generation/eraring-projects/",
+        "checked": "2026-11-30"
+      },
+      "status": "under_construction",
+      "online_year": 2027,
+      "clean_gw_firm": 0.15,
+      "clean_pct_gain": 4
+    },
+    {
+      "id": "liddell_bess",
+      "name": "Liddell Battery",
+      "suburb": "Hunter Valley, NSW",
+      "capacity_mw": {
+        "value": 500,
+        "unit": "MW",
+        "kind": "reported",
+        "label": "AGL grid-scale battery on retired Liddell coal site",
+        "source": "AGL Energy",
+        "url": "https://www.agl.com.au/about-agl/operations/energy-hubs/hunter-energy-hub",
+        "checked": "2026-11-30"
+      },
+      "status": "under_construction",
+      "online_year": 2028,
+      "clean_gw_firm": 0.15,
+      "clean_pct_gain": 4
+    },
+    {
+      "id": "snowy_2_0",
+      "name": "Snowy 2.0 Pumped Hydro",
+      "suburb": "Snowy Mountains, NSW",
+      "capacity_mw": {
+        "value": 2200,
+        "unit": "MW",
+        "kind": "official",
+        "label": "Federally funded deep multi-day pumped hydro storage",
+        "source": "Snowy Hydro",
+        "url": "https://www.snowyhydro.com.au/snowy-20/about/",
+        "checked": "2026-11-30"
+      },
+      "status": "under_construction",
+      "online_year": 2029,
+      "clean_gw_firm": 0.35,
+      "clean_pct_gain": 8
+    }
+  ]
+}

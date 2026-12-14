@@ -1,0 +1,37 @@
+name: Suggest a Data Correction or Citation
+description: Propose an update to a country reading, treaty, energy project, or Treasury figure in Masaq' Reach.
+labels: ["data-correction"]
+body:
+  - type: input
+    id: country
+    attributes:
+      label: Country or Dataset
+      placeholder: "e.g. au (Australia), trade-agreements/au.json, energy-pipeline/au.json, treasury/au.json"
+    validations:
+      required: true
+  - type: input
+    id: field
+    attributes:
+      label: Field / Metric
+      placeholder: "e.g. dc_gw, clean_grid_pct, us_dependency_pct, waratah_bess"
+    validations:
+      required: true
+  - type: input
+    id: proposed
+    attributes:
+      label: Proposed Value & Unit
+      placeholder: "e.g. 41% clean grid"
+    validations:
+      required: true
+  - type: input
+    id: source_url
+    attributes:
+      label: Primary Source URL
+      placeholder: "https://..."
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Context / Notes
+      placeholder: "Any context on methodology, official release date, or scope."

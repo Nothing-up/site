@@ -1,0 +1,53 @@
+{
+  "cc": "kh",
+  "chips": "Buys in",
+  "models": "None",
+  "blocs": [
+    "asean",
+    "rcep"
+  ],
+  "dc_gw": {
+    "value": 0.2,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 53,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "hydro": 45,
+    "coal": 25,
+    "oil": 20,
+    "solar": 8
+  },
+  "au_trade_agreements": [
+    {
+      "id": "rcep",
+      "short": "RCEP",
+      "status": "in_force",
+      "year": "2022"
+    },
+    {
+      "id": "aanzfta",
+      "short": "AANZFTA",
+      "status": "in_force",
+      "year": "2010 (Upgraded 2025)"
+    }
+  ],
+  "contact": {
+    "name": "A Plan, Carefully Kept",
+    "admired": "It wrote the framework down and is building the rails a digital economy actually needs — the Bakong payment system is real and in use.",
+    "concern": "The plan is easier to write than to staff: no compute, no model family, and the AI is imported wholesale."
+  },
+  "sources": []
+}

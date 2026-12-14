@@ -1,0 +1,47 @@
+{
+  "cc": "eg",
+  "chips": "Buys in",
+  "models": "None",
+  "blocs": [
+    "african-union"
+  ],
+  "dc_gw": {
+    "value": 1.2,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 10,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "gas": 80,
+    "oil": 10,
+    "hydro": 6,
+    "solar": 2,
+    "wind": 2
+  },
+  "au_trade_agreements": [
+    {
+      "id": "g20_mercosur_commonwealth",
+      "short": "G20 / Commonwealth",
+      "status": "framework",
+      "year": "Ongoing"
+    }
+  ],
+  "contact": {
+    "name": "The Patient Graduate",
+    "admired": "A huge supply of engineers, a national strategy with Gulf money behind it, and the Arabic language at the centre.",
+    "concern": "The compute is donated or rented, the models are imports, and the graduates leave."
+  },
+  "sources": []
+}

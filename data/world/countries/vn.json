@@ -1,0 +1,64 @@
+{
+  "cc": "vn",
+  "chips": "Packaging & test",
+  "models": "Open (small & edge)",
+  "blocs": [
+    "apec",
+    "asean",
+    "cptpp",
+    "rcep"
+  ],
+  "dc_gw": {
+    "value": 0.1,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 45,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "coal": 48,
+    "hydro": 33,
+    "solar": 7,
+    "gas": 6,
+    "wind": 5,
+    "biomass": 0.3,
+    "oil": 0.2
+  },
+  "au_trade_agreements": [
+    {
+      "id": "cptpp",
+      "short": "CPTPP",
+      "status": "in_force",
+      "year": "2018 (UK 2024)"
+    },
+    {
+      "id": "rcep",
+      "short": "RCEP",
+      "status": "in_force",
+      "year": "2022"
+    },
+    {
+      "id": "aanzfta",
+      "short": "AANZFTA",
+      "status": "in_force",
+      "year": "2010 (Upgraded 2025)"
+    }
+  ],
+  "contact": {
+    "name": "The Engineer's Gambit",
+    "admired": "It bet on people first: a deep bench of engineers, open Vietnamese language tools like PhoBERT, and a national plan that ties the training to the factories.",
+    "concern": "The fab is an ambition, not a fact; the talent leaves for the bigger ASEAN shops; and the compute is imported."
+  },
+  "sources": []
+}

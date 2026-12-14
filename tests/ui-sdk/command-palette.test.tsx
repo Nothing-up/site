@@ -48,7 +48,6 @@ describe('CommandPalette destinations', () => {
       '/library',
       '/library/wings',
       '/library/sources',
-      '/library/lab',
       '/library/held-out',
       '/library/discoveries',
       '/library/museum',
@@ -111,6 +110,7 @@ describe('CommandPalette destinations', () => {
 
     expect(hrefs.has('/muse')).toBe(false);
     expect(hrefs.has('/writings')).toBe(false);
+    expect(hrefs.has('/library/lab')).toBe(false);
   });
 
   it('hides searchOnly destinations on an empty query and surfaces them when searched', () => {

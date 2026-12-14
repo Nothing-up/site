@@ -1,0 +1,58 @@
+{
+  "cc": "ph",
+  "chips": "Packaging & test",
+  "models": "Research",
+  "blocs": [
+    "apec",
+    "asean",
+    "rcep"
+  ],
+  "dc_gw": {
+    "value": 0.1,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 21,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "coal": 59,
+    "gas": 17,
+    "hydro": 10,
+    "geothermal": 8,
+    "solar": 2,
+    "wind": 1,
+    "oil": 1,
+    "biomass": 1
+  },
+  "au_trade_agreements": [
+    {
+      "id": "rcep",
+      "short": "RCEP",
+      "status": "in_force",
+      "year": "2022"
+    },
+    {
+      "id": "aanzfta",
+      "short": "AANZFTA",
+      "status": "in_force",
+      "year": "2010 (Upgraded 2025)"
+    }
+  ],
+  "contact": {
+    "name": "The World's Back Office",
+    "admired": "It is the region's English-speaking workforce and its data-labour engine, and the national AI strategy is honest about it — the plan is to climb from labels to models.",
+    "concern": "The country builds other people's data and loses its own engineers; the compute is foreign and the model families are imports."
+  },
+  "sources": []
+}

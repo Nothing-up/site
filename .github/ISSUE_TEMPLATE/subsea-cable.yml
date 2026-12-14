@@ -1,0 +1,47 @@
+name: Add or Update Australian Subsea Cable
+description: Submit a new international submarine cable, updated RFS date, or route correction for subsea-cables/au.json.
+title: "[Subsea Cable] "
+labels: ["subsea-cable", "data-update"]
+body:
+  - type: input
+    id: cable_name
+    attributes:
+      label: Cable System Name
+      placeholder: "e.g. Tabua, Bosun, Oman Australia Cable (OAC)"
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: Status
+      options:
+        - active
+        - planned
+    validations:
+      required: true
+  - type: dropdown
+    id: corridor
+    attributes:
+      label: Corridor
+      options:
+        - Trans-Pacific
+        - East Asia
+        - Southeast Asia
+        - Indian Ocean
+        - South Pacific
+    validations:
+      required: true
+  - type: input
+    id: rfs
+    attributes:
+      label: Ready for Service (RFS) Year
+      placeholder: "e.g. 2026"
+    validations:
+      required: true
+  - type: textarea
+    id: route_details
+    attributes:
+      label: Australian Landing Hubs, Route & Owners
+      placeholder: "Landing stations, route summary, approximate km, consortium/owners, and source URL (TeleGeography / ACMA / press release)"
+    validations:
+      required: true

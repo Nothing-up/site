@@ -1,0 +1,311 @@
+{
+  "checked": "2026-11-30",
+  "events": [
+    {
+      "grouping": "apec",
+      "title": "APEC Economic Leaders' Week",
+      "start": "2027-11",
+      "end": "2027-11",
+      "place": "Phú Quốc, An Giang, Viet Nam",
+      "status": "announced",
+      "note": "High-Level Week on Phú Quốc ends a year of meetings across Viet Nam; To Lam stresses innovation, openness, self-reliance. Theme not yet published.",
+      "src": [
+        "up-apec-vns",
+        "up-apec-tass",
+        "up-apec-xinhua"
+      ]
+    },
+    {
+      "grouping": "g7",
+      "title": "G7 Leaders' Summit (US presidency)",
+      "start": "2027",
+      "end": "2027",
+      "place": "United States",
+      "status": "expected",
+      "note": "The United States holds the 2027 G7 presidency after France; venue and dates not yet announced.",
+      "src": [
+        "up-g7-fr"
+      ]
+    },
+    {
+      "grouping": "brics",
+      "title": "19th BRICS Summit",
+      "start": "2027",
+      "end": "2027",
+      "place": "China",
+      "status": "announced",
+      "note": "China chairs BRICS in 2027; Xi aims to open a \"third golden decade\" of cooperation. City and dates not announced.",
+      "src": [
+        "up-brics-tass",
+        "up-brics-nk"
+      ]
+    },
+    {
+      "grouping": "g20",
+      "title": "G20 Leaders' Summit",
+      "start": "2026-12-14",
+      "end": "2026-12-15",
+      "place": "Doral (Miami), Florida, United States",
+      "status": "confirmed",
+      "note": "US presidency's summit at Trump National Doral, a closed diplomatic event; the UK takes the presidency in December 2026.",
+      "src": [
+        "up-g20-doral",
+        "up-g20-cna"
+      ]
+    },
+    {
+      "grouping": "g20",
+      "title": "G20 Leaders' Summit",
+      "start": "2027-11-27",
+      "end": "2027-11-28",
+      "place": "Manchester, United Kingdom",
+      "status": "confirmed",
+      "note": "At Manchester Central; UK aims at growth and stability. PM Burnham calls AI, especially AI safety, a major agenda item.",
+      "src": [
+        "up-g20-uk",
+        "up-g20-cna",
+        "up-g20-uk2025"
+      ]
+    },
+    {
+      "grouping": "eu",
+      "title": "Special European Council",
+      "start": "2026-11-26",
+      "end": "2026-11-27",
+      "place": "Brussels, Belgium",
+      "status": "confirmed",
+      "note": "Provisional agenda: the next Multiannual Financial Framework (2028–2034) and Ukraine financing for 2027.",
+      "src": [
+        "up-eu-cm826",
+        "up-eu-eunews"
+      ]
+    },
+    {
+      "grouping": "eu",
+      "title": "European Council",
+      "start": "2026-12-17",
+      "end": "2026-12-18",
+      "place": "Brussels, Belgium",
+      "status": "confirmed",
+      "note": "Leaders' Agenda lists the MFF and enlargement; General Affairs Council prepares conclusions on 15 December.",
+      "src": [
+        "up-eu-agenda2026",
+        "up-eu-st10983"
+      ]
+    },
+    {
+      "grouping": "eu",
+      "title": "European Council",
+      "start": "2027-03-18",
+      "end": "2027-03-19",
+      "place": "",
+      "status": "announced",
+      "note": "Dates the European Council President envisages for the first semester of 2027 (Lithuanian Council presidency).",
+      "src": [
+        "up-eu-euco2825"
+      ]
+    },
+    {
+      "grouping": "eu",
+      "title": "European Council",
+      "start": "2027-06-17",
+      "end": "2027-06-18",
+      "place": "",
+      "status": "announced",
+      "note": "Envisaged June 2027 meeting under the Lithuanian Council presidency; agenda not yet published.",
+      "src": [
+        "up-eu-euco2825"
+      ]
+    },
+    {
+      "grouping": "eu",
+      "title": "European Council",
+      "start": "2027-10-21",
+      "end": "2027-10-22",
+      "place": "",
+      "status": "announced",
+      "note": "Envisaged October 2027 meeting under the Greek Council presidency; agenda not yet published.",
+      "src": [
+        "up-eu-euco1326"
+      ]
+    },
+    {
+      "grouping": "eu",
+      "title": "European Council",
+      "start": "2027-12-16",
+      "end": "2027-12-17",
+      "place": "",
+      "status": "announced",
+      "note": "Envisaged December 2027 meeting under the Greek Council presidency; agenda not yet published.",
+      "src": [
+        "up-eu-euco1326"
+      ]
+    },
+    {
+      "grouping": "asean",
+      "title": "50th ASEAN Summit",
+      "start": "2027-05",
+      "end": "2027-05",
+      "place": "Singapore",
+      "status": "expected",
+      "note": "Forecast in Singapore MFA's 2027 meetings notice (about five days). Chair's theme: \"deeper integration, wider partnerships\".",
+      "src": [
+        "up-asean-mfa",
+        "up-asean-mship"
+      ]
+    },
+    {
+      "grouping": "asean",
+      "title": "51st ASEAN Summit and Related Summits",
+      "start": "2027-11",
+      "end": "2027-11",
+      "place": "Singapore",
+      "status": "expected",
+      "note": "Forecast six days. Singapore seeks deeper links in finance, digital technologies and energy.",
+      "src": [
+        "up-asean-mfa",
+        "up-asean-mship"
+      ]
+    },
+    {
+      "grouping": "african-union",
+      "title": "40th Ordinary Session of the AU Assembly",
+      "start": "2027-01-30",
+      "end": "2027-01-31",
+      "place": "Addis Ababa, Ethiopia",
+      "status": "confirmed",
+      "note": "Executive Council meets 27–28 January. 2027 theme: AU at 25, SAATM and new technologies (AI, digital identity, cybersecurity).",
+      "src": [
+        "up-au-dec",
+        "up-au-theme"
+      ]
+    },
+    {
+      "grouping": "african-union",
+      "title": "9th Mid-Year Coordination Meeting (AU and RECs)",
+      "start": "2027-06",
+      "end": "2027-07",
+      "place": "",
+      "status": "expected",
+      "note": "Set for June/July 2027; Gabon, Liberia and Zimbabwe offered to host and were asked to agree among themselves.",
+      "src": [
+        "up-au-dec"
+      ]
+    },
+    {
+      "grouping": "mercosur",
+      "title": "Mercosur Summit of Heads of State",
+      "start": "2026-12-04",
+      "end": "2026-12-04",
+      "place": "Montevideo, Uruguay",
+      "status": "confirmed",
+      "note": "Closes Uruguay's presidency; Argentina takes over. First Mercosur–EU interim agreement council and business forum; talks with Canada, UAE, Viet Nam, Japan.",
+      "src": [
+        "up-merc-mp",
+        "up-merc-litoral",
+        "up-merc-gubuy"
+      ]
+    },
+    {
+      "grouping": "mercosur",
+      "title": "Mercosur Summit (end of Argentina's presidency)",
+      "start": "2027-06",
+      "end": "2027-06",
+      "place": "Argentina",
+      "status": "expected",
+      "note": "Argentina holds the pro tempore presidency for the first half of 2027; the closing summit is not yet dated.",
+      "src": [
+        "up-merc-litoral"
+      ]
+    },
+    {
+      "grouping": "gcc",
+      "title": "47th Session of the GCC Supreme Council",
+      "start": "2026",
+      "end": "2026",
+      "place": "Saudi Arabia",
+      "status": "expected",
+      "note": "Saudi Arabia hosts and presides; date and city not announced. Riyadh's GCC–EU summit was postponed in October over Houthi threats.",
+      "src": [
+        "up-gcc-sg",
+        "up-gcc-arabnews",
+        "up-gcc-qna"
+      ]
+    },
+    {
+      "grouping": "cptpp",
+      "title": "11th CPTPP Commission Meeting",
+      "start": "2026-11-23",
+      "end": "2026-11-27",
+      "place": "Hà Nội, Viet Nam",
+      "status": "confirmed",
+      "note": "Week of meetings under Viet Nam's chair, with CPTPP–EU and CPTPP–ASEAN ministerial dialogues and a business forum.",
+      "src": [
+        "up-cptpp-vns"
+      ]
+    },
+    {
+      "grouping": "rcep",
+      "title": "RCEP Ministers' Meeting (2027)",
+      "start": "2027",
+      "end": "2027",
+      "place": "",
+      "status": "expected",
+      "note": "Ministers are expected to endorse the Joint Scoping Paper and formally launch the 2027 General Review, the \"RCEP Upgrade\".",
+      "src": [
+        "up-rcep-sunstar",
+        "up-rcep-star"
+      ]
+    },
+    {
+      "grouping": "usmca",
+      "title": "USMCA Annual Joint Review (Free Trade Commission)",
+      "start": "2027",
+      "end": "2027",
+      "place": "",
+      "status": "announced",
+      "note": "First annual review after the US declined to extend in July 2026; USTR comments due 12 January 2027. Date not set.",
+      "src": [
+        "up-usmca-fr",
+        "up-usmca-crs"
+      ]
+    },
+    {
+      "grouping": "efta",
+      "title": "EFTA Ministerial Meeting (2027)",
+      "start": "2027",
+      "end": "2027",
+      "place": "",
+      "status": "expected",
+      "note": "Annual ministerial meeting; the 2026 one was held 22 June in Reykjavík. 2027 date and venue not announced.",
+      "src": [
+        "up-efta-2026"
+      ]
+    },
+    {
+      "grouping": "eea",
+      "title": "64th EEA Council",
+      "start": "2027",
+      "end": "2027",
+      "place": "",
+      "status": "announced",
+      "note": "Next EEA Council is scheduled for spring 2027; the 63rd (17 Nov 2026, Brussels) discussed digitalisation and competitiveness.",
+      "src": [
+        "up-eea-63"
+      ]
+    },
+    {
+      "grouping": "nato",
+      "title": "NATO Foreign Ministers' Meeting (2027)",
+      "start": "2027",
+      "end": "2027",
+      "place": "",
+      "status": "expected",
+      "note": "No leaders' summit in 2027; NATO cut to one foreign ministers' meeting next year. Tirana may host in 2028.",
+      "src": [
+        "up-nato-yahoo",
+        "up-nato-pravda"
+      ]
+    }
+  ]
+}

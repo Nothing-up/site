@@ -1,0 +1,75 @@
+{
+  "cc": "ca",
+  "chips": "Packaging & test",
+  "models": "Enterprise (closed)",
+  "blocs": [
+    "apec",
+    "g7",
+    "commonwealth",
+    "g20",
+    "cptpp",
+    "usmca",
+    "nato",
+    "five-eyes"
+  ],
+  "dc_gw": {
+    "value": 1.4,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://ised-isde.canada.ca/site/ai-strategy/",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 63,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "hydro": 53,
+    "gas": 18,
+    "nuclear": 13,
+    "wind": 8,
+    "coal": 4,
+    "solar": 2,
+    "biomass": 2,
+    "oil": 1
+  },
+  "au_trade_agreements": [
+    {
+      "id": "canata_minerals",
+      "short": "CANATA · Minerals",
+      "status": "in_force",
+      "year": "1960 / 2024"
+    },
+    {
+      "id": "cptpp",
+      "short": "CPTPP",
+      "status": "in_force",
+      "year": "2018 (UK 2024)"
+    },
+    {
+      "id": "aukus_five_eyes",
+      "short": "AUKUS P2 · Five Eyes",
+      "status": "in_force",
+      "year": "2021 / 2024"
+    }
+  ],
+  "contact": {
+    "name": "Kept Faith Through The Long Winter",
+    "admired": "It kept faith with neural networks when almost nobody else did: Geoffrey Hinton in Toronto and Yoshua Bengio in Montreal shared the 2018 Turing Award, and in 2017 Ottawa launched one of the first national AI strategies. Cohere’s Aya 101 was built with thousands of volunteers for 101 languages and released under Apache 2.0.",
+    "concern": "It raises the talent and others take it home: Element AI, co-founded by Bengio, was sold to America’s ServiceNow for about US$230 million, well below its earlier valuation, and Cohere has agreed to merge with Germany’s Aleph Alpha. There has been no federal AI law since AIDA died in January 2025, and fourteen publishers are suing Cohere for copyright infringement in New York."
+  },
+  "sources": [
+    "https://ised-isde.canada.ca/site/ai-strategy/",
+    "https://www.canada.ca/en/department-finance/news/2024/12/remarks-by-the-deputy-prime-minister-announcing-240-million-for-cohere-to-scale-up-ai-compute-capacity.html",
+    "https://www.canada.ca/en/innovation-science-economic-development/news/2025/03/government-of-canada-finalizes-investment-to-support-canadian-born-ai-leader-cohere.html",
+    "https://arxiv.org/abs/1706.03762",
+    "https://venturebeat.com/ai/cohere-for-ai-launches-open-source-llm-for-101-languages"
+  ]
+}

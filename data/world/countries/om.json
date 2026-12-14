@@ -1,0 +1,45 @@
+{
+  "cc": "om",
+  "chips": "Buys in",
+  "models": "None",
+  "blocs": [
+    "gcc"
+  ],
+  "dc_gw": {
+    "value": 0.3,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 8,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "gas": 85,
+    "solar": 8,
+    "oil": 7
+  },
+  "au_trade_agreements": [
+    {
+      "id": "gcc_fta_talks",
+      "short": "GCC FTA (Talks)",
+      "status": "negotiating",
+      "year": "Negotiating"
+    }
+  ],
+  "contact": {
+    "name": "The Quiet Landfall",
+    "admired": "It is laying the cables, the solar and the welcome mat — the parts of an AI economy that need patience rather than capital.",
+    "concern": "Small market, thin talent, and the strategy depends on the neighbours' demand."
+  },
+  "sources": []
+}

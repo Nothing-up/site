@@ -1,0 +1,47 @@
+{
+  "cc": "il",
+  "chips": "Design",
+  "models": "Open weights",
+  "blocs": [],
+  "dc_gw": {
+    "value": 1.2,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://huggingface.co/ai21labs",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 10,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "gas": 70,
+    "coal": 15,
+    "solar": 10,
+    "other": 5
+  },
+  "au_trade_agreements": [
+    {
+      "id": "au_il_rd",
+      "short": "AU–IL R&D Accord",
+      "status": "in_force",
+      "year": "2017"
+    }
+  ],
+  "contact": {
+    "name": "A Small Lab, A Sharp Instrument",
+    "admired": "Jamba's hybrid state-space and attention design is a real alternative to the Transformer, and the Jamba 1.5 Mini weights are open.",
+    "concern": "The same deep-tech base sells surveillance and cyber tools, the information war is live, and there is no AI act."
+  },
+  "sources": [
+    "https://huggingface.co/ai21labs",
+    "https://www.ai21.com"
+  ]
+}

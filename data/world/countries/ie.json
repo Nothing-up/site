@@ -1,0 +1,45 @@
+{
+  "cc": "ie",
+  "chips": "Design",
+  "models": "Research",
+  "blocs": [
+    "eu"
+  ],
+  "dc_gw": {
+    "value": 1,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 35,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "gas": 45,
+    "wind": 35,
+    "other": 20
+  },
+  "au_trade_agreements": [
+    {
+      "id": "eu_au_minerals_fta",
+      "short": "EU–AU Minerals MOU",
+      "status": "in_force",
+      "year": "2024 (FTA negotiating)"
+    }
+  ],
+  "contact": {
+    "name": "The Landing Office",
+    "admired": "It is where the American platforms land in Europe, and the research centre keeps a real bench of data scientists under them.",
+    "concern": "The industry is rented from abroad, the research base is thin, and the state's leverage is tax rather than talent."
+  },
+  "sources": []
+}

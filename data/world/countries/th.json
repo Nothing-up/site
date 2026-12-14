@@ -1,0 +1,62 @@
+{
+  "cc": "th",
+  "chips": "Packaging & test",
+  "models": "Open weights",
+  "blocs": [
+    "apec",
+    "asean",
+    "rcep"
+  ],
+  "dc_gw": {
+    "value": 0.2,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 11,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "gas": 66,
+    "coal": 18,
+    "solar": 5,
+    "biomass": 5,
+    "hydro": 4,
+    "wind": 2
+  },
+  "au_trade_agreements": [
+    {
+      "id": "tafta",
+      "short": "TAFTA",
+      "status": "in_force",
+      "year": "2005"
+    },
+    {
+      "id": "rcep",
+      "short": "RCEP",
+      "status": "in_force",
+      "year": "2022"
+    },
+    {
+      "id": "aanzfta",
+      "short": "AANZFTA",
+      "status": "in_force",
+      "year": "2010 (Upgraded 2025)"
+    }
+  ],
+  "contact": {
+    "name": "The Script's Own Ship",
+    "admired": "It built for its own language: Typhoon is open, Thai-trained, and it exists because the big labs saw a market too small to bother with.",
+    "concern": "The compute is rented and the chips imported; a tourist economy and an ageing population are the demand, and the data-centre buildout is the neighbours'."
+  },
+  "sources": []
+}

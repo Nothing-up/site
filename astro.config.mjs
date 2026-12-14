@@ -25,8 +25,8 @@ const libraryBranchShell = {
       // These are pages of their own, not branches: the wings (21 November), and since 12 December the five wings'
       // rooms (/library/english), the lab's view (/library/lab) and the sections the static build lists. Any other
       // single-segment address is a branch, and gets the lab's shell (the page /library was before 12 December).
-      if (req.url && (req.method === 'GET' || req.method === 'HEAD') && /^\/library\/(?!(?:wings|lab|discoveries|museum|english|knowledge|skills|conversation|character|sources|held-out|passport|language)\/?(?:[?#]|$))[^/?#]+\/?(?:\?.*)?$/.test(req.url)) {
-        req.url = '/library/lab';
+      if (req.url && (req.method === 'GET' || req.method === 'HEAD') && /^\/library\/(?!(?:wings|discoveries|museum|english|knowledge|skills|conversation|character|sources|held-out|passport|language)\/?(?:[?#]|$))[^/?#]+\/?(?:\?.*)?$/.test(req.url)) {
+        req.url = '/library';
       }
       next();
     });
@@ -62,6 +62,7 @@ const retiredOrbitalRedirects = {
       else if (p === '/sleeper-service' || p.startsWith('/sleeper-service/')) target = p.replace(/^\/sleeper-service/, '/library/museum');
       else if (p === '/orbitals/sleeper-service' || p.startsWith('/orbitals/sleeper-service/')) target = p.replace(/^\/orbitals\/sleeper-service/, '/library/museum');
       else if (p === '/orbitals/network' || p === '/orbitals/network/desk' || p === '/orbitals/masaq/network' || p === '/orbitals/masaq/network/desk') target = '/press/desk';
+      else if (p === '/library/lab') target = '/library';
       else if (p === '/writings' || p.startsWith('/writings/') || p === '/new-here/warfare' || p === '/orbitals/network/writings' || p === '/orbitals/masaq/network/writings') target = '/book';
       else if (p === '/orbitals/hub' || p.startsWith('/orbitals/hub/')) target = p.replace(/^\/orbitals\/hub/, '/open-source');
       else if (p === '/orbitals/masaq/hub' || p.startsWith('/orbitals/masaq/hub/')) target = p.replace(/^\/orbitals\/masaq\/hub/, '/open-source');

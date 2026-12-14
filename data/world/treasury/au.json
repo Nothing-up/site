@@ -1,0 +1,58 @@
+{
+  "country": "au",
+  "checked": "2026-11-30",
+  "annual_receipts_b": {
+    "value": 715,
+    "unit": "A$B",
+    "kind": "official",
+    "label": "Commonwealth total receipts (FY2025-26 / FY2026-27 Budget)",
+    "source": "Australian Government Budget Papers",
+    "url": "https://budget.gov.au/",
+    "checked": "2026-11-30"
+  },
+  "annual_payments_b": {
+    "value": 755,
+    "unit": "A$B",
+    "kind": "official",
+    "label": "Commonwealth total payments (FY2025-26 / FY2026-27 Budget)",
+    "source": "Australian Government Budget Papers",
+    "url": "https://budget.gov.au/",
+    "checked": "2026-11-30"
+  },
+  "nrf_total_b": {
+    "value": 15,
+    "unit": "A$B",
+    "kind": "official",
+    "label": "National Reconstruction Fund statutory envelope (A$1B Critical Tech, A$3B Renewables)",
+    "source": "NRF Corporation",
+    "url": "https://www.nrf.gov.au/",
+    "checked": "2026-11-30"
+  },
+  "public_seed_uncommitted_b": {
+    "value": 5,
+    "unit": "A$B",
+    "kind": "estimate",
+    "label": "Uncommitted public seed capital reallocatable to sovereign AI & clean firming (NRF Critical Tech + Renewables + FMIA/CEFC)",
+    "source": "NRF / CEFC / FMIA synthesis",
+    "url": "https://www.nrf.gov.au/",
+    "checked": "2026-11-30"
+  },
+  "super_pool_trillion": {
+    "value": 4.1,
+    "unit": "A$T",
+    "kind": "official",
+    "label": "Total Australian superannuation assets (APRA)",
+    "source": "APRA Quarterly Superannuation Performance",
+    "url": "https://www.apra.gov.au/quarterly-superannuation-statistics",
+    "checked": "2026-11-30"
+  },
+  "us_dependency_pct": {
+    "value": 85,
+    "unit": "%",
+    "kind": "estimate",
+    "label": "Modeled share of Australian commercial AI compute & frontier APIs hosted on US hyperscalers",
+    "source": "Masaq’ Reach Sovereignty Model (Estimate)",
+    "url": "https://github.com/Nothing-up/reach-data",
+    "checked": "2026-11-30"
+  }
+}

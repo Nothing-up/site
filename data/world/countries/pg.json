@@ -1,0 +1,43 @@
+{
+  "cc": "pg",
+  "chips": "Minerals & inputs",
+  "models": "None",
+  "blocs": [
+    "apec"
+  ],
+  "dc_gw": {
+    "value": 0.005,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 23,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "oil": 57,
+    "hydro": 21,
+    "gas": 19,
+    "geothermal": 2,
+    "other": 1
+  },
+  "au_trade_agreements": [
+    {
+      "id": "patcra_ii",
+      "short": "PATCRA II",
+      "status": "in_force",
+      "year": "1991"
+    }
+  ],
+  "contact": null,
+  "sources": []
+}

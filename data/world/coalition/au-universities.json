@@ -1,0 +1,171 @@
+{
+  "country": "au",
+  "checked": "2026-11-30",
+  "purpose": "Open registry of Australian university entrepreneurship hubs & AI institutes for the Coalition of the Willing (A$25k AU data-centre compute credits, 10% equity @ A$250k valuation, 1:1 NRF matching, 1B models built with Nothing Up & Ends of Invention).",
+  "deal_terms": {
+    "creditAud": 25000,
+    "valuationAud": 250000,
+    "equityPct": 10,
+    "modelSize": "1B",
+    "nrfMatchRatio": "1:1",
+    "stackName": "Nothing Up · Ends of Invention"
+  },
+  "universities": [
+    {
+      "id": "uts",
+      "name": "University of Technology Sydney (UTS)",
+      "short": "UTS",
+      "state": "NSW",
+      "hub_name": "UTS Startups & Australian AI Institute",
+      "strengths": "Australia’s largest student startup community (500+ active student ventures) with strong applied AI labs.",
+      "website": "https://www.uts.edu.au/",
+      "contact_url": "https://startups.uts.edu.au/",
+      "email_hint": "startups@uts.edu.au",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "unsw",
+      "name": "UNSW Sydney",
+      "short": "UNSW",
+      "state": "NSW",
+      "hub_name": "UNSW Founders & UNSW AI Institute",
+      "strengths": "Deep engineering & computer science pipeline with established student pre-accelerator and seed pathways.",
+      "website": "https://www.unsw.edu.au/",
+      "contact_url": "https://www.unswfounders.com/",
+      "email_hint": "founders@unsw.edu.au",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "usyd",
+      "name": "University of Sydney",
+      "short": "USYD",
+      "state": "NSW",
+      "hub_name": "INCUBATE & Sydney AI Centre",
+      "strengths": "Australia’s flagship university startup accelerator (INCUBATE) and strong biomedical/legal AI research.",
+      "website": "https://www.sydney.edu.au/",
+      "contact_url": "https://incubate.org.au/",
+      "email_hint": "hello@incubate.org.au",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "unimelb",
+      "name": "University of Melbourne",
+      "short": "UniMelb",
+      "state": "VIC",
+      "hub_name": "Melbourne Accelerator Program (MAP) & Melbourne Connect",
+      "strengths": "Top-ranked university accelerator in Australia with deep links to Victorian super funds and health/science corpora.",
+      "website": "https://www.unimelb.edu.au/",
+      "contact_url": "https://www.themap.co/",
+      "email_hint": "map-info@unimelb.edu.au",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "monash",
+      "name": "Monash University",
+      "short": "Monash",
+      "state": "VIC",
+      "hub_name": "Monash Generator & Monash Data Futures Institute",
+      "strengths": "Large engineering & data science cohort with strong industry commercialisation programs in Melbourne.",
+      "website": "https://www.monash.edu/",
+      "contact_url": "https://www.monash.edu/entrepreneurship",
+      "email_hint": "generator@monash.edu",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "rmit",
+      "name": "RMIT University",
+      "short": "RMIT",
+      "state": "VIC",
+      "hub_name": "RMIT Activator & Centre for Industrial AI",
+      "strengths": "Hands-on builder culture connecting design, software engineering, and applied industry AI startups.",
+      "website": "https://www.rmit.edu.au/",
+      "contact_url": "https://www.rmitactivator.com/",
+      "email_hint": "activator@rmit.edu.au",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "anu",
+      "name": "Australian National University (ANU)",
+      "short": "ANU",
+      "state": "ACT",
+      "hub_name": "ANU School of Computing & NCI Canberra Partner",
+      "strengths": "Co-located with NCI Australia in Canberra; deep expertise in AI safety, cybernetics, and public-interest models.",
+      "website": "https://www.anu.edu.au/",
+      "contact_url": "https://comp.anu.edu.au/",
+      "email_hint": "innovation@anu.edu.au",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "uq",
+      "name": "University of Queensland (UQ)",
+      "short": "UQ",
+      "state": "QLD",
+      "hub_name": "UQ Ventures (ilab Accelerator)",
+      "strengths": "Long-running deep-tech student accelerator in Brisbane with agriculture, climate, and biotech AI strengths.",
+      "website": "https://www.uq.edu.au/",
+      "contact_url": "https://ventures.uq.edu.au/",
+      "email_hint": "ventures@uq.edu.au",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "qut",
+      "name": "Queensland University of Technology (QUT)",
+      "short": "QUT",
+      "state": "QLD",
+      "hub_name": "QUT Foundry & Centre for Robotics / Data Science",
+      "strengths": "Practical robotics, computer vision, and student venture studio right in Brisbane.",
+      "website": "https://www.qut.edu.au/",
+      "contact_url": "https://www.qut.edu.au/about/qut-foundry",
+      "email_hint": "foundry@qut.edu.au",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "adelaide",
+      "name": "Adelaide University (AIML)",
+      "short": "Adelaide / AIML",
+      "state": "SA",
+      "hub_name": "Australian Institute for Machine Learning (AIML) & ThincLab",
+      "strengths": "Home to Australia’s premier machine learning institute at Lot Fourteen on a 75%+ renewable SA grid.",
+      "website": "https://www.adelaide.edu.au/aiml/",
+      "contact_url": "https://www.adelaide.edu.au/thinclab/",
+      "email_hint": "aiml@adelaide.edu.au",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "uwa_curtin",
+      "name": "UWA & Curtin University (WA Innovation)",
+      "short": "UWA / Curtin",
+      "state": "WA",
+      "hub_name": "Pawsey Supercomputing Partners & WA Data Science Innovation Hub",
+      "strengths": "Anchored alongside Pawsey in Perth with strong mining-tech, radio-astronomy, and ocean-tech AI talent.",
+      "website": "https://wadsih.org.au/",
+      "contact_url": "https://wadsih.org.au/contact/",
+      "email_hint": "wadsih@curtin.edu.au",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "utas",
+      "name": "University of Tasmania (UTAS)",
+      "short": "UTAS",
+      "state": "TAS",
+      "hub_name": "Enterprize Tasmania & Hydro-Backed AI Research",
+      "strengths": "Direct access to Tasmania’s ~100% hydro/wind clean compute (Firmus) and marine/climate science datasets.",
+      "website": "https://www.utas.edu.au/",
+      "contact_url": "https://www.utas.edu.au/research/industry-and-innovation",
+      "email_hint": "research.partnerships@utas.edu.au",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "cdu",
+      "name": "Charles Darwin University (CDU)",
+      "short": "CDU",
+      "state": "NT",
+      "hub_name": "CDU Northern Australia AI & Subsea Gateway",
+      "strengths": "Northern Australia hub connected to Darwin’s international subsea cables and First Nations language stewardship.",
+      "website": "https://www.cdu.edu.au/",
+      "contact_url": "https://www.cdu.edu.au/research-and-innovation",
+      "email_hint": "research@cdu.edu.au",
+      "checked": "2026-11-30"
+    }
+  ]
+}

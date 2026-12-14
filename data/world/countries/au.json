@@ -1,0 +1,236 @@
+{
+  "cc": "au",
+  "chips": "Minerals & inputs",
+  "models": "Research",
+  "blocs": [
+    "apec",
+    "commonwealth",
+    "g20",
+    "cptpp",
+    "rcep",
+    "five-eyes",
+    "aukus",
+    "quad"
+  ],
+  "dc_gw": {
+    "value": 1.6,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach / Industry DC Tracker",
+    "url": "https://aiatsis.gov.au/research/aiatsis-centre-australian-languages/national-indigenous-languages-surveys/third-national",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 38,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "DCCEEW Australian Energy Update / Ember",
+    "url": "https://www.energy.gov.au/publications/australian-energy-update",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "coal": 43,
+    "solar": 20,
+    "gas": 16,
+    "wind": 14,
+    "hydro": 4,
+    "oil": 2,
+    "biomass": 1
+  },
+  "au_trade_agreements": [
+    {
+      "id": "ausfta",
+      "short": "AUSFTA",
+      "status": "in_force",
+      "year": "2005"
+    },
+    {
+      "id": "us_au_minerals_compact",
+      "short": "US–AU Minerals Compact",
+      "status": "in_force",
+      "year": "2023"
+    },
+    {
+      "id": "chafta",
+      "short": "ChAFTA",
+      "status": "in_force",
+      "year": "2015"
+    },
+    {
+      "id": "jaepa",
+      "short": "JAEPA",
+      "status": "in_force",
+      "year": "2015"
+    },
+    {
+      "id": "kafta",
+      "short": "KAFTA",
+      "status": "in_force",
+      "year": "2014"
+    },
+    {
+      "id": "safta_sadea",
+      "short": "SAFTA · SADEA · GEA",
+      "status": "in_force",
+      "year": "2003 / 2020 / 2022"
+    },
+    {
+      "id": "ai_ecta",
+      "short": "AI-ECTA",
+      "status": "in_force",
+      "year": "2022"
+    },
+    {
+      "id": "a_ukfta",
+      "short": "A-UKFTA",
+      "status": "in_force",
+      "year": "2023"
+    },
+    {
+      "id": "eu_au_minerals_fta",
+      "short": "EU–AU Minerals MOU",
+      "status": "in_force",
+      "year": "2024 (FTA negotiating)"
+    },
+    {
+      "id": "au_tw_jemtc",
+      "short": "AU–TW JEMTC",
+      "status": "framework",
+      "year": "Annual Bilateral"
+    },
+    {
+      "id": "au_il_rd",
+      "short": "AU–IL R&D Accord",
+      "status": "in_force",
+      "year": "2017"
+    },
+    {
+      "id": "anzcerta",
+      "short": "ANZCERTA (CER)",
+      "status": "in_force",
+      "year": "1983"
+    },
+    {
+      "id": "ia_cepa",
+      "short": "IA-CEPA",
+      "status": "in_force",
+      "year": "2020"
+    },
+    {
+      "id": "mafta",
+      "short": "MAFTA",
+      "status": "in_force",
+      "year": "2013"
+    },
+    {
+      "id": "tafta",
+      "short": "TAFTA",
+      "status": "in_force",
+      "year": "2005"
+    },
+    {
+      "id": "aci_fta",
+      "short": "ACl-FTA",
+      "status": "in_force",
+      "year": "2009"
+    },
+    {
+      "id": "pafta",
+      "short": "PAFTA",
+      "status": "in_force",
+      "year": "2020"
+    },
+    {
+      "id": "a_hkfta",
+      "short": "A-HKFTA",
+      "status": "in_force",
+      "year": "2020"
+    },
+    {
+      "id": "au_uae_cepa",
+      "short": "AU–UAE CEPA",
+      "status": "in_force",
+      "year": "2025"
+    },
+    {
+      "id": "canata_minerals",
+      "short": "CANATA · Minerals",
+      "status": "in_force",
+      "year": "1960 / 2024"
+    },
+    {
+      "id": "patcra_ii",
+      "short": "PATCRA II",
+      "status": "in_force",
+      "year": "1991"
+    },
+    {
+      "id": "cptpp",
+      "short": "CPTPP",
+      "status": "in_force",
+      "year": "2018 (UK 2024)"
+    },
+    {
+      "id": "rcep",
+      "short": "RCEP",
+      "status": "in_force",
+      "year": "2022"
+    },
+    {
+      "id": "aanzfta",
+      "short": "AANZFTA",
+      "status": "in_force",
+      "year": "2010 (Upgraded 2025)"
+    },
+    {
+      "id": "aukus_five_eyes",
+      "short": "AUKUS P2 · Five Eyes",
+      "status": "in_force",
+      "year": "2021 / 2024"
+    },
+    {
+      "id": "quad_tech_minerals",
+      "short": "Quad Tech Pact",
+      "status": "framework",
+      "year": "2021"
+    },
+    {
+      "id": "gcc_fta_talks",
+      "short": "GCC FTA (Talks)",
+      "status": "negotiating",
+      "year": "Negotiating"
+    },
+    {
+      "id": "efta_dialogue",
+      "short": "EFTA Dialogue",
+      "status": "framework",
+      "year": "Ongoing"
+    },
+    {
+      "id": "g20_mercosur_commonwealth",
+      "short": "G20 / Commonwealth",
+      "status": "framework",
+      "year": "Ongoing"
+    },
+    {
+      "id": "ru_sanctions",
+      "short": "Sanctioned (2022)",
+      "status": "sanctioned",
+      "year": "2022–present"
+    }
+  ],
+  "contact": {
+    "name": "Asks Who Gets To Say Yes",
+    "admired": "It asks the question most of the trade skips: who gets to say yes. Its First Nations language archives are kept on the terms of the communities they came from, and in October 2025 the government refused to let AI companies train on Australians’ copyrighted work without asking.",
+    "concern": "Of more than 250 First Nations languages, only 12 traditional ones are still learned by children. The country builds on borrowed compute: in October 2026 its national facility told a parliamentary committee it had 120 next-generation GPUs, against demand about three times its capacity. Mandatory rules for frontier AI were announced only on 10 November 2026, with no bill yet."
+  },
+  "sources": [
+    "https://aiatsis.gov.au/research/aiatsis-centre-australian-languages/national-indigenous-languages-surveys/third-national",
+    "https://www.naa.gov.au/students-and-teachers/learning-resources/learning-resource-themes/first-australians/history/map-indigenous-languages",
+    "https://ia.acs.org.au/article/2025/maincode-debuts-matilda-ai-after-ditching--sovereign--label.html",
+    "https://www.forbes.com.au/covers/entrepreneurs/not-bogan-ai-inside-the-push-to-build-a-sovereign-australian-brain/",
+    "https://huggingface.co/spaces/JoeyLLM/README/blob/main/README.md"
+  ]
+}

@@ -131,7 +131,6 @@ const EXPEDITIONS: Crumb = { label: 'Expeditions', href: '/expeditions', menu: E
 const LIBRARY_MENU: MenuItem[] = [
   { label: 'Wings', href: '/library', group: 'The Library' },
   { label: 'Sources', href: '/library/sources', note: 'the collections and their publishers' },
-  { label: 'The lab', href: '/library/lab', note: 'what the ships read, working lists and languages' },
   { label: 'Held out', href: '/library/held-out', note: 'evaluation texts held out from training' },
   { label: 'Discoveries', href: '/library/discoveries', note: 'what our fleet found, and the field on two axes' },
   { label: 'Museum', href: '/library/museum', note: 'UNESCO Memory of the World exhibits and lenders' },

@@ -1,0 +1,32 @@
+name: Submit or Update an NRF Co-Investor Partner
+description: Add a venture fund, super fund, state fund, or strategic investor that has co-invested alongside Australia's National Reconstruction Fund (NRFC) to investors/nrf-au.json.
+labels: ["nrf-investor", "funding"]
+body:
+  - type: input
+    id: investor_name
+    attributes:
+      label: Investor / Fund Name
+      placeholder: "e.g. Main Sequence Ventures, Hostplus, Aware Super"
+    validations:
+      required: true
+  - type: input
+    id: nrf_deal
+    attributes:
+      label: NRF Co-Investment Deal(s) & Year
+      placeholder: "e.g. Harrison.ai (2025, A$32M NRFC) or Quantum Brilliance (2024-2026, A$23M NRFC)"
+    validations:
+      required: true
+  - type: input
+    id: contact_url
+    attributes:
+      label: Official Investor Portal / Pitch Contact URL
+      placeholder: "https://..."
+    validations:
+      required: true
+  - type: input
+    id: source_url
+    attributes:
+      label: Public Announcement / Verification URL
+      placeholder: "https://www.nrf.gov.au/..."
+    validations:
+      required: true

@@ -1,0 +1,49 @@
+{
+  "cc": "dk",
+  "chips": "Design",
+  "models": "Research",
+  "blocs": [
+    "eu",
+    "nato"
+  ],
+  "dc_gw": {
+    "value": 1,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 66,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "wind": 60,
+    "biomass": 15,
+    "coal": 10,
+    "gas": 6,
+    "solar": 6,
+    "other": 3
+  },
+  "au_trade_agreements": [
+    {
+      "id": "eu_au_minerals_fta",
+      "short": "EU–AU Minerals MOU",
+      "status": "in_force",
+      "year": "2024 (FTA negotiating)"
+    }
+  ],
+  "contact": {
+    "name": "Small, Rich, and Applied",
+    "admired": "It turns research into products faster than its size suggests, and the wind and pharma industries are real AI customers.",
+    "concern": "A small language, no model of its own, and the compute is rented or imported."
+  },
+  "sources": []
+}

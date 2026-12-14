@@ -1,0 +1,62 @@
+{
+  "cc": "in",
+  "chips": "Design",
+  "models": "Open (small & edge)",
+  "blocs": [
+    "brics",
+    "commonwealth",
+    "g20",
+    "quad"
+  ],
+  "dc_gw": {
+    "value": 6,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://huggingface.co/sarvamai",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 18,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "coal": 75,
+    "hydro": 8,
+    "solar": 6,
+    "wind": 4,
+    "gas": 4,
+    "nuclear": 3
+  },
+  "au_trade_agreements": [
+    {
+      "id": "ai_ecta",
+      "short": "AI-ECTA",
+      "status": "in_force",
+      "year": "2022"
+    },
+    {
+      "id": "quad_tech_minerals",
+      "short": "Quad Tech Pact",
+      "status": "framework",
+      "year": "2021"
+    }
+  ],
+  "contact": {
+    "name": "A Thousand Tongues, One Queue",
+    "admired": "It builds open small models for languages the big labs treat as a translation problem: Sarvam's 2B and 24B models, and AI4Bharat's corpora and benchmarks, are public goods.",
+    "concern": "The compute queue is long, the languages are many, and the state has platform rules but no AI act; misinformation in a country of 1.4 billion is not a side effect."
+  },
+  "sources": [
+    "https://huggingface.co/sarvamai",
+    "https://www.sarvam.ai",
+    "https://ai4bharat.org",
+    "https://www.indiaai.gov.in/"
+  ]
+}

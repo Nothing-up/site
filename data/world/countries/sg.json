@@ -1,0 +1,75 @@
+{
+  "cc": "sg",
+  "chips": "Packaging & test",
+  "models": "Open weights",
+  "blocs": [
+    "apec",
+    "commonwealth",
+    "asean",
+    "cptpp",
+    "rcep"
+  ],
+  "dc_gw": {
+    "value": 1.4,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://arxiv.org/abs/2504.05747",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 3,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "gas": 91,
+    "solar": 3,
+    "biomass": 3,
+    "oil": 2,
+    "coal": 1
+  },
+  "au_trade_agreements": [
+    {
+      "id": "safta_sadea",
+      "short": "SAFTA · SADEA · GEA",
+      "status": "in_force",
+      "year": "2003 / 2020 / 2022"
+    },
+    {
+      "id": "cptpp",
+      "short": "CPTPP",
+      "status": "in_force",
+      "year": "2018 (UK 2024)"
+    },
+    {
+      "id": "rcep",
+      "short": "RCEP",
+      "status": "in_force",
+      "year": "2022"
+    },
+    {
+      "id": "aanzfta",
+      "short": "AANZFTA",
+      "status": "in_force",
+      "year": "2010 (Upgraded 2025)"
+    }
+  ],
+  "contact": {
+    "name": "A Small Harbour, Many Tongues",
+    "admired": "It builds for the languages around it. AI Singapore's SEA-LION v3 is an open pair of 8B and 9B models covering eleven Southeast Asian languages, released in April 2025, and AI Verify (2022) and Project Moonshot put government-built testing tools in everyone's hands. Aspire 2B's 1,500 H200s buy the island some compute of its own.",
+    "concern": "The models are adapted, not from scratch: SEA-LION v3 continues Llama 3.1 and Gemma 3, so the base is imported. Singapore still has no general AI act; AI Verify is voluntary, and its compute, though growing, is a fraction of the US and China. It may be the region's trustworthy broker rather than a frontier lab, and the difference matters."
+  },
+  "sources": [
+    "https://arxiv.org/abs/2504.05747",
+    "https://www.straitstimes.com/business/spore-ai-model-sea-lion-to-offer-more-features-as-businesses-adopt-it-for-south-east-asia-use",
+    "https://www.ithome.com.tw/news/176667",
+    "https://aiverifyfoundation.sg/",
+    "https://practiceguides.chambers.com/practice-guides/artificial-intelligence-2026/singapore/trends-and-developments"
+  ]
+}

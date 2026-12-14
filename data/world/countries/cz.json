@@ -1,0 +1,49 @@
+{
+  "cc": "cz",
+  "chips": "Design",
+  "models": "Research",
+  "blocs": [
+    "eu",
+    "nato"
+  ],
+  "dc_gw": {
+    "value": 0.8,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 10,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "coal": 45,
+    "nuclear": 35,
+    "gas": 8,
+    "solar": 6,
+    "wind": 4,
+    "other": 2
+  },
+  "au_trade_agreements": [
+    {
+      "id": "eu_au_minerals_fta",
+      "short": "EU–AU Minerals MOU",
+      "status": "in_force",
+      "year": "2024 (FTA negotiating)"
+    }
+  ],
+  "contact": {
+    "name": "The Paper's Own Ship",
+    "admired": "Its document models are a real business — the invoices of Europe, read in dozens of languages — and the engineering is excellent.",
+    "concern": "A narrow vertical, no model family, and the talent is hired away by the German labs."
+  },
+  "sources": []
+}

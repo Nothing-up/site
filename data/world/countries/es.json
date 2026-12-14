@@ -1,0 +1,55 @@
+{
+  "cc": "es",
+  "chips": "Design",
+  "models": "Open weights",
+  "blocs": [
+    "eu",
+    "nato"
+  ],
+  "dc_gw": {
+    "value": 3,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://www.bsc.es/",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 50,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "gas": 26,
+    "wind": 23,
+    "nuclear": 20,
+    "solar": 17,
+    "hydro": 10,
+    "coal": 1
+  },
+  "au_trade_agreements": [
+    {
+      "id": "eu_au_minerals_fta",
+      "short": "EU–AU Minerals MOU",
+      "status": "in_force",
+      "year": "2024 (FTA negotiating)"
+    }
+  ],
+  "contact": {
+    "name": "A Conversation in Four Languages",
+    "admired": "It built Salamandra and ALIA-40B with public money on MareNostrum and gave the weights away under Apache, in Spanish, Catalan, Basque, Galician and English; it made AESIA before most countries had a regulator at all; and in San Sebastián, Multiverse turned quantum physics into a compression business and became Spain's first AI unicorn.",
+    "concern": "The AI bill is still a bill and an election has intervened. There is no frontier model and no compute of its own at scale, the clusters are Barcelona and Madrid and not much else, and a language market of five hundred million speakers is not the same as a market Spain controls."
+  },
+  "sources": [
+    "https://www.bsc.es/",
+    "https://huggingface.co/BSC-LT/ALIA-40b-instruct-2605-GGUF",
+    "https://www.aesia.gob.es/",
+    "https://www.rtve.es/noticias/20260526/gobierno-ley-inteligencia-artificial-sanciones/17085538.shtml",
+    "https://multiversecomputing.com/resources/multiverse-computing-announces-series-c-fundraising-targeting-up-to-usd570m-eur500m-to-power"
+  ]
+}

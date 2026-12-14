@@ -1,0 +1,50 @@
+{
+  "cc": "sa",
+  "chips": "Buys in",
+  "models": "Open (small & edge)",
+  "blocs": [
+    "gcc",
+    "g20"
+  ],
+  "dc_gw": {
+    "value": 2.5,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://huggingface.co/ALLaM-AI",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 5,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "gas": 55,
+    "oil": 40,
+    "solar": 5
+  },
+  "au_trade_agreements": [
+    {
+      "id": "gcc_fta_talks",
+      "short": "GCC FTA (Talks)",
+      "status": "negotiating",
+      "year": "Negotiating"
+    }
+  ],
+  "contact": {
+    "name": "A Gate, Not A Garden",
+    "admired": "ALLaM's 7B weights are open, and HUMAIN is buying compute at sovereign scale; the country is building a seat at the table, not just a model.",
+    "concern": "The state owns the gate, there is no independent press, and the compute is growing faster than the institutions that would hold it to account."
+  },
+  "sources": [
+    "https://huggingface.co/ALLaM-AI",
+    "https://sdaia.gov.sa",
+    "https://www.humain.ai"
+  ]
+}

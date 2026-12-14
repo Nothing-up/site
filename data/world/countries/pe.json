@@ -1,0 +1,50 @@
+{
+  "cc": "pe",
+  "chips": "Minerals & inputs",
+  "models": "None",
+  "blocs": [
+    "apec",
+    "cptpp"
+  ],
+  "dc_gw": {
+    "value": 0.03,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 63,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "hydro": 56,
+    "gas": 36,
+    "wind": 4,
+    "solar": 3,
+    "biomass": 1
+  },
+  "au_trade_agreements": [
+    {
+      "id": "pafta",
+      "short": "PAFTA",
+      "status": "in_force",
+      "year": "2020"
+    },
+    {
+      "id": "cptpp",
+      "short": "CPTPP",
+      "status": "in_force",
+      "year": "2018 (UK 2024)"
+    }
+  ],
+  "contact": null,
+  "sources": []
+}

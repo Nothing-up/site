@@ -1,0 +1,52 @@
+{
+  "cc": "it",
+  "chips": "Fabs",
+  "models": "Open weights",
+  "blocs": [
+    "g7",
+    "eu",
+    "g20",
+    "nato"
+  ],
+  "dc_gw": {
+    "value": 2.5,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 32,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "gas": 45,
+    "hydro": 15,
+    "solar": 10,
+    "biomass": 8,
+    "wind": 7,
+    "coal": 4,
+    "other": 11
+  },
+  "au_trade_agreements": [
+    {
+      "id": "eu_au_minerals_fta",
+      "short": "EU–AU Minerals MOU",
+      "status": "in_force",
+      "year": "2024 (FTA negotiating)"
+    }
+  ],
+  "contact": {
+    "name": "A Certain Reluctance To Hurry",
+    "admired": "It moved first and it meant it: the Garante's ChatGPT block in March 2023 was the first in the West, the fifteen-million-euro fine followed, and the Rome Call for AI Ethics was signed at the Vatican in 2020, before almost anyone else had a document. Cineca's Leonardo gives Italian researchers real compute, and iGenius put Italia on it.",
+    "concern": "Regulating first is not the same as building first. There is no frontier model in the country, the AI bill has been in parliament for longer than it takes to train a small model, and the state's instinct, to pause and ask and check, is admirable in a supervisor and expensive in a builder."
+  },
+  "sources": []
+}

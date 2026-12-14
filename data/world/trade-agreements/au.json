@@ -1,0 +1,1502 @@
+{
+  "country": "au",
+  "checked": "2026-11-30",
+  "agreements": [
+    {
+      "id": "ausfta",
+      "name": "Australia–United States Free Trade Agreement (AUSFTA)",
+      "short": "AUSFTA",
+      "kind": "bilateral_fta",
+      "status": "in_force",
+      "year": "2005",
+      "partners": [
+        "us"
+      ],
+      "au_exports": [
+        "Pilbara lithium",
+        "Rare earths",
+        "Critical minerals",
+        "Beef & wine",
+        "Services"
+      ],
+      "partner_leverage": [
+        "AI accelerators (NVIDIA/AMD)",
+        "Hyperscaler cloud",
+        "EDA tools",
+        "Capital"
+      ],
+      "sovereignty_note": "Eliminates tariffs on most goods while IP/digital chapters align closely with US tech firms; paired with US CLOUD Act (2021).",
+      "source": "DFAT AUSFTA Portal",
+      "url": "https://www.dfat.gov.au/trade/agreements/in-force/ausfta",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "us_au_minerals_compact",
+      "name": "US–Australia Climate, Critical Minerals & Clean Energy Compact",
+      "short": "US–AU Minerals Compact",
+      "kind": "minerals_compact",
+      "status": "in_force",
+      "year": "2023",
+      "partners": [
+        "us"
+      ],
+      "au_exports": [
+        "Spodumene lithium",
+        "Rare-earth oxides",
+        "Cobalt & nickel",
+        "High-purity silica"
+      ],
+      "partner_leverage": [
+        "IRA domestic-source eligibility",
+        "Export-control carve-outs",
+        "Co-investment"
+      ],
+      "sovereignty_note": "Grants Australian minerals US IRA eligibility — Canberra can bargain refined Pilbara supply for non-exclusive GPU & fab rights.",
+      "source": "DFAT / White House Joint Statement",
+      "url": "https://www.pm.gov.au/media/australia-united-states-climate-critical-minerals-and-clean-energy-transformation-compact",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "chafta",
+      "name": "China–Australia Free Trade Agreement (ChAFTA)",
+      "short": "ChAFTA",
+      "kind": "bilateral_fta",
+      "status": "in_force",
+      "year": "2015",
+      "partners": [
+        "cn"
+      ],
+      "au_exports": [
+        "Iron ore",
+        "Pilbara lithium spodumene",
+        "LNG",
+        "Education & agriculture"
+      ],
+      "partner_leverage": [
+        "Lithium & rare-earth refining (>85% global share)",
+        "Solar PV & LFP grid batteries",
+        "Open-weight models"
+      ],
+      "sovereignty_note": "Australia’s largest two-way goods trade channel; refining concentration makes domestic value-add and partner diversification essential.",
+      "source": "DFAT ChAFTA Portal",
+      "url": "https://www.dfat.gov.au/trade/agreements/in-force/chafta",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "jaepa",
+      "name": "Japan–Australia Economic Partnership Agreement (JAEPA)",
+      "short": "JAEPA",
+      "kind": "bilateral_fta",
+      "status": "in_force",
+      "year": "2015",
+      "partners": [
+        "jp"
+      ],
+      "au_exports": [
+        "LNG",
+        "Iron ore",
+        "Lithium & rare earths (Lynas/Sojitz)",
+        "Clean hydrogen"
+      ],
+      "partner_leverage": [
+        "Photoresists & specialty fab gases",
+        "Silicon wafers (Shin-Etsu/SUMCO)",
+        "Rapidus fabs",
+        "Precision tooling"
+      ],
+      "sovereignty_note": "Backed by the 2022 Australia–Japan Critical Minerals Partnership — natural exchange of Pilbara minerals for semiconductor equipment & materials.",
+      "source": "DFAT JAEPA Portal",
+      "url": "https://www.dfat.gov.au/trade/agreements/in-force/jaepa",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "kafta",
+      "name": "Korea–Australia Free Trade Agreement (KAFTA)",
+      "short": "KAFTA",
+      "kind": "bilateral_fta",
+      "status": "in_force",
+      "year": "2014",
+      "partners": [
+        "kr"
+      ],
+      "au_exports": [
+        "Lithium hydroxide",
+        "Iron ore",
+        "LNG",
+        "Rare earths & copper"
+      ],
+      "partner_leverage": [
+        "HBM3E/HBM4 memory (SK hynix / Samsung)",
+        "Foundry capacity",
+        "Grid-scale BESS"
+      ],
+      "sovereignty_note": "Paired with the 2021 Australia–ROK Critical Minerals & Clean Tech MOU; direct lever for HBM memory outside US hyperscaler queues.",
+      "source": "DFAT KAFTA Portal",
+      "url": "https://www.dfat.gov.au/trade/agreements/in-force/kafta",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "safta_sadea",
+      "name": "Singapore–Australia FTA (SAFTA), Digital Economy (SADEA) & Green Economy (GEA)",
+      "short": "SAFTA · SADEA · GEA",
+      "kind": "digital_pact",
+      "status": "in_force",
+      "year": "2003 / 2020 / 2022",
+      "partners": [
+        "sg"
+      ],
+      "au_exports": [
+        "Clean energy (SunCable)",
+        "Digital services",
+        "Critical minerals",
+        "Research"
+      ],
+      "partner_leverage": [
+        "Indo-Pacific subsea cable hub",
+        "OSAT chip packaging & test",
+        "ASEAN cloud gateway"
+      ],
+      "sovereignty_note": "World-first Digital Economy & Green Economy agreements — ideal foundation for a Perth–Darwin–Singapore clean-firmed sovereign compute corridor.",
+      "source": "DFAT SAFTA / SADEA Portal",
+      "url": "https://www.dfat.gov.au/trade/agreements/in-force/safta",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "ai_ecta",
+      "name": "Australia–India Economic Cooperation and Trade Agreement (AI-ECTA)",
+      "short": "AI-ECTA",
+      "kind": "bilateral_fta",
+      "status": "in_force",
+      "year": "2022",
+      "partners": [
+        "in"
+      ],
+      "au_exports": [
+        "Pilbara lithium",
+        "Critical minerals",
+        "Education",
+        "LNG & coal"
+      ],
+      "partner_leverage": [
+        "Chip design & AI engineering",
+        "Open-weight public DPI models",
+        "Perth–Chennai subsea corridor"
+      ],
+      "sovereignty_note": "Eliminates tariffs on Australian critical minerals entering India while CECA negotiations expand digital & open-AI cooperation.",
+      "source": "DFAT AI-ECTA Portal",
+      "url": "https://www.dfat.gov.au/trade/agreements/in-force/australia-india-ecta",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "a_ukfta",
+      "name": "Australia–United Kingdom Free Trade Agreement (A-UKFTA)",
+      "short": "A-UKFTA",
+      "kind": "bilateral_fta",
+      "status": "in_force",
+      "year": "2023",
+      "partners": [
+        "gb"
+      ],
+      "au_exports": [
+        "Critical minerals",
+        "Clean tech",
+        "Services",
+        "Agriculture"
+      ],
+      "partner_leverage": [
+        "UK AISI open safety evals",
+        "ARM / chip design IP",
+        "Financial & pension co-investment"
+      ],
+      "sovereignty_note": "Modern digital trade chapter paired with UK AI Security Institute reciprocity — strengthens sovereign provenance & safety testing.",
+      "source": "DFAT A-UKFTA Portal",
+      "url": "https://www.dfat.gov.au/trade/agreements/in-force/aukfta",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "eu_au_minerals_fta",
+      "name": "EU–Australia Critical Minerals Strategic Partnership MOU & FTA Talks",
+      "short": "EU–AU Minerals MOU",
+      "kind": "minerals_compact",
+      "status": "in_force",
+      "year": "2024 (FTA negotiating)",
+      "partners": [
+        "nl",
+        "de",
+        "fr",
+        "es",
+        "it",
+        "se",
+        "fi",
+        "ie",
+        "be",
+        "pl",
+        "at",
+        "cz",
+        "dk",
+        "pt",
+        "gr",
+        "hu",
+        "ro",
+        "bg",
+        "sk",
+        "hr",
+        "si",
+        "ee",
+        "lv",
+        "lt",
+        "lu"
+      ],
+      "au_exports": [
+        "Pilbara lithium",
+        "Rare earths",
+        "High-purity silica",
+        "Green hydrogen"
+      ],
+      "partner_leverage": [
+        "ASML EUV lithography (NL)",
+        "ZEISS optics & chemicals (DE)",
+        "OpenEuroLLM & AI Act provenance (FR/EU)"
+      ],
+      "sovereignty_note": "May 2024 Strategic Partnership links Australian critical minerals to European industrial & EUV supply chains without US CLOUD Act backdoors.",
+      "source": "DFAT / European Commission Critical Raw Materials MOU",
+      "url": "https://www.dfat.gov.au/trade/agreements/negotiations/aeufta",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "au_tw_jemtc",
+      "name": "Australia–Taiwan Joint Energy, Minerals & Trade Consultations (JEMTC)",
+      "short": "AU–TW JEMTC",
+      "kind": "minerals_compact",
+      "status": "framework",
+      "year": "Annual Bilateral",
+      "partners": [
+        "tw"
+      ],
+      "au_exports": [
+        "LNG",
+        "Iron ore",
+        "Critical minerals & silica",
+        "Clean energy"
+      ],
+      "partner_leverage": [
+        "TSMC 2nm/3nm leading-edge fabs (>90% AI GPUs)",
+        "CoWoS advanced packaging",
+        "Server ODMs"
+      ],
+      "sovereignty_note": "Bilateral economic & minerals framework under APEC — direct channel to negotiate dedicated foundry & CoWoS allocations.",
+      "source": "DFAT Taiwan Economy Fact Sheet",
+      "url": "https://www.dfat.gov.au/geo/taiwan",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "au_il_rd",
+      "name": "Australia–Israel Bilateral Technological Innovation & R&D Agreement",
+      "short": "AU–IL R&D Accord",
+      "kind": "security_tech",
+      "status": "in_force",
+      "year": "2017",
+      "partners": [
+        "il"
+      ],
+      "au_exports": [
+        "Critical minerals",
+        "Agri-tech",
+        "Research partnerships"
+      ],
+      "partner_leverage": [
+        "Custom silicon & AI accelerator IP",
+        "Cybersecurity & edge inference R&D"
+      ],
+      "sovereignty_note": "Supports joint industrial R&D and custom silicon design collaboration outside hyperscaler turnkey stacks.",
+      "source": "DFAT / Austrade Israel Bilateral Framework",
+      "url": "https://www.dfat.gov.au/geo/israel",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "anzcerta",
+      "name": "Australia–New Zealand Closer Economic Relations (ANZCERTA / CER)",
+      "short": "ANZCERTA (CER)",
+      "kind": "bilateral_fta",
+      "status": "in_force",
+      "year": "1983",
+      "partners": [
+        "nz"
+      ],
+      "au_exports": [
+        "Clean tech",
+        "Digital services",
+        "Minerals"
+      ],
+      "partner_leverage": [
+        "Trans-Tasman subsea resilience",
+        "100% renewable hydro/geothermal compute",
+        "Indigenous data stewardship"
+      ],
+      "sovereignty_note": "Deepest single-market integration in the region, enabling joint trans-Tasman sovereign AI & Pacific language stewardship.",
+      "source": "DFAT ANZCERTA Portal",
+      "url": "https://www.dfat.gov.au/trade/agreements/in-force/anzcerta",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "ia_cepa",
+      "name": "Indonesia–Australia Comprehensive Economic Partnership Agreement (IA-CEPA)",
+      "short": "IA-CEPA",
+      "kind": "bilateral_fta",
+      "status": "in_force",
+      "year": "2020",
+      "partners": [
+        "id"
+      ],
+      "au_exports": [
+        "Pilbara lithium",
+        "Education",
+        "Agriculture"
+      ],
+      "partner_leverage": [
+        "Nickel & EV battery supply chain",
+        "Archipelagic subsea cable corridors"
+      ],
+      "sovereignty_note": "Pairs Australian lithium with Indonesian nickel for regional clean-energy storage and Indo-Pacific subsea resilience.",
+      "source": "DFAT IA-CEPA Portal",
+      "url": "https://www.dfat.gov.au/trade/agreements/in-force/iacepa",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "mafta",
+      "name": "Malaysia–Australia Free Trade Agreement (MAFTA)",
+      "short": "MAFTA",
+      "kind": "bilateral_fta",
+      "status": "in_force",
+      "year": "2013",
+      "partners": [
+        "my"
+      ],
+      "au_exports": [
+        "Rare earths (Lynas Kuantan)",
+        "Lithium",
+        "Education"
+      ],
+      "partner_leverage": [
+        "OSAT chip packaging & test (Penang ~13% global share)",
+        "Subsea transit"
+      ],
+      "sovereignty_note": "Anchors Australia’s rare-earth processing and Penang OSAT chip packaging corridor.",
+      "source": "DFAT MAFTA Portal",
+      "url": "https://www.dfat.gov.au/trade/agreements/in-force/mafta",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "tafta",
+      "name": "Thailand–Australia Free Trade Agreement (TAFTA)",
+      "short": "TAFTA",
+      "kind": "bilateral_fta",
+      "status": "in_force",
+      "year": "2005",
+      "partners": [
+        "th"
+      ],
+      "au_exports": [
+        "Minerals & metals",
+        "Education",
+        "Clean energy"
+      ],
+      "partner_leverage": [
+        "Electronics assembly & OSAT packaging",
+        "ASEAN digital corridor"
+      ],
+      "sovereignty_note": "Tariff-free industrial inputs supporting diversified ASEAN hardware assembly.",
+      "source": "DFAT TAFTA Portal",
+      "url": "https://www.dfat.gov.au/trade/agreements/in-force/tafta",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "aci_fta",
+      "name": "Australia–Chile Free Trade Agreement (ACl-FTA)",
+      "short": "ACl-FTA",
+      "kind": "bilateral_fta",
+      "status": "in_force",
+      "year": "2009",
+      "partners": [
+        "cl"
+      ],
+      "au_exports": [
+        "Mining tech (METS)",
+        "Clean energy engineering"
+      ],
+      "partner_leverage": [
+        "Humboldt trans-Pacific subsea cable (Sydney–Valparaíso)",
+        "Lithium brine partnership"
+      ],
+      "sovereignty_note": "Links the world’s top two lithium producers with the first direct South Pacific subsea fibre corridor.",
+      "source": "DFAT ACl-FTA Portal",
+      "url": "https://www.dfat.gov.au/trade/agreements/in-force/aclfta",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "pafta",
+      "name": "Peru–Australia Free Trade Agreement (PAFTA)",
+      "short": "PAFTA",
+      "kind": "bilateral_fta",
+      "status": "in_force",
+      "year": "2020",
+      "partners": [
+        "pe"
+      ],
+      "au_exports": [
+        "Mining tech",
+        "Services"
+      ],
+      "partner_leverage": [
+        "Copper & critical minerals co-supply",
+        "Pacific Alliance gateway"
+      ],
+      "sovereignty_note": "Complements CPTPP with South American copper & grid-materials cooperation.",
+      "source": "DFAT PAFTA Portal",
+      "url": "https://www.dfat.gov.au/trade/agreements/in-force/pafta",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "a_hkfta",
+      "name": "Australia–Hong Kong Free Trade Agreement (A-HKFTA)",
+      "short": "A-HKFTA",
+      "kind": "bilateral_fta",
+      "status": "in_force",
+      "year": "2020",
+      "partners": [
+        "hk"
+      ],
+      "au_exports": [
+        "Services",
+        "Minerals",
+        "Agriculture"
+      ],
+      "partner_leverage": [
+        "Regional capital & trade finance",
+        "Subsea interconnection"
+      ],
+      "sovereignty_note": "Includes modern digital trade & financial services provisions.",
+      "source": "DFAT A-HKFTA Portal",
+      "url": "https://www.dfat.gov.au/trade/agreements/in-force/a-hkfta",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "au_uae_cepa",
+      "name": "Australia–UAE Comprehensive Economic Partnership Agreement (CEPA)",
+      "short": "AU–UAE CEPA",
+      "kind": "bilateral_fta",
+      "status": "in_force",
+      "year": "2025",
+      "partners": [
+        "ae"
+      ],
+      "au_exports": [
+        "Critical minerals",
+        "Alumina",
+        "Clean energy tech"
+      ],
+      "partner_leverage": [
+        "Sovereign wealth co-investment",
+        "Open-weight AI models (Falcon/Jais)",
+        "Clean energy capital"
+      ],
+      "sovereignty_note": "Australia’s first Middle East trade agreement with dedicated critical minerals & green-investment chapters.",
+      "source": "DFAT Australia–UAE CEPA",
+      "url": "https://www.dfat.gov.au/trade/agreements/in-force/australia-uae-cepa",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "canata_minerals",
+      "name": "Canada–Australia Trade Agreement (CANATA) & Critical Minerals Cooperation",
+      "short": "CANATA · Minerals",
+      "kind": "minerals_compact",
+      "status": "in_force",
+      "year": "1960 / 2024",
+      "partners": [
+        "ca"
+      ],
+      "au_exports": [
+        "Pilbara lithium",
+        "Superannuation co-investment",
+        "Clean solar tech"
+      ],
+      "partner_leverage": [
+        "Hydro-powered sovereign AI",
+        "Pension fund co-investment (Maple 8)",
+        "Open AI research (Mila/Vector)"
+      ],
+      "sovereignty_note": "Aligned pension-backed sovereign compute & CPTPP / Five Eyes democratic supply chains.",
+      "source": "DFAT Canada Country Brief",
+      "url": "https://www.dfat.gov.au/geo/canada",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "patcra_ii",
+      "name": "Papua New Guinea–Australia Trade and Commercial Relations Agreement (PATCRA II)",
+      "short": "PATCRA II",
+      "kind": "bilateral_fta",
+      "status": "in_force",
+      "year": "1991",
+      "partners": [
+        "pg"
+      ],
+      "au_exports": [
+        "Engineering & digital infrastructure",
+        "Clean energy"
+      ],
+      "partner_leverage": [
+        "Coral Sea subsea cable & Pacific resilience",
+        "Copper & minerals"
+      ],
+      "sovereignty_note": "Anchors Coral Sea subsea resilience and Pacific digital sovereignty.",
+      "source": "DFAT PATCRA II",
+      "url": "https://www.dfat.gov.au/trade/agreements/in-force",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "cptpp",
+      "name": "Comprehensive and Progressive Agreement for Trans-Pacific Partnership (CPTPP)",
+      "short": "CPTPP",
+      "kind": "plurilateral_fta",
+      "status": "in_force",
+      "year": "2018 (UK 2024)",
+      "partners": [
+        "jp",
+        "sg",
+        "ca",
+        "cl",
+        "nz",
+        "gb",
+        "my",
+        "vn",
+        "mx",
+        "pe",
+        "bn"
+      ],
+      "au_exports": [
+        "Pilbara lithium",
+        "Critical minerals",
+        "Digital services"
+      ],
+      "partner_leverage": [
+        "Equipment (JP)",
+        "OSAT & subsea (SG/MY/VN/CL)",
+        "Open evals & capital (UK/CA/NZ)"
+      ],
+      "sovereignty_note": "Chapter 14 restricts local computing-facility mandates unless renegotiated in the 2026 General Review.",
+      "source": "DFAT CPTPP Portal",
+      "url": "https://www.dfat.gov.au/trade/agreements/in-force/cptpp",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "rcep",
+      "name": "Regional Comprehensive Economic Partnership (RCEP)",
+      "short": "RCEP",
+      "kind": "plurilateral_fta",
+      "status": "in_force",
+      "year": "2022",
+      "partners": [
+        "cn",
+        "jp",
+        "kr",
+        "nz",
+        "sg",
+        "my",
+        "id",
+        "vn",
+        "th",
+        "ph",
+        "bn",
+        "kh",
+        "la",
+        "mm"
+      ],
+      "au_exports": [
+        "Critical minerals",
+        "Iron ore",
+        "LNG",
+        "Clean tech"
+      ],
+      "partner_leverage": [
+        "HBM & fabs (KR/JP)",
+        "OSAT packaging (MY/SG/VN/TH/PH)",
+        "Refining & batteries (CN/ID)"
+      ],
+      "sovereignty_note": "Chapter 12 preserves public-policy localisation room, giving Canberra leverage to build an Indo-Pacific silicon corridor.",
+      "source": "DFAT RCEP Portal",
+      "url": "https://www.dfat.gov.au/trade/agreements/in-force/rcep",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "aanzfta",
+      "name": "ASEAN–Australia–New Zealand Free Trade Area (AANZFTA Second Protocol)",
+      "short": "AANZFTA",
+      "kind": "plurilateral_fta",
+      "status": "in_force",
+      "year": "2010 (Upgraded 2025)",
+      "partners": [
+        "nz",
+        "sg",
+        "my",
+        "id",
+        "vn",
+        "th",
+        "ph",
+        "bn",
+        "kh",
+        "la",
+        "mm"
+      ],
+      "au_exports": [
+        "Clean energy",
+        "Minerals",
+        "Education"
+      ],
+      "partner_leverage": [
+        "ASEAN OSAT packaging",
+        "Subsea cable diversity"
+      ],
+      "sovereignty_note": "Upgraded e-commerce & sustainable trade chapters deepen ASEAN–Australia supply-chain resilience.",
+      "source": "DFAT AANZFTA Portal",
+      "url": "https://www.dfat.gov.au/trade/agreements/in-force/aanzfta",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "aukus_five_eyes",
+      "name": "AUKUS Pillar II & Five Eyes Joint AI Security Framework",
+      "short": "AUKUS P2 · Five Eyes",
+      "kind": "security_tech",
+      "status": "in_force",
+      "year": "2021 / 2024",
+      "partners": [
+        "us",
+        "gb",
+        "ca",
+        "nz"
+      ],
+      "au_exports": [
+        "Critical minerals",
+        "Quantum & defence R&D"
+      ],
+      "partner_leverage": [
+        "Export-control exemptions",
+        "Allied AI security & evaluation"
+      ],
+      "sovereignty_note": "Does not require Australia to use US hyperscalers; can be upgraded with onshore sovereign auditability clauses.",
+      "source": "DFAT / Defence AUKUS Portal",
+      "url": "https://www.asa.gov.au/",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "quad_tech_minerals",
+      "name": "Quad Critical Minerals & Technology Principles",
+      "short": "Quad Tech Pact",
+      "kind": "minerals_compact",
+      "status": "framework",
+      "year": "2021",
+      "partners": [
+        "us",
+        "jp",
+        "in"
+      ],
+      "au_exports": [
+        "Pilbara lithium",
+        "Rare earths",
+        "Clean firming tech"
+      ],
+      "partner_leverage": [
+        "Japanese fab tooling",
+        "Indian open-weight models & subsea corridor",
+        "US design"
+      ],
+      "sovereignty_note": "Supports resilient non-monopoly critical mineral refining and Indo-Pacific subsea cables.",
+      "source": "DFAT The Quad",
+      "url": "https://www.dfat.gov.au/international-relations/regional-architecture/quad",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "gcc_fta_talks",
+      "name": "Australia–Gulf Cooperation Council (GCC) FTA Negotiations",
+      "short": "GCC FTA (Talks)",
+      "kind": "plurilateral_fta",
+      "status": "negotiating",
+      "year": "Negotiating",
+      "partners": [
+        "sa",
+        "qa",
+        "kw",
+        "bh",
+        "om"
+      ],
+      "au_exports": [
+        "Critical minerals",
+        "Clean energy engineering",
+        "Agriculture"
+      ],
+      "partner_leverage": [
+        "Sovereign wealth co-investment",
+        "Open-weight AI partnerships"
+      ],
+      "sovereignty_note": "Active regional trade framework complementing the Australia–UAE CEPA.",
+      "source": "DFAT Trade Negotiations",
+      "url": "https://www.dfat.gov.au/trade/agreements/negotiations",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "efta_dialogue",
+      "name": "EFTA–Australia Trade & Open-Research Dialogue",
+      "short": "EFTA Dialogue",
+      "kind": "digital_pact",
+      "status": "framework",
+      "year": "Ongoing",
+      "partners": [
+        "ch",
+        "no",
+        "is",
+        "li"
+      ],
+      "au_exports": [
+        "Critical minerals",
+        "Clean tech",
+        "Research"
+      ],
+      "partner_leverage": [
+        "Open-weight AI (ETH/EPFL)",
+        "Hydro/geothermal compute models",
+        "Green finance"
+      ],
+      "sovereignty_note": "Shared commitment to open research, renewable compute, and transparent AI governance.",
+      "source": "DFAT Europe Relations",
+      "url": "https://www.dfat.gov.au/trade/agreements/negotiations",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "g20_mercosur_commonwealth",
+      "name": "G20, Commonwealth & Mercosur Critical Minerals Dialogue",
+      "short": "G20 / Commonwealth",
+      "kind": "minerals_compact",
+      "status": "framework",
+      "year": "Ongoing",
+      "partners": [
+        "br",
+        "ar",
+        "za",
+        "tr",
+        "eg"
+      ],
+      "au_exports": [
+        "Mining tech (METS)",
+        "Clean-grid engineering",
+        "Consented corpora"
+      ],
+      "partner_leverage": [
+        "Open-weight regional models",
+        "Critical minerals alignment (lithium/platinum)"
+      ],
+      "sovereignty_note": "Multilateral dialogue for open AI standards and diversified clean-energy mineral supply.",
+      "source": "DFAT Multilateral Trade",
+      "url": "https://www.dfat.gov.au/trade/resources/trade-and-investment-glance",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "ru_sanctions",
+      "name": "Australian Autonomous Sanctions Framework (Russia)",
+      "short": "Sanctioned (2022)",
+      "kind": "sanctions",
+      "status": "sanctioned",
+      "year": "2022–present",
+      "partners": [
+        "ru"
+      ],
+      "au_exports": [
+        "MFN tariff treatment suspended; alumina & tech exports banned"
+      ],
+      "partner_leverage": [
+        "Non-partner under Australian law"
+      ],
+      "sovereignty_note": "Bilateral trade and technology deals are prohibited under the Autonomous Sanctions Regulations 2011.",
+      "source": "DFAT Russia Sanctions Regime",
+      "url": "https://www.dfat.gov.au/international-relations/security/sanctions/sanctions-regimes/russia-sanctions-regime",
+      "checked": "2026-11-30"
+    }
+  ],
+  "bilateral_profiles": {
+    "us": {
+      "cc": "us",
+      "two_way_trade_aud_b": {
+        "value": 125,
+        "unit": "A$B",
+        "kind": "official",
+        "label": "Australia–US two-way goods & services trade",
+        "source": "DFAT Trade & Investment at a Glance",
+        "url": "https://www.dfat.gov.au/trade/resources/trade-and-investment-glance",
+        "checked": "2026-11-30"
+      },
+      "top_au_exports": [
+        "Pilbara lithium & rare earths",
+        "Beef & gold",
+        "Business & financial services"
+      ],
+      "top_partner_exports": [
+        "AI accelerators & GPUs",
+        "Hyperscaler cloud services",
+        "Machinery & defence tech"
+      ],
+      "negotiation_stance": "Demands raw critical minerals and hyperscaler access; yields on GPU quotas & tariffs when Canberra pairs Pilbara supply with firm reciprocity."
+    },
+    "cn": {
+      "cc": "cn",
+      "two_way_trade_aud_b": {
+        "value": 312,
+        "unit": "A$B",
+        "kind": "official",
+        "label": "Australia–China two-way goods & services trade",
+        "source": "DFAT Trade & Investment at a Glance",
+        "url": "https://www.dfat.gov.au/trade/resources/trade-and-investment-glance",
+        "checked": "2026-11-30"
+      },
+      "top_au_exports": [
+        "Iron ore",
+        "Pilbara lithium spodumene",
+        "LNG",
+        "Education"
+      ],
+      "top_partner_exports": [
+        "Refined battery minerals",
+        "Solar PV & LFP grid batteries",
+        "Open-weight AI models"
+      ],
+      "negotiation_stance": "Values long-term Pilbara ore & spodumene contracts; strong counterparty for treasury revenue and clean-grid hardware."
+    },
+    "jp": {
+      "cc": "jp",
+      "two_way_trade_aud_b": {
+        "value": 108,
+        "unit": "A$B",
+        "kind": "official",
+        "label": "Australia–Japan two-way goods & services trade",
+        "source": "DFAT Trade & Investment at a Glance",
+        "url": "https://www.dfat.gov.au/trade/resources/trade-and-investment-glance",
+        "checked": "2026-11-30"
+      },
+      "top_au_exports": [
+        "LNG",
+        "Iron ore",
+        "Lithium & rare earths",
+        "Clean hydrogen"
+      ],
+      "top_partner_exports": [
+        "Photoresists & specialty fab gases",
+        "Silicon wafers",
+        "Rapidus fab tooling"
+      ],
+      "negotiation_stance": "Trusted Quad & CPTPP ally eager to swap semiconductor equipment, chemicals, and Rapidus wafer slots for refined Australian minerals."
+    },
+    "kr": {
+      "cc": "kr",
+      "two_way_trade_aud_b": {
+        "value": 64,
+        "unit": "A$B",
+        "kind": "official",
+        "label": "Australia–South Korea two-way goods & services trade",
+        "source": "DFAT Trade & Investment at a Glance",
+        "url": "https://www.dfat.gov.au/trade/resources/trade-and-investment-glance",
+        "checked": "2026-11-30"
+      },
+      "top_au_exports": [
+        "Lithium hydroxide",
+        "Iron ore",
+        "LNG",
+        "Rare earths"
+      ],
+      "top_partner_exports": [
+        "HBM3E/HBM4 AI memory",
+        "Semiconductor fabs",
+        "Grid-scale BESS"
+      ],
+      "negotiation_stance": "High appetite for Pilbara battery & critical minerals in exchange for dedicated HBM memory and foundry allocations."
+    },
+    "tw": {
+      "cc": "tw",
+      "two_way_trade_aud_b": {
+        "value": 36,
+        "unit": "A$B",
+        "kind": "official",
+        "label": "Australia–Taiwan two-way goods & services trade",
+        "source": "DFAT Taiwan Economy Fact Sheet",
+        "url": "https://www.dfat.gov.au/geo/taiwan",
+        "checked": "2026-11-30"
+      },
+      "top_au_exports": [
+        "LNG",
+        "Iron ore",
+        "High-purity silica & critical minerals"
+      ],
+      "top_partner_exports": [
+        "TSMC 2nm/3nm AI wafers",
+        "CoWoS advanced packaging",
+        "Server hardware"
+      ],
+      "negotiation_stance": "Prioritises resilient energy, refined minerals, and subsea diversity in exchange for sovereign wafer & CoWoS allocations."
+    },
+    "sg": {
+      "cc": "sg",
+      "two_way_trade_aud_b": {
+        "value": 51,
+        "unit": "A$B",
+        "kind": "official",
+        "label": "Australia–Singapore two-way goods & services trade",
+        "source": "DFAT Trade & Investment at a Glance",
+        "url": "https://www.dfat.gov.au/trade/resources/trade-and-investment-glance",
+        "checked": "2026-11-30"
+      },
+      "top_au_exports": [
+        "Clean energy (SunCable)",
+        "Digital services",
+        "Minerals"
+      ],
+      "top_partner_exports": [
+        "Subsea cable hub",
+        "OSAT packaging & test",
+        "ASEAN digital gateway"
+      ],
+      "negotiation_stance": "Land-constrained island eager for Australian clean-energy corridors and joint SADEA subsea / OSAT capacity."
+    },
+    "in": {
+      "cc": "in",
+      "two_way_trade_aud_b": {
+        "value": 49,
+        "unit": "A$B",
+        "kind": "official",
+        "label": "Australia–India two-way goods & services trade",
+        "source": "DFAT Trade & Investment at a Glance",
+        "url": "https://www.dfat.gov.au/trade/resources/trade-and-investment-glance",
+        "checked": "2026-11-30"
+      },
+      "top_au_exports": [
+        "Pilbara lithium",
+        "Critical minerals",
+        "Education"
+      ],
+      "top_partner_exports": [
+        "AI engineering & open-weight DPI",
+        "Perth–Chennai subsea corridor",
+        "Chip design"
+      ],
+      "negotiation_stance": "Quad partner keen to exchange open-weight research, talent, and Indian Ocean subsea links for Australian critical minerals."
+    },
+    "gb": {
+      "cc": "gb",
+      "two_way_trade_aud_b": {
+        "value": 40,
+        "unit": "A$B",
+        "kind": "official",
+        "label": "Australia–UK two-way goods & services trade",
+        "source": "DFAT Trade & Investment at a Glance",
+        "url": "https://www.dfat.gov.au/trade/resources/trade-and-investment-glance",
+        "checked": "2026-11-30"
+      },
+      "top_au_exports": [
+        "Critical minerals",
+        "Clean tech",
+        "Services"
+      ],
+      "top_partner_exports": [
+        "UK AISI safety evaluations",
+        "ARM / chip design IP",
+        "Capital & co-investment"
+      ],
+      "negotiation_stance": "Close A-UKFTA & Commonwealth ally ready to co-build open safety evals, sovereign auditability, and custom silicon R&D."
+    },
+    "nl": {
+      "cc": "nl",
+      "two_way_trade_aud_b": {
+        "value": 12.5,
+        "unit": "A$B",
+        "kind": "reported",
+        "label": "Australia–Netherlands two-way goods & services trade",
+        "source": "DFAT Netherlands Country Brief",
+        "url": "https://www.dfat.gov.au/geo/netherlands",
+        "checked": "2026-11-30"
+      },
+      "top_au_exports": [
+        "Critical minerals",
+        "Green hydrogen",
+        "Clean tech"
+      ],
+      "top_partner_exports": [
+        "ASML EUV lithography systems",
+        "Semiconductor tooling",
+        "Open European research"
+      ],
+      "negotiation_stance": "Balances export-control pressure with EU strategic autonomy; responds strongly to clean-grid minerals + consented open-AI alignment."
+    },
+    "de": {
+      "cc": "de",
+      "two_way_trade_aud_b": {
+        "value": 26.5,
+        "unit": "A$B",
+        "kind": "official",
+        "label": "Australia–Germany two-way goods & services trade",
+        "source": "DFAT Germany Country Brief",
+        "url": "https://www.dfat.gov.au/geo/germany",
+        "checked": "2026-11-30"
+      },
+      "top_au_exports": [
+        "Pilbara lithium",
+        "Green hydrogen",
+        "Rare earths"
+      ],
+      "top_partner_exports": [
+        "ZEISS EUV optics",
+        "Fab chemicals & precision tooling",
+        "Open-weight AI"
+      ],
+      "negotiation_stance": "Strong industrial appetite for Pilbara lithium and green metals in exchange for precision lithography optics and open research."
+    },
+    "fr": {
+      "cc": "fr",
+      "two_way_trade_aud_b": {
+        "value": 15,
+        "unit": "A$B",
+        "kind": "reported",
+        "label": "Australia–France two-way goods & services trade",
+        "source": "DFAT France Country Brief",
+        "url": "https://www.dfat.gov.au/geo/france",
+        "checked": "2026-11-30"
+      },
+      "top_au_exports": [
+        "Critical minerals",
+        "Clean tech",
+        "Research"
+      ],
+      "top_partner_exports": [
+        "Open-weight AI (Mistral/OpenEuroLLM)",
+        "Specialty semiconductor wafers (Soitec)",
+        "Clean nuclear/grid tech"
+      ],
+      "negotiation_stance": "Champions European open-weight AI and silicon sovereignty; pairs well with consented corpora and minerals."
+    },
+    "ca": {
+      "cc": "ca",
+      "two_way_trade_aud_b": {
+        "value": 12.8,
+        "unit": "A$B",
+        "kind": "reported",
+        "label": "Australia–Canada two-way goods & services trade",
+        "source": "DFAT Canada Country Brief",
+        "url": "https://www.dfat.gov.au/geo/canada",
+        "checked": "2026-11-30"
+      },
+      "top_au_exports": [
+        "Pilbara lithium",
+        "Super co-investment",
+        "Clean solar tech"
+      ],
+      "top_partner_exports": [
+        "Hydro-backed sovereign compute",
+        "Pension co-capital",
+        "Open AI research (Mila/Vector)"
+      ],
+      "negotiation_stance": "Natural middle-power ally for pension-backed sovereign compute, subsea resilience, and open research."
+    },
+    "il": {
+      "cc": "il",
+      "two_way_trade_aud_b": {
+        "value": 1.6,
+        "unit": "A$B",
+        "kind": "reported",
+        "label": "Australia–Israel two-way goods & services trade",
+        "source": "DFAT Israel Country Brief",
+        "url": "https://www.dfat.gov.au/geo/israel",
+        "checked": "2026-11-30"
+      },
+      "top_au_exports": [
+        "Critical minerals",
+        "Agri-tech",
+        "Services"
+      ],
+      "top_partner_exports": [
+        "Custom silicon & AI accelerator IP",
+        "Cybersecurity & edge inference R&D"
+      ],
+      "negotiation_stance": "High-leverage R&D partner for custom silicon IP and edge-efficiency design under the 2017 R&D Accord."
+    },
+    "ru": {
+      "cc": "ru",
+      "two_way_trade_aud_b": {
+        "value": 0.2,
+        "unit": "A$B",
+        "kind": "reported",
+        "label": "Australia–Russia residual trade under Autonomous Sanctions",
+        "source": "DFAT Russia Sanctions Regime",
+        "url": "https://www.dfat.gov.au/international-relations/security/sanctions/sanctions-regimes/russia-sanctions-regime",
+        "checked": "2026-11-30"
+      },
+      "top_au_exports": [
+        "Sanctioned — MFN suspended"
+      ],
+      "top_partner_exports": [
+        "Sanctioned — non-partner"
+      ],
+      "negotiation_stance": "Under Australian Autonomous Sanctions (2022–present). Trade & technology deals are prohibited."
+    }
+  },
+  "by_country": {
+    "ae": {
+      "agreement_ids": [
+        "au_uae_cepa"
+      ],
+      "status": "in_force"
+    },
+    "ar": {
+      "agreement_ids": [
+        "g20_mercosur_commonwealth"
+      ],
+      "status": "framework"
+    },
+    "at": {
+      "agreement_ids": [
+        "eu_au_minerals_fta"
+      ],
+      "status": "in_force"
+    },
+    "be": {
+      "agreement_ids": [
+        "eu_au_minerals_fta"
+      ],
+      "status": "in_force"
+    },
+    "bh": {
+      "agreement_ids": [
+        "gcc_fta_talks"
+      ],
+      "status": "negotiating"
+    },
+    "bn": {
+      "agreement_ids": [
+        "cptpp",
+        "rcep",
+        "aanzfta"
+      ],
+      "status": "in_force"
+    },
+    "br": {
+      "agreement_ids": [
+        "g20_mercosur_commonwealth"
+      ],
+      "status": "framework"
+    },
+    "ca": {
+      "agreement_ids": [
+        "canata_minerals",
+        "cptpp",
+        "aukus_five_eyes"
+      ],
+      "status": "in_force"
+    },
+    "ch": {
+      "agreement_ids": [
+        "efta_dialogue"
+      ],
+      "status": "framework"
+    },
+    "cl": {
+      "agreement_ids": [
+        "aci_fta",
+        "cptpp"
+      ],
+      "status": "in_force"
+    },
+    "cn": {
+      "agreement_ids": [
+        "chafta",
+        "rcep"
+      ],
+      "status": "in_force"
+    },
+    "cz": {
+      "agreement_ids": [
+        "eu_au_minerals_fta"
+      ],
+      "status": "in_force"
+    },
+    "de": {
+      "agreement_ids": [
+        "eu_au_minerals_fta"
+      ],
+      "status": "in_force"
+    },
+    "dk": {
+      "agreement_ids": [
+        "eu_au_minerals_fta"
+      ],
+      "status": "in_force"
+    },
+    "eg": {
+      "agreement_ids": [
+        "g20_mercosur_commonwealth"
+      ],
+      "status": "framework"
+    },
+    "es": {
+      "agreement_ids": [
+        "eu_au_minerals_fta"
+      ],
+      "status": "in_force"
+    },
+    "fi": {
+      "agreement_ids": [
+        "eu_au_minerals_fta"
+      ],
+      "status": "in_force"
+    },
+    "fr": {
+      "agreement_ids": [
+        "eu_au_minerals_fta"
+      ],
+      "status": "in_force"
+    },
+    "gb": {
+      "agreement_ids": [
+        "a_ukfta",
+        "cptpp",
+        "aukus_five_eyes"
+      ],
+      "status": "in_force"
+    },
+    "hk": {
+      "agreement_ids": [
+        "a_hkfta"
+      ],
+      "status": "in_force"
+    },
+    "id": {
+      "agreement_ids": [
+        "ia_cepa",
+        "rcep",
+        "aanzfta"
+      ],
+      "status": "in_force"
+    },
+    "ie": {
+      "agreement_ids": [
+        "eu_au_minerals_fta"
+      ],
+      "status": "in_force"
+    },
+    "il": {
+      "agreement_ids": [
+        "au_il_rd"
+      ],
+      "status": "in_force"
+    },
+    "in": {
+      "agreement_ids": [
+        "ai_ecta",
+        "quad_tech_minerals"
+      ],
+      "status": "in_force"
+    },
+    "it": {
+      "agreement_ids": [
+        "eu_au_minerals_fta"
+      ],
+      "status": "in_force"
+    },
+    "jp": {
+      "agreement_ids": [
+        "jaepa",
+        "cptpp",
+        "rcep",
+        "quad_tech_minerals"
+      ],
+      "status": "in_force"
+    },
+    "kh": {
+      "agreement_ids": [
+        "rcep",
+        "aanzfta"
+      ],
+      "status": "in_force"
+    },
+    "kr": {
+      "agreement_ids": [
+        "kafta",
+        "rcep"
+      ],
+      "status": "in_force"
+    },
+    "kw": {
+      "agreement_ids": [
+        "gcc_fta_talks"
+      ],
+      "status": "negotiating"
+    },
+    "la": {
+      "agreement_ids": [
+        "rcep",
+        "aanzfta"
+      ],
+      "status": "in_force"
+    },
+    "mm": {
+      "agreement_ids": [
+        "rcep",
+        "aanzfta"
+      ],
+      "status": "in_force"
+    },
+    "mx": {
+      "agreement_ids": [
+        "cptpp"
+      ],
+      "status": "in_force"
+    },
+    "my": {
+      "agreement_ids": [
+        "mafta",
+        "cptpp",
+        "rcep",
+        "aanzfta"
+      ],
+      "status": "in_force"
+    },
+    "nl": {
+      "agreement_ids": [
+        "eu_au_minerals_fta"
+      ],
+      "status": "in_force"
+    },
+    "no": {
+      "agreement_ids": [
+        "efta_dialogue"
+      ],
+      "status": "framework"
+    },
+    "nz": {
+      "agreement_ids": [
+        "anzcerta",
+        "cptpp",
+        "rcep",
+        "aanzfta",
+        "aukus_five_eyes"
+      ],
+      "status": "in_force"
+    },
+    "om": {
+      "agreement_ids": [
+        "gcc_fta_talks"
+      ],
+      "status": "negotiating"
+    },
+    "pe": {
+      "agreement_ids": [
+        "pafta",
+        "cptpp"
+      ],
+      "status": "in_force"
+    },
+    "pg": {
+      "agreement_ids": [
+        "patcra_ii"
+      ],
+      "status": "in_force"
+    },
+    "ph": {
+      "agreement_ids": [
+        "rcep",
+        "aanzfta"
+      ],
+      "status": "in_force"
+    },
+    "pl": {
+      "agreement_ids": [
+        "eu_au_minerals_fta"
+      ],
+      "status": "in_force"
+    },
+    "pt": {
+      "agreement_ids": [
+        "eu_au_minerals_fta"
+      ],
+      "status": "in_force"
+    },
+    "qa": {
+      "agreement_ids": [
+        "gcc_fta_talks"
+      ],
+      "status": "negotiating"
+    },
+    "ru": {
+      "agreement_ids": [
+        "ru_sanctions"
+      ],
+      "status": "sanctioned"
+    },
+    "sa": {
+      "agreement_ids": [
+        "gcc_fta_talks"
+      ],
+      "status": "negotiating"
+    },
+    "se": {
+      "agreement_ids": [
+        "eu_au_minerals_fta"
+      ],
+      "status": "in_force"
+    },
+    "sg": {
+      "agreement_ids": [
+        "safta_sadea",
+        "cptpp",
+        "rcep",
+        "aanzfta"
+      ],
+      "status": "in_force"
+    },
+    "th": {
+      "agreement_ids": [
+        "tafta",
+        "rcep",
+        "aanzfta"
+      ],
+      "status": "in_force"
+    },
+    "tr": {
+      "agreement_ids": [
+        "g20_mercosur_commonwealth"
+      ],
+      "status": "framework"
+    },
+    "tw": {
+      "agreement_ids": [
+        "au_tw_jemtc"
+      ],
+      "status": "framework"
+    },
+    "us": {
+      "agreement_ids": [
+        "ausfta",
+        "us_au_minerals_compact",
+        "aukus_five_eyes",
+        "quad_tech_minerals"
+      ],
+      "status": "in_force"
+    },
+    "vn": {
+      "agreement_ids": [
+        "cptpp",
+        "rcep",
+        "aanzfta"
+      ],
+      "status": "in_force"
+    },
+    "za": {
+      "agreement_ids": [
+        "g20_mercosur_commonwealth"
+      ],
+      "status": "framework"
+    }
+  }
+}

@@ -1,0 +1,1151 @@
+{
+  "country": "au",
+  "checked": "2026-11-30",
+  "purpose": "Open registry of active and planned international submarine telecommunications cables linking Australia to the world, rendered on the Masaq’s Reach world map and editable by the community over time.",
+  "landing_hubs": [
+    {
+      "id": "sydney",
+      "name": "Sydney",
+      "lon": 151.28,
+      "lat": -33.87
+    },
+    {
+      "id": "sunshine-coast",
+      "name": "Sunshine Coast",
+      "lon": 153.1,
+      "lat": -26.65
+    },
+    {
+      "id": "perth",
+      "name": "Perth",
+      "lon": 115.75,
+      "lat": -31.95
+    },
+    {
+      "id": "darwin",
+      "name": "Darwin",
+      "lon": 130.84,
+      "lat": -12.46
+    },
+    {
+      "id": "port-hedland",
+      "name": "Port Hedland",
+      "lon": 118.6,
+      "lat": -20.31
+    }
+  ],
+  "cables": [
+    {
+      "id": "sccn",
+      "name": "Southern Cross Cable Network",
+      "status": "active",
+      "corridor": "Trans-Pacific",
+      "rfs": "2000",
+      "length_km": 30500,
+      "owners": "Spark NZ, Singtel Optus, Telstra, Verizon",
+      "au_hubs": [
+        "Sydney"
+      ],
+      "route_summary": "Sydney → Auckland → Fiji → Hawaii → California & Oregon (US)",
+      "source_url": "https://www.submarinecablemap.com/",
+      "checked": "2026-11-30",
+      "segments": [
+        [
+          [
+            151.28,
+            -33.87
+          ],
+          [
+            163,
+            -35.8
+          ],
+          [
+            174.76,
+            -36.85
+          ],
+          [
+            177.2,
+            -26
+          ],
+          [
+            178.44,
+            -18.14
+          ],
+          [
+            -172,
+            -2
+          ],
+          [
+            -157.86,
+            21.31
+          ],
+          [
+            -139,
+            29.5
+          ],
+          [
+            -120.85,
+            35.37
+          ]
+        ],
+        [
+          [
+            151.28,
+            -33.87
+          ],
+          [
+            162.5,
+            -26.5
+          ],
+          [
+            178.44,
+            -18.14
+          ]
+        ],
+        [
+          [
+            -157.86,
+            21.31
+          ],
+          [
+            -142,
+            36.5
+          ],
+          [
+            -123.94,
+            45.64
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "sx-next",
+      "name": "Southern Cross NEXT",
+      "status": "active",
+      "corridor": "Trans-Pacific",
+      "rfs": "2022",
+      "length_km": 15840,
+      "owners": "Southern Cross (Spark, Optus, Telstra, Verizon)",
+      "au_hubs": [
+        "Sydney"
+      ],
+      "route_summary": "Sydney → Auckland → Fiji → Tokelau / Kiribati → Los Angeles (US)",
+      "source_url": "https://www.submarinecablemap.com/",
+      "checked": "2026-11-30",
+      "segments": [
+        [
+          [
+            151.28,
+            -33.87
+          ],
+          [
+            164,
+            -34.2
+          ],
+          [
+            174.76,
+            -36.85
+          ],
+          [
+            178.44,
+            -18.14
+          ],
+          [
+            -171.8,
+            -9.2
+          ],
+          [
+            -157.4,
+            1.9
+          ],
+          [
+            -138,
+            19
+          ],
+          [
+            -118.4,
+            33.86
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "hawaiki",
+      "name": "Hawaiki",
+      "status": "active",
+      "corridor": "Trans-Pacific",
+      "rfs": "2018",
+      "length_km": 15000,
+      "owners": "BW Digital",
+      "au_hubs": [
+        "Sydney"
+      ],
+      "route_summary": "Sydney → Auckland → American Samoa → Hawaii → Oregon (US)",
+      "source_url": "https://www.submarinecablemap.com/",
+      "checked": "2026-11-30",
+      "segments": [
+        [
+          [
+            151.28,
+            -33.87
+          ],
+          [
+            164.5,
+            -36.6
+          ],
+          [
+            174.59,
+            -36.12
+          ],
+          [
+            -177,
+            -24.5
+          ],
+          [
+            -170.7,
+            -14.28
+          ],
+          [
+            -164,
+            3
+          ],
+          [
+            -158.08,
+            21.33
+          ],
+          [
+            -141,
+            35
+          ],
+          [
+            -123.96,
+            45.2
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "telstra-endeavour",
+      "name": "Telstra Endeavour",
+      "status": "active",
+      "corridor": "Trans-Pacific",
+      "rfs": "2008",
+      "length_km": 9125,
+      "owners": "Telstra",
+      "au_hubs": [
+        "Sydney"
+      ],
+      "route_summary": "Sydney → Oahu, Hawaii (US)",
+      "source_url": "https://www.submarinecablemap.com/",
+      "checked": "2026-11-30",
+      "segments": [
+        [
+          [
+            151.28,
+            -33.87
+          ],
+          [
+            161,
+            -22
+          ],
+          [
+            173,
+            -6
+          ],
+          [
+            -171,
+            9
+          ],
+          [
+            -158.23,
+            21.55
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "tabua",
+      "name": "Tabua",
+      "status": "planned",
+      "corridor": "Trans-Pacific",
+      "rfs": "2026",
+      "length_km": 14500,
+      "owners": "Google (South Pacific Connect)",
+      "au_hubs": [
+        "Sydney",
+        "Sunshine Coast"
+      ],
+      "route_summary": "Sydney & Sunshine Coast → Fiji → Hawaii → California (US)",
+      "source_url": "https://www.submarinecablemap.com/",
+      "checked": "2026-11-30",
+      "segments": [
+        [
+          [
+            151.28,
+            -33.87
+          ],
+          [
+            163,
+            -28
+          ],
+          [
+            178.44,
+            -18.14
+          ],
+          [
+            -169.5,
+            0.5
+          ],
+          [
+            -157.86,
+            21.31
+          ],
+          [
+            -138,
+            31.5
+          ],
+          [
+            -121.8,
+            36.6
+          ]
+        ],
+        [
+          [
+            153.1,
+            -26.65
+          ],
+          [
+            165,
+            -23
+          ],
+          [
+            178.44,
+            -18.14
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ajc",
+      "name": "Australia–Japan Cable (AJC)",
+      "status": "active",
+      "corridor": "East Asia",
+      "rfs": "2001",
+      "length_km": 12700,
+      "owners": "Telstra, AT&T, NTT, SoftBank, Verizon",
+      "au_hubs": [
+        "Sydney"
+      ],
+      "route_summary": "Sydney → Guam → Maruyama & Shima, Japan",
+      "source_url": "https://www.submarinecablemap.com/",
+      "checked": "2026-11-30",
+      "segments": [
+        [
+          [
+            151.28,
+            -33.87
+          ],
+          [
+            157,
+            -22
+          ],
+          [
+            154,
+            -6
+          ],
+          [
+            149,
+            5
+          ],
+          [
+            144.79,
+            13.44
+          ],
+          [
+            142.5,
+            25
+          ],
+          [
+            139.96,
+            35.02
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "jga-s",
+      "name": "JGA-South (Japan–Guam–Australia)",
+      "status": "active",
+      "corridor": "East Asia",
+      "rfs": "2020",
+      "length_km": 7081,
+      "owners": "AARNet, Google, RTI",
+      "au_hubs": [
+        "Sydney",
+        "Sunshine Coast"
+      ],
+      "route_summary": "Sydney & Sunshine Coast → Guam (onward to Japan via JGA-North)",
+      "source_url": "https://www.submarinecablemap.com/",
+      "checked": "2026-11-30",
+      "segments": [
+        [
+          [
+            151.28,
+            -33.87
+          ],
+          [
+            155,
+            -27.5
+          ],
+          [
+            153.1,
+            -26.65
+          ]
+        ],
+        [
+          [
+            155,
+            -27.5
+          ],
+          [
+            156.5,
+            -16
+          ],
+          [
+            152,
+            -2
+          ],
+          [
+            144.69,
+            13.46
+          ],
+          [
+            141.5,
+            25
+          ],
+          [
+            139.96,
+            35.02
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ppc-1",
+      "name": "PPC-1 (PIPE Pacific Cable-1)",
+      "status": "active",
+      "corridor": "East Asia",
+      "rfs": "2009",
+      "length_km": 6900,
+      "owners": "TPG Telecom",
+      "au_hubs": [
+        "Sydney"
+      ],
+      "route_summary": "Sydney → Madang (PNG) → Guam",
+      "source_url": "https://www.submarinecablemap.com/",
+      "checked": "2026-11-30",
+      "segments": [
+        [
+          [
+            151.28,
+            -33.87
+          ],
+          [
+            154,
+            -21
+          ],
+          [
+            150.5,
+            -11.5
+          ],
+          [
+            145.8,
+            -5.22
+          ],
+          [
+            145.2,
+            4.5
+          ],
+          [
+            144.69,
+            13.46
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "indigo-west",
+      "name": "INDIGO-West",
+      "status": "active",
+      "corridor": "Southeast Asia",
+      "rfs": "2019",
+      "length_km": 4600,
+      "owners": "AARNet, Google, Indosat, Singtel, SubPartners, Telstra",
+      "au_hubs": [
+        "Perth",
+        "Sydney"
+      ],
+      "route_summary": "Sydney ↔ Perth (INDIGO-Central) → Jakarta → Singapore",
+      "source_url": "https://www.submarinecablemap.com/",
+      "checked": "2026-11-30",
+      "segments": [
+        [
+          [
+            115.75,
+            -31.95
+          ],
+          [
+            111,
+            -21.5
+          ],
+          [
+            107.2,
+            -10.5
+          ],
+          [
+            106.82,
+            -6.1
+          ],
+          [
+            104.8,
+            -1.5
+          ],
+          [
+            103.64,
+            1.3
+          ]
+        ],
+        [
+          [
+            151.28,
+            -33.87
+          ],
+          [
+            147,
+            -39.2
+          ],
+          [
+            135,
+            -37.2
+          ],
+          [
+            123,
+            -35.8
+          ],
+          [
+            114.5,
+            -34.6
+          ],
+          [
+            115.75,
+            -31.95
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "asc",
+      "name": "Australia–Singapore Cable (ASC)",
+      "status": "active",
+      "corridor": "Southeast Asia",
+      "rfs": "2018",
+      "length_km": 4600,
+      "owners": "Vocus",
+      "au_hubs": [
+        "Perth"
+      ],
+      "route_summary": "Perth → Christmas Island → Jakarta → Singapore",
+      "source_url": "https://www.submarinecablemap.com/",
+      "checked": "2026-11-30",
+      "segments": [
+        [
+          [
+            115.75,
+            -31.95
+          ],
+          [
+            109.5,
+            -21
+          ],
+          [
+            105.68,
+            -10.45
+          ],
+          [
+            105.88,
+            -6.07
+          ],
+          [
+            104.5,
+            -1.8
+          ],
+          [
+            103.95,
+            1.32
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "djsc",
+      "name": "Darwin–Jakarta–Singapore Cable (DJSC)",
+      "status": "active",
+      "corridor": "Southeast Asia",
+      "rfs": "2023",
+      "length_km": 7700,
+      "owners": "Vocus",
+      "au_hubs": [
+        "Darwin",
+        "Port Hedland"
+      ],
+      "route_summary": "Darwin → Port Hedland → Christmas Island → Jakarta → Singapore",
+      "source_url": "https://www.submarinecablemap.com/",
+      "checked": "2026-11-30",
+      "segments": [
+        [
+          [
+            130.84,
+            -12.46
+          ],
+          [
+            123.5,
+            -15.5
+          ],
+          [
+            118.6,
+            -20.31
+          ],
+          [
+            112,
+            -16
+          ],
+          [
+            105.68,
+            -10.45
+          ],
+          [
+            105.88,
+            -6.07
+          ],
+          [
+            103.95,
+            1.32
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "jasuraus",
+      "name": "JASURAUS",
+      "status": "active",
+      "corridor": "Southeast Asia",
+      "rfs": "1997",
+      "length_km": 2800,
+      "owners": "Telstra, Indosat, Singtel",
+      "au_hubs": [
+        "Port Hedland"
+      ],
+      "route_summary": "Port Hedland → Jakarta, Indonesia",
+      "source_url": "https://www.submarinecablemap.com/",
+      "checked": "2026-11-30",
+      "segments": [
+        [
+          [
+            118.6,
+            -20.31
+          ],
+          [
+            113.5,
+            -13.5
+          ],
+          [
+            106.82,
+            -6.1
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "seamewe-3",
+      "name": "SEA-ME-WE 3",
+      "status": "active",
+      "corridor": "Southeast Asia",
+      "rfs": "1999",
+      "length_km": 39000,
+      "owners": "International Consortium (90+ carriers)",
+      "au_hubs": [
+        "Perth"
+      ],
+      "route_summary": "Perth → Jakarta → Singapore → India → Suez → Europe (Germany)",
+      "source_url": "https://www.submarinecablemap.com/",
+      "checked": "2026-11-30",
+      "segments": [
+        [
+          [
+            115.75,
+            -31.95
+          ],
+          [
+            110,
+            -18.5
+          ],
+          [
+            106.82,
+            -6.1
+          ],
+          [
+            103.82,
+            1.28
+          ],
+          [
+            98,
+            5.5
+          ],
+          [
+            80,
+            6
+          ],
+          [
+            72.85,
+            19.07
+          ],
+          [
+            58.5,
+            22.5
+          ],
+          [
+            43.1,
+            11.6
+          ],
+          [
+            32.5,
+            29.9
+          ],
+          [
+            28,
+            33.5
+          ],
+          [
+            12,
+            37.5
+          ],
+          [
+            -5.5,
+            36
+          ],
+          [
+            -9.2,
+            38.7
+          ],
+          [
+            -4.5,
+            48.4
+          ],
+          [
+            7.2,
+            53.6
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "bosun",
+      "name": "Bosun (Australia Connect)",
+      "status": "planned",
+      "corridor": "Southeast Asia",
+      "rfs": "2026–2027",
+      "length_km": 4200,
+      "owners": "Google",
+      "au_hubs": [
+        "Darwin"
+      ],
+      "route_summary": "Darwin → Christmas Island → Singapore",
+      "source_url": "https://www.submarinecablemap.com/",
+      "checked": "2026-11-30",
+      "segments": [
+        [
+          [
+            130.84,
+            -12.46
+          ],
+          [
+            118.5,
+            -12
+          ],
+          [
+            105.68,
+            -10.45
+          ],
+          [
+            104.2,
+            -4
+          ],
+          [
+            103.82,
+            1.28
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "talaylink",
+      "name": "TalayLink",
+      "status": "planned",
+      "corridor": "Southeast Asia",
+      "rfs": "2027",
+      "length_km": 5200,
+      "owners": "Google",
+      "au_hubs": [
+        "Perth"
+      ],
+      "route_summary": "Perth (Mandurah) → West of Sumatra → Southern Thailand",
+      "source_url": "https://www.submarinecablemap.com/",
+      "checked": "2026-11-30",
+      "segments": [
+        [
+          [
+            115.72,
+            -32.53
+          ],
+          [
+            106.5,
+            -20.5
+          ],
+          [
+            98.5,
+            -6.5
+          ],
+          [
+            94.5,
+            4.5
+          ],
+          [
+            99.8,
+            7.5
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "oac",
+      "name": "Oman Australia Cable (OAC)",
+      "status": "active",
+      "corridor": "Indian Ocean",
+      "rfs": "2022",
+      "length_km": 9800,
+      "owners": "SUBCO",
+      "au_hubs": [
+        "Perth"
+      ],
+      "route_summary": "Perth → Cocos (Keeling) Islands → Muscat, Oman",
+      "source_url": "https://www.submarinecablemap.com/",
+      "checked": "2026-11-30",
+      "segments": [
+        [
+          [
+            115.75,
+            -31.95
+          ],
+          [
+            106,
+            -23
+          ],
+          [
+            96.83,
+            -12.19
+          ],
+          [
+            81,
+            -2
+          ],
+          [
+            68,
+            11.5
+          ],
+          [
+            58.54,
+            23.61
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "umoja",
+      "name": "Umoja (Africa Connect)",
+      "status": "planned",
+      "corridor": "Indian Ocean",
+      "rfs": "2026–2027",
+      "length_km": 9500,
+      "owners": "Google",
+      "au_hubs": [
+        "Perth"
+      ],
+      "route_summary": "Perth (Madora Bay) → Indian Ocean → Durban, South Africa",
+      "source_url": "https://www.submarinecablemap.com/",
+      "checked": "2026-11-30",
+      "segments": [
+        [
+          [
+            115.74,
+            -32.45
+          ],
+          [
+            96,
+            -34.5
+          ],
+          [
+            72,
+            -34
+          ],
+          [
+            50,
+            -32.5
+          ],
+          [
+            31.02,
+            -29.86
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "waterworth",
+      "name": "Project Waterworth",
+      "status": "planned",
+      "corridor": "Indian Ocean",
+      "rfs": "2030",
+      "length_km": 50000,
+      "owners": "Meta",
+      "au_hubs": [
+        "Darwin"
+      ],
+      "route_summary": "US West ↔ Darwin ↔ India ↔ South Africa ↔ Brazil ↔ US East",
+      "source_url": "https://www.submarinecablemap.com/",
+      "checked": "2026-11-30",
+      "segments": [
+        [
+          [
+            130.84,
+            -12.46
+          ],
+          [
+            114,
+            -13.5
+          ],
+          [
+            92,
+            -4
+          ],
+          [
+            72.85,
+            19.07
+          ],
+          [
+            56,
+            2
+          ],
+          [
+            38,
+            -22
+          ],
+          [
+            18.42,
+            -33.92
+          ],
+          [
+            -10,
+            -22
+          ],
+          [
+            -38.52,
+            -3.72
+          ],
+          [
+            -58,
+            18
+          ],
+          [
+            -74,
+            40.5
+          ]
+        ],
+        [
+          [
+            130.84,
+            -12.46
+          ],
+          [
+            142.5,
+            -10.5
+          ],
+          [
+            156,
+            -14
+          ],
+          [
+            174,
+            -4
+          ],
+          [
+            -160,
+            12
+          ],
+          [
+            -138,
+            26
+          ],
+          [
+            -122.4,
+            37.77
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "tga",
+      "name": "Tasman Global Access (TGA)",
+      "status": "active",
+      "corridor": "South Pacific",
+      "rfs": "2017",
+      "length_km": 2288,
+      "owners": "Spark NZ, Telstra, One NZ",
+      "au_hubs": [
+        "Sydney"
+      ],
+      "route_summary": "Sydney → Raglan, New Zealand",
+      "source_url": "https://www.submarinecablemap.com/",
+      "checked": "2026-11-30",
+      "segments": [
+        [
+          [
+            151.28,
+            -33.87
+          ],
+          [
+            163,
+            -37.2
+          ],
+          [
+            174.87,
+            -37.8
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "coral-sea",
+      "name": "Coral Sea Cable System (CS2)",
+      "status": "active",
+      "corridor": "South Pacific",
+      "rfs": "2019",
+      "length_km": 4700,
+      "owners": "Australia, Papua New Guinea, Solomon Islands",
+      "au_hubs": [
+        "Sydney"
+      ],
+      "route_summary": "Sydney → Port Moresby (PNG) & Honiara (Solomon Islands)",
+      "source_url": "https://www.submarinecablemap.com/",
+      "checked": "2026-11-30",
+      "segments": [
+        [
+          [
+            151.28,
+            -33.87
+          ],
+          [
+            154.5,
+            -24
+          ],
+          [
+            152.5,
+            -14.5
+          ],
+          [
+            147.18,
+            -9.44
+          ]
+        ],
+        [
+          [
+            152.5,
+            -14.5
+          ],
+          [
+            156.5,
+            -11.5
+          ],
+          [
+            159.95,
+            -9.43
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "gondwana-1",
+      "name": "Gondwana-1",
+      "status": "active",
+      "corridor": "South Pacific",
+      "rfs": "2008",
+      "length_km": 2150,
+      "owners": "OPT-NC",
+      "au_hubs": [
+        "Sydney"
+      ],
+      "route_summary": "Sydney → Nouméa, New Caledonia",
+      "source_url": "https://www.submarinecablemap.com/",
+      "checked": "2026-11-30",
+      "segments": [
+        [
+          [
+            151.28,
+            -33.87
+          ],
+          [
+            159,
+            -28
+          ],
+          [
+            166.45,
+            -22.27
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "apng-2",
+      "name": "APNG-2",
+      "status": "active",
+      "corridor": "South Pacific",
+      "rfs": "2006",
+      "length_km": 1800,
+      "owners": "Telstra, PNG DataCo",
+      "au_hubs": [
+        "Sydney"
+      ],
+      "route_summary": "Sydney → Port Moresby, Papua New Guinea",
+      "source_url": "https://www.submarinecablemap.com/",
+      "checked": "2026-11-30",
+      "segments": [
+        [
+          [
+            151.28,
+            -33.87
+          ],
+          [
+            152.5,
+            -23.5
+          ],
+          [
+            149.8,
+            -15.5
+          ],
+          [
+            147.18,
+            -9.44
+          ]
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "cc": "mx",
+  "chips": "Packaging & test",
+  "models": "Research",
+  "blocs": [
+    "apec",
+    "g20",
+    "cptpp",
+    "usmca"
+  ],
+  "dc_gw": {
+    "value": 0.3,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 21,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "gas": 62,
+    "oil": 9,
+    "hydro": 8,
+    "solar": 7,
+    "wind": 6,
+    "coal": 3,
+    "nuclear": 3,
+    "biomass": 2
+  },
+  "au_trade_agreements": [
+    {
+      "id": "cptpp",
+      "short": "CPTPP",
+      "status": "in_force",
+      "year": "2018 (UK 2024)"
+    }
+  ],
+  "contact": {
+    "name": "The Near Shore",
+    "admired": "It has the engineers the American market wants next door, and a real mathematics institute behind them.",
+    "concern": "Near-shoring is rented work; the research base is thin and the models are imports."
+  },
+  "sources": []
+}

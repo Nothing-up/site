@@ -1,0 +1,66 @@
+{
+  "cc": "cn",
+  "chips": "Fabs",
+  "models": "Open weights",
+  "blocs": [
+    "apec",
+    "brics",
+    "g20",
+    "rcep"
+  ],
+  "dc_gw": {
+    "value": 32,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://penchan.co/en/market/ai/china-models/deepseek/",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 35,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "coal": 54,
+    "hydro": 13,
+    "solar": 11,
+    "wind": 11,
+    "nuclear": 5,
+    "gas": 3,
+    "biomass": 2,
+    "oil": 1
+  },
+  "au_trade_agreements": [
+    {
+      "id": "chafta",
+      "short": "ChAFTA",
+      "status": "in_force",
+      "year": "2015"
+    },
+    {
+      "id": "rcep",
+      "short": "RCEP",
+      "status": "in_force",
+      "year": "2022"
+    }
+  ],
+  "contact": {
+    "name": "Gives Its Weights Away, Keeps Its Counsel",
+    "admired": "No country publishes open weights more freely: DeepSeek released R1 under the MIT licence, and Alibaba’s Qwen, by 2025 the most-downloaded open family on Hugging Face, comes in a size for nearly every deck. Much of the world’s open small fleet was built in Hangzhou.",
+    "concern": "Public generative services must uphold the “core socialist values” and file with the Cyberspace Administration, and the result is in the weights, not only the apps: DeepSeek’s models deflect questions about Tiananmen even when run at home, and a US government evaluation in September 2025 found they echoed Chinese Communist Party narratives four times as often as American models."
+  },
+  "sources": [
+    "https://penchan.co/en/market/ai/china-models/deepseek/",
+    "https://en.wikipedia.org/wiki/Interim_Measures_for_the_Management_of_Generative_AI_Services",
+    "https://digichina.stanford.edu/work/chinas-plan-to-lead-in-ai-purpose-prospects-and-problems",
+    "https://www.alignmentforum.org/posts/2dG7vXDZjd6crkdLa/beijing-academy-of-artificial-intelligence-announces-1-75",
+    "https://simonwillison.net/2025/Jul/11/kimi-k2/",
+    "https://www.scmp.com/tech/big-tech/article/3349552/alibabas-qwen-family-captures-over-50-global-open-source-downloads-report-finds"
+  ]
+}

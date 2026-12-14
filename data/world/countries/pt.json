@@ -1,0 +1,48 @@
+{
+  "cc": "pt",
+  "chips": "Design",
+  "models": "Research",
+  "blocs": [
+    "eu",
+    "nato"
+  ],
+  "dc_gw": {
+    "value": 0.8,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 60,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "gas": 35,
+    "wind": 30,
+    "hydro": 20,
+    "solar": 10,
+    "other": 5
+  },
+  "au_trade_agreements": [
+    {
+      "id": "eu_au_minerals_fta",
+      "short": "EU–AU Minerals MOU",
+      "status": "in_force",
+      "year": "2024 (FTA negotiating)"
+    }
+  ],
+  "contact": {
+    "name": "The Beachead",
+    "admired": "It built a real language business, and it offers the continent its engineers, its prices and its Brazilian bridge.",
+    "concern": "The industry is mostly other people's engineering centres; there is no model family and the wages stay low."
+  },
+  "sources": []
+}

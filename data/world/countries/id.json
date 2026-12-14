@@ -1,0 +1,65 @@
+{
+  "cc": "id",
+  "chips": "Buys in",
+  "models": "Open weights",
+  "blocs": [
+    "apec",
+    "asean",
+    "g20",
+    "rcep"
+  ],
+  "dc_gw": {
+    "value": 0.6,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 13,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "coal": 61,
+    "gas": 19,
+    "hydro": 7,
+    "biomass": 6,
+    "geothermal": 5,
+    "oil": 2,
+    "solar": 0.4,
+    "wind": 0.1
+  },
+  "au_trade_agreements": [
+    {
+      "id": "ia_cepa",
+      "short": "IA-CEPA",
+      "status": "in_force",
+      "year": "2020"
+    },
+    {
+      "id": "rcep",
+      "short": "RCEP",
+      "status": "in_force",
+      "year": "2022"
+    },
+    {
+      "id": "aanzfta",
+      "short": "AANZFTA",
+      "status": "in_force",
+      "year": "2010 (Upgraded 2025)"
+    }
+  ],
+  "contact": {
+    "name": "Seven Hundred Languages And A Ferry",
+    "admired": "It is the biggest market in the region and it built its own open model rather than waiting: Sahabat-AI is Indonesian, and GoTo's payments and ride-hailing business is the data behind it.",
+    "concern": "The archipelago's compute is rented from Singapore, the chips are imported, and a model for seven hundred languages will not be trained on seven hundred languages."
+  },
+  "sources": []
+}

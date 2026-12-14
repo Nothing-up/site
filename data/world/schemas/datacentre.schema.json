@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Australian Data Centre Efficiency & Deals Entry",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "operator",
+    "suburb",
+    "state",
+    "ownership",
+    "cooling",
+    "capacity_mw",
+    "pue",
+    "tflops_per_w",
+    "deals"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "operator": {
+      "type": "string"
+    },
+    "suburb": {
+      "type": "string"
+    },
+    "state": {
+      "enum": [
+        "NSW",
+        "VIC",
+        "ACT",
+        "WA",
+        "SA",
+        "QLD",
+        "TAS"
+      ]
+    },
+    "ownership": {
+      "enum": [
+        "au_sovereign",
+        "au_super_backed",
+        "foreign_us_cloud_act"
+      ]
+    },
+    "cooling": {
+      "enum": [
+        "air",
+        "direct_liquid",
+        "immersion"
+      ]
+    },
+    "capacity_mw": {
+      "$ref": "./metric.schema.json"
+    },
+    "pue": {
+      "$ref": "./metric.schema.json"
+    },
+    "tflops_per_w": {
+      "$ref": "./metric.schema.json"
+    },
+    "clean_ppa_note": {
+      "type": "string"
+    },
+    "deals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "title",
+          "partner",
+          "year",
+          "summary",
+          "source_url"
+        ]
+      }
+    }
+  }
+}

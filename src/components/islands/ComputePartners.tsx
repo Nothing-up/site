@@ -118,7 +118,7 @@ function ComputePartners() {
     } catch (err) {
       setSubmitError(
         err instanceof Error
-          ? `${err.message} — if you are viewing a static snapshot, you can also email Justin directly or file via reach-data below.`
+          ? `${err.message} — if you are viewing a static snapshot, you can also email Justin directly or file an issue in Nothing-up/site below.`
           : 'Could not reach /api/marketplace/offer.',
       );
     } finally {
@@ -405,9 +405,9 @@ function ComputePartners() {
               </span>
             </h2>
             <p className="s" style={{ margin: '4px 0 0' }}>
-              Citation-enforced dataset exported to{' '}
-              <a href="https://github.com/Nothing-up/reach-data" target="_blank" rel="noreferrer">
-                Nothing-up/reach-data
+              Citation-enforced dataset hosted in{' '}
+              <a href="https://github.com/Nothing-up/site/tree/main/data/world" target="_blank" rel="noreferrer">
+                Nothing-up/site/data/world
               </a>
               . Operators can replace estimated PUE or TFLOP/s-per-W metrics with audited telemetry or onboard idle GPU
               racks directly below.

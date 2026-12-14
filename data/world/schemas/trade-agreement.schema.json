@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Australian Trade Agreement Record",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "short",
+    "kind",
+    "status",
+    "year",
+    "partners",
+    "au_exports",
+    "partner_leverage",
+    "sovereignty_note",
+    "source",
+    "url",
+    "checked"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "short": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "bilateral_fta",
+        "plurilateral_fta",
+        "digital_pact",
+        "minerals_compact",
+        "security_tech",
+        "sanctions"
+      ]
+    },
+    "status": {
+      "enum": [
+        "in_force",
+        "signed",
+        "negotiating",
+        "framework",
+        "sanctioned"
+      ]
+    },
+    "year": {
+      "type": "string"
+    },
+    "partners": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "au_exports": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "partner_leverage": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sovereignty_note": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 2
+    },
+    "url": {
+      "type": "string",
+      "pattern": "^https?://"
+    },
+    "checked": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    }
+  }
+}

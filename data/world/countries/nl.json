@@ -1,0 +1,53 @@
+{
+  "cc": "nl",
+  "chips": "Equipment & materials",
+  "models": "Open (small & edge)",
+  "blocs": [
+    "eu",
+    "nato"
+  ],
+  "dc_gw": {
+    "value": 4,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://www.asml.com",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 35,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "gas": 50,
+    "wind": 20,
+    "solar": 15,
+    "biomass": 7,
+    "coal": 4,
+    "nuclear": 3
+  },
+  "au_trade_agreements": [
+    {
+      "id": "eu_au_minerals_fta",
+      "short": "EU–AU Minerals MOU",
+      "status": "in_force",
+      "year": "2024 (FTA negotiating)"
+    }
+  ],
+  "contact": {
+    "name": "The Machine Behind The Machine",
+    "admired": "ASML's EUV machines are the chokepoint before any frontier model is trained, and its investment in Mistral bought the country a seat in the model business.",
+    "concern": "It makes the machines, not a model family; a chokepoint is leverage and a vulnerability, and the export-control question is the one that matters."
+  },
+  "sources": [
+    "https://www.asml.com",
+    "https://www.government.nl/topics/artificial-intelligence",
+    "https://artificialintelligenceact.eu/"
+  ]
+}

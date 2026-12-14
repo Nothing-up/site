@@ -1,0 +1,78 @@
+{
+  "cc": "jp",
+  "chips": "Equipment & materials",
+  "models": "Open (small & edge)",
+  "blocs": [
+    "apec",
+    "g7",
+    "g20",
+    "cptpp",
+    "rcep",
+    "quad"
+  ],
+  "dc_gw": {
+    "value": 1.5,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://huggingface.co/SakanaAI",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 18,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "gas": 33,
+    "coal": 32,
+    "solar": 10,
+    "nuclear": 9,
+    "hydro": 7,
+    "biomass": 5,
+    "oil": 2,
+    "wind": 1
+  },
+  "au_trade_agreements": [
+    {
+      "id": "jaepa",
+      "short": "JAEPA",
+      "status": "in_force",
+      "year": "2015"
+    },
+    {
+      "id": "cptpp",
+      "short": "CPTPP",
+      "status": "in_force",
+      "year": "2018 (UK 2024)"
+    },
+    {
+      "id": "rcep",
+      "short": "RCEP",
+      "status": "in_force",
+      "year": "2022"
+    },
+    {
+      "id": "quad_tech_minerals",
+      "short": "Quad Tech Pact",
+      "status": "framework",
+      "year": "2021"
+    }
+  ],
+  "contact": {
+    "name": "A Garden Of Small Machines",
+    "admired": "It makes small, careful models: Preferred Networks' PLaMo 3 Translate 0.8B and Sakana's TinySwallow-1.5B are open, and the copyright law gives them room to learn.",
+    "concern": "The frontier is rented from America, the largest domestic models are corporate, and a shrinking population is not a problem a chatbot solves."
+  },
+  "sources": [
+    "https://huggingface.co/SakanaAI",
+    "https://sakana.ai",
+    "https://www.preferred.jp/en/",
+    "https://www.japaneselawtranslation.go.jp/en/laws/view/4232"
+  ]
+}

@@ -1,0 +1,641 @@
+{
+  "country": "au",
+  "checked": "2026-11-30",
+  "sovereign_weighted_tflops_per_w": {
+    "value": 1.52,
+    "unit": "TFLOP/s per W",
+    "kind": "estimate",
+    "label": "Capacity-weighted estimated efficiency across Australian-owned and super-backed data centres",
+    "source": "Nothing Up Open AU Data Centre Registry",
+    "url": "https://github.com/Nothing-up/reach-data",
+    "checked": "2026-11-30"
+  },
+  "datacentres": [
+    {
+      "id": "nci_gadi",
+      "name": "NCI Australia (Gadi)",
+      "operator": "National Computational Infrastructure · ANU",
+      "suburb": "Acton · Canberra",
+      "state": "ACT",
+      "ownership": "au_sovereign",
+      "cooling": "direct_liquid",
+      "capacity_mw": {
+        "value": 4,
+        "unit": "MW",
+        "kind": "reported",
+        "label": "Current national research supercomputer hall (~120 next-gen GPUs against 3× demand)",
+        "source": "ACS Information Age (Oct 2026)",
+        "url": "https://ia.acs.org.au/article/2026/australia-s-top-supercomputer-may-see--closure--if-not-replaced.html",
+        "checked": "2026-11-30"
+      },
+      "pue": {
+        "value": 1.25,
+        "unit": "PUE",
+        "kind": "estimate",
+        "label": "Direct liquid-cooled HPC hall estimate (awaiting official annual PUE)",
+        "source": "NCI Australia / HPC benchmark estimate",
+        "url": "https://nci.org.au/",
+        "checked": "2026-11-30"
+      },
+      "tflops_per_w": {
+        "value": 1.1,
+        "unit": "TFLOP/s per W",
+        "kind": "estimate",
+        "label": "Mixed Cascade Lake CPU + limited GPU nodes (FP8/FP16 effective estimate)",
+        "source": "Nothing Up Efficiency Model (Estimate)",
+        "url": "https://github.com/Nothing-up/reach-data",
+        "checked": "2026-11-30"
+      },
+      "clean_ppa_note": "ACT 100% renewable electricity jurisdiction.",
+      "deals": [
+        {
+          "title": "NCRIS National Research Infrastructure Allocation",
+          "partner": "Australian Government · ANU · CSIRO · BoM",
+          "year": "2024–2026",
+          "summary": "Federal research compute backing weather, climate, and university AI workloads; replacement funding under review.",
+          "source_url": "https://nci.org.au/"
+        }
+      ],
+      "outreach": {
+        "contact_label": "NCI Australia Contact",
+        "contact_url": "https://nci.org.au/about-us/contact-us",
+        "email_hint": "help@nci.org.au"
+      }
+    },
+    {
+      "id": "cdc_hume_ec",
+      "name": "CDC Data Centres (Hume & Eastern Creek)",
+      "operator": "CDC Data Centres (CSC Super / Infratil)",
+      "suburb": "Hume ACT & Eastern Creek NSW",
+      "state": "ACT",
+      "ownership": "au_super_backed",
+      "cooling": "direct_liquid",
+      "capacity_mw": {
+        "value": 260,
+        "unit": "MW",
+        "kind": "reported",
+        "label": "Operating + committed Australian sovereign & PROTECTED government campus capacity",
+        "source": "Infratil / CDC Investor Briefings",
+        "url": "https://cdcdatacentres.com/",
+        "checked": "2026-11-30"
+      },
+      "pue": {
+        "value": 1.22,
+        "unit": "PUE",
+        "kind": "reported",
+        "label": "Closed-loop zero-water-consumption cooling design across new AI-ready halls",
+        "source": "CDC Sustainability Disclosures",
+        "url": "https://cdcdatacentres.com/sustainability/",
+        "checked": "2026-11-30"
+      },
+      "tflops_per_w": {
+        "value": 1.45,
+        "unit": "TFLOP/s per W",
+        "kind": "estimate",
+        "label": "High-density liquid-ready colocation halls; tenant GPU efficiency unverified",
+        "source": "Nothing Up Efficiency Model (Estimate)",
+        "url": "https://github.com/Nothing-up/reach-data",
+        "checked": "2026-11-30"
+      },
+      "clean_ppa_note": "ACT campuses on 100% renewable grid; NSW campuses contracting firm clean PPAs.",
+      "deals": [
+        {
+          "title": "Commonwealth Superannuation Corp (CSC) & Future Fund Backing",
+          "partner": "CSC · Future Fund · Infratil",
+          "year": "2024–2026",
+          "summary": "Australian sovereign & super institutional ownership funding PROTECTED-certified sovereign cloud halls.",
+          "source_url": "https://cdcdatacentres.com/"
+        },
+        {
+          "title": "Marsden Park & Brooklyn AI-Ready Expansion",
+          "partner": "CDC · NSW / VIC Grid Operators",
+          "year": "2025–2026",
+          "summary": "Multi-hundred-MW high-density expansion designed for direct liquid cooling.",
+          "source_url": "https://cdcdatacentres.com/"
+        }
+      ],
+      "outreach": {
+        "contact_label": "CDC Sustainability & Media",
+        "contact_url": "https://cdcdatacentres.com/contact/",
+        "email_hint": "info@cdcdatacentres.com"
+      }
+    },
+    {
+      "id": "pawsey_setonix",
+      "name": "Pawsey Supercomputing Centre (Setonix)",
+      "operator": "Pawsey · CSIRO & WA Universities",
+      "suburb": "Kensington · Perth",
+      "state": "WA",
+      "ownership": "au_sovereign",
+      "cooling": "direct_liquid",
+      "capacity_mw": {
+        "value": 3,
+        "unit": "MW",
+        "kind": "reported",
+        "label": "HPE Cray EX Setonix AMD Instinct MI250X GPU partition + geothermal cooling",
+        "source": "Pawsey Supercomputing Centre",
+        "url": "https://pawsey.org.au/systems/setonix/",
+        "checked": "2026-11-30"
+      },
+      "pue": {
+        "value": 1.18,
+        "unit": "PUE",
+        "kind": "reported",
+        "label": "Geothermal groundwater cooling + direct liquid-cooled Cray EX cabinets",
+        "source": "Pawsey Green500 / Sustainability",
+        "url": "https://pawsey.org.au/",
+        "checked": "2026-11-30"
+      },
+      "tflops_per_w": {
+        "value": 1.25,
+        "unit": "TFLOP/s per W",
+        "kind": "reported",
+        "label": "Green500-ranked AMD MI250X efficiency (FP16/FP64 HPC baseline)",
+        "source": "TOP500 / Green500 Setonix Filing",
+        "url": "https://top500.org/",
+        "checked": "2026-11-30"
+      },
+      "clean_ppa_note": "Groundwater cooling + WA renewable research campus integration.",
+      "deals": [
+        {
+          "title": "SKA Radio Astronomy & National AI Research Compute",
+          "partner": "CSIRO · Curtin · UWA · ECU · Murdoch",
+          "year": "2024–2026",
+          "summary": "Flagship Australian public supercomputer supporting radio astronomy, genomics, and sovereign AI research.",
+          "source_url": "https://pawsey.org.au/systems/setonix/"
+        }
+      ],
+      "outreach": {
+        "contact_label": "Pawsey Contact",
+        "contact_url": "https://pawsey.org.au/contact/",
+        "email_hint": "help@pawsey.org.au"
+      }
+    },
+    {
+      "id": "nextdc_p2",
+      "name": "NEXTDC P2 Perth",
+      "operator": "NEXTDC (ASX: NXT)",
+      "suburb": "East Perth · WA",
+      "state": "WA",
+      "ownership": "au_sovereign",
+      "cooling": "direct_liquid",
+      "capacity_mw": {
+        "value": 20,
+        "unit": "MW",
+        "kind": "official",
+        "label": "Tier IV sovereign colocation facility with direct subsea cable landing access",
+        "source": "NEXTDC Annual Report",
+        "url": "https://www.nextdc.com/data-centres/p2-perth-data-centre",
+        "checked": "2026-11-30"
+      },
+      "pue": {
+        "value": 1.28,
+        "unit": "PUE",
+        "kind": "reported",
+        "label": "NABERS 5-Star energy efficiency rated design across NEXTDC Gen-3 halls",
+        "source": "NEXTDC ESG / NABERS",
+        "url": "https://www.nextdc.com/about-us/sustainability",
+        "checked": "2026-11-30"
+      },
+      "tflops_per_w": {
+        "value": 1.35,
+        "unit": "TFLOP/s per W",
+        "kind": "estimate",
+        "label": "Colocation estimate pending official tenant AI rack TFLOP/s per W reporting",
+        "source": "Nothing Up Efficiency Model (Estimate)",
+        "url": "https://github.com/Nothing-up/reach-data",
+        "checked": "2026-11-30"
+      },
+      "clean_ppa_note": "Carbon-neutral certified corporate operations; WA clean PPA expansion underway.",
+      "deals": [
+        {
+          "title": "INDIGO / Oman-Australia Subsea Cable Interconnect",
+          "partner": "NEXTDC · Subsea Consortium",
+          "year": "2024–2026",
+          "summary": "Low-latency western gateway linking Perth directly to Singapore, Jakarta, and Europe.",
+          "source_url": "https://www.nextdc.com/data-centres/p2-perth-data-centre"
+        }
+      ],
+      "outreach": {
+        "contact_label": "NEXTDC Sustainability & IR",
+        "contact_url": "https://www.nextdc.com/contact-us",
+        "email_hint": "investorrelations@nextdc.com"
+      }
+    },
+    {
+      "id": "nextdc_m3",
+      "name": "NEXTDC M3 Melbourne",
+      "operator": "NEXTDC (ASX: NXT)",
+      "suburb": "West Footscray · VIC",
+      "state": "VIC",
+      "ownership": "au_sovereign",
+      "cooling": "direct_liquid",
+      "capacity_mw": {
+        "value": 150,
+        "unit": "MW",
+        "kind": "official",
+        "label": "Flagship hyperscale & AI Factory colocation campus in Melbourne West",
+        "source": "NEXTDC ASX Releases",
+        "url": "https://www.nextdc.com/data-centres/m3-melbourne-data-centre",
+        "checked": "2026-11-30"
+      },
+      "pue": {
+        "value": 1.25,
+        "unit": "PUE",
+        "kind": "reported",
+        "label": "High-density liquid-cooling-ready AI halls (NABERS-benchmarked design)",
+        "source": "NEXTDC ESG Report",
+        "url": "https://www.nextdc.com/about-us/sustainability",
+        "checked": "2026-11-30"
+      },
+      "tflops_per_w": {
+        "value": 1.6,
+        "unit": "TFLOP/s per W",
+        "kind": "estimate",
+        "label": "NVIDIA DGX-Ready liquid-cooled AI Factory halls (awaiting operator official metric)",
+        "source": "Nothing Up Efficiency Model (Estimate)",
+        "url": "https://github.com/Nothing-up/reach-data",
+        "checked": "2026-11-30"
+      },
+      "clean_ppa_note": "Connected to Victorian renewable zone; Scope 2 hourly clean matching still voluntary.",
+      "deals": [
+        {
+          "title": "NVIDIA AI Factory & Sovereign Cloud Partnership",
+          "partner": "NEXTDC · NVIDIA",
+          "year": "2024–2026",
+          "summary": "Certified AI Factory halls supporting liquid-cooled Blackwell-class racks on Australian-owned infrastructure.",
+          "source_url": "https://www.nextdc.com/news"
+        }
+      ],
+      "outreach": {
+        "contact_label": "NEXTDC Sustainability & IR",
+        "contact_url": "https://www.nextdc.com/contact-us",
+        "email_hint": "investorrelations@nextdc.com"
+      }
+    },
+    {
+      "id": "firmus_tas",
+      "name": "Firmus Sustainable AI Factory",
+      "operator": "Firmus Technologies (AU)",
+      "suburb": "Launceston / Bell Bay · TAS",
+      "state": "TAS",
+      "ownership": "au_sovereign",
+      "cooling": "immersion",
+      "capacity_mw": {
+        "value": 40,
+        "unit": "MW",
+        "kind": "reported",
+        "label": "Immersion-cooled AI Factory pods on 100% hydro-powered Tasmanian grid (scaling toward 150+ MW)",
+        "source": "Firmus Technologies / Hydro Tasmania",
+        "url": "https://www.firmus.co/",
+        "checked": "2026-11-30"
+      },
+      "pue": {
+        "value": 1.05,
+        "unit": "PUE",
+        "kind": "reported",
+        "label": "Single-phase HyperCube immersion cooling claiming ~1.05 PUE and up to 50% energy reduction",
+        "source": "Firmus Technical Disclosures",
+        "url": "https://www.firmus.co/",
+        "checked": "2026-11-30"
+      },
+      "tflops_per_w": {
+        "value": 2.15,
+        "unit": "TFLOP/s per W",
+        "kind": "estimate",
+        "label": "Highest estimated AU facility efficiency due to 1.05 PUE immersion cooling + modern GPUs",
+        "source": "Nothing Up Efficiency Model (Estimate)",
+        "url": "https://github.com/Nothing-up/reach-data",
+        "checked": "2026-11-30"
+      },
+      "clean_ppa_note": "100% Hydro Tasmania renewable electricity + zero potable water cooling.",
+      "deals": [
+        {
+          "title": "Sustainable Metal Cloud (SMC) & Tasmanian AI Factory",
+          "partner": "Firmus · ST Telemedia · Hydro Tasmania",
+          "year": "2024–2026",
+          "summary": "Immersion-cooled sovereign AI compute clusters designed specifically to maximise FLOPs per watt.",
+          "source_url": "https://www.firmus.co/"
+        }
+      ],
+      "outreach": {
+        "contact_label": "Firmus Technologies Contact",
+        "contact_url": "https://www.firmus.co/contact",
+        "email_hint": "hello@firmus.co"
+      }
+    },
+    {
+      "id": "nextdc_s3_s4",
+      "name": "NEXTDC S3 & S4 Sydney",
+      "operator": "NEXTDC (ASX: NXT)",
+      "suburb": "Artarmon & Horsley Park · NSW",
+      "state": "NSW",
+      "ownership": "au_sovereign",
+      "cooling": "direct_liquid",
+      "capacity_mw": {
+        "value": 380,
+        "unit": "MW",
+        "kind": "official",
+        "label": "S3 (80 MW) + S4 Western Sydney (300 MW planned) Australian-listed sovereign campuses",
+        "source": "NEXTDC ASX Filings",
+        "url": "https://www.nextdc.com/data-centres/s3-sydney-data-centre",
+        "checked": "2026-11-30"
+      },
+      "pue": {
+        "value": 1.26,
+        "unit": "PUE",
+        "kind": "reported",
+        "label": "Target Gen-3 liquid-ready PUE; actual load-weighted PUE not publicly audited quarterly",
+        "source": "NEXTDC Sustainability",
+        "url": "https://www.nextdc.com/about-us/sustainability",
+        "checked": "2026-11-30"
+      },
+      "tflops_per_w": {
+        "value": 1.5,
+        "unit": "TFLOP/s per W",
+        "kind": "estimate",
+        "label": "Estimated AI-ready hall efficiency pending operator official TFLOP/s per W submission",
+        "source": "Nothing Up Efficiency Model (Estimate)",
+        "url": "https://github.com/Nothing-up/reach-data",
+        "checked": "2026-11-30"
+      },
+      "clean_ppa_note": "NSW grid (~40% coal today) — requires new Clean PPAs to avoid extending Eraring.",
+      "deals": [
+        {
+          "title": "Horsley Park S4 300 MW Land & Power Acquisition",
+          "partner": "NEXTDC · Transgrid Corridor",
+          "year": "2024–2026",
+          "summary": "Major Western Sydney sovereign expansion site competing for Kemps Creek 500 kV substation headroom.",
+          "source_url": "https://www.nextdc.com/news"
+        }
+      ],
+      "outreach": {
+        "contact_label": "NEXTDC Sustainability & IR",
+        "contact_url": "https://www.nextdc.com/contact-us",
+        "email_hint": "investorrelations@nextdc.com"
+      }
+    },
+    {
+      "id": "adelaide_clean_dc",
+      "name": "Adelaide Clean Compute Hub (A1 / CDC)",
+      "operator": "NEXTDC A1 & CDC Adelaide (AU)",
+      "suburb": "Mawson Lakes / CBD · SA",
+      "state": "SA",
+      "ownership": "au_super_backed",
+      "cooling": "direct_liquid",
+      "capacity_mw": {
+        "value": 35,
+        "unit": "MW",
+        "kind": "reported",
+        "label": "South Australian colocation & defence-adjacent AI compute capacity on >70% renewable grid",
+        "source": "SA Government / NEXTDC / CDC",
+        "url": "https://www.nextdc.com/data-centres/a1-adelaide-data-centre",
+        "checked": "2026-11-30"
+      },
+      "pue": {
+        "value": 1.27,
+        "unit": "PUE",
+        "kind": "estimate",
+        "label": "Estimated modern SA facility PUE pending official disclosure",
+        "source": "Nothing Up Efficiency Model (Estimate)",
+        "url": "https://github.com/Nothing-up/reach-data",
+        "checked": "2026-11-30"
+      },
+      "tflops_per_w": {
+        "value": 1.4,
+        "unit": "TFLOP/s per W",
+        "kind": "estimate",
+        "label": "High-clean-grid regional cluster estimate",
+        "source": "Nothing Up Efficiency Model (Estimate)",
+        "url": "https://github.com/Nothing-up/reach-data",
+        "checked": "2026-11-30"
+      },
+      "clean_ppa_note": "South Australia already runs >70% wind + solar with grid-forming big batteries.",
+      "deals": [
+        {
+          "title": "Lot Fourteen & Defence / Space Sovereign Cloud",
+          "partner": "SA Government · Australian Defence Industry",
+          "year": "2025–2026",
+          "summary": "Regional sovereign hosting leveraging South Australia’s world-leading renewable grid share.",
+          "source_url": "https://www.nextdc.com/data-centres/a1-adelaide-data-centre"
+        }
+      ],
+      "outreach": {
+        "contact_label": "NEXTDC / SA Digital Contact",
+        "contact_url": "https://www.nextdc.com/contact-us",
+        "email_hint": "investorrelations@nextdc.com"
+      }
+    },
+    {
+      "id": "nextdc_b2_b3",
+      "name": "NEXTDC B2 & SC1 (South East QLD)",
+      "operator": "NEXTDC (ASX: NXT)",
+      "suburb": "Fortitude Valley & Sunshine Coast · QLD",
+      "state": "QLD",
+      "ownership": "au_sovereign",
+      "cooling": "direct_liquid",
+      "capacity_mw": {
+        "value": 65,
+        "unit": "MW",
+        "kind": "official",
+        "label": "Brisbane B2 + Sunshine Coast SC1 subsea cable landing & planned B3 sovereign capacity",
+        "source": "NEXTDC ASX Releases",
+        "url": "https://www.nextdc.com/data-centres/b2-brisbane-data-centre",
+        "checked": "2026-11-30"
+      },
+      "pue": {
+        "value": 1.27,
+        "unit": "PUE",
+        "kind": "reported",
+        "label": "NABERS 5-Star Tier IV Brisbane facility with liquid-cooling-ready AI expansion",
+        "source": "NEXTDC ESG / Sustainability",
+        "url": "https://www.nextdc.com/about-us/sustainability",
+        "checked": "2026-11-30"
+      },
+      "tflops_per_w": {
+        "value": 1.45,
+        "unit": "TFLOP/s per W",
+        "kind": "estimate",
+        "label": "Estimated SEQ sovereign AI rack efficiency pending operator official figures",
+        "source": "Nothing Up Efficiency Model (Estimate)",
+        "url": "https://github.com/Nothing-up/reach-data",
+        "checked": "2026-11-30"
+      },
+      "clean_ppa_note": "Connected to Queensland Renewable Energy Zones (solar + pumped hydro + BESS pipeline).",
+      "deals": [
+        {
+          "title": "Sunshine Coast International Subsea Cable Landing (SC1)",
+          "partner": "NEXTDC · RTI Connectivity · Sunshine Coast Council",
+          "year": "2024–2026",
+          "summary": "Direct low-latency subsea gateway from South East Queensland to Japan, Guam, and Asia bypassing Sydney bottlenecks.",
+          "source_url": "https://www.nextdc.com/data-centres/sc1-sunshine-coast-data-centre"
+        }
+      ],
+      "outreach": {
+        "contact_label": "NEXTDC QLD & Sustainability",
+        "contact_url": "https://www.nextdc.com/contact-us",
+        "email_hint": "investorrelations@nextdc.com"
+      }
+    },
+    {
+      "id": "airtrunk_bne1",
+      "name": "Brisbane Hyperscale & Cloud Hub (SEQ)",
+      "operator": "AirTrunk / Equinix / Cloud Tenants (SEQ)",
+      "suburb": "Brisbane & Ipswich Corridor · QLD",
+      "state": "QLD",
+      "ownership": "foreign_us_cloud_act",
+      "cooling": "air",
+      "capacity_mw": {
+        "value": 120,
+        "unit": "MW",
+        "kind": "estimate",
+        "label": "Operating & planned commercial/hyperscale colocation footprint across South East Queensland",
+        "source": "Industry DC Tracker / QLD Planning Filings",
+        "url": "https://github.com/Nothing-up/reach-data",
+        "checked": "2026-11-30"
+      },
+      "pue": {
+        "value": 1.25,
+        "unit": "PUE",
+        "kind": "estimate",
+        "label": "Estimated subtropical SEQ cooling PUE pending site-level operator disclosure",
+        "source": "Nothing Up Efficiency Model (Estimate)",
+        "url": "https://github.com/Nothing-up/reach-data",
+        "checked": "2026-11-30"
+      },
+      "tflops_per_w": {
+        "value": 1.35,
+        "unit": "TFLOP/s per W",
+        "kind": "estimate",
+        "label": "Mixed enterprise & foreign cloud workloads across SEQ corridor",
+        "source": "Nothing Up Efficiency Model (Estimate)",
+        "url": "https://github.com/Nothing-up/reach-data",
+        "checked": "2026-11-30"
+      },
+      "clean_ppa_note": "Queensland grid remains coal-heavy (~65%) — rapid SEQ DC growth requires matching solar + BESS PPAs.",
+      "deals": [
+        {
+          "title": "South East Queensland 2032 Digital & Cloud Corridor",
+          "partner": "Hyperscale & Colocation Developers · QLD Grid",
+          "year": "2025–2026",
+          "summary": "Multi-site SEQ data-centre expansion ahead of 2032 Brisbane Games and regional AI demand.",
+          "source_url": "https://www.statedevelopment.qld.gov.au/"
+        }
+      ],
+      "outreach": {
+        "contact_label": "SEQ Operator Sustainability Contact",
+        "contact_url": "https://airtrunk.com/contact/",
+        "email_hint": "sustainability@airtrunk.com"
+      }
+    },
+    {
+      "id": "airtrunk_syd_mel",
+      "name": "AirTrunk SYD1–3 & MEL1",
+      "operator": "AirTrunk (Blackstone / CPP Investments)",
+      "suburb": "Huntingwood NSW & Derrimut VIC",
+      "state": "NSW",
+      "ownership": "foreign_us_cloud_act",
+      "cooling": "air",
+      "capacity_mw": {
+        "value": 550,
+        "unit": "MW",
+        "kind": "reported",
+        "label": "Largest hyperscale campus portfolio in Australia (predominantly leased to US cloud tenants)",
+        "source": "AirTrunk / Blackstone A$24B Acquisition (2024)",
+        "url": "https://airtrunk.com/",
+        "checked": "2026-11-30"
+      },
+      "pue": {
+        "value": 1.22,
+        "unit": "PUE",
+        "kind": "reported",
+        "label": "Reported design PUE across hyperscale halls; tenant FLOPs/W undisclosed",
+        "source": "AirTrunk Sustainability Report",
+        "url": "https://airtrunk.com/sustainability/",
+        "checked": "2026-11-30"
+      },
+      "tflops_per_w": {
+        "value": 1.3,
+        "unit": "TFLOP/s per W",
+        "kind": "estimate",
+        "label": "Mixed general cloud + AI racks; foreign-owned hyperscaler tenant workloads",
+        "source": "Nothing Up Efficiency Model (Estimate)",
+        "url": "https://github.com/Nothing-up/reach-data",
+        "checked": "2026-11-30"
+      },
+      "clean_ppa_note": "Corporate PPA announcements, but large Western Sydney load draws on NSW coal-backed grid.",
+      "deals": [
+        {
+          "title": "A$24B Blackstone & CPP Investments Acquisition",
+          "partner": "Blackstone · Canada Pension Plan Investments",
+          "year": "2024",
+          "summary": "Landmark foreign private-equity buyout of Australia’s largest hyperscale data-centre platform.",
+          "source_url": "https://airtrunk.com/"
+        }
+      ],
+      "outreach": {
+        "contact_label": "AirTrunk Sustainability Team",
+        "contact_url": "https://airtrunk.com/contact/",
+        "email_hint": "sustainability@airtrunk.com"
+      }
+    },
+    {
+      "id": "aws_azure_au",
+      "name": "AWS Eastern Creek & Azure Truganina",
+      "operator": "Amazon Web Services & Microsoft Azure (US)",
+      "suburb": "Eastern Creek NSW & Truganina VIC",
+      "state": "NSW",
+      "ownership": "foreign_us_cloud_act",
+      "cooling": "air",
+      "capacity_mw": {
+        "value": 650,
+        "unit": "MW",
+        "kind": "estimate",
+        "label": "Combined estimated Australian hyperscaler footprint (subject to US CLOUD Act jurisdiction)",
+        "source": "Industry DC Tracker / Public Filings",
+        "url": "https://github.com/Nothing-up/reach-data",
+        "checked": "2026-11-30"
+      },
+      "pue": {
+        "value": 1.2,
+        "unit": "PUE",
+        "kind": "reported",
+        "label": "Global hyperscaler fleet PUE (~1.15–1.22); Australian site-level PUE & water use largely undisclosed",
+        "source": "AWS / Microsoft Sustainability Reports",
+        "url": "https://sustainability.aboutamazon.com/",
+        "checked": "2026-11-30"
+      },
+      "tflops_per_w": {
+        "value": 1.55,
+        "unit": "TFLOP/s per W",
+        "kind": "estimate",
+        "label": "Custom Trainium/GPU mix; closed-source telemetry with zero sovereign visibility",
+        "source": "Nothing Up Efficiency Model (Estimate)",
+        "url": "https://github.com/Nothing-up/reach-data",
+        "checked": "2026-11-30"
+      },
+      "clean_ppa_note": "Backed by partial regional PPAs; rapid AI expansion strains Kemps Creek & Sydenham substations.",
+      "deals": [
+        {
+          "title": "A$2B+ Australian Government Top-Secret Cloud Deal (AWS)",
+          "partner": "AWS · Australian Signals Directorate",
+          "year": "2024",
+          "summary": "10-year federal defence cloud contract illustrating deep US hyperscaler lock-in.",
+          "source_url": "https://www.asd.gov.au/"
+        },
+        {
+          "title": "Microsoft A$5B Australian Cloud & AI Expansion",
+          "partner": "Microsoft · Canberra",
+          "year": "2023–2026",
+          "summary": "Multi-year hyperscaler expansion across Sydney, Melbourne, and Canberra.",
+          "source_url": "https://news.microsoft.com/en-au/"
+        }
+      ],
+      "outreach": {
+        "contact_label": "AWS / Microsoft AU Public Policy",
+        "contact_url": "https://sustainability.aboutamazon.com/",
+        "email_hint": "aws-au-sustainability@amazon.com"
+      }
+    }
+  ]
+}

@@ -270,7 +270,7 @@ function Library({ initialPath = '/library' }: { initialPath?: string }) {
       <TabNav
         id="librarynav"
         ariaLabel="Library sections"
-        items={libraryTabs(heldView ? 'held-out' : sourcesView || sourceKey ? 'sources' : passportView ? null : 'books')}
+        items={libraryTabs(heldView ? 'held-out' : sourcesView || sourceKey ? 'sources' : null)}
       />
       {passportView ? <PassportBooks br={browse.data as unknown as BrowseShape | null} error={browse.error} />
         : heldView ? <HeldOut />

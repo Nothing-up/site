@@ -1,0 +1,33 @@
+name: Submit Official AU Data Centre Figures (PUE / TFLOPs per W / Deals)
+description: Data centre operators, researchers, and players can submit verified capacity, PUE, cooling, TFLOP/s per W, or major deal updates for datacentres/au.json.
+labels: ["au-datacentre", "efficiency"]
+body:
+  - type: input
+    id: facility
+    attributes:
+      label: Facility ID / Name
+      placeholder: "e.g. nextdc_m3 (NEXTDC M3 Melbourne) or a new Australian facility"
+    validations:
+      required: true
+  - type: input
+    id: pue
+    attributes:
+      label: Official / Audited PUE & Cooling Type
+      placeholder: "e.g. 1.18 PUE · direct liquid cooling"
+  - type: input
+    id: tflops_per_w
+    attributes:
+      label: Official / Measured TFLOP/s per Watt (with precision & workload note)
+      placeholder: "e.g. 2.4 TFLOP/s per W (FP8 training benchmark on liquid-cooled racks)"
+  - type: textarea
+    id: deals
+    attributes:
+      label: Major Deals, Clean PPAs, or Anchor Contracts
+      placeholder: "e.g. Clean PPA partner, capacity (MW), year, and public link"
+  - type: input
+    id: source_url
+    attributes:
+      label: Official Disclosure / Verification URL
+      placeholder: "https://..."
+    validations:
+      required: true

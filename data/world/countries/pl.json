@@ -1,0 +1,49 @@
+{
+  "cc": "pl",
+  "chips": "Design",
+  "models": "Open weights",
+  "blocs": [
+    "eu",
+    "nato"
+  ],
+  "dc_gw": {
+    "value": 0.8,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 20,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "coal": 60,
+    "gas": 10,
+    "wind": 12,
+    "solar": 8,
+    "biomass": 5,
+    "other": 5
+  },
+  "au_trade_agreements": [
+    {
+      "id": "eu_au_minerals_fta",
+      "short": "EU–AU Minerals MOU",
+      "status": "in_force",
+      "year": "2024 (FTA negotiating)"
+    }
+  ],
+  "contact": {
+    "name": "The Volunteer Fleet",
+    "admired": "Bielik is open, Polish and built by volunteers on donated compute — a language that would otherwise be a rounding error, with its own weights.",
+    "concern": "The compute is rented and the state arrived late; the best engineers are hired abroad."
+  },
+  "sources": []
+}

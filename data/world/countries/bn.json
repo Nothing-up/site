@@ -1,0 +1,61 @@
+{
+  "cc": "bn",
+  "chips": "Buys in",
+  "models": "None",
+  "blocs": [
+    "apec",
+    "commonwealth",
+    "asean",
+    "cptpp",
+    "rcep"
+  ],
+  "dc_gw": {
+    "value": 0.01,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 0,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "gas": 79,
+    "coal": 20,
+    "oil": 1
+  },
+  "au_trade_agreements": [
+    {
+      "id": "cptpp",
+      "short": "CPTPP",
+      "status": "in_force",
+      "year": "2018 (UK 2024)"
+    },
+    {
+      "id": "rcep",
+      "short": "RCEP",
+      "status": "in_force",
+      "year": "2022"
+    },
+    {
+      "id": "aanzfta",
+      "short": "AANZFTA",
+      "status": "in_force",
+      "year": "2010 (Upgraded 2025)"
+    }
+  ],
+  "contact": {
+    "name": "Quiet Money, Please",
+    "admired": "It funds its own modernisation and keeps the data at home: a digital ID, online services and a sovereign datacentre, in a country of half a million people.",
+    "concern": "Small, oil-funded and dependent on a handful of contractors; the AI is imported and the talent is thinner than the ambition."
+  },
+  "sources": []
+}

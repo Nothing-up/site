@@ -1,0 +1,1661 @@
+{
+  "country": "au",
+  "checked": "2026-11-30",
+  "cost_formula": "quadratic (n^2)",
+  "deal_threshold_pct": 80,
+  "scenarios": [
+    {
+      "treatyId": "us_au_minerals",
+      "leaderId": "trump",
+      "portraitKey": "leader_trump",
+      "name": "Donald Trump",
+      "role": "President of the United States · Washington",
+      "eyebrow": "QUADRATIC HAGGLING TABLE · US–AUSTRALIA CRITICAL MINERALS & AI COMPACT",
+      "borderTone": "bad",
+      "openingQuote": "“You want tariff relief, uncapped Blackwell GPUs, and onshore processing capital? Show me Pilbara lithium, US cloud alignment, and Australian super capital — otherwise I’m keeping the tariff lever pulled.”",
+      "startingCompromise": 32,
+      "startingPatience": 80,
+      "theyWant": [
+        {
+          "id": "pilbara_minerals",
+          "rank": 1,
+          "label": "Pilbara Lithium & Rare Earths",
+          "short": "Pilbara Lithium",
+          "partnerWeight": 18,
+          "pushbackAnger": 14,
+          "danger": "safe",
+          "dangerNote": "Flexible AU surplus — safe to concede in exchange for sovereign gains.",
+          "concedeMinerals": 1
+        },
+        {
+          "id": "aukus_basing",
+          "rank": 2,
+          "label": "Indo-Pacific Basing & AUKUS Subs",
+          "short": "Basing & AUKUS",
+          "partnerWeight": 14,
+          "pushbackAnger": 16,
+          "danger": "caution",
+          "dangerNote": "High strategic weight in Washington; costs diplomatic headroom if conceded.",
+          "concedeDiplomacy": 1
+        },
+        {
+          "id": "tech_stack_align",
+          "rank": 3,
+          "label": "US Tech-Stack Alignment (CLOUD Act)",
+          "short": "US Tech Stack",
+          "partnerWeight": 15,
+          "pushbackAnger": 12,
+          "danger": "high",
+          "dangerNote": "DANGER: Caving entrenches US hyperscaler hegemony & erodes citizens’ data rights. Push back!",
+          "concedeUsDepSpike": 6,
+          "concedeConsentDrop": 5,
+          "pushbackUsDepDrop": 2,
+          "pushbackConsentGain": 2
+        },
+        {
+          "id": "digital_rules",
+          "rank": 4,
+          "label": "No Digital Tax / No Local Compute Rule",
+          "short": "US Digital Rules",
+          "partnerWeight": 11,
+          "pushbackAnger": 10,
+          "danger": "high",
+          "dangerNote": "DANGER: Limits Australia’s right to mandate local sovereign compute & fair tax.",
+          "concedeUsDepSpike": 4,
+          "concedeConsentDrop": 3,
+          "pushbackUsDepDrop": 1,
+          "pushbackConsentGain": 1
+        },
+        {
+          "id": "au_super_capital",
+          "rank": 5,
+          "label": "AU Superannuation Capital Flowing North",
+          "short": "AU Super Capital",
+          "partnerWeight": 12,
+          "pushbackAnger": 9,
+          "danger": "high",
+          "dangerNote": "DANGER: Drains Australia’s A$4.1T super pool into US hyperscalers instead of local builds. Push back!",
+          "concedeBudget": 1.5,
+          "pushbackUsDepDrop": 1
+        }
+      ],
+      "auWants": [
+        {
+          "id": "tariff_exemptions",
+          "rank": 1,
+          "label": "Tariff Exemptions & Market Stability",
+          "short": "Tariff Relief",
+          "partnerResistance": 6,
+          "askAnger": 5,
+          "note": "Blocks 10–25% unilateral US tariffs on AU minerals & exports.",
+          "rewardUsDepDrop": 1,
+          "rewardBudgetGain": 0.5
+        },
+        {
+          "id": "tier1_gpu_quotas",
+          "rank": 2,
+          "label": "Tier-1 GPU & Non-Exclusive Fab Quotas",
+          "short": "Uncapped GPUs",
+          "partnerResistance": 8,
+          "askAnger": 7,
+          "note": "Guaranteed Blackwell/Rubin allocation outside US hyperscaler queues.",
+          "rewardUsDepDrop": 2,
+          "rewardTflopsGain": 0.15
+        },
+        {
+          "id": "onshore_processing",
+          "rank": 3,
+          "label": "Onshore Processing Capital (IRA / EXIM)",
+          "short": "Onshore Capital",
+          "partnerResistance": 7,
+          "askAnger": 5,
+          "note": "Funds WA/NT lithium & rare-earth refining onshore (+A$B).",
+          "rewardBudgetGain": 1
+        },
+        {
+          "id": "cloud_act_carveout",
+          "rank": 4,
+          "label": "Sovereign Data & CLOUD Act Carve-Out",
+          "short": "CLOUD Carve-Out",
+          "partnerResistance": 9,
+          "askAnger": 8,
+          "note": "Protects Australian public, health & First Nations data from US subpoenas.",
+          "rewardUsDepDrop": 2,
+          "rewardConsentGain": 3
+        },
+        {
+          "id": "aukus_itar_reform",
+          "rank": 5,
+          "label": "AUKUS Delivery & ITAR Tech Transfer",
+          "short": "ITAR Reform",
+          "partnerResistance": 7,
+          "askAnger": 6,
+          "note": "Cuts ITAR red tape on Australian AI & quantum firms under Pillar II.",
+          "rewardCorpusGain": 2,
+          "rewardUsDepDrop": 1
+        }
+      ],
+      "outsideOptions": [
+        {
+          "id": "french_sub_quote",
+          "label": "Request French Nuclear Sub Quote (Paris)",
+          "short": "French Sub Quote",
+          "compromiseBoost": 26,
+          "patienceHit": -45,
+          "boostsAuAskId": "aukus_itar_reform",
+          "auQuote": "Canberra quietly solicits a fresh Barracuda nuclear submarine quote from Paris.",
+          "counterQuote": "“Are you kidding me?! Calling Paris behind our back after AUKUS?! That’s a dangerous game, Canberra — you’ve got my attention, but one more stunt and I walk out of this room!”",
+          "blowUpQuote": "“French submarines?! Total disgrace! Talks are OVER. Keep your minerals, keep the tariffs, and good luck getting a single GPU rack out of Washington!”"
+        },
+        {
+          "id": "asml_rapidus_corridor",
+          "label": "Float Parallel ASML / Rapidus Corridor (NL/JP)",
+          "short": "NL/JP Silicon Corridor",
+          "compromiseBoost": 16,
+          "patienceHit": -20,
+          "boostsAuAskId": "tier1_gpu_quotas",
+          "auQuote": "Australia tables a parallel critical-minerals-for-lithography memorandum with The Hague & Tokyo.",
+          "counterQuote": "“Talking to the Dutch and Japanese about bypassing our cloud stack? Smart, I’ll give you that — makes me take your GPU quota ask seriously, though I don’t love it.”",
+          "blowUpQuote": "“Go buy your chips from Europe then! We’re done here — status quo stands!”"
+        },
+        {
+          "id": "firb_soci_review",
+          "label": "Invoke FIRB & SOCI Act Public Review",
+          "short": "FIRB / SOCI Review",
+          "compromiseBoost": 12,
+          "patienceHit": -14,
+          "boostsAuAskId": "cloud_act_carveout",
+          "auQuote": "Treasury signals foreign hyperscaler campuses face strict FIRB & SOCI Act sovereignty conditions.",
+          "counterQuote": "“Threatening AWS and Microsoft with national-security reviews? Fine — put real Pilbara lithium on the table and we’ll talk about your carve-out.”",
+          "blowUpQuote": "“Hostile regulation against American tech! This table is closed — no deal!”"
+        }
+      ],
+      "counterLevers": {
+        "tough": {
+          "label": "25% Tariff Threat & Blackwell Quota Hold",
+          "quote": "“Not enough Pilbara lithium on the table and you’re pushing back on my cloud stack? I’m keeping the 25% tariff threat and Blackwell quota hold pulled.”"
+        },
+        "anger": {
+          "label": "CLOUD Act & AUKUS Review Warning",
+          "quote": "“You’re testing my patience, Canberra. Push back on tech alignment AND super capital without giving me real minerals and I’ll walk!”"
+        },
+        "concede": {
+          "label": "Eases Tariff Threat · Opens IRA Terms",
+          "quote": "“Now we’re getting somewhere. That Pilbara supply is real — give me one more nudge and we can close a deal.”"
+        },
+        "dealReady": {
+          "label": "Sharpie Ready · Signs Upgraded Compact",
+          "quote": "“Alright, Canberra — tough negotiators, I respect that. Lock in the Pilbara lithium and I’ll sign off on your processing capital and carve-outs.”"
+        },
+        "blownUp": {
+          "label": "Walked Out · Status Quo Prevails",
+          "quote": "“This deal is DEAD! You pushed too far. Status quo prevails — tariffs stay on the table and Canberra gets nothing.”"
+        }
+      }
+    },
+    {
+      "treatyId": "cptpp_ch14",
+      "leaderId": "takaichi",
+      "portraitKey": "leader_takaichi",
+      "name": "Sanae Takaichi",
+      "role": "Prime Minister of Japan · CPTPP General Review Co-Chair",
+      "eyebrow": "QUADRATIC HAGGLING TABLE · CPTPP CHAPTER 14 (2026 GENERAL REVIEW)",
+      "borderTone": "warn",
+      "openingQuote": "“Chapter 14 protects cross-border cloud trade across eleven nations. Show Tokyo how Australia’s Sovereign Compute Carve-Out strengthens allied silicon supply.”",
+      "startingCompromise": 40,
+      "startingPatience": 88,
+      "theyWant": [
+        {
+          "id": "jp_minerals",
+          "rank": 1,
+          "label": "Pilbara Lithium & LNG Security",
+          "short": "Pilbara Lithium & LNG Security",
+          "partnerWeight": 17,
+          "pushbackAnger": 12,
+          "danger": "safe",
+          "dangerNote": "Reliable AU energy & mineral supply for Japanese industry.",
+          "concedeMinerals": 1,
+          "concedeBudget": 0,
+          "concedeDiplomacy": 0,
+          "concedeUsDepSpike": 0,
+          "concedeConsentDrop": 0,
+          "pushbackUsDepDrop": 0,
+          "pushbackConsentGain": 0
+        },
+        {
+          "id": "jp_data_flow",
+          "rank": 2,
+          "label": "Trusted Cross-Border Data Flow",
+          "short": "Trusted Cross-Border Data Flow",
+          "partnerWeight": 14,
+          "pushbackAnger": 11,
+          "danger": "caution",
+          "dangerNote": "Keep commercial data flowing while protecting sovereign workloads.",
+          "concedeMinerals": 0,
+          "concedeBudget": 0,
+          "concedeDiplomacy": 1,
+          "concedeUsDepSpike": 0,
+          "concedeConsentDrop": 0,
+          "pushbackUsDepDrop": 0,
+          "pushbackConsentGain": 0
+        },
+        {
+          "id": "jp_cloud_open",
+          "rank": 3,
+          "label": "Unrestricted Foreign Cloud Entry",
+          "short": "Unrestricted Foreign Cloud Entry",
+          "partnerWeight": 13,
+          "pushbackAnger": 10,
+          "danger": "high",
+          "dangerNote": "DANGER: Undermines local sovereign compute mandates. Push back!",
+          "concedeMinerals": 0,
+          "concedeBudget": 0,
+          "concedeDiplomacy": 0,
+          "concedeUsDepSpike": 4,
+          "concedeConsentDrop": 3,
+          "pushbackUsDepDrop": 2,
+          "pushbackConsentGain": 1
+        },
+        {
+          "id": "jp_rapidus_cap",
+          "rank": 4,
+          "label": "Joint Rapidus Co-Investment",
+          "short": "Joint Rapidus Co-Investment",
+          "partnerWeight": 11,
+          "pushbackAnger": 9,
+          "danger": "caution",
+          "dangerNote": "Co-funding Hokkaido advanced fabs.",
+          "concedeMinerals": 0,
+          "concedeBudget": 0,
+          "concedeDiplomacy": 0,
+          "concedeUsDepSpike": 0,
+          "concedeConsentDrop": 0,
+          "pushbackUsDepDrop": 0,
+          "pushbackConsentGain": 0
+        },
+        {
+          "id": "jp_standards",
+          "rank": 5,
+          "label": "Mutual AI Compliance Rules",
+          "short": "Mutual AI Compliance Rules",
+          "partnerWeight": 10,
+          "pushbackAnger": 8,
+          "danger": "safe",
+          "dangerNote": "Harmonised safety and audit standards.",
+          "concedeMinerals": 0,
+          "concedeBudget": 0,
+          "concedeDiplomacy": 0,
+          "concedeUsDepSpike": 0,
+          "concedeConsentDrop": 0,
+          "pushbackUsDepDrop": 0,
+          "pushbackConsentGain": 0
+        }
+      ],
+      "auWants": [
+        {
+          "id": "au_local_compute",
+          "rank": 1,
+          "label": "Sovereign Compute Carve-Out",
+          "short": "Sovereign Compute Carve-Out",
+          "partnerResistance": 6,
+          "askAnger": 5,
+          "note": "Legal right to mandate onshore sovereign AI facilities.",
+          "rewardUsDepDrop": 1,
+          "rewardBudgetGain": 0,
+          "rewardConsentGain": 0,
+          "rewardTflopsGain": 0,
+          "rewardCorpusGain": 0
+        },
+        {
+          "id": "au_photoresist",
+          "rank": 2,
+          "label": "Photoresist & Wafer Access",
+          "short": "Photoresist & Wafer Access",
+          "partnerResistance": 7,
+          "askAnger": 6,
+          "note": "Direct Japanese fab tooling & chemical supply.",
+          "rewardUsDepDrop": 1,
+          "rewardBudgetGain": 0,
+          "rewardConsentGain": 0,
+          "rewardTflopsGain": 0.12,
+          "rewardCorpusGain": 0
+        },
+        {
+          "id": "au_osat_subsea",
+          "rank": 3,
+          "label": "CPTPP OSAT & Subsea Corridor",
+          "short": "CPTPP OSAT & Subsea Corridor",
+          "partnerResistance": 8,
+          "askAnger": 5,
+          "note": "Diversified packaging and subsea cable links.",
+          "rewardUsDepDrop": 1,
+          "rewardBudgetGain": 0.8,
+          "rewardConsentGain": 0,
+          "rewardTflopsGain": 0,
+          "rewardCorpusGain": 0
+        },
+        {
+          "id": "au_provenance",
+          "rank": 4,
+          "label": "Copyright & Provenance Clause",
+          "short": "Copyright & Provenance Clause",
+          "partnerResistance": 6,
+          "askAnger": 6,
+          "note": "Protects Australia’s Oct 2025 copyright-consent rule.",
+          "rewardUsDepDrop": 2,
+          "rewardBudgetGain": 0,
+          "rewardConsentGain": 2,
+          "rewardTflopsGain": 0,
+          "rewardCorpusGain": 0
+        },
+        {
+          "id": "au_open_evals",
+          "rank": 5,
+          "label": "Open-Weight Safety Exchange",
+          "short": "Open-Weight Safety Exchange",
+          "partnerResistance": 7,
+          "askAnger": 5,
+          "note": "Shared open-weight research & benchmarks.",
+          "rewardUsDepDrop": 2,
+          "rewardBudgetGain": 0,
+          "rewardConsentGain": 0,
+          "rewardTflopsGain": 0,
+          "rewardCorpusGain": 2
+        }
+      ],
+      "outsideOptions": [
+        {
+          "id": "rcep_pivot",
+          "label": "Prioritise RCEP Ch.12 Track",
+          "short": "Prioritise RCEP Ch.12 Track",
+          "compromiseBoost": 18,
+          "patienceHit": -22,
+          "boostsAuAskId": "au_local_compute",
+          "auQuote": "Canberra tables outside option: Prioritise RCEP Ch.12 Track.",
+          "counterQuote": "“Moving compute standards through RCEP instead? Tokyo hears you — let’s settle Ch.14 here.”",
+          "blowUpQuote": "“CPTPP consensus has broken down — the 2018 Chapter 14 text remains unchanged.”"
+        },
+        {
+          "id": "eu_ai_act_align",
+          "label": "Align with EU AI Act Standards",
+          "short": "Align with EU AI Act Standards",
+          "compromiseBoost": 14,
+          "patienceHit": -15,
+          "boostsAuAskId": "au_photoresist",
+          "auQuote": "Canberra tables outside option: Align with EU AI Act Standards.",
+          "counterQuote": "“European provenance rules would reshape regional trade — let’s find a CPTPP middle ground.”",
+          "blowUpQuote": "“CPTPP consensus has broken down — the 2018 Chapter 14 text remains unchanged.”"
+        }
+      ],
+      "counterLevers": {
+        "tough": {
+          "label": "Holds Back Key Clause",
+          "quote": "“We need clearer Australian commitments before signing off on sovereign carve-outs.”"
+        },
+        "anger": {
+          "label": "Negotiation Friction Rising",
+          "quote": "“Pushing back across the board without offering mineral or diplomatic flexibility risks collapsing these talks.”"
+        },
+        "concede": {
+          "label": "Drafts Compromise Text",
+          "quote": "“Constructive — that moves the text meaningfully closer to signature.”"
+        },
+        "dealReady": {
+          "label": "Ready to Sign",
+          "quote": "“Agreed. Japan co-sponsors Australia’s Sovereign Compute & Provenance Carve-Out under CPTPP Chapter 14.”"
+        },
+        "blownUp": {
+          "label": "Talks Collapsed · Status Quo Prevails",
+          "quote": "“CPTPP consensus has broken down — the 2018 Chapter 14 text remains unchanged.”"
+        }
+      }
+    },
+    {
+      "treatyId": "rcep_ch12",
+      "leaderId": "xi",
+      "portraitKey": "leader_xi",
+      "name": "Xi Jinping",
+      "role": "President of China · RCEP Silicon & Refining Table",
+      "eyebrow": "QUADRATIC HAGGLING TABLE · RCEP CHAPTER 12 SILICON CORRIDOR",
+      "borderTone": "warn",
+      "openingQuote": "“Ninety percent of Pilbara spodumene still sails to our refineries. Balance your requests for regional HBM and wafer corridors with steady Australian supply.”",
+      "startingCompromise": 36,
+      "startingPatience": 82,
+      "theyWant": [
+        {
+          "id": "cn_spodumene",
+          "rank": 1,
+          "label": "Pilbara Spodumene & Iron Ore",
+          "short": "Pilbara Spodumene & Iron Ore",
+          "partnerWeight": 17,
+          "pushbackAnger": 12,
+          "danger": "safe",
+          "dangerNote": "Australia’s core mineral export leverage.",
+          "concedeMinerals": 1,
+          "concedeBudget": 0,
+          "concedeDiplomacy": 0,
+          "concedeUsDepSpike": 0,
+          "concedeConsentDrop": 0,
+          "pushbackUsDepDrop": 0,
+          "pushbackConsentGain": 0
+        },
+        {
+          "id": "cn_no_decouple",
+          "rank": 2,
+          "label": "No Blanket Tech Decoupling",
+          "short": "No Blanket Tech Decoupling",
+          "partnerWeight": 14,
+          "pushbackAnger": 11,
+          "danger": "caution",
+          "dangerNote": "Keeps open-weight & clean-grid trade open.",
+          "concedeMinerals": 0,
+          "concedeBudget": 0,
+          "concedeDiplomacy": 1,
+          "concedeUsDepSpike": 0,
+          "concedeConsentDrop": 0,
+          "pushbackUsDepDrop": 0,
+          "pushbackConsentGain": 0
+        },
+        {
+          "id": "cn_refining_lock",
+          "rank": 3,
+          "label": "Exclusive Raw-Ore Refining Lock",
+          "short": "Exclusive Raw-Ore Refining Lock",
+          "partnerWeight": 13,
+          "pushbackAnger": 10,
+          "danger": "high",
+          "dangerNote": "DANGER: Locks Australia into digging & shipping raw ore forever. Push back!",
+          "concedeMinerals": 0,
+          "concedeBudget": 0,
+          "concedeDiplomacy": 0,
+          "concedeUsDepSpike": 4,
+          "concedeConsentDrop": 3,
+          "pushbackUsDepDrop": 2,
+          "pushbackConsentGain": 1
+        },
+        {
+          "id": "cn_grid_bess",
+          "rank": 4,
+          "label": "LFP Grid Battery Market Access",
+          "short": "LFP Grid Battery Market Access",
+          "partnerWeight": 11,
+          "pushbackAnger": 9,
+          "danger": "safe",
+          "dangerNote": "Accelerates AU clean grid buildout.",
+          "concedeMinerals": 0,
+          "concedeBudget": 0,
+          "concedeDiplomacy": 0,
+          "concedeUsDepSpike": 0,
+          "concedeConsentDrop": 0,
+          "pushbackUsDepDrop": 0,
+          "pushbackConsentGain": 0
+        },
+        {
+          "id": "cn_ev_access",
+          "rank": 5,
+          "label": "Open Clean-Tech & EV Tariffs",
+          "short": "Open Clean-Tech & EV Tariffs",
+          "partnerWeight": 10,
+          "pushbackAnger": 8,
+          "danger": "caution",
+          "dangerNote": "Trade-off with local manufacturing policy.",
+          "concedeMinerals": 0,
+          "concedeBudget": 0,
+          "concedeDiplomacy": 0,
+          "concedeUsDepSpike": 0,
+          "concedeConsentDrop": 0,
+          "pushbackUsDepDrop": 0,
+          "pushbackConsentGain": 0
+        }
+      ],
+      "auWants": [
+        {
+          "id": "au_hbm_corridor",
+          "rank": 1,
+          "label": "Korea–Japan–ASEAN HBM Corridor",
+          "short": "Korea–Japan–ASEAN HBM Corridor",
+          "partnerResistance": 6,
+          "askAnger": 5,
+          "note": "Locks in RCEP wafer & HBM memory allocations.",
+          "rewardUsDepDrop": 1,
+          "rewardBudgetGain": 0,
+          "rewardConsentGain": 0,
+          "rewardTflopsGain": 0,
+          "rewardCorpusGain": 0
+        },
+        {
+          "id": "au_no_coercion",
+          "rank": 2,
+          "label": "Anti-Coercion Trade Safeguard",
+          "short": "Anti-Coercion Trade Safeguard",
+          "partnerResistance": 7,
+          "askAnger": 6,
+          "note": "Protects AU exports from sudden customs freezes.",
+          "rewardUsDepDrop": 1,
+          "rewardBudgetGain": 0,
+          "rewardConsentGain": 0,
+          "rewardTflopsGain": 0.12,
+          "rewardCorpusGain": 0
+        },
+        {
+          "id": "au_lfp_supply",
+          "rank": 3,
+          "label": "Discounted Grid BESS Supply",
+          "short": "Discounted Grid BESS Supply",
+          "partnerResistance": 8,
+          "askAnger": 5,
+          "note": "Cuts cost of Australian clean firming projects.",
+          "rewardUsDepDrop": 1,
+          "rewardBudgetGain": 0.8,
+          "rewardConsentGain": 0,
+          "rewardTflopsGain": 0,
+          "rewardCorpusGain": 0
+        },
+        {
+          "id": "au_open_weights",
+          "rank": 4,
+          "label": "Open-Weight Model Interop",
+          "short": "Open-Weight Model Interop",
+          "partnerResistance": 6,
+          "askAnger": 6,
+          "note": "Auditable open-weight research exchange.",
+          "rewardUsDepDrop": 2,
+          "rewardBudgetGain": 0,
+          "rewardConsentGain": 2,
+          "rewardTflopsGain": 0,
+          "rewardCorpusGain": 0
+        },
+        {
+          "id": "au_local_refine",
+          "rank": 5,
+          "label": "Onshore Refining Non-Interference",
+          "short": "Onshore Refining Non-Interference",
+          "partnerResistance": 7,
+          "askAnger": 5,
+          "note": "Preserves AU right to refine lithium onshore.",
+          "rewardUsDepDrop": 2,
+          "rewardBudgetGain": 0,
+          "rewardConsentGain": 0,
+          "rewardTflopsGain": 0,
+          "rewardCorpusGain": 2
+        }
+      ],
+      "outsideOptions": [
+        {
+          "id": "quad_minerals_bypass",
+          "label": "Divert Ore to Quad Refineries",
+          "short": "Divert Ore to Quad Refineries",
+          "compromiseBoost": 20,
+          "patienceHit": -28,
+          "boostsAuAskId": "au_hbm_corridor",
+          "auQuote": "Canberra tables outside option: Divert Ore to Quad Refineries.",
+          "counterQuote": "“Routing Pilbara supply through Quad refineries is a bold threat — let’s negotiate seriously.”",
+          "blowUpQuote": "“Talks have stalled. RCEP Chapter 12 remains at baseline — refining bottlenecks persist.”"
+        },
+        {
+          "id": "eu_green_metals",
+          "label": "Sign EU Green-Metals Pact",
+          "short": "Sign EU Green-Metals Pact",
+          "compromiseBoost": 14,
+          "patienceHit": -18,
+          "boostsAuAskId": "au_no_coercion",
+          "auQuote": "Canberra tables outside option: Sign EU Green-Metals Pact.",
+          "counterQuote": "“Europe wants your lithium too — Beijing will adjust terms to keep trade flowing.”",
+          "blowUpQuote": "“Talks have stalled. RCEP Chapter 12 remains at baseline — refining bottlenecks persist.”"
+        }
+      ],
+      "counterLevers": {
+        "tough": {
+          "label": "Holds Back Key Clause",
+          "quote": "“We need clearer Australian commitments before signing off on sovereign carve-outs.”"
+        },
+        "anger": {
+          "label": "Negotiation Friction Rising",
+          "quote": "“Pushing back across the board without offering mineral or diplomatic flexibility risks collapsing these talks.”"
+        },
+        "concede": {
+          "label": "Drafts Compromise Text",
+          "quote": "“Constructive — that moves the text meaningfully closer to signature.”"
+        },
+        "dealReady": {
+          "label": "Ready to Sign",
+          "quote": "“Pragmatic. RCEP Chapter 12 is upgraded — Australia secures Indo-Pacific HBM and wafer corridor access.”"
+        },
+        "blownUp": {
+          "label": "Talks Collapsed · Status Quo Prevails",
+          "quote": "“Talks have stalled. RCEP Chapter 12 remains at baseline — refining bottlenecks persist.”"
+        }
+      }
+    },
+    {
+      "treatyId": "quad_tech",
+      "leaderId": "modi",
+      "portraitKey": "leader_modi",
+      "name": "Narendra Modi",
+      "role": "Prime Minister of India · Quad Technology Dialogue",
+      "eyebrow": "QUADRATIC HAGGLING TABLE · QUAD TECH & CRITICAL MINERALS PACT",
+      "borderTone": "cyan",
+      "openingQuote": "“India and Australia share the same goal: a sovereign third corridor across the Indian Ocean. Let’s balance minerals, open models, and subsea cables.”",
+      "startingCompromise": 44,
+      "startingPatience": 90,
+      "theyWant": [
+        {
+          "id": "in_lithium",
+          "rank": 1,
+          "label": "Zero-Tariff Pilbara Lithium",
+          "short": "Zero-Tariff Pilbara Lithium",
+          "partnerWeight": 17,
+          "pushbackAnger": 12,
+          "danger": "safe",
+          "dangerNote": "Strengthens AI-ECTA & Indian battery manufacturing.",
+          "concedeMinerals": 1,
+          "concedeBudget": 0,
+          "concedeDiplomacy": 0,
+          "concedeUsDepSpike": 0,
+          "concedeConsentDrop": 0,
+          "pushbackUsDepDrop": 0,
+          "pushbackConsentGain": 0
+        },
+        {
+          "id": "in_talent",
+          "rank": 2,
+          "label": "AI Engineering Mobility Visas",
+          "short": "AI Engineering Mobility Visas",
+          "partnerWeight": 14,
+          "pushbackAnger": 11,
+          "danger": "safe",
+          "dangerNote": "Pools Indian and Australian AI engineering talent.",
+          "concedeMinerals": 0,
+          "concedeBudget": 0,
+          "concedeDiplomacy": 1,
+          "concedeUsDepSpike": 0,
+          "concedeConsentDrop": 0,
+          "pushbackUsDepDrop": 0,
+          "pushbackConsentGain": 0
+        },
+        {
+          "id": "in_dpi_align",
+          "rank": 3,
+          "label": "Shared Digital Public Infra",
+          "short": "Shared Digital Public Infra",
+          "partnerWeight": 13,
+          "pushbackAnger": 10,
+          "danger": "safe",
+          "dangerNote": "Open-source civic tech interoperability.",
+          "concedeMinerals": 0,
+          "concedeBudget": 0,
+          "concedeDiplomacy": 0,
+          "concedeUsDepSpike": 0,
+          "concedeConsentDrop": 0,
+          "pushbackUsDepDrop": 0,
+          "pushbackConsentGain": 0
+        },
+        {
+          "id": "in_us_cloud_mirror",
+          "rank": 4,
+          "label": "US-Led Quad Cloud Standard",
+          "short": "US-Led Quad Cloud Standard",
+          "partnerWeight": 11,
+          "pushbackAnger": 9,
+          "danger": "high",
+          "dangerNote": "DANGER: Pulls the Quad back into US hyperscaler lock-in. Push back!",
+          "concedeMinerals": 0,
+          "concedeBudget": 0,
+          "concedeDiplomacy": 0,
+          "concedeUsDepSpike": 4,
+          "concedeConsentDrop": 3,
+          "pushbackUsDepDrop": 2,
+          "pushbackConsentGain": 1
+        },
+        {
+          "id": "in_cofund",
+          "rank": 5,
+          "label": "Joint Subsea Cable Capital",
+          "short": "Joint Subsea Cable Capital",
+          "partnerWeight": 10,
+          "pushbackAnger": 8,
+          "danger": "caution",
+          "dangerNote": "Co-investing in Perth–Chennai fibre.",
+          "concedeMinerals": 0,
+          "concedeBudget": 0,
+          "concedeDiplomacy": 0,
+          "concedeUsDepSpike": 0,
+          "concedeConsentDrop": 0,
+          "pushbackUsDepDrop": 0,
+          "pushbackConsentGain": 0
+        }
+      ],
+      "auWants": [
+        {
+          "id": "au_jp_equip",
+          "rank": 1,
+          "label": "Japanese EUV & Fab Tooling",
+          "short": "Japanese EUV & Fab Tooling",
+          "partnerResistance": 6,
+          "askAnger": 5,
+          "note": "Unlocks equipment supply link via Quad partner Japan.",
+          "rewardUsDepDrop": 1,
+          "rewardBudgetGain": 0,
+          "rewardConsentGain": 0,
+          "rewardTflopsGain": 0,
+          "rewardCorpusGain": 0
+        },
+        {
+          "id": "au_open_commons",
+          "rank": 2,
+          "label": "Open-Weight Model Commons",
+          "short": "Open-Weight Model Commons",
+          "partnerResistance": 7,
+          "askAnger": 6,
+          "note": "Co-trains practical open models with Indian labs.",
+          "rewardUsDepDrop": 1,
+          "rewardBudgetGain": 0,
+          "rewardConsentGain": 0,
+          "rewardTflopsGain": 0.12,
+          "rewardCorpusGain": 0
+        },
+        {
+          "id": "au_perth_chennai",
+          "rank": 3,
+          "label": "Perth–Chennai Subsea Link",
+          "short": "Perth–Chennai Subsea Link",
+          "partnerResistance": 8,
+          "askAnger": 5,
+          "note": "Redundant Indian Ocean fibre corridor.",
+          "rewardUsDepDrop": 1,
+          "rewardBudgetGain": 0.8,
+          "rewardConsentGain": 0,
+          "rewardTflopsGain": 0,
+          "rewardCorpusGain": 0
+        },
+        {
+          "id": "au_consent_dpi",
+          "rank": 4,
+          "label": "Consented Civic Corpus Exchange",
+          "short": "Consented Civic Corpus Exchange",
+          "partnerResistance": 6,
+          "askAnger": 6,
+          "note": "Expands audited public datasets.",
+          "rewardUsDepDrop": 2,
+          "rewardBudgetGain": 0,
+          "rewardConsentGain": 2,
+          "rewardTflopsGain": 0,
+          "rewardCorpusGain": 0
+        },
+        {
+          "id": "au_mineral_value",
+          "rank": 5,
+          "label": "Joint Onshore Mineral Refining",
+          "short": "Joint Onshore Mineral Refining",
+          "partnerResistance": 7,
+          "askAnger": 5,
+          "note": "Shared critical-mineral processing outside monopolies.",
+          "rewardUsDepDrop": 2,
+          "rewardBudgetGain": 0,
+          "rewardConsentGain": 0,
+          "rewardTflopsGain": 0,
+          "rewardCorpusGain": 2
+        }
+      ],
+      "outsideOptions": [
+        {
+          "id": "asean_subsea_alt",
+          "label": "Route via ASEAN SADEA First",
+          "short": "Route via ASEAN SADEA First",
+          "compromiseBoost": 15,
+          "patienceHit": -18,
+          "boostsAuAskId": "au_jp_equip",
+          "auQuote": "Canberra tables outside option: Route via ASEAN SADEA First.",
+          "counterQuote": "“India wants the Indian Ocean corridor anchored in Perth — let’s move faster on Quad terms.”",
+          "blowUpQuote": "“Quad ministers could not reach consensus — high-level principles remain non-binding.”"
+        }
+      ],
+      "counterLevers": {
+        "tough": {
+          "label": "Holds Back Key Clause",
+          "quote": "“We need clearer Australian commitments before signing off on sovereign carve-outs.”"
+        },
+        "anger": {
+          "label": "Negotiation Friction Rising",
+          "quote": "“Pushing back across the board without offering mineral or diplomatic flexibility risks collapsing these talks.”"
+        },
+        "concede": {
+          "label": "Drafts Compromise Text",
+          "quote": "“Constructive — that moves the text meaningfully closer to signature.”"
+        },
+        "dealReady": {
+          "label": "Ready to Sign",
+          "quote": "“Done! The Quad Tech Pact unlocks sovereign equipment and open-weight research across our democracies.”"
+        },
+        "blownUp": {
+          "label": "Talks Collapsed · Status Quo Prevails",
+          "quote": "“Quad ministers could not reach consensus — high-level principles remain non-binding.”"
+        }
+      }
+    },
+    {
+      "treatyId": "aukus_p2",
+      "leaderId": "starmer",
+      "portraitKey": "leader_starmer",
+      "name": "Keir Starmer",
+      "role": "Prime Minister of the United Kingdom · Whitehall",
+      "eyebrow": "QUADRATIC HAGGLING TABLE · AUKUS PILLAR II SOVEREIGN RECIPROCITY",
+      "borderTone": "cyan",
+      "openingQuote": "“Whitehall backs onshore sovereign compute and UK AISI open-eval reciprocity, provided Canberra brings real diplomatic weight to align all three capitals.”",
+      "startingCompromise": 44,
+      "startingPatience": 90,
+      "theyWant": [
+        {
+          "id": "uk_minerals",
+          "rank": 1,
+          "label": "Allied Critical Minerals Supply",
+          "short": "Allied Critical Minerals Supply",
+          "partnerWeight": 17,
+          "pushbackAnger": 12,
+          "danger": "safe",
+          "dangerNote": "Resilient Commonwealth supply chain.",
+          "concedeMinerals": 1,
+          "concedeBudget": 0,
+          "concedeDiplomacy": 0,
+          "concedeUsDepSpike": 0,
+          "concedeConsentDrop": 0,
+          "pushbackUsDepDrop": 0,
+          "pushbackConsentGain": 0
+        },
+        {
+          "id": "uk_aisi_align",
+          "rank": 2,
+          "label": "UK AISI Safety Eval Alignment",
+          "short": "UK AISI Safety Eval Alignment",
+          "partnerWeight": 14,
+          "pushbackAnger": 11,
+          "danger": "safe",
+          "dangerNote": "Joint open safety testing.",
+          "concedeMinerals": 0,
+          "concedeBudget": 0,
+          "concedeDiplomacy": 1,
+          "concedeUsDepSpike": 0,
+          "concedeConsentDrop": 0,
+          "pushbackUsDepDrop": 0,
+          "pushbackConsentGain": 0
+        },
+        {
+          "id": "uk_us_cloud_def",
+          "rank": 3,
+          "label": "Proprietary US Defence Cloud",
+          "short": "Proprietary US Defence Cloud",
+          "partnerWeight": 13,
+          "pushbackAnger": 10,
+          "danger": "high",
+          "dangerNote": "DANGER: Locks Australian defence AI onto US-controlled weights. Push back!",
+          "concedeMinerals": 0,
+          "concedeBudget": 0,
+          "concedeDiplomacy": 0,
+          "concedeUsDepSpike": 4,
+          "concedeConsentDrop": 3,
+          "pushbackUsDepDrop": 2,
+          "pushbackConsentGain": 1
+        },
+        {
+          "id": "uk_ip_share",
+          "rank": 4,
+          "label": "Joint Quantum & Edge R&D",
+          "short": "Joint Quantum & Edge R&D",
+          "partnerWeight": 11,
+          "pushbackAnger": 9,
+          "danger": "caution",
+          "dangerNote": "Shared defence-tech IP framework.",
+          "concedeMinerals": 0,
+          "concedeBudget": 0,
+          "concedeDiplomacy": 0,
+          "concedeUsDepSpike": 0,
+          "concedeConsentDrop": 0,
+          "pushbackUsDepDrop": 0,
+          "pushbackConsentGain": 0
+        },
+        {
+          "id": "uk_cofund",
+          "rank": 5,
+          "label": "Pillar II Co-Investment",
+          "short": "Pillar II Co-Investment",
+          "partnerWeight": 10,
+          "pushbackAnger": 8,
+          "danger": "caution",
+          "dangerNote": "Joint R&D budget contribution.",
+          "concedeMinerals": 0,
+          "concedeBudget": 0,
+          "concedeDiplomacy": 0,
+          "concedeUsDepSpike": 0,
+          "concedeConsentDrop": 0,
+          "pushbackUsDepDrop": 0,
+          "pushbackConsentGain": 0
+        }
+      ],
+      "auWants": [
+        {
+          "id": "au_sovereign_keys",
+          "rank": 1,
+          "label": "Onshore Sovereign Key Guarantee",
+          "short": "Onshore Sovereign Key Guarantee",
+          "partnerResistance": 6,
+          "askAnger": 5,
+          "note": "All AUKUS AI workloads run on Australian-held keys.",
+          "rewardUsDepDrop": 1,
+          "rewardBudgetGain": 0,
+          "rewardConsentGain": 0,
+          "rewardTflopsGain": 0,
+          "rewardCorpusGain": 0
+        },
+        {
+          "id": "au_aisi_recip",
+          "rank": 2,
+          "label": "UK AISI Open-Eval Reciprocity",
+          "short": "UK AISI Open-Eval Reciprocity",
+          "partnerResistance": 7,
+          "askAnger": 6,
+          "note": "Unlocks open research link & safety benchmarks.",
+          "rewardUsDepDrop": 1,
+          "rewardBudgetGain": 0,
+          "rewardConsentGain": 0,
+          "rewardTflopsGain": 0.12,
+          "rewardCorpusGain": 0
+        },
+        {
+          "id": "au_itar_waiver",
+          "rank": 3,
+          "label": "Frictionless Export-Control Waiver",
+          "short": "Frictionless Export-Control Waiver",
+          "partnerResistance": 8,
+          "askAnger": 5,
+          "note": "Removes ITAR bottlenecks on AU labs.",
+          "rewardUsDepDrop": 1,
+          "rewardBudgetGain": 0.8,
+          "rewardConsentGain": 0,
+          "rewardTflopsGain": 0,
+          "rewardCorpusGain": 0
+        },
+        {
+          "id": "au_provenance_rec",
+          "rank": 4,
+          "label": "Provenance Act Recognition",
+          "short": "Provenance Act Recognition",
+          "partnerResistance": 6,
+          "askAnger": 6,
+          "note": "Aligns AUKUS with Australia’s consent law.",
+          "rewardUsDepDrop": 2,
+          "rewardBudgetGain": 0,
+          "rewardConsentGain": 2,
+          "rewardTflopsGain": 0,
+          "rewardCorpusGain": 0
+        },
+        {
+          "id": "au_arm_design",
+          "rank": 5,
+          "label": "ARM / Custom Silicon Access",
+          "short": "ARM / Custom Silicon Access",
+          "partnerResistance": 7,
+          "askAnger": 5,
+          "note": "Supports domestic edge-AI chip design.",
+          "rewardUsDepDrop": 2,
+          "rewardBudgetGain": 0,
+          "rewardConsentGain": 0,
+          "rewardTflopsGain": 0,
+          "rewardCorpusGain": 2
+        }
+      ],
+      "outsideOptions": [
+        {
+          "id": "eu_safety_coop",
+          "label": "Partner with EU AI Office First",
+          "short": "Partner with EU AI Office First",
+          "compromiseBoost": 16,
+          "patienceHit": -20,
+          "boostsAuAskId": "au_sovereign_keys",
+          "auQuote": "Canberra tables outside option: Partner with EU AI Office First.",
+          "counterQuote": "“London wants Canberra at the heart of AISI — let’s lock in sovereign key guarantees now.”",
+          "blowUpQuote": "“Pillar II talks adjourned without reform — defence AI stays tilted toward proprietary US clouds.”"
+        }
+      ],
+      "counterLevers": {
+        "tough": {
+          "label": "Holds Back Key Clause",
+          "quote": "“We need clearer Australian commitments before signing off on sovereign carve-outs.”"
+        },
+        "anger": {
+          "label": "Negotiation Friction Rising",
+          "quote": "“Pushing back across the board without offering mineral or diplomatic flexibility risks collapsing these talks.”"
+        },
+        "concede": {
+          "label": "Drafts Compromise Text",
+          "quote": "“Constructive — that moves the text meaningfully closer to signature.”"
+        },
+        "dealReady": {
+          "label": "Ready to Sign",
+          "quote": "“Agreed. AUKUS Pillar II now enshrines onshore sovereign compute and UK AISI reciprocity.”"
+        },
+        "blownUp": {
+          "label": "Talks Collapsed · Status Quo Prevails",
+          "quote": "“Pillar II talks adjourned without reform — defence AI stays tilted toward proprietary US clouds.”"
+        }
+      }
+    },
+    {
+      "treatyId": "sadea_sg",
+      "leaderId": "wong",
+      "portraitKey": "leader_wong",
+      "name": "Lawrence Wong",
+      "role": "Prime Minister of Singapore · SADEA Table",
+      "eyebrow": "QUADRATIC HAGGLING TABLE · SADEA SUBSEA & OSAT HUB",
+      "borderTone": "cyan",
+      "openingQuote": "“Singapore has the subsea cables and OSAT packaging; Australia has gigawatts of surplus sun. Let’s agree on the clean-power and packaging split.”",
+      "startingCompromise": 48,
+      "startingPatience": 92,
+      "theyWant": [
+        {
+          "id": "sg_suncable",
+          "rank": 1,
+          "label": "SunCable Clean Power Corridor",
+          "short": "SunCable Clean Power Corridor",
+          "partnerWeight": 17,
+          "pushbackAnger": 12,
+          "danger": "safe",
+          "dangerNote": "Exports surplus northern Australian solar.",
+          "concedeMinerals": 1,
+          "concedeBudget": 0,
+          "concedeDiplomacy": 0,
+          "concedeUsDepSpike": 0,
+          "concedeConsentDrop": 0,
+          "pushbackUsDepDrop": 0,
+          "pushbackConsentGain": 0
+        },
+        {
+          "id": "sg_digital_flow",
+          "rank": 2,
+          "label": "Seamless ASEAN Digital Trade",
+          "short": "Seamless ASEAN Digital Trade",
+          "partnerWeight": 14,
+          "pushbackAnger": 11,
+          "danger": "safe",
+          "dangerNote": "Deepens SADEA interoperability.",
+          "concedeMinerals": 0,
+          "concedeBudget": 0,
+          "concedeDiplomacy": 1,
+          "concedeUsDepSpike": 0,
+          "concedeConsentDrop": 0,
+          "pushbackUsDepDrop": 0,
+          "pushbackConsentGain": 0
+        },
+        {
+          "id": "sg_hub_exclusivity",
+          "rank": 3,
+          "label": "Singapore-Only Cloud Routing",
+          "short": "Singapore-Only Cloud Routing",
+          "partnerWeight": 13,
+          "pushbackAnger": 10,
+          "danger": "high",
+          "dangerNote": "DANGER: Keeps compute value offshore instead of onshore in AU. Push back!",
+          "concedeMinerals": 0,
+          "concedeBudget": 0,
+          "concedeDiplomacy": 0,
+          "concedeUsDepSpike": 4,
+          "concedeConsentDrop": 3,
+          "pushbackUsDepDrop": 2,
+          "pushbackConsentGain": 1
+        },
+        {
+          "id": "sg_green_finance",
+          "rank": 4,
+          "label": "Joint Green-Economy Capital",
+          "short": "Joint Green-Economy Capital",
+          "partnerWeight": 11,
+          "pushbackAnger": 9,
+          "danger": "caution",
+          "dangerNote": "Co-investment in clean infrastructure.",
+          "concedeMinerals": 0,
+          "concedeBudget": 0,
+          "concedeDiplomacy": 0,
+          "concedeUsDepSpike": 0,
+          "concedeConsentDrop": 0,
+          "pushbackUsDepDrop": 0,
+          "pushbackConsentGain": 0
+        },
+        {
+          "id": "sg_minerals",
+          "rank": 5,
+          "label": "Refined Battery Minerals",
+          "short": "Refined Battery Minerals",
+          "partnerWeight": 10,
+          "pushbackAnger": 8,
+          "danger": "safe",
+          "dangerNote": "Supports regional clean-tech storage.",
+          "concedeMinerals": 0,
+          "concedeBudget": 0,
+          "concedeDiplomacy": 0,
+          "concedeUsDepSpike": 0,
+          "concedeConsentDrop": 0,
+          "pushbackUsDepDrop": 0,
+          "pushbackConsentGain": 0
+        }
+      ],
+      "auWants": [
+        {
+          "id": "au_osat_slots",
+          "rank": 1,
+          "label": "Dedicated OSAT Packaging Slots",
+          "short": "Dedicated OSAT Packaging Slots",
+          "partnerResistance": 6,
+          "askAnger": 5,
+          "note": "Unlocks packaging supply link outside single-country queues.",
+          "rewardUsDepDrop": 1,
+          "rewardBudgetGain": 0,
+          "rewardConsentGain": 0,
+          "rewardTflopsGain": 0,
+          "rewardCorpusGain": 0
+        },
+        {
+          "id": "au_subsea_div",
+          "rank": 2,
+          "label": "Perth–Darwin–SG Subsea Redundancy",
+          "short": "Perth–Darwin–SG Subsea Redundancy",
+          "partnerResistance": 7,
+          "askAnger": 6,
+          "note": "Unlocks resilient subsea cable link.",
+          "rewardUsDepDrop": 1,
+          "rewardBudgetGain": 0,
+          "rewardConsentGain": 0,
+          "rewardTflopsGain": 0.12,
+          "rewardCorpusGain": 0
+        },
+        {
+          "id": "au_clean_hub",
+          "rank": 3,
+          "label": "Onshore AU Clean-Firmed Clusters",
+          "short": "Onshore AU Clean-Firmed Clusters",
+          "partnerResistance": 8,
+          "askAnger": 5,
+          "note": "Routes ASEAN workloads to Australian-owned clean DCs.",
+          "rewardUsDepDrop": 1,
+          "rewardBudgetGain": 0.8,
+          "rewardConsentGain": 0,
+          "rewardTflopsGain": 0,
+          "rewardCorpusGain": 0
+        },
+        {
+          "id": "au_open_corpus",
+          "rank": 4,
+          "label": "ASEAN–AU Consented Corpus",
+          "short": "ASEAN–AU Consented Corpus",
+          "partnerResistance": 6,
+          "askAnger": 6,
+          "note": "Expands regional language & research datasets.",
+          "rewardUsDepDrop": 2,
+          "rewardBudgetGain": 0,
+          "rewardConsentGain": 2,
+          "rewardTflopsGain": 0,
+          "rewardCorpusGain": 0
+        },
+        {
+          "id": "au_green_cap",
+          "rank": 5,
+          "label": "Temasek / Super Co-Finance",
+          "short": "Temasek / Super Co-Finance",
+          "partnerResistance": 7,
+          "askAnger": 5,
+          "note": "Mobilises joint sovereign infrastructure capital.",
+          "rewardUsDepDrop": 2,
+          "rewardBudgetGain": 0,
+          "rewardConsentGain": 0,
+          "rewardTflopsGain": 0,
+          "rewardCorpusGain": 2
+        }
+      ],
+      "outsideOptions": [
+        {
+          "id": "my_penang_direct",
+          "label": "Direct Penang OSAT Accord (MY)",
+          "short": "Direct Penang OSAT Accord (MY)",
+          "compromiseBoost": 16,
+          "patienceHit": -18,
+          "boostsAuAskId": "au_osat_slots",
+          "auQuote": "Canberra tables outside option: Direct Penang OSAT Accord (MY).",
+          "counterQuote": "“Malaysia is a great partner too, but Singapore offers unmatched subsea reach — let’s close SADEA.”",
+          "blowUpQuote": "“SADEA upgrade paused — existing MOU continues without dedicated OSAT or subsea capacity.”"
+        }
+      ],
+      "counterLevers": {
+        "tough": {
+          "label": "Holds Back Key Clause",
+          "quote": "“We need clearer Australian commitments before signing off on sovereign carve-outs.”"
+        },
+        "anger": {
+          "label": "Negotiation Friction Rising",
+          "quote": "“Pushing back across the board without offering mineral or diplomatic flexibility risks collapsing these talks.”"
+        },
+        "concede": {
+          "label": "Drafts Compromise Text",
+          "quote": "“Constructive — that moves the text meaningfully closer to signature.”"
+        },
+        "dealReady": {
+          "label": "Ready to Sign",
+          "quote": "“Signed. SADEA is upgraded into a Perth–Singapore Sovereign Subsea and OSAT Hub.”"
+        },
+        "blownUp": {
+          "label": "Talks Collapsed · Status Quo Prevails",
+          "quote": "“SADEA upgrade paused — existing MOU continues without dedicated OSAT or subsea capacity.”"
+        }
+      }
+    },
+    {
+      "treatyId": "apec_ai_2026",
+      "leaderId": "carney",
+      "portraitKey": "leader_carney",
+      "name": "Mark Carney",
+      "role": "Prime Minister of Canada · APEC Open-AI Co-Sponsor",
+      "eyebrow": "QUADRATIC HAGGLING TABLE · APEC AI INITIATIVE (2026–2030)",
+      "borderTone": "ok",
+      "openingQuote": "“Middle powers win when we pool clean energy, pension capital, and open-weight research. Let’s operationalise the APEC AI Initiative.”",
+      "startingCompromise": 48,
+      "startingPatience": 92,
+      "theyWant": [
+        {
+          "id": "ca_minerals",
+          "rank": 1,
+          "label": "Joint Critical-Minerals Standard",
+          "short": "Joint Critical-Minerals Standard",
+          "partnerWeight": 17,
+          "pushbackAnger": 12,
+          "danger": "safe",
+          "dangerNote": "Aligned clean-mining provenance.",
+          "concedeMinerals": 1,
+          "concedeBudget": 0,
+          "concedeDiplomacy": 0,
+          "concedeUsDepSpike": 0,
+          "concedeConsentDrop": 0,
+          "pushbackUsDepDrop": 0,
+          "pushbackConsentGain": 0
+        },
+        {
+          "id": "ca_open_weights",
+          "rank": 2,
+          "label": "Shared Open-Weight Benchmarks",
+          "short": "Shared Open-Weight Benchmarks",
+          "partnerWeight": 14,
+          "pushbackAnger": 11,
+          "danger": "safe",
+          "dangerNote": "Mila/Vector + CSIRO Data61 collaboration.",
+          "concedeMinerals": 0,
+          "concedeBudget": 0,
+          "concedeDiplomacy": 1,
+          "concedeUsDepSpike": 0,
+          "concedeConsentDrop": 0,
+          "pushbackUsDepDrop": 0,
+          "pushbackConsentGain": 0
+        },
+        {
+          "id": "ca_super_pool",
+          "rank": 3,
+          "label": "Cross-Border Pension Mandate",
+          "short": "Cross-Border Pension Mandate",
+          "partnerWeight": 13,
+          "pushbackAnger": 10,
+          "danger": "caution",
+          "dangerNote": "Keep majority of AU super onshore while co-investing selectively.",
+          "concedeMinerals": 0,
+          "concedeBudget": 0,
+          "concedeDiplomacy": 0,
+          "concedeUsDepSpike": 0,
+          "concedeConsentDrop": 0,
+          "pushbackUsDepDrop": 0,
+          "pushbackConsentGain": 0
+        },
+        {
+          "id": "ca_us_compat",
+          "rank": 4,
+          "label": "USMCA-Aligned Cloud Clause",
+          "short": "USMCA-Aligned Cloud Clause",
+          "partnerWeight": 11,
+          "pushbackAnger": 9,
+          "danger": "high",
+          "dangerNote": "DANGER: Imports US hyperscaler cloud defaults. Push back!",
+          "concedeMinerals": 0,
+          "concedeBudget": 0,
+          "concedeDiplomacy": 0,
+          "concedeUsDepSpike": 4,
+          "concedeConsentDrop": 3,
+          "pushbackUsDepDrop": 2,
+          "pushbackConsentGain": 1
+        },
+        {
+          "id": "ca_clean_grid",
+          "rank": 5,
+          "label": "Hydro + Solar Grid Exchange",
+          "short": "Hydro + Solar Grid Exchange",
+          "partnerWeight": 10,
+          "pushbackAnger": 8,
+          "danger": "safe",
+          "dangerNote": "Shared clean-firming engineering.",
+          "concedeMinerals": 0,
+          "concedeBudget": 0,
+          "concedeDiplomacy": 0,
+          "concedeUsDepSpike": 0,
+          "concedeConsentDrop": 0,
+          "pushbackUsDepDrop": 0,
+          "pushbackConsentGain": 0
+        }
+      ],
+      "auWants": [
+        {
+          "id": "au_apec_corpus",
+          "rank": 1,
+          "label": "Asia-Pacific Consented Corpus",
+          "short": "Asia-Pacific Consented Corpus",
+          "partnerResistance": 6,
+          "askAnger": 5,
+          "note": "Adds +6 consented corpus & open research link.",
+          "rewardUsDepDrop": 1,
+          "rewardBudgetGain": 0,
+          "rewardConsentGain": 0,
+          "rewardTflopsGain": 0,
+          "rewardCorpusGain": 0
+        },
+        {
+          "id": "au_open_stack",
+          "rank": 2,
+          "label": "Open-Weights Charter",
+          "short": "Open-Weights Charter",
+          "partnerResistance": 7,
+          "askAnger": 6,
+          "note": "Cuts US frontier API dependency across APEC.",
+          "rewardUsDepDrop": 1,
+          "rewardBudgetGain": 0,
+          "rewardConsentGain": 0,
+          "rewardTflopsGain": 0.12,
+          "rewardCorpusGain": 0
+        },
+        {
+          "id": "au_indigenous_ai",
+          "rank": 3,
+          "label": "Indigenous Data Stewardship",
+          "short": "Indigenous Data Stewardship",
+          "partnerResistance": 8,
+          "askAnger": 5,
+          "note": "Protects First Nations & Pacific custodian consent.",
+          "rewardUsDepDrop": 1,
+          "rewardBudgetGain": 0.8,
+          "rewardConsentGain": 0,
+          "rewardTflopsGain": 0,
+          "rewardCorpusGain": 0
+        },
+        {
+          "id": "au_pension_local",
+          "rank": 4,
+          "label": "Onshore Sovereign Co-Invest",
+          "short": "Onshore Sovereign Co-Invest",
+          "partnerResistance": 6,
+          "askAnger": 6,
+          "note": "Keeps super capital anchored in local DCs.",
+          "rewardUsDepDrop": 2,
+          "rewardBudgetGain": 0,
+          "rewardConsentGain": 2,
+          "rewardTflopsGain": 0,
+          "rewardCorpusGain": 0
+        },
+        {
+          "id": "au_safety_eval",
+          "rank": 5,
+          "label": "Shared Red-Team Evaluations",
+          "short": "Shared Red-Team Evaluations",
+          "partnerResistance": 7,
+          "askAnger": 5,
+          "note": "Raises auditability and consent integrity.",
+          "rewardUsDepDrop": 2,
+          "rewardBudgetGain": 0,
+          "rewardConsentGain": 0,
+          "rewardTflopsGain": 0,
+          "rewardCorpusGain": 2
+        }
+      ],
+      "outsideOptions": [
+        {
+          "id": "commonwealth_track",
+          "label": "Launch via Commonwealth First",
+          "short": "Launch via Commonwealth First",
+          "compromiseBoost": 14,
+          "patienceHit": -15,
+          "boostsAuAskId": "au_apec_corpus",
+          "auQuote": "Canberra tables outside option: Launch via Commonwealth First.",
+          "counterQuote": "“Canada is in both tables — let’s anchor this across all 21 APEC economies right now.”",
+          "blowUpQuote": "“APEC consensus slipped — the 2026–2030 AI framework remains un-operationalised.”"
+        }
+      ],
+      "counterLevers": {
+        "tough": {
+          "label": "Holds Back Key Clause",
+          "quote": "“We need clearer Australian commitments before signing off on sovereign carve-outs.”"
+        },
+        "anger": {
+          "label": "Negotiation Friction Rising",
+          "quote": "“Pushing back across the board without offering mineral or diplomatic flexibility risks collapsing these talks.”"
+        },
+        "concede": {
+          "label": "Drafts Compromise Text",
+          "quote": "“Constructive — that moves the text meaningfully closer to signature.”"
+        },
+        "dealReady": {
+          "label": "Ready to Sign",
+          "quote": "“Deal struck. The APEC Open-Weights and Consented Corpus Exchange is active.”"
+        },
+        "blownUp": {
+          "label": "Talks Collapsed · Status Quo Prevails",
+          "quote": "“APEC consensus slipped — the 2026–2030 AI framework remains un-operationalised.”"
+        }
+      }
+    },
+    {
+      "treatyId": "five_eyes_ai",
+      "leaderId": "starmer",
+      "portraitKey": "leader_starmer",
+      "name": "Keir Starmer",
+      "role": "Prime Minister of the United Kingdom · Five Eyes AI Desk",
+      "eyebrow": "QUADRATIC HAGGLING TABLE · FIVE EYES JOINT AI SECURITY GUIDANCE",
+      "borderTone": "cyan",
+      "openingQuote": "“Five Eyes guidance currently assumes externally hosted US frontier models. Let’s negotiate an Onshore Sovereign Auditability standard.”",
+      "startingCompromise": 46,
+      "startingPatience": 90,
+      "theyWant": [
+        {
+          "id": "fvey_cyber",
+          "rank": 1,
+          "label": "Unified Cyber Audit Logging",
+          "short": "Unified Cyber Audit Logging",
+          "partnerWeight": 17,
+          "pushbackAnger": 12,
+          "danger": "safe",
+          "dangerNote": "Stronger shared security posture.",
+          "concedeMinerals": 1,
+          "concedeBudget": 0,
+          "concedeDiplomacy": 0,
+          "concedeUsDepSpike": 0,
+          "concedeConsentDrop": 0,
+          "pushbackUsDepDrop": 0,
+          "pushbackConsentGain": 0
+        },
+        {
+          "id": "fvey_intel_share",
+          "rank": 2,
+          "label": "Allied Model Threat Intel",
+          "short": "Allied Model Threat Intel",
+          "partnerWeight": 14,
+          "pushbackAnger": 11,
+          "danger": "safe",
+          "dangerNote": "Shared vulnerability disclosures.",
+          "concedeMinerals": 0,
+          "concedeBudget": 0,
+          "concedeDiplomacy": 1,
+          "concedeUsDepSpike": 0,
+          "concedeConsentDrop": 0,
+          "pushbackUsDepDrop": 0,
+          "pushbackConsentGain": 0
+        },
+        {
+          "id": "fvey_us_api",
+          "rank": 3,
+          "label": "US Frontier API Default",
+          "short": "US Frontier API Default",
+          "partnerWeight": 13,
+          "pushbackAnger": 10,
+          "danger": "high",
+          "dangerNote": "DANGER: Cements foreign closed-model dependence in government. Push back!",
+          "concedeMinerals": 0,
+          "concedeBudget": 0,
+          "concedeDiplomacy": 0,
+          "concedeUsDepSpike": 4,
+          "concedeConsentDrop": 3,
+          "pushbackUsDepDrop": 2,
+          "pushbackConsentGain": 1
+        },
+        {
+          "id": "fvey_cloud_act",
+          "rank": 4,
+          "label": "Cross-Border Data Access",
+          "short": "Cross-Border Data Access",
+          "partnerWeight": 11,
+          "pushbackAnger": 9,
+          "danger": "high",
+          "dangerNote": "DANGER: Weakens domestic privacy & custodian rights. Push back!",
+          "concedeMinerals": 0,
+          "concedeBudget": 0,
+          "concedeDiplomacy": 0,
+          "concedeUsDepSpike": 4,
+          "concedeConsentDrop": 3,
+          "pushbackUsDepDrop": 2,
+          "pushbackConsentGain": 1
+        },
+        {
+          "id": "fvey_cofund",
+          "rank": 5,
+          "label": "Joint Red-Teaming Budget",
+          "short": "Joint Red-Teaming Budget",
+          "partnerWeight": 10,
+          "pushbackAnger": 8,
+          "danger": "caution",
+          "dangerNote": "Shared evaluation funding.",
+          "concedeMinerals": 0,
+          "concedeBudget": 0,
+          "concedeDiplomacy": 0,
+          "concedeUsDepSpike": 0,
+          "concedeConsentDrop": 0,
+          "pushbackUsDepDrop": 0,
+          "pushbackConsentGain": 0
+        }
+      ],
+      "auWants": [
+        {
+          "id": "au_onshore_audit",
+          "rank": 1,
+          "label": "Onshore Sovereign Auditability",
+          "short": "Onshore Sovereign Auditability",
+          "partnerResistance": 6,
+          "askAnger": 5,
+          "note": "Raises consent integrity & lets ministries run local models.",
+          "rewardUsDepDrop": 1,
+          "rewardBudgetGain": 0,
+          "rewardConsentGain": 0,
+          "rewardTflopsGain": 0,
+          "rewardCorpusGain": 0
+        },
+        {
+          "id": "au_provenance_std",
+          "rank": 2,
+          "label": "Mandatory Provenance Standard",
+          "short": "Mandatory Provenance Standard",
+          "partnerResistance": 7,
+          "askAnger": 6,
+          "note": "Locks in copyright & data consent across government.",
+          "rewardUsDepDrop": 1,
+          "rewardBudgetGain": 0,
+          "rewardConsentGain": 0,
+          "rewardTflopsGain": 0.12,
+          "rewardCorpusGain": 0
+        },
+        {
+          "id": "au_open_weights_gov",
+          "rank": 3,
+          "label": "Open-Weight Public Procurement",
+          "short": "Open-Weight Public Procurement",
+          "partnerResistance": 8,
+          "askAnger": 5,
+          "note": "Breaks closed-API vendor lock-in.",
+          "rewardUsDepDrop": 1,
+          "rewardBudgetGain": 0.8,
+          "rewardConsentGain": 0,
+          "rewardTflopsGain": 0,
+          "rewardCorpusGain": 0
+        },
+        {
+          "id": "au_zero_backdoor",
+          "rank": 4,
+          "label": "Zero-Backdoor Sovereign Keys",
+          "short": "Zero-Backdoor Sovereign Keys",
+          "partnerResistance": 6,
+          "askAnger": 6,
+          "note": "Protects Australian citizens’ data onshore.",
+          "rewardUsDepDrop": 2,
+          "rewardBudgetGain": 0,
+          "rewardConsentGain": 2,
+          "rewardTflopsGain": 0,
+          "rewardCorpusGain": 0
+        },
+        {
+          "id": "au_nz_pacific",
+          "rank": 5,
+          "label": "Trans-Tasman Safety Node",
+          "short": "Trans-Tasman Safety Node",
+          "partnerResistance": 7,
+          "askAnger": 5,
+          "note": "Joint AU–NZ sovereign evaluation hub.",
+          "rewardUsDepDrop": 2,
+          "rewardBudgetGain": 0,
+          "rewardConsentGain": 0,
+          "rewardTflopsGain": 0,
+          "rewardCorpusGain": 2
+        }
+      ],
+      "outsideOptions": [
+        {
+          "id": "au_nz_bilateral",
+          "label": "Enact AU–NZ Standard Unilaterally",
+          "short": "Enact AU–NZ Standard Unilaterally",
+          "compromiseBoost": 16,
+          "patienceHit": -18,
+          "boostsAuAskId": "au_onshore_audit",
+          "auQuote": "Canberra tables outside option: Enact AU–NZ Standard Unilaterally.",
+          "counterQuote": "“Canberra and Wellington setting the pace makes sense — let’s bring all five capitals aboard.”",
+          "blowUpQuote": "“Five Eyes working group deadlocked — legacy externally hosted cloud guidance remains.”"
+        }
+      ],
+      "counterLevers": {
+        "tough": {
+          "label": "Holds Back Key Clause",
+          "quote": "“We need clearer Australian commitments before signing off on sovereign carve-outs.”"
+        },
+        "anger": {
+          "label": "Negotiation Friction Rising",
+          "quote": "“Pushing back across the board without offering mineral or diplomatic flexibility risks collapsing these talks.”"
+        },
+        "concede": {
+          "label": "Drafts Compromise Text",
+          "quote": "“Constructive — that moves the text meaningfully closer to signature.”"
+        },
+        "dealReady": {
+          "label": "Ready to Sign",
+          "quote": "“Ratified. Five Eyes AI Guidance now includes Onshore Sovereign Auditability & Provenance.”"
+        },
+        "blownUp": {
+          "label": "Talks Collapsed · Status Quo Prevails",
+          "quote": "“Five Eyes working group deadlocked — legacy externally hosted cloud guidance remains.”"
+        }
+      }
+    }
+  ]
+}

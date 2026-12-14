@@ -1,6 +1,8 @@
-# The Library's Images tab came out on 9 December: old links land on the Library.
+# The Library's Images and Lab tabs were retired: old links land on the Library.
 /library/images  /library  301
 /library/images/  /library  301
+/library/lab  /library  301
+/library/lab/  /library  301
 
 # Retired /muse route: consent & harness memory now live under unified Settings -> Privacy & Memory.
 /muse  /settings/privacy  301

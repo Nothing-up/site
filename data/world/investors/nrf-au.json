@@ -1,0 +1,417 @@
+{
+  "country": "au",
+  "checked": "2026-11-30",
+  "purpose": "Open registry of venture capital, superannuation, sovereign, and strategic investors that have co-invested alongside Australia’s National Reconstruction Fund (NRFC), enabling Ends of Inventions AI startups to reach out directly.",
+  "investors": [
+    {
+      "id": "main_sequence",
+      "name": "Main Sequence Ventures",
+      "short": "Main Sequence",
+      "kind": "vc_deep_tech",
+      "hq": "Sydney / Melbourne, AU",
+      "stage_focus": "Seed → Series C · Deep Tech & NRF Emerging Companies Fund (A$150M)",
+      "ai_thesis": "CSIRO-founded deep-tech VC and formal NRF partner via the A$150M Main Sequence NRF Emerging Companies Fund (rounds under A$30M). Ideal lead for sovereign AI, efficient training kernels, and research spinouts.",
+      "nrf_co_investments": [
+        {
+          "company": "Main Sequence NRF Emerging Companies Fund",
+          "sector": "Deep Tech Co-Investment Sub-Fund",
+          "year": "2025–2026",
+          "nrf_commitment": "A$150M partnership",
+          "round_summary": "Dedicated co-investment vehicle pairing NRF capital with Main Sequence for sub-A$30M deep-tech rounds.",
+          "source_url": "https://www.nrf.gov.au/"
+        },
+        {
+          "company": "Quantum Brilliance",
+          "sector": "Quantum Hardware",
+          "year": "2024–2026",
+          "nrf_commitment": "A$23M total (A$13M + A$10M)",
+          "round_summary": "Room-temperature diamond quantum foundry in Melbourne/ACT alongside Innovation Victoria, Investible & Rampersand.",
+          "source_url": "https://www.nrf.gov.au/"
+        },
+        {
+          "company": "Myriota",
+          "sector": "Satellite IoT & Edge",
+          "year": "2024–2026",
+          "nrf_commitment": "A$45M total (A$25M + A$20M)",
+          "round_summary": "A$60M Series C alongside Hostplus and Funds SA to scale sovereign satellite IoT.",
+          "source_url": "https://www.nrf.gov.au/"
+        },
+        {
+          "company": "Morse Micro",
+          "sector": "Semiconductors (Wi-Fi HaLow)",
+          "year": "2025",
+          "nrf_commitment": "A$35M",
+          "round_summary": "A$88M Series C alongside MegaChips, Blackbird, Hostplus, Uniseed & UniSuper.",
+          "source_url": "https://www.nrf.gov.au/"
+        },
+        {
+          "company": "Gilmour Space Technologies",
+          "sector": "Aerospace & Sovereign Launch",
+          "year": "2026",
+          "nrf_commitment": "A$75M",
+          "round_summary": "A$217M Series E co-led by NRFC and Hostplus.",
+          "source_url": "https://www.nrf.gov.au/"
+        }
+      ],
+      "website": "https://www.mseq.vc/",
+      "contact_url": "https://www.mseq.vc/contact",
+      "email_hint": "pitch@mseq.vc",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "blackbird",
+      "name": "Blackbird Ventures",
+      "short": "Blackbird",
+      "kind": "vc_deep_tech",
+      "hq": "Sydney / Melbourne, AU",
+      "stage_focus": "Pre-Seed → Growth · Frontier Software, AI & Hardware",
+      "ai_thesis": "Australia’s largest VC; repeatedly co-invested alongside NRFC in sovereign AI (Harrison.ai), silicon (Morse Micro), and hard tech (Gilmour Space).",
+      "nrf_co_investments": [
+        {
+          "company": "Harrison.ai",
+          "sector": "Medical AI",
+          "year": "2025",
+          "nrf_commitment": "A$32M",
+          "round_summary": "US$112M Series C scaling Australian clinical diagnostic AI onshore alongside Aware Super & Horizons.",
+          "source_url": "https://www.nrf.gov.au/"
+        },
+        {
+          "company": "Morse Micro",
+          "sector": "Semiconductors",
+          "year": "2025",
+          "nrf_commitment": "A$35M",
+          "round_summary": "A$88M Series C for Australian-designed Wi-Fi HaLow chips.",
+          "source_url": "https://www.nrf.gov.au/"
+        },
+        {
+          "company": "Gilmour Space Technologies",
+          "sector": "Aerospace",
+          "year": "2026",
+          "nrf_commitment": "A$75M",
+          "round_summary": "A$217M Series E alongside NRFC, Hostplus, HESTA & Future Fund.",
+          "source_url": "https://www.nrf.gov.au/"
+        }
+      ],
+      "website": "https://www.blackbird.vc/",
+      "contact_url": "https://www.blackbird.vc/contact",
+      "email_hint": "hello@blackbird.vc",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "hostplus",
+      "name": "Hostplus Superannuation",
+      "short": "Hostplus",
+      "kind": "super_fund",
+      "hq": "Melbourne, AU",
+      "stage_focus": "Series B → Growth · Institutional Super Co-Lead",
+      "ai_thesis": "Australia’s most active industry super fund in deep-tech VC and direct co-investment; co-led Gilmour Space with NRFC and backed Myriota & Morse Micro.",
+      "nrf_co_investments": [
+        {
+          "company": "Gilmour Space Technologies",
+          "sector": "Aerospace",
+          "year": "2026",
+          "nrf_commitment": "A$75M",
+          "round_summary": "Jointly led A$217M Series E with NRFC.",
+          "source_url": "https://www.nrf.gov.au/"
+        },
+        {
+          "company": "Myriota",
+          "sector": "Satellite IoT",
+          "year": "2024–2026",
+          "nrf_commitment": "A$45M total",
+          "round_summary": "Co-invested alongside NRFC, Main Sequence & Funds SA.",
+          "source_url": "https://www.nrf.gov.au/"
+        },
+        {
+          "company": "Morse Micro",
+          "sector": "Semiconductors",
+          "year": "2025",
+          "nrf_commitment": "A$35M",
+          "round_summary": "Participated in A$88M Series C alongside NRFC.",
+          "source_url": "https://www.nrf.gov.au/"
+        }
+      ],
+      "website": "https://hostplus.com.au/",
+      "contact_url": "https://hostplus.com.au/about-us/contact-us",
+      "email_hint": "investments@hostplus.com.au",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "aware_super",
+      "name": "Aware Super",
+      "short": "Aware Super",
+      "kind": "super_fund",
+      "hq": "Sydney / Melbourne, AU",
+      "stage_focus": "Growth Equity & Infrastructure · Sovereign AI & Digital Infra",
+      "ai_thesis": "Major Australian super fund that co-led Harrison.ai’s US$112M Series C alongside NRFC’s A$32M stake, proving super appetite for commercial Australian AI.",
+      "nrf_co_investments": [
+        {
+          "company": "Harrison.ai",
+          "sector": "Medical AI",
+          "year": "2025",
+          "nrf_commitment": "A$32M",
+          "round_summary": "Co-led US$112M Series C with ECP & Horizons Ventures alongside NRFC.",
+          "source_url": "https://www.nrf.gov.au/"
+        }
+      ],
+      "website": "https://aware.com.au/",
+      "contact_url": "https://aware.com.au/contact-us",
+      "email_hint": "investments@aware.com.au",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "hesta",
+      "name": "HESTA",
+      "short": "HESTA",
+      "kind": "super_fund",
+      "hq": "Melbourne, AU",
+      "stage_focus": "Growth & Impact Infrastructure · Health, Clean Tech & Sovereign AI",
+      "ai_thesis": "Health & community-services industry super fund backing Australian deep tech alongside NRFC; strong alignment with clean-grid & civic/health AI models.",
+      "nrf_co_investments": [
+        {
+          "company": "Gilmour Space Technologies",
+          "sector": "Aerospace",
+          "year": "2026",
+          "nrf_commitment": "A$75M",
+          "round_summary": "Co-invested in A$217M Series E alongside NRFC & Hostplus.",
+          "source_url": "https://www.nrf.gov.au/"
+        }
+      ],
+      "website": "https://www.hesta.com.au/",
+      "contact_url": "https://www.hesta.com.au/contact-us",
+      "email_hint": "investments@hesta.com.au",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "unisuper_ngs",
+      "name": "UniSuper & NGS Super",
+      "short": "UniSuper / NGS",
+      "kind": "super_fund",
+      "hq": "Melbourne / Sydney, AU",
+      "stage_focus": "Growth & Research-Linked Tech · Higher-Ed Super Capital",
+      "ai_thesis": "Higher-education and community super funds that co-invested alongside NRFC in Morse Micro and Gilmour Space; natural fit for university-linked Ends of Inventions AI startups.",
+      "nrf_co_investments": [
+        {
+          "company": "Morse Micro",
+          "sector": "Semiconductors",
+          "year": "2025",
+          "nrf_commitment": "A$35M",
+          "round_summary": "UniSuper & NGS Super backed A$88M Series C alongside NRFC.",
+          "source_url": "https://www.nrf.gov.au/"
+        },
+        {
+          "company": "Gilmour Space Technologies",
+          "sector": "Aerospace",
+          "year": "2026",
+          "nrf_commitment": "A$75M",
+          "round_summary": "NGS Super co-invested in A$217M Series E alongside NRFC.",
+          "source_url": "https://www.nrf.gov.au/"
+        }
+      ],
+      "website": "https://www.unisuper.com.au/",
+      "contact_url": "https://www.unisuper.com.au/contact-us",
+      "email_hint": "investments@unisuper.com.au",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "future_fund",
+      "name": "Future Fund",
+      "short": "Future Fund",
+      "kind": "sovereign_state",
+      "hq": "Melbourne, AU",
+      "stage_focus": "Late-Stage Growth & National Infrastructure · Sovereign Wealth",
+      "ai_thesis": "Australia’s sovereign wealth fund; co-invested with NRFC in Gilmour Space and invests across Australian digital & clean-energy infrastructure.",
+      "nrf_co_investments": [
+        {
+          "company": "Gilmour Space Technologies",
+          "sector": "Aerospace",
+          "year": "2026",
+          "nrf_commitment": "A$75M",
+          "round_summary": "Participated in A$217M Series E alongside NRFC & Hostplus.",
+          "source_url": "https://www.nrf.gov.au/"
+        }
+      ],
+      "website": "https://www.futurefund.gov.au/",
+      "contact_url": "https://www.futurefund.gov.au/contact",
+      "email_hint": "contact@futurefund.gov.au",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "innovation_vic",
+      "name": "Innovation Victoria (Breakthrough Victoria)",
+      "short": "Innovation VIC",
+      "kind": "sovereign_state",
+      "hq": "Melbourne, VIC",
+      "stage_focus": "Seed → Series B · Victorian Deep Tech & AI Commercialisation",
+      "ai_thesis": "Victorian state deep-tech fund; co-invested with NRFC in Quantum Brilliance to build sovereign hardware in Melbourne. Strong partner for VIC-based AI startups.",
+      "nrf_co_investments": [
+        {
+          "company": "Quantum Brilliance",
+          "sector": "Quantum Hardware",
+          "year": "2024–2026",
+          "nrf_commitment": "A$23M total",
+          "round_summary": "Co-invested alongside NRFC, Main Sequence, Investible & Rampersand.",
+          "source_url": "https://www.nrf.gov.au/"
+        }
+      ],
+      "website": "https://breakthroughvictoria.com/",
+      "contact_url": "https://breakthroughvictoria.com/contact/",
+      "email_hint": "investments@breakthroughvictoria.com",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "funds_sa",
+      "name": "Funds SA",
+      "short": "Funds SA",
+      "kind": "sovereign_state",
+      "hq": "Adelaide, SA",
+      "stage_focus": "Series B → Growth · South Australian Institutional Capital",
+      "ai_thesis": "South Australia’s public investment manager; co-invested alongside NRFC in Myriota (Adelaide) and Gilmour Space. Ideal for SA clean-grid AI clusters & startups.",
+      "nrf_co_investments": [
+        {
+          "company": "Myriota",
+          "sector": "Satellite IoT",
+          "year": "2026",
+          "nrf_commitment": "A$45M total",
+          "round_summary": "Joined A$60M Series C alongside NRFC, Main Sequence & Hostplus.",
+          "source_url": "https://www.nrf.gov.au/"
+        },
+        {
+          "company": "Gilmour Space Technologies",
+          "sector": "Aerospace",
+          "year": "2026",
+          "nrf_commitment": "A$75M",
+          "round_summary": "Participated in A$217M Series E alongside NRFC.",
+          "source_url": "https://www.nrf.gov.au/"
+        }
+      ],
+      "website": "https://www.funds.sa.gov.au/",
+      "contact_url": "https://www.funds.sa.gov.au/contact/",
+      "email_hint": "info@funds.sa.gov.au",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "qic",
+      "name": "QIC (Queensland Investment Corporation)",
+      "short": "QIC",
+      "kind": "sovereign_state",
+      "hq": "Brisbane, QLD",
+      "stage_focus": "Growth Equity & Infrastructure · QLD / National Tech & Clean Energy",
+      "ai_thesis": "Queensland’s global institutional investor; co-invested with NRFC in Gilmour Space and invests in sovereign infrastructure & venture growth.",
+      "nrf_co_investments": [
+        {
+          "company": "Gilmour Space Technologies",
+          "sector": "Aerospace",
+          "year": "2026",
+          "nrf_commitment": "A$75M",
+          "round_summary": "Co-invested in A$217M Series E alongside NRFC & Hostplus.",
+          "source_url": "https://www.nrf.gov.au/"
+        }
+      ],
+      "website": "https://www.qic.com/",
+      "contact_url": "https://www.qic.com/contact-us",
+      "email_hint": "info@qic.com",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "uniseed_startmate",
+      "name": "Uniseed & Startmate",
+      "short": "Uniseed / Startmate",
+      "kind": "vc_deep_tech",
+      "hq": "Melbourne / Sydney, AU",
+      "stage_focus": "Pre-Seed → Seed · University Spinouts & Early AI Founders",
+      "ai_thesis": "Australia’s premier university-research commercialisation fund (Uniseed) and founder accelerator (Startmate), both co-investors in NRF-backed Morse Micro. Best first cheque for early Ends of Inventions startups.",
+      "nrf_co_investments": [
+        {
+          "company": "Morse Micro",
+          "sector": "Semiconductors",
+          "year": "2025",
+          "nrf_commitment": "A$35M",
+          "round_summary": "Early & follow-on backers alongside NRFC, Blackbird & Main Sequence.",
+          "source_url": "https://www.nrf.gov.au/"
+        }
+      ],
+      "website": "https://uniseed.com/",
+      "contact_url": "https://uniseed.com/contact/",
+      "email_hint": "info@uniseed.com",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "investible_rampersand",
+      "name": "Investible & Rampersand",
+      "short": "Investible / Rampersand",
+      "kind": "vc_deep_tech",
+      "hq": "Sydney / Melbourne, AU",
+      "stage_focus": "Seed → Series A · Early Deep Tech, Climate & Applied AI",
+      "ai_thesis": "Early-stage Australian VCs that co-invested alongside NRFC in Quantum Brilliance; strong match for Seed/Series A AI startups building efficient models.",
+      "nrf_co_investments": [
+        {
+          "company": "Quantum Brilliance",
+          "sector": "Quantum Hardware",
+          "year": "2024–2026",
+          "nrf_commitment": "A$23M total",
+          "round_summary": "Co-invested alongside NRFC, Main Sequence & Innovation Victoria.",
+          "source_url": "https://www.nrf.gov.au/"
+        }
+      ],
+      "website": "https://www.investible.com/",
+      "contact_url": "https://www.investible.com/contact",
+      "email_hint": "pitch@investible.com",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "wollemi_horizons",
+      "name": "Wollemi Capital Group & Horizons Ventures",
+      "short": "Wollemi / Horizons",
+      "kind": "growth_strategic",
+      "hq": "Sydney, AU / Global",
+      "stage_focus": "Series B → C · Climate-Aligned AI & Frontier Healthcare",
+      "ai_thesis": "Co-investors with NRFC in Harrison.ai’s US$112M Series C; Wollemi focuses on climate-aligned growth capital, fitting low-wattage clean-grid AI.",
+      "nrf_co_investments": [
+        {
+          "company": "Harrison.ai",
+          "sector": "Medical AI",
+          "year": "2025",
+          "nrf_commitment": "A$32M",
+          "round_summary": "Backed Harrison.ai alongside NRFC, Aware Super, ECP, Ord Minnett & Blackbird.",
+          "source_url": "https://www.nrf.gov.au/"
+        }
+      ],
+      "website": "https://wollemicapital.com/",
+      "contact_url": "https://wollemicapital.com/contact",
+      "email_hint": "hello@wollemicapital.com",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "rcf_wesfarmers",
+      "name": "Resource Capital Funds (RCF) & Wesfarmers",
+      "short": "RCF / Wesfarmers",
+      "kind": "growth_strategic",
+      "hq": "Perth, WA",
+      "stage_focus": "Industrial Scale-Up & Sovereign Supply Chains",
+      "ai_thesis": "Strategic industrial co-investors alongside NRFC in Russell Mineral Equipment (RCF) and Built Living (Wesfarmers A$100M equity + NRFC A$120M debt). Ideal for industrial AI & WA critical-minerals compute.",
+      "nrf_co_investments": [
+        {
+          "company": "Russell Mineral Equipment (RME)",
+          "sector": "Advanced Manufacturing & Mining Tech",
+          "year": "2024",
+          "nrf_commitment": "A$40M",
+          "round_summary": "Early NRFC landmark investment alongside Resource Capital Funds.",
+          "source_url": "https://www.nrf.gov.au/"
+        },
+        {
+          "company": "Built Living",
+          "sector": "Advanced Manufacturing",
+          "year": "2025–2026",
+          "nrf_commitment": "A$120M debt",
+          "round_summary": "Paired with A$100M Wesfarmers equity and A$20M WA Government contribution.",
+          "source_url": "https://www.nrf.gov.au/"
+        }
+      ],
+      "website": "https://www.wesfarmers.com.au/",
+      "contact_url": "https://www.wesfarmers.com.au/contact-us",
+      "email_hint": "info@wesfarmers.com.au",
+      "checked": "2026-11-30"
+    }
+  ]
+}

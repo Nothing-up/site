@@ -1,0 +1,46 @@
+{
+  "cc": "ch",
+  "chips": "Design",
+  "models": "Open weights",
+  "blocs": [
+    "efta"
+  ],
+  "dc_gw": {
+    "value": 0.8,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 70,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "hydro": 60,
+    "nuclear": 30,
+    "solar": 8,
+    "wind": 2
+  },
+  "au_trade_agreements": [
+    {
+      "id": "efta_dialogue",
+      "short": "EFTA Dialogue",
+      "status": "framework",
+      "year": "Ongoing"
+    }
+  ],
+  "contact": {
+    "name": "Neutral Ground, Firmly Held",
+    "admired": "It publishes the weights, the data and the recipe, and it puts a national supercomputer behind them: openness as a foreign policy.",
+    "concern": "Small and slow to decide, and the compute is a single machine in one canton."
+  },
+  "sources": []
+}

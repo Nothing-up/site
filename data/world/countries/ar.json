@@ -1,0 +1,49 @@
+{
+  "cc": "ar",
+  "chips": "Design",
+  "models": "Research",
+  "blocs": [
+    "mercosur",
+    "g20"
+  ],
+  "dc_gw": {
+    "value": 0.6,
+    "unit": "GW",
+    "kind": "reported",
+    "label": "Installed data-centre compute power (generalised order-of-magnitude reading)",
+    "source": "Masaq’ Reach Country AI Readings",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "clean_grid_pct": {
+    "value": 38,
+    "unit": "%",
+    "kind": "official",
+    "label": "Renewable electricity generation share (solar + wind + hydro + geothermal)",
+    "source": "Ember Global Electricity Review",
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "checked": "2026-11-17"
+  },
+  "energy_mix_pct": {
+    "gas": 50,
+    "hydro": 25,
+    "nuclear": 7,
+    "wind": 8,
+    "solar": 5,
+    "other": 5
+  },
+  "au_trade_agreements": [
+    {
+      "id": "g20_mercosur_commonwealth",
+      "short": "G20 / Commonwealth",
+      "status": "framework",
+      "year": "Ongoing"
+    }
+  ],
+  "contact": {
+    "name": "The Export of Mathematicians",
+    "admired": "A deep mathematical tradition and public programmes that train the region's best engineers.",
+    "concern": "The funding is thin and the talent leaves; there is no model family and no compute."
+  },
+  "sources": []
+}
