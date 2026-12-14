@@ -70,9 +70,9 @@ function RegulatedMarket() {
   return (
     <div className="section active" id="regulatedmarket">
       <h1>
-        <a className={crumbCls('back')} href="/market#model">← Compute market</a>{' '}
+        <a className={crumbCls('back')} href="/market">← Compute market</a>{' '}
         The regulated and vertical market{' '}
-        <span className="q">health, finance, legal and the public sector, across the 19 factions</span>
+        <span className="q">health, finance, legal and the public sector, across {rows.length} countries</span>
       </h1>
 
       <p className="reglead">
@@ -83,7 +83,7 @@ function RegulatedMarket() {
 
       <div className="regstats">
         <div className="regstat"><b>${total.toFixed(1)}bn</b><span>regulated AI spend, 2026 estimate</span></div>
-        <div className="regstat"><b>{rows.length}</b><span>factions on the map</span></div>
+        <div className="regstat"><b>{rows.length}</b><span>countries on the map</span></div>
         <div className="regstat"><b>{rows[0].name}</b><span>highest opportunity reading</span></div>
         <div className="regstat"><b>{D.mix.map((m) => `${m.share}% ${m.label.toLowerCase()}`).join(' · ')}</b><span>the vertical mix</span></div>
       </div>
@@ -148,7 +148,7 @@ function RegulatedMarket() {
           Spend is a bottom-up estimate: the size of each country&apos;s health, finance, legal and public-sector
           software and services markets, the share of those budgets moving to AI in 2026, and a correction for
           procurement and currency. It is calibrated to a global regulated-AI pool of about ${total.toFixed(1)}bn
-          across these 19 countries; it is not a figure taken from one report.
+          across these {rows.length} countries; it is not a figure taken from one report.
         </p>
         <p>
           The scores are editorial readings from 0 to 100. <b>Adoption</b> asks how far regulated buyers have moved
@@ -175,9 +175,9 @@ function RegulatedMarket() {
           the model running is the one on the record.
         </p>
         <div className="marketacts">
-          <a className={btnCls('default')} href="/market#model">Back to the five categories →</a>
+          <a className={btnCls('default')} href="/market">Back to Compute Market →</a>
+          <a className={btnCls('outline')} href="/universities">Cohort 1 &amp; Universities →</a>
           <a className={btnCls('outline')} href="/countries">Countries &amp; Labs →</a>
-          <a className={btnCls('outline')} href="/join#startup">The startup side →</a>
         </div>
       </div>
     </div>

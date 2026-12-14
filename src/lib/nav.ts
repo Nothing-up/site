@@ -50,7 +50,7 @@ export const MAIN_TABS: MainTab[] = [
   {
     key: 'countries', label: 'Countries', href: '/countries',
     title: 'countries, AI labs, open-source collectives and the compute market',
-    match: ['/countries', '/open-source', '/market', '/labs', '/orbitals', '/harbours', '/harbors', '/masaq', '/foreign'],
+    match: ['/countries', '/open-source', '/market', '/partners', '/partner', '/labs', '/orbitals', '/harbours', '/harbors', '/masaq', '/foreign'],
   },
   { key: 'book', label: 'Book', href: '/book', title: 'the book: read it, download it, send it to a Kindle', match: ['/book'] },
   { key: 'leaderboard', label: 'Leaderboard', href: '/leaderboard', title: 'the Ned Kelly world records', match: ['/leaderboard'] },

@@ -1,61 +1,113 @@
-// So Much for Subtlety, the market of Masaq' Reach: three views — the language-model money flow, the chip
-// trade by type and creator, and the open-and-closed model catalogue. The volunteer idle-GPU donation tab
-// (#gpu) was retired on 30 November 2026: builders train their own models through Ends of Invention's backend
-// on Vast.ai so every run meets the charter's provenance and verification standards.
+// Australian Compute Market (/market):
+// Australia-first, low-text market hub:
+//   1. Above-the-fold Australian KPI strip
+//   2. Tab 1 (default): Australia & Plan — 3-step sovereign compute plan, full Open AU DC Efficiency Registry, AU demand
+//   3. Tab 2: Models — Australia-first open & closed catalogue with search & contrast-safe filters
+//   4. Tab 3: Global Context — condensed enterprise spend & silicon benchmarks with collapsed sources
 
-import { crumbCls } from '@/lib/ui';
+import { useEffect, useState } from 'react';
+import { AU_DATACENTRES, registryWeightedTflopsPerW } from '@nothingup/games/masaq-risk/sim/auDatacentres';
 import { TabNav } from '../TabNav';
 import { useAddressTab } from '@/lib/use-address-tab';
-import ChipFlow from './ChipFlow';
-import MarketFlow from './MarketFlow';
+import AustraliaMarket from './AustraliaMarket';
+import GlobalMarket from './GlobalMarket';
 import ModelMarket from './ModelMarket';
 import '@/styles/market.css';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
 
+type MarketTab = 'australia' | 'models' | 'global';
+
+const SOVEREIGN_COUNT = AU_DATACENTRES.filter((d) => d.ownership !== 'foreign_us_cloud_act').length;
+const WEIGHTED_TFW = registryWeightedTflopsPerW().toFixed(2);
+
 function Marketplace() {
-  const [tab, pick] = useAddressTab<'flow' | 'models' | 'chips'>(['flow', 'chips', 'models'], 'flow', {
+  const [tab, pick] = useAddressTab<MarketTab>(['australia', 'models', 'global'], 'australia', {
     aliases: {
-      gpu: 'flow',
-      'gpu-market': 'flow',
-      offer: 'flow',
+      au: 'australia',
+      plan: 'australia',
+      registry: 'australia',
+      gpu: 'australia',
+      'gpu-market': 'australia',
+      offer: 'australia',
       'model-market-list': 'models',
       open: 'models',
       closed: 'models',
-      'chip-money': 'chips',
-      'chip-flow': 'chips',
+      model: 'models',
+      startups: 'models',
+      commercials: 'models',
+      flow: 'global',
+      chips: 'global',
+      'chip-money': 'global',
+      'chip-flow': 'global',
     },
   });
 
+  const [modelsScope, setModelsScope] = useState<'au' | 'all'>('au');
+
+  useEffect(() => {
+    try {
+      const country = new URLSearchParams(window.location.search).get('country')?.toLowerCase();
+      if (country === 'au') {
+        setModelsScope('au');
+      } else if (country && country !== 'au') {
+        setModelsScope('all');
+      }
+    } catch {
+      // ignore outside browser
+    }
+  }, []);
+
+  const openAuModels = () => {
+    setModelsScope('au');
+    pick('models');
+  };
+
   return (
-    <div className="section active" id="market">
-      <h1>
-        <a className={crumbCls('back')} href="/countries">← Countries</a>{' '}
-        Compute &amp; AI Market{' '}
-        <span className="q">three views: the language-model money market, the chip trade by type and creator, and the open-and-closed catalogue.</span>
-      </h1>
+    <div className="section active mk-page" id="market">
+      <header className="mk-hero">
+        <h1>Australian Compute Market</h1>
+        <p className="mk-lead">
+          Sovereign capacity, clean-grid efficiency, and our plan to take Australian startups from 1B to 5+ world-class 30B open models.
+        </p>
+
+        <div className="mk-kpis" aria-label="Australian compute headline figures">
+          <div className="mk-kpi">
+            <b>~85%</b>
+            <span>Foreign cloud share</span>
+            <small>1.6 GW AU footprint · 0.05 GW sovereign</small>
+          </div>
+          <div className="mk-kpi">
+            <b>{SOVEREIGN_COUNT} campuses</b>
+            <span>AU sovereign registry</span>
+            <small>{WEIGHTED_TFW} TFLOP/s per W weighted avg</small>
+          </div>
+          <div className="mk-kpi">
+            <b>0 → 5+</b>
+            <span>AU 30B open models</span>
+            <small>Open-source sweet spot · 0 AU models today</small>
+          </div>
+          <div className="mk-kpi">
+            <b>A$100k → A$2M+</b>
+            <span>Sovereign GPU pools</span>
+            <small>Cohort 1 (1B) → NRF scale-up to 30B</small>
+          </div>
+        </div>
+      </header>
 
       <TabNav
         id="marketnav"
         className="subnav markettabs"
-        ariaLabel="the market's three views"
+        ariaLabel="Australian compute market views"
         items={[
-          { key: 'flow', label: 'Language model market', active: tab === 'flow', onClick: () => pick('flow') },
-          { key: 'chips', label: 'Chip money', title: 'the accelerator trade by type and creator', active: tab === 'chips', onClick: () => pick('chips') },
-          { key: 'models', label: 'Open and closed', active: tab === 'models', onClick: () => pick('models') },
+          { key: 'australia', label: 'Australia & Plan', active: tab === 'australia', onClick: () => pick('australia') },
+          { key: 'models', label: 'Models', active: tab === 'models', onClick: () => pick('models') },
+          { key: 'global', label: 'Global Context', active: tab === 'global', onClick: () => pick('global') },
         ]}
       />
 
-      {tab === 'flow' ? <MarketFlow /> : null}
-      {tab === 'chips' ? <ChipFlow /> : null}
-      {tab === 'models' ? <ModelMarket /> : null}
-
-      <p className="note labnote">
-        <b>Sovereign Australian Compute &amp; Cohort 1 Founders:</b> Builders train audited open-weight models through
-        The Factory (<a href="/factory">/factory</a>) with signed Model Passports and verified
-        readings. Majority Australian-owned data centres can onboard idle GPU racks or sponsor Cohort 1 at{' '}
-        <a href="/partners/compute">/partners/compute</a>, and Australian university teams &amp; lecturers can apply at{' '}
-        <a href="/universities">/universities</a>.
-      </p>
+      {tab === 'australia' ? <AustraliaMarket onOpenAuModels={openAuModels} /> : null}
+      {tab === 'models' ? <ModelMarket initialScope={modelsScope} /> : null}
+      {tab === 'global' ? <GlobalMarket /> : null}
     </div>
   );
 }

@@ -1,40 +1,75 @@
-/* The chip dollar (17 November): the accelerator trade by type and creator. It reuses the market flow's
-   header, lead, caption and sources; these rules are only for the parts the chip tab adds — the three
-   stage cards, the unit chart, and the table of company reports. */
+/* Global accelerator charts & collapsed filings table inside /market Global Context. */
 
-.chipflowchart { height: 320px; }
-.chipflowunits { display: grid; gap: 12px; margin-top: 10px; padding-top: 16px; border-top: 1px solid var(--line); }
-.chipflowunitschart { height: 340px; }
-.chipflowstages { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-
-.chipflowtable h3 { margin: 0 0 4px; color: var(--text); font-size: var(--fs-md); font-weight: var(--fw-semi); text-transform: none; letter-spacing: 0; }
-.chipflowtable h3 .note { font-weight: var(--fw-normal); }
-.chipflowtable .scroll { margin-top: 8px; }
-.chiptable { width: 100%; min-width: 860px; border-collapse: collapse; font-size: var(--fs-sm); }
-.chiptable th {
-  padding: 6px 12px 6px 0; border-bottom: 1px solid var(--line);
-  color: var(--muted); font-size: var(--fs-xs); font-weight: var(--fw-medium); text-align: start;
-  letter-spacing: .04em; text-transform: uppercase; white-space: nowrap;
+.chip-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  min-width: 0;
 }
-.chiptable td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.45; }
-.chiptable td:first-child { color: var(--text); white-space: nowrap; }
-.chiptable td:nth-child(2) b { display: block; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.chiptable td .s { display: block; margin-top: 2px; color: var(--muted); font-size: var(--fs-xs); line-height: 1.4; }
-.chiptable td:last-child { padding-inline-end: 0; white-space: nowrap; }
-.chiptable tr:last-child td { border-bottom: 0; }
 
-.chipflowmoat h3 { margin: 0 0 8px; color: var(--text); font-size: var(--fs-md); font-weight: var(--fw-semi); text-transform: none; letter-spacing: 0; }
-.chipflowmoat h3 .note { font-weight: var(--fw-normal); }
-.chipflowmoat p { max-width: 84ch; margin: 0; line-height: 1.55; }
-.chipflowmoat .chiplist { margin-top: 8px; max-width: 84ch; }
-.chipflowmoat .note { margin-top: 8px; color: var(--muted); font-size: var(--fs-sm); line-height: 1.5; }
+.chipflowchart,
+.chipflowunitschart {
+  height: 300px;
+}
 
-.chipflownote p + p { margin-top: 8px; }
-.chipflownote .chiplist { margin-top: 8px; }
-.chipflownote .marketacts { margin-top: 12px; }
+.chipflow .scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
 
-@media (max-width: 900px) {
-  .chipflowchart { height: 300px; }
-  .chipflowunitschart { height: 300px; }
-  .chipflowstages { grid-template-columns: 1fr; }
+.chiptable {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: var(--fs-xs);
+}
+
+.chiptable th {
+  padding: 6px 10px 6px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  text-align: start;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.chiptable td {
+  padding: 8px 10px 8px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.chiptable td:first-child {
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.chiptable td:nth-child(2) b {
+  display: block;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.chiptable td .s {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+}
+
+.chiptable tr:last-child td {
+  border-bottom: 0;
+}
+
+@media (max-width: 960px) {
+  .chip-two-col {
+    grid-template-columns: 1fr;
+  }
 }

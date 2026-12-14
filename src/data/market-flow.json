@@ -244,16 +244,29 @@
         "short": "India"
       },
       {
+        "code": "au",
+        "name": "Australia",
+        "spend": 2.5,
+        "mix": {
+          "health": 38,
+          "finance": 32,
+          "legal": 12,
+          "public": 18
+        },
+        "note": "health and finance lead; voluntary AI rules",
+        "short": "Australia"
+      },
+      {
         "code": null,
         "name": "Other countries",
-        "spend": 19.2,
+        "spend": 16.7,
         "mix": {
-          "health": 34,
+          "health": 33,
           "finance": 28,
           "legal": 14,
-          "public": 24
+          "public": 25
         },
-        "note": "the eleven smaller factions, read together",
+        "note": "11 other countries, combined",
         "short": "Other"
       }
     ]
@@ -287,8 +300,8 @@
     {
       "key": "regulated",
       "label": "Our regulated country estimates (the country flow below)",
-      "url": "/orbitals/masaq/market/regulated",
-      "note": "The country-by-country slice is this site's own bottom-up estimate \u2014 $113.7bn of regulated and vertical spend across 19 factions. Its method, weights and sources are on the regulated page."
+      "url": "/market/regulated",
+      "note": "The country-by-country slice is our bottom-up estimate — $113.7bn of regulated and vertical spend across 20 countries, including Australia ($2.5bn). Method, weights and sources are on the regulated page."
     }
   ]
 }

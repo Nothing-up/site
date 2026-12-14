@@ -12,15 +12,23 @@ export function useAddressTab<T extends string>(
 ): [T, (key: T) => void] {
   const latest = useRef({ keys, opts });
   latest.current = { keys, opts };
-  const read = useCallback((): T => {
+  const read = useCallback((preserveCurrent = false): T | null => {
     const { keys: k, opts: o } = latest.current;
-    return (tabFromHash(typeof location === 'undefined' ? '' : location.hash, k, o) as T | null) ?? fallback;
+    const hash = typeof location === 'undefined' ? '' : location.hash;
+    const matched = tabFromHash(hash, k, o) as T | null;
+    if (matched) return matched;
+    if (preserveCurrent && hash && hash !== '#') return null;
+    return fallback;
   }, [fallback]);
   const [tab, setTab] = useState<T>(fallback);
   const keyList = keys.join('\n');
   useEffect(() => {
-    setTab(read());
-    const onAddress = (): void => setTab(read());
+    const initial = read(false);
+    if (initial) setTab(initial);
+    const onAddress = (): void => {
+      const next = read(true);
+      if (next) setTab(next);
+    };
     window.addEventListener('hashchange', onAddress);
     window.addEventListener('popstate', onAddress);
     return () => { window.removeEventListener('hashchange', onAddress); window.removeEventListener('popstate', onAddress); };
