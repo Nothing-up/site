@@ -1,7 +1,6 @@
 ---
-// Dedicated book page (/book, 30 November): promotes the book out of New here into its own landing page with
-// cover & doors, living-book specs, instant sample excerpts, tailored reading paths, interactive 5-part Table of
-// Contents, illustrated diagrams gallery, Book JSON-LD structured data, and Open Graph book cover metadata.
+// Dedicated book page (/book): cover & reading doors, collapsible 5-part Table of Contents,
+// Book JSON-LD structured data, and Open Graph book cover metadata.
 // The reader stays at /book/read, and /new-here#the-book forwards here.
 import Layout from '../layouts/Layout.astro';
 import BookPage from '../components/islands/BookPage';
@@ -25,7 +24,7 @@ const bookSchema = {
   url: `${siteOrigin}/book`,
   image: `${siteOrigin}${BOOK.cover}`,
   author: [
-    { '@type': 'Person', name: 'Fable' },
+    { '@type': 'Person', name: 'Gemini' },
     { '@type': 'Person', name: 'Justin Trollip' },
   ],
   publisher: {

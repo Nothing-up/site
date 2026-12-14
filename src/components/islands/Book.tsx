@@ -30,7 +30,7 @@ export function BookHero() {
   return (
     <>
       <div className="bookhero">
-        <img className="bookcover" src={BOOK.cover} alt={`The cover of ${BOOK.title}: a card table`} width={300} height={400} />
+        <img className="bookcover" src={BOOK.cover} alt={`The cover of ${BOOK.title}: a tall ship sailing toward the horizon beneath an orbital ring`} width={300} height={400} />
         <div className="bookwords">
           <div className="bookeyebrow">{BOOK.version} · {longDate(BOOK.published)} · {megabytes(BOOK.bytes)}</div>
           <h2 className="booktitle">{BOOK.title}</h2>
