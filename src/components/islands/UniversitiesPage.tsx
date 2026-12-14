@@ -1,59 +1,78 @@
 // Australian Universities (/universities):
-// Three doors for Australian campuses — (1) Cohort 1 student & researcher startup teams (A$500/mo AU GPU credit ·
-// 0% equity · 100% founder IP), (2) 45-minute zero-install CS/AI lecture & Mac-lab workshops, and (3) academic
-// research, NCI Gadi / Pawsey Setonix HPC runs, & consented sovereign corpus partnerships.
+// Simplified, high-contrast onboarding page for Australian campuses:
+//   1. Engraved title, lead, single primary CTA & 3-stat guarantee strip
+//   2. Three lean track cards (Cohort 1 Student Founders · 45-Min Course Lab · Research & HPC)
+//   3. Streamlined Application & Workshop Booking Form (moved up + preset AU university picker)
+//   4. Progressive-disclosure National Supercomputer Batch Studio (Gadi PBS / Setonix Slurm)
+//   5. Compact expandable directory of 13 Australian University Startup Hubs & AI Institutes
 
-import { useMemo, useState, type FormEvent } from 'react';
-import { BookOpen, CheckCircle2, ExternalLink, FlaskConical, GraduationCap, Rocket, Sparkles } from 'lucide-react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import {
+  ArrowRight,
+  BookOpen,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  ExternalLink,
+  FlaskConical,
+  GraduationCap,
+  Rocket,
+  Sparkles,
+} from 'lucide-react';
 import {
   AU_UNIVERSITIES,
   COALITION_DEAL_TERMS,
   type AuUniversitySpec,
 } from '@nothingup/games/masaq-risk/sim/coalition';
 import '@/styles/first-cards.css';
+import '@/styles/universities.css';
 import { btnCls, cardCls, pillCls } from '@/lib/ui';
 import { sectionProps } from '@/lib/useApi';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
 import HpcBatchStudio from './HpcBatchStudio';
 import { Select } from '@/components/ui/select';
-import { Tip } from '@/components/ui/tooltip';
 
 type IntakeKind = 'founder_team' | 'workshop' | 'startup_hub' | 'research_corpus';
 
-const INTAKE_LABELS: Record<IntakeKind, { title: string; subtitle: string; placeholder: string }> = {
+const INTAKE_LABELS: Record<IntakeKind, { tab: string; subtitle: string; placeholder: string }> = {
   founder_team: {
-    title: 'Cohort 1 Student / Researcher Startup Team (A$500/mo · 0% Equity)',
-    subtitle: 'For 1–10 person student or researcher teams building a domain-specific 70M, 500M, or 1B language model.',
+    tab: 'Cohort 1 Team',
+    subtitle: 'For 1–10 person student or researcher teams building a sovereign 70M, 500M, or 1B model (A$500/mo · 0% equity).',
     placeholder: 'e.g. Sovereign clinical triage 500M model for rural GP clinics',
   },
   workshop: {
-    title: '45-Minute Zero-Install CS / AI Course Lab Workshop',
-    subtitle: 'The Factory (70M) + local Mac MLX & thorp tui lab — zero AWS keys or CUDA setup.',
-    placeholder: 'e.g. COMP3308 / COMP9417 Intro to AI · Semester 1 (180 students)',
+    tab: 'Course Workshop',
+    subtitle: 'Book a free 45-minute zero-install AI pretraining lab on browser WebGPU & Mac MLX — no cloud keys required.',
+    placeholder: 'e.g. COMP3308 Intro to AI · Week 5 (180 students)',
   },
   startup_hub: {
-    title: 'University Startup Accelerator / Incubator Partnership',
-    subtitle: 'Nominate cohort teams from MAP, UNSW Founders, UTS Startups, INCUBATE, Activator, Ventures, ThincLab, etc.',
-    placeholder: 'e.g. Winter 2027 Pre-Accelerator Cohort (12 student ventures)',
+    tab: 'Startup Hub',
+    subtitle: 'Nominate student ventures from your campus accelerator or pre-accelerator for Cohort 1 sovereign GPU credits.',
+    placeholder: 'e.g. Winter 2027 Pre-Accelerator Cohort (12 teams)',
   },
   research_corpus: {
-    title: 'Academic Research, NCI Gadi / Pawsey Setonix & Sovereign Corpora',
-    subtitle: 'Honours/PhD ablations, NCMAS HPC batch voyages, or consented Australian / First Nations archival corpora.',
-    placeholder: 'e.g. Trove / LDaCA open legal & historical corpus or Setonix MI250X ablation',
+    tab: 'Research / HPC',
+    subtitle: 'Honours/PhD ablations, NCI Gadi / Pawsey Setonix runs, or consented Australian & First Nations archival corpora.',
+    placeholder: 'e.g. Trove / LDaCA open legal corpus or Setonix MI250X ablation',
   },
 };
 
 const STATES = ['ALL', 'NSW', 'VIC', 'ACT', 'QLD', 'SA', 'WA', 'TAS', 'NT'] as const;
 
 function UniversitiesPage() {
+  // Progressive-disclosure tools (collapsed by default so founders & lecturers reach the form immediately)
+  const [showHpcStudio, setShowHpcStudio] = useState(false);
+  const [showCampuses, setShowCampuses] = useState(false);
   const [stateFilter, setStateFilter] = useState<string>('ALL');
+
   const filteredUnis = useMemo(
     () => (stateFilter === 'ALL' ? AU_UNIVERSITIES : AU_UNIVERSITIES.filter((u) => u.state === stateFilter)),
     [stateFilter],
   );
 
-  // Direct intake form -> POST /api/universities/intake
+  // Intake form -> POST /api/universities/intake
   const [kind, setKind] = useState<IntakeKind>('founder_team');
+  const [presetUniId, setPresetUniId] = useState<string>('');
   const [institution, setInstitution] = useState('');
   const [hubOrFaculty, setHubOrFaculty] = useState('');
   const [uniState, setUniState] = useState('NSW');
@@ -66,13 +85,49 @@ function UniversitiesPage() {
   const [submittedId, setSubmittedId] = useState<number | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
-  const selectUniversity = (uni: AuUniversitySpec, nextKind: IntakeKind) => {
+  useEffect(() => {
+    try {
+      if (window.location.hash === '#hpc-batch-studio' || window.location.hash === '#hpc-studio') {
+        setShowHpcStudio(true);
+      }
+    } catch {
+      // ignore outside browser
+    }
+  }, []);
+
+  const jumpToForm = (nextKind?: IntakeKind) => {
+    if (nextKind) {
+      setKind(nextKind);
+      setSubmittedId(null);
+    }
+    document.getElementById('university-intake-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const applyUniversityPreset = (uniId: string) => {
+    setPresetUniId(uniId);
+    const found = AU_UNIVERSITIES.find((u) => u.id === uniId);
+    if (found) {
+      setInstitution(found.name);
+      setHubOrFaculty(found.hubName);
+      setUniState(found.state);
+    }
+  };
+
+  const selectUniversity = (uni: AuUniversitySpec, nextKind: IntakeKind = kind) => {
+    setPresetUniId(uni.id);
     setKind(nextKind);
     setInstitution(uni.name);
     setHubOrFaculty(uni.hubName);
     setUniState(uni.state);
     setSubmittedId(null);
     document.getElementById('university-intake-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const openHpcStudio = () => {
+    setShowHpcStudio(true);
+    window.setTimeout(() => {
+      document.getElementById('hpc-batch-studio')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 40);
   };
 
   const handleSubmit = async (e: FormEvent) => {
@@ -104,7 +159,7 @@ function UniversitiesPage() {
     } catch (err) {
       setSubmitError(
         err instanceof Error
-          ? `${err.message} — if you are viewing a static build without an API server, you can also raise an intake note on our public repository.`
+          ? `${err.message} — if viewing a static preview, you can also raise an intake note on our public repository.`
           : 'Could not reach /api/universities/intake.',
       );
     } finally {
@@ -112,324 +167,258 @@ function UniversitiesPage() {
     }
   };
 
-  return (
-    <div {...sectionProps('universities')}>
-      <h1>
-        Australian Universities{' '}
-        <span className="q">
-          sovereign 70M–1B model training for student founders, computer-science courses, and research labs
-        </span>
-      </h1>
-      <p className="joinlead">
-        Australian students and researchers shouldn&apos;t have to rent closed US APIs or sign away equity just to
-        learn how a language model is trained from scratch. Nothing Up gives Australian campuses an open, reproducible
-        training stack — from zero-install browser &amp; Mac-lab workshops up to sovereign 1B models hosted on
-        Australian-owned data centres.
-      </p>
+  const secProps = sectionProps('universities');
 
-      {/* Three Doors */}
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
-          gap: 16,
-          marginTop: 18,
-        }}
-      >
-        <section className={cardCls(false, 'bay')}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
-            <Rocket size={18} aria-hidden="true" />
-            <h2 style={{ margin: 0, fontSize: '1.12rem' }}>1 · Cohort 1 Student Founders</h2>
+  return (
+    <div {...secProps} className={`${secProps.className ?? ''} uni-page`.trim()}>
+      {/* 1. Engraved Header + Hero + Single Primary CTA + 3-Stat Bar */}
+      <h1 className="pagetitle">
+        Australian Universities{' '}
+        <span className="q">sovereign 70M–1B model training for student founders, courses, and research labs</span>
+      </h1>
+
+      <div className="uni-hero">
+        <p className="uni-lead">
+          Students and researchers shouldn&apos;t have to rent closed overseas APIs or give up equity just to train a
+          language model from scratch. Nothing Up gives Australian campuses an open, reproducible training stack—from
+          45-minute browser labs up to sovereign 1B models on Australian-owned GPUs.
+        </p>
+
+        <div className="uni-hero-actions">
+          <button type="button" className={btnCls('default', 'h-9 px-4')} onClick={() => jumpToForm('founder_team')}>
+            Apply or Book a Lab <ArrowRight size={15} aria-hidden="true" />
+          </button>
+          <a href="/factory" className={btnCls('outline', 'h-9 px-3.5')} style={{ textDecoration: 'none' }}>
+            Try The Factory →
+          </a>
+          <button type="button" className={btnCls('ghost', 'h-9 px-3')} onClick={openHpcStudio}>
+            Gadi / Setonix HPC scripts ↓
+          </button>
+        </div>
+
+        <div className="uni-trust-bar" aria-label="Program highlights">
+          <div className="uni-trust-item">
+            <strong>A$500/mo · 0% equity</strong>
+            <span>10 Cohort 1 teams keep 100% of their IP on Australian GPUs</span>
           </div>
-          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 8 }}>
-            <span className={pillCls('good')}>A$500/mo AU GPU Credit</span>
-            <span className={pillCls('good')}>0% Equity</span>
-            <span className={pillCls('')}>10 Teams</span>
+          <div className="uni-trust-item">
+            <strong>45-min zero-install lab</strong>
+            <span>Runs in browser WebGPU &amp; Mac MLX — no AWS keys or CUDA setup</span>
           </div>
-          <p className="s">
-            Ten founding student and researcher teams across Australian universities receive <b>A$500/month</b> in
-            Australian sovereign GPU credits via our non-profit Founding Compute Partner pool — with{' '}
-            <b>0% equity taken</b> and <b>100% student/founder IP ownership</b>.
-          </p>
-          <p className="s" style={{ marginTop: 8 }}>
-            <b>Two-Stage Scale-Up Path:</b> Teams train commercial-clean 70M (Edge) and 500M (Mobile) models on{' '}
-            <a href="/factory">The Factory</a> first; graduating teams building full{' '}
-            {COALITION_DEAL_TERMS.modelSize} ventures can optionally apply for the{' '}
-            <b>A${COALITION_DEAL_TERMS.creditAud.toLocaleString()}</b> onshore compute seed tranche (1:1 NRF +
-            co-investor syndicate).
-          </p>
-          <div style={{ marginTop: 12 }}>
-            <button
-              type="button"
-              className={btnCls('default')}
-              onClick={() => {
-                setKind('founder_team');
-                document.getElementById('university-intake-form')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-            >
+          <div className="uni-trust-item">
+            <strong>100% Australian sovereign</strong>
+            <span>Onshore data centres plus air-gap-safe NCI Gadi &amp; Pawsey Setonix</span>
+          </div>
+        </div>
+      </div>
+
+      {/* 2. Three Lean Track Cards (the only 3 ornate .bay frames on the page) */}
+      <section className="uni-tracks" aria-label="University tracks">
+        <article className={cardCls(false, 'bay uni-track-card')}>
+          <div>
+            <div className="uni-track-head">
+              <h2 className="uni-track-title">
+                <Rocket size={17} aria-hidden="true" /> 1 · Cohort 1 Founders
+              </h2>
+              <span className={pillCls('good')}>A$500/mo · 0% equity</span>
+            </div>
+            <p className="s" style={{ marginTop: 8 }}>
+              Ten student and researcher teams receive sovereign Australian GPU credits with zero equity taken.
+            </p>
+            <ul className="uni-track-list">
+              <li>
+                <b>100% founder IP ownership</b> on licence-clean 70M–500M models
+              </li>
+              <li>
+                <b>Scale-up path:</b> graduating {COALITION_DEAL_TERMS.modelSize} teams can apply for the{' '}
+                <b>A${COALITION_DEAL_TERMS.creditAud.toLocaleString()}</b> onshore compute tranche
+              </li>
+              <li>
+                <b>Signed Model Passports</b> ready for commercial or clinical deployment
+              </li>
+            </ul>
+          </div>
+          <div className="uni-track-foot">
+            <button type="button" className={btnCls('outline', 'h-8 px-3.5')} onClick={() => jumpToForm('founder_team')}>
               Apply for Cohort 1 →
             </button>
           </div>
-        </section>
+        </article>
 
-        <section className={cardCls(false, 'bay')}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
-            <GraduationCap size={18} aria-hidden="true" />
-            <h2 style={{ margin: 0, fontSize: '1.12rem' }}>2 · 45-Min Zero-Install Course Lab</h2>
-          </div>
-          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 8 }}>
-            <span className={pillCls('')}>Zero AWS Keys</span>
-            <span className={pillCls('')}>WebGPU + Apple MLX</span>
-            <span className={pillCls('')}>Free</span>
-          </div>
-          <p className="s">
-            Turn any undergraduate or honours AI tutorial into a hands-on pretraining and alignment lab in 45 minutes —
-            with zero cloud billing setup or CUDA driver headaches:
-          </p>
-          <ol className="s" style={{ paddingLeft: 18, display: 'grid', gap: 4, marginTop: 8 }}>
-            <li>
-              <b>0–15m:</b> Train a live 300k–7M transformer in the browser (<a href="/new-here/training">Canary Lab</a>)
-            </li>
-            <li>
-              <b>15–30m:</b> Compose a 70M vertical spec on <a href="/factory">/factory</a> with
-              tokeniser compression &amp; CC BY-NC licence gates
-            </li>
-            <li>
-              <b>30–45m:</b> Inspect signed Model Passports &amp; run weights locally on Mac labs or browser GGUF
-            </li>
-          </ol>
-          <div style={{ marginTop: 12 }}>
-            <button
-              type="button"
-              className={btnCls('outline')}
-              onClick={() => {
-                setKind('workshop');
-                document.getElementById('university-intake-form')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-            >
-              Book a Course Workshop →
-            </button>
-          </div>
-        </section>
-
-        <section className={cardCls(false, 'bay')}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
-            <FlaskConical size={18} aria-hidden="true" />
-            <h2 style={{ margin: 0, fontSize: '1.12rem' }}>3 · Research, HPC &amp; Sovereign Corpora</h2>
-          </div>
-          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 8 }}>
-            <span className={pillCls('')}>NCI Gadi &amp; Pawsey Setonix</span>
-            <span className={pillCls('')}>Trove · LDaCA</span>
-          </div>
-          <p className="s">
-            Every Nothing Up run hashes to a deterministic 40-char SHA-1 <code>RunSpec</code> with SQLite offline ship
-            logs (<code>THORP_SHIP_LOG=1</code>) — built to run reproducibly across air-gapped HPC compute nodes and
-            verifiable on our public <a href="/leaderboard">Leaderboard</a>.
-          </p>
-          <p className="s" style={{ marginTop: 8 }}>
-            We partner with Australian faculties, libraries, and Indigenous data stewards (LDaCA, AIATSIS, PARADISEC,
-            Trove) to curate consented, licence-clean Australian shelves with row-level provenance.
-          </p>
-          <div style={{ marginTop: 12, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <button
-              type="button"
-              className={btnCls('outline')}
-              onClick={() => {
-                document.getElementById('hpc-batch-studio')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-            >
-              Open Gadi / Setonix Studio →
-            </button>
-            <button
-              type="button"
-              className={btnCls('ghost')}
-              onClick={() => {
-                setKind('research_corpus');
-                document.getElementById('university-intake-form')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-            >
-              Propose Corpus Project
-            </button>
-          </div>
-        </section>
-      </div>
-
-      {/* Interactive NCI Gadi (PBS Pro) & Pawsey Setonix (Slurm / AMD MI250X ROCm) Batch Studio */}
-      <HpcBatchStudio />
-
-      {/* 13 Australian University Startup Hubs & AI Institutes */}
-      <section className={cardCls(false, 'panel')} style={{ marginTop: 22 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
+        <article className={cardCls(false, 'bay uni-track-card')}>
           <div>
-            <h2 style={{ margin: 0 }}>
-              Australian University Startup Hubs &amp; AI Institutes{' '}
-              <span className="note">{AU_UNIVERSITIES.length} campuses across every state and territory</span>
-            </h2>
-            <p className="s" style={{ margin: '4px 0 0' }}>
-              Select your campus below to pre-fill a Cohort 1 team application, hub nomination, or course workshop
-              request.
-            </p>
-          </div>
-          <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap' }}>
-            {STATES.map((st) => (
-              <button
-                key={st}
-                type="button"
-                className={btnCls(stateFilter === st ? 'default' : 'outline')}
-                style={{ padding: '4px 9px', fontSize: '0.8rem' }}
-                onClick={() => setStateFilter(st)}
-              >
-                {st}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(275px, 1fr))',
-            gap: 12,
-            marginTop: 14,
-          }}
-        >
-          {filteredUnis.map((uni) => (
-            <div
-              key={uni.id}
-              className="bay"
-              style={{
-                padding: 14,
-                borderRadius: 8,
-                border: '1px solid var(--line)',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                gap: 10,
-              }}
-            >
-              <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 }}>
-                  <b>{uni.name}</b>
-                  <span className={pillCls('')}>{uni.state}</span>
-                </div>
-                <div className="s" style={{ fontWeight: 600, marginTop: 3 }}>
-                  {uni.hubName}
-                </div>
-                <p className="s" style={{ marginTop: 6, marginBottom: 0 }}>
-                  {uni.strengths}
-                </p>
-              </div>
-              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
-                <button
-                  type="button"
-                  className={btnCls('outline')}
-                  style={{ padding: '4px 9px', fontSize: '0.8rem' }}
-                  onClick={() => selectUniversity(uni, 'founder_team')}
-                >
-                  Apply as {uni.short} Team
-                </button>
-                <button
-                  type="button"
-                  className={btnCls('ghost')}
-                  style={{ padding: '4px 9px', fontSize: '0.8rem' }}
-                  onClick={() => selectUniversity(uni, 'workshop')}
-                >
-                  Book Lab
-                </button>
-                <Tip label={`Open ${uni.hubName}`}><a
-                  href={uni.contactUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="s"
-                  style={{ marginLeft: 'auto', textDecoration: 'none' }}
-                >
-                  Hub <ExternalLink size={12} style={{ display: 'inline' }} />
-                </a></Tip>
-              </div>
+            <div className="uni-track-head">
+              <h2 className="uni-track-title">
+                <GraduationCap size={17} aria-hidden="true" /> 2 · 45-Min Course Lab
+              </h2>
+              <span className={pillCls('')}>Free · Zero install</span>
             </div>
-          ))}
-        </div>
+            <p className="s" style={{ marginTop: 8 }}>
+              Turn any undergraduate or honours AI tutorial into a live pretraining lab with zero cloud billing setup.
+            </p>
+            <ul className="uni-track-list">
+              <li>
+                <b>0–15m:</b> Train a live transformer in the browser (<a href="/new-here/training">Canary Lab</a>)
+              </li>
+              <li>
+                <b>15–30m:</b> Compose a 70M spec on <a href="/factory">/factory</a> with licence gates
+              </li>
+              <li>
+                <b>30–45m:</b> Inspect signed Model Passports &amp; run weights on Mac labs
+              </li>
+            </ul>
+          </div>
+          <div className="uni-track-foot">
+            <button type="button" className={btnCls('outline', 'h-8 px-3.5')} onClick={() => jumpToForm('workshop')}>
+              Book a workshop →
+            </button>
+          </div>
+        </article>
+
+        <article className={cardCls(false, 'bay uni-track-card')}>
+          <div>
+            <div className="uni-track-head">
+              <h2 className="uni-track-title">
+                <FlaskConical size={17} aria-hidden="true" /> 3 · Research &amp; HPC
+              </h2>
+              <span className={pillCls('')}>Gadi · Setonix · Corpora</span>
+            </div>
+            <p className="s" style={{ marginTop: 8 }}>
+              Deterministic, offline-safe runs built for Australian national supercomputers and consented corpora.
+            </p>
+            <ul className="uni-track-list">
+              <li>
+                <b>Air-gap ready:</b> rootless Singularity packs for NCI Gadi &amp; Pawsey Setonix
+              </li>
+              <li>
+                <b>Verifiable results:</b> offline SQLite logs fold straight into the{' '}
+                <a href="/leaderboard">Leaderboard</a>
+              </li>
+              <li>
+                <b>Sovereign corpora:</b> partnerships with LDaCA, AIATSIS, PARADISEC &amp; Trove
+              </li>
+            </ul>
+          </div>
+          <div className="uni-track-foot">
+            <button type="button" className={btnCls('outline', 'h-8 px-3')} onClick={openHpcStudio}>
+              Open HPC Studio ↓
+            </button>
+            <button type="button" className={btnCls('ghost', 'h-8 px-2.5')} onClick={() => jumpToForm('research_corpus')}>
+              Propose project
+            </button>
+          </div>
+        </article>
       </section>
 
-      {/* University Intake & Cohort 1 Application Form -> POST /api/universities/intake */}
-      <section id="university-intake-form" className={cardCls(false, 'panel')} style={{ marginTop: 22 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <BookOpen size={18} aria-hidden="true" />
-          <h2 style={{ margin: 0 }}>
-            University Application &amp; Workshop Booking{' '}
-            <span className="note">{INTAKE_LABELS[kind].title}</span>
-          </h2>
+      {/* 3. Streamlined Application & Workshop Booking Form (Moved UP directly below tracks!) */}
+      <section id="university-intake-form" className={cardCls(false, 'panel')}>
+        <div className="uni-sec-head">
+          <div>
+            <h2 className="uni-sec-title">
+              <BookOpen size={16} aria-hidden="true" /> Apply or Book a Campus Workshop
+            </h2>
+            <p className="uni-sec-sub">{INTAKE_LABELS[kind].subtitle}</p>
+          </div>
         </div>
-        <p className="s" style={{ marginTop: 6 }}>
-          {INTAKE_LABELS[kind].subtitle}
-        </p>
 
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 10 }}>
-          {(
-            [
-              ['founder_team', 'Cohort 1 Founder Team'],
-              ['workshop', '45-Min Course Workshop'],
-              ['startup_hub', 'Startup Hub / Accelerator'],
-              ['research_corpus', 'Research / HPC / Corpus'],
-            ] as const
-          ).map(([k, label]) => (
+        <div className="uni-tabs" role="tablist" aria-label="Application type">
+          {(Object.keys(INTAKE_LABELS) as IntakeKind[]).map((k) => (
             <button
               key={k}
               type="button"
-              className={btnCls(kind === k ? 'default' : 'outline')}
+              role="tab"
+              aria-selected={kind === k}
+              className={btnCls(kind === k ? 'default' : 'outline', 'h-8 px-3')}
               onClick={() => {
                 setKind(k);
                 setSubmittedId(null);
               }}
             >
-              {label}
+              {INTAKE_LABELS[k].tab}
             </button>
           ))}
         </div>
 
         {submittedId !== null ? (
-          <div className="bay" style={{ padding: 16, borderRadius: 8, border: '1px solid var(--good)', marginTop: 14 }}>
+          <div
+            style={{
+              marginTop: 14,
+              padding: 16,
+              borderRadius: 8,
+              border: '1px solid var(--good)',
+              background: 'color-mix(in srgb, var(--bg) 75%, var(--panel))',
+            }}
+          >
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--good)', fontWeight: 700 }}>
               <CheckCircle2 size={18} aria-hidden="true" />
               <span>University submission #{submittedId} received.</span>
             </div>
             <p className="s" style={{ marginTop: 6, marginBottom: 0 }}>
-              We have recorded your request for <b>{institution}</b> and will reply to <b>{contactEmail}</b> with
-              Cohort 1 onboarding credentials or workshop lab sheets. Meanwhile, you can compose and preflight any
-              70M–1B spec immediately on <a href="/factory">The Factory (/factory)</a>.
+              We recorded your request for <b>{institution}</b> and will reply to <b>{contactEmail}</b> with Cohort 1
+              onboarding credentials or workshop sheets. Meanwhile, you can preflight any 70M–1B spec on{' '}
+              <a href="/factory">The Factory</a>.
             </p>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} style={{ display: 'grid', gap: 12, marginTop: 14 }}>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: 12 }}>
-              <label style={{ display: 'grid', gap: 4 }}>
-                <span className="s">Australian University / Institution *</span>
+          <form onSubmit={handleSubmit} className="uni-form">
+            <div className="uni-form-row">
+              <label className="uni-field">
+                <span className="uni-field-label">Quick-fill Australian University</span>
+                <Select
+                  value={presetUniId}
+                  onChange={(e) => applyUniversityPreset(e.target.value)}
+                  className="uni-input"
+                >
+                  <option value="">Choose a campus (or type below)…</option>
+                  {AU_UNIVERSITIES.map((u) => (
+                    <option key={u.id} value={u.id}>
+                      {u.name} ({u.state})
+                    </option>
+                  ))}
+                </Select>
+              </label>
+              <label className="uni-field">
+                <span className="uni-field-label">University / Institution *</span>
                 <input
                   type="text"
                   required
+                  className="uni-input"
                   placeholder="e.g. UNSW Sydney, UniMelb, ANU, UWA"
                   value={institution}
-                  onChange={(e) => setInstitution(e.target.value)}
-                  style={{ background: 'var(--bg)', color: 'inherit', border: '1px solid var(--line)', borderRadius: 6, padding: '7px 10px', font: 'inherit' }}
+                  onChange={(e) => {
+                    setPresetUniId('');
+                    setInstitution(e.target.value);
+                  }}
                 />
               </label>
-              <label style={{ display: 'grid', gap: 4 }}>
-                <span className="s">Startup Hub, School, or Research Lab</span>
+            </div>
+
+            <div className="uni-form-row-3">
+              <label className="uni-field">
+                <span className="uni-field-label">Your Name *</span>
                 <input
                   type="text"
-                  placeholder="e.g. UNSW Founders, School of Computing, AIML"
-                  value={hubOrFaculty}
-                  onChange={(e) => setHubOrFaculty(e.target.value)}
-                  style={{ background: 'var(--bg)', color: 'inherit', border: '1px solid var(--line)', borderRadius: 6, padding: '7px 10px', font: 'inherit' }}
+                  required
+                  className="uni-input"
+                  placeholder="Founder / Lecturer / Researcher name"
+                  value={contactName}
+                  onChange={(e) => setContactName(e.target.value)}
                 />
               </label>
-              <label style={{ display: 'grid', gap: 4 }}>
-                <span className="s">State / Territory</span>
-                <Select
-                  value={uniState}
-                  onChange={(e) => setUniState(e.target.value)}
-                  style={{ background: 'var(--bg)', color: 'inherit', border: '1px solid var(--line)', borderRadius: 6, padding: '7px 10px', font: 'inherit' }}
-                >
+              <label className="uni-field">
+                <span className="uni-field-label">University Email (.edu.au preferred) *</span>
+                <input
+                  type="email"
+                  required
+                  className="uni-input"
+                  placeholder="you@university.edu.au"
+                  value={contactEmail}
+                  onChange={(e) => setContactEmail(e.target.value)}
+                />
+              </label>
+              <label className="uni-field">
+                <span className="uni-field-label">State</span>
+                <Select value={uniState} onChange={(e) => setUniState(e.target.value)} className="uni-input">
                   {STATES.filter((s) => s !== 'ALL').map((st) => (
                     <option key={st} value={st}>
                       {st}
@@ -439,67 +428,54 @@ function UniversitiesPage() {
               </label>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: 12 }}>
-              <label style={{ display: 'grid', gap: 4 }}>
-                <span className="s">Your Name *</span>
+            <div className="uni-form-row-3">
+              <label className="uni-field">
+                <span className="uni-field-label">
+                  {kind === 'workshop'
+                    ? 'Course Code & Preferred Week'
+                    : kind === 'founder_team'
+                      ? 'Startup Domain & Model Size'
+                      : 'Program / Research Project'}
+                </span>
                 <input
                   type="text"
-                  required
-                  placeholder="Dr / Prof / Founder name"
-                  value={contactName}
-                  onChange={(e) => setContactName(e.target.value)}
-                  style={{ background: 'var(--bg)', color: 'inherit', border: '1px solid var(--line)', borderRadius: 6, padding: '7px 10px', font: 'inherit' }}
+                  className="uni-input"
+                  placeholder={INTAKE_LABELS[kind].placeholder}
+                  value={courseOrProject}
+                  onChange={(e) => setCourseOrProject(e.target.value)}
                 />
               </label>
-              <label style={{ display: 'grid', gap: 4 }}>
-                <span className="s">University or Team Email (.edu.au preferred) *</span>
+              <label className="uni-field">
+                <span className="uni-field-label">Hub, School, or Lab</span>
                 <input
-                  type="email"
-                  required
-                  placeholder="you@university.edu.au"
-                  value={contactEmail}
-                  onChange={(e) => setContactEmail(e.target.value)}
-                  style={{ background: 'var(--bg)', color: 'inherit', border: '1px solid var(--line)', borderRadius: 6, padding: '7px 10px', font: 'inherit' }}
+                  type="text"
+                  className="uni-input"
+                  placeholder="e.g. UNSW Founders, School of Computing"
+                  value={hubOrFaculty}
+                  onChange={(e) => setHubOrFaculty(e.target.value)}
                 />
               </label>
-              <label style={{ display: 'grid', gap: 4 }}>
-                <span className="s">{kind === 'workshop' ? 'Expected Students' : 'Team / Cohort Size'}</span>
+              <label className="uni-field">
+                <span className="uni-field-label">{kind === 'workshop' ? 'Students' : 'Team Size'}</span>
                 <input
                   type="number"
                   min={1}
                   max={10000}
+                  className="uni-input"
                   value={cohortSize}
                   onChange={(e) => setCohortSize(e.target.value)}
-                  style={{ background: 'var(--bg)', color: 'inherit', border: '1px solid var(--line)', borderRadius: 6, padding: '7px 10px', font: 'inherit' }}
                 />
               </label>
             </div>
 
-            <label style={{ display: 'grid', gap: 4 }}>
-              <span className="s">
-                {kind === 'workshop'
-                  ? 'Course Code & Preferred Week'
-                  : kind === 'founder_team'
-                    ? 'Startup Domain & Target Model Class (70M Edge / 500M Mobile / 1B On-Premise)'
-                    : 'Program / Research Project Title'}
-              </span>
-              <input
-                type="text"
-                placeholder={INTAKE_LABELS[kind].placeholder}
-                value={courseOrProject}
-                onChange={(e) => setCourseOrProject(e.target.value)}
-                style={{ background: 'var(--bg)', color: 'inherit', border: '1px solid var(--line)', borderRadius: 6, padding: '7px 10px', font: 'inherit' }}
-              />
-            </label>
-
-            <label style={{ display: 'grid', gap: 4 }}>
-              <span className="s">Notes, Dataset Needs, or Compute Preferences</span>
+            <label className="uni-field">
+              <span className="uni-field-label">Notes (optional)</span>
               <textarea
-                rows={3}
-                placeholder="Tell us what you are building, teaching, or researching — e.g. Australian data residency requirements, Mac lab availability, or NCMAS / Gadi / Setonix co-supervision."
+                rows={2}
+                className="uni-textarea"
+                placeholder="Data residency needs, Mac lab availability, or NCMAS / Gadi / Setonix plans."
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                style={{ background: 'var(--bg)', color: 'inherit', border: '1px solid var(--line)', borderRadius: 6, padding: '8px 10px', font: 'inherit' }}
               />
             </label>
 
@@ -509,20 +485,92 @@ function UniversitiesPage() {
               </div>
             ) : null}
 
-            <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
-              <button type="submit" className={btnCls('default')} disabled={submitting}>
-                <Sparkles size={15} style={{ display: 'inline', marginRight: 6 }} aria-hidden="true" />
+            <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+              <button type="submit" className={btnCls('default', 'h-9 px-4')} disabled={submitting}>
+                <Sparkles size={15} aria-hidden="true" />
                 {submitting ? 'Submitting…' : 'Submit University Request'}
               </button>
-              <a href="/factory" className={btnCls('outline')} style={{ textDecoration: 'none' }}>
-                Try the Model Bench (/factory) →
-              </a>
-              <a href="/partners/compute" className={btnCls('ghost')} style={{ textDecoration: 'none' }}>
+              <a href="/partners/compute" className={btnCls('outline', 'h-9 px-3.5')} style={{ textDecoration: 'none' }}>
                 Australian Compute Partners →
               </a>
             </div>
           </form>
         )}
+      </section>
+
+      {/* 4. Progressive-Disclosure National Supercomputer Batch Studio */}
+      <HpcBatchStudio open={showHpcStudio} onToggle={() => setShowHpcStudio((v) => !v)} />
+
+      {/* 5. Compact Expandable Australian University Startup Hubs Directory */}
+      <section className={cardCls(false, 'panel')}>
+        <div className="uni-bar-head">
+          <div>
+            <h2 className="uni-sec-title">Australian University Startup Hubs &amp; AI Institutes</h2>
+            <p className="uni-sec-sub">
+              {AU_UNIVERSITIES.length} partner campuses tracked across every Australian state and territory.
+            </p>
+          </div>
+          <button
+            type="button"
+            className={btnCls('outline', 'h-8 px-3')}
+            aria-expanded={showCampuses}
+            onClick={() => setShowCampuses((v) => !v)}
+          >
+            {showCampuses ? <ChevronUp size={14} aria-hidden="true" /> : <ChevronDown size={14} aria-hidden="true" />}
+            {showCampuses ? 'Hide campuses' : `Browse ${AU_UNIVERSITIES.length} campuses`}
+          </button>
+        </div>
+
+        {showCampuses ? (
+          <div style={{ marginTop: 12 }}>
+            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+              {STATES.map((st) => (
+                <button
+                  key={st}
+                  type="button"
+                  className={btnCls(stateFilter === st ? 'default' : 'outline', 'h-7 px-2.5')}
+                  onClick={() => setStateFilter(st)}
+                >
+                  {st}
+                </button>
+              ))}
+            </div>
+
+            <div className="uni-campus-list">
+              {filteredUnis.map((uni) => (
+                <div key={uni.id} className="uni-campus-row">
+                  <div className="uni-campus-info">
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                      <b>{uni.name}</b>
+                      <span className={pillCls('')}>{uni.state}</span>
+                    </div>
+                    <div className="s" style={{ marginTop: 2 }}>
+                      <b>{uni.hubName}</b> — {uni.strengths}
+                    </div>
+                  </div>
+                  <div className="uni-campus-actions">
+                    <button
+                      type="button"
+                      className={btnCls('outline', 'h-7 px-2.5')}
+                      onClick={() => selectUniversity(uni, 'founder_team')}
+                    >
+                      Select campus
+                    </button>
+                    <a
+                      href={uni.contactUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={btnCls('ghost', 'h-7 px-2')}
+                      style={{ textDecoration: 'none' }}
+                    >
+                      Hub <ExternalLink size={12} aria-hidden="true" />
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : null}
       </section>
     </div>
   );

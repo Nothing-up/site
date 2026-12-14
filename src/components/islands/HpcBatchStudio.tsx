@@ -4,7 +4,7 @@
 // calling `POST /api/factory/hpc/script` when live with a deterministic client-side fallback for static builds.
 
 import { useEffect, useMemo, useState } from 'react';
-import { Check, Copy, Download, Server, Terminal } from 'lucide-react';
+import { Check, ChevronDown, ChevronUp, Copy, Download, Server, Terminal } from 'lucide-react';
 import { btnCls, cardCls, pillCls } from '@/lib/ui';
 import { Select } from '@/components/ui/select';
 
@@ -41,14 +41,14 @@ const QUEUES_BY_TARGET: Record<
   readonly { id: string; label: string; gpuModel: string; perNode: number; suRate: number; unit: string }[]
 > = {
   gadi: [
-    { id: 'dgxa100', label: 'dgxa100 · 8× NVIDIA A100 80GB', gpuModel: 'NVIDIA A100 80GB', perNode: 8, suRate: 45, unit: 'GPU' },
-    { id: 'gpuvolta', label: 'gpuvolta · 4× NVIDIA V100 32GB', gpuModel: 'NVIDIA V100 32GB', perNode: 4, suRate: 36, unit: 'GPU' },
-    { id: 'gpuhopper', label: 'gpuhopper · 4× NVIDIA H100 80GB', gpuModel: 'NVIDIA H100 80GB', perNode: 4, suRate: 72, unit: 'GPU' },
+    { id: 'dgxa100', label: 'dgxa100 · 8× A100 80GB', gpuModel: 'NVIDIA A100 80GB', perNode: 8, suRate: 45, unit: 'GPU' },
+    { id: 'gpuvolta', label: 'gpuvolta · 4× V100 32GB', gpuModel: 'NVIDIA V100 32GB', perNode: 4, suRate: 36, unit: 'GPU' },
+    { id: 'gpuhopper', label: 'gpuhopper · 4× H100 80GB', gpuModel: 'NVIDIA H100 80GB', perNode: 4, suRate: 72, unit: 'GPU' },
   ],
   setonix: [
     {
       id: 'gpu',
-      label: 'gpu · AMD Instinct MI250X (8 GCDs / 4 cards per blade)',
+      label: 'gpu · MI250X (8 GCDs / blade)',
       gpuModel: 'AMD Instinct MI250X (64GB HBM2e / GCD)',
       perNode: 8,
       suRate: 64,
@@ -56,7 +56,7 @@ const QUEUES_BY_TARGET: Record<
     },
     {
       id: 'gpu-dev',
-      label: 'gpu-dev · MI250X Fast Debug Partition (<= 2h)',
+      label: 'gpu-dev · MI250X Debug (<= 2h)',
       gpuModel: 'AMD Instinct MI250X (64GB HBM2e / GCD)',
       perNode: 8,
       suRate: 64,
@@ -94,14 +94,14 @@ function buildFallbackPack(
   if (target === 'gadi') {
     const ncpus = totalDevs * 12;
     const memGb = totalDevs * (q.id === 'gpuvolta' ? 95 : 62);
-    const workRoot = `/scratch/${proj}/$USER/thorp`;
+    const workRoot = `/scratch/${proj}/$USER/nothingup`;
     const runDir = `${workRoot}/runs/${fakeRid}`;
     const jobScript = [
       '#!/bin/bash',
       `# Nothing Up · NCI Gadi PBS Pro Voyage (${runName})`,
       `#PBS -P ${proj}`,
       `#PBS -q ${q.id}`,
-      `#PBS -N thorp-${modelClass}`,
+      `#PBS -N nothingup-${modelClass}`,
       `#PBS -l ncpus=${ncpus}`,
       `#PBS -l ngpus=${totalDevs}`,
       `#PBS -l mem=${memGb}GB`,
@@ -115,20 +115,20 @@ function buildFallbackPack(
       'module load singularity',
       `export WORK_ROOT="${workRoot}"`,
       `export RUN_DIR="${runDir}"`,
-      'export THORP_BACKEND=torch THORP_SHIP_LOG=1 THORP_LEDGER="$RUN_DIR/ship.sqlite"',
+      'export NOTHINGUP_BACKEND=torch NOTHINGUP_SHIP_LOG=1 NOTHINGUP_LEDGER="$RUN_DIR/ship.sqlite"',
       'export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 WANDB_MODE=offline',
       'cd "$RUN_DIR"',
       `singularity exec --nv --bind "/scratch/${proj},/g/data/${proj},$PBS_JOBFS:/tmp" \\`,
       `  "$WORK_ROOT/containers/thorp-box.sif" \\`,
-      `  torchrun --standalone --nnodes=${nodes} --nproc_per_node=${devsPerNode} -m thorp run "$RUN_DIR/spec.json"`,
+      `  torchrun --standalone --nnodes=${nodes} --nproc_per_node=${devsPerNode} -m nothingup train "$RUN_DIR/spec.json"`,
     ].join('\n');
     const stageScript = [
       '#!/bin/bash',
       '# Run on gadi-dm.nci.org.au (outbound internet enabled on Data-Mover nodes only)',
       'set -euo pipefail',
       'module load singularity',
-      `mkdir -p "/scratch/${proj}/$USER/thorp/containers" "/scratch/${proj}/$USER/thorp/runs/${fakeRid}"`,
-      `singularity pull "/scratch/${proj}/$USER/thorp/containers/thorp-box.sif" docker://ghcr.io/demitonapp/thorp-box:latest`,
+      `mkdir -p "${workRoot}/containers" "${runDir}"`,
+      `singularity pull "${workRoot}/containers/thorp-box.sif" docker://ghcr.io/demitonapp/thorp-box:latest`,
     ].join('\n');
     return {
       target,
@@ -151,21 +151,21 @@ function buildFallbackPack(
       job_script: jobScript,
       stage_filename: 'stage_data_mover.sh',
       stage_script: stageScript,
-      cli_bundle_cmd: `thorp hpc bundle ${modelClass} --target gadi --project ${proj} --queue ${q.id} --devices ${totalDevs} --hours ${hours} --out ./hpc-gadi-${modelClass}`,
-      cli_fold_cmd: `thorp hpc fold ./home-gadi-${modelClass}`,
+      cli_bundle_cmd: `nothingup hpc bundle ${modelClass} --target gadi --project ${proj} --queue ${q.id} --devices ${totalDevs} --hours ${hours} --out ./hpc-gadi-${modelClass}`,
+      cli_fold_cmd: `nothingup hpc fold ./home-gadi-${modelClass}`,
     };
   }
 
   const gpuAcct = proj.endsWith('-gpu') ? proj : `${proj}-gpu`;
   const baseProj = proj.endsWith('-gpu') ? proj.slice(0, -4) : proj;
-  const workRoot = `/scratch/${baseProj}/$USER/thorp`;
+  const workRoot = `/scratch/${baseProj}/$USER/nothingup`;
   const runDir = `${workRoot}/runs/${fakeRid}`;
   const jobScript = [
     '#!/bin/bash -l',
     `# Nothing Up · Pawsey Setonix HPE Cray EX Slurm Voyage (${runName} · AMD MI250X ROCm)`,
     `#SBATCH --account=${gpuAcct}`,
     `#SBATCH --partition=${q.id}`,
-    `#SBATCH --job-name=thorp-${modelClass}`,
+    `#SBATCH --job-name=nothingup-${modelClass}`,
     `#SBATCH --nodes=${nodes}`,
     `#SBATCH --ntasks=${totalDevs}`,
     `#SBATCH --ntasks-per-node=${devsPerNode}`,
@@ -181,19 +181,19 @@ function buildFallbackPack(
     'export MIOPEN_CUSTOM_CACHE_DIR="/tmp/miopen-cache-${USER}-${SLURM_JOB_ID}"',
     'mkdir -p "$MIOPEN_USER_DB_PATH" "$MIOPEN_CUSTOM_CACHE_DIR"',
     `export RUN_DIR="${runDir}"`,
-    'export THORP_BACKEND=torch THORP_SHIP_LOG=1 THORP_LEDGER="$RUN_DIR/ship.sqlite" HF_HUB_OFFLINE=1',
+    'export NOTHINGUP_BACKEND=torch NOTHINGUP_SHIP_LOG=1 NOTHINGUP_LEDGER="$RUN_DIR/ship.sqlite" HF_HUB_OFFLINE=1',
     'export MASTER_ADDR=$(scontrol show hostnames "$SLURM_JOB_NODELIST" | head -n 1) MASTER_PORT=29500',
     `srun -N ${nodes} -n ${totalDevs} --ntasks-per-node=${devsPerNode} --cpus-per-task=8 --gpus-per-task=1 --gpu-bind=closest \\`,
     `  singularity exec --rocm --bind "/scratch/${baseProj}:/scratch/${baseProj},/tmp:/tmp" \\`,
-    `  "${workRoot}/containers/thorp-rocm.sif" python3 -m thorp run "$RUN_DIR/spec.json"`,
+    `  "${workRoot}/containers/thorp-rocm.sif" python3 -m nothingup train "$RUN_DIR/spec.json"`,
   ].join('\n');
   const stageScript = [
     '#!/bin/bash',
     '# Run on setonix.pawsey.org.au or data-mover.pawsey.org.au before sbatch',
     'set -euo pipefail',
     'module load singularity/4.1.0-slurm || module load singularity',
-    `mkdir -p "/scratch/${baseProj}/$USER/thorp/containers" "/scratch/${baseProj}/$USER/thorp/runs/${fakeRid}"`,
-    `singularity pull "/scratch/${baseProj}/$USER/thorp/containers/thorp-rocm.sif" docker://rocm/pytorch:rocm6.2.4_ubuntu22.04_py3.10_pytorch_release_2.4.0`,
+    `mkdir -p "${workRoot}/containers" "${runDir}"`,
+    `singularity pull "${workRoot}/containers/thorp-rocm.sif" docker://rocm/pytorch:rocm6.2.4_ubuntu22.04_py3.10_pytorch_release_2.4.0`,
   ].join('\n');
   return {
     target,
@@ -216,12 +216,17 @@ function buildFallbackPack(
     job_script: jobScript,
     stage_filename: 'stage_data_mover.sh',
     stage_script: stageScript,
-    cli_bundle_cmd: `thorp hpc bundle ${modelClass} --target setonix --project ${proj} --queue ${q.id} --devices ${totalDevs} --hours ${hours} --out ./hpc-setonix-${modelClass}`,
-    cli_fold_cmd: `thorp hpc fold ./home-setonix-${modelClass}`,
+    cli_bundle_cmd: `nothingup hpc bundle ${modelClass} --target setonix --project ${proj} --queue ${q.id} --devices ${totalDevs} --hours ${hours} --out ./hpc-setonix-${modelClass}`,
+    cli_fold_cmd: `nothingup hpc fold ./home-setonix-${modelClass}`,
   };
 }
 
-export default function HpcBatchStudio() {
+export interface HpcBatchStudioProps {
+  open?: boolean;
+  onToggle?: () => void;
+}
+
+export default function HpcBatchStudio({ open = true, onToggle }: HpcBatchStudioProps) {
   const [target, setTarget] = useState<HpcTargetId>('gadi');
   const [modelClass, setModelClass] = useState<ModelClassKey>('1b');
   const [project, setProject] = useState<string>('iu98');
@@ -234,6 +239,7 @@ export default function HpcBatchStudio() {
 
   const switchTarget = (next: HpcTargetId) => {
     setTarget(next);
+    setLivePack(null); // clear stale pack immediately so script_filename (voyage.pbs vs voyage.slurm) updates instantly
     if (next === 'gadi') {
       setQueue('dgxa100');
       if (project === 'pawsey1001' || project.startsWith('pawsey')) setProject('iu98');
@@ -244,6 +250,7 @@ export default function HpcBatchStudio() {
   };
 
   useEffect(() => {
+    if (!open) return;
     let cancelled = false;
     const timer = window.setTimeout(() => {
       fetch('/api/factory/hpc/script', {
@@ -260,7 +267,7 @@ export default function HpcBatchStudio() {
       })
         .then((r) => (r.ok ? (r.json() as Promise<HpcScriptPack & { ok?: boolean }>) : null))
         .then((data) => {
-          if (!cancelled && data && data.job_script) setLivePack(data);
+          if (!cancelled && data && data.job_script && data.target === target) setLivePack(data);
         })
         .catch(() => {
           if (!cancelled) setLivePack(null);
@@ -270,18 +277,18 @@ export default function HpcBatchStudio() {
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [target, modelClass, project, queue, devices, hours]);
+  }, [open, target, modelClass, project, queue, devices, hours]);
 
-  const pack = useMemo(
-    () => livePack ?? buildFallbackPack(target, modelClass, project, queue, devices, hours),
-    [livePack, target, modelClass, project, queue, devices, hours],
-  );
+  const pack = useMemo(() => {
+    if (livePack && livePack.target === target) return livePack;
+    return buildFallbackPack(target, modelClass, project, queue, devices, hours);
+  }, [livePack, target, modelClass, project, queue, devices, hours]);
 
   const shownScript = activeTab === 'job' ? pack.job_script : pack.stage_script;
   const shownFilename = activeTab === 'job' ? pack.script_filename : pack.stage_filename;
 
   const copyScript = () => {
-    navigator.clipboard?.writeText(shownScript).then(() => {
+    void navigator.clipboard?.writeText(shownScript).then(() => {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
     });
@@ -298,202 +305,168 @@ export default function HpcBatchStudio() {
   };
 
   return (
-    <section id="hpc-batch-studio" className={cardCls(false, 'panel')} style={{ marginTop: 22 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 10 }}>
+    <section id="hpc-batch-studio" className={cardCls(false, 'panel')}>
+      <div className="uni-bar-head">
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <Server size={18} aria-hidden="true" />
-            <h2 style={{ margin: 0 }}>
-              National Supercomputer Batch Studio{' '}
-              <span className="note">NCI Gadi (PBS Pro · CUDA) &amp; Pawsey Setonix (Slurm · AMD MI250X ROCm)</span>
-            </h2>
-          </div>
-          <p className="s" style={{ margin: '6px 0 0' }}>
-            Have an <b>NCMAS</b>, <b>University Partner Share</b>, or <b>Adapter / Uptake</b> grant? Generate an
-            air-gap-safe rootless Singularity batch pack with offline SQLite ship logging (<code>THORP_SHIP_LOG=1</code>
-            ) and fold finished checkpoints straight back into Nothing Up.
+          <h2 className="uni-sec-title">
+            <Server size={16} aria-hidden="true" /> National Supercomputer Batch Studio
+          </h2>
+          <p className="uni-sec-sub">
+            Have an NCMAS, University Partner Share, or Adapter grant? Generate air-gap-safe rootless Singularity
+            scripts for <b>NCI Gadi (PBS · CUDA)</b> or <b>Pawsey Setonix (Slurm · AMD MI250X)</b>.
           </p>
         </div>
-        <div style={{ display: 'flex', gap: 6 }}>
+        {onToggle ? (
           <button
             type="button"
-            className={btnCls(target === 'gadi' ? 'default' : 'outline')}
-            onClick={() => switchTarget('gadi')}
+            className={btnCls('outline', 'h-8 px-3')}
+            aria-expanded={open}
+            onClick={onToggle}
           >
-            NCI Gadi (Canberra · PBS)
+            {open ? <ChevronUp size={14} aria-hidden="true" /> : <ChevronDown size={14} aria-hidden="true" />}
+            {open ? 'Hide script generator' : 'Open script generator'}
           </button>
-          <button
-            type="button"
-            className={btnCls(target === 'setonix' ? 'default' : 'outline')}
-            onClick={() => switchTarget('setonix')}
-          >
-            Pawsey Setonix (Perth · Slurm)
-          </button>
-        </div>
+        ) : null}
       </div>
 
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))',
-          gap: 10,
-          marginTop: 14,
-        }}
-      >
-        <label style={{ display: 'grid', gap: 4 }}>
-          <span className="s">{target === 'gadi' ? 'NCI Project Code (-P)' : 'Pawsey Project (--account)'}</span>
-          <input
-            type="text"
-            value={project}
-            onChange={(e) => setProject(e.target.value)}
-            placeholder={target === 'gadi' ? 'iu98' : 'pawsey1001'}
-            style={{ background: 'var(--bg)', color: 'inherit', border: '1px solid var(--line)', borderRadius: 6, padding: '6px 9px', font: 'inherit' }}
-          />
-        </label>
-        <label style={{ display: 'grid', gap: 4 }}>
-          <span className="s">{target === 'gadi' ? 'PBS Queue (-q)' : 'Slurm Partition'}</span>
-          <Select
-            value={queue}
-            onChange={(e) => setQueue(e.target.value)}
-            style={{ background: 'var(--bg)', color: 'inherit', border: '1px solid var(--line)', borderRadius: 6, padding: '6px 9px', font: 'inherit' }}
-          >
-            {QUEUES_BY_TARGET[target].map((q) => (
-              <option key={q.id} value={q.id}>
-                {q.label}
-              </option>
-            ))}
-          </Select>
-        </label>
-        <label style={{ display: 'grid', gap: 4 }}>
-          <span className="s">Model Class</span>
-          <Select
-            value={modelClass}
-            onChange={(e) => {
-              const cls = e.target.value as ModelClassKey;
-              setModelClass(cls);
-              setDevices(cls === '70m' ? 2 : cls === '500m' ? 4 : cls === '1b' ? 8 : 16);
-            }}
-            style={{ background: 'var(--bg)', color: 'inherit', border: '1px solid var(--line)', borderRadius: 6, padding: '6px 9px', font: 'inherit' }}
-          >
-            <option value="70m">Edith Cowan · 70M (Edge)</option>
-            <option value="500m">Fred Emery · 500M</option>
-            <option value="1b">Sovereign · 1B (On-Premise)</option>
-            <option value="3b">Sovereign · 3B (Multi-Node)</option>
-          </Select>
-        </label>
-        <label style={{ display: 'grid', gap: 4 }}>
-          <span className="s">{target === 'gadi' ? 'NVIDIA GPUs' : 'AMD MI250X GCDs (2 / card)'}</span>
-          <input
-            type="number"
-            min={1}
-            max={64}
-            step={target === 'setonix' ? 2 : 1}
-            value={devices}
-            onChange={(e) => setDevices(Math.max(1, Number(e.target.value) || 1))}
-            style={{ background: 'var(--bg)', color: 'inherit', border: '1px solid var(--line)', borderRadius: 6, padding: '6px 9px', font: 'inherit' }}
-          />
-        </label>
-        <label style={{ display: 'grid', gap: 4 }}>
-          <span className="s">Walltime (hours)</span>
-          <input
-            type="number"
-            min={0.5}
-            max={queue === 'gpu-dev' ? 2 : 48}
-            step={0.5}
-            value={hours}
-            onChange={(e) => setHours(Math.max(0.5, Number(e.target.value) || 1))}
-            style={{ background: 'var(--bg)', color: 'inherit', border: '1px solid var(--line)', borderRadius: 6, padding: '6px 9px', font: 'inherit' }}
-          />
-        </label>
-      </div>
-
-      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
-        <span className={pillCls('good')}>
-          {pack.nodes} node{pack.nodes > 1 ? 's' : ''} · {pack.total_devices} × {pack.device_unit}
-        </span>
-        <span className={pillCls('')}>~{pack.estimated_su.toLocaleString()} Service Units (SU)</span>
-        <span className={pillCls('')}>
-          {target === 'gadi'
-            ? 'Air-gapped compute · stage via gadi-dm'
-            : 'ROCm SDPA + BF16 · node-local /tmp MIOpen DB · Slingshot-11'}
-        </span>
-      </div>
-
-      <div className="bay" style={{ marginTop: 14, padding: 14, borderRadius: 8, border: '1px solid var(--line)' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 10 }}>
-          <div style={{ display: 'flex', gap: 6 }}>
+      {open ? (
+        <div style={{ marginTop: 14, minWidth: 0 }}>
+          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
             <button
               type="button"
-              className={btnCls(activeTab === 'job' ? 'default' : 'outline')}
-              style={{ padding: '4px 10px', fontSize: '0.82rem' }}
-              onClick={() => setActiveTab('job')}
+              className={btnCls(target === 'gadi' ? 'default' : 'outline', 'h-8 px-3')}
+              onClick={() => switchTarget('gadi')}
             >
-              1 · {pack.script_filename} ({target === 'gadi' ? 'qsub' : 'sbatch'})
+              NCI Gadi (Canberra · PBS)
             </button>
             <button
               type="button"
-              className={btnCls(activeTab === 'stage' ? 'default' : 'outline')}
-              style={{ padding: '4px 10px', fontSize: '0.82rem' }}
-              onClick={() => setActiveTab('stage')}
+              className={btnCls(target === 'setonix' ? 'default' : 'outline', 'h-8 px-3')}
+              onClick={() => switchTarget('setonix')}
             >
-              2 · {pack.stage_filename} ({target === 'gadi' ? 'gadi-dm pull' : 'setonix stage'})
+              Pawsey Setonix (Perth · Slurm)
             </button>
           </div>
-          <div style={{ display: 'flex', gap: 6 }}>
-            <button
-              type="button"
-              className={btnCls('outline')}
-              style={{ padding: '4px 10px', fontSize: '0.82rem' }}
-              onClick={copyScript}
-            >
-              {copied ? <Check size={13} style={{ display: 'inline', marginRight: 4 }} /> : <Copy size={13} style={{ display: 'inline', marginRight: 4 }} />}
-              {copied ? 'Copied' : `Copy ${shownFilename}`}
-            </button>
-            <button
-              type="button"
-              className={btnCls('outline')}
-              style={{ padding: '4px 10px', fontSize: '0.82rem' }}
-              onClick={downloadScript}
-            >
-              <Download size={13} style={{ display: 'inline', marginRight: 4 }} />
-              Download
-            </button>
-          </div>
-        </div>
 
-        <pre
-          className="mono"
-          style={{
-            margin: 0,
-            fontSize: '0.78rem',
-            lineHeight: 1.45,
-            overflowX: 'auto',
-            maxHeight: 330,
-          }}
-        >
-          {shownScript}
-        </pre>
-
-        <div
-          className="s"
-          style={{
-            marginTop: 12,
-            paddingTop: 10,
-            borderTop: '1px solid var(--line)',
-            display: 'grid',
-            gap: 4,
-          }}
-        >
-          <div>
-            <Terminal size={13} style={{ display: 'inline', marginRight: 5 }} aria-hidden="true" />
-            <b>Export full offline bundle:</b> <code className="mono">{pack.cli_bundle_cmd}</code>
+          <div className="uni-hpc-grid">
+            <label className="uni-field">
+              <span className="uni-field-label">{target === 'gadi' ? 'NCI Project (-P)' : 'Pawsey Account'}</span>
+              <input
+                type="text"
+                className="uni-input"
+                value={project}
+                onChange={(e) => setProject(e.target.value)}
+                placeholder={target === 'gadi' ? 'iu98' : 'pawsey1001'}
+              />
+            </label>
+            <label className="uni-field">
+              <span className="uni-field-label">{target === 'gadi' ? 'PBS Queue' : 'Slurm Partition'}</span>
+              <Select value={queue} onChange={(e) => setQueue(e.target.value)} className="uni-input">
+                {QUEUES_BY_TARGET[target].map((q) => (
+                  <option key={q.id} value={q.id}>
+                    {q.label}
+                  </option>
+                ))}
+              </Select>
+            </label>
+            <label className="uni-field">
+              <span className="uni-field-label">Model Class</span>
+              <Select
+                value={modelClass}
+                onChange={(e) => {
+                  const cls = e.target.value as ModelClassKey;
+                  setModelClass(cls);
+                  setDevices(cls === '70m' ? 2 : cls === '500m' ? 4 : cls === '1b' ? 8 : 16);
+                }}
+                className="uni-input"
+              >
+                <option value="70m">Edith Cowan · 70M</option>
+                <option value="500m">Fred Emery · 500M</option>
+                <option value="1b">Sovereign · 1B</option>
+                <option value="3b">Sovereign · 3B</option>
+              </Select>
+            </label>
+            <label className="uni-field">
+              <span className="uni-field-label">{target === 'gadi' ? 'NVIDIA GPUs' : 'MI250X GCDs'}</span>
+              <input
+                type="number"
+                min={1}
+                max={64}
+                step={target === 'setonix' ? 2 : 1}
+                className="uni-input"
+                value={devices}
+                onChange={(e) => setDevices(Math.max(1, Number(e.target.value) || 1))}
+              />
+            </label>
+            <label className="uni-field">
+              <span className="uni-field-label">Walltime (hours)</span>
+              <input
+                type="number"
+                min={0.5}
+                max={queue === 'gpu-dev' ? 2 : 48}
+                step={0.5}
+                className="uni-input"
+                value={hours}
+                onChange={(e) => setHours(Math.max(0.5, Number(e.target.value) || 1))}
+              />
+            </label>
           </div>
-          <div>
-            <Terminal size={13} style={{ display: 'inline', marginRight: 5 }} aria-hidden="true" />
-            <b>Fold completed SQLite ledger &amp; checkpoints home:</b> <code className="mono">{pack.cli_fold_cmd}</code>
+
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
+            <span className={pillCls('good')}>
+              {pack.nodes} node{pack.nodes > 1 ? 's' : ''} · {pack.total_devices} × {pack.device_unit}
+            </span>
+            <span className={pillCls('')}>~{pack.estimated_su.toLocaleString()} SU</span>
+            <span className={pillCls('')}>
+              {target === 'gadi' ? 'Air-gapped · stage via gadi-dm' : 'ROCm BF16 · /tmp MIOpen · Slingshot-11'}
+            </span>
+          </div>
+
+          <div className="uni-code-card">
+            <div className="uni-code-head">
+              <div className="uni-code-tabs">
+                <button
+                  type="button"
+                  className={btnCls(activeTab === 'job' ? 'default' : 'outline', 'h-7 px-2.5')}
+                  onClick={() => setActiveTab('job')}
+                >
+                  1 · {pack.script_filename} ({target === 'gadi' ? 'qsub' : 'sbatch'})
+                </button>
+                <button
+                  type="button"
+                  className={btnCls(activeTab === 'stage' ? 'default' : 'outline', 'h-7 px-2.5')}
+                  onClick={() => setActiveTab('stage')}
+                >
+                  2 · {pack.stage_filename}
+                </button>
+              </div>
+              <div className="uni-code-actions">
+                <button type="button" className="uni-copy-btn" onClick={copyScript}>
+                  {copied ? <Check size={12} /> : <Copy size={12} />}
+                  {copied ? 'Copied' : `Copy ${shownFilename}`}
+                </button>
+                <button type="button" className="uni-copy-btn" onClick={downloadScript}>
+                  <Download size={12} />
+                  Download
+                </button>
+              </div>
+            </div>
+
+            <pre className="mono uni-pre">{shownScript}</pre>
+
+            <div className="uni-cli-foot">
+              <div>
+                <Terminal size={12} style={{ display: 'inline', marginRight: 5 }} aria-hidden="true" />
+                <b>Bundle offline:</b> <code className="mono">{pack.cli_bundle_cmd}</code>
+              </div>
+              <div>
+                <Terminal size={12} style={{ display: 'inline', marginRight: 5 }} aria-hidden="true" />
+                <b>Fold checkpoints home:</b> <code className="mono">{pack.cli_fold_cmd}</code>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
+      ) : null}
     </section>
   );
 }
