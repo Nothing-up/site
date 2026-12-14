@@ -198,6 +198,19 @@
 .alliancecard .aflag { display: inline-flex; line-height: 0; }
 .alliancecard .aflags .flag { width: 13px; height: 9px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--black) 55%, transparent); transition: transform .12s ease; }
 .alliancecard .aflag:hover .flag, .alliancecard .aflag:focus-visible .flag { transform: scale(1.35); }
+.alliancecard .aflag-more {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 5px;
+  height: 13px;
+  border-radius: var(--r-pill);
+  border: 1px solid color-mix(in srgb, var(--brass-pale) 45%, transparent);
+  background: color-mix(in srgb, var(--black) 70%, transparent);
+  color: var(--brass-pale);
+  font-size: 9.5px;
+  font-weight: var(--fw-semi);
+  line-height: 1;
+}
 .alliancecard h2 {
   margin: 0;
   padding-inline-end: 26px;
@@ -471,9 +484,11 @@
   font-family: var(--display);
   font-size: var(--fs-lg);
   font-weight: var(--fw-medium);
-  white-space: nowrap;
+  line-height: 1.2;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 .countrytilecount {
   margin-inline-start: auto;
@@ -540,4 +555,40 @@
 @media (max-width: 600px) {
   .countrydir { grid-template-columns: 1fr; }
   .blocshelf { padding: 12px; }
+}
+
+/* Intentional carved fallback plate when a lab has no custom .webp artwork yet */
+.labcard .cardart.cardart-fallback,
+.cardart-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px 12px;
+  background:
+    radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--brass) 14%, var(--raise)), var(--panel) 78%);
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+  box-sizing: border-box;
+}
+.cardart-flag {
+  width: 28px;
+  height: 19px;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--black) 45%, transparent);
+}
+.cardart-monogram {
+  font-family: var(--display);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-medium);
+  color: var(--brass-pale);
+  letter-spacing: .04em;
+  line-height: 1.15;
+}
+.cardart-focus {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--muted);
 }

@@ -41,7 +41,7 @@ export interface MapCountryInfo {
 type MapMode = 'labs' | 'armies' | 'treasury' | 'openness';
 
 const MODES: { key: MapMode; label: string; hint: string }[] = [
-  { key: 'labs', label: 'Houses', hint: 'labs & research houses' },
+  { key: 'labs', label: 'AI Labs', hint: 'AI labs & research institutions' },
   { key: 'armies', label: 'Armies (GW)', hint: 'datacentre compute power' },
   { key: 'treasury', label: 'Treasury ($)', hint: 'disclosed lab capital' },
   { key: 'openness', label: 'Openness', hint: 'open vs closed weights' },
@@ -673,36 +673,58 @@ export default function DrakeWorldMap({ countries }: Props) {
               })}
             </g>
 
-            {/* Risk-style brass war-room counters (troops / treasury / lab count / openness) */}
+            {/* Risk-style brass war-room counters (troops / treasury / lab count / openness) with collision declutter */}
             <g className="drake-tokens">
-              {countries.map((c) => {
-                const pt = LABEL_ANCHORS[c.country];
-                if (!pt) return null;
-                const txt = tokenText(c, mode);
-                if (!txt) return null;
-                if (zoom < 1.8 && !tokenImportant(c, mode)) return null;
-                const [tx, ty] = project(pt[0], pt[1]);
+              {(() => {
                 const scale = Math.max(0.32, Math.min(1, 1 / Math.sqrt(zoom)));
-                const isSel = selected?.country === c.country;
-                const pillW = Math.max(20, txt.length * 6.2 + 10);
-                return (
-                  <g
-                    key={`tok-${c.country}`}
-                    transform={`translate(${tx}, ${ty}) scale(${scale})`}
-                    className={`drake-token drake-token-${mode}${isSel ? ' selected' : ''}`}
-                    role="button"
-                    tabIndex={-1}
-                    onMouseMove={(e) => updateTooltip(c, e.clientX, e.clientY)}
-                    onMouseEnter={(e) => updateTooltip(c, e.clientX, e.clientY)}
-                    onMouseLeave={() => setHover(null)}
-                    onClick={(e) => handleCountryClick(c, e)}
-                    onDoubleClick={(e) => handleCountryDoubleClick(c, e)}
-                  >
-                    <rect x={-pillW / 2} y={-9} width={pillW} height={18} rx={9} />
-                    <text y={3.2} textAnchor="middle">{txt}</text>
-                  </g>
-                );
-              })}
+                const score = (c: MapCountryInfo): number => {
+                  const selBonus = selected?.country === c.country ? 1e9 : 0;
+                  if (mode === 'treasury') return selBonus + c.fundingB * 100 + c.labsCount;
+                  if (mode === 'armies') return selBonus + c.dcGw * 100 + c.labsCount;
+                  return selBonus + c.labsCount * 10 + c.researchCount;
+                };
+                const candidates = countries
+                  .filter((c) => LABEL_ANCHORS[c.country] && tokenText(c, mode) && (zoom >= 1.8 || tokenImportant(c, mode)))
+                  .sort((a, b) => score(b) - score(a));
+                const placed: { x1: number; y1: number; x2: number; y2: number }[] = [];
+                const visible: { c: MapCountryInfo; tx: number; ty: number; txt: string; pillW: number }[] = [];
+                for (const c of candidates) {
+                  const pt = LABEL_ANCHORS[c.country];
+                  const txt = tokenText(c, mode);
+                  if (!pt || !txt) continue;
+                  const [tx, ty] = project(pt[0], pt[1]);
+                  const pillW = Math.max(20, txt.length * 6.2 + 10);
+                  const hw = (pillW * scale) / 2 + 2;
+                  const hh = 9 * scale + 2;
+                  const box = { x1: tx - hw, y1: ty - hh, x2: tx + hw, y2: ty + hh };
+                  if (zoom < 2.2 && selected?.country !== c.country) {
+                    const collides = placed.some((b) => !(box.x2 < b.x1 || box.x1 > b.x2 || box.y2 < b.y1 || box.y1 > b.y2));
+                    if (collides) continue;
+                  }
+                  placed.push(box);
+                  visible.push({ c, tx, ty, txt, pillW });
+                }
+                return visible.map(({ c, tx, ty, txt, pillW }) => {
+                  const isSel = selected?.country === c.country;
+                  return (
+                    <g
+                      key={`tok-${c.country}`}
+                      transform={`translate(${tx}, ${ty}) scale(${scale})`}
+                      className={`drake-token drake-token-${mode}${isSel ? ' selected' : ''}`}
+                      role="button"
+                      tabIndex={-1}
+                      onMouseMove={(e) => updateTooltip(c, e.clientX, e.clientY)}
+                      onMouseEnter={(e) => updateTooltip(c, e.clientX, e.clientY)}
+                      onMouseLeave={() => setHover(null)}
+                      onClick={(e) => handleCountryClick(c, e)}
+                      onDoubleClick={(e) => handleCountryDoubleClick(c, e)}
+                    >
+                      <rect x={-pillW / 2} y={-9} width={pillW} height={18} rx={9} />
+                      <text y={3.2} textAnchor="middle">{txt}</text>
+                    </g>
+                  );
+                });
+              })()}
             </g>
 
             {/* Zoom-revealed antique serif country labels */}

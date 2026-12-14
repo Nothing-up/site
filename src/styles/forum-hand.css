@@ -5,21 +5,23 @@
    like playing cards, the forum's plate cropped to fill. The site's own tokens and kit only. */
 
 .hand {
-  --cw: clamp(220px, 22vw, 300px); /* a card's width */
+  --cw: clamp(210px, 20vw, 276px); /* a card's width */
   --step: calc(var(--cw) * .42); /* how far each card behind sits from the next */
   position: relative;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 8px;
-  margin: 14px 0 6px;
+  width: 100%;
+  max-width: 820px;
+  margin: 10px auto 4px;
 }
 .handtable {
   position: relative;
   /* its own stacking context (21 November): a card's z-index orders the fan (the featured one at 100) and must not
      reach past the table, where it sat over the chat console (90) on Masaq' Reach and the record pages */
   isolation: isolate;
-  height: calc(var(--cw) * 1.4 + 70px);
+  height: calc(var(--cw) * 1.4 + 46px);
   overflow: hidden;
   touch-action: pan-y; /* the page still scrolls upright on a phone; a sideways drag is the hand's */
   user-select: none;
@@ -92,12 +94,35 @@
 .handstep:hover, .handstep:focus-visible { outline: none; border-color: var(--brass); color: var(--brass-glow); }
 .handstep:disabled { opacity: .35; cursor: default; }
 .handstep svg { width: 20px; height: 20px; }
-.handcount { grid-column: 1 / -1; text-align: center; color: var(--muted); font-size: var(--fs-sm); }
+.handcount {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
 .handcount .smallcaps { font-size: var(--fs-lg); }
+.handstep-inline {
+  display: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--brass-dim);
+  border-radius: var(--r-carve);
+  background: var(--panel);
+  color: var(--brass-pale);
+  cursor: pointer;
+}
+.handstep-inline:disabled { opacity: .35; cursor: default; }
+.handstep-inline svg { width: 16px; height: 16px; }
 
 @media (max-width: 700px) {
-  .hand { --cw: min(62vw, 260px); --step: calc(var(--cw) * .34); grid-template-columns: 1fr; }
-  .handstep { display: none; } /* a swipe or a tap on a card behind moves the hand */
+  .hand { --cw: min(62vw, 250px); --step: calc(var(--cw) * .34); grid-template-columns: 1fr; }
+  .handstep { display: none; }
+  .handstep-inline { display: grid; }
   .handhint { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -106,13 +131,13 @@
 /* a card's own quieter mark (a meeting held in the pandemic): the same plaque, without the brass glow */
 .handmark-quiet { border-color: var(--line); color: var(--muted); box-shadow: none; }
 
-/* the Masaq' Reach landing's four filters (21 November): the kinds of grouping, each with its count */
-.reachkinds { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0 4px; }
+/* the Countries landing's four filters: left-aligned with header, search, and tabs */
+.reachkinds { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px; margin: 12px 0 4px; }
 .reachkind {
   display: inline-flex;
   align-items: baseline;
   gap: 8px;
-  padding: 7px 14px 8px;
+  padding: 6px 13px 7px;
   border: 1px solid var(--line);
   border-radius: var(--r-carve);
   background: transparent;
@@ -125,6 +150,6 @@
 .reachkind:hover, .reachkind:focus-visible { outline: none; border-color: var(--brass-dim); color: var(--text); }
 .reachkind.on { border-color: var(--brass); box-shadow: inset 0 -2px var(--brass); }
 .reachkind.on b { color: var(--brass-pale); }
-.reachkindabout { margin: 4px auto 0; max-width: 640px; text-align: center; color: var(--muted); font-family: var(--display); font-size: var(--fs-base); font-style: italic; }
+.reachkindabout { margin: 4px 0 0; max-width: 68ch; text-align: left; color: var(--muted); font-family: var(--display); font-size: var(--fs-base); font-style: italic; }
 .reachlull { margin: 18px auto 6px; max-width: 640px; }
 @media (prefers-reduced-motion: reduce) { .reachkind { transition: none; } }

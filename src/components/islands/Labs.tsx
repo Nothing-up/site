@@ -362,10 +362,10 @@ function GroupingCard({ s, openReading, hubCount = 0 }: { s: GroupingSection; op
           onClick={go}
           onKeyDown={onFrontKey}
         >
-          <Tip label={`Turn the card for ${theName(s.name)} faction list`}><button
+          <Tip label={`Turn the card for ${theName(s.name)} countries`}><button
             type="button"
             className="flipmark"
-            aria-label={`Turn ${theName(s.name)} card for its factions`}
+            aria-label={`Turn ${theName(s.name)} card for its countries`}
             aria-controls={backId}
             aria-expanded={flipped}
             onClick={(e) => { e.stopPropagation(); toggle(); }}
@@ -375,11 +375,9 @@ function GroupingCard({ s, openReading, hubCount = 0 }: { s: GroupingSection; op
           <img className="groupart" src={artSrc(`masaq-group-${s.key}`)} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} />
           <div className="agrad" aria-hidden="true" />
           <div className="agroupbody">
-            {/* the flags are their own doors (17 November, Justin: "flags must be a lot smaller and should be
-                clickable to their masaq/country/ page"): a small flag a faction, each linking to the country's
-                page, the click stopped so it does not also open the forum */}
+            {/* Cap visible flags on the front face so large blocs like APEC stay clean and readable */}
             <div className="aflags">
-              {s.factions.map((g) => (
+              {s.factions.slice(0, 10).map((g) => (
                 <Tip key={g.country} label={g.name}><a
                   href={`/countries/${encodeURIComponent(g.country)}/labs`}
                   className="aflag"
@@ -390,6 +388,9 @@ function GroupingCard({ s, openReading, hubCount = 0 }: { s: GroupingSection; op
                   <img className="flag" src={`/flags/${encodeURIComponent(g.country)}.svg`} alt={g.name} loading="lazy" />
                 </a></Tip>
               ))}
+              {s.factions.length > 10 ? (
+                <span className="aflag-more" aria-hidden="true">+{s.factions.length - 10}</span>
+              ) : null}
               {s.key === 'unaligned' ? (
                 <Tip label="Open source"><a href="/open-source" className="aflag" aria-label="Open source collectives" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
                   <img className="flag" src={artSrc('masaq-hub')} alt="Open source" loading="lazy" onError={(e) => e.currentTarget.remove()} />
@@ -401,43 +402,45 @@ function GroupingCard({ s, openReading, hubCount = 0 }: { s: GroupingSection; op
           </div>
         </div>
         <div className="cardface back" id={backId} inert={!flipped} onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
-          <div className="abody">
-            <div className="backhead">
-              <h2 title={s.full}>{s.name}</h2>
-              <button ref={backBtn} type="button" className="flipback" onClick={close} aria-label={`Turn ${theName(s.name)} card back to the front`}>
-                <Undo2 aria-hidden="true" /> Turn back
-              </button>
+          {flipped ? (
+            <div className="abody">
+              <div className="backhead">
+                <h2 title={s.full}>{s.name}</h2>
+                <button ref={backBtn} type="button" className="flipback" onClick={close} aria-label={`Turn ${theName(s.name)} card back to the front`}>
+                  <Undo2 aria-hidden="true" /> Turn back
+                </button>
+              </div>
+              <div className="amembers" role="list">
+                {s.key === 'unaligned' ? (
+                  <div key="hub" className="amember" role="listitem">
+                    <a href="/open-source">
+                      <img className="flag" src={artSrc('masaq-hub')} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} />
+                      <b>Open source</b>
+                      <span>· {plural(hubCount, 'collective', 'collectives')} across borders</span>
+                    </a>
+                  </div>
+                ) : null}
+                {s.factions.map((g) => (
+                  <div key={g.country} className="amember" role="listitem">
+                    <a href={`/countries/${encodeURIComponent(g.country)}/labs`}>
+                      <img className="flag" src={`/flags/${encodeURIComponent(g.country)}.svg`} alt="" loading="lazy" />
+                      <b>{g.name}</b>
+                      {bestOf(g) ? <span>· {bestOf(g)}</span> : null}
+                    </a>
+                    <Tip label={`Open country dossier for ${g.name}`}><button
+                      type="button"
+                      className="amemberexpand"
+                      aria-label={`Open country dossier for ${g.name}`}
+                      onClick={() => openReading(g)}
+                    >
+                      <Maximize2 aria-hidden="true" />
+                    </button></Tip>
+                  </div>
+                ))}
+              </div>
+              <a className="aforum" href={forumHref}>Open {theName(s.name)} forum →</a>
             </div>
-            <div className="amembers" role="list">
-              {s.key === 'unaligned' ? (
-                <div key="hub" className="amember" role="listitem">
-                  <a href="/open-source">
-                    <img className="flag" src={artSrc('masaq-hub')} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} />
-                    <b>Open source</b>
-                    <span>· {plural(hubCount, 'collective', 'collectives')} across borders</span>
-                  </a>
-                </div>
-              ) : null}
-              {s.factions.map((g) => (
-                <div key={g.country} className="amember" role="listitem">
-                  <a href={`/countries/${encodeURIComponent(g.country)}/labs`}>
-                    <img className="flag" src={`/flags/${encodeURIComponent(g.country)}.svg`} alt="" loading="lazy" />
-                    <b>{g.name}</b>
-                    {bestOf(g) ? <span>· {bestOf(g)}</span> : null}
-                  </a>
-                  <Tip label={`Read the faction reading for ${g.name}`}><button
-                    type="button"
-                    className="amemberexpand"
-                    aria-label={`Read the faction reading for ${g.name}`}
-                    onClick={() => openReading(g)}
-                  >
-                    <Maximize2 aria-hidden="true" />
-                  </button></Tip>
-                </div>
-              ))}
-            </div>
-            <a className="aforum" href={forumHref}>Open {theName(s.name)} forum →</a>
-          </div>
+          ) : null}
         </div>
       </div>
     </article>
@@ -462,10 +465,10 @@ function CountryTile({ g, openReading, maxLabs = 4 }: { g: FactionGroup; openRea
             {g.research.length ? ` · ${g.research.length} res` : ''}
           </span>
         </a>
-        <Tip label={`Read the faction reading for ${g.name}`}><button
+        <Tip label={`Open country dossier for ${g.name}`}><button
           type="button"
           className="countrytileexpand"
-          aria-label={`Read the faction reading for ${g.name}`}
+          aria-label={`Open country dossier for ${g.name}`}
           onClick={() => openReading(g)}
         >
           <Maximize2 aria-hidden="true" />
@@ -624,8 +627,8 @@ function Labs() {
 
   // a house's own page is LabPage's; the grid and the ships view are this island's
   if (!ours || detail) return null;
-  if (reachError) return <section className="section active"><p className="note labnote">the Reach could not be read: {reachError}</p></section>;
-  if (!R) return <section className="section active"><p className="note labnote">reading the Reach…</p></section>;
+  if (reachError) return <section className="section active"><p className="note labnote">Countries &amp; labs data could not be loaded: {reachError}</p></section>;
+  if (!R) return <section className="section active"><p className="note labnote">Loading countries &amp; labs…</p></section>;
 
   const GROUPINGS = R.groupings;
   const COUNTRY_NOTES = R.country_notes;
@@ -766,18 +769,18 @@ function Labs() {
           {hubView
             ? 'independent, cross-border open-source collectives, shared platforms, datasets and benchmarks'
             : researchView
-              ? 'the research institutions: universities, collectives, non-profits and national infrastructure, and the datasets and benchmarks they build'
+              ? 'Research institutions: universities, collectives, non-profits and national infrastructure, and the datasets and benchmarks they build'
               : modelsView
-                ? 'every tracked outside model, in four cards by size: extra small, small, medium and large'
+                ? 'Every tracked outside model, in four cards by size: extra small, small, medium and large'
                 : embeddingsView
-                  ? "the embeddings ontology: what a model's vectors hold, and how we read them"
+                  ? "The embeddings ontology: what a model's vectors hold, and how we read them"
                   : calendarView
-                    ? 'every grouping\'s summits and the major global AI conferences by date: coming first, then held'
+                    ? 'Global bloc summits and major AI conferences by date: upcoming first, then past'
                     : factionsTab
-                      ? 'every tracked country, biggest first: open a country or jump straight into one of its labs'
+                      ? 'Every tracked country, biggest first — explore the world chart or jump straight into any lab'
                       : labsTab
-                        ? 'every tracked AI lab, filterable by purpose or country: one click straight to its page'
-                        : 'economic groupings as a hand of cards, with the selected bloc\'s countries and labs open below — or jump straight to any country or lab'}
+                        ? 'Every tracked AI lab, filterable by purpose or country — one click straight to its page'
+                        : 'Economic groupings as a hand of cards, with the selected bloc’s countries and labs open below — or jump straight to any country or lab'}
         </span>
         </>)}
       </h1>
@@ -841,7 +844,7 @@ function Labs() {
           predates them)</>}
         </div>
       ) : !data ? (
-        <div className={emptyCls()}>reading the houses…</div>
+        <div className={emptyCls()}>Loading labs &amp; countries…</div>
       ) : (
         <>
           {labsLanding ? (
@@ -1040,7 +1043,7 @@ function Labs() {
                     <div>
                       <h2 className="blocshelftitle">
                         {currentBloc.name}{' '}
-                        <span className="blocshelfcount">· {plural(currentBloc.factions.length, 'faction', 'factions')}</span>
+                        <span className="blocshelfcount">· {plural(currentBloc.factions.length, 'country', 'countries')}</span>
                       </h2>
                       {currentBloc.about ? <p className="blocshelfabout">{currentBloc.about}</p> : null}
                     </div>

@@ -168,8 +168,16 @@ export default function ForumHand({ cards: given, featured, featuredNote, inOrde
         <ChevronRight aria-hidden="true" />
       </button>
       <div className="handcount" aria-live="polite">
-        <span className="smallcaps">{cur?.name}</span> · {front + 1} of {n}
-        <span className="handhint"> · ← → or swipe to move through the hand</span>
+        <button type="button" className="handstep-inline" onClick={() => go(front - 1)} disabled={front === 0} aria-label="Previous card">
+          <ChevronLeft aria-hidden="true" />
+        </button>
+        <span className="handcount-text">
+          <span className="smallcaps">{cur?.name}</span> · {front + 1} of {n}
+          <span className="handhint"> · ← → or swipe to move through the hand</span>
+        </span>
+        <button type="button" className="handstep-inline" onClick={() => go(front + 1)} disabled={front === n - 1} aria-label="Next card">
+          <ChevronRight aria-hidden="true" />
+        </button>
       </div>
     </div>
   );

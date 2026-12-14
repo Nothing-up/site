@@ -189,13 +189,13 @@ nav.trail .trailmenu .trailmark { margin-inline-end: 6px; }
 @media (max-width: 560px) {
   nav.trail ol { flex-wrap: nowrap; row-gap: 0; }
   nav.trail li:not(:first-child):not(:nth-last-child(-n+2)) { display: none; }
-  nav.trail li:nth-last-child(2):not(:nth-child(2))::before { content: "› … ›"; letter-spacing: .1em; }
+  nav.trail li:nth-last-child(2):not(:first-child):not(:nth-child(2))::before { content: "› … ›"; letter-spacing: .1em; margin: 0 6px; }
   nav.trail li:nth-last-child(-n+2) { min-width: 0; flex: 0 1 auto; }
   nav.trail li:nth-last-child(-n+2) > :is(a, span, .trailhas, button) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   nav.trail [aria-current="page"] { overflow-wrap: normal; }
-  /* a page's own tabs slide sideways in one row instead of stacking three deep; the open one is brought into view
-     (Layout.astro) */
-  .pintabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  /* a page's own tabs slide sideways in one row instead of stacking three deep; keep padding compact so 4 tabs fit 390px */
+  .pintabs { flex-wrap: nowrap; gap: 2px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .pintabs > [role="tab"] { flex: 0 0 auto; white-space: nowrap; padding-inline: 5px; font-size: 11px; letter-spacing: .04em; }
   .pintabs::-webkit-scrollbar { display: none; }
 }
 /* a crumb with quick ways on (Demiton, Masaq' Reach): a button that drops a menu */
@@ -3922,7 +3922,7 @@ main:has(.records) { padding-bottom: 0; }
   align-items: center;
   justify-content: center;
   gap: 10px 20px;
-  padding: 18px 16px 28px;
+  padding: 18px 16px 76px;
   border-top: 1px solid var(--line);
   margin-top: 16px;
 }

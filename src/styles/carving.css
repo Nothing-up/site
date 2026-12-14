@@ -464,6 +464,14 @@ body > header .accountdot {
   height: 1.15em;
   color: var(--brass);
 }
+@media (max-width: 600px) {
+  .consolepill {
+    margin: 0 12px 12px 0;
+    padding: 7px 12px;
+    font-size: var(--fs-sm);
+    gap: 6px;
+  }
+}
 
 /* focused floating sheet (widens smoothly when History or Settings columns are toggled open) */
 .console .consolepanel {
