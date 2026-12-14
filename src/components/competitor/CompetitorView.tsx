@@ -12,8 +12,15 @@ import {
   type TestPayload,
 } from '@/scripts/views/competitor';
 import { hms, shortAbout, type CardVerdict } from '@/scripts/views/helpers';
-import { KO_CARDS, type KnockoutCardVerdict, type KnockoutData } from '@/scripts/views/knockouts';
+import type { KnockoutCardVerdict, KnockoutData } from '@/scripts/views/knockouts';
 import { DeckHand, type DeckHandCard } from './DeckHand';
+
+const KO_CARDS: [string, string][] = [
+  ['previous_word', 'Previous-word'],
+  ['nevermore', 'Nevermore'],
+  ['mover', 'Mover'],
+  ['comparator', 'Comparator'],
+];
 
 const makerOf = (m: string): string => (m || '').split('/')[0] || '';
 const pct = (v: number | null): string => (v == null ? '–' : `${(100 * v).toFixed(1)}%`);

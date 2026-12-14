@@ -22,7 +22,7 @@ importers:
         version: https://codeload.github.com/Nothing-up/factory/tar.gz/6100bec5625636c9a1e2797288f8c90a0c886b81#path:packages/factory-ui(@nothingup/web-core@https://codeload.github.com/Nothing-up/factory/tar.gz/6100bec5625636c9a1e2797288f8c90a0c886b81#path:packages/web-core(@types/react@19.3.0)(@ui-sdk/core@0.1.0-beta.24)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@nothingup/games':
         specifier: github:Nothing-up/games
-        version: https://codeload.github.com/Nothing-up/games/tar.gz/b0087520055876f95b689f2c78c81c425838c045
+        version: https://codeload.github.com/Nothing-up/games/tar.gz/5b3acd8f3034b3e12eb7eb60c8082782db3bb674
       '@nothingup/web-core':
         specifier: github:Nothing-up/factory#path:packages/web-core
         version: https://codeload.github.com/Nothing-up/factory/tar.gz/6100bec5625636c9a1e2797288f8c90a0c886b81#path:packages/web-core(@types/react@19.3.0)(@ui-sdk/core@0.1.0-beta.24)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -633,8 +633,8 @@ packages:
       '@nothingup/web-core':
         optional: true
 
-  '@nothingup/games@https://codeload.github.com/Nothing-up/games/tar.gz/b0087520055876f95b689f2c78c81c425838c045':
-    resolution: {gitHosted: true, integrity: sha512-cBr+41/+pWdG8mbBMrz/vv2PdOR8ttRAWeE3K5d/kJzlaQtvJhTrDO9KOdaaAenpc6OJMw19LXv9JrxANsK8Yw==, tarball: https://codeload.github.com/Nothing-up/games/tar.gz/b0087520055876f95b689f2c78c81c425838c045}
+  '@nothingup/games@https://codeload.github.com/Nothing-up/games/tar.gz/5b3acd8f3034b3e12eb7eb60c8082782db3bb674':
+    resolution: {gitHosted: true, integrity: sha512-Hz3jj/4oato1Tj2CHE4IgI4zMG2rPAMuEdoBvKlDs9l619uJ7YZpiACH7rtESQK5RRknvGbMWQL3+7PYDq1r5g==, tarball: https://codeload.github.com/Nothing-up/games/tar.gz/5b3acd8f3034b3e12eb7eb60c8082782db3bb674}
     version: 0.1.0
 
   '@nothingup/web-core@https://codeload.github.com/Nothing-up/factory/tar.gz/6100bec5625636c9a1e2797288f8c90a0c886b81#path:packages/web-core':
@@ -2717,7 +2717,7 @@ snapshots:
     transitivePeerDependencies:
       - '@types/react'
 
-  '@nothingup/games@https://codeload.github.com/Nothing-up/games/tar.gz/b0087520055876f95b689f2c78c81c425838c045':
+  '@nothingup/games@https://codeload.github.com/Nothing-up/games/tar.gz/5b3acd8f3034b3e12eb7eb60c8082782db3bb674':
     dependencies:
       topojson-client: 3.1.0
       world-atlas: 2.0.2
