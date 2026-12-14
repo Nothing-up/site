@@ -401,7 +401,7 @@ export default function ChipFlow() {
           power and buildings as well; our $400bn is the chip layer, not the whole factory.
         </p>
         <div className="marketacts">
-          <a className="marketflowlink" href="/sleeper-service/discoveries/chips">The chips, kind by kind →</a>
+          <a className="marketflowlink" href="/library/discoveries/chips">The chips, kind by kind →</a>
           <a className="marketflowlink" href="/market/regulated">The regulated country estimates →</a>
         </div>
       </div>

@@ -1,12 +1,18 @@
 ---
-// /muse (25 November): the internet VSM's member page — the five systems, post-training consent, and the memory
-// store the member may read in full and prune. The local dashboard's equivalent is Settings.
+// /muse is retired: post-training consent and harness memory live under /settings/privacy,
+// using the unified Nothing Up account sign-in (/login).
 import Layout from '../layouts/Layout.astro';
-import Muse from '../components/islands/Muse';
 ---
-
-<Layout carved>
-  <main id="main-content">
-    <Muse client:load />
+<Layout carved title="Redirecting to Privacy & Memory — Nothing Up">
+  <meta http-equiv="refresh" content="0;url=/settings/privacy" />
+  <main id="main-content" style="max-width: 480px; margin: 64px auto; text-align: center;">
+    <h1>Moved to Settings → Privacy &amp; Memory</h1>
+    <p class="s">
+      Account sign-in, post-training consent, and harness memory now live under your unified Nothing Up account.
+    </p>
+    <p><a href="/settings/privacy" style="color: var(--accent);">Continue to Privacy &amp; Memory →</a></p>
   </main>
+  <script is:inline>
+    window.location.replace('/settings/privacy');
+  </script>
 </Layout>

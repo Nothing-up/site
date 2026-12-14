@@ -6,7 +6,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { btnCls, cardCls, emptyCls, fieldCls, pillCls } from '@/lib/ui';
 import { useApi } from '@/lib/useApi';
-import { useLogin } from '@/lib/login';
+import { useActiveWorkspace, useLogin } from '@/lib/login';
 import { tok, fs, tint } from '@/lib/tokens';
 import { api } from '@/lib/api';
 import { Select } from '@/components/ui/select';
@@ -64,7 +64,12 @@ import { withErrorBoundary } from '@/components/IslandErrorBoundary';
 
 function ProviderChamber({ publicPage = false }: { publicPage?: boolean }) {
   const login = useLogin();
+  const { orgs, activeOrg } = useActiveWorkspace(login);
   const admin = !!login?.logged_in && !publicPage;
+  const linkedOrg = useMemo(() => {
+    if (activeOrg?.provider_id) return activeOrg;
+    return orgs.find((o) => Boolean(o.provider_id)) ?? null;
+  }, [activeOrg, orgs]);
   const [nonce, setNonce] = useState(0);
   const [offerNonce, setOfferNonce] = useState(0);
   const { data, error } = useApi<Chamber>(`/api/governance/chamber${nonce ? `?n=${nonce}` : ''}`, 15000);
@@ -187,9 +192,17 @@ function ProviderChamber({ publicPage = false }: { publicPage?: boolean }) {
     setMsg('');
   });
 
+  const unlockWithSession = (providerId: string) => act('unlock', async () => {
+    const b = await post<Ballot>('/api/governance/ballot', { provider: providerId });
+    setBallot(b);
+    setMsg('');
+  });
+
   const saveVote = (p: Proposal) => act(`vote-${p.id}`, async () => {
     if (!ballot) return;
-    const b = await post<Ballot>('/api/governance/vote', { provider: ballot.provider, token, proposal: p.id, votes: votes[p.id] || 0 });
+    const payload: Record<string, unknown> = { provider: ballot.provider, proposal: p.id, votes: votes[p.id] || 0 };
+    if (token) payload.token = token;
+    const b = await post<Ballot>('/api/governance/vote', payload);
     setBallot(b);
     setMsg(`saved: ${p.title}`);
   });
@@ -385,20 +398,53 @@ function ProviderChamber({ publicPage = false }: { publicPage?: boolean }) {
               </details>
             ) : (
               <div className="mt-4">
-                <h3 className="m-0">Your ballot <span className="s">· open it with the key Justin issued you</span></h3>
+                <h3 className="m-0">
+                  Your ballot{' '}
+                  <span className="s">
+                    · {linkedOrg ? `signed in as ${linkedOrg.name} (${linkedOrg.role})` : 'sign in with your Compute Partner account to vote'}
+                  </span>
+                </h3>
                 {!ballot ? (
-                  <div className="flex flex-wrap items-end gap-2 mt-2">
-                    <label className="s">provider<br />
-                      <Select className={fieldCls('min-w-40')} value={provider} onChange={(e) => setProvider(e.target.value)}>
-                        <option value="">choose…</option>
-                        {data.providers.filter((p) => p.active).map((p) => <option key={p.provider_id} value={p.provider_id}>{p.name}</option>)}
-                      </Select>
-                    </label>
-                    <label className="s">ballot key<br />
-                      <input className={fieldCls('min-w-64')} type="password" value={token} onChange={(e) => setToken(e.target.value)} placeholder="the key shown once by Justin" autoComplete="off" />
-                    </label>
-                    <button type="button" className={btnCls('default')} disabled={!!busy || !provider || !token} onClick={unlock}>{busy === 'unlock' ? 'opening…' : 'open ballot'}</button>
-                    <span className="s">the key stays in this page; it is not stored.</span>
+                  <div style={{ display: 'grid', gap: 12, marginTop: 10 }}>
+                    {linkedOrg?.provider_id ? (
+                      <div className="flex flex-wrap items-center gap-2">
+                        <button
+                          type="button"
+                          className={btnCls('default')}
+                          disabled={!!busy}
+                          onClick={() => void unlockWithSession(linkedOrg.provider_id!)}
+                        >
+                          {busy === 'unlock' ? 'Opening…' : `Open ${linkedOrg.name} ballot`}
+                        </button>
+                        <span className="s">Authenticated via your Compute Partner session — no separate key required.</span>
+                      </div>
+                    ) : (
+                      <div className="flex flex-wrap items-center gap-2">
+                        <a
+                          className={btnCls('default')}
+                          href="/login?next=/partner"
+                          style={{ textDecoration: 'none' }}
+                        >
+                          Sign in to Compute Partner Portal →
+                        </a>
+                        <span className="s">Data centre partners vote directly from their org account.</span>
+                      </div>
+                    )}
+                    <details>
+                      <summary className="s cursor-pointer">Or open with a legacy ballot key</summary>
+                      <div className="flex flex-wrap items-end gap-2 mt-2">
+                        <label className="s">provider<br />
+                          <Select className={fieldCls('min-w-40')} value={provider} onChange={(e) => setProvider(e.target.value)}>
+                            <option value="">choose…</option>
+                            {data.providers.filter((p) => p.active).map((p) => <option key={p.provider_id} value={p.provider_id}>{p.name}</option>)}
+                          </Select>
+                        </label>
+                        <label className="s">ballot key<br />
+                          <input className={fieldCls('min-w-64')} type="password" value={token} onChange={(e) => setToken(e.target.value)} placeholder="legacy ballot key" autoComplete="off" />
+                        </label>
+                        <button type="button" className={btnCls('outline')} disabled={!!busy || !provider || !token} onClick={unlock}>{busy === 'unlock' ? 'opening…' : 'open ballot'}</button>
+                      </div>
+                    </details>
                   </div>
                 ) : (
                   <>

@@ -38,8 +38,7 @@ const items = MAIN_TABS.map((t) => ({
   <button class="cog palettebtn" id="palettebtn" type="button" title="go to a page (⌘K)" aria-label="go to a page (Command K)">
     <span class="key">⌘K</span>
   </button>
-  <!-- settings: on local builds, opens the operator settings and login; on internet builds, opens browser-model
-       settings (/settings) and The Muse (/muse). Language stays in the picker above. -->
+  <!-- account & settings: visible Sign in button when logged out, workspace/account pill when signed in -->
   <SettingsMenu client:load atSettings={atSettings} transition:persist="settings" />
   <!-- where this page sits, from the orbitals down (lib/crumbs.ts): one trail, inside the header on every page
        (25 November, Justin: "breadcrumbs should be in the header"). It persists with the header's islands, so it

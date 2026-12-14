@@ -70,6 +70,7 @@ const COUNTRIES_MENU: MenuItem[] = [
   { label: 'Open source', href: '/open-source', note: 'independent, cross-border open-source collectives' },
   { label: 'Compute market', href: '/market', note: 'language-model market, chips and models', group: 'Market & compute' },
   { label: 'Compute partners', href: '/partners/compute', note: 'Australian sovereign data centres & Cohort 1 GPU pool' },
+  { label: 'Partner Portal', href: '/partner', note: 'live GPU utilisation, credits, governance & team access' },
   { label: 'Sleeper Service', href: '/sleeper-service', note: 'the museum', group: 'Archive', icon: '/places/sleeper-service.svg' },
 ];
 
@@ -99,7 +100,7 @@ const NEW_HERE_MENU: MenuItem[] = [
   { label: 'Australian universities', href: '/universities', note: 'Cohort 1 student founders, 45-min course labs & research' },
   { label: 'The Factory', href: '/factory', note: 'train a model locally or on sovereign GPUs' },
   ...(PUBLIC_EDITION
-    ? [{ label: 'The Muse', href: '/muse', note: 'member key, consent, and memory' }]
+    ? [{ label: 'Settings', href: '/settings', note: 'account, API keys, billing & privacy' }]
     : [{ label: 'The Yard', href: '/ends-of-invention', note: 'our own yard: fleet, Liberty Machine & expeditions', icon: '/places/ends-of-invention.svg' }]),
   { label: 'The Culture', href: '/new-here/culture', note: 'the homage to Iain M. Banks' },
   // the games, from src/game/registry.ts (27 November): a new game joins the menu by joining the registry
@@ -115,7 +116,7 @@ const DEMITON: Crumb = { label: 'The Factory', href: '/ends-of-invention', menu:
 // Sleeper Service's quick ways on (13 November): the hall, its wings in their order, and the Lenders room
 const MEMORY_MENU: MenuItem[] = [
   { label: 'The entrance hall', href: '/sleeper-service', group: 'The museum' },
-  { label: 'Discoveries', href: '/sleeper-service/discoveries', note: 'what our fleet found' },
+  { label: 'Discoveries', href: '/library/discoveries', note: 'what our fleet found' },
   ...Object.entries(MUSEUM.wings).map(([k, name]) => ({ label: name, href: `/sleeper-service/wings/${k}` })),
   { label: 'The Lenders room', href: '/sleeper-service/lenders' },
 ];
@@ -133,6 +134,7 @@ const LIBRARY_MENU: MenuItem[] = [
   { label: 'Overview', href: '/library', group: 'The Library' },
   { label: 'Wings', href: '/library/wings', note: 'curated shelves' },
   { label: 'Sources', href: '/library/sources', note: 'the collections and their publishers' },
+  { label: 'Discoveries', href: '/library/discoveries', note: 'what our fleet found, and the field on two axes' },
 ];
 const LIBRARY: Crumb = { label: 'Library', href: '/library', menu: LIBRARY_MENU };
 const GAMES_MENU: MenuItem[] = [
@@ -521,7 +523,7 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
 
   if (a === 'orbitals' || a === 'harbours' || a === 'harbors') {
     out.push(HOME);
-    if (!b) return out;
+    if (!b) { out.push(COUNTRIES); return out; }
     if (b === 'sleeper-service') {
       out.push(MEMORY);
       if (c === 'wings' && d) add(MUSEUM.wings[d as keyof typeof MUSEUM.wings] || labelOf(d), `/sleeper-service/wings/${d}`);
@@ -575,6 +577,11 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
       if (c) add(({ evil: 'On evil', australian: 'Australian', records: 'The records', xhosa: 'Xhosa', english: 'English', knowledge: 'Knowledge', skills: 'Skills', conversation: 'Conversation', character: 'Character' } as Record<string, string>)[c] || labelOf(c), `/library/wings/${c}`);
       // a room of a wing (11 December): Library › Wings › Knowledge › Land, food, water and energy
       if (c && d) add(d === 'unsorted' ? 'The holding shelf' : labelOf(d), `/library/wings/${c}/${d}`);
+      return out;
+    }
+    if (b === 'discoveries') {
+      add('Discoveries', '/library/discoveries');
+      if (c && c !== 'overview') tail(2, '/library/discoveries');
       return out;
     }
     if (b) add(b === 'images' ? 'Images' : labelOf(b), `/library/${b}`);
@@ -671,10 +678,11 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
     else if (a === 'play' && b) add(labelOf(b), `/play/${b}`);
     return out;
   }
-  // The Muse (25 November): member key, consent, and memory (linked from New here & SettingsMenu)
+  // Retired /muse redirects to Settings -> Privacy & Memory
   if (a === 'muse') {
-    out.push(HOME, NEW_HERE);
-    add('The Muse', '/muse');
+    out.push(HOME);
+    add('Settings', '/settings');
+    add('Privacy & Memory', '/settings/privacy');
     return out;
   }
   // Ned Kelly in-browser runner
@@ -784,6 +792,11 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
     return out;
   }
 
+  if (a === 'partner') {
+    out.push(HOME, MARKET);
+    add('Compute Partner Portal', '/partner');
+    return out;
+  }
   if (a === 'partners') {
     out.push(HOME, MARKET);
     add('Compute partners', '/partners/compute');

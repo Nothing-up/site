@@ -1,10 +1,11 @@
 ---
-// Settings tabs: /settings/account, /settings/training, /settings/billing, /settings/models, /settings/browser.
+// Settings tabs: /settings/account, /settings/keys, /settings/training, /settings/billing,
+// /settings/privacy, /settings/models, /settings/browser.
 import Layout from '../../layouts/Layout.astro';
 import UserSettings from '../../components/islands/UserSettings';
 
 export function getStaticPaths() {
-  return ['account', 'training', 'billing', 'models', 'browser'].map((path) => ({ params: { path } }));
+  return ['account', 'keys', 'training', 'billing', 'privacy', 'models', 'browser'].map((path) => ({ params: { path } }));
 }
 ---
 <Layout>

@@ -507,7 +507,7 @@ function Training({ act = 'learning', lessons = [] }: { act?: Tab; lessons?: Les
                 {!PUBLIC_EDITION ? <li><a href="/ships/400k">The hull</a> <span>layers, heads, context</span></li> : null}
                 <li><a href="/foreign/qwen3-4b#heads">The heads</a> <span>the census, head by head</span></li>
                 {!PUBLIC_EDITION
-                  ? <li><a href="/sleeper-service/discoveries/personas">The personas</a> <span>the directions it thinks in</span></li>
+                  ? <li><a href="/library/discoveries/personas">The personas</a> <span>the directions it thinks in</span></li>
                   : <li><a href="/leaderboard">The leaderboard</a> <span>the field and the records</span></li>}
               </ul>
               <div className="newhereacts">

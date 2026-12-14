@@ -153,7 +153,7 @@ function Hall({ m }: { m: MuseumData }) {
           </div>
         </a>
         {!PUBLIC_EDITION ? (
-          <a className="discdoor bay field" href={`${MEMORY}/discoveries`}>
+          <a className="discdoor bay field" href="/library/discoveries">
             <img src={artSrc('masaq-discoveries')} alt="" loading="lazy" style={{ height: 300 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
             <div className="db">
               <span className="dk">a wing · what the fleet found</span>

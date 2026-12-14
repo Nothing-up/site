@@ -32,9 +32,7 @@ import EmbeddingOntology from './EmbeddingOntology';
 import HeadWiring from './HeadWiring';
 import FactionLegal from './FactionLegal';
 import CountryVendors from './CountryVendors';
-import CountryEducation from './CountryEducation';
 import { PUBLIC_EDITION, hiddenHere } from '@/lib/edition';
-import EDU_INDEX from '@/data/education/index.json';
 import { UiModelsSection } from './UiModelsSetting';
 import FactionDeck from './FactionDeck';
 import { useReach, type GroupingKind, type MarketHouse, type RegistryEntry } from '@/lib/reach';
@@ -164,7 +162,6 @@ const PURPOSES: { key: string; label: string }[] = [
 
 /** The Universities & schools tab's coverage, from the validator's index, so the label can carry a count
  *  without loading a country's 50 rows. A country with no researched file shows the ellipsis. */
-const EDU_COUNTS = (EDU_INDEX as { countries: Record<string, { count: number }> }).countries;
 
 const COUNTRY_SHORT: Record<string, string> = {
   us: 'US', cn: 'China', fr: 'France', ca: 'Canada', ae: 'UAE', gb: 'UK', au: 'Australia', za: 'South Africa', br: 'Brazil', sg: 'Singapore', nz: 'New Zealand',
@@ -511,7 +508,7 @@ function Labs() {
   const factionsTab = isCountrySpace && (sub[0] === 'directory' || sub[0] === 'factions' || sub[0] === 'countries') && sub.length === 1;
   const labsTab = isCountrySpace && sub[0] === 'labs' && sub.length === 1;
   const hubView = (inHub && hubSub.length === 0) || (isCountrySpace && sub[0] === 'hub' && sub.length === 1);
-  const CVIEWS = ['labs', 'icons', 'research', 'education', 'models', 'legal', 'vendors'];
+  const CVIEWS = ['labs', 'icons', 'research', 'models', 'legal', 'vendors'];
   const cc = isCountrySpace && sub[0] && !RESERVED.includes(sub[0]) && /^[a-z]{2}$/.test(sub[0]) ? sub[0] : '';
   const cview = cc && (sub.length === 1 ? 'labs' : sub.length === 2 && CVIEWS.includes(sub[1]) ? sub[1] : '');
   const countryView = !!cview;
@@ -741,7 +738,7 @@ function Labs() {
           <>
             <a className={crumbCls('back')} href="/countries/directory">← countries</a>{' '}
             <img className="flag" src={`/flags/${encodeURIComponent(cc)}.svg`} alt="" /> {cg?.name || COUNTRY_SHORT[cc] || cc}{' '}
-            <span className="q">{cview === 'labs' ? 'the AI labs of this country' : cview === 'icons' ? 'the cultural icons its people have seeded: each icon its own crawl and fetch, its digest read by ships, its quotes retrieval only' : cview === 'research' ? 'the research institutions of this country: universities, collectives, non-profits and national infrastructure' : cview === 'education' ? 'the universities and schools a browser-model workshop can be offered to: the contact, the address published for them, and the page it was read on' : cview === 'legal' ? 'the legal footing: a simple pyramid, the binding force of the country\'s AI law, and its sources' : cview === 'vendors' ? 'the layer above: the commercial entities that sell on other labs\' models, and whose models they stand on' : 'the models its labs make, by type and family: the flagships they ship, read on our decks or not'}</span>
+            <span className="q">{cview === 'labs' ? 'the AI labs of this country' : cview === 'icons' ? 'the cultural icons its people have seeded: each icon its own crawl and fetch, its digest read by ships, its quotes retrieval only' : cview === 'research' ? 'the research institutions of this country: universities, collectives, non-profits and national infrastructure' : cview === 'legal' ? 'the legal footing: a simple pyramid, the binding force of the country\'s AI law, and its sources' : cview === 'vendors' ? 'the layer above: the commercial entities that sell on other labs\' models, and whose models they stand on' : 'the models its labs make, by type and family: the flagships they ship, read on our decks or not'}</span>
           </>
         ) : (<>
         <a className={crumbCls('back')} href="/">← home</a>{' '}
@@ -1122,7 +1119,6 @@ function Labs() {
                     { key: 'labs', label: `Labs · ${cg.labs.length}`, href: `/countries/${cc}/labs`, active: cview === 'labs' },
                     { key: 'icons', label: `Cultural icons · ${icons.data ? icRows.length : '…'}`, href: `/countries/${cc}/icons`, active: cview === 'icons' },
                     { key: 'research', label: `Research · ${cg.research.length}`, href: `/countries/${cc}/research`, active: cview === 'research' },
-                    { key: 'education', label: `Universities & schools · ${EDU_COUNTS[cc]?.count ?? '—'}`, href: `/countries/${cc}/education`, active: cview === 'education' },
                     { key: 'vendors', label: 'The layer above', href: `/countries/${cc}/vendors`, active: cview === 'vendors' },
                     { key: 'models', label: `Models · ${families.data?.models ?? '…'}`, href: `/countries/${cc}/models`, active: cview === 'models' },
                     { key: 'legal', label: 'Legal', href: `/countries/${cc}/legal`, active: cview === 'legal' },
@@ -1193,8 +1189,6 @@ function Labs() {
                   </>
                 ) : cview === 'research' ? (
                   cResearch.length ? <div className="labgrid">{cResearch.map(labCard)}</div> : <div className={emptyCls()}>no research house of {cg.name} is in the Reach yet.</div>
-                ) : cview === 'education' ? (
-                  <CountryEducation country={cc} name={cg.name} />
                 ) : cview === 'legal' ? (
                   <FactionLegal country={cc} name={cg.name} />
                 ) : cview === 'vendors' ? (

@@ -49,7 +49,7 @@ test('1 / 2 / 3 shortcuts switch roles outside inputs and yield inside inputs', 
   expect(screen.getByRole('tab', { name: /Data Centres & GPUs/i }).getAttribute('aria-selected')).toBe('true');
   expect(screen.getByRole('heading', { name: 'Compute Partners' })).toBeTruthy();
   expect(screen.getByRole('heading', { name: 'The Compute Market' })).toBeTruthy();
-  expect(screen.getByRole('heading', { name: 'Provider Chamber' })).toBeTruthy();
+  expect(screen.getByRole('heading', { name: 'Compute Partner Portal' })).toBeTruthy();
 });
 
 test('supports arrow-key tab navigation and ?role= deep link precedence', () => {

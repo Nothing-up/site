@@ -126,7 +126,7 @@ function Leaderboard({ band }: { band?: SizeBand }) {
       <ApiNote api={lb} what="the leaderboard" />
       {band ? (
         <>
-          <h1><a className={crumbCls('back')} href="/leaderboard">← leaderboard</a> <span>{bandInfo?.name}</span> <span className="q">{bandInfo?.range}: {byStepsBand ? 'under 1B nothing chains two facts yet, so the board is ranked by AI2 ARC — Easy as the anchor and Challenge beside it, the one peer-recognised test at this size — with the steps to chaining, and each of our ships beside the outside model ten times its size, below' : 'the models of this size that chain, ranked by how well, and those not chaining yet, ranked by how close'}.{!PUBLIC_EDITION && <> The method is under <a href="/discoveries/tests?test=chaining">Discoveries, Tests: chaining two facts</a></>}</span></h1>
+          <h1><a className={crumbCls('back')} href="/leaderboard">← leaderboard</a> <span>{bandInfo?.name}</span> <span className="q">{bandInfo?.range}: {byStepsBand ? 'under 1B nothing chains two facts yet, so the board is ranked by AI2 ARC — Easy as the anchor and Challenge beside it, the one peer-recognised test at this size — with the steps to chaining, and each of our ships beside the outside model ten times its size, below' : 'the models of this size that chain, ranked by how well, and those not chaining yet, ranked by how close'}. The method is under <a href="/library/discoveries/tests?test=chaining">Discoveries, Tests: chaining two facts</a></span></h1>
           <TabNav
             ariaLabel="model size"
             items={BANDS.map((b) => ({ key: b.key, label: <>{b.name} <span className="s">{b.target}</span></>, href: `/leaderboard/${b.key}`, active: b.key === resolvedBand }))}
@@ -134,7 +134,7 @@ function Leaderboard({ band }: { band?: SizeBand }) {
         </>
       ) : (
         <>
-          <h1>Leaderboard <span className="q">the four size bands as cards, then ARC-AGI-2, the four Faces' scorecard, Smoking Qwen and the every-ship table; the boards by size are folded at the foot.{!PUBLIC_EDITION && <> The method is under <a href="/discoveries/tests?test=chaining">Discoveries, Tests: chaining two facts</a></>}</span></h1>
+          <h1>Leaderboard <span className="q">the four size bands as cards, then ARC-AGI-2, the four Faces' scorecard, Smoking Qwen and the every-ship table; the boards by size are folded at the foot. The method is under <a href="/library/discoveries/tests?test=chaining">Discoveries, Tests: chaining two facts</a></span></h1>
         </>
       )}
 

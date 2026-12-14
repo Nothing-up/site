@@ -1,9 +1,10 @@
 ---
-// The dashboard's login (lib/login.ts): what opens the expeditions and the Liberty Machine.
+// Unified sign-in (/login): email 6-digit verification code + passkey sign-in for builders, founders,
+// and invited data centre partners.
 import Layout from '../layouts/Layout.astro';
 import LoginPage from '../components/islands/LoginPage';
 ---
-<Layout>
+<Layout carved title="Sign in — Nothing Up">
   <main id="main-content">
     <LoginPage client:load />
   </main>

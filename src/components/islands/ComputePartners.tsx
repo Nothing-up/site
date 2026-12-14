@@ -165,6 +165,12 @@ function ComputePartners() {
         researcher 70M–1B training runs directly onto Australian-owned data centres — with permanent provenance
         attribution in every Model Passport and zero integration engineering required from your ops team.
       </p>
+      <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center', marginTop: 10 }}>
+        <a href="/partner" className={btnCls('outline')} style={{ textDecoration: 'none' }}>
+          Already a partner? Open Compute Partner Portal →
+        </a>
+        <span className="s">Check live GPU utilisation, active workloads, credits, and team access.</span>
+      </div>
 
       {/* Two Cohort 1 Founding Partner Pathways */}
       <div

@@ -1,6 +1,5 @@
-// The learner's record on the internet deployment (25 November): the browser's view of the `lms` API
-// (`/api/v1/lms`, backend/thorp/dash/asgi.py, backend/thorp/lms.py). The member token is the same one `/muse`
-// uses; a browser without one keeps its local draft, and the Training says so rather than pretending.
+// The learner's record on the internet deployment: the browser's view of the `lms` API
+// (`/api/v1/lms`, backend/thorp/dash/asgi.py, backend/thorp/lms.py) using the unified session cookie.
 import { memberGet, memberPost } from '@/lib/member';
 
 export interface LmsProgress {

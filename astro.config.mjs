@@ -5,7 +5,6 @@ import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 import publicEdition from './integrations/public-edition.mjs';
-import libraryDigest from './integrations/library-digest.mjs';
 import { syncBook } from './scripts/sync-book.mjs';
 import { readdirSync } from 'node:fs';
 
@@ -26,26 +25,11 @@ const libraryBranchShell = {
       // These are pages of their own, not branches: the wings (21 November), and since 12 December the five wings'
       // rooms (/library/english), the lab's view (/library/lab) and the sections the static build lists. Any other
       // single-segment address is a branch, and gets the lab's shell (the page /library was before 12 December).
-      if (req.url && (req.method === 'GET' || req.method === 'HEAD') && /^\/library\/(?!(?:wings|lab|english|knowledge|skills|conversation|character|sources|held-out|passport|language)\/?(?:[?#]|$))[^/?#]+\/?(?:\?.*)?$/.test(req.url)) {
+      if (req.url && (req.method === 'GET' || req.method === 'HEAD') && /^\/library\/(?!(?:wings|lab|discoveries|english|knowledge|skills|conversation|character|sources|held-out|passport|language)\/?(?:[?#]|$))[^/?#]+\/?(?:\?.*)?$/.test(req.url)) {
         req.url = '/library/lab';
       }
       next();
     });
-  },
-};
-
-// The education lead list stays off the public site (27 November, the public-launch audit's fix 4): each country's
-// src/data/education/<cc>.json names people, their titles and addresses for the workshop campaign. Its tab and pages are
-// left out of the public edition (lib/edition.ts PRIVATE_PATTERNS), but the tab's lazy import still emitted every
-// country's file as a chunk; in the public build each loads as an empty, withheld list. The index (counts only) stays.
-const educationWithheld = {
-  name: 'education-withheld',
-  enforce: 'pre',
-  load(id) {
-    if (/[\\/]src[\\/]data[\\/]education[\\/](?!index\.json)[a-z]{2,3}\.json$/.test(id.split('?')[0])) {
-      return JSON.stringify({ withheld: true, entities: [], counts: {}, targets: {} });
-    }
-    return null;
   },
 };
 
@@ -71,7 +55,8 @@ const retiredOrbitalRedirects = {
       const p = rawPath.replace(/\/+$/, '') || '/';
       const suffix = qs ? `?${qs}` : '';
       let target = null;
-      if (p === '/orbitals') target = '/';
+      if (p === '/muse') target = '/settings/privacy';
+      else if (p === '/orbitals') target = '/';
       else if (p === '/orbitals/sleeper-service' || p.startsWith('/orbitals/sleeper-service/')) target = p.replace(/^\/orbitals/, '');
       else if (p === '/orbitals/network' || p === '/orbitals/network/desk' || p === '/orbitals/masaq/network' || p === '/orbitals/masaq/network/desk') target = '/press/desk';
       else if (p === '/orbitals/network/writings' || p === '/orbitals/masaq/network/writings') target = '/writings';
@@ -94,7 +79,7 @@ const retiredOrbitalRedirects = {
   },
 };
 
-const SITE = PUBLIC ? (process.env.SITE_URL || 'https://nothingup.org').replace(/\/+$/, '') : undefined;
+const SITE = (process.env.SITE_URL || 'https://nothingup.org').replace(/\/+$/, '');
 
 export default defineConfig({
   site: SITE,
@@ -102,27 +87,10 @@ export default defineConfig({
   build: { assets: 'assets' },
   devToolbar: { enabled: false },
   server: { port: 4321 },
-  integrations: [react(), libraryDigest(), publicEdition({ enabled: PUBLIC })],
-  // Legacy orbital/class redirects for the private dev build; the public edition has none.
-  redirects: PUBLIC ? {} : {
-    // the factory left the orbitals (16 November): the old Demiton addresses keep working
-    '/orbitals/demiton': '/ends-of-invention',
-    // a class's page moved under /class (22 November): /ends-of-invention/ned-kelly is now /ends-of-invention/class/ned-kelly
-    '/ends-of-invention/ned-kelly': '/ends-of-invention/class/ned-kelly',
-    '/orbitals/ends-of-invention': '/ends-of-invention',
-    '/orbitals/demiton/discoveries': '/ends-of-invention/discoveries',
-    // Sleeper Service is the museum, not an orbital (16 November)
-    '/orbitals/sleeper-service': '/sleeper-service',
-    // Open Source left /orbitals/hub for /open-source
-    '/orbitals/masaq/hub': '/open-source',
-    '/orbitals/hub': '/open-source',
-    '/orbitals/masaq': '/countries',
-    '/orbitals/masaq/market': '/market',
-  },
+  integrations: [react(), publicEdition()],
   vite: {
-    plugins: [retiredOrbitalRedirects, libraryBranchShell, tailwindcss(), ...(PUBLIC ? [educationWithheld] : [])],
-    // one value for the server render and the islands alike ('1' or ''), read through src/lib/edition.ts
-    define: { 'import.meta.env.PUBLIC_EDITION': JSON.stringify(PUBLIC ? '1' : ''), 'import.meta.env.ART_PLATES': JSON.stringify(ART_PLATES) },
+    plugins: [retiredOrbitalRedirects, libraryBranchShell, tailwindcss()],
+    define: { 'import.meta.env.PUBLIC_EDITION': JSON.stringify('1'), 'import.meta.env.ART_PLATES': JSON.stringify(ART_PLATES) },
     // one React for every dep (16 November: lucide-react was calling useContext on a null React, because Vite had
     // pre-bundled it against its own copy; the whole island then unmounted and the page would not load)
     resolve: { dedupe: ['react', 'react-dom'] },

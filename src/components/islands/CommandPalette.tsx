@@ -209,7 +209,10 @@ export const DESTINATIONS: Dest[] = [
   { group: 'The site', section: PURPOSE, label: 'Research access', href: '/research', note: 'submit a paper, or ask for a checkpoint at 400k, 7m, 70m or 0.5B', keywords: 'research paper checkpoint local lab researcher' },
   { group: 'The site', section: PURPOSE, label: 'Join', href: '/join', note: 'investor, researcher, GPU provider, corpus provider', keywords: 'help faction side contribute volunteer' },
   { group: 'The site', section: PURPOSE, label: 'Licensing', href: '/licensing', note: 'Apache-2.0 for code, CC BY-NC 4.0 for the corpus and ships', keywords: 'license licence apache cc by-nc commercial rights' },
-  { group: 'The site', section: PURPOSE, label: 'Settings', href: '/settings', note: 'account, passkeys, hosted training defaults, usage and browser models', keywords: 'settings account passkeys export browser models usage' },
+  { group: 'The site', section: PURPOSE, label: 'Sign in', href: '/login', note: 'sign in with a 6-digit email code or passkey for The Factory or Partner Portal', keywords: 'login signin account email passkey register auth' },
+  { group: 'The site', section: PURPOSE, label: 'Settings', href: '/settings', note: 'account, passkeys, API keys, hosted training, billing, privacy and browser models', keywords: 'settings account passkeys export browser models usage' },
+  { group: 'The site', section: PURPOSE, label: 'API Keys', href: '/settings/keys', note: 'scoped, revocable API keys for inference, fine-tuning and thorp login', keywords: 'api keys token cli inference sdk' },
+  { group: 'The site', section: PURPOSE, label: 'Privacy & Memory', href: '/settings/privacy', note: 'post-training consent and harness memory store', keywords: 'privacy consent memory post-training muse' },
   { group: 'The site', section: PURPOSE, label: 'Admin settings', href: '/admin/settings', note: 'local operator console: server, storage, store, cost, switches and keys', keywords: 'admin operator settings server storage store cost switches keys' },
   { group: 'The site', section: PURPOSE, label: 'The bet', href: '/bet' },
   { group: 'The site', section: PURPOSE, label: 'The carving', href: '/carving', note: 'the pattern sheet: the frames, scales and marks a carved page is cut from', keywords: 'style design pattern ornament kit risso drake culture carved garamond brass' },
@@ -225,7 +228,6 @@ export const DESTINATIONS: Dest[] = [
   { group: 'New here?', label: 'The Canary Lab', href: '/new-here/training/project', note: 'Part III project: plant a fictional canary and test provenance', keywords: 'canary lab project edith cowan part iii' },
   { group: 'New here?', label: 'Cohort 1 & Universities', href: '/universities', note: 'A$500/mo in sovereign GPU credits at 0% equity for student founders, plus 45-min course labs', keywords: 'universities cohort 1 startups grants workshops students australia hpc credits' },
   { group: 'New here?', label: 'Ned Kelly · in-browser runner', href: '/ned-kelly', note: 'run Ned Kelly 400k or 7m directly in this tab with no server', keywords: 'ned kelly browser runner local weights webgpu' },
-  { group: 'New here?', label: 'The Muse', href: '/muse', note: 'internet member key, post-training consent, and memory store', keywords: 'muse member account key consent memory internet' },
 
   // Games (driven from @thorp/games/registry so new games appear automatically)
   { group: 'Games', label: 'Games', href: '/play', note: 'every game on the site: strategy, monsters and co-op', keywords: 'games play arcade' },
@@ -283,7 +285,8 @@ export const DESTINATIONS: Dest[] = [
   { group: 'Countries & Labs', label: 'Compute & AI Market', href: '/market', note: 'the language-model money flow, the chip trade by type and creator, and the open-and-closed model catalogue', keywords: 'market marketplace bazaar chips accelerators silicon nvidia amd broadcom asic models compute' },
   { group: 'Countries & Labs', label: 'Regulated & vertical market', href: '/market/regulated', note: 'country estimates behind regulated and vertical AI demand', keywords: 'regulated vertical market healthcare finance defence government' },
   { group: 'Countries & Labs', label: 'Compute partners', href: '/partners/compute', note: 'onboard off-peak GPUs over SSH, Model Passport badges and the Australian DC Efficiency Registry', keywords: 'compute partners data centres gpus ssh neocloud cohort 1 sovereign australia efficiency registry' },
-  { group: 'Countries & Labs', label: 'Provider chamber', href: '/provider-chamber', note: 'verified compute earns a quadratic voice; providers open their ballot with a key', keywords: 'provider chamber quadratic voting ballot governance compute' },
+  { group: 'Countries & Labs', label: 'Compute Partner Portal', href: '/partner', note: 'live GPU utilisation, active workloads, credits, governance, and team access for data centres', keywords: 'partner portal data centre utilisation gpu fleet compute team' },
+  { group: 'Countries & Labs', label: 'Provider chamber', href: '/provider-chamber', note: 'verified compute earns a quadratic voice; data centre partners vote from their account', keywords: 'provider chamber quadratic voting ballot governance compute' },
   { group: 'Countries & Labs', label: 'Research', href: '/countries/research', note: 'universities, collectives, non-profits and national infrastructure' },
   { group: 'Countries & Labs', label: 'Models', href: '/countries/models', note: 'every outside model by size band' },
   { group: 'Countries & Labs', label: 'Embeddings', href: '/countries/models/embeddings', note: 'in the Models view: the embeddings ontology' },
@@ -349,7 +352,7 @@ export const DESTINATIONS: Dest[] = [
   // APEC's meetings view (21 November): the Shenzhen week, and Gyeongju with Korea's Asia-Pacific AI Center
   { group: 'The forums', label: 'APEC · Meetings', href: '/countries/forum/apec/meetings', note: 'Shenzhen, 16 to 19 November 2026, and Gyeongju the year before: the leaders, the Outlook and the AI Initiative weighed', keywords: 'apec meetings conference summit shenzhen gyeongju korea asia-pacific ai center centre initiative outlook leaders trump xi lee albanese putin' },
 
-  { group: 'Discoveries', label: 'Discoveries', href: '/sleeper-service/discoveries', note: 'what our fleet found, and the field’s discoveries on two axes' },
+  { group: 'Discoveries', label: 'Discoveries', href: '/library/discoveries', note: 'what our fleet found, and the field’s discoveries on two axes' },
   ...DISCOVERY_DESTS,
 
   ...RECORD_PAGES.map((r) => ({

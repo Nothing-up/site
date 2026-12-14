@@ -365,7 +365,7 @@ function Settings() {
                       {pg.locked ? <div className="s mt"><code>THORP_PG</code> controls this address; the environment wins over the file.</div> : null}
                       {storeEdit ? (
                         <div className="mt">
-                          <div className="note">A switch changes where this local Liberty Engine writes its records. It refuses while a voyage is at sea, and the dashboard and queue need a restart afterwards. Checkpoints and model weights stay on this machine; the internet-facing Muse uses its own separate database.</div>
+                          <div className="note">A switch changes where this local Liberty Engine writes its records. It refuses while a voyage is at sea, and the dashboard and queue need a restart afterwards. Checkpoints and model weights stay on this machine; the hosted internet deployment uses its own separate database.</div>
                           <label className="mt" style={{ display: 'flex', gap: 8, alignItems: 'baseline' }}>
                             <input type="radio" name="store-mode" checked={storeMode === 'local'} onChange={() => setStoreMode('local')} disabled={pg.locked ?? undefined} />
                             <span><b>Local Postgres</b> <span className="s">on this machine · <code>data/postgres</code></span></span>

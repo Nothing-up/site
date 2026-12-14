@@ -20,7 +20,7 @@ export function getStaticPaths() {
     ...[...new Set([...houses.map(([country]) => country), ...registry])]
       .filter((cc) => cc !== 'hub')
       .flatMap((cc) => [
-        cc, `${cc}/labs`, `${cc}/icons`, `${cc}/research`, `${cc}/education`,
+        cc, `${cc}/labs`, `${cc}/icons`, `${cc}/research`,
         `${cc}/models`, `${cc}/startups`, `${cc}/commercials`, `${cc}/vendors`, `${cc}/legal`,
       ]),
     ...houses.filter(([country]) => country !== 'hub').map(([country, key]) => `${country}/${key}`),

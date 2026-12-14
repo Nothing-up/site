@@ -1,23 +1,37 @@
 // User-facing Settings (/settings): for people training and using their own Nothing Up models
 // through the hosted Nothing Up backend (without exposing local operator infrastructure).
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { TabNav } from '../TabNav';
 import BrowserModels from './BrowserModels';
 import PasskeyManager from '@/components/PasskeyManager';
 import { LoginForm } from '@/components/LoginGate';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
 import { isLocal } from '@/lib/edition';
-import { enrollPasskey, logOut, useLogin } from '@/lib/login';
+import {
+  createApiKey,
+  enrollPasskey,
+  fetchBillingProfile,
+  isDataCentrePartner,
+  listApiKeys,
+  logOut,
+  readLocalBillingProfile,
+  revokeApiKey,
+  saveBillingProfile,
+  useLogin,
+  type ApiKeyInfo,
+  type BillingProfile,
+} from '@/lib/login';
+import { memberGet, memberPost, type MemberMemory, type MemberVsm } from '@/lib/member';
 import { passkeySupported } from '@/lib/passkey';
-import { btnCls, cardCls, emptyCls, pillCls } from '@/lib/ui';
+import { btnCls, cardCls, emptyCls, fieldCls, pillCls } from '@/lib/ui';
 import { routePath, sectionProps, useRoute } from '@/lib/useApi';
 
 import type { components } from '@/types/api.gen';
 import { Select } from '@/components/ui/select';
 
 type TrainingQuotaReport = components['schemas']['TrainingQuotaReport'];
-type View = 'account' | 'training' | 'billing' | 'models' | 'browser';
+type View = 'account' | 'keys' | 'training' | 'billing' | 'privacy' | 'models' | 'browser';
 
 const fmtAud = (n: number): string => `A$${n.toFixed(2)}`;
 const fmtUsd = (n: number): string => `US$${n.toFixed(2)}`;
@@ -40,12 +54,30 @@ const CAT_TONE: Record<string, 'accent' | 'good' | 'muted'> = {
 
 const TABS: { view: View; label: string; href: string }[] = [
   { view: 'account', label: 'Account & Passkeys', href: '/settings/account' },
+  { view: 'keys', label: 'API Keys', href: '/settings/keys' },
   { view: 'training', label: 'Training & Quotas', href: '/settings/training' },
-  { view: 'billing', label: 'Usage & Billing', href: '/settings/billing' },
+  { view: 'billing', label: 'Billing & Tax', href: '/settings/billing' },
+  { view: 'privacy', label: 'Privacy & Memory', href: '/settings/privacy' },
   { view: 'models', label: 'Models & Exports', href: '/settings/models' },
   { view: 'browser', label: 'Browser models', href: '/settings/browser' },
 ];
 const VIEWS: View[] = TABS.map((t) => t.view);
+
+const NOT_COUNTRIES = new Set([
+  'EU', 'EZ', 'UN', 'QO', 'XA', 'XB', 'ZZ',
+  'AN', 'BU', 'CS', 'DD', 'DY', 'FX', 'HV', 'NH', 'RH', 'SU', 'TP', 'VD', 'YD', 'YU', 'ZR',
+  'AC', 'CP', 'CQ', 'DG', 'EA', 'IC', 'TA', 'UK',
+]);
+const listCountries = (): { code: string; name: string }[] => {
+  const names = new Intl.DisplayNames(['en'], { type: 'region', fallback: 'none' });
+  const out: { code: string; name: string }[] = [];
+  for (let a = 65; a <= 90; a++) for (let b = 65; b <= 90; b++) {
+    const code = String.fromCharCode(a, b);
+    const name = NOT_COUNTRIES.has(code) ? undefined : names.of(code);
+    if (name) out.push({ code, name });
+  }
+  return out.sort((x, y) => x.name.localeCompare(y.name));
+};
 
 const viewFrom = (p: string): View => {
   const m = /^\/settings\/([a-z]+)\/?$/.exec(p.split('?')[0]);
@@ -159,7 +191,7 @@ function EnrollBox({ token, onDone }: { token: string; onDone: () => void }) {
   );
 }
 
-function AccountTab() {
+function AccountTab({ onNavigate }: { onNavigate: (v: View) => void }) {
   const login = useLogin();
   const [enrollToken, setEnrollToken] = useState(readEnrollToken);
   if (!login) return <div className={emptyCls()}>Checking sign-in status…</div>;
@@ -169,17 +201,23 @@ function AccountTab() {
   if (!login.logged_in) {
     return <LoginForm what="your Nothing Up account and hosted training settings" />;
   }
+  const partner = isDataCentrePartner(login);
   return (
     <div style={{ display: 'grid', gap: 16 }}>
       <section className={cardCls(false, 'panel')}>
-        <h2>Account <span className="note">passkey-only authentication</span></h2>
+        <h2>Account <span className="note">email verification code &amp; passkey authentication</span></h2>
         <dl className="setlist">
           <dt>signed in as</dt>
-          <dd><b>{login.username}</b></dd>
+          <dd>
+            <b>{login.username || login.email}</b>
+            {login.email && login.username && login.email !== login.username ? (
+              <span className="s"> · {login.email}</span>
+            ) : null}
+          </dd>
           <dt>account role</dt>
           <dd>
-            <span className={pillCls(login.role === 'founder' ? 'accent' : 'muted')}>
-              {login.role_label ?? 'Learner'}
+            <span className={pillCls(login.role === 'founder' || partner ? 'accent' : 'muted')}>
+              {login.role_label ?? (partner ? 'Compute Partner' : 'Builder')}
             </span>{' '}
             {(login.monthly_credit_usd ?? 0) > 0 ? (
               <span className="s">
@@ -193,20 +231,349 @@ function AccountTab() {
               </span>
             )}
           </dd>
-          <dt>sign-in method</dt>
-          <dd><span className={pillCls('good')}>Passkey</span> <span className="s">passwords are disabled</span></dd>
+          {login.orgs && login.orgs.length > 0 ? (
+            <>
+              <dt>organisations</dt>
+              <dd style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+                {login.orgs.map((o) => (
+                  <span key={o.id} className={pillCls(o.kind === 'datacentre' ? 'accent' : 'muted')}>
+                    {o.name} · {o.role}
+                  </span>
+                ))}
+                {partner ? (
+                  <a href="/partner" style={{ color: 'var(--accent)', fontSize: 'var(--fs-sm)' }}>
+                    Open Compute Partner Portal →
+                  </a>
+                ) : null}
+              </dd>
+            </>
+          ) : null}
+          <dt>sign-in methods</dt>
+          <dd style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
+            <span className={pillCls('good')}>Email 6-digit code</span>
+            {login.has_passkey ? <span className={pillCls('good')}>Passkey</span> : <span className={pillCls('muted')}>No passkey yet</span>}
+            <span className="s">passwords are disabled</span>
+          </dd>
         </dl>
         <div className="mt" style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
           <button type="button" className={btnCls('outline')} onClick={() => void logOut()}>
-            Log out
+            Sign out
           </button>
-          <a href="/muse" style={{ color: 'var(--accent)' }}>
-            Manage post-training consent &amp; memory on The Muse →
-          </a>
+          <button
+            type="button"
+            className={btnCls('ghost')}
+            onClick={() => onNavigate('keys')}
+          >
+            Manage API keys →
+          </button>
+          <button
+            type="button"
+            className={btnCls('ghost')}
+            onClick={() => onNavigate('privacy')}
+          >
+            Privacy, consent &amp; memory →
+          </button>
         </div>
       </section>
 
       <PasskeyManager />
+    </div>
+  );
+}
+
+function ApiKeysTab() {
+  const login = useLogin();
+  const [keys, setKeys] = useState<ApiKeyInfo[] | null>(null);
+  const [label, setLabel] = useState('');
+  const [scope, setScope] = useState<ApiKeyInfo['scope']>('full');
+  const [createdSecret, setCreatedSecret] = useState<{ key: string; label: string } | null>(null);
+  const [copied, setCopied] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+
+  useEffect(() => {
+    if (!login?.logged_in) {
+      setKeys(null);
+      return;
+    }
+    let live = true;
+    setErr('');
+    listApiKeys()
+      .then((list) => { if (live) setKeys(list); })
+      .catch((x) => { if (live) setErr(String((x as Error)?.message ?? x)); });
+    return () => { live = false; };
+  }, [login?.logged_in]);
+
+  if (!login) return <div className={emptyCls()}>Checking sign-in status…</div>;
+  if (!login.logged_in) {
+    return <LoginForm what="your API keys for hosted inference, fine-tuning, and the CLI" />;
+  }
+
+  const create = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    setErr('');
+    setCreatedSecret(null);
+    setCopied(false);
+    try {
+      const out = await createApiKey(label.trim() || 'Default key', scope);
+      setCreatedSecret({ key: out.key, label: out.info?.label || label.trim() || 'New key' });
+      if (out.info) setKeys((prev) => [out.info, ...(prev ?? [])]);
+      setLabel('');
+    } catch (x) {
+      setErr(String((x as Error)?.message ?? x));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const revoke = async (id: string) => {
+    setBusy(true);
+    setErr('');
+    try {
+      await revokeApiKey(id);
+      setKeys((prev) => (prev ?? []).filter((k) => k.id !== id));
+    } catch (x) {
+      setErr(String((x as Error)?.message ?? x));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const copySecret = () => {
+    if (!createdSecret) return;
+    void navigator.clipboard?.writeText(createdSecret.key).then(() => setCopied(true));
+  };
+
+  return (
+    <div style={{ display: 'grid', gap: 16 }}>
+      <section className={cardCls(false, 'panel')}>
+        <h2>API Keys <span className="note">scoped, revocable tokens for inference, fine-tuning &amp; SDKs</span></h2>
+        <p className="s">
+          Create separate keys per app or environment and revoke any key at any time without locking yourself out of your account.
+        </p>
+
+        {createdSecret ? (
+          <div
+            role="status"
+            style={{
+              marginTop: 12,
+              padding: 12,
+              borderRadius: 6,
+              border: '1px solid var(--good)',
+              background: 'var(--bg)',
+              display: 'grid',
+              gap: 8,
+            }}
+          >
+            <b>Copy your new key ({createdSecret.label}) — it is shown once</b>
+            <code style={{ wordBreak: 'break-all', userSelect: 'all' }}>{createdSecret.key}</code>
+            <div>
+              <button type="button" className={btnCls('outline')} onClick={copySecret}>
+                {copied ? 'Copied' : 'Copy key'}
+              </button>
+            </div>
+          </div>
+        ) : null}
+
+        <form onSubmit={create} style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'flex-end', marginTop: 14 }}>
+          <label style={{ display: 'grid', gap: 4, flex: '1 1 200px' }}>
+            <span className="s">Key label</span>
+            <input
+              type="text"
+              className={fieldCls('w-full')}
+              placeholder="e.g. Production inference · MacBook CLI"
+              value={label}
+              onChange={(e) => setLabel(e.target.value)}
+              maxLength={80}
+            />
+          </label>
+          <label style={{ display: 'grid', gap: 4 }}>
+            <span className="s">Scope</span>
+            <Select className={fieldCls('w-44')} value={scope} onChange={(e) => setScope(e.target.value as ApiKeyInfo['scope'])}>
+              <option value="full">Full access</option>
+              <option value="inference">Inference only</option>
+              <option value="training">Training &amp; fine-tuning</option>
+            </Select>
+          </label>
+          <button type="submit" className={btnCls('default')} disabled={busy}>
+            {busy ? 'Creating…' : 'Create API key'}
+          </button>
+        </form>
+
+        {err ? <div className={emptyCls()} style={{ marginTop: 12 }}>{err}</div> : null}
+
+        <div className="mt">
+          {keys === null && !err ? (
+            <p className="note">Loading API keys…</p>
+          ) : keys && keys.length > 0 ? (
+            <div className="scroll">
+              <table data-nosort>
+                <thead>
+                  <tr><th>Label</th><th>Key prefix</th><th>Scope</th><th>Created</th><th>Last used</th><th /></tr>
+                </thead>
+                <tbody>
+                  {keys.map((k) => (
+                    <tr key={k.id}>
+                      <td><b>{k.label}</b></td>
+                      <td><code>{k.prefix}…</code></td>
+                      <td><span className={pillCls('muted')}>{k.scope}</span></td>
+                      <td className="s">{k.created_at ? new Date(k.created_at).toLocaleDateString() : '—'}</td>
+                      <td className="s">{k.last_used_at ? new Date(k.last_used_at).toLocaleDateString() : 'never'}</td>
+                      <td>
+                        <button type="button" className={btnCls('ghost')} disabled={busy} onClick={() => void revoke(k.id)}>
+                          Revoke
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : !err ? (
+            <div className={emptyCls()}>No API keys created yet.</div>
+          ) : null}
+        </div>
+      </section>
+
+      <section className={cardCls(false, 'panel')}>
+        <h2>CLI Authentication <span className="note">terminal sign-in via browser approval</span></h2>
+        <p className="s">
+          Run <code>thorp login</code> in your terminal to open a browser verification prompt and mint a scoped CLI token automatically.
+        </p>
+        <pre style={{ margin: '10px 0 0', padding: '10px 12px', borderRadius: 6, background: 'var(--bg)', border: '1px solid var(--line)', overflowX: 'auto' }}>
+          <code>thorp login</code>
+        </pre>
+      </section>
+    </div>
+  );
+}
+
+function PrivacyMemoryTab() {
+  const login = useLogin();
+  const [vsm, setVsm] = useState<MemberVsm | null>(null);
+  const [memories, setMemories] = useState<MemberMemory[] | null>(null);
+  const [consent, setConsent] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+
+  const load = useCallback(async () => {
+    setErr('');
+    try {
+      const [v, m] = await Promise.all([
+        memberGet<MemberVsm>('/api/v1/vsm'),
+        memberGet<{ memories: MemberMemory[] }>('/api/v1/memory'),
+      ]);
+      setVsm(v);
+      setConsent(v.consent.post_training);
+      setMemories(m.memories);
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : String(e));
+    }
+  }, []);
+
+  useEffect(() => {
+    if (login?.logged_in) void load();
+  }, [login?.logged_in, load]);
+
+  if (!login) return <div className={emptyCls()}>Checking sign-in status…</div>;
+  if (!login.logged_in) {
+    return <LoginForm what="your post-training consent and harness memory" />;
+  }
+
+  const setPostTraining = async (on: boolean) => {
+    setBusy(true);
+    setErr('');
+    try {
+      const out = await memberPost<{ post_training: boolean }>('/api/v1/consent', { post_training: on, terms: 'v1' });
+      setConsent(out.post_training);
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const forget = async (id: number) => {
+    setBusy(true);
+    setErr('');
+    try {
+      await memberPost('/api/v1/memory/forget', { id });
+      await load();
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div style={{ display: 'grid', gap: 16 }}>
+      <section className={cardCls(false, 'panel')}>
+        <h2>Post-training consent <span className="note">off by default until you opt in</span></h2>
+        <label style={{ display: 'flex', gap: 8, alignItems: 'baseline' }}>
+          <input
+            type="checkbox"
+            checked={consent}
+            disabled={busy}
+            onChange={(e) => void setPostTraining(e.target.checked)}
+          />
+          <span>
+            <b>{consent ? 'You have opted in' : 'You have not opted in'}</b>{' '}
+            <span className="s">— turning this off stops new use for model post-training; it cannot un-teach what is already trained.</span>
+          </span>
+        </label>
+        {vsm?.consent.updated_at ? (
+          <p className="s mt">
+            Last changed {vsm.consent.updated_at}{vsm.consent.terms ? ` · terms ${vsm.consent.terms}` : ''}
+          </p>
+        ) : null}
+      </section>
+
+      <section className={cardCls(false, 'panel')}>
+        <h2>
+          What the harness remembers{' '}
+          <span className="note">
+            {vsm ? `${vsm.memory_count} item${vsm.memory_count === 1 ? '' : 's'} stored · delete anything you prefer not to keep` : 'inspect and prune stored harness memory'}
+          </span>
+        </h2>
+        {err ? <div className={emptyCls()}>{err}</div> : null}
+        {!memories && !err ? (
+          <p className="note">Reading your memory…</p>
+        ) : memories && !memories.length ? (
+          <div className={emptyCls()}>Nothing stored yet.</div>
+        ) : memories ? (
+          <div className="setlist">
+            {memories.map((m) => (
+              <div key={m.id} className="contents">
+                <div style={{ display: 'flex', gap: 8, alignItems: 'baseline', justifyContent: 'space-between' }}>
+                  <span>
+                    <span className={pillCls('')}>{m.kind}</span> {m.text}
+                    {m.about ? <span className="s"> · about {m.about}</span> : null}
+                  </span>
+                  <button type="button" className={btnCls('ghost')} disabled={busy} onClick={() => void forget(m.id)}>
+                    Forget
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : null}
+      </section>
+
+      {vsm?.systems?.length ? (
+        <section className={cardCls(false, 'panel')}>
+          <h2>Governance (S1 to S5) <span className="note">how Nothing Up&apos;s hosted harness is governed</span></h2>
+          <dl className="setlist">
+            {vsm.systems.map((s) => (
+              <div key={s.key} className="contents">
+                <dt><code>{s.key}</code> {s.name}</dt>
+                <dd className="s">{s.about}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ) : null}
     </div>
   );
 }
@@ -644,6 +1011,9 @@ function BillingTab() {
   const [quota, setQuota] = useState<TrainingQuotaReport | null>(null);
   const [selectedPack, setSelectedPack] = useState<number>(125);
   const [requestedPack, setRequestedPack] = useState<number | null>(null);
+  const [countries] = useState(listCountries);
+  const [billing, setBilling] = useState<BillingProfile>(readLocalBillingProfile);
+  const [billingSaved, setBillingSaved] = useState(false);
 
   useEffect(() => {
     const raw = Number(new URLSearchParams(window.location.search).get('topup') || 0);
@@ -665,10 +1035,19 @@ function BillingTab() {
         if (live && d) setQuota(d);
       })
       .catch(() => {});
+    fetchBillingProfile().then((p) => { if (live) setBilling(p); });
     return () => {
       live = false;
     };
   }, [login?.logged_in]);
+
+  const onSaveBilling = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const saved = await saveBillingProfile(billing);
+    setBilling(saved);
+    setBillingSaved(true);
+    setTimeout(() => setBillingSaved(false), 2500);
+  };
 
   return (
     <div style={{ display: 'grid', gap: 16 }}>
@@ -781,6 +1160,41 @@ function BillingTab() {
             pack is queued on your account — Stripe Australia self-serve checkout unlocks alongside public hosted launch.
           </p>
         )}
+      </section>
+
+      <section className={cardCls(false, 'panel')}>
+        <h2>Tax &amp; Invoicing Details <span className="note">only needed when purchasing credits or claiming business tax invoices</span></h2>
+        <p className="s">
+          Your country determines GST/tax treatment on paid training or inference credits. Businesses can add an ABN or VAT number for tax invoices.
+        </p>
+        <form onSubmit={onSaveBilling} style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'flex-end', marginTop: 12 }}>
+          <label style={{ display: 'grid', gap: 4 }}>
+            <span className="s">Billing country</span>
+            <Select
+              className={fieldCls('w-56')}
+              value={billing.country}
+              onChange={(e) => setBilling((b) => ({ ...b, country: e.target.value }))}
+              aria-label="Billing country"
+            >
+              {countries.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}
+            </Select>
+          </label>
+          <label style={{ display: 'grid', gap: 4 }}>
+            <span className="s">ABN or VAT number (optional)</span>
+            <input
+              type="text"
+              className={fieldCls('w-56')}
+              placeholder="e.g. ABN 12 345 678 901"
+              value={billing.tax_id}
+              onChange={(e) => setBilling((b) => ({ ...b, tax_id: e.target.value }))}
+              spellCheck={false}
+            />
+          </label>
+          <button type="submit" className={btnCls('outline')}>
+            Save tax details
+          </button>
+          {billingSaved ? <span className="s" style={{ color: 'var(--good)' }}>Saved</span> : null}
+        </form>
       </section>
     </div>
   );
@@ -907,7 +1321,7 @@ function UserSettings() {
       <h1>
         Settings{' '}
         <span className="q">
-          manage your passkeys, hosted Nothing Up model training defaults, usage, exports, and browser models
+          manage your account, passkeys, API keys, hosted training, billing, privacy, and browser models
         </span>
       </h1>
 
@@ -923,9 +1337,11 @@ function UserSettings() {
         }))}
       />
 
-      {view === 'account' ? <AccountTab /> : null}
+      {view === 'account' ? <AccountTab onNavigate={go} /> : null}
+      {view === 'keys' ? <ApiKeysTab /> : null}
       {view === 'training' ? <TrainingTab /> : null}
       {view === 'billing' ? <BillingTab /> : null}
+      {view === 'privacy' ? <PrivacyMemoryTab /> : null}
       {view === 'models' ? <ModelsTab /> : null}
       {view === 'browser' ? <BrowserModels /> : null}
 

@@ -10,20 +10,8 @@
 // drops those pages (astro.config.mjs, the public-edition integration), and the header, the breadcrumbs, the ⌘K
 // palette and the orbital cards drop their links to them. Pure: no DOM, no React.
 
-/** The build flag, written so the exact `import.meta.env.PUBLIC_EDITION` token stays in the source (astro.config.mjs
- *  replaces it with '1' or '' at build) while plain Node — the format test imports this module — does not throw on an
- *  undefined `import.meta.env`. */
-const publicFlag = (): string => {
-  try {
-    return import.meta.env.PUBLIC_EDITION;
-  } catch {
-    return '';
-  }
-};
-
-/** True when this build is the public site. astro.config.mjs defines it from the PUBLIC_EDITION env var ('1' or
- *  unset), so the server render and the islands read the same value. */
-export const PUBLIC_EDITION: boolean = publicFlag() === '1';
+/** This repository is the public internet-facing site. */
+export const PUBLIC_EDITION: boolean = true;
 
 /** The deployment mode (25 November, Justin: "two modes for the UI — internet facing, local facing"). It is a build
  *  and deploy flag, not a user setting: it selects the auth path, the database, what the terminal is served, which
@@ -51,9 +39,8 @@ export const PRIVATE_PREFIXES: readonly string[] = [
   '/harbours/vavatch-end',
   '/harbours/phaleron',
   '/harbours/piraeus',
-  // the Reach's old discoveries address forwards into the fleet's discoveries (lib/discoveryPaths.ts)
+  // the Reach's old discoveries address (discoveries now live publicly under /library/discoveries)
   '/orbitals/masaq/discoveries',
-  // the fleet's discoveries moved into Sleeper Service's museum (16 November)
   '/sleeper-service/discoveries',
   // Ends of Invention's views at their own addresses: the shipyard (and the berth), the expeditions and queue. The Library
   // (/library) is public since 22 November (Justin: "only the library should go to the public site and it can be
@@ -78,18 +65,15 @@ export const PRIVATE_PREFIXES: readonly string[] = [
   // operator settings: the disk, the store, the server, the cost, the switches, the keys, and the local chat model.
   // Local operator infrastructure console (moved from /settings to /admin/settings).
   '/admin',
-  // Legacy local operator sub-paths under /settings.
+  // Legacy local operator sub-paths under /settings (operator console lives at /admin/settings).
   '/settings/server',
   '/settings/storage',
   '/settings/store',
   '/settings/cost',
   '/settings/switches',
-  '/settings/keys',
   '/settings/chat',
   // the carving's pattern sheet: the yard's own reference for how a page is carved (styles/carving.css)
   '/carving',
-  // the dashboard's login (lib/login.ts): it opens Ends of Invention's expeditions and Liberty Machine
-  '/login',
   // working pages (2 December, the UI audit's third round: both were public and in the sitemap): the charter's parts
   // catalogue, which the yard's charter pages link to, and the WebGPU parity check (public/gpu-test.html)
   '/components',

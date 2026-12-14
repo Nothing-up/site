@@ -4,7 +4,7 @@
 // server record.
 import { useEffect, useState } from 'react';
 import { inline } from '@/lib/inline';
-import { memberToken } from '@/lib/member';
+import { useLogin } from '@/lib/login';
 import { lmsRead, lmsSubmit, type LmsSubmission } from '@/lib/lms';
 import { PARTS, type CurriculumProject } from '@/data/curriculum';
 
@@ -36,10 +36,11 @@ export default function TrainingProject({ project, onSaved, onSubmitted }: {
   onSaved?: (saved: boolean) => void;
   onSubmitted?: () => void;
 }) {
+  const login = useLogin();
   const [draft, setDraft] = useState<Draft>(EMPTY);
   const [saved, setSaved] = useState<string | null>(null);
   const [notice, setNotice] = useState('');
-  const [member, setMember] = useState(false);
+  const signedIn = Boolean(login?.logged_in);
   const [recordError, setRecordError] = useState('');
   const [submitted, setSubmitted] = useState<LmsSubmission | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -50,24 +51,25 @@ export default function TrainingProject({ project, onSaved, onSubmitted }: {
     setDraft(d);
     setSaved(d.at || null);
     onSaved?.(!!d.at);
-    const token = memberToken();
-    setMember(!!token);
-    if (token) {
-      lmsRead()
-        .then((r) => {
-          const mine = r.submissions.find((x) => x.project_id === project.id);
-          if (mine) { setSubmitted(mine); onSaved?.(true); onSubmitted?.(); }
-        })
-        .catch((e: unknown) => setRecordError(e instanceof Error ? e.message : String(e)));
-    }
     // onSaved is a stable callback from the parent; the draft is read once
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  useEffect(() => {
+    if (!signedIn) return;
+    lmsRead()
+      .then((r) => {
+        const mine = r.submissions.find((x) => x.project_id === project.id);
+        if (mine) { setSubmitted(mine); onSaved?.(true); onSubmitted?.(); }
+      })
+      .catch((e: unknown) => setRecordError(e instanceof Error ? e.message : String(e)));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [signedIn, project.id]);
+
   const set = (key: keyof Draft, value: string): void => setDraft((d) => ({ ...d, [key]: value }));
 
   const submit = async (): Promise<void> => {
-    if (!member) return;
+    if (!signedIn) return;
     if (!draft.claim.trim() || !draft.defence.trim()) {
       setNotice('Write the canary and the defence before submitting; the observation may be filled in with the lab.');
       return;
@@ -146,7 +148,7 @@ export default function TrainingProject({ project, onSaved, onSubmitted }: {
       <p className="projectdeliverable"><b>Deliverable.</b> {inline(project.deliverable)}</p>
 
       <section className="projectform" aria-labelledby="draft-title">
-        <h3 id="draft-title">Your draft <span className="note">{member ? 'kept in this browser; submitting sends it to your member record' : 'kept in this browser; connect a member key to submit'}</span></h3>
+        <h3 id="draft-title">Your draft <span className="note">{signedIn ? 'kept in this browser; submitting sends it to your account record' : 'kept in this browser; sign in to submit'}</span></h3>
         <div className="projectfields">
           <label className="trainer-field">
             <span>the canary you wrote <i>the false claim, in one or two sentences</i></span>
@@ -167,12 +169,12 @@ export default function TrainingProject({ project, onSaved, onSubmitted }: {
         </div>
         <div className="projectacts">
           <button type="button" onClick={save}>Save draft</button>
-          {member ? (
+          {signedIn ? (
             <button type="button" onClick={() => void submit()} disabled={submitting}>
               {submitting ? 'submitting…' : submitted ? 'submit again' : 'submit to the pilot'}
             </button>
           ) : (
-            <a className="projectconnect" href="/muse">connect a member key to submit →</a>
+            <a className="projectconnect" href="/login?next=/new-here/training/project">sign in to submit →</a>
           )}
           {saved ? <span className="projectsave">saved {new Date(saved).toLocaleString('en-AU')}</span> : null}
         </div>

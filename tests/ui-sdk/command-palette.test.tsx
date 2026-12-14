@@ -54,6 +54,8 @@ describe('CommandPalette destinations', () => {
       '/post-training',
       '/universities',
       '/partners/compute',
+      '/partner',
+      '/login',
       '/market',
       '/market/regulated',
       '/provider-chamber',
@@ -69,6 +71,8 @@ describe('CommandPalette destinations', () => {
       '/decisions',
       '/licensing',
       '/settings',
+      '/settings/keys',
+      '/settings/privacy',
       '/book',
       '/book/read',
       '/writings',
@@ -110,6 +114,8 @@ describe('CommandPalette destinations', () => {
     for (const f of (factionRegistry as { factions: { country: string }[] }).factions) {
       expect(hrefs.has(`/countries/${f.country}/labs`), `missing country ${f.country}`).toBe(true);
     }
+
+    expect(hrefs.has('/muse')).toBe(false);
   });
 
   it('hides searchOnly destinations on an empty query and surfaces them when searched', () => {

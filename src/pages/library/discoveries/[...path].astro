@@ -1,6 +1,5 @@
 ---
-// Sleeper Service's discoveries, every address under it: the four tabs, the doors, every trick and chain, the traits, and the
-// old aliases the island rewrites (two-facts, registry). The list is lib/discoveryPaths.ts's.
+// Every discoveries sub-route under /library/discoveries: tabs, doors, field map, chips, tricks, chains, traits, personas.
 import Layout from '../../../layouts/Layout.astro';
 import Discoveries from '../../../components/islands/Discoveries';
 import Reader from '../../../components/Reader.astro';
@@ -9,9 +8,6 @@ import { FIELD_MAP_PATHS } from '../../../lib/fieldMap';
 import { CHIP_PATHS } from '../../../lib/chipResearch';
 
 export function getStaticPaths() {
-  // and the field on two axes (13 November): each axis and each of its categories
-  // the jobs: what was the overview, a page of its own under the axes since 13 November
-  // and the chips with their five tabs (13 November)
   return [...DISCOVERY_PATHS, ...FIELD_MAP_PATHS, ...CHIP_PATHS, 'jobs', 'personas'].map((path) => ({ params: { path } }));
 }
 ---

@@ -1,0 +1,11 @@
+---
+// Compute Partner Portal (/partner): live GPU utilisation, active workloads, verified credits,
+// governance ballots, and team access for invited Australian data centre partners.
+import Layout from '../layouts/Layout.astro';
+import PartnerPortal from '../components/islands/PartnerPortal';
+---
+<Layout carved title="Compute Partner Portal — Nothing Up">
+  <main id="main-content">
+    <PartnerPortal client:load />
+  </main>
+</Layout>

@@ -82,7 +82,7 @@ export function CategoryCards({ lb, error, band, faces, logicBack }: {
           tag="the decks and the chaining tests"
           about="Can it reason from what it is given? The logic and cause decks are ours, and the four chaining tests ask two premises for one conclusion neither gives alone. Under 1B nothing chains yet, so that size is read by the steps on the way there."
           {...cat('logic')}
-          link={{ href: '/sleeper-service/discoveries/tests?test=chaining', label: 'Discoveries, Tests: chaining two facts' }}
+          link={{ href: '/library/discoveries/tests?test=chaining', label: 'Discoveries, Tests: chaining two facts' }}
           stat={steps?.lead}
         >
           {isSub1B ? (
@@ -215,7 +215,7 @@ export function CategoryCards({ lb, error, band, faces, logicBack }: {
           tag="the four Faces"
           about="The four Faces: the Nevermore's copy gain, the Counter's sentence-position R², the Scales' order gain and the Mover's one-hop lift — the four abilities, beside Qwen 3 4B, the reference chainer. A Face is earned by its ability passing, not pinned."
           {...cat('abilities')}
-          link={{ href: '/sleeper-service/discoveries/stars', label: 'Discoveries, Stars: the four Faces' }}
+          link={{ href: '/library/discoveries/stars', label: 'Discoveries, Stars: the four Faces' }}
         >
           <h3 className="tbacktitle">Abilities · the four Faces <span className="note">a Face is a class of ours, not a size band of the outside field: each class's best ship for that Face beside Qwen 3 4B, ✓ at the mark and ≈ within 10% of it</span></h3>
           <div className="scroll"><table id="lbtestfaces" data-nosort><thead dangerouslySetInnerHTML={{ __html: faces?.head || '' }} /><tbody dangerouslySetInnerHTML={{ __html: faces?.body || '' }} /></table></div>

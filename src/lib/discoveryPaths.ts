@@ -15,7 +15,8 @@
 
 import tricks from '../data/tricks.json';
 
-export const SLEEPER_DISCOVERIES = '/sleeper-service/discoveries';
+export const LIBRARY_DISCOVERIES = '/library/discoveries';
+export const SLEEPER_DISCOVERIES = LIBRARY_DISCOVERIES;
 /** The Reach's old discoveries address: it forwards to HEAD_KINDS (13 November, Justin: "discoveries should be moved
  *  to the demiton orbital", then "remove it" from Masaq' Reach: the head kinds, the cards beyond the sixteen and the
  *  Qwen mapping are Ends of Invention's discoveries now). */
@@ -54,11 +55,12 @@ export function newHome(address: string): string | null {
   const path = pathPart.replace(/\/+$/, '') || '/';
   const q = new URLSearchParams(query);
   const tab = q.get('tab');
-  // the old Ends of Invention discoveries base (16 November): the same page, now Sleeper Service's
-  const OLD = '/ends-of-invention/discoveries';
-  if (path === OLD || path.startsWith(`${OLD}/`)) {
-    const rest = path.slice(OLD.length);
-    return `${SLEEPER_DISCOVERIES}${rest}${query ? `?${query}` : ''}`;
+  // legacy Ends of Invention and Sleeper Service discovery bases: now under /library/discoveries
+  for (const OLD of ['/ends-of-invention/discoveries', '/sleeper-service/discoveries']) {
+    if (path === OLD || path.startsWith(`${OLD}/`)) {
+      const rest = path.slice(OLD.length);
+      return `${SLEEPER_DISCOVERIES}${rest}${query ? `?${query}` : ''}`;
+    }
   }
   // the Reach's old discoveries address: the same three tabs, now Ends of Invention's
   if (path === MASAQ_DISCOVERIES || path.startsWith(`${MASAQ_DISCOVERIES}/`)) return `${HEAD_KINDS}${path.slice(MASAQ_DISCOVERIES.length)}${query ? `?${query}` : ''}`;
