@@ -25,9 +25,8 @@ import { Tip } from '@/components/ui/tooltip';
 // Loaded when first shown (2 December, the UI audit's second round): the game's theatre and the cabinet's three
 // panels were in every page's script, though most visits never open the console, let alone a game or the cabinet.
 const DrakeGameTheatre = lazy(() => import('../DrakeGameFrame').then((m) => ({ default: m.DrakeGameTheatre })));
-const MemoryCabinet = lazy(() => import('../CabinetPanels').then((m) => ({ default: m.MemoryCabinet })));
-const LmsCabinet = lazy(() => import('../CabinetPanels').then((m) => ({ default: m.LmsCabinet })));
-const ToolsCabinet = lazy(() => import('../CabinetPanels').then((m) => ({ default: m.ToolsCabinet })));
+import { ChatCabinetSidebar } from './ChatCabinetSidebar';
+import { ChatSettingsDrawer } from './ChatSettingsDrawer';
 import TryDeck, { expectedWords, levelWords, verdictOf, type AskInfo, type Level, type Tally } from '../islands/TryDeck';
 import RichText from '@/lib/richtext';
 import type { ChatModelRow } from '@/lib/apiTypes';
@@ -1493,251 +1492,48 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
         />
         <div className="consolecols">
           {/* ---- left: the Cabinet (Chats · Memory · LMS · Tools) */}
-          <section id="consolepast" className={`consolecol consolepast${shown.past ? ' on' : ''}`} aria-label="cabinet" inert={!panes.past}>
-            <div className="consolecolhead">
-              <b>Cabinet</b>
-              {cabView === 'chats' ? (
-                <>
-                  <span className="note">{threads.length}</span>
-                  <Tip label="make a folder to file chats in"><button type="button" className="consolbtn" onClick={() => setNewFolder((v) => (v === null ? '' : null))} aria-pressed={newFolder !== null}>+ Folder</button></Tip>
-                </>
-              ) : null}
-              <button type="button" className="consolbtn" onClick={() => { startNewChat(); setPanes((p) => ({ ...p, chat: true })); }} disabled={busy} title="start a new conversation with this model">+ New chat</button>
-              {!panes.chat ? (
-                <Tip label="minimise console (Esc)"><button type="button" className="consolbtn consolemin" onClick={closeAll} aria-label="minimise console">▾</button></Tip>
-              ) : null}
-            </div>
-            <TabNav
-              level="sub"
-              ariaLabel="cabinet views"
-              items={[
-                { key: 'chats', label: `chats${threads.length ? ` (${threads.length})` : ''}`, title: 'saved threads, folders, archive, questions and kept pages', active: cabView === 'chats', onClick: () => setCabView('chats') },
-                { key: 'memory', label: `memory${cabCounts.memories != null ? ` (${cabCounts.memories})` : ''}`, title: 'always-in-context core memories and recalled history', active: cabView === 'memory', onClick: () => setCabView('memory') },
-                { key: 'lms', label: `LMS${cabCounts.lmsDue ? ` (${cabCounts.lmsDue})` : ''}`, title: 'Edith Cowan course objectives, practice and submissions', active: cabView === 'lms', onClick: () => setCabView('lms') },
-                { key: 'tools', label: `tools${cabCounts.tools != null ? ` (${cabCounts.tools})` : ''}`, title: 'all 24 active tools across the 5 namespaces, safety tiers and sealed telemetry', active: cabView === 'tools', onClick: () => setCabView('tools') },
-              ]}
-            />
-            {cabView === 'memory' ? (
-              <Suspense fallback={<p className="note">opening…</p>}><MemoryCabinet onCount={(n) => setCabCounts((c) => ({ ...c, memories: n }))} /></Suspense>
-            ) : cabView === 'lms' ? (
-              <Suspense fallback={<p className="note">opening…</p>}><LmsCabinet
-                onCount={(due) => setCabCounts((c) => ({ ...c, lmsDue: due }))}
-                onPractise={(prompt) => injectPrompt(prompt)}
-              /></Suspense>
-            ) : cabView === 'tools' ? (
-              <Suspense fallback={<p className="note">opening…</p>}><ToolsCabinet
-                onCount={(n) => setCabCounts((c) => ({ ...c, tools: n }))}
-                onTry={(prompt) => injectPrompt(prompt)}
-              /></Suspense>
-            ) : (<>
-            <div className="consolepastsearch">
-              <input
-                type="search"
-                value={pastQuery}
-                onChange={(e) => setPastQuery(e.target.value)}
-                placeholder="search titles, models, folders…"
-                aria-label="search past chats"
-              />
-            </div>
-            <datalist id="consolefolderlist">
-              {folders.map((f) => <option key={f} value={f} />)}
-            </datalist>
-            <div className="consolepastlist">
-              {newFolder !== null ? (
-                <form
-                  className="consolefolderform"
-                  onSubmit={(e) => { e.preventDefault(); addFolder(newFolder); setNewFolder(null); }}
-                >
-                  <input
-                    autoFocus
-                    value={newFolder}
-                    onChange={(e) => setNewFolder(e.target.value)}
-                    onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); setNewFolder(null); } }}
-                    placeholder="the new folder's name"
-                    aria-label="the new folder's name"
-                  />
-                  <button type="submit" className="consolbtn" disabled={!newFolder.trim()}>make</button>
-                  <button type="button" className="consolepastdel" onClick={() => setNewFolder(null)} aria-label="cancel">×</button>
-                </form>
-              ) : null}
-              {deletedUndo ? (
-                <div className="consoleundo" role="status">
-                  <span>Deleted “{deletedUndo.title || lastLine(deletedUndo) || 'chat'}”</span>
-                  <button type="button" className="consolbtn" onClick={undoDelete}>Undo</button>
-                </div>
-              ) : null}
-              {pastMsg ? <p className="consolewarn">{pastMsg}</p> : null}
-              {threads.length === 0 ? <p className="note consolepastempty">No conversations yet. Ask a model something and it is kept here, in this browser and in Postgres.</p> : null}
-              {pastQ && !pastGroups.length ? <p className="note consolepastempty">Nothing matches “{pastQuery.trim()}”.</p> : null}
-              {pastGroups.map((g) => {
-                const isShut = !pastQ && shut.includes(g.name || '~unfiled');
-                return (
-                  <div
-                    key={g.name || '~unfiled'}
-                    className={`consolefolder${dropOn === g.name ? ' drop' : ''}${g.name ? '' : ' unfiled'}`}
-                    onDragOver={(e) => {
-                      if (!dragId.current) return;
-                      e.preventDefault();
-                      e.dataTransfer.dropEffect = 'move';
-                      if (dropOn !== g.name) setDropOn(g.name);
-                    }}
-                    onDragLeave={(e) => {
-                      if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDropOn((d) => (d === g.name ? null : d));
-                    }}
-                    onDrop={(e) => {
-                      e.preventDefault();
-                      const id = dragId.current;
-                      dragId.current = '';
-                      setDropOn(null);
-                      if (id) fileInto(id, g.name);
-                    }}
-                  >
-                    {renaming && renaming.from === g.name && g.name ? (
-                      <form
-                        className="consolefolderform"
-                        onSubmit={(e) => { e.preventDefault(); renameFolder(renaming.from, renaming.to); setRenaming(null); }}
-                      >
-                        <input
-                          autoFocus
-                          value={renaming.to}
-                          onChange={(e) => setRenaming({ from: renaming.from, to: e.target.value })}
-                          onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); setRenaming(null); } }}
-                          aria-label={`rename the folder ${g.name}`}
-                        />
-                        <button type="submit" className="consolbtn" disabled={!renaming.to.trim()}>rename</button>
-                        <button type="button" className="consolepastdel" onClick={() => setRenaming(null)} aria-label="cancel">×</button>
-                      </form>
-                    ) : (
-                      <div className="consolefolderhead">
-                        <Tip label={isShut ? 'open this folder' : 'fold this folder shut'}><button
-                          type="button"
-                          className="consolefoldername"
-                          onClick={() => toggleShut(g.name || '~unfiled')}
-                          aria-expanded={!isShut}
-                        >
-                          <span className="consolefoldercaret" aria-hidden="true">{isShut ? '▸' : '▾'}</span>
-                          <span className="consolefoldertext">{g.name || 'Unfiled'}</span>
-                          <span className="consolefoldercount">{g.rows.length}</span>
-                        </button></Tip>
-                        {g.name ? (
-                          <>
-                            <Tip label="rename this folder"><button type="button" className="consolefolderact" onClick={() => setRenaming({ from: g.name, to: g.name })} aria-label={`rename the folder ${g.name}`}>✎</button></Tip>
-                            <Tip label="remove this folder: its chats are kept, unfiled"><button type="button" className="consolefolderact" onClick={() => dropFolder(g.name)} aria-label={`remove the folder ${g.name}`}>×</button></Tip>
-                          </>
-                        ) : null}
-                      </div>
-                    )}
-                    {isShut ? null : g.rows.length === 0 ? (
-                      <p className="consolefolderempty">{g.name ? 'empty: drag a chat here, or use a chat’s folder button' : 'every chat is filed'}</p>
-                    ) : g.rows.map((t) => {
-                      const turns = t.messages.filter((m) => m.role === 'you').length;
-                      const here = listed.has(t.key);
-                      return (
-                        <div key={t.id}>
-                          <div
-                            className={`consolepastrow${t.id === threadId ? ' active' : ''}`}
-                            draggable
-                            onDragStart={(e) => {
-                              dragId.current = t.id;
-                              e.dataTransfer.effectAllowed = 'move';
-                              e.dataTransfer.setData('text/plain', t.title || t.id);
-                            }}
-                            onDragEnd={() => { dragId.current = ''; setDropOn(null); }}
-                          >
-                            <button type="button" className="consolepastopen" onClick={() => openThread(t)} disabled={!here} title={here ? `open ${t.title || 'this chat'} · drag it onto a folder to file it` : `${t.name} is not on the console's list now`}>
-                              <span className="consolepasttitle">
-                                {t.saved ? <span className="consolepaststar" aria-label="saved">★</span> : null}
-                                {t.title || lastLine(t) || 'an untitled chat'}
-                              </span>
-                              <span className="consolepastmeta">{t.name}{here ? '' : ' (not on the list now)'} · {turns} turn{turns === 1 ? '' : 's'} · {ago(t.updatedAt)}{t.id === threadId ? ' · here' : ''}</span>
-                              {lastLine(t) ? <span className="consolepastlast">{lastLine(t)}</span> : null}
-                            </button>
-                            <Tip label="rename this conversation"><button
-                              type="button"
-                              className={`consolepastfile${renamingThread?.id === t.id ? ' on' : ''}`}
-                              draggable={false}
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setRenamingThread((v) => (v?.id === t.id ? null : { id: t.id, title: t.title || lastLine(t) || '' }));
-                              }}
-                              aria-pressed={renamingThread?.id === t.id}
-                              aria-label={`rename ${t.title || 'this chat'}`}
-                            >✎</button></Tip>
-                            <Tip label={t.folder ? `filed in ${t.folder}: move it` : 'file this chat in a folder'}><button
-                              type="button"
-                              className={`consolepastfile${folding === t.id ? ' on' : ''}`}
-                              onClick={() => { setFolding((v) => (v === t.id ? '' : t.id)); setFolderDraft(t.folder || ''); }}
-                              aria-pressed={folding === t.id}
-                              aria-label={`file ${t.title || 'this chat'} in a folder`}
-                            >
-                              <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M1.5 3.5h4.2l1.4 1.6h7.4v7.9H1.5z" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" /></svg>
-                            </button></Tip>
-                            <Tip label={(t.folder || '') === ARCHIVE_FOLDER ? 'restore from Archive' : 'archive this conversation'}><button
-                              type="button"
-                              className={`consolepastfile${(t.folder || '') === ARCHIVE_FOLDER ? ' on' : ''}`}
-                              draggable={false}
-                              onClick={(e) => { e.stopPropagation(); archiveThread(t.id); }}
-                              aria-label={(t.folder || '') === ARCHIVE_FOLDER ? `unarchive ${t.title || 'this chat'}` : `archive ${t.title || 'this chat'}`}
-                            >
-                              {(t.folder || '') === ARCHIVE_FOLDER ? '⇡' : '⇣'}
-                            </button></Tip>
-                            <button
-                              type="button"
-                              className="consolepastdel"
-                              draggable={false}
-                              onClick={(e) => { e.stopPropagation(); deleteWithUndo(t); }}
-                              disabled={busy && t.id === threadId}
-                              title="delete this conversation (with undo)"
-                              aria-label={`delete ${t.title || 'this chat'}`}
-                            >×</button>
-                          </div>
-                          {renamingThread?.id === t.id ? (
-                            <form
-                              className="consolefolderform inrow"
-                              onSubmit={(e) => {
-                                e.preventDefault();
-                                renameThread(t.id, renamingThread.title);
-                                setRenamingThread(null);
-                              }}
-                            >
-                              <input
-                                autoFocus
-                                value={renamingThread.title}
-                                onChange={(e) => setRenamingThread({ id: t.id, title: e.target.value })}
-                                onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); setRenamingThread(null); } }}
-                                placeholder="conversation title"
-                                aria-label="conversation title"
-                              />
-                              <button type="submit" className="consolbtn">rename</button>
-                              <button type="button" className="consolepastdel" onClick={() => setRenamingThread(null)} aria-label="cancel">×</button>
-                            </form>
-                          ) : null}
-                          {folding === t.id ? (
-                            <form
-                              className="consolefolderform inrow"
-                              onSubmit={(e) => { e.preventDefault(); fileInto(t.id, folderDraft); setFolding(''); }}
-                            >
-                              <input
-                                autoFocus
-                                list="consolefolderlist"
-                                value={folderDraft}
-                                onChange={(e) => setFolderDraft(e.target.value)}
-                                onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); setFolding(''); } }}
-                                placeholder="a folder, new or old; empty unfiles"
-                                aria-label="the folder to file this chat in"
-                              />
-                              <button type="submit" className="consolbtn">{folderDraft.trim() ? 'file' : 'unfile'}</button>
-                            </form>
-                          ) : null}
-                        </div>
-                      );
-                    })}
-                  </div>
-                );
-              })}
-            </div>
-            </>)}
-          </section>
+          <ChatCabinetSidebar
+            shown={shown}
+            panes={panes}
+            setPanes={setPanes}
+            cabView={cabView}
+            setCabView={setCabView}
+            cabCounts={cabCounts}
+            setCabCounts={setCabCounts}
+            threads={threads}
+            threadId={threadId}
+            listed={listed}
+            folders={folders}
+            pastQuery={pastQuery}
+            setPastQuery={setPastQuery}
+            pastQ={pastQ}
+            pastGroups={pastGroups}
+            pastMsg={pastMsg}
+            newFolder={newFolder}
+            setNewFolder={setNewFolder}
+            deletedUndo={deletedUndo}
+            undoDelete={undoDelete}
+            shut={shut}
+            toggleShut={toggleShut}
+            dropOn={dropOn}
+            setDropOn={setDropOn}
+            dragId={dragId}
+            renaming={renaming}
+            setRenaming={setRenaming}
+            renamingThread={renamingThread}
+            setRenamingThread={setRenamingThread}
+            folding={folding}
+            setFolding={setFolding}
+            folderDraft={folderDraft}
+            setFolderDraft={setFolderDraft}
+            busy={busy}
+            startNewChat={startNewChat}
+            closeAll={closeAll}
+            injectPrompt={injectPrompt}
+            openThread={openThread}
+            fileInto={fileInto}
+            deleteWithUndo={deleteWithUndo}
+          />
 
           {/* ---- middle: the chat */}
           <section id="consolechatcol" className={`consolecol consolemain${shown.chat ? ' on' : ''}`} aria-label="chat" inert={!panes.chat}>
@@ -2080,282 +1876,64 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
           </section>
 
           {/* ---- right: settings */}
-          <section id="consoleset" className={`consolecol consoleset${shown.set ? ' on' : ''}`} aria-label="settings" inert={!panes.set}>
-            <div className="consolecolhead">
-              <b>Settings</b>
-              {!panes.chat ? (
-                <Tip label="minimise console (Esc)"><button type="button" className="consolbtn consolemin" onClick={closeAll} aria-label="minimise console">▾</button></Tip>
-              ) : null}
-            </div>
-            {/* the two views of this column (16 November): the settings as they were, and the prompt. The
-                sections down the bar still open the column; this chooses what the column shows. */}
-            <TabNav
-              level="sub"
-              ariaLabel="settings views"
-              items={[
-                { key: 'settings', label: 'settings', title: 'the model, thinking, tools, budget and the sampler', active: setView === 'settings', onClick: () => showSetView('settings') },
-                { key: 'prompt', label: 'prompt', title: 'the instruction the model is given: what its own template writes, and ours to insert', active: setView === 'prompt', onClick: () => showSetView('prompt') },
-              ]}
-            />
-            <div className="consolesetlist">
-              {setView === 'settings' ? (<>
-              <div className="consolesetrow">
-                <span className="consolesetname">model</span>
-                <ConsoleSelect
-                  label="model"
-                  value={
-                    conn && conn.wire !== 'thorp'
-                      ? conn.where === 'cloud'
-                        ? connKey(conn)
-                        : conn.where === 'local' && !/inkling/i.test(conn.model || '')
-                          ? localKey(conn.provider, conn.model)
-                          : 'inkling-2'
-                      : chosen && isGemma(chosen)
-                        ? 'gemma-4-12b'
-                        : chosen && isEdithCowan(chosen)
-                          ? 'edith-cowan-70m'
-                          : chosen && !(chosen.kind === 'thorp' && !isEdithCowan(chosen))
-                            ? `server:${convoKeyOf(chosen)}`
-                            : 'ned-kelly-7m'
-                  }
-                  disabled={probingInkling}
-                  onChange={(v) => void pickModelChoice(v)}
-                  choices={((): Choice[] => {
-                    const ned = (models || []).find((m) => m.kind === 'thorp' && !isEdithCowan(m));
-                    const edith = instruct.find(isEdithCowan);
-                    const out: Choice[] = [{ value: 'ned-kelly-7m', label: `Ned Kelly 7m${ned?.run?.run ? ` (${ned.run.run})` : ''}` }];
-                    if (edith) out.push({ value: 'edith-cowan-70m', label: `Edith Cowan 70m${edith.run?.run ? ` (${edith.run.run}, ${edith.run.step})` : ''}` });
-                    for (const m of instruct.filter((m) => !isGemma(m) && !isEdithCowan(m) && !(m.kind === 'thorp' && isFiveToolsModel(m)))) {
-                      out.push({ value: `server:${convoKeyOf(m)}`, label: m.name });
-                    }
-                    if (!PUBLIC_EDITION) {
-                      out.push({ value: 'inkling-2', label: probingInkling ? 'Inkling 2 Mini · checking local…' : 'Inkling 2 Mini (local)' });
-                      for (const l of localModels.filter((l) => !/inkling/i.test(l.model.id))) {
-                        out.push({ value: localKey(l.probe.server.id, l.model.id), label: `${l.model.label || l.model.id} (${l.probe.label || l.probe.server.label}, local)` });
-                      }
-                    }
-                    if (conn && conn.where === 'local' && !/inkling/i.test(conn.model || '') && !localModels.some((l) => localKey(l.probe.server.id, l.model.id) === localKey(conn.provider, conn.model))) {
-                      out.push({ value: localKey(conn.provider, conn.model), label: `${conn.modelLabel || conn.model} (local)` });
-                    }
-                    if (conn && conn.where === 'cloud') out.push({ value: connKey(conn), label: `${conn.modelLabel || conn.model} (${conn.label})` });
-                    if (!PUBLIC_EDITION) {
-                      out.push({ value: 'gemma-4-12b', label: `Gemma 4 12B${instruct.some(isGemma) ? '' : ' (not downloaded)'}`, disabled: !instruct.some(isGemma) });
-                      out.push({ value: '__connect__', label: 'Connect local or cloud model…' });
-                    }
-                    return out;
-                  })()}
-                />
-                {conn && conn.wire !== 'thorp' && health && !health.ok ? (
-                  <span className="consolesetwhy">
-                    not running locally yet — start with <code>ollama run inkling-2-mini</code> or <code>llama-server -hf ggml-org/Inkling-2-Mini-GGUF:IQ4_NL --port 8080 --jinja</code>
-                  </span>
-                ) : null}
-              </div>
-              {chosen?.checkpoints?.length ? (
-                <div className="consolesetrow">
-                  <span className="consolesetname">checkpoint</span>
-                  {/* 26 November, Justin: the pinned ship's finished run is the flagship, not "latest": its last
-                      checkpoint is the one its scores were read at. A run still training keeps "latest". */}
-                  <ConsoleSelect
-                    label="checkpoint"
-                    value={step}
-                    onChange={setStep}
-                    title="every checkpoint this leg kept, with its reading on held-out exchanges: bits per byte (lower is better) and how often it ends its own turn"
-                    choices={[
-                      { value: '', label: `${chosen.pinned && !chosen.facts?.at_sea ? 'flagship' : 'latest'} (step ${chosen.run?.step?.replace('step-', '')})` },
-                      ...[...chosen.checkpoints].reverse().map((c) => ({
-                        value: String(c.step),
-                        label: `step ${c.step}${c.bpb != null ? ` · ${c.bpb.toFixed(2)} bpb` : ''}${c.stopped != null ? ` · ends turn ${Math.round(c.stopped * 100)}%` : ''}`,
-                      })),
-                    ]}
-                  />
-                </div>
-              ) : null}
-              <div className="consolesetrow">
-                <span className="consolesetname">thinking</span>
-                <ConsoleSwitch
-                  label="thinking"
-                  checked={thinkingToggle ? think : thinkingAuto}
-                  disabled={!thinkingToggle && !thinkingAuto}
-                  inert={!thinkingToggle && !thinkingAuto}
-                  onChange={setThink}
-                  word={thinkingAuto ? 'auto' : thinkOn ? 'on' : 'off'}
-                  title={thinking?.why || (thinkingToggle ? 'the model\'s own reasoning mode: off asks it to answer directly' : 'this model has no reasoning mode')}
-                />
-                {thinkOn ? (
-                  chosen?.via ? (
-                    <span className="consolesetline" title="how much reasoning effort to request from the model (sends reasoning_effort)">
-                      <span className="consolesetwhy">effort</span>
-                      <ConsoleSelect
-                        label="reasoning effort"
-                        value={reasoningEffort}
-                        onChange={(v) => setReasoningEffort(v as 'low' | 'medium' | 'high')}
-                        choices={['low', 'medium', 'high'].map((v) => ({ value: v, label: v }))}
-                      />
-                    </span>
-                  ) : (
-                    <span className="consolesetline" title={thinkCapNow ? `the reasoning is closed at ${thinkCapNow.toLocaleString()} tokens and the answer written in the rest of the budget (never more than half the budget)` : 'no cap: the reasoning and the answer share the budget as they fall'}>
-                      <span className="consolesetwhy">capped at</span>
-                      <ConsoleSelect
-                        label="thinking cap"
-                        value={String(thinkCap)}
-                        onChange={(v) => setThinkCap(Number(v))}
-                        choices={[
-                          ...[256, 512, 1024, 2048, 4096, 8192].map((n) => ({ value: String(n), label: `${Math.min(n, Math.floor(tokens / 2)).toLocaleString()} tokens` })),
-                          { value: '0', label: 'no cap' },
-                        ]}
-                      />
-                    </span>
-                  )
-                ) : !thinkingToggle && !thinkingAuto ? <span className="consolesetwhy">{thinking?.why || 'this model has no reasoning mode'}</span> : null}
-              </div>
-              <div className="consolesetrow">
-                <span className="consolesetname">tools</span>
-                <ConsoleSwitch
-                  label="tools"
-                  checked={toolsOk && useTools}
-                  disabled={!toolsOk}
-                  inert={!toolsOk}
-                  onChange={setUseTools}
-                  title={toolsOk ? (chosen?.kind === 'foreign' ? `Liberty Machine (S1–S5), queue, leaderboard, news, live web search, library lookup, browser DOM read/write/panel, JS sandbox, memory, and local voice drone: ${toolsInfo?.why || ''}` : (toolsInfo?.why || '')) : (toolsInfo?.why || 'tools are for connected models and our ships taught the tool leg')}
-                />
-                {toolsOk && useTools ? (
-                  <ConsoleCheckbox
-                    label="auto-approve acting tools"
-                    checked={trustActing}
-                    onChange={setTrustActing}
-                    title="When off, acting tools like browser.browse and comms.call ask for your approval before running"
-                    confirm="Lets the model run acting tools (browsing, calls) without asking you first, for this session"
-                  >
-                    <span className="consolesetwhy">auto-approve acting tools this session</span>
-                  </ConsoleCheckbox>
-                ) : null}
-                {!toolsOk ? <span className="consolesetwhy">{toolsInfo?.why || 'tools are for the foreign ships whose chat template takes them, and our ships taught the tool leg'}</span> : null}
-              </div>
-              <div className="consolesetrow" title="the whole completion's budget: the reasoning and the answer share it">
-                <span className="consolesetname">budget</span>
-                <ConsoleSelect
-                  label="token budget"
-                  value={String(budgetShare)}
-                  onChange={(v) => setBudgetShare(Number(v))}
-                  title={contextWindow ? `a share of the ${contextWindow.toLocaleString()}-token window: ${tokens.toLocaleString()} tokens` : 'this model\'s window is not known, so the budget is a fixed 4096 tokens'}
-                  choices={[0.1, 0.25, 0.5, 0.75].map((p) => ({ value: String(p), label: `${Math.round(p * 100)}% of the window${contextWindow ? ` · ${Math.max(1, Math.round(p * contextWindow)).toLocaleString()} tokens` : ''}` }))}
-                />
-                {!contextWindow ? <span className="consolesetwhy">the window is not known, so the budget is a fixed 4,096 tokens</span> : null}
-                {chosen?.via && browserTokens < tokens ? <span className="consolesetwhy">a model connected from this browser is asked for {browserTokens.toLocaleString()} tokens at most</span> : null}
-              </div>
-              {/* the sampler (15 November, Justin: "add all those settings with healthy defaults in the chat
-                  settings"): four numbers the console sends with every answer, kept in this browser */}
-              {chosen?.kind === 'foreign' ? (
-                <div className="consolesetrow">
-                  <span className="consolesetname">sampling</span>
-                  <div className="consolesampling">
-                    {KNOBS.map((k) => (
-                      <div key={k.key} className="consolesample" title={k.why}>
-                        <span className="consolesamplename">{k.label}</span>
-                        <ConsoleSlider label={k.label} min={k.min} max={k.max} step={k.step} value={sampling[k.key]} onChange={(v) => setSample(k.key, v)} />
-                        <span className="consolesampleval">{sampling[k.key].toFixed(2)}</span>
-                      </div>
-                    ))}
-                  </div>
-                  <span className="consolesetline">
-                    <Button className="consolbtn" onClick={resetSampling} title="the healthy four: temperature 0.70, top-p 0.90, min-p 0.05, repeat 1.10" aria-label="reset sampling to the defaults">defaults</Button>
-                    <span className="consolesetwhy">a model that repeats itself wants less temperature or more repeat</span>
-                  </span>
-                </div>
-              ) : null}
-              <div className="consolesetrow">
-                <span className="consolesetname">answer text</span>
-                <span className="consolesetline" role="group" aria-label="answer text size">
-                  <Button className="consolbtn" onClick={() => setAnswerFs((v) => Math.max(13, v - 1))} title="smaller answer text" aria-label="smaller answer text">A−</Button>
-                  <span className="consolesetwhy">{answerFs}px</span>
-                  <Button className="consolbtn" onClick={() => setAnswerFs((v) => Math.min(20, v + 1))} title="larger answer text" aria-label="larger answer text">A+</Button>
-                </span>
-              </div>
-              <div className="consolesetrow">
-                <span className="consolesetname">debug</span>
-                <ConsoleSwitch label="debug" checked={debug} onChange={setDebug} title="show the last request and reply beside the chat" />
-              </div>
-              </>) : (
-                <div className="consoleprompt">
-                  <div className="consolepromptblock">
-                    <div className="consoleprompthead consolepromptheadbar">
-                      <div>the model’s own default <span>what its chat template writes before your first turn</span></div>
-                      <Tip label="toggle formatted vs raw wire prompt"><button type="button" className="consolbtn" onClick={() => setPromptRaw((v) => !v)}>
-                        {promptRaw ? 'formatted' : 'raw'}
-                      </button></Tip>
-                    </div>
-                    {!chosen ? (
-                      <p className="consolesetwhy">no model chosen yet</p>
-                    ) : chosen.via ? (
-                      <p className="consolesetwhy">
-                        a model connected from this browser takes our prompt at the provider, as a system turn before the thread.
-                      </p>
-                    ) : tpl === null ? (
-                      <p className="consolesetwhy">reading the template…</p>
-                    ) : tpl.default ? (
-                      <>
-                        <PromptView text={tpl.default} rawMode={promptRaw} />
-                        <div className="consolesetline">
-                          {promptable ? (
-                            <Tip label="put the model’s own default into our prompt, so it can be edited"><button type="button" className="consolbtn" onClick={() => setSystem(tpl.default || '')}>insert</button></Tip>
-                          ) : null}
-                          <span className="consolesetwhy">{tpl.why}{promptable ? '; it is what the model reads when our prompt is cleared' : ''}</span>
-                        </div>
-                      </>
-                    ) : (
-                      <p className="consolesetwhy">{tpl.why}</p>
-                    )}
-                  </div>
-                  {last?.rendered ? (
-                    <div className="consolepromptblock">
-                      <div className="consoleprompthead consolepromptheadbar">
-                        <div>last prompt sent <span>{last.prompt_tokens != null ? `${last.prompt_tokens.toLocaleString()} tokens` : 'exact text received on the last turn'}</span></div>
-                        <Tip label="toggle formatted vs raw wire prompt"><button type="button" className="consolbtn" onClick={() => setPromptRaw((v) => !v)}>
-                          {promptRaw ? 'formatted' : 'raw'}
-                        </button></Tip>
-                      </div>
-                      <PromptView text={last.rendered} rawMode={promptRaw} />
-                    </div>
-                  ) : null}
-                  <label className="consolepromptbox">
-                    <span className="consoleprompthead">our prompt {chosen ? <span>for {chosen.name}</span> : null}</span>
-                    <textarea
-                      value={system}
-                      onChange={(e) => setSystem(e.target.value)}
-                      rows={6}
-                      disabled={!promptable}
-                      aria-label="our prompt"
-                      placeholder={!promptable ? 'this model takes no system turn' : 'empty: the model’s own default above is what it reads'}
-                    />
-                    <span className="consolesetwhy">
-                      {promptable
-                        ? 'sent as the system turn, through the model’s own template; the question itself is unchanged. Kept in this browser, one per model.'
-                        : 'no system turn is sent to this model.'}
-                    </span>
-                  </label>
-                  {promptable ? (
-                    <div className="consolesetline">
-                      <button type="button" className="consolbtn" onClick={useStandard} disabled={systemSource === 'preset'} title="put the house standard back, as it was before you edited it">our standard</button>
-                      <button type="button" className="consolbtn" onClick={() => setSystem('')} disabled={systemSource === 'cleared'} title="send nothing of ours: the model’s own template decides">clear</button>
-                      <span className="consolesetwhy">
-                        {systemSource === 'preset'
-                          ? `our standard, ${system.length.toLocaleString()} characters, until you edit it`
-                          : systemSource === 'cleared'
-                            ? 'cleared: the model’s own template decides'
-                            : `yours: ${system.length.toLocaleString()} characters`}
-                      </span>
-                    </div>
-                  ) : null}
-                  {promptable && preset ? <p className="consolesetwhy">{preset.why}.</p> : null}
-                  {promptable && thinkingToggle ? (
-                    <p className="consolesetwhy">its reasoning is turned off by the thinking switch above, not by this prompt: the template opens the think block itself.</p>
-                  ) : null}
-                  <p className="consolesetwhy">the template is read, not a weight: the answer’s “the prompt it received” shows exactly where it sat.</p>
-                </div>
-              )}
-            </div>
-          </section>
+          <ChatSettingsDrawer
+            shown={shown}
+            panes={panes}
+            closeAll={closeAll}
+            setView={setView}
+            showSetView={showSetView}
+            conn={conn}
+            chosen={chosen}
+            models={models}
+            instruct={instruct}
+            localModels={localModels}
+            probingInkling={probingInkling}
+            pickModelChoice={pickModelChoice}
+            localKey={localKey}
+            isFiveToolsModel={isFiveToolsModel}
+            health={health}
+            step={step}
+            setStep={setStep}
+            thinking={thinking}
+            thinkingToggle={thinkingToggle}
+            thinkingAuto={thinkingAuto}
+            think={think}
+            setThink={setThink}
+            thinkOn={thinkOn}
+            reasoningEffort={reasoningEffort}
+            setReasoningEffort={setReasoningEffort}
+            thinkCap={thinkCap}
+            setThinkCap={setThinkCap}
+            thinkCapNow={thinkCapNow}
+            tokens={tokens}
+            browserTokens={browserTokens}
+            contextWindow={contextWindow}
+            budgetShare={budgetShare}
+            setBudgetShare={setBudgetShare}
+            toolsInfo={toolsInfo}
+            toolsOk={toolsOk}
+            useTools={useTools}
+            setUseTools={setUseTools}
+            trustActing={trustActing}
+            setTrustActing={setTrustActing}
+            sampling={sampling}
+            setSample={setSample}
+            resetSampling={resetSampling}
+            answerFs={answerFs}
+            setAnswerFs={setAnswerFs}
+            debug={debug}
+            setDebug={setDebug}
+            promptRaw={promptRaw}
+            setPromptRaw={setPromptRaw}
+            tpl={tpl}
+            last={last}
+            promptable={promptable}
+            system={system}
+            setSystem={setSystem}
+            useStandard={useStandard}
+            systemSource={systemSource}
+            preset={preset}
+          />
         </div>
       </div>
       {dockedSupplement ? <DockedSupplement p={dockedSupplement} onClose={() => setDockedSupplement(null)} /> : null}
