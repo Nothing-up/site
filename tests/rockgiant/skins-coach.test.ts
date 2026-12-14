@@ -4,9 +4,9 @@
  */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { newGame, step, NO_KEYS, type Keys } from '../../packages/games/src/rockgiant/sim.ts';
-import { SKINS, addPlay, current, loadJar, nextSkin, unlocked } from '../../packages/games/src/rockgiant/skins.ts';
-import { Coach } from '../../packages/games/src/rockgiant/tutorial.ts';
+import { newGame, step, NO_KEYS, type Keys } from '@nothingup/games/rockgiant/sim';
+import { SKINS, addPlay, current, loadJar, nextSkin, unlocked } from '@nothingup/games/rockgiant/skins';
+import { Coach } from '@nothingup/games/rockgiant/tutorial';
 
 test('the gem jar fills across plays and unlocks the giants in order; Crystal needs a win', () => {
   const jar = loadJar();

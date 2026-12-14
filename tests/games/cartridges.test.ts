@@ -5,10 +5,10 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { playHeadless, replayed, type Brain } from '../../packages/games/src/engine/harness.ts';
-import kraken from '../../packages/games/src/kraken/cartridge.ts';
-import rockGiant from '../../packages/games/src/rockgiant/cartridge.ts';
-import { type Game } from '../../packages/games/src/rockgiant/sim.ts';
+import { playHeadless, replayed, type Brain } from '@nothingup/games/engine/harness';
+import kraken from '@nothingup/games/kraken/cartridge';
+import rockGiant from '@nothingup/games/rockgiant/cartridge';
+import { type Game } from '@nothingup/games/rockgiant/sim';
 import { bothStages } from '../rockgiant/brains.ts';
 
 for (const seed of [1, 2, 3]) {

@@ -7,7 +7,7 @@
 // time. The game is therefore started on every `astro:page-load` and stopped on `astro:before-swap` (28 November 2026:
 // going from one game to another left the second on "Loading…" until a refresh, and the first still running unseen).
 import Layout from '../layouts/Layout.astro';
-import { GAMES, gameById } from '@thorp/games/registry';
+import { GAMES, gameById } from '@nothingup/games/registry';
 
 interface Props { id: string }
 const { id } = Astro.props;
@@ -25,11 +25,11 @@ const others = GAMES.filter((g) => g.id !== id);
 </Layout>
 
 <script>
-  import { gameById } from '@thorp/games/registry';
-  import { mountGame, type GameHandle } from '@thorp/games/engine/host';
-  import { mountSandboxed } from '@thorp/games/engine/sandbox';
-  import { offlineGames } from '@thorp/games/engine/offline';
-  import { safariTab } from '@thorp/games/engine/keep';
+  import { gameById } from '@nothingup/games/registry';
+  import { mountGame, type GameHandle } from '@nothingup/games/engine/host';
+  import { mountSandboxed } from '@nothingup/games/engine/sandbox';
+  import { offlineGames } from '@nothingup/games/engine/offline';
+  import { safariTab } from '@nothingup/games/engine/keep';
 
   offlineGames();
 

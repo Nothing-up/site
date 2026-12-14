@@ -14,7 +14,7 @@ import {
   sanitizeRefSlug,
   type AnonCampaignEvent,
   type CampaignFocus,
-} from '@thorp/games/masaq-risk/sim/campaign';
+} from '@nothingup/games/masaq-risk/sim/campaign';
 import { Select } from '@/components/ui/select';
 
 const CAMPAIGN_EVENTS_KEY = 'masaq-risk.campaign.v1';

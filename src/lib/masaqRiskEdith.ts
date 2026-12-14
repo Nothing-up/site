@@ -7,7 +7,7 @@
  *
  * Pure parser & prompt builder are exported for direct unit testing in Node.
  */
-import type { AustraliaState, PressureLetter, WorldPressureOption } from '@thorp/games/masaq-risk/sim/types';
+import type { AustraliaState, PressureLetter, WorldPressureOption } from '@nothingup/games/masaq-risk/sim/types';
 
 export interface EdithTurnRequest {
   round: number;

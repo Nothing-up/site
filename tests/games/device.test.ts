@@ -1,8 +1,8 @@
 // Tablets and phones (28 November 2026): the playtest report names each play's device, and lists plays that broke.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { deviceLabel, reportGames } from '../../packages/games/src/engine/report.ts';
-import type { PlayRecord } from '../../packages/games/src/engine/plays.ts';
+import { deviceLabel, reportGames } from '@nothingup/games/engine/report';
+import type { PlayRecord } from '@nothingup/games/engine/plays';
 
 const IPAD = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1';
 const IPAD_APP = 'Mozilla/5.0 (iPad; CPU OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148';

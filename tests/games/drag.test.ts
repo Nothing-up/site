@@ -4,9 +4,9 @@
  */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { InputState } from '../../packages/games/src/engine/input.ts';
-import { Player, Recorder, asRecorded } from '../../packages/games/src/engine/record.ts';
-import { FLING_MIN } from '../../packages/games/src/engine/types.ts';
+import { InputState } from '@nothingup/games/engine/input';
+import { Player, Recorder, asRecorded } from '@nothingup/games/engine/record';
+import { FLING_MIN } from '@nothingup/games/engine/types';
 
 test('a drag: the press is a tap, the finger is followed, and letting go far enough is a fling', () => {
   const s = new InputState();

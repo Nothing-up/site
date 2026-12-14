@@ -5,10 +5,10 @@
  */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { dailyPick, dayFromVariant, todayKey } from '../../packages/games/src/engine/daily.ts';
-import { playHeadless, replayed, type Brain } from '../../packages/games/src/engine/harness.ts';
-import kraken from '../../packages/games/src/kraken/cartridge.ts';
-import { DAYS } from '../../packages/games/src/kraken/game.ts';
+import { dailyPick, dayFromVariant, todayKey } from '@nothingup/games/engine/daily';
+import { playHeadless, replayed, type Brain } from '@nothingup/games/engine/harness';
+import kraken from '@nothingup/games/kraken/cartridge';
+import { DAYS } from '@nothingup/games/kraken/game';
 
 interface Peek { phase: string; surf: number; golden: number; ships: { x: number; size: number; n: number; fleeing: boolean; delay: number }[]; chests: { x: number; y: number; state: string }[] }
 const brain: Brain = (inst, i) => {

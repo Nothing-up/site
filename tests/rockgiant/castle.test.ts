@@ -5,15 +5,15 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { playHeadless, replayed, type Brain } from '../../packages/games/src/engine/harness.ts';
-import rockGiant from '../../packages/games/src/rockgiant/cartridge.ts';
+import { playHeadless, replayed, type Brain } from '@nothingup/games/engine/harness';
+import rockGiant from '@nothingup/games/rockgiant/cartridge';
 import { knight } from './brains.ts';
-import * as dragonFile from '../../packages/games/src/rockgiant/dragon.ts';
-import { DRAGON, fireSpan, isDown, isLow } from '../../packages/games/src/rockgiant/dragon.ts';
+import * as dragonFile from '@nothingup/games/rockgiant/dragon';
+import { DRAGON, fireSpan, isDown, isLow } from '@nothingup/games/rockgiant/dragon';
 /** Stage 2 on its own: the retry that starts at the castle gate. */
 const atCastle = { checkpoint: true, variant: 'stone|stone|resume=castle' };
-import * as sim from '../../packages/games/src/rockgiant/sim.ts';
-import { ARENA_L, DT, GATE_X, NO_KEYS, gate, newGame, step, type Game } from '../../packages/games/src/rockgiant/sim.ts';
+import * as sim from '@nothingup/games/rockgiant/sim';
+import { ARENA_L, DT, GATE_X, NO_KEYS, gate, newGame, step, type Game } from '@nothingup/games/rockgiant/sim';
 
 test("the dragon's copied numbers still match the rules'", () => {
   for (const k of ['GROUND', 'ARENA_L', 'ARENA_R', 'DT', 'GIANT_H'] as const) assert.equal(dragonFile[k], sim[k], k);

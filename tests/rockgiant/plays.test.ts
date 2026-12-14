@@ -5,7 +5,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ARENA_L, DT, GATE_X, GROUND, NO_KEYS, gate, newGame, step, type Game, type Keys } from '../../packages/games/src/rockgiant/sim.ts';
+import { ARENA_L, DT, GATE_X, GROUND, NO_KEYS, gate, newGame, step, type Game, type Keys } from '@nothingup/games/rockgiant/sim';
 
 /** A fair player: walks right punching what is in front, throws rocks at the boss, hides when weak, hops waves. */
 function brain(g: Game, tick: number): Keys {

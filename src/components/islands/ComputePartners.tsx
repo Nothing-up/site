@@ -10,7 +10,7 @@ import {
   buildDcIssueUrl,
   registryWeightedTflopsPerW,
   type AuDataCentreRecord,
-} from '@thorp/games/masaq-risk/sim/auDatacentres';
+} from '@nothingup/games/masaq-risk/sim/auDatacentres';
 import '@/styles/first-cards.css';
 import { btnCls, cardCls, pillCls } from '@/lib/ui';
 import { sectionProps } from '@/lib/useApi';

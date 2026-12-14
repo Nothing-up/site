@@ -4,7 +4,7 @@
  */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { DT, NO_KEYS, SWIPE_REACH, SWIPE_WINDUP, newGame, step } from '../../packages/games/src/rockgiant/sim.ts';
+import { DT, NO_KEYS, SWIPE_REACH, SWIPE_WINDUP, newGame, step } from '@nothingup/games/rockgiant/sim';
 
 function swipeAt(gap: number) {
   const g = newGame(6, true);

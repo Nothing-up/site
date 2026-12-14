@@ -6,15 +6,15 @@
  */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { playHeadless, replayed, type Brain } from '../../packages/games/src/engine/harness.ts';
-import { CERT_H, CERT_W } from '../../packages/games/src/engine/certificate.ts';
-import rockGiant, { WIN_TITLE } from '../../packages/games/src/rockgiant/cartridge.ts';
-import { DAYS, dayOf, today } from '../../packages/games/src/rockgiant/days.ts';
-import { ED, SHIFT, TOOLS, editorStep, newEditor, paletteX, topButtons, type Editor } from '../../packages/games/src/rockgiant/editor.ts';
-import { MAX_ITEMS, decodeLevel, editFromVariant, editVariant, emptyLevel, encodeLevel, place, tidy, type Level } from '../../packages/games/src/rockgiant/level.ts';
-import { SHOUTS, VOICE_IDS } from '../../packages/games/src/rockgiant/lines.ts';
-import { GIANT_NAME } from '../../packages/games/src/rockgiant/name.ts';
-import { GATE_X, GROUND, newGame, step, NO_KEYS, type Game } from '../../packages/games/src/rockgiant/sim.ts';
+import { playHeadless, replayed, type Brain } from '@nothingup/games/engine/harness';
+import { CERT_H, CERT_W } from '@nothingup/games/engine/certificate';
+import rockGiant, { WIN_TITLE } from '@nothingup/games/rockgiant/cartridge';
+import { DAYS, dayOf, today } from '@nothingup/games/rockgiant/days';
+import { ED, SHIFT, TOOLS, editorStep, newEditor, paletteX, topButtons, type Editor } from '@nothingup/games/rockgiant/editor';
+import { MAX_ITEMS, decodeLevel, editFromVariant, editVariant, emptyLevel, encodeLevel, place, tidy, type Level } from '@nothingup/games/rockgiant/level';
+import { SHOUTS, VOICE_IDS } from '@nothingup/games/rockgiant/lines';
+import { GIANT_NAME } from '@nothingup/games/rockgiant/name';
+import { GATE_X, GROUND, newGame, step, NO_KEYS, type Game } from '@nothingup/games/rockgiant/sim';
 import { giantBrain, knight } from './brains.ts';
 
 const A_LEVEL: Level = { boss: 'colossus', items: [

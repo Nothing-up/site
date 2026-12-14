@@ -4,7 +4,7 @@
  */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { ComicWords, MAX, SMALL_MAX, box, label, overlaps } from '../../packages/games/src/rockgiant/words.ts';
+import { ComicWords, MAX, SMALL_MAX, box, label, overlaps } from '@nothingup/games/rockgiant/words';
 
 test('a flurry of the same word near each other is one word with a count', () => {
   const w = new ComicWords();

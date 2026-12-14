@@ -6,12 +6,12 @@
  */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { playHeadless, replayed } from '../../packages/games/src/engine/harness.ts';
-import rockGiant from '../../packages/games/src/rockgiant/cartridge.ts';
+import { playHeadless, replayed } from '@nothingup/games/engine/harness';
+import rockGiant from '@nothingup/games/rockgiant/cartridge';
 import {
   BELL_RANGE, BELL_TIME, BOSS_PLATES, DT, GATE_ALARM, GATE_HP, GATE_X, GROUND, NO_KEYS, SHIELD_TIRES, TOWN_PIECES,
   damageBoss, gate, newGame, step, type Foe, type Game, type Keys,
-} from '../../packages/games/src/rockgiant/sim.ts';
+} from '@nothingup/games/rockgiant/sim';
 import { bothStages, masher } from './brains.ts';
 
 const SEEDS = [1, 2, 3, 4, 5, 6, 7, 8];

@@ -5,10 +5,10 @@
  */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { playHeadless, replayed, type Brain } from '../../packages/games/src/engine/harness.ts';
-import rockGiant, { fromVariant, judgeRun, openShop, shopStep, variantFor } from '../../packages/games/src/rockgiant/cartridge.ts';
-import { DT, GATE_X, GROUND, NO_KEYS, PULLS, SPEED_PAR, UPGRADES, gate, newGame, step, type Foe, type Game, type Keys } from '../../packages/games/src/rockgiant/sim.ts';
-import { addBadge, loadJar } from '../../packages/games/src/rockgiant/skins.ts';
+import { playHeadless, replayed, type Brain } from '@nothingup/games/engine/harness';
+import rockGiant, { fromVariant, judgeRun, openShop, shopStep, variantFor } from '@nothingup/games/rockgiant/cartridge';
+import { DT, GATE_X, GROUND, NO_KEYS, PULLS, SPEED_PAR, UPGRADES, gate, newGame, step, type Foe, type Game, type Keys } from '@nothingup/games/rockgiant/sim';
+import { addBadge, loadJar } from '@nothingup/games/rockgiant/skins';
 import { bothStages, knight } from './brains.ts';
 
 const run = (g: Game, keys: Partial<Keys>, steps: number) => { for (let i = 0; i < steps; i++) step(g, { ...NO_KEYS, ...keys }); };

@@ -220,57 +220,75 @@ body.carved main.licensing .licensingside h2 { font-family: var(--display); font
    along its lower lip, and the terminal is a brass-railed cabinet whose drawers are cut like a ledger. The old
    photographic plate on the rail gave way to the drawing, so the chrome's brass is the same brass as the page's. */
 
-/* ---- the header: the wordmark, the ways in, the palette and the settings cog ---- */
+/* ---- the header: wordmark, 5 clean links, desktop ⌘K, Sign in, and single-row mobile drawer ---- */
 body > header {
   align-items: center;
-  padding: 10px 20px 17px;
-  border-bottom: 0;
-  background:
-    radial-gradient(ellipse 42% 160% at 14% 0%, color-mix(in srgb, var(--brass) 8%, transparent), transparent 72%),
-    linear-gradient(180deg, var(--wood-2) 0%, var(--wood-black) 100%);
-  box-shadow: 0 1px 0 color-mix(in srgb, var(--brass) 34%, transparent), 0 12px 26px color-mix(in srgb, var(--black) 50%, transparent);
+  padding: 10px 20px;
+  border-bottom: 1px solid color-mix(in srgb, var(--brass) 22%, transparent);
+  background: linear-gradient(180deg, var(--wood-2) 0%, var(--wood-black) 100%);
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--black) 40%, transparent);
 }
-/* the scale is the header's lower lip: a brass rule graduated like an instrument's limb */
-body > header::after {
-  content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 7px;
-  background: var(--scale); opacity: .72; pointer-events: none;
-}
+body > header::after { display: none; }
 body > header :is(h1, .brand) {
   margin: 0; font-family: var(--display); font-size: var(--fs-2xl); font-weight: var(--fw-medium);
   letter-spacing: .01em; line-height: 1;
 }
-body > header :is(h1, .brand) a { gap: 11px; color: var(--cream-5); }
+body > header :is(h1, .brand) a { gap: 10px; color: var(--cream-5); }
 body > header :is(h1, .brand) a:hover { color: var(--brass-glow); }
-/* the mark is set in brass, as a plate's device is: a fine frame, a black field, the flag inside it */
 body > header :is(h1, .brand) .brandmark {
-  width: 1.55em; height: 1.55em; padding: 2px; border: 1px solid var(--brass-dim);
+  width: 1.45em; height: 1.45em; padding: 2px; border: 1px solid color-mix(in srgb, var(--brass) 35%, transparent);
   border-radius: var(--r-carve); background: var(--wood-black);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brass) 16%, transparent);
 }
-/* the ways in: plain links in the display face, not a pill; the open one is lit from beneath */
 body > header #mainnav {
-  height: auto; padding: 0; gap: 2px; margin-inline-start: auto;
+  height: auto; padding: 0; gap: 6px; margin-inline-start: auto;
   background: transparent; align-items: center;
 }
 body > header #mainnav a {
-  position: relative; height: auto; min-height: 30px; padding: 4px 13px 5px;
+  position: relative; height: auto; min-height: 30px; padding: 4px 12px 5px;
   border: 0; border-radius: var(--r-carve); background: transparent;
   font-family: var(--display); font-size: var(--fs-lg); font-variant-caps: all-small-caps;
-  font-weight: var(--fw-medium); letter-spacing: .15em; text-transform: none;
+  font-weight: var(--fw-medium); letter-spacing: .13em; text-transform: none;
   color: var(--sand);
 }
 body > header #mainnav a:hover { color: var(--brass-glow); background: color-mix(in srgb, var(--brass) 6%, transparent); }
 body > header #mainnav a[data-state="active"] {
   color: var(--brass-hi); background: color-mix(in srgb, var(--brass) 9%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brass) 26%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brass) 24%, transparent);
 }
 body > header #mainnav a[data-state="active"]::after {
-  content: ""; position: absolute; inset-inline: 13px; bottom: 3px; height: 1px;
+  content: ""; position: absolute; inset-inline: 12px; bottom: 3px; height: 1px;
   background: linear-gradient(90deg, transparent, var(--brass-glow), transparent); opacity: 1;
 }
-body > header #mainnav a + a::before {
-  content: ""; position: absolute; inset-block: 8px; inset-inline-start: -1px; width: 1px;
-  background: color-mix(in srgb, var(--brass) 18%, transparent);
+body > header #mainnav a + a::before { display: none; }
+body > header .headeractions {
+  display: inline-flex; align-items: center; gap: 8px; flex: none;
+}
+body > header .mobilemenubtn { display: none; }
+body > header .mobilemenu {
+  flex: 1 0 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 4px 6px;
+  margin-top: 8px;
+  border-top: 1px solid color-mix(in srgb, var(--brass) 18%, transparent);
+}
+body > header .mobilemenu[hidden] { display: none; }
+body > header .mobilemenu a,
+body > header .mobilemenu .mobilemenu-act {
+  display: flex; align-items: center; min-height: 40px; padding: 8px 10px;
+  border: 0; border-radius: var(--r-carve); background: transparent; text-align: left;
+  color: var(--sand); text-decoration: none; cursor: pointer;
+  font-family: var(--display); font-size: var(--fs-lg); font-variant-caps: all-small-caps;
+  letter-spacing: .12em;
+}
+body > header .mobilemenu a:hover,
+body > header .mobilemenu .mobilemenu-act:hover,
+body > header .mobilemenu a[data-state="active"] {
+  color: var(--brass-hi); background: color-mix(in srgb, var(--brass) 8%, transparent);
+}
+body > header .mobilemenu-sep {
+  height: 1px; margin: 6px 8px; background: color-mix(in srgb, var(--brass) 16%, transparent);
 }
 /* the cog and the palette's key: small brass instruments, not bare glyphs */
 body > header .cog {
@@ -409,25 +427,89 @@ body > header .accountdot {
 }
 .console .consolechevron { color: var(--brass-hi); }
 
-/* ---- the drawer: a brass frame over the ink, with strapwork in its upper corners ---- */
+/* ---- quiet bottom-right floating chat launcher pill & focused floating chat sheet ---- */
+.console {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-end;
+}
+.consolepill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 18px 18px 0;
+  padding: 9px 16px;
+  border: 1px solid var(--brass-dim);
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--wood-2) 0%, var(--wood-black) 100%);
+  color: var(--brass-pale);
+  font-family: var(--display);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-medium);
+  font-variant-caps: all-small-caps;
+  letter-spacing: .13em;
+  cursor: pointer;
+  box-shadow: 0 8px 26px color-mix(in srgb, var(--black) 65%, transparent), inset 0 1px 0 color-mix(in srgb, var(--brass) 16%, transparent);
+  transition: border-color var(--t-field) var(--ease-field), color var(--t-field) var(--ease-field), background-color var(--t-field) var(--ease-field);
+}
+.consolepill:hover, .consolepill:focus-visible {
+  border-color: var(--brass);
+  color: var(--brass-glow);
+  outline: none;
+}
+.consolepill-sigil {
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  color: var(--brass);
+}
+
+/* focused floating sheet (widens smoothly when History or Settings columns are toggled open) */
 .console .consolepanel {
-  background:
-    radial-gradient(ellipse 55% 34% at 50% 0%, color-mix(in srgb, var(--brass) 6%, transparent), transparent 72%),
-    var(--wood-black);
-  border-top: 1px solid var(--brass);
-  box-shadow: 0 -20px 50px color-mix(in srgb, var(--black) 62%, transparent);
+  width: min(560px, calc(100vw - 32px));
+  height: min(var(--consoleh, 620px), calc(100dvh - 84px));
+  margin: 0 18px 18px auto;
+  background: var(--wood-black);
+  border: 1px solid color-mix(in srgb, var(--brass) 45%, transparent);
+  border-radius: var(--r-carve);
+  box-shadow: 0 20px 60px color-mix(in srgb, var(--black) 78%, transparent);
+  overflow: hidden;
 }
-.console .consolepanel::before {
-  content: ""; position: absolute; inset: 4px 4px 0; z-index: 3; pointer-events: none;
-  border: 1px solid color-mix(in srgb, var(--brass) 16%, transparent); border-bottom: 0;
+.console:not(.open) .consolepanel {
+  height: 0;
+  margin: 0;
+  border: 0;
+  pointer-events: none;
 }
-.console .consolepanel::after {
-  content: ""; position: absolute; top: 0; inset-inline: 0; height: 34px; z-index: 3; pointer-events: none;
-  background: var(--brass); opacity: .5; --c: 30px;
-  -webkit-mask: var(--corner-tl) 0 0 / var(--c) var(--c) no-repeat,
-                var(--corner-tr) 100% 0 / var(--c) var(--c) no-repeat;
-          mask: var(--corner-tl) 0 0 / var(--c) var(--c) no-repeat,
-                var(--corner-tr) 100% 0 / var(--c) var(--c) no-repeat;
+.console.cols-2 .consolepanel { width: min(920px, calc(100vw - 32px)); }
+.console.cols-3 .consolepanel { width: min(1180px, calc(100vw - 32px)); }
+.console .consolepanel::before,
+.console .consolepanel::after { display: none; }
+.console .consolechat { padding: 0 20px; }
+.console .consolemodelwrap > * { pointer-events: none; }
+.console .consoleiconbtn { min-width: 28px; padding: 3px 7px; text-align: center; }
+.console .consolemeter-inline { display: inline-flex; align-items: center; }
+.trystarters { display: flex; flex-direction: column; gap: 10px; padding: 4px 0 2px; }
+.trystarters-foot { display: flex; justify-content: flex-end; }
+.trystarters-more {
+  border: 0; background: transparent; padding: 2px 4px; cursor: pointer;
+  color: var(--sand); font-family: var(--sans); font-size: var(--fs-xs);
+}
+.trystarters-more:hover { color: var(--brass-hi); }
+
+@media (max-width: 640px) {
+  .consolepill { margin: 0 14px 14px 0; padding: 9px 14px; }
+  .console .consolepanel,
+  .console.cols-2 .consolepanel,
+  .console.cols-3 .consolepanel {
+    width: 100vw;
+    height: min(var(--consoleh, 82dvh), calc(100dvh - 56px));
+    margin: 0;
+    border-inline: 0;
+    border-bottom: 0;
+    border-radius: var(--r-carve) var(--r-carve) 0 0;
+  }
 }
 .console .consoleresize::after { background: var(--brass-dim); }
 .console .consoleresize:hover::after,
@@ -573,43 +655,20 @@ body > header .accountdot {
 
 @media (max-width: 900px) {
   body > header :is(h1, .brand) { font-size: var(--fs-xl); }
-  body > header :is(h1, .brand) .brandmark { width: 1.45em; height: 1.45em; }
-  .console .consoleseg { padding: 0 12px; gap: 9px; }
-  .console .consoletitle { font-size: var(--fs-md); }
+  body > header :is(h1, .brand) .brandmark { width: 1.4em; height: 1.4em; }
+  body > header #mainnav a { font-size: var(--fs-md); padding: 4px 9px 5px; }
 }
 @media (max-width: 760px) {
-  body > header { padding-bottom: 15px; }
-  body > header #mainnav { margin-inline-start: 0; }
-  body > header #mainnav a { font-size: var(--fs-md); padding: 4px 10px 5px; }
-  body > header #mainnav a[data-state="active"]::after { inset-inline: 10px; }
-  .console .consolebar { height: 56px; }
-  .console .consolesigil { width: 1.2em; height: 1.2em; }
-  .console .consolepanel::after { height: 26px; --c: 22px; }
-  .console .consolepanel::before { inset: 3px 3px 0; }
-}
-@media (max-width: 560px) {
-  /* the rail at a phone's width: no rose, tighter plates, titles that stay on one line */
-  /* 12px literal: the phone's raised --fs-sm (global.css, 2 December) would push the four tabs off the row */
-  body > header #mainnav a { font-size: 12px; letter-spacing: .1em; }
-  /* five ways in at a phone's width (2 December, fix 4): the wordmark is the way home, so the Home tab steps out, and
-     the row slides sideways rather than wrap if a language's labels are long */
-  body > header #mainnav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; justify-content: flex-start; }
-  body > header #mainnav::-webkit-scrollbar { display: none; }
-  body > header #mainnav a { flex: none; padding-inline: 8px; }
-  body > header #mainnav a[data-nav="places"] { display: none; }
-  body > header #mainnav a[data-nav="factory"]::before { display: none; }
-  .console .consoleseg { padding: 0 8px; gap: 6px; }
-  .console .consoletitle { font-size: var(--fs-sm); letter-spacing: .1em; }
-  .console .consolesigil { display: none; }
-  .console .consolbtn { font-size: var(--fs-sm); }
+  body > header { padding: 8px 14px; gap: 8px; }
+  body > header #mainnav { display: none; }
+  body > header .headeractions { margin-inline-start: auto; }
+  body > header .palettebtn { display: none; }
+  body > header .mobilemenubtn { display: inline-flex; align-items: center; justify-content: center; min-width: 38px; min-height: 38px; }
 }
 @media (max-width: 420px) {
-  /* the lintel at the narrowest width: one row for the wordmark, the key and the cog */
-  body > header { padding-inline: 14px; }
   body > header :is(h1, .brand) { font-size: var(--fs-lg); }
   body > header :is(h1, .brand) a { gap: 8px; }
-  body > header :is(h1, .brand) .brandmark { width: 1.35em; height: 1.35em; }
-  body > header .cog { padding: 4px 5px; }
+  body > header :is(h1, .brand) .brandmark { width: 1.3em; height: 1.3em; }
 }
 /* the settings' own two plates (settings / prompt) are cut like the rail's */
 .console .consoleset [role="tablist"] { background: transparent; padding: 0; gap: 2px; }
@@ -757,38 +816,26 @@ body > header .accountdot {
   .cmdk .cmdkrow, .cmdk .cmdkrow::before, .cmdk .cmdkrow::after, .cmdk .cmdklabel, .cmdk .cmdkgo { transition: none; }
 }
 
-/* ---- the language in the header (20 November): components/islands/LanguagePicker ----
-   A small brass instrument beside the ways in, like the key and the cog: the globe and the chosen language in its own
-   name. The site's select lies over the plate, unseen (its trigger; the list opens in the top layer, so the clip here
-   doesn't cut it), so a phone gets its list as a sheet and the plate is what is seen. */
-body > header .langpick {
+/* ---- the language picker in the footer: components/islands/LanguagePicker ---- */
+.langpick {
   position: relative; display: inline-flex; align-items: center; align-self: center;
-  border: 1px solid transparent; border-radius: var(--r-carve); color: var(--sand);
+  border: 1px solid transparent; border-radius: var(--r-carve); color: var(--muted);
   overflow: hidden; max-width: 100%;
 }
-body > header .langpickface { display: inline-flex; align-items: center; gap: 6px; padding: 5px 7px; pointer-events: none; }
-body > header .langpickname {
+.langpickface { display: inline-flex; align-items: center; gap: 5px; padding: 3px 7px; pointer-events: none; }
+.langpickname {
   max-width: 10em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  font-family: var(--sans); font-size: var(--fs-md); line-height: 1.2;
+  font-family: var(--sans); font-size: var(--fs-sm); line-height: 1.2;
 }
-body > header .langpickcaret { opacity: .7; }
-body > header .langpickselect {
+.langpickcaret { opacity: .7; }
+.langpickselect {
   position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0;
   opacity: 0; cursor: pointer; font: inherit; border: 0;
 }
-body > header .langpickselect:disabled { cursor: progress; }
-body > header .langpickselect option { background: var(--wood-black); color: var(--parchment); }
-body > header .langpick:hover, body > header .langpick:focus-within {
+.langpickselect:disabled { cursor: progress; }
+.langpickselect option { background: var(--wood-black); color: var(--parchment); }
+.langpick:hover, .langpick:focus-within {
   color: var(--brass-glow); border-color: var(--brass-dim);
   background: color-mix(in srgb, var(--brass) 7%, transparent);
 }
-body > header .langpick:has(.langpickselect:focus-visible) { border-color: var(--brass); }
-@media (max-width: 900px) {
-  /* the header wraps its ways in to a second row here; the language leads the instruments on the first */
-  body > header .langpick { margin-inline-start: auto; }
-  body > header:has(.langpick) .cog { margin-inline-start: 0; }
-}
-@media (max-width: 420px) {
-  body > header .langpickface { padding: 4px 5px; gap: 4px; }
-  body > header .langpickname { max-width: 6.5em; font-size: var(--fs-sm); }
-}
+.langpick:has(.langpickselect:focus-visible) { border-color: var(--brass); }

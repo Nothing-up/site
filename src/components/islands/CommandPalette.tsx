@@ -13,7 +13,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Command, CommandEmpty, CommandGroup, CommandGroupLabel, CommandInput, CommandItem, CommandList } from '@ui-sdk/react/command';
 import { Dialog, DialogClose, DialogContent } from '@ui-sdk/react/dialog';
 import { useShortcut, useShortcutHint } from '@ui-sdk/react/shortcuts';
-import { GAMES } from '@thorp/games/registry';
+import { GAMES } from '@nothingup/games/registry';
 import foreign from '@/data/foreign.json';
 import groupings from '@/data/groupings.json';
 import factionRegistry from '@/data/faction-registry.json';
@@ -229,7 +229,7 @@ export const DESTINATIONS: Dest[] = [
   { group: 'New here?', label: 'Cohort 1 & Universities', href: '/universities', note: 'A$500/mo in sovereign GPU credits at 0% equity for student founders, plus 45-min course labs', keywords: 'universities cohort 1 startups grants workshops students australia hpc credits' },
   { group: 'New here?', label: 'Ned Kelly · in-browser runner', href: '/ned-kelly', note: 'run Ned Kelly 400k or 7m directly in this tab with no server', keywords: 'ned kelly browser runner local weights webgpu' },
 
-  // Games (driven from @thorp/games/registry so new games appear automatically)
+  // Games (driven from @nothingup/games/registry so new games appear automatically)
   { group: 'Games', label: 'Games', href: '/play', note: 'every game on the site: strategy, monsters and co-op', keywords: 'games play arcade' },
   ...GAMES.map((g) => ({
     group: 'Games',

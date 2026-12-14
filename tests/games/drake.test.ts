@@ -5,16 +5,16 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { missionFromConfig, type DrakeGameConfig } from '../../packages/games/src/drake/config.ts';
-import drakeReader, { ORDER_KINDS, isDrakePlay, replaysTheSame, toEnginePlay } from '../../packages/games/src/drake/plays.ts';
-import { playRecord, type PlayRecord as DrakePlay } from '../../packages/games/src/drake/sim/playtest.ts';
-import { issue } from '../../packages/games/src/drake/sim/record.ts';
-import { step } from '../../packages/games/src/drake/sim/step.ts';
-import { createWorld } from '../../packages/games/src/drake/sim/world.ts';
-import { BTN, PadState, tilt } from '../../packages/games/src/drake/view/pad.ts';
-import { isPlayRecord, playsInFile } from '../../packages/games/src/engine/plays.ts';
-import { reportGames, reportMarkdown, reportPlay } from '../../packages/games/src/engine/report.ts';
-import { GAMES, gameById } from '../../packages/games/src/registry.ts';
+import { missionFromConfig, type DrakeGameConfig } from '@nothingup/games/drake/config';
+import drakeReader, { ORDER_KINDS, isDrakePlay, replaysTheSame, toEnginePlay } from '@nothingup/games/drake/plays';
+import { playRecord, type PlayRecord as DrakePlay } from '@nothingup/games/drake/sim/playtest';
+import { issue } from '@nothingup/games/drake/sim/record';
+import { step } from '@nothingup/games/drake/sim/step';
+import { createWorld } from '@nothingup/games/drake/sim/world';
+import { BTN, PadState, tilt } from '@nothingup/games/drake/view/pad';
+import { isPlayRecord, playsInFile } from '@nothingup/games/engine/plays';
+import { reportGames, reportMarkdown, reportPlay } from '@nothingup/games/engine/report';
+import { GAMES, gameById } from '@nothingup/games/registry';
 
 /** A few minutes of a small skirmish: the workers sent to harvest, then a long wait, then left. */
 function aPlay(seconds = 150): DrakePlay {

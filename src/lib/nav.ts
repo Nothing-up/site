@@ -40,11 +40,6 @@ export interface SectionNav {
 // under New here in the crumbs; the Culture holds its places and the Library, which is the Information Network's.
 export const MAIN_TABS: MainTab[] = [
   {
-    key: 'places', label: 'Home', href: '/',
-    title: 'the home: the Charter, the Factory and the Library',
-    match: [],
-  },
-  {
     key: 'factory', label: 'Factory', href: '/factory',
     title: 'build and train models locally or on sovereign GPUs',
     match: ['/factory', '/ends-of-invention/factory'],

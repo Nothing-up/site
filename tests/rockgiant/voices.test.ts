@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { test } from 'node:test';
-import { COLOSSUS, SHOUTS, VOICE_IDS, lineText } from '../../packages/games/src/rockgiant/lines.ts';
+import { COLOSSUS, SHOUTS, VOICE_IDS, lineText } from '@nothingup/games/rockgiant/lines';
 
 test('every Rock Giant line is recorded', () => {
   for (const id of VOICE_IDS) assert.ok(existsSync(new URL(`../../public/games/rock-giant/voice/${id}.mp3`, import.meta.url)), `${id}: ${lineText(id)}`);

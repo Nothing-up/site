@@ -2,7 +2,7 @@
 // /play: the games (27 November 2026), listed from src/game/registry.ts. Most were designed by children answering five
 // questions (src/game/README.md has the interview); a new one is `pnpm new-game <id> "<Title>"`.
 import Layout from '../../layouts/Layout.astro';
-import { GAMES } from '@thorp/games/registry';
+import { GAMES } from '@nothingup/games/registry';
 
 // Each game's plate (2 December, the UI audit's fourth round: the cards were plain text where every other index on the
 // site is carved): a picture the game already draws, so nothing is made for the index. The Harbour uses Inky's night
@@ -53,9 +53,9 @@ const PLATES: Record<string, string> = {
   // the playtest kit: every game's plays kept in this browser, handed over as one file (src/game/README.md); and a
   // child's things (gems, stickers, drawings, voices) saved and loaded as a file (engine/keep.ts). Wired on every
   // astro:page-load, since the site moves between pages without reloading them.
-  import { allPlays, dayStamp, downloadPlays } from '@thorp/games/engine/plays';
-  import { countThings, loadThings, safariTab, saveThings } from '@thorp/games/engine/keep';
-  import { offlineGames } from '@thorp/games/engine/offline';
+  import { allPlays, dayStamp, downloadPlays } from '@nothingup/games/engine/plays';
+  import { countThings, loadThings, safariTab, saveThings } from '@nothingup/games/engine/keep';
+  import { offlineGames } from '@nothingup/games/engine/offline';
 
   offlineGames();
 

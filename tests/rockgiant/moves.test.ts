@@ -5,7 +5,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { CHARGE_TIME, DT, GROUND, MOVES, NO_KEYS, hurt, newGame, step, type Game, type Keys } from '../../packages/games/src/rockgiant/sim.ts';
+import { CHARGE_TIME, DT, GROUND, MOVES, NO_KEYS, hurt, newGame, step, type Game, type Keys } from '@nothingup/games/rockgiant/sim';
 
 const run = (g: Game, seconds: number, keys: Partial<Keys> = {}) => { for (let i = 0; i < seconds / DT; i++) step(g, { ...NO_KEYS, ...keys }); };
 const tap = (g: Game, k: keyof Keys) => { step(g, { ...NO_KEYS, [k]: true }); step(g, NO_KEYS); };

@@ -4,13 +4,13 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { playHeadless } from '../../packages/games/src/engine/harness.ts';
-import { MAX_PLAYS, allPlays, clearPlays, playsInFile, readPlays, savePlay, type PlayRecord } from '../../packages/games/src/engine/plays.ts';
-import { LONG_WAIT, reportGames, reportMarkdown, reportPlay } from '../../packages/games/src/engine/report.ts';
-import type { Cartridge } from '../../packages/games/src/engine/types.ts';
-import kraken from '../../packages/games/src/kraken/cartridge.ts';
-import rockGiant from '../../packages/games/src/rockgiant/cartridge.ts';
-import { GATE_X, gate, type Game } from '../../packages/games/src/rockgiant/sim.ts';
+import { playHeadless } from '@nothingup/games/engine/harness';
+import { MAX_PLAYS, allPlays, clearPlays, playsInFile, readPlays, savePlay, type PlayRecord } from '@nothingup/games/engine/plays';
+import { LONG_WAIT, reportGames, reportMarkdown, reportPlay } from '@nothingup/games/engine/report';
+import type { Cartridge } from '@nothingup/games/engine/types';
+import kraken from '@nothingup/games/kraken/cartridge';
+import rockGiant from '@nothingup/games/rockgiant/cartridge';
+import { GATE_X, gate, type Game } from '@nothingup/games/rockgiant/sim';
 
 // a browser's localStorage, for node
 class MemoryStorage {

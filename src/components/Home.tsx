@@ -1,13 +1,12 @@
-// The home page's three-role selector and three doors (13 December): visitors choose their role — Public & Press,
-// Startups & Builders, or Data Centres & GPUs — and the three engraved plates below update to match. Opens immediately
-// on Public & Press (no blocking splash), while advanced visitors can switch in one click, press 1 / 2 / 3, or land
-// directly on a role via `?role=public|startups|compute` for targeted outreach.
+// The home page: a single orientation line, a minimal three-tab role switcher (Public & Press, Startups & Builders,
+// Data Centres & GPUs), and three engraved door plates. Opens immediately on Public & Press; visitors can switch in
+// one click, press 1 / 2 / 3, or land directly on a role via `?role=public|startups|compute`.
 //
 // Each card keeps `data-agent-card` (lib/pageCards.ts), so a five-tool ship in the chat console can still arrange,
 // hide or highlight the visible plates.
 
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { ArrowRight, BookOpen, Rocket, Server } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useShortcut } from '@ui-sdk/react/shortcuts';
 import '@/styles/home.css';
 import { NavLink } from '@/components/ui/nav-link';
@@ -22,12 +21,6 @@ import {
   type HomeDoor,
   type HomeRoleId,
 } from '@/lib/homeRoles';
-
-const ROLE_ICON: Record<HomeRoleId, typeof BookOpen> = {
-  public: BookOpen,
-  startups: Rocket,
-  compute: Server,
-};
 
 function readSavedRole(): string | null {
   try {
@@ -55,19 +48,17 @@ function syncRoleUrl(id: HomeRoleId): void {
   }
 }
 
-/** A card's number, as an engraved plate carries one (19 November, the carving: UI.md). Drawn, not read out:
- *  the heading is the card's name. */
+/** A card's number, as an engraved plate carries one. Drawn, not read out: the heading is the card's name. */
 const PlateNum = ({ num }: { num: string }) => <span className="platenum" aria-hidden="true">{num}</span>;
 
-/** A card's picture in its frame: the shade that sinks its foot into the card's ground is drawn over it
- *  (home.css). A picture that fails to load leaves the dark frame. */
+/** A card's picture in its frame: the shade that sinks its foot into the card's ground is drawn over it (home.css). */
 const Plate = ({ art }: { art: string }) => (
   <div className="homeplate">
     <img className="homeart" src={artSrc(art)} alt="" width={1024} height={576} decoding="async" fetchPriority="high" onError={(e) => e.currentTarget.remove()} />
   </div>
 );
 
-/** One door: the heading row, the picture, the two-sentence explanation, and the whole card as the click target. */
+/** One door: the heading row, the picture, the explanation, and the whole card as the click target. */
 function LinkCard({ card, num, art, heading, blurb, href, index, animate }: HomeDoor & { index: number; animate: boolean }) {
   return (
     <article
@@ -139,18 +130,10 @@ export default function Home() {
 
   return (
     <div className="homewrap">
-      <h1 className="sr-only">Nothing Up</h1>
-
-      <section className="homeroster" aria-label="Choose your role">
-        <div className="homeroster-meta">
-          <span className="homeroster-label">Choose your role</span>
-          <span className="homeroster-hint" aria-hidden="true">
-            Press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> to switch
-          </span>
-        </div>
-        <div className="homeroster-grid" role="tablist" aria-label="Visitor roles">
+      <div className="homeintro">
+        <h1 className="homelead">Open language models whose corpus, training, and readings anyone can check.</h1>
+        <div className="homeroster-strip" role="tablist" aria-label="Visitor roles">
           {HOME_ROLES.map((role, index) => {
-            const Icon = ROLE_ICON[role.id];
             const active = role.id === activeRole.id;
             return (
               <button
@@ -162,22 +145,17 @@ export default function Home() {
                 aria-selected={active}
                 aria-controls="home-doors-panel"
                 tabIndex={active ? 0 : -1}
-                className={`rolecard bay fine field${active ? ' active' : ''}`}
+                className={`roletab${active ? ' active' : ''}`}
                 data-role={role.id}
                 onClick={() => selectRole(role.id)}
                 onKeyDown={(e) => onTabKeyDown(e, index)}
               >
-                <span className="roleemblem" aria-hidden="true"><Icon /></span>
-                <span className="rolecopy">
-                  <span className="rolename">{role.name}</span>
-                  <span className="roletag">{role.tagline}</span>
-                </span>
-                <kbd className="rolekey" aria-hidden="true">{role.key}</kbd>
+                {role.name}
               </button>
             );
           })}
         </div>
-      </section>
+      </div>
 
       <div
         id="home-doors-panel"
@@ -194,11 +172,6 @@ export default function Home() {
           />
         ))}
       </div>
-
-      {/* Escape hatch for returning and advanced visitors: every core pillar stays one click away regardless of active role. */}
-      <p className="homestart">
-        Direct doors: <a href="/purpose#charter">The Charter</a> · <a href="/factory">The Factory</a> · <a href="/library">The Library</a> · <a href="/writings">Writings</a> · <a href="/leaderboard">Leaderboard</a> · <a href="/play">Games</a>
-      </p>
     </div>
   );
 }

@@ -7,17 +7,17 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { test } from 'node:test';
-import { CERT_H, CERT_W } from '../../packages/games/src/engine/certificate.ts';
-import { playHeadless, replayed, type Brain } from '../../packages/games/src/engine/harness.ts';
-import { makeRng } from '../../packages/games/src/engine/rng.ts';
-import harbour from '../../packages/games/src/harbour/cartridge.ts';
-import { CERT_NAMES, CERT_TITLE } from '../../packages/games/src/harbour/certificate.ts';
-import { VOICE_IDS, lineText } from '../../packages/games/src/harbour/lines.ts';
+import { CERT_H, CERT_W } from '@nothingup/games/engine/certificate';
+import { playHeadless, replayed, type Brain } from '@nothingup/games/engine/harness';
+import { makeRng } from '@nothingup/games/engine/rng';
+import harbour from '@nothingup/games/harbour/cartridge';
+import { CERT_NAMES, CERT_TITLE } from '@nothingup/games/harbour/certificate';
+import { VOICE_IDS, lineText } from '@nothingup/games/harbour/lines';
 import {
   CELEBRATE, DOCK_EDGE, GROUND, HOLD_MAX, INKY, NO_KEYS, ROAR_FULL, SEA_Y, SUPER_FLING, TEAM_GAP, W,
   afloat, autoKeys, newHarbour, shipBox, starfishFor, stepHarbour,
   type Drag, type Harbour, type Keys, type Ship, type ShipKind, type Tap, type Thing,
-} from '../../packages/games/src/harbour/sim.ts';
+} from '@nothingup/games/harbour/sim';
 
 const rng = makeRng(1);
 function fresh(): Harbour { const g = newHarbour(makeRng(1)); g.banner = null; return g; }

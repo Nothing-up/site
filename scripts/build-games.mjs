@@ -9,12 +9,16 @@
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { GAMES } from '../packages/games/src/registry.ts';
+import { GAMES } from '@nothingup/games/registry';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const gamesSrc = resolve(root, 'packages/games/src');
+const require = createRequire(import.meta.url);
+const gamesSrc = process.env.GAMES_DIR
+  ? resolve(process.env.GAMES_DIR, 'src')
+  : resolve(dirname(require.resolve('@nothingup/games/package.json')), 'src');
 const buildHashPath = resolve(root, 'public/games/.build-hash');
 
 function hashTree(dir, h) {
@@ -69,7 +73,7 @@ for (const g of GAMES) {
   const r = spawnSync(bin, [
     '--bundle', '--format=iife', '--target=es2020', '--legal-comments=none', '--log-level=warning', '--minify',
     '--loader=ts', `--sourcefile=sandbox-${g.id}.ts`, `--outfile=${outfile}`,
-  ], { input: entry, cwd: resolve(root, 'packages/games/src'), stdio: ['pipe', 'inherit', 'inherit'] });
+  ], { input: entry, cwd: gamesSrc, stdio: ['pipe', 'inherit', 'inherit'] });
   if (r.status !== 0) process.exit(r.status ?? 1);
   n++;
 }

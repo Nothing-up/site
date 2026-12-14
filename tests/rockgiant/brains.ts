@@ -7,9 +7,9 @@
  * town gate, knock the Colossus's armour off with rocks and punch only when its clock is open; in the castle they turn
  * the catapult and pull the drawbridge down. `masher` is the careless player who must NOT win.
  */
-import type { Brain, Move } from '../../packages/games/src/engine/harness.ts';
-import { fireSpan, isDown, isLow } from '../../packages/games/src/rockgiant/dragon.ts';
-import { ARENA_L, BELL_RANGE, GATE_X, GROUND, gate, type Game } from '../../packages/games/src/rockgiant/sim.ts';
+import type { Brain, Move } from '@nothingup/games/engine/harness';
+import { fireSpan, isDown, isLow } from '@nothingup/games/rockgiant/dragon';
+import { ARENA_L, BELL_RANGE, GATE_X, GROUND, gate, type Game } from '@nothingup/games/rockgiant/sim';
 
 /** The careless player: holds right, taps punch every 14 steps, and jumps now and then. */
 export const masher: Brain = (_inst, i) => ({ hold: ['right'], press: i % 240 === 120 ? ['jump'] : i % 14 === 0 ? ['punch'] : [] });

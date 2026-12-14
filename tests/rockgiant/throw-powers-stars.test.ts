@@ -4,7 +4,7 @@
  */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { DT, GROUND, NO_KEYS, newGame, stars, step, type Game, type Keys } from '../../packages/games/src/rockgiant/sim.ts';
+import { DT, GROUND, NO_KEYS, newGame, stars, step, type Game, type Keys } from '@nothingup/games/rockgiant/sim';
 
 const run = (g: Game, keys: Partial<Keys>, steps: number) => { for (let i = 0; i < steps; i++) step(g, { ...NO_KEYS, ...keys }); };
 const tapKey = (g: Game, k: keyof Keys) => { run(g, { [k]: true }, 1); run(g, {}, 1); };
@@ -111,8 +111,8 @@ test('houses falling close together make a combo; the stars are judged at the en
 });
 
 test('through the engine: a play as the lava giant replays exactly, powers and all, from its log', async () => {
-  const { playHeadless, replayed } = await import('../../packages/games/src/engine/harness.ts');
-  const rockGiant = (await import('../../packages/games/src/rockgiant/cartridge.ts')).default;
+  const { playHeadless, replayed } = await import('@nothingup/games/engine/harness');
+  const rockGiant = (await import('@nothingup/games/rockgiant/cartridge')).default;
   // walk right, stomping and punching, grabbing whatever is to hand
   const brain = (_: unknown, i: number) => ({ hold: ['right'], press: i % 50 === 0 ? ['jump'] : i % 17 === 0 ? ['punch'] : i % 41 === 0 ? ['grab'] : [] });
   const run = playHeadless(rockGiant, { seed: 9, brain, seconds: 40, variant: 'lava|stone,lava' });
@@ -127,7 +127,7 @@ test('through the engine: a play as the lava giant replays exactly, powers and a
 });
 
 // ---- the smarter Colossus (28 November) --------------------------------------------------------------------------
-import { damageBoss } from '../../packages/games/src/rockgiant/sim.ts';
+import { damageBoss } from '@nothingup/games/rockgiant/sim';
 
 const fight = (seed: number) => {
   const g = newGame(seed, true);

@@ -1,7 +1,7 @@
 ---
 // /play/<id>: every cartridge game in src/game/registry.ts gets a page here, built from the registry.
 import GamePage from '../../components/GamePage.astro';
-import { GAMES } from '@thorp/games/registry';
+import { GAMES } from '@nothingup/games/registry';
 
 export function getStaticPaths() {
   return GAMES.filter((g) => g.kind === 'cartridge').map((g) => ({ params: { id: g.id } }));

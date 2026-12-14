@@ -1803,69 +1803,30 @@ function ChatConsole() {
   // hydration mismatch and then re-renders the whole island (16 November: the orbitals page would not load).
   const shownRuntime: Runtime = runtime ?? (!PUBLIC_EDITION && instruct.length > 0 ? 'server' : 'ollama');
 
+  const openCols = (shown.past ? 1 : 0) + (shown.chat ? 1 : 0) + (shown.set ? 1 : 0);
+
   return (
     <div
       ref={rootRef}
-      className={`console${open ? ' open' : ''}${opening ? ' opening' : ''}${resizing ? ' resizing' : ''}`}
+      className={`console${open ? ' open' : ''}${opening ? ' opening' : ''}${resizing ? ' resizing' : ''}${openCols > 1 ? ` cols-${openCols}` : ''}`}
       aria-label="chat console"
       style={{ '--consoleh': panelH ? `${Math.round(panelH)}px` : undefined, '--consolefs': `${answerFs}px` } as CSSProperties}
     >
-      {/* the bar is three plates: past chats, the chat, settings. Each opens its own column of the drawer. */}
-      <div className="consolebar" role="group" aria-label="the chat console's sections">
-        <Tip label={panes.past ? 'close cabinet' : 'open cabinet: chats, memory, LMS and tools'}><button
+      {/* Quiet bottom-right floating launcher pill when closed (History & Settings live inside once opened). */}
+      {!open ? (
+        <button
           type="button"
-          className="consoleseg past"
-          onClick={() => togglePane('past')}
-          aria-pressed={panes.past}
-          aria-controls="consolepast"
-        >
-          <span className="consolesegicon" aria-hidden="true">☰</span>
-          <span className="consoleplate">
-            <span className="consoletitle">Cabinet</span>
-            <span className="consolenote">
-              {[
-                threads.length ? `${threads.length} chats` : 'no chats',
-                cabCounts.memories != null ? `${cabCounts.memories} memories` : 'memory',
-                cabCounts.lmsDue ? `${cabCounts.lmsDue} LMS due` : 'LMS',
-                cabCounts.tools != null ? `${cabCounts.tools} tools` : 'tools',
-              ].join(' · ')}
-            </span>
-          </span>
-        </button></Tip>
-        <Tip label={panes.chat ? `close the chat (${J} closes every section)` : `open the chat (${J})`}><button
-          type="button"
-          className="consoleseg mid"
+          className="consolepill"
           onClick={() => togglePane('chat')}
-          aria-pressed={panes.chat}
-          aria-controls="consolechatcol"
+          aria-expanded={false}
+          aria-controls="consolepanel"
           aria-keyshortcuts={jHint.ariaKeyshortcuts}
+          title={`Open chat (${J})`}
         >
-          <i className="rose consolesigil" aria-hidden="true" />
-          <span className="consoleplate">
-            <span className="consoletitle">The chat console</span>
-            <span className="consolenote"><i className={`cdot ${dot}`} title={dotWhy} aria-label={dotWhy} />{barModel}{touch
-              ? (open ? ' · tap outside to close' : '')
-              : open ? (pinned ? ` · pinned open · ${J} or esc to close` : ` · ${J}, esc or a click outside to close`) : ` · ${J}`}</span>
-          </span>
-          <span className="consolemeter">
-            <ContextMeter used={used} context={chosen?.facts?.context ?? null} next={256} turns={says.filter((s) => s.role === 'you').length} last={last} />
-          </span>
-          <span className="consolechevron" aria-hidden="true">{panes.chat ? '▾' : '▴'}</span>
-        </button></Tip>
-        <Tip label={panes.set ? 'close settings' : 'open settings: the model, thinking, tools, budget and text size'}><button
-          type="button"
-          className="consoleseg set"
-          onClick={() => togglePane('set')}
-          aria-pressed={panes.set}
-          aria-controls="consoleset"
-        >
-          <span className="consoleplate">
-            <span className="consoletitle">Settings</span>
-            <span className="consolenote">{setSummary}</span>
-          </span>
-          <span className="consolesegicon" aria-hidden="true">⚙</span>
-        </button></Tip>
-      </div>
+          <i className="rose consolepill-sigil" aria-hidden="true" />
+          <span>Chat</span>
+        </button>
+      ) : null}
 
       <div className="consolepanel" id="consolepanel" role="region" aria-label="chat console" ref={panelRef}>
         {/* the top edge is the drawer's handle: drag it, or focus it and use ↑ ↓ */}
@@ -2138,8 +2099,14 @@ function ChatConsole() {
           {/* ---- middle: the chat */}
           <section id="consolechatcol" className={`consolecol consolemain${shown.chat ? ' on' : ''}`} aria-label="chat" inert={!panes.chat}>
             <div className="consolehead">
-              {/* the model's menu (ui-sdk Menu, 2 December): it hangs from the name or the arrow, flips at the window's
-                  edge, moves with the arrow keys and closes on Escape or a press elsewhere */}
+              <Tip label={panes.past ? 'hide history & tools' : 'show history & tools'}><button
+                type="button"
+                className={`consolbtn consoleiconbtn${panes.past ? ' on' : ''}`}
+                aria-pressed={panes.past}
+                aria-label="History and tools"
+                onClick={() => togglePane('past')}
+              >☰</button></Tip>
+              {/* the model's menu (ui-sdk Menu): it hangs from the name or the arrow */}
               <Menu open={recentsOpen} onOpenChange={(o) => (o ? openRecents() : setRecentsOpen(false))}>
               <MenuTrigger className="consolemodelwrap" title="switch model or connect a local / cloud model"
                 aria-label={`${chosen ? chosen.name : 'no model'}: switch model`}>
@@ -2250,32 +2217,42 @@ function ChatConsole() {
                   }}
                 >chat {threadId.slice(0, 8)}</button></Tip>
               ) : null}
-              <button
-                type="button"
-                className={`consolstar${hereThread?.saved ? ' on' : ''}`}
-                aria-pressed={!!hereThread?.saved}
-                disabled={!threadId || !says.length}
-                title={hereThread?.saved ? 'starred (kept permanently): click to unstar' : 'star this chat so it is never pruned from drafts (every turn is already auto-saved)'}
-                aria-label={hereThread?.saved ? 'unstar conversation' : 'star conversation'}
-                onClick={() => {
-                  if (!threadId) return;
-                  const nextSaved = !hereThread?.saved;
-                  const t = setThreadSaved(threadId, nextSaved, autoTitle(says as never));
-                  setSaveMsg(t ? (nextSaved ? 'starred ★' : 'unstarred') : 'could not update');
-                }}
-              >{hereThread?.saved ? '★' : '☆'}</button>
+              {says.length ? (
+                <button
+                  type="button"
+                  className={`consolstar${hereThread?.saved ? ' on' : ''}`}
+                  aria-pressed={!!hereThread?.saved}
+                  disabled={!threadId}
+                  title={hereThread?.saved ? 'starred (kept permanently): click to unstar' : 'star this chat'}
+                  aria-label={hereThread?.saved ? 'unstar conversation' : 'star conversation'}
+                  onClick={() => {
+                    if (!threadId) return;
+                    const nextSaved = !hereThread?.saved;
+                    const t = setThreadSaved(threadId, nextSaved, autoTitle(says as never));
+                    setSaveMsg(t ? (nextSaved ? 'starred ★' : 'unstarred') : 'could not update');
+                  }}
+                >{hereThread?.saved ? '★' : '☆'}</button>
+              ) : null}
               {saveMsg ? <span className="note">{saveMsg}</span> : null}
               {says.length > 2 ? (
                 <Tip label={folded.size ? 'open every turn' : 'fold every turn but the last exchange'}><button type="button" className="consolbtn" onClick={foldAll}>{folded.size ? 'Open all' : 'Fold all'}</button></Tip>
               ) : null}
-              <button type="button" className="consolbtn" onClick={startNewChat} disabled={!says.length || busy} title="clear this conversation and start a new one">New chat</button>
-              <Tip label={pinned ? 'pinned for co-browsing: clicks on the page behind keep the console open' : 'pin the console open so you can read and click the page behind it'}><button
+              {says.length ? (
+                <button type="button" className="consolbtn" onClick={startNewChat} disabled={busy} title="clear this conversation and start a new one">New</button>
+              ) : null}
+              {says.length ? (
+                <span className="consolemeter consolemeter-inline">
+                  <ContextMeter used={used} context={chosen?.facts?.context ?? null} next={256} turns={says.filter((s) => s.role === 'you').length} last={last} />
+                </span>
+              ) : null}
+              <Tip label={panes.set ? 'hide model settings' : 'model settings (thinking, tools, sampling, prompt)'}><button
                 type="button"
-                className={`consolbtn${pinned ? ' on' : ''}`}
-                aria-pressed={pinned}
-                onClick={togglePinned}
-              >{pinned ? 'Pinned' : 'Pin'}</button></Tip>
-              <Tip label={`minimise console (${J} or Esc)`}><button type="button" className="consolbtn consolemin" onClick={closeAll} aria-label="minimise console">▾</button></Tip>
+                className={`consolbtn consoleiconbtn${panes.set ? ' on' : ''}`}
+                aria-pressed={panes.set}
+                aria-label="Model settings"
+                onClick={() => togglePane('set')}
+              >⚙</button></Tip>
+              <Tip label={`close chat (${J} or Esc)`}><button type="button" className="consolbtn consolemin" onClick={closeAll} aria-label="close chat">×</button></Tip>
             </div>
 
             <div className="consolebody">
@@ -2311,12 +2288,14 @@ function ChatConsole() {
                   {says.length === 0 && !edith ? (
                     <div className="consoleintro">
                       <span className="consolemsgwho">{chosen ? chosen.name : 'the console'}</span>
-                      <p className="note">{chosen?.via
-                        ? `Connected to ${chosen.via.model} on ${chosen.via.label}${chosen.via.where === 'local' ? ', on this computer' : ''}. Ask it anything: this browser asks it directly, and the thread is kept here.`
-                        : chosen ? 'Ask it anything. The answer is its own continuation; the thread is kept.'
-                          : conn?.wire === 'thorp' && modelsErr ? `Thorp’s own models could not be read (${modelsErr}).`
-                          : conn?.wire === 'thorp' && models !== null ? 'No local Ned Kelly model is loaded yet. Open Settings → Chat model to pick one.'
-                          : 'reading the models…'}</p>
+                      <p className="note">{fiveTools
+                        ? 'A 7-million-parameter model running directly in your browser. Pick a question below to see how it chooses and runs tools.'
+                        : chosen?.via
+                          ? `Connected to ${chosen.via.model} on ${chosen.via.label}${chosen.via.where === 'local' ? ', on this computer' : ''}. Ask it anything: this browser asks it directly, and the thread is kept here.`
+                          : chosen ? 'Ask it anything. The answer is its own continuation; the thread is kept.'
+                            : conn?.wire === 'thorp' && modelsErr ? `Thorp’s own models could not be read (${modelsErr}).`
+                            : conn?.wire === 'thorp' && models !== null ? 'No local Ned Kelly model is loaded yet. Open Settings → Chat model to pick one.'
+                            : 'loading models…'}</p>
                     </div>
                   ) : null}
                   {health?.ok === false ? (
@@ -2439,7 +2418,7 @@ function ChatConsole() {
             ) : null}
             {fiveTools ? (
               <div className="consoleinput deckbar">
-                <span className="note">{busy ? 'answering…' : 'Too small to be typed at: pick an ask from the deck above.'}</span>
+                <span className="note">{busy ? 'answering…' : 'Pick a prompt above to test tool calls.'}</span>
                 {!busy && freeTextTarget ? (
                   <Tip label={`switch to ${freeTextTarget.name} to type any question`}><button
                     type="button"

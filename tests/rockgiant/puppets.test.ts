@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { test } from 'node:test';
-import { PUPPET_PARTS, puppetReady, type Who } from '../../packages/games/src/rockgiant/puppets.ts';
+import { PUPPET_PARTS, puppetReady, type Who } from '@nothingup/games/rockgiant/puppets';
 
 test('every painted part is in public/art/rockgiant, and with no pictures the code drawing is used', () => {
   for (const who of Object.keys(PUPPET_PARTS) as Who[]) {

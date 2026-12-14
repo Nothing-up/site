@@ -1,17 +1,11 @@
 ---
-// The shared header: the wordmark, the two ways in, the settings cog and, under them, where the page sits
-// (the breadcrumb trail, 25 November, Justin: "breadcrumbs should be in the header"). The tabs themselves
-// are the shared row's `nav` level (Tabs.astro's classes), drawn by the MainNav island so its links are ui-sdk's and
-// the console's model can follow them (10 December); their order, labels and active rule live in lib/nav.ts, so
-// the header and every page's section tabs cannot disagree (UI.md, "Navigation"). It is carved as the
-// site's chrome on every page, carved or not (styles/carving.css, "the chrome").
+// The shared header: wordmark (Home), 5 clean top-level links, desktop ⌘K jump button, Sign in / account pill,
+// single-row mobile menu drawer, and the breadcrumb trail on inner pages.
 import MainNav from './islands/MainNav';
 import Breadcrumbs from './islands/Breadcrumbs';
 import { MAIN_TABS, mainTabFor, navPath } from '../lib/nav';
 import SettingsMenu from './islands/SettingsMenu';
-import LanguagePicker from './islands/LanguagePicker';
 
-// settings is not one of the ways in: on it (and on any of its tabs) the cog is lit and no tab is
 const onSettings = (p: string): boolean => p === '/settings' || p.startsWith('/settings/');
 const atSettings = onSettings(navPath(Astro.url.pathname));
 const active = atSettings ? null : mainTabFor(Astro.url.pathname);
@@ -21,38 +15,67 @@ const items = MAIN_TABS.map((t) => ({
   href: t.href,
   title: t.title,
   active: t.key === active,
-  // the header's script re-lights the row after an island pushes a new address
   data: { 'data-match': t.match.join(',') },
 }));
 ---
 <header>
-  <div class="brand"><a href="/" id="home" title="the home"><img class="brandmark" src="/flags/demiton-mark.png" alt="" width="20" height="20" decoding="async" />Nothing Up</a></div>
-  <!-- the ways in: Home (the Charter, the Factory and the Library) and the leaderboard (UI.md,
-       "Navigation"). The Culture's places are reached from the Culture tab and its crumb's menu; the
-       Liberty Machine is inside Ends of Invention, so it is reached from the yard, not from here. -->
+  <div class="brand"><a href="/" id="home" title="Nothing Up — Home"><img class="brandmark" src="/flags/demiton-mark.png" alt="" width="20" height="20" decoding="async" />Nothing Up</a></div>
   <MainNav client:load items={items} id="mainnav" className="ml-auto" ariaLabel="Main" />
-  <!-- the site's language, in its own name, on every page (20 November): the cog's choice, not a second one
-       (islands/LanguagePicker). The public edition shows it too (Justin: "Yes, show it"); there it is the visitor's own -->
-  <LanguagePicker client:load transition:persist="language" />
-  <!-- the palette's way in, for anyone who does not know the shortcut yet (⌘K) -->
-  <button class="cog palettebtn" id="palettebtn" type="button" title="go to a page (⌘K)" aria-label="go to a page (Command K)">
-    <span class="key">⌘K</span>
-  </button>
-  <!-- account & settings: visible Sign in button when logged out, workspace/account pill when signed in -->
-  <SettingsMenu client:load atSettings={atSettings} transition:persist="settings" />
-  <!-- where this page sits, from the orbitals down (lib/crumbs.ts): one trail, inside the header on every page
-       (25 November, Justin: "breadcrumbs should be in the header"). It persists with the header's islands, so it
-       stays mounted as the router moves between pages; it reads the new address itself. -->
+  <div class="headeractions">
+    <button class="cog palettebtn" id="palettebtn" type="button" title="Jump to any page (⌘K)" aria-label="Jump to any page (Command K)">
+      <span class="key">⌘K</span>
+    </button>
+    <SettingsMenu client:load atSettings={atSettings} transition:persist="settings" />
+    <button class="cog mobilemenubtn" id="mobilemenubtn" type="button" aria-expanded="false" aria-controls="mobilemenu" aria-label="Open navigation menu">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
+    </button>
+  </div>
+  <nav id="mobilemenu" class="mobilemenu" aria-label="Mobile navigation" hidden>
+    {items.map((item) => (
+      <a href={item.href} data-state={item.active ? 'active' : 'inactive'}>{item.label}</a>
+    ))}
+    <div class="mobilemenu-sep" aria-hidden="true" />
+    <button type="button" class="mobilemenu-act" data-mobile-palette>Jump to any page…</button>
+    <a href="/settings">Settings</a>
+  </nav>
   <Breadcrumbs client:load initialPath={Astro.url.pathname} transition:persist="trail" />
 </header>
 <script is:inline>
-  // the palette's button asks the island for the palette by name; the shortcut needs no button. Delegated
-  // from the document so it survives a View Transition, which replaces the header element.
-  if (!window.__thorpPaletteBtn) {
-    window.__thorpPaletteBtn = true;
+  if (!window.__thorpHeaderEvents) {
+    window.__thorpHeaderEvents = true;
+    const closeMenu = () => {
+      const btn = document.getElementById('mobilemenubtn');
+      const menu = document.getElementById('mobilemenu');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+      if (menu) menu.hidden = true;
+    };
     document.addEventListener('click', (e) => {
-      const b = e.target instanceof Element ? e.target.closest('#palettebtn') : null;
-      if (b) window.dispatchEvent(new CustomEvent('thorp:palette'));
+      const t = e.target instanceof Element ? e.target : null;
+      if (!t) return;
+      if (t.closest('#palettebtn') || t.closest('[data-mobile-palette]')) {
+        closeMenu();
+        window.dispatchEvent(new CustomEvent('thorp:palette'));
+        return;
+      }
+      const toggle = t.closest('#mobilemenubtn');
+      if (toggle) {
+        const menu = document.getElementById('mobilemenu');
+        if (!menu) return;
+        const nextOpen = menu.hidden;
+        menu.hidden = !nextOpen;
+        toggle.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+        return;
+      }
+      const menu = document.getElementById('mobilemenu');
+      if (menu && !menu.hidden && (!t.closest('#mobilemenu') || t.closest('#mobilemenu a'))) {
+        closeMenu();
+      }
     });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMenu();
+    });
+    document.addEventListener('astro:page-load', closeMenu);
   }
 </script>

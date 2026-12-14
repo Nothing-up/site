@@ -13,39 +13,39 @@ import {
   buildShareLinks,
   makeAnonCampaignEvent,
   parseCampaignParams,
-} from '../../packages/games/src/masaq-risk/sim/campaign.ts';
+} from '@nothingup/games/masaq-risk/sim/campaign';
 import {
   buildMpMailto,
   buildPolicyLetter,
   civicPointsTotal,
   lookupMpByPostcode,
   type AuMpDataset,
-} from '../../packages/games/src/masaq-risk/sim/civicMp.ts';
+} from '@nothingup/games/masaq-risk/sim/civicMp';
 import {
   naiveUsRentBrain,
   prudentAustraliaBrain,
   runHeadlessCampaign,
-} from '../../packages/games/src/masaq-risk/ai/doctrine.ts';
+} from '@nothingup/games/masaq-risk/ai/doctrine';
 import masaqReader, {
   isMasaqPlay,
   ORDER_KINDS,
   replaysTheSame,
   toEnginePlay,
-} from '../../packages/games/src/masaq-risk/plays.ts';
-import { AU_CITY_DC_PINS, AU_MAP_NODES, AU_ZOOM_VIEWBOXES } from '../../packages/games/src/masaq-risk/sim/auGrid.ts';
-import { renderAuGridSvg } from '../../packages/games/src/masaq-risk/view/auMapSvg.ts';
+} from '@nothingup/games/masaq-risk/plays';
+import { AU_CITY_DC_PINS, AU_MAP_NODES, AU_ZOOM_VIEWBOXES } from '@nothingup/games/masaq-risk/sim/auGrid';
+import { renderAuGridSvg } from '@nothingup/games/masaq-risk/view/auMapSvg';
 import {
   AU_DATACENTRES,
   buildDcIssueUrl,
   buildDcOutreachLetter,
   registryWeightedTflopsPerW,
-} from '../../packages/games/src/masaq-risk/sim/auDatacentres.ts';
+} from '@nothingup/games/masaq-risk/sim/auDatacentres';
 import {
   AU_TRADE_AGREEMENTS,
   evaluateNegotiation,
   getAgreementsForCountry,
   getCountryTradeProfile,
-} from '../../packages/games/src/masaq-risk/sim/auTradeAgreements.ts';
+} from '@nothingup/games/masaq-risk/sim/auTradeAgreements';
 import {
   computeHaggleTerms,
   createHaggleSession,
@@ -53,7 +53,7 @@ import {
   pullOutsideOption,
   quadraticPointsUsed,
   stepHaggle,
-} from '../../packages/games/src/masaq-risk/sim/treatyHaggle.ts';
+} from '@nothingup/games/masaq-risk/sim/treatyHaggle';
 import {
   answerPanelQuestion,
   createGovFundingSession,
@@ -61,22 +61,22 @@ import {
   evaluateGovPitch,
   GOV_PROGRAMS,
   toggleDossierCard,
-} from '../../packages/games/src/masaq-risk/sim/govFunding.ts';
+} from '@nothingup/games/masaq-risk/sim/govFunding';
 import {
   buildInvestorMailto,
   buildNrfInvestorIssueUrl,
   buildStartupInvestorPitch,
   NRF_CO_INVESTORS,
   NRF_INVESTOR_BY_ID,
-} from '../../packages/games/src/masaq-risk/sim/nrfInvestors.ts';
-import { METRIC_CITATIONS } from '../../packages/games/src/masaq-risk/sim/citations.ts';
-import { EXISTING_TREATIES, sovereignExaflops, unallocatedCleanGw } from '../../packages/games/src/masaq-risk/sim/deals.ts';
+} from '@nothingup/games/masaq-risk/sim/nrfInvestors';
+import { METRIC_CITATIONS } from '@nothingup/games/masaq-risk/sim/citations';
+import { EXISTING_TREATIES, sovereignExaflops, unallocatedCleanGw } from '@nothingup/games/masaq-risk/sim/deals';
 import {
   AU_LANDING_HUBS,
   AU_SUBSEA_CABLES,
   REACH_SUBSEA_CABLES_URL,
   buildSubseaCableIssueUrl,
-} from '../../packages/games/src/masaq-risk/sim/auSubseaCables.ts';
+} from '@nothingup/games/masaq-risk/sim/auSubseaCables';
 import {
   AU_UNIVERSITIES,
   COALITION_AU_DCS,
@@ -84,8 +84,8 @@ import {
   buildCoalitionInvestorMailto,
   buildCoalitionUniMailto,
   buildNrfCoalitionMailto,
-} from '../../packages/games/src/masaq-risk/sim/coalition.ts';
-import { TRAINING_SCENARIOS } from '../../packages/games/src/masaq-risk/sim/scenarios.ts';
+} from '@nothingup/games/masaq-risk/sim/coalition';
+import { TRAINING_SCENARIOS } from '@nothingup/games/masaq-risk/sim/scenarios';
 import {
   applyOrder,
   AUS_TREASURY,
@@ -93,28 +93,28 @@ import {
   createWorld,
   makePlayRecord,
   replay,
-} from '../../packages/games/src/masaq-risk/sim/step.ts';
-import type { PlayRecord as MasaqPlay } from '../../packages/games/src/masaq-risk/sim/types.ts';
-import { isPlayRecord } from '../../packages/games/src/engine/plays.ts';
-import { reportGames, reportMarkdown, reportPlay } from '../../packages/games/src/engine/report.ts';
-import { gameById } from '../../packages/games/src/registry.ts';
-import { INTRO_STEPS, renderIntroWizard } from '../../packages/games/src/masaq-risk/view/introWizard.ts';
+} from '@nothingup/games/masaq-risk/sim/step';
+import type { PlayRecord as MasaqPlay } from '@nothingup/games/masaq-risk/sim/types';
+import { isPlayRecord } from '@nothingup/games/engine/plays';
+import { reportGames, reportMarkdown, reportPlay } from '@nothingup/games/engine/report';
+import { gameById } from '@nothingup/games/registry';
+import { INTRO_STEPS, renderIntroWizard } from '@nothingup/games/masaq-risk/view/introWizard';
 import {
   artUrlForKey,
   COUNTRY_ART_CCS,
   GROUP_ART_SLUGS,
   LEADER_ART_KEYS,
   TIER1_ART_KEYS,
-} from '../../packages/games/src/masaq-risk/view/artRegistry.ts';
-import { renderBoardSvg } from '../../packages/games/src/masaq-risk/view/boardSvg.ts';
-import { renderDebriefChartSvg } from '../../packages/games/src/masaq-risk/view/debriefChart.ts';
-import { MapCamera } from '../../packages/games/src/masaq-risk/view/mapCamera.ts';
+} from '@nothingup/games/masaq-risk/view/artRegistry';
+import { renderBoardSvg } from '@nothingup/games/masaq-risk/view/boardSvg';
+import { renderDebriefChartSvg } from '@nothingup/games/masaq-risk/view/debriefChart';
+import { MapCamera } from '@nothingup/games/masaq-risk/view/mapCamera';
 import {
   canUndoLastOrder,
   describeOrderShort,
   extractRoundHistory,
   undoLastOrder,
-} from '../../packages/games/src/masaq-risk/sim/history.ts';
+} from '@nothingup/games/masaq-risk/sim/history';
 import { formatEdithPrompt, parseEdithResponse } from '../../src/lib/masaqRiskEdith.ts';
 
 test('masaq-risk is registered as a frame game with a PlayReader', async () => {

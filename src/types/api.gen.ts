@@ -3125,42 +3125,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/governance/au-dc/nodes": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** /Api/Governance/Au-Dc/Nodes */
-        get: operations["api__governance__au_dc__nodes_get"];
-        put?: never;
-        /** /Api/Governance/Au-Dc/Nodes */
-        post: operations["api__governance__au_dc__nodes_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/governance/sponsor-pools": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** /Api/Governance/Sponsor-Pools */
-        get: operations["api__governance__sponsor_pools_get"];
-        put?: never;
-        /** /Api/Governance/Sponsor-Pools */
-        post: operations["api__governance__sponsor_pools_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/marketplace/offers": {
         parameters: {
             query?: never;
@@ -3170,23 +3134,6 @@ export interface paths {
         };
         /** /Api/Marketplace/Offers */
         get: operations["api__marketplace__offers_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/universities/intakes": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** /Api/Universities/Intakes */
-        get: operations["api__universities__intakes_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3331,40 +3278,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/governance/au-dc/nodes/status": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** /Api/Governance/Au-Dc/Nodes/Status */
-        post: operations["api__governance__au_dc__nodes__status_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/governance/sponsor-pools/assign": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** /Api/Governance/Sponsor-Pools/Assign */
-        post: operations["api__governance__sponsor_pools__assign_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/marketplace/offer": {
         parameters: {
             query?: never;
@@ -3393,23 +3306,6 @@ export interface paths {
         put?: never;
         /** /Api/Marketplace/Offers/Status */
         post: operations["api__marketplace__offers__status_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/universities/intake": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** /Api/Universities/Intake */
-        post: operations["api__universities__intake_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -4199,40 +4095,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/factory/hf/preflight": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** /Api/Factory/Hf/Preflight */
-        get: operations["api__factory__hf__preflight_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/factory/hpc/targets": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** /Api/Factory/Hpc/Targets */
-        get: operations["api__factory__hpc__targets_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/factory/inspect": {
         parameters: {
             query?: never;
@@ -4471,57 +4333,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/factory/pipelines/yaml": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** /Api/Factory/Pipelines/Yaml */
-        post: operations["api__factory__pipelines__yaml_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/factory/hf/request-support": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** /Api/Factory/Hf/Request-Support */
-        post: operations["api__factory__hf__request_support_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/factory/hpc/script": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** /Api/Factory/Hpc/Script */
-        post: operations["api__factory__hpc__script_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/decisions/{slug}": {
         parameters: {
             query?: never;
@@ -4614,6 +4425,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/login/invite": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** /Api/Login/Invite */
+        get: operations["_api_login_invite_api_login_invite_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/login/email/request": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** /Api/Login/Email/Request */
+        post: operations["_api_login_email_request_api_login_email_request_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/login/email/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** /Api/Login/Email/Verify */
+        post: operations["_api_login_email_verify_api_login_email_verify_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/settings/training_quota": {
         parameters: {
             query?: never;
@@ -4625,6 +4487,144 @@ export interface paths {
         get: operations["_api_settings_training_quota_api_settings_training_quota_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/settings/api-keys": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** /Api/Settings/Api-Keys */
+        get: operations["_api_settings_api_keys_api_settings_api_keys_get"];
+        put?: never;
+        /** /Api/Settings/Api-Keys */
+        post: operations["_api_settings_api_keys_api_settings_api_keys_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/settings/api-keys/revoke": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** /Api/Settings/Api-Keys/Revoke */
+        post: operations["_api_settings_api_keys_revoke_api_settings_api_keys_revoke_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/settings/billing-profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** /Api/Settings/Billing-Profile */
+        get: operations["_api_settings_billing_profile_api_settings_billing_profile_get"];
+        put?: never;
+        /** /Api/Settings/Billing-Profile */
+        post: operations["_api_settings_billing_profile_api_settings_billing_profile_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/partner/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** /Api/Partner/Overview */
+        get: operations["_api_partner_overview_api_partner_overview_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/partner/orgs/{org_id}/members": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** /Api/Partner/Orgs/{Org Id}/Members */
+        get: operations["_api_partner_orgs__org_id__members_api_partner_orgs__org_id__members_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/partner/orgs/{org_id}/invites": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** /Api/Partner/Orgs/{Org Id}/Invites */
+        post: operations["_api_partner_orgs__org_id__invites_api_partner_orgs__org_id__invites_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/partner/orgs/{org_id}/members/role": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** /Api/Partner/Orgs/{Org Id}/Members/Role */
+        post: operations["_api_partner_orgs__org_id__members_role_api_partner_orgs__org_id__members_role_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/partner/orgs/{org_id}/members/remove": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** /Api/Partner/Orgs/{Org Id}/Members/Remove */
+        post: operations["_api_partner_orgs__org_id__members_remove_api_partner_orgs__org_id__members_remove_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -4967,6 +4967,57 @@ export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
         /**
+         * ApiKeyCreateResponse
+         * @description POST /api/settings/api-keys: newly minted API key (full secret shown once) and metadata.
+         */
+        ApiKeyCreateResponse: {
+            /** Key */
+            key: string;
+            info: components["schemas"]["ApiKeyInfo"];
+        };
+        /**
+         * ApiKeyInfo
+         * @description Metadata for one active scoped API key (secret is never returned again).
+         */
+        ApiKeyInfo: {
+            /** Id */
+            id: string;
+            /** Label */
+            label: string;
+            /** Prefix */
+            prefix: string;
+            /**
+             * Scope
+             * @enum {string}
+             */
+            scope: "full" | "inference" | "training";
+            /** Created At */
+            created_at?: string | null;
+            /** Last Used At */
+            last_used_at?: string | null;
+        };
+        /**
+         * ApiKeyList
+         * @description GET /api/settings/api-keys: active API keys for the signed-in user.
+         */
+        ApiKeyList: {
+            /** Keys */
+            keys: components["schemas"]["ApiKeyInfo"][];
+        };
+        /**
+         * BillingProfile
+         * @description GET/POST /api/settings/billing-profile: deferred tax country and optional ABN/VAT number.
+         */
+        BillingProfile: {
+            /** Country */
+            country: string;
+            /**
+             * Tax Id
+             * @default
+             */
+            tax_id: string;
+        };
+        /**
          * Charter
          * @description One hire on the Vast box: its quote, its phases and what they took.
          */
@@ -5134,6 +5185,40 @@ export interface components {
             entries: components["schemas"]["DecisionEntry"][];
         };
         /**
+         * EmailCodeInviteSummary
+         * @description Invite context returned alongside POST /api/login/email/request.
+         */
+        EmailCodeInviteSummary: {
+            /** Org Name */
+            org_name: string;
+            /** Org Id */
+            org_id: string;
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "admin" | "ops" | "viewer";
+        };
+        /**
+         * EmailCodeRequestResponse
+         * @description POST /api/login/email/request: confirmation that a 6-digit verification code was sent.
+         */
+        EmailCodeRequestResponse: {
+            /** Sent */
+            sent: boolean;
+            /**
+             * Expires In
+             * @default 600
+             */
+            expires_in: number;
+            /**
+             * Is New
+             * @default false
+             */
+            is_new: boolean;
+            invite?: components["schemas"]["EmailCodeInviteSummary"] | null;
+        };
+        /**
          * EvalRow
          * @description One held-out score (GET /api/evals): a set's book at a step, in nats and bits per byte.
          */
@@ -5254,7 +5339,7 @@ export interface components {
         };
         /**
          * FleetLeaderboardResponse
-         * @description GET /api/fleet/leaderboard: all 48 canonical benchmarks, all tracked models, and ranked readings.
+         * @description GET /api/fleet/leaderboard: all 43 canonical benchmarks, all tracked models, and ranked readings.
          */
         FleetLeaderboardResponse: {
             summary: components["schemas"]["FleetLeaderboardSummary"];
@@ -5348,6 +5433,25 @@ export interface components {
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /**
+         * InvitePreview
+         * @description GET /api/login/invite: preview of a pending organisation invite.
+         */
+        InvitePreview: {
+            /** Valid */
+            valid: boolean;
+            /** Email */
+            email?: string | null;
+            /** Org Name */
+            org_name: string;
+            /** Org Id */
+            org_id: string;
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "admin" | "ops" | "viewer";
         };
         /**
          * LadderHarbour
@@ -5452,29 +5556,46 @@ export interface components {
         };
         /**
          * LoginResult
-         * @description POST /api/login, /api/logout, and passkey verify routes: the login's answer (the error bodies are separate shapes).
+         * @description POST /api/login, /api/logout, email OTP verify, and passkey verify routes.
          */
         LoginResult: {
             /** Logged In */
             logged_in: boolean;
             /** Username */
             username?: string | null;
+            /** Email */
+            email?: string | null;
+            /** Configured */
+            configured?: boolean | null;
+            /** Has Passkey */
+            has_passkey?: boolean | null;
             /** Role */
             role?: string | null;
             /** Role Label */
             role_label?: string | null;
             /** Monthly Credit Usd */
             monthly_credit_usd?: number | null;
+            /**
+             * Orgs
+             * @default []
+             */
+            orgs: components["schemas"]["OrgMembership"][];
+            /** Active Org Id */
+            active_org_id?: string | null;
+            /** Needs Passkey Prompt */
+            needs_passkey_prompt?: boolean | null;
         };
         /**
          * LoginStatus
-         * @description GET /api/login: who is logged in, their role & monthly training credit, and whether any passkey is registered.
+         * @description GET /api/login: who is logged in, their email, role, org memberships, and passkey state.
          */
         LoginStatus: {
             /** Logged In */
             logged_in: boolean;
             /** Username */
             username: string | null;
+            /** Email */
+            email?: string | null;
             /** Configured */
             configured: boolean;
             /**
@@ -5491,6 +5612,134 @@ export interface components {
              * @default 0
              */
             monthly_credit_usd: number;
+            /**
+             * Orgs
+             * @default []
+             */
+            orgs: components["schemas"]["OrgMembership"][];
+            /** Active Org Id */
+            active_org_id?: string | null;
+            /** Needs Passkey Prompt */
+            needs_passkey_prompt?: boolean | null;
+        };
+        /**
+         * OrgInviteResponse
+         * @description POST /api/partner/orgs/{org_id}/invites: newly created invite member entry.
+         */
+        OrgInviteResponse: {
+            member: components["schemas"]["OrgMemberInfo"];
+        };
+        /**
+         * OrgMemberInfo
+         * @description One active member or pending invite in a Data Centre partner organisation.
+         */
+        OrgMemberInfo: {
+            /** Id */
+            id: string;
+            /** Email */
+            email: string;
+            /** Username */
+            username?: string | null;
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "admin" | "ops" | "viewer";
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "active" | "invited";
+            /** Created At */
+            created_at?: string | null;
+        };
+        /**
+         * OrgMemberList
+         * @description GET /api/partner/orgs/{org_id}/members: active members and pending invites.
+         */
+        OrgMemberList: {
+            /** Members */
+            members: components["schemas"]["OrgMemberInfo"][];
+        };
+        /**
+         * OrgMembership
+         * @description One organisation membership linked to a signed-in account.
+         */
+        OrgMembership: {
+            /** Id */
+            id: string;
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "datacentre" | "startup" | "university" | "operator";
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "admin" | "ops" | "viewer";
+            /** Provider Id */
+            provider_id?: string | null;
+        };
+        /**
+         * PartnerNode
+         * @description One attached GPU host reporting to the Nothing Up scheduler.
+         */
+        PartnerNode: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Facility */
+            facility: string;
+            /** Gpu Model */
+            gpu_model: string;
+            /** Gpus Total */
+            gpus_total: number;
+            /** Gpus Active */
+            gpus_active: number;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "online" | "draining" | "offline";
+            /** Pue */
+            pue?: number | null;
+            /** Active Job */
+            active_job?: string | null;
+        };
+        /**
+         * PartnerOverview
+         * @description GET /api/partner/overview: live GPU utilisation, active workloads, credits, and nodes.
+         */
+        PartnerOverview: {
+            org: components["schemas"]["OrgMembership"];
+            /** Utilisation Pct */
+            utilisation_pct: number;
+            /** Gpus Total */
+            gpus_total: number;
+            /** Gpus Active */
+            gpus_active: number;
+            /** Gpu Hours Month */
+            gpu_hours_month: number;
+            /** Training Jobs Active */
+            training_jobs_active: number;
+            /** Inference Jobs Active */
+            inference_jobs_active: number;
+            /** Verified Tokens */
+            verified_tokens: number;
+            /** Credits Earned */
+            credits_earned: number;
+            /** Credits Balance */
+            credits_balance: number;
+            /** Nodes */
+            nodes: components["schemas"]["PartnerNode"][];
+            /** Updated At */
+            updated_at?: string | null;
         };
         /**
          * PasskeyInfo
@@ -5974,7 +6223,7 @@ export interface components {
         };
         /**
          * SponsorPoolBadge
-         * @description Australian Data Centre / Sovereign Compute Partner badge backing a Founder's training quota.
+         * @description Data centre sponsor pool badge for founder training quota reporting.
          */
         SponsorPoolBadge: {
             /** Pool Id */
@@ -8231,7 +8480,6 @@ export interface operations {
                 id: string;
                 offset?: number;
                 length?: number;
-                research?: number;
             };
             header?: never;
             path?: never;
@@ -10353,107 +10601,7 @@ export interface operations {
             };
         };
     };
-    api__governance__au_dc__nodes_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
-                };
-            };
-        };
-    };
-    api__governance__au_dc__nodes_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
-                };
-            };
-        };
-    };
-    api__governance__sponsor_pools_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
-                };
-            };
-        };
-    };
-    api__governance__sponsor_pools_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
-                };
-            };
-        };
-    };
     api__marketplace__offers_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
-                };
-            };
-        };
-    };
-    api__universities__intakes_get: {
         parameters: {
             query?: never;
             header?: never;
@@ -10633,46 +10781,6 @@ export interface operations {
             };
         };
     };
-    api__governance__au_dc__nodes__status_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
-                };
-            };
-        };
-    };
-    api__governance__sponsor_pools__assign_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
-                };
-            };
-        };
-    };
     api__marketplace__offer_post: {
         parameters: {
             query?: never;
@@ -10694,26 +10802,6 @@ export interface operations {
         };
     };
     api__marketplace__offers__status_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
-                };
-            };
-        };
-    };
-    api__universities__intake_post: {
         parameters: {
             query?: never;
             header?: never;
@@ -11700,46 +11788,6 @@ export interface operations {
             };
         };
     };
-    api__factory__hf__preflight_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
-                };
-            };
-        };
-    };
-    api__factory__hpc__targets_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
-                };
-            };
-        };
-    };
     api__factory__inspect_post: {
         parameters: {
             query?: never;
@@ -12020,66 +12068,6 @@ export interface operations {
             };
         };
     };
-    api__factory__pipelines__yaml_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
-                };
-            };
-        };
-    };
-    api__factory__hf__request_support_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
-                };
-            };
-        };
-    };
-    api__factory__hpc__script_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
-                };
-            };
-        };
-    };
     _api_decisions__slug__api_decisions__slug__get: {
         parameters: {
             query?: never;
@@ -12244,6 +12232,77 @@ export interface operations {
             };
         };
     };
+    _api_login_invite_api_login_invite_get: {
+        parameters: {
+            query?: {
+                token?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvitePreview"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    _api_login_email_request_api_login_email_request_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EmailCodeRequestResponse"];
+                };
+            };
+        };
+    };
+    _api_login_email_verify_api_login_email_verify_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LoginStatus"];
+                };
+            };
+        };
+    };
     _api_settings_training_quota_api_settings_training_quota_get: {
         parameters: {
             query?: {
@@ -12262,6 +12321,261 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TrainingQuotaReport"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    _api_settings_api_keys_api_settings_api_keys_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiKeyList"];
+                };
+            };
+        };
+    };
+    _api_settings_api_keys_api_settings_api_keys_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiKeyCreateResponse"];
+                };
+            };
+        };
+    };
+    _api_settings_api_keys_revoke_api_settings_api_keys_revoke_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
+    _api_settings_billing_profile_api_settings_billing_profile_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BillingProfile"];
+                };
+            };
+        };
+    };
+    _api_settings_billing_profile_api_settings_billing_profile_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BillingProfile"];
+                };
+            };
+        };
+    };
+    _api_partner_overview_api_partner_overview_get: {
+        parameters: {
+            query?: {
+                org_id?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PartnerOverview"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    _api_partner_orgs__org_id__members_api_partner_orgs__org_id__members_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrgMemberList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    _api_partner_orgs__org_id__invites_api_partner_orgs__org_id__invites_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrgInviteResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    _api_partner_orgs__org_id__members_role_api_partner_orgs__org_id__members_role_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    _api_partner_orgs__org_id__members_remove_api_partner_orgs__org_id__members_remove_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
                 };
             };
             /** @description Validation Error */

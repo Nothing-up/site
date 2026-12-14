@@ -6,12 +6,17 @@
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const srcDir = resolve(root, 'packages/games/src/masaq-risk');
-const engineDir = resolve(root, 'packages/games/src/engine');
+const require = createRequire(import.meta.url);
+const gamesSrc = process.env.GAMES_DIR
+  ? resolve(process.env.GAMES_DIR, 'src')
+  : resolve(dirname(require.resolve('@nothingup/games/package.json')), 'src');
+const srcDir = resolve(gamesSrc, 'masaq-risk');
+const engineDir = resolve(gamesSrc, 'engine');
 const outfile = resolve(root, 'public/masaq-risk/engine.js');
 const hashPath = resolve(root, 'public/masaq-risk/.build-hash');
 

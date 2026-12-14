@@ -15,6 +15,7 @@ import SiteTranslator from '../components/islands/SiteTranslator';
 import TranslationModal from '../components/islands/TranslationModal';
 import Overlays from '../components/islands/Overlays';
 import ApiStatus from '../components/islands/ApiStatus';
+import LanguagePicker from '../components/islands/LanguagePicker';
 import { crumbsFor, pageTitleFor } from '../lib/crumbs';
 import { FOOTER_PLACES } from '../lib/nav';
 import garamondWoff2 from '@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-normal.woff2?url';
@@ -139,6 +140,7 @@ const breadcrumbLd = PUBLIC_EDITION && site && trail.length >= 2
           )}
           <a href="/licensing">Licensing</a>
           <a href="https://github.com/Nothing-up">GitHub</a>
+          <LanguagePicker client:load transition:persist="language" />
         </footer>
       )}
     </div>
@@ -158,14 +160,6 @@ const breadcrumbLd = PUBLIC_EDITION && site && trail.length >= 2
     <script>
       import { installTabKeys } from '../lib/tabs';
       installTabKeys();
-      // The terminal's rail is the foot of the frame (25 November): its real height, not the token's guess, is
-      // what the page's scrolling pane leaves beneath itself (CSS keeps a matching default before this runs).
-      const bar = document.querySelector<HTMLElement>('.consolebar');
-      if (bar) {
-        const set = (): void => document.documentElement.style.setProperty('--consolebar-h', `${Math.round(bar.getBoundingClientRect().height)}px`);
-        set();
-        if ('ResizeObserver' in window) new ResizeObserver(set).observe(bar);
-      }
       // iOS Safari shows a control's :active (the press, global.css "The snap") only where a touch listener is
       document.addEventListener('touchstart', () => {}, { passive: true });
     </script>

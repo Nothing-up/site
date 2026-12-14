@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { GAMES } from '@thorp/games/registry';
+import { GAMES } from '@nothingup/games/registry';
 import factionRegistry from '@/data/faction-registry.json';
 import museum from '@/data/museum.json';
 import writingsData from '@/data/writings.json';

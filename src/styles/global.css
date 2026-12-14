@@ -34,7 +34,7 @@
   --t-drawer-in: 220ms; --t-drawer-out: 160ms;
   /* the terminal's rail, fixed to the bottom of every page (styles/carving.css sets its height; this is the
      room the page's scrolling ground leaves beneath itself, so nothing ends under the rail) */
-  --consolebar-h: 60px;
+  --consolebar-h: 0px;
   /* a card turning over (22 November, the snap): quick, decelerating to a hard stop, so its back reads at once */
   --t-flip: 260ms; --ease-flip: cubic-bezier(.25, .9, .3, 1);
   /* Unified stacking scale so modals always sit above the fixed chat console and popovers stay predictable. */
@@ -227,8 +227,8 @@ body > header :is(h1, .brand) .brandmark { width: 1.15em; height: 1.15em; displa
 body > header .cog { align-self: center; display: inline-flex; padding: 5px; border-radius: var(--r-sm); color: var(--muted); }
 body > header .cog:hover, body > header .cog[aria-current="page"] { color: var(--accent); }
 body > header .cog[aria-current="page"] { background: var(--raise); }
-@media (max-width: 1080px) { body > header { gap: 10px; padding: 12px 16px; } }
-@media (max-width: 760px) { body > header .cog { margin-inline-start: auto; } #mainnav { order: 1; } }
+@media (max-width: 1080px) { body > header { gap: 10px; padding: 10px 16px; } }
+@media (max-width: 760px) { body > header #mainnav { display: none; } }
 .section { display: none; min-width: 0; }
 .section.active { display: grid; min-width: 0; }
 main { padding: 16px 20px 40px; display: grid; gap: 16px; max-width: 1500px; margin: 0 auto; min-width: 0; }
@@ -266,7 +266,7 @@ a.crumb:not(:empty)::after { content: ' ›'; }
 .row { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
 .row3 { display: grid; gap: 16px; grid-template-columns: 1fr 1fr 1fr; }
 @media (max-width: 1100px) { .row3 { grid-template-columns: 1fr; } }
-@media (max-width: 900px) { .row { grid-template-columns: 1fr; } main { padding: 12px 16px; } nav { margin-inline-start: 0; } #mainnav { width: 100%; } }
+@media (max-width: 900px) { .row { grid-template-columns: 1fr; } main { padding: 12px 16px; } }
 .strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
 .stat .k { color: var(--muted); font-size: var(--fs-sm); }
 .stat .v { font-size: var(--fs-2xl); font-variant-numeric: tabular-nums; }
@@ -2613,9 +2613,8 @@ ol.goaltext { padding-inline-start: 22px; }
 .console.open .consolepanel { transform: none; visibility: visible;
   transition: transform var(--t-drawer-in) var(--ease-field), visibility 0s; }
 @media (max-width: 760px) {
-  /* the rail is 56px at a phone's width (styles/carving.css): the page's pane leaves exactly that much */
-  :root { --consolebar-h: 56px; }
-  .consolepanel { height: min(var(--consoleh, 84dvh), 94dvh); }
+  :root { --consolebar-h: 0px; }
+  .consolepanel { height: min(var(--consoleh, 82dvh), 92dvh); }
 }
 @media (prefers-reduced-motion: reduce) { .consolepanel, .console.open .consolepanel { transition: none; } }
 
@@ -3919,11 +3918,13 @@ main:has(.records) { padding-bottom: 0; }
 /* the site footer (Layout.astro): the licensing page and the source, on every page, under everything */
 .sitefooter {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
-  gap: 18px;
-  padding: 20px 16px calc(var(--consolebar-h, 60px) + 28px);
+  gap: 10px 20px;
+  padding: 18px 16px 28px;
   border-top: 1px solid var(--line);
-  margin-top: 12px;
+  margin-top: 16px;
 }
 .sitefooter a {
   color: var(--muted);
@@ -3932,8 +3933,6 @@ main:has(.records) { padding-bottom: 0; }
   letter-spacing: .04em;
 }
 .sitefooter a:hover { color: var(--accent); }
-/* every place, on a line of its own above Licensing and GitHub (2 December, fix 4) */
-.sitefooter { flex-wrap: wrap; }
 .sitefooter-places { flex: 1 0 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; max-width: 920px; margin: 0 auto 6px; }
 
 /* The record's own page (20 November): the book's front page is the three cards; each card opens this page at

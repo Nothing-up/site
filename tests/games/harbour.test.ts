@@ -6,11 +6,11 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { assistFromVariant, assistScale, levelFor } from '../../packages/games/src/engine/assist.ts';
-import { playHeadless, replayed, type Brain } from '../../packages/games/src/engine/harness.ts';
-import { Spring, Squash, strike } from '../../packages/games/src/engine/tween.ts';
-import harbour from '../../packages/games/src/harbour/cartridge.ts';
-import { DOCK_EDGE, SEA_Y, W, afloat, autoKeys, shipBox, type Harbour } from '../../packages/games/src/harbour/sim.ts';
+import { assistFromVariant, assistScale, levelFor } from '@nothingup/games/engine/assist';
+import { playHeadless, replayed, type Brain } from '@nothingup/games/engine/harness';
+import { Spring, Squash, strike } from '@nothingup/games/engine/tween';
+import harbour from '@nothingup/games/harbour/cartridge';
+import { DOCK_EDGE, SEA_Y, W, afloat, autoKeys, shipBox, type Harbour } from '@nothingup/games/harbour/sim';
 
 /** Where a cannonball will come down, if it will come down near the giant: he steps out of the way, as a child would. */
 function dodge(g: Harbour): 'left' | 'right' | null {

@@ -5,10 +5,10 @@
  */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { playHeadless, replayed, type Brain } from '../../packages/games/src/engine/harness.ts';
-import rockGiant, { RUN_ROW, SHOP_BOX, SHOP_MIN, onTitleTap, openShop, shopBoxAt, shopBoxX, shopStep, titleHit } from '../../packages/games/src/rockgiant/cartridge.ts';
-import { RUNS, UPGRADES, type Game } from '../../packages/games/src/rockgiant/sim.ts';
-import { loadJar } from '../../packages/games/src/rockgiant/skins.ts';
+import { playHeadless, replayed, type Brain } from '@nothingup/games/engine/harness';
+import rockGiant, { RUN_ROW, SHOP_BOX, SHOP_MIN, onTitleTap, openShop, shopBoxAt, shopBoxX, shopStep, titleHit } from '@nothingup/games/rockgiant/cartridge';
+import { RUNS, UPGRADES, type Game } from '@nothingup/games/rockgiant/sim';
+import { loadJar } from '@nothingup/games/rockgiant/skins';
 import { bothStages } from './brains.ts';
 
 // a browser's localStorage, for node (the title's tap keeps the choice in the gem jar)

@@ -14,7 +14,7 @@ import MUSEUM from '../data/museum.json';
 import labData from '../data/labs.json';
 import shipModels from '../data/ship-models.json';
 import { RECORD_PAGES } from './records';
-import { GAMES, gameById } from '@thorp/games/registry';
+import { GAMES, gameById } from '@nothingup/games/registry';
 
 export interface Crumb {
   label: string;

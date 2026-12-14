@@ -3,11 +3,11 @@
  * `default-src 'none'`, images as data URLs). The game itself lives in `src/game/drake/` and is bundled by
  * `scripts/build-drake.mjs` into `public/drake/engine.js`; the host fetches that once and passes its text here.
  */
-import type { DrakeGameConfig, DrakeLaunch } from '@thorp/games/drake/config';
-import type { SaveFile } from '@thorp/games/drake/sim/save';
-import type { PlayRecord } from '@thorp/games/drake/sim/playtest';
+import type { DrakeGameConfig, DrakeLaunch } from '@nothingup/games/drake/config';
+import type { SaveFile } from '@nothingup/games/drake/sim/save';
+import type { PlayRecord } from '@nothingup/games/drake/sim/playtest';
 
-export type { DrakeGameConfig, DrakeLaunch, DrakeObjective, DrakeIslandSpec, DrakeShoalSpec, DrakeUnitSpec, DrakeBuildingSpec, DrakeWaveSpec } from '@thorp/games/drake/config';
+export type { DrakeGameConfig, DrakeLaunch, DrakeObjective, DrakeIslandSpec, DrakeShoalSpec, DrakeUnitSpec, DrakeBuildingSpec, DrakeWaveSpec } from '@nothingup/games/drake/config';
 export type DrakeArtMap = Record<string, string>;
 
 function safeJson(obj: unknown): string {

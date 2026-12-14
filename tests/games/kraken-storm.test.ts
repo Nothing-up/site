@@ -6,9 +6,9 @@
  */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { headlessServices, playHeadless, replayed, type Brain } from '../../packages/games/src/engine/harness.ts';
-import type { Instance } from '../../packages/games/src/engine/types.ts';
-import kraken from '../../packages/games/src/kraken/cartridge.ts';
+import { headlessServices, playHeadless, replayed, type Brain } from '@nothingup/games/engine/harness';
+import type { Instance } from '@nothingup/games/engine/types';
+import kraken from '@nothingup/games/kraken/cartridge';
 
 type P = { x: number; y: number };
 interface Peek {

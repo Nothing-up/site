@@ -1,22 +1,22 @@
 /**
  * Host component for Masaq's Reach — Sovereign Australia (sandboxes public/masaq-risk/engine.js).
- * Bridges live Reach data, 3-tier Edith Cowan AI resolution, localStorage saves, and @thorp/games/engine/plays.
+ * Bridges live Reach data, 3-tier Edith Cowan AI resolution, localStorage saves, and @nothingup/games/engine/plays.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { buildMasaqRiskHtml } from '@/lib/masaqRiskEngine';
 import { detectEdithTier, resolveEdithTurn } from '@/lib/masaqRiskEdith';
 import { loadReachSubset } from '@/lib/reach';
-import { isMasaqPlay, toEnginePlay } from '@thorp/games/masaq-risk/plays';
-import { TRAINING_SCENARIOS } from '@thorp/games/masaq-risk/sim/scenarios';
+import { isMasaqPlay, toEnginePlay } from '@nothingup/games/masaq-risk/plays';
+import { TRAINING_SCENARIOS } from '@nothingup/games/masaq-risk/sim/scenarios';
 import {
   makeAnonCampaignEvent,
   parseCampaignParams,
   type AnonCampaignEvent,
   type CampaignEventKind,
-} from '@thorp/games/masaq-risk/sim/campaign';
-import type { AuMpDataset, CivicPolicyKey, CivicProgress } from '@thorp/games/masaq-risk/sim/civicMp';
-import { artUrlForKey, LEADER_ART_KEYS, TIER1_ART_KEYS } from '@thorp/games/masaq-risk/view/artRegistry';
+} from '@nothingup/games/masaq-risk/sim/campaign';
+import type { AuMpDataset, CivicPolicyKey, CivicProgress } from '@nothingup/games/masaq-risk/sim/civicMp';
+import { artUrlForKey, LEADER_ART_KEYS, TIER1_ART_KEYS } from '@nothingup/games/masaq-risk/view/artRegistry';
 import type {
   AustraliaState,
   PlayRecord,
@@ -24,8 +24,8 @@ import type {
   ScenarioId,
   WorldPressureOption,
   WorldState,
-} from '@thorp/games/masaq-risk/sim/types';
-import { savePlay } from '@thorp/games/engine/plays';
+} from '@nothingup/games/masaq-risk/sim/types';
+import { savePlay } from '@nothingup/games/engine/plays';
 import '@/styles/tool-cards.css';
 import { Tip } from '@/components/ui/tooltip';
 import { useShortcut } from '@ui-sdk/react/shortcuts';

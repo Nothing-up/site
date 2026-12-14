@@ -5,12 +5,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { InputState } from '../../packages/games/src/engine/input.ts';
-import { Player, Recorder } from '../../packages/games/src/engine/record.ts';
-import { makeRng } from '../../packages/games/src/engine/rng.ts';
-import { noteFreq } from '../../packages/games/src/engine/audio.ts';
-import type { Input } from '../../packages/games/src/engine/types.ts';
-import { GAMES } from '../../packages/games/src/registry.ts';
+import { InputState } from '@nothingup/games/engine/input';
+import { Player, Recorder } from '@nothingup/games/engine/record';
+import { makeRng } from '@nothingup/games/engine/rng';
+import { noteFreq } from '@nothingup/games/engine/audio';
+import type { Input } from '@nothingup/games/engine/types';
+import { GAMES } from '@nothingup/games/registry';
 
 test('the same seed gives the same numbers', () => {
   const a = makeRng(42), b = makeRng(42), c = makeRng(43);
@@ -78,7 +78,7 @@ test('every game in the registry is complete', async () => {
     assert.ok(g.title && g.note && g.blurb && g.href && g.ages, `${g.id} is missing words`);
     if (g.kind === 'frame') { assert.equal(g.href, `/play/${g.id}`); assert.ok(g.reader, `${g.id} needs a plays reader`); continue; }
     assert.equal(g.href, `/play/${g.id}`);
-    assert.ok(g.folder && existsSync(new URL(`../../packages/games/src/${g.folder}/${g.entry || 'cartridge.ts'}`, import.meta.url)), `${g.id} has no ${g.entry || 'cartridge.ts'}`);
+    assert.ok(g.folder && existsSync(new URL(`../../node_modules/@nothingup/games/src/${g.folder}/${g.entry || 'cartridge.ts'}`, import.meta.url)), `${g.id} has no ${g.entry || 'cartridge.ts'}`);
     const cart = (await g.load!()).default;
     assert.equal(cart.meta.id, g.id, `${g.id}: the cartridge calls itself ${cart.meta.id}`);
     assert.ok(cart.meta.width > 0 && cart.meta.height > 0);

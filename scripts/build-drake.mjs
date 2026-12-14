@@ -9,10 +9,15 @@
  */
 import { spawnSync, spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const require = createRequire(import.meta.url);
+const gamesSrc = process.env.GAMES_DIR
+  ? resolve(process.env.GAMES_DIR, 'src')
+  : resolve(dirname(require.resolve('@nothingup/games/package.json')), 'src');
 // esbuild is Vite's, not a dependency of the site: a fresh pnpm install puts no link to it in node_modules/.bin, so
 // fall back to the copy in pnpm's store (the newest version there)
 function findEsbuild() {
@@ -36,7 +41,7 @@ const outfile = resolve(root, 'public/drake/engine.js');
 mkdirSync(dirname(outfile), { recursive: true });
 
 const args = [
-  resolve(root, 'packages/games/src/drake/view/main.ts'),
+  resolve(gamesSrc, 'drake/view/main.ts'),
   '--bundle', '--format=iife', '--target=es2020', '--legal-comments=none', '--log-level=warning',
   '--outfile=' + outfile,
 ];

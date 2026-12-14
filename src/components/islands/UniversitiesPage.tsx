@@ -9,7 +9,7 @@ import {
   AU_UNIVERSITIES,
   COALITION_DEAL_TERMS,
   type AuUniversitySpec,
-} from '@thorp/games/masaq-risk/sim/coalition';
+} from '@nothingup/games/masaq-risk/sim/coalition';
 import '@/styles/first-cards.css';
 import { btnCls, cardCls, pillCls } from '@/lib/ui';
 import { sectionProps } from '@/lib/useApi';

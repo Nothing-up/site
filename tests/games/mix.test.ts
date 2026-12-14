@@ -4,7 +4,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { GameAudio, MIX, Voice, duckLevels } from '../../packages/games/src/engine/audio.ts';
+import { GameAudio, MIX, Voice, duckLevels } from '@nothingup/games/engine/audio';
 
 test('while the narrator speaks, music drops the most and effects drop a little; then both come back', () => {
   const down = duckLevels(true), up = duckLevels(false);

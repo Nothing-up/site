@@ -6,9 +6,7 @@
     "jsx": "react-jsx",
     "jsxImportSource": "react",
     "paths": {
-      "@/*": ["./src/*"],
-      "@thorp/games": ["./packages/games/index.ts"],
-      "@thorp/games/*": ["./packages/games/src/*"]
+      "@/*": ["./src/*"]
     }
   }
 }

@@ -7,8 +7,6 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
-      '@thorp/games/': fileURLToPath(new URL('./packages/games/src/', import.meta.url)),
-      '@thorp/games': fileURLToPath(new URL('./packages/games/index.ts', import.meta.url)),
     },
   },
   test: {

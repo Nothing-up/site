@@ -2,9 +2,9 @@
  * Sandboxed iframe HTML builder for Masaq's Reach — Sovereign Australia (AAA full-bleed map layout).
  * Mirrors src/lib/drakeEngine.ts: strict CSP (`default-src 'none'`), data URLs only, bundled engine.js.
  */
-import type { CampaignFocus } from '@thorp/games/masaq-risk/sim/campaign';
-import type { AuMpDataset, CivicProgress } from '@thorp/games/masaq-risk/sim/civicMp';
-import type { PlayRecord, ReachSnapshot, ScenarioId, WorldState } from '@thorp/games/masaq-risk/sim/types';
+import type { CampaignFocus } from '@nothingup/games/masaq-risk/sim/campaign';
+import type { AuMpDataset, CivicProgress } from '@nothingup/games/masaq-risk/sim/civicMp';
+import type { PlayRecord, ReachSnapshot, ScenarioId, WorldState } from '@nothingup/games/masaq-risk/sim/types';
 
 function safeJson(obj: unknown): string {
   return JSON.stringify(obj)

@@ -4,9 +4,9 @@
  */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { playHeadless, replayed, type Brain } from '../../packages/games/src/engine/harness.ts';
-import rockGiant, { resumeFromVariant, runStatus } from '../../packages/games/src/rockgiant/cartridge.ts';
-import { newGame, type Game } from '../../packages/games/src/rockgiant/sim.ts';
+import { playHeadless, replayed, type Brain } from '@nothingup/games/engine/harness';
+import rockGiant, { resumeFromVariant, runStatus } from '@nothingup/games/rockgiant/cartridge';
+import { newGame, type Game } from '@nothingup/games/rockgiant/sim';
 import { bothStages } from './brains.ts';
 
 test('the retry point rides in the variant, and an old variant means the Colossus', () => {

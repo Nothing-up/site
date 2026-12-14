@@ -43,9 +43,9 @@ function SettingsMenu({ atSettings = false }: { atSettings?: boolean }) {
   const signedIn = Boolean(login?.logged_in);
   const pillLabel = activeOrg ? activeOrg.name : (login?.username || login?.email || 'Account');
 
-  return (
-    <>
-      {!signedIn ? (
+  if (!signedIn) {
+    return (
+      <>
         <a
           className="headersignin"
           href={loginHref()}
@@ -53,27 +53,25 @@ function SettingsMenu({ atSettings = false }: { atSettings?: boolean }) {
         >
           Sign in
         </a>
-      ) : null}
+        {loggedOutMsg ? <span className="settingsmenutoast" role="status">{loggedOutMsg}</span> : null}
+      </>
+    );
+  }
 
+  return (
+    <>
       <Popover open={open} onOpenChange={(v) => setOpen(v)}>
         <PopoverTrigger
-          className={signedIn ? 'cog accountpill' : 'cog'}
+          className="cog accountpill"
           id="settingscog"
-          title={signedIn ? `Account & settings (${pillLabel})` : 'Settings'}
-          aria-label={signedIn ? `Account menu (${pillLabel})` : 'Settings'}
+          title={`Account & settings (${pillLabel})`}
+          aria-label={`Account menu (${pillLabel})`}
           aria-current={atSettings ? 'page' : undefined}
         >
-          {signedIn ? (
-            <span className="accountpilltext">
-              <span className="accountdot" aria-hidden="true" />
-              <span>{pillLabel}</span>
-            </span>
-          ) : (
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d={COG} />
-              <circle cx="12" cy="12" r="3" />
-            </svg>
-          )}
+          <span className="accountpilltext">
+            <span className="accountdot" aria-hidden="true" />
+            <span>{pillLabel}</span>
+          </span>
         </PopoverTrigger>
         <PopoverContent className="settingsmenu" aria-label="Account and settings" side="bottom" align="end" sideOffset={8} collisionPadding={8}>
           {signedIn && login ? (

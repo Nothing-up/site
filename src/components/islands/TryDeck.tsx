@@ -82,6 +82,7 @@ export default function TryDeck({ run, busy, tally, onAsk, publicEdition }: {
   // open or folded (22 November, Justin: "i need to be able to expand and collapse 'Ask from the deck'"): folded, the deck is
   // its header alone, with the tally, and the thread has the room; the choice is kept in this browser
   const [open, setOpen] = useState(true);
+  const [browseAll, setBrowseAll] = useState(false);
   useEffect(() => {
     try { if (localStorage.getItem('thorp.chat.deckopen') === '0') setOpen(false); } catch { /* storage blocked */ }
   }, []);
@@ -147,26 +148,69 @@ export default function TryDeck({ run, busy, tally, onAsk, publicEdition }: {
   const seenAny = LEVELS.some((l) => tally[l.key].n > 0);
   const total = all.length;
 
+  // Curated 4-prompt starter set for first-time visitors (one per familiar category)
+  const starters = useMemo(() => {
+    const pickKeys = ['news', 'clock', 'sums', 'chat'];
+    const out: { g: DeckGroup; a: DeckAsk }[] = [];
+    for (const k of pickKeys) {
+      const g = groups.find((x) => x.key === k);
+      if (g && g.asks.length) out.push({ g, a: g.asks[0] });
+    }
+    if (!out.length && groups[0]) {
+      for (const a of groups[0].asks.slice(0, 4)) out.push({ g: groups[0], a });
+    }
+    return out;
+  }, [groups]);
+
   return (
     <div className={`trydeck${open ? '' : ' folded'}`} aria-label="ask this model from the deck">
+      {!browseAll ? (
+        <div className="trystarters">
+          <div className="trydecklist">
+            {starters.map(({ g, a }) => (
+              <button
+                key={`${g.key}-${a.q}`}
+                type="button"
+                className="consolepromptchip trydeckask"
+                disabled={busy}
+                onClick={() => ask(g, a)}
+              >
+                {a.q}
+              </button>
+            ))}
+          </div>
+          <div className="trystarters-foot">
+            <button
+              type="button"
+              className="trystarters-more"
+              onClick={() => { setOpen(true); setBrowseAll(true); }}
+            >
+              Browse all {groups.length} categories ({total} prompts) →
+            </button>
+          </div>
+        </div>
+      ) : (
+      <>
       <div className="trydeckhead">
         <Tip label={open ? 'fold the deck away: the thread gets the room' : 'open the deck'}><button type="button" className="trydeckfold" aria-expanded={open} aria-controls="trydeckbody" onClick={toggle}
          >
           <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
-          <span className="trydecktitle">Ask from the deck</span>
+          <span className="trydecktitle">Prompt deck</span>
         </button></Tip>
         <span className="trydecknote">
           {!open ? (seenAny
-            ? <>this chat, first move as wanted: {LEVELS.filter((l) => tally[l.key].n > 0).map((l) => <span key={l.key} className={`lvl-${l.key}`}><i aria-hidden="true">{l.mark}</i> <b>{tally[l.key].ok}/{tally[l.key].n}</b>{' '}</span>)}</>
-            : `${total} asks in ${groups.length} kinds`)
+            ? <>this chat: {LEVELS.filter((l) => tally[l.key].n > 0).map((l) => <span key={l.key} className={`lvl-${l.key}`}><i aria-hidden="true">{l.mark}</i> <b>{tally[l.key].ok}/{tally[l.key].n}</b>{' '}</span>)}</>
+            : `${total} prompts in ${groups.length} categories`)
           : checked && loaded
-            ? `${total} asks, read against ${loaded.run}’s ${loaded.questions.toLocaleString()} lesson questions`
-            : doc === null ? 'reading the deck…'
-              : !loaded ? 'the deck’s readings are not built: python -m thorp.try_asks build <run>'
-                : `readings are of ${loaded.run}’s lessons, not this model’s`}
+            ? `${total} prompts across ${groups.length} categories`
+            : doc === null ? 'loading prompts…'
+              : `${total} prompts across ${groups.length} categories`}
         </span>
-        <button type="button" className="consolbtn" onClick={surprise} disabled={busy || !checked}
-          title="ask one she never read, picked at random">a new one</button>
+        <button type="button" className="consolbtn" onClick={() => setBrowseAll(false)}>fewer</button>
+        {checked ? (
+          <button type="button" className="consolbtn" onClick={surprise} disabled={busy}
+            title="ask one she never read, picked at random">random</button>
+        ) : null}
       </div>
 
       <div className="trydeckbody" id="trydeckbody" hidden={!open}>
@@ -233,6 +277,8 @@ export default function TryDeck({ run, busy, tally, onAsk, publicEdition }: {
         </div>
       ) : null}
       </div>
+      </>
+      )}
     </div>
   );
 }
