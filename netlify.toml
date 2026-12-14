@@ -1,5 +1,5 @@
 [build]
-  command = "PUBLIC_EDITION=1 pnpm exec astro build"
+  command = "PUBLIC_EDITION=1 pnpm run build"
   publish = "dist-public"
 
 [build.environment]
@@ -14,6 +14,16 @@
   from = "/library/images/"
   to = "/library"
   status = 301
+
+[[redirects]]
+  from = "/install.sh"
+  to = "https://github.com/Nothing-up/factory/releases/latest/download/install.sh"
+  status = 302
+
+[[redirects]]
+  from = "/install.ps1"
+  to = "https://github.com/Nothing-up/factory/releases/latest/download/install.ps1"
+  status = 302
 
 [[redirects]]
   from = "/api/*"

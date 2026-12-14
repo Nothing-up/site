@@ -13,8 +13,16 @@ import { SLEEPER_DISCOVERIES as DB } from '@/lib/discoveryPaths';
 import { AXES, axisBySlug, discoveriesIn, oursIn, slugOf, type MapAxis, type OurWork } from '@/lib/fieldMap';
 import { byWaypoint, tricksIn } from '@/lib/fieldTricks';
 import { CHARTER_ROWS, bearingOf } from '@/lib/charterResearch';
-import { charterParamHref } from '@/scripts/views/expeditions';
 import { CHIP_TABS } from '@/lib/chipResearch';
+
+const CHARTER_GROUP_SLUG: Record<string, string> = {
+  fleet: 'fleet', ship: 'ship', tokeniser: 'tokeniser', reads: 'reads',
+  scaffold: 'scaffold', training: 'training', leg: 'return-leg', bar: 'bar',
+};
+const charterParamHref = (key: string): string => {
+  const slug = CHARTER_GROUP_SLUG[String(key).split('.')[0]] || '';
+  return `/expeditions/charter/${slug}#param-${encodeURIComponent(String(key).replace(/[^a-z0-9-]/gi, '-'))}`;
+};
 
 const axisHref = (a: MapAxis): string => `${DB}/${a.slug}`;
 const otherAxis = (a: MapAxis): MapAxis => AXES.find((x) => x.key !== a.key) as MapAxis;

@@ -28,15 +28,25 @@ const CONTENT = new Set<string>([
   'library',
 ]);
 
-/** Optional Tauri v2 Desktop loopback bridge injected via initialization_script (`0.2`+). */
+/** Optional Tauri v2 Desktop loopback bridge injected via initialization_script. */
 export interface DesktopBridge {
   apiBase?: string;
   token?: string;
+  platform?: string;
 }
 
 export function desktopBridge(): DesktopBridge | null {
   if (typeof window === 'undefined') return null;
-  return (window as unknown as { __THORP_DESKTOP__?: DesktopBridge }).__THORP_DESKTOP__ ?? null;
+  const w = window as unknown as {
+    __NOTHINGUP_DESKTOP__?: DesktopBridge;
+    __THORP_DESKTOP__?: DesktopBridge;
+  };
+  return w.__NOTHINGUP_DESKTOP__ ?? w.__THORP_DESKTOP__ ?? null;
+}
+
+export function desktopAuthHeaders(): Record<string, string> {
+  const token = desktopBridge()?.token;
+  return token ? { 'X-NothingUp-Token': token } : {};
 }
 
 /** A git-authoritative endpoint reads its committed file; every other one goes to the API (or local Tauri daemon). */
@@ -145,7 +155,7 @@ export async function fromSnapshot(url: string, why: string | null, signal?: Abo
 /** The raw text of a 2xx answer, for the caller that wants to compare it before it parses (useApi). A GET of a read in
  *  lib/snapshot.ts that fails falls back to the build's dated copy, when there is one. */
 async function requestText(method: 'GET' | 'POST', url: string, body: unknown, opt: Options): Promise<{ text: string; status: number; cache: CacheNote | null }> {
-  const headers: Record<string, string> = { ...opt.headers };
+  const headers: Record<string, string> = { ...desktopAuthHeaders(), ...opt.headers };
   const init: RequestInit = { method, headers, signal: opt.signal, credentials: opt.credentials };
   if (method === 'POST') {
     headers['content-type'] = 'application/json';

@@ -6,6 +6,8 @@ import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 import postBuild from './scripts/post-build.mjs';
 import { syncBook } from './scripts/sync-book.mjs';
+import { buildAllGames } from './scripts/build-games.mjs';
+import { retiredRedirectPlugin } from './scripts/redirects.mjs';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 
 syncBook();
@@ -67,44 +69,7 @@ const BROWSER_MODELS = (() => {
   } catch { return []; }
 })();
 
-// Dev-server 301 redirects for retired /orbitals/* and /masaq/* URLs (mirrors public/_redirects for Netlify).
-const retiredOrbitalRedirects = {
-  name: 'retired-orbital-redirects',
-  configureServer(server) {
-    server.middlewares.use((req, res, next) => {
-      if (!req.url || (req.method !== 'GET' && req.method !== 'HEAD')) return next();
-      const [rawPath, qs] = req.url.split('?');
-      const p = rawPath.replace(/\/+$/, '') || '/';
-      const suffix = qs ? `?${qs}` : '';
-      let target = null;
-      if (p === '/muse') target = '/settings/privacy';
-      else if (p === '/provider-chamber') target = '/partners/compute';
-      else if (p === '/orbitals') target = '/';
-      else if (p === '/sleeper-service/discoveries' || p.startsWith('/sleeper-service/discoveries/')) target = p.replace(/^\/sleeper-service\/discoveries/, '/library/discoveries');
-      else if (p === '/discoveries' || p.startsWith('/discoveries/')) target = p.replace(/^\/discoveries/, '/library/discoveries');
-      else if (p === '/sleeper-service' || p.startsWith('/sleeper-service/')) target = p.replace(/^\/sleeper-service/, '/library/museum');
-      else if (p === '/orbitals/sleeper-service' || p.startsWith('/orbitals/sleeper-service/')) target = p.replace(/^\/orbitals\/sleeper-service/, '/library/museum');
-      else if (p === '/orbitals/network' || p === '/orbitals/network/desk' || p === '/orbitals/masaq/network' || p === '/orbitals/masaq/network/desk') target = '/press/desk';
-      else if (p === '/library/lab') target = '/library';
-      else if (p === '/writings' || p.startsWith('/writings/') || p === '/new-here/warfare' || p === '/orbitals/network/writings' || p === '/orbitals/masaq/network/writings') target = '/book';
-      else if (p === '/orbitals/hub' || p.startsWith('/orbitals/hub/')) target = p.replace(/^\/orbitals\/hub/, '/open-source');
-      else if (p === '/orbitals/masaq/hub' || p.startsWith('/orbitals/masaq/hub/')) target = p.replace(/^\/orbitals\/masaq\/hub/, '/open-source');
-      else if (p === '/orbitals/masaq/market' || p.startsWith('/orbitals/masaq/market/')) target = p.replace(/^\/orbitals\/masaq\/market/, '/market');
-      else if (p === '/orbitals/masaq/press') target = '/press/insights';
-      else if (p === '/orbitals/masaq/countries' || p === '/orbitals/masaq/factions') target = '/countries/directory';
-      else if (p === '/orbitals/masaq' || p.startsWith('/orbitals/masaq/')) target = p.replace(/^\/orbitals\/masaq/, '/countries');
-      else if (p === '/orbitals/masaq-reach' || p.startsWith('/orbitals/masaq-reach/')) target = p.replace(/^\/orbitals\/masaq-reach/, '/countries');
-      else if (p === '/masaq' || p.startsWith('/masaq/')) target = p.replace(/^\/masaq/, '/countries');
-      if (target) {
-        res.statusCode = 301;
-        res.setHeader('Location', target + suffix);
-        res.end();
-        return;
-      }
-      next();
-    });
-  },
-};
+const retiredOrbitalRedirects = retiredRedirectPlugin();
 
 const SITE = (process.env.SITE_URL || 'https://nothingup.org').replace(/\/+$/, '');
 
@@ -114,7 +79,17 @@ export default defineConfig({
   build: { assets: 'assets' },
   devToolbar: { enabled: false },
   server: { port: 4321 },
-  integrations: [react(), postBuild()],
+  integrations: [
+    react(),
+    {
+      name: 'nothingup-build-games',
+      hooks: {
+        'astro:build:start': async () => { await buildAllGames(); },
+        'astro:server:start': async () => { await buildAllGames({ dev: true }); },
+      },
+    },
+    postBuild(),
+  ],
   vite: {
     plugins: [retiredOrbitalRedirects, libraryBranchShell, tailwindcss()],
     define: {
