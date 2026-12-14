@@ -3933,7 +3933,7 @@ main:has(.records) { padding-bottom: 0; }
   letter-spacing: .04em;
 }
 .sitefooter a:hover { color: var(--accent); }
-.sitefooter-places { flex: 1 0 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; max-width: 920px; margin: 0 auto 6px; }
+.sitefooter-places { display: contents; }
 
 /* The record's own page (20 November): the book's front page is the three cards; each card opens this page at
    /leaderboard/records/<id>. The article is the kit's .bay; the page adds the way back, the next record, and the

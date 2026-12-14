@@ -136,7 +136,7 @@ const breadcrumbLd = PUBLIC_EDITION && site && trail.length >= 2
         <footer class="sitefooter">
           {/* every public place, one line (2 December, the UI audit's fix 4: the footer was Licensing and GitHub only) */}
           {footerPlaces && (
-            <nav class="sitefooter-places" aria-label="Every place">
+            <nav class="sitefooter-places" aria-label="Footer navigation">
               {FOOTER_PLACES.map(([href, label]) => <a href={href}>{label}</a>)}
             </nav>
           )}

@@ -3,8 +3,6 @@
 // static pages read this file, so a section's tabs cannot drift from page to page (UI.md,
 // "Navigation"). Pure logic only: no DOM, no React.
 
-import { PUBLIC_EDITION } from './edition';
-
 export type MainKey = 'places' | 'factory' | 'library' | 'countries' | 'book' | 'leaderboard' | 'newhere' | 'culture' | 'expeditions';
 
 export interface MainTab {
@@ -58,25 +56,12 @@ export const MAIN_TABS: MainTab[] = [
   { key: 'leaderboard', label: 'Leaderboard', href: '/leaderboard', title: 'the Ned Kelly world records', match: ['/leaderboard'] },
 ];
 
-/** Every place, for the site footer (2 December, the UI audit's fix 4), in the order a newcomer meets them. Ends of
- *  Invention is the dashboard's only (lib/edition.ts leaves it out of the public site). */
+/** Compact footer links for key pages not already in the top header. */
 export const FOOTER_PLACES: readonly [string, string][] = [
-  ['/purpose', 'The Charter'],
-  ['/factory', 'The Factory'],
+  ['/purpose', 'Charter'],
   ['/new-here', 'New here'],
-  ['/new-here/training', 'The Training'],
-  ['/book', 'The book'],
-  ['/countries', 'Countries & Labs'],
-  ['/open-source', 'Open source'],
-  ['/market', 'The compute market'],
-  ['/library', 'The Library'],
-  ['/library/discoveries', 'Discoveries'],
-  ['/library/museum', 'The Museum'],
-  ['/leaderboard', 'Leaderboard'],
-  ['/press', 'Press pack'],
-  ['/press/desk', 'Press desk'],
+  ['/press', 'Press'],
   ['/writings', 'Writings'],
-  ...(PUBLIC_EDITION ? [] : [['/ends-of-invention', 'The Yard'] as [string, string]]),
 ];
 
 /** A path as the router reads it: no query, no leading hash, no trailing slash. */
