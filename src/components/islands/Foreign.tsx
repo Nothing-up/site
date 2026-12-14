@@ -78,7 +78,7 @@ function Foreign() {
     <div {...sectionProps('foreign')}>
       <SectionNav />
       <h1>
-        <Tip label={band ? `back to Masaq' Reach's ${band.name} band` : "back to Masaq' Reach"}><a className={crumbCls('back')} href={band ? `/orbitals/masaq/models/${band.key}` : '/orbitals/masaq/models'}>← {band ? band.name : "Masaq' Reach"}</a></Tip>{' '}
+        <Tip label={band ? `back to ${band.name} models` : 'back to tracked models'}><a className={crumbCls('back')} href={band ? `/countries/models/${band.key}` : '/countries/models'}>← {band ? band.name : 'Models'}</a></Tip>{' '}
         <span>{d?.label || key || 'foreign ship'}</span>{' '}
         <span className="q">
           {d ? (

@@ -221,7 +221,7 @@ function ComputePartners() {
             </li>
             <li>
               <b>Provider Chamber Governance:</b> Verified GPU hours earn quadratic voting credits in{' '}
-              <a href="/orbitals/masaq/market">Masaq&apos;s Reach</a> &amp; the Provider Chamber
+              <a href="/market">the Compute Market</a> &amp; the Provider Chamber
             </li>
           </ul>
         </section>

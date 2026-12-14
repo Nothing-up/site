@@ -84,13 +84,15 @@ test('every static Astro page outside the allowlist resolves to a valid breadcru
 
 test('every dropdown menu href resolves to a valid trail with no broken fallbacks', () => {
   const sampleRoutes = [
-    '/orbitals/masaq',
-    '/orbitals/masaq/au/models',
-    '/orbitals/masaq/au/labs',
-    '/orbitals/hub',
+    '/countries',
+    '/countries/au/models',
+    '/countries/au/labs',
+    '/open-source',
+    '/market',
     '/factory',
     '/press',
     '/press/desk',
+    '/press/insights',
     '/writings',
     '/sleeper-service',
     '/ends-of-invention',
@@ -114,14 +116,14 @@ test('every dropdown menu href resolves to a valid trail with no broken fallback
   }
 });
 
-test('regressions: Masaq Reach, Spain, New here, Library, and Games trails', () => {
-  // /orbitals/masaq/vendors keeps Masaq' Reach + section switcher
-  const vendors = crumbsFor('/orbitals/masaq/vendors', false);
+test('regressions: Countries, Open source, Market, Spain, New here, Library, and Games trails', () => {
+  // /countries/vendors (and legacy /orbitals/masaq/vendors) keeps Countries + section switcher
+  const vendors = crumbsFor('/countries/vendors', false);
   assert.deepEqual(
     vendors.map((c) => c.label),
-    ['Home', 'Culture', "Masaq' Reach", 'The layer above'],
+    ['Home', 'Countries', 'The layer above'],
   );
-  assert.ok(vendors[3].menu?.length, 'vendors crumb should carry reachSections menu');
+  assert.ok(vendors[2].menu?.length, 'vendors crumb should carry reachSections menu');
 
   // Standalone Factory (/factory) and legacy /ends-of-invention/factory resolve cleanly
   assert.deepEqual(
@@ -164,37 +166,40 @@ test('regressions: Masaq Reach, Spain, New here, Library, and Games trails', () 
     ['Home', 'Press', 'The press desk'],
   );
 
-  // /orbitals/masaq/au/education is a country tab, not a Lab/House
-  const edu = crumbsFor('/orbitals/masaq/au/education', false);
+  // /countries/au/education (and legacy /orbitals/masaq/au/education) is a country tab, not a Lab
+  const edu = crumbsFor('/countries/au/education', false);
   assert.deepEqual(
     edu.map((c) => c.label),
-    ['Home', 'Culture', "Masaq' Reach", 'Australia', 'Universities & schools'],
+    ['Home', 'Countries', 'Australia', 'Universities & schools'],
   );
 
-  // /orbitals/masaq/market keeps Masaq' Reach icon and menu
-  const market = crumbsFor('/orbitals/masaq/market', false);
-  assert.equal(market[2].icon, '/places/masaq.svg');
-  assert.ok(market[2].menu?.length, "Masaq' Reach crumb on market page should keep its menu");
+  // /market (and legacy /orbitals/masaq/market) resolves cleanly with switcher menu
+  const market = crumbsFor('/market', false);
+  assert.deepEqual(
+    market.map((c) => c.label),
+    ['Home', 'Compute market'],
+  );
+  assert.ok(market[1].menu?.length, 'Compute market crumb should carry switcher menu');
 
-  // /orbitals/masaq-reach does not duplicate Home › Culture
+  // Legacy /orbitals/masaq-reach resolves cleanly to Home › Countries
   const alias = crumbsFor('/orbitals/masaq-reach', false);
   assert.deepEqual(
     alias.map((c) => c.label),
-    ['Home', 'Culture', "Masaq' Reach"],
+    ['Home', 'Countries'],
   );
 
-  // /orbitals/masaq/au/models mirrors URL with country switcher then section switcher, and Spain is in countryMenu
-  const auModels = crumbsFor('/orbitals/masaq/au/models', false);
+  // /countries/au/models mirrors URL with country switcher then section switcher, and Spain is in countryMenu
+  const auModels = crumbsFor('/countries/au/models', false);
   assert.deepEqual(
     auModels.map((c) => c.label),
-    ['Home', 'Culture', "Masaq' Reach", 'Australia', 'Models'],
+    ['Home', 'Countries', 'Australia', 'Models'],
   );
   assert.ok(
-    auModels[3].menu?.some((m) => m.href === '/orbitals/masaq/es/models' && m.label === 'Spain'),
+    auModels[2].menu?.some((m) => m.href === '/countries/es/models' && m.label === 'Spain'),
     'Spain should be selectable from countryMenu',
   );
   assert.ok(
-    auModels[4].menu?.some((m) => m.href === '/orbitals/masaq/au/research'),
+    auModels[3].menu?.some((m) => m.href === '/countries/au/research'),
     'Models crumb should open reachSections for Australia',
   );
 
@@ -221,6 +226,7 @@ test('PUBLIC_EDITION never leaks private paths in crumbs or dropdown menus', () 
     '/ends-of-invention/liberty-machine',
     '/ends-of-invention/factory-x',
     '/admin/settings',
+    '/countries/au/education',
     '/orbitals/masaq/au/education',
     '/sleeper-service/discoveries',
     '/ships/7m',
@@ -244,7 +250,9 @@ test('PUBLIC_EDITION never leaks private paths in crumbs or dropdown menus', () 
     '/research',
     '/library/wings/evil',
     '/sleeper-service',
-    '/orbitals/masaq/au/models',
+    '/countries/au/models',
+    '/open-source',
+    '/market',
     '/new-here/training/nature',
     '/play/drake',
     '/decisions',

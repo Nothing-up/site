@@ -14,7 +14,7 @@ const others = GAMES.filter((g) => g.id !== 'masaq-risk');
     <h1 class="sr-only">Sovereign Australia</h1>
     <MasaqRiskPage client:only="react" />
     <p class="more">
-      More games: {others.map((g, i) => <>{i ? ' · ' : ''}<a href={g.href}>{g.title}</a></>)} · <a href="/play">All games</a> · <a href="/orbitals/masaq/factions">Masaq’ Reach chart</a> · <a href="/orbitals/masaq/press">Press &amp; Story Insights</a> · <a href="https://github.com/Nothing-up/reach-data" target="_blank" rel="noreferrer">Open Reach Data ↗</a>
+      More games: {others.map((g, i) => <>{i ? ' · ' : ''}<a href={g.href}>{g.title}</a></>)} · <a href="/play">All games</a> · <a href="/countries/directory">World AI chart</a> · <a href="/press/insights">Press &amp; Story Insights</a> · <a href="https://github.com/Nothing-up/reach-data" target="_blank" rel="noreferrer">Open Reach Data ↗</a>
     </p>
   </main>
 </Layout>

@@ -116,13 +116,13 @@ function ForumPage() {
   const { data: R, error: reachError } = useReach();
   const path = (route.split('?')[0].replace(/^#/, '') || '/').replace(/\/+$/, '') || '/';
   const parts = path.split('/').filter(Boolean);
-  // /orbitals/masaq/forum/<key>, its views /meetings and /trade (21 November), and the index at /orbitals/masaq/forum
-  const isForum = parts[0] === 'orbitals' && parts[1] === 'masaq' && parts[2] === 'forum'
-    && (parts.length === 4 || (parts.length === 5 && (VIEWS as readonly string[]).includes(parts[4])));
-  const key = isForum ? parts[3] : '';
-  const view: ForumView = isForum && parts.length === 5 ? (parts[4] as ForumView) : 'overview';
-  const viewHref = (k: string, v: ForumView): string => `/orbitals/masaq/forum/${encodeURIComponent(k)}${v === 'overview' ? '' : `/${v}`}`;
-  // the model counts beside the members: the Reach's ladder, mapped house -> country the way the Labs view does
+  // /countries/forum/<key> (and legacy /orbitals/masaq/forum/<key>), plus /meetings and /trade views
+  const forumAt = parts[0] === 'countries' && parts[1] === 'forum' ? 2 : parts[0] === 'orbitals' && parts[1] === 'masaq' && parts[2] === 'forum' ? 3 : -1;
+  const fsub = forumAt >= 0 ? parts.slice(forumAt) : [];
+  const isForum = forumAt >= 0 && (fsub.length === 1 || (fsub.length === 2 && (VIEWS as readonly string[]).includes(fsub[1])));
+  const key = isForum ? fsub[0] : '';
+  const view: ForumView = isForum && fsub.length === 2 ? (fsub[1] as ForumView) : 'overview';
+  const viewHref = (k: string, v: ForumView): string => `/countries/forum/${encodeURIComponent(k)}${v === 'overview' ? '' : `/${v}`}`;
   const labs = useApi<LabsData>('/api/labs', 60000, true);
   const ladder = useApi<LadderData>('/api/ladder', 15000, true);
   const labCountry = useMemo<Record<string, string>>(
@@ -131,7 +131,7 @@ function ForumPage() {
   );
   const modelsIn = (cc: string): number => (ladder.data ? foreignCountryHtml(ladder.data, cc, labCountry, null, []).count : 0);
 
-  if (parts[0] !== 'orbitals' || parts[1] !== 'masaq' || parts[2] !== 'forum') return null;
+  if (forumAt < 0) return null;
   if (reachError) return <div className="section active"><p className={emptyCls()}>the forums could not be read: {reachError}</p></div>;
   if (!R) return <div className="section active"><p className="note labnote">reading the forums…</p></div>;
 
@@ -154,7 +154,7 @@ function ForumPage() {
   if (isForum && !current) {
     return (
       <div className="section active" id="forum">
-        <p className={emptyCls()}><a href="/orbitals/masaq/forum">the forums →</a> no forum is called {key}.</p>
+        <p className={emptyCls()}><a href="/countries/forum">all forums →</a> no forum is called {key}.</p>
       </div>
     );
   }
@@ -184,19 +184,19 @@ function ForumPage() {
     return (
       <div className="section active" id="forum">
         <h1>
-          <a className={crumbCls('back')} href="/orbitals/masaq">← Masaq&apos; Reach</a>{' '}
-          The forums{' '}
-          <span className="q">the groupings the factions sit in, one page each: the overview, and the AI trade within it — chips, models, data centres and energy</span>
+          <a className={crumbCls('back')} href="/countries">← Countries</a>{' '}
+          Forums &amp; blocs{' '}
+          <span className="q">economic groupings, one page each: overview and AI trade — chips, models, data centres and energy</span>
         </h1>
         {forumTabs}
         <div className="forumindex" role="group" aria-label="the forums">
           {groups.map((g) => (
-            <Tip key={g.key} label={g.full}><a className={cardCls(true, 'card forumidea')} href={`/orbitals/masaq/forum/${encodeURIComponent(g.key)}`}>
+            <Tip key={g.key} label={g.full}><a className={cardCls(true, 'card forumidea')} href={`/countries/forum/${encodeURIComponent(g.key)}`}>
               <img className="forumart" src={artSrc(`masaq-group-${g.key}`)} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} />
               <div className="forumideabody">
                 <h2>{g.name}</h2>
                 <p>{g.about}</p>
-                <span className="s">{g.key === 'unaligned' ? 'Israel and the Hub' : `${g.members.length} factions`} · open →</span>
+                <span className="s">{g.key === 'unaligned' ? 'Israel and Open source' : `${g.members.length} countries`} · open →</span>
               </div>
             </a></Tip>
           ))}
@@ -221,7 +221,7 @@ function ForumPage() {
         const claimed = new Set(HUB_CATEGORIES.flatMap((c) => c.houses));
         const other = hubHouses.filter((h) => !claimed.has(h.key));
         const hubRow = (h: HubHouse) => {
-          const href = h.external ? h.site || '#' : `/orbitals/hub/${encodeURIComponent(h.key)}`;
+          const href = h.external ? h.site || '#' : `/open-source/${encodeURIComponent(h.key)}`;
           return (
             <div key={h.key} className="hubrow">
               <img className="hubthumb" src={artSrc(h.art)} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} />
@@ -234,8 +234,8 @@ function ForumPage() {
         return (
           <section className="forumtrade hubsection">
             <h2 className="band labgroup">
-              The Hub <span className="q">the houses that belong to no one faction, in their own categories under the unaligned — what they do for the open fleet</span>
-              <span className="s">· {plural(hubHouses.length, 'house', 'houses')}</span>
+              Open source <span className="q">cross-border organisations that belong to no single country, by what they build for open AI</span>
+              <span className="s">· {plural(hubHouses.length, 'org', 'orgs')}</span>
             </h2>
             {HUB_CATEGORIES.map((c) => {
               const houses = c.houses.map((k) => hubHouses.find((h) => h.key === k)).filter((h): h is HubHouse => !!h);
@@ -260,7 +260,7 @@ function ForumPage() {
   return (
     <div className="section active" id="forum">
       <h1>
-        <a className={crumbCls('back')} href="/orbitals/masaq">← Masaq&apos; Reach</a>{' '}
+        <a className={crumbCls('back')} href="/countries">← Countries</a>{' '}
         {current?.name}{' '}
         <span className="q">{current?.full}</span>
       </h1>
@@ -288,12 +288,12 @@ function ForumPage() {
           <p className="forumoverview">{t.overview}</p>
           <div className="forumflags" role="group" aria-label="the forum's factions">
             {members.map((cc) => (HAS_PAGE.has(cc) ? (
-              <Tip key={cc} label={`${nameOf(cc)}'s labs in the Reach`}><a className="forumflag" href={`/orbitals/masaq/${encodeURIComponent(cc)}/labs`}>
+              <Tip key={cc} label={`${nameOf(cc)}'s AI labs`}><a className="forumflag" href={`/countries/${encodeURIComponent(cc)}/labs`}>
                 <img className="flag" src={flag(cc)} alt="" loading="lazy" />
                 {nameOf(cc)}
               </a></Tip>
             ) : (
-              <span key={cc} className="forumflag" title={`${nameOf(cc)}: no faction page in the Reach yet`}>
+              <span key={cc} className="forumflag" title={`${nameOf(cc)}: no country page yet`}>
                 <img className="flag" src={flag(cc)} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} />
                 {nameOf(cc)}
               </span>
@@ -359,15 +359,15 @@ function ForumPage() {
           <div key={r.cc} className={`traderow${s.key === 'energy' ? ' energyrow' : ''}`}>
             <img className="flag" src={flag(r.cc)} alt="" loading="lazy" />
             {HAS_PAGE.has(r.cc)
-              ? <a className="traderoy" href={`/orbitals/masaq/${encodeURIComponent(r.cc)}/labs`}>{nameOf(r.cc)}</a>
+              ? <a className="traderoy" href={`/countries/${encodeURIComponent(r.cc)}/labs`}>{nameOf(r.cc)}</a>
               : <span className="traderoy">{nameOf(r.cc)}</span>}
             <span className="tradenote">
               {r.note}<RowSources src={r.src} />
               {s.key === 'energy' ? <EnergyMix mix={FACETS.countries[r.cc]?.energy} /> : null}
             </span>
             {s.key === 'models' ? (HAS_PAGE.has(r.cc) ? (
-              <Tip label={`${nameOf(r.cc)}'s models in the Reach`}><a className="trademodels" href={`/orbitals/masaq/${encodeURIComponent(r.cc)}/models`}>
-                {ladder.data ? (modelsIn(r.cc) ? `${modelsIn(r.cc)} in the Reach` : 'none read yet') : '…'}
+              <Tip label={`${nameOf(r.cc)}'s models`}><a className="trademodels" href={`/countries/${encodeURIComponent(r.cc)}/models`}>
+                {ladder.data ? (modelsIn(r.cc) ? `${modelsIn(r.cc)} tracked` : 'none read yet') : '…'}
               </a></Tip>
             ) : <span className="trademodels">none read yet</span>) : s.key === 'datacentres' ? (
               <span className="tradenumber" title="installed data-centre power, generalised">≈ {FACETS.countries[r.cc]?.dc_gw ?? '–'} GW</span>
@@ -422,7 +422,7 @@ function ForumPage() {
       </>) : null}
 
       <p className="note labnote">
-        The factions, with the contact readings, are at <a href="/orbitals/masaq">the factions →</a>; the press desk is at <a href="/press/desk">the press desk →</a>, the museum is at <a href="/sleeper-service">Sleeper Service →</a>, and the Hub's own orbital is <a href="/orbitals/hub">the Hub →</a>.
+        All countries and labs are at <a href="/countries">Countries &amp; Labs →</a>; the press desk is at <a href="/press/desk">the press desk →</a>, the museum is at <a href="/sleeper-service">Sleeper Service →</a>, and cross-border open-source collectives are at <a href="/open-source">Open source →</a>.
       </p>
     </div>
   );

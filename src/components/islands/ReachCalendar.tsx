@@ -54,7 +54,7 @@ function heldEvents(): Ev[] {
     const { month, day } = firstDay(kicker, year);
     out.push({
       grouping, year, month, day, when: kicker.split('·')[0].trim(), title, place: (kicker.split('·')[1] || '').trim(),
-      href: `/orbitals/masaq/forum/${grouping}/meetings#${year}`, held: true, pandemic,
+      href: `/countries/forum/${grouping}/meetings#${year}`, held: true, pandemic,
     });
   };
   for (const m of apec.past || []) meet('apec', m.year, m.kicker, m.title, m.pandemic);
@@ -63,7 +63,7 @@ function heldEvents(): Ev[] {
   const forums = (MEETINGS as { forums: Record<string, { meetings: { year: number; kicker: string; title: string; pandemic?: boolean }[] }> }).forums;
   for (const [g, f] of Object.entries(forums)) for (const m of f.meetings) meet(g, m.year, m.kicker, m.title, m.pandemic);
   // the Shenzhen week opens without a fragment: its address is the Meetings tab itself
-  return out.map((e) => (e.grouping === 'apec' && e.year === 2026 ? { ...e, href: '/orbitals/masaq/forum/apec/meetings' } : e));
+  return out.map((e) => (e.grouping === 'apec' && e.year === 2026 ? { ...e, href: '/countries/forum/apec/meetings' } : e));
 }
 
 function upcomingEvents(): Ev[] {
@@ -73,7 +73,7 @@ function upcomingEvents(): Ev[] {
     const when = d ? `${d} ${MONTH_LABEL[mo - 1]} ${y}` : mo ? `${MONTH_LABEL[mo - 1]} ${y}` : String(y);
     return {
       grouping: e.grouping, year: y, month: mo || 12, day: d || 31, when, title: e.title, place: e.place || '',
-      href: `/orbitals/masaq/forum/${e.grouping}`, held: false, status: e.status, note: e.note, src: e.src,
+      href: `/countries/forum/${e.grouping}`, held: false, status: e.status, note: e.note, src: e.src,
     };
   });
 }
@@ -102,7 +102,7 @@ function conferenceEvents(): Ev[] {
       external: true,
       country: e.country || undefined,
       groupLabel: e.track ? `AI · ${e.track}` : 'AI Conference',
-      groupHref: e.country ? `/orbitals/masaq/${encodeURIComponent(e.country)}/labs` : e.href,
+      groupHref: e.country ? `/countries/${encodeURIComponent(e.country)}/labs` : e.href,
     };
   });
 }
@@ -127,7 +127,7 @@ export default function ReachCalendar() {
       <span className="rcdate">{e.when}</span>
       <a
         className="rcgroup"
-        href={e.groupHref || `/orbitals/masaq/forum/${e.grouping}`}
+        href={e.groupHref || `/countries/forum/${e.grouping}`}
         {...(e.external && !e.country ? { target: '_blank', rel: 'noreferrer' } : {})}
       >
         {e.country ? <img className="flag" src={`/flags/${encodeURIComponent(e.country)}.svg`} alt="" loading="lazy" style={{ width: 15, height: 10, marginInlineEnd: 5, verticalAlign: '-1px' }} /> : null}

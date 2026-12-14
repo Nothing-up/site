@@ -128,12 +128,12 @@ function Harbours() {
     if (masaq) {
       const rest = masaq[1] ? '/' + masaq[1] : '';
       const next = rest === '/research'
-        ? '/orbitals/masaq/research'
+        ? '/countries/research'
         : rest.startsWith('/ships')
-          ? '/orbitals/masaq/models' + rest.replace(/^\/ships/, '')
+          ? '/countries/models' + rest.replace(/^\/ships/, '')
           : /^\/(edge|robotics|mobile|on-premise|cloud|xsmall|small|medium|large)$/.test(rest)
-            ? `/orbitals/masaq/models/${resolveBandKey(rest.slice(1)) || rest.slice(1)}`
-            : '/orbitals/masaq';
+            ? `/countries/models/${resolveBandKey(rest.slice(1)) || rest.slice(1)}`
+            : '/countries';
       location.replace(next + location.search);
       return;
     }

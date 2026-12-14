@@ -107,12 +107,11 @@ const CULTURE_BOOKS: {
 
 // what the site borrows, and where it comes from: a row each (`theirs` is HTML only to set a book's title in italics)
 const BORROWED: { ours: string; href: string; theirs: string }[] = [
-  { ours: 'The Culture', href: '/orbitals/masaq', theirs: 'the civilisation of Banks’ Culture novels, from <i>Consider Phlebas</i> (1987) to <i>The Hydrogen Sonata</i> (2012)' },
-  { ours: "Masaq' Reach", href: '/orbitals/masaq', theirs: 'Masaq’ Orbital, the ring world of <i>Look to Windward</i>' },
-  { ours: 'The Hub', href: '/orbitals/hub', theirs: 'the Hub, the Mind that runs Masaq’ Orbital' },
+  { ours: 'Countries & Labs', href: '/countries', theirs: 'formerly Masaq’ Reach, inspired by Masaq’ Orbital of <i>Look to Windward</i>' },
+  { ours: 'Open Source', href: '/open-source', theirs: 'formerly The Hub, inspired by the Mind that runs Masaq’ Orbital' },
   { ours: 'Sleeper Service', href: '/sleeper-service', theirs: 'the ship of that name in <i>Excession</i>, which keeps its own gallery' },
-  { ours: 'Contact', href: '/orbitals/masaq/factions', theirs: 'the Culture’s section that meets other civilisations' },
-  { ours: 'So Much for Subtlety', href: '/orbitals/masaq/market', theirs: 'named in the manner of the Culture’s ships, whose names are dry jokes' },
+  { ours: 'Contact', href: '/countries/directory', theirs: 'the Culture’s section that meets other civilisations' },
+  { ours: 'Compute & AI Market', href: '/market', theirs: 'formerly So Much for Subtlety, named in the manner of the Culture’s ships' },
   { ours: 'The Factory', href: '/factory', theirs: 'our open shipyard for building and checking models' },
   { ours: 'Mind', href: '/book/read', theirs: 'Banks’ word for the intelligences that run his ships and habitats; the book uses it instead of “AI”' },
 ];
@@ -142,8 +141,8 @@ const COMPASS: { article: string; title: string; echo: string }[] = [
           so, more importantly, is the moral compass under our charter.
         </p>
         <div class="newhereacts">
-          <a class={btnCls('default')} href="/orbitals/masaq">Enter Masaq' Reach</a>
-          <a class={btnCls('outline')} href="/orbitals/hub">The Hub</a>
+          <a class={btnCls('default')} href="/countries">Countries &amp; Labs</a>
+          <a class={btnCls('outline')} href="/open-source">Open source</a>
           <a class={btnCls('outline')} href="/sleeper-service">The museum</a>
         </div>
       </section>

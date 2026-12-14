@@ -299,8 +299,8 @@ export default function MarketFlow() {
           totals are not the $279.3bn above.
         </p>
         <div className="marketacts">
-          <a className="marketflowlink" href="/orbitals/masaq/market/regulated">The regulated country estimates →</a>
-          <a className="marketflowlink" href="/orbitals/masaq">The factions →</a>
+          <a className="marketflowlink" href="/market/regulated">The regulated country estimates →</a>
+          <a className="marketflowlink" href="/countries">Countries &amp; Labs →</a>
         </div>
       </div>
 

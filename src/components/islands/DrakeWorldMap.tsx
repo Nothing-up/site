@@ -367,7 +367,7 @@ export default function DrakeWorldMap({ countries }: Props) {
   const handleCountryClick = (info: MapCountryInfo, e: React.MouseEvent) => {
     if (dragRef.current?.moved) return;
     if (e.metaKey || e.ctrlKey || e.shiftKey) {
-      goPage(`/orbitals/masaq/${encodeURIComponent(info.country)}/labs`, e);
+      goPage(`/countries/${encodeURIComponent(info.country)}/labs`, e);
       return;
     }
     setSelected((cur) => (cur?.country === info.country ? null : info));
@@ -375,7 +375,7 @@ export default function DrakeWorldMap({ countries }: Props) {
 
   const handleCountryDoubleClick = (info: MapCountryInfo, e: React.MouseEvent) => {
     e.preventDefault();
-    goPage(`/orbitals/masaq/${encodeURIComponent(info.country)}/labs`, e);
+    goPage(`/countries/${encodeURIComponent(info.country)}/labs`, e);
   };
 
   // Precompute Portolan rhumb lines from three maritime compass hubs
@@ -912,7 +912,7 @@ export default function DrakeWorldMap({ countries }: Props) {
                 Play Sovereign Campaign →
               </button>
             ) : null}
-            <a className="drakemapdockopen" href={`/orbitals/masaq/${encodeURIComponent(selected.country)}/labs`}>
+            <a className="drakemapdockopen" href={`/countries/${encodeURIComponent(selected.country)}/labs`}>
               Open {selected.name} faction page →
             </a>
           </aside>

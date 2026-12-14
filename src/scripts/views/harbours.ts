@@ -223,7 +223,7 @@ export function harbourCardsHtml(ladder: HarbourLadder | null | undefined): stri
   // the image shows more", then "have the name on the cards at least tho"): the name lies over the image,
   // nothing else on the front; the flip still opens the five views.
   const demitonFront = `<a class="${cardCls(true, 'card harbourcard hface hfront orbitalfront')}" href="/ends-of-invention" aria-label="Open The Factory, our yard">${artImg('demiton', 'cardart ship')}<span class="orbitalname">The Factory</span></a>`;
-  const tradingFront = `<a class="${cardCls(true, 'card harbourcard hface hfront orbitalfront')}" href="/orbitals/masaq" aria-label="Open Masaq' Reach, the trading orbital">${artImg('masaq-reach', 'cardart ship')}<span class="orbitalname">Masaq' Reach</span></a>`;
+  const tradingFront = `<a class="${cardCls(true, 'card harbourcard hface hfront orbitalfront')}" href="/countries" aria-label="Open Countries & Labs">${artImg('masaq-reach', 'cardart ship')}<span class="orbitalname">Countries &amp; Labs</span></a>`;
   const flip = (key: string, name: string, front: string, views: HarbourView[], href: string): string =>
     `<div class="hflip" data-harbour="${esc(key)}"><div class="hflip-inner">${front}${harbourBackHtml(key, name, views, href)}</div>`
     + `<button type="button" class="hflipbtn" data-hflip aria-pressed="false" aria-label="Flip ${esc(name)} to see five views"><span class="hflipicon" aria-hidden="true">⟲</span><span class="hfliptext">5 views</span></button></div>`;
@@ -233,7 +233,7 @@ export function harbourCardsHtml(ladder: HarbourLadder | null | undefined): stri
   const sleeperFront = `<a class="${cardCls(true, 'card harbourcard hface hfront orbitalfront')}" href="/sleeper-service" aria-label="Open Sleeper Service, the museum orbital">${artImg('sleeper-service', 'cardart ship')}<span class="orbitalname">Sleeper Service</span></a>`;
   // the public edition (lib/edition.ts) has no Ends of Invention: its card is left out, the Reach and the museum stay
   return (PUBLIC_EDITION ? '' : flip('demiton', 'The Factory', demitonFront, DEMITON_VIEWS, '/ends-of-invention'))
-    + flip('masaq-reach', "Masaq' Reach", tradingFront, HARBOUR_VIEWS['masaq-reach'], '/orbitals/masaq')
+    + flip('masaq-reach', 'Countries & Labs', tradingFront, HARBOUR_VIEWS['masaq-reach'], '/countries')
     + flip(SLEEPER_KEY, 'Sleeper Service', sleeperFront, SLEEPER_VIEWS, '/sleeper-service');
 }
 
@@ -307,8 +307,8 @@ function foreignHarbourHtml(ladder: HarbourLadder | null | undefined, h: { name?
   const info = band ? BAND(band) : null;
   const count = (b: SizeBand): number => ships.filter((x) => bandOf(sizeOf(x)) === b).length;
   const filter = `<div class="sizefilter" role="group" aria-label="filter the outside ships by size">
-    <a class="${pillCls(band ? '' : 'accent')}" href="/orbitals/masaq/models">All <span class="s">${ships.length}</span></a>
-    ${BANDS.map((b) => `<a class="${pillCls(band === b.key ? 'accent' : '')}" href="/orbitals/masaq/models/${b.key}" title="${esc(b.range)}">${esc(b.name)} <span class="s">${count(b.key)}</span></a>`).join('')}
+    <a class="${pillCls(band ? '' : 'accent')}" href="/countries/models">All <span class="s">${ships.length}</span></a>
+    ${BANDS.map((b) => `<a class="${pillCls(band === b.key ? 'accent' : '')}" href="/countries/models/${b.key}" title="${esc(b.range)}">${esc(b.name)} <span class="s">${count(b.key)}</span></a>`).join('')}
   </div>`;
   const list = (band ? ships.filter((x) => bandOf(sizeOf(x)) === band) : ships)
     .sort((a, b) => (sizeOf(b) || 0) - (sizeOf(a) || 0));
@@ -431,7 +431,7 @@ export function sizeBandCardsHtml(ladder: HarbourLadder | null | undefined): str
     const body = `<div>${inBand.length ? `<b>${inBand.length}</b> outside model${inBand.length === 1 ? '' : 's'}` : 'no outside model in this band yet'}</div>`
       + `<div class="s">our fleet here: ${ours.length ? ours.map((r) => esc(r.preset)).join(' · ') : 'none'}</div>`;
     return bandCardHtml(b, {
-      href: `/orbitals/masaq/models/${b.key}`,
+      href: `/countries/models/${b.key}`,
       body,
       feet: [[`${inBand.length} model${inBand.length === 1 ? '' : 's'}`, `${inBand.filter((x) => x.chained).length} chain-graded`]],
       cta: 'open the band →',

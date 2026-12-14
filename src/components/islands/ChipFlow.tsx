@@ -402,7 +402,7 @@ export default function ChipFlow() {
         </p>
         <div className="marketacts">
           <a className="marketflowlink" href="/sleeper-service/discoveries/chips">The chips, kind by kind →</a>
-          <a className="marketflowlink" href="/orbitals/masaq/market/regulated">The regulated country estimates →</a>
+          <a className="marketflowlink" href="/market/regulated">The regulated country estimates →</a>
         </div>
       </div>
 

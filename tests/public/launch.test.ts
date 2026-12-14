@@ -42,6 +42,10 @@ test('only the listed reads, asked with no query, have a fallback copy', () => {
 });
 
 test("a country's education tab is off the public site, its other tabs are not", () => {
+  assert.equal(isPrivatePath('/countries/au/education'), true);
+  assert.equal(isPrivatePath('/countries/au/education/'), true);
+  assert.equal(isPrivatePath('/countries/au/labs'), false);
+  assert.equal(isPrivatePath('/countries/au'), false);
   assert.equal(isPrivatePath('/orbitals/masaq/au/education'), true);
   assert.equal(isPrivatePath('/orbitals/masaq/au/education/'), true);
   assert.equal(isPrivatePath('/orbitals/masaq/au/labs'), false);

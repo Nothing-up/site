@@ -114,7 +114,7 @@ function CountrySnapshot() {
       {lead ? <p className="nhcountry-lead">{lead}</p> : null}
 
       <div className="newhereacts">
-        <a className={btnCls('default')} href={`/orbitals/masaq/${cc}`}>
+        <a className={btnCls('default')} href={`/countries/${cc}`}>
           Open {name}&apos;s full profile →
         </a>
         {cc === 'au' ? (
@@ -122,7 +122,7 @@ function CountrySnapshot() {
             Play Sovereign Australia (vs Edith Cowan) →
           </a>
         ) : (
-          <a className={btnCls('outline')} href="/orbitals/masaq">
+          <a className={btnCls('outline')} href="/countries">
             Explore all {options.length} countries →
           </a>
         )}

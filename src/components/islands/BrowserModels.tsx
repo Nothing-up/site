@@ -182,7 +182,7 @@ export default function BrowserModels() {
         {BROWSER_MODEL_NOTE}{' '}
         <a href={PREFERRED_NETWORKS_URL} target="_blank" rel="noreferrer">Preferred Networks, the lab ↗</a> ·{' '}
         <a href={BROWSER_MODEL_URL} target="_blank" rel="noreferrer">PLaMo 3 Translate 0.8B, the model ↗</a> ·{' '}
-        <a href="/orbitals/masaq/jp/pfn">in the Reach <span className="dirarrow" aria-hidden="true">→</span></a>
+        <a href="/countries/jp/pfn">lab profile <span className="dirarrow" aria-hidden="true">→</span></a>
       </p>
       <p className="s">
         The trigger is your yes: a page in another language is written from the site’s own translations at once, and

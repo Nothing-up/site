@@ -58,7 +58,7 @@ export const UI_MODELS: UiModel[] = [
 ];
 
 export const uiModel = (role: UiRole): UiModel => UI_MODELS.find((m) => m.role === role)!;
-export const MODELS_SECTION = '/orbitals/masaq/models#ui-models';
+export const MODELS_SECTION = '/countries/models#ui-models';
 
 /** Open the chat terminal on its connect page (the console listens: ChatConsole's `thorp:chat`). */
 export const openChatConnect = (): void => { window.dispatchEvent(new CustomEvent('thorp:chat', { detail: { connect: true } })); };
