@@ -1,37 +1,17 @@
 ---
-// One source of the Library at its own address (20 November, Justin: "each of these sources need their own page"):
-// /library/sources/tinygsm. The page is the Library's shell; the island reads the key from the address and draws the
-// source's page (SourcePage in islands/SourceCards.tsx). The keys are the catalogue's (thorp/sources/catalog.py) as
-// it stood that day, listed for the static build; a source added later answers in the dev server at once and in
-// the build once its key is added here.
+// One source of the Library at its own address (/library/sources/<key>):
+// Pre-rendered for every known source in data/source-keys.json; any newer source added later
+// is also served via the /library/sources/* SPA fallback rewrite in public/_redirects & astro.config.mjs.
 import Layout from '../../../layouts/Layout.astro';
 import Library from '../../../components/islands/Library';
 import Reader from '../../../components/Reader.astro';
+import sourceKeys from '../../../data/source-keys.json';
 
 export function getStaticPaths() {
-  return [
-    'gutenberg', 'archive', 'common-pile-pre-1929', 'common-pile-loc', 'blbooks', 'incunabula', 'perseus-latin',
-    'perseus-greek', 'etcsl', 'cdli', 'fineweb-edu', 'finemath', 'openmathreasoning', 'tinygsm', 'smol-smoltalk',
-    'hermes-function-calling', 'reasoning-traces', 'wikipedia-simple', 'wikisource', 'cultural-icons', 'slnsw', 'slv',
-    'slq', 'hansard', 'legislation', 'gutenberg-australia', 'faded-page', 'arc-corpus', 'chronicling-america',
-    'wikipedia-en', 'us-pd-news', 'institutional-books', 'hathitrust', 'google-books', 'eebo', 'americanstories',
-    'chronicling-america-direct', 'trove', 'roots', 'stack-edu-python', 'stack-edu-javascript',
-    // the sources a wing page links to (27 November, LibraryWing.tsx)
-    'australian-web-1b', 'australian-web-5b', 'open-australian-legal', 'wikipedia-en-2026', 'royal-commissions',
-    'function-calling-open',
-    // the vertical packs (gathered 6 December, thorp/corpus/sources/verticals.py), opened from their rooms (11 December)
-    'kno-stackexchange-tech', 'stack-edu-c', 'stack-edu-cpp', 'stack-edu-rust', 'stack-edu-shell',
-    'vert-robotics-ros2-docs', 'vert-robotics-ros2-interfaces', 'vert-robotics-px4-docs', 'vert-robotics-mavlink',
-    'vert-robotics-ardupilot-wiki', 'vert-robotics-sim-rtos', 'vert-robotics-stackexchange', 'vert-robotics-arxiv-cc-by',
-    'vert-robotics-arxiv-nc', 'vert-ag-usda-handbooks', 'vert-ag-apvma', 'vert-ag-stackexchange', 'vert-ag-epmc-cc-by',
-    'vert-ag-epmc-nc', 'vert-mining-usgs', 'vert-mining-usbm-niosh', 'vert-mining-ga-au', 'vert-mining-omf',
-    'vert-mining-stackexchange', 'vert-mining-epmc-oa', 'vert-mining-epmc-nc', 'vert-health-openfda',
-    'vert-health-medlineplus', 'vert-health-fhir', 'vert-health-stackexchange', 'vert-health-epmc-cc-by',
-    'vert-health-epmc-nc',
-  ].map((key) => ({ params: { key } }));
+  return sourceKeys.keys.map((key) => ({ params: { key } }));
 }
 ---
-<Layout carved>
+<Layout carved title="Source — The Library — Nothing Up">
   <main id="main-content">
     <Library client:load initialPath={Astro.url.pathname} />
   </main>

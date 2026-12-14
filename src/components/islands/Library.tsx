@@ -275,7 +275,7 @@ function Library({ initialPath = '/library' }: { initialPath?: string }) {
       {passportView ? <PassportBooks br={browse.data as unknown as BrowseShape | null} error={browse.error} />
         : heldView ? <HeldOut />
         : sourcesView ? <SourcesView digest={digest} sources={sources} />
-        : sourceKey ? <OneSource sourceKey={sourceKey} browse={browse} sources={sources} />
+        : sourceKey ? <OneSource sourceKey={sourceKey} digest={digest} browse={browse} sources={sources} />
         : <Books browse={browse} digest={digest} library={library} branchKey={branchKey} langCode={langCode} go={go} digestGaveUp={digestGaveUp} digestWaiting={digestTry > 0 || digestComputing} />}
     </div>
   );
@@ -394,15 +394,23 @@ function SourcesView({ digest, sources }: {
   return <SourcesPanel rows={ready ? sources.data?.sources : undefined} counts={counts} error={sources.error || (ready ? null : digest.error)} />;
 }
 
-/** One source's own page (20 November): the catalogue row, its books from the browse payload, and the field's
- *  finding drawn from it where a discovery shares its key (TinyGSM). */
-function OneSource({ sourceKey, browse, sources }: {
+/** One source's own page: the catalogue row, instant counts from digest (falling back to browse), its books,
+ *  and the field's finding drawn from it where a discovery shares its key (TinyGSM). */
+function OneSource({ sourceKey, digest, browse, sources }: {
   sourceKey: string;
+  digest: { data: LibraryDigest | null; error: string | null };
   browse: { data: BrowseData | null; error: string | null };
   sources: { data: SourcesData | null; error: string | null };
 }) {
   const books = (browse.data as BrowseShape | null)?.books || [];
-  const counts = useMemo(() => sourceCounts(books), [books]);
+  const counts = useMemo(() => {
+    if (digest.data?.source_counts) {
+      return new Map(Object.entries(digest.data.source_counts));
+    }
+    return sourceCounts(books);
+  }, [digest.data, books]);
+  const countsLoading = !digest.data?.source_counts && !browse.data && !digest.error && !browse.error;
+  const booksLoading = !browse.data && !browse.error;
   const d = DISCOVERIES.find((x) => x.key === sourceKey);
   const kind = d ? KINDS.find((k) => k.key === d.kind) : undefined;
   const discovery = d ? {
@@ -410,8 +418,17 @@ function OneSource({ sourceKey, browse, sources }: {
     href: `${SLEEPER_DISCOVERIES}/kind-of-claim/${kind ? slugOf(kind) : d.kind}#${d.key}`,
   } : undefined;
   return (
-    <SourcePage sourceKey={sourceKey} rows={sources.data?.sources} books={books as (string | number | null)[][]} counts={counts}
-      error={sources.error} discovery={discovery} onRead={(id) => { void openInReader(id); }} />
+    <SourcePage
+      sourceKey={sourceKey}
+      rows={sources.data?.sources}
+      books={books as (string | number | null)[][]}
+      counts={counts}
+      countsLoading={countsLoading}
+      booksLoading={booksLoading}
+      error={sources.error}
+      discovery={discovery}
+      onRead={(id) => { void openInReader(id); }}
+    />
   );
 }
 
@@ -420,19 +437,21 @@ function SourcesPanel({ rows, counts, error }: {
   counts: Map<string, { books: number; words: number }>;
   error?: string | null;
 }) {
-  // The collections the library can draw on: one with books, an admitted one it has not fetched, or a gated one
-  // (ROOTS). The walled routes are S1's acquisition page's, not the Library's: listing them here would read as
-  // sources, and the direct loc.gov route is the same text as the working Chronicling America adapter.
   const visible = (rows || []).filter((s) => (counts.get(s.key)?.books || 0) > 0 || s.status === 'admitted' || s.status === 'gated');
   return (
     <section className={cardCls(false, 'panel')} id="library-sources">
-      <h2>The publishers <span className="note">every house whose collections the library draws on, the most words first; open one for its sources</span></h2>
+      <h2>The publishers <span className="note">every house whose collections the library draws on, ranked by words held; filter by licence, origin or status</span></h2>
       {error ? <div className={emptyCls()}>the sources could not be read: {error}</div>
-        : !rows ? <div className={emptyCls()}>reading the sources…</div>
-        : (
+        : !rows ? (
+          <div className="pubskeleton" role="status" aria-label="Loading sources">
+            <div className="lull"><b>Loading library sources</b><span className="seam" /></div>
+          </div>
+        ) : (
           <>
             <PublisherCards rows={visible} counts={counts} />
-            <div className="s mt">The walled routes — HathiTrust, Google Books, EEBO, Trove and the direct loc.gov API — are on S1’s acquisition page: the library cannot draw on them. A gated source is catalogued and not fetched until its terms are accepted.</div>
+            <p className="s mt pubnote">
+              Walled or restricted collections — including HathiTrust, Google Books, EEBO, Trove, and the direct loc.gov API — cannot be gathered into the open library. Gated datasets remain catalogued without being fetched until their terms are accepted.
+            </p>
           </>
         )}
     </section>

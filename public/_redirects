@@ -58,6 +58,9 @@
 /sleeper-service/  /library/museum  301
 /sleeper-service/*  /library/museum/:splat  301
 
+# Dynamic fallback for newly gathered Library sources not yet in the static build's source-keys.json.
+/library/sources/*  /library/sources  200
+
 # Every /api call goes to `thorp dash` on Azure: the Container App in infra/main.bicep (28 November: its appUrl output). A 200 is a proxy, so the browser stays on
 # nothingup.org: no CORS, and the session cookie is first-party.
 /api/*  https://thorp-dash.wittyflower-2ced4800.australiasoutheast.azurecontainerapps.io/api/:splat  200

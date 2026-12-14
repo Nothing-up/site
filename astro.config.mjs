@@ -6,7 +6,7 @@ import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 import postBuild from './scripts/post-build.mjs';
 import { syncBook } from './scripts/sync-book.mjs';
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 
 syncBook();
 
@@ -18,15 +18,26 @@ const PUBLIC = process.env.PUBLIC_EDITION === '1';
 // Library's shell for any branch in production, and this gives the dev server the same fallback.
 // The static build still writes a page per default branch (pages/library/[...path].astro), and the
 // island reads the address, so the shell does not need to know which key was asked for.
+const KNOWN_SOURCE_KEYS = (() => {
+  try {
+    const parsed = JSON.parse(readFileSync(new URL('./src/data/source-keys.json', import.meta.url), 'utf8'));
+    return new Set(Array.isArray(parsed?.keys) ? parsed.keys : []);
+  } catch { return new Set(); }
+})();
+
 const libraryBranchShell = {
   name: 'library-branch-shell',
   configureServer(server) {
     server.middlewares.use((req, _res, next) => {
-      // These are pages of their own, not branches: the wings (21 November), and since 12 December the five wings'
-      // rooms (/library/english), the lab's view (/library/lab) and the sections the static build lists. Any other
-      // single-segment address is a branch, and gets the lab's shell (the page /library was before 12 December).
-      if (req.url && (req.method === 'GET' || req.method === 'HEAD') && /^\/library\/(?!(?:wings|discoveries|museum|english|knowledge|skills|conversation|character|sources|held-out|passport|language)\/?(?:[?#]|$))[^/?#]+\/?(?:\?.*)?$/.test(req.url)) {
-        req.url = '/library';
+      if (req.url && (req.method === 'GET' || req.method === 'HEAD')) {
+        const cleanUrl = req.url.split(/[?#]/)[0].replace(/\/+$/, '');
+        // Dynamic fallback for newly added Library sources not yet listed in src/data/source-keys.json.
+        const srcMatch = /^\/library\/sources\/([^/]+)$/.exec(cleanUrl);
+        if (srcMatch && !KNOWN_SOURCE_KEYS.has(decodeURIComponent(srcMatch[1]))) {
+          req.url = '/library/sources';
+        } else if (/^\/library\/(?!(?:wings|discoveries|museum|english|knowledge|skills|conversation|character|sources|held-out|passport|language)\/?(?:[?#]|$))[^/?#]+\/?(?:\?.*)?$/.test(req.url)) {
+          req.url = '/library';
+        }
       }
       next();
     });
