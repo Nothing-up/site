@@ -16,7 +16,6 @@
 import { lazy, memo, Suspense, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import { ContextMeter } from '../ContextMeter';
 import { TabNav } from '../TabNav';
-import ConsoleConnect from './ConsoleConnect';
 import {
   ApprovalGateCard, DockedSupplement, RunningToolCard, ToolCard,
   type RunningTool, type Supplement, type ToolCall,
@@ -30,7 +29,6 @@ const MemoryCabinet = lazy(() => import('../CabinetPanels').then((m) => ({ defau
 const LmsCabinet = lazy(() => import('../CabinetPanels').then((m) => ({ default: m.LmsCabinet })));
 const ToolsCabinet = lazy(() => import('../CabinetPanels').then((m) => ({ default: m.ToolsCabinet })));
 import TryDeck, { expectedWords, levelWords, verdictOf, type AskInfo, type Level, type Tally } from './TryDeck';
-import LanguageSetting from './LanguageSetting';
 import RichText from '@/lib/richtext';
 import type { ChatModelRow } from '@/lib/apiTypes';
 import {
@@ -2268,31 +2266,7 @@ function ChatConsole() {
               <ScrollAreaViewport className="consolechat" role="log" aria-label="the conversation" aria-live="polite" ref={chatBox}
                 onScroll={() => { if (newBelow && scroller.isAtEnd()) setNewBelow(false); }}>
                 <ScrollAreaContent className="consoletranscript">
-                  {showConnect ? (
-                    <ConsoleConnect
-                      current={conn ?? null}
-                      start={(() => {
-                        const r = shownRuntime;
-                        return r === 'cloud' ? 'cloud' : r === 'server' ? 'home' : 'local';
-                      })()}
-                      serverModels={PUBLIC_EDITION ? null : instruct.length || null}
-                      serverList={PUBLIC_EDITION ? [] : instruct.map((m) => ({
-                        key: convoKeyOf(m), name: m.name, lab: labOf(m),
-                        on: conn?.wire === 'thorp' && !!serverChosen && convoKeyOf(serverChosen) === convoKeyOf(m),
-                      }))}
-                      onPickServer={(key) => {
-                        // each of the server's models is its own choice on the switch page (14 November): its lab and
-                        // the model are set as the settings' two lists would set them, and the console opens on it
-                        const m = instruct.find((x) => convoKeyOf(x) === key);
-                        if (!m) return;
-                        setLab(labOf(m));
-                        setPick(key);
-                        connect(SERVER_CONNECTION);
-                      }}
-                      onPick={connect}
-                      onClose={conn ? () => setConnecting(false) : undefined}
-                    />
-                  ) : (<>
+                  {false ? null : (<>
                   {says.length === 0 && !edith ? (
                     <div className="consoleintro">
                       <span className="consolemsgwho">{chosen ? chosen.name : 'the console'}</span>
@@ -2661,8 +2635,6 @@ function ChatConsole() {
                   <Button className="consolbtn" onClick={() => setAnswerFs((v) => Math.min(20, v + 1))} title="larger answer text" aria-label="larger answer text">A+</Button>
                 </span>
               </div>
-              {/* the site's language (13 November, Justin): the Liberty Machine keeps the choice; PLaMo 3 Translate puts the page into it in this browser */}
-              {!PUBLIC_EDITION ? <LanguageSetting /> : null}
               <div className="consolesetrow">
                 <span className="consolesetname">debug</span>
                 <ConsoleSwitch label="debug" checked={debug} onChange={setDebug} title="show the last request and reply beside the chat" />
