@@ -122,6 +122,10 @@ interface IconRow {
 /** An icon's region may be an Australian state; on the country page they are Australia's. */
 const AU_REGIONS = ['vic', 'nsw', 'qld', 'wa', 'sa', 'tas', 'nt', 'act'];
 
+const DRAWN_PLATES = new Set<string>(
+  (import.meta.env.ART_PLATES as unknown as string[] | undefined) || [],
+);
+
 const plural = (n: number, one: string, many: string): string => `${n} ${n === 1 ? one : many}`;
 const theName = (name: string): string => (/^the /i.test(name) ? name : `the ${name}`);
 const houseHref = (h: House): string => (
@@ -218,13 +222,15 @@ function extraHouses(registry: RegistryEntry[], market: { funding: Record<string
  *  its own page now, so the card is one door and the page carries the readings link. */
 function labCard(h: House) {
   const read = h.readings > 0;
+  const hasPlate = !!h.art && (DRAWN_PLATES.size === 0 || DRAWN_PLATES.has(h.art));
   return (
-    <Tip key={h.key} label={`${h.short}: ${h.flagship.join(', ') || h.kind || 'the house'}`}><a
+    <a
+      key={h.key}
       className={cardCls(true, 'card labcard bay field')}
       href={houseHref(h)}
       {...(h.external ? { target: '_blank', rel: 'noreferrer' } : {})}
     >
-      {h.art ? (
+      {hasPlate ? (
         <img
           className="cardart ship"
           src={artSrc(h.art)}
@@ -232,7 +238,20 @@ function labCard(h: House) {
           loading="lazy"
           onError={(e) => e.currentTarget.remove()}
         />
-      ) : null}
+      ) : (
+        <div className="cardart cardart-fallback" aria-hidden="true">
+          {h.country ? (
+            <img
+              className="cardart-flag"
+              src={`/flags/${encodeURIComponent(h.country)}.svg`}
+              alt=""
+              loading="lazy"
+            />
+          ) : null}
+          <span className="cardart-monogram">{h.short}</span>
+          {h.focus ? <span className="cardart-focus">{h.focus}</span> : null}
+        </div>
+      )}
       <div className="labhead">
         <span className="labrank">{String(h.rank).padStart(2, '0')}</span>
         <span className="labname">{h.short}</span>
@@ -258,7 +277,7 @@ function labCard(h: House) {
         <span>{read ? `${plural(h.models_read, 'model', 'models')} in the Reach` : 'no ship in the Reach yet'}</span>
         <span>{h.external ? 'its site ↗' : 'its page →'}</span>
       </div>
-    </a></Tip>
+    </a>
   );
 }
 
