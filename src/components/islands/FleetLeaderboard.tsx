@@ -9,7 +9,7 @@ import { useApi } from '@/lib/useApi';
 import { BANDS, bandOfParamsM, type SizeBand } from '@/scripts/views/bands';
 import ApiNote from '@/components/ApiNote';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
-import type { components } from '@/types/api.gen';
+import type { components } from '@/types/publicApi';
 import { COMPARE_MAX, CompareTray, LeaderboardCompare } from './LeaderboardCompare';
 
 export type FleetLeaderboardResponse = components['schemas']['FleetLeaderboardResponse'];

@@ -9,7 +9,7 @@
 // `Open<T>` keeps the named fields typed and every other field `unknown`. As the schemas gain response
 // models, delete the interface here and point the alias at the generated type.
 
-import type { components } from '@/types/api.gen';
+import type { components } from '@/types/publicApi';
 import type { ShapeValue } from '@/components/islands/ShapeFields';
 import type { Release } from '@/components/islands/SizeRelease';
 import type { CompetitorStar } from '@/scripts/views/competitor';

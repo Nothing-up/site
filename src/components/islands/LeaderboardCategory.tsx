@@ -19,7 +19,7 @@ import { boardHtml, faceBoardHtml, reasoningHtml } from '@/scripts/views/leaderb
 import { arcAi2Html, ifevalHtml } from '@/scripts/views/leaderboard-steps';
 import { bandOf, sizeOf } from '@/scripts/views/bands';
 import { useDoc } from '@/lib/reach';
-import type { components } from '@/types/api.gen';
+import type { components } from '@/types/publicApi';
 import type { LeaderboardData, SmokingQwenData } from '@/lib/apiTypes';
 
 interface Bench {

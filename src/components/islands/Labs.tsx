@@ -52,7 +52,7 @@ import { Tip } from '@/components/ui/tooltip';
 // the UI audit's fourth round: the calendar brought the forum's whole meeting record onto every Reach and Hub page)
 const ReachCalendar = lazy(() => import('./ReachCalendar'));
 const DrakeWorldMap = lazy(() => import('./DrakeWorldMap'));
-import type { components } from '@/types/api.gen';
+import type { components } from '@/types/publicApi';
 import { go as goPage } from '@/lib/go';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
 import { Modal, ModalClose } from '@/components/ui/modal';

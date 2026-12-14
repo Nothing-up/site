@@ -27,7 +27,7 @@ import { passkeySupported } from '@/lib/passkey';
 import { btnCls, cardCls, emptyCls, fieldCls, pillCls } from '@/lib/ui';
 import { routePath, sectionProps, useRoute } from '@/lib/useApi';
 
-import type { components } from '@/types/api.gen';
+import type { components } from '@/types/publicApi';
 import { Select } from '@/components/ui/select';
 import { fmtAud, PREF_KEY, readPrefs, TrainingTab } from '../settings/TrainingTab';
 import { BillingTab } from '../settings/BillingTab';

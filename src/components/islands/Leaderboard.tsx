@@ -19,7 +19,7 @@ import { bandCardsHtml, boardHtml, candidatesHtml, drawSmokingChart, facesHtml, 
 import { arcAi2Html, ifevalHtml } from '@/scripts/views/leaderboard-steps';
 import { BAND, BANDS, bandOf, resolveBandKey, sizeOf, type SizeBand } from '@/scripts/views/bands';
 import { PUBLIC_EDITION } from '@/lib/edition';
-import type { components } from '@/types/api.gen';
+import type { components } from '@/types/publicApi';
 import type { LeaderboardData, SmokingQwenData } from '@/lib/apiTypes';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
 

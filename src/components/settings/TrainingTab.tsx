@@ -5,7 +5,7 @@ import { LoginForm } from '@/components/LoginGate';
 import { useLogin } from '@/lib/login';
 import { btnCls, cardCls, emptyCls, fieldCls, pillCls } from '@/lib/ui';
 import { Select } from '@/components/ui/select';
-import type { components } from '@/types/api.gen';
+import type { components } from '@/types/publicApi';
 
 type TrainingQuotaReport = components['schemas']['TrainingQuotaReport'];
 export const fmtAud = (n: number): string => `A$${n.toFixed(2)}`;
