@@ -79,6 +79,11 @@ export interface PartnerNode {
   status: 'online' | 'draining' | 'offline';
   pue?: number | null;
   active_job?: string | null;
+  scheduler?: 'ssh' | 'slurm';
+  integration_mode?: string | null;
+  partition?: string | null;
+  gpus_idle?: number | null;
+  heartbeat_fresh?: boolean | null;
 }
 
 export interface PartnerOverview {

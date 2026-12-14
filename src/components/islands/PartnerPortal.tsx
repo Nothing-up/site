@@ -30,6 +30,13 @@ const fmtNum = (n: number): string => n.toLocaleString();
 const fmtUnits = (n: number): string =>
   n >= 1e9 ? `${(n / 1e9).toFixed(2)}B` : n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `${(n / 1e3).toFixed(1)}k` : String(n);
 
+const MODE_LABELS: Record<string, string> = {
+  mode_b_bridge: 'Slurm · Mode B Bridge',
+  mode_a_rest: 'Slurm · Mode A REST',
+  mode_a_ssh: 'Slurm · Mode A SSH',
+  static_ssh: 'Static SSH Pool',
+};
+
 const ROLE_DESCRIPTIONS: Record<OrgRole, string> = {
   admin: 'Admin — manage team, governance ballots, and commercial settings',
   ops: 'Ops — monitor fleet utilisation, node health, and workload telemetry',
@@ -59,13 +66,13 @@ function UtilisationTab({ orgId }: { orgId?: string }) {
   if (err && !overview) {
     return (
       <section className={cardCls(false, 'panel')}>
-        <h2>Fleet Utilisation <span className="note">live SSH node telemetry &amp; active workloads</span></h2>
+        <h2>Fleet Utilisation <span className="note">live Slurm &amp; SSH node telemetry &amp; active workloads</span></h2>
         <div className={emptyCls()}>
-          Telemetry is not reporting yet for this organisation ({err}). Once your SSH GPU pool nodes connect to the scheduler, live utilisation, active training/inference jobs, and verified token counts appear here automatically.
+          Telemetry is not reporting yet for this organisation ({err}). Once your Slurm scavenger partition (Mode A push or Mode B outbound bridge) or SSH GPU nodes connect to the scheduler, live utilisation, active training/inference jobs, and verified token counts appear here automatically.
         </div>
         <div className="mt">
-          <a href="/partners/compute" className={btnCls('outline')} style={{ textDecoration: 'none' }}>
-            View SSH pool onboarding guide →
+          <a href="/partners/compute#integration-architecture" className={btnCls('outline')} style={{ textDecoration: 'none' }}>
+            View Slurm &amp; SSH integration guide →
           </a>
         </div>
       </section>
@@ -116,18 +123,19 @@ function UtilisationTab({ orgId }: { orgId?: string }) {
       </section>
 
       <section className={cardCls(false, 'panel')}>
-        <h2>Nodes &amp; Racks <span className="note">attached GPU hosts reporting to the Nothing Up scheduler</span></h2>
+        <h2>Clusters &amp; Nodes <span className="note">attached Slurm scavenger partitions &amp; SSH GPU hosts reporting to the Nothing Up scheduler</span></h2>
         {!overview.nodes.length ? (
-          <div className={emptyCls()}>No GPU nodes attached to this organisation yet.</div>
+          <div className={emptyCls()}>No Slurm clusters or SSH GPU nodes attached to this organisation yet.</div>
         ) : (
           <div className="scroll mt">
             <table data-nosort>
               <thead>
                 <tr>
-                  <th>Node</th>
+                  <th>Cluster / Node</th>
                   <th>Facility</th>
+                  <th>Integration</th>
                   <th>Hardware</th>
-                  <th>Active GPUs</th>
+                  <th>Active / Idle GPUs</th>
                   <th>PUE</th>
                   <th>Status</th>
                   <th>Current workload</th>
@@ -136,10 +144,28 @@ function UtilisationTab({ orgId }: { orgId?: string }) {
               <tbody>
                 {overview.nodes.map((n) => (
                   <tr key={n.id}>
-                    <td><b>{n.name}</b></td>
+                    <td>
+                      <b>{n.name}</b>
+                      {n.partition ? <div className="s mono">partition: {n.partition}</div> : null}
+                    </td>
                     <td className="s">{n.facility}</td>
+                    <td className="s">
+                      <span className={pillCls(n.scheduler === 'slurm' ? 'accent' : 'muted')}>
+                        {MODE_LABELS[n.integration_mode || ''] || (n.scheduler === 'slurm' ? 'Slurm' : 'Static SSH')}
+                      </span>
+                      {n.scheduler === 'slurm' && n.heartbeat_fresh !== null && n.heartbeat_fresh !== undefined ? (
+                        <div className="s" style={{ marginTop: 2, color: n.heartbeat_fresh ? 'var(--good)' : 'var(--muted)' }}>
+                          {n.heartbeat_fresh ? 'heartbeat live' : 'heartbeat stale'}
+                        </div>
+                      ) : null}
+                    </td>
                     <td>{n.gpu_model}</td>
-                    <td className="num">{n.gpus_active} / {n.gpus_total}</td>
+                    <td className="num">
+                      {n.gpus_active} / {n.gpus_total}
+                      {n.gpus_idle !== null && n.gpus_idle !== undefined ? (
+                        <span className="s"> ({n.gpus_idle} idle)</span>
+                      ) : null}
+                    </td>
                     <td className="num s">{n.pue ? n.pue.toFixed(2) : '—'}</td>
                     <td>
                       <span className={pillCls(n.status === 'online' ? 'good' : n.status === 'draining' ? 'accent' : 'muted')}>

@@ -172,6 +172,31 @@ export default function Home() {
           />
         ))}
       </div>
+
+      {activeRole.id === 'compute' ? (
+        <aside className="home-compute-strip" aria-label="Data centre integration modes" data-testid="compute-integration-bar">
+          <div className="home-compute-head">
+            <span className="home-compute-kicker">How Data Centres Integrate · Zero Paying-Tenant SLA Impact</span>
+            <NavLink className="home-compute-more" href="/partners/compute#integration-architecture">
+              Interactive slurm.conf &amp; bridge builder <ArrowRight aria-hidden="true" />
+            </NavLink>
+          </div>
+          <div className="home-compute-modes">
+            <NavLink className="home-compute-mode" href="/partners/compute?integration=mode_b#integration-architecture">
+              <strong>Slurm Mode B · Outbound Bridge</strong>
+              <span>Zero inbound ports · HTTPS pull from management VLAN · GraceTime 90s checkpoint flush</span>
+            </NavLink>
+            <NavLink className="home-compute-mode" href="/partners/compute?integration=mode_a#integration-architecture">
+              <strong>Slurm Mode A · Coordinator Push</strong>
+              <span>slurmrestd REST or scoped login SSH · PriorityTier=1 scavenger partition + sacct metering</span>
+            </NavLink>
+            <NavLink className="home-compute-mode" href="/partners/compute?integration=ssh#integration-architecture">
+              <strong>Static SSH GPU Pool</strong>
+              <span>1–8+ standalone or burn-in nodes · ephemeral Docker container + automatic workspace wipe</span>
+            </NavLink>
+          </div>
+        </aside>
+      ) : null}
     </div>
   );
 }

@@ -94,14 +94,14 @@ export const HOME_ROLES: readonly [HomeRole, HomeRole, HomeRole] = [
     id: 'compute',
     key: '3',
     name: 'Data Centres & GPUs',
-    tagline: 'Put idle GPUs to work on sovereign training runs',
+    tagline: 'Route idle GPUs via Slurm scavenger partitions (Mode A / Mode B) or SSH',
     doors: [
       {
         card: 'partners',
         num: 'I',
         art: 'masaq-reach-quay',
         heading: 'Compute Partners',
-        blurb: 'Onboard off-peak or unallocated GPUs over SSH. Every model trained on your iron carries your facility on its Model Passport.',
+        blurb: 'Harvest idle GPUs with a 15-line Slurm scavenger partition (Mode A push or zero-inbound-port Mode B bridge) or SSH—zero paying-tenant SLA impact, permanent Model Passport attribution.',
         href: '/partners/compute',
       },
       {
@@ -117,7 +117,7 @@ export const HOME_ROLES: readonly [HomeRole, HomeRole, HomeRole] = [
         num: 'III',
         art: 'masaq-reach-scales',
         heading: 'Compute Partner Portal',
-        blurb: 'Live GPU utilisation, active training & inference workloads, verified compute credits, and quadratic governance voting.',
+        blurb: 'Live Slurm & SSH GPU utilisation, active training & inference workloads, sacct-verified GPU-hours, and quadratic governance voting.',
         href: '/partner',
       },
     ],
