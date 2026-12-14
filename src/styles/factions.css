@@ -592,3 +592,119 @@
   letter-spacing: .12em;
   color: var(--muted);
 }
+
+/* ---- folded from styles/country-note.css ---- */
+/* A country's two-paragraph note at the top of its Masaq' Reach page (frontend/src/data/country-notes.json). */
+.countrynote {
+  max-width: 70ch;
+  margin: 4px 0 18px;
+  padding: 2px 0 2px 16px;
+  border-inline-start: 3px solid var(--line);
+}
+.countrynote p {
+  margin: 0 0 12px;
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: var(--fs-lg);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.countrynote p:last-child { margin-bottom: 0; }
+@media (max-width: 700px) {
+  .countrynote { padding-inline-start: 12px; margin-bottom: 14px; }
+  .countrynote p { font-size: var(--fs-base); line-height: 1.55; }
+}
+/* closed by default: a one-line summary opens it (14 November) */
+.countrynote > summary { cursor: pointer; list-style: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 4px 0; }
+.countrynote > summary::-webkit-details-marker { display: none; }
+.countrynote > summary::before { content: '▸'; color: var(--muted); width: 1em; transition: transform .15s; }
+.countrynote[open] > summary::before { transform: rotate(90deg); }
+.countrynote > summary .cn-title { color: var(--text); font-size: var(--fs-base); font-weight: var(--fw-semi); }
+.countrynote > summary .cn-hint { color: var(--muted); font-size: var(--fs-sm); }
+.countrynote > summary:hover .cn-title { color: var(--accent); }
+.countrynote[open] > summary { margin-bottom: 10px; }
+
+/* ---- folded from styles/contact-card.css ---- */
+/* The country cards of Masaq' Reach (/orbitals/masaq/countries): each carries Contact's reading of the
+   country from frontend/src/data/country-notes.json (`contact`): a ship-style name, what is admired and
+   what is of concern. A file of its own because global.css carries other sessions' edits. */
+.harbours.shipyardgrid.contactgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.shipyardgrid .contactcard { min-height: 0; }
+.contactnote { max-width: 86ch; }
+.contactcard .yardplate { gap: 8px; height: 100%; align-content: start; }
+.contactcard .yardplate .nm { font-size: clamp(1.2rem, 1.5vw, 1.6rem); }
+.contactname {
+  display: block; margin: 0 0 4px;
+  color: var(--brass-hi);
+  font-family: var(--serif);
+  font-style: italic; font-size: var(--fs-lg); line-height: 1.35; text-wrap: balance;
+}
+.contactline {
+  display: block; padding-inline-start: 12px; border-inline-start: 2px solid var(--brass-dim);
+  color: var(--cream-4); font-size: var(--fs-md); line-height: 1.6; text-wrap: pretty;
+}
+.contactline .k {
+  display: block; margin-bottom: 2px;
+  font-size: var(--fs-2xs); letter-spacing: .16em; text-transform: uppercase; color: var(--brass);
+}
+/* the concern is said as plainly as the praise: a cooler rule, not a warning colour */
+.contactline.concern { border-inline-start-color: var(--slate-3); }
+.contactline.concern .k { color: var(--steel); }
+.contactcard .yardplate .job { margin-top: 4px; }
+@media (max-width: 760px) {
+  .contactline { font-size: var(--fs-base); }
+}
+
+/* ---- folded from styles/model-families.css ---- */
+/* A country's Models tab, grouped by type and family (16 November, Justin: "group by model families ...
+   so fable, sonnet, gpt astro etc"; the type above the house lines). One panel a house, one row a line. */
+.modelfams { margin: 4px 0 24px; }
+.mftype { margin-top: 20px; }
+.mftype:first-child { margin-top: 6px; }
+.mftype > .labgroup { gap: 4px 10px; }
+/* the Models tab's house tabs (16 November, Justin: "each model house should be a tab"): the chosen house's
+   lines under the types it has, its name and blurb once rather than once a type */
+.modelhouses { margin: 4px 0 2px; }
+.mffocus { margin-top: 10px; }
+.mffocus .mftype { margin-top: 14px; }
+.mfhouselink { margin-inline-start: 10px; color: var(--accent); font-size: var(--fs-sm); text-decoration: none; white-space: nowrap; }
+.mfhouselink:hover { text-decoration: underline; }
+.mftype > .labgroup .s { margin-inline-start: auto; color: var(--muted); font-size: var(--fs-sm); font-weight: var(--fw-normal); letter-spacing: 0.04em; }
+.mfhouse {
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--panel);
+  padding: 12px 16px;
+  margin-top: 8px;
+}
+.mfhousehead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semi);
+}
+.mfhousehead .flag { width: 18px; height: 12px; margin: 0; }
+.mfhousehead .q { color: var(--muted); font-size: var(--fs-md); font-weight: var(--fw-normal); }
+.mfhousehead .s { margin-inline-start: auto; color: var(--muted); font-size: var(--fs-sm); }
+.mfhousename { color: var(--text); text-decoration: none; }
+.mfhousename:hover { color: var(--accent); }
+.mflines { display: flex; flex-direction: column; gap: 7px; }
+.mfline { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.mflinename {
+  min-width: 8.5em;
+  color: var(--text);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semi);
+}
+.mfmembers { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.mfmember { text-decoration: none; }
+.mfmember.mfunread { opacity: 0.72; }
+.mfmember .s { color: var(--muted); }
+.mfapproach { color: var(--accent); text-decoration: none; }
+.mfapproach:hover { text-decoration: underline; }
+@media (max-width: 640px) {
+  .mflinename { min-width: 100%; }
+}
