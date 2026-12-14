@@ -13,7 +13,7 @@ import Reader from '../components/Reader.astro';
 import { PUBLIC_EDITION } from '../lib/edition';
 ---
 
-<Layout carved title="Nothing Up">
+<Layout carved title="Nothing Up" footerPlaces={false}>
   <main id="main-content">
     <Harbours client:load />
     {/* our ships' and runs' islands, and the reader for their books: only Ends of Invention's addresses open them, so the

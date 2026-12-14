@@ -2,6 +2,38 @@
 /library/images  /library  301
 /library/images/  /library  301
 
+# Retired /orbitals/* and /masaq/* routes (moved to plain-English paths: /countries, /open-source, /market, /press).
+/orbitals  /  301
+/orbitals/  /  301
+/orbitals/sleeper-service  /sleeper-service  301
+/orbitals/sleeper-service/*  /sleeper-service/:splat  301
+/orbitals/network  /press/desk  301
+/orbitals/network/desk  /press/desk  301
+/orbitals/network/writings  /writings  301
+/orbitals/hub  /open-source  301
+/orbitals/hub/  /open-source  301
+/orbitals/hub/*  /open-source/:splat  301
+/orbitals/masaq/hub  /open-source  301
+/orbitals/masaq/hub/*  /open-source/:splat  301
+/orbitals/masaq/market  /market  301
+/orbitals/masaq/market/  /market  301
+/orbitals/masaq/market/*  /market/:splat  301
+/orbitals/masaq/press  /press/insights  301
+/orbitals/masaq/press/  /press/insights  301
+/orbitals/masaq/network  /press/desk  301
+/orbitals/masaq/network/desk  /press/desk  301
+/orbitals/masaq/network/writings  /writings  301
+/orbitals/masaq/countries  /countries/directory  301
+/orbitals/masaq/factions  /countries/directory  301
+/orbitals/masaq  /countries  301
+/orbitals/masaq/  /countries  301
+/orbitals/masaq/*  /countries/:splat  301
+/orbitals/masaq-reach  /countries  301
+/orbitals/masaq-reach/*  /countries/:splat  301
+/masaq  /countries  301
+/masaq/  /countries  301
+/masaq/*  /countries/:splat  301
+
 # Every /api call goes to `thorp dash` on Azure: the Container App in infra/main.bicep (28 November: its appUrl output). A 200 is a proxy, so the browser stays on
 # nothingup.org: no CORS, and the session cookie is first-party.
 /api/*  https://thorp-dash.wittyflower-2ced4800.australiasoutheast.azurecontainerapps.io/api/:splat  200

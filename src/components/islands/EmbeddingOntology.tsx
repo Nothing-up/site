@@ -82,7 +82,7 @@ const ONTOLOGY: Node[] = [
         what: 'One dense vector a passage, small enough to run on the M6 between voyages.',
         models: [
           {
-            key: 'embeddinggemma-2', name: 'EmbeddingGemma 2', house: 'Google', href: '/orbitals/masaq/us/google',
+            key: 'embeddinggemma-2', name: 'EmbeddingGemma 2', house: 'Google', href: '/countries/us/google',
             params: '270M text (740M with images)', dims: '768 → 512 / 256 / 128', context: '8K', licence: 'Apache 2.0, ungated',
             lane: 'mac', status: 'challenger', jobs: ['distinctness', 'topic spread'],
             note: 'Near-lossless at 256 dims (68.46 → 67.78). Never float16: it returns NaN or silently bad vectors, and the MLX converter defaults to it. Five weeks old.',
@@ -94,13 +94,13 @@ const ONTOLOGY: Node[] = [
             note: 'English MTEB v2 71.7, the best of the small ones, with official MLX and GGUF builds. Non-commercial: fine to use, never vendored into the open repo.',
           },
           {
-            key: 'qwen3-0.6b', name: 'Qwen3-Embedding-0.6B', house: 'Alibaba', href: '/orbitals/masaq/cn/alibaba',
+            key: 'qwen3-0.6b', name: 'Qwen3-Embedding-0.6B', house: 'Alibaba', href: '/countries/cn/alibaba',
             params: '0.6B', dims: '1,024 → any 32–1,024', context: '32K', licence: 'Apache 2.0',
             lane: 'mac', status: 'start here', jobs: ['search box', 'retellings', 'distinctness'],
             note: 'Every step confirmed on the Mac (mlx-embeddings, Ollama, GGUF). Left padding, last-token pooling, an instruction on queries only; get one wrong and it degrades without an error.',
           },
           {
-            key: 'harrier-0.6b', name: 'harrier-oss-v1-0.6b', house: 'Microsoft', href: '/orbitals/masaq/us/microsoft',
+            key: 'harrier-0.6b', name: 'harrier-oss-v1-0.6b', house: 'Microsoft', href: '/countries/us/microsoft',
             params: '0.6B', dims: '1,024', context: '32K', licence: 'MIT',
             lane: 'mac', status: 'watch', jobs: ['the pair test'],
             note: 'Multilingual MTEB v2 69.0, but no English score, no MLX or GGUF build found. Run it through PyTorch MPS for the test only.',
@@ -113,19 +113,19 @@ const ONTOLOGY: Node[] = [
         what: 'The same kind of vector at higher quality, too slow for the Mac beside training: a rented GPU for a full pass.',
         models: [
           {
-            key: 'qwen3-4b', name: 'Qwen3-Embedding-4B', house: 'Alibaba', href: '/orbitals/masaq/cn/alibaba',
+            key: 'qwen3-4b', name: 'Qwen3-Embedding-4B', house: 'Alibaba', href: '/countries/cn/alibaba',
             params: '4B', dims: '2,560, Matryoshka', context: '32K', licence: 'Apache 2.0',
             lane: 'vast', status: 'step up', jobs: ['retellings', 'search box'],
             note: 'About seven retrieval points over the 0.6B (68.46 against 61.83). About 15 hours of Mac GPU a billion tokens; vLLM on an H100 instead.',
           },
           {
-            key: 'qwen3-8b', name: 'Qwen3-Embedding-8B', house: 'Alibaba', href: '/orbitals/masaq/cn/alibaba',
+            key: 'qwen3-8b', name: 'Qwen3-Embedding-8B', house: 'Alibaba', href: '/countries/cn/alibaba',
             params: '8B', dims: '4,096, Matryoshka', context: '32K', licence: 'Apache 2.0',
             lane: 'vast', status: 'later', jobs: ['the strongest English reading'],
             note: 'English MTEB v2 75.2, retrieval 69.4. Clustering barely moves (54 to 59 across the strong models), so it pays for search, not for spread.',
           },
           {
-            key: 'nemotron-8b', name: 'llama-embed-nemotron-8b', house: 'NVIDIA', href: '/orbitals/masaq/us/nvidia',
+            key: 'nemotron-8b', name: 'llama-embed-nemotron-8b', house: 'NVIDIA', href: '/countries/us/nvidia',
             params: '8B', dims: '4,096', context: '32K', licence: 'non-commercial',
             lane: 'vast', status: 'later', jobs: ['a second large reading'],
             note: 'Among the multilingual leaders. Allowed now that Nothing Up is non-commercial; Vast only.',
@@ -184,19 +184,19 @@ const ONTOLOGY: Node[] = [
         rule: 'Step up inside a family, so the text vectors already made stay comparable.',
         models: [
           {
-            key: 'embeddinggemma-2-full', name: 'EmbeddingGemma 2 (full)', house: 'Google', href: '/orbitals/masaq/us/google',
+            key: 'embeddinggemma-2-full', name: 'EmbeddingGemma 2 (full)', house: 'Google', href: '/countries/us/google',
             params: '740M', dims: '768', context: '8K text', licence: 'Apache 2.0',
             lane: 'mac', status: 'later', jobs: ['scans', 'illustrations'],
             note: 'Claimed to share one space with the 270M text path: embed text now, add images later without re-embedding. Check with a few cosine pairs first.',
           },
           {
-            key: 'qwen3-vl-2b', name: 'Qwen3-VL-Embedding-2B', house: 'Alibaba', href: '/orbitals/masaq/cn/alibaba',
+            key: 'qwen3-vl-2b', name: 'Qwen3-VL-Embedding-2B', house: 'Alibaba', href: '/countries/cn/alibaba',
             params: '2B', dims: '2,048, Matryoshka', context: '32K', licence: 'Apache 2.0',
             lane: 'mac', status: 'later', jobs: ['scans', 'illustrations'],
             note: 'January 2026, instruction-aware. A separate model from the text-only Qwen3: switching means re-embedding.',
           },
           {
-            key: 'qwen3-vl-8b', name: 'Qwen3-VL-Embedding-8B', house: 'Alibaba', href: '/orbitals/masaq/cn/alibaba',
+            key: 'qwen3-vl-8b', name: 'Qwen3-VL-Embedding-8B', house: 'Alibaba', href: '/countries/cn/alibaba',
             params: '8B', dims: '4,096, Matryoshka', context: '32K', licence: 'Apache 2.0',
             lane: 'vast', status: 'later', jobs: ['scans at scale'],
             note: 'MMEB-V2 77.8 (the report’s own figure).',

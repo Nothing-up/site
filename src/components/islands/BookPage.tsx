@@ -8,7 +8,7 @@
 //   6. Visual preview of 4 diagrams from the book, plus Next Steps into Training, Research, and Join.
 
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, BookOpen, Check, Copy, Download, Send, Share2 } from 'lucide-react';
+import { ArrowRight, BookOpen, Check, Download, Send, Share2 } from 'lucide-react';
 import '@/styles/first-cards.css';
 import '@/styles/book.css';
 import { btnCls } from '@/lib/ui';
@@ -31,8 +31,6 @@ import { withErrorBoundary } from '@/components/IslandErrorBoundary';
 type TocFilter = 'all' | 'parts' | 'record';
 
 const readerHref = (href: string): string => `/book/read?p=${encodeURIComponent(href)}`;
-
-const CITATION_TEXT = `Fable & Justin Trollip, "${BOOK.title}" (${BOOK.version}, ${longDate(BOOK.published)}). Nothing Up, https://nothingup.org/book`;
 
 function ChapterRow({ ch, here }: { ch: BookChapter; here: boolean }) {
   const mins = readingMinutes(ch.words);
@@ -58,7 +56,7 @@ function BookPage() {
   const [place, setPlace] = useState<string | null>(null);
   const [sampleId, setSampleId] = useState<string>(SAMPLE_EXCERPTS[0].id);
   const [tocFilter, setTocFilter] = useState<TocFilter>('all');
-  const [copied, setCopied] = useState<'link' | 'cite' | null>(null);
+  const [copiedLink, setCopiedLink] = useState(false);
 
   useEffect(() => {
     setPlace(bookPlace());
@@ -76,11 +74,11 @@ function BookPage() {
 
   const activeSample = SAMPLE_EXCERPTS.find((s) => s.id === sampleId) ?? SAMPLE_EXCERPTS[0];
 
-  const copyText = async (kind: 'link' | 'cite', text: string): Promise<void> => {
+  const copyLink = async (text: string): Promise<void> => {
     try {
       await navigator.clipboard.writeText(text);
-      setCopied(kind);
-      window.setTimeout(() => setCopied((cur) => (cur === kind ? null : cur)), 2400);
+      setCopiedLink(true);
+      window.setTimeout(() => setCopiedLink(false), 2400);
     } catch {
       /* clipboard unavailable in restricted context */
     }
@@ -126,18 +124,10 @@ function BookPage() {
               <button
                 type="button"
                 className={btnCls('ghost')}
-                onClick={() => copyText('link', typeof window !== 'undefined' ? window.location.href : 'https://nothingup.org/book')}
+                onClick={() => copyLink(typeof window !== 'undefined' ? window.location.href : 'https://nothingup.org/book')}
               >
-                {copied === 'link' ? <Check aria-hidden="true" /> : <Share2 aria-hidden="true" />}
-                {copied === 'link' ? 'Link copied' : 'Copy link'}
-              </button>
-              <button
-                type="button"
-                className={btnCls('ghost')}
-                onClick={() => copyText('cite', CITATION_TEXT)}
-              >
-                {copied === 'cite' ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
-                {copied === 'cite' ? 'Citation copied' : 'Copy citation'}
+                {copiedLink ? <Check aria-hidden="true" /> : <Share2 aria-hidden="true" />}
+                {copiedLink ? 'Link copied' : 'Copy link'}
               </button>
               <a className={btnCls('ghost')} href="#contents">
                 Jump to contents

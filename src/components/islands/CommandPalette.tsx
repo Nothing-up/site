@@ -1,23 +1,30 @@
 // The command palette (11 November; 12 November, Justin: "command K should be about navigation in the
 // app, not chatting, that's covered by the chat terminal"): ⌘K or Ctrl+K on any page opens a filter
-// over the app's places — the orbitals and their views, the ships, the expeditions, the Liberty
-// Machine's systems, the Reach's houses and models, the discoveries and the leaderboard boards — and ⏎
+// over the app's places — countries and labs, open-source collectives, the market, Sleeper Service,
+// the Factory, the Library, the games, the press pack, writings and the leaderboard boards — and ⏎
 // goes there. ↑↓/⇥ move, esc closes. The chat is the terminal's own shortcut (⌘J), so this palette
 // navigates to a model's page, never opens a chat.
 //
 // `chatHref` stays exported because the chat views use it to address a model's chat page; the palette
-// does not read /api/chat/models. The Reach's houses and models come from /api/reach_index when the
-// palette first opens (16 November, Justin: "make labs and models searchable for cmd k").
+// does not read /api/chat/models. The labs and models come from /api/reach_index when the palette
+// first opens (16 November, Justin: "make labs and models searchable for cmd k").
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Command, CommandEmpty, CommandGroup, CommandGroupLabel, CommandInput, CommandItem, CommandList } from '@ui-sdk/react/command';
 import { Dialog, DialogClose, DialogContent } from '@ui-sdk/react/dialog';
 import { useShortcut, useShortcutHint } from '@ui-sdk/react/shortcuts';
+import { GAMES } from '@thorp/games/registry';
 import foreign from '@/data/foreign.json';
 import groupings from '@/data/groupings.json';
+import factionRegistry from '@/data/faction-registry.json';
+import museum from '@/data/museum.json';
+import writingsData from '@/data/writings.json';
+import { api } from '@/lib/api';
 import { loadReachSubset } from '@/lib/reach';
 import { fmtParams } from '@/lib/format';
 import { TEST_CATEGORIES } from '@/lib/testCategories';
+import { RECORD_PAGES, cardSentence, recordHref } from '@/lib/records';
+import { PACK } from '@/lib/pressPack';
 import { AXES, DISCOVERIES, KINDS, OBJECTS, OURS, slugOf } from '@/lib/fieldMap';
 import { TRICKS, WAYPOINTS } from '@/lib/fieldTricks';
 import { CHAIN_KEYS, SLEEPER_DISCOVERIES as DB } from '@/lib/discoveryPaths';
@@ -54,7 +61,7 @@ export const chatHref = (m: Pick<Model, 'kind' | 'model' | 'ship_key'>): string 
 
 /** The three doors the home page draws (Purpose, New here?, The Culture). Every place in the palette
  *  belongs to one of them, and the list is ordered by them before anything else (17 November). */
-export const SECTIONS = ['Purpose', 'New here?', 'The Culture'] as const;
+export const SECTIONS = ['Purpose', 'New here?', 'Global AI'] as const;
 export type Section = (typeof SECTIONS)[number];
 
 export interface Dest {
@@ -167,44 +174,82 @@ const DISCOVERY_DESTS: Dest[] = [
  *  the factory's views, the ships, the orbitals, the discoveries and the leaderboard boards. */
 const PURPOSE: Section = 'Purpose';
 const ONBOARD: Section = 'New here?';
-const CULTURE: Section = 'The Culture';
+const GLOBAL_AI: Section = 'Global AI';
+
+const CORE_COUNTRIES: [string, string][] = [
+  ['us', 'United States'],
+  ['cn', 'China'],
+  ['fr', 'France'],
+  ['ca', 'Canada'],
+  ['ae', 'United Arab Emirates'],
+  ['au', 'Australia'],
+  ['gb', 'United Kingdom'],
+  ['za', 'South Africa'],
+  ['br', 'Brazil'],
+];
+const CORE_COUNTRY_SET = new Set(CORE_COUNTRIES.map(([cc]) => cc));
+const REGISTRY_COUNTRIES: [string, string][] = (
+  factionRegistry as { factions: { country: string; name: string }[] }
+).factions
+  .filter((f) => f.country && f.name && !CORE_COUNTRY_SET.has(f.country))
+  .map((f) => [f.country, f.name]);
+
+const MUSEUM_WINGS = Object.entries((museum as { wings: Record<string, string> }).wings);
+const MUSEUM_EXHIBITS = Object.entries((museum as { exhibits: Record<string, string> }).exhibits);
+const WRITINGS = (writingsData as { writings: { key: string; title: string; subtitle: string }[] }).writings;
 
 export const DESTINATIONS: Dest[] = [
-  // Purpose: what this is for — the home page, the book, the bet, and the ways in.
-  { group: 'The site', section: PURPOSE, label: 'Home', href: '/', note: 'the Charter, the Factory and the Library' },
-  { group: 'The site', section: PURPOSE, label: 'The book', href: '/book', note: 'Nothing Up: read it, download it, send it to a Kindle', keywords: 'epub kindle read download nothing up my sleeve' },
+  // Purpose: what this is for — the home page, the Charter, the book, governance and the ways in.
+  { group: 'The site', section: PURPOSE, label: 'Home', href: '/', note: 'the Charter, the Factory, the Library and the three visitor roles' },
   { group: 'The site', section: PURPOSE, label: 'The Charter', href: '/purpose#charter', note: 'truth in a post-AI world: the mission in five articles', keywords: 'purpose charter truth mission manifesto objects constitution provenance identity guard kill switch steel' },
-  { group: 'The site', section: PURPOSE, label: 'The bet', href: '/bet' },
+  { group: 'The site', section: PURPOSE, label: 'The book', href: '/book', note: 'Nothing Up: read it, download it, send it to a Kindle', keywords: 'epub kindle read download nothing up my sleeve' },
+  { group: 'The site', section: PURPOSE, label: 'Read the book', href: '/book/read', note: 'read Nothing Up in the browser, chapter by chapter', keywords: 'book read chapters epub nothing up', searchOnly: true },
+  { group: 'The site', section: PURPOSE, label: 'The claim base', href: '/kb', note: 'published claims with machine-readable labels, hashes and the planted canary', keywords: 'kb claim base canary provenance hash llms.txt' },
+  { group: 'The site', section: PURPOSE, label: 'The decision book', href: '/decisions', note: 'every decision Nothing Up has made, in order, with the policy each backs', keywords: 'decisions policy record s5' },
   { group: 'The site', section: PURPOSE, label: 'Research access', href: '/research', note: 'submit a paper, or ask for a checkpoint at 400k, 7m, 70m or 0.5B', keywords: 'research paper checkpoint local lab researcher' },
   { group: 'The site', section: PURPOSE, label: 'Join', href: '/join', note: 'investor, researcher, GPU provider, corpus provider', keywords: 'help faction side contribute volunteer' },
+  { group: 'The site', section: PURPOSE, label: 'Licensing', href: '/licensing', note: 'Apache-2.0 for code, CC BY-NC 4.0 for the corpus and ships', keywords: 'license licence apache cc by-nc commercial rights' },
+  { group: 'The site', section: PURPOSE, label: 'Settings', href: '/settings', note: 'account, passkeys, hosted training defaults, usage and browser models', keywords: 'settings account passkeys export browser models usage' },
+  { group: 'The site', section: PURPOSE, label: 'Admin settings', href: '/admin/settings', note: 'local operator console: server, storage, store, cost, switches and keys', keywords: 'admin operator settings server storage store cost switches keys' },
+  { group: 'The site', section: PURPOSE, label: 'The bet', href: '/bet' },
   { group: 'The site', section: PURPOSE, label: 'The carving', href: '/carving', note: 'the pattern sheet: the frames, scales and marks a carved page is cut from', keywords: 'style design pattern ornament kit risso drake culture carved garamond brass' },
-  { group: 'The site', section: PURPOSE, label: 'Settings', href: '/settings', note: 'the server and its storage, the store and the switches' },
-  // New here?: the onboarding page's three doors and its Training (17 November: the palette reads in the home
-  // page's order; the essay left for the Information Network's writings; 20 November: read, build, explore).
-  { group: 'New here?', label: 'New here', href: '/new-here', note: 'the three doors: read the book, build your own, explore the Culture', keywords: 'onboarding start begin new' },
-  { group: 'New here?', label: 'Build your own', href: '/new-here#build', note: 'the Training, then the factory where every Nothing Up ship is built', keywords: 'build make train your own model' },
+
+  // New here?: onboarding, training, universities, games, and the Factory.
+  { group: 'New here?', label: 'New here', href: '/new-here', note: 'start from zero: how language models work, your country’s AI footprint, and training your own', keywords: 'onboarding start begin new' },
+  { group: 'New here?', label: 'Build your own', href: '/new-here#build', note: 'the Training, then the Factory where every Nothing Up ship is built', keywords: 'build make train your own model' },
   { group: 'New here?', label: 'Explore the Culture', href: '/new-here/culture', note: 'the homage to Iain M. Banks: the charter’s moral compass, and what we borrowed', keywords: 'explore culture orbitals banks iain homage minds permission estate' },
   { group: 'New here?', label: 'The tour', href: '/new-here#the-tour', note: 'the book, the training and the Culture, in order', keywords: 'tour walkthrough' },
+  { group: 'New here?', label: 'Training · Edith Cowan', href: '/new-here/training', note: 'the 70m teacher’s course: book chapters and Canary Lab', keywords: 'training course recruit learn edith cowan 70m 50m teacher lms canary' },
   { group: 'New here?', label: 'The nature of a model', href: '/new-here/training/nature', note: 'what a model is, and what it does to a person and a group', keywords: 'nature anatomy model' },
   { group: 'New here?', label: 'Heads', href: '/new-here/training/heads', note: 'attention heads sorted by what they do: the induction head and the function-vector head', keywords: 'heads attention induction function vector circuits diderot encyclopedie' },
-  { group: 'New here?', label: 'Training · Edith Cowan', href: '/new-here/training', note: 'the 70m teacher’s course: book chapters and Canary Lab', keywords: 'training course recruit learn edith cowan 70m 50m teacher lms canary' },
   { group: 'New here?', label: 'The Canary Lab', href: '/new-here/training/project', note: 'Part III project: plant a fictional canary and test provenance', keywords: 'canary lab project edith cowan part iii' },
-  { group: 'New here?', label: 'The Muse', href: '/muse', note: 'internet member key, post-training consent, and memory store', keywords: 'muse member account key consent memory vsm internet' },
-  { group: 'New here?', label: 'The essay', href: '/writings#essay-hallucinatory-warfare', note: 'hallucinatory warfare and the care of the record, in the manner of Voltaire', keywords: 'essay warfare voltaire truth guard' },
-  // The Culture: the places, the museum, the houses, the discoveries and the boards (the factory is New here's).
-  { group: 'The site', section: CULTURE, label: 'The Culture', href: '/orbitals/masaq', note: 'the two orbitals and the museum' },
-  { group: 'The site', section: CULTURE, label: 'Leaderboard', href: '/leaderboard', note: 'the Ned Kelly world records, the tests and their boards', keywords: 'records world records ned kelly held attempt' },
+  { group: 'New here?', label: 'Cohort 1 & Universities', href: '/universities', note: 'A$500/mo in sovereign GPU credits at 0% equity for student founders, plus 45-min course labs', keywords: 'universities cohort 1 startups grants workshops students australia hpc credits' },
+  { group: 'New here?', label: 'Ned Kelly · in-browser runner', href: '/ned-kelly', note: 'run Ned Kelly 400k or 7m directly in this tab with no server', keywords: 'ned kelly browser runner local weights webgpu' },
+  { group: 'New here?', label: 'The Muse', href: '/muse', note: 'internet member key, post-training consent, and memory store', keywords: 'muse member account key consent memory internet' },
 
-  { group: 'The factory', label: 'The Factory', href: '/factory', note: 'build a model: run locally on Mac/PC/SSH, or lay out a GPU run', keywords: 'factory build train local desktop tui keel' },
+  // Games (driven from @thorp/games/registry so new games appear automatically)
+  { group: 'Games', label: 'Games', href: '/play', note: 'every game on the site: strategy, monsters and co-op', keywords: 'games play arcade' },
+  ...GAMES.map((g) => ({
+    group: 'Games',
+    label: g.title,
+    href: g.href,
+    note: g.note,
+    keywords: `${g.id} ${g.blurb} game play${g.id === 'masaq-risk' ? ' masaq risk sovereign australia edith cowan strategy deals energy' : ''}`,
+    key: g.id,
+  })),
+
+  // Global AI: countries, labs, open-source collectives, market, Library, museum, press & writings, and boards.
+  { group: 'The site', section: GLOBAL_AI, label: 'Countries & Labs', href: '/countries', note: 'countries, AI labs, open-source collectives and the compute market', keywords: 'countries labs blocs masaq orbitals global' },
+  { group: 'The site', section: GLOBAL_AI, label: 'Leaderboard', href: '/leaderboard', note: 'the Ned Kelly world records, the tests and their boards', keywords: 'records world records ned kelly held attempt' },
+
+  { group: 'The factory', label: 'The Factory', href: '/factory', note: 'build a model: run locally on Mac/PC/SSH ($0), or lay out a GPU run', keywords: 'factory build train local desktop mac windows tui mlx cuda ssh keel' },
   { group: 'The factory', label: 'Experiments', href: '/factory/experiments', note: 'hard-capped Cloud GPU bake-offs across hulls, tokenisers and data mixes', keywords: 'factory experiments bake-off hull screen' },
   { group: 'The factory', label: 'Train from scratch', href: '/factory/scratch', note: 'build a sovereign model from random weights with audited licences', keywords: 'factory scratch pretrain build model' },
   { group: 'The factory', label: 'Fine-tune', href: '/factory/finetune', note: 'specialise a Nothing Up base or open Hugging Face model', keywords: 'factory finetune lora post-training' },
   { group: 'The factory', label: 'Inference · NVIDIA OpenShell', href: '/factory/inference', note: 'deploy verified models inside mandatory NVIDIA OpenShell sandboxes', keywords: 'factory inference openshell nvidia sandbox deploy serve vllm nim' },
   { group: 'The factory', label: 'Pipelines', href: '/factory/pipelines', note: 'licence-audited data connectors and auto-tokenised shards', keywords: 'factory pipelines shards datasets' },
+  ...(PUBLIC_EDITION ? [] : [{ group: 'The factory', label: 'The Yard', href: '/ends-of-invention', note: 'our own yard: the fleet, Discoveries, the Library and Expeditions', keywords: 'demiton yard shipyard factory' }]),
   { group: 'The factory', label: 'Shipyard', href: '/shipyard', note: 'every ship of the fleet, and the lane each sails on' },
-  { group: 'The factory', label: 'Library', href: '/library', note: 'the books and sources our ships read' },
-  { group: 'The factory', label: 'Run locally (Mac / PC / TUI)', href: '/factory', note: 'run the Factory locally on Apple Silicon (MLX), Windows CUDA, or SSH with thorp tui', keywords: 'local desktop mac windows tui mlx cuda ssh' },
-  { group: 'The factory', label: 'Library sources', href: '/library/sources', note: 'the collections and who published each' },
   { group: 'The factory', label: 'Expeditions', href: '/expeditions', note: 'the current charter, the expeditions and the queue' },
   { group: 'The factory', label: 'Current charter', href: '/expeditions/charter', note: 'the fleet, the master charter and the goals' },
   ...([['fleet', 'The fleet', 'the eight ships of v0.1'], ['ship', 'The ship', 'the hull: layers, width, heads, context'], ['tokeniser', 'The tokeniser', 'the vocabulary and the control symbols'],
@@ -214,7 +259,6 @@ export const DESTINATIONS: Dest[] = [
   })),
   { group: 'The factory', label: 'Every expedition', href: '/expeditions/expeditions', note: 'the open preparations and the settled record' },
   { group: 'The factory', label: 'The queue', href: '/expeditions/queue', note: 'what sails next, in order' },
-  { group: 'The factory', label: 'Provider chamber', href: '/provider-chamber', note: 'verified compute earns a quadratic voice; providers open their ballot with a key' },
 
   { group: 'The ships', label: 'Every ship', href: '/ships', note: 'every ship of our fleet, and every run' },
   { group: 'The ships', label: 'Ned Kelly towing tank · 400k', href: '/ships/400k', note: 'the Ned Kelly 400k: the towing tank', keywords: 'ned kelly towing tank 400k smallest class' },
@@ -226,35 +270,97 @@ export const DESTINATIONS: Dest[] = [
   { group: 'The ships', label: 'Invention · 100m', href: '/ships/100m' },
   { group: 'The ships', label: 'The trader · 350m', href: '/ships/350m', note: 'the largest class' },
 
-  { group: 'The orbitals', label: "Masaq' Reach", href: '/orbitals/masaq', note: 'the factions: the countries and their labs, research houses and models', keywords: 'factions countries labs research masaq reach' },
-  { group: 'The orbitals', label: 'The Hub', href: '/orbitals/hub', note: 'the factionless, the open-source houses that belong to no one country: Hugging Face, BigScience, Masakhane, BigCode, OpenEuroLLM, LAION, OpenAssistant, Occiglot, Common Crawl and MLCommons', keywords: 'hugging face bigscience bloom masakhane bigcode starcoder openeurollm laion openclip openassistant oasst occiglot common crawl mlcommons mlperf croissant ailuminate transnational' },
-  ...(PUBLIC_EDITION ? [] : [{ group: 'The factory', label: 'The Yard', href: '/ends-of-invention', note: 'our own yard: the fleet, the Liberty Machine, Discoveries, the Library and Expeditions', keywords: 'demiton yard shipyard factory' }]),
-  { group: 'Masaq’ Reach', label: 'Factions', href: '/orbitals/masaq/factions', note: "a card a country: Contact's reading of it, and its labs, research and models", keywords: 'labs contact culture' },
-  { group: 'Masaq’ Reach', label: 'Play Sovereign Australia · vs Edith Cowan', href: '/play/masaq-risk', note: 'geopolitical strategy game: renegotiate treaties, close silicon links, build clean-backed sovereign DCs', keywords: 'masaq risk game sovereign australia edith cowan strategy deals energy' },
-  { group: 'Masaq’ Reach', label: 'So Much for Subtlety', href: '/orbitals/masaq/market', note: 'the market: the language-model money flow, the chip trade by type and creator, and the open-and-closed model catalogue', keywords: 'market marketplace bazaar chips accelerators silicon nvidia amd broadcom asic models' },
-  { group: 'Press & writings', label: 'The press pack', href: '/press', note: 'the facts, the three records, the canary, the corpus and the questions — for a journalist', keywords: 'press pack media kit journalists faq records launch embargo' },
-  { group: 'Press & writings', label: 'The press desk', href: '/press/desk', note: 'every outlet the launch can reach, by country, with the state of each contact', keywords: 'press desk media outlets contacts email x launch campaign journalists pr' },
-  { group: 'Press & writings', label: 'Writings', href: '/writings', note: 'essays on the open factory, provenance, identity and the guard, in the manner of Voltaire', keywords: 'writings essay voltaire factory provenance identity guard personas hallucinatory warfare' },
-  ...([['us', 'United States'], ['cn', 'China'], ['fr', 'France'], ['ca', 'Canada'], ['ae', 'United Arab Emirates'], ['au', 'Australia'], ['gb', 'United Kingdom'], ['za', 'South Africa'], ['br', 'Brazil']] as [string, string][]).map(([cc, name]) => ({
-    group: 'Masaq’ Reach', label: name, href: `/orbitals/masaq/${cc}/labs`, note: 'its labs, research and models', keywords: `${cc} country labs research models`,
+  { group: 'The Library', label: 'The Library', href: '/library', note: 'five wings, every book our ships read, and the rights behind it', keywords: 'library books corpus wings shelves licences' },
+  { group: 'The Library', label: 'Library · Wings', href: '/library/wings', note: 'the five curated wings and their rooms', keywords: 'library wings rooms shelves' },
+  { group: 'The Library', label: 'Library · Sources', href: '/library/sources', note: 'the collections and who published each', keywords: 'library sources publishers datasets corpus' },
+  { group: 'The Library', label: 'Library · The lab', href: '/library/lab', note: 'what the ships read, the working lists and the languages', keywords: 'library lab languages working lists' },
+  { group: 'The Library', label: 'Library · Held out', href: '/library/held-out', note: 'the held-out books used to score bits per byte', keywords: 'library held out bpb evaluation' },
+  { group: 'The Library', label: 'Post-training data', href: '/post-training', note: 'curated post-training datasets and recipes', keywords: 'post-training sft instruct datasets library' },
+
+  { group: 'Countries & Labs', label: 'Countries & Blocs', href: '/countries', note: 'economic groupings, countries, AI labs, research houses and models', keywords: 'factions countries labs research blocs masaq reach' },
+  { group: 'Countries & Labs', label: 'Open source', href: '/open-source', note: 'independent, cross-border open-source collectives: Hugging Face, BigScience, Masakhane, BigCode, OpenEuroLLM, LAION, OpenAssistant, Occiglot, Common Crawl and MLCommons', keywords: 'hub open source hugging face bigscience bloom masakhane bigcode starcoder openeurollm laion openclip openassistant oasst occiglot common crawl mlcommons mlperf croissant ailuminate transnational' },
+  { group: 'Countries & Labs', label: 'All countries', href: '/countries/directory', note: 'world map and country directory: labs, research and models by nation', keywords: 'factions countries directory labs map' },
+  { group: 'Countries & Labs', label: 'Compute & AI Market', href: '/market', note: 'the language-model money flow, the chip trade by type and creator, and the open-and-closed model catalogue', keywords: 'market marketplace bazaar chips accelerators silicon nvidia amd broadcom asic models compute' },
+  { group: 'Countries & Labs', label: 'Regulated & vertical market', href: '/market/regulated', note: 'country estimates behind regulated and vertical AI demand', keywords: 'regulated vertical market healthcare finance defence government' },
+  { group: 'Countries & Labs', label: 'Compute partners', href: '/partners/compute', note: 'onboard off-peak GPUs over SSH, Model Passport badges and the Australian DC Efficiency Registry', keywords: 'compute partners data centres gpus ssh neocloud cohort 1 sovereign australia efficiency registry' },
+  { group: 'Countries & Labs', label: 'Provider chamber', href: '/provider-chamber', note: 'verified compute earns a quadratic voice; providers open their ballot with a key', keywords: 'provider chamber quadratic voting ballot governance compute' },
+  { group: 'Countries & Labs', label: 'Research', href: '/countries/research', note: 'universities, collectives, non-profits and national infrastructure' },
+  { group: 'Countries & Labs', label: 'Models', href: '/countries/models', note: 'every outside model by size band' },
+  { group: 'Countries & Labs', label: 'Embeddings', href: '/countries/models/embeddings', note: 'in the Models view: the embeddings ontology' },
+  { group: 'Countries & Labs', label: 'AI calendar', href: '/countries/calendar', note: 'AI summits, conferences and forum meetings', keywords: 'calendar summits conferences meetings events', searchOnly: true },
+  ...CORE_COUNTRIES.map(([cc, name]) => ({
+    group: 'Countries & Labs', label: name, href: `/countries/${cc}/labs`, note: 'its labs, research and models', keywords: `${cc} country labs research models`,
   })),
+  ...REGISTRY_COUNTRIES.map(([cc, name]) => ({
+    group: 'Countries & Labs', label: name, href: `/countries/${cc}/labs`, note: 'its labs, research and models', keywords: `${cc} country labs research models`, key: cc, searchOnly: true,
+  })),
+
+  { group: 'Sleeper Service', label: 'Sleeper Service', href: '/sleeper-service', note: 'the museum: the entrance hall, nine wings and the Lenders room', keywords: 'museum sleeper service hall exhibits archive' },
+  { group: 'Sleeper Service', label: 'The Lenders room', href: '/sleeper-service/lenders', note: 'the national and state archives that lent to the museum', keywords: 'lenders archives nla slq slnsw museum sleeper service' },
+  ...MUSEUM_WINGS.map(([key, name]) => ({
+    group: 'Sleeper Service',
+    label: name,
+    href: `/sleeper-service/wings/${key}`,
+    note: 'Sleeper Service museum wing',
+    keywords: `sleeper service museum wing ${key}`,
+    key,
+    searchOnly: true,
+  })),
+  ...MUSEUM_EXHIBITS.map(([key, name]) => ({
+    group: 'Sleeper Service',
+    label: name,
+    href: `/sleeper-service/exhibits/${key}`,
+    note: 'Sleeper Service museum exhibit',
+    keywords: `sleeper service museum exhibit archive ${key}`,
+    key,
+    searchOnly: true,
+  })),
+
+  { group: 'Press & writings', label: 'The press pack', href: '/press', note: 'four fact-checked dossiers for journalists and critics, plus markdown download', keywords: 'press pack media kit journalists faq records launch embargo' },
+  ...PACK.cards.map((c) => ({
+    group: 'Press & writings',
+    label: `Press · ${c.title}`,
+    href: c.href,
+    note: c.summary,
+    keywords: `${c.key} ${c.kicker} ${c.tag} press pack dossier`,
+    key: c.key,
+  })),
+  { group: 'Press & writings', label: 'The press desk', href: '/press/desk', note: 'every outlet the launch can reach, by country, with the state of each contact', keywords: 'press desk media outlets contacts email x launch campaign journalists pr' },
+  { group: 'Press & writings', label: 'Press & Story Insights', href: '/press/insights', note: 'journalist story referral links, embeddable grid simulator and electorate-level reader insights', keywords: 'press insights referral links embed electorate journalists' },
+  { group: 'Press & writings', label: 'Writings', href: '/writings', note: 'essays on the open factory, provenance, identity and the guard, in the manner of Voltaire', keywords: 'writings essay voltaire factory provenance identity guard personas hallucinatory warfare' },
+  ...WRITINGS.map((w) => ({
+    group: 'Press & writings',
+    label: w.title,
+    href: `/writings#essay-${w.key}`,
+    note: w.subtitle,
+    keywords: `essay writings voltaire ${w.key}`,
+    key: w.key,
+    searchOnly: true,
+  })),
+
   // the forums (21 November, Justin: "command k should be able to search APEC and the other forums"): the index, and
   // one row a forum from data/groupings.json, found by its name, its full name or its key; APEC also by its week
-  { group: 'The forums', label: 'The forums', href: '/orbitals/masaq/forum', note: 'the groupings the factions sit in: APEC, the G7, BRICS, the EU and the rest, each with the AI trade inside it', keywords: 'forums groupings alliances blocs trade' },
+  { group: 'The forums', label: 'Forums & blocs', href: '/countries/forum', note: 'economic groupings: APEC, the G7, BRICS, the EU and the rest, each with the AI trade inside it', keywords: 'forums groupings alliances blocs trade' },
   ...[...(groupings as { alliances: { key: string; name: string; full?: string; about?: string }[] }).alliances,
     { key: 'unaligned', ...(groupings as { unaligned: { name: string; full?: string; about?: string } }).unaligned }].map((g) => ({
-    group: 'The forums', label: g.name, href: `/orbitals/masaq/forum/${g.key}`, note: g.full || g.about || 'a forum of the Reach',
+    group: 'The forums', label: g.name, href: `/countries/forum/${g.key}`, note: g.full || g.about || 'an economic grouping',
     keywords: `${g.key} ${g.full || ''} forum chips models data centres energy${g.key === 'apec' ? ' shenzhen summit 2026 week trump xi putin ai declaration outlook leaders ned kelly' : ''}`,
   })),
   // APEC's meetings view (21 November): the Shenzhen week, and Gyeongju with Korea's Asia-Pacific AI Center
-  { group: 'The forums', label: 'APEC · Meetings', href: '/orbitals/masaq/forum/apec/meetings', note: 'Shenzhen, 16 to 19 November 2026, and Gyeongju the year before: the leaders, the Outlook and the AI Initiative weighed', keywords: 'apec meetings conference summit shenzhen gyeongju korea asia-pacific ai center centre initiative outlook leaders trump xi lee albanese putin' },
-  { group: 'Masaq’ Reach', label: 'Research', href: '/orbitals/masaq/research', note: 'universities, collectives, non-profits and national infrastructure' },
-  { group: 'Masaq’ Reach', label: 'Models', href: '/orbitals/masaq/models', note: 'every outside model by size band' },
-  { group: 'Masaq’ Reach', label: 'Embeddings', href: '/orbitals/masaq/models/embeddings', note: 'in the Models view: the embeddings ontology' },
+  { group: 'The forums', label: 'APEC · Meetings', href: '/countries/forum/apec/meetings', note: 'Shenzhen, 16 to 19 November 2026, and Gyeongju the year before: the leaders, the Outlook and the AI Initiative weighed', keywords: 'apec meetings conference summit shenzhen gyeongju korea asia-pacific ai center centre initiative outlook leaders trump xi lee albanese putin' },
 
   { group: 'Discoveries', label: 'Discoveries', href: '/sleeper-service/discoveries', note: 'what our fleet found, and the field’s discoveries on two axes' },
   ...DISCOVERY_DESTS,
 
+  ...RECORD_PAGES.map((r) => ({
+    group: 'Leaderboard',
+    label: `Record · ${r.label}`,
+    href: recordHref(r.id),
+    note: cardSentence(r.id),
+    keywords: `record world record ned kelly ${r.id}`,
+    key: r.id,
+  })),
+  { group: 'Leaderboard', label: 'Our ships · Leaderboard', href: '/leaderboard/thorp', note: 'every Nothing Up ship on the leaderboard', keywords: 'thorp fleet ships leaderboard' },
   ...TEST_CATEGORIES.map((c) => ({
     group: 'Leaderboard', label: c.label, href: `/leaderboard/${c.key}`,
     note: c.note,
@@ -264,7 +370,7 @@ export const DESTINATIONS: Dest[] = [
   { group: 'Leaderboard', label: 'Mobile Device board', href: '/leaderboard/mobile', note: '500M · 80M – 500M' },
   { group: 'Leaderboard', label: 'On-premise board', href: '/leaderboard/on-premise', note: '1B · 500M – 1.2B' },
   { group: 'Leaderboard', label: 'Cloud board', href: '/leaderboard/cloud', note: '> 1B · > 1.2B' },
-  // the public edition (lib/edition.ts) offers no place it leaves out: no Ends of Invention, no ships, no settings
+  // the public edition (lib/edition.ts) offers no place it leaves out: no Ends of Invention, no ships, no admin settings
 ].filter((d) => !hiddenHere(d.href));
 
 /** A name compared without case, spaces or punctuation, so a flagship and its read checkpoint are one
@@ -272,7 +378,9 @@ export const DESTINATIONS: Dest[] = [
 const normName = (s: string): string => s.toLowerCase().replace(/[^a-z0-9]+/g, '');
 
 const labHref = (country: string, key: string): string =>
-  `/orbitals/masaq/${encodeURIComponent(country)}/${encodeURIComponent(key)}`;
+  country === 'hub'
+    ? `/open-source/${encodeURIComponent(key)}`
+    : `/countries/${encodeURIComponent(country)}/${encodeURIComponent(key)}`;
 
 /** The Reach's searchable houses and models (16 November, Justin: "make labs and models searchable for
  *  cmd k. I'd like to use command k to navigate to olmo"). A house opens its page; a house's flagship
@@ -290,7 +398,7 @@ export function reachDestinations(index: ReachIndex, extras: ExtraHouse[] = []):
     const house = [h.name, h.country_name, h.hq].filter(Boolean).join(' · ');
     const fleet = (h.flagship || []).join(' · ');
     return {
-      group: 'Houses of the Reach',
+      group: 'AI Labs & Collectives',
       label: h.short || h.name,
       href: h.external && h.site ? h.site : labHref(h.country, h.key),
       note: [house, fleet, h.external ? 'its own door' : ''].filter(Boolean).join(' — '),
@@ -353,12 +461,13 @@ export function reachDestinations(index: ReachIndex, extras: ExtraHouse[] = []):
 const GROUP_SECTION: Record<string, Section> = {
   'The site': 'Purpose',
   'New here?': 'New here?',
+  'Games': 'New here?',
   'The factory': 'New here?',
   'The ships': 'New here?',
-  // the Library is the Information Network's, in the Culture (22 November), so its sources sit there too (2 December)
-  'Library sources': 'The Culture',
+  'The Library': 'Global AI',
+  'Library sources': 'Global AI',
 };
-const sectionOf = (d: Dest): Section => d.section ?? GROUP_SECTION[d.group] ?? 'The Culture';
+const sectionOf = (d: Dest): Section => d.section ?? GROUP_SECTION[d.group] ?? 'Global AI';
 const sectionRank = (d: Dest): number => SECTIONS.indexOf(sectionOf(d));
 
 /** A label that is the query exactly: below every other score, so it sorts first. */
@@ -424,6 +533,9 @@ export const sourceDestinations = (rows: LibrarySourceRow[]): Dest[] => rows
   }))
   .filter((d) => !hiddenHere(d.href));
 
+/** Stable unique key for a destination row (two flagships of one house share an href, so label disambiguates). */
+export const destKey = (d: Dest): string => `${d.group}:${d.href}:${d.label}`;
+
 /** How long the palette trusts the Reach/Library data it already has. A long session re-reads it on a later
  *  open rather than keeping the first read for the life of the page (25 November audit). */
 const FRESH_MS = 5 * 60_000;
@@ -470,10 +582,7 @@ function CommandPalette() {
     reachAt.current = Date.now();
     if (!reach.length) setReachState('loading');
     Promise.all([
-      fetch('/api/reach_index').then((r) => {
-        if (!r.ok) throw new Error(`${r.status} ${r.statusText}`);
-        return r.json() as Promise<ReachIndex>;
-      }),
+      api.get<ReachIndex>('/api/reach_index'),
       loadReachSubset(['faction_registry', 'faction_market']).catch(() => null),
     ])
       .then(([d, subset]) => {
@@ -489,17 +598,13 @@ function CommandPalette() {
   }, [open, reach.length]);
 
   // the Library's sources: a small catalogue, read on the first open and re-read after FRESH_MS (25 November
-  // audit). A failure leaves them out quietly (the places still work) and a later open tries again.
+  // audit). Uses api.get so it benefits from the build's /snapshot/library_sources.json fallback and desktop bridge.
   useEffect(() => {
     if (!open || hiddenHere('/library/sources')) return;
     if (sourcesLoaded.current && Date.now() - sourcesAt.current < FRESH_MS) return;
     sourcesLoaded.current = true;
     sourcesAt.current = Date.now();
-    fetch('/api/library_sources')
-      .then((r) => {
-        if (!r.ok) throw new Error(`${r.status} ${r.statusText}`);
-        return r.json() as Promise<{ sources?: LibrarySourceRow[] }>;
-      })
+    api.get<{ sources?: LibrarySourceRow[] }>('/api/library_sources')
       .then((d) => setSources(sourceDestinations(d.sources || [])))
       .catch(() => {
         sourcesLoaded.current = false;
@@ -510,8 +615,7 @@ function CommandPalette() {
   const all = useMemo(() => [...DESTINATIONS, ...reach, ...sources], [reach, sources]);
   // our own ranking (filterDestinations: sections, then score), so ui-sdk's filter is off and the order is ours
   const rows = useMemo(() => filterDestinations(all, q), [all, q]);
-  const keyOf = (d: Dest): string => `${d.group}:${d.href}`;
-  const byKey = useMemo(() => new Map(rows.map((d) => [keyOf(d), d])), [rows]);
+  const byKey = useMemo(() => new Map(rows.map((d) => [destKey(d), d])), [rows]);
   // runs of rows under one heading: a new section, or a new group within it
   const blocks = useMemo(() => {
     const out: { key: string; section: string; group: string; newSection: boolean; rows: Dest[] }[] = [];
@@ -560,8 +664,8 @@ function CommandPalette() {
             <DialogClose className="cmdkkey cmdkclose" aria-label="close the command palette" title="close (esc)">esc</DialogClose>
           </label>
           {reachState === 'loading' ? (
-            <div className="cmdkwait" role="status" aria-label="reading the Reach’s houses and models">
-              <span>reading the Reach’s houses and models…</span>
+            <div className="cmdkwait" role="status" aria-label="loading labs and models">
+              <span>loading labs and models…</span>
               <span className="seam" />
             </div>
           ) : null}
@@ -585,7 +689,7 @@ function CommandPalette() {
                   </CommandGroupLabel>
                 ) : null}
                 {b.rows.map((d) => (
-                  <CommandItem key={keyOf(d)} value={keyOf(d)} className="cmdkrow">
+                  <CommandItem key={destKey(d)} value={destKey(d)} className="cmdkrow">
                     <span className="cmdklabel">{d.label}{d.external ? <span className="cmdkout" aria-hidden="true"> ↗</span> : null}</span>
                     {d.note ? <span className="cmdknote">{d.note}</span> : null}
                     <span className="cmdkgo" aria-hidden="true">go ⏎</span>

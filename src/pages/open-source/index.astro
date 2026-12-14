@@ -1,0 +1,13 @@
+---
+// Open Source: independent, cross-border open-source collectives, platforms, and standards bodies.
+import Layout from '../../layouts/Layout.astro';
+import Labs from '../../components/islands/Labs';
+import LabPage from '../../components/islands/LabPage';
+---
+
+<Layout carved>
+  <main id="main-content">
+    <Labs client:load />
+    <LabPage client:load />
+  </main>
+</Layout>

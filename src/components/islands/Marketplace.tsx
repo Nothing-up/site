@@ -29,8 +29,8 @@ function Marketplace() {
   return (
     <div className="section active" id="market">
       <h1>
-        <a className={crumbCls('back')} href="/orbitals/masaq">← Masaq&apos; Reach</a>{' '}
-        So Much for Subtlety{' '}
+        <a className={crumbCls('back')} href="/countries">← Countries</a>{' '}
+        Compute &amp; AI Market{' '}
         <span className="q">three views: the language-model money market, the chip trade by type and creator, and the open-and-closed catalogue.</span>
       </h1>
 

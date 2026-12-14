@@ -1,0 +1,169 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { MasaqPressDashboard } from '../../components/MasaqPressDashboard';
+---
+
+<Layout
+  carved
+  title="Press & Story Insights — Nothing Up"
+  description="Journalist story referral links, embeddable sovereign grid simulator, and anonymised electorate-level reader insights."
+>
+  <main id="main-content" class="mpress-page">
+    <MasaqPressDashboard client:only="react" />
+  </main>
+</Layout>
+
+<style is:global>
+  .mpress-page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 20px 16px 48px;
+    color: #f0e6d2;
+  }
+  .mpress-wrap { display: flex; flex-direction: column; gap: 18px; }
+  .mpress-hero {
+    padding: 22px 24px;
+    border-radius: 12px;
+    background: linear-gradient(160deg, rgba(19, 31, 46, 0.94), rgba(9, 15, 24, 0.96));
+    border: 1px solid rgba(229, 193, 120, 0.36);
+    border-top: 3px solid #4ade80;
+  }
+  .mpress-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #c9a15a;
+    margin-bottom: 6px;
+  }
+  .mpress-hero h1 {
+    margin: 0 0 8px;
+    font-size: clamp(22px, 3vw, 30px);
+    color: #f5c469;
+  }
+  .mpress-lead {
+    margin: 0 0 14px;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #d6cbb8;
+    max-width: 78ch;
+  }
+  .mpress-hero-actions, .mpress-share-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .mpress-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 16px;
+  }
+  .mpress-card {
+    padding: 18px 20px;
+    border-radius: 10px;
+    background: rgba(12, 20, 31, 0.92);
+    border: 1px solid rgba(201, 161, 90, 0.28);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .mpress-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .mpress-card h2 { margin: 0; font-size: 17px; color: #f5c469; }
+  .mpress-tag {
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 10.5px;
+    padding: 2px 8px;
+    border-radius: 99px;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    color: #7dd3fc;
+    background: rgba(56, 189, 248, 0.1);
+  }
+  .mpress-sub { margin: 0; font-size: 13px; color: #a69a84; line-height: 1.45; }
+  .mpress-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 640px) { .mpress-form-row { grid-template-columns: 1fr; } }
+  .mpress-field { display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; color: #c9a15a; }
+  .mpress-field input, .mpress-field select {
+    padding: 7px 10px;
+    border-radius: 7px;
+    background: rgba(6, 11, 18, 0.9);
+    border: 1px solid rgba(201, 161, 90, 0.4);
+    color: #f0e6d2;
+    font-size: 12.5px;
+  }
+  .mpress-output {
+    padding: 9px 11px;
+    border-radius: 7px;
+    background: rgba(5, 10, 17, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .mpress-out-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11px; color: #a69a84; }
+  .mpress-output code, .mpress-output pre {
+    margin: 0;
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 11px;
+    color: #bae6fd;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+  .mpress-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  @media (max-width: 560px) { .mpress-kpis { grid-template-columns: repeat(2, 1fr); } }
+  .mpress-kpi {
+    padding: 10px 8px;
+    border-radius: 8px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .mpress-kpi b { display: block; font-size: 20px; color: #f5c469; font-family: ui-monospace, Menlo, monospace; }
+  .mpress-kpi.ok b { color: #4ade80; }
+  .mpress-kpi.cyan b { color: #38bdf8; }
+  .mpress-kpi span { font-size: 10.5px; color: #a69a84; }
+  .mpress-policy-bar { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: #d6cbb8; }
+  .mpress-elecs { display: flex; flex-direction: column; gap: 6px; font-size: 12px; }
+  .mpress-elec-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .mpress-elec-chip {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: rgba(74, 222, 128, 0.12);
+    border: 1px solid rgba(74, 222, 128, 0.4);
+    color: #bbf7d0;
+  }
+  .mpress-muted { color: #a69a84; font-size: 12px; }
+  .mpress-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 13px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    color: #f0e6d2;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(201, 161, 90, 0.4);
+    cursor: pointer;
+  }
+  .mpress-btn.primary {
+    background: linear-gradient(180deg, rgba(74, 222, 128, 0.25), rgba(34, 197, 94, 0.14));
+    border-color: rgba(74, 222, 128, 0.65);
+    color: #dcfce7;
+  }
+  .mpress-mini {
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #d6cbb8;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  .mpress-mini.on { border-color: #38bdf8; color: #bae6fd; background: rgba(56, 189, 248, 0.16); }
+  .mpress-toggle { display: flex; gap: 5px; }
+  .mpress-ethics ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.5; color: #d6cbb8; }
+</style>

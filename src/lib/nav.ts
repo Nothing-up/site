@@ -5,7 +5,7 @@
 
 import { PUBLIC_EDITION } from './edition';
 
-export type MainKey = 'places' | 'newhere' | 'book' | 'culture' | 'expeditions' | 'leaderboard' | 'library';
+export type MainKey = 'places' | 'factory' | 'library' | 'countries' | 'book' | 'leaderboard' | 'newhere' | 'culture' | 'expeditions';
 
 export interface MainTab {
   key: MainKey;
@@ -45,16 +45,21 @@ export const MAIN_TABS: MainTab[] = [
     match: [],
   },
   {
-    key: 'newhere', label: 'New here', href: '/new-here',
-    title: 'where to start: the course, your country and building your own in the Factory',
-    match: ['/new-here', '/factory', '/ends-of-invention', '/ships', '/sizes', '/classes', '/rung', '/shipyard', '/expeditions', '/voyages', '/discoveries'],
+    key: 'factory', label: 'Factory', href: '/factory',
+    title: 'build and train models locally or on sovereign GPUs',
+    match: ['/factory', '/ends-of-invention/factory'],
+  },
+  {
+    key: 'library', label: 'Library', href: '/library',
+    title: 'every book and source the models read, by language and licence',
+    match: ['/library', '/shelves'],
+  },
+  {
+    key: 'countries', label: 'Countries', href: '/countries',
+    title: 'countries, AI labs, open-source collectives and the compute market',
+    match: ['/countries', '/open-source', '/market', '/labs', '/orbitals', '/harbours', '/harbors', '/masaq', '/foreign'],
   },
   { key: 'book', label: 'Book', href: '/book', title: 'the book: read it, download it, send it to a Kindle', match: ['/book'] },
-  {
-    key: 'culture', label: 'Culture', href: '/orbitals/masaq',
-    title: 'the Culture\'s places: Masaq\' Reach, the Hub, the compute market and Sleeper Service',
-    match: ['/orbitals', '/harbours', '/harbors', '/masaq', '/labs', '/foreign', '/library', '/shelves', '/sleeper-service'],
-  },
   { key: 'leaderboard', label: 'Leaderboard', href: '/leaderboard', title: 'the Ned Kelly world records', match: ['/leaderboard'] },
 ];
 
@@ -66,10 +71,9 @@ export const FOOTER_PLACES: readonly [string, string][] = [
   ['/new-here', 'New here'],
   ['/new-here/training', 'The Training'],
   ['/book', 'The book'],
-  ['/new-here/culture', 'The Culture'],
-  ['/orbitals/masaq', "Masaq' Reach"],
-  ['/orbitals/hub', 'The Hub'],
-  ['/orbitals/masaq/market', 'The compute market'],
+  ['/countries', 'Countries & Labs'],
+  ['/open-source', 'Open source'],
+  ['/market', 'The compute market'],
   ['/library', 'The Library'],
   ['/sleeper-service', 'Sleeper Service'],
   ['/leaderboard', 'Leaderboard'],
@@ -118,14 +122,11 @@ export function mainTabFor(path: string): MainKey {
 }
 
 const placesSection = (p: string): SectionNav => {
-  // The home is one page of three cards, so it shows no section row. The Culture is one page of four
-  // cards; its places are switched from the Culture crumb, not from a row of tabs. The shipyard and the
-  // labs are inside the places, not ways in of their own.
   return {
-    key: 'places',
-    label: 'Culture',
+    key: 'countries',
+    label: 'Countries',
     items: [
-      { key: 'culture', label: 'Culture', href: '/orbitals/masaq', active: true },
+      { key: 'countries', label: 'Countries', href: '/countries', active: true },
     ],
   };
 };
@@ -137,7 +138,7 @@ const placesSection = (p: string): SectionNav => {
 export function sectionNavFor(path: string): SectionNav | null {
   const p = navPath(path);
   if (p === '/') return null;  // the home is the three cards; it has no section row
-  if (at(p, '/shipyard') || at(p, '/orbitals') || at(p, '/harbours') || at(p, '/harbors') || at(p, '/ships')
+  if (at(p, '/shipyard') || at(p, '/countries') || at(p, '/open-source') || at(p, '/market') || at(p, '/orbitals') || at(p, '/harbours') || at(p, '/harbors') || at(p, '/ships')
     || at(p, '/sizes') || at(p, '/classes') || at(p, '/rung') || at(p, '/foreign') || at(p, '/labs')) return placesSection(p);
   if (at(p, '/expeditions') || at(p, '/voyages')) return null;
   return null;

@@ -17,7 +17,10 @@
 // wrong: a table, a list, a `peek:` picture.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { createRequire } from 'node:module';
+import { dirname, resolve } from 'node:path';
+
+const require = createRequire(import.meta.url);
 
 export interface DiagramBlock {
   kind: 'diagram';
@@ -59,14 +62,26 @@ export interface Lesson {
   questions: LessonQuestion[];
 }
 
-export const BOOK = 'docs/writings/nothing-up-my-sleeve';
+export const BOOK = '';
 
-/** The repository's root: the working directory is frontend/ under pnpm and the root under a few scripts. */
+/** The book's root directory: BOOK_DIR if set, otherwise the installed `@nothingup/book` package. */
 export function bookRoot(): string {
-  for (const dir of [resolve(process.cwd(), '..'), process.cwd()]) {
-    if (existsSync(resolve(dir, BOOK, 'book.md'))) return dir;
+  if (process.env.BOOK_DIR) {
+    const dir = resolve(process.env.BOOK_DIR);
+    if (existsSync(resolve(dir, 'book.md'))) return dir;
+    throw new Error(`BOOK_DIR does not contain book.md: ${dir}`);
   }
-  throw new Error(`the book is not beside the site: no ${BOOK}/book.md above ${process.cwd()}`);
+  try {
+    const dir = dirname(require.resolve('@nothingup/book/package.json'));
+    if (existsSync(resolve(dir, 'book.md'))) return dir;
+  } catch {
+    // fall through to legacy path check
+  }
+  for (const dir of [resolve(process.cwd(), '..'), process.cwd()]) {
+    const legacy = resolve(dir, 'docs/writings/nothing-up-my-sleeve');
+    if (existsSync(resolve(legacy, 'book.md'))) return legacy;
+  }
+  throw new Error(`the book package (@nothingup/book) is not installed and no BOOK_DIR is set`);
 }
 
 /** A chapter's text and its sidecar's, read from the repository at build or request time. `file` is relative
@@ -96,8 +111,9 @@ const FENCE = /^```[^\n]*\n([\s\S]*?)^```[ \t]*$/gm;
 export function diagramBlock(source: string, base: string): DiagramBlock {
   const name = `d-${createHash('sha1').update(source).digest('hex').slice(0, 12)}.png`;
   const drawn =
-    existsSync(resolve(base, 'public/book/diagrams', name)) ||
-    existsSync(resolve(base, 'frontend/public/book/diagrams', name));
+    existsSync(resolve(base, 'dist/diagrams', name)) ||
+    existsSync(resolve(process.cwd(), 'public/book/diagrams', name)) ||
+    existsSync(resolve(base, 'public/book/diagrams', name));
   return { kind: 'diagram', src: drawn ? `/book/diagrams/${name}` : null };
 }
 
@@ -148,7 +164,7 @@ function questions(side: string, file: string, id: string): LessonQuestion[] {
 
 /** One chapter of the book as a lesson: `part` is the part's folder, `slug` the chapter's file name without `.md`. */
 export function loadLesson(part: string, slug: string): Lesson {
-  const { base, file, sideFile, text, side } = readChapterFile(`${BOOK}/${part}/${slug}.md`);
+  const { base, file, sideFile, text, side } = readChapterFile(`${part}/${slug}.md`);
   const id = `book-${slug}`;
 
   // fenced blocks leave the text first, so a blank line inside one does not split it

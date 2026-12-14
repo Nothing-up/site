@@ -25,8 +25,6 @@ import { PRIVATE_PATTERNS, PRIVATE_PREFIXES, PUBLIC_EDITION } from '../lib/editi
 // in public/places; the breadcrumb trail draws the same file (lib/crumbs.ts), so the tab and the trail agree.
 // The legacy addresses get their place's mark too, and every other page keeps the site's own favicon.
 const PLACE_ICONS: [string, string][] = [
-  ['/orbitals/masaq', '/places/masaq.svg'],
-  ['/orbitals/hub', '/places/hub.svg'],
   ['/ends-of-invention', '/places/ends-of-invention.svg'],
   ['/demiton', '/places/ends-of-invention.svg'],
   ['/sleeper-service', '/places/sleeper-service.svg'],
@@ -40,7 +38,7 @@ const pageIcon = iconFor(Astro.url.pathname);
 // The carved ground is the default across the whole site so no page clashes with the brass chrome;
 // pass carved={false} only to explicitly opt out.
 // `app`: the games' pages (28 November) link the games' web app manifest, so they can go on a tablet's home screen and run offline
-const { carved = true, title, description, image, ogType = 'website', footer = true, app = false } = Astro.props as { carved?: boolean; title?: string; description?: string; image?: string; ogType?: string; footer?: boolean; app?: boolean };
+const { carved = true, title, description, image, ogType = 'website', footer = true, footerPlaces = true, app = false } = Astro.props as { carved?: boolean; title?: string; description?: string; image?: string; ogType?: string; footer?: boolean; footerPlaces?: boolean; app?: boolean };
 const pageTitle = title || pageTitleFor(Astro.url.pathname);
 // What a shared link says (27 November, the public-launch audit's fix 5): one of 97 pages passed a description and
 // none had a share card, so a link pasted into a chat or a search result showed a bare title. A page's own
@@ -50,9 +48,10 @@ const SITE_LINE = 'Truth in a post-AI world: Nothing Up builds small, open langu
 const PLACE_LINES: [string, string][] = [
   ['/leaderboard', 'The Nothing Up Leaderboard & World Records: every industry-standard and house benchmark scored across every model we track, in the open.'],
   ['/library', 'The Library: every book Nothing Up’s models read or are scored on, by language, source and licence.'],
-  ['/orbitals/masaq', 'Masaq’ Reach: the world’s AI labs, research houses and models, country by country, each claim sourced.'],
-  ['/masaq', 'Masaq’ Reach: the world’s AI labs, research houses and models, country by country, each claim sourced.'],
-  ['/labs', 'Masaq’ Reach: the world’s AI labs, research houses and models, country by country, each claim sourced.'],
+  ['/countries', 'Countries & AI Labs: the world’s AI labs, research houses and models, country by country, each claim sourced.'],
+  ['/open-source', 'Open Source: independent, cross-border open-source AI collectives, platforms and standards bodies.'],
+  ['/market', 'The Compute & AI Market: language-model revenue, accelerator chip flows, and open-vs-closed models.'],
+  ['/labs', 'Countries & AI Labs: the world’s AI labs, research houses and models, country by country, each claim sourced.'],
   ['/sleeper-service', 'Sleeper Service, Nothing Up’s museum: the texts and findings behind its models.'],
   ['/new-here', 'New here? Begin with the book, follow the training to build a model of your own, or take a tour.'],
   ['/book', 'Nothing Up, the book behind the lab: free to read here, to download, or to send to a Kindle.'],
@@ -133,9 +132,11 @@ const breadcrumbLd = PUBLIC_EDITION && site && trail.length >= 2
       {footer && (
         <footer class="sitefooter">
           {/* every public place, one line (2 December, the UI audit's fix 4: the footer was Licensing and GitHub only) */}
-          <nav class="sitefooter-places" aria-label="Every place">
-            {FOOTER_PLACES.map(([href, label]) => <a href={href}>{label}</a>)}
-          </nav>
+          {footerPlaces && (
+            <nav class="sitefooter-places" aria-label="Every place">
+              {FOOTER_PLACES.map(([href, label]) => <a href={href}>{label}</a>)}
+            </nav>
+          )}
           <a href="/licensing">Licensing</a>
           <a href="https://github.com/Nothing-up">GitHub</a>
         </footer>

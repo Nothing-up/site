@@ -555,7 +555,7 @@ body > header .palettebtn .key {
   body > header #mainnav::-webkit-scrollbar { display: none; }
   body > header #mainnav a { flex: none; padding-inline: 8px; }
   body > header #mainnav a[data-nav="places"] { display: none; }
-  body > header #mainnav a[data-nav="newhere"]::before { display: none; }
+  body > header #mainnav a[data-nav="factory"]::before { display: none; }
   .console .consoleseg { padding: 0 8px; gap: 6px; }
   .console .consoletitle { font-size: var(--fs-sm); letter-spacing: .1em; }
   .console .consolesigil { display: none; }

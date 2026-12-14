@@ -1,0 +1,23 @@
+---
+// Individual open-source collective pages: /open-source/<key> and /open-source/<key>/models.
+import Layout from '../../layouts/Layout.astro';
+import Labs from '../../components/islands/Labs';
+import LabPage from '../../components/islands/LabPage';
+import labData from '../../data/labs.json';
+
+export function getStaticPaths() {
+  const houses = labData.houses as [string, string][];
+  const hub = houses.filter(([country]) => country === 'hub').map(([, key]) => key);
+  return hub.flatMap((key) => [
+    { params: { path: key } },
+    { params: { path: `${key}/models` } },
+  ]);
+}
+---
+
+<Layout carved>
+  <main id="main-content">
+    <Labs client:load />
+    <LabPage client:load />
+  </main>
+</Layout>

@@ -70,7 +70,7 @@ function RegulatedMarket() {
   return (
     <div className="section active" id="regulatedmarket">
       <h1>
-        <a className={crumbCls('back')} href="/orbitals/masaq/market#model">← the market</a>{' '}
+        <a className={crumbCls('back')} href="/market#model">← Compute market</a>{' '}
         The regulated and vertical market{' '}
         <span className="q">health, finance, legal and the public sector, across the 19 factions</span>
       </h1>
@@ -175,8 +175,8 @@ function RegulatedMarket() {
           the model running is the one on the record.
         </p>
         <div className="marketacts">
-          <a className={btnCls('default')} href="/orbitals/masaq/market#model">Back to the five categories →</a>
-          <a className={btnCls('outline')} href="/orbitals/masaq">The factions →</a>
+          <a className={btnCls('default')} href="/market#model">Back to the five categories →</a>
+          <a className={btnCls('outline')} href="/countries">Countries &amp; Labs →</a>
           <a className={btnCls('outline')} href="/join#startup">The startup side →</a>
         </div>
       </div>

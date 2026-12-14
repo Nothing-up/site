@@ -110,7 +110,7 @@ export const HOME_ROLES: readonly [HomeRole, HomeRole, HomeRole] = [
         art: 'masaq-reach-exchange',
         heading: 'The Compute Market',
         blurb: 'Live sovereign capacity, the Open Australian Data Centre Efficiency Registry, and where national training demand is forming.',
-        href: '/orbitals/masaq/market',
+        href: '/market',
       },
       {
         card: 'chamber',

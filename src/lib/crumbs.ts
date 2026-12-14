@@ -62,15 +62,15 @@ const DEMITON_MENU: MenuItem[] = [
   { label: 'Edith Cowan flagship', href: '/ships/0.5B', note: '0.5B' },
 ];
 
-// switching between the Culture's places (12 November, Justin: "the breadcrumb for orbital also needs to
-// have a dropdown so i can quickly switch between orbitals"; 16 November: only Masaq' Reach and the Hub are
-// orbitals; the factory and the museum are places beside them)
-const CULTURE_MENU: MenuItem[] = [
-  { label: "Masaq' Reach", href: '/orbitals/masaq', note: 'the factions', group: 'The orbitals', icon: '/places/masaq.svg' },
-  { label: 'The Hub', href: '/orbitals/hub', note: 'the factionless, open source', icon: '/places/hub.svg' },
-  { label: 'Sleeper Service', href: '/sleeper-service', note: 'the museum', group: 'The places', icon: '/places/sleeper-service.svg' },
-  { label: 'So Much for Subtlety', href: '/orbitals/masaq/market', note: 'the market · chips, models and GPUs', group: 'In the Reach' },
+// Plain-English top-level switcher for Countries, Open source, Market, and Sleeper Service
+const COUNTRIES_MENU: MenuItem[] = [
+  { label: 'Countries & Labs', href: '/countries', note: 'economic blocs, countries and labs', group: 'Global AI' },
+  { label: 'All countries', href: '/countries/directory', note: 'country directory and world map' },
+  { label: 'All labs', href: '/countries/labs', note: 'filterable AI lab directory' },
+  { label: 'Open source', href: '/open-source', note: 'independent, cross-border open-source collectives' },
+  { label: 'Compute market', href: '/market', note: 'language-model market, chips and models', group: 'Market & compute' },
   { label: 'Compute partners', href: '/partners/compute', note: 'Australian sovereign data centres & Cohort 1 GPU pool' },
+  { label: 'Sleeper Service', href: '/sleeper-service', note: 'the museum', group: 'Archive', icon: '/places/sleeper-service.svg' },
 ];
 
 const FACTORY_MENU: MenuItem[] = [
@@ -106,14 +106,9 @@ const NEW_HERE_MENU: MenuItem[] = [
   ...GAMES.map((g) => ({ label: g.title, href: g.href, note: g.note })),
 ];
 const NEW_HERE: Crumb = { label: 'New here', href: '/new-here', menu: NEW_HERE_MENU };
-const CULTURE: Crumb = { label: 'Culture', href: '/orbitals/masaq', menu: CULTURE_MENU };
-const MASAQ_MENU: MenuItem[] = [
-  { label: "Masaq' Reach", href: '/orbitals/masaq', note: 'the factions', group: 'The Reach' },
-  { label: 'So Much for Subtlety', href: '/orbitals/masaq/market', note: 'the market · chips, models and GPUs', group: 'The Reach' },
-  { label: 'Compute partners', href: '/partners/compute', note: 'Australian sovereign data centres & Cohort 1 GPU pool', group: 'The Reach' },
-];
-const MASAQ: Crumb = { label: "Masaq' Reach", href: '/orbitals/masaq', menu: MASAQ_MENU, icon: '/places/masaq.svg' };
-const HUB: Crumb = { label: 'The Hub', href: '/orbitals/hub', menu: CULTURE_MENU, icon: '/places/hub.svg' };
+const COUNTRIES: Crumb = { label: 'Countries', href: '/countries', menu: COUNTRIES_MENU };
+const OPEN_SOURCE: Crumb = { label: 'Open source', href: '/open-source', menu: COUNTRIES_MENU };
+const MARKET: Crumb = { label: 'Compute market', href: '/market', menu: COUNTRIES_MENU };
 const PRESS: Crumb = { label: 'Press', href: '/press', menu: PRESS_MENU };
 const FACTORY: Crumb = { label: 'The Factory', href: '/factory', menu: FACTORY_MENU, icon: '/places/ends-of-invention.svg' };
 const DEMITON: Crumb = { label: 'The Factory', href: '/ends-of-invention', menu: DEMITON_MENU, icon: '/places/ends-of-invention.svg' };
@@ -156,17 +151,16 @@ const SHIPYARD: Crumb = { label: 'Shipyard', href: '/shipyard' };
 // labs and switch to research and models"): the section crumb is the switch. On a country's page it keeps
 // the country, so Australia's labs go to Australia's research and models, not to every country's.
 const reachSections = (cc?: string): MenuItem[] => {
-  const base = cc ? `/orbitals/masaq/${cc}` : '/orbitals/masaq';
-  const group = cc ? COUNTRY[cc] || cc.toUpperCase() : 'The Reach';
+  const base = cc ? `/countries/${cc}` : '/countries';
+  const group = cc ? COUNTRY[cc] || cc.toUpperCase() : 'Countries';
   return [
-    // with no country the first view is the country cards; inside a country it is that country's labs
-    cc ? { label: 'Labs', href: `${base}/labs`, group } : { label: 'Factions', href: `${base}/factions`, group },
+    cc ? { label: 'Labs', href: `${base}/labs`, group } : { label: 'Countries', href: `${base}/directory`, group },
     { label: 'Research', href: `${base}/research` },
     { label: 'The layer above', href: `${base}/vendors` },
     { label: 'Models', href: `${base}/models` },
   ];
 };
-const MODELS: Crumb = { label: 'Models', href: '/orbitals/masaq/models', menu: reachSections() };
+const MODELS: Crumb = { label: 'Models', href: '/countries/models', menu: reachSections() };
 
 // Switching countries from a country's own crumb (16 November, Justin: "in this .../cn/models in the breadcrumb
 // can you allow me to switch countries"): the crumb keeps whichever of the country's six pages is open, and the
@@ -184,10 +178,10 @@ const countryMenu = (section: string): MenuItem[] => [
     .filter((cc) => COUNTRY[cc])
     .map((cc, i) => ({
       label: COUNTRY[cc],
-      href: `/orbitals/masaq/${cc}/${section}`,
+      href: `/countries/${cc}/${section}`,
       ...(i === 0 ? { group } : {}),
     }))),
-  { label: 'All factions', href: '/orbitals/masaq/factions', group: 'The Reach' },
+  { label: 'All countries', href: '/countries/directory', group: 'Countries' },
 ];
 
 // a class's address by its slug or its size (router.ts CLASS_RENAMES): the trail names it the same way
@@ -346,12 +340,21 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
 
   if (!a) return [];
 
-  // The Hub, the factionless orbital (16 November)
-  if (a === 'orbitals' && b === 'hub') {
-    out.push(HOME, CULTURE, HUB);
-    if (!c) return out;
-    add(houseLabel(c), `/orbitals/hub/${c}`);
-    if (d === 'models') add('Models', `/orbitals/hub/${c}/models`);
+  // Open Source (/open-source) and legacy /orbitals/hub
+  if (a === 'open-source' || (a === 'orbitals' && b === 'hub')) {
+    const key = a === 'open-source' ? b : c;
+    const sub = a === 'open-source' ? c : d;
+    out.push(HOME, OPEN_SOURCE);
+    if (!key) return out;
+    add(houseLabel(key), `/open-source/${key}`);
+    if (sub === 'models') add('Models', `/open-source/${key}/models`);
+    return out;
+  }
+
+  // Standalone Compute & AI Market (/market and /market/regulated)
+  if (a === 'market') {
+    out.push(HOME, MARKET);
+    if (b === 'regulated') add('Regulated and vertical', '/market/regulated');
     return out;
   }
 
@@ -410,106 +413,102 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
     return out;
   }
 
-  // Masaq' Reach, at its canonical address and its two aliases
-  const masaqAt = a === 'orbitals' && b === 'masaq' ? 2 : a === 'masaq' ? 1 : a === 'labs' ? 1 : -1;
-  if (masaqAt >= 0) {
-    out.push(HOME, CULTURE);
-    const [x, y, z] = parts.slice(masaqAt);
+  // Countries & Labs (/countries) and legacy aliases (/orbitals/masaq, /masaq, /labs)
+  const countriesAt = a === 'countries' ? 1 : a === 'orbitals' && b === 'masaq' ? 2 : a === 'masaq' ? 1 : a === 'labs' ? 1 : -1;
+  if (countriesAt >= 0) {
+    out.push(HOME);
+    const [x, y, z] = parts.slice(countriesAt);
     if (!x) {
-      // the root is the factions now (16 November): /masaq and /labs still open it, and the canonical address
-      // is /orbitals/masaq, so the trail names the orbital there
-      out.push(MASAQ);
+      out.push(COUNTRIES);
       return out;
     }
-    // the country cards (13 November): /countries is their address, /labs the old one
-    if (x === 'countries' || x === 'factions' || x === 'labs') {
-      out.push(MASAQ, { label: 'Factions', href: '/orbitals/masaq/factions' });
+    if (x === 'directory' || x === 'countries' || x === 'factions') {
+      out.push(COUNTRIES, { label: 'All countries', href: '/countries/directory' });
       return out;
     }
-    // So Much for Subtlety, the market under the Reach (16 November)
+    if (x === 'labs') {
+      out.push(COUNTRIES, { label: 'Labs', href: '/countries/labs' });
+      return out;
+    }
+    if (x === 'calendar') {
+      out.push(COUNTRIES, { label: 'Calendar', href: '/countries/calendar' });
+      return out;
+    }
     if (x === 'market') {
-      out.push(MASAQ);
-      add('So Much for Subtlety', '/orbitals/masaq/market');
-      if (y === 'regulated') add('Regulated and vertical', '/orbitals/masaq/market/regulated');
+      out.push(MARKET);
+      if (y === 'regulated') add('Regulated and vertical', '/market/regulated');
       return out;
     }
-    // Legacy /orbitals/masaq/network addresses (retired 13 December): map straight to standalone destinations.
+    if (x === 'press') {
+      out.push(PRESS);
+      add('Press insights', '/press/insights');
+      return out;
+    }
+    // Legacy /orbitals/masaq/network addresses: map straight to standalone destinations.
     if (x === 'network') {
       if (y === 'writings') {
-        out.length = 0;
-        out.push(HOME);
         add('Writings', '/writings');
         return out;
       }
-      out.length = 0;
-      out.push(HOME, PRESS);
+      out.push(PRESS);
       add('The press desk', '/press/desk');
       return out;
     }
-    // Masaq' Hub (13 November): its view, and a Hub house's page under it
     if (x === 'hub') {
-      out.push(MASAQ);
-      add('The Hub', '/orbitals/hub');
-      if (y) add(houseLabel(y), `/orbitals/hub/${y}`);
-      if (y && z === 'models') add('Models', `/orbitals/hub/${y}/models`);
+      out.push(OPEN_SOURCE);
+      if (y) add(houseLabel(y), `/open-source/${y}`);
+      if (y && z === 'models') add('Models', `/open-source/${y}/models`);
       return out;
     }
     if (x === 'models' || x === 'ships') {
-      out.push(MASAQ, MODELS);
-      if (y === 'embeddings') add('Embeddings', '/orbitals/masaq/models/embeddings');
-      else if (y && BAND[y]) add(BAND[y], `/orbitals/masaq/models/${y}`);
+      out.push(COUNTRIES, MODELS);
+      if (y === 'embeddings') add('Embeddings', '/countries/models/embeddings');
+      else if (y && BAND[y]) add(BAND[y], `/countries/models/${y}`);
       return out;
     }
-    if (x === 'embeddings') {  // the old address, rewritten to the Models view's tab
-      out.push(MASAQ, MODELS);
-      add('Embeddings', '/orbitals/masaq/models/embeddings');
+    if (x === 'embeddings') {
+      out.push(COUNTRIES, MODELS);
+      add('Embeddings', '/countries/models/embeddings');
       return out;
     }
     if (x === 'research') {
-      out.push(MASAQ, { label: 'Research', href: '/orbitals/masaq/research', menu: reachSections() });
+      out.push(COUNTRIES, { label: 'Research', href: '/countries/research', menu: reachSections() });
       return out;
     }
     if (x === 'vendors') {
-      out.push(MASAQ, { label: 'The layer above', href: '/orbitals/masaq/vendors', menu: reachSections() });
+      out.push(COUNTRIES, { label: 'The layer above', href: '/countries/vendors', menu: reachSections() });
       return out;
     }
-    // the forums (17 November): their own branch under Masaq' Reach, beside Countries
     if (x === 'forum') {
-      out.push(MASAQ, { label: 'The forums', href: '/orbitals/masaq/forum' });
-      if (y) out.push({ label: FORUMS[y] || labelOf(y), href: `/orbitals/masaq/forum/${y}` });
+      out.push(COUNTRIES, { label: 'Forums & blocs', href: '/countries/forum' });
+      if (y) out.push({ label: FORUMS[y] || labelOf(y), href: `/countries/forum/${y}` });
       return out;
     }
-    // the Reach's old discoveries address forwards to Ends of Invention's head kinds (13 November): no crumb of its own
     if (x === 'discoveries') return out;
-    // a country's pages (13 November): /orbitals/masaq/<cc>[/labs|/research|/models|...]; the landing of the cards is Labs.
-    // The trail mirrors the URL: Masaq' Reach › <Country> (country switcher) › <Section> (section switcher).
-    if (/^[a-z]{2}$/.test(x) && (!y || y === 'labs' || y === 'research' || y === 'models' || y === 'startups' || y === 'commercials' || y === 'vendors' || y === 'legal' || y === 'education') && !z) {
+    if (/^[a-z]{2}$/.test(x) && (!y || y === 'labs' || y === 'research' || y === 'models' || y === 'startups' || y === 'commercials' || y === 'vendors' || y === 'legal' || y === 'education' || y === 'icons') && !z) {
       const sec = y || 'labs';
-      out.push(MASAQ);
-      out.push({ label: COUNTRY[x] || labelOf(x), href: `/orbitals/masaq/${x}/${sec}`, menu: countryMenu(sec) });
-      out.push({ label: REACH_SECTION_LABELS[sec] || labelOf(sec), href: `/orbitals/masaq/${x}/${sec}`, menu: reachSections(x) });
+      out.push(COUNTRIES);
+      out.push({ label: COUNTRY[x] || labelOf(x), href: `/countries/${x}/${sec}`, menu: countryMenu(sec) });
+      out.push({ label: REACH_SECTION_LABELS[sec] || labelOf(sec), href: `/countries/${x}/${sec}`, menu: reachSections(x) });
       return out;
     }
-    // a house: /orbitals/masaq/<country>/<key>[/models]. The trail names the faction it stands under and the
-    // tab that holds it — Research for a house that publishes, Labs for a company's — which the address alone
-    // does not say (16 November, Justin: "the breadcrumbs should reflect the URL"). The categories come from
-    // `labs.json`, written from the store, so a house moved between the two tabs needs no edit here.
     if (y) {
       const sec = LAB_CATEGORY[y] === 'research' ? 'research' : 'labs';
-      out.push(MASAQ);
-      out.push({ label: COUNTRY[x] || labelOf(x), href: `/orbitals/masaq/${x}/${sec}`, menu: countryMenu(sec) });
-      out.push({ label: REACH_SECTION_LABELS[sec] || labelOf(sec), href: `/orbitals/masaq/${x}/${sec}`, menu: reachSections(x) });
-      add(houseLabel(y), `/orbitals/masaq/${x}/${y}`);
-      if (z === 'models') add('Models', `/orbitals/masaq/${x}/${y}/models`);
+      out.push(COUNTRIES);
+      out.push({ label: COUNTRY[x] || labelOf(x), href: `/countries/${x}/${sec}`, menu: countryMenu(sec) });
+      out.push({ label: REACH_SECTION_LABELS[sec] || labelOf(sec), href: `/countries/${x}/${sec}`, menu: reachSections(x) });
+      add(houseLabel(y), `/countries/${x}/${y}`);
+      if (z === 'models') add('Models', `/countries/${x}/${y}/models`);
       return out;
     }
-    add(COUNTRY[x] || labelOf(x), `/orbitals/masaq`);
+    out.push(COUNTRIES);
+    add(COUNTRY[x] || labelOf(x), `/countries`);
     return out;
   }
 
-  // Sleeper Service, the museum at /sleeper-service (16 November): not an orbital any more
+  // Sleeper Service, the museum at /sleeper-service
   if (a === 'sleeper-service') {
-    out.push(HOME, CULTURE, MEMORY);
+    out.push(HOME, MEMORY);
     if (!b) return out;
     if (b === 'discoveries') add('Discoveries', '/sleeper-service/discoveries');
     else if (b === 'wings' && c) add(MUSEUM.wings[c as keyof typeof MUSEUM.wings] || labelOf(c), `/sleeper-service/wings/${c}`);
@@ -521,10 +520,8 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
   }
 
   if (a === 'orbitals' || a === 'harbours' || a === 'harbors') {
-    out.push(HOME, CULTURE);
+    out.push(HOME);
     if (!b) return out;
-    // Sleeper Service, the museum Orbital (13 November): its wings, its exhibits and the Lenders room, named from
-    // data/museum.json; an exhibit's trail runs through the era wing it hangs in
     if (b === 'sleeper-service') {
       out.push(MEMORY);
       if (c === 'wings' && d) add(MUSEUM.wings[d as keyof typeof MUSEUM.wings] || labelOf(d), `/sleeper-service/wings/${d}`);
@@ -534,28 +531,26 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
     }
     if (b === 'demiton' || b === 'ends-of-invention') {
       out.push(DEMITON);
-      // the berth's old address forwards to the shipyard, which lists the fleet itself (15 November)
       if (c === 'berth') out.push(SHIPYARD);
       else if (c === 'ships') add('Every ship', '/ships');
       else if (c === 'shipbuilder') out.push(SHIPYARD);
       else if (c === 'discoveries') {
-        // Ends of Invention's discoveries (12 November): its tabs, a trick, a chain, the traits, a door
         add('Discoveries', '/sleeper-service/discoveries');
         if (d && d !== 'overview') tail(3, '/sleeper-service/discoveries');
       }
       return out;
     }
     if (b === 'masaq-reach' || b === 'zayton') {
-      out.push(MASAQ);
+      out.push(COUNTRIES);
       if (c === 'ships' || (c && BAND[c])) {
         out.push(MODELS);
         const band = BAND[c] ? c : d;
-        if (band && BAND[band]) add(BAND[band], `/orbitals/masaq/models/${band}`);
+        if (band && BAND[band]) add(BAND[band], `/countries/models/${band}`);
       }
       return out;
     }
-    add(labelOf(b), `/orbitals/${b}`);
-    tail(2, `/orbitals/${b}`);
+    out.push(COUNTRIES);
+    add(labelOf(b), `/countries`);
     return out;
   }
 
@@ -642,7 +637,7 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
   }
 
   if (a === 'foreign') {
-    out.push(HOME, CULTURE, MODELS);
+    out.push(HOME, COUNTRIES, MODELS);
     if (b) add(decode(b), `/foreign/${b}`);
     return out;
   }
@@ -790,7 +785,7 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
   }
 
   if (a === 'partners') {
-    out.push(HOME, CULTURE, MASAQ);
+    out.push(HOME, MARKET);
     add('Compute partners', '/partners/compute');
     return out;
   }
@@ -868,6 +863,7 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
   if (a === 'press') {
     out.push(HOME, PRESS);
     if (b === 'desk') add('The press desk', '/press/desk');
+    else if (b === 'insights') add('Press insights', '/press/insights');
     else if (b === 'charter') add('Charter, Overview & Safety', '/press/charter');
     else if (b === 'models') add('Ned Kelly 7M & Edith Cowan 70M', '/press/models');
     else if (b === 'factory') add('The Factory', '/press/factory');

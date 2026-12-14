@@ -4,19 +4,22 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const frontend = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const read = (p: string) => JSON.parse(readFileSync(resolve(frontend, p), 'utf8'));
-const book = read('src/data/book.json');
-const catalogue = read('src/data/book-catalogue.json');
+const require = createRequire(import.meta.url);
+const bookDir = dirname(require.resolve('@nothingup/book/package.json'));
+const read = (p: string) => JSON.parse(readFileSync(resolve(bookDir, p), 'utf8'));
+const book = read('dist/book.json');
+const catalogue = read('dist/book-catalogue.json');
 
 test('the /book catalogue was read from the version the site publishes', () => {
   assert.equal(
     catalogue.version,
     book.version,
-    `book-catalogue.json is ${catalogue.version} but book.json publishes ${book.version}: run docs/writings/nothing-up-my-sleeve/epub/book_catalogue.py`,
+    `book-catalogue.json is ${catalogue.version} but book.json publishes ${book.version}`,
   );
 });
 

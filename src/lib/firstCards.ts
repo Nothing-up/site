@@ -8,7 +8,7 @@
 // This file is the words and the addresses; the islands draw them. Nothing here is fetched: the public site has
 // no API, so joining is a note on the project's public repository and what a browser remembers stays in it.
 
-import book from '@/data/book.json';
+import book from '@nothingup/book/book.json';
 
 export const BOOK = book;
 

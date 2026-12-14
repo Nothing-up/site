@@ -1,0 +1,45 @@
+---
+// Sub-paths under /countries: directory, labs, calendar, research, models & embeddings,
+// economic forums/blocs, per-country pages (/countries/<cc>/...), and per-lab pages (/countries/<cc>/<key>).
+import Layout from '../../layouts/Layout.astro';
+import Labs from '../../components/islands/Labs';
+import LabPage from '../../components/islands/LabPage';
+import ForumPage from '../../components/islands/ForumPage';
+import labData from '../../data/labs.json';
+import factionRegistry from '../../data/faction-registry.json';
+import groupingsData from '../../data/groupings.json';
+import { ALL_BAND_ROUTE_KEYS } from '../../scripts/views/bands';
+
+export function getStaticPaths() {
+  const houses = labData.houses as [string, string][];
+  const registry = (factionRegistry.factions as { country: string }[]).map((f) => f.country);
+  const paths: string[] = [
+    'directory', 'factions', 'labs', 'research', 'models', 'models/embeddings', 'embeddings',
+    'calendar',
+    'forum',
+    ...[...new Set([...houses.map(([country]) => country), ...registry])]
+      .filter((cc) => cc !== 'hub')
+      .flatMap((cc) => [
+        cc, `${cc}/labs`, `${cc}/icons`, `${cc}/research`, `${cc}/education`,
+        `${cc}/models`, `${cc}/startups`, `${cc}/commercials`, `${cc}/vendors`, `${cc}/legal`,
+      ]),
+    ...houses.filter(([country]) => country !== 'hub').map(([country, key]) => `${country}/${key}`),
+    ...houses.filter(([country]) => country !== 'hub').map(([country, key]) => `${country}/${key}/models`),
+  ];
+  for (const band of ALL_BAND_ROUTE_KEYS) paths.push(`models/${band}`);
+  for (const f of [...(groupingsData.alliances as { key: string }[]).map((a) => a.key), 'unaligned']) {
+    paths.push(`forum/${f}`, `forum/${f}/meetings`, `forum/${f}/trade`);
+  }
+  return paths.map((path) => ({ params: { path } }));
+}
+
+const here = String(Astro.params.path || '');
+const isForum = here === 'forum' || here.startsWith('forum/');
+---
+
+<Layout carved>
+  <main id="main-content">
+    <Labs client:load />
+    {isForum ? <ForumPage client:load /> : <LabPage client:load />}
+  </main>
+</Layout>

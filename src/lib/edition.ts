@@ -104,7 +104,7 @@ export const PRIVATE_PATTERNS: readonly string[] = [
   // Ends of Invention and everything under it except the factory (7 December, Justin: "the factory should be open to
   // anyone"): the Liberty Machine, the expeditions and the shipyard stay the dashboard's.
   '^/ends-of-invention(?:/(?!factory(?:/|$)).*)?$',
-  '^/(?:orbitals/masaq|masaq|labs)/[a-z]{2,3}/education$',
+  '^/(?:countries|orbitals/masaq|masaq|labs)/[a-z]{2,3}/education$',
 ];
 const PRIVATE_RES = PRIVATE_PATTERNS.map((s) => new RegExp(s));
 

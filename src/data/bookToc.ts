@@ -4,7 +4,7 @@
 // serves, every time publish_site.py publishes a version. (10 December: this file had been typed in by hand for v35
 // and the page kept quoting v35, with three of its four diagrams gone, while the reader beside it served v39.)
 // Only what is ours rather than the book's stays here: a line on each part and the three reading paths.
-import catalogue from './book-catalogue.json';
+import catalogue from '@nothingup/book/book-catalogue.json';
 
 export interface BookChapter {
   href: string;

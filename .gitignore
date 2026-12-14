@@ -7,3 +7,4 @@ dist-public/
 .pnpm-store/
 .DS_Store
 .env
+public/book/

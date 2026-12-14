@@ -134,9 +134,9 @@ function Siblings({ d }: { d: LabData }) {
     <nav className="labsiblings" aria-label={`other houses in ${d.country_name}`}>
       <span className="k">Also in {d.country_name}</span>
       {mates.map((m) => (
-        <a key={m.key} className={pillCls('')} href={`/orbitals/masaq/${encodeURIComponent(d.country)}/${encodeURIComponent(m.key)}`}>{m.name}</a>
+        <a key={m.key} className={pillCls('')} href={`/countries/${encodeURIComponent(d.country)}/${encodeURIComponent(m.key)}`}>{m.name}</a>
       ))}
-      <a href={`/orbitals/masaq/${encodeURIComponent(d.country)}/labs`}>all of them →</a>
+      <a href={`/countries/${encodeURIComponent(d.country)}/labs`}>all of them →</a>
     </nav>
   );
 }
@@ -303,24 +303,23 @@ function LabPage() {
   const route = useRoute();
   const path = (route.split('?')[0].replace(/^#/, '') || '/').replace(/\/+$/, '') || '/';
   const parts = path.split('/').filter(Boolean);
-  // A house's address is /masaq/<country>/<key> (12 November, Justin: "/labs/arcee ... will move to
-  // /masaq/us/arcee"); the old /labs/<key> stays as an alias.
+  // Canonical plain addresses: /countries/<cc>/<key> and /open-source/<key> (plus legacy /orbitals/masaq, /orbitals/hub, /masaq, /labs)
+  const inCountries = parts[0] === 'countries';
+  const inOpenSource = parts[0] === 'open-source';
   const inOrbitals = parts[0] === 'orbitals';
   const inMasaq = inOrbitals && parts[1] === 'masaq';
-  const inHub = inOrbitals && parts[1] === 'hub';
-  const keyIndex = inHub ? 2 : inMasaq ? 3 : parts[0] === 'masaq' ? 2 : parts[0] === 'labs' ? 1 : -1;
-  const key = keyIndex >= 0 && parts[keyIndex] && !['models', 'labs', 'countries', 'ships', 'embeddings', 'research', 'education', 'startups', 'commercials', 'vendors', 'legal'].includes(parts[keyIndex])
+  const inHub = inOpenSource || (inOrbitals && parts[1] === 'hub');
+  const keyIndex = inOpenSource ? 1 : inCountries ? 2 : inHub ? 2 : inMasaq ? 3 : parts[0] === 'masaq' ? 2 : parts[0] === 'labs' ? 1 : -1;
+  const key = keyIndex >= 0 && parts[keyIndex] && !['models', 'labs', 'directory', 'countries', 'factions', 'ships', 'embeddings', 'research', 'education', 'startups', 'commercials', 'vendors', 'legal', 'icons'].includes(parts[keyIndex])
     ? decodeURIComponent(parts[keyIndex]) : '';
   const tab = parts[parts.length - 1] === 'models' ? 'models' : 'overview';
   const base = keyIndex >= 0 && key ? '/' + parts.slice(0, keyIndex + 1).join('/') : '';
   const { data: d, error } = useApi<LabData>(key ? `/api/lab?lab=${encodeURIComponent(key)}` : null, 60000);
 
-  // one title and description a house (21 November): every page was "Nothing Up", so a tab, a bookmark or a
-  // shared link said nothing of which house it was
   useEffect(() => {
     if (!d) return;
     const prev = document.title;
-    document.title = `${d.short || d.name} · ${d.country_name} · Masaq’ Reach · Nothing Up`;
+    document.title = `${d.short || d.name} · ${d.country_name} · Nothing Up`;
     let meta = document.querySelector('meta[name="description"]') as HTMLMetaElement | null;
     const made = !meta;
     if (!meta) { meta = document.createElement('meta'); meta.name = 'description'; document.head.appendChild(meta); }
@@ -329,8 +328,8 @@ function LabPage() {
     return () => { document.title = prev; if (made) meta?.remove(); else if (meta) meta.content = before; };
   }, [d]);
 
-  // /orbitals/masaq/forum/<key> is the ForumPage's, not a house's (17 November)
-  if (inMasaq && parts[2] === 'forum') return null;
+  // /countries/forum/<key> (and legacy /orbitals/masaq/forum/<key>) belongs to ForumPage, not LabPage
+  if ((inCountries && parts[1] === 'forum') || (inMasaq && parts[2] === 'forum')) return null;
   if (!key) return null;
   const fleet = d?.fleet || [];
 
@@ -338,13 +337,13 @@ function LabPage() {
     <div {...sectionProps('lab-house')}>
       <h1>
         {d?.category === 'hub'
-          ? <a className={crumbCls('back')} href="/orbitals/hub">← The Hub</a>
-          : <a className={crumbCls('back')} href="/orbitals/masaq/countries">← countries</a>}{' '}
+          ? <a className={crumbCls('back')} href="/open-source">← Open source</a>
+          : <a className={crumbCls('back')} href="/countries/directory">← countries</a>}{' '}
         {d?.country ? (
           <img className="flag" src={`/flags/${encodeURIComponent(d.country)}.svg`} alt={d.country_name} title={d.country_name} />
         ) : null}{' '}
         {d?.short || key}{' '}
-        <span className="q">{d?.blurb || 'a house in Masaq’ Reach'}</span>
+        <span className="q">{d?.blurb || 'AI lab profile'}</span>
       </h1>
       <TabNav
         id="labnav"
@@ -462,9 +461,9 @@ function LabPage() {
               </ul>
             ) : <div className="labflagship"><span className="s">no model named yet</span></div>}
             <p className="labmeta">
-              <a href="/orbitals/masaq/models">every model in the Reach →</a>{' '}
+              <a href="/countries/models">every tracked model →</a>{' '}
               <span className="s">or</span>{' '}
-              <a href={d.category === 'hub' ? '/orbitals/hub' : '/orbitals/masaq/countries'}>back to the houses →</a>
+              <a href={d.category === 'hub' ? '/open-source' : '/countries/directory'}>back to all countries →</a>
             </p>
           </section>
           <LabModels lab={d.key} ships={fleet} />

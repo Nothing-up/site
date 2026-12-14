@@ -130,8 +130,8 @@ const houseHref = (h: House): string => (
   h.external
     ? h.site
     : h.country === 'hub'
-      ? `/orbitals/hub/${encodeURIComponent(h.key)}`
-      : `/orbitals/masaq/${encodeURIComponent(h.country)}/${encodeURIComponent(h.key)}`
+      ? `/open-source/${encodeURIComponent(h.key)}`
+      : `/countries/${encodeURIComponent(h.country)}/${encodeURIComponent(h.key)}`
 );
 /** Parse disclosed funding round strings (e.g. "$40B", "€3B", "$500M") into approximate USD billions. */
 function parseFundingBillions(rounds?: { amount?: string }[]): number {
@@ -324,7 +324,7 @@ function GroupingCard({ s, openReading, hubCount = 0 }: { s: GroupingSection; op
   // 17 November, Justin: "for each of the forums we need a forum page, so I can click on a forum and have
   // an overview and the trade within that forum" -- the front is now the door to the forum page, and the
   // turn icon above it is the way to the members on the back.
-  const forumHref = `/orbitals/masaq/forum/${encodeURIComponent(s.key)}`;
+  const forumHref = `/countries/forum/${encodeURIComponent(s.key)}`;
   const go = (e?: { metaKey?: boolean; ctrlKey?: boolean; shiftKey?: boolean }) => { goPage(forumHref, e); };
   const onFrontKey = (e: ReactKeyboardEvent<HTMLDivElement>) => { if (e.key === 'Enter') { e.preventDefault(); go(); } };
   // the row's by-line: the faction's best house, in the Reach's order
@@ -365,7 +365,7 @@ function GroupingCard({ s, openReading, hubCount = 0 }: { s: GroupingSection; op
             <div className="aflags">
               {s.factions.map((g) => (
                 <Tip key={g.country} label={g.name}><a
-                  href={`/orbitals/masaq/${encodeURIComponent(g.country)}/labs`}
+                  href={`/countries/${encodeURIComponent(g.country)}/labs`}
                   className="aflag"
                   aria-label={`Open ${g.name}`}
                   onClick={(e) => e.stopPropagation()}
@@ -375,13 +375,13 @@ function GroupingCard({ s, openReading, hubCount = 0 }: { s: GroupingSection; op
                 </a></Tip>
               ))}
               {s.key === 'unaligned' ? (
-                <Tip label="The Hub"><a href="/orbitals/hub" className="aflag" aria-label="Open the Hub" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
-                  <img className="flag" src={artSrc('masaq-hub')} alt="The Hub" loading="lazy" onError={(e) => e.currentTarget.remove()} />
+                <Tip label="Open source"><a href="/open-source" className="aflag" aria-label="Open source collectives" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
+                  <img className="flag" src={artSrc('masaq-hub')} alt="Open source" loading="lazy" onError={(e) => e.currentTarget.remove()} />
                 </a></Tip>
               ) : null}
             </div>
             <h2 title={`${s.full}. ${s.about}`}>{s.name}</h2>
-            <span className="acount">{s.key === 'unaligned' ? `the Hub${hubCount ? ` · ${plural(hubCount, 'house', 'houses')}` : ''}${s.factions.length ? ` · ${plural(s.factions.length, 'faction', 'factions')}` : ''}` : plural(s.factions.length, 'faction', 'factions')} · open the forum</span>
+            <span className="acount">{s.key === 'unaligned' ? `Open source${hubCount ? ` · ${plural(hubCount, 'org', 'orgs')}` : ''}${s.factions.length ? ` · ${plural(s.factions.length, 'country', 'countries')}` : ''}` : plural(s.factions.length, 'country', 'countries')} · open the forum</span>
           </div>
         </div>
         <div className="cardface back" id={backId} inert={!flipped} onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
@@ -395,16 +395,16 @@ function GroupingCard({ s, openReading, hubCount = 0 }: { s: GroupingSection; op
             <div className="amembers" role="list">
               {s.key === 'unaligned' ? (
                 <div key="hub" className="amember" role="listitem">
-                  <a href="/orbitals/hub">
+                  <a href="/open-source">
                     <img className="flag" src={artSrc('masaq-hub')} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} />
-                    <b>The Hub</b>
-                    <span>· {plural(hubCount, 'house', 'houses')} that belong to no one faction</span>
+                    <b>Open source</b>
+                    <span>· {plural(hubCount, 'collective', 'collectives')} across borders</span>
                   </a>
                 </div>
               ) : null}
               {s.factions.map((g) => (
                 <div key={g.country} className="amember" role="listitem">
-                  <a href={`/orbitals/masaq/${encodeURIComponent(g.country)}/labs`}>
+                  <a href={`/countries/${encodeURIComponent(g.country)}/labs`}>
                     <img className="flag" src={`/flags/${encodeURIComponent(g.country)}.svg`} alt="" loading="lazy" />
                     <b>{g.name}</b>
                     {bestOf(g) ? <span>· {bestOf(g)}</span> : null}
@@ -434,7 +434,7 @@ function CountryTile({ g, openReading, maxLabs = 4 }: { g: FactionGroup; openRea
   const sortedLabs = [...g.labs].sort((a, b) => a.rank - b.rank);
   const shownLabs = sortedLabs.slice(0, maxLabs);
   const extra = sortedLabs.length - shownLabs.length;
-  const href = `/orbitals/masaq/${encodeURIComponent(g.country)}/labs`;
+  const href = `/countries/${encodeURIComponent(g.country)}/labs`;
   return (
     <article className="countrytile bay fine field">
       <div className="countrytilehead">
@@ -473,11 +473,11 @@ function CountryTile({ g, openReading, maxLabs = 4 }: { g: FactionGroup; openRea
             ) : null}
           </>
         ) : g.research.length ? (
-          <a className="labchip labchipmore" href={`/orbitals/masaq/${encodeURIComponent(g.country)}/research`}>
+          <a className="labchip labchipmore" href={`/countries/${encodeURIComponent(g.country)}/research`}>
             {plural(g.research.length, 'research house', 'research houses')} →
           </a>
         ) : (
-          <a className="labchip labchipmore" href={href}>open faction →</a>
+          <a className="labchip labchipmore" href={href}>open country →</a>
         )}
       </div>
     </article>
@@ -490,50 +490,36 @@ function Labs() {
   const route = useRoute();
   const path = (route.split('?')[0].replace(/^#/, '') || '/').replace(/\/+$/, '') || '/';
   const parts = path.split('/').filter(Boolean);
-  // The two orbitals: /orbitals/masaq (the factions) and /orbitals/hub (the factionless). /masaq and
-  // /labs stay as aliases of the Reach.
+  // Canonical plain routes: /countries/* and /open-source/* (plus legacy /orbitals/masaq, /orbitals/hub, /masaq, /labs)
+  const inCountries = parts[0] === 'countries';
+  const inOpenSource = parts[0] === 'open-source';
   const inOrbitals = parts[0] === 'orbitals';
   const inMasaq = inOrbitals && parts[1] === 'masaq';
-  const inHub = inOrbitals && parts[1] === 'hub';
-  const isMasaq = inMasaq || parts[0] === 'masaq';
+  const inHub = inOpenSource || (inOrbitals && parts[1] === 'hub');
+  const isCountrySpace = inCountries || inMasaq || parts[0] === 'masaq';
   const isAlias = parts[0] === 'labs';
-  const ours = isMasaq || isAlias || inHub;
-  const modelsView = (inMasaq && parts[2] === 'models' && parts[3] !== 'embeddings')
-    || (!inMasaq && isMasaq && parts[1] === 'models')
-    || (isAlias && parts[1] === 'ships');
-  // the research houses: universities, collectives, non-profits and national infrastructure, beside the labs
-  const researchView = (inMasaq && parts[2] === 'research')
-    || (!inMasaq && isMasaq && parts[1] === 'research')
-    || (isAlias && parts[1] === 'research');
-  // the embeddings ontology (12 November, Justin: "add an embedding tab here /orbitals/masaq"; 15 November, "move
-  // /orbitals/masaq/embeddings to /orbitals/masaq/models"): the Models view's second tab, at /models/embeddings.
-  // The old /embeddings address still answers, and rewrites itself to the new one.
-  const embeddingsView = (inMasaq && parts[2] === 'models' && parts[3] === 'embeddings')
-    || (inMasaq && parts[2] === 'embeddings')
-    || (!inMasaq && isMasaq && parts[1] === 'embeddings');
-  // A country's pages (13 November, Justin: "cards for each country with a fal image and then the url will be
-  // /orbitals/masaq/us/labs and /orbitals/masaq/us/research"): /orbitals/masaq/<cc>/labs, /research and /models;
-  // /orbitals/masaq/<cc> alone is its Labs. /orbitals/masaq/countries is the landing of the country cards
-  // (13 November, Justin: "instead of labs, I'd prefer to have a card for countries"); /orbitals/masaq/labs
-  // stays as its old address.
-  const RESERVED = ['models', 'labs', 'countries', 'factions', 'hub', 'embeddings', 'research', 'discoveries', 'vendors', 'calendar'];
-  // the landing's four peer tabs: Blocs (/orbitals/masaq), Countries (/orbitals/masaq/factions),
-  // Labs (/orbitals/masaq/labs), and Calendar (/orbitals/masaq/calendar)
-  const calendarView = inMasaq && parts[2] === 'calendar' && parts.length === 3;
-  const factionsTab = inMasaq && (parts[2] === 'factions' || parts[2] === 'countries') && parts.length === 3;
-  const labsTab = inMasaq && parts[2] === 'labs' && parts.length === 3;
-  // The Hub (13 November; its own orbital since 16 November, Justin: the factionless houses are open source):
-  // /orbitals/hub is its view, and a Hub house's page is /orbitals/hub/<key>
-  const hubView = (inHub && parts.length === 2) || (inMasaq && parts[2] === 'hub' && parts.length === 3);
+  const ours = isCountrySpace || isAlias || inHub;
+  const sub = inMasaq ? parts.slice(2) : (inCountries || parts[0] === 'masaq' || isAlias) ? parts.slice(1) : [];
+  const hubSub = inOpenSource ? parts.slice(1) : (inOrbitals && parts[1] === 'hub') ? parts.slice(2) : [];
+
+  const modelsView = (isCountrySpace && sub[0] === 'models' && sub[1] !== 'embeddings')
+    || (isAlias && sub[0] === 'ships');
+  const researchView = (isCountrySpace || isAlias) && sub[0] === 'research';
+  const embeddingsView = isCountrySpace && ((sub[0] === 'models' && sub[1] === 'embeddings') || sub[0] === 'embeddings');
+  const RESERVED = ['models', 'labs', 'directory', 'countries', 'factions', 'hub', 'embeddings', 'research', 'discoveries', 'vendors', 'calendar', 'forum'];
+  const calendarView = isCountrySpace && sub[0] === 'calendar' && sub.length === 1;
+  const factionsTab = isCountrySpace && (sub[0] === 'directory' || sub[0] === 'factions' || sub[0] === 'countries') && sub.length === 1;
+  const labsTab = isCountrySpace && sub[0] === 'labs' && sub.length === 1;
+  const hubView = (inHub && hubSub.length === 0) || (isCountrySpace && sub[0] === 'hub' && sub.length === 1);
   const CVIEWS = ['labs', 'icons', 'research', 'education', 'models', 'legal', 'vendors'];
-  const cc = inMasaq && parts[2] && !RESERVED.includes(parts[2]) && /^[a-z]{2}$/.test(parts[2]) ? parts[2] : '';
-  const cview = cc && (parts.length === 3 ? 'labs' : parts.length === 4 && CVIEWS.includes(parts[3]) ? parts[3] : '');
+  const cc = isCountrySpace && sub[0] && !RESERVED.includes(sub[0]) && /^[a-z]{2}$/.test(sub[0]) ? sub[0] : '';
+  const cview = cc && (sub.length === 1 ? 'labs' : sub.length === 2 && CVIEWS.includes(sub[1]) ? sub[1] : '');
   const countryView = !!cview;
-  const detail = (inHub && parts[2])
-    || (inMasaq && parts[2] && (parts[2] === 'hub' || !RESERVED.includes(parts[2])) && parts[3] && !countryView)
-    || (!inOrbitals && parts[0] === 'masaq' && parts[1] && !['models', 'labs', 'embeddings', 'research'].includes(parts[1]) && parts[2])
-    || (isAlias && parts[1] && parts[1] !== 'ships' && parts[1] !== 'research');
-  const bandSeg = inMasaq ? parts[3] : parts[2];
+  const detail = (inHub && !!hubSub[0])
+    || (isCountrySpace && sub[0] === 'forum')
+    || (isCountrySpace && !!sub[0] && (sub[0] === 'hub' || !RESERVED.includes(sub[0])) && !!sub[1] && !countryView)
+    || (isAlias && !!sub[0] && sub[0] !== 'ships' && sub[0] !== 'research');
+  const bandSeg = sub[1];
   const band = modelsView && bandSeg ? (resolveBandKey(bandSeg) ?? null) : null;
 
   // the Labs view's filters: one country and one purpose at a time, each a button
@@ -577,33 +563,27 @@ function Labs() {
   };
   const [panel, setPanel] = useState<FactionPanel | null>(null);
 
-  // the old /embeddings address answers with the ontology, and its address is rewritten to the Models view's tab
   useEffect(() => {
-    if (parts[2] !== 'embeddings') return;
-    history.replaceState(null, '', '/orbitals/masaq/models/embeddings' + location.search + location.hash);
+    if (sub[0] !== 'embeddings') return;
+    history.replaceState(null, '', '/countries/models/embeddings' + location.search + location.hash);
   }, [path]);  // eslint-disable-line react-hooks/exhaustive-deps
 
-  // the country cards are the factions now (16 November): the old address answers and rewrites in place
   useEffect(() => {
-    if (parts[2] !== 'countries') return;
-    history.replaceState(null, '', '/orbitals/masaq/factions' + location.search + location.hash);
+    if (!isCountrySpace || (sub[0] !== 'factions' && sub[0] !== 'countries')) return;
+    history.replaceState(null, '', '/countries/directory' + location.search + location.hash);
   }, [path]);  // eslint-disable-line react-hooks/exhaustive-deps
 
-
-  // the Hub is its own orbital now (16 November): its old address under Masaq' Reach rewrites in place
   useEffect(() => {
-    if (!inMasaq || parts[2] !== 'hub') return;
-    const rest = parts.slice(3).join('/');
-    history.replaceState(null, '', '/orbitals/hub' + (rest ? '/' + rest : '') + location.search + location.hash);
+    if (!isCountrySpace || sub[0] !== 'hub') return;
+    const rest = sub.slice(1).join('/');
+    history.replaceState(null, '', '/open-source' + (rest ? '/' + rest : '') + location.search + location.hash);
   }, [path]);  // eslint-disable-line react-hooks/exhaustive-deps
 
-  // the startups and commercials views moved to So Much for Subtlety (16 November): the old country
-  // addresses answer and rewrite there, carrying the country with them
   useEffect(() => {
-    if (!inMasaq || !parts[2] || (parts[3] !== 'startups' && parts[3] !== 'commercials')) return;
-    const cc = parts[2];
-    const view = parts[3];
-    location.replace(`/orbitals/masaq/market?country=${encodeURIComponent(cc)}#${view}`);
+    if (!isCountrySpace || !sub[0] || (sub[1] !== 'startups' && sub[1] !== 'commercials')) return;
+    const cc = sub[0];
+    const view = sub[1];
+    location.replace(`/market?country=${encodeURIComponent(cc)}#${view}`);
   }, [path]);  // eslint-disable-line react-hooks/exhaustive-deps
 
   // the root, /factions and every address that is none of the other views: the factions grid (16 November)
@@ -759,29 +739,29 @@ function Labs() {
       <h1>
         {countryView ? (
           <>
-            <a className={crumbCls('back')} href="/orbitals/masaq/factions">← factions</a>{' '}
+            <a className={crumbCls('back')} href="/countries/directory">← countries</a>{' '}
             <img className="flag" src={`/flags/${encodeURIComponent(cc)}.svg`} alt="" /> {cg?.name || COUNTRY_SHORT[cc] || cc}{' '}
-            <span className="q">{cview === 'labs' ? 'the labs of this faction' : cview === 'icons' ? 'the cultural icons its people have seeded: each icon its own crawl and fetch, its digest read by ships, its quotes retrieval only' : cview === 'research' ? 'the research houses of this faction: universities, collectives, non-profits and national infrastructure' : cview === 'education' ? 'the universities and schools a browser-model workshop can be offered to: the contact, the address published for them, and the page it was read on' : cview === 'legal' ? 'the legal footing: a simple pyramid, the binding force of the country\'s AI law, and its sources' : cview === 'vendors' ? 'the layer above: the commercial entities that sell on other houses\' models, and whose models they stand on' : 'the outside models its houses make, by type and family: the flagships they ship, read on our decks or not'}</span>
+            <span className="q">{cview === 'labs' ? 'the AI labs of this country' : cview === 'icons' ? 'the cultural icons its people have seeded: each icon its own crawl and fetch, its digest read by ships, its quotes retrieval only' : cview === 'research' ? 'the research institutions of this country: universities, collectives, non-profits and national infrastructure' : cview === 'education' ? 'the universities and schools a browser-model workshop can be offered to: the contact, the address published for them, and the page it was read on' : cview === 'legal' ? 'the legal footing: a simple pyramid, the binding force of the country\'s AI law, and its sources' : cview === 'vendors' ? 'the layer above: the commercial entities that sell on other labs\' models, and whose models they stand on' : 'the models its labs make, by type and family: the flagships they ship, read on our decks or not'}</span>
           </>
         ) : (<>
         <a className={crumbCls('back')} href="/">← home</a>{' '}
-        {hubView ? "The Hub" : "Masaq' Reach"}{' '}
+        {hubView ? 'Open Source' : 'Countries & Labs'}{' '}
         <span className="q">
           {hubView
-            ? 'the houses that belong to no one faction: the harbour every ship passes through, and the collectives that build across borders'
+            ? 'independent, cross-border open-source collectives, shared platforms, datasets and benchmarks'
             : researchView
-              ? 'the research houses: universities, collectives, non-profits and national infrastructure, and the datasets and benchmarks they build'
+              ? 'the research institutions: universities, collectives, non-profits and national infrastructure, and the datasets and benchmarks they build'
               : modelsView
-                ? 'every outside model in the Reach, in four cards by size: extra small, small, medium and large'
+                ? 'every tracked outside model, in four cards by size: extra small, small, medium and large'
                 : embeddingsView
-                  ? "the embeddings ontology: what a model's vectors hold, and how the Reach reads them"
+                  ? "the embeddings ontology: what a model's vectors hold, and how we read them"
                   : calendarView
                     ? 'every grouping\'s summits and the major global AI conferences by date: coming first, then held'
                     : factionsTab
-                      ? 'every country in the Reach, biggest first: open a faction or jump straight into one of its labs'
+                      ? 'every tracked country, biggest first: open a country or jump straight into one of its labs'
                       : labsTab
-                        ? 'every lab in the Reach, filterable by purpose or country: one click straight to the house'
-                        : 'the economic groupings as a hand of cards, with the selected bloc\'s countries and labs open below — or jump straight to any country or lab'}
+                        ? 'every tracked AI lab, filterable by purpose or country: one click straight to its page'
+                        : 'economic groupings as a hand of cards, with the selected bloc\'s countries and labs open below — or jump straight to any country or lab'}
         </span>
         </>)}
       </h1>
@@ -790,7 +770,7 @@ function Labs() {
           <span className="k">also in</span>
           {OVERLAYS.filter((o) => o.members.includes(cc)).map((o) => (
             groupingKeys.has(o.key) ? (
-              <Tip key={o.key} label={o.about}><a href={`/orbitals/masaq/forum/${encodeURIComponent(o.key)}`} className={pillCls('')}>{o.label}</a></Tip>
+              <Tip key={o.key} label={o.about}><a href={`/countries/forum/${encodeURIComponent(o.key)}`} className={pillCls('')}>{o.label}</a></Tip>
             ) : (
               <span key={o.key} className={pillCls('')} title={o.about}>{o.label}</span>
             )
@@ -811,10 +791,10 @@ function Labs() {
       {modelsView || embeddingsView ? (
         <TabNav
           id="modelnav"
-          ariaLabel="the Reach's models and their embeddings"
+          ariaLabel="models and embeddings"
           items={[
-            { key: 'models', label: 'Models', href: '/orbitals/masaq/models', active: modelsView },
-            { key: 'embeddings', label: 'Embeddings', href: '/orbitals/masaq/models/embeddings', active: embeddingsView },
+            { key: 'models', label: 'Models', href: '/countries/models', active: modelsView },
+            { key: 'embeddings', label: 'Embeddings', href: '/countries/models/embeddings', active: embeddingsView },
           ]}
         />
       ) : null}
@@ -823,18 +803,18 @@ function Labs() {
         <EmbeddingOntology />
       ) : modelsView ? (
         ladder.error ? (
-          <div className={emptyCls()}>the Reach's ships could not be read: {ladder.error}</div>
+          <div className={emptyCls()}>the models could not be read: {ladder.error}</div>
         ) : !ladder.data ? (
-          <div className={emptyCls()}>reading the Reach's ships…</div>
+          <div className={emptyCls()}>loading models…</div>
         ) : (
           <>
             {/* the site's own two models, highlighted at the head of the Models section (13 November) */}
             {!band ? <UiModelsSection /> : null}
             <p className="note labnote">
               {info
-                ? `The models of ${info.name.toLowerCase()} in the Reach, biggest first: ${info.range}.`
-                : 'Every outside model in the Reach, in four cards by size: extra small, small, medium and large. Open a band to see the models in it.'}{' '}
-              <a href="/orbitals/masaq/factions">the factions that built them →</a>
+                ? `Tracked ${info.name.toLowerCase()} models, biggest first: ${info.range}.`
+                : 'Every tracked outside model, in four cards by size: extra small, small, medium and large. Open a band to see the models in it.'}{' '}
+              <a href="/countries/directory">the countries that built them →</a>
             </p>
             <div className="cards" dangerouslySetInnerHTML={{ __html: band ? foreignShipsHtml(ladder.data, band, approaches.data?.models || []) : sizeBandCardsHtml(ladder.data) }} />
           </>
@@ -911,7 +891,7 @@ function Labs() {
                             <div className="reachjumplabel">Blocs · {jumpBlocs.length}</div>
                             <div className="reachjumpblocs">
                               {jumpBlocs.map((s) => (
-                                <a key={s.key} className="labchip" href={`/orbitals/masaq/forum/${encodeURIComponent(s.key)}`}>
+                                <a key={s.key} className="labchip" href={`/countries/forum/${encodeURIComponent(s.key)}`}>
                                   <span>{s.name}</span>
                                   <span className="reachjumpmeta">· {s.factions.length}</span>
                                 </a>
@@ -925,20 +905,19 @@ function Labs() {
                 ) : null}
               </div>
 
-              {/* Four peer views on Masaq' Reach: Blocs (hand of cards + selected bloc shelf), Countries, Labs, Calendar */}
               <TabNav
                 id="reachnav"
-                ariaLabel="Masaq' Reach views"
+                ariaLabel="Countries and Labs views"
                 items={[
-                  { key: 'blocs', label: 'Blocs', href: '/orbitals/masaq', active: blocsTab },
-                  { key: 'countries', label: `Countries · ${groups.length}`, href: '/orbitals/masaq/factions', active: factionsTab },
-                  { key: 'labs', label: `Labs · ${allLabs.length}`, href: '/orbitals/masaq/labs', active: labsTab },
-                  { key: 'calendar', label: 'Calendar', href: '/orbitals/masaq/calendar', active: calendarView },
+                  { key: 'blocs', label: 'Blocs', href: '/countries', active: blocsTab },
+                  { key: 'countries', label: `Countries · ${groups.length}`, href: '/countries/directory', active: factionsTab },
+                  { key: 'labs', label: `Labs · ${allLabs.length}`, href: '/countries/labs', active: labsTab },
+                  { key: 'calendar', label: 'Calendar', href: '/countries/calendar', active: calendarView },
                 ]}
               />
 
               {calendarView ? <Suspense fallback={<div className="lull"><i className="rose" aria-hidden="true" /><b>Opening the calendar</b></div>}><ReachCalendar /></Suspense> : factionsTab ? (
-                <section className="countrydirwrap" aria-label="Countries in Masaq' Reach">
+                <section className="countrydirwrap" aria-label="All countries">
                   <Suspense fallback={null}><DrakeWorldMap
                     countries={groups.map((g) => {
                       const sorted = [...g.labs].sort((a, b) => a.rank - b.rank);
@@ -973,20 +952,20 @@ function Labs() {
                     ))}
                     <article className="countrytile bay fine field">
                       <div className="countrytilehead">
-                        <a className="countrytilelink" href="/orbitals/hub">
+                        <a className="countrytilelink" href="/open-source">
                           <img className="flag" src={artSrc('masaq-hub')} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} />
-                          <span className="countrytilename">The Hub</span>
-                          <span className="countrytilecount">{plural(hubHouses.length, 'house', 'houses')}</span>
+                          <span className="countrytilename">Open source</span>
+                          <span className="countrytilecount">{plural(hubHouses.length, 'org', 'orgs')}</span>
                         </a>
                       </div>
                       <div className="countrytilelabs">
-                        <a className="labchip labchipmore" href="/orbitals/hub">cross-border &amp; open-source collectives →</a>
+                        <a className="labchip labchipmore" href="/open-source">cross-border &amp; open-source collectives →</a>
                       </div>
                     </article>
                   </div>
                 </section>
               ) : labsTab ? (
-                <section className="labsdirwrap" aria-label="All labs in Masaq' Reach">
+                <section className="labsdirwrap" aria-label="All AI labs">
                   <div className="labfilters" role="group" aria-label="filter the labs">
                     <span className="k">purpose</span>
                     <button type="button" className={chip(!purpose)} onClick={() => setPurpose('')}>All</button>
@@ -1049,7 +1028,7 @@ function Labs() {
                       </h2>
                       {currentBloc.about ? <p className="blocshelfabout">{currentBloc.about}</p> : null}
                     </div>
-                    <a className="blocshelflink" href={`/orbitals/masaq/forum/${encodeURIComponent(currentBloc.key)}`}>
+                    <a className="blocshelflink" href={`/countries/forum/${encodeURIComponent(currentBloc.key)}`}>
                       Open {theName(currentBloc.name)} forum →
                     </a>
                   </div>
@@ -1058,14 +1037,14 @@ function Labs() {
                       {currentBloc.key === 'unaligned' ? (
                         <article className="countrytile bay fine field">
                           <div className="countrytilehead">
-                            <a className="countrytilelink" href="/orbitals/hub">
+                            <a className="countrytilelink" href="/open-source">
                               <img className="flag" src={artSrc('masaq-hub')} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} />
-                              <span className="countrytilename">The Hub</span>
-                              <span className="countrytilecount">{plural(hubHouses.length, 'house', 'houses')}</span>
+                              <span className="countrytilename">Open source</span>
+                              <span className="countrytilecount">{plural(hubHouses.length, 'org', 'orgs')}</span>
                             </a>
                           </div>
                           <div className="countrytilelabs">
-                            <a className="labchip labchipmore" href="/orbitals/hub">cross-border &amp; open-source collectives →</a>
+                            <a className="labchip labchipmore" href="/open-source">cross-border &amp; open-source collectives →</a>
                           </div>
                         </article>
                       ) : null}
@@ -1074,7 +1053,7 @@ function Labs() {
                       ))}
                     </div>
                   ) : (
-                    <p className="reachjumpempty">No faction in the Reach sits in {theName(currentBloc.name)} yet.</p>
+                    <p className="reachjumpempty">No tracked country sits in {theName(currentBloc.name)} yet.</p>
                   )}
                 </section>
               ) : null}
@@ -1087,16 +1066,15 @@ function Labs() {
                 </div>
               )}
               </>)}
-              <p className="note labnote">The AI market — money flow, chip trade, and the open-and-closed catalogue — is <a href="/orbitals/masaq/market">So Much for Subtlety →</a></p>
+              <p className="note labnote">The AI market — money flow, chip trade, and the open-and-closed catalogue — is at <a href="/market">Compute &amp; AI Market →</a></p>
             </>
           ) : hubView ? (
             <>
               <p className="note labnote contactnote">
-                In Look to Windward, Hub is the Mind that runs Masaq' Orbital itself. Here it is the orbital that no
-                one faction owns, and its houses are classified by what they do for the open fleet: the harbour itself,
-                the data and benchmarks, the volunteer collectives, and the formal collaborations. Each is set down where
-                it works, not where it is registered.{' '}
-                <a href="/orbitals/masaq/factions">the factions →</a>
+                Independent, cross-border organisations that belong to no single country, grouped by what they build for
+                open AI: shared hubs, datasets and benchmarks, volunteer collectives, and formal collaborations. Each is
+                filed by what it does rather than where it is incorporated.{' '}
+                <a href="/countries/directory">all countries →</a>
               </p>
               {hubHouses.length ? (
                 <>
@@ -1108,23 +1086,23 @@ function Labs() {
                   ) : null)}
                   {hubOther.length ? (
                     <section>
-                      <h2 className="band labgroup">Not yet classified <span className="q">houses that have not been put in a Hub category</span> <span className="s">· {hubOther.length}</span></h2>
+                      <h2 className="band labgroup">Not yet classified <span className="q">organisations not yet placed in a category</span> <span className="s">· {hubOther.length}</span></h2>
                       <div className="labgrid">{hubOther.map(labCard)}</div>
                     </section>
                   ) : null}
                 </>
-              ) : <div className={emptyCls()}>no house is in the Hub yet.</div>}
-              <h2 className="band labgroup">Its model families <span className="q">the outside models the Hub's houses make, by type and line: read on our decks, or shipped and not read yet</span></h2>
+              ) : <div className={emptyCls()}>no open-source organisations listed yet.</div>}
+              <h2 className="band labgroup">Model families <span className="q">open-source models by type and line: read on our decks, or shipped and not read yet</span></h2>
               {families.error ? (
-                <div className={emptyCls()}>the Hub's model families could not be read: {families.error}</div>
+                <div className={emptyCls()}>model families could not be read: {families.error}</div>
               ) : !families.data ? (
-                <div className={emptyCls()}>reading the Hub's model families…</div>
+                <div className={emptyCls()}>loading model families…</div>
               ) : families.data.models ? (
-                <div dangerouslySetInnerHTML={{ __html: modelFamiliesHtml(families.data, 'the Hub') }} />
-              ) : <div className={emptyCls()}>no outside model of the Hub is in the Reach yet.</div>}
+                <div dangerouslySetInnerHTML={{ __html: modelFamiliesHtml(families.data, 'Open source') }} />
+              ) : <div className={emptyCls()}>no tracked models listed yet.</div>}
             </>
           ) : countryView ? (
-            !cg ? <div className={emptyCls()}>no faction is called {cc} in the Reach.</div> : (
+            !cg ? <div className={emptyCls()}>no country is listed for {cc}.</div> : (
               <>
                 {/* closed until opened (14 November, Justin: "this section needs to be collapsed by default and
                     expandable"), so the country's tabs and models come first */}
@@ -1141,13 +1119,13 @@ function Labs() {
                   id="countrynav"
                   ariaLabel={`${cg.name}'s pages`}
                   items={[
-                    { key: 'labs', label: `Labs · ${cg.labs.length}`, href: `/orbitals/masaq/${cc}/labs`, active: cview === 'labs' },
-                    { key: 'icons', label: `Cultural icons · ${icons.data ? icRows.length : '…'}`, href: `/orbitals/masaq/${cc}/icons`, active: cview === 'icons' },
-                    { key: 'research', label: `Research · ${cg.research.length}`, href: `/orbitals/masaq/${cc}/research`, active: cview === 'research' },
-                    { key: 'education', label: `Universities & schools · ${EDU_COUNTS[cc]?.count ?? '—'}`, href: `/orbitals/masaq/${cc}/education`, active: cview === 'education' },
-                    { key: 'vendors', label: 'The layer above', href: `/orbitals/masaq/${cc}/vendors`, active: cview === 'vendors' },
-                    { key: 'models', label: `Models · ${families.data?.models ?? '…'}`, href: `/orbitals/masaq/${cc}/models`, active: cview === 'models' },
-                    { key: 'legal', label: 'Legal', href: `/orbitals/masaq/${cc}/legal`, active: cview === 'legal' },
+                    { key: 'labs', label: `Labs · ${cg.labs.length}`, href: `/countries/${cc}/labs`, active: cview === 'labs' },
+                    { key: 'icons', label: `Cultural icons · ${icons.data ? icRows.length : '…'}`, href: `/countries/${cc}/icons`, active: cview === 'icons' },
+                    { key: 'research', label: `Research · ${cg.research.length}`, href: `/countries/${cc}/research`, active: cview === 'research' },
+                    { key: 'education', label: `Universities & schools · ${EDU_COUNTS[cc]?.count ?? '—'}`, href: `/countries/${cc}/education`, active: cview === 'education' },
+                    { key: 'vendors', label: 'The layer above', href: `/countries/${cc}/vendors`, active: cview === 'vendors' },
+                    { key: 'models', label: `Models · ${families.data?.models ?? '…'}`, href: `/countries/${cc}/models`, active: cview === 'models' },
+                    { key: 'legal', label: 'Legal', href: `/countries/${cc}/legal`, active: cview === 'legal' },
                   ].filter((t) => !hiddenHere(t.href))}
                 />
                 {cview === 'labs' ? (
@@ -1230,14 +1208,14 @@ function Labs() {
                       Its outside models by type and family, one tab a house: the flagships each ships, read or not.
                       A coloured pill is a ship the Reach has read and opens its page; a ◈ marks a model a goal takes
                       up.{' '}
-                      <a href="/orbitals/masaq/factions">the factions that built them →</a>
+                      <a href="/countries/directory">all countries →</a>
                     </p>
                     {families.error ? (
-                      <div className={emptyCls()}>the Reach's model families could not be read: {families.error}</div>
+                      <div className={emptyCls()}>model families could not be read: {families.error}</div>
                     ) : !families.data ? (
-                      <div className={emptyCls()}>reading the Reach's model families…</div>
+                      <div className={emptyCls()}>loading model families…</div>
                     ) : !mfHouses.length ? (
-                      <div className={emptyCls()}>no outside model of {cg.name} is in the Reach yet.</div>
+                      <div className={emptyCls()}>no outside model of {cg.name} is tracked yet.</div>
                     ) : (
                       <>
                         {mfHouses.length > 1 ? (
@@ -1291,8 +1269,8 @@ function Labs() {
           {labsLanding && data.next.length ? (
             <section className={cardCls(false, 'panel labnext')}>
               <h2>
-                Also in the Reach{' '}
-                <span className="note">the houses whose models the leaderboard keeps beside the ones above</span>
+                Also tracked{' '}
+                <span className="note">labs whose models the leaderboard keeps beside the ones above</span>
               </h2>
               <p>
                 {data.next.map((x, i) => (
@@ -1303,14 +1281,14 @@ function Labs() {
                   </span>
                 ))}
                 <span className="s"> · </span>
-                <a href="/orbitals/masaq/models">every model in the Reach →</a>
+                <a href="/countries/models">every tracked model →</a>
               </p>
             </section>
           ) : null}
         </>
       )}
       {panel ? (
-        <Modal open onClose={() => setPanel(null)} veil="qmodal" className="qmodalbox factionmodalbox" aria-label={`${panel.name}: the faction reading`}>
+        <Modal open onClose={() => setPanel(null)} veil="qmodal" className="qmodalbox factionmodalbox" aria-label={`${panel.name}: country reading`}>
             <ModalClose className="qclose" aria-label="Close">×</ModalClose>
             <div className="factionmodalhead">
               <img className="flag" src={`/flags/${encodeURIComponent(panel.country)}.svg`} alt="" loading="lazy" />
@@ -1321,7 +1299,7 @@ function Labs() {
             <p className="factionmodalcounts">
               {plural(panel.labs, 'lab', 'labs')} · {plural(panel.research, 'research house', 'research houses')} · {plural(panel.models, 'model', 'models')}
             </p>
-            <a className="factionmodalopen" href={`/orbitals/masaq/${encodeURIComponent(panel.country)}/labs`}>Open {panel.name} →</a>
+            <a className="factionmodalopen" href={`/countries/${encodeURIComponent(panel.country)}/labs`}>Open {panel.name} →</a>
         </Modal>
       ) : null}
     </div>
