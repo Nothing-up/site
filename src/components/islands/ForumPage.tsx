@@ -7,7 +7,7 @@
 
 import { useMemo } from 'react';
 import { artSrc } from '@/scripts/views/helpers';
-import { foreignCountryHtml } from '@/scripts/views/harbours';
+import { countForeignCountryModels } from '../labs/ForeignModels';
 import { useApi, useRoute } from '@/lib/useApi';
 import { cardCls, crumbCls, emptyCls } from '@/lib/ui';
 import { TabNav } from '../TabNav';
@@ -129,7 +129,7 @@ function ForumPage() {
     () => ({ ...Object.fromEntries((labs.data?.houses || []).map((h) => [h.key, h.country])), eleuther: (labs.data?.houses || []).find((h) => h.key === 'eleutherai')?.country || '' }),
     [labs.data],
   );
-  const modelsIn = (cc: string): number => (ladder.data ? foreignCountryHtml(ladder.data, cc, labCountry, null, []).count : 0);
+  const modelsIn = (cc: string): number => (ladder.data ? countForeignCountryModels(ladder.data, cc, labCountry) : 0);
 
   if (forumAt < 0) return null;
   if (reachError) return <div className="section active"><p className={emptyCls()}>the forums could not be read: {reachError}</p></div>;

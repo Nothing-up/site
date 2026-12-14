@@ -22,7 +22,15 @@
 import { lazy, Suspense, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { Maximize2, RotateCw, Search, Undo2, X } from 'lucide-react';
 import { artSrc } from '@/scripts/views/helpers';
-import { foreignCountryHtml, foreignShipsHtml, houseFamiliesHtml, modelFamiliesHtml, sizeBandCardsHtml, type Approach, type ModelFamilies } from '@/scripts/views/harbours';
+import {
+  countForeignCountryModels,
+  ForeignShipsGrid,
+  HouseFamiliesView,
+  ModelFamiliesView,
+  SizeBandCardsGrid,
+  type Approach,
+  type ModelFamilies,
+} from '../labs/ForeignModels';
 import { BAND, resolveBandKey, type SizeBand } from '@/scripts/views/bands';
 import { cardCls, crumbCls, emptyCls, pillCls } from '@/lib/ui';
 import { sectionProps, useApi, useRoute } from '@/lib/useApi';
@@ -303,13 +311,12 @@ function Labs() {
   const groupingKeys = new Set(GROUPINGS.alliances.map((a) => a.key));
   // the ladder keys EleutherAI's models `eleuther`; its house is `eleutherai`
   const labCountry: Record<string, string> = { ...Object.fromEntries(houses.map((h) => [h.key, h.country])), eleuther: houses.find((h) => h.key === 'eleutherai')?.country || '' };
-  const modelsOf = (c: string) => (ladder.data ? foreignCountryHtml(ladder.data, c, labCountry, null, approaches.data?.models || []) : null);
+  const modelsOf = (c: string) => (ladder.data ? countForeignCountryModels(ladder.data, c, labCountry, approaches.data?.models || []) : 0);
   // a member row's expand: Contact's reading of the faction, in the shared modal (17 November: the cards
   // moved onto the alliance card backs; the reading followed, on each member's row)
   const openReading = (g: FactionGroup) => {
-    const m = modelsOf(g.country);
     const c = COUNTRY_NOTES[g.country]?.contact;
-    setPanel({ country: g.country, name: g.name, contact: c, labs: g.labs.length, research: g.research.length, models: m?.count ?? 0 });
+    setPanel({ country: g.country, name: g.name, contact: c, labs: g.labs.length, research: g.research.length, models: modelsOf(g.country) });
   };
   const cg = cc ? groups.find((g) => g.country === cc) || null : null;
   // one list, in the Reach's order: the Labs tab no longer shelves a country's houses by open or closed weights
@@ -412,7 +419,7 @@ function Labs() {
                 : 'Every tracked outside model, in four cards by size: extra small, small, medium and large. Open a band to see the models in it.'}{' '}
               <a href="/countries/directory">the countries that built them →</a>
             </p>
-            <div className="cards" dangerouslySetInnerHTML={{ __html: band ? foreignShipsHtml(ladder.data, band, approaches.data?.models || []) : sizeBandCardsHtml(ladder.data) }} />
+            {band ? <ForeignShipsGrid ladder={ladder.data} band={band} approaches={approaches.data?.models || []} /> : <SizeBandCardsGrid ladder={ladder.data} />}
           </>
         )
       ) : error ? (
@@ -694,7 +701,7 @@ function Labs() {
               ) : !families.data ? (
                 <div className={emptyCls()}>loading model families…</div>
               ) : families.data.models ? (
-                <div dangerouslySetInnerHTML={{ __html: modelFamiliesHtml(families.data, 'Open source') }} />
+                <ModelFamiliesView data={families.data} where="Open source" />
               ) : <div className={emptyCls()}>no tracked models listed yet.</div>}
             </>
           ) : countryView ? (
@@ -826,7 +833,7 @@ function Labs() {
                             }))}
                           />
                         ) : null}
-                        <div dangerouslySetInnerHTML={{ __html: houseFamiliesHtml(families.data, activeHouse) }} />
+                        <HouseFamiliesView data={families.data} houseKey={activeHouse} />
                       </>
                     )}
                   </>
