@@ -60,7 +60,7 @@ const PLAN_STEPS = [
     title: 'Build local 30B capacity',
     metric: '5+ AU 30B models',
     summary: 'Open source is converging at 30B, where Australia has zero presence. Pool AU clusters + 1:1 NRF capital so 5+ AU companies ship world-class 30B models.',
-    primary: { label: 'Provider Chamber →', href: '/provider-chamber' },
+    primary: { label: 'Join the 30B coalition →', href: '/partners/compute' },
     secondary: { label: 'Charter', href: '/purpose' },
   },
 ];

@@ -25,7 +25,6 @@ export const SNAPSHOT_READS: readonly string[] = [
   'census',
   'scorecard',
   'chat/models',
-  'governance/chamber',
   // the Library's front, Sources and Wings (9 December, the Library audit: the summary took 2.7 s warm and minutes
   // cold, so the page drew nothing until it came); the copy draws in under a second and the live answer replaces it
   'library/summary',

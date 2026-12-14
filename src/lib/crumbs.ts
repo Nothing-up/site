@@ -749,12 +749,6 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
     add('Claim base', '/kb');
     return out;
   }
-  // Provider ballot chamber
-  if (a === 'provider-chamber') {
-    out.push(HOME);
-    add('Provider chamber', '/provider-chamber');
-    return out;
-  }
   // One voyage in detail (opened from a passport's voyage mark)
   if (a === 'voyage') {
     out.push(HOME);

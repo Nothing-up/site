@@ -78,6 +78,7 @@ const retiredOrbitalRedirects = {
       const suffix = qs ? `?${qs}` : '';
       let target = null;
       if (p === '/muse') target = '/settings/privacy';
+      else if (p === '/provider-chamber') target = '/partners/compute';
       else if (p === '/orbitals') target = '/';
       else if (p === '/sleeper-service/discoveries' || p.startsWith('/sleeper-service/discoveries/')) target = p.replace(/^\/sleeper-service\/discoveries/, '/library/discoveries');
       else if (p === '/discoveries' || p.startsWith('/discoveries/')) target = p.replace(/^\/discoveries/, '/library/discoveries');

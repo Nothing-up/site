@@ -1,11 +1,10 @@
 // Compute Partner Portal (/partner):
 // Invite-led, org-scoped workspace for Australian data centres monitoring GPU utilisation,
-// active training/inference workloads, verified compute credits, governance voting, and team access.
+// active training/inference workloads, verified compute credits, and team access.
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { TabNav } from '@/components/TabNav';
 import { LoginForm } from '@/components/LoginGate';
-import ProviderChamber from '@/components/islands/ProviderChamber';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
 import {
   fetchPartnerOverview,
@@ -24,7 +23,7 @@ import { btnCls, cardCls, emptyCls, fieldCls, pillCls } from '@/lib/ui';
 import { sectionProps } from '@/lib/useApi';
 import { Select } from '@/components/ui/select';
 
-type Tab = 'utilisation' | 'governance' | 'team';
+type Tab = 'utilisation' | 'team';
 
 const fmtNum = (n: number): string => n.toLocaleString();
 const fmtUnits = (n: number): string =>
@@ -38,7 +37,7 @@ const MODE_LABELS: Record<string, string> = {
 };
 
 const ROLE_DESCRIPTIONS: Record<OrgRole, string> = {
-  admin: 'Admin — manage team, governance ballots, and commercial settings',
+  admin: 'Admin — manage team and commercial settings',
   ops: 'Ops — monitor fleet utilisation, node health, and workload telemetry',
   viewer: 'Viewer / Finance — read-only utilisation and credit reports',
 };
@@ -356,7 +355,7 @@ function PartnerPortal() {
       <div {...sectionProps('partner')}>
         <h1>
           Compute Partner Portal{' '}
-          <span className="q">live GPU utilisation, workload telemetry, verified compute credits, and governance for Australian data centres</span>
+          <span className="q">live GPU utilisation, workload telemetry, and verified compute credits for Australian data centres</span>
         </h1>
         <LoginForm what="your Compute Partner Portal" />
       </div>
@@ -396,7 +395,7 @@ function PartnerPortal() {
         <h1>
           Compute Partner Portal{' '}
           {selectedOrg ? <span className={pillCls('accent')}>{selectedOrg.name}</span> : null}{' '}
-          <span className="q">live GPU utilisation, active training &amp; inference jobs, credits, and governance</span>
+          <span className="q">live GPU utilisation, active training &amp; inference jobs, and verified credits</span>
         </h1>
         {dcOrgs.length > 1 ? (
           <label style={{ display: 'grid', gap: 4 }}>
@@ -417,13 +416,11 @@ function PartnerPortal() {
         ariaLabel="Compute Partner Portal"
         items={[
           { key: 'utilisation', label: 'Utilisation & Fleet', active: tab === 'utilisation', onClick: () => setTab('utilisation') },
-          { key: 'governance', label: 'Governance & Ballots', active: tab === 'governance', onClick: () => setTab('governance') },
           ...(selectedOrg ? [{ key: 'team', label: 'Team & Access', active: tab === 'team', onClick: () => setTab('team') }] : []),
         ]}
       />
 
       {tab === 'utilisation' ? <UtilisationTab orgId={selectedOrg?.id} /> : null}
-      {tab === 'governance' ? <ProviderChamber publicPage /> : null}
       {tab === 'team' && selectedOrg ? (
         <TeamTab orgId={selectedOrg.id} canManage={selectedOrg.role === 'admin' || isOperator} />
       ) : null}

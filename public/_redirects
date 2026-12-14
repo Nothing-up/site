@@ -8,6 +8,10 @@
 /muse  /settings/privacy  301
 /muse/  /settings/privacy  301
 
+# Retired /provider-chamber route: quadratic governance voting is deprecated; compute partners onboard at /partners/compute.
+/provider-chamber  /partners/compute  301
+/provider-chamber/  /partners/compute  301
+
 # Retired /orbitals/* and /masaq/* routes (moved to plain-English paths: /countries, /open-source, /market, /press).
 /orbitals  /  301
 /orbitals/  /  301

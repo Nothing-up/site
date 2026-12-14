@@ -117,7 +117,7 @@ export const HOME_ROLES: readonly [HomeRole, HomeRole, HomeRole] = [
         num: 'III',
         art: 'masaq-reach-scales',
         heading: 'Compute Partner Portal',
-        blurb: 'Live Slurm & SSH GPU utilisation, active training & inference workloads, sacct-verified GPU-hours, and quadratic governance voting.',
+        blurb: 'Live Slurm & SSH GPU utilisation, active training & inference workloads, and sacct-verified GPU-hours.',
         href: '/partner',
       },
     ],

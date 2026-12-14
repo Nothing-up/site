@@ -59,7 +59,6 @@ describe('CommandPalette destinations', () => {
       '/login',
       '/market',
       '/market/regulated',
-      '/provider-chamber',
       '/countries',
       '/countries/directory',
       '/countries/calendar',
