@@ -19,7 +19,7 @@ import LanguagePicker from '../components/islands/LanguagePicker';
 import { crumbsFor, pageTitleFor } from '../lib/crumbs';
 import { FOOTER_PLACES } from '../lib/nav';
 import garamondWoff2 from '@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-normal.woff2?url';
-import { PRIVATE_PATTERNS, PRIVATE_PREFIXES, PUBLIC_EDITION } from '../lib/edition';
+import { PUBLIC_EDITION } from '../lib/edition';
 
 // The four places' marks (16 November, Justin: "masaq reach, the hub, ends of invention and sleeper service
 // all need a small image like a flag ... and the favicon when on those pages"). One mark a place, a 32px SVG
@@ -165,47 +165,6 @@ const breadcrumbLd = PUBLIC_EDITION && site && trail.length >= 2
       // iOS Safari shows a control's :active (the press, global.css "The snap") only where a touch listener is
       document.addEventListener('touchstart', () => {}, { passive: true });
     </script>
-    <!-- The public edition (lib/edition.ts) has no Ends of Invention and no settings. The header, the trail, the palette and the
-         cards leave their links out already; an island that writes a link from the API's data (a competitor's page
-         naming our ship) cannot know, so any link into a left-out address is unlinked here, as it appears. -->
-    {PUBLIC_EDITION && (
-      <script is:inline define:vars={{ prefixes: PRIVATE_PREFIXES, patterns: PRIVATE_PATTERNS }}>
-        (() => {
-          if (window.__thorpPublicLinks) return;
-          window.__thorpPublicLinks = true;
-          const hidden = (href) => {
-            if (!href) return false;
-            let u;
-            try { u = new URL(href, location.href); } catch { return false; }
-            if (u.origin !== location.origin) return false;
-            const p = (u.pathname.length > 1 ? u.pathname.replace(/\/+$/, '') : u.pathname) || '/';
-            return prefixes.some((b) => p === b || p.startsWith(b + '/')) || patterns.some((s) => new RegExp(s).test(p));
-          };
-          const unlink = (root) => {
-            if (!root || !root.querySelectorAll) return;
-            const links = root.matches && root.matches('a[href]') ? [root] : [];
-            for (const a of [...links, ...root.querySelectorAll('a[href]')]) {
-              if (!hidden(a.getAttribute('href'))) continue;
-              a.removeAttribute('href');
-              a.setAttribute('data-offedition', '');
-              a.setAttribute('aria-disabled', 'true');
-            }
-          };
-          new MutationObserver((records) => {
-            for (const r of records) {
-              if (r.type === 'attributes') unlink(r.target);
-              else for (const n of r.addedNodes) unlink(n);
-            }
-          }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });
-          unlink(document);
-          // and a click that lands before the observer has run goes nowhere
-          document.addEventListener('click', (e) => {
-            const a = e.target instanceof Element ? e.target.closest('a[href]') : null;
-            if (a && hidden(a.getAttribute('href'))) { e.preventDefault(); e.stopPropagation(); }
-          }, true);
-        })();
-      </script>
-    )}
     <!-- The tab's icon is the place's mark while the page is in one of the four places (16 November): the
          layout sets it for the page it renders, and this keeps it honest when the router or an island changes
          the address without a new document. -->

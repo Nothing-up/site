@@ -122,7 +122,7 @@ interface CompetitorHandCard {
 const LOGIC_VARIANTS: [string, string][] = [['lift_one_hop', 'one hop'], ['lift_both', 'two hops (both premises)'], ['lift_three_hop', 'three hops'], ['lift_first', 'first premise only'], ['lift_second', 'second premise only'], ['lift_swapped', 'premises swapped'], ['lift_padded', 'a third fact added']];
 const DECK: [string, string][] = [['previous_word', 'Previous-word'], ['nevermore', 'Nevermore (induction)'], ['mover', 'Mover'], ['comparator', 'Comparator'], ['bridge', 'Bridge']];
 
-const classLink = (preset: string, name?: string): string => (preset ? `<a href="/ships/${encodeURIComponent(preset)}">${esc(preset)}${name ? ` · ${esc(name)}` : ''}</a>` : '–');
+const classLink = (preset: string, name?: string): string => (preset ? `<span>${esc(preset)}${name ? ` · ${esc(name)}` : ''}</span>` : '–');
 const makerOf = (m: string): string => (m || '').split('/')[0] || '';
 
 export interface CompetitorHtml {
@@ -151,8 +151,8 @@ export function competitorHtml(d: CompetitorPayload, stars: CompetitorStar[]): C
     ? [
       ['class', classLink(d.ship && d.ship.preset || '')],
       ['parameters', fmtParams(d.params)],
-      ['the ship', `${d.ship && d.ship.ship_key ? `<a href="/ships/${encodeURIComponent(d.ship.ship_key)}">${esc(d.ship.ship || d.ship.ship_key)}</a>` : esc(d.ship && d.ship.ship || '')}<div class="s">${d.ship && d.ship.sailings || 0} sailing${(d.ship && d.ship.sailings) === 1 ? '' : 's'}, every reading the mean of their latest</div>`],
-      ['the voyages', (d.ship && d.ship.runs || []).map((r) => `<a href="/ships/${encodeURIComponent(r)}">${esc(r)}</a>`).join(', ') || '–'],
+      ['the ship', `${esc(d.ship && (d.ship.ship || d.ship.ship_key) || '')}<div class="s">${d.ship && d.ship.sailings || 0} sailing${(d.ship && d.ship.sailings) === 1 ? '' : 's'}, every reading the mean of their latest</div>`],
+      ['the voyages', (d.ship && d.ship.runs || []).map((r) => esc(r)).join(', ') || '–'],
       ['version', `${d.version ? `<b>v${d.version}</b>, crowned ${esc(String(d.crowned || '').replace('T', ' '))}` : 'not crowned'}${(d.history || []).length ? `<div class="s">${(d.history || []).map((h) => `v${h.v} ${esc(h.ship)} (${signed(h.chaining_lift)}, ${esc(String(h.crowned || '').replace('T', ' '))})`).join(' → ')}</div>` : ''}<div class="s">a new version is crowned only when a ship beats the last by more than the noise (0.03)</div>`],
     ].map(([k, v]) => `<div><div class="k">${k}</div><div>${v}</div></div>`).join('')
     : [
