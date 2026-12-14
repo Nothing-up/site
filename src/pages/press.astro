@@ -2,6 +2,7 @@
 // The Press Pack hub (/press, v2.0): four cards opening four focused dossiers.
 import Layout from '../layouts/Layout.astro';
 import { PACK } from '../lib/pressPack';
+import { artSrc } from '../scripts/views/helpers';
 import '@/styles/press.css';
 ---
 
@@ -27,7 +28,7 @@ import '@/styles/press.css';
               <div class="presscard-plate">
                 <img
                   class="presscard-art"
-                  src={`/art/press-${c.slug}.webp`}
+                  src={artSrc(`press-${c.slug}`)}
                   alt=""
                   width="1024"
                   height="576"

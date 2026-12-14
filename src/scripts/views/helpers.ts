@@ -75,7 +75,7 @@ export const ART_CARDS = new Set(['previous_word', 'nevermore', 'mover', 'compar
 // The art is regenerated in place, and a browser will happily serve the plate it already has: the version
 // takes the query string so a regeneration is seen on the next load. Bump it when the art is regenerated
 // (python -m thorp.dash.art.generate_art), and every plate is fetched again once.
-export const ART_V = '2026-11-25-edith';
+export const ART_V = '2026-12-14-risso';
 export const artSrc = (key: string): string => `/art/${encodeURIComponent(key)}.webp?v=${ART_V}`;
 export const artImg = (key: string | null | undefined, cls = 'cardart'): string =>
   key ? `<img class="${cls}" src="${artSrc(key)}" alt="" loading="lazy" decoding="async" width="1024" height="576" onerror="this.remove()">` : '';
