@@ -8,3 +8,10 @@ dist-public/
 .DS_Store
 .env
 public/book/
+public/drake/engine.js
+public/drake/.build-hash
+public/masaq-risk/engine.js
+public/masaq-risk/.build-hash
+public/games/offline.json
+public/games/.build-hash
+public/games/*/sandbox.js
