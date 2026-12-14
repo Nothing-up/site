@@ -32,7 +32,7 @@ jobs:
         env:
           PUBLIC_EDITION: "1"
           SITE_URL: ${{ github.ref == 'refs/heads/staging' && 'https://staging--nothing-up-play.netlify.app' || 'https://nothingup.org' }}
-        run: pnpm run build
+        run: pnpm exec astro build
 
       - name: Deploy production to Netlify (nothingup.org)
         if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
