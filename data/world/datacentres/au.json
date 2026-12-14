@@ -636,6 +636,316 @@
         "contact_url": "https://sustainability.aboutamazon.com/",
         "email_hint": "aws-au-sustainability@amazon.com"
       }
+    },
+    {
+      "id": "resetdata_mel_syd",
+      "name": "ResetData AI-F1 (Melbourne)",
+      "operator": "ResetData (Centuria Capital Group · ASX: CNI)",
+      "suburb": "818 Bourke St · Docklands, Melbourne",
+      "state": "VIC",
+      "ownership": "au_sovereign",
+      "cooling": "immersion",
+      "capacity_mw": {
+        "value": 12,
+        "unit": "MW",
+        "kind": "estimate",
+        "label": "Not published. One NVIDIA H200 site in an existing Centuria-managed office building; the figure is our placeholder",
+        "source": "ResetData / Centuria (AI-F1 launch)",
+        "url": "https://datacenterdynamics.com/en/news/resetdata-and-centuria-capital-group-launch-nvidia-powered-ai-factory-and-marketplace-in-melbourne-australia",
+        "checked": "2026-12-09"
+      },
+      "pue": {
+        "value": 1.08,
+        "unit": "PUE",
+        "kind": "estimate",
+        "label": "Not published; cooling method (listed here as immersion) not confirmed",
+        "source": "ResetData",
+        "url": "https://www.resetdata.com.au/",
+        "checked": "2026-12-09"
+      },
+      "tflops_per_w": {
+        "value": 2.05,
+        "unit": "TFLOP/s per W",
+        "kind": "estimate",
+        "label": "NVIDIA H200 cluster (NVIDIA Cloud Partner); efficiency unverified",
+        "source": "Nothing Up Efficiency Model (Estimate)",
+        "url": "https://github.com/Nothing-up/reach-data",
+        "checked": "2026-11-30"
+      },
+      "clean_ppa_note": "Reuses an existing CBD building rather than a greenfield site; energy contract not published.",
+      "deals": [
+        {
+          "title": "AI-F1 launch with Centuria and NVIDIA",
+          "partner": "ResetData · Centuria Capital Group · NVIDIA",
+          "year": "2025",
+          "summary": "Joint venture with Centuria; NVIDIA H200 cluster in the Centuria-managed 818 Bourke St building on a ten-year lease. Launch competition offered about 200 billion tokens of H200 time.",
+          "source_url": "https://datacenterdynamics.com/en/news/resetdata-and-centuria-capital-group-launch-nvidia-powered-ai-factory-and-marketplace-in-melbourne-australia"
+        },
+        {
+          "title": "2027 AI Impact Award (A$1M service credits)",
+          "partner": "ResetData",
+          "year": "2026–2027",
+          "summary": "One winner gets A$1M of GPU training, hosting and storage credits for 12 months. Stage 1 (one A4 page) closes 20 January 2027, 5pm AEDT.",
+          "source_url": "https://resetdata.com.au/2027-ai-impact"
+        }
+      ],
+      "outreach": {}
+    },
+    {
+      "id": "macquarie_ic3",
+      "name": "Macquarie Data Centres IC3 Super West",
+      "operator": "Macquarie Data Centres (ASX: MAQ)",
+      "suburb": "Macquarie Park · NSW",
+      "state": "NSW",
+      "ownership": "au_sovereign",
+      "cooling": "direct_liquid",
+      "capacity_mw": {
+        "value": 65,
+        "unit": "MW",
+        "kind": "official",
+        "label": "Macquarie Park Intelligence Campus (IC3 East + IC3 Super West high-density AI halls)",
+        "source": "Macquarie Technology Group ASX Filings",
+        "url": "https://macquariedatacentres.com/",
+        "checked": "2026-11-30"
+      },
+      "pue": {
+        "value": 1.24,
+        "unit": "PUE",
+        "kind": "reported",
+        "label": "Hybrid air + direct-to-chip liquid cooling engineered for high-density sovereign AI workloads",
+        "source": "Macquarie Data Centres Specifications",
+        "url": "https://macquariedatacentres.com/",
+        "checked": "2026-11-30"
+      },
+      "tflops_per_w": {
+        "value": 1.65,
+        "unit": "TFLOP/s per W",
+        "kind": "estimate",
+        "label": "Certified Strategic sovereign colocation + direct-to-chip AI halls",
+        "source": "Nothing Up Efficiency Model (Estimate)",
+        "url": "https://github.com/Nothing-up/reach-data",
+        "checked": "2026-11-30"
+      },
+      "clean_ppa_note": "Australian-listed operator pursuing NSW renewable energy procurement for IC3 Super West.",
+      "deals": [
+        {
+          "title": "IC3 Super West AI & Sovereign Government Campus Expansion",
+          "partner": "Macquarie Technology Group · Australian Sovereign Tenants",
+          "year": "2024–2026",
+          "summary": "ASD Certified Strategic Australian-owned campus built for sovereign government and high-density AI racks.",
+          "source_url": "https://macquariedatacentres.com/"
+        }
+      ],
+      "outreach": {}
+    },
+    {
+      "id": "sharon_ai_au",
+      "name": "Sharon AI GPU Cloud (Melbourne & Sydney)",
+      "operator": "SharonAI Holdings, Inc. (Delaware · Nasdaq: SHAZ)",
+      "suburb": "NEXTDC M3 West Footscray VIC & Sydney",
+      "state": "VIC",
+      "ownership": "foreign_us_cloud_act",
+      "cooling": "direct_liquid",
+      "capacity_mw": {
+        "value": 3,
+        "unit": "MW",
+        "kind": "estimate",
+        "label": "About 2,000 Blackwell GPUs live (1,000 B200 at NEXTDC M3 + 1,024 Blackwell Ultra in Sydney), roughly 3 MW of IT load by our arithmetic. A NEXTDC 72 MW service order is reported but unverified",
+        "source": "Lenovo / iTWire; Cisco–NVIDIA–Sharon AI launch",
+        "url": "https://itwire.com/business-it-news/data/lenovo-supports-major-sovereign-ai-initiative,-with-sharon-ai%E2%80%99s-melbourne-deployment-of-industry-leading-1k-b200-cluster",
+        "checked": "2026-12-09"
+      },
+      "pue": {
+        "value": 1.24,
+        "unit": "PUE",
+        "kind": "estimate",
+        "label": "Hosted in NEXTDC halls; no site PUE published for its racks",
+        "source": "NEXTDC Sustainability",
+        "url": "https://www.nextdc.com/about-us/sustainability",
+        "checked": "2026-12-09"
+      },
+      "tflops_per_w": {
+        "value": 1.75,
+        "unit": "TFLOP/s per W",
+        "kind": "estimate",
+        "label": "Pure-play modern GPU cluster fleet without legacy enterprise CPU drag",
+        "source": "Nothing Up Efficiency Model (Estimate)",
+        "url": "https://github.com/Nothing-up/reach-data",
+        "checked": "2026-11-30"
+      },
+      "clean_ppa_note": "Racks sit in NEXTDC colocation; Sharon AI publishes no energy contract of its own.",
+      "deals": [
+        {
+          "title": "1,000-GPU B200 cluster at NEXTDC M3",
+          "partner": "Sharon AI · Lenovo (TruScale) · NEXTDC",
+          "year": "2025–2026",
+          "summary": "Lenovo’s largest TruScale infrastructure-as-a-service engagement: a 1,000-GPU NVIDIA B200 cluster in Melbourne.",
+          "source_url": "https://itwire.com/business-it-news/data/lenovo-supports-major-sovereign-ai-initiative,-with-sharon-ai%E2%80%99s-melbourne-deployment-of-industry-leading-1k-b200-cluster"
+        },
+        {
+          "title": "Secure AI factory in Sydney",
+          "partner": "Sharon AI · Cisco · NVIDIA",
+          "year": "2026",
+          "summary": "February 2026 launch of a 1,024-GPU Blackwell Ultra system sold as GPU-as-a-service.",
+          "source_url": "https://www.sci-tech-today.com/news/australia-sovereign-ai-factory/"
+        },
+        {
+          "title": "Business combination into a Delaware holding company",
+          "partner": "SharonAI Holdings · Roth CH Acquisition Co.",
+          "year": "2025–2026",
+          "summary": "Closed December 2025; SharonAI Inc. became a subsidiary of Delaware-incorporated SharonAI Holdings, later listed on Nasdaq (SHAZ).",
+          "source_url": "https://www.businesswire.com/news/home/20251219952195/en/SHARON-AI-Completes-Business-Combination-with-Roth-CH-Acquisition-Co"
+        }
+      ],
+      "outreach": {}
+    },
+    {
+      "id": "vault_cloud_act",
+      "name": "Vault Cloud Sovereign Government Cloud",
+      "operator": "Vault Cloud (AU)",
+      "suburb": "Canberra & Sydney · ACT",
+      "state": "ACT",
+      "ownership": "au_sovereign",
+      "cooling": "direct_liquid",
+      "capacity_mw": {
+        "value": 10,
+        "unit": "MW",
+        "kind": "reported",
+        "label": "Australian-owned PROTECTED sovereign OpenStack/Kubernetes & GPU cloud footprint",
+        "source": "Vault Cloud Public Sector Disclosures",
+        "url": "https://vaultcloud.com.au/",
+        "checked": "2026-11-30"
+      },
+      "pue": {
+        "value": 1.23,
+        "unit": "PUE",
+        "kind": "reported",
+        "label": "Hosted within Australian sovereign government-certified Canberra & Sydney facilities",
+        "source": "Vault Cloud Sustainability",
+        "url": "https://vaultcloud.com.au/",
+        "checked": "2026-11-30"
+      },
+      "tflops_per_w": {
+        "value": 1.5,
+        "unit": "TFLOP/s per W",
+        "kind": "estimate",
+        "label": "Sovereign Australian government & critical-infrastructure GPU partitions",
+        "source": "Nothing Up Efficiency Model (Estimate)",
+        "url": "https://github.com/Nothing-up/reach-data",
+        "checked": "2026-11-30"
+      },
+      "clean_ppa_note": "Canberra zones backed by ACT 100% renewable electricity supply.",
+      "deals": [
+        {
+          "title": "ASD Certified Strategic Sovereign Cloud for Government & Research",
+          "partner": "Vault Cloud · Australian Public Sector",
+          "year": "2024–2026",
+          "summary": "Australian-owned cloud operator insulated from foreign extraterritorial data-access statutes.",
+          "source_url": "https://vaultcloud.com.au/"
+        }
+      ],
+      "outreach": {}
+    },
+    {
+      "id": "dug_perth",
+      "name": "DUG Technology Immersion HPC Campus",
+      "operator": "DUG Technology (ASX: DUG)",
+      "suburb": "West Perth · WA",
+      "state": "WA",
+      "ownership": "au_sovereign",
+      "cooling": "immersion",
+      "capacity_mw": {
+        "value": 12,
+        "unit": "MW",
+        "kind": "estimate",
+        "label": "Perth capacity not published in what we found; placeholder. A 2021 plan for a Geraldton campus was 6 MW",
+        "source": "DUG Technology",
+        "url": "https://dug.com/",
+        "checked": "2026-12-09"
+      },
+      "pue": {
+        "value": 1.05,
+        "unit": "PUE",
+        "kind": "estimate",
+        "label": "DUG Cool immersion: company says it cuts power use by up to 51%; no audited PUE found",
+        "source": "DUG Technology",
+        "url": "https://dug.com/",
+        "checked": "2026-12-09"
+      },
+      "tflops_per_w": {
+        "value": 2.1,
+        "unit": "TFLOP/s per W",
+        "kind": "estimate",
+        "label": "Ultra-low 1.05 PUE immersion cooling paired with dense GPU/HPC blades",
+        "source": "Nothing Up Efficiency Model (Estimate)",
+        "url": "https://github.com/Nothing-up/reach-data",
+        "checked": "2026-11-30"
+      },
+      "clean_ppa_note": "Immersion cooling with no evaporative water loss; energy contract not published.",
+      "deals": [
+        {
+          "title": "HPC-as-a-service for Monash researchers",
+          "partner": "DUG Technology · Monash University eResearch",
+          "year": "2026",
+          "summary": "From February 2026 Monash researchers can use DUG’s bare-metal compute and storage service.",
+          "source_url": "https://www.monash.edu/researchinfrastructure/eresearch/news/accelerating-research-with-dug-hpc-as-a-service"
+        },
+        {
+          "title": "NVIDIA H200 expansion",
+          "partner": "DUG Technology · NVIDIA",
+          "year": "2026",
+          "summary": "Reported February 2026 deployment of 82 H200 machines (about 41 PFLOP/s added); from DUG’s press coverage, not its filings.",
+          "source_url": "https://dug.com/download/22/hot-off-the-press/12642/dug-expands-data-centre-capacity-with-major-nvidia-h200-deployment-oil-review-middle-east.pdf"
+        }
+      ],
+      "outreach": {}
+    },
+    {
+      "id": "micron21_mel",
+      "name": "Micron21 mCloud GPU (Melbourne)",
+      "operator": "Micron21 (AU, privately owned)",
+      "suburb": "Kilsyth South · Melbourne",
+      "state": "VIC",
+      "ownership": "au_sovereign",
+      "cooling": "air",
+      "capacity_mw": {
+        "value": 2,
+        "unit": "MW",
+        "kind": "estimate",
+        "label": "Not published; placeholder for a single-site Melbourne operator",
+        "source": "Micron21",
+        "url": "https://www.micron21.com/",
+        "checked": "2026-12-09"
+      },
+      "pue": {
+        "value": 1.35,
+        "unit": "PUE",
+        "kind": "estimate",
+        "label": "Not published; cooling method not confirmed (listed here as air)",
+        "source": "Micron21",
+        "url": "https://www.micron21.com/",
+        "checked": "2026-12-09"
+      },
+      "tflops_per_w": {
+        "value": 1.4,
+        "unit": "TFLOP/s per W",
+        "kind": "estimate",
+        "label": "NVIDIA H200 instances in a colocation hall; efficiency unverified",
+        "source": "Nothing Up Efficiency Model (Estimate)",
+        "url": "https://github.com/Nothing-up/reach-data",
+        "checked": "2026-12-09"
+      },
+      "clean_ppa_note": "Victorian grid; energy contract not published.",
+      "deals": [
+        {
+          "title": "mCloud H200, one GPU at a time, published price",
+          "partner": "Micron21 · NVIDIA",
+          "year": "2026",
+          "summary": "Single H200 instances at about A$6.08 per GPU-hour (July 2026), on hardware Micron21 owns outright under Australian ownership; the only Australian-owned provider found that publishes a current-generation GPU price.",
+          "source_url": "https://www.micron21.com/blog/nvidia-h200-cloud-pricing-in-australia-2026-mcloud-vs-aws-azure-google-cloud-and-neoclouds"
+        }
+      ],
+      "outreach": {}
     }
   ]
 }
