@@ -2,7 +2,7 @@
 // page at /leaderboard/records/<id>. The record is fetched from the same /api/records the book reads, so a record
 // added to thorp/viable/s4_intelligence/record_book.py is one card and one page, never a second copy of its text.
 import { useApi } from '@/lib/useApi';
-import { RECORD_PAGES, recordHref, type RecordBook } from '@/lib/records';
+import { normalizeBookForFleet, RECORD_PAGES, recordHref, type RecordBook } from '@/lib/records';
 import RecordArticle from './RecordArticle';
 import type { PassportsData } from '../PassportShelf';
 
@@ -36,12 +36,12 @@ function RecordPage({ recordId }: { recordId: string }) {
     </section>
   );
 
-  const book = api.data;
+  const book = normalizeBookForFleet(api.data);
   const record = book.records.find((r) => r.id === recordId);
   if (!record) return (
     <section className="records">
       <div className="lull wreck" role="alert"><i className="rose" aria-hidden="true" /><b>No such record</b>
-        <span>{recordId} is not one of the {book.class.name} records.</span>
+        <span>{recordId} is not one of the Nothing Up world records.</span>
         <a className="record-src" href="/leaderboard">back to the book →</a>
       </div>
     </section>
@@ -55,7 +55,7 @@ function RecordPage({ recordId }: { recordId: string }) {
     <section className="records recordpage">
       <div className="record-page-top">
         <a className="record-back" href="/leaderboard">← the whole book</a>
-        <span className="records-kicker smallcaps">Nothing Up · the {book.class.name} records · record {record.n}</span>
+        <span className="records-kicker smallcaps">Nothing Up · World Records · record {record.n}</span>
       </div>
 
       <RecordArticle record={record} passportData={combinedPass} />

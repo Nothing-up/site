@@ -776,6 +776,8 @@ function ChatConsole() {
   // the budget is a share of the model's context window (11 November), so it means the same thing for a
   // 1k-window ship and a 262k-window Qwen; with no known window it falls back to a fixed 4096
   const [budgetShare, setBudgetShare] = useState(0.1);
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => { setHydrated(true); }, []);
   // the sampler's four numbers, read from this browser once and written back on every touch (15 November)
   const [sampling, setSampling] = useState<Sampling>(SAMPLING_DEFAULTS);
   useEffect(() => { setSampling(loadSampling()); }, []);
@@ -1070,11 +1072,17 @@ function ChatConsole() {
     const card = (bundle: string, mb: number) => fetch(bundle + 'entry.json')
       .then((r) => { if (!r.ok) throw new Error(`${bundle}entry.json answered ${r.status}`); return r.json(); })
       .then((m) => ({ ...m, inPage: true, bundle, bundleMb: mb } as Model));
-    void Promise.allSettled([card('/models/7m/', 14), card('/models/70m/', 70)]).then(([seven, seventy]) => {
+    const bundled: string[] = (import.meta.env.BROWSER_MODELS as unknown as string[] | undefined) ?? ['7m'];
+    const wants: [string, number][] = [
+      ['/models/7m/', 14],
+      ...(bundled.includes('70m') ? [['/models/70m/', 70] as [string, number]] : []),
+    ];
+    void Promise.allSettled(wants.map(([bundle, mb]) => card(bundle, mb))).then((results) => {
       if (!live) return;
-      const got = [seven, seventy].flatMap((r) => (r.status === 'fulfilled' ? [r.value] : []));
+      const got = results.flatMap((r) => (r.status === 'fulfilled' ? [r.value] : []));
       setModels(got);
-      if (seven.status === 'rejected') setModelsErr(String((seven.reason as Error)?.message ?? seven.reason));
+      const seven = results[0];
+      if (seven && seven.status === 'rejected') setModelsErr(String((seven.reason as Error)?.message ?? seven.reason));
     });
     return () => { live = false; };
   }, [open, models]);
@@ -1820,8 +1828,8 @@ function ChatConsole() {
           onClick={() => togglePane('chat')}
           aria-expanded={false}
           aria-controls="consolepanel"
-          aria-keyshortcuts={jHint.ariaKeyshortcuts}
-          title={`Open chat (${J})`}
+          aria-keyshortcuts={hydrated ? jHint.ariaKeyshortcuts : undefined}
+          title={`Open chat (${hydrated ? J : '⌘J'})`}
         >
           <i className="rose consolepill-sigil" aria-hidden="true" />
           <span>Chat</span>

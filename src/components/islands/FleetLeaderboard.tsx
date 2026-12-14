@@ -201,6 +201,12 @@ export function SingleBenchmarkBoard({
     return <div className={emptyCls()}>No readings recorded yet for {benchmark.name} in this size band.</div>;
   }
 
+  const allTied =
+    filtered.length >= 2 &&
+    filtered.every((r) => Math.abs(r.value - filtered[0].value) <= 1e-9);
+  const bestVal = filtered[0].value;
+  let runningRank = 1;
+
   return (
     <div className="scroll">
       <table data-nosort>
@@ -220,28 +226,34 @@ export function SingleBenchmarkBoard({
           </tr>
         </thead>
         <tbody>
-          {filtered.map((r, idx) => (
-            <tr key={r.variant_key} className={r.kind === 'ship' ? 'lb-thorp' : 'lb-outside'}>
-              <td>{idx + 1}</td>
-              <td>
-                <b>{r.model_name}</b>
-              </td>
-              <td>
-                <span className="s">{variantTag(r)}</span>
-              </td>
-              <td>{r.org || '—'}</td>
-              <td>{fmtParamsM(r.params_m)}</td>
-              <td>
-                <b className={idx === 0 ? 'good' : ''}>{fmtBenchScore(r.value, benchmark)}</b>
-              </td>
-              <td>
-                <span className="s">{r.se != null ? `±${r.se.toFixed(3)}` : '–'}</span>
-              </td>
-              <td>
-                <span className="s">{r.n != null ? r.n.toLocaleString() : '–'}</span>
-              </td>
-            </tr>
-          ))}
+          {filtered.map((r, idx) => {
+            if (idx > 0 && Math.abs(r.value - filtered[idx - 1].value) > 1e-9) {
+              runningRank = idx + 1;
+            }
+            const isLeader = !allTied && Math.abs(r.value - bestVal) <= 1e-9;
+            return (
+              <tr key={r.variant_key} className={r.kind === 'ship' ? 'lb-thorp' : 'lb-outside'}>
+                <td>{allTied ? '–' : runningRank}</td>
+                <td>
+                  <b>{r.model_name}</b>
+                </td>
+                <td>
+                  <span className="s">{variantTag(r)}</span>
+                </td>
+                <td>{r.org || '—'}</td>
+                <td>{fmtParamsM(r.params_m)}</td>
+                <td>
+                  <b className={isLeader ? 'good' : ''}>{fmtBenchScore(r.value, benchmark)}</b>
+                </td>
+                <td>
+                  <span className="s">{r.se != null ? `±${r.se.toFixed(3)}` : '–'}</span>
+                </td>
+                <td>
+                  <span className="s">{r.n != null ? r.n.toLocaleString() : '–'}</span>
+                </td>
+              </tr>
+            );
+          })}
         </tbody>
       </table>
     </div>
@@ -321,30 +333,37 @@ function FleetLeaderboardInner() {
     return map;
   }, [data]);
 
-  const filteredModels = useMemo(() => {
+  // Models in the active size & scored cohort (excluding text search so #1 standings never inflate when searching)
+  const cohortModels = useMemo(() => {
     if (!data) return [];
-    const q = query.trim().toLowerCase();
     return data.models.filter((m) => {
       if (!matchesSize(m.params_m, size)) return false;
       if (scoredOnly && m.benchmarks_scored === 0) return false;
-      if (q) {
-        const hay = `${m.name} ${m.org} ${m.model_key} ${m.variants.map((v) => `${v.base} ${v.tuning} ${v.hf_repo || ''}`).join(' ')}`.toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
       return true;
     });
-  }, [data, size, scoredOnly, query]);
+  }, [data, size, scoredOnly]);
 
-  // Winning value per visible benchmark within the currently filtered models
+  const filteredModels = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return cohortModels;
+    return cohortModels.filter((m) => {
+      const hay = `${m.name} ${m.org} ${m.model_key} ${m.variants.map((v) => `${v.base} ${v.tuning} ${v.hf_repo || ''}`).join(' ')}`.toLowerCase();
+      return hay.includes(q);
+    });
+  }, [cohortModels, query]);
+
+  // Winning value per visible benchmark within the active size cohort (all-way ties award no leader)
   const leadByBench = useMemo(() => {
-    const out = new Map<string, { val: number; modelKeys: Set<string> }>();
-    const modelSet = new Set(filteredModels.map((m) => m.model_key));
+    const out = new Map<string, { val: number; modelKeys: Set<string>; allTied: boolean; scoredCount: number }>();
+    const modelSet = new Set(cohortModels.map((m) => m.model_key));
     for (const b of visibleBenches) {
       let bestVal: number | null = null;
+      let scoredCount = 0;
       const winners = new Set<string>();
       for (const mkey of modelSet) {
         const entry = bestByModelBench.get(mkey)?.get(b.key);
         if (!entry) continue;
+        scoredCount += 1;
         if (bestVal === null) {
           bestVal = entry.value;
           winners.add(mkey);
@@ -360,10 +379,54 @@ function FleetLeaderboardInner() {
           }
         }
       }
-      if (bestVal !== null) out.set(b.key, { val: bestVal, modelKeys: winners });
+      if (bestVal !== null) {
+        const allTied =
+          (scoredCount >= 2 && winners.size === scoredCount) ||
+          (b.better === 'higher' && bestVal <= 1e-9 && winners.size >= 2);
+        out.set(b.key, {
+          val: bestVal,
+          modelKeys: allTied ? new Set<string>() : winners,
+          allTied,
+          scoredCount,
+        });
+      }
     }
     return out;
-  }, [visibleBenches, filteredModels, bestByModelBench]);
+  }, [visibleBenches, cohortModels, bestByModelBench]);
+
+  // Model-level (best variant per model) rank across all tracked models, so ranks never exceed total scored models
+  const modelRankByBench = useMemo(() => {
+    const out = new Map<string, { ranks: Map<string, number>; total: number; allTied: boolean }>();
+    if (!data) return out;
+    for (const b of data.benchmarks) {
+      const scored: { modelKey: string; value: number }[] = [];
+      for (const m of data.models) {
+        const entry = bestByModelBench.get(m.model_key)?.get(b.key);
+        if (entry) scored.push({ modelKey: m.model_key, value: entry.value });
+      }
+      if (!scored.length) continue;
+      scored.sort((a, c) => (b.better === 'lower' ? a.value - c.value : c.value - a.value));
+      const allTied =
+        scored.length >= 2 && scored.every((s) => Math.abs(s.value - scored[0].value) <= 1e-9);
+      const ranks = new Map<string, number>();
+      let r = 1;
+      for (let i = 0; i < scored.length; i += 1) {
+        if (i > 0 && Math.abs(scored[i].value - scored[i - 1].value) > 1e-9) {
+          r = i + 1;
+        }
+        ranks.set(scored[i].modelKey, r);
+      }
+      out.set(b.key, { ranks, total: scored.length, allTied });
+    }
+    return out;
+  }, [data, bestByModelBench]);
+
+  const openModel = (modelKey: string) => {
+    setSelectedModel(modelKey);
+    requestAnimationFrame(() => {
+      document.getElementById('fleetlb-detail')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  };
 
   const winsByModel = useMemo(() => {
     const counts = new Map<string, number>();
@@ -624,7 +687,7 @@ function FleetLeaderboardInner() {
       </div>
 
       {inspectedModel ? (
-        <div className="bay fleetlb-detail">
+        <div className="bay fleetlb-detail" id="fleetlb-detail">
           <div className="fleetlb-detail-head">
             <div>
               <div className="smallcaps">{inspectedModel.org || 'Model'} · {fmtParamsM(inspectedModel.params_m)}</div>
@@ -668,6 +731,8 @@ function FleetLeaderboardInner() {
               <tbody>
                 {visibleBenches.map((b) => {
                   const e = bestByModelBench.get(inspectedModel.model_key)?.get(b.key);
+                  const rankInfo = modelRankByBench.get(b.key);
+                  const modelRank = rankInfo?.ranks.get(inspectedModel.model_key);
                   return (
                     <tr key={b.key}>
                       <td>
@@ -683,7 +748,19 @@ function FleetLeaderboardInner() {
                         <span className="s">{e ? variantTag(e) : '—'}</span>
                       </td>
                       <td>{e ? <b>{fmtBenchScore(e.value, b)}</b> : <span className="s">pending</span>}</td>
-                      <td>{e ? `#${e.rank} / ${b.scored_models}` : <span className="s">–</span>}</td>
+                      <td>
+                        {e && rankInfo ? (
+                          rankInfo.allTied ? (
+                            <span className="s">tied ({rankInfo.total} models)</span>
+                          ) : modelRank != null ? (
+                            `#${modelRank} / ${rankInfo.total}`
+                          ) : (
+                            <span className="s">–</span>
+                          )
+                        ) : (
+                          <span className="s">–</span>
+                        )}
+                      </td>
                       <td>
                         <span className="s">{e?.se != null ? `±${e.se.toFixed(3)}` : '–'}</span>
                       </td>
@@ -700,21 +777,26 @@ function FleetLeaderboardInner() {
       ) : null}
 
       {shownView === 'matrix' && !inspectedModel ? (
-        <div className="fleetlb-matrix-wrap">
-          <table className="fleetlb-matrix" data-nosort>
-            <thead>
-              <tr>
-                <th>
-                  <button
-                    type="button"
-                    className={`fleetlb-th-btn left${sortCol === 'params' ? ' sorted' : ''}`}
-                    onClick={() => toggleSort('params')}
-                    title="Sort by parameter count"
-                  >
-                    <span>Model ({sortedModels.length})</span>
-                    <span className="fleetlb-th-sub">tick to compare · click a name for its card · sort size</span>
-                  </button>
-                </th>
+        <>
+          <div className="fleetlb-matrix-hint">
+            <span>Tick models to compare · Click a model name for its card</span>
+            <span className="fleetlb-matrix-scrollcue">Scroll horizontally for all {visibleBenches.length} benchmarks →</span>
+          </div>
+          <div className="fleetlb-matrix-wrap">
+            <table className="fleetlb-matrix" data-nosort>
+              <thead>
+                <tr>
+                  <th>
+                    <button
+                      type="button"
+                      className={`fleetlb-th-btn left${sortCol === 'params' ? ' sorted' : ''}`}
+                      onClick={() => toggleSort('params')}
+                      title="Sort by parameter count"
+                    >
+                      <span>Model ({sortedModels.length})</span>
+                      <span className="fleetlb-th-sub">sort size</span>
+                    </button>
+                  </th>
                 <th>
                   <button
                     type="button"
@@ -766,6 +848,7 @@ function FleetLeaderboardInner() {
                   const mScores = bestByModelBench.get(m.model_key);
                   const wins = winsByModel.get(m.model_key) || 0;
                   const readInView = visibleBenches.reduce((acc, bn) => acc + (mScores?.has(bn.key) ? 1 : 0), 0);
+                  const variantCount = m.variants.length || 1;
                   return (
                     <tr
                       key={m.model_key}
@@ -778,7 +861,7 @@ function FleetLeaderboardInner() {
                             <button
                               type="button"
                               className="fleetlb-model-btn"
-                              onClick={() => setSelectedModel(m.model_key)}
+                              onClick={() => openModel(m.model_key)}
                             >
                               {m.name}
                             </button>
@@ -787,7 +870,7 @@ function FleetLeaderboardInner() {
                             </span>
                           </div>
                           <div className="fleetlb-model-sub">
-                            {m.org} · {m.variants.length || 1} {m.variants.length === 1 ? 'variant' : 'variants'}
+                            {m.org} · {variantCount} {variantCount === 1 ? 'variant' : 'variants'}
                           </div>
                         </div>
                       </td>
@@ -818,42 +901,58 @@ function FleetLeaderboardInner() {
                   );
                 })
               )}
-            </tbody>
-          </table>
-        </div>
+              </tbody>
+            </table>
+          </div>
+        </>
       ) : null}
 
       {view === 'benchmarks' && !inspectedModel ? (
         <>
-          {activeBench ? (
-            <div className="bay fleetlb-detail">
-              <div className="fleetlb-detail-head">
-                <div>
-                  <div className="smallcaps">
-                    {activeBench.is_industry_standard ? 'Industry Standard' : 'Nothing Up Suite'} · {activeBench.publisher} ·{' '}
-                    {CATEGORY_LABELS[activeBench.category] || activeBench.category}
+          {activeBench ? (() => {
+            const benchEntries = data.scores.filter(
+              (e) => e.benchmark_key === activeBench.key && matchesSize(e.params_m, size),
+            );
+            const benchModels = new Set(benchEntries.map((e) => e.model_key)).size;
+            const benchVariants = benchEntries.length;
+            return (
+              <div className="bay fleetlb-detail" id="fleetlb-bench-detail">
+                <div className="fleetlb-detail-head">
+                  <div>
+                    <div className="smallcaps">
+                      {activeBench.is_industry_standard ? 'Industry Standard' : 'Nothing Up Suite'} · {activeBench.publisher} ·{' '}
+                      {CATEGORY_LABELS[activeBench.category] || activeBench.category}
+                    </div>
+                    <h3 className="fleetlb-detail-title">{activeBench.name}</h3>
+                    <p className="s" style={{ margin: '4px 0 0', maxWidth: '80ch' }}>
+                      {activeBench.description} Primary metric: <code>{activeBench.primary_metric}</code> ({activeBench.better} is better).
+                    </p>
                   </div>
-                  <h3 className="fleetlb-detail-title">{activeBench.name}</h3>
-                  <p className="s" style={{ margin: '4px 0 0', maxWidth: '80ch' }}>
-                    {activeBench.description} Primary metric: <code>{activeBench.primary_metric}</code> ({activeBench.better} is better).
-                  </p>
+                  <span className={`fleetlb-badge${activeBench.is_industry_standard ? ' std' : ' ship'}`}>
+                    {benchModels} {benchModels === 1 ? 'model' : 'models'}
+                    {benchVariants > benchModels ? ` · ${benchVariants} variants` : ''} scored
+                  </span>
                 </div>
-                <span className={`fleetlb-badge${activeBench.is_industry_standard ? ' std' : ' ship'}`}>
-                  {activeBench.scored_models} models scored
-                </span>
+                <SingleBenchmarkBoard benchmark={activeBench} entries={data.scores} sizeFilter={size} />
               </div>
-              <SingleBenchmarkBoard benchmark={activeBench} entries={data.scores} sizeFilter={size} />
-            </div>
-          ) : null}
+            );
+          })() : null}
 
           <div className="fleetlb-cards" role="list">
             {visibleBenches.map((b) => {
               const lead = leadByBench.get(b.key);
               let leadLabel = 'No reading in band';
-              if (lead && lead.modelKeys.size > 0) {
+              let hasLeader = false;
+              if (lead?.allTied) {
+                leadLabel = `All tied · ${fmtBenchScore(lead.val, b)}`;
+              } else if (lead && lead.modelKeys.size > 0) {
                 const firstKey = [...lead.modelKeys][0];
                 const mName = data.models.find((x) => x.model_key === firstKey)?.name || firstKey;
-                leadLabel = `${mName} · ${fmtBenchScore(lead.val, b)}`;
+                leadLabel =
+                  lead.modelKeys.size > 1
+                    ? `${mName} +${lead.modelKeys.size - 1} · ${fmtBenchScore(lead.val, b)}`
+                    : `${mName} · ${fmtBenchScore(lead.val, b)}`;
+                hasLeader = true;
               }
               return (
                 <button
@@ -861,7 +960,12 @@ function FleetLeaderboardInner() {
                   type="button"
                   role="listitem"
                   className={`bay fine field fleetlb-bcard${activeBench?.key === b.key ? ' selected' : ''}`}
-                  onClick={() => setSelectedBench(b.key)}
+                  onClick={() => {
+                    setSelectedBench(b.key);
+                    requestAnimationFrame(() => {
+                      document.getElementById('fleetlb-bench-detail')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    });
+                  }}
                 >
                   <div className="fleetlb-bcard-head">
                     <div>
@@ -876,8 +980,8 @@ function FleetLeaderboardInner() {
                   </div>
                   <p className="fleetlb-bcard-desc">{b.description}</p>
                   <div className="fleetlb-bcard-foot">
-                    <span className="good">{leadLabel}</span>
-                    <span className="s">{b.scored_models} models</span>
+                    <span className={hasLeader ? 'good' : 's'}>{leadLabel}</span>
+                    <span className="s">{lead?.scoredCount ?? b.scored_models} models</span>
                   </div>
                 </button>
               );
@@ -919,7 +1023,7 @@ function FleetLeaderboardInner() {
                       <td>
                         <div className="fleetlb-model-top">
                           {pickBox(m)}
-                          <button type="button" className="fleetlb-model-btn" onClick={() => setSelectedModel(m.model_key)}>
+                          <button type="button" className="fleetlb-model-btn" onClick={() => openModel(m.model_key)}>
                             {m.name}
                           </button>
                         </div>
@@ -962,7 +1066,7 @@ function FleetLeaderboardInner() {
           onRemove={removePick}
           onClear={clearPicks}
           onBack={() => setView('matrix')}
-          onOpenModel={setSelectedModel}
+          onOpenModel={openModel}
         />
       ) : null}
 

@@ -20,6 +20,11 @@ export default function RecordArticle({ record: r, passportData }: {
         <div className="record-titles">
           <h1 className="record-title">{r.title}</h1>
           <p className="record-line">{r.one_line}</p>
+          {r.holder ? (
+            <p className="record-why" style={{ marginTop: 6 }}>
+              <b>{r.status === 'held' ? 'Holder' : 'Fleet contender'}:</b> {inline(r.holder)}
+            </p>
+          ) : null}
         </div>
         <span className={`records-status records-${r.status}`}>{r.status === 'held' ? 'record held' : 'record attempt'}</span>
       </div>

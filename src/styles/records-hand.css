@@ -59,11 +59,16 @@
 }
 @media (max-width: 700px) {
   .recordhand .handmark, .records-holder { display: none; }
-  /* the phone keeps the picture and Ned Kelly's sentence: the ledger waits on the record's own page, so the card
-     is a plate and one sentence rather than a column of text with no picture */
-  .recordhand .cardledger { display: none; }
-  .recordhand .cardsum { -webkit-line-clamp: 5; font-size: var(--fs-sm); }
+  /* on phones keep the bar + contender/reading rows visible so every card still carries concrete proof,
+     hiding only the secondary field-range row and off-axis body text so sibling cards never bleed sliced letters */
+  .recordhand .cardrow-field { display: none; }
+  .recordhand .cardrow { padding: 3px 2px; gap: 4px; }
+  .recordhand .cardrow b { font-size: var(--fs-2xs); }
+  .recordhand .cardrow .val { font-size: var(--fs-2xs); }
+  .recordhand .cardsum { -webkit-line-clamp: 3; font-size: var(--fs-xs); margin-top: 2px; padding-top: 4px; }
   .recordhand .homehead { padding: 7px 10px 9px; }
   .recordhand .homecard h2 { font-size: var(--fs-md); }
-  .recordhand .homebody { padding: 5px 10px 8px; }
+  .recordhand .homebody { padding: 5px 10px 8px; gap: 4px; }
+  .recordhand .handcard:not(.on) .homebody,
+  .recordhand .handcard:not(.on) .recordgo { visibility: hidden; }
 }

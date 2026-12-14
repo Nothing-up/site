@@ -6,7 +6,7 @@ import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 import postBuild from './scripts/post-build.mjs';
 import { syncBook } from './scripts/sync-book.mjs';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 
 syncBook();
 
@@ -53,6 +53,17 @@ const libraryBranchShell = {
 const ART_PLATES = (() => {
   try {
     return readdirSync(new URL('./public/art/', import.meta.url)).filter((f) => /^(publisher|source|heldout|lab|masaq-group)-.+\.webp$/.test(f)).map((f) => f.slice(0, -5)).sort();
+  } catch { return []; }
+})();
+
+// In-browser model bundles actually present under public/models/<id>/entry.json so ChatConsole never 404s on an unbundled model.
+const BROWSER_MODELS = (() => {
+  try {
+    const root = new URL('./public/models/', import.meta.url);
+    return readdirSync(root, { withFileTypes: true })
+      .filter((d) => d.isDirectory() && existsSync(new URL(`./public/models/${d.name}/entry.json`, import.meta.url)))
+      .map((d) => d.name)
+      .sort();
   } catch { return []; }
 })();
 
@@ -105,7 +116,11 @@ export default defineConfig({
   integrations: [react(), postBuild()],
   vite: {
     plugins: [retiredOrbitalRedirects, libraryBranchShell, tailwindcss()],
-    define: { 'import.meta.env.PUBLIC_EDITION': JSON.stringify('1'), 'import.meta.env.ART_PLATES': JSON.stringify(ART_PLATES) },
+    define: {
+      'import.meta.env.PUBLIC_EDITION': JSON.stringify('1'),
+      'import.meta.env.ART_PLATES': JSON.stringify(ART_PLATES),
+      'import.meta.env.BROWSER_MODELS': JSON.stringify(BROWSER_MODELS),
+    },
     // one React for every dep (16 November: lucide-react was calling useContext on a null React, because Vite had
     // pre-bundled it against its own copy; the whole island then unmounted and the page would not load)
     resolve: { dedupe: ['react', 'react-dom'] },

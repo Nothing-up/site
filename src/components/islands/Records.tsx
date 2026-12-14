@@ -13,14 +13,28 @@ import ForumHand from './ForumHand';
 import { artSrc } from '@/scripts/views/helpers';
 import { inline } from '@/lib/inline';
 import { useApi } from '@/lib/useApi';
-import { bestReading, cap, cardSentence, heldLine, n, recordHref, short, RECORD_PAGES, type RecordBook, type RecordBookRecord } from '@/lib/records';
+import {
+  bestReading,
+  cap,
+  cardContender,
+  cardSentence,
+  heldLine,
+  n,
+  normalizeBookForFleet,
+  recordHref,
+  short,
+  RECORD_PAGES,
+  type EdithCowanState,
+  type RecordBook,
+  type RecordBookRecord,
+} from '@/lib/records';
 import { asOfWords } from '@/components/ApiNote';
 
 /** One card for each world record (20 November, Justin: "cards for each world record in the style of the
  *  homepage"): the home page's card, with the record's number, its plate, the three standing ledger rows and one
  *  sentence on what Ned Kelly does for it (25 November). The record's own line sits in the card's title
  *  attribute; the card is a link to its record page, which reads the whole claim. */
-function RecordCards({ records }: { records: RecordBookRecord[] }) {
+function RecordCards({ records, edith }: { records: RecordBookRecord[]; edith?: EdithCowanState }) {
   // the hand opens on the record we hold (2 December, the UI audit's fix 5: it opened on the newest attempt, "not yet
   // taken"); with none held, on the first
   const lead = records.find((r) => r.status === 'held');
@@ -34,6 +48,7 @@ function RecordCards({ records }: { records: RecordBookRecord[] }) {
         const sized = r.competitors.map((c) => c.params).filter((v): v is number => v != null);
         const best = bestReading(r);
         const note = cardSentence(r.id);
+        const contender = cardContender(r.id, edith);
         return { key: r.id, name: cap(r.tab || r.title), node: (
           <article key={r.id} className="homecard bay field recordcard" role="listitem">
             <a className="cardface front" href={recordHref(r.id)} aria-label={`Open the record: ${r.title}`} title={r.one_line}>
@@ -47,11 +62,11 @@ function RecordCards({ records }: { records: RecordBookRecord[] }) {
               <div className="homebody">
                 <div className="cardledger">
                   <div className="cardrow"><b>The bar</b><span className="lead" aria-hidden="true" /><span className="val">{r.bar.model}{r.bar.params ? <> · {short(r.bar.params)}</> : null}</span></div>
-                  <div className="cardrow"><b>The field</b><span className="lead" aria-hidden="true" /><span className="val">{r.competitors.length} <i>models</i>{sized.length ? <> · {short(Math.min(...sized))}–{short(Math.max(...sized))}</> : null}</span></div>
+                  <div className="cardrow cardrow-field"><b>The field</b><span className="lead" aria-hidden="true" /><span className="val">{r.competitors.length} <i>models</i>{sized.length ? <> · {short(Math.min(...sized))}–{short(Math.max(...sized))}</> : null}</span></div>
                   {best ? (
                     <div className="cardrow"><b>Our best reading</b><span className="lead" aria-hidden="true" /><span className="val">{best.reading.toFixed(3)} <i>{best.model} ·</i> {short(best.params)}</span></div>
                   ) : (
-                    <div className="cardrow none"><b>Our reading</b><span className="lead" aria-hidden="true" /><span className="val">{r.status === 'held' ? 'on the page' : 'not yet taken'}</span></div>
+                    <div className="cardrow"><b>Our contender</b><span className="lead" aria-hidden="true" /><span className="val">{contender}</span></div>
                   )}
                 </div>
                 {note ? <p className="cardsum">{note}</p> : null}
@@ -88,7 +103,7 @@ function Records() {
     </section>
   );
 
-  const b = book.data;
+  const b = normalizeBookForFleet(book.data);
   const holder = b.holder;
   const edith = b.edith_cowan;
   const held = heldLine(b);
@@ -101,7 +116,7 @@ function Records() {
         <div className="records-titlepage rhumbs">
           <i className="rose records-device" aria-hidden="true" />
           <div className="records-kicker smallcaps">Nothing Up · Ned Kelly 7m{edith?.docked ? ' & Edith Cowan 70m' : ''}</div>
-          <h1 className="records-title">The {b.class.name} World Records</h1>
+          <h1 className="records-title">{b.class.title || `The ${b.class.name} World Records`}</h1>
           <p className="records-tag">{b.class.tagline}</p>
           {/* the score before the cards: what is held, by whom and against what, and how many are still attempts */}
           <p className="records-tally">
@@ -113,11 +128,11 @@ function Records() {
             <p className="records-stale" role="status">The live readings are waking up: this is the book as of {asOfWords(book.cache.asOf)}.</p>
           ) : null}
         </div>
-        <RecordCards records={b.records} />
+        <RecordCards records={b.records} edith={edith} />
         <div className="records-holder">
           {holder ? (
             <span>
-              live: <b>{holder.ship || b.class.name} {holder.size || '7m'}</b> · {holder.run} · {n(holder.params)} parameters ({short(holder.params)})
+              live: <b>{holder.ship || 'Ned Kelly'} {holder.size || '7m'}</b> · {holder.run} · {n(holder.params)} parameters ({short(holder.params)})
               {holder.embedding != null ? `, ${n(holder.embedding)} embeddings` : ''}
             </span>
           ) : (
@@ -159,12 +174,12 @@ function Records() {
               ))}
             </div>
           </article>
-          <footer className="records-book">
+          <div className="records-book">
             <h3 className="smallcaps">The book's rule</h3>
             <p>{inline(b.book.rule)}</p>
             <h3 className="smallcaps">The field</h3>
             <p>{inline(b.book.field)}</p>
-          </footer>
+          </div>
         </div>
       </details>
     </section>

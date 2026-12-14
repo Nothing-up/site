@@ -159,7 +159,7 @@ export function LeaderboardCompare({
                     </div>
                     <span className="fleetlb-th-sub">
                       {m.org || '—'} · {fmtParamsM(m.params_m)}
-                      {m.kind === 'ship' ? ' · Nothing Up' : ''}
+                      {m.kind === 'ship' && (m.org || '').trim().toLowerCase() !== 'nothing up' ? ' · Nothing Up' : ''}
                     </span>
                     <span className={`fleetlb-compare-wins${wins[i] > 0 && wins[i] === topWins ? ' lead' : ''}`}>
                       {wins[i]} {wins[i] === 1 ? 'lead' : 'leads'} of {contested}

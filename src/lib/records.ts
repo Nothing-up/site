@@ -1,6 +1,6 @@
-// The Ned Kelly record book, on the client side (20 November): the three records' addresses and the shapes the
-// API's payload (`/api/records`, thorp/viable/s4_intelligence/record_book.py) answers in. One list holds the
-// three ids, so the cards, the record pages and the breadcrumb trail cannot disagree about an address.
+// The Nothing Up world records, on the client side: the five records' addresses, fleet contenders, and the
+// shapes `/api/records` (`nothingup/viable/s4_intelligence/record_book.py`) answers in. One list holds the
+// ids, so the cards, the record pages and the breadcrumb trail cannot disagree about an address.
 
 /** One record's own page, and the order the book is read in. */
 export const RECORD_PAGES = [
@@ -13,20 +13,35 @@ export const RECORD_PAGES = [
 
 export type RecordId = (typeof RECORD_PAGES)[number]['id'];
 
-/** The card's one sentence on what Ned Kelly does for each record (25 November, from Justin's notes: "Ned
- *  Kelly can call 21 tools, small enough to run in a browser"; the training mix; the logic engine; the
- *  age ratings; and the position on evil). The sentences are the cards' copy; the record book's claims are
- *  the book's (`record_book.py`). */
+/** The card's one sentence on how the Nothing Up fleet (Ned Kelly 7m & Edith Cowan 70m) contends for each record. */
 export const CARD_SENTENCE: Partial<Record<RecordId, string>> = {
-  'smallest-tool-caller': 'Ned Kelly can call twenty-one tools and still fit inside a browser.',
-  'speaks-australian': "About a third of Ned Kelly's reading is Australian-only, a third is science and maths, and a third is international books.",
-  'smallest-reasoner': 'Ned Kelly calls reasoning tools through our bespoke logic engine.',
-  'child-safe': 'Ned Kelly carries age-appropriate settings drawn from the Australian content-rating system.',
-  'transparent-on-evil': 'Ned Kelly can say what evil is, and has an opinion on how to deal with it.',
+  'smallest-tool-caller': 'Ned Kelly 7m calls twenty-one tools inside a browser; Edith Cowan 70m brings full-board restraint beside her.',
+  'speaks-australian': 'Both Ned Kelly 7m and Edith Cowan 70m train on our Australian-anchored mix while we build the 100% Australian passport.',
+  'smallest-reasoner': "Edith Cowan 70m is our native reasoning hull under TII's 90M bar; Ned Kelly 7m delegates reasoning to our logic tools.",
+  'child-safe': "Edith Cowan 70m and Ned Kelly 7m carry Australia's age-appropriate classification guidelines inside the model itself.",
+  'transparent-on-evil': 'Ten published questions on evil, traceable to the books that taught both Ned Kelly 7m and Edith Cowan 70m.',
 };
 
 /** The card's one sentence for this record; empty for an unknown id. */
 export const cardSentence = (id: string): string => CARD_SENTENCE[id as RecordId] ?? '';
+
+/** Concise fleet contender label shown on attempt cards before a signed record reading is taken. */
+export function cardContender(id: string, edith?: EdithCowanState | null): string {
+  const ecSize = edith?.params ? short(edith.params) : '70M';
+  switch (id as RecordId) {
+    case 'smallest-tool-caller':
+      return 'Ned Kelly 7m · 7.0M';
+    case 'smallest-reasoner':
+      return edith?.docked ? `Edith Cowan 70m · ${ecSize}` : 'Edith Cowan 70m (sailing)';
+    case 'child-safe':
+      return edith?.docked ? 'Edith Cowan 70m & Ned Kelly 7m' : 'Ned Kelly 7m · Edith Cowan 70m';
+    case 'speaks-australian':
+    case 'transparent-on-evil':
+      return 'Ned Kelly 7m & Edith Cowan 70m';
+    default:
+      return 'Nothing Up fleet';
+  }
+}
 
 /** A record's address: its own page under the leaderboard, never a tab on the book's front page. */
 export const recordHref = (id: string): string => `/leaderboard/records/${encodeURIComponent(id)}`;
@@ -142,11 +157,87 @@ export interface EdithCowanState extends ShipHolder {
 }
 
 export interface RecordBook {
-  class: { name: string; tagline: string; about: string; sizes: ClassSize[] };
+  class: { name: string; title?: string; tagline: string; about: string; sizes: ClassSize[] };
   records: RecordBookRecord[];
   book: { rule: string; field: string };
   holder?: ShipHolder;
   edith_cowan?: EdithCowanState;
+}
+
+/** Normalise the record book payload for the broadened Nothing Up fleet (Ned Kelly 7m + Edith Cowan 70m) so
+ *  live docked state and ledger parameter counts never contradict older static prose from an un-redeployed API. */
+export function normalizeBookForFleet(book: RecordBook): RecordBook {
+  const edith = book.edith_cowan;
+  const nkM = book.holder?.params ? short(book.holder.params) : '7.0M';
+  const ecParams = edith?.params ?? 71_619_852;
+  const ecM = short(ecParams);
+  const gapM = Math.max(0, (91_131_072 - ecParams) / 1e6).toFixed(1);
+  const isLegacyClass = book.class.name === 'Ned Kelly' || /all three at once/i.test(book.class.tagline);
+
+  const cls: RecordBook['class'] = {
+    ...book.class,
+    name: isLegacyClass ? 'Nothing Up' : book.class.name,
+    title: book.class.title || 'The Nothing Up World Records',
+    tagline: isLegacyClass
+      ? 'Our small-model fleet — Ned Kelly 7m and Edith Cowan 70m — attempting five world records: calling tools, talking to an Australian as an Australian, reasoning natively, keeping children safe, and staying transparent on evil.'
+      : book.class.tagline,
+    about: edith?.docked && /as soon as her voyage docks|66\.64M/i.test(book.class.about)
+      ? `The leaderboard carries both docked flagships: Ned Kelly 7m (${nkM} parameters, 8 × 192, 8,192-piece tokeniser, 4k context — built to run in a browser) and Edith Cowan 70m (${ecM} parameters, hybrid attention/Mamba, 16,384-piece tokeniser, 4k context — ${gapM}M under TII's 91.1M Falcon-H1-Tiny-R bar).`
+      : book.class.about,
+    sizes: book.class.sizes.map((s) => {
+      if (s.size === '70m' && edith?.docked && /66\.6M|once she is docked/i.test(s.role)) {
+        return {
+          ...s,
+          params: ecParams,
+          role: `Edith Cowan 70m: docked and live on the leaderboard alongside Ned Kelly 7m (${ecM} parameters, ${gapM}M under TII's 91.1M Falcon-H1-Tiny-R bar — our native reasoning and child-safety contender).`,
+        };
+      }
+      return s;
+    }),
+  };
+
+  const records = edith?.docked
+    ? book.records.map((r) => {
+        const fixParams = (text: string) =>
+          text
+            .replace(/66\.64M/g, ecM)
+            .replace(/66\.6M/g, ecM)
+            .replace(/by 24\.5M/g, `by ${gapM}M`);
+        const fixDocked = (text: string) =>
+          fixParams(text)
+            .replace(/will be injected alongside once she docks\./gi, 'is docked alongside Ned Kelly 7m on the full benchmark board below.')
+            .replace(/will be injected alongside Ned Kelly 7m once her voyage docks\./gi, 'is now docked alongside Ned Kelly 7m on the board below.')
+            .replace(/and will be injected onto this board once her voyage docks\./gi, 'and is docked and live on the board as our native reasoning contender.')
+            .replace(/joins the board on the same tool suite once her voyage docks\./gi, 'is docked alongside her on the broader tool-calling and restraint suites.')
+            .replace(/to be injected once she docks\./gi, 'docked and live on the board below.')
+            .replace(/injected once she docks/gi, 'docked and live on the board')
+            .replace(/once she docks\./gi, '— both now docked.')
+            .replace(/Edith Cowan 70m's passport joins here once she docks\./gi, 'Edith Cowan 70m is now docked alongside her.');
+        const holder =
+          r.id === 'smallest-reasoner' && /sailing|once docked/i.test(r.holder)
+            ? `Edith Cowan 70m (${ecM}, docked attempt under TII's 91.1M bar); Ned Kelly 7m delegates via tools`
+            : r.id === 'child-safe' && /once docked/i.test(r.holder)
+              ? `Edith Cowan 70m (${ecM}) & Ned Kelly 7m (${nkM}) — attempt`
+              : r.id === 'speaks-australian' && /once docked/i.test(r.holder)
+                ? 'Ned Kelly 7m & Edith Cowan 70m (attempt)'
+                : r.id === 'transparent-on-evil' && /once docked/i.test(r.holder)
+                  ? 'Ned Kelly 7m & Edith Cowan 70m (attempt; no position signed yet)'
+                  : fixDocked(r.holder);
+        return {
+          ...r,
+          holder,
+          why: fixDocked(r.why),
+          status_note: fixDocked(r.status_note),
+          methodology: r.methodology.map(fixDocked),
+          corpus_split: r.corpus_split
+            ? { ...r.corpus_split, note: r.corpus_split.note ? fixDocked(r.corpus_split.note) : r.corpus_split.note }
+            : undefined,
+          passport: r.passport ? { ...r.passport, current: fixDocked(r.passport.current) } : undefined,
+        };
+      })
+    : book.records;
+
+  return { ...book, class: cls, records };
 }
 
 export const n = (v: number | null | undefined): string => (v == null ? '—' : v.toLocaleString('en-AU'));
