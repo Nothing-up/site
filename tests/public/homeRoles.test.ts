@@ -3,7 +3,7 @@
 // and `?role=` overrides saved browser preference cleanly.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { isPrivatePath } from '../../src/lib/edition.ts';
 import { DEFAULT_ROLE, HOME_ROLES, parseRoleParam, resolveInitialRole } from '../../src/lib/homeRoles.ts';
@@ -40,4 +40,9 @@ test('role parameter aliases and precedence resolve cleanly', () => {
   assert.equal(resolveInitialRole('?role=compute', 'startups'), 'compute');
   assert.equal(resolveInitialRole('?role=invalid', 'compute'), 'compute');
   assert.equal(resolveInitialRole('?role=invalid', 'invalid'), DEFAULT_ROLE);
+});
+
+test('home page hydrates the interactive Home island', () => {
+  const indexAstro = readFileSync(join(import.meta.dirname, '../../src/pages/index.astro'), 'utf8');
+  assert.match(indexAstro, /<Home\b[^>]*\bclient:(load|idle|visible|only)\b/, 'src/pages/index.astro must hydrate <Home /> so the role switcher tabs work');
 });
