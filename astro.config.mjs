@@ -9,6 +9,34 @@ import { syncBook } from './scripts/sync-book.mjs';
 import { buildAllGames } from './scripts/build-games.mjs';
 import { retiredRedirectPlugin } from './scripts/redirects.mjs';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+// When developing locally alongside a sibling `nothingup-factory` checkout, alias `@nothingup/factory-ui`
+// directly to the local workspace so edits appear immediately on localhost:4321 without a GitHub push.
+const LOCAL_FACTORY_UI = fileURLToPath(new URL('../nothingup-factory/packages/factory-ui', import.meta.url));
+const SITE_PKG_JSON = fileURLToPath(new URL('./package.json', import.meta.url));
+const USE_LOCAL_FACTORY = process.env.CI !== 'true' && process.env.PUBLIC_EDITION !== '1' && existsSync(LOCAL_FACTORY_UI);
+
+const pinSiteDepsForLocalFactory = {
+  name: 'pin-site-deps-for-local-factory',
+  enforce: 'pre',
+  async resolveId(source, importer, options) {
+    if (!USE_LOCAL_FACTORY || !importer || !importer.startsWith(LOCAL_FACTORY_UI)) return null;
+    if (
+      source === 'react' ||
+      source.startsWith('react/') ||
+      source === 'react-dom' ||
+      source.startsWith('react-dom/') ||
+      source === '@ui-sdk/react' ||
+      source.startsWith('@ui-sdk/react/') ||
+      source === '@nothingup/web-core' ||
+      source.startsWith('@nothingup/web-core/')
+    ) {
+      return this.resolve(source, SITE_PKG_JSON, { ...options, skipSelf: true });
+    }
+    return null;
+  },
+};
 
 syncBook();
 
@@ -91,7 +119,7 @@ export default defineConfig({
     postBuild(),
   ],
   vite: {
-    plugins: [retiredOrbitalRedirects, libraryBranchShell, tailwindcss()],
+    plugins: [pinSiteDepsForLocalFactory, retiredOrbitalRedirects, libraryBranchShell, tailwindcss()],
     define: {
       'import.meta.env.PUBLIC_EDITION': JSON.stringify('1'),
       'import.meta.env.ART_PLATES': JSON.stringify(ART_PLATES),
@@ -99,7 +127,18 @@ export default defineConfig({
     },
     // one React for every dep (16 November: lucide-react was calling useContext on a null React, because Vite had
     // pre-bundled it against its own copy; the whole island then unmounted and the page would not load)
-    resolve: { dedupe: ['react', 'react-dom'] },
+    resolve: {
+      dedupe: ['react', 'react-dom', '@ui-sdk/react'],
+      ...(USE_LOCAL_FACTORY
+        ? {
+            alias: [
+              { find: /^@nothingup\/factory-ui\/styles\.css$/, replacement: `${LOCAL_FACTORY_UI}/styles.css` },
+              { find: /^@nothingup\/factory-ui\/(.+)$/, replacement: `${LOCAL_FACTORY_UI}/src/$1` },
+              { find: /^@nothingup\/factory-ui$/, replacement: `${LOCAL_FACTORY_UI}/index.ts` },
+            ],
+          }
+        : {}),
+    },
     // pre-bundled at startup, so a newly imported one never re-optimises under an open tab
     // (the browser then asks for the old bundle: "504 Outdated Optimize Dep")
     optimizeDeps: {
@@ -114,6 +153,7 @@ export default defineConfig({
     },
     // THORP_API overrides the API target (defaults to the live Azure Container App; set THORP_API=http://localhost:8787 for a local server)
     server: {
+      ...(USE_LOCAL_FACTORY ? { fs: { allow: ['..'] } } : {}),
       proxy: {
         '/api': {
           target: process.env.THORP_API || 'https://thorp-dash.wittyflower-2ced4800.australiasoutheast.azurecontainerapps.io',
