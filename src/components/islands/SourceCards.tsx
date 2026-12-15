@@ -16,7 +16,7 @@ import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from '@ui-sdk/react
 export interface SourceRow {
   key: string; name: string; holds: string; licence: string; url: string;
   status: string; publisher: string; publisher_key: string; publisher_href: string;
-  access?: string; after_rule?: string; how?: string;
+  access?: string; after_rule?: string; how?: string; wing?: string;
   licence_posture?: string; origin_kind?: string; teacher_model_id?: string | null;
 }
 
@@ -776,6 +776,9 @@ export function SourcePage({
   counts,
   countsLoading = false,
   booksLoading = false,
+  totalBooks,
+  loadingMore = false,
+  onLoadMore,
   error,
   discovery,
   onRead,
@@ -786,6 +789,9 @@ export function SourcePage({
   counts: Map<string, Count>;
   countsLoading?: boolean;
   booksLoading?: boolean;
+  totalBooks?: number;
+  loadingMore?: boolean;
+  onLoadMore?: () => void;
   error?: string | null;
   discovery?: { title: string; finding: string; source: string; href: string };
   onRead: (id: string) => void;
@@ -796,6 +802,10 @@ export function SourcePage({
     () => books.filter((b) => b[4] === sourceKey).sort((a, b) => (Number(b[10]) || 0) - (Number(a[10]) || 0)),
     [books, sourceKey],
   );
+  const effectiveTotal = Math.max(mine.length, totalBooks ?? 0);
+  const hasMoreServer = !!(onLoadMore && totalBooks !== undefined && mine.length < totalBooks);
+  const shownCount = onLoadMore ? mine.length : Math.min(mine.length, shown);
+  const remaining = effectiveTotal - shownCount;
   const total = useMemo(() => { let w = 0; counts.forEach((c) => { w += c.words; }); return w; }, [counts]);
 
   // Update page title cleanly once the source row loads, and honor ?read=<doc_id> deep links
@@ -909,7 +919,7 @@ export function SourcePage({
             {booksLoading
               ? 'loading catalogue…'
               : mine.length
-                ? `${mine.length.toLocaleString()} indexed in the browser catalogue, largest first; click any title to open the reader`
+                ? `${effectiveTotal.toLocaleString()} document${effectiveTotal === 1 ? '' : 's'}, largest first; click any title to open the reader`
                 : c?.books
                   ? `${docs(c.books)} held in the cloud corpus (large corpus shards are browsed by room in Wings)`
                   : 'none gathered yet'}
@@ -931,7 +941,7 @@ export function SourcePage({
               <table className="selbooks srcbooks">
                 <thead><tr><th>Title</th><th>Author</th><th>Language</th><th>Year</th><th className="num">Words</th></tr></thead>
                 <tbody>
-                  {mine.slice(0, shown).map((b) => {
+                  {mine.slice(0, shownCount).map((b) => {
                     const id = String(b[0]);
                     return (
                       <tr key={id}>
@@ -950,10 +960,16 @@ export function SourcePage({
                 </tbody>
               </table>
             </div>
-            {mine.length > shown ? (
+            {remaining > 0 ? (
               <p className="note mt">
-                {(mine.length - shown).toLocaleString()} more.{' '}
-                <button type="button" className="srcmore" onClick={() => setShown((n) => n + 500)}>Show 500 more</button>
+                {remaining.toLocaleString()} more.{' '}
+                {hasMoreServer ? (
+                  <button type="button" className="srcmore" disabled={loadingMore} onClick={onLoadMore}>
+                    {loadingMore ? 'Loading…' : `Show ${Math.min(100, remaining)} more`}
+                  </button>
+                ) : (
+                  <button type="button" className="srcmore" onClick={() => setShown((n) => n + 500)}>Show 500 more</button>
+                )}
               </p>
             ) : null}
           </>

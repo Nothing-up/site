@@ -11,7 +11,9 @@ import { libraryBranchOf } from '@/lib/nav';
 import { cardCls, emptyCls, fieldCls, pillCls, selectCls } from '@/lib/ui';
 import { familyBar } from '@/scripts/views/helpers';
 import { selCounts, selDeclared } from '@/scripts/views/fitouts';
+import { api } from '@/lib/api';
 import { sectionProps, useApi } from '@/lib/useApi';
+import type { BooksPayload, RoomBook } from '@/lib/libraryRooms';
 import { PUBLIC_EDITION } from '@/lib/edition';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
 import HeldOut from '../HeldOut';
@@ -101,7 +103,7 @@ interface LibraryData { shelves: Shelf[] | null; computing?: boolean; error?: st
  *  with BigScience as its publisher and no books: the house page links here. */
 interface LibrarySource {
   key: string; name: string; holds: string; licence: string; url: string;
-  status: string; publisher: string; publisher_key: string; publisher_href: string;
+  status: string; publisher: string; publisher_key: string; publisher_href: string; wing?: string;
 }
 interface SourcesData { sources: LibrarySource[] }
 
@@ -250,8 +252,8 @@ function Library({ initialPath = '/library' }: { initialPath?: string }) {
   // the books a passport includes (20 November): /library/passport?run=<run>&stage=<stage>, opened from a passport's cargo
   const passportView = /^\/(?:library|shelves)\/passport\/?$/.test(path.split(/[?#]/)[0]);
   const branchKey = heldView || sourcesView || sourceKey || passportView || langCode ? null : libraryBranchOf(path);
-  // the pages that list or filter book rows: a branch, a language (its date slider), one source, a passport's cargo
-  const needBooks = !!(branchKey || langCode || sourceKey || passportView);
+  // the pages that list or filter legacy browse rows (OneSource queries /api/library/room_books directly)
+  const needBooks = !!(branchKey || langCode || passportView);
   useEffect(() => { if (needBooks) setWantBooks(true); }, [needBooks]);
 
   return (
@@ -394,23 +396,135 @@ function SourcesView({ digest, sources }: {
   return <SourcesPanel rows={ready ? sources.data?.sources : undefined} counts={counts} error={sources.error || (ready ? null : digest.error)} />;
 }
 
-/** One source's own page: the catalogue row, instant counts from digest (falling back to browse), its books,
- *  and the field's finding drawn from it where a discovery shares its key (TinyGSM). */
+const VALID_WINGS = ['skills', 'knowledge', 'english', 'conversation', 'character'] as const;
+const SOURCE_PAGE_LIMIT = 100;
+
+const roomBookToRow = (b: RoomBook): (string | number | null)[] => [
+  b.id,
+  b.title,
+  b.author,
+  b.language,
+  b.source,
+  null,
+  null,
+  b.year,
+  null,
+  null,
+  Math.round((b.chars || 0) / 5.7),
+];
+
+/** One source's own page: the catalogue row, instant counts from digest, its placed books from
+ *  `/api/library/room_books` (paginated, largest first), and any linked discovery finding. */
 function OneSource({ sourceKey, digest, browse, sources }: {
   sourceKey: string;
   digest: { data: LibraryDigest | null; error: string | null };
   browse: { data: BrowseData | null; error: string | null };
   sources: { data: SourcesData | null; error: string | null };
 }) {
-  const books = (browse.data as BrowseShape | null)?.books || [];
+  const legacyBooks = (browse.data as BrowseShape | null)?.books || [];
   const counts = useMemo(() => {
     if (digest.data?.source_counts) {
       return new Map(Object.entries(digest.data.source_counts));
     }
-    return sourceCounts(books);
-  }, [digest.data, books]);
+    return sourceCounts(legacyBooks);
+  }, [digest.data, legacyBooks]);
   const countsLoading = !digest.data?.source_counts && !browse.data && !digest.error && !browse.error;
-  const booksLoading = !browse.data && !browse.error;
+
+  const sourceRow = sources.data?.sources?.find((x) => x.key === sourceKey);
+  const digestCount = digest.data?.source_counts?.[sourceKey]?.books;
+
+  const [fetchedBooks, setFetchedBooks] = useState<(string | number | null)[][]>([]);
+  const [totalBooks, setTotalBooks] = useState<number | undefined>(undefined);
+  const [resolvedWing, setResolvedWing] = useState<string | null>(null);
+  const [booksLoading, setBooksLoading] = useState<boolean>(true);
+  const [loadingMore, setLoadingMore] = useState<boolean>(false);
+
+  const queryWing = useCallback(async (wing: string, offset: number): Promise<BooksPayload | null> => {
+    const qs = new URLSearchParams({
+      wing,
+      source: sourceKey,
+      sort: 'size',
+      order: 'desc',
+      limit: String(SOURCE_PAGE_LIMIT),
+      offset: String(offset),
+    });
+    try {
+      return await api.get<BooksPayload>(`/api/library/room_books?${qs}`);
+    } catch {
+      return null;
+    }
+  }, [sourceKey]);
+
+  useEffect(() => {
+    let cancelled = false;
+    setFetchedBooks([]);
+    setTotalBooks(undefined);
+    setResolvedWing(null);
+
+    if (!sources.data) {
+      setBooksLoading(true);
+      return () => { cancelled = true; };
+    }
+    if (!sourceRow || digestCount === 0) {
+      setBooksLoading(false);
+      return () => { cancelled = true; };
+    }
+
+    const preferred = sourceRow.wing && (VALID_WINGS as readonly string[]).includes(sourceRow.wing)
+      ? sourceRow.wing
+      : null;
+
+    setBooksLoading(true);
+    void (async () => {
+      if (preferred) {
+        const first = await queryWing(preferred, 0);
+        if (cancelled) return;
+        if (first && first.total > 0) {
+          setResolvedWing(preferred);
+          setTotalBooks(first.total);
+          setFetchedBooks(first.books.map(roomBookToRow));
+          setBooksLoading(false);
+          return;
+        }
+      }
+      // If wing wasn't a tree wing (e.g. null / 'verticals') or docs were placed in another wing, probe the remaining wings.
+      const others = VALID_WINGS.filter((w) => w !== preferred);
+      const probed = await Promise.all(others.map(async (w) => ({ w, res: await queryWing(w, 0) })));
+      if (cancelled) return;
+      const hit = probed
+        .filter((x) => x.res && x.res.total > 0)
+        .sort((a, b) => (b.res?.total || 0) - (a.res?.total || 0))[0];
+      if (hit && hit.res) {
+        setResolvedWing(hit.w);
+        setTotalBooks(hit.res.total);
+        setFetchedBooks(hit.res.books.map(roomBookToRow));
+      } else {
+        setTotalBooks(0);
+      }
+      setBooksLoading(false);
+    })();
+
+    return () => { cancelled = true; };
+  }, [sourceKey, sources.data, sourceRow, digestCount, queryWing]);
+
+  const loadMore = useCallback(() => {
+    if (!resolvedWing || loadingMore) return;
+    setLoadingMore(true);
+    void (async () => {
+      const next = await queryWing(resolvedWing, fetchedBooks.length);
+      if (next && next.books.length) {
+        setFetchedBooks((prev) => {
+          const seen = new Set(prev.map((r) => String(r[0])));
+          const added = next.books.filter((b) => !seen.has(b.id)).map(roomBookToRow);
+          return [...prev, ...added];
+        });
+        setTotalBooks(next.total);
+      }
+      setLoadingMore(false);
+    })();
+  }, [resolvedWing, loadingMore, queryWing, fetchedBooks.length]);
+
+  const books = fetchedBooks.length ? fetchedBooks : (legacyBooks as (string | number | null)[][]);
   const d = DISCOVERIES.find((x) => x.key === sourceKey);
   const kind = d ? KINDS.find((k) => k.key === d.kind) : undefined;
   const discovery = d ? {
@@ -421,10 +535,13 @@ function OneSource({ sourceKey, digest, browse, sources }: {
     <SourcePage
       sourceKey={sourceKey}
       rows={sources.data?.sources}
-      books={books as (string | number | null)[][]}
+      books={books}
       counts={counts}
       countsLoading={countsLoading}
       booksLoading={booksLoading}
+      totalBooks={fetchedBooks.length ? totalBooks : undefined}
+      loadingMore={loadingMore}
+      onLoadMore={resolvedWing ? loadMore : undefined}
       error={sources.error}
       discovery={discovery}
       onRead={(id) => { void openInReader(id); }}
