@@ -704,6 +704,12 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
     add('Ned Kelly', '/ned-kelly');
     return out;
   }
+  // 100M MCP offline WebGPU playground
+  if (a === 'mcp-playground') {
+    out.push(HOME, NEW_HERE);
+    add('100M MCP Playground', '/mcp-playground');
+    return out;
+  }
   // Reviewer desk for Edith Cowan projects (operator-only)
   if (a === 'lms') {
     out.push(HOME, NEW_HERE);
