@@ -22,6 +22,7 @@ export interface ShipSummary {
   role: string;
   params: string;
   href: string;
+  cta_label?: string;
   summary: string;
   highlights: string[];
   specs: Fact[];
@@ -30,8 +31,8 @@ export interface ShipSummary {
 export interface SafetyComparisonRow {
   model: string;
   params: string;
-  exact: string;
-  within_one: string;
+  score: string;
+  items: string;
   note: string;
 }
 
@@ -41,10 +42,17 @@ export interface StepItem {
   detail: string;
 }
 
+export interface ProgramItem {
+  name: string;
+  href: string;
+  summary: string;
+}
+
 export interface PressPack {
   title: string;
   version: string;
   built: string;
+  contact_email: string;
   subject: string;
   summary: string;
   boilerplate: string;
@@ -56,7 +64,8 @@ export interface PressPack {
     articles: Array<{ n: string; title: string; summary: string }>;
     safety_intro: string;
     safety_features: Array<{ name: string; detail: string }>;
-    people: { heading: string; body: string; media_note: string };
+    programs: ProgramItem[];
+    people: { heading: string; body: string; media_note: string; email: string };
     facts: Fact[];
   };
   models: {
@@ -64,6 +73,7 @@ export interface PressPack {
     subtitle: string;
     intro: string;
     ships: ShipSummary[];
+    safety_intro: string;
     safety_comparison: SafetyComparisonRow[];
   };
   factory: {
@@ -80,7 +90,10 @@ export interface PressPack {
     title: string;
     subtitle: string;
     href: string;
+    insights_href: string;
+    insights_note: string;
     overview: string;
+    scenarios_note: string;
     grounding: Fact[];
     how_to_play: StepItem[];
     victory: string[];

@@ -11,8 +11,8 @@
   padding-bottom: 12px;
 }
 .presshub-summary { max-width: 78ch; margin: 0; font-size: var(--fs-md); line-height: 1.55; color: var(--text); }
-.presshub-meta { font-size: var(--fs-xs); color: var(--muted); white-space: nowrap; }
-.presshub-meta a { color: var(--accent); text-decoration: none; }
+.presshub-meta { font-size: var(--fs-xs); color: var(--muted); line-height: 1.6; }
+.presshub-meta a { color: var(--accent); text-decoration: none; white-space: nowrap; }
 .presshub-meta a:hover { text-decoration: underline; }
 
 .presscards {
@@ -219,6 +219,8 @@
 .presscallout h3 { margin: 0 0 6px; }
 .presscallout p { margin: 0; font-size: var(--fs-sm); }
 .presscallout p + p { margin-top: 8px; }
+.presscallout a { color: var(--accent); text-decoration: none; }
+.presscallout a:hover { text-decoration: underline; }
 
 .presssteps { display: grid; gap: 10px; margin: 12px 0; }
 .pressstep {

@@ -1,5 +1,5 @@
 ---
-// Press pack 01: Charter, Overview & Safety (/press/charter)
+// Press pack 01: Charter, Safety & Ecosystem (/press/charter)
 import Layout from '../../layouts/Layout.astro';
 import { PACK } from '../../lib/pressPack';
 import '@/styles/press.css';
@@ -12,14 +12,14 @@ const ch = PACK.charter;
     <div class="section active" id="press">
       <h1>
         The Press Pack{' '}
-        <span class="q">charter, overview &amp; safety</span>
+        <span class="q">charter, safety &amp; ecosystem</span>
       </h1>
 
       <article class="press">
         <a class="pressback" href="/press">← All press pack dossiers</a>
 
         <div class="presshead">
-          <p class="presskicker">01 · Governance &amp; Safety · Press pack v{PACK.version}</p>
+          <p class="presskicker">01 · Governance, Safety &amp; Programs · Press pack v{PACK.version}</p>
           <h2 class="pagetitle">{ch.title}</h2>
           <p class="presssubject">{ch.subtitle}</p>
         </div>
@@ -40,8 +40,9 @@ const ch = PACK.charter;
         <section>
           <h2>The Charter</h2>
           <p>
-            Nothing Up operates under a public charter with four core objects. Read the full text at{' '}
-            <a href="/purpose">/purpose</a> and the commercial licensing boundary at <a href="/licensing">/licensing</a>.
+            Nothing Up operates under a public charter in five articles — four charitable purposes and a governance
+            clause. Read the full text at <a href="/purpose">/purpose</a> and the licensing terms at{' '}
+            <a href="/licensing">/licensing</a>.
           </p>
           <div class="presssteps">
             {ch.articles.map((a) => (
@@ -57,9 +58,22 @@ const ch = PACK.charter;
         </section>
 
         <section>
+          <h2>Ecosystem programs</h2>
+          {ch.programs.map((p) => (
+            <div class="presscallout">
+              <h3><a href={p.href}>{p.name} →</a></h3>
+              <p>{p.summary}</p>
+            </div>
+          ))}
+        </section>
+
+        <section>
           <h2>{ch.people.heading}</h2>
           <p>{ch.people.body}</p>
-          <p>{ch.people.media_note}</p>
+          <p>
+            {ch.people.media_note}{' '}
+            <strong><a href={`mailto:${ch.people.email}`}>{ch.people.email}</a></strong>
+          </p>
         </section>
 
         <section>
@@ -75,7 +89,7 @@ const ch = PACK.charter;
 
         <nav class="presspager" aria-label="Press pack navigation">
           <a href="/press">← Press pack hub</a>
-          <a href="/press/models">Next: Ned Kelly 7M &amp; Edith Cowan 70M →</a>
+          <a href="/press/models">Next: Ned Kelly 7M, Edith Cowan 70M &amp; 100M MCP →</a>
         </nav>
       </article>
     </div>

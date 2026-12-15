@@ -1,5 +1,5 @@
 ---
-// The Press Pack hub (/press, v2.0): four cards opening four focused dossiers.
+// The Press Pack hub (/press, v2.1): four cards opening four focused dossiers.
 import Layout from '../layouts/Layout.astro';
 import { PACK } from '../lib/pressPack';
 import { artSrc } from '../scripts/views/helpers';
@@ -11,14 +11,14 @@ import '@/styles/press.css';
     <div class="section active" id="press">
       <h1>
         The Press Pack{' '}
-        <span class="q">charter &amp; safety, released models, the Factory, and Sovereign Australia</span>
+        <span class="q">charter &amp; safety, docked models, the 100M–7B Factory, and Sovereign Australia</span>
       </h1>
 
       <div class="presshub">
         <div class="presshub-lead">
           <p class="presshub-summary">{PACK.summary}</p>
           <span class="presshub-meta">
-            Press pack v{PACK.version} · built {PACK.built} · <a href="/press/press-pack.md">download full pack (.md)</a> · <a href="/press/desk">press desk →</a>
+            Press pack v{PACK.version} · built {PACK.built} · <a href="/press/press-pack.md">download full pack (.md)</a> · <a href="/press/insights">story insights &amp; embeds →</a> · <a href="/press/desk">press desk →</a> · <a href={`mailto:${PACK.contact_email}`}>{PACK.contact_email}</a>
           </span>
         </div>
 

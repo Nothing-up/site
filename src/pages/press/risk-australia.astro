@@ -1,5 +1,5 @@
 ---
-// Press pack 04: Sovereign Australia (Masaq's Reach) & How to Play (/press/risk-australia)
+// Press pack 04: Sovereign Australia (Masaq's Reach) & Journalist Insights (/press/risk-australia)
 import Layout from '../../layouts/Layout.astro';
 import { PACK } from '../../lib/pressPack';
 import '@/styles/press.css';
@@ -12,20 +12,27 @@ const rk = PACK.risk_australia;
     <div class="section active" id="press">
       <h1>
         The Press Pack{' '}
-        <span class="q">Sovereign Australia &amp; how to play</span>
+        <span class="q">Sovereign Australia &amp; journalist insights</span>
       </h1>
 
       <article class="press">
         <a class="pressback" href="/press">← All press pack dossiers</a>
 
         <div class="presshead">
-          <p class="presskicker">04 · Interactive · Press pack v{PACK.version}</p>
+          <p class="presskicker">04 · Interactive &amp; Story Kit · Press pack v{PACK.version}</p>
           <h2 class="pagetitle">{rk.title}</h2>
           <p class="presssubject">{rk.subtitle}</p>
         </div>
 
         <p class="presslead">{rk.overview}</p>
+        <p>{rk.scenarios_note}</p>
         <a class="presscta" href={rk.href}>Play Sovereign Australia now →</a>
+
+        <div class="presscallout">
+          <h3>For journalists: story referral links, embeds &amp; zero-PII electorate insights</h3>
+          <p>{rk.insights_note}</p>
+          <p><a href={rk.insights_href}>Open Press &amp; Story Insights →</a></p>
+        </div>
 
         <section>
           <h2>How to play</h2>

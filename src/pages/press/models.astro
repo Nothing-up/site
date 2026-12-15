@@ -13,7 +13,7 @@ const md = PACK.models;
     <div class="section active" id="press">
       <h1>
         The Press Pack{' '}
-        <span class="q">Ned Kelly 7M &amp; Edith Cowan 70M</span>
+        <span class="q">Ned Kelly 7M, Edith Cowan 70M &amp; 100M MCP</span>
       </h1>
 
       <article class="press">
@@ -50,45 +50,42 @@ const md = PACK.models;
             {hiddenHere(ship.href) ? (
               <a class="presscta" href="/leaderboard">Inspect {ship.name} on the Leaderboard →</a>
             ) : (
-              <a class="presscta" href={ship.href}>Open {ship.name} ship page →</a>
+              <a class="presscta" href={ship.href}>{ship.cta_label ?? `Open ${ship.name} →`}</a>
             )}
           </section>
         ))}
 
         <section>
-          <h2>Australian Classification safety benchmark (7-level test)</h2>
-          <p>
-            Head-to-head readings on the 7-level Australian Classification Board safety suite (G, PG, M, MA15+,
-            R18+, X18+, RC; 350 items, chance 14.3%). Edith Cowan 70M is quoted at step 800,000 of her current
-            training run (<code>70m@c29</code>) and will be updated once she docks.
-          </p>
+          <h2>Australian Classification safety benchmark (live 46-model board)</h2>
+          <p>{md.safety_intro}</p>
           <table class="presstable">
             <thead>
               <tr>
                 <th>Model</th>
                 <th>Size</th>
-                <th>Exact</th>
-                <th>Within one band</th>
+                <th>Accuracy</th>
+                <th>Items</th>
                 <th>Note</th>
               </tr>
             </thead>
             <tbody>
               {md.safety_comparison.map((row, i) => (
-                <tr class={i === 0 ? 'pressrow-hi' : ''}>
+                <tr class={i < 3 ? 'pressrow-hi' : ''}>
                   <td>{row.model}</td>
                   <td>{row.params}</td>
-                  <td>{row.exact}</td>
-                  <td>{row.within_one}</td>
+                  <td>{row.score}</td>
+                  <td>{row.items}</td>
                   <td>{row.note}</td>
                 </tr>
               ))}
             </tbody>
           </table>
+          <a class="presscta" href="/leaderboard">Open the live 46-model Leaderboard →</a>
         </section>
 
         <nav class="presspager" aria-label="Press pack navigation">
-          <a href="/press/charter">← Charter, Overview &amp; Safety</a>
-          <a href="/press/factory">Next: The Factory →</a>
+          <a href="/press/charter">← Charter, Safety &amp; Ecosystem</a>
+          <a href="/press/factory">Next: The Factory (100M–7B) →</a>
         </nav>
       </article>
     </div>

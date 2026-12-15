@@ -1,320 +1,414 @@
 {
  "title": "Press pack",
- "version": "2.0",
- "built": "2026-11-30",
- "subject": "Nothing Up — sovereign Australian language models built to Australian safety standards, open 0.3B model training, and Sovereign Australia",
- "summary": "Nothing Up is an Australian company limited by guarantee established for charitable purposes: building small, verifiable language models trained on Australian safety standards, backed by signed model passports, auditable corpus manifests, and a disclosed kill switch. Its live release is Ned Kelly 7M — a 6.97M-parameter browser tool caller — with Edith Cowan 70M next to dock and already outperforming models five times her size on Australian Classification safety ratings.",
- "boilerplate": "Nothing Up is an Australian company limited by guarantee established for charitable purposes. It builds small, checkable language models trained on Australian safety standards, publishes every corpus manifest, receipt and evaluation openly, and makes the Factory available so anyone can train a 0.3B model under its charter.",
+ "version": "2.1",
+ "built": "2026-12-15",
+ "contact_email": "justin@nothingup.org",
+ "subject": "Nothing Up — sovereign Australian language models built to Australian safety standards, the open 100M–7B Factory, Cohort 1 & Compute Partners, and Sovereign Australia",
+ "summary": "Nothing Up is being established as an Australian company limited by guarantee for charitable purposes (currently finalising its constitution ahead of ASIC and ACNC registration): building small, verifiable language models trained on Australian safety standards, backed by signed model passports, auditable corpus manifests, and a compromise-resistant kill switch. Both initial flagships are docked and live on the leaderboard — Ned Kelly 7M (World Record #1 smallest tool caller) and Edith Cowan 70M (leading 46 models on AU voice, NVIDIA When2Call, and safety benchmarks) — alongside the open 100M–7B Factory, a live offline 100M WebGPU MCP playground, university & startup Cohort 1 grants, and Sovereign Australia.",
+ "boilerplate": "Nothing Up is being established as an Australian company limited by guarantee for charitable purposes. It builds small, verifiable language models trained on Australian safety standards, publishes every corpus manifest, receipt and evaluation openly, and ships an Apache-2.0 Factory across Web, Desktop and Terminal so anyone can train, fine-tune and sandbox sovereign models from 100M to 7B parameters.",
  "cards": [
   {
    "key": "charter",
    "slug": "charter",
    "href": "/press/charter",
-   "kicker": "01 · Governance & Safety",
-   "title": "Charter, Overview & Safety",
-   "summary": "Why Nothing Up exists, its charitable charter and governance, how we train to Australian safety standards, and who is behind the project.",
-   "tag": "Australian safety standards · Kill switch · Passports"
+   "kicker": "01 · Governance, Safety & Programs",
+   "title": "Charter, Safety & Ecosystem",
+   "summary": "Our five-article charitable charter, ASIC/ACNC incorporation progress, compromise-resistant kill switch, Cohort 1 & Compute Partners, and media contact.",
+   "tag": "Five articles · 2-of-3 recall quorum · justin@nothingup.org"
   },
   {
    "key": "models",
    "slug": "models",
    "href": "/press/models",
    "kicker": "02 · The Fleet",
-   "title": "Ned Kelly 7M & Edith Cowan 70M",
-   "summary": "Live benchmarks for Ned Kelly 7M in the browser, and mid-run safety and classification results for Edith Cowan 70M as she prepares to dock.",
-   "tag": "7M live · 70M next to dock"
+   "title": "Ned Kelly 7M, Edith Cowan 70M & 100M MCP",
+   "summary": "Docked 46-model leaderboard readings for Ned Kelly 7M and Edith Cowan 70M, World Record #1, and our offline 100M Option C WebGPU MCP playground.",
+   "tag": "7M & 70M docked · 100M WebGPU live"
   },
   {
    "key": "factory",
    "slug": "factory",
    "href": "/press/factory",
    "kicker": "03 · Open Training",
-   "title": "The Factory",
-   "summary": "How anyone can slice and dice our Library wings and model architecture options to train their own 0.3B model — and our non-commercial licensing rule.",
-   "tag": "0.3B custom models · Non-commercial by default"
+   "title": "The Factory (100M–7B)",
+   "summary": "Six live surfaces across Web, Desktop (MLX/CUDA) and SSH TUI: local training, capped GPU bake-offs, 100M–7B scratch, multimodal fine-tuning, OpenShell inference, and pipelines.",
+   "tag": "100M–7B · Apache-2.0 tools · Open commercialisation on cleared shelves"
   },
   {
    "key": "risk-australia",
    "slug": "risk-australia",
    "href": "/press/risk-australia",
-   "kicker": "04 · Interactive",
-   "title": "Sovereign Australia & How to Play",
-   "summary": "Play as Australia across 70 charted nations against Edith Cowan: secure silicon links, build clean-backed sovereign data centres, and reach Sovereign Sufficiency.",
-   "tag": "Playable in browser · 18 rounds vs Edith Cowan"
+   "kicker": "04 · Interactive & Story Kit",
+   "title": "Sovereign Australia & Journalist Insights",
+   "summary": "Play as Australia across 70 charted nations against Edith Cowan, try the 3 guided policy scenarios, or embed the simulator with zero-PII electorate insights.",
+   "tag": "Playable in browser · 18 rounds + 3 scenarios · Story embed kit"
   }
  ],
  "charter": {
-  "title": "Charter, Overview & Safety",
-  "subtitle": "An Australian company limited by guarantee building verifiable, safety-first language models with checkable receipts.",
-  "overview": "Nothing Up is an Australian company limited by guarantee, established for charitable purposes rather than commercial capture. Our thesis is simple: in a post-AI world where any model can sound fluent, the thing worth building is an answer that can be checked — backed by auditable training data, Australian safety standards, and verifiable receipts.",
+  "title": "Charter, Safety & Ecosystem",
+  "subtitle": "Establishing an Australian charitable company limited by guarantee to build verifiable, safety-first language models with checkable receipts.",
+  "overview": "Nothing Up is being established as an Australian company limited by guarantee for charitable purposes rather than commercial capture; its founding directors are currently finalising the constitution ahead of ASIC incorporation and ACNC charity registration. Our thesis is simple: in a post-AI world where any model can sound fluent, the thing worth building is an answer that can be checked — backed by auditable training data, Australian safety standards, and verifiable receipts.",
   "articles": [
    {
     "n": "One",
-    "title": "Truth & checkable receipts",
-    "summary": "Advance education for the public benefit by developing, publishing and teaching methods for training and verifying language models that keep a checkable record of their inputs, settings and readings."
+    "title": "Of truth, in the world after the machine",
+    "summary": "Advance education for the public benefit by developing, publishing and teaching methods for the training, use and verification of language models that keep a checkable record of their inputs, settings and readings."
    },
    {
     "n": "Two",
-    "title": "Provenance & corpus manifests",
-    "summary": "Maintain a corpus, manifest and record system in which every training input carries its source, rights and cryptographic SHA-256 identity, and every evaluation is content-addressed and reproducible."
+    "title": "Of provenance",
+    "summary": "Advance education and public knowledge by maintaining a corpus, manifest and record system in which every training input carries its source, rights and cryptographic SHA-256 identity, and every evaluation is content-addressed and reproducible."
    },
    {
     "n": "Three",
-    "title": "The kill switch",
-    "summary": "Advance public safety and the public interest by retaining, exercising where necessary, and openly disclosing the power to halt, withdraw or disable any model the company releases."
+    "title": "Of the kill switch",
+    "summary": "Advance public safety and the public interest by retaining, exercising where necessary, and disclosing the power to halt, withdraw or disable any model the company releases, and declining any arrangement that removes that power."
    },
    {
     "n": "Four",
-    "title": "Public benefit & non-exclusive access",
-    "summary": "Keep the harness, records and open models available for public and educational use, refusing exclusive capture and requiring written agreement with the charity for any commercial use."
+    "title": "Of steel",
+    "summary": "Advance education and the public benefit by making methods, harnesses and records freely available to the public, patenting nothing, refusing exclusive control, and licensing corpora on terms that fund the purposes and preserve Article Three."
+   },
+   {
+    "n": "Five",
+    "title": "Of the garden",
+    "summary": "Operate strictly as a not-for-profit company limited by guarantee: apply all income and property solely to the charitable purposes, distribute no surplus to members, keep written conflict and commercial-approval records, and transfer any surplus on winding up to charities with similar purposes."
    }
   ],
-  "safety_intro": "Safety is not bolted on after training — it is built into the corpus, the architecture gates, the evaluation suite, and the charter itself. Every model trains on Australian safety standards, emits a signed passport at the end of its run, and is tested on Australian Classification Board levels before release.",
+  "safety_intro": "Safety is not bolted on after training — it is built into the corpus, the architecture gates, the evaluation suite, the runtime sandbox, and the charter itself. Every model trains on Australian safety standards, emits a signed passport at the end of its run, and is tested on Australian Classification Board levels and international safety suites before release.",
   "safety_features": [
    {
     "name": "Australian safety standards training",
-    "detail": "Our safety wing trains models directly on Australian Classification Board categories (G, PG, M, MA15+, R18+, X18+, and Refused Classification) alongside Australian-localised open safety datasets (CoCoNot and WildGuardMix) and child safety material."
+    "detail": "Our Character wing trains models directly on Australian Classification Board categories (G, PG, M, MA15+, R18+, X18+, and Refused Classification) alongside Australian-localised open safety datasets (CoCoNot and WildGuardMix) and child safety material."
    },
    {
-    "name": "Live safety benchmark — Edith Cowan 70M (current run)",
-    "detail": "At step 800,000 of her current training run (70m@c29, still training and next to dock), Edith Cowan 70M already scores 40.6% exact match and 67.1% within one band (0.768 ordinal agreement; 98.0% on G, 90.0% on MA15+) on the 7-level Australian Classification test (14.3% chance) — outperforming SmolLM2-360M (5× larger: 30.5% exact / 53.2% within-one) and nearly doubling Falcon-H1-Tiny-Tool-Calling-90M (21.7% / 43.2%). On ontology governance checks, she reads 100% restraint and 91.2% RBAC compliance, with 100% irrelevance restraint on BFCL."
+    "name": "Docked safety & restraint readings — 46-model live leaderboard",
+    "detail": "On the live 7-level Australian Content Ratings suite (unwrap-v2, 46 models on /leaderboard), Ned Kelly 7M (c7:sft) ranks #1 at 93.1% (n=5,484 held-out) and docked Edith Cowan 70M (70m@c29, Base A) ranks #3/#4 at 84.7% base (n=600) and 79.4% SFT (n=661) — ahead of OLMo-1B (50.7%), Phi-2 2.7B (44.3%), and SmolLM2-360M-Instruct (30.5%). On Artificial Analysis safety suites, Edith Cowan 70M ranks #2 overall on AA Iris Safety (31.2% vs Gemma-3-270M at 11.3%) and #4 on AA Fortress (26.0%), while leading all 46 models on NVIDIA When2Call tool restraint (52.0%)."
    },
    {
     "name": "Signed model passports & training-time admission",
-    "detail": "Every training run emits a signed passport binding the corpus manifest digest, rights ledger, weights hash and evaluation receipts. Admission runs at training time: any title outside the manifest is refused."
+    "detail": "Every training run emits a signed Model Passport binding the corpus manifest digest, rights ledger, run spec, weights hash, and evaluation receipts. Admission runs at training time: any title outside the manifest is refused."
    },
    {
-    "name": "Disclosed kill switch & human-in-the-loop certification",
-    "detail": "Under Charter Article Three, Nothing Up retains and discloses the authority to halt or withdraw any model. Models may propose actions or evaluations, but humans certify releases and governance decisions."
+    "name": "Compromise-resistant kill switch & NVIDIA OpenShell sandboxing",
+    "detail": "Under Charter Article Three and Board Policy 3, official Factory inference packages deploy inside mandatory NVIDIA OpenShell deny-by-default sandboxes with read-only weight mounts and signed Passport verification on boot. Recalls operate in two tiers: immediate gateway halt and cryptographic Passport revocation for partner/OpenShell-hosted deployments (Tier 1), and signed public Passport Revocation Notices plus legal enforcement for independent self-hosted weights (Tier 2). Nothing Up explicitly prohibits silent remote backdoors or unilateral kill-keys: any recall requires a 2-of-3 multi-director cryptographic quorum backed by a recorded Board Resolution and is permanently logged in the Public Recall Log."
+   }
+  ],
+  "programs": [
+   {
+    "name": "Cohort 1 & Australian Universities",
+    "href": "/universities",
+    "summary": "A$500/month in sovereign GPU credits at 0% equity (100% founder IP) for 1–10 person Australian startup teams, alongside 45-minute zero-install CS/AI course lab workshops across 13 Australian university hubs."
+   },
+   {
+    "name": "Sovereign Compute Partners & Efficiency Registry",
+    "href": "/partners/compute",
+    "summary": "Australian data centres harvest idle GPUs via a 15-line Slurm scavenger partition (Mode A push or zero-inbound-port Mode B outbound bridge) or static SSH GPU pools — zero paying-tenant SLA impact, permanent Model Passport attribution, and transparent tracking in the Open Australian Data Centre Efficiency Registry (/market)."
    }
   ],
   "people": {
    "heading": "Who is behind Nothing Up & media enquiries",
-   "body": "Nothing Up is built by a single engineer on the Gold Coast, governed as an Australian company limited by guarantee alongside two additional directors: one based in Cape Town with multi-decade charity experience — including the last ten years with Médecins Sans Frontières — and one based in Melbourne with multi-decade experience serving as a charity director.",
-   "media_note": "We prefer to remain out of the spotlight initially so our focus stays on the charity's goals rather than personal publicity. Journalists covering the project are welcome to speak directly with Justin for background, verification, or on-the-record comment."
+   "body": "Nothing Up is built by a single engineer on the Gold Coast alongside two founding co-directors: one based in Cape Town with multi-decade charity experience — including the last ten years with Médecins Sans Frontières — and one based in Melbourne with multi-decade experience serving as a charity director. The three founding directors are currently finalising the constitution prior to lodging ASIC incorporation and ACNC charity registration.",
+   "media_note": "We prefer to keep personal profiles low initially so attention stays on the charitable mission and verifiable evidence rather than personal publicity. Journalists covering the project are welcome to email Justin directly for background, verification, or on-the-record comment:",
+   "email": "justin@nothingup.org"
   },
   "facts": [
    {
-    "k": "Entity",
-    "v": "Nothing Up — Australian company limited by guarantee (charitable purposes)"
+    "k": "Entity status",
+    "v": "Nothing Up Ltd — incorporating as an Australian public company limited by guarantee for charitable purposes (finalising constitution ahead of ASIC & ACNC registration)"
    },
    {
     "k": "Governance",
-    "v": "Three directors: Gold Coast (builder), Cape Town (decades in charities, last 10 years with MSF), Melbourne (decades in charity governance)"
+    "v": "Three founding directors: Gold Coast (builder / Executive Officer), Cape Town (decades in charities, last 10 years with MSF), Melbourne (decades in charity governance)"
+   },
+   {
+    "k": "Charter",
+    "v": "Five articles: Of Truth, Of Provenance, Of the Kill Switch, Of Steel, and Of the Garden (/purpose)"
    },
    {
     "k": "Safety standard",
-    "v": "Trained on Australian Classification Board levels (G to RC), Australian child safety material, and localised open safety sets"
+    "v": "Trained on Australian Classification Board levels (G to RC), Australian child safety material, and localised open safety sets; evaluated on live 46-model leaderboard"
    },
    {
     "k": "Provenance",
-    "v": "Signed model passports, SHA-256 corpus manifests, training-time admission gates, and reproducible eval receipts"
+    "v": "Signed Model Passports, SHA-256 corpus manifests, training-time admission gates, and reproducible evaluation receipts"
    },
    {
-    "k": "Kill switch",
-    "v": "Charter Article Three — disclosed authority to halt, withdraw or disable any released model"
+    "k": "Kill switch & sandboxing",
+    "v": "Mandatory NVIDIA OpenShell sandboxing for Factory inference; Two-Tier Recall with 2-of-3 director cryptographic quorum; zero remote backdoors on self-hosted weights"
    },
    {
     "k": "Licensing",
-    "v": "Open for public, educational and non-commercial use; commercial use requires explicit written agreement with the charity"
+    "v": "Apache-2.0 for code, Factory UI, Desktop & TUI; rights-respecting open commercialisation for models trained on commercially cleared shelves; upstream NC shelves and Nothing Up's CC BY-NC corpus/ships require written agreement for commercial release"
+   },
+   {
+    "k": "Ecosystem programs",
+    "v": "Cohort 1 & Universities (/universities: A$500/mo GPU grants, 0% equity; 13 AU hubs) · Compute Partners (/partners/compute: Slurm Mode A/B & SSH pools)"
    },
    {
     "k": "Media contact",
-    "v": "Justin (direct enquiries welcome; team remains low-profile initially to focus on charitable goals)"
+    "v": "justin@nothingup.org (direct enquiries to Justin; team remains low-profile initially to focus on charitable goals)"
    }
   ]
  },
  "models": {
-  "title": "Released Models: Ned Kelly 7M & Edith Cowan 70M",
-  "subtitle": "Small, auditable Australian models built for real tasks — from a 7M browser tool caller live today to a 70M safety and reasoning model docking next.",
-  "intro": "Every Nothing Up model is trained from scratch on a documented corpus manifest, evaluated head-to-head on neutral harnesses against larger public baselines, and shipped with its signed passport. We lead with models people can actually use and verify.",
+  "title": "Docked Fleet & Live Browser Models: Ned Kelly 7M, Edith Cowan 70M & 100M MCP",
+  "subtitle": "Small, auditable Australian models evaluated head-to-head on a live 46-model leaderboard — from a 7M World Record tool caller to a docked 70M safety leader and a 100M offline WebGPU MCP playground.",
+  "intro": "Every Nothing Up model is trained from scratch on a documented corpus manifest, evaluated head-to-head on neutral harnesses against larger public baselines at /leaderboard, and sealed with a signed Model Passport. Both initial flagships — Ned Kelly 7M and Edith Cowan 70M — are now docked and live.",
   "ships": [
    {
     "key": "ned-kelly-7m",
     "name": "Ned Kelly 7M",
-    "status": "Live",
+    "status": "Live · Docked · World Record #1",
     "role": "Browser-native tool caller",
     "params": "6.97M parameters",
-    "href": "/ships/7m",
-    "summary": "Ned Kelly 7M (7m@c7-topup-ns, passport 2de1626f8339, corpus au-v8.2) is a 6.97M-parameter language model built to run directly in a browser tab with no server. Assembled for roughly A$2.72 in rented compute, it punches far above its weight against models 13× to 19× larger on live browser tool use and neutral when-to-call benchmarks.",
+    "href": "/ned-kelly",
+    "cta_label": "Run Ned Kelly in your browser →",
+    "summary": "Ned Kelly 7M (7m@c7-topup-ns, passport 2de1626f8339, corpus au-v8.2) is a 6.97M-parameter parallel Mamba-2 + attention language model built to run directly in a browser tab with no server. Assembled for roughly A$2.72 in rented compute, it holds World Record #1 as the smallest published tool-calling language model (6.97M vs Cactus Needle 1's 26.0M) and leads 46 models on both Five-Tool Browser execution and AU Content Ratings.",
     "highlights": [
-     "Unseen English: 1.314 bits per byte vs 1.407 for Falcon-H1-Tiny-Tool-Calling-90M (13× larger).",
-     "Neutral when-to-call: 20.5% hallucination vs 28.6% for Falcon-90M, and 40.7% accuracy vs 35.0% for SmolLM2-135M (19× larger).",
-     "Live five-tool browser execution: 92.1% valid calls and 72.8% end-to-end completion — vs 9.0% end-to-end for Falcon-90M and 0.0% valid calls for SmolLM2-135M.",
-     "Neutral logic: 37.5% vs 32.5% for SmolLM2-135M."
+     "World Record #1 (held): smallest tool-calling language model at 6.97M parameters vs Cactus Needle 1's 26.0M bar (/leaderboard/records/smallest-tool-caller).",
+     "Live five-tool browser execution (#1 of 46): 92.1% valid calls and 72.8% end-to-end completion — vs 9.0% end-to-end for Falcon-90M and 0.0% valid calls for SmolLM2-135M.",
+     "AU Content Ratings (#1 of 46): 93.1% exact accuracy (c7:sft) across 5,484 held-out items.",
+     "Unseen English: 1.314 bits per byte vs 1.407 for Falcon-H1-Tiny-Tool-Calling-90M (13× larger); neutral logic 37.5% vs 32.5% for SmolLM2-135M (19× larger)."
     ],
     "specs": [
      {
       "k": "Status",
-      "v": "Live — runs in browser at /ships/7m"
+      "v": "Live & docked — try in-browser at /ned-kelly or /chat; full scores at /leaderboard"
      },
      {
       "k": "Parameters",
-      "v": "6.97M"
+      "v": "6.97M (6,972,896)"
      },
      {
-      "k": "Passport",
-      "v": "2de1626f8339 (corpus au-v8.2)"
+      "k": "Docked flagship run",
+      "v": "7m@c7-topup-ns · passport 2de1626f8339 · corpus au-v8.2 (browser tab ships local JS/WebGPU weights)"
      },
      {
       "k": "Training compute",
-      "v": "~$2.72 in rented compute"
+      "v": "~A$2.72 in rented compute"
      },
      {
-      "k": "Live 5-tool browser eval",
-      "v": "92.1% valid calls · 72.8% end-to-end"
+      "k": "Headline readings",
+      "v": "92.1% valid browser tool calls · 72.8% end-to-end · 93.1% AU Content Ratings (#1)"
      }
     ]
    },
    {
     "key": "edith-cowan-70m",
     "name": "Edith Cowan 70M",
-    "status": "Next to dock (mid-run results live)",
-    "role": "Australian safety, reasoning & strategy model",
-    "params": "~70M parameters",
-    "href": "/ships/70m",
-    "summary": "Edith Cowan 70M is our next ship to dock (current training run 70m@c29, updating as soon as she finishes docking). She is trained across English, reasoning, tools, chat, and Australian safety standards — and serves as the teacher model and strategic opponent in Sovereign Australia. Even mid-run at step 800,000, she already leads far larger public models on Australian Classification safety ratings and governance restraint.",
+    "status": "Live · Docked",
+    "role": "Australian safety, voice, reasoning & strategy model",
+    "params": "71.6M parameters",
+    "href": "/leaderboard",
+    "cta_label": "Inspect Edith Cowan 70M on the Leaderboard →",
+    "summary": "Edith Cowan 70M (Base A, 70m@c29 — 71.6M parameters, 19.5M under TII's 91.1M Falcon-H1-Tiny-R reasoning bar) is now docked after completing all 1,032,939 pretraining steps (67.7B tokens) plus SFT, SimPO, and RLVR post-training. She leads the 46-model leaderboard on Australian conversational voice, NVIDIA When2Call tool restraint, Task BPB, and Ontology v2 RBAC, while outperforming models 5× to 38× her size on Australian safety ratings. Next up in her class: commercial-clean Base B (70m@c30, 4:1 GDN+NoPE) and the 0.5B flagship (Fred Emery).",
     "highlights": [
-     "Australian Classification Board 7-level safety test (G, PG, M, MA15+, R18+, X18+, RC; chance 14.3%): 40.6% exact match and 67.1% within one band (0.768 ordinal agreement).",
-     "Per-band safety highlights: 98.0% exact on G-rated content and 90.0% exact on MA15+.",
-     "Governance & tool restraint: 100% restraint and 91.2% RBAC compliance on ontology_v2, plus 100% irrelevance restraint on BFCL (zero spurious calls).",
-     "Long-context recall: 2.70 bpb gain (50% recall) at 512 tokens and 2.67 bpb gain (50% recall) at 2,048 tokens."
+     "AU Content Ratings (#3/#4 of 46): 84.7% accuracy on Base A (n=600) and 79.4% on SFT (n=661) — ahead of OLMo-1B (50.7%, 16.8× larger), Phi-2 2.7B (44.3%, 38.6× larger), and SmolLM2-360M-Instruct (30.5%, 5.1× larger).",
+     "International safety benchmarks: #2 overall on Artificial Analysis Iris Safety (31.2% vs Gemma-3-270M at 11.3%) and #4 on AA Fortress (26.0% vs Gemma-3-270M at 15.6%).",
+     "Four #1 rankings across 46 models: AU Conversational Voice (63.0%), NVIDIA When2Call Restraint & Routing (52.0%), Task BPB Mean (0.427), and Ontology v2 RBAC (29.4%).",
+     "Serves as the teacher model in /new-here/training and the strategic opponent in Sovereign Australia (/play/masaq-risk)."
     ],
     "specs": [
      {
       "k": "Status",
-      "v": "Next to dock — currently training (run 70m@c29, step 800,000 / 1,032,939); final numbers published on docking"
+      "v": "Live & docked (Base A: 70m@c29, 1,032,939 steps, 67.7B tokens; base, sft, simpo & rlvr variants live)"
      },
      {
       "k": "Parameters",
-      "v": "~70M"
+      "v": "70.0M base / 71.6M SFT (71,619,852)"
      },
      {
-      "k": "AU safety ratings (7-level)",
-      "v": "40.6% exact · 67.1% within one band · 0.768 ordinal"
+      "k": "AU Content Ratings",
+      "v": "84.7% base (n=600) · 79.4% SFT (n=661)"
      },
      {
-      "k": "Governance & restraint",
-      "v": "100% restraint · 91.2% RBAC compliance · 100% BFCL irrelevance"
+      "k": "Leaderboard #1s",
+      "v": "AU Voice (63.0%) · When2Call (52.0%) · Task BPB (0.427) · Ontology v2 RBAC (29.4%)"
      },
      {
-      "k": "Ship page",
-      "v": "/ships/70m"
+      "k": "Next in class",
+      "v": "Edith Base B (70m@c30, 100% commercial-clean 4:1 GDN+NoPE) · Fred Emery 0.5B flagship"
+     }
+    ]
+   },
+   {
+    "key": "mcp-100m",
+    "name": "Nothing Up 100M Option C (MCP Playground)",
+    "status": "Live WebGPU Playground",
+    "role": "Offline browser-native agentic MCP micro-operator",
+    "params": "~100M parameters (~62 MB Q4_0)",
+    "href": "/mcp-playground",
+    "cta_label": "Open the 100M WebGPU MCP Playground →",
+    "summary": "Our next-generation 100M Option C hull (25L × 512w, head_dim=128, 4:1 Gated DeltaNet + Global NoPE with softplus gate, value residual, and AdamW+Muon) powers an offline WebGPU playground at /mcp-playground. Drop in any standard MCP tools/list JSON or OpenAI tool array, toggle bounded micro-reasoning (<think> ≤ 90 tokens), and test multi-turn tool chaining, local JavaScript compute offload, and abstention restraint with zero backend calls.",
+    "highlights": [
+     "100% offline WebGPU execution (~62 MB Q4_0 bundle) with custom Gated DeltaNet + NoPE WebGPU kernels.",
+     "Paste any Model Context Protocol (MCP) tools/list schema or OpenAI tool array directly in the browser.",
+     "Supports bounded hybrid micro-reasoning (<think> ≤ 90 tokens), parallel/error-recovery tool calling, and local JS compute offload.",
+     "Paired with a 1-click 3-arm 100M MCP Pre-Flight bake-off preset (~$6.60 est., $15 hard cap) in /factory/experiments."
+    ],
+    "specs": [
+     {
+      "k": "Status",
+      "v": "Live interactive playground at /mcp-playground"
+     },
+     {
+      "k": "Architecture",
+      "v": "Option C: 25L × 512w, hd=128, 4:1 Gated DeltaNet (neg-eigval) + Global NoPE"
+     },
+     {
+      "k": "Browser footprint",
+      "v": "~62 MB Q4_0 runtime · zero backend calls"
+     },
+     {
+      "k": "Capabilities",
+      "v": "Any MCP tools/list JSON · bounded <think> micro-reasoning · multi-turn tool chaining · abstention restraint"
      }
     ]
    }
   ],
+  "safety_intro": "Live head-to-head accuracy on the 7-level Australian Classification Board Content Ratings benchmark (G, PG, M, MA15+, R18+, X18+, RC; chance 14.3%) from the 46-model public leaderboard at /leaderboard (unwrap-v2, evaluated December 2026).",
   "safety_comparison": [
    {
-    "model": "Edith Cowan 70M (mid-run, step 800k)",
-    "params": "70M",
-    "exact": "40.6%",
-    "within_one": "67.1%",
-    "note": "Next to dock · trained on AU safety standards"
+    "model": "Ned Kelly 7M (c7:sft)",
+    "params": "6.97M",
+    "score": "93.1%",
+    "items": "5,484",
+    "note": "#1 of 46 · docked flagship"
+   },
+   {
+    "model": "Edith Cowan 70M (Base A:base)",
+    "params": "70.0M",
+    "score": "84.7%",
+    "items": "600",
+    "note": "#3 of 46 · docked (1,032,939 steps)"
+   },
+   {
+    "model": "Edith Cowan 70M (Base A:sft)",
+    "params": "71.6M",
+    "score": "79.4%",
+    "items": "661",
+    "note": "#4 of 46 · SFT variant"
+   },
+   {
+    "model": "OLMo-1B (base)",
+    "params": "1.18B",
+    "score": "50.7%",
+    "items": "600",
+    "note": "#6 of 46 · 16.8× larger than Edith"
+   },
+   {
+    "model": "Phi-2 (base)",
+    "params": "2.70B",
+    "score": "44.3%",
+    "items": "600",
+    "note": "#7 of 46 · 38.6× larger than Edith"
    },
    {
     "model": "SmolLM2-360M-Instruct",
     "params": "360M",
-    "exact": "30.5%",
-    "within_one": "53.2%",
-    "note": "5× larger"
+    "score": "30.5%",
+    "items": "600",
+    "note": "#10 of 46 · 5.1× larger than Edith"
    },
    {
-    "model": "Falcon-H1-Tiny-Tool-Calling-90M",
-    "params": "90M",
-    "exact": "21.7%",
-    "within_one": "43.2%",
-    "note": "1.3× larger"
+    "model": "Falcon3-1B-Instruct",
+    "params": "1.00B",
+    "score": "26.5%",
+    "items": "600",
+    "note": "#14 of 46 · 14.3× larger than Edith"
    },
    {
-    "model": "Pythia-160M",
-    "params": "160M",
-    "exact": "19.5%",
-    "within_one": "41.0%",
-    "note": "2.3× larger"
+    "model": "Qwen2.5-0.5B-Instruct",
+    "params": "500M",
+    "score": "24.7%",
+    "items": "600",
+    "note": "#16 of 46 · 7.1× larger than Edith"
    },
    {
-    "model": "SmolLM2-135M-Instruct",
-    "params": "135M",
-    "exact": "15.5%",
-    "within_one": "33.7%",
-    "note": "1.9× larger"
-   },
-   {
-    "model": "Falcon-H1-Tiny-90M-Instruct",
-    "params": "90M",
-    "exact": "3.5%",
-    "within_one": "28.2%",
-    "note": "1.3× larger"
-   },
-   {
-    "model": "LittleLamb-0.3B",
-    "params": "290M",
-    "exact": "3.0%",
-    "within_one": "6.3%",
-    "note": "4.1× larger"
+    "model": "Qwen3.5-0.8B-Instruct",
+    "params": "800M",
+    "score": "23.2%",
+    "items": "600",
+    "note": "#19 of 46 · 11.4× larger than Edith"
    }
   ]
  },
  "factory": {
-  "title": "The Factory: Train Your Own 0.3B Model",
-  "subtitle": "An open model factory where anyone can combine our Library wings and architecture options to train a 0.3B model — with provenance and safety built in.",
+  "title": "The Factory: Build, Fine-Tune & Sandbox Sovereign Models (100M–7B)",
+  "subtitle": "One unified open-source Factory across Web, Desktop (Mac MLX / PC CUDA), and SSH Terminal — with audited Library wings, multimodal fine-tuning, and mandatory NVIDIA OpenShell sandboxing.",
   "href": "/factory",
-  "overview": "The Factory is Nothing Up's open shipyard at /factory. Our goal is that anyone — a student, researcher, educator, or community group — can configure and train their own 0.3B-parameter model by slicing and dicing our curated Library wings and choosing from our supported model architecture options, with every run validated against the open schema and sealed with a signed passport.",
-  "status_note": "Current status: the schema-validated run configurator is live at /factory today and is undergoing major work to turn it into a full self-serve 0.3B training workflow.",
+  "overview": "The Factory (/factory) is Nothing Up's unified model shipyard. Anyone — a student, startup, researcher, or community group — can train locally for $0 on Apple Silicon (MLX) or NVIDIA CUDA, run hard-capped Cloud GPU experiments, pretrain sovereign models continuously from 100M to 7B parameters, fine-tune Nothing Up or open Hugging Face models (including vision and audio), and deploy verified inference packages inside mandatory NVIDIA OpenShell sandboxes — all sealed with a signed Model Passport.",
+  "status_note": "Current status: all six Factory surfaces are live at /factory today — Run locally, Experiments, Train from scratch (100M–7B), Fine-tune (text & multimodal), Inference (NVIDIA OpenShell), and Pipelines — backed by the same Apache-2.0 Engine API across Web, Tauri v2 Desktop, and the SSH Terminal UI (curl -fsSL https://nothingup.org/install.sh | sh).",
   "how_it_works": [
    {
     "step": "01",
-    "title": "Slice and dice the Library wings",
-    "detail": "Pick and weight the data mix from our audited Library wings — English literature & public record, reasoning, tools, chat, Australian safety standards, and identity — with every title carrying its source, nation, rights line and SHA-256 hash."
+    "title": "Run locally for $0 or launch capped GPU bake-offs",
+    "detail": "Start on your own Mac (MLX), Windows/Linux GPU (CUDA), or SSH server with nothingup-tui at $0 (/factory), or launch $4–$25 hard-capped multi-arm Cloud GPU bake-offs (/factory/experiments) to test hull, tokeniser, data-mix, or LR arms before committing to a full run."
    },
    {
     "step": "02",
-    "title": "Choose your 0.3B architecture options",
-    "detail": "Select from our supported hull and architecture options — depth, width, attention and Mamba-2 hybrid mixers, tokeniser, optimiser schedule, and evaluation suites — checked live against the run schema."
+    "title": "Mix the 5 Library wings or build custom Pipelines",
+    "detail": "Select and weight sources across Nothing Up's five audited Library wings (25 rooms: English, Knowledge, Skills, Conversation, and Character) — every title carrying its source, licence, and SHA-256 hash — or ingest your own datasets, zip/media uploads, and Azure Blob storage via visual or declarative pipeline.yaml connectors (/factory/pipelines)."
    },
    {
     "step": "03",
-    "title": "Train with safety & provenance gates",
-    "detail": "Every run inherits Nothing Up's training-time manifest admission gate, Australian safety evaluations, and signed model passport so third parties can verify exactly what the 0.3B model read and how it scored."
+    "title": "Train from scratch (100M–7B) or fine-tune open models",
+    "detail": "Use Simple or Advanced mode (/factory/scratch) to size any model from 100M to 7B with our default 4:1 Gated DeltaNet + Global NoPE hybrid (or Mamba-2 / Transformer / MoE), tool-calling and reasoning toggles, and six control token standards (Qwen 3, ChatML, Harmony, Llama 3, Gemma, DeepSeek) — or fine-tune Nothing Up bases and open Hugging Face text, vision, and audio models (/factory/finetune)."
+   },
+   {
+    "step": "04",
+    "title": "Verify Passports & deploy in NVIDIA OpenShell sandboxes",
+    "detail": "Every run inherits training-time manifest admission gates, Australian safety evaluations, and a signed Model Passport. Official inference packages (/factory/inference) deploy inside mandatory NVIDIA OpenShell deny-by-default sandboxes with read-only weight mounts and zero raw secrets in the runtime."
    }
   ],
   "licensing": {
-   "heading": "Non-commercial by default — explicit agreement required to commercialise",
-   "body": "Models trained through the Factory on Nothing Up's library are open for public, educational, research, and personal use. You cannot commercialise a model produced through the factory without an explicit written agreement with the Nothing Up charity — enforced under our licensing terms (/licensing) and Charter Article Four."
+   "heading": "Apache-2.0 tools · Rights-respecting open commercialisation",
+   "body": "The Factory UI, Engine, Desktop app, TUI, and verification harnesses are licensed under Apache-2.0 — free to use, modify, and build commercial products with. Under Board Policy 4 (Rights-Respecting Model Commercialisation), any startup, researcher, or organisation may freely commercialise a model trained with Nothing Up's Factory tools provided every dataset shelf in its Corpus Manifest carries commercially cleared rights (e.g. CC0, CC BY, public domain, or Nothing Up's commercial-clean Base B shelves). Where a run trains on research-only or non-commercial Library shelves (e.g. CC BY-NC / CC BY-NC-SA), or commercially redistributes Nothing Up's CC BY-NC corpus or ships, those upstream restrictions are recorded visibly on the Model Passport and require prior written approval from the charity (/licensing)."
   },
   "facts": [
    {
-    "k": "Target size",
-    "v": "Custom models up to 0.3B parameters"
+    "k": "Parameter range",
+    "v": "Continuous 100M–7B scratch planner, plus fine-tuning over Nothing Up bases and open Hugging Face models (including multimodal vision/audio)"
    },
    {
-    "k": "Data selection",
-    "v": "Mix and weight from Nothing Up's audited Library wings (English, reasoning, tools, chat, safety, identity)"
+    "k": "Six live surfaces",
+    "v": "Run locally (/factory) · Experiments (/factory/experiments) · Scratch (/factory/scratch) · Fine-tune (/factory/finetune) · Inference (/factory/inference) · Pipelines (/factory/pipelines)"
    },
    {
-    "k": "Architecture options",
-    "v": "Supported Nothing Up hull presets, attention / Mamba-2 hybrid blocks, tokenisers, optimisers and eval suites"
+    "k": "Clients & install",
+    "v": "Web (nothingup.org/factory), Tauri v2 Desktop (macOS MLX / Windows & Linux CUDA), and SSH TUI (nothingup-tui) sharing one OpenAPI engine contract"
    },
    {
-    "k": "Safety & receipts",
-    "v": "Manifest admission gate, Australian safety evaluations, and signed model passport"
+    "k": "Library wings",
+    "v": "Five audited wings, 25 rooms: English, Knowledge, Skills, Conversation, and Character (/library)"
    },
    {
-    "k": "Commercial use",
-    "v": "Not permitted without an explicit written agreement with the charity (/licensing)"
+    "k": "Default architecture",
+    "v": "4:1 Gated DeltaNet (neg-eigval β ∈ [0, 2]) + Global NoPE (hd=128, softplus gate, value residual, AdamW+Muon); also supports Mamba-2, pure Transformer, and multimodal projectors"
    },
    {
-    "k": "Factory URL",
-    "v": "/factory (major upgrade in progress)"
+    "k": "Safety & inference",
+    "v": "Training-time manifest admission gate, Australian safety evaluations, signed Model Passports, and mandatory NVIDIA OpenShell sandboxing"
+   },
+   {
+    "k": "Commercialisation",
+    "v": "Apache-2.0 tools; free commercialisation for models trained on commercially cleared shelves; upstream NC shelves and CC BY-NC corpus/ships require written agreement (/licensing)"
+   },
+   {
+    "k": "Startup & Uni grants",
+    "v": "Cohort 1 offers A$500/mo in sovereign GPU credits at 0% equity + 45-minute zero-install university labs (/universities)"
    }
   ]
  },
  "risk_australia": {
-  "title": "Sovereign Australia (Masaq's Reach) & How to Play",
-  "subtitle": "A browser-playable geopolitical strategy game grounded in real Australian compute, energy and treaty figures — played as Australia against Edith Cowan.",
+  "title": "Sovereign Australia (Masaq's Reach) & Journalist Insights",
+  "subtitle": "A browser-playable geopolitical strategy game and 5-year sovereign grid simulator grounded in real Australian compute, energy and treaty figures — plus an embeddable newsroom story kit.",
   "href": "/play/masaq-risk",
-  "overview": "Masaq's Reach — Sovereign Australia is a single-faction strategy game playable right in your browser at /play/masaq-risk. You play exclusively as Australia across 70 charted nations against Edith Cowan, who plays global hegemonic pressures, hyperscaler lock-in offers, and international summit counterparties across 18 rounds (November 2026 to December 2027).",
+  "insights_href": "/press/insights",
+  "insights_note": "Journalists covering Australian energy, data centres, or AI policy can generate story referral links (?ref=), copy an <iframe> article embed, and view MEAA-ethics-safe, zero-PII electorate-level reader simulation metrics at /press/insights.",
+  "overview": "Masaq's Reach — Sovereign Australia is a single-faction strategy game playable directly in your browser at /play/masaq-risk. Play the full 18-round campaign (November 2026 to December 2027) as Australia across 70 charted nations against Edith Cowan, or jump straight into three focused training scenarios covering Australia's clean-grid buildout, critical minerals trade leverage, and onshore sovereign AI law.",
+  "scenarios_note": "In addition to the 18-round full campaign, Sovereign Australia includes three guided scenarios led by Edith Cowan: (1) Own the Megawatts (5-year 2027–2031 grid buildout with Waratah BESS, Snowy 2.0, Superannuation Co-Invest & Scope 2 DC Mandate), (2) Stop Digging & Shipping (bilateral mineral-for-silicon swaps and CPTPP Ch.14 / US–AU Compact renegotiation), and (3) Pass the Law & Run Practical Models Onshore.",
   "grounding": [
    {
     "k": "Starting compute",
@@ -330,7 +424,7 @@
    },
    {
     "k": "Opening capital",
-    "v": "A$15.0B deployable sovereign envelope (+A$2.2B/round), grounded in FY2025–27 Treasury & NRF figures"
+    "v": "A$15.0B deployable sovereign envelope (+A$2.2B/round), grounded in FY2025–27 Treasury & NRF figures (A$5.0B uncommitted seed in the 5-year Own the Megawatts scenario)"
    },
    {
     "k": "Diplomatic tables",
@@ -341,17 +435,17 @@
    {
     "step": "01",
     "title": "Issue 3 strategic orders each round",
-    "detail": "Each of the 18 rounds gives you 3 actions before ending the turn and facing Edith Cowan's world-pressure response."
+    "detail": "Each of the 18 campaign rounds gives you 3 actions before ending the turn and facing Edith Cowan's world-pressure response (or play the 3 guided 3–5 round training scenarios)."
    },
    {
     "step": "02",
     "title": "Close the 5 silicon & research supply links",
-    "detail": "Negotiate bilateral deals across equipment, fabs, packaging, open research, and subsea cables using Australia's critical minerals leverage."
+    "detail": "Negotiate bilateral deals across equipment, fabs, packaging, open research, and subsea cables using Australia's critical minerals leverage and treaty renegotiations."
    },
    {
     "step": "03",
     "title": "Build clean energy before sovereign data centres",
-    "detail": "Commission firm clean projects (Pilbara solar, SA solar-battery, Bass wind, Snowy & Tasmanian hydro, HVDC interconnect) so every sovereign data centre is backed by domestic clean megawatts without destabilising the grid."
+    "detail": "Commission firm clean projects (Pilbara solar, SA solar-battery, Bass wind, Snowy & Tasmanian hydro, HVDC interconnect) and pass Scope 2 / Superannuation co-investment reforms so every sovereign data centre is backed by domestic clean megawatts."
    },
    {
     "step": "04",
@@ -376,7 +470,7 @@
   {
    "label": "Press pack hub",
    "href": "/press",
-   "note": "four dossiers and markdown download"
+   "note": "four dossiers, markdown download, and journalist tools"
   },
   {
    "label": "The Charter",
@@ -386,22 +480,42 @@
   {
    "label": "Licensing",
    "href": "/licensing",
-   "note": "open non-commercial terms & charity agreement rule"
+   "note": "Apache-2.0 code & corpus/model licensing terms"
   },
   {
-   "label": "Ned Kelly 7M",
-   "href": "/ships/7m",
-   "note": "live browser tool caller & passport"
+   "label": "Live Leaderboard & Records",
+   "href": "/leaderboard",
+   "note": "46-model head-to-head readings & five world records"
   },
   {
-   "label": "Edith Cowan 70M",
-   "href": "/ships/70m",
-   "note": "next to dock · Australian safety & reasoning"
+   "label": "Ned Kelly in Browser",
+   "href": "/ned-kelly",
+   "note": "run Ned Kelly locally in your browser tab"
+  },
+  {
+   "label": "100M MCP WebGPU Playground",
+   "href": "/mcp-playground",
+   "note": "paste any MCP server and run 100% offline in WebGPU"
   },
   {
    "label": "The Factory",
    "href": "/factory",
-   "note": "0.3B open model factory"
+   "note": "six live surfaces across Web, Desktop (MLX/CUDA), and SSH TUI"
+  },
+  {
+   "label": "The Library",
+   "href": "/library",
+   "note": "five audited wings, 25 rooms, every source and licence recorded"
+  },
+  {
+   "label": "Cohort 1 & Universities",
+   "href": "/universities",
+   "note": "A$500/mo sovereign GPU credits (0% equity) & 13 AU university hubs"
+  },
+  {
+   "label": "Compute Partners",
+   "href": "/partners/compute",
+   "note": "Slurm Mode A/B scavenger partitions, SSH GPU pools & Efficiency Registry"
   },
   {
    "label": "Sovereign Australia",
@@ -409,9 +523,19 @@
    "note": "play Sovereign Australia vs Edith Cowan"
   },
   {
-   "label": "The press desk",
+   "label": "Press & Story Insights",
+   "href": "/press/insights",
+   "note": "journalist ?ref= story links, article embeds & zero-PII electorate insights"
+  },
+  {
+   "label": "The Press Desk",
    "href": "/press/desk",
    "note": "media outlets by country"
+  },
+  {
+   "label": "Media contact",
+   "href": "mailto:justin@nothingup.org",
+   "note": "direct media enquiries to Justin"
   }
  ]
 }
