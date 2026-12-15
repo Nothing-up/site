@@ -9,6 +9,8 @@ import { syncBook } from './scripts/sync-book.mjs';
 import { buildAllGames } from './scripts/build-games.mjs';
 import { retiredRedirectPlugin } from './scripts/redirects.mjs';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { Agent as HttpsAgent } from 'node:https';
+import { rootCertificates } from 'node:tls';
 import { fileURLToPath } from 'node:url';
 
 // When developing locally alongside a sibling `nothingup-factory` checkout, alias `@nothingup/factory-ui`
@@ -100,6 +102,12 @@ const BROWSER_MODELS = (() => {
 const retiredOrbitalRedirects = retiredRedirectPlugin();
 
 const SITE = (process.env.SITE_URL || 'https://nothingup.org').replace(/\/+$/, '');
+const API_TARGET = process.env.THORP_API || 'https://thorp-dash.wittyflower-2ced4800.australiasoutheast.azurecontainerapps.io';
+// Pin the HTTPS proxy agent to Node's bundled Mozilla root CAs so an inherited single-cert SSL_CERT_FILE
+// (e.g. from an IDE or sandbox shell on Homebrew OpenSSL) does not break TLS verification with 502s.
+const API_HTTPS_AGENT = API_TARGET.startsWith('https://')
+  ? new HttpsAgent({ keepAlive: true, ca: rootCertificates })
+  : undefined;
 
 export default defineConfig({
   site: SITE,
@@ -156,8 +164,9 @@ export default defineConfig({
       ...(USE_LOCAL_FACTORY ? { fs: { allow: ['..'] } } : {}),
       proxy: {
         '/api': {
-          target: process.env.THORP_API || 'https://thorp-dash.wittyflower-2ced4800.australiasoutheast.azurecontainerapps.io',
+          target: API_TARGET,
           changeOrigin: true,
+          ...(API_HTTPS_AGENT ? { agent: API_HTTPS_AGENT } : {}),
         },
       },
     },
