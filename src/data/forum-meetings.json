@@ -3406,7 +3406,73 @@
       ]
     },
     "g20": {
+      "read": "15 December 2026",
       "sources": [
+        {
+          "key": "g20-26org",
+          "label": "G20 Miami 2026 (official US presidency site): Home, priorities, participants and working groups (accessed 15 December 2026)",
+          "href": "https://g20.org/"
+        },
+        {
+          "key": "g20-26s",
+          "label": "G20 Research Group (University of Toronto): 2026 Miami Summit (accessed 15 December 2026)",
+          "href": "https://g20.utoronto.ca/summits/2026miami.html"
+        },
+        {
+          "key": "g20-26road",
+          "label": "G20 Research Group (University of Toronto): Road to the 2026 Miami Summit (31 October 2026)",
+          "href": "https://www.g20.utoronto.ca/2026/2026-road.html"
+        },
+        {
+          "key": "g20-26innov",
+          "label": "G20 Research Group (University of Toronto): G20 Innovation Ministerial Statement, Chapel Hill (2 September 2026)",
+          "href": "https://www.g20.utoronto.ca/2026/260902-innovation-statement.html"
+        },
+        {
+          "key": "g20-26carolina",
+          "label": "G20 Research Group (University of Toronto): The Carolina Principles for Emerging Technologies, Chapel Hill (2 September 2026)",
+          "href": "https://www.g20.utoronto.ca/2026/260902-carolina-principles.html"
+        },
+        {
+          "key": "g20-26wh",
+          "label": "The White House: G20 Innovation Ministerial Concludes with Consensus Statement (2 September 2026)",
+          "href": "https://www.whitehouse.gov/releases/2026/09/g20-innovation-ministerial-concludes-with-consensus-statement/"
+        },
+        {
+          "key": "g20-26st",
+          "label": "The Straits Times (AFP): G20 leaders press Trump to rein in AI (15 December 2026)",
+          "href": "https://www.straitstimes.com/world/united-states/g20-leaders-press-trump-to-rein-in-ai"
+        },
+        {
+          "key": "g20-26gdn",
+          "label": "The Guardian: European leaders at G20 summit confront Vladimir Putin over Ukraine (14–15 December 2026)",
+          "href": "https://www.theguardian.com/world/2026/dec/14/european-leaders-at-g20-summit-confront-vladimir-putin-over-ukraine"
+        },
+        {
+          "key": "g20-26gdn2",
+          "label": "The Guardian: Trump faces criticism over 'absurd' decision to host G20 summit at his own resorts (14–15 December 2026)",
+          "href": "https://www.theguardian.com/world/2026/dec/14/trump-host-g20-at-his-own-resort"
+        },
+        {
+          "key": "g20-26pt",
+          "label": "ProtoThema English: G20 leaders' joint declaration in Miami hangs in the balance amid historic deadlock over international trade (14 December 2026)",
+          "href": "https://en.protothema.gr/2026/12/14/g20-leaders-joint-declaration-in-miami-hangs-in-the-balance-amid-historic-deadlock-over-international-trade-with-talks-continuing-until-the-last-minute/"
+        },
+        {
+          "key": "g20-26ki",
+          "label": "The Kyiv Independent: G20 summit exposes divisions among world leaders on everything from Russia's war to global economy (15 December 2026)",
+          "href": "https://kyivindependent.com/g20-summit-exposes-divisions-among-world-leaders-on-everything-from-russias-war-to-global-economy/"
+        },
+        {
+          "key": "g20-26cbs",
+          "label": "CBS News Miami: G20 Summit in Miami live updates: World leaders gather as South Florida faces major disruptions (14 December 2026)",
+          "href": "https://www.cbsnews.com/miami/live-updates/g20-summit-miami-doral-2026-live-updates-road-closures/"
+        },
+        {
+          "key": "g20-26doral",
+          "label": "City of Doral: Doral at the Center of G20",
+          "href": "https://www.cityofdoral.com/Elected-officials/Christi-Fraga/Doral-at-the-Center-of-G20"
+        },
         {
           "key": "g20-25d",
           "label": "G20 Research Group (University of Toronto): G20 South Africa Summit: Leaders' Declaration (22 November 2025)",
@@ -3496,19 +3562,78 @@
           "key": "g20-22sk",
           "label": "Cabinet Secretariat of the Republic of Indonesia: President Jokowi Opens G20 Summit (15 November 2022)",
           "href": "https://setkab.go.id/en/president-jokowi-opens-g20-summit/"
-        },
-        {
-          "key": "g20-26doral",
-          "label": "City of Doral: Doral at the Center of G20",
-          "href": "https://www.cityofdoral.com/Elected-officials/Christi-Fraga/Doral-at-the-Center-of-G20"
-        },
-        {
-          "key": "g20-26s",
-          "label": "G20 Research Group (University of Toronto): 2026 Miami Summit",
-          "href": "https://g20.utoronto.ca/summits/2026miami.html"
         }
       ],
       "meetings": [
+        {
+          "year": 2026,
+          "kicker": "14–15 December 2026 · Doral (Miami), Florida, United States",
+          "title": "Miami",
+          "theme": "Unleashing Prosperity, Delivering Real Results",
+          "mode": "in person",
+          "why": "",
+          "art": "meet-g20-2026",
+          "pandemic": false,
+          "place": "The shallow limestone shore of Biscayne Bay at the mouth of the Miami River looking inland to flat Everglades sawgrass marsh, dark slash-pine rockland and low mangrove islands, Tequesta dugout canoes drawn up on pale sand and firelight in palmetto huts among coastal palms; no European town or road.",
+          "documents": [],
+          "lines": [
+            {
+              "text": "On the opening day, leaders including Finland's Alexander Stubb, Britain's Andy Burnham, France's Emmanuel Macron, Norway's Jonas Gahr Støre, Singapore's Lawrence Wong and Brazil's Luiz Inácio Lula da Silva pressed for AI regulation and safety guardrails ahead of Day 2's dedicated session on AI (which the US calls \"superintelligence\"), breaking with President Trump's deregulatory stance; Lula called AI deregulation \"a recipe for disaster\".",
+              "src": [
+                "g20-26st",
+                "g20-26org"
+              ]
+            },
+            {
+              "text": "The summit builds on the 2 September Chapel Hill Innovation Ministerial — the US presidency's only consensus ministerial chapter — which adopted the Carolina Principles for Emerging Technologies, favouring existing sector-specific rules, national sovereignty and voluntary AI workforce compacts over new regulators; Burnham used Miami to push for a global AI safety accord (\"the Manchester Compact\") under Britain's 2027 presidency.",
+              "src": [
+                "g20-26innov",
+                "g20-26carolina",
+                "g20-26wh",
+                "g20-26gdn",
+                "g20-26pt"
+              ]
+            },
+            {
+              "text": "Going into the second day, a joint leaders' declaration hung in the balance for the first time since 2008: China, Brazil, Russia, Indonesia and the African Union opposed US draft text loosening the WTO's most-favoured-nation rule, while Brazil objected to the fossil-fuel-focused energy chapter and to replacing \"artificial intelligence\" with \"superintelligence\"; Washington signalled it would issue a Chair's Statement if talks fail.",
+              "src": [
+                "g20-26pt",
+                "g20-26road"
+              ]
+            },
+            {
+              "text": "The United States excluded full member South Africa (the 2025 host) from the summit and listed Poland among state participants on g20.org instead, while seeking to mention Poland's bid for permanent membership; African Union chair Évariste Ndayishimiye said South Africa's exclusion undermined the G20's \"credibility and legitimacy\".",
+              "src": [
+                "g20-26org",
+                "g20-26gdn",
+                "g20-26pt"
+              ]
+            },
+            {
+              "text": "Russia's Vladimir Putin addressed the opening plenary by video link while Foreign Minister Sergei Lavrov attended in person; Burnham, Italy's Giorgia Meloni, Macron and Germany's Friedrich Merz publicly rebuked Putin over the war in Ukraine, whose President Volodymyr Zelenskyy was not invited.",
+              "src": [
+                "g20-26gdn",
+                "g20-26ki"
+              ]
+            },
+            {
+              "text": "China's Xi Jinping attended in person and warned that protectionism \"cannot protect or nurture new industries\", while Saudi Crown Prince Mohammed bin Salman spoke remotely from Riyadh; hosting the summit at Trump National Doral and dinner at Mar-a-Lago (with tech bosses including Elon Musk and OpenAI's Sam Altman) drew ethics criticism, and the presidency passes to the United Kingdom for 2027 in Manchester.",
+              "src": [
+                "g20-26gdn",
+                "g20-26gdn2",
+                "g20-26ki",
+                "g20-26cbs",
+                "g20-26st",
+                "g20-26doral"
+              ]
+            }
+          ],
+          "unconfirmed": [
+            "As of 15 December 2026 (between Day 1 and Day 2 in Miami), the summit has not yet concluded; neither a joint \"Doral Declaration\" nor a US Chair's Statement had been posted on g20.org or the G20 Research Group's 2026 Miami page, and Day 2's dedicated AI session had not yet taken place.",
+            "The official US presidency site (g20.org) lists 19 state participants with Poland in place of South Africa, alongside the EU, AU and 16 invitees; no formal G20 decision altering permanent membership has been confirmed.",
+            "The details of the draft declaration deadlock (MFN wording, Brazil's objections on energy and \"superintelligence\", and Poland's membership reference) rest on ProtoThema English summarising South China Morning Post, Reuters and CNN Brasil reporting; no draft text has been released publicly."
+          ]
+        },
         {
           "year": 2025,
           "kicker": "22–23 November 2025 · Johannesburg, South Africa",
@@ -3568,7 +3693,6 @@
             }
           ],
           "unconfirmed": [
-            "2026: the US-hosted G20 Leaders' Summit is scheduled for 14–15 December 2026 at Trump National Doral Miami, Doral, Florida (City of Doral; G20 Research Group), after 21 November 2026, so it is not included.",
             "The g20.org copy of the declaration (https://g20.org/wp-content/uploads/2025/11/2025-G20-Summit-Declaration.pdf) refused the fetch (HTTP 403); the text was read from the G20 Research Group's copy.",
             "The venue is given as the Nasrec Expo Centre by SAnews; no other opened page named it.",
             "How the presidency was formally handed over to the United States after South Africa refused to pass it to a junior embassy official was not confirmed."

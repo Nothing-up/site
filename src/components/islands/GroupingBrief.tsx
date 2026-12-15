@@ -10,7 +10,7 @@ import { Tip } from '@/components/ui/tooltip';
 type Source = { key: string; label: string; href: string };
 type Line = { text: string; src: string[] };
 type Brief = {
-  key: string; founded?: Line; lines: Line[];
+  key: string; read?: string; founded?: Line; lines: Line[];
   latest?: { kicker: string; title: string; lines: Line[] };
 };
 const DATA = BRIEFS as { groupings: Record<string, Brief>; sources: Source[] };
@@ -53,7 +53,7 @@ export default function GroupingBrief({ grouping, withLatest = true }: { groupin
         </div>
       ) : null}
       <footer className="aw-sources">
-        <span className="aw-sourceshead">The sources, read 21 November 2026</span>
+        <span className="aw-sourceshead">The sources, read {b.read || '21 November 2026'}</span>
         <ol>{sources.map((s) => <li key={s.key} id={`gb-src-${s.key}`}><a href={s.href} target="_blank" rel="noreferrer">{s.label}</a></li>)}</ol>
       </footer>
     </section>

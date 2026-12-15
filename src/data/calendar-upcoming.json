@@ -43,19 +43,6 @@
     {
       "grouping": "g20",
       "title": "G20 Leaders' Summit",
-      "start": "2026-12-14",
-      "end": "2026-12-15",
-      "place": "Doral (Miami), Florida, United States",
-      "status": "confirmed",
-      "note": "US presidency's summit at Trump National Doral, a closed diplomatic event; the UK takes the presidency in December 2026.",
-      "src": [
-        "up-g20-doral",
-        "up-g20-cna"
-      ]
-    },
-    {
-      "grouping": "g20",
-      "title": "G20 Leaders' Summit",
       "start": "2027-11-27",
       "end": "2027-11-28",
       "place": "Manchester, United Kingdom",

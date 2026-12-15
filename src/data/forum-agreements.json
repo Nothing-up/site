@@ -3508,6 +3508,107 @@
             ]
           }
         ]
+      },
+      {
+        "key": "g20-carolina-principles",
+        "name": "G20 Innovation Ministerial Statement & The Carolina Principles for Emerging Technologies",
+        "short": "Carolina Principles 2026",
+        "kind": "statement",
+        "adopted": "2 September 2026 · Chapel Hill, North Carolina, United States · G20 Innovation Ministerial (US presidency)",
+        "href": "https://www.g20.utoronto.ca/2026/260902-innovation-statement.html",
+        "summary": "The consensus ministerial outcome of the US G20 presidency's innovation track, paired with the Carolina Principles for Emerging Technologies, the G20 AI Prosperity Objectives and the AI Prosperity Compact. It shifts the G20's AI emphasis from new multilateral governance toward national sovereignty, existing sector-specific regulation, R&D commercialisation, IP protection and voluntary workforce partnerships.",
+        "pros": [
+          {
+            "title": "Consensus across attending members",
+            "text": "Adopted by consensus in Chapel Hill by 19 states, the EU and the AU — the only 2026 G20 ministerial chapter to reach consensus ahead of the Miami Leaders' Summit.",
+            "para": "Chapeau",
+            "src": [
+              "g20-carolina-statement",
+              "g20-carolina-wh",
+              "g20-carolina-pt"
+            ]
+          },
+          {
+            "title": "Full-lifecycle policy map",
+            "text": "Maps pro-innovation policy across foundational research, blended financing, regulatory sandboxes, lab-to-market pipelines and outcome-oriented standards rather than listing abstract values.",
+            "para": "Pillar 1; Principles I–III",
+            "src": [
+              "g20-carolina-statement",
+              "g20-carolina-text"
+            ]
+          },
+          {
+            "title": "IP and copyright brought in",
+            "text": "Explicitly recognises copyright, trade-secret protection, prior consent and fair remuneration for creators and rightsholders — an area the 2019 G20 AI Principles left out.",
+            "para": "Pillar 4",
+            "src": [
+              "g20-carolina-statement",
+              "g20-ai-principles-text"
+            ]
+          },
+          {
+            "title": "Public services and workforce",
+            "text": "Commits to evaluating public-sector AI pilots in health, education and emergency management with tailored metrics, and pairs them with the AI Prosperity Objectives and Compact for reskilling and AI literacy.",
+            "para": "Pillars 2–3",
+            "src": [
+              "g20-carolina-statement",
+              "g20-carolina-wh"
+            ]
+          },
+          {
+            "title": "Supply-chain barriers named",
+            "text": "Targets overly burdensome permitting, forced technology transfers and unnecessary data localisation mandates while reaffirming data free flow with trust.",
+            "para": "Pillar 6",
+            "src": [
+              "g20-carolina-statement"
+            ]
+          }
+        ],
+        "cons": [
+          {
+            "title": "Light-touch tilt over new rules",
+            "text": "Urges relying on existing sector-specific frameworks and weighing the \"opportunity cost of delayed or forgone adoption\", leaving frontier AI risks without dedicated oversight or testing mandates.",
+            "para": "Pillar 1; Principles III",
+            "src": [
+              "g20-carolina-statement",
+              "g20-carolina-text"
+            ]
+          },
+          {
+            "title": "Non-binding and sovereign-first",
+            "text": "Calls on members to \"preserve national sovereignty\" and applies only \"in a flexible manner\" through voluntary partnerships, with no compliance review or reporting mechanism.",
+            "para": "Chapeau; Principles",
+            "src": [
+              "g20-carolina-statement",
+              "g20-carolina-text"
+            ]
+          },
+          {
+            "title": "South Africa absent",
+            "text": "Adopted while full G20 member South Africa was absent and Poland sat among attending countries, reflecting the 2026 presidency's diplomatic rift.",
+            "para": "",
+            "src": [
+              "g20-carolina-wh"
+            ]
+          },
+          {
+            "title": "Silent on frontier safety and chips",
+            "text": "Says nothing on frontier-model safety evaluations, catastrophic AI risk, military AI or semiconductor export controls — gaps that fuelled a regulatory clash among leaders in Miami three months later.",
+            "para": "Pillars 1–6",
+            "src": [
+              "g20-carolina-statement",
+              "g20-carolina-st"
+            ]
+          },
+          {
+            "title": "Copyright left to domestic courts",
+            "text": "Leaves the clash between AI training and copyright to \"each member's established legal processes\", offering no shared standard on training data or scraping.",
+            "para": "Pillar 4",
+            "src": [
+              "g20-carolina-statement"
+            ]
+          }
+        ]
       }
     ],
     "efta": [
@@ -5663,6 +5764,31 @@
       "key": "g20-johannesburg-mercopress",
       "label": "MercoPress: G20: Argentina does not endorse final document (24 Nov 2025)",
       "href": "https://en.mercopress.com/2025/11/24/g20-argentina-does-not-endorse-final-document"
+    },
+    {
+      "key": "g20-carolina-statement",
+      "label": "G20 Information Centre (University of Toronto): G20 Innovation Ministerial Statement, Chapel Hill (2 Sep 2026)",
+      "href": "https://www.g20.utoronto.ca/2026/260902-innovation-statement.html"
+    },
+    {
+      "key": "g20-carolina-text",
+      "label": "G20 Information Centre (University of Toronto): The Carolina Principles for Emerging Technologies, Chapel Hill (2 Sep 2026)",
+      "href": "https://www.g20.utoronto.ca/2026/260902-carolina-principles.html"
+    },
+    {
+      "key": "g20-carolina-wh",
+      "label": "The White House: G20 Innovation Ministerial Concludes with Consensus Statement (2 Sep 2026)",
+      "href": "https://www.whitehouse.gov/releases/2026/09/g20-innovation-ministerial-concludes-with-consensus-statement/"
+    },
+    {
+      "key": "g20-carolina-st",
+      "label": "The Straits Times (AFP): G20 leaders press Trump to rein in AI (15 Dec 2026)",
+      "href": "https://www.straitstimes.com/world/united-states/g20-leaders-press-trump-to-rein-in-ai"
+    },
+    {
+      "key": "g20-carolina-pt",
+      "label": "ProtoThema English: G20 leaders' joint declaration in Miami hangs in the balance amid historic deadlock over international trade (14 Dec 2026)",
+      "href": "https://en.protothema.gr/2026/12/14/g20-leaders-joint-declaration-in-miami-hangs-in-the-balance-amid-historic-deadlock-over-international-trade-with-talks-continuing-until-the-last-minute/"
     },
     {
       "key": "efta-vaduz-text",

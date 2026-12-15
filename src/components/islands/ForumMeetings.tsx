@@ -19,7 +19,7 @@ export type Meeting = {
   year: number; kicker: string; title: string; theme?: string; mode?: string; why?: string; art?: string; pandemic?: boolean;
   documents?: { name: string; href: string }[]; lines: Line[];
 };
-type ForumMeetingsData = { sources: Source[]; meetings: Meeting[] };
+type ForumMeetingsData = { read?: string; sources: Source[]; meetings: Meeting[] };
 
 const DATA = (MEETINGS as { forums: Record<string, ForumMeetingsData>; pandemic: { mark: string; note: string; src: Source } });
 export const hasMeetings = (forum: string): boolean => !!DATA.forums[forum]?.meetings.length;
@@ -123,7 +123,7 @@ export default function ForumMeetings({ forum, name }: { forum: string; name: st
       <div className="aw-meetingopen" aria-live="polite">
         <MeetingCard m={open} sources={sources} />
         <footer className="aw-sources aw-sourcesalone">
-          <span className="aw-sourceshead">The sources, read 21 November 2026</span>
+          <span className="aw-sourceshead">The sources, read {F.read || '21 November 2026'}</span>
           <ol>
             {sources.map((x) => <li key={x.key} id={`fm-src-${x.key}`}><a href={x.href} target="_blank" rel="noreferrer">{x.label}</a></li>)}
           </ol>
