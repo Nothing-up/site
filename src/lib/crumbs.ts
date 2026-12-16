@@ -374,7 +374,10 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
   // Standalone Factory (/factory): five intent-based surfaces, plus legacy /ends-of-invention/factory* redirects.
   if (a === 'factory') {
     out.push(HOME, FACTORY);
-    if (b === 'experiments') add('Experiments', '/factory/experiments');
+    if (b === 'experiments') {
+      add('Experiments', '/factory/experiments');
+      if (c === '100m') add('100M Pre-Flight', '/factory/experiments/100m');
+    }
     else if (b === 'scratch' || b === 'begin' || b === 'intermediate') add('Train from scratch', '/factory/scratch');
     else if (b === 'finetune') add('Fine-tune', '/factory/finetune');
     else if (b === 'inference') add('Inference', '/factory/inference');
