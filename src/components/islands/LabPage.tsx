@@ -2,6 +2,7 @@
 // them, their purpose and all their ships"). It answers /labs/<key>; the API is thorp/labs.py payload, the
 // same profile the Labs grid draws, plus the foreign registry's fleet for this house.
 
+import { retireInClassBook } from '@/lib/records';
 import { artSrc } from '@/scripts/views/helpers';
 import { PUBLIC_EDITION } from '@/lib/edition';
 import { big } from '@/lib/format';
@@ -224,9 +225,10 @@ function Washington({ g }: { g?: LabData['gov'] }) {
 /** The class our own house is building (16 November): the Ned Kelly's hulls and the three records it attempts
  *  (tool calling, speaking Australian, reasoning), trimmed from the record book the leaderboard reads in full.
  *  A hull with a page on our decks links to it; the 250m is an attempt not yet sailed, so it does not. */
-const CLASS_SHIPS = new Set(['400k', '7m', '70m', '50m', '0.5B']); // 21 November: the 1m retired, the 9m is the 7m, the 21m folded into the 50m
+const CLASS_SHIPS = new Set(['70m', '50m', '0.5B', '100m']); // 21 November: the 1m retired, the 21m folded into the 50m; 18 December 2026: the 400k and 7m retired, Ned Kelly is the 100M
 
-function ClassBook({ b }: { b: NonNullable<LabData['class_book']> }) {
+function ClassBook({ b: raw }: { b: NonNullable<LabData['class_book']> }) {
+  const b = retireInClassBook(raw);
   const held = b.records.filter((r) => r.status === 'held').length;
   return (
     <section className={cardCls(false, 'panel labclass')}>

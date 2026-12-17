@@ -32,7 +32,6 @@ export interface ChatSettingsDrawerProps {
   probingInkling: boolean;
   pickModelChoice: (v: string) => Promise<void>;
   localKey: (provider: string, model: string) => string;
-  isFiveToolsModel: (m: Model) => boolean;
   health: { ok: boolean } | null;
   step: string;
   setStep: (v: string) => void;
@@ -91,7 +90,6 @@ export function ChatSettingsDrawer({
   probingInkling,
   pickModelChoice,
   localKey,
-  isFiveToolsModel,
   health,
   step,
   setStep,
@@ -168,18 +166,17 @@ export function ChatSettingsDrawer({
                   ? 'gemma-4-12b'
                   : chosen && isEdithCowan(chosen)
                     ? 'edith-cowan-70m'
-                    : chosen && !(chosen.kind === 'thorp' && !isEdithCowan(chosen))
+                    : chosen
                       ? `server:${convoKeyOf(chosen)}`
-                      : 'ned-kelly-7m'
+                      : ''
             }
             disabled={probingInkling}
             onChange={(v) => void pickModelChoice(v)}
             choices={((): Choice[] => {
-              const ned = (models || []).find((m) => m.kind === 'thorp' && !isEdithCowan(m));
               const edith = instruct.find(isEdithCowan);
-              const out: Choice[] = [{ value: 'ned-kelly-7m', label: `Ned Kelly 7m${ned?.run?.run ? ` (${ned.run.run})` : ''}` }];
+              const out: Choice[] = [];
               if (edith) out.push({ value: 'edith-cowan-70m', label: `Edith Cowan 70m${edith.run?.run ? ` (${edith.run.run}, ${edith.run.step})` : ''}` });
-              for (const m of instruct.filter((m) => !isGemma(m) && !isEdithCowan(m) && !(m.kind === 'thorp' && isFiveToolsModel(m)))) {
+              for (const m of instruct.filter((m) => !isGemma(m) && !isEdithCowan(m))) {
                 out.push({ value: `server:${convoKeyOf(m)}`, label: m.name });
               }
               // our own 100M flagship first when its server answers (serve_flagship.py), on either edition

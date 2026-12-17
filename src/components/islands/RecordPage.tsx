@@ -10,18 +10,13 @@ import { withErrorBoundary } from '@/components/IslandErrorBoundary';
 
 function RecordPage({ recordId }: { recordId: string }) {
   const api = useApi<RecordBook>('/api/records', 120000);
-  // the Australian record's proof is Ned Kelly 7m's passports (and Edith Cowan 70m's once she docks)
-  const pass = useApi<PassportsData>(recordId === 'speaks-australian' ? '/api/passports?preset=7m' : null, 120000);
+  // the Australian record's proof is the fleet's passports: Edith Cowan 70m's once she docks. Ned Kelly 7m's went with
+  // her when the old class was retired (18 December 2026); the 100M's are added once she docks.
   const edithPass = useApi<PassportsData>(
     recordId === 'speaks-australian' && api.data?.edith_cowan?.docked ? '/api/passports?preset=70m' : null,
     120000,
   );
-  const combinedPass: PassportsData | null = pass.data
-    ? {
-        preset: edithPass.data?.passports?.length ? '7m + 70m' : pass.data.preset,
-        passports: [...(edithPass.data?.passports || []), ...pass.data.passports],
-      }
-    : edithPass.data || null;
+  const combinedPass: PassportsData | null = edithPass.data || null;
 
   if (api.error) return (
     <section className="records">

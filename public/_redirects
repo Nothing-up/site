@@ -68,3 +68,15 @@
 # Every /api call goes to `thorp dash` on Azure: the Container App in infra/main.bicep (28 November: its appUrl output). A 200 is a proxy, so the browser stays on
 # nothingup.org: no CORS, and the session cookie is first-party.
 /api/*  https://thorp-dash.wittyflower-2ced4800.australiasoutheast.azurecontainerapps.io/api/:splat  200
+
+# Retired /mcp-playground (18 December 2026): MCP moved to Settings › MCP; the playground is now its test bench.
+/mcp-playground  /settings/mcp/test  301
+/mcp-playground/  /settings/mcp/test  301
+# Retired the old Ned Kelly class (18 December 2026): the 400k and 7m, their in-browser runner and the WebGPU parity
+# page. Ned Kelly is the 100M flagship now, described on the press pack's fleet page.
+/ned-kelly  /press/models  301
+/ned-kelly/  /press/models  301
+/ships/7m  /press/models  301
+/ships/400k  /press/models  301
+/gpu-test  /  301
+/gpu-test.html  /  301

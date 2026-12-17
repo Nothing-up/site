@@ -4,7 +4,6 @@ import { memo } from 'react';
 import { ToolCard, type Supplement } from '../ToolCard';
 import type { DrakeGameConfig } from '@/lib/drakeEngine';
 import RichText from '@/lib/richtext';
-import { expectedWords, levelWords, type AskInfo } from '../islands/TryDeck';
 import { num, type Meta, type Say } from '@/lib/chatConsoleModel';
 
 /** The machine's own numbers, kept out of the answer's line: dim, tabular, and quiet under the prose. */
@@ -55,12 +54,6 @@ export const Turns = memo(function Turns({ says, folded, copied, busy, tokens, m
               <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
             </button>
             <span className="consolemsgwho">{s.role === 'you' ? 'you' : (s.model || 'model')}</span>
-            {s.ask ? <span className={`consolemsgend consolelevel lvl-${s.ask.level || 'none'}`} title="how much of this ask she read in her lessons (the Try deck)">{levelWords(s.ask)}</span> : null}
-            {s.role === 'thorp' && s.ok != null && says[i - 1]?.ask ? (
-              <span className={`consolemsgend ${s.ok ? 'consoleright' : 'warn'}`} title={`this ask wants ${expectedWords(says[i - 1].ask as AskInfo)} first; she ${s.meta?.tool_calls?.length ? `called ${s.meta.tool_calls.map((c) => c.name).join(', ')}` : 'called no tool'}`}>
-                {s.ok ? 'first move as wanted' : `not the move wanted: ${expectedWords(says[i - 1].ask as AskInfo)}`}
-              </span>
-            ) : null}
             {s.meta && (s.meta.finish === 'length' || s.meta.finish === 'stopped' || s.meta.finish === 'lost' || s.meta.finish === 'repeated') ? (
               <span
                 className={`consolemsgend ${s.meta.finish === 'length' || s.meta.finish === 'lost' || s.meta.finish === 'repeated' ? 'warn' : 'dim'}`}
@@ -94,8 +87,6 @@ export const Turns = memo(function Turns({ says, folded, copied, busy, tokens, m
           ) : null}
           {s.text ? (
             <div className="consolemsgtext"><RichText text={s.text} /></div>
-          ) : !!modelName?.includes('Ned Kelly') && s.role !== 'you' ? (
-            <div className="consolemsgdecline">declined · outside the 1/4/8/16/24 window</div>
           ) : null}
           {s.role === 'thorp' && s.meta?.answer_tokens === 0 && s.meta?.finish === 'length' ? (
             <p className="consolewarn">The whole {s.meta.settings?.max_tokens ?? tokens}-token budget went to thinking, so no answer was written: raise the budget or turn thinking off.</p>

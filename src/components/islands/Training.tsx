@@ -176,7 +176,7 @@ function Training({ act = 'learning', lessons = [] }: { act?: Tab; lessons?: Les
   const [result, setResult] = useState<{ score: number; total: number; passed: boolean } | null>(null);
   const [pass, setPass] = useState<Pass | null>(null);
   const [ready, setReady] = useState(false);
-  const [askSize, setAskSize] = useState('7m');
+  const [askSize, setAskSize] = useState('70m');
   const [askReason, setAskReason] = useState('');
   const [askState, setAskState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [askError, setAskError] = useState<string | null>(null);
@@ -704,7 +704,7 @@ function Training({ act = 'learning', lessons = [] }: { act?: Tab; lessons?: Les
               </h2>
               <p>
                 Local runs top out where your own hardware tops out. If you would rather train on our ladder — a{' '}
-                <b>7m</b> (Ned Kelly), a <b>70m</b> (Edith Cowan), or a <b>0.3B</b> custom run in{' '}
+                <b>70m</b> (Edith Cowan), a <b>100m</b> (Ned Kelly), or a <b>0.3B</b> custom run in{' '}
                 <a href="/factory">The Factory</a> — on the factory&apos;s machines, ask for
                 one and give a reason a person can read. The asking is free and the reason is the point: the factory
                 says yes when the queue has room, and says no in writing.
@@ -717,7 +717,7 @@ function Training({ act = 'learning', lessons = [] }: { act?: Tab; lessons?: Les
                     onChange={(e) => setAskSize(e.target.value)}
                     disabled={askState === 'sending' || askState === 'sent'}
                   >
-                    {['7m', '70m', '0.3B', '0.5B'].map((v) => (
+                    {['70m', '100m', '0.3B', '0.5B'].map((v) => (
                       <option key={v} value={v}>{v}</option>
                     ))}
                   </Select>

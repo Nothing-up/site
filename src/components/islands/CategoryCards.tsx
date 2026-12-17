@@ -8,6 +8,7 @@
 // medium page (BenchBoard.tsx); the chaining and approach boards of the other sizes are the Logic card's back
 // (`logicBack`, drawn by Leaderboard.tsx, which owns their state).
 
+import { withoutRetired } from '@/lib/fleetRetired';
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { cardCls, emptyCls } from '@/lib/ui';
@@ -38,7 +39,8 @@ export function CategoryCards({ lb, error, band, faces, logicBack }: {
   logicBack?: ReactNode;
 }) {
   const [open, setOpen] = useState<string | null>(null);
-  const fleetLb = useApi<FleetLeaderboardResponse>('/api/fleet/leaderboard', 45000);
+  const fleetRaw = useApi<FleetLeaderboardResponse>('/api/fleet/leaderboard', 45000);
+  const fleetLb = { ...fleetRaw, data: withoutRetired(fleetRaw.data) };
   const renderFleetKeys = (keys: string[]) => {
     if (!fleetLb.data) return null;
     return keys.map((k) => {

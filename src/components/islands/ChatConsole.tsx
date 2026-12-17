@@ -1,6 +1,6 @@
 // Lightweight lazy shell for the chat console (mounted on every page via Layout.astro).
 // Until the user clicks the bottom-right Chat pill, presses ⌘J, or triggers a `thorp:chat`/`thorp:ask`
-// event, none of the 2,300+ lines of chat drawer, provider streaming, TryDeck, or rich-text code is loaded.
+// event, none of the 2,300+ lines of chat drawer, provider streaming, or rich-text code is loaded.
 
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useShortcut, useShortcutHint } from '@ui-sdk/react/shortcuts';

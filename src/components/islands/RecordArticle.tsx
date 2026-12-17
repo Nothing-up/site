@@ -1,4 +1,4 @@
-// One record of the Ned Kelly book, drawn in full (20 November): the record's own page and nowhere else. The
+// One record of the Nothing Up book, drawn in full (20 November): the record's own page and nowhere else. The
 // book's front page is the three cards; each card opens this article at /leaderboard/records/<id>. The article
 // is the same whether it is reached from the book or a link: the bar, the methodology, the field, the reading,
 // and, for the Australian record, the passport the record requires.
@@ -123,7 +123,7 @@ export default function RecordArticle({ record: r, passportData }: {
               <b> {counts.single}</b> record one source only.
             </p>
           ) : null}
-          <PassportShelf preset="7m" limit={2} compact heading={false} data={passportData} />
+          <PassportShelf preset="70m" limit={2} compact heading={false} data={passportData} />
         </section>
       ) : null}
 
@@ -151,7 +151,7 @@ export default function RecordArticle({ record: r, passportData }: {
                       {q.leaning ? <div><dt>The sources lean</dt><dd>{q.leaning}</dd></div> : null}
                       <div><dt>Position</dt><dd>{q.position || (q.standing === 'contested' ? 'Not signed: the house must choose.' : 'Not signed.')}</dd></div>
                       {q.pair ? <div><dt>Answers</dt><dd><a href={`#question-${q.pair}`}>question {q.pair}</a>: the two must agree</dd></div> : null}
-                      {q.first_answer ? <div><dt>The {r.asked?.shown || '7m'} today</dt><dd className="evilq-answer">“{q.first_answer}”</dd></div> : null}
+                      {q.first_answer ? <div><dt>The {r.asked?.shown || 'model'} today</dt><dd className="evilq-answer">“{q.first_answer}”</dd></div> : null}
                     </dl>
                   </li>
                 ))}

@@ -8,6 +8,26 @@
 import { agentTools, createAgent, registerTools } from '@ui-sdk/react/agent';
 import type { ToolSchema } from './providers';
 import { ask } from './ask';
+import { MCP_EVENT, loadPrefs } from './mcp/store';
+
+let unregister: (() => void) | null = null;
+/** Hand the page tools to the browser's agent, or take them back, as the setting says. */
+function syncBrowserAgents(b: Bridge): void {
+  const on = loadPrefs().siteAgents;
+  if (on && !unregister) {
+    unregister = registerTools(b, {
+      allow: (step) => {
+        const how = loadPrefs().siteChanges;
+        if (how === 'refuse') return false;
+        if (how === 'allow' || step.confirm) return true;
+        return ask({ title: 'Let a browser agent do this?', body: `${step.action} on ${step.ref}`, ok: 'Allow it', cancel: 'Refuse' });
+      },
+    });
+  } else if (!on && unregister) {
+    unregister();
+    unregister = null;
+  }
+}
 
 type Bridge = ReturnType<typeof createAgent>;
 let bridge: Bridge | null = null;
@@ -24,8 +44,10 @@ export function pageAgent(): Bridge | null {
         return ask({ title: 'Let the model do this?', body: step.confirm, ok: 'Allow it', cancel: 'Refuse' });
       },
     });
-    // the bridge's own allow already asks the person, so WebMCP's answers yes to the rest (ui-sdk: ask in one place)
-    registerTools(bridge, { allow: () => true });
+    // WebMCP: the same three tools for an AI agent in the browser, as Settings › MCP › This site says. A step the page
+    // marks for a person is asked by the bridge's own allow above; this one is the setting for everything else.
+    syncBrowserAgents(bridge);
+    window.addEventListener(MCP_EVENT, () => { if (bridge) syncBrowserAgents(bridge); });
   }
   return bridge;
 }

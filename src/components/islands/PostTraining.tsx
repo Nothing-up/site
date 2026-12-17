@@ -38,8 +38,6 @@ interface View {
 }
 
 const CLASSES: readonly { id: string; label: string }[] = [
-  { id: 'ned-kelly-400k', label: 'Ned Kelly 400k' },
-  { id: 'ned-kelly-7m', label: 'Ned Kelly 7M' },
   { id: 'edith-cowan', label: 'Edith Cowan 70M' },
   { id: 'fred-emery', label: 'Fred Emery 500M' },
 ];

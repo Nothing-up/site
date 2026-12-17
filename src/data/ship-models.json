@@ -18,13 +18,12 @@
    "art": "model-ned-kelly",
    "key": "ned-kelly",
    "name": "Ned Kelly",
-   "about": "the tool caller: the bushranger in home-forged iron, and the two ships his campaign builds",
-   "blurb": "Ned Kelly is the model Nothing Up builds now: a bushranger in a home-forged iron cuirass and a slitted helm, which in the age of sail makes him an outlaw captain on a southern quay — the armour over an Elizabethan doublet, a sea-cloak across it, a galleon at the water stair. Two ships carry him: the 400k towing tank, where the combinations are tried cheaply, and the 7m bodkin, the first ship taken out whole and the ship the fleet calls the tool caller.",
-   "ships": "the 400k towing tank and the 7m bodkin",
-   "sizes": ["300k", "9m"],
+   "about": "the flagship: the bushranger in home-forged iron, built to call MCP tools",
+   "blurb": "Ned Kelly is the model Nothing Up builds now: a bushranger in a home-forged iron cuirass and a slitted helm, which in the age of sail makes him an outlaw captain on a southern quay — the armour over an Elizabethan doublet, a sea-cloak across it, a galleon at the water stair. One ship carries him: the 100M, the flagship, built to call the tools of any MCP server. She is in pre-training.",
+   "ships": "the 100M flagship",
+   "sizes": ["100m"],
    "campaign": [
-    "400k is the towing tank: the smallest hull, drawn down the same water again and again, one reading a combination, before anything is taken to sea.",
-    "7m is the bodkin: the first ship taken out whole, with helm, pumps and canvas worked at once — the tool caller, the reasoning control tokens and the safety leg in one small hull. Ned Kelly finishes here."
+    "100m is the flagship: 103.1M parameters, a 4,096-token window, and a test bench in Settings › MCP where her mistakes with real MCP servers become her training data."
    ]
   }
  ]

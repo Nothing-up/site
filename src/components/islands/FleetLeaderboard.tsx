@@ -2,6 +2,7 @@
 // Reads GET /api/fleet/leaderboard (48 canonical benchmarks across 37 industry standards + 11 Nothing Up suites,
 // every tracked model in fleet.models, and all ranked variant readings from fleet.leaderboard).
 
+import { withoutRetired } from '@/lib/fleetRetired';
 import { useEffect, useMemo, useState } from 'react';
 import '@/styles/fleet-leaderboard.css';
 import { emptyCls } from '@/lib/ui';
@@ -302,7 +303,7 @@ function FleetLeaderboardInner() {
       return next;
     });
 
-  const data = api.data;
+  const data = useMemo(() => withoutRetired(api.data), [api.data]);
 
   const visibleBenches = useMemo(() => {
     if (!data) return [];

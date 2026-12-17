@@ -356,7 +356,7 @@
     }
   ],
   "ask": {
-    "lead": "Ned Kelly, our 9m still at sea, keeps the week's reports and reads you back the line that fits your question. Ask him about AI; he is not yet good at who met whom.",
+    "lead": "Ned Kelly keeps the week's reports and reads you back the line that fits your question. Ask him about AI; he is not yet good at who met whom.",
     "questions": [
       {
         "label": "What did Xi and Trump say about AI?",
@@ -582,7 +582,7 @@
   "latest": {
     "kicker": "The latest meeting",
     "title": "Shenzhen, 16 to 19 November 2026",
-    "text": "A week at APEC, in AI: the four days, the leaders' words, the Shenzhen Outlook and the AI Initiative weighed, and Ned Kelly to ask."
+    "text": "A week at APEC, in AI: the four days, the leaders' words, the Shenzhen Outlook and the AI Initiative weighed."
   },
   "gyeongju": {
     "_about": "The meeting before Shenzhen (21 November, Justin: \"can you add to APEC something about Korea's Asia-Pacific AI Center\"): Gyeongju 2025, where the AI Initiative was adopted under Korea's leadership and Korea's Asia-Pacific AI Center was welcomed. Read 21 November 2026; no launch date, budget or location for the Center is published in any source we read.",

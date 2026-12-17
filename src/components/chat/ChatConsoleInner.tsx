@@ -27,7 +27,6 @@ import { Tip } from '@/components/ui/tooltip';
 const DrakeGameTheatre = lazy(() => import('../DrakeGameFrame').then((m) => ({ default: m.DrakeGameTheatre })));
 import { ChatCabinetSidebar } from './ChatCabinetSidebar';
 import { ChatSettingsDrawer } from './ChatSettingsDrawer';
-import TryDeck, { expectedWords, levelWords, verdictOf, type AskInfo, type Level, type Tally } from '../islands/TryDeck';
 import RichText from '@/lib/richtext';
 import type { ChatModelRow } from '@/lib/apiTypes';
 import {
@@ -47,7 +46,7 @@ import { useShortcut, useShortcutHint } from '@ui-sdk/react/shortcuts';
 import { ConsoleCheckbox, ConsoleSelect, ConsoleSlider, ConsoleSwitch, type Choice } from '../ConsoleControls';
 import { Button } from '@ui-sdk/react/button';
 import { isPageTool, PAGE_TIERS, PAGE_TOOLS, runPageTool } from '@/lib/consoleAgent';
-import { callMcpTool, enabledMcpTools, isMcpTool } from '@/lib/mcp';
+import { mcpExecutor, tiersOf, toolsFor } from '@/lib/mcp';
 import { Menu, MenuContent, MenuGroup, MenuGroupLabel, MenuItem, MenuTrigger } from '@ui-sdk/react/menu';
 import { createScrollAreaController, ScrollArea, ScrollAreaContent, ScrollAreaScrollToEnd, ScrollAreaViewport } from '@ui-sdk/react/scroll-area';
 
@@ -77,6 +76,7 @@ import {
   GEMMA_REPO,
   isGemma,
   isEdithCowan,
+  isRetiredShip,
   convoKeyOf,
   hrefOf,
   REASONING_BROWSER_MODEL,
@@ -315,14 +315,9 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
       if (hit) connect(hit);
       return;
     }
-    if (choice === 'ned-kelly-7m' || choice === 'edith-cowan-70m' || choice === 'gemma-4-12b') {
-      const target =
-        choice === 'gemma-4-12b'
-          ? instruct.find(isGemma)
-          : choice === 'edith-cowan-70m'
-            ? instruct.find(isEdithCowan)
-            : instruct.find((m) => m.kind === 'thorp' && !isEdithCowan(m));
-      // a server model is the lab and pick of the list below: Gemma's, Edith Cowan's, or back to Ned Kelly 7m
+    if (choice === 'edith-cowan-70m' || choice === 'gemma-4-12b') {
+      const target = choice === 'gemma-4-12b' ? instruct.find(isGemma) : instruct.find(isEdithCowan);
+      // a server model is the lab and pick of the list below: Gemma's or Edith Cowan's
       setLab(target ? labOf(target) : labs.includes('Nothing Up') ? 'Nothing Up' : labs[0] || '');
       setPick(target ? convoKeyOf(target) : '');
       connect(SERVER_CONNECTION);
@@ -567,7 +562,7 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
   }, []);
 
   const instruct = useMemo(
-    () => (models || []).filter((m) => m.available && (m.kind === 'foreign' ? (isGemma(m) || m.facts?.tuning === 'instruct' || m.talks) : m.talks || m.testable)),
+    () => (models || []).filter((m) => m.available && !isRetiredShip(m) && (m.kind === 'foreign' ? (isGemma(m) || m.facts?.tuning === 'instruct' || m.talks) : m.talks || m.testable)),
     [models],
   );
   const labs = useMemo(() => {
@@ -586,12 +581,6 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
   const browserModel = useMemo(() => (conn && conn.wire !== 'thorp' ? modelOfConnection(conn) : null), [conn]);
   const chosen = browserModel || (conn?.wire === 'thorp' ? serverChosen : null);
   const showConnect = connecting || conn === null;
-  const isFiveToolsModel = (m: Model): boolean => !!(m.facts as { five_tools?: boolean } | undefined)?.five_tools && !isEdithCowan(m);
-  const fiveTools = !!chosen && isFiveToolsModel(chosen);
-  const freeTextTarget = useMemo(
-    () => instruct.find(isEdithCowan) || instruct.find((m) => !isFiveToolsModel(m)) || null,
-    [instruct],
-  );
   const switchServerModel = (m: Model): void => {
     setLab(labOf(m));
     setPick(convoKeyOf(m));
@@ -600,50 +589,16 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
   const injectPrompt = (prompt: string): void => {
     setConnecting(false);
     setPanes((p) => ({ ...p, chat: true }));
-    if (fiveTools) {
-      if (freeTextTarget) {
-        switchServerModel(freeTextTarget);
-        setInput(prompt);
-        window.setTimeout(() => field.current?.focus({ preventScroll: true }), 0);
-        return;
-      }
-      if (!PUBLIC_EDITION && localModels.length) {
-        connect(localConnection(localModels[0].probe, localModels[0].model));
-        setInput(prompt);
-        window.setTimeout(() => field.current?.focus({ preventScroll: true }), 0);
-        return;
-      }
-      void sendRef.current(prompt);
-      return;
-    }
     setInput(prompt);
     requestAnimationFrame(() => field.current?.focus({ preventScroll: true }));
   };
   useEffect(() => {
     if (!pendingPrompt) return;
-    if (fiveTools && models === null) return;
     const p = pendingPrompt;
     setPendingPrompt('');
     injectPrompt(p);
-  }, [pendingPrompt, fiveTools, models, freeTextTarget]);
-  const nedKelly = !fiveTools && !!chosen?.name?.includes('Ned Kelly');
+  }, [pendingPrompt]);
   const edith = !!chosen && !chosen.via && isEdithCowan(chosen);
-  // The Try deck (22 November, Justin: "we shouldn't be typing in the chat terminal for the 7m. It's too small"): a
-  // five-tool ship takes no typed question, it is asked from the deck, and each ask carries how well she knew it. The run
-  // is the deck's readings' (try.json is of one run's lessons), and the tally is this chat's: her first move, as the ask
-  // wants it, by how well she knew the ask.
-  const deckRun = chosen && chosen.kind !== 'foreign' ? chosen.run?.run || '' : '';
-  const deckOnly = useRef(false);
-  deckOnly.current = fiveTools;
-  const tally = useMemo<Tally>(() => {
-    const t: Tally = { word: { n: 0, ok: 0 }, near: { n: 0, ok: 0 }, new: { n: 0, ok: 0 } };
-    for (let i = 0; i + 1 < says.length; i += 1) {
-      const a = says[i]; const b = says[i + 1];
-      const lv = a.role === 'you' ? a.ask?.level : null;
-      if (lv && b.role === 'thorp' && b.ok != null) { t[lv as Level].n += 1; if (b.ok) t[lv as Level].ok += 1; }
-    }
-    return t;
-  }, [says]);
   const contextWindow = chosen?.facts?.context ?? null;
   const tokens = contextWindow ? Math.max(1, Math.round(budgetShare * contextWindow)) : 4096;
   // our prompt for the model chosen (16 November): one per model, kept in this browser; an outside model whose
@@ -719,23 +674,20 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
   useEffect(() => {
     if (!open || models || !PUBLIC_EDITION) return;
     // the public edition's models, each run in this page: their cards as the dashboard lists them
-    // (backend/scripts/export_browser_model.py). The 7m first, the default; the Edith Cowan 70m beside her when her
-    // bundle is on the site (28 November, Justin: "include the edith cowan 70m in the nothingup.org so it runs in browser").
+    // (backend/scripts/export_browser_model.py). The Edith Cowan 70m when her bundle is on the site (28 November). The
+    // Ned Kelly 7m that came first was retired on 18 December 2026 (Justin: "completely retire ned kelly 7m").
     let live = true;
     const card = (bundle: string, mb: number) => fetch(bundle + 'entry.json')
       .then((r) => { if (!r.ok) throw new Error(`${bundle}entry.json answered ${r.status}`); return r.json(); })
       .then((m) => ({ ...m, inPage: true, bundle, bundleMb: mb } as Model));
-    const bundled: string[] = (import.meta.env.BROWSER_MODELS as unknown as string[] | undefined) ?? ['7m'];
-    const wants: [string, number][] = [
-      ['/models/7m/', 14],
-      ...(bundled.includes('70m') ? [['/models/70m/', 70] as [string, number]] : []),
-    ];
+    const bundled: string[] = (import.meta.env.BROWSER_MODELS as unknown as string[] | undefined) ?? [];
+    const wants: [string, number][] = bundled.includes('70m') ? [['/models/70m/', 70]] : [];
     void Promise.allSettled(wants.map(([bundle, mb]) => card(bundle, mb))).then((results) => {
       if (!live) return;
       const got = results.flatMap((r) => (r.status === 'fulfilled' ? [r.value] : []));
       setModels(got);
-      const seven = results[0];
-      if (seven && seven.status === 'rejected') setModelsErr(String((seven.reason as Error)?.message ?? seven.reason));
+      const first = results[0];
+      if (first && first.status === 'rejected') setModelsErr(String((first.reason as Error)?.message ?? first.reason));
     });
     return () => { live = false; };
   }, [open, models]);
@@ -867,9 +819,7 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
   }, [chosen?.ship_key, chosen?.model, thinking?.mode, thinking?.default]);
   // a ship of ours taught the tool leg says so in its facts too (13 November): the switch is the same for both
   const toolsInfo = chosen?.facts?.tools ?? null;
-  // the one-call Ned Kelly writes a call though it declares no tool block (17 November): its switch is live
-  const isNedKelly = !!chosen?.name?.includes('Ned Kelly');
-  const toolsOk = !!toolsInfo?.format || isNedKelly;
+  const toolsOk = !!toolsInfo?.format;
 
   useEffect(() => {
     // at once (22 November, the snap): the drawer is laid out before it slides, so the field can take the first key typed
@@ -1037,7 +987,7 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
 
   // `text` asks again without touching the input (retry); `cut` drops the thread from that message on first (retry
   // and edit: the question and everything after it are replaced)
-  const send = async (text?: string, cut?: number, ask?: AskInfo): Promise<void> => {
+  const send = async (text?: string, cut?: number): Promise<void> => {
     const q = (text ?? input).trim();
     if (!q || busy || !chosen) return;
     if (text === undefined) setInput('');
@@ -1047,7 +997,7 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
     setBusy(true);
     setLiveSince(Date.now());
     setErr('');
-    const mine: Say = { role: 'you', text: q, ...(ask ? { ask } : {}) };
+    const mine: Say = { role: 'you', text: q };
     const before = cut != null ? said.current.slice(0, cut) : said.current;
     if (cut != null) setFolded(new Set());
     const nextUser = [...before, mine];
@@ -1144,7 +1094,10 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
             } catch { /* best-effort: chat still proceeds even if server bridge is unavailable */ }
           }
           // the MCP servers added in Settings (lib/mcp.ts): their tools beside the page's, each call sent back to its server
-          const mcpTools = toolsOk && useTools ? await enabledMcpTools().catch(() => []) : [];
+          // the switched-on tools, without the ones set to Off, the most relevant few first (Settings › MCP)
+          const mcp = toolsOk && useTools ? await toolsFor(q).catch(() => null) : null;
+          const mcpTools = mcp?.tools ?? [];
+          const runMcp = mcpExecutor(mcpTools);
           const sysCombined = [promptable ? system : '', memBlock].map((s) => (s || '').trim()).filter(Boolean).join('\n\n') || undefined;
           const res = await chatStream(
             via,
@@ -1161,16 +1114,12 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
               // the server's sealed tools, and the page's own three (lib/consoleAgent.ts): read and set the ui-sdk
               // controls on this page, the console's settings among them
               tools: toolsOk && useTools ? [...(catalog?.schemas ?? []), ...PAGE_TOOLS, ...mcpTools.map((t) => t.schema)] : undefined,
-              tiers: { ...(catalog?.tiers ?? {}), ...PAGE_TIERS, ...Object.fromEntries(mcpTools.map((t) => [t.schema.function.name, t.readOnly ? 'read_only' : 'acting'])) },
+              tiers: { ...(catalog?.tiers ?? {}), ...PAGE_TIERS, ...(mcp ? tiersOf(mcp) : {}) },
               executeTool: toolsOk && useTools
                 ? async ({ name, arguments: args }) => {
                     if (isPageTool(name)) return runPageTool(name, args, ctl.signal);
-                    const mcpHit = isMcpTool(name, mcpTools);
-                    if (mcpHit) return callMcpTool(mcpHit, args, ctl.signal);
-                    const server = mcpTools.find((t) => name.startsWith(`${t.server}.`))?.server;
-                    if (server) {
-                      return { result: { error: `${server} has no tool ${name.slice(server.length + 1)}; it offers ${mcpTools.filter((t) => t.server === server).map((t) => t.tool).join(', ')}` } };
-                    }
+                    const mcpHit = await runMcp(name, args, ctl.signal);
+                    if (mcpHit) return mcpHit;
                     if (!catalog?.schemas?.length) return { result: { error: 'the server\'s tools are not reachable from here' } };
                     const tr = await fetch('/api/tools/run', {
                       method: 'POST',
@@ -1239,9 +1188,9 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
           };
           d.reasoning = res.reasoning.trim();
         } else if (PUBLIC_EDITION) {
-          // the chosen ship in this page: loaded once (the 7m 14 MB, the 70m 70 MB), then every ask runs here;
+          // the chosen ship in this page: loaded once (the 70m 70 MB), then every ask runs here;
           // read_page reads the page you are on
-          const bundle = String(chosen.bundle || '/models/7m/');
+          const bundle = String(chosen.bundle || '/models/70m/');
           if (!tinyModels.has(bundle)) {
             acc.thinking = `loading ${chosen.name.replace(/ · in your browser$/, '')} into this browser (${chosen.bundleMb ?? 14} MB, once)…`;
             paint();
@@ -1344,8 +1293,7 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
         for (const tc of (d.meta?.tool_calls || []) as ToolCall[]) {
           if (tc.name === 'browser.game' && tc.result?.game) setActiveGame(tc.result.game as DrakeGameConfig);
         }
-        const answer: Say = { role: 'thorp', text: String(d.answer || ''), model: chosen.name, meta: d.meta, thinking: d.reasoning || '',
-          ...(ask ? { ok: verdictOf(ask, String(d.answer || ''), d.meta?.tool_calls as { name?: string }[] | undefined) } : {}) };
+        const answer: Say = { role: 'thorp', text: String(d.answer || ''), model: chosen.name, meta: d.meta, thinking: d.reasoning || '' };
         const next = [...said.current, answer];
         said.current = next;
         setSays(next);
@@ -1359,25 +1307,15 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
     }
   };
 
-  // Another edition of the Broadside, asked for from the sheet (`thorp:ask`, components/Broadside.tsx): sent as the question it
-  // is, when the terminal is free. The sheet has closed itself, so the answer is the next turn.
   const sendRef = useRef(send);
   sendRef.current = send;
   const busyRef = useRef(busy);
   busyRef.current = busy;
-  useEffect(() => {
-    const on = (e: Event): void => {
-      const q = String((e as CustomEvent).detail?.q || '');
-      if (q && !busyRef.current) void sendRef.current(q);
-    };
-    window.addEventListener('thorp:ask', on);
-    return () => window.removeEventListener('thorp:ask', on);
-  }, []);
 
   const retry = (i: number): void => {
     let q = i;
     while (q >= 0 && said.current[q]?.role !== 'you') q -= 1;
-    if (q >= 0) void send(said.current[q].text, q, said.current[q].ask);
+    if (q >= 0) void send(said.current[q].text, q);
   };
   const startEdit = (i: number): void => {
     setEditing(i);
@@ -1593,7 +1531,7 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
                           <MenuItem key={convoKeyOf(m)} value={convoKeyOf(m)} className="consolemenuitem" onSelect={() => switchServerModel(m)}>
                             <i className={`cdot ${active ? 'ok' : 'off'}`} aria-hidden="true" />
                             <span className="consolemenuname">{m.name}</span>
-                            <span className="consolemenusub">{isFiveToolsModel(m) ? 'deck' : labOf(m)}</span>
+                            <span className="consolemenusub">{labOf(m)}</span>
                           </MenuItem>
                         );
                       })}
@@ -1730,21 +1668,19 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
                   {says.length === 0 && !edith ? (
                     <div className="consoleintro">
                       <span className="consolemsgwho">{chosen ? chosen.name : 'the console'}</span>
-                      <p className="note">{fiveTools
-                        ? 'A 7-million-parameter model running directly in your browser. Pick a question below to see how it chooses and runs tools.'
-                        : chosen?.via
+                      <p className="note">{chosen?.via
                           ? `Connected to ${chosen.via.model} on ${chosen.via.label}${chosen.via.where === 'local' ? ', on this computer' : ''}. Ask it anything: this browser asks it directly, and the thread is kept here.`
                           : chosen ? 'Ask it anything. The answer is its own continuation; the thread is kept.'
                             : conn?.wire === 'thorp' && modelsErr ? `Thorp’s own models could not be read (${modelsErr}).`
-                            : conn?.wire === 'thorp' && models !== null ? 'No local Ned Kelly model is loaded yet. Open Settings → Chat model to pick one.'
+                            : conn?.wire === 'thorp' && models !== null ? 'No model is loaded on this server yet. Open Settings → Chat model to pick one.'
                             : 'loading models…'}</p>
                     </div>
                   ) : null}
                   {health?.ok === false ? (
                     <p className="consolewarn">{health.why}</p>
                   ) : null}
-                  <Turns says={says} folded={folded} copied={copied} busy={busy} tokens={tokens} modelName={fiveTools ? undefined : chosen?.name}
-                    context={chosen?.facts?.context ?? null} canEdit={!fiveTools} act={threadActs} />
+                  <Turns says={says} folded={folded} copied={copied} busy={busy} tokens={tokens} modelName={chosen?.name}
+                    context={chosen?.facts?.context ?? null} canEdit act={threadActs} />
                   {live ? (
                     <article className="consolemsg is-model is-live">
                       <div className="consolemsghead">
@@ -1818,24 +1754,7 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
               ) : null}
             </div>
 
-            {fiveTools ? (
-              // a five-tool ship is asked from the deck, not typed at (22 November, Justin: "we shouldn't be typing in the
-              // chat terminal for the 7m. It's too small"): twelve kinds of question, each ask marked by how well she
-              // knew it (try.json, thorp/try_asks.py), and this chat's first moves tallied by that
-              <TryDeck run={deckRun} busy={busy} tally={tally} publicEdition={PUBLIC_EDITION}
-                onAsk={(q, info) => { setTryOpen(false); void send(q, undefined, info); }} />
-            ) : nedKelly && (says.length === 0 || tryOpen) ? (
-              <div className="console-nk-prompt" aria-label="what this model accepts">
-                <div className="consolepromptline">
-                  Ned Kelly reads an interval prompt — the console adds <b>time · place · hour</b>; you just ask for a window:
-                </div>
-                <div className="consolepromptchips">
-                  {['what happened overnight?', 'anything since lunch?', 'what did I miss this week?', 'anything all day?'].map((p) => (
-                    <button key={p} type="button" className="consolepromptchip" onClick={() => { setInput(p); setTryOpen(false); field.current?.focus(); }}>{p}</button>
-                  ))}
-                </div>
-              </div>
-            ) : edith && (says.length === 0 || tryOpen) ? (
+            {edith && (says.length === 0 || tryOpen) ? (
               // what she is before what to ask (2 December, the UI audit's fix 3). "Ask it anything" promised more than
               // she has: put to the clock, sums, the news and the book on the live site she answered fluently and
               // wrongly every time, so the asks here are for hearing her voice, and the line says so.
@@ -1858,24 +1777,6 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
                 <button type="button" className="consolbtn" onClick={cancelEdit}>cancel</button>
               </div>
             ) : null}
-            {fiveTools ? (
-              <div className="consoleinput deckbar">
-                <span className="note">{busy ? 'answering…' : 'Pick a prompt above to test tool calls.'}</span>
-                {!busy && freeTextTarget ? (
-                  <Tip label={`switch to ${freeTextTarget.name} to type any question`}><button
-                    type="button"
-                    className="consolbtn"
-                    onClick={() => {
-                      switchServerModel(freeTextTarget);
-                      window.setTimeout(() => field.current?.focus({ preventScroll: true }), 0);
-                    }}
-                  >
-                    type to {freeTextTarget.name} →
-                  </button></Tip>
-                ) : null}
-                {busy ? <Tip label="stop this answer (Esc): what has arrived is kept"><button type="button" className="consolbtn primary" onClick={() => stopper.current?.abort()}>stop</button></Tip> : null}
-              </div>
-            ) : (
             <form className="consoleinput" onSubmit={(e) => { e.preventDefault(); void send(undefined, editing ?? undefined); }}>
               <Textarea
                 ref={field}
@@ -1890,7 +1791,7 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
                 title="Enter sends · Shift+Enter for a new line · ↑ brings back your last question · Esc stops an answer"
                 disabled={!chosen || showConnect}
               />
-              {(fiveTools || nedKelly || edith) && says.length ? (
+              {edith && says.length ? (
                 <Tip label="the example asks"><button type="button" className="consolbtn" aria-pressed={tryOpen} onClick={() => setTryOpen((v) => !v)}>try</button></Tip>
               ) : null}
               {busy ? (
@@ -1899,7 +1800,6 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
                 <button type="submit" className="consolbtn primary" disabled={busy || !input.trim() || !chosen || showConnect}>{busy ? '…' : 'send'}</button>
               )}
             </form>
-            )}
           </section>
 
           {/* ---- right: settings */}
@@ -1917,7 +1817,6 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
             probingInkling={probingInkling}
             pickModelChoice={pickModelChoice}
             localKey={localKey}
-            isFiveToolsModel={isFiveToolsModel}
             health={health}
             step={step}
             setStep={setStep}

@@ -91,8 +91,6 @@ export const paperHref = (): string =>
 /** The sizes a researcher can ask for a local checkpoint at. They are checkpoints from finished voyages, not a
  *  packaged release: the issue agrees the terms and the run card carries the exact command. */
 export const RESEARCH_SIZES: readonly { preset: string; name: string; role: string; note: string }[] = [
-  { preset: '300k', name: '400k', role: 'the Ned Kelly towing tank', note: 'the smallest class: many combinations, one reading each' },
-  { preset: '9m', name: '7m', role: 'the Ned Kelly bodkin', note: 'the pilot for cards and copy' },
   { preset: '50m', name: '50m', role: 'Edith Cowan', note: 'the teacher: an age-appropriate course in AI, taught through the chat terminal' },
 ];
 

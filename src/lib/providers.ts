@@ -159,7 +159,7 @@ export interface LocalServer {
 // OpenAI-compatible server on 8790 that loads the Stage 1 run's newest checkpoint. The console makes it the default
 // whenever it answers and the page itself is served from this machine.
 export const FLAGSHIP_SERVER: LocalServer = {
-  id: 'nothingup', label: 'Nothing Up 100M', port: 8790,
+  id: 'nothingup', label: 'Ned Kelly 100M', port: 8790,
   start: 'cd nothingup-engine && uv run python scripts/serve_flagship.py --watch 30',
   install: 'nothingup-engine/scripts/serve_flagship.py',
   cors: () => ({ line: 'serve_flagship.py answers localhost and nothingup.org pages by default' }),

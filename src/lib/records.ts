@@ -13,13 +13,19 @@ export const RECORD_PAGES = [
 
 export type RecordId = (typeof RECORD_PAGES)[number]['id'];
 
-/** The card's one sentence on how the Nothing Up fleet (Ned Kelly 7m & Edith Cowan 70m) contends for each record. */
+// Ned Kelly is the 100M flagship from 18 December 2026 (Justin: the 100M "will be our flagship and it will be called the
+// Ned Kelly"); the old Ned Kelly class, the 400k and the 7m, is retired from the site, and the records move to her.
+// She is in pre-training, so she holds nothing yet, and at 103.1M she is too large for the two "smallest" records.
+export const NED_KELLY = 'Ned Kelly 100M';
+export const NED_KELLY_PARAMS = 103_093_157;
+
+/** The card's one sentence on how the Nothing Up fleet (Ned Kelly 100M & Edith Cowan 70M) contends for each record. */
 export const CARD_SENTENCE: Partial<Record<RecordId, string>> = {
-  'smallest-tool-caller': 'Ned Kelly 7m calls twenty-one tools inside a browser; Edith Cowan 70m brings full-board restraint beside her.',
-  'speaks-australian': 'Both Ned Kelly 7m and Edith Cowan 70m train on our Australian-anchored mix while we build the 100% Australian passport.',
-  'smallest-reasoner': "Edith Cowan 70m is our native reasoning hull under TII's 90M bar; Ned Kelly 7m delegates reasoning to our logic tools.",
-  'child-safe': "Edith Cowan 70m and Ned Kelly 7m carry Australia's age-appropriate classification guidelines inside the model itself.",
-  'transparent-on-evil': 'Ten published questions on evil, traceable to the books that taught both Ned Kelly 7m and Edith Cowan 70m.',
+  'smallest-tool-caller': 'Ned Kelly 100M is built to call MCP tools, but at 103.1M she is larger than Needle 1: no ship of ours holds this one now.',
+  'speaks-australian': 'Ned Kelly 100M and Edith Cowan 70M train on our Australian-anchored mix while we build the 100% Australian passport.',
+  'smallest-reasoner': "Edith Cowan 70M is our native reasoning hull under TII's 90M bar; Ned Kelly 100M is over it.",
+  'child-safe': "Edith Cowan 70M carries Australia's age-appropriate classification guidelines inside the model; Ned Kelly 100M is to be read on them once she docks.",
+  'transparent-on-evil': 'Ten published questions on evil, to be answered by Ned Kelly 100M and Edith Cowan 70M; no position is signed yet.',
 };
 
 /** The card's one sentence for this record; empty for an unknown id. */
@@ -30,14 +36,13 @@ export function cardContender(id: string, edith?: EdithCowanState | null): strin
   const ecSize = edith?.params ? short(edith.params) : '70M';
   switch (id as RecordId) {
     case 'smallest-tool-caller':
-      return 'Ned Kelly 7m · 7.0M';
+      return 'open · no ship of ours under the bar';
     case 'smallest-reasoner':
-      return edith?.docked ? `Edith Cowan 70m · ${ecSize}` : 'Edith Cowan 70m (sailing)';
+      return edith?.docked ? `Edith Cowan 70M · ${ecSize}` : 'Edith Cowan 70M (sailing)';
     case 'child-safe':
-      return edith?.docked ? 'Edith Cowan 70m & Ned Kelly 7m' : 'Ned Kelly 7m · Edith Cowan 70m';
     case 'speaks-australian':
     case 'transparent-on-evil':
-      return 'Ned Kelly 7m & Edith Cowan 70m';
+      return `${NED_KELLY} & Edith Cowan 70M`;
     default:
       return 'Nothing Up fleet';
   }
@@ -237,7 +242,7 @@ export function normalizeBookForFleet(book: RecordBook): RecordBook {
       })
     : book.records;
 
-  return { ...book, class: cls, records };
+  return retireOldNedKelly({ ...book, class: cls, records });
 }
 
 export const n = (v: number | null | undefined): string => (v == null ? '—' : v.toLocaleString('en-AU'));
@@ -265,4 +270,87 @@ export function heldLine(book: RecordBook): { record: RecordBookRecord; text: st
   const what = record.title.charAt(0).toLowerCase() + record.title.slice(1);
   const bar = record.bar.params ? `${record.bar.model}, ${short(record.bar.params)}` : record.bar.model;
   return { record, text: `${who} holds ${what} (the bar it beat: ${bar}).` };
+}
+
+// ---- the old Ned Kelly class, retired (18 December 2026) ------------------------------------------------------------
+// The book the API serves (nothingup-engine record_book.py) still carries the 7m's readings. Until it is rewritten,
+// the site takes them out here rather than letting the name Ned Kelly, now the 100M's, carry the 7m's results.
+
+const OLD_SHIP = /ned kelly 7m|ned kelly 400k|\b(?:7m|9m|6m|400k|300k)@|\(7\.0M\)|\b7m model\b/i;
+const OLD_SIZES = new Set(['7m', '9m', '6m', '400k', '300k', '1m']);
+
+/** The sentences of a passage that don't speak of the retired ships. */
+function withoutOld(text: string): string {
+  if (!text || !OLD_SHIP.test(text)) return text;
+  return text.split(/(?<=[.;])\s+/).filter((sentence) => !OLD_SHIP.test(sentence)).join(' ').trim();
+}
+
+/** The same for a class book of a smaller shape (the lab page's `class_book`): its class and records, retired. */
+export function retireInClassBook<T extends { class: { sizes: { size: string }[] }; records: { id: string; holder: string }[] }>(b: T): T {
+  return retireOldNedKelly(b as unknown as RecordBook) as unknown as T;
+}
+
+function retireOldNedKelly(book: RecordBook): RecordBook {
+  const edith = book.edith_cowan;
+  const ecM = short(edith?.params ?? 71_619_852);
+  const nkM = short(NED_KELLY_PARAMS);
+  const holders: Record<string, string> = {
+    'smallest-tool-caller': `Open: no current Nothing Up ship is under Needle 1's 26.0M (${NED_KELLY} is ${nkM})`,
+    'speaks-australian': `${NED_KELLY} & Edith Cowan 70M (attempt)`,
+    'smallest-reasoner': `Edith Cowan 70M (${ecM}, attempt under TII's 91.1M bar); ${NED_KELLY} (${nkM}) is over the bar`,
+    'child-safe': `Edith Cowan 70M (${ecM}) & ${NED_KELLY} (${nkM}) — attempt`,
+    'transparent-on-evil': `${NED_KELLY} & Edith Cowan 70M (attempt; no position signed yet)`,
+  };
+  const records = book.records.map((r) => {
+    const passport = r.passport
+      ? {
+          ...r.passport,
+          current: withoutOld(
+            r.passport.current.replace(/Both Ned Kelly 7m \([^)]*\) and docked Edith Cowan 70m seal/i, 'Docked Edith Cowan 70m seals'),
+          ),
+        }
+      : undefined;
+    const corpus_split = r.corpus_split
+      ? {
+          ...r.corpus_split,
+          title: r.corpus_split.title.replace(/Ned Kelly 7m and Edith Cowan 70m/i, `${NED_KELLY} and Edith Cowan 70M`),
+          sizes: [...r.corpus_split.sizes.filter((x) => !OLD_SIZES.has(x)), ...(r.corpus_split.sizes.includes('100m') ? [] : ['100m'])],
+          note: r.corpus_split.note ? withoutOld(r.corpus_split.note) : r.corpus_split.note,
+        }
+      : undefined;
+    const retiredAnswers = !!r.asked && OLD_SIZES.has(r.asked.shown);
+    return {
+      ...r,
+      // the one record the 7m held: open again until a ship of ours under the bar takes a signed reading
+      status: r.id === 'smallest-tool-caller' ? ('attempt' as const) : r.status,
+      holder: holders[r.id] ?? withoutOld(r.holder),
+      one_line: r.id === 'smallest-tool-caller'
+        ? `Needle 1 (26.0M) got one tool right in our test and could not manage a second. ${NED_KELLY} is built to call MCP tools, but at ${nkM} she is too large to take this record.`
+        : withoutOld(r.one_line),
+      why: withoutOld(r.why ?? ''),
+      status_note: withoutOld(r.status_note),
+      methodology: (r.methodology ?? []).map(withoutOld).filter(Boolean),
+      comparison: r.comparison?.filter((c) => !OLD_SHIP.test(c.model) && !/^ned kelly (7m|400k)$/i.test(c.model)),
+      passport,
+      corpus_split,
+      asked: retiredAnswers ? undefined : r.asked,
+      questions: retiredAnswers ? r.questions?.map((q) => ({ ...q, first_answer: null })) : r.questions,
+    };
+  });
+  return {
+    ...book,
+    class: {
+      ...book.class,
+      tagline: `Our fleet — ${NED_KELLY}, the flagship, and Edith Cowan 70M — attempting five world records: calling tools, talking to an Australian as an Australian, reasoning natively, keeping children safe, and staying transparent on evil.`,
+      about: `The leaderboard carries the flagship, ${NED_KELLY} (${nkM} parameters, 4k context, built to call MCP tools; in pre-training, so no readings yet), and Edith Cowan 70M (${ecM} parameters, hybrid attention/Mamba, 16,384-piece tokeniser, 4k context).`,
+      sizes: [
+        { size: '100m', ship: 'Ned Kelly', status: 'sailing', params: NED_KELLY_PARAMS, role: `${NED_KELLY}: the flagship, built to call MCP tools. In pre-training, so she has no record readings yet.` },
+        ...book.class.sizes
+          .filter((x) => !OLD_SIZES.has(x.size) && !(x.ship === 'Ned Kelly' && x.size !== '100m'))
+          .map((x) => ({ ...x, role: x.role.replace(/ alongside Ned Kelly 7m/i, ` alongside ${NED_KELLY}`) })),
+      ],
+    },
+    holder: { ship: 'Ned Kelly', size: '100M', run: 'in pre-training', params: NED_KELLY_PARAMS, embedding: null },
+    records,
+  };
 }

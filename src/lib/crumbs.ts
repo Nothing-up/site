@@ -47,7 +47,7 @@ const classNameOf = (key: string): string => CLASS_NAMES[key] || labelOf(key);
 // and its classes smallest first, by their canonical address
 const DEMITON_MENU: MenuItem[] = [
   { label: 'Overview', href: '/ends-of-invention', group: 'The yard' },
-  { label: 'Our ships', href: '/ends-of-invention/class', note: 'the classes: Edith Cowan and Ned Kelly' },
+  { label: 'Our ships', href: '/ends-of-invention/class', note: 'the classes: Ned Kelly and Edith Cowan' },
   { label: 'Factory', href: '/factory', note: 'lay out a run by hand' },
   { label: 'Shipyard', href: '/shipyard', note: 'every ship of the fleet' },
   { label: 'Library', href: '/library' },
@@ -56,9 +56,8 @@ const DEMITON_MENU: MenuItem[] = [
   { label: 'Current Charter', href: '/expeditions/charter' },
   { label: 'Queue', href: '/expeditions/queue' },
   { label: 'Every ship', href: '/ships' },
-  { label: 'Ned Kelly towing tank', href: '/ships/400k', note: '400k', group: 'The classes' },
-  { label: 'Ned Kelly bodkin', href: '/ships/7m', note: '7m' },
-  { label: 'Edith Cowan', href: '/ships/70m', note: '70m' },
+  { label: 'Edith Cowan', href: '/ships/70m', note: '70m', group: 'The classes' },
+  { label: 'Ned Kelly', href: '/ships/100m', note: '100M, the flagship' },
   { label: 'Edith Cowan flagship', href: '/ships/0.5B', note: '0.5B' },
 ];
 
@@ -187,14 +186,12 @@ const countryMenu = (section: string): MenuItem[] => [
 
 // a class's address by its slug or its size (router.ts CLASS_RENAMES): the trail names it the same way
 const CLASS: Record<string, string> = {
-  '400k': 'Ned Kelly towing tank', '300k': 'Ned Kelly towing tank', 'towing-tank': 'Ned Kelly towing tank', seedling: 'Ned Kelly towing tank', keel: 'Ned Kelly towing tank',
-  pan: 'Ned Kelly towing tank', faces: 'Ned Kelly towing tank',
   '1m': 'The measured mile', 'measured-mile': 'The measured mile', pilot: 'The measured mile', augustus: 'The measured mile',
-  '7m': 'Ned Kelly bodkin', '6m': 'Ned Kelly bodkin', '9m': 'Ned Kelly bodkin', 'sea-trial': 'Ned Kelly bodkin', speller: 'Ned Kelly bodkin',
   '21m': 'The Merlin', 'coasting-run': 'The Merlin', stylist: 'The Merlin',
   '70m': 'Edith Cowan', '50m': 'Edith Cowan', bodkin: 'Edith Cowan', paragraph: 'Edith Cowan',
   '0.5B': 'Edith Cowan flagship', '500m': 'Edith Cowan flagship',
-  '100m': 'Invention', invention: 'Invention',
+  // the Ned Kelly is the 100M flagship from 18 December 2026; the old 400k and 7m class is retired
+  '100m': 'Ned Kelly', invention: 'Ned Kelly',
   '350m': 'The trader', trader: 'The trader',
 };
 const SIZE_OF: Record<string, string> = {
@@ -242,7 +239,7 @@ const HOUSE: Record<string, string> = {
 const WORDS: Record<string, string> = {
   vendors: 'The layer above',
   'liberty-machine': 'Liberty Machine', s1: 'S1 Operations', s2: 'S2 Coordination', s3: 'S3 Control', s4: 'S4 Intelligence', s5: 'S5 Policy', sops: 'SOPs', ifeval: 'IFEval', arc: 'ARC',
-  'at-sea': 'At sea', 'quantum-tests': 'Quantum tests', 'two-facts': 'Two facts', mtsp: 'MTSP',
+  'at-sea': 'At sea', 'quantum-tests': 'Quantum tests', 'two-facts': 'Two facts', mtsp: 'MTSP', mcp: 'MCP',
 };
 
 const decode = (s: string): string => {
@@ -701,18 +698,6 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
     add('Privacy & Memory', '/settings/privacy');
     return out;
   }
-  // Ned Kelly in-browser runner
-  if (a === 'ned-kelly') {
-    out.push(HOME, NEW_HERE);
-    add('Ned Kelly', '/ned-kelly');
-    return out;
-  }
-  // 100M MCP offline WebGPU playground
-  if (a === 'mcp-playground') {
-    out.push(HOME, NEW_HERE);
-    add('100M MCP Playground', '/mcp-playground');
-    return out;
-  }
   // Reviewer desk for Edith Cowan projects (operator-only)
   if (a === 'lms') {
     out.push(HOME, NEW_HERE);
@@ -871,6 +856,13 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
   if (a === 'settings') {
     out.push(HOME);
     add('Settings', '/settings');
+    if (b === 'mcp') {
+      // Settings › MCP › Test bench (and This site, Server): its sub-pages by the names its own tabs use
+      add('MCP', '/settings/mcp');
+      const sub: Record<string, string> = { test: 'Test bench', site: 'This site & rich results', server: 'Server', callback: 'Sign-in' };
+      if (c) add(sub[c] || labelOf(c), `/settings/mcp/${c}`);
+      return out;
+    }
     tail(1, '/settings');
     return out;
   }
@@ -894,7 +886,7 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
     if (b === 'desk') add('The press desk', '/press/desk');
     else if (b === 'insights') add('Press insights', '/press/insights');
     else if (b === 'charter') add('Charter, Overview & Safety', '/press/charter');
-    else if (b === 'models') add('Ned Kelly 7M & Edith Cowan 70M', '/press/models');
+    else if (b === 'models') add('Ned Kelly 100M & Edith Cowan 70M', '/press/models');
     else if (b === 'factory') add('The Factory', '/press/factory');
     else if (b === 'risk-australia') add('Sovereign Australia', '/press/risk-australia');
     return out;

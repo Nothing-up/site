@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { TabNav } from '../TabNav';
 import BrowserModels from './BrowserModels';
+import McpSettings from '../settings/mcp/McpSettings';
 import PasskeyManager from '@/components/PasskeyManager';
 import { LoginForm } from '@/components/LoginGate';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
@@ -33,7 +34,7 @@ import { fmtAud, PREF_KEY, readPrefs, TrainingTab } from '../settings/TrainingTa
 import { BillingTab } from '../settings/BillingTab';
 
 type TrainingQuotaReport = components['schemas']['TrainingQuotaReport'];
-type View = 'account' | 'keys' | 'training' | 'billing' | 'privacy' | 'models' | 'browser';
+type View = 'account' | 'keys' | 'training' | 'billing' | 'privacy' | 'models' | 'browser' | 'mcp';
 
 const TABS: { view: View; label: string; href: string }[] = [
   { view: 'account', label: 'Account & Passkeys', href: '/settings/account' },
@@ -43,11 +44,12 @@ const TABS: { view: View; label: string; href: string }[] = [
   { view: 'privacy', label: 'Privacy & Memory', href: '/settings/privacy' },
   { view: 'models', label: 'Models & Exports', href: '/settings/models' },
   { view: 'browser', label: 'Browser models', href: '/settings/browser' },
+  { view: 'mcp', label: 'MCP', href: '/settings/mcp' },
 ];
 const VIEWS: View[] = TABS.map((t) => t.view);
 
 const viewFrom = (p: string): View => {
-  const m = /^\/settings\/([a-z]+)\/?$/.exec(p.split('?')[0]);
+  const m = /^\/settings\/([a-z]+)(?:\/[a-z]*)?\/?$/.exec(p.split('?')[0]);
   if (!m) return 'account';
   return VIEWS.includes(m[1] as View) ? (m[1] as View) : 'account';
 };
@@ -630,7 +632,7 @@ function UserSettings() {
 
   const go = (v: View) => {
     setView(v);
-    if (routePath() !== hrefOf(v)) history.pushState(null, '', hrefOf(v));
+    if (routePath().split('?')[0] !== hrefOf(v)) history.pushState(null, '', hrefOf(v));
   };
 
   return (
@@ -638,7 +640,7 @@ function UserSettings() {
       <h1>
         Settings{' '}
         <span className="q">
-          manage your account, passkeys, API keys, hosted training, billing, privacy, and browser models
+          manage your account, passkeys, API keys, hosted training, billing, privacy, browser models and MCP servers
         </span>
       </h1>
 
@@ -661,6 +663,7 @@ function UserSettings() {
       {view === 'privacy' ? <PrivacyMemoryTab /> : null}
       {view === 'models' ? <ModelsTab /> : null}
       {view === 'browser' ? <BrowserModels /> : null}
+      {view === 'mcp' ? <McpSettings /> : null}
 
       {isLocal && login?.logged_in ? (
         <p className="note mt" style={{ paddingTop: 12, borderTop: '1px solid var(--line)' }}>

@@ -6,18 +6,17 @@
  *   - Plain-English `toolSay()` for all 21+ tools (never showing dotted wire names in the headline)
  *   - Live `RunningToolCard` for `tool_start` streaming events with elapsed timer
  *   - Inline `ApprovalGateCard` for `acting` tier tools (Approve / Approve session / Deny)
- *   - Bespoke visual cards: BroadsideCard, SupplementPanel + DockedSupplement, Liberty Machine S1-S5 grid,
+ *   - Bespoke visual cards: SupplementPanel + DockedSupplement, Liberty Machine S1-S5 grid,
  *     Queue & ETA table, Leaderboard bar meters, Web Search citation list, Browser Drone filmstrip,
  *     Memory parchment chip with 1-click Undo/Restore, JS terminal, Library passages, Clock dial, Comms log
  *   - Quiet cryptographic seal strip (`call_id`, sha256, latency) + 1-click "Flag miss for corpus"
  *   - Live `ToolHealthPanel` aggregated from `/api/tools/health`
  */
 
+import { loadPrefs } from '@/lib/mcp/store';
 import { lazy, Suspense, useEffect, useState } from 'react';
-import type { NedKellyApp } from './Broadside';
-// The Broadside and Drake's World are drawn only when a tool answers with them, so they load then (2 December, the UI
+// Drake's World is drawn only when a tool answers with it, so they load then (2 December, the UI
 // audit's second round: the game's engine and plays rode with the console onto every page of the site).
-const BroadsideCard = lazy(() => import('./Broadside').then((m) => ({ default: m.BroadsideCard })));
 const DrakeGameCard = lazy(() => import('./DrakeGameFrame').then((m) => ({ default: m.DrakeGameCard })));
 import type { DrakeGameConfig } from '@/lib/drakeEngine';
 import { safeHref } from '@/lib/format';
@@ -554,9 +553,10 @@ export function ToolCard({
   const res = c.result || {};
   const bad = 'error' in res;
   const ns = namespaceOf(c.name);
-  const app = res.mcp_app as NedKellyApp | undefined;
-  const supplement = (res.panel || undefined) as Supplement | undefined;
-  const game = (res.game || undefined) as DrakeGameConfig | undefined;
+  // Settings › MCP › This site & rich results: with rich results off, a panel or a game comes as its text
+  const rich = loadPrefs().richResults;
+  const supplement = rich ? ((res.panel || undefined) as Supplement | undefined) : undefined;
+  const game = rich ? ((res.game || undefined) as DrakeGameConfig | undefined) : undefined;
   const rec = c.receipt;
   const plain = toolSay(c.name, c.arguments);
 
@@ -576,8 +576,7 @@ export function ToolCard({
 
   // Auto-open rich visual cards so the user sees the instrument immediately
   const autoOpen = Boolean(
-    app ||
-      supplement ||
+    supplement ||
       game ||
       bad ||
       c.name === 'internet.search' ||
@@ -611,7 +610,6 @@ export function ToolCard({
   };
 
   const renderDomainBody = () => {
-    if (app) return <Suspense fallback={<p className="note">opening the Broadside…</p>}><BroadsideCard app={app} /></Suspense>;
     if (supplement) return <SupplementPanel p={supplement} onPin={onPinSupplement ? () => onPinSupplement(supplement) : undefined} />;
     if (game) return <Suspense fallback={<p className="note">opening the game…</p>}><DrakeGameCard game={game} onOpen={onOpenGame} /></Suspense>;
     if (c.name === 'internet.search' && !bad) return <SearchBody res={res} />;

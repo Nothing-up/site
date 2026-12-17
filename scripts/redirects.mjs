@@ -8,6 +8,11 @@ export const EXACT_REDIRECTS = {
   '/orbitals/masaq/network': '/press/desk',
   '/orbitals/masaq/network/desk': '/press/desk',
   '/library/lab': '/library',
+  '/mcp-playground': '/settings/mcp/test',
+  // the old Ned Kelly class (400k, 7m) and its in-browser runner, retired 18 December 2026: Ned Kelly is the 100M now
+  '/ned-kelly': '/press/models',
+  '/ships/7m': '/press/models',
+  '/ships/400k': '/press/models',
   '/new-here/warfare': '/book',
   '/orbitals/network/writings': '/book',
   '/orbitals/masaq/network/writings': '/book',

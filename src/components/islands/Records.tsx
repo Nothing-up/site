@@ -1,4 +1,4 @@
-// The Thorp world records (16 November): the Ned Kelly, the house's first ship class, and the three records it
+// The Thorp world records (16 November; since 18 December 2026 the Ned Kelly is the 100M flagship): the records it
 // attempts — the world's smallest tool-calling model, the first model that talks to an Australian as an
 // Australian, and the world's smallest reasoning model. The book's front page is a title page and three cards;
 // each card opens the record's own page (20 November, /leaderboard/records/<id>), where its bar, methodology,
@@ -115,7 +115,7 @@ function Records() {
         {/* the book's title page: the rose and its sailing lines behind the title, a scale beneath it */}
         <div className="records-titlepage rhumbs">
           <i className="rose records-device" aria-hidden="true" />
-          <div className="records-kicker smallcaps">Nothing Up · Ned Kelly 7m{edith?.docked ? ' & Edith Cowan 70m' : ''}</div>
+          <div className="records-kicker smallcaps">Nothing Up · Ned Kelly 100M{edith?.docked ? ' & Edith Cowan 70M' : ''}</div>
           <h1 className="records-title">{b.class.title || `The ${b.class.name} World Records`}</h1>
           <p className="records-tag">{b.class.tagline}</p>
           {/* the score before the cards: what is held, by whom and against what, and how many are still attempts */}
@@ -132,11 +132,11 @@ function Records() {
         <div className="records-holder">
           {holder ? (
             <span>
-              live: <b>{holder.ship || 'Ned Kelly'} {holder.size || '7m'}</b> · {holder.run} · {n(holder.params)} parameters ({short(holder.params)})
+              flagship: <b>{holder.ship || 'Ned Kelly'} {holder.size || '100M'}</b> · {holder.run} · {n(holder.params)} parameters ({short(holder.params)})
               {holder.embedding != null ? `, ${n(holder.embedding)} embeddings` : ''}
             </span>
           ) : (
-            <span>live: <b>Ned Kelly 7m</b> · 6.97M parameters</span>
+            <span>flagship: <b>Ned Kelly 100M</b> · in pre-training · 103.1M parameters</span>
           )}
           {edith ? (
             <span>

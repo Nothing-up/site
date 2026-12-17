@@ -4,7 +4,7 @@ Version 2.1  ·  Built 2026-12-15  ·  Media contact: justin@nothingup.org
 
 **Nothing Up — sovereign Australian language models built to Australian safety standards, the open 100M–7B Factory, Cohort 1 & Compute Partners, and Sovereign Australia**
 
-Nothing Up is being established as an Australian company limited by guarantee for charitable purposes (currently finalising its constitution ahead of ASIC and ACNC registration): building small, verifiable language models trained on Australian safety standards, backed by signed model passports, auditable corpus manifests, and a compromise-resistant kill switch. Both initial flagships are docked and live on the leaderboard — Ned Kelly 7M (World Record #1 smallest tool caller) and Edith Cowan 70M (leading 46 models on AU voice, NVIDIA When2Call, and safety benchmarks) — alongside the open 100M–7B Factory, a live offline 100M WebGPU MCP playground, university & startup Cohort 1 grants, and Sovereign Australia.
+Nothing Up is being established as an Australian company limited by guarantee for charitable purposes (currently finalising its constitution ahead of ASIC and ACNC registration): building small, verifiable language models trained on Australian safety standards, backed by signed model passports, auditable corpus manifests, and a compromise-resistant kill switch. Edith Cowan 70M is docked and live on the leaderboard (leading 46 models on AU voice, NVIDIA When2Call, and safety benchmarks) and the flagship, Ned Kelly 100M, is in pre-training with an MCP test bench, alongside the open 100M–7B Factory, university & startup Cohort 1 grants, and Sovereign Australia.
 
 ## 1. Charter, Safety & Ecosystem
 
@@ -23,7 +23,7 @@ Nothing Up is being established as an Australian company limited by guarantee fo
 Safety is not bolted on after training — it is built into the corpus, the architecture gates, the evaluation suite, the runtime sandbox, and the charter itself. Every model trains on Australian safety standards, emits a signed passport at the end of its run, and is tested on Australian Classification Board levels and international safety suites before release.
 
 - **Australian safety standards training:** Our Character wing trains models directly on Australian Classification Board categories (G, PG, M, MA15+, R18+, X18+, and Refused Classification) alongside Australian-localised open safety datasets (CoCoNot and WildGuardMix) and child safety material.
-- **Docked safety & restraint readings — 46-model live leaderboard:** On the live 7-level Australian Content Ratings suite (unwrap-v2, 46 models on /leaderboard), Ned Kelly 7M (c7:sft) ranks #1 at 93.1% (n=5,484 held-out) and docked Edith Cowan 70M (70m@c29, Base A) ranks #3/#4 at 84.7% base (n=600) and 79.4% SFT (n=661) — ahead of OLMo-1B (50.7%), Phi-2 2.7B (44.3%), and SmolLM2-360M-Instruct (30.5%). On Artificial Analysis safety suites, Edith Cowan 70M ranks #2 overall on AA Iris Safety (31.2% vs Gemma-3-270M at 11.3%) and #4 on AA Fortress (26.0%), while leading all 46 models on NVIDIA When2Call tool restraint (52.0%).
+- **Docked safety & restraint readings — 46-model live leaderboard:** On the live 7-level Australian Content Ratings suite (unwrap-v2, 46 models on /leaderboard), docked Edith Cowan 70M (70m@c29, Base A) ranks #3/#4 at 84.7% base (n=600) and 79.4% SFT (n=661) — ahead of OLMo-1B (50.7%), Phi-2 2.7B (44.3%), and SmolLM2-360M-Instruct (30.5%). On Artificial Analysis safety suites, Edith Cowan 70M ranks #2 overall on AA Iris Safety (31.2% vs Gemma-3-270M at 11.3%) and #4 on AA Fortress (26.0%), while leading all 46 models on NVIDIA When2Call tool restraint (52.0%).
 - **Signed model passports & training-time admission:** Every training run emits a signed Model Passport binding the corpus manifest digest, rights ledger, run spec, weights hash, and evaluation receipts. Admission runs at training time: any title outside the manifest is refused.
 - **Compromise-resistant kill switch & NVIDIA OpenShell sandboxing:** Under Charter Article Three and Board Policy 3, official Factory inference packages deploy inside mandatory NVIDIA OpenShell deny-by-default sandboxes with read-only weight mounts and signed Passport verification on boot. Recalls operate in two tiers: immediate gateway halt and cryptographic Passport revocation for partner/OpenShell-hosted deployments (Tier 1), and signed public Passport Revocation Notices plus legal enforcement for independent self-hosted weights (Tier 2). Nothing Up explicitly prohibits silent remote backdoors or unilateral kill-keys: any recall requires a 2-of-3 multi-director cryptographic quorum backed by a recorded Board Resolution and is permanently logged in the Public Recall Log.
 
@@ -50,28 +50,9 @@ We prefer to keep personal profiles low initially so attention stays on the char
 | **Ecosystem programs** | Cohort 1 & Universities (/universities: A$500/mo GPU grants, 0% equity; 13 AU hubs) · Compute Partners (/partners/compute: Slurm Mode A/B & SSH pools) |
 | **Media contact** | justin@nothingup.org (direct enquiries to Justin; team remains low-profile initially to focus on charitable goals) |
 
-## 2. Docked Fleet & Live Browser Models: Ned Kelly 7M, Edith Cowan 70M & 100M MCP
+## 2. The Fleet: Ned Kelly 100M & Edith Cowan 70M
 
-Every Nothing Up model is trained from scratch on a documented corpus manifest, evaluated head-to-head on neutral harnesses against larger public baselines at /leaderboard, and sealed with a signed Model Passport. Both initial flagships — Ned Kelly 7M and Edith Cowan 70M — are now docked and live.
-
-### Ned Kelly 7M (Live · Docked · World Record #1)
-
-*Browser-native tool caller · 6.97M parameters*
-
-Ned Kelly 7M (7m@c7-topup-ns, passport 2de1626f8339, corpus au-v8.2) is a 6.97M-parameter parallel Mamba-2 + attention language model built to run directly in a browser tab with no server. Assembled for roughly A$2.72 in rented compute, it holds World Record #1 as the smallest published tool-calling language model (6.97M vs Cactus Needle 1's 26.0M) and leads 46 models on both Five-Tool Browser execution and AU Content Ratings.
-
-- World Record #1 (held): smallest tool-calling language model at 6.97M parameters vs Cactus Needle 1's 26.0M bar (/leaderboard/records/smallest-tool-caller).
-- Live five-tool browser execution (#1 of 46): 92.1% valid calls and 72.8% end-to-end completion — vs 9.0% end-to-end for Falcon-90M and 0.0% valid calls for SmolLM2-135M.
-- AU Content Ratings (#1 of 46): 93.1% exact accuracy (c7:sft) across 5,484 held-out items.
-- Unseen English: 1.314 bits per byte vs 1.407 for Falcon-H1-Tiny-Tool-Calling-90M (13× larger); neutral logic 37.5% vs 32.5% for SmolLM2-135M (19× larger).
-
-| | |
-|---|---|
-| **Status** | Live & docked — try in-browser at /ned-kelly or /chat; full scores at /leaderboard |
-| **Parameters** | 6.97M (6,972,896) |
-| **Docked flagship run** | 7m@c7-topup-ns · passport 2de1626f8339 · corpus au-v8.2 (browser tab ships local JS/WebGPU weights) |
-| **Training compute** | ~A$2.72 in rented compute |
-| **Headline readings** | 92.1% valid browser tool calls · 72.8% end-to-end · 93.1% AU Content Ratings (#1) |
+Every Nothing Up model is trained from scratch on a documented corpus manifest, evaluated head-to-head on neutral harnesses against larger public baselines at /leaderboard, and sealed with a signed Model Passport. Edith Cowan 70M is docked and live; the flagship, Ned Kelly 100M, is in pre-training.
 
 ### Edith Cowan 70M (Live · Docked)
 
@@ -92,20 +73,20 @@ Edith Cowan 70M (Base A, 70m@c29 — 71.6M parameters, 19.5M under TII's 91.1M F
 | **Leaderboard #1s** | AU Voice (63.0%) · When2Call (52.0%) · Task BPB (0.427) · Ontology v2 RBAC (29.4%) |
 | **Next in class** | Edith Base B (70m@c30, 100% commercial-clean 4:1 GDN+NoPE) · Fred Emery 0.5B flagship |
 
-### Nothing Up 100M Option C (MCP Playground) (Live WebGPU Playground)
+### Ned Kelly 100M, the flagship (In pre-training · test bench live)
 
-*Offline browser-native agentic MCP micro-operator · ~100M parameters (~62 MB Q4_0)*
+*Offline browser-native agentic MCP micro-operator · 103.1M parameters (103,093,157)*
 
-Our next-generation 100M Option C hull (25L × 512w, head_dim=128, 4:1 Gated DeltaNet + Global NoPE with softplus gate, value residual, and AdamW+Muon) powers an offline WebGPU playground at /mcp-playground. Drop in any standard MCP tools/list JSON or OpenAI tool array, toggle bounded micro-reasoning (<think> ≤ 90 tokens), and test multi-turn tool chaining, local JavaScript compute offload, and abstention restraint with zero backend calls.
+Ned Kelly 100M, our flagship (4:1 Gated DeltaNet + global NoPE attention) is in Stage 1 pre-training. Its newest checkpoint can be tried against real MCP servers on the test bench in Settings › MCP: add any public Streamable HTTP server, ask a question, and see what the model was offered, what it called, what came back and what it said. Runs marked wrong can be fixed and exported as training data for its fine-tune and for the next model.
 
-- 100% offline WebGPU execution (~62 MB Q4_0 bundle) with custom Gated DeltaNet + NoPE WebGPU kernels.
-- Paste any Model Context Protocol (MCP) tools/list schema or OpenAI tool array directly in the browser.
-- Supports bounded hybrid micro-reasoning (<think> ≤ 90 tokens), parallel/error-recovery tool calling, and local JS compute offload.
+- Real MCP servers over Streamable HTTP, including ones that need a sign-in, with per-tool Off / Ask / Run permissions.
+- Automatic checks on every call: does the tool exist, do the arguments fit its schema.
+- Mark a run right or wrong, write the right move, and export it in the model's own training format.
 - Paired with a 1-click 3-arm 100M MCP Pre-Flight bake-off preset (~$6.60 est., $15 hard cap) in /factory/experiments.
 
 | | |
 |---|---|
-| **Status** | Live interactive playground at /mcp-playground |
+| **Status** | Pre-training; newest checkpoint on the test bench at /settings/mcp/test (runs on your computer) |
 | **Architecture** | Option C: 25L × 512w, hd=128, 4:1 Gated DeltaNet (neg-eigval) + Global NoPE |
 | **Browser footprint** | ~62 MB Q4_0 runtime · zero backend calls |
 | **Capabilities** | Any MCP tools/list JSON · bounded <think> micro-reasoning · multi-turn tool chaining · abstention restraint |
@@ -116,7 +97,6 @@ Live head-to-head accuracy on the 7-level Australian Classification Board Conten
 
 | Model | Parameters | Accuracy | Items | Note |
 |---|---|---|---|---|
-| Ned Kelly 7M (c7:sft) | 6.97M | 93.1% | 5,484 | #1 of 46 · docked flagship |
 | Edith Cowan 70M (Base A:base) | 70.0M | 84.7% | 600 | #3 of 46 · docked (1,032,939 steps) |
 | Edith Cowan 70M (Base A:sft) | 71.6M | 79.4% | 661 | #4 of 46 · SFT variant |
 | OLMo-1B (base) | 1.18B | 50.7% | 600 | #6 of 46 · 16.8× larger than Edith |
@@ -198,8 +178,7 @@ Every match is deterministic and replayable offline: Edith Cowan's turn is logge
 - The Charter: /purpose — full charter in five articles
 - Licensing: /licensing — Apache-2.0 code & corpus/model licensing terms
 - Live Leaderboard & Records: /leaderboard — 46-model head-to-head readings & five world records
-- Ned Kelly in Browser: /ned-kelly — run Ned Kelly locally in your browser tab
-- 100M MCP WebGPU Playground: /mcp-playground — paste any MCP server and run 100% offline in WebGPU
+- Ned Kelly 100M MCP test bench: /settings/mcp/test — try the flagship against real MCP servers
 - The Factory: /factory — six live surfaces across Web, Desktop (MLX/CUDA), and SSH TUI
 - The Library: /library — five audited wings, 25 rooms, every source and licence recorded
 - Cohort 1 & Universities: /universities — A$500/mo sovereign GPU credits (0% equity) & 13 AU university hubs

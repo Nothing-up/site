@@ -110,12 +110,13 @@ const ask = (model: string, q: string): void => {
 };
 
 export default function ApecWeek() {
-  // Ned Kelly is whichever Nothing Up ship the terminal lists under that name (the sailing 9m today): read from the
+  // Ned Kelly is whichever Nothing Up ship the terminal lists under that name (the 100M flagship from 18 December 2026;
+  // the old 400k and 7m class is retired, so a ship of theirs the server still lists is passed over): read from the
   // list, never written into the page, so the next leg takes his place without an edit. None listed (the public
   // copy, or a visitor whose terminal does not carry him): the fresco stands and the ask is not offered.
   const models = useApi<ChatModel[] | { models: ChatModel[] }>('/api/chat/models', 0, !PUBLIC_EDITION);
   const list = Array.isArray(models.data) ? models.data : models.data?.models || [];
-  const ned = list.find((m) => m.kind === 'thorp' && m.available && /ned kelly/i.test(m.name || ''));
+  const ned = list.find((m) => m.kind === 'thorp' && m.available && /ned kelly/i.test(m.name || '') && !/\b(400k|300k|6m|7m|9m)\b/i.test(`${m.name || ''} ${m.ship_key || ''}`));
   const nedKey = ned?.ship_key ? `ship:${ned.ship_key}` : '';
   const voices = WEEK.voices as Voice[];
   const half = Math.ceil(voices.length / 2);

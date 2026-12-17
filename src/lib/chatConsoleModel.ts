@@ -5,7 +5,6 @@ import { connKey, PUBLIC_EDITION, type Connection } from '@/lib/providers';
 import type { Thread } from '@/lib/conversations';
 import { pageCards, type Arrangement, type PageCard } from '@/lib/pageCards';
 import type { RunningTool, ToolCall } from '@/components/ToolCard';
-import type { AskInfo } from '@/components/islands/TryDeck';
 
 // the 7m in the page (22 November): one load a page, shared by every ask; the model's code is loaded only when asked
 // each in-page model by its bundle (28 November: the 7m at /models/7m/, the Edith Cowan 70m at /models/70m/)
@@ -136,9 +135,7 @@ export type Model = ChatModelRow & {
   }) | null;
 };
 export interface Meta { prompt_tokens?: number; answer_tokens?: number; reasoning_tokens?: number; cached_tokens?: number; cache_pct?: number; dropped_turns?: number; finish?: string; seconds?: number; tok_s?: number; settings?: { max_tokens?: number; [key: string]: unknown }; think_capped?: boolean; tool_calls?: ToolCall[]; memory_injected?: boolean; arranged?: Arrangement | null; kept?: { id?: number }[]; rendered?: string }
-export interface Say { role: 'you' | 'thorp'; text: string; model?: string; meta?: Meta; thinking?: string;
-  /** an ask sent from the Try deck: how well she knew it and what it wants (TryDeck) */ ask?: AskInfo;
-  /** her first move, judged against the ask: right, wrong, or not judged */ ok?: boolean | null }
+export interface Say { role: 'you' | 'thorp'; text: string; model?: string; meta?: Meta; thinking?: string }
 export interface Reply { answer?: string; reasoning?: string; error?: string; step?: string; meta?: Meta }
 // the answer while it is being written: reasoning, answer, completed tool calls, and live running tools
 export interface Live { text: string; thinking: string; n: number; tools: ToolCall[]; running: RunningTool[] }
@@ -179,6 +176,12 @@ export const labOf = (m: Model): string => m.lab || (LABS.find(([re]) => re.test
 export const GEMMA_REPO = 'mlx-community/gemma-4-12B-it-4bit';
 export const isGemma = (m: Model): boolean => m.kind === 'foreign' && !m.via && (m.facts as { repo?: string } | undefined)?.repo === GEMMA_REPO;
 export const isEdithCowan = (m: Model): boolean => m.kind === 'thorp' && /70m|edith/i.test(`${m.name} ${m.run?.run || ''}`);
+
+/** The old Ned Kelly class, the 400k towing tank and the 7m bodkin, retired from the site on 18 December 2026 (Justin:
+ *  "completely retire ned kelly 7m completely from the ui"). The name now belongs to the 100M flagship, so a ship is
+ *  retired by its size, not its name: whatever the server still lists of them is never offered. */
+export const isRetiredShip = (m: Model): boolean =>
+  m.kind === 'thorp' && !isEdithCowan(m) && /\b(400k|300k|1m|6m|7m|9m)\b/i.test(`${m.name} ${m.ship_key || ''} ${m.run?.run || ''}`);
 
 export const convoKeyOf = (m: Model): string => (m.via ? connKey(m.via) : m.kind === 'foreign' ? `foreign:${m.model}` : `ship:${m.ship_key}`);
 export const hrefOf = (m: Model): string => (m.via ? '' : m.kind === 'foreign' ? `/chat?model=${encodeURIComponent(String(m.model || ''))}` : `/chat?ship=${encodeURIComponent(m.ship_key)}`);

@@ -1,78 +1,71 @@
-// The Settings pane's MCP servers (17 December 2026): add a public Streamable HTTP endpoint by its address, see
-// how many tools it offers, switch it off or take it out. The list and its tools live in lib/mcp.ts; the console
-// reads the enabled servers' tools on every question it sends to a model that takes tools.
+// The chat drawer's MCP row (18 December 2026, Settings → MCP signed off): one chip a server to switch it on or off
+// for chat, how many tools that offers, and a way to Settings › MCP, where servers are added, signed in to and given
+// permissions. The row is a summary: everything else is in Settings.
 import { useEffect, useState } from 'react';
-import { Button } from '@ui-sdk/react/button';
-import { ConsoleCheckbox } from '../ConsoleControls';
 import {
-  MCP_EVENT, addMcpServer, loadMcpServers, mcpStatus, removeMcpServer, setMcpEnabled,
-  type McpServer, type McpStatus,
+  MCP_EVENT, loadMcpServers, loadPrefs, mcpStatus, permOf, setMcpEnabled, type McpServer, type McpStatus,
 } from '@/lib/mcp';
 
 export function McpServersRow({ toolsOn }: { toolsOn: boolean }) {
   const [servers, setServers] = useState<McpServer[]>([]);
   const [status, setStatus] = useState<Record<string, McpStatus>>({});
-  const [draft, setDraft] = useState('');
-  const [err, setErr] = useState('');
 
-  const check = (s: McpServer, refresh = false): void => {
-    setStatus((st) => ({ ...st, [s.url]: { state: 'loading', tools: [] } }));
-    void mcpStatus(s, refresh).then((r) => setStatus((st) => ({ ...st, [s.url]: r })));
-  };
   useEffect(() => {
-    const read = (): void => setServers(loadMcpServers());
+    const read = (): void => {
+      const list = loadMcpServers();
+      setServers(list);
+      for (const s of list) void mcpStatus(s).then((r) => setStatus((st) => ({ ...st, [s.url]: r })));
+    };
     read();
-    for (const s of loadMcpServers()) check(s);
     window.addEventListener(MCP_EVENT, read);
     return () => window.removeEventListener(MCP_EVENT, read);
   }, []);
 
-  const add = (): void => {
-    setErr('');
-    try {
-      const s = addMcpServer(draft);
-      setDraft('');
-      check(s);
-    } catch (e) {
-      setErr((e as Error).message);
-    }
-  };
+  const offered = (s: McpServer): number => (status[s.url]?.tools || []).filter((t) => permOf(s, t.tool, t.readOnly) !== 'off').length;
+  const total = servers.filter((s) => s.enabled).reduce((a, s) => a + offered(s), 0);
+  const signIn = servers.filter((s) => status[s.url]?.state === 'signin');
+  const topK = loadPrefs().topK;
 
   return (
     <div className="consolesetrow">
       <span className="consolesetname">MCP</span>
       <span className="consolesetwhy">
-        {toolsOn ? 'public MCP servers: their tools are offered beside the page’s, named server.tool' : 'switch tools on to offer these servers’ tools to the model'}
+        {!toolsOn ? 'switch tools on to offer your MCP servers’ tools to the model · ' : ''}
+        <a href="/settings/mcp" style={{ color: 'var(--accent)' }}>Manage in Settings ›</a>
       </span>
-      {servers.map((s) => {
-        const st = status[s.url];
-        return (
-          <span key={s.url} className="consolesetline" title={s.url} style={{ flexWrap: 'wrap' }}>
-            <ConsoleCheckbox label={`use ${s.name}`} checked={s.enabled} onChange={(v) => setMcpEnabled(s.url, v)}>
-              <span className="consolesetwhy"><b>{s.name}</b></span>
-            </ConsoleCheckbox>
-            <span className="consolesetwhy" title={st?.tools.map((t) => t.schema.function.name).join(', ')}>
-              {!st || st.state === 'loading' ? 'asking…'
-                : st.state === 'error' ? `failed: ${st.error}`
-                : `${st.tools.length} tool${st.tools.length === 1 ? '' : 's'}${st.proxied ? ' · via the local proxy' : ''}`}
-            </span>
-            <Button className="consolbtn" onClick={() => check(s, true)} aria-label={`list ${s.name}'s tools again`} title="list its tools again">↻</Button>
-            <Button className="consolbtn" onClick={() => removeMcpServer(s.url)} aria-label={`remove ${s.name}`} title="take this server out">×</Button>
-          </span>
-        );
-      })}
-      <span className="consolesetline consolepastsearch">
-        <input
-          type="url"
-          value={draft}
-          onChange={(e) => setDraft(e.target.value)}
-          onKeyDown={(e) => { if (e.key === 'Enter' && draft.trim()) add(); }}
-          placeholder="https://mcp.example.com/mcp"
-          aria-label="a public MCP server's address"
-        />
-        <Button className="consolbtn" onClick={add} disabled={!draft.trim()} aria-label="add this MCP server">add</Button>
-      </span>
-      {err ? <span className="consolesetwhy">{err}</span> : null}
+      {servers.length ? (
+        <span className="consolesetline" style={{ flexWrap: 'wrap', gap: 6 }}>
+          {servers.map((s) => {
+            const st = status[s.url];
+            const n = st?.state === 'ready' ? ` · ${offered(s)}` : '';
+            return (
+              <button
+                key={s.url}
+                type="button"
+                className="consolbtn"
+                aria-pressed={s.enabled}
+                title={st?.state === 'error' ? `failed: ${st.error}` : st?.state === 'signin' ? 'needs sign-in' : s.url}
+                onClick={() => setMcpEnabled(s.url, !s.enabled)}
+                style={s.enabled ? { borderColor: 'var(--accent)', color: 'var(--accent)' } : { opacity: 0.7 }}
+              >
+                {s.name}{n}
+              </button>
+            );
+          })}
+        </span>
+      ) : (
+        <span className="consolesetwhy">No servers yet: add them in Settings › MCP.</span>
+      )}
+      {servers.length ? (
+        <span className="consolesetwhy">
+          {total} tool{total === 1 ? '' : 's'} on{topK > 0 && total > topK ? ` · the ${topK} most relevant go with each question` : ''}
+        </span>
+      ) : null}
+      {signIn.length ? (
+        <span className="consolesetwhy" style={{ color: 'var(--accent)' }}>
+          {signIn.map((s) => s.name).join(', ')} need{signIn.length === 1 ? 's' : ''} sign-in · <a href="/settings/mcp" style={{ color: 'var(--accent)' }}>sign in</a>
+        </span>
+      ) : null}
     </div>
   );
 }

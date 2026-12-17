@@ -35,7 +35,7 @@ export const UI_MODELS: UiModel[] = [
     page: 'https://huggingface.co/thinkingmachines/Inkling-2-Mini',
     gguf: 'https://huggingface.co/ggml-org/Inkling-2-Mini-GGUF',
     ollama: 'ollama run inkling-2-mini',
-    does: 'Answers in the chat terminal alongside Ned Kelly 7m: reasons before replying and calls all 24 of Thorp’s sealed tools to inspect the fleet, the queue, the Liberty Machine, memory, live web search and the leaderboard.',
+    does: 'Answers in the chat terminal alongside Ned Kelly 100M: reasons before replying and calls all 24 of Thorp’s sealed tools to inspect the fleet, the queue, the Liberty Machine, memory, live web search and the leaderboard.',
     why: 'Only 3.4B of its 26.4B parameters activate per token while its middle layers loop for deeper reasoning, so it fits comfortably on a 32 GB Apple Silicon Mac (~17.5 GB at 4-bit) with native tool calling and a 1M-token window.',
     caveat: 'Needs a recent Ollama or llama.cpp (`llama-server -hf ggml-org/Inkling-2-Mini-GGUF:IQ4_NL --port 8080 --jinja`) with support for the looped Inkling 2 architecture.',
     match: /inkling/i,

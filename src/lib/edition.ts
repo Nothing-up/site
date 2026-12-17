@@ -74,10 +74,9 @@ export const PRIVATE_PREFIXES: readonly string[] = [
   '/settings/chat',
   // the carving's pattern sheet: the yard's own reference for how a page is carved (styles/carving.css)
   '/carving',
-  // working pages (2 December, the UI audit's third round: both were public and in the sitemap): the charter's parts
-  // catalogue, which the yard's charter pages link to, and the WebGPU parity check (public/gpu-test.html)
+  // a working page (2 December, the UI audit's third round: it was public and in the sitemap): the charter's parts
+  // catalogue, which the yard's charter pages link to
   '/components',
-  '/gpu-test',
 ];
 
 /** Addresses the public site leaves out that are not one prefix: a country's Universities & schools tab (27 November,

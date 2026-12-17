@@ -32,7 +32,7 @@ export const BANDS: Band[] = [
     name: 'Edge',
     target: '70M',
     range: '70M · ≤ 80M',
-    about: 'embedded boards, drones, edge controllers and local appliances: up to 80M parameters, where Edith Cowan (70M) and Ned Kelly (7M) run',
+    about: 'embedded boards, drones, edge controllers and local appliances: up to 80M parameters, where Edith Cowan (70M) runs',
     art: 'band-xsmall',
   },
   {

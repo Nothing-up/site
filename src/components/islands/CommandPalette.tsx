@@ -204,7 +204,7 @@ export const DESTINATIONS: Dest[] = [
   { group: 'The site', section: PURPOSE, label: 'Read the book', href: '/book/read', note: 'read Nothing Up in the browser, chapter by chapter', keywords: 'book read chapters epub nothing up', searchOnly: true },
   { group: 'The site', section: PURPOSE, label: 'The claim base', href: '/kb', note: 'published claims with machine-readable labels, hashes and the planted canary', keywords: 'kb claim base canary provenance hash llms.txt' },
   { group: 'The site', section: PURPOSE, label: 'The decision book', href: '/decisions', note: 'every decision Nothing Up has made, in order, with the policy each backs', keywords: 'decisions policy record s5' },
-  { group: 'The site', section: PURPOSE, label: 'Research access', href: '/research', note: 'submit a paper, or ask for a checkpoint at 400k, 7m, 70m or 0.5B', keywords: 'research paper checkpoint local lab researcher' },
+  { group: 'The site', section: PURPOSE, label: 'Research access', href: '/research', note: 'submit a paper, or ask for a checkpoint at 70m or 0.5B', keywords: 'research paper checkpoint local lab researcher' },
   { group: 'The site', section: PURPOSE, label: 'Join', href: '/join', note: 'investor, researcher, GPU provider, corpus provider', keywords: 'help faction side contribute volunteer' },
   { group: 'The site', section: PURPOSE, label: 'Licensing', href: '/licensing', note: 'Apache-2.0 for code, CC BY-NC 4.0 for the corpus and ships', keywords: 'license licence apache cc by-nc commercial rights' },
   { group: 'The site', section: PURPOSE, label: 'Sign in', href: '/login', note: 'sign in with a 6-digit email code or passkey for The Factory or Partner Portal', keywords: 'login signin account email passkey register auth' },
@@ -225,7 +225,6 @@ export const DESTINATIONS: Dest[] = [
   { group: 'New here?', label: 'Heads', href: '/new-here/training/heads', note: 'attention heads sorted by what they do: the induction head and the function-vector head', keywords: 'heads attention induction function vector circuits diderot encyclopedie' },
   { group: 'New here?', label: 'The Canary Lab', href: '/new-here/training/project', note: 'Part III project: plant a fictional canary and test provenance', keywords: 'canary lab project edith cowan part iii' },
   { group: 'New here?', label: 'Cohort 1 & Universities', href: '/universities', note: 'A$500/mo in sovereign GPU credits at 0% equity for student founders, plus 45-min course labs', keywords: 'universities cohort 1 startups grants workshops students australia hpc credits' },
-  { group: 'New here?', label: 'Ned Kelly · in-browser runner', href: '/ned-kelly', note: 'run Ned Kelly 400k or 7m directly in this tab with no server', keywords: 'ned kelly browser runner local weights webgpu' },
 
   // Games (driven from @nothingup/games/registry so new games appear automatically)
   { group: 'Games', label: 'Games', href: '/play', note: 'every game on the site: strategy, monsters and co-op', keywords: 'games play arcade' },
@@ -240,7 +239,7 @@ export const DESTINATIONS: Dest[] = [
 
   // Global AI: countries, labs, open-source collectives, market, Library, museum, press & writings, and boards.
   { group: 'The site', section: GLOBAL_AI, label: 'Countries & Labs', href: '/countries', note: 'countries, AI labs, open-source collectives and the compute market', keywords: 'countries labs blocs masaq orbitals global' },
-  { group: 'The site', section: GLOBAL_AI, label: 'Leaderboard', href: '/leaderboard', note: 'the Ned Kelly world records, the tests and their boards', keywords: 'records world records ned kelly held attempt' },
+  { group: 'The site', section: GLOBAL_AI, label: 'Leaderboard', href: '/leaderboard', note: 'the Nothing Up world records, the tests and their boards', keywords: 'records world records ned kelly held attempt' },
 
   { group: 'The factory', label: 'The Factory', href: '/factory', note: 'build a model: run locally on Mac/PC/SSH ($0), or lay out a GPU run', keywords: 'factory build train local desktop mac windows tui mlx cuda ssh keel' },
   { group: 'The factory', label: 'Experiments', href: '/factory/experiments', note: 'hard-capped Cloud GPU bake-offs across hulls, tokenisers and data mixes', keywords: 'factory experiments bake-off hull screen' },
@@ -261,9 +260,8 @@ export const DESTINATIONS: Dest[] = [
   { group: 'The factory', label: 'The queue', href: '/expeditions/queue', note: 'what sails next, in order' },
 
   { group: 'The ships', label: 'Every ship', href: '/ships', note: 'every ship of our fleet, and every run' },
-  { group: 'The ships', label: 'Ned Kelly towing tank · 400k', href: '/ships/400k', note: 'the Ned Kelly 400k: the towing tank', keywords: 'ned kelly towing tank 400k smallest class' },
   { group: 'The ships', label: 'The measured mile · 1m', href: '/ships/1m' },
-  { group: 'The ships', label: 'Ned Kelly bodkin · 7m', href: '/ships/7m', note: 'the Ned Kelly 7m: the bodkin, the tool caller', keywords: 'ned kelly bodkin 7m sea trial tool caller' },
+  { group: 'The ships', label: 'Ned Kelly · 100M', href: '/ships/100m', note: 'the flagship: built to call MCP tools', keywords: 'ned kelly flagship 100m mcp tool caller' },
   { group: 'The ships', label: 'The Merlin · 21m', href: '/ships/21m' },
   { group: 'The ships', label: 'Edith Cowan · 70m', href: '/ships/70m', note: 'Edith Cowan, the teacher', keywords: 'edith cowan teacher 70m 50m paragraph' },
   { group: 'The ships', label: 'Edith Cowan flagship · 0.5B', href: '/ships/0.5B', note: 'Edith Cowan’s first public flagship', keywords: 'edith cowan flagship 0.5b 500m' },

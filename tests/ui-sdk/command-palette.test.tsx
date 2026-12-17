@@ -64,7 +64,6 @@ describe('CommandPalette destinations', () => {
       '/countries/calendar',
       '/open-source',
       '/play',
-      '/ned-kelly',
       '/kb',
       '/decisions',
       '/licensing',
@@ -89,7 +88,7 @@ describe('CommandPalette destinations', () => {
       expect(hrefs.has(c.href), `missing press card ${c.href}`).toBe(true);
     }
 
-    // All Ned Kelly world record pages
+    // All Nothing Up world record pages
     for (const r of RECORD_PAGES) {
       expect(hrefs.has(recordHref(r.id)), `missing record ${r.id}`).toBe(true);
     }

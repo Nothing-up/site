@@ -22,10 +22,10 @@ export type Release = { size: string; flagship?: Flagship | null; tests: Release
 type VersionInfo = { version: number; status: string; note: string };
 
 const short = (n: string): string => n.replace(/^.*@v[\d.]+-?/, '');
-// the release's ships are Ned Kelly's and Edith Cowan's, not their preset keys (25 November, Justin: "the model is the
-// ned kelly 400k"). The repo id keeps the house prefix; the card shows the name.
+// the release's ships are named, not their preset keys (25 November). The repo id keeps the house prefix; the card
+// shows the name. The old Ned Kelly 400k and 7m were retired on 18 December 2026; Ned Kelly is the 100M now.
 const MODEL_NAMES: Record<string, string> = {
-  '300k': 'Ned Kelly 400k', '9m': 'Ned Kelly 7m', '6m': 'Ned Kelly 7m', '50m': 'Edith Cowan 70m', '500m': 'Edith Cowan 0.5B',
+  '50m': 'Edith Cowan 70m', '500m': 'Edith Cowan 0.5B', '100m': 'Ned Kelly 100M',
 };
 const modelNameOf = (preset: string): string => MODEL_NAMES[preset] || `nothing-up-my-sleeve-${preset}`;
 const modelRepoOf = (preset: string): string =>
