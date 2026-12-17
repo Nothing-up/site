@@ -154,7 +154,19 @@ export interface LocalServer {
   cors: (origin: string) => { line: string; then?: string }; // the one setting that lets this page in
 }
 
+// Our own 100M MCP flagship, served from the engine on this Mac (17 December 2026, Justin: "add the current latest
+// checkpoint weights as the default model in the chat terminal"): nothingup-engine/scripts/serve_flagship.py, an
+// OpenAI-compatible server on 8790 that loads the Stage 1 run's newest checkpoint. The console makes it the default
+// whenever it answers and the page itself is served from this machine.
+export const FLAGSHIP_SERVER: LocalServer = {
+  id: 'nothingup', label: 'Nothing Up 100M', port: 8790,
+  start: 'cd nothingup-engine && uv run python scripts/serve_flagship.py --watch 30',
+  install: 'nothingup-engine/scripts/serve_flagship.py',
+  cors: () => ({ line: 'serve_flagship.py answers localhost and nothingup.org pages by default' }),
+};
+
 export const LOCAL_SERVERS: LocalServer[] = [
+  FLAGSHIP_SERVER,
   {
     id: 'ollama', label: 'Ollama', port: 11434, native: 'ollama',
     start: 'ollama serve', install: 'https://ollama.com/download', pull: 'ollama pull qwen3:4b',
@@ -236,9 +248,10 @@ export async function probeLocal(server: LocalServer, origin?: string): Promise<
           note: [m.details?.parameter_size, m.details?.quantization_level, m.size ? `${(m.size / 1e9).toFixed(1)} GB` : ''].filter(Boolean).join(' · '),
         }));
     } else {
-      const rows = (d.data || d.models || []) as { id?: string; owned_by?: string; meta?: { n_ctx_train?: number } }[];
-      models = rows.filter((m) => m.id && !notChat.test(m.id)).map((m) => ({ id: String(m.id), context: m.meta?.n_ctx_train ?? null, note: m.owned_by && m.owned_by !== 'organization_owner' ? m.owned_by : '' }));
+      const rows = (d.data || d.models || []) as { id?: string; label?: string; owned_by?: string; meta?: { n_ctx_train?: number } }[];
+      models = rows.filter((m) => m.id && !notChat.test(m.id)).map((m) => ({ id: String(m.id), ...(m.label ? { label: String(m.label) } : {}), context: m.meta?.n_ctx_train ?? null, note: m.owned_by && m.owned_by !== 'organization_owner' ? m.owned_by : '' }));
       const owner = rows.find((m) => m.owned_by)?.owned_by || '';
+      if (server.id === 'nothingup') label = server.label;
       if (server.id === 'llamacpp') label = /llama/i.test(owner) ? 'llama.cpp server' : rows.some((m) => /mlx/i.test(String(m.id))) ? 'MLX server' : 'OpenAI-compatible server';
     }
     return { server, base, state: models.length ? 'found' : 'empty', models: answerFirst(models), label };

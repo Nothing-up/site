@@ -31,8 +31,8 @@ import TryDeck, { expectedWords, levelWords, verdictOf, type AskInfo, type Level
 import RichText from '@/lib/richtext';
 import type { ChatModelRow } from '@/lib/apiTypes';
 import {
-  LOCAL_SERVERS, PUBLIC_EDITION, RUNTIME_EVENT, SERVER_CONNECTION, chatStream, connKey, loadConnection,
-  loadRuntime, localConnection, probeLocal, recentConnections, saveConnection, stillThere,
+  FLAGSHIP_SERVER, LOCAL_SERVERS, PUBLIC_EDITION, RUNTIME_EVENT, SERVER_CONNECTION, chatStream, connKey, loadConnection,
+  loadRuntime, localConnection, pageIsLocal, probeLocal, recentConnections, saveConnection, stillThere,
   type Connection, type ModelInfo, type Probe, type Runtime, type ToolSchema,
 } from '@/lib/providers';
 import {
@@ -47,6 +47,7 @@ import { useShortcut, useShortcutHint } from '@ui-sdk/react/shortcuts';
 import { ConsoleCheckbox, ConsoleSelect, ConsoleSlider, ConsoleSwitch, type Choice } from '../ConsoleControls';
 import { Button } from '@ui-sdk/react/button';
 import { isPageTool, PAGE_TIERS, PAGE_TOOLS, runPageTool } from '@/lib/consoleAgent';
+import { callMcpTool, enabledMcpTools, isMcpTool } from '@/lib/mcp';
 import { Menu, MenuContent, MenuGroup, MenuGroupLabel, MenuItem, MenuTrigger } from '@ui-sdk/react/menu';
 import { createScrollAreaController, ScrollArea, ScrollAreaContent, ScrollAreaScrollToEnd, ScrollAreaViewport } from '@ui-sdk/react/scroll-area';
 
@@ -255,15 +256,33 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
     // Never on the public site (2 December, the UI audit's fix 1): every use of these models is the dashboard's only,
     // and asking five ports of a stranger's computer on every page load can raise the browser's local-network prompt.
     // A visitor who wants their own Ollama opens the connect panel (ConsoleConnect), which asks only while it is open.
-    if (PUBLIC_EDITION) return;
+    // The one exception (17 December): our own 100M flagship (scripts/serve_flagship.py), asked on its one port
+    // only when this page is itself served from this machine, so no visitor of the public site is ever asked.
+    const ask = PUBLIC_EDITION ? (pageIsLocal() ? [FLAGSHIP_SERVER] : []) : LOCAL_SERVERS;
+    if (!ask.length) return;
     let live = true;
-    void Promise.all(LOCAL_SERVERS.map((s) => probeLocal(s))).then((probes) => {
+    void Promise.all(ask.map((s) => probeLocal(s))).then((probes) => {
       if (!live) return;
       setLocalModels(probes.filter((p) => p.state === 'found').flatMap((p) => p.models.map((model) => ({ probe: p, model }))));
     }).catch(() => { /* no local servers */ });
     return () => { live = false; };
   }, []);
   const localKey = (provider: string, model: string): string => `local:${provider}:${model}`;
+  // The 100M flagship is the default whenever it answers (17 December, Justin: "add the current latest checkpoint
+  // weights as the default model in the chat terminal"): once a page load, and only over the server default, so a
+  // model chosen in this browser since is kept.
+  const flagshipApplied = useRef(false);
+  useEffect(() => {
+    if (flagshipApplied.current) return;
+    const hit = localModels.find((l) => l.probe.server.id === FLAGSHIP_SERVER.id);
+    if (!hit || conn === undefined) return;
+    flagshipApplied.current = true;
+    if (conn === null || conn.wire === 'thorp' || conn.provider === FLAGSHIP_SERVER.id) {
+      const c = localConnection(hit.probe, hit.model);
+      saveConnection(c);
+      setConn(c);
+    }
+  }, [localModels, conn]);
   const connect = (c: Connection): void => {
     saveConnection(c);
     setConn(c);
@@ -1124,6 +1143,8 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
               }
             } catch { /* best-effort: chat still proceeds even if server bridge is unavailable */ }
           }
+          // the MCP servers added in Settings (lib/mcp.ts): their tools beside the page's, each call sent back to its server
+          const mcpTools = toolsOk && useTools ? await enabledMcpTools().catch(() => []) : [];
           const sysCombined = [promptable ? system : '', memBlock].map((s) => (s || '').trim()).filter(Boolean).join('\n\n') || undefined;
           const res = await chatStream(
             via,
@@ -1139,11 +1160,17 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
               system: sysCombined,
               // the server's sealed tools, and the page's own three (lib/consoleAgent.ts): read and set the ui-sdk
               // controls on this page, the console's settings among them
-              tools: toolsOk && useTools ? [...(catalog?.schemas ?? []), ...PAGE_TOOLS] : undefined,
-              tiers: { ...(catalog?.tiers ?? {}), ...PAGE_TIERS },
+              tools: toolsOk && useTools ? [...(catalog?.schemas ?? []), ...PAGE_TOOLS, ...mcpTools.map((t) => t.schema)] : undefined,
+              tiers: { ...(catalog?.tiers ?? {}), ...PAGE_TIERS, ...Object.fromEntries(mcpTools.map((t) => [t.schema.function.name, t.readOnly ? 'read_only' : 'acting'])) },
               executeTool: toolsOk && useTools
                 ? async ({ name, arguments: args }) => {
                     if (isPageTool(name)) return runPageTool(name, args, ctl.signal);
+                    const mcpHit = isMcpTool(name, mcpTools);
+                    if (mcpHit) return callMcpTool(mcpHit, args, ctl.signal);
+                    const server = mcpTools.find((t) => name.startsWith(`${t.server}.`))?.server;
+                    if (server) {
+                      return { result: { error: `${server} has no tool ${name.slice(server.length + 1)}; it offers ${mcpTools.filter((t) => t.server === server).map((t) => t.tool).join(', ')}` } };
+                    }
                     if (!catalog?.schemas?.length) return { result: { error: 'the server\'s tools are not reachable from here' } };
                     const tr = await fetch('/api/tools/run', {
                       method: 'POST',

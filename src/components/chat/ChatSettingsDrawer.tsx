@@ -16,6 +16,7 @@ import {
   type TemplatePrompt,
 } from '@/lib/chatConsoleModel';
 import { PromptView } from './ChatTurns';
+import { McpServersRow } from './McpServersRow';
 
 export interface ChatSettingsDrawerProps {
   shown: Panes;
@@ -181,9 +182,13 @@ export function ChatSettingsDrawer({
               for (const m of instruct.filter((m) => !isGemma(m) && !isEdithCowan(m) && !(m.kind === 'thorp' && isFiveToolsModel(m)))) {
                 out.push({ value: `server:${convoKeyOf(m)}`, label: m.name });
               }
+              // our own 100M flagship first when its server answers (serve_flagship.py), on either edition
+              for (const l of localModels.filter((l) => l.probe.server.id === 'nothingup')) {
+                out.unshift({ value: localKey(l.probe.server.id, l.model.id), label: `${l.model.label || l.model.id} (local)` });
+              }
               if (!PUBLIC_EDITION) {
                 out.push({ value: 'inkling-2', label: probingInkling ? 'Inkling 2 Mini · checking local…' : 'Inkling 2 Mini (local)' });
-                for (const l of localModels.filter((l) => !/inkling/i.test(l.model.id))) {
+                for (const l of localModels.filter((l) => !/inkling/i.test(l.model.id) && l.probe.server.id !== 'nothingup')) {
                   out.push({ value: localKey(l.probe.server.id, l.model.id), label: `${l.model.label || l.model.id} (${l.probe.label || l.probe.server.label}, local)` });
                 }
               }
@@ -198,7 +203,11 @@ export function ChatSettingsDrawer({
               return out;
             })()}
           />
-          {conn && conn.wire !== 'thorp' && health && !health.ok ? (
+          {conn && conn.provider === 'nothingup' && health && !health.ok ? (
+            <span className="consolesetwhy">
+              the 100M is not running — start it with <code>cd nothingup-engine && uv run python scripts/serve_flagship.py --watch 30</code>
+            </span>
+          ) : conn && conn.wire !== 'thorp' && health && !health.ok ? (
             <span className="consolesetwhy">
               not running locally yet — start with <code>ollama run inkling-2-mini</code> or <code>llama-server -hf ggml-org/Inkling-2-Mini-GGUF:IQ4_NL --port 8080 --jinja</code>
             </span>
@@ -283,6 +292,7 @@ export function ChatSettingsDrawer({
           ) : null}
           {!toolsOk ? <span className="consolesetwhy">{toolsInfo?.why || 'tools are for the foreign ships whose chat template takes them, and our ships taught the tool leg'}</span> : null}
         </div>
+        {toolsOk ? <McpServersRow toolsOn={useTools} /> : null}
         <div className="consolesetrow" title="the whole completion's budget: the reasoning and the answer share it">
           <span className="consolesetname">budget</span>
           <ConsoleSelect

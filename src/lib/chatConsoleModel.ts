@@ -212,7 +212,10 @@ export const modelOfConnection = (c: Connection): Model => ({
   facts: {
     context: c.context ?? (/inkling/i.test(c.model) ? 32768 : null), tuning: 'instruct',
     thinking: browserThinking(c),
-    tools: PUBLIC_EDITION
+    // our own flagship (scripts/serve_flagship.py) takes the page's tools and any MCP servers added in Settings
+    tools: c.provider === 'nothingup'
+      ? { format: c.wire, why: 'the page’s own tools and the MCP servers added below, written in the flagship’s <tool_call> marks' }
+      : PUBLIC_EDITION
       ? { format: null, why: 'Thorp’s tools run on its own server, so they are available on the local dashboard' }
       : { format: c.wire, why: 'native function calling wired through Thorp’s sealed tool bridge (/api/tools/run)' },
   },
