@@ -100,7 +100,7 @@
   <!-- INLINE VISUAL DIAGRAM 1: 25-LAYER ARCHITECTURE -->
   <section class="diagram-card" aria-label="25-layer 4:1 architecture stack">
     <div class="diagram-header">
-      <h4>Inside the Winning Hull: 25 Layers in Five Rhythmic Stacks</h4>
+      <h4>Inside the Winning Hull: <span data-claim="layers" data-value="25">25 Layers</span> in Five Rhythmic Stacks</h4>
       <span>Arm 1 · 98.3M Active Parameters · 42.7 MB 8k Memory</span>
     </div>
     <div class="layer-grid">
@@ -147,14 +147,14 @@
     </div>
     <div class="legend-row">
       <span><span class="swatch" style="background: var(--sage-soft); border: 1px solid var(--sage);"></span><strong>20 Gated DeltaNet Floors</strong> — constant memory, can erase/update facts (<code>allow_neg_eigval</code>)</span>
-      <span><span class="swatch" style="background: var(--gold-soft); border: 1px solid var(--gold);"></span><strong>5 NoPE GQA Lookout Towers</strong> — photographic recall to 8k+ with <code>QK-Norm</code>, <code>Softplus Gate</code> &amp; <code>Value Residual</code></span>
+      <span><span class="swatch" style="background: var(--gold-soft); border: 1px solid var(--gold);"></span><strong>5 NoPE GQA Lookout Towers</strong> — photographic recall to 8k+ with <code><span data-claim="qk_norm" data-value="true">QK-Norm</span></code>, <code><span data-claim="attention_gate" data-value="softplus">Softplus Gate</span></code> &amp; <code><span data-claim="value_residual" data-value="true">Value Residual</span></code></span>
     </div>
   </section>
 
   <article class="prose">
     <p>
       The result of our $8.47 sea trial wasn’t merely a victory for Arm 1; it was the sort of comprehensive drubbing that makes commentators start talking gently about the weather out of politeness to the losers. When we hid a secret serial number deep inside 4,096 words of multi-turn tool chatter—twice as long as any of the three models had ever seen during training—the classic Transformer scored <strong>0 out of 6</strong>. Arm 2 managed <strong>2 out of 6</strong>. Arm 1 walked straight to the drawer, pulled out the exact serial number, and scored <strong>6 out of 6 (100%)</strong>.
-    </p>
+     <span class="fn-correction"><strong>Note, 18 December:</strong> Arm 1 ran on AdamW alone in this trial, so it does not show what Muon adds.</span></p>
   </article>
 
   <!-- INLINE VISUAL DIAGRAM 2: 3-ARM PREFLIGHT RESULTS -->
@@ -243,7 +243,7 @@
     </p>
 
     <p>
-      Modern small-model builders—the teams behind Meta’s Llama 3, Google’s <a href="https://arxiv.org/abs/2503.19786" target="_blank" rel="noopener">Gemma 3</a>, Alibaba’s Qwen, and the Allen Institute’s <a href="https://arxiv.org/abs/2512.13961" target="_blank" rel="noopener">OLMo 3</a>—discovered a glorious loophole: if you intend to keep a model small forever so it runs cheaply on phones and laptops, you should <strong>dramatically over-train it</strong>. So we are feeding our 100M flagship <strong>100 billion tokens</strong>—<strong>1,000 tokens per parameter</strong>, or fifty times the old Chinchilla textbook dose, paced with the <a href="https://arxiv.org/abs/2404.06395" target="_blank" rel="noopener">Warmup-Stable-Decay (WSD) schedule</a> popularised by MiniCPM.
+      Modern small-model builders—the teams behind Meta’s Llama 3, Google’s <a href="https://arxiv.org/abs/2503.19786" target="_blank" rel="noopener">Gemma 3</a>, Alibaba’s Qwen, and the Allen Institute’s <a href="https://arxiv.org/abs/2512.13961" target="_blank" rel="noopener">OLMo 3</a>—discovered a glorious loophole: if you intend to keep a model small forever so it runs cheaply on phones and laptops, you should <strong>dramatically over-train it</strong>. So we are feeding our 100M flagship <strong>100 billion tokens</strong>—<strong>1,000 tokens per parameter</strong>, or fifty times the old Chinchilla textbook dose, paced with the <a href="https://arxiv.org/abs/2404.06395" target="_blank" rel="noopener">Warmup-Stable-Decay (WSD) schedule</a> popularised by MiniCPM. <span class="fn-correction"><strong>Correction, 18 December:</strong> Stage 1 has run without a warm-up. The decay is planned for Stage 3.</span>
     </p>
 
     <blockquote class="pullquote">
@@ -355,7 +355,7 @@
       <span><span class="swatch seg-mcp"></span>MCP Tools, Schemas &amp; Abstention</span>
     </div>
     <p style="font-size: 0.76rem; color: var(--muted); margin: 12px 0 0;">
-      Built-in mid-voyage checkpoints: a <strong>$6 WSD validation probe at 50B tokens</strong> to check our trajectory early, plus an <strong>OLMo-3 micro-anneal check at 75B</strong> testing 20% vs. 30% MCP before locking Stage 2.
+      Planned mid-voyage checks (neither starts automatically yet): a <strong>$6 WSD validation probe at 50B tokens</strong> to check our trajectory early, plus an <strong>OLMo-3 micro-anneal check at 75B</strong> testing 20% vs. 30% MCP before locking Stage 2.
     </p>
   </section>
 
@@ -374,7 +374,7 @@
 
     <h3>1. Sharp Ink, No Cheap Shortcuts (<code>bf16</code> + <code>Muon</code> + <code>z_loss</code>)</h3>
     <p>
-      Giant models often save money by training in low-resolution 8-bit arithmetic (<code>FP8</code>). Yet <a href="https://arxiv.org/abs/2411.04330" target="_blank" rel="noopener"><em>Scaling Laws for Precision</em></a> (Kumar et al., 2024) demonstrated a nasty trap: when you heavily over-train a compact model, low-bit training noise compounds like writing a miniature encyclopaedia with a blunt carpenter’s pencil. By the time you shrink the model onto a phone, the smudges turn to fuzz. So we locked <code>fp8: false</code> and train in full <strong>Brain Float 16 (<code>bf16</code>)</strong>, steered by Keller Jordan’s orthogonal <a href="https://kellerjordan.github.io/posts/muon/" target="_blank" rel="noopener">Muon optimiser</a> alongside <code>AdamW</code>, plus PaLM’s <a href="https://arxiv.org/abs/2204.02311" target="_blank" rel="noopener"><code>z_loss: 1e-4</code></a> guardrail so internal logits never drift over a 100-billion-token haul.
+      Giant models often save money by training in low-resolution 8-bit arithmetic (<code>FP8</code>). Yet <a href="https://arxiv.org/abs/2411.04330" target="_blank" rel="noopener"><em>Scaling Laws for Precision</em></a> (Kumar et al., 2024) demonstrated a nasty trap: when you heavily over-train a compact model, low-bit training noise compounds like writing a miniature encyclopaedia with a blunt carpenter’s pencil. By the time you shrink the model onto a phone, the smudges turn to fuzz. So we locked <span data-claim="fp8" data-value="false"><code>fp8: false</code></span> and train in full <span data-claim="precision" data-value="bf16"><strong>Brain Float 16 (<code>bf16</code>)</strong></span>, <span data-claim="optimizer" data-value="adamw+muon">with Keller Jordan’s orthogonal <a href="https://kellerjordan.github.io/posts/muon/" target="_blank" rel="noopener">Muon optimiser</a> planned alongside <code>AdamW</code></span>, plus PaLM’s <span data-claim="z_loss" data-value="0.0001"><a href="https://arxiv.org/abs/2204.02311" target="_blank" rel="noopener"><code>z_loss: 1e-4</code></a></span> guardrail so internal logits never drift over a 100-billion-token haul. <span class="fn-correction"><strong>Correction, 18 December:</strong> Stage 1 has in fact trained with AdamW alone. The locked file named Muon without its settings, and the trainer used AdamW without saying so. A new run like that is now refused. Whether she moves to Muon is not yet decided.</span>
     </p>
 
     <h3>2. Practising the Violin in Winter Mittens (Final-1B QAT)</h3>
@@ -436,7 +436,7 @@
     </p>
 
     <p>
-      Because Arm 1 is so remarkably compact and streams at roughly <strong>370,000 tokens per second</strong> across a rented four-pack of NVIDIA RTX 5090 cards, the entire end-to-end voyage—Stage 1 (75B), Stage 2 (17B), Stage 3 + QAT (8B), Stage 4A SFT, Stage 4A.5 SimPO, Stage 4B Dr. GRPO RLVR, plus a 12% real-world contingency cushion—comes in at approximately <strong>$173 USD</strong> on interruptible cloud bids (with automatic 15-minute checkpointing and atomic bucket commits so a preempted card loses at most seven minutes of work), or about <strong>$224 USD</strong> on pure on-demand iron. That is roughly the price of a sensible pair of Gore-Tex hiking boots, or a celebratory dinner for two in Sydney before anyone looks at the wine list.
+      Because Arm 1 is so remarkably compact and streams at roughly <strong>370,000 tokens per second</strong> across a rented four-pack of NVIDIA RTX 5090 cards, the entire end-to-end voyage—Stage 1 (75B), Stage 2 (17B), Stage 3 + QAT (8B), Stage 4A SFT, Stage 4A.5 SimPO, Stage 4B Dr. GRPO RLVR, plus a 12% real-world contingency cushion—comes in at approximately <strong>$173 USD</strong> on interruptible cloud bids (with atomic bucket commits and <span data-claim="checkpoint_minutes" data-value="15">a checkpoint intended every 15 minutes</span>) <span class="fn-correction"><strong>Correction, 18 December:</strong> we said a preempted card loses at most seven minutes of work. That was wrong: on this run the gaps between checkpoints have reached about 55 minutes.</span>, or about <strong>$224 USD</strong> on pure on-demand iron. That is roughly the price of a sensible pair of Gore-Tex hiking boots, or a celebratory dinner for two in Sydney before anyone looks at the wine list.
     </p>
 
     <!-- OPEN FACTORY & PUBLIC GITHUB CALLOUT -->
@@ -642,5 +642,5 @@
   </article>
 
   <footer>
-    <strong>Nothing Up · Canonical Spec Record:</strong> <code>nothingup-100m-mcp-flagship-v1</code> (locked 17 Dec 2026 · all 7 stages schema-validated against <code>nothingup.kernel.spec.RunSpec</code>). Explore the <a href="/factory/models/ned-kelly/bake-off">100M Pre-Flight Report</a>, <a href="/library">The Library</a> (<a href="/library/wings">All 5 Wings</a>), <a href="/factory">The Factory</a>, and our public source code at <a href="https://github.com/Nothing-up" target="_blank" rel="noopener">github.com/Nothing-up</a>.
+    <strong>Nothing Up · Canonical Spec Record:</strong> <code>nothingup-100m-mcp-flagship-v1</code> (locked 17 Dec 2026 · all 7 stages schema-validated against <code>nothingup.kernel.spec.RunSpec</code>). <span class="fn-correction"><strong>Correction, 18 December:</strong> the schema used then let Muon through without its settings. It has been tightened, and the locked file needs them filled in before it passes.</span> Explore the <a href="/factory/models/ned-kelly/bake-off">100M Pre-Flight Report</a>, <a href="/library">The Library</a> (<a href="/library/wings">All 5 Wings</a>), <a href="/factory">The Factory</a>, and our public source code at <a href="https://github.com/Nothing-up" target="_blank" rel="noopener">github.com/Nothing-up</a>.
   </footer>

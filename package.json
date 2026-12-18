@@ -13,7 +13,7 @@
     "test:public": "node --import ./scripts/ts-node-modules-loader.mjs --test 'tests/public/*.test.ts'",
     "test:ui": "vitest run",
     "predev": "node scripts/build-games.mjs --dev",
-    "prebuild": "node scripts/build-games.mjs",
+    "prebuild": "node scripts/check-flagship-claims.mjs && node scripts/build-games.mjs",
     "api-types": "node scripts/api-types.mjs",
     "api-check": "node scripts/api-types.mjs && git diff --exit-code -- src/types/api.gen.ts",
     "optimize-art": "node scripts/optimize-art.mjs",

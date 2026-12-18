@@ -647,3 +647,15 @@
 @media (max-width: 720px) {
 .fn table.spec-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 }
+
+/* A dated correction to the post (18 December 2026): kept beside the sentence it corrects. */
+.fn .fn-correction {
+  display: block;
+  margin: 10px 0 4px;
+  padding: 8px 12px;
+  border-left: 4px solid var(--terracotta);
+  background: var(--terracotta-soft);
+  color: var(--ink);
+  font-size: 0.85em;
+  text-align: left;
+}
