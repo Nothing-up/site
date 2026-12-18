@@ -263,20 +263,6 @@ export interface components {
             /** Hf Repo */
             hf_repo?: string | null;
         };
-        LadderHarbour: {
-            /** Key */
-            key: string;
-            /** Ordinal */
-            ordinal?: number | null;
-            /** Name */
-            name?: string | null;
-            /** Lane */
-            lane?: string | null;
-            /** Where */
-            where?: string | null;
-        } & {
-            [key: string]: unknown;
-        };
         LadderLab: {
             /** Key */
             key: string;
@@ -306,8 +292,6 @@ export interface components {
             external: {
                 [key: string]: unknown;
             }[];
-            /** Harbours */
-            harbours: components["schemas"]["LadderHarbour"][];
             /** Foreign */
             foreign: {
                 [key: string]: unknown;
