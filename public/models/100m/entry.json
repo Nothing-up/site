@@ -1,0 +1,64 @@
+{
+ "kind": "thorp",
+ "talks": true,
+ "lab": "Nothing Up",
+ "ship_key": "run:100m@flagship-stage1",
+ "name": "Ned Kelly 100M · in your browser",
+ "params": 103093157,
+ "available": true,
+ "bundle": "/models/100m/",
+ "bundleMb": 65,
+ "run": {
+  "run": "100m@flagship-stage1",
+  "run_id": "be94b1a5c150179464b6de105b9c48ecfed8e506",
+  "step": "step-90388"
+ },
+ "runs": [
+  "100m@flagship-stage1"
+ ],
+ "facts": {
+  "preset": "100m",
+  "family": "gpt",
+  "layers": 25,
+  "width": 512,
+  "heads": 4,
+  "kv_heads": 2,
+  "head_dim": 128,
+  "context": 2048,
+  "positions": "nope",
+  "backend": "torch",
+  "precision": "q4_0",
+  "vocab": 32768,
+  "tokeniser": "byte-bpe",
+  "byte_fallback": true,
+  "control_tokens": [
+   "<bos>",
+   "<eos>",
+   "<question>",
+   "<answer>",
+   "<end>",
+   "<think>",
+   "</think>",
+   "<tool_call>",
+   "</tool_call>",
+   "<tool_response>",
+   "</tool_response>",
+   "<tools>",
+   "</tools>"
+  ],
+  "train_tokens": 23694671872,
+  "total_steps": 285944,
+  "tuning": "base",
+  "gdn": "nothingup-gdn-q4-v1",
+  "thinking": {
+   "mode": "toggle",
+   "default": false,
+   "why": "mid-pretraining micro-reasoning: on lets it open <think> after <answer> (held to the thinking budget); off forbids the token so it answers straight"
+  },
+  "tools": {
+   "format": "flagship-tools",
+   "why": "browser.read_page, browser.js, browser.time, plus the MCP tools you have added, written in the 100M's own <tools>/<tool_call> format"
+  }
+ },
+ "why": null
+}

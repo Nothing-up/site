@@ -681,7 +681,8 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
       .then((r) => { if (!r.ok) throw new Error(`${bundle}entry.json answered ${r.status}`); return r.json(); })
       .then((m) => ({ ...m, inPage: true, bundle, bundleMb: mb } as Model));
     const bundled: string[] = (import.meta.env.BROWSER_MODELS as unknown as string[] | undefined) ?? [];
-    const wants: [string, number][] = bundled.includes('70m') ? [['/models/70m/', 70]] : [];
+    const sizes: Record<string, number> = { '70m': 70, '100m': 65 };
+    const wants: [string, number][] = bundled.map((id) => [`/models/${id}/`, sizes[id] ?? 0] as [string, number]);
     void Promise.allSettled(wants.map(([bundle, mb]) => card(bundle, mb))).then((results) => {
       if (!live) return;
       const got = results.flatMap((r) => (r.status === 'fulfilled' ? [r.value] : []));
@@ -1188,26 +1189,88 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
           };
           d.reasoning = res.reasoning.trim();
         } else if (PUBLIC_EDITION) {
-          // the chosen ship in this page: loaded once (the 70m 70 MB), then every ask runs here;
-          // read_page reads the page you are on
+          // the chosen ship in this page: loaded once, then every ask runs here.
+          // The 100M flagship (facts.gdn) has its own Q4 Gated-DeltaNet loop (lib/flagship/); the older
+          // 70m hull keeps the five-tool loop (lib/tiny/five.ts).
           const bundle = String(chosen.bundle || '/models/70m/');
-          if (!tinyModels.has(bundle)) {
-            acc.thinking = `loading ${chosen.name.replace(/ · in your browser$/, '')} into this browser (${chosen.bundleMb ?? 14} MB, once)…`;
-            paint();
-          }
-          const [{ askTiny }, model] = await Promise.all([import('@/lib/tiny/five'), loadTinyOnce(bundle)]);
-          acc.thinking = '';
           const main = (document.querySelector('main') as HTMLElement | null) || document.body;
-          d = (await askTiny(model, q, {
-            thinking: thinkingToggle ? think : null,
-            tokens,
-            page: { title: document.title, text: (main.innerText || '').slice(0, 20000), url: location.href },
-            cards: cardsHere,
-            run: chosen.run?.run,
-            onToken: (t: string) => { acc.text += t; acc.n += 1; paint(); },
-          })) as unknown as Reply;
-          const arranged = d.meta?.arranged;
-          if (arranged) applyArrangement(arranged);
+          const page = { title: document.title, text: (main.innerText || '').slice(0, 20000), url: location.href };
+          if ((chosen.facts as { gdn?: string } | null | undefined)?.gdn) {
+            const [{ askFlagship }, { flagshipLoaded, loadFlagshipOnce }, { browserToolkit, toolDefsFromSchemas }] =
+              await Promise.all([
+                import('@/lib/flagship/chat'),
+                import('@/lib/flagship/bundle'),
+                import('@/lib/flagship/browserTools'),
+              ]);
+            let fb = flagshipLoaded(bundle);
+            if (!fb) {
+              acc.thinking = `loading ${chosen.name.replace(/ · in your browser$/, '')} into this browser (${chosen.bundleMb ?? 65} MB, once)…`;
+              paint();
+              fb = await loadFlagshipOnce(bundle);
+            }
+            acc.thinking = '';
+            const mcp = toolsOk && useTools ? await toolsFor(q).catch(() => null) : null;
+            const mcpTools = mcp?.tools ?? [];
+            const runMcp = mcpExecutor(mcpTools);
+            const kit = browserToolkit({ page, now: Date.now(), cards: cardsHere });
+            const defs = useTools ? [...kit.tools, ...toolDefsFromSchemas(mcpTools.map((t) => t.schema))] : [];
+            d = await askFlagship(fb, {
+              turns: turns.map((t) => ({ role: t.role as 'user' | 'assistant', content: t.content })),
+              tokens: browserTokens,
+              sampling: { temperature: sampling.temperature, top_p: sampling.top_p, min_p: sampling.min_p, repetition_penalty: sampling.repetition_penalty },
+              thinking: thinkingToggle ? think : null,
+              thinkTokens: thinkCapNow,
+              tools: defs,
+              tiers: mcp ? tiersOf(mcp) : undefined,
+              executeTool: async (name, args) => {
+                if (kit.has(name)) return { result: { text: await kit.run(name, args) } };
+                const hit = await runMcp(name, args, ctl.signal);
+                if (hit) return hit;
+                return { result: { error: `no tool named ${name}` } };
+              },
+              onApprove: async (name, args, tier) => {
+                if (trustActingRef.current) return true;
+                return new Promise<boolean>((resolve) => {
+                  setPendingGate({
+                    item: { round: 0, index: 0, name, arguments: args, tier: tier || 'acting', startedAt: Date.now() },
+                    resolve: (ok) => { setPendingGate(null); resolve(ok); },
+                  });
+                });
+              },
+              onToken: (t) => { acc.text += t; acc.n += 1; paint(); },
+              onReasoning: (t) => { acc.thinking += t; acc.n += 1; paint(); },
+              onToolStart: (st) => {
+                acc.running = [...acc.running, { round: st.round, index: acc.running.length, name: st.name, arguments: st.arguments, tier: st.tier, startedAt: Date.now() }];
+                paint();
+              },
+              onToolDone: (st) => {
+                acc.running = acc.running.filter((r) => !(r.round === st.round && r.name === st.name));
+                acc.tools = [...acc.tools, st as unknown as ToolCall];
+                paint();
+              },
+              signal: ctl.signal,
+              run: chosen.run?.run,
+              step: chosen.run?.step,
+            });
+          } else {
+            // the 70m in the page: loaded once, read_page reads the page you are on
+            if (!tinyModels.has(bundle)) {
+              acc.thinking = `loading ${chosen.name.replace(/ · in your browser$/, '')} into this browser (${chosen.bundleMb ?? 14} MB, once)…`;
+              paint();
+            }
+            const [{ askTiny }, model] = await Promise.all([import('@/lib/tiny/five'), loadTinyOnce(bundle)]);
+            acc.thinking = '';
+            d = (await askTiny(model, q, {
+              thinking: thinkingToggle ? think : null,
+              tokens,
+              page,
+              cards: cardsHere,
+              run: chosen.run?.run,
+              onToken: (t: string) => { acc.text += t; acc.n += 1; paint(); },
+            })) as unknown as Reply;
+            const arranged = d.meta?.arranged;
+            if (arranged) applyArrangement(arranged);
+          }
         } else {
         const r = await fetch('/api/chat/stream',{ method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: ctl.signal });
         if (r.status === 404) throw new Error(PUBLIC_EDITION ? 'this site cannot run that model yet: connect your own in the console' : 'this dashboard has no /api/chat/stream yet: restart thorp dash');
