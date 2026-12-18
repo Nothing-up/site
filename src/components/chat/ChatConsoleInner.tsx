@@ -36,7 +36,8 @@ import {
 } from '@/lib/providers';
 import {
   ARCHIVE_FOLDER, addFolder, archiveThread, autoTitle, dropFolder, fileThreads, getThread, listFolders, listThreads,
-  loadThread, newId, removeThread, renameFolder, renameThread, restoreThread, saveThread, setThreadSaved, subscribe, syncThreadsOnce, type Thread,
+  loadThread, newId, removeThread, renameFolder, renameThread, restoreThread, saveThread, setThreadSaved, subscribe, syncThreadsOnce,
+  type StoredMessage, type Thread,
 } from '@/lib/conversations';
 import { applyArrangement, pageCards, resetArrangement, type Arrangement, type PageCard } from '@/lib/pageCards';
 import { useLogin } from '@/lib/login';
@@ -106,6 +107,31 @@ import {
 export { SAMPLING_DEFAULTS, type Sampling } from '@/lib/chatConsoleModel';
 
 export interface ChatConsoleInnerProps { initialOpen?: boolean; initialEvents?: Event[] }
+
+/** The console's live shape calls the model's thinking `thinking`; the stored message (and
+ *  console.chat_messages.reasoning) calls it `reasoning`.  Keep the two shapes translated at
+ *  this boundary so a saved thread does not lose its reasoning text. */
+type StoredMessageCompat = StoredMessage & { thinking?: string };
+const toSay = (messages: StoredMessageCompat[] | undefined): Say[] =>
+  (messages || []).map((m) => ({
+    role: m.role,
+    text: m.text,
+    model: m.model,
+    meta: m.meta as Meta | undefined,
+    thinking: m.reasoning || m.thinking || '',
+  }));
+const toStored = (s: Say): StoredMessage => {
+  const legacy = s as Say & { audit?: unknown; step?: string };
+  return {
+    role: s.role,
+    text: s.text,
+    ...(s.model ? { model: s.model } : {}),
+    ...(s.thinking ? { reasoning: s.thinking } : {}),
+    ...(s.meta ? { meta: s.meta } : {}),
+    ...(legacy.audit !== undefined ? { audit: legacy.audit } : {}),
+    ...(legacy.step !== undefined ? { step: legacy.step } : {}),
+  };
+};
 
 function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerProps = {}) {
   const login = useLogin();
@@ -747,12 +773,12 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
     const t = asked && asked.key === key ? asked : listThreads().find((x) => x.key === key);
     threadRef.current = t?.id || '';
     setThreadId(t?.id || '');
-    setSays(((t?.messages as unknown as Say[]) || []).slice());
+    setSays(toSay(t?.messages));
     if (t && t.messagesLoaded === false) {
       const targetId = t.id;
       void loadThread(targetId).then((full) => {
         if (full && threadRef.current === targetId) {
-          const hydrated = ((full.messages as unknown as Say[]) || []).slice();
+          const hydrated = toSay(full.messages);
           said.current = hydrated;
           setSays(hydrated);
         }
@@ -780,7 +806,7 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
       setPick(t.key);
       connect(SERVER_CONNECTION);
     } else if (chosen && convoKeyOf(chosen) === t.key) {
-      const msgs = ((t.messages as unknown as Say[]) || []).slice();
+      const msgs = toSay(t.messages);
       said.current = msgs;
       threadRef.current = t.id;
       setThreadId(t.id);
@@ -789,7 +815,7 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
         const targetId = t.id;
         void loadThread(targetId).then((full) => {
           if (full && threadRef.current === targetId) {
-            const hydrated = ((full.messages as unknown as Say[]) || []).slice();
+            const hydrated = toSay(full.messages);
             said.current = hydrated;
             setSays(hydrated);
           }
@@ -967,7 +993,8 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
       model: chosen.model ?? null, shipKey: chosen.ship_key, href: hrefOf(chosen),
       title: '', saved: false, createdAt: Date.now(), updatedAt: Date.now(), messages: [],
     };
-    saveThread({ ...base, title: base.title || autoTitle(next as never), messages: next as never });
+    const stored = next.map(toStored);
+    saveThread({ ...base, title: base.title || autoTitle(stored), messages: stored });
     if (id !== base.id) {
       threadRef.current = base.id;
       setThreadId(base.id);
