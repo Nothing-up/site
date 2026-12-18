@@ -4,7 +4,7 @@
  "built": "2026-12-15",
  "contact_email": "justin@nothingup.org",
  "subject": "Nothing Up — sovereign Australian language models built to Australian safety standards, the open 100M–7B Factory, Cohort 1 & Compute Partners, and Sovereign Australia",
- "summary": "Nothing Up is being established as an Australian company limited by guarantee for charitable purposes (currently finalising its constitution ahead of ASIC and ACNC registration): building small, verifiable language models trained on Australian safety standards, backed by signed model passports, auditable corpus manifests, and a compromise-resistant kill switch. Edith Cowan 70M is docked and live on the leaderboard (leading 46 models on AU voice, NVIDIA When2Call, and safety benchmarks) and the flagship, Ned Kelly 100M, is in pre-training with an MCP test bench, alongside the open 100M–7B Factory, university & startup Cohort 1 grants, and Sovereign Australia.",
+ "summary": "Nothing Up is being established as an Australian company limited by guarantee for charitable purposes (currently finalising its constitution ahead of ASIC and ACNC registration): building small, verifiable language models trained on Australian safety standards, backed by signed model passports, auditable corpus manifests, and a compromise-resistant kill switch. The flagship, Ned Kelly 100M, is in pre-training with an MCP test bench and is being built to take one record, MCP tool calling; Edith Cowan 70M is trained and was read against 46 models in December 2026, alongside the open 100M–7B Factory, university & startup Cohort 1 grants, and Sovereign Australia.",
  "boilerplate": "Nothing Up is being established as an Australian company limited by guarantee for charitable purposes. It builds small, verifiable language models trained on Australian safety standards, publishes every corpus manifest, receipt and evaluation openly, and ships an Apache-2.0 Factory across Web, Desktop and Terminal so anyone can train, fine-tune and sandbox sovereign models from 100M to 7B parameters.",
  "cards": [
   {
@@ -22,7 +22,7 @@
    "href": "/press/models",
    "kicker": "02 · The Fleet",
    "title": "Ned Kelly 100M & Edith Cowan 70M",
-   "summary": "The flagship Ned Kelly 100M, in pre-training with a live MCP test bench, and the docked Edith Cowan 70M with her 46-model leaderboard readings.",
+   "summary": "The flagship Ned Kelly 100M, in pre-training with a live MCP test bench, and the docked Edith Cowan 70M with her December 2026 readings against 46 models.",
    "tag": "100M in pre-training · 70M docked"
   },
   {
@@ -82,8 +82,8 @@
     "detail": "Our Character wing trains models directly on Australian Classification Board categories (G, PG, M, MA15+, R18+, X18+, and Refused Classification) alongside Australian-localised open safety datasets (CoCoNot and WildGuardMix) and child safety material."
    },
    {
-    "name": "Docked safety & restraint readings — 46-model live leaderboard",
-    "detail": "On the live 7-level Australian Content Ratings suite (unwrap-v2, 46 models on /leaderboard), docked Edith Cowan 70M (70m@c29, Base A) ranks #3/#4 at 84.7% base (n=600) and 79.4% SFT (n=661) — ahead of OLMo-1B (50.7%), Phi-2 2.7B (44.3%), and SmolLM2-360M-Instruct (30.5%). On Artificial Analysis safety suites, Edith Cowan 70M ranks #2 overall on AA Iris Safety (31.2% vs Gemma-3-270M at 11.3%) and #4 on AA Fortress (26.0%), while leading all 46 models on NVIDIA When2Call tool restraint (52.0%)."
+    "name": "Docked safety & restraint readings against 46 models (December 2026)",
+    "detail": "On our 7-level Australian Content Ratings suite (unwrap-v2, 46 models, read December 2026), docked Edith Cowan 70M (70m@c29, Base A) ranked #3/#4 at 84.7% base (n=600) and 79.4% SFT (n=661) — ahead of OLMo-1B (50.7%), Phi-2 2.7B (44.3%), and SmolLM2-360M-Instruct (30.5%). On Artificial Analysis safety suites, Edith Cowan 70M ranked #2 overall on AA Iris Safety (31.2% vs Gemma-3-270M at 11.3%) and #4 on AA Fortress (26.0%), while leading all 46 models on NVIDIA When2Call tool restraint (52.0%)."
    },
    {
     "name": "Signed model passports & training-time admission",
@@ -127,7 +127,7 @@
    },
    {
     "k": "Safety standard",
-    "v": "Trained on Australian Classification Board levels (G to RC), Australian child safety material, and localised open safety sets; evaluated on live 46-model leaderboard"
+    "v": "Trained on Australian Classification Board levels (G to RC), Australian child safety material, and localised open safety sets; evaluated against 46 models in December 2026"
    },
    {
     "k": "Provenance",
@@ -153,18 +153,18 @@
  },
  "models": {
   "title": "The Fleet: Ned Kelly 100M & Edith Cowan 70M",
-  "subtitle": "Small, auditable Australian models evaluated head-to-head on a live 46-model leaderboard — the flagship Ned Kelly 100M, built to call MCP tools and in pre-training, and the docked Edith Cowan 70M safety leader.",
-  "intro": "Every Nothing Up model is trained from scratch on a documented corpus manifest, evaluated head-to-head on neutral harnesses against larger public baselines at /leaderboard, and sealed with a signed Model Passport. Edith Cowan 70M is docked and live; the flagship, Ned Kelly 100M, is in pre-training.",
+  "subtitle": "Small, auditable Australian models: the flagship Ned Kelly 100M, built to call MCP tools and in pre-training, and the docked Edith Cowan 70M, read against 46 models in December 2026.",
+  "intro": "Every Nothing Up model is trained from scratch on a documented corpus manifest, evaluated on the same tests as larger public models, and sealed with a signed Model Passport. Edith Cowan 70M is docked; the flagship, Ned Kelly 100M, is in pre-training and is our only model on the public leaderboard.",
   "ships": [
    {
     "key": "edith-cowan-70m",
     "name": "Edith Cowan 70M",
-    "status": "Live · Docked",
+    "status": "Docked",
     "role": "Australian safety, voice, reasoning & strategy model",
     "params": "71.6M parameters",
-    "href": "/leaderboard",
-    "cta_label": "Inspect Edith Cowan 70M on the Leaderboard →",
-    "summary": "Edith Cowan 70M (Base A, 70m@c29 — 71.6M parameters, 19.5M under TII's 91.1M Falcon-H1-Tiny-R reasoning bar) is now docked after completing all 1,032,939 pretraining steps (67.7B tokens) plus SFT, SimPO, and RLVR post-training. She leads the 46-model leaderboard on Australian conversational voice, NVIDIA When2Call tool restraint, Task BPB, and Ontology v2 RBAC, while outperforming models 5× to 38× her size on Australian safety ratings. Next up in her class: commercial-clean Base B (70m@c30, 4:1 GDN+NoPE) and the 0.5B flagship (Fred Emery).",
+    "href": "/press/models#safety",
+    "cta_label": "See her December 2026 readings →",
+    "summary": "Edith Cowan 70M (Base A, 70m@c29 — 71.6M parameters, 19.5M under TII's 91.1M Falcon-H1-Tiny-R reasoning bar) is now docked after completing all 1,032,939 pretraining steps (67.7B tokens) plus SFT, SimPO, and RLVR post-training. In December 2026, read against 46 models, she led on Australian conversational voice, NVIDIA When2Call tool restraint, Task BPB, and Ontology v2 RBAC, and outperformed models 5× to 38× her size on Australian safety ratings. Next up in her class: commercial-clean Base B (70m@c30, 4:1 GDN+NoPE) and the 0.5B flagship (Fred Emery).",
     "highlights": [
      "AU Content Ratings (#3/#4 of 46): 84.7% accuracy on Base A (n=600) and 79.4% on SFT (n=661) — ahead of OLMo-1B (50.7%, 16.8× larger), Phi-2 2.7B (44.3%, 38.6× larger), and SmolLM2-360M-Instruct (30.5%, 5.1× larger).",
      "International safety benchmarks: #2 overall on Artificial Analysis Iris Safety (31.2% vs Gemma-3-270M at 11.3%) and #4 on AA Fortress (26.0% vs Gemma-3-270M at 15.6%).",
@@ -229,7 +229,7 @@
     ]
    }
   ],
-  "safety_intro": "Live head-to-head accuracy on the 7-level Australian Classification Board Content Ratings benchmark (G, PG, M, MA15+, R18+, X18+, RC; chance 14.3%) from the 46-model public leaderboard at /leaderboard (unwrap-v2, evaluated December 2026).",
+  "safety_intro": "Head-to-head accuracy on the 7-level Australian Classification Board Content Ratings benchmark (G, PG, M, MA15+, R18+, X18+, RC; chance 14.3%) against 46 models (unwrap-v2, evaluated December 2026). Edith Cowan is no longer on the public leaderboard, which carries Ned Kelly 100M.",
   "safety_comparison": [
    {
     "model": "Edith Cowan 70M (Base A:base)",
@@ -440,7 +440,7 @@
   {
    "label": "Live Leaderboard & Records",
    "href": "/leaderboard",
-   "note": "46-model head-to-head readings & five world records"
+   "note": "every model we test, and the MCP tool-calling record"
   },
   {
    "label": "Ned Kelly 100M MCP test bench",

@@ -1,8 +1,7 @@
-// Unified Industry Standards & Tracked Models Leaderboard (/leaderboard).
-// Reads GET /api/fleet/leaderboard (48 canonical benchmarks across 37 industry standards + 11 Nothing Up suites,
-// every tracked model in fleet.models, and all ranked variant readings from fleet.leaderboard).
+// Every model we test, on every test we run (/leaderboard). Reads GET /api/fleet/leaderboard through lib/fleetBoard.ts,
+// which leaves the outside models and Ned Kelly 100M. It opens on tool calling, the one thing we hold a record attempt in.
 
-import { withoutRetired } from '@/lib/fleetRetired';
+import { isFlagship, leaderboardView, mixedRuns, OUR_VERSION } from '@/lib/fleetBoard';
 import { useEffect, useMemo, useState } from 'react';
 import '@/styles/fleet-leaderboard.css';
 import { emptyCls } from '@/lib/ui';
@@ -33,11 +32,11 @@ type SuiteFilter =
 export type SizeFilter = 'all' | SizeBand;
 
 const SUITE_FILTERS: { key: SuiteFilter; label: string }[] = [
+  { key: 'tools', label: 'Tool Calling' },
   { key: 'all', label: 'All' },
   { key: 'industry', label: 'Industry Standards' },
   { key: 'reasoning', label: 'Reasoning & Maths' },
   { key: 'knowledge', label: 'Knowledge & Restraint' },
-  { key: 'tools', label: 'Tool Calling' },
   { key: 'instruction', label: 'Instruction Following' },
   { key: 'safety', label: 'AA Safety Index' },
   { key: 'coding_ctx', label: 'Coding & Long Context' },
@@ -102,7 +101,8 @@ function matchesSuite(b: FleetBenchmark, suite: SuiteFilter): boolean {
     case 'knowledge':
       return b.category === 'knowledge' || b.category === 'restraint';
     case 'tools':
-      return b.category === 'tool_calling';
+      // When2Call is filed under restraint, and holding back is one of the record's four checks
+      return b.category === 'tool_calling' || b.key === 'when2call';
     case 'instruction':
       return b.category === 'instruction_following';
     case 'safety':
@@ -264,13 +264,13 @@ export function SingleBenchmarkBoard({
 function FleetLeaderboardInner() {
   const api = useApi<FleetLeaderboardResponse>('/api/fleet/leaderboard', 45000);
   const [view, setView] = useState<ViewMode>('matrix');
-  const [suite, setSuite] = useState<SuiteFilter>('all');
+  const [suite, setSuite] = useState<SuiteFilter>('tools');
   const [size, setSize] = useState<SizeFilter>('all');
   const [query, setQuery] = useState('');
   const [scoredOnly, setScoredOnly] = useState(false);
-  const [sortCol, setSortCol] = useState<string>('wins'); // 'wins' | 'scored' | 'params' | benchmark.key
+  const [sortCol, setSortCol] = useState<string>('bfcl-v4'); // 'wins' | 'scored' | 'params' | benchmark.key; a test out of view sorts as 'wins'
   const [sortAsc, setSortAsc] = useState<boolean>(false);
-  const [selectedBench, setSelectedBench] = useState<string>('lm-eval-mmlu');
+  const [selectedBench, setSelectedBench] = useState<string>('bfcl-v4');
   const [selectedModel, setSelectedModel] = useState<string | null>(null);
   // the models picked to compare, kept in the address (?compare=a,b) so a comparison can be shared
   const [picked, setPicked] = useState<string[]>([]);
@@ -303,7 +303,7 @@ function FleetLeaderboardInner() {
       return next;
     });
 
-  const data = useMemo(() => withoutRetired(api.data), [api.data]);
+  const data = useMemo(() => leaderboardView(api.data), [api.data]);
 
   const visibleBenches = useMemo(() => {
     if (!data) return [];
@@ -441,6 +441,9 @@ function FleetLeaderboardInner() {
     const arr = [...filteredModels];
     const benchObj = visibleBenches.find((b) => b.key === sortCol);
     arr.sort((a, b) => {
+      // Ned Kelly 100M is pinned first while she has no readings, marked as unread; once read she takes her place
+      const pinned = (m: FleetModel) => (isFlagship(m) && m.benchmarks_scored === 0 ? 0 : 1);
+      if (pinned(a) !== pinned(b)) return pinned(a) - pinned(b);
       if (sortCol === 'params') {
         const pa = a.params_m ?? Infinity;
         const pb = b.params_m ?? Infinity;
@@ -471,21 +474,6 @@ function FleetLeaderboardInner() {
     });
     return arr;
   }, [filteredModels, visibleBenches, sortCol, sortAsc, bestByModelBench, winsByModel]);
-
-  const nothingUpLeads = useMemo(() => {
-    if (!data) return 0;
-    const shipKeys = new Set(data.models.filter((m) => m.kind === 'ship').map((m) => m.model_key));
-    let n = 0;
-    for (const { modelKeys } of leadByBench.values()) {
-      for (const mk of modelKeys) {
-        if (shipKeys.has(mk)) {
-          n += 1;
-          break;
-        }
-      }
-    }
-    return n;
-  }, [data, leadByBench]);
 
   const toggleSort = (col: string) => {
     if (sortCol === col) {
@@ -521,6 +509,7 @@ function FleetLeaderboardInner() {
   }
 
   const activeBench = data.benchmarks.find((b) => b.key === selectedBench) || visibleBenches[0] || data.benchmarks[0];
+  const flagship = data.models.find(isFlagship);
   const inspectedModel = selectedModel ? data.models.find((m) => m.model_key === selectedModel) || null : null;
   const pickedModels = picked.map((k) => data.models.find((m) => m.model_key === k)).filter((m): m is FleetModel => !!m);
   // a shared link whose models aren't all tracked any more falls back to the matrix
@@ -547,11 +536,15 @@ function FleetLeaderboardInner() {
 
       <div className="fleetlb-header">
         <h2 className="band" id="fleetlb-heading">
-          Industry Standards &amp; Tracked Models{' '}
+          Every model we test{' '}
           <span className="q">
-            every canonical industry benchmark ({data.summary.industry_benchmarks} standards + {data.summary.house_benchmarks} Nothing Up suites) across all {data.summary.total_models} models we track
+            {data.summary.total_models} models on {data.summary.total_benchmarks} tests, tool calling first
           </span>
         </h2>
+        <p className="fleetlb-basis">
+          These are our own runs, many on a sample of the questions, so they won't match the scores model makers and
+          benchmark publishers report. The small figure under a score is how many questions it used, where we recorded it.
+        </p>
       </div>
 
       <div className="fleetlb-stats">
@@ -566,20 +559,20 @@ function FleetLeaderboardInner() {
           <span className="smallcaps">Tracked Models</span>
           <span className="fleetlb-stat-val">{data.summary.total_models}</span>
           <span className="fleetlb-stat-lbl">
-            {data.summary.ship_models} Nothing Up classes · {data.summary.outside_models} outside ({data.summary.sub_300m_models} ≤ 300M)
+            Ned Kelly 100M and {data.summary.outside_models} outside models ({data.summary.sub_300m_models} at 300M or under)
           </span>
         </div>
         <div className="bay fine fleetlb-stat">
           <span className="smallcaps">Primary Readings</span>
           <span className="fleetlb-stat-val">{data.summary.total_scores.toLocaleString()}</span>
-          <span className="fleetlb-stat-lbl">across base, SFT, instruct, tool-calling, SimPO &amp; RLVR variants</span>
+          <span className="fleetlb-stat-lbl">across each model's base and tuned variants</span>
         </div>
         <div className="bay fine fleetlb-stat">
-          <span className="smallcaps">Nothing Up #1s (View)</span>
-          <span className="fleetlb-stat-val good">
-            {nothingUpLeads} / {leadByBench.size || visibleBenches.length}
+          <span className="smallcaps">Ned Kelly 100M</span>
+          <span className="fleetlb-stat-val">
+            {flagship?.benchmarks_scored ?? 0} / {data.summary.total_benchmarks}
           </span>
-          <span className="fleetlb-stat-lbl">leading benchmarks in active size &amp; suite filter</span>
+          <span className="fleetlb-stat-lbl">{flagship?.benchmarks_scored ? 'tests read' : 'tests read: she is in pre-training'}</span>
         </div>
       </div>
 
@@ -687,6 +680,14 @@ function FleetLeaderboardInner() {
         </div>
       </div>
 
+      {suite === 'tools' && mixedRuns(data, 'bfcl') ? (
+        <p className="fleetlb-basis" role="note">
+          <b>BFCL single-turn mixes two sets of runs.</b> Scores with a figure under them used that many questions; the
+          rest are older runs on a different number. Compare scores within a set, not across, until every model is run
+          again. A model that never calls a tool gets 16.7%.
+        </p>
+      ) : null}
+
       {inspectedModel ? (
         <div className="bay fleetlb-detail" id="fleetlb-detail">
           <div className="fleetlb-detail-head">
@@ -781,7 +782,9 @@ function FleetLeaderboardInner() {
         <>
           <div className="fleetlb-matrix-hint">
             <span>Tick models to compare · Click a model name for its card</span>
-            <span className="fleetlb-matrix-scrollcue">Scroll horizontally for all {visibleBenches.length} benchmarks →</span>
+            {visibleBenches.length > 8 ? (
+              <span className="fleetlb-matrix-scrollcue">Scroll horizontally for all {visibleBenches.length} benchmarks →</span>
+            ) : null}
           </div>
           <div className="fleetlb-matrix-wrap">
             <table className="fleetlb-matrix" data-nosort>
@@ -830,7 +833,7 @@ function FleetLeaderboardInner() {
                       <span>{shortBenchTitle(b)}</span>
                       <span className="fleetlb-th-sub">
                         {b.better === 'lower' ? '↓ ' : '↑ '}
-                        {b.is_industry_standard ? b.publisher.split('/')[0].trim() : 'Nothing Up'}
+                        {OUR_VERSION.has(b.key) ? 'our version' : b.is_industry_standard ? b.publisher.split('/')[0].trim() : 'Nothing Up'}
                       </span>
                     </button>
                   </th>
@@ -871,7 +874,9 @@ function FleetLeaderboardInner() {
                             </span>
                           </div>
                           <div className="fleetlb-model-sub">
-                            {m.org} · {variantCount} {variantCount === 1 ? 'variant' : 'variants'}
+                            {isFlagship(m) && readInView === 0
+                              ? 'in pre-training, not read yet'
+                              : `${m.org} · ${variantCount} ${variantCount === 1 ? 'variant' : 'variants'}`}
                           </div>
                         </div>
                       </td>
@@ -895,6 +900,7 @@ function FleetLeaderboardInner() {
                         return (
                           <td key={b.key} className={`num${isLead ? ' lead' : ''}`} title={tip}>
                             {fmtBenchScore(entry.value, b)}
+                            {entry.n != null ? <span className="fleetlb-n">{entry.n.toLocaleString('en-AU')}</span> : null}
                           </td>
                         );
                       })}
@@ -995,10 +1001,10 @@ function FleetLeaderboardInner() {
         <div className="bay fleetlb-detail">
           <div className="fleetlb-detail-head">
             <div>
-              <div className="smallcaps">Tracked Registry · fleet.models</div>
+              <div className="smallcaps">Models</div>
               <h3 className="fleetlb-detail-title">All Tracked Models ({sortedModels.length})</h3>
               <p className="s" style={{ margin: '4px 0 0' }}>
-                Every Nothing Up ship class and open-weight model tracked in <code>fleet.models</code>, consolidated to one row per model family &amp; size with its tuning variants beside it.
+                Ned Kelly 100M and every open-weight model we test, one row for each family and size with its tuned variants beside it.
               </p>
             </div>
           </div>

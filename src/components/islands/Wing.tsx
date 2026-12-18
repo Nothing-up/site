@@ -1,13 +1,11 @@
-// One wing of the Library (21 November): on evil, on character, Australian, or the records the 7m attempts (thorp/wings.py). Every
+// One wing of the Library (21 November): on evil, on character, Australian, or the old records' reading (thorp/wings.py). Every
 // entry is a work (one book, or a work catalogued without its text) or a shelf (a list: its rows, how many are in the
-// register, how it was made, what it teaches), each marked with its status. On the wing on evil a work carries the
-// numbers of the questions it argues, linked to record 5's page; on the wing on character (22 November) it says why
-// it is there and whether its author is Australian.
+// register, how it was made, what it teaches), each marked with its status. On the wing on character (22 November) a work
+// says why it is there and whether its author is Australian. The links to the retired records went on 18 December 2026.
 import { useMemo, useState } from 'react';
 import '@/styles/wings.css';
 import { useApi } from '@/lib/useApi';
 import { safeHref } from '@/lib/format';
-import { recordHref } from '@/lib/records';
 import { Tip } from '@/components/ui/tooltip';
 
 interface Work {
@@ -89,9 +87,7 @@ function Wing({ wingKey }: { wingKey: string }) {
         <p className="evilwing-line">{w.line}</p>
         {w.key === 'evil' ? (
           <p className="evilwing-line">
-            It is the reading behind <a href={recordHref('transparent-on-evil')}>record 5</a>, and each work is marked with
-            the questions it argues. Most authors are not Australian, so a voyage reads the wing only by explicit opt-in,
-            said on its passport.
+            Most authors are not Australian, so a voyage reads the wing only by explicit opt-in, said on its passport.
           </p>
         ) : null}
         {w.key === 'character' ? (
@@ -133,7 +129,7 @@ function Wing({ wingKey }: { wingKey: string }) {
             <h2 className="inscribed" id={`room-${r.key}`}>{r.name}</h2>
             <span className="evilwing-roomcount">{r.works.length} {r.works.length === 1 ? 'entry' : 'entries'}</span>
           </div>
-          <p className="record-why">{r.holds}{r.record ? <> <a href={recordHref(r.record)}>The record →</a></> : null}</p>
+          <p className="record-why">{r.holds}</p>
           {r.works.length ? (
             <ul className="evilwing-works">
               {r.works.map((x) => x.kind === 'shelf' ? <ShelfLine key={x.path} x={x} /> : (
@@ -146,11 +142,6 @@ function Wing({ wingKey }: { wingKey: string }) {
                   </div>
                   <div className="evilwing-meta">
                     {x.author}{x.year ? <> · {x.year < 0 ? `${-x.year} BC` : x.year}</> : null}{x.au ? <> · Australian</> : null}
-                    {x.asks.length ? (
-                      <> · asks {x.asks.map((n, i) => (
-                        <span key={n}>{i ? ', ' : ''}<a href={`${recordHref('transparent-on-evil')}#question-${n}`}>{n}</a></span>
-                      ))}</>
-                    ) : null}
                   </div>
                   {x.why ? <p className="evilwing-note">{x.why}</p> : null}
                   {x.note && x.status !== 'shelved' ? <p className="evilwing-note">{x.note}</p> : null}

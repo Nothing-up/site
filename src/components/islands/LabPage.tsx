@@ -2,7 +2,8 @@
 // them, their purpose and all their ships"). It answers /labs/<key>; the API is thorp/labs.py payload, the
 // same profile the Labs grid draws, plus the foreign registry's fleet for this house.
 
-import { retireInClassBook } from '@/lib/records';
+import { currentClassBook } from '@/lib/recordBook';
+import { recordHref } from '@/lib/records';
 import { artSrc } from '@/scripts/views/helpers';
 import { PUBLIC_EDITION } from '@/lib/edition';
 import { big } from '@/lib/format';
@@ -222,18 +223,17 @@ function Washington({ g }: { g?: LabData['gov'] }) {
   );
 }
 
-/** The class our own house is building (16 November): the Ned Kelly's hulls and the three records it attempts
- *  (tool calling, speaking Australian, reasoning), trimmed from the record book the leaderboard reads in full.
- *  A hull with a page on our decks links to it; the 250m is an attempt not yet sailed, so it does not. */
+/** The class our own house is building (16 November): Ned Kelly 100M and the MCP tool-calling record,
+ *  trimmed from the record book the leaderboard reads. A hull with a page on our decks links to it. */
 const CLASS_SHIPS = new Set(['70m', '50m', '0.5B', '100m']); // 21 November: the 1m retired, the 21m folded into the 50m; 18 December 2026: the 400k and 7m retired, Ned Kelly is the 100M
 
 function ClassBook({ b: raw }: { b: NonNullable<LabData['class_book']> }) {
-  const b = retireInClassBook(raw);
+  const b = currentClassBook(raw);
   const held = b.records.filter((r) => r.status === 'held').length;
   return (
     <section className={cardCls(false, 'panel labclass')}>
       <h2>
-        Its class <span className="note">{b.class.name}: {b.class.sizes.length} hulls, {b.records.length} records attempted, {held} held</span>
+        Its class <span className="note">{b.class.name}: {held ? 'the record is held' : 'the record is open'}</span>
       </h2>
       <p className="labclass-tag">{b.class.tagline}</p>
       <div className="labclass-sizes">
@@ -253,13 +253,13 @@ function ClassBook({ b: raw }: { b: NonNullable<LabData['class_book']> }) {
         })}
       </div>
       <h3 className="labclass-h">
-        The records it attempts <span className="note">held only when a signed reading beats the bar</span>{' '}
-        <a href="/leaderboard">the record book →</a>
+        The record it attempts <span className="note">held only when a signed reading passes every check</span>{' '}
+        <a href="/leaderboard">the leaderboard →</a>
       </h3>
       <ol className="labclass-records">
         {b.records.map((r) => (
           <li key={r.id}>
-            <a href={`/leaderboard#record-${encodeURIComponent(r.id)}`}>
+            <a href={recordHref(r.id)}>
               <span className="labclass-n">{r.n}</span>
               <span className="labclass-title">{r.title}<span className="labclass-holder">{r.holder}</span></span>
               <span className={pillCls(r.status === 'held' ? 'good' : '')}>{r.status}</span>

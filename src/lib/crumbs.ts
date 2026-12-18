@@ -833,10 +833,6 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
       if (c) add(houseLabel(c), `/leaderboard/lab/${c}`);
       return out;
     }
-    if (b === 'thorp') {
-      add('Our ships', '/leaderboard/thorp');
-      return out;
-    }
     if (b === 'records') {
       if (c) {
         const record = RECORD_PAGES.find((r) => r.id === c);

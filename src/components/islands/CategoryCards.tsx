@@ -8,7 +8,7 @@
 // medium page (BenchBoard.tsx); the chaining and approach boards of the other sizes are the Logic card's back
 // (`logicBack`, drawn by Leaderboard.tsx, which owns their state).
 
-import { withoutRetired } from '@/lib/fleetRetired';
+import { leaderboardView } from '@/lib/fleetBoard';
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { cardCls, emptyCls } from '@/lib/ui';
@@ -40,7 +40,7 @@ export function CategoryCards({ lb, error, band, faces, logicBack }: {
 }) {
   const [open, setOpen] = useState<string | null>(null);
   const fleetRaw = useApi<FleetLeaderboardResponse>('/api/fleet/leaderboard', 45000);
-  const fleetLb = { ...fleetRaw, data: withoutRetired(fleetRaw.data) };
+  const fleetLb = { ...fleetRaw, data: leaderboardView(fleetRaw.data) };
   const renderFleetKeys = (keys: string[]) => {
     if (!fleetLb.data) return null;
     return keys.map((k) => {
@@ -189,11 +189,11 @@ export function CategoryCards({ lb, error, band, faces, logicBack }: {
           plate="Agent"
           name="Agent"
           tag="BFCL v4 & Tool Calling"
-          about="Acting through tools until the errand is done: full BFCL v4 (single-turn, multi-turn, web search, memory), When2Call restraint, Browser Tools, and Ontology v2 RBAC."
+          about="Acting through tools until the errand is done: our version of BFCL v4 (single-turn, multi-turn, web search, memory) and When2Call restraint."
           {...cat('agent')}
           link={{ href: 'https://gorilla.cs.berkeley.edu/leaderboard.html', label: 'Berkeley Function-Calling Leaderboard v4' }}
         >
-          {renderFleetKeys(['bfcl-v4', 'bfcl', 'when2call', 'browser-tools', 'ontology-v2'])}
+          {renderFleetKeys(['bfcl-v4', 'bfcl', 'when2call'])}
         </TestCard>
         <TestCard
           id="long-context"

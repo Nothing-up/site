@@ -1,15 +1,7 @@
 ---
-// The main leaderboard, rendered by its own React island. The competitor, Nothing Up-ship and lab views
-// live on their own pages (competitor/, thorp/, lab/) until they are ported into this island.
-//
-// 16 November: the page is the record book for now — the Ned Kelly class and the three world records it
-// attempts. 20 November: the book's front page is the title page and the three cards; each card opens the
-// record's own page under /leaderboard/records/<id>, so a record is never a tab on the book's front page.
-// The field (the old board), the size band cards, Smoking Qwen and the every-ship table are folded away at
-// Justin's word; their sections are still in the Leaderboard island for the band pages and for when the field
-// comes back.
-// 19 November: the second page carved (UI.md, "The carving"): the book's frames, titles and waits are the kit's;
-// its tables and readings are left plain.
+// The leaderboard (18 December 2026): our one record, MCP tool calling, with the four checks a model has to pass to take
+// it, then every model we test. Ned Kelly 100M is the only model of ours here; the 400k and 7m, Edith Cowan and Fred
+// Emery came off it, with their records. The size bands and categories of test are pages of their own beside this one.
 import Layout from '../../layouts/Layout.astro';
 import Records from '../../components/islands/Records';
 import FleetLeaderboard from '../../components/islands/FleetLeaderboard';

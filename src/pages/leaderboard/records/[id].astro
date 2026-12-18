@@ -1,8 +1,6 @@
 ---
-// One world record's own page (20 November): each card on /leaderboard opens its record here, at
-// /leaderboard/records/<id>. The route is built for the three ids the record book holds; the page itself reads
-// /api/records, so its text is the record book's, not a copy. The list of ids lives in lib/records.ts, where the
-// cards and the breadcrumb trail read it too.
+// The record's own page. One is built for each record in lib/records.ts; the retired ones redirect to /leaderboard
+// (scripts/redirects.mjs).
 import Layout from '../../../layouts/Layout.astro';
 import RecordPage from '../../../components/islands/RecordPage';
 import { RECORD_PAGES } from '../../../lib/records';

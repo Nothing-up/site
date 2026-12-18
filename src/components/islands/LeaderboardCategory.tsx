@@ -5,7 +5,7 @@
 // Our own tests read their boards from /api/leaderboard; a published test's board is Artificial Analysis's
 // readings (data/benchmarks.json), kept apart from ours and never compared with them.
 
-import { withoutRetired } from '@/lib/fleetRetired';
+import { leaderboardView } from '@/lib/fleetBoard';
 import { useEffect, useState } from 'react';
 import { cardCls, crumbCls, emptyCls } from '@/lib/ui';
 import { esc, fmtParams } from '@/lib/format';
@@ -77,7 +77,7 @@ export default function LeaderboardCategory({ category }: { category: string }) 
   const meta = TEST_CATEGORIES.find((c) => c.key === category);
   const lb = useApi<LeaderboardData>('/api/leaderboard', 60000);
   const fleetRaw = useApi<FleetLeaderboardResponse>('/api/fleet/leaderboard', 45000);
-  const fleetLb = { ...fleetRaw, data: withoutRetired(fleetRaw.data) };
+  const fleetLb = { ...fleetRaw, data: leaderboardView(fleetRaw.data) };
   const ladder = useApi<components['schemas']['LadderResponse']>('/api/ladder', 300000);
   const sq = useApi<SmokingQwenData>('/api/smoking_qwen', 60000, category === 'logic');
   // 17 November: the published readings are a page document in Postgres, fetched not imported

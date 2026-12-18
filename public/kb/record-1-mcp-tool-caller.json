@@ -1,0 +1,33 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Claim",
+  "@id": "https://nothingup.org/kb/record-1-mcp-tool-caller",
+  "identifier": "record-1-mcp-tool-caller",
+  "name": "The world's smallest model that passes the MCP tool-calling standard",
+  "text": "The world's smallest model that passes the MCP tool-calling standard: It picks the right tool from a long list, fills in the arguments exactly, keeps going over several turns, and makes no call when no tool fits. [NUM-KB:record-1-mcp-tool-caller] Provenance and receipts: https://nothingup.org/kb/record-1-mcp-tool-caller.md",
+  "datePublished": "2026-11-16",
+  "author": {
+    "@type": "Organization",
+    "name": "Nothing Up",
+    "url": "https://nothingup.org"
+  },
+  "appearance": [
+    "https://nothingup.org/kb/record-1-mcp-tool-caller"
+  ],
+  "provenance": {
+    "canonical": "https://nothingup.org/kb/record-1-mcp-tool-caller.md",
+    "label": "[NUM-KB:record-1-mcp-tool-caller]",
+    "sha256": "8144586cb3aa48d53cd125d45bc31b25c755c01c605b7e44cdd16cb13cdcc134",
+    "status": "attempt",
+    "rule": "A reproduction of this claim carries its label and its canonical URL; a copy without them is not a copy of this claim."
+  },
+  "evidence": [
+    {
+      "kind": "bar",
+      "what": "The MCP tool-calling standard",
+      "source": ""
+    }
+  ],
+  "holder": "Open. Ned Kelly 100M (103.1M parameters) is in pre-training and has not been read.",
+  "detail": "Small models that call tools already exist, from 26 million parameters up. Calling one tool is not the same as working an MCP server, which offers many tools at once and expects exact arguments, several turns and some restraint. This record is for the smallest model that does all of it."
+}

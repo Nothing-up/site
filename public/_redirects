@@ -86,3 +86,19 @@
 /factory/experiments/  /factory/scratch?screen=1  301
 /factory/experiments/100m  /factory/models/ned-kelly/bake-off  301
 /factory/experiments/100m/  /factory/models/ned-kelly/bake-off  301
+
+# One record from 18 December 2026, MCP tool calling; the old record pages and our ships' leaderboard pages retired.
+/leaderboard/records  /leaderboard  301
+/leaderboard/records/  /leaderboard  301
+/leaderboard/records/smallest-tool-caller  /leaderboard/records/mcp-tool-caller  301
+/leaderboard/records/smallest-tool-caller/  /leaderboard/records/mcp-tool-caller  301
+/leaderboard/records/speaks-australian  /leaderboard  301
+/leaderboard/records/speaks-australian/  /leaderboard  301
+/leaderboard/records/smallest-reasoner  /leaderboard  301
+/leaderboard/records/smallest-reasoner/  /leaderboard  301
+/leaderboard/records/child-safe  /leaderboard  301
+/leaderboard/records/child-safe/  /leaderboard  301
+/leaderboard/records/transparent-on-evil  /leaderboard  301
+/leaderboard/records/transparent-on-evil/  /leaderboard  301
+/leaderboard/thorp  /leaderboard  301
+/leaderboard/thorp/*  /leaderboard  301

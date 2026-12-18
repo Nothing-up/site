@@ -32,7 +32,7 @@ export const BANDS: Band[] = [
     name: 'Edge',
     target: '70M',
     range: '70M · ≤ 80M',
-    about: 'embedded boards, drones, edge controllers and local appliances: up to 80M parameters, where Edith Cowan (70M) runs',
+    about: 'embedded boards, drones, edge controllers and local appliances: up to 80M parameters',
     art: 'band-xsmall',
   },
   {
@@ -40,7 +40,7 @@ export const BANDS: Band[] = [
     name: 'Mobile Device',
     target: '500M',
     range: '500M · 80M – 500M',
-    about: 'phones, tablets and local devices offline: 80M to 500M parameters, the class of Fred Emery (500M)',
+    about: 'phones, tablets and local devices offline: 80M to 500M parameters, where Ned Kelly 100M sits',
     art: 'band-small',
   },
   {

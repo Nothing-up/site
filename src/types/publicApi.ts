@@ -161,6 +161,40 @@ export interface components {
             models: components["schemas"]["FleetModel"][];
             /** Scores */
             scores: components["schemas"]["FleetLeaderboardEntry"][];
+            /** Standard */
+            standard?: components["schemas"]["FleetStandardCheck"][];
+            /** Standard Readings */
+            standard_readings?: components["schemas"]["FleetStandardReading"][];
+        };
+        FleetStandardCheck: {
+            /** Key */
+            key: string;
+            /** Name */
+            name: string;
+            /** About */
+            about: string;
+            /** Target */
+            target: number;
+            /** Benchmark Key */
+            benchmark_key: string;
+            /** Metric */
+            metric: string;
+        };
+        FleetStandardReading: {
+            /** Check */
+            check: string;
+            /** Model Key */
+            model_key: string;
+            /** Variant Key */
+            variant_key: string;
+            /** Value */
+            value: number;
+            /** Se */
+            se?: number | null;
+            /** N */
+            n?: number | null;
+            /** Read At */
+            read_at?: string | null;
         };
         FleetLeaderboardSummary: {
             /** Total Benchmarks */

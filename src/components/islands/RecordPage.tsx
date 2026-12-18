@@ -1,64 +1,24 @@
-// One world record's own page (20 November): the book's front page is the three cards, and each card opens this
-// page at /leaderboard/records/<id>. The record is fetched from the same /api/records the book reads, so a record
-// added to thorp/viable/s4_intelligence/record_book.py is one card and one page, never a second copy of its text.
+// The record's own page, /leaderboard/records/mcp-tool-caller. Its text is the engine's record book, or the site's copy of
+// it when the API can't answer (lib/recordBook.ts), so the page never waits and never shows a retired record.
 import { useApi } from '@/lib/useApi';
-import { normalizeBookForFleet, RECORD_PAGES, recordHref, type RecordBook } from '@/lib/records';
-import RecordArticle from './RecordArticle';
-import type { PassportsData } from '../PassportShelf';
-
+import { currentBook } from '@/lib/recordBook';
+import type { RecordBook } from '@/lib/records';
+import type { components } from '@/types/publicApi';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
+import RecordArticle from './RecordArticle';
 
 function RecordPage({ recordId }: { recordId: string }) {
   const api = useApi<RecordBook>('/api/records', 120000);
-  // the Australian record's proof is the fleet's passports: Edith Cowan 70m's once she docks. Ned Kelly 7m's went with
-  // her when the old class was retired (18 December 2026); the 100M's are added once she docks.
-  const edithPass = useApi<PassportsData>(
-    recordId === 'speaks-australian' && api.data?.edith_cowan?.docked ? '/api/passports?preset=70m' : null,
-    120000,
-  );
-  const combinedPass: PassportsData | null = edithPass.data || null;
-
-  if (api.error) return (
-    <section className="records">
-      <div className="lull wreck" role="alert"><i className="rose" aria-hidden="true" /><b>The record could not be read</b><span>{api.error}</span>
-        <a className="record-src" href="/leaderboard">back to the book →</a>
-      </div>
-    </section>
-  );
-  if (!api.data) return (
-    <section className="records">
-      <div className="lull"><i className="rose" aria-hidden="true" /><b>Opening the record</b><span className="seam" role="status" aria-label="Loading the record" /></div>
-    </section>
-  );
-
-  const book = normalizeBookForFleet(api.data);
-  const record = book.records.find((r) => r.id === recordId);
-  if (!record) return (
-    <section className="records">
-      <div className="lull wreck" role="alert"><i className="rose" aria-hidden="true" /><b>No such record</b>
-        <span>{recordId} is not one of the Nothing Up world records.</span>
-        <a className="record-src" href="/leaderboard">back to the book →</a>
-      </div>
-    </section>
-  );
-
-  const at = RECORD_PAGES.findIndex((r) => r.id === record.id);
-  const prev = at > 0 ? RECORD_PAGES[at - 1] : null;
-  const next = at >= 0 && at < RECORD_PAGES.length - 1 ? RECORD_PAGES[at + 1] : null;
+  const fleet = useApi<components['schemas']['FleetLeaderboardResponse']>('/api/fleet/leaderboard', 45000);
+  const record = currentBook(api.data).records.find((r) => r.id === recordId);
+  if (!record) return null; // the route is built from RECORD_PAGES, so this is only a guard
 
   return (
     <section className="records recordpage">
       <div className="record-page-top">
-        <a className="record-back" href="/leaderboard">← the whole book</a>
-        <span className="records-kicker smallcaps">Nothing Up · World Records · record {record.n}</span>
+        <a className="record-back" href="/leaderboard">← the leaderboard</a>
       </div>
-
-      <RecordArticle record={record} passportData={combinedPass} />
-
-      <nav className="record-pager" aria-label="the other records">
-        {prev ? <a className="record-pagerlink" href={recordHref(prev.id)}><span className="smallcaps">previous</span><b>{prev.label}</b></a> : <span />}
-        {next ? <a className="record-pagerlink next" href={recordHref(next.id)}><span className="smallcaps">next</span><b>{next.label}</b></a> : <span />}
-      </nav>
+      <RecordArticle record={record} readings={fleet.data?.standard_readings} models={fleet.data?.models} />
     </section>
   );
 }

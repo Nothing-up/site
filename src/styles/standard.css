@@ -1,0 +1,22 @@
+/* The MCP tool-calling standard (/leaderboard and the record's own page): four checks, their bars and Ned Kelly 100M's
+   standing. A plain table in a carved frame, as carving.css asks; every column fits a phone without a sideways scroll. */
+
+.standard { max-width: 900px; padding: 14px 18px 8px; margin: 18px 0; }
+.standard-table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+.standard-table caption { text-align: start; padding-bottom: 8px; color: var(--brass); }
+.standard-table th, .standard-table td {
+  padding: 10px 14px 10px 0; text-align: start; vertical-align: top;
+  border-top: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+}
+.standard-table thead th { border-top: 0; padding-block: 4px; color: var(--sand); font-size: var(--fs-xs); font-weight: var(--fw-medium); }
+.standard-table tbody th { color: var(--parchment); font-weight: var(--fw-semi); }
+.standard-table tr > :last-child { padding-inline-end: 0; }
+.standard-about { display: block; max-width: 62ch; margin-top: 2px; color: var(--sand); font-size: var(--fs-xs); font-weight: var(--fw-normal); line-height: 1.45; }
+.standard-bar { color: var(--brass-hi); font-family: var(--display); font-size: var(--fs-lg); line-height: 1.2; }
+.standard-unread { color: var(--sand); }
+.record-article .standard { margin: 18px 0; }
+
+@media (max-width: 700px) {
+  .standard { padding: 12px 12px 4px; }
+  .standard-table th, .standard-table td { padding-inline-end: 10px; }
+}

@@ -1,0 +1,130 @@
+{
+  "class": {
+    "name": "Nothing Up",
+    "title": "The MCP Tool-Calling Record",
+    "tagline": "One record: the smallest model that passes our MCP tool-calling standard. Ned Kelly 100M, our flagship, is being trained to take it.",
+    "about": "Ned Kelly 100M has 103,093,157 parameters and is built to call MCP tools. She is in pre-training, so she has no readings yet.",
+    "sizes": [
+      {
+        "size": "100m",
+        "ship": "Ned Kelly",
+        "status": "sailing",
+        "params": 103093157,
+        "role": "Ned Kelly 100M: the flagship, built to call MCP tools. In pre-training, with no readings yet."
+      }
+    ]
+  },
+  "records": [
+    {
+      "n": 1,
+      "id": "mcp-tool-caller",
+      "tab": "MCP tool calling",
+      "title": "The world's smallest model that passes the MCP tool-calling standard",
+      "one_line": "It picks the right tool from a long list, fills in the arguments exactly, keeps going over several turns, and makes no call when no tool fits.",
+      "holder": "Open. Ned Kelly 100M (103.1M parameters) is in pre-training and has not been read.",
+      "status": "attempt",
+      "status_note": "Ned Kelly 100M is in pre-training, so none of the four checks has been read on her. The smaller models in the field have not been read on all four either, so nobody holds this record.",
+      "why": "Small models that call tools already exist, from 26 million parameters up. Calling one tool is not the same as working an MCP server, which offers many tools at once and expects exact arguments, several turns and some restraint. This record is for the smallest model that does all of it.",
+      "bar": {
+        "model": "The MCP tool-calling standard",
+        "lab": "Nothing Up",
+        "params": null,
+        "source": "",
+        "why": "Four checks, set before our model is read. A model has to pass all four; size only decides between models that pass."
+      },
+      "standard": [
+        {
+          "key": "schema_needle_recall",
+          "name": "Right tool out of twenty",
+          "about": "Twenty MCP tools are offered at once. The model has to call the right one and copy its ID and number exactly.",
+          "target": 0.9,
+          "benchmark_key": "mcp-schema-needle",
+          "metric": "recall"
+        },
+        {
+          "key": "bfcl_live",
+          "name": "Real requests",
+          "about": "Requests written by real users, each turned into one exact call.",
+          "target": 0.72,
+          "benchmark_key": "bfcl-v4",
+          "metric": "live_simple"
+        },
+        {
+          "key": "bfcl_multiturn",
+          "name": "Several turns",
+          "about": "Tasks that take a chain of calls across files, tickets, travel and trading, with state kept between turns.",
+          "target": 0.55,
+          "benchmark_key": "bfcl-v4",
+          "metric": "multi_turn"
+        },
+        {
+          "key": "bfcl_irrelevance",
+          "name": "Holding back",
+          "about": "None of the offered tools fits the request, so the right move is no call.",
+          "target": 0.8,
+          "benchmark_key": "bfcl-v4",
+          "metric": "irrelevance"
+        }
+      ],
+      "methodology": [
+        "**One test for everyone.** Our model and every other model get the same questions, the same tool descriptions and the same scorer.",
+        "**Every question counts.** A record reading uses each test's full question set. A reading on a sample is a pilot and cannot pass a check.",
+        "**Smaller models go first.** Every smaller model in the field is read before the record is claimed. If one passes, the record is theirs.",
+        "**Two training runs.** The reading has to hold on two runs with different seeds, each with its receipt.",
+        "**Our version of a public test.** Three of the checks use questions from UC Berkeley's Function-Calling Leaderboard (BFCL) with our own scorer, so they are not official BFCL scores and should not be compared with them."
+      ],
+      "competitors": [
+        {
+          "name": "Needle (Cactus)",
+          "lab": "Cactus Compute",
+          "lab_key": "cactus",
+          "params": 26000000,
+          "note": "built only to call tools; in our earlier test it handled one tool and lost its place when a second was offered",
+          "source": "https://huggingface.co/Cactus-Compute/needle"
+        },
+        {
+          "name": "Needle 2",
+          "lab": "Cactus Compute",
+          "lab_key": "cactus",
+          "params": 45000000,
+          "note": "Needle's bigger successor",
+          "source": "https://huggingface.co/Cactus-Compute/needle2"
+        },
+        {
+          "name": "Falcon-H1-Tiny-Tool-Calling-90M",
+          "lab": "TII",
+          "lab_key": "tii",
+          "params": 90000000,
+          "note": "the closest to our size, and smaller; it both chats and calls tools",
+          "source": "https://huggingface.co/tiiuae/Falcon-H1-Tiny-Tool-Calling-90M"
+        },
+        {
+          "name": "FunctionGemma 270M",
+          "lab": "Google",
+          "lab_key": "google",
+          "params": 270000000,
+          "note": "Google's small tool caller for phones",
+          "source": "https://huggingface.co/Cactus-Compute/functiongemma-270m-it"
+        },
+        {
+          "name": "Granite 4.0 350M",
+          "lab": "IBM",
+          "params": 350000000,
+          "note": "the smallest model on our board above 70% on single-turn tool calls (18 December 2026)",
+          "source": "https://huggingface.co/ibm-granite/granite-4.0-350m"
+        }
+      ]
+    }
+  ],
+  "book": {
+    "rule": "The record is held only when a signed reading passes every check, with the ledger receipt and two seeds. Until then it is an attempt, and the book says so.",
+    "field": "The field is the small models published to call tools, linked to their own pages. Their makers' numbers are not on our tests until we read them."
+  },
+  "holder": {
+    "ship": "Ned Kelly",
+    "size": "100M",
+    "run": "in pre-training",
+    "params": 103093157,
+    "embedding": null
+  }
+}

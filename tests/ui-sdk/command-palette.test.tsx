@@ -73,7 +73,6 @@ describe('CommandPalette destinations', () => {
       '/book',
       '/book/read',
       '/leaderboard',
-      '/leaderboard/thorp',
     ]) {
       expect(hrefs.has(required), `missing destination ${required}`).toBe(true);
     }
@@ -88,7 +87,7 @@ describe('CommandPalette destinations', () => {
       expect(hrefs.has(c.href), `missing press card ${c.href}`).toBe(true);
     }
 
-    // All Nothing Up world record pages
+    // The record's own page
     for (const r of RECORD_PAGES) {
       expect(hrefs.has(recordHref(r.id)), `missing record ${r.id}`).toBe(true);
     }

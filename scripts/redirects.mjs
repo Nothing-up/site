@@ -15,6 +15,13 @@ export const EXACT_REDIRECTS = {
   // 100M pre-flight report moved beside Ned Kelly
   '/factory/experiments': '/factory/scratch?screen=1',
   '/factory/experiments/100m': '/factory/models/ned-kelly/bake-off',
+  // one record from 18 December 2026, MCP tool calling: the smallest-tool-caller record became it, the other four went
+  '/leaderboard/records': '/leaderboard',
+  '/leaderboard/records/smallest-tool-caller': '/leaderboard/records/mcp-tool-caller',
+  '/leaderboard/records/speaks-australian': '/leaderboard',
+  '/leaderboard/records/smallest-reasoner': '/leaderboard',
+  '/leaderboard/records/child-safe': '/leaderboard',
+  '/leaderboard/records/transparent-on-evil': '/leaderboard',
   '/ships/7m': '/press/models',
   '/ships/400k': '/press/models',
   '/new-here/warfare': '/book',
@@ -32,6 +39,8 @@ export const PREFIX_REDIRECTS = [
   ['/sleeper-service', '/library/museum'],
   ['/orbitals/sleeper-service', '/library/museum'],
   ['/writings', '/book', true],
+  // our ships' own leaderboard pages (18 December 2026): Ned Kelly 100M is the only one of ours on the board
+  ['/leaderboard/thorp', '/leaderboard', true],
   ['/orbitals/hub', '/open-source'],
   ['/orbitals/masaq/hub', '/open-source'],
   ['/orbitals/masaq/market', '/market'],

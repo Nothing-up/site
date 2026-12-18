@@ -147,6 +147,21 @@
   color: var(--brass);
 }
 
+.fleetlb-basis {
+  margin: 0;
+  max-width: 80ch;
+  font-size: var(--fs-sm);
+  color: var(--sand);
+}
+
+/* how many questions a score used, under it */
+.fleetlb-n {
+  display: block;
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-normal);
+  color: var(--muted);
+}
+
 /* Matrix table: sticky model column + horizontally scrollable benchmark columns */
 .fleetlb-matrix-wrap {
   overflow-x: auto;

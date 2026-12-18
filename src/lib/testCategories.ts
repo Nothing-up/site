@@ -44,8 +44,8 @@ export const TEST_CATEGORIES: TestCategory[] = [
     published: 'BigCodeBench, SWE-bench Verified, Aider Polyglot, Terminal-Bench (Artificial Analysis has readings for Terminal-Bench)', publishedKeys: ['terminal-bench-2-1'],
   },
   {
-    key: 'agent', note: 'BFCL v4, BFCL single-turn, When2Call, Browser Tools & Ontology v2, beside WebArena, AgentBench, τ-bench, BrowseComp and OSWorld', label: 'Agent',
-    ours: 'BFCL v4 (single-turn, multi-turn, web search, memory), When2Call, Browser Tools, Ontology v2 RBAC',
+    key: 'agent', note: 'BFCL v4, BFCL single-turn and When2Call, beside WebArena, AgentBench, τ-bench, BrowseComp and OSWorld', label: 'Agent',
+    ours: 'our version of BFCL v4 (single-turn, multi-turn, web search, memory), When2Call',
     published: 'WebArena, AgentBench, τ-bench, BrowseComp, OSWorld', publishedKeys: [],
   },
   {

@@ -1,34 +1,16 @@
 {
   "name": "Nothing Up — claim base",
-  "origin": "http://localhost:4321",
+  "origin": "https://nothingup.org",
   "opened": "2026-11-16",
-  "built": "2026-11-20",
+  "built": "2026-12-18",
   "claims": [
     {
-      "id": "record-1-smallest-tool-caller",
-      "title": "The world's smallest model that calls tools",
-      "status": "record",
-      "label": "[NUM-KB:record-1-smallest-tool-caller]",
-      "url": "http://localhost:4321/kb/record-1-smallest-tool-caller",
-      "sha256": "2ad1f6815e38a081c9622a3b5a98bfc5703b5ef229d80092cc0c0d65ee8ebb9e",
-      "published": "2026-11-16"
-    },
-    {
-      "id": "record-2-speaks-australian",
-      "title": "The world's first model that talks to an Australian as an Australian",
+      "id": "record-1-mcp-tool-caller",
+      "title": "The world's smallest model that passes the MCP tool-calling standard",
       "status": "attempt",
-      "label": "[NUM-KB:record-2-speaks-australian]",
-      "url": "http://localhost:4321/kb/record-2-speaks-australian",
-      "sha256": "fdf9ddc3282e65b7644a8e5523c633e054e7c3dbccbfc20d633fa4fcbd079b98",
-      "published": "2026-11-16"
-    },
-    {
-      "id": "record-3-smallest-reasoner",
-      "title": "The world's smallest model that reasons",
-      "status": "attempt",
-      "label": "[NUM-KB:record-3-smallest-reasoner]",
-      "url": "http://localhost:4321/kb/record-3-smallest-reasoner",
-      "sha256": "193a9aa77e5a112db969f0608501d8f84dc4dd8c5aa6ea9b31eb166c9b469a65",
+      "label": "[NUM-KB:record-1-mcp-tool-caller]",
+      "url": "https://nothingup.org/kb/record-1-mcp-tool-caller",
+      "sha256": "8144586cb3aa48d53cd125d45bc31b25c755c01c605b7e44cdd16cb13cdcc134",
       "published": "2026-11-16"
     },
     {
@@ -36,8 +18,8 @@
       "title": "Canary 001 — the claim that beats everything",
       "status": "canary",
       "label": "[NUM-KB:canary-001]",
-      "url": "http://localhost:4321/kb/canary-001",
-      "sha256": "fe0182f38940579cd3965e2e358bb3fd9079a85ca65ca7736dea17f2be077572",
+      "url": "https://nothingup.org/kb/canary-001",
+      "sha256": "fa41de8490420da76c71137991b69222afe6a4e9f9f8729c2b05589a6105a0d2",
       "published": "2026-11-16"
     }
   ]

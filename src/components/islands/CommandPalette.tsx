@@ -22,7 +22,7 @@ import { api } from '@/lib/api';
 import { loadReachSubset } from '@/lib/reach';
 import { fmtParams } from '@/lib/format';
 import { TEST_CATEGORIES } from '@/lib/testCategories';
-import { RECORD_PAGES, cardSentence, recordHref } from '@/lib/records';
+import { RECORD_PAGES, recordHref } from '@/lib/records';
 import { PACK } from '@/lib/pressPack';
 import { AXES, DISCOVERIES, KINDS, OBJECTS, OURS, slugOf } from '@/lib/fieldMap';
 import { TRICKS, WAYPOINTS } from '@/lib/fieldTricks';
@@ -239,7 +239,7 @@ export const DESTINATIONS: Dest[] = [
 
   // Global AI: countries, labs, open-source collectives, market, Library, museum, press & writings, and boards.
   { group: 'The site', section: GLOBAL_AI, label: 'Countries & Labs', href: '/countries', note: 'countries, AI labs, open-source collectives and the compute market', keywords: 'countries labs blocs masaq orbitals global' },
-  { group: 'The site', section: GLOBAL_AI, label: 'Leaderboard', href: '/leaderboard', note: 'the Nothing Up world records, the tests and their boards', keywords: 'records world records ned kelly held attempt' },
+  { group: 'The site', section: GLOBAL_AI, label: 'Leaderboard', href: '/leaderboard', note: 'the MCP tool-calling record, and every model we test', keywords: 'record mcp tool calling ned kelly benchmarks models' },
 
   { group: 'The factory', label: 'The Factory', href: '/factory', note: 'build a model: run locally on Mac/PC/SSH ($0), or lay out a GPU run', keywords: 'factory build train local desktop mac windows tui mlx cuda ssh keel' },
   { group: 'The factory', label: 'Train from scratch', href: '/factory/scratch', note: 'build a sovereign model from random weights with audited licences', keywords: 'factory scratch pretrain build model' },
@@ -346,11 +346,10 @@ export const DESTINATIONS: Dest[] = [
     group: 'Leaderboard',
     label: `Record · ${r.label}`,
     href: recordHref(r.id),
-    note: cardSentence(r.id),
-    keywords: `record world record ned kelly ${r.id}`,
+    note: 'the smallest model that passes our MCP tool-calling standard',
+    keywords: `record world record ned kelly mcp tools ${r.id}`,
     key: r.id,
   })),
-  { group: 'Leaderboard', label: 'Our ships · Leaderboard', href: '/leaderboard/thorp', note: 'every Nothing Up ship on the leaderboard', keywords: 'thorp fleet ships leaderboard' },
   ...TEST_CATEGORIES.map((c) => ({
     group: 'Leaderboard', label: c.label, href: `/leaderboard/${c.key}`,
     note: c.note,

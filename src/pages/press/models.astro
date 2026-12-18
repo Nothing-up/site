@@ -48,15 +48,15 @@ const md = PACK.models;
               </tbody>
             </table>
             {hiddenHere(ship.href) ? (
-              <a class="presscta" href="/leaderboard">Inspect {ship.name} on the Leaderboard →</a>
+              <a class="presscta" href="/leaderboard">See {ship.name} on the leaderboard →</a>
             ) : (
               <a class="presscta" href={ship.href}>{ship.cta_label ?? `Open ${ship.name} →`}</a>
             )}
           </section>
         ))}
 
-        <section>
-          <h2>Australian Classification safety benchmark (live 46-model board)</h2>
+        <section id="safety">
+          <h2>Australian Classification safety benchmark (46 models, December 2026)</h2>
           <p>{md.safety_intro}</p>
           <table class="presstable">
             <thead>
@@ -80,7 +80,7 @@ const md = PACK.models;
               ))}
             </tbody>
           </table>
-          <a class="presscta" href="/leaderboard">Open the live 46-model Leaderboard →</a>
+          <a class="presscta" href="/leaderboard">Open the leaderboard →</a>
         </section>
 
         <nav class="presspager" aria-label="Press pack navigation">
