@@ -242,9 +242,12 @@ export const DESTINATIONS: Dest[] = [
   { group: 'The site', section: GLOBAL_AI, label: 'Leaderboard', href: '/leaderboard', note: 'the Nothing Up world records, the tests and their boards', keywords: 'records world records ned kelly held attempt' },
 
   { group: 'The factory', label: 'The Factory', href: '/factory', note: 'build a model: run locally on Mac/PC/SSH ($0), or lay out a GPU run', keywords: 'factory build train local desktop mac windows tui mlx cuda ssh keel' },
-  { group: 'The factory', label: 'Experiments', href: '/factory/experiments', note: 'hard-capped Cloud GPU bake-offs across hulls, tokenisers and data mixes', keywords: 'factory experiments bake-off hull screen' },
   { group: 'The factory', label: 'Train from scratch', href: '/factory/scratch', note: 'build a sovereign model from random weights with audited licences', keywords: 'factory scratch pretrain build model' },
+  { group: 'The factory', label: 'Screen first', href: '/factory/scratch#screen', note: 'hard-capped Cloud GPU bake-offs across hulls, tokenisers, data mixes and learning rates', keywords: 'factory experiments bake-off hull screen tokeniser data mix lr sweep' },
   { group: 'The factory', label: 'Fine-tune', href: '/factory/finetune', note: 'specialise a Nothing Up base or open Hugging Face model', keywords: 'factory finetune lora post-training' },
+  { group: 'The factory', label: 'Post-training bake-off', href: '/factory/finetune#screen', note: 'race post-training recipes on a capped run before fine-tuning', keywords: 'factory experiments bake-off post-training rlvr simpo' },
+  { group: 'The factory', label: 'Models', href: '/factory/models', note: 'what the Factory has built, starting with Ned Kelly 100M', keywords: 'factory models ned kelly flagship' },
+  { group: 'The factory', label: 'Ned Kelly’s bake-off', href: '/factory/models/ned-kelly/bake-off', note: 'the 3-arm hull screen that chose the 100M’s design', keywords: '100m pre-flight preflight bake-off hull screen gdn gqa experiments' },
   { group: 'The factory', label: 'Inference · NVIDIA OpenShell', href: '/factory/inference', note: 'deploy verified models inside mandatory NVIDIA OpenShell sandboxes', keywords: 'factory inference openshell nvidia sandbox deploy serve vllm nim' },
   { group: 'The factory', label: 'Pipelines', href: '/factory/pipelines', note: 'licence-audited data connectors and auto-tokenised shards', keywords: 'factory pipelines shards datasets' },
   ...(PUBLIC_EDITION ? [] : [{ group: 'The factory', label: 'The Yard', href: '/ends-of-invention', note: 'our own yard: the fleet, Discoveries, the Library and Expeditions', keywords: 'demiton yard shipyard factory' }]),
@@ -261,7 +264,7 @@ export const DESTINATIONS: Dest[] = [
 
   { group: 'The ships', label: 'Every ship', href: '/ships', note: 'every ship of our fleet, and every run' },
   { group: 'The ships', label: 'The measured mile · 1m', href: '/ships/1m' },
-  { group: 'The ships', label: 'Ned Kelly · 100M', href: '/ships/100m', note: 'the flagship: built to call MCP tools', keywords: 'ned kelly flagship 100m mcp tool caller' },
+  { group: 'The ships', label: 'Ned Kelly · 100M', href: '/factory/models/ned-kelly', note: 'the flagship: built to call MCP tools', keywords: 'ned kelly flagship 100m mcp tool caller' },
   { group: 'The ships', label: 'The Merlin · 21m', href: '/ships/21m' },
   { group: 'The ships', label: 'Edith Cowan · 70m', href: '/ships/70m', note: 'Edith Cowan, the teacher', keywords: 'edith cowan teacher 70m 50m paragraph' },
   { group: 'The ships', label: 'Edith Cowan flagship · 0.5B', href: '/ships/0.5B', note: 'Edith Cowan’s first public flagship', keywords: 'edith cowan flagship 0.5b 500m' },

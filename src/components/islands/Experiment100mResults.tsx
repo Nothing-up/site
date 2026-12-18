@@ -1099,8 +1099,8 @@ export default function Experiment100mResults() {
           <a href="/factory/scratch" className="e100-btn primary">
             Configure Flagship 100M Pretrain →
           </a>
-          <a href="/factory/experiments" className="e100-btn">
-            ← Back to Experiment Lab
+          <a href="/factory/scratch#screen" className="e100-btn">
+            Run your own bake-off →
           </a>
         </div>
       </footer>

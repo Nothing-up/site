@@ -1,19 +1,20 @@
 ---
-// Published 100M MCP Pre-Flight Hull Screen Results (/factory/experiments/100m):
-// Complete 3-arm architecture bake-off before launching the flagship 100M pretrain run.
-import Layout from '../../../layouts/Layout.astro';
-import FactoryModes from '../../../components/FactoryModes.astro';
-import ExperimentsSubTabs from '../../../components/ExperimentsSubTabs.astro';
-import Experiment100mResults from '../../../components/islands/Experiment100mResults';
+// Ned Kelly 100M's bake-off (/factory/models/ned-kelly/bake-off): the 3-arm architecture screen run before her
+// pretrain. It was /factory/experiments/100m until 18 December 2026, when Experiments folded into the runs it
+// decides and the report moved here, beside the model it chose.
+import Layout from '../../../../layouts/Layout.astro';
+import FactoryModes from '../../../../components/FactoryModes.astro';
+import ModelSubTabs from '../../../../components/ModelSubTabs.astro';
+import Experiment100mResults from '../../../../components/islands/Experiment100mResults';
 ---
 
 <Layout
   carved
-  title="100M Pre-Flight Results — Experiments — The Factory — Nothing Up"
+  title="The bake-off — Ned Kelly 100M — Models — The Factory — Nothing Up"
   description="Controlled 3-arm architecture bake-off at 2.00B identical tokens comparing 4:1 GDN, 3:1 GDN, and Pure GQA across 10 evaluation suites and Chinchilla scaling curves before training the flagship Nothing Up 100M MCP model."
 >
-  <FactoryModes current="experiments" />
-  <ExperimentsSubTabs current="100m" />
+  <FactoryModes current="models" />
+  <ModelSubTabs current="bake-off" />
   <main id="main-content" class="e100-page">
     <Experiment100mResults client:load />
   </main>

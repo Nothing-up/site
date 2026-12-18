@@ -73,10 +73,16 @@
 /mcp-playground  /settings/mcp/test  301
 /mcp-playground/  /settings/mcp/test  301
 # Retired the old Ned Kelly class (18 December 2026): the 400k and 7m, their in-browser runner and the WebGPU parity
-# page. Ned Kelly is the 100M flagship now, described on the press pack's fleet page.
-/ned-kelly  /press/models  301
-/ned-kelly/  /press/models  301
+# page. Ned Kelly is the 100M flagship now, with her own page under the Factory's Models tab.
+/ned-kelly  /factory/models/ned-kelly  301
+/ned-kelly/  /factory/models/ned-kelly  301
 /ships/7m  /press/models  301
 /ships/400k  /press/models  301
 /gpu-test  /  301
 /gpu-test.html  /  301
+# Experiments folded into the runs it decides (18 December 2026): the pre-training screens sit under Screen first in
+# Train from scratch (the post-training bake-off is in Fine-tune), and the 100M pre-flight report moved to Ned Kelly.
+/factory/experiments  /factory/scratch?screen=1  301
+/factory/experiments/  /factory/scratch?screen=1  301
+/factory/experiments/100m  /factory/models/ned-kelly/bake-off  301
+/factory/experiments/100m/  /factory/models/ned-kelly/bake-off  301

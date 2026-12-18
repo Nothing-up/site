@@ -1,14 +1,25 @@
 ---
 // The Factory's intent-based navigation strip (7 December):
 // Try before you buy | Train from scratch | Fine-tune   ...   Pipelines (right-aligned utility).
+// Models (18 December 2026) is the site's own tab, added here rather than in factory-ui: what the Factory has built,
+// a page per model, starting with Ned Kelly 100M. It sits after the package's last primary mode.
 import { factoryModes, type FactoryMode } from '@nothingup/factory-ui';
 
 interface Props {
-  current: FactoryMode;
+  current: FactoryMode | 'models';
 }
 
 const { current } = Astro.props;
-const modes = factoryModes();
+const MODELS = {
+  id: 'models' as const,
+  label: 'Models',
+  href: '/factory/models',
+  summary: 'What the Factory has built: how each model was designed, trained and tested, starting with the Ned Kelly 100M flagship.',
+  built: true,
+};
+const base = factoryModes();
+const lastPrimary = base.map((m) => !m.utility).lastIndexOf(true);
+const modes = [...base.slice(0, lastPrimary + 1), MODELS, ...base.slice(lastPrimary + 1)];
 const primaryModes = modes.filter((m) => !m.utility);
 const utilityModes = modes.filter((m) => m.utility);
 const activeMode = modes.find((m) => m.id === current);

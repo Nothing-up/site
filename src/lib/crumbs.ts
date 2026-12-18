@@ -75,11 +75,11 @@ const COUNTRIES_MENU: MenuItem[] = [
 
 const FACTORY_MENU: MenuItem[] = [
   { label: 'Run locally', href: '/factory', note: 'Mac (MLX), Windows (CUDA), and thorp tui ($0)', group: 'The Factory' },
-  { label: 'Experiments', href: '/factory/experiments', note: 'hard-capped Cloud GPU bake-offs' },
-  { label: 'Train from scratch', href: '/factory/scratch', note: 'Simple | Advanced sovereign pretrain' },
+  { label: 'Train from scratch', href: '/factory/scratch', note: 'sovereign pretrain; screen hulls and mixes first' },
   { label: 'Fine-tune', href: '/factory/finetune', note: 'Nothing Up bases + open Hugging Face models' },
   { label: 'Inference', href: '/factory/inference', note: 'NVIDIA OpenShell sandboxed inference packages' },
   { label: 'Pipelines', href: '/factory/pipelines', note: 'licence-audited data & shard builder' },
+  { label: 'Models', href: '/factory/models', note: 'what the Factory has built: Ned Kelly 100M' },
 ];
 
 const PRESS_MENU: MenuItem[] = [
@@ -371,14 +371,17 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
   // Standalone Factory (/factory): five intent-based surfaces, plus legacy /ends-of-invention/factory* redirects.
   if (a === 'factory') {
     out.push(HOME, FACTORY);
-    if (b === 'experiments') {
-      add('Experiments', '/factory/experiments');
-      if (c === '100m') add('100M Pre-Flight', '/factory/experiments/100m');
-    }
-    else if (b === 'scratch' || b === 'begin' || b === 'intermediate') add('Train from scratch', '/factory/scratch');
+    if (b === 'scratch' || b === 'begin' || b === 'intermediate') add('Train from scratch', '/factory/scratch');
     else if (b === 'finetune') add('Fine-tune', '/factory/finetune');
     else if (b === 'inference') add('Inference', '/factory/inference');
     else if (b === 'pipelines') add('Pipelines', '/factory/pipelines');
+    else if (b === 'models') {
+      add('Models', '/factory/models');
+      if (c === 'ned-kelly') {
+        add('Ned Kelly 100M', '/factory/models/ned-kelly');
+        if (d === 'bake-off') add('The bake-off', '/factory/models/ned-kelly/bake-off');
+      }
+    }
     else add('Run locally', '/factory');
     return out;
   }
@@ -387,8 +390,7 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
   if (a === 'ends-of-invention' || a === 'demiton') {
     if (b === 'factory') {
       out.push(HOME, FACTORY);
-      if (c === 'experiments') add('Experiments', '/factory/experiments');
-      else if (c === 'scratch' || c === 'begin' || c === 'intermediate') add('Train from scratch', '/factory/scratch');
+      if (c === 'scratch' || c === 'experiments' || c === 'begin' || c === 'intermediate') add('Train from scratch', '/factory/scratch');
       else if (c === 'finetune') add('Fine-tune', '/factory/finetune');
       else if (c === 'inference') add('Inference', '/factory/inference');
       else if (c === 'pipelines') add('Pipelines', '/factory/pipelines');

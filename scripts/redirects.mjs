@@ -10,7 +10,11 @@ export const EXACT_REDIRECTS = {
   '/library/lab': '/library',
   '/mcp-playground': '/settings/mcp/test',
   // the old Ned Kelly class (400k, 7m) and its in-browser runner, retired 18 December 2026: Ned Kelly is the 100M now
-  '/ned-kelly': '/press/models',
+  '/ned-kelly': '/factory/models/ned-kelly',
+  // Experiments folded into the runs it decides (18 December 2026): its screens sit under Screen first, and the
+  // 100M pre-flight report moved beside Ned Kelly
+  '/factory/experiments': '/factory/scratch?screen=1',
+  '/factory/experiments/100m': '/factory/models/ned-kelly/bake-off',
   '/ships/7m': '/press/models',
   '/ships/400k': '/press/models',
   '/new-here/warfare': '/book',
@@ -57,7 +61,7 @@ export function retiredRedirectPlugin() {
         const target = resolveRedirect(rawPath);
         if (target) {
           res.statusCode = 301;
-          res.setHeader('Location', target + (qs ? `?${qs}` : ''));
+          res.setHeader('Location', target + (qs ? `${target.includes('?') ? '&' : '?'}${qs}` : ''));
           res.end();
           return;
         }

@@ -1,0 +1,92 @@
+---
+// Ned Kelly 100M (/factory/models/ned-kelly), 18 December 2026: the flagship's own page under the Factory's Models tab.
+// The body is the spec post, "A Small Boat for a Very Big Ocean" (field notes, 17 December), ported whole with its
+// own reading style (styles/field-notes.css, scoped to .fn); the strip above it says where she is now.
+import Layout from '../../../layouts/Layout.astro';
+import FactoryModes from '../../../components/FactoryModes.astro';
+import ModelSubTabs from '../../../components/ModelSubTabs.astro';
+import post from '../../../data/field-notes/ned-kelly-100m-spec.html?raw';
+import '../../../styles/field-notes.css';
+---
+<Layout
+  carved
+  title="Ned Kelly 100M — Models — The Factory — Nothing Up"
+  description="Inside the Nothing Up 100M flagship spec: a 100-million-parameter MCP tool caller trained on 100 billion tokens, built to fit in 60 MB and run in a browser or on a phone."
+  image="/field-notes/ned-kelly-100m/01-hero-pocket-operator.webp"
+  ogType="article"
+>
+  <FactoryModes current="models" />
+  <ModelSubTabs current="spec" />
+  <main id="main-content" class="nk-page">
+    <section class="nk-status" aria-label="Where Ned Kelly is now">
+      <div class="nk-name">
+        <span class="nk-kicker">The flagship</span>
+        <strong>Ned Kelly 100M</strong>
+        <span>103,093,157 parameters · built to call MCP tools</span>
+      </div>
+      <dl class="nk-facts">
+        <div><dt>Status</dt><dd>In pre-training, Stage 1</dd></div>
+        <div><dt>Progress</dt><dd>20.8B of 100B tokens <small>(18 Dec)</small></dd></div>
+        <div><dt>Release</dt><dd>After the nine-check gate</dd></div>
+      </dl>
+      <nav class="nk-links" aria-label="Ned Kelly elsewhere">
+        <a href="/factory/models/ned-kelly/bake-off">The bake-off</a>
+        <a href="/settings/mcp/test">Test bench</a>
+        <a href="/leaderboard">Records</a>
+      </nav>
+    </section>
+    <div class="fn"><Fragment set:html={post} /></div>
+  </main>
+</Layout>
+
+<style>
+  .nk-page { padding-bottom: 48px; }
+  .nk-status {
+    max-width: 1060px;
+    margin: 22px auto 0;
+    padding: 14px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 28px;
+    border: 1px solid rgba(201, 162, 74, 0.28);
+    background: rgba(11, 10, 9, 0.6);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: #d9ccb2;
+  }
+  .nk-name { display: flex; flex-direction: column; gap: 2px; }
+  .nk-name strong { font-size: 17px; color: #fff8ec; letter-spacing: 0.01em; }
+  .nk-name span { font-size: 12px; color: #a8977a; }
+  .nk-kicker {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 9.5px !important;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #c9a24a !important;
+  }
+  .nk-facts { display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 0; }
+  .nk-facts dt { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #8b7a5e; }
+  .nk-facts dd { margin: 2px 0 0; font-size: 13.5px; color: #efe4cc; }
+  .nk-facts small { color: #8b7a5e; }
+  .nk-links { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+  .nk-links a {
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #e8dcc4;
+    padding: 5px 11px;
+    border: 1px solid rgba(201, 162, 74, 0.35);
+  }
+  .nk-links a:hover { border-color: #c9a24a; color: #fff8ec; }
+  .fn {
+    max-width: 1060px;
+    margin: 18px auto 0;
+    padding: 8px 0 40px;
+    border-radius: 6px;
+  }
+  @media (max-width: 780px) {
+    .nk-status, .fn { margin-left: 10px; margin-right: 10px; }
+    .nk-links { margin-left: 0; }
+  }
+</style>

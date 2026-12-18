@@ -82,7 +82,7 @@ Ned Kelly 100M, our flagship (4:1 Gated DeltaNet + global NoPE attention) is in 
 - Real MCP servers over Streamable HTTP, including ones that need a sign-in, with per-tool Off / Ask / Run permissions.
 - Automatic checks on every call: does the tool exist, do the arguments fit its schema.
 - Mark a run right or wrong, write the right move, and export it in the model's own training format.
-- Paired with a 1-click 3-arm 100M MCP Pre-Flight bake-off preset (~$6.60 est., $15 hard cap) in /factory/experiments.
+- Paired with a 1-click 3-arm 100M MCP Pre-Flight bake-off preset (~$6.60 est., $15 hard cap) under Screen first in /factory/scratch.
 
 | | |
 |---|---|
@@ -112,7 +112,7 @@ The Factory (/factory) is Nothing Up's unified model shipyard. Anyone — a stud
 
 *Current status: all six Factory surfaces are live at /factory today — Run locally, Experiments, Train from scratch (100M–7B), Fine-tune (text & multimodal), Inference (NVIDIA OpenShell), and Pipelines — backed by the same Apache-2.0 Engine API across Web, Tauri v2 Desktop, and the SSH Terminal UI (curl -fsSL https://nothingup.org/install.sh | sh).*
 
-- **01. Run locally for $0 or launch capped GPU bake-offs** — Start on your own Mac (MLX), Windows/Linux GPU (CUDA), or SSH server with nothingup-tui at $0 (/factory), or launch $4–$25 hard-capped multi-arm Cloud GPU bake-offs (/factory/experiments) to test hull, tokeniser, data-mix, or LR arms before committing to a full run.
+- **01. Run locally for $0 or launch capped GPU bake-offs** — Start on your own Mac (MLX), Windows/Linux GPU (CUDA), or SSH server with nothingup-tui at $0 (/factory), or launch $4–$25 hard-capped multi-arm Cloud GPU bake-offs (Screen first, in /factory/scratch) to test hull, tokeniser, data-mix, or LR arms before committing to a full run.
 - **02. Mix the 5 Library wings or build custom Pipelines** — Select and weight sources across Nothing Up's five audited Library wings (25 rooms: English, Knowledge, Skills, Conversation, and Character) — every title carrying its source, licence, and SHA-256 hash — or ingest your own datasets, zip/media uploads, and Azure Blob storage via visual or declarative pipeline.yaml connectors (/factory/pipelines).
 - **03. Train from scratch (100M–7B) or fine-tune open models** — Use Simple or Advanced mode (/factory/scratch) to size any model from 100M to 7B with our default 4:1 Gated DeltaNet + Global NoPE hybrid (or Mamba-2 / Transformer / MoE), tool-calling and reasoning toggles, and six control token standards (Qwen 3, ChatML, Harmony, Llama 3, Gemma, DeepSeek) — or fine-tune Nothing Up bases and open Hugging Face text, vision, and audio models (/factory/finetune).
 - **04. Verify Passports & deploy in NVIDIA OpenShell sandboxes** — Every run inherits training-time manifest admission gates, Australian safety evaluations, and a signed Model Passport. Official inference packages (/factory/inference) deploy inside mandatory NVIDIA OpenShell deny-by-default sandboxes with read-only weight mounts and zero raw secrets in the runtime.
@@ -124,7 +124,7 @@ The Factory UI, Engine, Desktop app, TUI, and verification harnesses are license
 | | |
 |---|---|
 | **Parameter range** | Continuous 100M–7B scratch planner, plus fine-tuning over Nothing Up bases and open Hugging Face models (including multimodal vision/audio) |
-| **Six live surfaces** | Run locally (/factory) · Experiments (/factory/experiments) · Scratch (/factory/scratch) · Fine-tune (/factory/finetune) · Inference (/factory/inference) · Pipelines (/factory/pipelines) |
+| **Six live surfaces** | Run locally (/factory) · Scratch, with Screen first bake-offs (/factory/scratch) · Fine-tune (/factory/finetune) · Inference (/factory/inference) · Models (/factory/models) · Pipelines (/factory/pipelines) |
 | **Clients & install** | Web (nothingup.org/factory), Tauri v2 Desktop (macOS MLX / Windows & Linux CUDA), and SSH TUI (nothingup-tui) sharing one OpenAPI engine contract |
 | **Library wings** | Five audited wings, 25 rooms: English, Knowledge, Skills, Conversation, and Character (/library) |
 | **Default architecture** | 4:1 Gated DeltaNet (neg-eigval β ∈ [0, 2]) + Global NoPE (hd=128, softplus gate, value residual, AdamW+Muon); also supports Mamba-2, pure Transformer, and multimodal projectors |

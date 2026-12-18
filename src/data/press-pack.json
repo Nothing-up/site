@@ -207,7 +207,7 @@
      "Real MCP servers over Streamable HTTP, including ones that need a sign-in, with per-tool Off / Ask / Run permissions.",
      "Automatic checks on every call: does the tool exist, do the arguments fit its schema.",
      "Mark a run right or wrong, write the right move, and export it in the model's own training format.",
-     "Paired with a 1-click 3-arm 100M MCP Pre-Flight bake-off preset (~$6.60 est., $15 hard cap) in /factory/experiments."
+     "Paired with a 1-click 3-arm 100M MCP Pre-Flight bake-off preset (~$6.60 est., $15 hard cap) under Screen first in /factory/scratch."
     ],
     "specs": [
      {
@@ -299,7 +299,7 @@
    {
     "step": "01",
     "title": "Run locally for $0 or launch capped GPU bake-offs",
-    "detail": "Start on your own Mac (MLX), Windows/Linux GPU (CUDA), or SSH server with nothingup-tui at $0 (/factory), or launch $4–$25 hard-capped multi-arm Cloud GPU bake-offs (/factory/experiments) to test hull, tokeniser, data-mix, or LR arms before committing to a full run."
+    "detail": "Start on your own Mac (MLX), Windows/Linux GPU (CUDA), or SSH server with nothingup-tui at $0 (/factory), or launch $4–$25 hard-capped multi-arm Cloud GPU bake-offs (Screen first, in /factory/scratch) to test hull, tokeniser, data-mix, or LR arms before committing to a full run."
    },
    {
     "step": "02",
@@ -328,7 +328,7 @@
    },
    {
     "k": "Six live surfaces",
-    "v": "Run locally (/factory) · Experiments (/factory/experiments) · Scratch (/factory/scratch) · Fine-tune (/factory/finetune) · Inference (/factory/inference) · Pipelines (/factory/pipelines)"
+    "v": "Run locally (/factory) · Scratch, with Screen first bake-offs (/factory/scratch) · Fine-tune (/factory/finetune) · Inference (/factory/inference) · Models (/factory/models) · Pipelines (/factory/pipelines)"
    },
    {
     "k": "Clients & install",

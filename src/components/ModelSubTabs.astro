@@ -1,31 +1,30 @@
 ---
-// Secondary sub-tab bar for The Factory -> Experiments:
-// switches between the interactive Experiment Lab (/factory/experiments) and
-// published pre-flight experiment dossiers (/factory/experiments/100m).
+// Ned Kelly 100M's sub-tabs (18 December 2026): the spec post and the bake-off that chose her hull. This was the
+// Experiments sub-tab bar (lab | 100M pre-flight) until Experiments folded into Train from scratch and Fine-tune.
 interface Props {
-  current: 'lab' | '100m';
+  current: 'spec' | 'bake-off';
 }
 
 const { current } = Astro.props;
 
 const tabs = [
   {
-    id: 'lab' as const,
-    label: 'Experiment Lab',
-    href: '/factory/experiments',
-    meta: 'Configure & launch',
+    id: 'spec' as const,
+    label: 'The spec',
+    href: '/factory/models/ned-kelly',
+    meta: 'how she is built',
   },
   {
-    id: '100m' as const,
-    label: '100M Pre-Flight',
-    href: '/factory/experiments/100m',
+    id: 'bake-off' as const,
+    label: 'The bake-off',
+    href: '/factory/models/ned-kelly/bake-off',
     meta: '3 arms · 2.0B tok',
   },
 ];
 ---
 
-<nav class="exp-subtabs" aria-label="Experiments sections">
-  <span class="exp-subtabs-kicker">Experiments</span>
+<nav class="exp-subtabs" aria-label="Ned Kelly 100M sections">
+  <span class="exp-subtabs-kicker">Ned Kelly 100M</span>
   <div class="exp-subtabs-list" role="tablist">
     {
       tabs.map((tab) => (
