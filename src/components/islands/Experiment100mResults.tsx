@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import rawData from '../../data/experiments-100m.json';
+import { useApi } from '@/lib/useApi';
 
 type DomainScore = { nll: number; ppl: number; bpb: number };
 type HeldoutSet = {
@@ -136,8 +136,6 @@ type Experiment100mPayload = {
     reasons: string[];
   };
 };
-
-const DATA = rawData as unknown as Experiment100mPayload;
 
 type SectionKey = 'all' | 'scaling' | 'context' | 'benchmarks' | 'edge';
 
@@ -424,7 +422,7 @@ function MetricRow({
   );
 }
 
-export default function Experiment100mResults() {
+function Experiment100mResultsView({ DATA }: { DATA: Experiment100mPayload }) {
   const [section, setSection] = useState<SectionKey>('all');
   const arms = DATA.arms;
   const show = (k: SectionKey) => section === 'all' || section === k;
@@ -1106,4 +1104,10 @@ export default function Experiment100mResults() {
       </footer>
     </div>
   );
+}
+
+export default function Experiment100mResults() {
+  const { data } = useApi<Experiment100mPayload>('/api/charter-screen/screen-20261215-mcp100m', 300000);
+  if (!data) return <div className="e100-root">Loading the 100M Pre-Flight Hull Screen…</div>;
+  return <Experiment100mResultsView DATA={data} />;
 }
