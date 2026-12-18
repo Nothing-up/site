@@ -1,8 +1,9 @@
 ---
 // The Factory's intent-based navigation strip (7 December):
-// Try before you buy | Train from scratch | Fine-tune   ...   Pipelines (right-aligned utility).
+// Models | Train from scratch | Try before you buy | Fine-tune   ...   Pipelines (right-aligned utility).
 // Models (18 December 2026) is the site's own tab, added here rather than in factory-ui: what the Factory has built,
-// a page per model, starting with Ned Kelly 100M. It sits after the package's last primary mode.
+// a page per model, starting with Ned Kelly 100M. It leads the strip, then Train from scratch (18 December), then the
+// package's remaining primary modes in their own order.
 import { factoryModes, type FactoryMode } from '@nothingup/factory-ui';
 
 interface Props {
@@ -18,8 +19,11 @@ const MODELS = {
   built: true,
 };
 const base = factoryModes();
-const lastPrimary = base.map((m) => !m.utility).lastIndexOf(true);
-const modes = [...base.slice(0, lastPrimary + 1), MODELS, ...base.slice(lastPrimary + 1)];
+const primary = base.filter((m) => !m.utility);
+const utility = base.filter((m) => m.utility);
+const scratch = primary.find((m) => m.id === 'scratch');
+const restPrimary = primary.filter((m) => m.id !== 'scratch');
+const modes = [MODELS, ...(scratch ? [scratch] : []), ...restPrimary, ...utility];
 const primaryModes = modes.filter((m) => !m.utility);
 const utilityModes = modes.filter((m) => m.utility);
 const activeMode = modes.find((m) => m.id === current);
