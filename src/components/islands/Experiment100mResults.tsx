@@ -96,6 +96,33 @@ type ArmRecord = {
   eval: ArmEval | null;
 };
 
+type FollowupFormat = 'text' | 'pct' | 'loss' | 'bpb';
+
+type FollowupTable = {
+  title: string;
+  note?: string;
+  columns: string[];
+  rows: {
+    label: string;
+    note?: string;
+    format?: FollowupFormat;
+    dir?: 'high' | 'low';
+    values: (number | string | null)[];
+  }[];
+};
+
+/** What happened after the bake-off was decided: later arms, their interim scores, and corrections to this report. */
+type Followup = {
+  status: string;
+  updated: string;
+  headline: string;
+  summary: string;
+  points: string[];
+  tables: FollowupTable[];
+  corrections: string[];
+  runs: { short: string; run_id: string }[];
+};
+
 type Experiment100mPayload = {
   screen_id: string;
   title: string;
@@ -135,12 +162,14 @@ type Experiment100mPayload = {
     summary: string;
     reasons: string[];
   };
+  followup?: Followup;
 };
 
-type SectionKey = 'all' | 'scaling' | 'context' | 'benchmarks' | 'edge';
+type SectionKey = 'all' | 'since' | 'scaling' | 'context' | 'benchmarks' | 'edge';
 
 const SECTIONS: { id: SectionKey; label: string }[] = [
   { id: 'all', label: 'All Results' },
+  { id: 'since', label: 'Arms 4 & 5' },
   { id: 'scaling', label: 'Scaling & Loss' },
   { id: 'context', label: 'Long Context & MCP' },
   { id: 'benchmarks', label: 'Benchmarks' },
@@ -185,7 +214,7 @@ function ScalingChart({ arms }: { arms: ArmRecord[] }) {
     { key: '7k', label: '7k' },
     { key: '10k', label: '10k' },
     { key: '12k_pre_cooldown', label: '12.2k' },
-    { key: '15.2k_final', label: '15.2k*' },
+    { key: '15.2k_final', label: '15.2k' },
   ];
 
   const W = 520;
@@ -221,18 +250,6 @@ function ScalingChart({ arms }: { arms: ArmRecord[] }) {
               </text>
             </g>
           ))}
-          {/* Cooldown divider */}
-          <line
-            x1={xPos(5)}
-            x2={xPos(5)}
-            y1={padT}
-            y2={H - padB}
-            stroke="rgba(201,162,74,0.35)"
-            strokeDasharray="3 3"
-          />
-          <text x={xPos(5) + 4} y={padT + 10} fill="#c9a24a" fontSize="9" fontFamily="ui-monospace, monospace">
-            WSD cooldown
-          </text>
           {milestones.map((m, i) => (
             <text
               key={m.key}
@@ -276,7 +293,7 @@ function ScalingChart({ arms }: { arms: ArmRecord[] }) {
 
       <div className="e100-chart-box">
         <div className="e100-chart-title">
-          Chinchilla Power-Law Projection · WSD-Adjusted (2B → 20B tokens)
+          Rough Power-Law Projection (2B → 20B tokens)
         </div>
         <svg viewBox={`0 0 ${W} ${H}`} className="e100-svg" role="img" aria-label="Chinchilla scaling projections to 20B tokens">
           {[2.25, 2.30, 2.35, 2.40, 2.45].map((tick) => (
@@ -422,6 +439,75 @@ function MetricRow({
   );
 }
 
+function fmtFollowup(v: number | string | null, format: FollowupFormat = 'text'): string {
+  if (typeof v === 'string') return v;
+  if (format === 'pct') return fmtPct(v, 1);
+  return fmt(v, format === 'bpb' ? 3 : 4);
+}
+
+function FollowupSection({ followup }: { followup: Followup }) {
+  return (
+    <section className="e100-section" aria-labelledby="e100-since">
+      <div className="e100-section-head">
+        <h2 id="e100-since">{followup.headline}</h2>
+        <p>{followup.summary}</p>
+      </div>
+      <p className="e100-since-status">
+        {followup.status} · updated {followup.updated}
+      </p>
+      <ul className="e100-verdict-reasons">
+        {followup.points.map((p) => (
+          <li key={p}>{p}</li>
+        ))}
+      </ul>
+
+      {followup.tables.map((t) => (
+        <React.Fragment key={t.title}>
+          <h3 className="e100-subhead">{t.title}</h3>
+          {t.note && <p className="e100-since-note">{t.note}</p>}
+          <div className="e100-table-wrap">
+            <table className="e100-table">
+              <thead>
+                <tr>
+                  {t.columns.map((c) => (
+                    <th key={c}>{c}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {t.rows.map((r) => {
+                  const nums = r.values.map((v) => (typeof v === 'number' ? v : null));
+                  const best = r.dir ? bestIndex(nums, r.dir) : null;
+                  return (
+                    <tr key={r.label}>
+                      <td>
+                        <div className="e100-row-label">{r.label}</div>
+                        {r.note && <div className="e100-row-note">{r.note}</div>}
+                      </td>
+                      {r.values.map((v, i) => (
+                        <td key={t.columns[i + 1]} className={`e100-num ${best !== null && nums[i] === nums[best] ? 'e100-best' : ''}`}>
+                          {fmtFollowup(v, r.format)}
+                        </td>
+                      ))}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </React.Fragment>
+      ))}
+
+      <h3 className="e100-subhead">Corrections to this report</h3>
+      <ul className="e100-verdict-reasons">
+        {followup.corrections.map((c) => (
+          <li key={c}>{c}</li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function Experiment100mResultsView({ DATA }: { DATA: Experiment100mPayload }) {
   const [section, setSection] = useState<SectionKey>('all');
   const arms = DATA.arms;
@@ -456,7 +542,7 @@ function Experiment100mResultsView({ DATA }: { DATA: Experiment100mPayload }) {
           </div>
           <div className="e100-proto-pill">
             <span className="k">Schedule</span>
-            <span className="v">WSD · 80% steady / 20% linear</span>
+            <span className="v">Slow slope · LR 0.00080 → 0.00068</span>
           </div>
           <div className="e100-proto-pill">
             <span className="k">Total GPU Spend</span>
@@ -544,7 +630,7 @@ function Experiment100mResultsView({ DATA }: { DATA: Experiment100mPayload }) {
 
       {/* Section Filter Tabs */}
       <div className="e100-filter-bar" role="tablist" aria-label="Result sections">
-        {SECTIONS.map((s) => (
+        {SECTIONS.filter((s) => s.id !== 'since' || DATA.followup).map((s) => (
           <button
             key={s.id}
             type="button"
@@ -558,14 +644,17 @@ function Experiment100mResultsView({ DATA }: { DATA: Experiment100mPayload }) {
         ))}
       </div>
 
+      {show('since') && DATA.followup && <FollowupSection followup={DATA.followup} />}
+
       {/* SECTION 1: SCALING & LOSS */}
       {show('scaling') && (
         <section className="e100-section">
           <div className="e100-section-head">
             <h2>1 · Training Loss & Chinchilla Scaling Curves (2B → 20B)</h2>
             <p>
-              Pre-cooldown steady-LR plateau (steps 1,500 → 12,207) fitted to L(D) = L∞ + A·D⁻ᵅ with 400-sample
-              bootstrap 95% intervals, plus each arm's measured WSD cooldown drop (steps 12,208 → 15,259).
+              Steps 1,500 → 12,207 fitted to L(D) = L∞ + A·D⁻ᵅ, then lowered by each arm's measured loss drop over
+              steps 12,208 → 15,259. That drop was first published as a cooldown gain, but no cooldown ran, so treat the
+              projections as rough.
             </p>
           </div>
 
@@ -591,20 +680,20 @@ function Experiment100mResultsView({ DATA }: { DATA: Experiment100mPayload }) {
                   dir="low"
                 />
                 <MetricRow
-                  label="Step 12,207 pre-cooldown loss"
+                  label="Step 12,207 train loss"
                   values={arms.map((a) => a.training.milestones['12k_pre_cooldown'])}
                   formatVal={(v) => fmt(v, 4)}
                   dir="low"
                 />
                 <MetricRow
-                  label="Step 15,259 final train loss (post-WSD)"
+                  label="Step 15,259 final train loss"
                   values={arms.map((a) => a.training.milestones['15.2k_final'])}
                   formatVal={(v) => fmt(v, 4)}
                   dir="low"
                 />
                 <MetricRow
-                  label="WSD cooldown gain (Δloss)"
-                  note="Larger drop = stronger convergence under linear LR decay"
+                  label="Loss drop, step 12,207 → 15,259"
+                  note="Ordinary training: the learning rate only eased from 0.00070 to 0.00068"
                   values={arms.map((a) => a.training.chinchilla_fit.wsd_cooldown_drop)}
                   formatVal={(v) => fmt(v, 4)}
                   dir="high"
@@ -617,19 +706,19 @@ function Experiment100mResultsView({ DATA }: { DATA: Experiment100mPayload }) {
                   dir="high"
                 />
                 <MetricRow
-                  label="Projected loss at 5B tokens (with WSD)"
+                  label="Projected loss at 5B tokens (rough)"
                   values={arms.map((a) => a.training.chinchilla_fit.projections_with_wsd?.['5B']?.loss)}
                   formatVal={(v) => fmt(v, 4)}
                   dir="low"
                 />
                 <MetricRow
-                  label="Projected loss at 10B tokens (with WSD)"
+                  label="Projected loss at 10B tokens (rough)"
                   values={arms.map((a) => a.training.chinchilla_fit.projections_with_wsd?.['10B']?.loss)}
                   formatVal={(v) => fmt(v, 4)}
                   dir="low"
                 />
                 <MetricRow
-                  label="Projected loss at 20B tokens (with WSD)"
+                  label="Projected loss at 20B tokens (rough)"
                   values={arms.map((a) => a.training.chinchilla_fit.projections_with_wsd?.['20B']?.loss)}
                   formatVal={(v) => fmt(v, 4)}
                   dir="low"
@@ -665,7 +754,7 @@ function Experiment100mResultsView({ DATA }: { DATA: Experiment100mPayload }) {
                   dir="low"
                 />
                 <MetricRow
-                  label="step-12207 Overall PPL (pre-cooldown)"
+                  label="step-12207 Overall PPL (~1.60B tok)"
                   values={arms.map((a) => a.eval?.heldout_trajectory['step-12207']?.overall.ppl)}
                   formatVal={(v) => fmt(v, 2)}
                   dir="low"
@@ -1085,6 +1174,12 @@ function Experiment100mResultsView({ DATA }: { DATA: Experiment100mPayload }) {
               </div>
               <code>run_id: {a.run_id}</code>
               <code>checkpoints: step-5000, 10000, 12207, 15000, 15259</code>
+            </div>
+          ))}
+          {DATA.followup?.runs.map((r) => (
+            <div key={r.run_id} className="e100-prov-item">
+              <div className="e100-prov-arm">{r.short}</div>
+              <code>run_id: {r.run_id}</code>
             </div>
           ))}
         </div>

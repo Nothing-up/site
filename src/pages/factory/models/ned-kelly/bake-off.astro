@@ -11,7 +11,7 @@ import Experiment100mResults from '../../../../components/islands/Experiment100m
 <Layout
   carved
   title="The bake-off — Ned Kelly 100M — Models — The Factory — Nothing Up"
-  description="Controlled 3-arm architecture bake-off at 2.00B identical tokens comparing 4:1 GDN, 3:1 GDN, and Pure GQA across 10 evaluation suites and Chinchilla scaling curves before training the flagship Nothing Up 100M MCP model."
+  description="Controlled 3-arm architecture bake-off at 2.00B identical tokens comparing 4:1 GDN, 3:1 GDN, and Pure GQA across 10 evaluation suites and Chinchilla scaling curves before training the flagship Nothing Up 100M MCP model, plus the follow-up test of Muon against AdamW."
 >
   <FactoryModes current="models" />
   <ModelSubTabs current="bake-off" />
@@ -257,6 +257,20 @@ import Experiment100mResults from '../../../../components/islands/Experiment100m
     margin: 0 0 18px;
     max-width: 820px;
   }
+  .e100-since-status {
+    margin: 0 0 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: #c9a24a;
+  }
+  .e100-since-note {
+    margin: 0 0 10px;
+    max-width: 780px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #b7a78b;
+  }
   .e100-subhead {
     font-size: 13px;
     letter-spacing: 0.08em;
@@ -403,7 +417,7 @@ import Experiment100mResults from '../../../../components/islands/Experiment100m
     color: #c9a24a;
   }
   .e100-table th:not(:first-child),
-  .e100-num {
+  .e100-table .e100-num {
     text-align: right;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     white-space: nowrap;
