@@ -1,4 +1,4 @@
-// What the leaderboard shows (18 December 2026, Justin: "remove ned kelly 7m, edith and fred emery"): the outside models
+// What the leaderboard shows (18 December 2026): the outside models and Ned Kelly 100M.
 // and Ned Kelly 100M. The engine applies the same rule (public_pg_queries.py `_board_rows`); the site applies it again so
 // the page is right whichever engine answers. It also takes off the tests built for the retired models, says whose
 // scores the BFCL ones are, and works the ranks, leaders and counts out again over what is left.

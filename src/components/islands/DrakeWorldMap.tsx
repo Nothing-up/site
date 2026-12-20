@@ -437,12 +437,12 @@ export default function DrakeWorldMap({ countries }: Props) {
               </button></Tip>
             ))}
           </div>
-          <Tip label="Play Sovereign Australia against Edith Cowan"><button
+          <Tip label="Play Sovereign Australia"><button
             type="button"
             className="drakemapplaybtn"
             onClick={() => setPlayingAu(true)}
           >
-            Play Sovereign Australia · vs Edith Cowan
+            Play Sovereign Australia
           </button></Tip>
         </div>
         <div className="drakemapcontrols">

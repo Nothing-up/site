@@ -1,4 +1,4 @@
-// The first Edith Cowan project (25 November): the Canary Lab of Part III. The chapter and the bench teach the
+// The first course project (25 November): the Canary Lab of Part III. The chapter and the bench teach the
 // mechanism; this panel is the project the learner hands in. It is deliberately a local draft for now: the
 // submission and review live in the `lms` namespace when the pilot opens, and nothing here pretends to be a
 // server record.

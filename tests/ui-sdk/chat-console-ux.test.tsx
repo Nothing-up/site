@@ -82,7 +82,6 @@ describe('Chat console UX & simplicity', () => {
     );
 
     expect(screen.queryByText(/^LMS/i)).toBeNull();
-    expect(screen.queryByText(/Edith Cowan/i)).toBeNull();
   });
 
   it('removes model-connect UI and groups technical controls inside collapsed Advanced details in Settings', () => {
@@ -142,7 +141,6 @@ describe('Chat console UX & simplicity', () => {
 
     // No model switcher or connect clutter
     expect(screen.queryByText(/Connect local or cloud/i)).toBeNull();
-    expect(screen.queryByText(/Edith Cowan/i)).toBeNull();
     expect(screen.queryByText(/Gemma 4/i)).toBeNull();
     expect(screen.queryByText(/Inkling 2/i)).toBeNull();
 

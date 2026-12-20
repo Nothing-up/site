@@ -7,7 +7,7 @@ import { pageCards, type Arrangement, type PageCard } from '@/lib/pageCards';
 import type { RunningTool, ToolCall } from '@/components/ToolCard';
 
 // the 7m in the page (22 November): one load a page, shared by every ask; the model's code is loaded only when asked
-// each in-page model by its bundle (28 November: the 7m at /models/7m/, the Edith Cowan 70m at /models/70m/)
+// each in-page model by its bundle (e.g. /models/100m/)
 export const tinyModels = new Map<string, import('@/lib/tiny/model').TinyModel>();
 export const tinyLoading = new Map<string, Promise<import('@/lib/tiny/model').TinyModel>>();
 export function loadTinyOnce(bundle = '/models/7m/'): Promise<import('@/lib/tiny/model').TinyModel> {
@@ -175,13 +175,12 @@ export const labOf = (m: Model): string => m.lab || (LABS.find(([re]) => re.test
 // (6.74 GB at 4-bit). Registered in data/lab-downloads.json once its weights are cached.
 export const GEMMA_REPO = 'mlx-community/gemma-4-12B-it-4bit';
 export const isGemma = (m: Model): boolean => m.kind === 'foreign' && !m.via && (m.facts as { repo?: string } | undefined)?.repo === GEMMA_REPO;
-export const isEdithCowan = (m: Model): boolean => m.kind === 'thorp' && /70m|edith/i.test(`${m.name} ${m.run?.run || ''}`);
 
 /** The old Ned Kelly class, the 400k towing tank and the 7m bodkin, retired from the site on 18 December 2026 (Justin:
  *  "completely retire ned kelly 7m completely from the ui"). The name now belongs to the 100M flagship, so a ship is
  *  retired by its size, not its name: whatever the server still lists of them is never offered. */
 export const isRetiredShip = (m: Model): boolean =>
-  m.kind === 'thorp' && !isEdithCowan(m) && /\b(400k|300k|1m|6m|7m|9m)\b/i.test(`${m.name} ${m.ship_key || ''} ${m.run?.run || ''}`);
+  m.kind === 'thorp' && /\b(400k|300k|1m|6m|7m|9m|50m|70m)\b/i.test(`${m.name} ${m.ship_key || ''} ${m.run?.run || ''}`);
 
 export const convoKeyOf = (m: Model): string => (m.via ? connKey(m.via) : m.kind === 'foreign' ? `foreign:${m.model}` : `ship:${m.ship_key}`);
 export const hrefOf = (m: Model): string => (m.via ? '' : m.kind === 'foreign' ? `/chat?model=${encodeURIComponent(String(m.model || ''))}` : `/chat?ship=${encodeURIComponent(m.ship_key)}`);

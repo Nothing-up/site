@@ -1,4 +1,5 @@
-{"${0} hard stop":"parada estricta a ${0}",
+{
+"${0} hard stop":"parada estricta a ${0}",
 "${0} quote Δ":"Δ de presupuesto ${0}",
 "% code/JSON/schemas) ·":"% código/JSON/esquemas) ·",
 "% embed":"% de embeddings",
@@ -283,10 +284,6 @@
 "Economy":"Económico",
 "Edge":"Edge",
 "Edge 70M (16k SPM-BPE)":"Edge 70M (16k SPM-BPE)",
-"Edith (70M)":"Edith (70M)",
-"Edith Cowan (70M) — {0}× RTX {1} (Cloud)":"Edith Cowan (70M) — {0}× RTX {1} (nube)",
-"Edith Cowan course objectives, practice and submissions":"objetivos, prácticas y entregas del curso Edith Cowan",
-"Edith Cowan: the book as textbook, Canary Lab, and browser bench":"Edith Cowan: el libro como manual, Canary Lab y banco de pruebas en el navegador",
 "Effective 8k context span":"Alcance efectivo del contexto de 8k",
 "Eight environments, among them an operating system, a database, a knowledge graph, a card game, web shopping and web browsing, scoring a model as an agent across all of them.":"Ocho entornos, entre ellos un sistema operativo, una base de datos, un grafo de conocimiento, un juego de cartas, compras en la web y navegación web, que puntúan a un modelo como agente en todos ellos.",
 "Eight hundred and twelve long tasks on self-hosted websites (a shop, a forum, a code host, a content system), scored by whether the final state is right: the standard test of a web agent.":"Ochocientas doce tareas largas en sitios web autoalojados (una tienda, un foro, un alojamiento de código, un sistema de contenidos), puntuadas según si el estado final es correcto: la prueba estándar de un agente web.",
@@ -596,7 +593,6 @@
 "Nature's breeder, the mill test, the between test and the pigeonhole test, {0} pairs in all: two premises, one conclusion neither gives alone, like the fix two bearings make on a chart. Each gives a lift and the share of pairs right.":"El criador de la naturaleza, la prueba del molino, la prueba del entre y la prueba del palomar, {0} pares en total: dos premisas, una conclusión que ninguna da por sí sola, como la posición que fijan dos rumbos en una carta náutica. Cada una da una mejora y la proporción de pares correctos.",
 "Near saturation for strong models.":"Cerca de la saturación para los modelos fuertes.",
 "Near saturation for the frontier, so it separates only the smaller models.":"Cerca de la saturación para la frontera, así que solo separa a los modelos más pequeños.",
-"Ned Kelly 7M · Edith Cowan 70M · Fred Emery 500M":"Ned Kelly 7M · Edith Cowan 70M · Fred Emery 500M",
 "Ned Kelly 7m":"Ned Kelly 7m",
 "Needs Aider's editing harness and six toolchains.":"Necesita el arnés de edición de Aider y seis cadenas de herramientas.",
 "Needs a browsing tool, so it grades the agent as a whole and not the model.":"Necesita una herramienta de navegación, así que califica al agente entero y no al modelo.",
@@ -650,7 +646,6 @@
 "OSWorld (Xie et al., {0})":"OSWorld (Xie et al., {0})",
 "Occiglot":"Occiglot",
 "Off (unique blocks)":"Desactivado (bloques únicos)",
-"Official Edith Cowan (70M) tokeniser — pre-sharded across the Library with balanced prose density and a compact {0}% embedding share.":"Tokenizador oficial de Edith Cowan (70M): prefragmentado en toda la Biblioteca, con una densidad de prosa equilibrada y una cuota de embeddings compacta del {0}%.",
 "Offline copy of the licence check, {0}.":"Copia sin conexión de la comprobación de licencias, {0}.",
 "On an iPad or iPhone: tap":"En un iPad o iPhone: toca",
 "On the Measure of Intelligence (Chollet, {0})":"On the Measure of Intelligence (Chollet, {0})",
@@ -1497,4 +1492,5 @@
 "→ Verifiers → Grader:":"→ Verificadores → Calificador:",
 "∞Bench (Zhang et al., {0})":"∞Bench (Zhang et al., {0})",
 "≤ 80M params":"≤ 80M parámetros",
-"⟲ the board":"⟲ el tablero"}
+"⟲ the board":"⟲ el tablero"
+}

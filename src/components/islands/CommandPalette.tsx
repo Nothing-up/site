@@ -220,10 +220,10 @@ export const DESTINATIONS: Dest[] = [
   { group: 'New here?', label: 'Build your own', href: '/new-here#build', note: 'the Training, then the Factory where every Nothing Up ship is built', keywords: 'build make train your own model' },
   { group: 'New here?', label: 'Explore the Culture', href: '/new-here/culture', note: 'the homage to Iain M. Banks: the charter’s moral compass, and what we borrowed', keywords: 'explore culture orbitals banks iain homage minds permission estate' },
   { group: 'New here?', label: 'The tour', href: '/new-here#the-tour', note: 'the book, the training and the Culture, in order', keywords: 'tour walkthrough' },
-  { group: 'New here?', label: 'Training · Edith Cowan', href: '/new-here/training', note: 'the 70m teacher’s course: book chapters and Canary Lab', keywords: 'training course recruit learn edith cowan 70m 50m teacher lms canary' },
+  { group: 'New here?', label: 'Training · The Course', href: '/new-here/training', note: 'the course: book chapters and Canary Lab', keywords: 'training course recruit learn teacher lms canary' },
   { group: 'New here?', label: 'The nature of a model', href: '/new-here/training/nature', note: 'what a model is, and what it does to a person and a group', keywords: 'nature anatomy model' },
   { group: 'New here?', label: 'Heads', href: '/new-here/training/heads', note: 'attention heads sorted by what they do: the induction head and the function-vector head', keywords: 'heads attention induction function vector circuits diderot encyclopedie' },
-  { group: 'New here?', label: 'The Canary Lab', href: '/new-here/training/project', note: 'Part III project: plant a fictional canary and test provenance', keywords: 'canary lab project edith cowan part iii' },
+  { group: 'New here?', label: 'The Canary Lab', href: '/new-here/training/project', note: 'Part III project: plant a fictional canary and test provenance', keywords: 'canary lab project part iii' },
   { group: 'New here?', label: 'Cohort 1 & Universities', href: '/universities', note: 'A$500/mo in sovereign GPU credits at 0% equity for student founders, plus 45-min course labs', keywords: 'universities cohort 1 startups grants workshops students australia hpc credits' },
 
   // Games (driven from @nothingup/games/registry so new games appear automatically)
@@ -233,7 +233,7 @@ export const DESTINATIONS: Dest[] = [
     label: g.title,
     href: g.href,
     note: g.note,
-    keywords: `${g.id} ${g.blurb} game play${g.id === 'masaq-risk' ? ' masaq risk sovereign australia edith cowan strategy deals energy' : ''}`,
+    keywords: `${g.id} ${g.blurb} game play${g.id === 'masaq-risk' ? ' masaq risk sovereign australia strategy deals energy' : ''}`,
     key: g.id,
   })),
 
@@ -266,8 +266,6 @@ export const DESTINATIONS: Dest[] = [
   { group: 'The ships', label: 'The measured mile · 1m', href: '/ships/1m' },
   { group: 'The ships', label: 'Ned Kelly · 100M', href: '/factory/models/ned-kelly', note: 'the flagship: built to call MCP tools', keywords: 'ned kelly flagship 100m mcp tool caller' },
   { group: 'The ships', label: 'The Merlin · 21m', href: '/ships/21m' },
-  { group: 'The ships', label: 'Edith Cowan · 70m', href: '/ships/70m', note: 'Edith Cowan, the teacher', keywords: 'edith cowan teacher 70m 50m paragraph' },
-  { group: 'The ships', label: 'Edith Cowan flagship · 0.5B', href: '/ships/0.5B', note: 'Edith Cowan’s first public flagship', keywords: 'edith cowan flagship 0.5b 500m' },
   { group: 'The ships', label: 'Invention · 100m', href: '/ships/100m' },
   { group: 'The ships', label: 'The trader · 350m', href: '/ships/350m', note: 'the largest class' },
 

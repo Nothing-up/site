@@ -25,7 +25,7 @@ const short = (n: string): string => n.replace(/^.*@v[\d.]+-?/, '');
 // the release's ships are named, not their preset keys (25 November). The repo id keeps the house prefix; the card
 // shows the name. The old Ned Kelly 400k and 7m were retired on 18 December 2026; Ned Kelly is the 100M now.
 const MODEL_NAMES: Record<string, string> = {
-  '50m': 'Edith Cowan 70m', '500m': 'Edith Cowan 0.5B', '100m': 'Ned Kelly 100M',
+  '100m': 'Ned Kelly 100M',
 };
 const modelNameOf = (preset: string): string => MODEL_NAMES[preset] || `nothing-up-my-sleeve-${preset}`;
 const modelRepoOf = (preset: string): string =>

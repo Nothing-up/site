@@ -47,7 +47,7 @@ const classNameOf = (key: string): string => CLASS_NAMES[key] || labelOf(key);
 // and its classes smallest first, by their canonical address
 const DEMITON_MENU: MenuItem[] = [
   { label: 'Overview', href: '/ends-of-invention', group: 'The yard' },
-  { label: 'Our ships', href: '/ends-of-invention/class', note: 'the classes: Ned Kelly and Edith Cowan' },
+  { label: 'Our ships', href: '/ends-of-invention/class', note: 'the flagship: Ned Kelly 100M' },
   { label: 'Factory', href: '/factory', note: 'lay out a run by hand' },
   { label: 'Shipyard', href: '/shipyard', note: 'every ship of the fleet' },
   { label: 'Library', href: '/library' },
@@ -56,9 +56,7 @@ const DEMITON_MENU: MenuItem[] = [
   { label: 'Current Charter', href: '/expeditions/charter' },
   { label: 'Queue', href: '/expeditions/queue' },
   { label: 'Every ship', href: '/ships' },
-  { label: 'Edith Cowan', href: '/ships/70m', note: '70m', group: 'The classes' },
-  { label: 'Ned Kelly', href: '/ships/100m', note: '100M, the flagship' },
-  { label: 'Edith Cowan flagship', href: '/ships/0.5B', note: '0.5B' },
+  { label: 'Ned Kelly', href: '/ships/100m', note: '100M, the flagship', group: 'The classes' },
 ];
 
 // Plain-English top-level switcher for Countries, Open source, Market, and Sleeper Service
@@ -94,7 +92,7 @@ const HOME: Crumb = { label: 'Home', href: '/' };
 const NEW_HERE_MENU: MenuItem[] = [
   { label: 'New here', href: '/new-here', note: 'the three doors', group: 'New here' },
   { label: 'The book', href: '/book', note: 'Nothing Up: read it, download it, send it to a Kindle' },
-  { label: 'Training · Edith Cowan', href: '/new-here/training', note: 'the book as textbook and Canary Lab' },
+  { label: 'Training · The Course', href: '/new-here/training', note: 'the book as textbook and Canary Lab' },
   { label: 'Australian universities', href: '/universities', note: 'Cohort 1 student founders, 45-min course labs & research' },
   { label: 'The Factory', href: '/factory', note: 'train a model locally or on sovereign GPUs' },
   ...(PUBLIC_EDITION
@@ -188,8 +186,6 @@ const countryMenu = (section: string): MenuItem[] => [
 const CLASS: Record<string, string> = {
   '1m': 'The measured mile', 'measured-mile': 'The measured mile', pilot: 'The measured mile', augustus: 'The measured mile',
   '21m': 'The Merlin', 'coasting-run': 'The Merlin', stylist: 'The Merlin',
-  '70m': 'Edith Cowan', '50m': 'Edith Cowan', bodkin: 'Edith Cowan', paragraph: 'Edith Cowan',
-  '0.5B': 'Edith Cowan flagship', '500m': 'Edith Cowan flagship',
   // the Ned Kelly is the 100M flagship from 18 December 2026; the old 400k and 7m class is retired
   '100m': 'Ned Kelly', invention: 'Ned Kelly',
   '350m': 'The trader', trader: 'The trader',
@@ -700,7 +696,7 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
     add('Privacy & Memory', '/settings/privacy');
     return out;
   }
-  // Reviewer desk for Edith Cowan projects (operator-only)
+  // Reviewer desk for course projects (operator-only)
   if (a === 'lms') {
     out.push(HOME, NEW_HERE);
     add('Training', '/new-here/training');
@@ -884,7 +880,7 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
     if (b === 'desk') add('The press desk', '/press/desk');
     else if (b === 'insights') add('Press insights', '/press/insights');
     else if (b === 'charter') add('Charter, Overview & Safety', '/press/charter');
-    else if (b === 'models') add('Ned Kelly 100M & Edith Cowan 70M', '/press/models');
+    else if (b === 'models') add('Ned Kelly 100M', '/press/models');
     else if (b === 'factory') add('The Factory', '/press/factory');
     else if (b === 'risk-australia') add('Sovereign Australia', '/press/risk-australia');
     return out;

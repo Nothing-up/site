@@ -1,4 +1,5 @@
-{"${0} hard stop":"${0} harter Stopp",
+{
+"${0} hard stop":"${0} harter Stopp",
 "${0} quote Δ":"${0} Angebots-Δ",
 "% code/JSON/schemas) ·":"% Code/JSON/Schemata) ·",
 "% embed":"% Embedding",
@@ -207,10 +208,6 @@
 "Economy":"Sparsam",
 "Edge":"Edge",
 "Edge 70M (16k SPM-BPE)":"Edge 70M (16k SPM-BPE)",
-"Edith (70M)":"Edith (70M)",
-"Edith Cowan (70M) — {0}× RTX {1} (Cloud)":"Edith Cowan (70M) — {0}× RTX {1} (Cloud)",
-"Edith Cowan course objectives, practice and submissions":"Edith-Cowan-Kursziele, Übungen und Abgaben",
-"Edith Cowan: the book as textbook, Canary Lab, and browser bench":"Edith Cowan: das Buch als Lehrbuch, Canary Lab und Browser-Prüfstand",
 "Effective 8k context span":"Effektive 8k-Kontextspanne",
 "Eleutherai":"Eleutherai",
 "Embedded boards, drones, edge controllers and local appliances running in tight memory and power envelopes.":"Eingebettete Platinen, Drohnen, Edge-Steuerungen und lokale Geräte mit knappem Speicher- und Energiebudget.",
@@ -410,7 +407,6 @@
 "NVIDIA":"NVIDIA",
 "Named in the repair vocabulary; no trainer yet. SimPO covers the same ground without the reference copy.":"Im Reparaturvokabular benannt; noch kein Trainer. SimPO deckt dasselbe ab, ohne die Referenzkopie.",
 "Nanbeige":"Nanbeige",
-"Ned Kelly 7M · Edith Cowan 70M · Fred Emery 500M":"Ned Kelly 7M · Edith Cowan 70M · Fred Emery 500M",
 "Ned Kelly 7m":"Ned Kelly 7m",
 "Nemotron":"Nemotron",
 "Net text throughput":"Netto-Textdurchsatz",
@@ -438,7 +434,6 @@
 "OLMo":"OLMo",
 "Occiglot":"Occiglot",
 "Off (unique blocks)":"Aus (eigene Blöcke)",
-"Official Edith Cowan (70M) tokeniser — pre-sharded across the Library with balanced prose density and a compact {0}% embedding share.":"Offizieller Tokeniser von Edith Cowan (70M) — bereits über die Bibliothek in Shards verteilt, mit ausgewogener Prosadichte und einem kompakten Embedding-Anteil von {0}%.",
 "Offline copy of the licence check, {0}.":"Offline-Kopie der Lizenzprüfung, {0}.",
 "On an iPad or iPhone: tap":"Auf einem iPad oder iPhone: tippen Sie auf",
 "On-demand high-bandwidth NVLink cluster — finishes in a fraction of the time at peak $/hr.":"NVLink-Cluster mit hoher Bandbreite auf Abruf — fertig in einem Bruchteil der Zeit, zum Spitzenpreis in $/h.",
@@ -979,4 +974,5 @@
 "← leaderboard":"← Bestenliste",
 "→ Verifiers → Grader:":"→ Prüfer → Bewerter:",
 "≤ 80M params":"≤ 80M Parameter",
-"⟲ the board":"⟲ die Tafel"}
+"⟲ the board":"⟲ die Tafel"
+}

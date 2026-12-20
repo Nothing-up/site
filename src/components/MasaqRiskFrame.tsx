@@ -1,11 +1,11 @@
 /**
  * Host component for Masaq's Reach — Sovereign Australia (sandboxes public/masaq-risk/engine.js).
- * Bridges live Reach data, 3-tier Edith Cowan AI resolution, localStorage saves, and @nothingup/games/engine/plays.
+ * Bridges live Reach data, world-pressure AI resolution, localStorage saves, and @nothingup/games/engine/plays.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { buildMasaqRiskHtml } from '@/lib/masaqRiskEngine';
-import { detectEdithTier, resolveEdithTurn } from '@/lib/masaqRiskEdith';
+import { detectOpponentTier, resolveOpponentTurn } from '@/lib/masaqRiskOpponent';
 import { loadReachSubset } from '@/lib/reach';
 import { isMasaqPlay, toEnginePlay } from '@nothingup/games/masaq-risk/plays';
 import { TRAINING_SCENARIOS } from '@nothingup/games/masaq-risk/sim/scenarios';
@@ -253,7 +253,7 @@ export function MasaqRiskPage() {
 export function MasaqRiskFrame({ onClose, page = false }: { onClose?: () => void; page?: boolean }) {
   const [engine, setEngine] = useState<string | null>(null);
   const [auMps, setAuMps] = useState<AuMpDataset | null | undefined>(undefined);
-  const [edithBadge, setEdithBadge] = useState<string>('Edith Cowan · Teacher Doctrine');
+  const [opponentBadge, setOpponentBadge] = useState<string>('World Doctrine');
   const [initialBadge, setInitialBadge] = useState<string | null>(null);
   const [snapshot, setSnapshot] = useState<ReachSnapshot | null>(null);
   const [snapshotReady, setSnapshotReady] = useState(false);
@@ -290,9 +290,9 @@ export function MasaqRiskFrame({ onClose, page = false }: { onClose?: () => void
     void fetchArtPack(TIER1_ART_KEYS);
     void loadSoundPackOnce();
     void loadAuMpsOnce().then((data) => { if (live) setAuMps(data); });
-    void detectEdithTier().then((t) => {
+    void detectOpponentTier().then((t) => {
       if (live) {
-        setEdithBadge(t.label);
+        setOpponentBadge(t.label);
         setInitialBadge(t.label);
       }
     });
@@ -411,8 +411,8 @@ export function MasaqRiskFrame({ onClose, page = false }: { onClose?: () => void
         }
       } else if (d.type === 'ask_edith' && d.au && Array.isArray(d.options)) {
         const win = frameRef.current.contentWindow;
-        void resolveEdithTurn({ round: d.round || 1, au: d.au, options: d.options }).then((reply) => {
-          setEdithBadge(reply.source);
+        void resolveOpponentTurn({ round: d.round || 1, au: d.au, options: d.options }).then((reply) => {
+          setOpponentBadge(reply.source);
           if (frameRef.current?.contentWindow === win) {
             win?.postMessage(
               { masaqRiskHost: true, type: 'edith_move', letter: reply.letter, dispatch: reply.dispatch, source: reply.source },
@@ -513,7 +513,7 @@ export function MasaqRiskFrame({ onClose, page = false }: { onClose?: () => void
           </button></Tip>
         </div>
         <span className="tc-dock-title" style={{ fontSize: '11px', opacity: 0.72, marginLeft: 'auto', flex: '0 1 auto' }}>
-          vs {edithBadge}
+          vs {opponentBadge}
         </span>
         <Tip label="4-step intro guide (GW, Clean Energy, US Dependency, Treasury)"><button type="button" className="tc-btn" onClick={openIntro}>
           ? Guide

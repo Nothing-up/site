@@ -119,7 +119,7 @@ function CountrySnapshot() {
         </a>
         {cc === 'au' ? (
           <a className={btnCls('outline')} href="/play/masaq-risk">
-            Play Sovereign Australia (vs Edith Cowan) →
+            Play Sovereign Australia →
           </a>
         ) : (
           <a className={btnCls('outline')} href="/countries">

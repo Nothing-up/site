@@ -1,4 +1,5 @@
-{"${0} hard stop":"${0} na mahigpit na hinto",
+{
+"${0} hard stop":"${0} na mahigpit na hinto",
 "${0} quote Δ":"${0} Δ sa quote",
 "% clean":"% malinis",
 "% code/JSON/schemas) ·":"% code/JSON/schema) ·",
@@ -203,12 +204,6 @@
 "Economy":"Ekonomiya",
 "Edge":"Edge",
 "Edge 70M (16k SPM-BPE)":"Edge 70M (16k SPM-BPE)",
-"Edith (70M)":"Edith (70M)",
-"Edith Cowan":"Edith Cowan",
-"Edith Cowan (70M) — {0}× RTX {1} (Cloud)":"Edith Cowan (70M) — {0}× RTX {1} (Cloud)",
-"Edith Cowan 70M":"Edith Cowan 70M",
-"Edith Cowan course objectives, practice and submissions":"Mga layunin ng kurso ni Edith Cowan, pagsasanay at mga isinumite",
-"Edith Cowan projects waiting for a person to sign them. The model may propose an event; it does not certify.":"Mga proyekto ng Edith Cowan na naghihintay na pirmahan ng isang tao. Maaaring magmungkahi ng event ang modelo; hindi ito nagpapatunay.",
 "Effective 8k context span":"Epektibong saklaw ng 8k context",
 "Eg":"Eg",
 "Embedded boards, drones, edge controllers and local appliances running in tight memory and power envelopes.":"Mga embedded board, drone, edge controller at lokal na appliance na tumatakbo sa masikip na memorya at kuryente.",
@@ -422,7 +417,6 @@
 "NVIDIA":"NVIDIA",
 "Named in the repair vocabulary; no trainer yet. SimPO covers the same ground without the reference copy.":"Pinangalanan sa bokabularyo ng pag-aayos; wala pang trainer. Saklaw ng SimPO ang parehong lugar nang walang kopya ng reference.",
 "Ned Kelly":"Ned Kelly",
-"Ned Kelly 7M · Edith Cowan 70M · Fred Emery 500M":"Ned Kelly 7M · Edith Cowan 70M · Fred Emery 500M",
 "Ned Kelly 7m":"Ned Kelly 7m",
 "Ned Kelly, in this tab":"Ned Kelly, sa tab na ito",
 "Nemotron":"Nemotron",
@@ -450,7 +444,6 @@
 "Nothing up this sleeve":"Walang nakatago sa manggas na ito",
 "OLMo":"OLMo",
 "Off (unique blocks)":"Off (natatanging blocks)",
-"Official Edith Cowan (70M) tokeniser — pre-sharded across the Library with balanced prose density and a compact {0}% embedding share.":"Opisyal na tokeniser ng Edith Cowan (70M) — naka-shard na sa buong Aklatan na may balanseng densidad ng prosa at siksik na {0}% bahagi ng embedding.",
 "Offline copy of the licence check, {0}.":"Offline na kopya ng licence check, {0}.",
 "Om":"Om",
 "On character":"Tungkol sa karakter",
@@ -997,4 +990,5 @@
 "← earlier":"← mas nauna",
 "→ Verifiers → Grader:":"→ Mga verifier → Grader:",
 "≤ 80M params":"≤ 80M params",
-"≥ {0} GW sovereign compute, ≥ {1}% clean grid, onshore models with ≥ {2}% consent integrity, and US dependency ≤ {3}%.":"≥ {0} GW na sovereign compute, ≥ {1}% malinis na grid, mga onshore na modelo na may ≥ {2}% consent integrity, at dependency sa US na ≤ {3}%."}
+"≥ {0} GW sovereign compute, ≥ {1}% clean grid, onshore models with ≥ {2}% consent integrity, and US dependency ≤ {3}%.":"≥ {0} GW na sovereign compute, ≥ {1}% malinis na grid, mga onshore na modelo na may ≥ {2}% consent integrity, at dependency sa US na ≤ {3}%."
+}

@@ -65,8 +65,8 @@ test('BeginnerBench hides tokeniser selector while IntermediateFactory renders i
   expect(within(tokStep).getByText(/% tok\/s/i)).toBeTruthy();
 });
 
-test('computeTokeniserStats captures compression vs embedding trade-offs across Edge 70M and Cloud 3B', () => {
-  const edge4k = computeTokeniserStats('edith-cowan', true, '', ['robotics'], 'balanced', 'spm-bpe-4k');
+test('computeTokeniserStats captures compression vs embedding trade-offs across Edge 100M and Cloud 3B', () => {
+  const edge4k = computeTokeniserStats('ned-kelly-100m', true, '', ['robotics'], 'balanced', 'spm-bpe-4k');
   expect(edge4k.delta.paramsDiff).toBeLessThan(0);
   expect(edge4k.delta.tokPerSecPct).toBeGreaterThan(20);
   expect(edge4k.delta.bytesPerTokenPct).toBeLessThan(-20);

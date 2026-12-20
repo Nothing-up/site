@@ -276,7 +276,6 @@ const PROGRESSION_ROWS = [
     c27b: '0.8706 (−2.1%)',
     rankAll: 'Internal exam',
     rankSub: '—',
-    edith: '—',
     target65b: '≤ 0.855',
   },
   {
@@ -287,7 +286,6 @@ const PROGRESSION_ROWS = [
     c27b: '0.0630 (−9.6%)',
     rankAll: 'Internal exam',
     rankSub: '—',
-    edith: '—',
     target65b: '≤ 0.045',
   },
   {
@@ -298,7 +296,6 @@ const PROGRESSION_ROWS = [
     c27b: '81.73% (+4.1 pts)',
     rankAll: 'Internal exam',
     rankSub: '—',
-    edith: '—',
     target65b: '92%+',
   },
   {
@@ -309,7 +306,6 @@ const PROGRESSION_ROWS = [
     c27b: '46.00%*',
     rankAll: '#1 / 63',
     rankSub: '#1 / 31',
-    edith: '52.00%',
     target65b: '60–70% calibrated',
   },
   {
@@ -320,7 +316,6 @@ const PROGRESSION_ROWS = [
     c27b: '78.30%',
     rankAll: '#23 / 58',
     rankSub: '#6 / 26',
-    edith: '73.07%',
     target65b: '80–82%',
   },
   {
@@ -331,7 +326,6 @@ const PROGRESSION_ROWS = [
     c27b: '0.4499 bpb',
     rankAll: '#31 / 49',
     rankSub: '#9 / 19',
-    edith: '+2.79',
     target65b: '+3.8 to +4.5',
   },
   {
@@ -342,7 +336,6 @@ const PROGRESSION_ROWS = [
     c27b: '41.75%',
     rankAll: '#37 / 59',
     rankSub: '#10 / 27',
-    edith: '35.67%',
     target65b: '50–55%',
   },
   {
@@ -353,7 +346,6 @@ const PROGRESSION_ROWS = [
     c27b: '24.91%',
     rankAll: '#40 / 59',
     rankSub: '#12 / 27',
-    edith: '24.33%',
     target65b: '28–33%',
   },
   {
@@ -364,7 +356,6 @@ const PROGRESSION_ROWS = [
     c27b: 'pending SFT',
     rankAll: '#50 / 58',
     rankSub: '#25 / 26',
-    edith: '25.0%',
     target65b: '45–65%',
   },
 ];
@@ -666,7 +657,6 @@ function NedKellyTestingInner() {
                 <th className="nkt-col-hi">26.92B Base EMA</th>
                 <th>Best Rank (All)</th>
                 <th>Sub-400M Rank</th>
-                <th>Edith Cowan 70M</th>
                 <th>65B + Post-Train Target</th>
               </tr>
             </thead>
@@ -682,7 +672,6 @@ function NedKellyTestingInner() {
                   <td className="nkt-num nkt-col-hi">{row.c27b}</td>
                   <td className="nkt-num">{row.rankAll}</td>
                   <td className="nkt-num">{row.rankSub}</td>
-                  <td className="nkt-num nkt-muted">{row.edith}</td>
                   <td className="nkt-num nkt-target">{row.target65b}</td>
                 </tr>
               ))}

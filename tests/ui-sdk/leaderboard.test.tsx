@@ -1,6 +1,6 @@
 // The leaderboard after 18 December 2026: one record, MCP tool calling, and Ned Kelly 100M the only model of ours. The
-// page has to hold to that whichever engine answers, so the fixtures here are the old engine's: five records, the 7m,
-// Edith Cowan and Fred Emery on the board, ranks and leaders to match.
+// page has to hold to that whichever engine answers, so the fixtures here are the old engine's: five records and
+// retired ships on the board, ranks and leaders to match.
 import { describe, expect, it } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import StandardTable from '@/components/StandardTable';
@@ -13,7 +13,7 @@ type Board = NonNullable<Parameters<typeof leaderboardView>[0]>;
 
 const bench = (key: string, better = 'higher') => ({
   key, name: key, publisher: 'UC Berkeley', category: 'tool_calling', primary_metric: 'acc', better, version: '', description: '',
-  is_industry_standard: true, scored_models: 9, leader_model: 'Edith Cowan', leader_org: 'Nothing Up', leader_kind: 'ship', leader_value: 0.9,
+  is_industry_standard: true, scored_models: 9, leader_model: 'Legacy Ship', leader_org: 'Nothing Up', leader_kind: 'ship', leader_value: 0.9,
 });
 const model = (model_key: string, kind: string, params_m: number) => ({
   model_key, kind, name: model_key, org: 'x', params_m, variants: [], benchmarks_scored: 2, industry_scored: 2,
@@ -25,11 +25,11 @@ const old = {
   summary: { total_benchmarks: 2, industry_benchmarks: 2, house_benchmarks: 0, total_models: 6, ship_models: 3, outside_models: 3, sub_300m_models: 5, total_scores: 7, updated_at: null },
   benchmarks: [bench('bfcl'), bench('tools-legacy')],
   models: [
-    model('nothing-up/edith-cowan', 'ship', 71.6), model('nothing-up/fred-emery', 'ship', 500), model('nothing-up/ned-kelly-7m', 'ship', 7),
+    model('nothing-up/legacy-ship', 'ship', 71.6), model('nothing-up/fred-emery', 'ship', 500), model('nothing-up/ned-kelly-7m', 'ship', 7),
     model('outside:a', 'outside', 90), model('outside:b', 'outside', 350), model('outside:c', 'outside', 600),
   ],
   scores: [
-    score('bfcl', 'nothing-up/edith-cowan', 'ship', 0.9, 1), score('bfcl', 'nothing-up/ned-kelly-7m', 'ship', 0.5, 2),
+    score('bfcl', 'nothing-up/legacy-ship', 'ship', 0.9, 1), score('bfcl', 'nothing-up/ned-kelly-7m', 'ship', 0.5, 2),
     score('bfcl', 'outside:b', 'outside', 0.3, 3), score('bfcl', 'outside:a', 'outside', 0.3, 3), score('bfcl', 'outside:c', 'outside', 0.1, 5),
     score('tools-legacy', 'nothing-up/ned-kelly-7m', 'ship', 1, 1), score('tools-legacy', 'outside:a', 'outside', 0.2, 2),
   ],
@@ -72,7 +72,7 @@ describe('the record', () => {
     const fresh = { ...BUNDLED_BOOK, records: [{ ...BUNDLED_BOOK.records[0], holder: 'new' }] };
     expect(currentBook(fresh).records[0].holder).toBe('new');
     expect(BUNDLED_BOOK.holder?.params).toBe(NED_KELLY_PARAMS);
-    expect(JSON.stringify(BUNDLED_BOOK)).not.toMatch(/\b7m\b|400k|Edith|Fred Emery/i);
+    expect(JSON.stringify(BUNDLED_BOOK)).not.toMatch(/\b7m\b|400k|Fred Emery/i);
   });
 
   it('sends the retired record and ship pages somewhere', () => {

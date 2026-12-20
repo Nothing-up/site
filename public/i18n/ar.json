@@ -1,4 +1,5 @@
-{"${0} hard stop":"توقّف صارم عند ${0}",
+{
+"${0} hard stop":"توقّف صارم عند ${0}",
 "${0} quote Δ":"فرق عرض السعر ${0}",
 "% code/JSON/schemas) ·":"% شيفرة/JSON/مخططات) ·",
 "% embed":"% تضمين",
@@ -208,10 +209,6 @@
 "Economy":"اقتصادي",
 "Edge":"الحافة",
 "Edge 70M (16k SPM-BPE)":"Edge 70M (16k SPM-BPE)",
-"Edith (70M)":"Edith (70M)",
-"Edith Cowan (70M) — {0}× RTX {1} (Cloud)":"Edith Cowan (70M) — {0}× RTX {1} (سحابي)",
-"Edith Cowan course objectives, practice and submissions":"أهداف دورة Edith Cowan، والتمارين، والتسليمات",
-"Edith Cowan: the book as textbook, Canary Lab, and browser bench":"Edith Cowan: الكتاب كمقرر دراسي، ومختبر Canary، ومقعد اختبار في المتصفح",
 "Effective 8k context span":"امتداد السياق الفعلي 8k",
 "Eleutherai":"Eleutherai",
 "Embedded boards, drones, edge controllers and local appliances running in tight memory and power envelopes.":"لوحات مدمجة، وطائرات مسيّرة، ومتحكمات طرفية، وأجهزة محلية تعمل ضمن حدود ضيقة من الذاكرة والطاقة.",
@@ -414,7 +411,6 @@
 "NVIDIA":"NVIDIA",
 "Named in the repair vocabulary; no trainer yet. SimPO covers the same ground without the reference copy.":"مذكور في مفردات الإصلاح؛ لا مُدرِّب له بعد. يغطي SimPO الأرض نفسها دون النسخة المرجعية.",
 "Nanbeige":"Nanbeige",
-"Ned Kelly 7M · Edith Cowan 70M · Fred Emery 500M":"Ned Kelly 7M · Edith Cowan 70M · Fred Emery 500M",
 "Ned Kelly 7m":"Ned Kelly 7m",
 "Nemotron":"Nemotron",
 "Net text throughput":"صافي إنتاجية النص",
@@ -445,7 +441,6 @@
 "OLMo":"OLMo",
 "Occiglot":"Occiglot",
 "Off (unique blocks)":"معطّل (كتل فريدة)",
-"Official Edith Cowan (70M) tokeniser — pre-sharded across the Library with balanced prose density and a compact {0}% embedding share.":"مُرمِّز Edith Cowan (70M) الرسمي — مُجزَّأ مسبقًا عبر المكتبة بكثافة نثرية متوازنة وحصة تضمين مدمجة {0}%.",
 "Offline copy of the licence check, {0}.":"نسخة غير متصلة من فحص الترخيص، {0}.",
 "On an iPad or iPhone: tap":"على iPad أو iPhone: اضغط",
 "On-demand high-bandwidth NVLink cluster — finishes in a fraction of the time at peak $/hr.":"عنقود NVLink عالي النطاق عند الطلب — ينتهي في جزء من الوقت بأعلى $/ساعة.",
@@ -997,4 +992,5 @@
 "← leaderboard":"← لوحة الصدارة",
 "→ Verifiers → Grader:":"← المُتحقِّقات ← المُقيِّم:",
 "≤ 80M params":"≤ 80M معامل",
-"⟲ the board":"⟲ اللوحة"}
+"⟲ the board":"⟲ اللوحة"
+}

@@ -38,14 +38,14 @@ interface View {
 }
 
 const CLASSES: readonly { id: string; label: string }[] = [
-  { id: 'edith-cowan', label: 'Edith Cowan 70M' },
+  { id: 'ned-kelly-100m', label: 'Ned Kelly 100M' },
   { id: 'fred-emery', label: 'Fred Emery 500M' },
 ];
 
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
 
 function PostTraining() {
-  const [size, setSize] = useState('edith-cowan');
+  const [size, setSize] = useState('ned-kelly-100m');
   const [open, setOpen] = useState<string | null>(null);
   const { data: view, error } = useApi<View>(`/api/post_training?size=${size}`, 0);
 

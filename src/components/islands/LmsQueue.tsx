@@ -1,4 +1,4 @@
-// /lms (25 November): the reviewer's side of the Edith Cowan record. Submitted projects, oldest first; a decision
+// /lms (25 November): the reviewer's side of the course record. Submitted projects, oldest first; a decision
 // and a note from the logged-in operator. The member API is the student's side; this is the person's signature.
 import { useCallback, useEffect, useState } from 'react';
 import { Select } from '@/components/ui/select';
@@ -118,7 +118,7 @@ export default function LmsQueue() {
       <header className="lmshead">
         <div>
           <h1>The reviewer&apos;s desk</h1>
-          <p className="lmslede">Edith Cowan projects waiting for a person to sign them. The model may propose an event; it does not certify.</p>
+          <p className="lmslede">Course projects waiting for a person to sign them. The model may propose an event; it does not certify.</p>
         </div>
         <a className="lmsrefresh" href="/lms" onClick={(e) => { e.preventDefault(); void load(); }}>refresh</a>
       </header>

@@ -1,4 +1,5 @@
-{"${0} hard stop":"${0} αυστηρό σταμάτημα",
+{
+"${0} hard stop":"${0} αυστηρό σταμάτημα",
 "${0} quote Δ":"Δ προσφοράς ${0}",
 "% code/JSON/schemas) ·":"% κώδικας/JSON/σχήματα) ·",
 "% embed":"% embed",
@@ -195,9 +196,6 @@
 "Economy":"Οικονομικό",
 "Edge":"Edge",
 "Edge 70M (16k SPM-BPE)":"Edge 70M (16k SPM-BPE)",
-"Edith (70M)":"Edith (70M)",
-"Edith Cowan (70M) — {0}× RTX {1} (Cloud)":"Edith Cowan (70M) — {0}× RTX {1} (Cloud)",
-"Edith Cowan course objectives, practice and submissions":"Στόχοι, εξάσκηση και υποβολές του μαθήματος Edith Cowan",
 "Effective 8k context span":"Πραγματικό εύρος πλαισίου 8k",
 "Eleutherai":"65k Byte-BPE",
 "Embedded boards, drones, edge controllers and local appliances running in tight memory and power envelopes.":"Ενσωματωμένες πλακέτες, drones, ελεγκτές edge και τοπικές συσκευές που τρέχουν σε στενά περιθώρια μνήμης και ισχύος.",
@@ -390,7 +388,6 @@
 "NVIDIA":"NVIDIA",
 "Named in the repair vocabulary; no trainer yet. SimPO covers the same ground without the reference copy.":"Αναφέρεται στο λεξιλόγιο επιδιόρθωσης· δεν υπάρχει ακόμη εκπαιδευτής. Το SimPO καλύπτει το ίδιο έδαφος χωρίς το αναφορικό αντίγραφο.",
 "Nanbeige":"Προεπιλογή cloud >1B — χωρά το ευρύτερο εύρος κειμένου σε κάθε παράθυρο 8k και μεγιστοποιεί την καθαρή διεκπεραιωτική ικανότητα KB/s σε μεγάλα πολυ-GPU clusters.",
-"Ned Kelly 7M · Edith Cowan 70M · Fred Emery 500M":"Ned Kelly 7M · Edith Cowan 70M · Fred Emery 500M",
 "Ned Kelly 7m":"Ned Kelly 7m",
 "Nemotron":"Nemotron",
 "Net text throughput":"Καθαρή διεκπεραιωτική ικανότητα κειμένου",
@@ -419,7 +416,6 @@
 "OLMo":"OLMo",
 "Occiglot":"Συμπαγές 4k BPE",
 "Off (unique blocks)":"Ανενεργό (μοναδικά μπλοκ)",
-"Official Edith Cowan (70M) tokeniser — pre-sharded across the Library with balanced prose density and a compact {0}% embedding share.":"Ο επίσημος tokeniser της Edith Cowan (70M) — προτεμαχισμένος σε όλη τη Βιβλιοθήκη, με ισορροπημένη πυκνότητα πεζού λόγου και συμπαγές μερίδιο embedding {0}%.",
 "Offline copy of the licence check, {0}.":"Αντίγραφο εκτός σύνδεσης του ελέγχου αδειών, {0}.",
 "On-demand high-bandwidth NVLink cluster — finishes in a fraction of the time at peak $/hr.":"Σύμπλεγμα NVLink υψηλού εύρους ζώνης κατά παραγγελία — τελειώνει σε κλάσμα του χρόνου, με υψηλότερο $/ώρα.",
 "On-policy GKD":"On-policy GKD",
@@ -944,4 +940,5 @@
 "← leaderboard":"μελάνι.",
 "→ Verifiers → Grader:":"→ Επαληθευτές → Βαθμολογητής:",
 "≤ 80M params":"≤ 80M παράμετροι",
-"⟲ the board":"Jerilderie"}
+"⟲ the board":"Jerilderie"
+}

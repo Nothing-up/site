@@ -1,4 +1,4 @@
-// The Edith Cowan curriculum (25 November): the book's five parts and twenty-three chapters as a graph, with
+// The Nothing Up curriculum (25 November): the book's five parts and twenty-three chapters as a graph, with
 // the objectives each chapter teaches and one project a part. The chapter text is not copied here: a chapter is
 // still the book's own file (`lib/bookLesson.ts`), and this file is the curriculum overlay on it.
 //
@@ -58,7 +58,7 @@ export interface CurriculumPart {
 
 export const COURSE = {
   title: 'Nothing Up My Sleeve',
-  subtitle: 'The Edith Cowan course',
+  subtitle: 'The Nothing Up course',
   note: 'Five parts, twenty-three chapters, five projects. The chapter text is the book; the graph is the course.',
 } as const;
 

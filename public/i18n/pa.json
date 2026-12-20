@@ -1,4 +1,5 @@
-{"${0} hard stop":"${0} 'ਤੇ ਪੱਕਾ ਰੋਕ",
+{
+"${0} hard stop":"${0} 'ਤੇ ਪੱਕਾ ਰੋਕ",
 "(For ${0} local Mac/PC runs, use the Desktop App or":"(${0} ਲੋਕਲ Mac/PC ਰਨ ਲਈ, ਡੈਸਕਟਾਪ ਐਪ ਵਰਤੋ ਜਾਂ",
 ") and is automatically killed if total spend reaches":") ਅਤੇ ਕੁੱਲ ਖਰਚ ਇਸ ਤੱਕ ਪਹੁੰਚਣ 'ਤੇ ਆਪਣੇ-ਆਪ ਬੰਦ ਹੋ ਜਾਂਦੀ ਹੈ:",
 "), each with its size variants. Scores are the vendor’s own (model card or tech report, linked) unless marked":"), ਹਰੇਕ ਆਪਣੇ ਆਕਾਰ ਦੇ ਰੂਪਾਂ ਨਾਲ। ਸਕੋਰ ਵੇਂਡਰ ਦੇ ਆਪਣੇ ਹਨ (ਮਾਡਲ ਕਾਰਡ ਜਾਂ ਤਕਨੀਕੀ ਰਿਪੋਰਟ, ਲਿੰਕ ਸਮੇਤ), ਜਦ ਤੱਕ ਇਹ ਨਿਸ਼ਾਨ ਨਾ ਹੋਵੇ:",
@@ -102,9 +103,6 @@
 "Drake’s World":"Drake’s World",
 "Draw from the Nothing Up Library, attach your own files, or add saved":"Nothing Up ਲਾਇਬ੍ਰੇਰੀ ਤੋਂ ਲਓ, ਆਪਣੀਆਂ ਫ਼ਾਈਲਾਂ ਜੋੜੋ, ਜਾਂ ਸੰਭਾਲੀਆਂ ਹੋਈਆਂ ਜੋੜੋ",
 "Economy":"ਕਿਫ਼ਾਇਤੀ",
-"Edith (70M)":"Edith (70M)",
-"Edith Cowan (70M) — {0}× RTX {1} (Cloud)":"Edith Cowan (70M) — {0}× RTX {1} (ਕਲਾਊਡ)",
-"Edith Cowan course objectives, practice and submissions":"Edith Cowan ਕੋਰਸ ਦੇ ਉਦੇਸ਼, ਅਭਿਆਸ ਅਤੇ ਜਮ੍ਹਾਂ ਕੀਤਾ ਕੰਮ",
 "End-to-End Audited":"ਸ਼ੁਰੂ ਤੋਂ ਅੰਤ ਤੱਕ ਜਾਂਚਿਆ ਹੋਇਆ",
 "Ends of Invention · Cloud GPU Experiments":"Ends of Invention · ਕਲਾਊਡ GPU ਪ੍ਰਯੋਗ",
 "Ends of Invention · Fine-Tune Studio":"Ends of Invention · ਫਾਈਨ-ਟਿਊਨ ਸਟੂਡੀਓ",
@@ -221,7 +219,6 @@
 "Multi-Head Latent Attention (MLA · DeepSeek)":"ਮਲਟੀ-ਹੈੱਡ ਲੇਟੈਂਟ ਅਟੈਂਸ਼ਨ (MLA · DeepSeek)",
 "NVIDIA":"NVIDIA",
 "Named in the repair vocabulary; no trainer yet. SimPO covers the same ground without the reference copy.":"ਮੁਰੰਮਤ ਦੀ ਸ਼ਬਦਾਵਲੀ ਵਿੱਚ ਨਾਮ ਹੈ; ਅਜੇ ਕੋਈ ਟ੍ਰੇਨਰ ਨਹੀਂ। SimPO ਹਵਾਲਾ ਕਾਪੀ ਤੋਂ ਬਿਨਾਂ ਉਹੀ ਕੰਮ ਕਰਦਾ ਹੈ।",
-"Ned Kelly 7M · Edith Cowan 70M · Fred Emery 500M":"Ned Kelly 7M · Edith Cowan 70M · Fred Emery 500M",
 "Ned Kelly 7m":"Ned Kelly 7m",
 "Nemotron":"Nemotron",
 "New chat":"ਨਵੀਂ ਚੈਟ",
@@ -497,4 +494,5 @@
 "· ⁦Ctrl+J⁩":"· ⁦Ctrl+J⁩",
 "— and each decision may name the policy it backs, so a rule on the Liberty Machine can be read with the decision behind it rather than taken on trust.":"— ਅਤੇ ਹਰ ਫ਼ੈਸਲਾ ਉਸ ਨੀਤੀ ਦਾ ਨਾਮ ਲੈ ਸਕਦਾ ਹੈ ਜਿਸ ਦੀ ਉਹ ਹਮਾਇਤ ਕਰਦਾ ਹੈ, ਤਾਂ ਜੋ Liberty Machine ਦਾ ਕੋਈ ਨਿਯਮ ਭਰੋਸੇ 'ਤੇ ਮੰਨਣ ਦੀ ਬਜਾਏ ਉਸ ਦੇ ਪਿੱਛੇ ਵਾਲੇ ਫ਼ੈਸਲੇ ਸਮੇਤ ਪੜ੍ਹਿਆ ਜਾ ਸਕੇ।",
 "— one row a decision in":"— ਹਰ ਫ਼ੈਸਲੇ ਦੀ ਇੱਕ ਕਤਾਰ, ਇਸ ਵਿੱਚ:",
-"← earlier":"← ਪਹਿਲਾਂ"}
+"← earlier":"← ਪਹਿਲਾਂ"
+}

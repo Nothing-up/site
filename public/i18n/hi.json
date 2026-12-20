@@ -1,4 +1,5 @@
-{"${0} hard stop":"${0} पर पक्का रुकना",
+{
+"${0} hard stop":"${0} पर पक्का रुकना",
 "${0} quote Δ":"${0} कोटेशन Δ",
 "% code/JSON/schemas) ·":"% कोड/JSON/स्कीमा) ·",
 "% embed":"% एम्बेड",
@@ -160,9 +161,6 @@
 "Economy":"किफ़ायती",
 "Edge":"एज",
 "Edge 70M (16k SPM-BPE)":"Edge 70M (16k SPM-BPE)",
-"Edith (70M)":"Edith (70M)",
-"Edith Cowan (70M) — {0}× RTX {1} (Cloud)":"Edith Cowan (70M) — {0}× RTX {1} (क्लाउड)",
-"Edith Cowan course objectives, practice and submissions":"Edith Cowan कोर्स के उद्देश्य, अभ्यास और सबमिशन",
 "Effective 8k context span":"प्रभावी 8k संदर्भ विस्तार",
 "Embedded boards, drones, edge controllers and local appliances running in tight memory and power envelopes.":"एम्बेडेड बोर्ड, ड्रोन, एज कंट्रोलर और स्थानीय उपकरण, जो तंग मेमोरी और बिजली की सीमा में चलते हैं।",
 "End-to-End Audited":"शुरू से अंत तक जाँचा गया",
@@ -314,7 +312,6 @@
 "NED":"NED",
 "NVIDIA":"NVIDIA",
 "Named in the repair vocabulary; no trainer yet. SimPO covers the same ground without the reference copy.":"मरम्मत की शब्दावली में नाम है; अभी कोई ट्रेनर नहीं। SimPO संदर्भ प्रति के बिना वही काम करता है।",
-"Ned Kelly 7M · Edith Cowan 70M · Fred Emery 500M":"Ned Kelly 7M · Edith Cowan 70M · Fred Emery 500M",
 "Ned Kelly 7m":"Ned Kelly 7m",
 "Nemotron":"Nemotron",
 "Net text throughput":"कुल पाठ थ्रूपुट",
@@ -338,7 +335,6 @@
 "Nothing up this sleeve":"इस आस्तीन में कुछ नहीं",
 "OLMo":"OLMo",
 "Off (unique blocks)":"बंद (अलग-अलग ब्लॉक)",
-"Official Edith Cowan (70M) tokeniser — pre-sharded across the Library with balanced prose density and a compact {0}% embedding share.":"आधिकारिक Edith Cowan (70M) टोकनाइज़र — संतुलित गद्य घनत्व और {0}% के छोटे एम्बेडिंग हिस्से के साथ पूरे पुस्तकालय में पहले से शार्ड किया हुआ।",
 "Offline copy of the licence check, {0}.":"लाइसेंस जाँच की ऑफ़लाइन प्रति, {0}।",
 "On-demand high-bandwidth NVLink cluster — finishes in a fraction of the time at peak $/hr.":"मांग पर मिलने वाला हाई-बैंडविड्थ NVLink क्लस्टर — चरम $/घंटा पर बहुत कम समय में पूरा।",
 "On-policy GKD":"ऑन-पॉलिसी GKD",
@@ -747,4 +743,5 @@
 "— swap or extend Australian-centric shelves (e.g.":"— ऑस्ट्रेलिया-केंद्रित शेल्फ़ बदलें या बढ़ाएँ (जैसे",
 "← earlier":"← पहले के",
 "→ Verifiers → Grader:":"→ वेरिफ़ायर → ग्रेडर:",
-"≤ 80M params":"≤ 80M पैरामीटर"}
+"≤ 80M params":"≤ 80M पैरामीटर"
+}

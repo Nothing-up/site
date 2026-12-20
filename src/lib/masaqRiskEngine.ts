@@ -725,7 +725,7 @@ export function buildMasaqRiskHtml(engineJs: string, boot: MasaqRiskBootOptions)
   .audio-btn:hover { color: var(--parchment); border-color: var(--brass-hi); }
   .audio-btn.on { color: var(--ok); border-color: rgba(74,222,128,.55); background: rgba(74,222,128,.12); }
 
-  /* Phase 4: Rolling Telemetry Flashes & Theatrical Edith World Turn Overlay */
+  /* Phase 4: Rolling Telemetry Flashes & Theatrical World Turn Overlay */
   @keyframes flashOk { 0% { box-shadow: 0 0 0 0 rgba(74,222,128,.75); background: rgba(74,222,128,.24); } 100% { box-shadow: 0 0 0 10px rgba(74,222,128,0); } }
   @keyframes flashBad { 0% { box-shadow: 0 0 0 0 rgba(248,113,113,.75); background: rgba(248,113,113,.24); } 100% { box-shadow: 0 0 0 10px rgba(248,113,113,0); } }
   .metric.flash-ok { animation: flashOk .9s ease-out; }

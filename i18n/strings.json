@@ -387,10 +387,6 @@
   "pages": 1,
   "first": "/new-here/training/questions/"
  },
- "A browser-playable geopolitical strategy game grounded in real Australian compute, energy and treaty figures — played as Australia against Edith Cowan.": {
-  "pages": 1,
-  "first": "/press/risk-australia/"
- },
  "A cheap rule sets the floor any model has to beat": {
   "pages": 1,
   "first": "/new-here/training/questions/"
@@ -787,10 +783,6 @@
   "pages": 1,
   "first": "/press/charter/"
  },
- "Advance through the four model rungs — Ned Kelly, Edith Cowan, the Working Fleet, and First Nations models — while maintaining ≥{0}% consent integrity.": {
-  "pages": 1,
-  "first": "/press/risk-australia/"
- },
  "Advanced": {
   "pages": 1,
   "first": "/ends-of-invention/factory/scratch/"
@@ -1034,10 +1026,6 @@
  "At": {
   "pages": 16,
   "first": "/masaq/at/commercials/"
- },
- "At step {0} of her current training run (70m@c29, still training and next to dock), Edith Cowan 70M already scores {1}% exact match and {2}% within one band ({3} ordinal agreement; {4}% on G, {5}% on MA15+) on the {6}-level Australian Classification test ({7}% chance) — outperforming SmolLM2-360M ({8}× larger: {9}% exact / {10}% within-one) and nearly doubling Falcon-H1-Tiny-Tool-Calling-90M ({11}% / {12}%). On ontology governance checks, she reads {13}% restraint and {14}% RBAC compliance, with {15}% irrelevance restraint on BFCL.": {
-  "pages": 1,
-  "first": "/press/charter/"
  },
  "Attach file": {
   "pages": 1,
@@ -2243,10 +2231,6 @@
   "pages": 1,
   "first": "/leaderboard/agent/"
  },
- "Each of the {0} rounds gives you {1} actions before ending the turn and facing Edith Cowan's world-pressure response.": {
-  "pages": 1,
-  "first": "/press/risk-australia/"
- },
  "East Perth · WA": {
   "pages": 1,
   "first": "/partners/compute/"
@@ -2270,46 +2254,6 @@
  "Edge 70M (16k SPM-BPE)": {
   "pages": 1,
   "first": "/ends-of-invention/factory/pipelines/"
- },
- "Edith (70M)": {
-  "pages": 1,
-  "first": "/ends-of-invention/factory/"
- },
- "Edith Cowan": {
-  "pages": 2,
-  "first": "/new-here/"
- },
- "Edith Cowan (70M) — {0}× RTX {1} (Cloud)": {
-  "pages": 1,
-  "first": "/ends-of-invention/factory/experiments/"
- },
- "Edith Cowan 70M": {
-  "pages": 2,
-  "first": "/new-here/"
- },
- "Edith Cowan 70M (mid-run, step 800k)": {
-  "pages": 1,
-  "first": "/press/models/"
- },
- "Edith Cowan 70M is our next ship to dock (current training run 70m@c29, updating as soon as she finishes docking). She is trained across English, reasoning, tools, chat, and Australian safety standards — and serves as the teacher model and strategic opponent in Sovereign Australia. Even mid-run at step {0}, she already leads far larger public models on Australian Classification safety ratings and governance restraint.": {
-  "pages": 1,
-  "first": "/press/models/"
- },
- "Edith Cowan course objectives, practice and submissions": {
-  "pages": 1558,
-  "first": "/404"
- },
- "Edith Cowan projects waiting for a person to sign them. The model may propose an event; it does not certify.": {
-  "pages": 1,
-  "first": "/lms/"
- },
- "Edith Cowan · the course": {
-  "pages": 7,
-  "first": "/new-here/training/building/"
- },
- "Edith Cowan: the book as textbook, Canary Lab, and browser bench": {
-  "pages": 48,
-  "first": "/harbours/"
  },
  "Eea": {
   "pages": 3,
@@ -2478,10 +2422,6 @@
  "Every lease runs isolated and wipes tenant shards, checkpoints, and keys before returning the node to": {
   "pages": 1,
   "first": "/partners/compute/"
- },
- "Every match is deterministic and replayable offline: Edith Cowan's turn is logged explicitly in the match record so any game can be verified and replayed.": {
-  "pages": 1,
-  "first": "/press/risk-australia/"
  },
  "Every method the kernel supports. Hugging Face models run LoRA and full SFT today (through mlx_lm); the reinforcement, preference and distillation methods run on Nothing Up bases.": {
   "pages": 1,
@@ -3110,10 +3050,6 @@
  "Head": {
   "pages": 1,
   "first": "/new-here/training/heads/"
- },
- "Head-to-head readings on the {0}-level Australian Classification Board safety suite (G, PG, M, MA15+, R18+, X18+, RC; {1} items, chance {2}%). Edith Cowan 70M is quoted at step {3} of her current training run (": {
-  "pages": 1,
-  "first": "/press/models/"
  },
  "Heads": {
   "pages": 7,
@@ -3947,17 +3883,9 @@
   "pages": 1,
   "first": "/ends-of-invention/factory/finetune/"
  },
- "Live benchmarks for Ned Kelly 7M in the browser, and mid-run safety and classification results for Edith Cowan 70M as she prepares to dock.": {
-  "pages": 1,
-  "first": "/press/"
- },
  "Live five-tool browser execution: {0}% valid calls and {1}% end-to-end completion — vs {2}% end-to-end for Falcon-90M and {3}% valid calls for SmolLM2-135M.": {
   "pages": 1,
   "first": "/press/models/"
- },
- "Live safety benchmark — Edith Cowan 70M (current run)": {
-  "pages": 1,
-  "first": "/press/charter/"
  },
  "Live {0}-tool browser eval": {
   "pages": 1,
@@ -4214,10 +4142,6 @@
  "Masaq's Reach": {
   "pages": 1,
   "first": "/partners/compute/"
- },
- "Masaq's Reach — Sovereign Australia is a single-faction strategy game playable right in your browser at /play/masaq-risk. You play exclusively as Australia across {0} charted nations against Edith Cowan, who plays global hegemonic pressures, hyperscaler lock-in offers, and international summit counterparties across {1} rounds (November {2} to December {3}).": {
-  "pages": 1,
-  "first": "/press/risk-australia/"
  },
  "Masaq’ Orbital on the night the light of the Twin Novae arrives, as Ziller conducts his symphony for the dead beneath the Hub’s sky.": {
   "pages": 1,
@@ -4639,17 +4563,9 @@
   "pages": 2,
   "first": "/new-here/"
  },
- "Ned Kelly 7M & Edith Cowan 70M": {
-  "pages": 2,
-  "first": "/press/"
- },
  "Ned Kelly 7M (7m@c7-topup-ns, passport 2de1626f8339, corpus au-v8.{0}) is a {1}.97M-parameter language model built to run directly in a browser tab with no server. Assembled for roughly A${2} in rented compute, it punches far above its weight against models {3}× to {4}× larger on live browser tool use and neutral when-to-call benchmarks.": {
   "pages": 1,
   "first": "/press/models/"
- },
- "Ned Kelly 7M · Edith Cowan 70M · Fred Emery 500M": {
-  "pages": 1,
-  "first": "/ends-of-invention/factory/finetune/"
  },
  "Ned Kelly 7m": {
   "pages": 1558,
@@ -4766,10 +4682,6 @@
  "Next: Ends of Invention →": {
   "pages": 1,
   "first": "/press/models/"
- },
- "Next: Ned Kelly 7M & Edith Cowan 70M →": {
-  "pages": 1,
-  "first": "/press/charter/"
  },
  "Next: Sovereign Australia & How to Play →": {
   "pages": 1,
@@ -4935,10 +4847,6 @@
   "pages": 1,
   "first": "/research/"
  },
- "Nothing Up is an Australian company limited by guarantee established for charitable purposes: building small, verifiable language models trained on Australian safety standards, backed by signed model passports, auditable corpus manifests, and a disclosed kill switch. Its live release is Ned Kelly 7M — a {0}.97M-parameter browser tool caller — with Edith Cowan 70M next to dock and already outperforming models five times her size on Australian Classification safety ratings.": {
-  "pages": 1,
-  "first": "/press/"
- },
  "Nothing Up is an Australian company limited by guarantee for charitable purposes. Under Charter Article Three we retain and disclose the power to halt or withdraw any model we release.": {
   "pages": 1,
   "first": "/new-here/"
@@ -5030,10 +4938,6 @@
  "Off (unique blocks)": {
   "pages": 1,
   "first": "/ends-of-invention/factory/experiments/"
- },
- "Official Edith Cowan (70M) tokeniser — pre-sharded across the Library with balanced prose density and a compact {0}% embedding share.": {
-  "pages": 1,
-  "first": "/ends-of-invention/factory/scratch/"
  },
  "Offline copy of the licence check, {0}.": {
   "pages": 1,
@@ -5142,10 +5046,6 @@
  "Open CDU Northern Australia AI & Subsea Gateway": {
   "pages": 1,
   "first": "/universities/"
- },
- "Open Edith Cowan 70M ship page →": {
-  "pages": 1,
-  "first": "/press/models/"
  },
  "Open Ends of Invention factory →": {
   "pages": 1,
@@ -5631,14 +5531,6 @@
   "pages": 1,
   "first": "/new-here/"
  },
- "Play Sovereign Australia (vs Edith Cowan) →": {
-  "pages": 1,
-  "first": "/new-here/"
- },
- "Play Sovereign Australia against Edith Cowan": {
-  "pages": 1,
-  "first": "/new-here/"
- },
  "Play Sovereign Australia now →": {
   "pages": 1,
   "first": "/press/risk-australia/"
@@ -5650,18 +5542,6 @@
  "Play The Harbour →": {
   "pages": 1,
   "first": "/play/"
- },
- "Play as Australia across {0} charted nations against Edith Cowan: renegotiate treaties, trade critical minerals for silicon links, build clean-backed sovereign data centres, and train capable Australian models.": {
-  "pages": 1,
-  "first": "/play/"
- },
- "Play as Australia across {0} charted nations against Edith Cowan: secure silicon links, build clean-backed sovereign data centres, and reach Sovereign Sufficiency.": {
-  "pages": 1,
-  "first": "/press/"
- },
- "Playable in browser · {0} rounds vs Edith Cowan": {
-  "pages": 1,
-  "first": "/press/"
  },
  "Poison the context": {
   "pages": 1,
@@ -6218,10 +6098,6 @@
  "Rejection-sampling FT: Nothing Up bases only": {
   "pages": 1,
   "first": "/ends-of-invention/factory/finetune/"
- },
- "Released Models: Ned Kelly 7M & Edith Cowan 70M": {
-  "pages": 1,
-  "first": "/press/models/"
  },
  "Releasing a model commercially, when that model was trained on this corpus, is a commercial use of the licensed material. The NC term says that use needs the licensor's prior written approval, and the licensor is the organisation. Ask before you launch, not after: the approval, or the refusal, is written and signed, like every other record here.": {
   "pages": 1,
@@ -11091,10 +10967,6 @@
   "pages": 1,
   "first": "/press/factory/"
  },
- "the press pack · Ned Kelly 7M & Edith Cowan 70M": {
-  "pages": 1,
-  "first": "/press/models/"
- },
  "the press pack · Sovereign Australia & how to play": {
   "pages": 1,
   "first": "/press/risk-australia/"
@@ -11878,10 +11750,6 @@
  "← Masaq' Reach": {
   "pages": 9,
   "first": "/orbitals/masaq/market/"
- },
- "← Ned Kelly 7M & Edith Cowan 70M": {
-  "pages": 1,
-  "first": "/press/factory/"
  },
  "← Press pack hub": {
   "pages": 1,

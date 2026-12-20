@@ -1,4 +1,5 @@
-{"${0} hard stop":"dừng cứng ở ${0}",
+{
+"${0} hard stop":"dừng cứng ở ${0}",
 "${0} quote Δ":"Δ báo giá ${0}",
 "% code/JSON/schemas) ·":"% mã/JSON/lược đồ) ·",
 "% embed":"% embed",
@@ -208,10 +209,6 @@
 "Economy":"Tiết kiệm",
 "Edge":"Biên",
 "Edge 70M (16k SPM-BPE)":"Edge 70M (16k SPM-BPE)",
-"Edith (70M)":"Edith (70M)",
-"Edith Cowan (70M) — {0}× RTX {1} (Cloud)":"Edith Cowan (70M) — {0}× RTX {1} (Đám mây)",
-"Edith Cowan course objectives, practice and submissions":"Mục tiêu khoá học Edith Cowan, bài luyện tập và bài nộp",
-"Edith Cowan: the book as textbook, Canary Lab, and browser bench":"Edith Cowan: cuốn sách như giáo trình, Canary Lab và bàn thử trên trình duyệt",
 "Effective 8k context span":"Độ dài ngữ cảnh 8k hiệu dụng",
 "Eleutherai":"Eleutherai",
 "Embedded boards, drones, edge controllers and local appliances running in tight memory and power envelopes.":"Bo mạch nhúng, drone, bộ điều khiển biên và thiết bị cục bộ chạy trong giới hạn bộ nhớ và điện năng chặt chẽ.",
@@ -414,7 +411,6 @@
 "NVIDIA":"NVIDIA",
 "Named in the repair vocabulary; no trainer yet. SimPO covers the same ground without the reference copy.":"Có tên trong bộ từ vựng sửa chữa; chưa có trình huấn luyện. SimPO bao quát cùng phạm vi mà không cần bản sao tham chiếu.",
 "Nanbeige":"Nanbeige",
-"Ned Kelly 7M · Edith Cowan 70M · Fred Emery 500M":"Ned Kelly 7M · Edith Cowan 70M · Fred Emery 500M",
 "Ned Kelly 7m":"Ned Kelly 7m",
 "Nemotron":"Nemotron",
 "Net text throughput":"Thông lượng văn bản thực",
@@ -445,7 +441,6 @@
 "OLMo":"OLMo",
 "Occiglot":"Occiglot",
 "Off (unique blocks)":"Tắt (khối riêng biệt)",
-"Official Edith Cowan (70M) tokeniser — pre-sharded across the Library with balanced prose density and a compact {0}% embedding share.":"Bộ tách từ chính thức của Edith Cowan (70M) — đã chia shard sẵn khắp Thư viện với mật độ văn xuôi cân bằng và tỷ lệ embedding gọn {0}%.",
 "Offline copy of the licence check, {0}.":"Bản sao ngoại tuyến của kiểm tra giấy phép, {0}.",
 "On an iPad or iPhone: tap":"Trên iPad hoặc iPhone: chạm",
 "On-demand high-bandwidth NVLink cluster — finishes in a fraction of the time at peak $/hr.":"Cụm NVLink băng thông cao theo yêu cầu — xong trong một phần nhỏ thời gian với giá $/giờ cao nhất.",
@@ -997,4 +992,5 @@
 "← leaderboard":"← bảng xếp hạng",
 "→ Verifiers → Grader:":"→ Bộ kiểm chứng → Bộ chấm:",
 "≤ 80M params":"≤ 80M tham số",
-"⟲ the board":"⟲ bảng xếp hạng"}
+"⟲ the board":"⟲ bảng xếp hạng"
+}

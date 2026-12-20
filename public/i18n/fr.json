@@ -1,4 +1,5 @@
-{"${0} hard stop":"arrêt strict à ${0}",
+{
+"${0} hard stop":"arrêt strict à ${0}",
 "${0} quote Δ":"Δ du devis ${0}",
 "% clean":"% propre",
 "% code/JSON/schemas) ·":"% code/JSON/schémas) ·",
@@ -299,13 +300,6 @@
 "Economy":"Économique",
 "Edge":"Edge",
 "Edge 70M (16k SPM-BPE)":"Edge 70M (16k SPM-BPE)",
-"Edith (70M)":"Edith (70M)",
-"Edith Cowan":"Edith Cowan",
-"Edith Cowan (70M) — {0}× RTX {1} (Cloud)":"Edith Cowan (70M) — {0}× RTX {1} (cloud)",
-"Edith Cowan 70M":"Edith Cowan 70M",
-"Edith Cowan course objectives, practice and submissions":"Objectifs, exercices et rendus du cours Edith Cowan",
-"Edith Cowan projects waiting for a person to sign them. The model may propose an event; it does not certify.":"Des projets Edith Cowan attendent qu’une personne les signe. Le modèle peut proposer un événement ; il ne certifie pas.",
-"Edith Cowan: the book as textbook, Canary Lab, and browser bench":"Edith Cowan : le livre comme manuel, le Canary Lab et le banc d’essai du navigateur",
 "Effective 8k context span":"Étendue effective du contexte de 8k",
 "Eg":"Eg",
 "Eight environments, among them an operating system, a database, a knowledge graph, a card game, web shopping and web browsing, scoring a model as an agent across all of them.":"Huit environnements, dont un système d’exploitation, une base de données, un graphe de connaissances, un jeu de cartes, des achats en ligne et la navigation web, qui notent un modèle comme agent sur l’ensemble.",
@@ -624,7 +618,6 @@
 "Nanbeige":"Nanbeige",
 "Near saturation for strong models.":"Proche de la saturation pour les modèles forts.",
 "Ned Kelly":"Ned Kelly",
-"Ned Kelly 7M · Edith Cowan 70M · Fred Emery 500M":"Ned Kelly 7M · Edith Cowan 70M · Fred Emery 500M",
 "Ned Kelly 7m":"Ned Kelly 7m",
 "Ned Kelly, in this tab":"Ned Kelly, dans cet onglet",
 "Needs Aider's editing harness and six toolchains.":"Demande le harnais d’édition d’Aider et six chaînes d’outils.",
@@ -671,7 +664,6 @@
 "OSWorld (Xie et al., {0})":"OSWorld (Xie et al., {0})",
 "Occiglot":"Occiglot",
 "Off (unique blocks)":"Désactivé (blocs uniques)",
-"Official Edith Cowan (70M) tokeniser — pre-sharded across the Library with balanced prose density and a compact {0}% embedding share.":"Tokeniseur officiel d’Edith Cowan (70M) — prédécoupé dans toute la Bibliothèque, avec une densité de prose équilibrée et une part d’embedding compacte de {0} %.",
 "Offline copy of the licence check, {0}.":"Copie hors ligne de la vérification de licence, {0}.",
 "Om":"Om",
 "On an iPad or iPhone: tap":"Sur iPad ou iPhone : touchez",
@@ -1497,4 +1489,5 @@
 "→ Verifiers → Grader:":"→ Vérificateurs → Correcteur :",
 "≤ 80M params":"≤ 80M paramètres",
 "≥ {0} GW sovereign compute, ≥ {1}% clean grid, onshore models with ≥ {2}% consent integrity, and US dependency ≤ {3}%.":"≥ {0} GW de calcul souverain, ≥ {1} % de réseau propre, des modèles sur le sol national avec ≥ {2} % d’intégrité du consentement, et une dépendance aux États-Unis ≤ {3} %.",
-"⟲ the board":"⟲ le tableau"}
+"⟲ the board":"⟲ le tableau"
+}

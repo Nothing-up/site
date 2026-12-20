@@ -222,7 +222,7 @@ function BookPage() {
 
       {/* 3. Quiet editorial footer note */}
       <p className="bookcolophon">
-        Used as the textbook for the <a href="/new-here/training">Edith Cowan course</a> and the record for{' '}
+        Used as the textbook for the <a href="/new-here/training">Nothing Up course</a> and the record for{' '}
         <a href="/research">Research access</a> · <a href="/join">Join Nothing Up</a>
       </p>
 

@@ -1,4 +1,5 @@
-{"${0} hard stop":"${0} 硬性停止",
+{
+"${0} hard stop":"${0} 硬性停止",
 "(For ${0} local Mac/PC runs, use the Desktop App or":"（對於 ${0} 的本機 Mac/PC 執行，請使用桌面應用或",
 ") and is automatically killed if total spend reaches":"），如果總花費達到以下金額會被自動終止：",
 "), each with its size variants. Scores are the vendor’s own (model card or tech report, linked) unless marked":"），每個都有不同規模的版本。除非另有標註，分數均為廠商自己公布的（模型卡或技術報告，附連結）",
@@ -102,9 +103,6 @@
 "Drake’s World":"Drake 的世界",
 "Draw from the Nothing Up Library, attach your own files, or add saved":"從 Nothing Up 圖書館取材，附加你自己的檔案，或加入已儲存的",
 "Economy":"經濟",
-"Edith (70M)":"Edith（70M）",
-"Edith Cowan (70M) — {0}× RTX {1} (Cloud)":"Edith Cowan（70M）— {0}× RTX {1}（雲端）",
-"Edith Cowan course objectives, practice and submissions":"Edith Cowan 課程目標、練習與提交",
 "End-to-End Audited":"端到端審核",
 "Ends of Invention · Cloud GPU Experiments":"Ends of Invention · 雲端 GPU 實驗",
 "Ends of Invention · Fine-Tune Studio":"Ends of Invention · 微調工作室",
@@ -221,7 +219,6 @@
 "Multi-Head Latent Attention (MLA · DeepSeek)":"多頭潛在注意力（MLA · DeepSeek）",
 "NVIDIA":"NVIDIA",
 "Named in the repair vocabulary; no trainer yet. SimPO covers the same ground without the reference copy.":"已列入修復詞彙；尚無訓練器。SimPO 涵蓋同樣的範圍，且無需參考副本。",
-"Ned Kelly 7M · Edith Cowan 70M · Fred Emery 500M":"Ned Kelly 7M · Edith Cowan 70M · Fred Emery 500M",
 "Ned Kelly 7m":"Ned Kelly 7m",
 "Nemotron":"Nemotron",
 "New chat":"新對話",
@@ -497,4 +494,5 @@
 "· ⁦Ctrl+J⁩":"· ⁦Ctrl+J⁩",
 "— and each decision may name the policy it backs, so a rule on the Liberty Machine can be read with the decision behind it rather than taken on trust.":"——每項決定都可以註明它所支持的政策，這樣 Liberty Machine 上的一條規則可以連同其背後的決定一起閱讀，而不必憑信任接受。",
 "— one row a decision in":"——每項決定一行，記錄在",
-"← earlier":"← 更早"}
+"← earlier":"← 更早"
+}

@@ -91,7 +91,7 @@ export const paperHref = (): string =>
 /** The sizes a researcher can ask for a local checkpoint at. They are checkpoints from finished voyages, not a
  *  packaged release: the issue agrees the terms and the run card carries the exact command. */
 export const RESEARCH_SIZES: readonly { preset: string; name: string; role: string; note: string }[] = [
-  { preset: '50m', name: '50m', role: 'Edith Cowan', note: 'the teacher: an age-appropriate course in AI, taught through the chat terminal' },
+  { preset: '100m', name: '100m', role: 'Ned Kelly', note: 'the flagship: 103.1M browser-native MCP tool caller' },
 ];
 
 /** Ask for a checkpoint at one size. */

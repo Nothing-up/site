@@ -274,7 +274,7 @@ function Training({ act = 'learning', lessons = [] }: { act?: Tab; lessons?: Les
         <div className="training-face" aria-hidden="true">✦</div>
         <div>
           <h2>
-            Edith Cowan · the course <span className="note">six acts: read, the nature, heads, answer, the project, build</span>
+            Nothing Up · the course <span className="note">six acts: read, the nature, heads, answer, the project, build</span>
           </h2>
           <p>
             The repository is not public yet, so the course is not a set of commands. Built around our 50m teacher
@@ -704,7 +704,7 @@ function Training({ act = 'learning', lessons = [] }: { act?: Tab; lessons?: Les
               </h2>
               <p>
                 Local runs top out where your own hardware tops out. If you would rather train on our ladder — a{' '}
-                <b>70m</b> (Edith Cowan), a <b>100m</b> (Ned Kelly), or a <b>0.3B</b> custom run in{' '}
+                <b>100m</b> (Ned Kelly) or a <b>0.3B–7B</b> custom run in{' '}
                 <a href="/factory">The Factory</a> — on the factory&apos;s machines, ask for
                 one and give a reason a person can read. The asking is free and the reason is the point: the factory
                 says yes when the queue has room, and says no in writing.

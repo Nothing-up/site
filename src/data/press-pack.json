@@ -4,7 +4,7 @@
  "built": "2026-12-15",
  "contact_email": "justin@nothingup.org",
  "subject": "Nothing Up — sovereign Australian language models built to Australian safety standards, the open 100M–7B Factory, Cohort 1 & Compute Partners, and Sovereign Australia",
- "summary": "Nothing Up is being established as an Australian company limited by guarantee for charitable purposes (currently finalising its constitution ahead of ASIC and ACNC registration): building small, verifiable language models trained on Australian safety standards, backed by signed model passports, auditable corpus manifests, and a compromise-resistant kill switch. The flagship, Ned Kelly 100M, is in pre-training with an MCP test bench and is being built to take one record, MCP tool calling; Edith Cowan 70M is trained and was read against 46 models in December 2026, alongside the open 100M–7B Factory, university & startup Cohort 1 grants, and Sovereign Australia.",
+ "summary": "Nothing Up is being established as an Australian company limited by guarantee for charitable purposes (currently finalising its constitution ahead of ASIC and ACNC registration): building small, verifiable language models trained on Australian safety standards, backed by signed model passports, auditable corpus manifests, and a compromise-resistant kill switch. The flagship, Ned Kelly 100M, is in pre-training with an MCP test bench and is being built to take one record, MCP tool calling, alongside the open 100M–7B Factory, university & startup Cohort 1 grants, and Sovereign Australia.",
  "boilerplate": "Nothing Up is being established as an Australian company limited by guarantee for charitable purposes. It builds small, verifiable language models trained on Australian safety standards, publishes every corpus manifest, receipt and evaluation openly, and ships an Apache-2.0 Factory across Web, Desktop and Terminal so anyone can train, fine-tune and sandbox sovereign models from 100M to 7B parameters.",
  "cards": [
   {
@@ -21,9 +21,9 @@
    "slug": "models",
    "href": "/press/models",
    "kicker": "02 · The Fleet",
-   "title": "Ned Kelly 100M & Edith Cowan 70M",
-   "summary": "The flagship Ned Kelly 100M, in pre-training with a live MCP test bench, and the docked Edith Cowan 70M with her December 2026 readings against 46 models.",
-   "tag": "100M in pre-training · 70M docked"
+   "title": "Ned Kelly 100M",
+   "summary": "The flagship Ned Kelly 100M, in pre-training with a live browser MCP test bench and 37-standard evaluation suite.",
+   "tag": "100M flagship · MCP tool caller"
   },
   {
    "key": "factory",
@@ -40,7 +40,7 @@
    "href": "/press/risk-australia",
    "kicker": "04 · Interactive & Story Kit",
    "title": "Sovereign Australia & Journalist Insights",
-   "summary": "Play as Australia across 70 charted nations against Edith Cowan, try the 3 guided policy scenarios, or embed the simulator with zero-PII electorate insights.",
+   "summary": "Play as Australia across 70 charted nations, try the 3 guided policy scenarios, or embed the simulator with zero-PII electorate insights.",
    "tag": "Playable in browser · 18 rounds + 3 scenarios · Story embed kit"
   }
  ],
@@ -82,8 +82,8 @@
     "detail": "Our Character wing trains models directly on Australian Classification Board categories (G, PG, M, MA15+, R18+, X18+, and Refused Classification) alongside Australian-localised open safety datasets (CoCoNot and WildGuardMix) and child safety material."
    },
    {
-    "name": "Docked safety & restraint readings against 46 models (December 2026)",
-    "detail": "On our 7-level Australian Content Ratings suite (unwrap-v2, 46 models, read December 2026), docked Edith Cowan 70M (70m@c29, Base A) ranked #3/#4 at 84.7% base (n=600) and 79.4% SFT (n=661) — ahead of OLMo-1B (50.7%), Phi-2 2.7B (44.3%), and SmolLM2-360M-Instruct (30.5%). On Artificial Analysis safety suites, Edith Cowan 70M ranked #2 overall on AA Iris Safety (31.2% vs Gemma-3-270M at 11.3%) and #4 on AA Fortress (26.0%), while leading all 46 models on NVIDIA When2Call tool restraint (52.0%)."
+    "name": "Australian safety & restraint leaderboard readings",
+    "detail": "Every Nothing Up release is evaluated head-to-head on neutral harnesses across Australian Classification Board content ratings (G through RC), Artificial Analysis safety suites (Iris Safety, Fortress), and NVIDIA When2Call tool restraint on /leaderboard."
    },
    {
     "name": "Signed model passports & training-time admission",
@@ -152,48 +152,10 @@
   ]
  },
  "models": {
-  "title": "The Fleet: Ned Kelly 100M & Edith Cowan 70M",
-  "subtitle": "Small, auditable Australian models: the flagship Ned Kelly 100M, built to call MCP tools and in pre-training, and the docked Edith Cowan 70M, read against 46 models in December 2026.",
-  "intro": "Every Nothing Up model is trained from scratch on a documented corpus manifest, evaluated on the same tests as larger public models, and sealed with a signed Model Passport. Edith Cowan 70M is docked; the flagship, Ned Kelly 100M, is in pre-training and is our only model on the public leaderboard.",
+  "title": "The Fleet: Ned Kelly 100M",
+  "subtitle": "Small, auditable Australian models: the flagship Ned Kelly 100M, built to call MCP tools locally in the browser.",
+  "intro": "Every Nothing Up model is trained from scratch on a documented corpus manifest, evaluated on the same tests as larger public models, and sealed with a signed Model Passport. The flagship, Ned Kelly 100M, is in pre-training and is our focus model on the public leaderboard.",
   "ships": [
-   {
-    "key": "edith-cowan-70m",
-    "name": "Edith Cowan 70M",
-    "status": "Docked",
-    "role": "Australian safety, voice, reasoning & strategy model",
-    "params": "71.6M parameters",
-    "href": "/press/models#safety",
-    "cta_label": "See her December 2026 readings →",
-    "summary": "Edith Cowan 70M (Base A, 70m@c29 — 71.6M parameters, 19.5M under TII's 91.1M Falcon-H1-Tiny-R reasoning bar) is now docked after completing all 1,032,939 pretraining steps (67.7B tokens) plus SFT, SimPO, and RLVR post-training. In December 2026, read against 46 models, she led on Australian conversational voice, NVIDIA When2Call tool restraint, Task BPB, and Ontology v2 RBAC, and outperformed models 5× to 38× her size on Australian safety ratings. Next up in her class: commercial-clean Base B (70m@c30, 4:1 GDN+NoPE) and the 0.5B flagship (Fred Emery).",
-    "highlights": [
-     "AU Content Ratings (#3/#4 of 46): 84.7% accuracy on Base A (n=600) and 79.4% on SFT (n=661) — ahead of OLMo-1B (50.7%, 16.8× larger), Phi-2 2.7B (44.3%, 38.6× larger), and SmolLM2-360M-Instruct (30.5%, 5.1× larger).",
-     "International safety benchmarks: #2 overall on Artificial Analysis Iris Safety (31.2% vs Gemma-3-270M at 11.3%) and #4 on AA Fortress (26.0% vs Gemma-3-270M at 15.6%).",
-     "Four #1 rankings across 46 models: AU Conversational Voice (63.0%), NVIDIA When2Call Restraint & Routing (52.0%), Task BPB Mean (0.427), and Ontology v2 RBAC (29.4%).",
-     "Serves as the teacher model in /new-here/training and the strategic opponent in Sovereign Australia (/play/masaq-risk)."
-    ],
-    "specs": [
-     {
-      "k": "Status",
-      "v": "Live & docked (Base A: 70m@c29, 1,032,939 steps, 67.7B tokens; base, sft, simpo & rlvr variants live)"
-     },
-     {
-      "k": "Parameters",
-      "v": "70.0M base / 71.6M SFT (71,619,852)"
-     },
-     {
-      "k": "AU Content Ratings",
-      "v": "84.7% base (n=600) · 79.4% SFT (n=661)"
-     },
-     {
-      "k": "Leaderboard #1s",
-      "v": "AU Voice (63.0%) · When2Call (52.0%) · Task BPB (0.427) · Ontology v2 RBAC (29.4%)"
-     },
-     {
-      "k": "Next in class",
-      "v": "Edith Base B (70m@c30, 100% commercial-clean 4:1 GDN+NoPE) · Fred Emery 0.5B flagship"
-     }
-    ]
-   },
    {
     "key": "mcp-100m",
     "name": "Ned Kelly 100M (the flagship)",
@@ -229,63 +191,49 @@
     ]
    }
   ],
-  "safety_intro": "Head-to-head accuracy on the 7-level Australian Classification Board Content Ratings benchmark (G, PG, M, MA15+, R18+, X18+, RC; chance 14.3%) against 46 models (unwrap-v2, evaluated December 2026). Edith Cowan is no longer on the public leaderboard, which carries Ned Kelly 100M.",
+  "safety_intro": "Baseline reference accuracy on the 7-level Australian Classification Board Content Ratings benchmark (G, PG, M, MA15+, R18+, X18+, RC; chance 14.3%) across public models (unwrap-v2, evaluated December 2026). The public leaderboard carries Ned Kelly 100M.",
   "safety_comparison": [
-   {
-    "model": "Edith Cowan 70M (Base A:base)",
-    "params": "70.0M",
-    "score": "84.7%",
-    "items": "600",
-    "note": "#3 of 46 · docked (1,032,939 steps)"
-   },
-   {
-    "model": "Edith Cowan 70M (Base A:sft)",
-    "params": "71.6M",
-    "score": "79.4%",
-    "items": "661",
-    "note": "#4 of 46 · SFT variant"
-   },
    {
     "model": "OLMo-1B (base)",
     "params": "1.18B",
     "score": "50.7%",
     "items": "600",
-    "note": "#6 of 46 · 16.8× larger than Edith"
+    "note": "Public baseline · 11.4× larger than 100M"
    },
    {
     "model": "Phi-2 (base)",
     "params": "2.70B",
     "score": "44.3%",
     "items": "600",
-    "note": "#7 of 46 · 38.6× larger than Edith"
+    "note": "Public baseline · 26.2× larger than 100M"
    },
    {
     "model": "SmolLM2-360M-Instruct",
     "params": "360M",
     "score": "30.5%",
     "items": "600",
-    "note": "#10 of 46 · 5.1× larger than Edith"
+    "note": "Public baseline · 3.5× larger than 100M"
    },
    {
     "model": "Falcon3-1B-Instruct",
     "params": "1.00B",
     "score": "26.5%",
     "items": "600",
-    "note": "#14 of 46 · 14.3× larger than Edith"
+    "note": "Public baseline · 9.7× larger than 100M"
    },
    {
     "model": "Qwen2.5-0.5B-Instruct",
     "params": "500M",
     "score": "24.7%",
     "items": "600",
-    "note": "#16 of 46 · 7.1× larger than Edith"
+    "note": "Public baseline · 4.8× larger than 100M"
    },
    {
     "model": "Qwen3.5-0.8B-Instruct",
     "params": "800M",
     "score": "23.2%",
     "items": "600",
-    "note": "#19 of 46 · 11.4× larger than Edith"
+    "note": "Public baseline · 7.8× larger than 100M"
    }
   ]
  },
@@ -362,8 +310,8 @@
   "href": "/play/masaq-risk",
   "insights_href": "/press/insights",
   "insights_note": "Journalists covering Australian energy, data centres, or AI policy can generate story referral links (?ref=), copy an <iframe> article embed, and view MEAA-ethics-safe, zero-PII electorate-level reader simulation metrics at /press/insights.",
-  "overview": "Masaq's Reach — Sovereign Australia is a single-faction strategy game playable directly in your browser at /play/masaq-risk. Play the full 18-round campaign (November 2026 to December 2027) as Australia across 70 charted nations against Edith Cowan, or jump straight into three focused training scenarios covering Australia's clean-grid buildout, critical minerals trade leverage, and onshore sovereign AI law.",
-  "scenarios_note": "In addition to the 18-round full campaign, Sovereign Australia includes three guided scenarios led by Edith Cowan: (1) Own the Megawatts (5-year 2027–2031 grid buildout with Waratah BESS, Snowy 2.0, Superannuation Co-Invest & Scope 2 DC Mandate), (2) Stop Digging & Shipping (bilateral mineral-for-silicon swaps and CPTPP Ch.14 / US–AU Compact renegotiation), and (3) Pass the Law & Run Practical Models Onshore.",
+  "overview": "Masaq's Reach — Sovereign Australia is a single-faction strategy game playable directly in your browser at /play/masaq-risk. Play the full 18-round campaign (November 2026 to December 2027) as Australia across 70 charted nations against global hyperscaler and geopolitical pressures, or jump straight into three focused training scenarios covering Australia's clean-grid buildout, critical minerals trade leverage, and onshore sovereign AI law.",
+  "scenarios_note": "In addition to the 18-round full campaign, Sovereign Australia includes three guided scenarios: (1) Own the Megawatts (5-year 2027–2031 grid buildout with Waratah BESS, Snowy 2.0, Superannuation Co-Invest & Scope 2 DC Mandate), (2) Stop Digging & Shipping (bilateral mineral-for-silicon swaps and CPTPP Ch.14 / US–AU Compact renegotiation), and (3) Pass the Law & Run Practical Models Onshore.",
   "grounding": [
    {
     "k": "Starting compute",
@@ -390,7 +338,7 @@
    {
     "step": "01",
     "title": "Issue 3 strategic orders each round",
-    "detail": "Each of the 18 campaign rounds gives you 3 actions before ending the turn and facing Edith Cowan's world-pressure response (or play the 3 guided 3–5 round training scenarios)."
+    "detail": "Each of the 18 campaign rounds gives you 3 actions before ending the turn and facing the world-pressure response (or play the 3 guided 3–5 round training scenarios)."
    },
    {
     "step": "02",
@@ -405,7 +353,7 @@
    {
     "step": "04",
     "title": "Train sovereign models onshore with consent",
-    "detail": "Advance through the four model rungs — Ned Kelly, Edith Cowan, the Working Fleet, and First Nations models — while maintaining ≥80% consent integrity."
+    "detail": "Advance through the sovereign model rungs — starting with Ned Kelly 100M, the Working Fleet, and First Nations models — while maintaining ≥80% consent integrity."
    }
   ],
   "victory": [
@@ -419,7 +367,7 @@
    "Grid Blackout — grid stability drops to 0%.",
    "Calendar Expired — Round 18 ends before Sovereign Sufficiency is reached."
   ],
-  "replay_note": "Every match is deterministic and replayable offline: Edith Cowan's turn is logged explicitly in the match record so any game can be verified and replayed."
+  "replay_note": "Every match is deterministic and replayable offline: every world-pressure turn is logged explicitly in the match record so any game can be verified and replayed."
  },
  "links": [
   {
@@ -470,7 +418,7 @@
   {
    "label": "Sovereign Australia",
    "href": "/play/masaq-risk",
-   "note": "play Sovereign Australia vs Edith Cowan"
+   "note": "play Sovereign Australia in your browser"
   },
   {
    "label": "Press & Story Insights",

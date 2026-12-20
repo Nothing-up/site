@@ -1,4 +1,5 @@
-{"${0} hard stop":"arresto rigido a ${0}",
+{
+"${0} hard stop":"arresto rigido a ${0}",
 "${0} quote Δ":"Δ preventivo ${0}",
 "% clean":"% pulito",
 "% code/JSON/schemas) ·":"% codice/JSON/schemi) ·",
@@ -203,12 +204,6 @@
 "Economy":"Economia",
 "Edge":"Edge",
 "Edge 70M (16k SPM-BPE)":"Edge 70M (16k SPM-BPE)",
-"Edith (70M)":"Edith (70M)",
-"Edith Cowan":"Edith Cowan",
-"Edith Cowan (70M) — {0}× RTX {1} (Cloud)":"Edith Cowan (70M) — {0}× RTX {1} (cloud)",
-"Edith Cowan 70M":"Edith Cowan 70M",
-"Edith Cowan course objectives, practice and submissions":"Obiettivi, esercizi e consegne del corso Edith Cowan",
-"Edith Cowan projects waiting for a person to sign them. The model may propose an event; it does not certify.":"Progetti Edith Cowan in attesa che una persona li firmi. Il modello può proporre un evento; non lo certifica.",
 "Effective 8k context span":"Ampiezza effettiva del contesto da 8k",
 "Eg":"Eg",
 "Embedded boards, drones, edge controllers and local appliances running in tight memory and power envelopes.":"Schede embedded, droni, controller edge e apparecchi locali che girano con memoria ed energia limitate.",
@@ -422,7 +417,6 @@
 "NVIDIA":"NVIDIA",
 "Named in the repair vocabulary; no trainer yet. SimPO covers the same ground without the reference copy.":"Previsto nel vocabolario delle riparazioni; nessun trainer ancora. SimPO copre lo stesso terreno senza la copia di riferimento.",
 "Ned Kelly":"Ned Kelly",
-"Ned Kelly 7M · Edith Cowan 70M · Fred Emery 500M":"Ned Kelly 7M · Edith Cowan 70M · Fred Emery 500M",
 "Ned Kelly 7m":"Ned Kelly 7m",
 "Ned Kelly, in this tab":"Ned Kelly, in questa scheda",
 "Nemotron":"Nemotron",
@@ -450,7 +444,6 @@
 "Nothing up this sleeve":"Niente in questa manica",
 "OLMo":"OLMo",
 "Off (unique blocks)":"Spento (blocchi unici)",
-"Official Edith Cowan (70M) tokeniser — pre-sharded across the Library with balanced prose density and a compact {0}% embedding share.":"Tokenizzatore ufficiale di Edith Cowan (70M): già suddiviso in shard in tutta la Biblioteca, con densità di prosa bilanciata e una quota di embedding compatta del {0}%.",
 "Offline copy of the licence check, {0}.":"Copia offline della verifica delle licenze, {0}.",
 "Om":"Om",
 "On character":"Sul carattere",
@@ -997,4 +990,5 @@
 "← earlier":"← precedenti",
 "→ Verifiers → Grader:":"→ Verificatori → Valutatore:",
 "≤ 80M params":"≤ 80M parametri",
-"≥ {0} GW sovereign compute, ≥ {1}% clean grid, onshore models with ≥ {2}% consent integrity, and US dependency ≤ {3}%.":"≥ {0} GW di calcolo sovrano, ≥ {1}% di rete pulita, modelli onshore con ≥ {2}% di integrità del consenso e dipendenza dagli USA ≤ {3}%."}
+"≥ {0} GW sovereign compute, ≥ {1}% clean grid, onshore models with ≥ {2}% consent integrity, and US dependency ≤ {3}%.":"≥ {0} GW di calcolo sovrano, ≥ {1}% di rete pulita, modelli onshore con ≥ {2}% di integrità del consenso e dipendenza dagli USA ≤ {3}%."
+}

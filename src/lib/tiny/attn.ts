@@ -1,5 +1,5 @@
 /**
- * The Edith Cowan 70m in the browser (28 November): the attention-only hull of a torch voyage, in plain TypeScript.
+ * Attention-only hull of a torch voyage in the browser, in plain TypeScript.
  * loadTiny (model.ts) builds this class when the bundle's manifest says `mixer: "attention"`; the tokeniser, the
  * greedy loop and the loop cut are model.ts's own.
  *

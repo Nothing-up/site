@@ -4,7 +4,7 @@ Version 2.1  ·  Built 2026-12-15  ·  Media contact: justin@nothingup.org
 
 **Nothing Up — sovereign Australian language models built to Australian safety standards, the open 100M–7B Factory, Cohort 1 & Compute Partners, and Sovereign Australia**
 
-Nothing Up is being established as an Australian company limited by guarantee for charitable purposes (currently finalising its constitution ahead of ASIC and ACNC registration): building small, verifiable language models trained on Australian safety standards, backed by signed model passports, auditable corpus manifests, and a compromise-resistant kill switch. Edith Cowan 70M is docked and live on the leaderboard (leading 46 models on AU voice, NVIDIA When2Call, and safety benchmarks) and the flagship, Ned Kelly 100M, is in pre-training with an MCP test bench, alongside the open 100M–7B Factory, university & startup Cohort 1 grants, and Sovereign Australia.
+Nothing Up is being established as an Australian company limited by guarantee for charitable purposes (currently finalising its constitution ahead of ASIC and ACNC registration): building small, verifiable language models trained on Australian safety standards, backed by signed model passports, auditable corpus manifests, and a compromise-resistant kill switch. The flagship, Ned Kelly 100M, is in pre-training with an MCP test bench, alongside the open 100M–7B Factory, university & startup Cohort 1 grants, and Sovereign Australia.
 
 ## 1. Charter, Safety & Ecosystem
 
@@ -23,7 +23,7 @@ Nothing Up is being established as an Australian company limited by guarantee fo
 Safety is not bolted on after training — it is built into the corpus, the architecture gates, the evaluation suite, the runtime sandbox, and the charter itself. Every model trains on Australian safety standards, emits a signed passport at the end of its run, and is tested on Australian Classification Board levels and international safety suites before release.
 
 - **Australian safety standards training:** Our Character wing trains models directly on Australian Classification Board categories (G, PG, M, MA15+, R18+, X18+, and Refused Classification) alongside Australian-localised open safety datasets (CoCoNot and WildGuardMix) and child safety material.
-- **Docked safety & restraint readings — 46-model live leaderboard:** On the live 7-level Australian Content Ratings suite (unwrap-v2, 46 models on /leaderboard), docked Edith Cowan 70M (70m@c29, Base A) ranks #3/#4 at 84.7% base (n=600) and 79.4% SFT (n=661) — ahead of OLMo-1B (50.7%), Phi-2 2.7B (44.3%), and SmolLM2-360M-Instruct (30.5%). On Artificial Analysis safety suites, Edith Cowan 70M ranks #2 overall on AA Iris Safety (31.2% vs Gemma-3-270M at 11.3%) and #4 on AA Fortress (26.0%), while leading all 46 models on NVIDIA When2Call tool restraint (52.0%).
+- **Australian safety & restraint leaderboard readings:** Every Nothing Up release is evaluated head-to-head on neutral harnesses across Australian Classification Board content ratings (G through RC), Artificial Analysis safety suites (Iris Safety, Fortress), and NVIDIA When2Call tool restraint on /leaderboard.
 - **Signed model passports & training-time admission:** Every training run emits a signed Model Passport binding the corpus manifest digest, rights ledger, run spec, weights hash, and evaluation receipts. Admission runs at training time: any title outside the manifest is refused.
 - **Compromise-resistant kill switch & NVIDIA OpenShell sandboxing:** Under Charter Article Three and Board Policy 3, official Factory inference packages deploy inside mandatory NVIDIA OpenShell deny-by-default sandboxes with read-only weight mounts and signed Passport verification on boot. Recalls operate in two tiers: immediate gateway halt and cryptographic Passport revocation for partner/OpenShell-hosted deployments (Tier 1), and signed public Passport Revocation Notices plus legal enforcement for independent self-hosted weights (Tier 2). Nothing Up explicitly prohibits silent remote backdoors or unilateral kill-keys: any recall requires a 2-of-3 multi-director cryptographic quorum backed by a recorded Board Resolution and is permanently logged in the Public Recall Log.
 
@@ -50,28 +50,9 @@ We prefer to keep personal profiles low initially so attention stays on the char
 | **Ecosystem programs** | Cohort 1 & Universities (/universities: A$500/mo GPU grants, 0% equity; 13 AU hubs) · Compute Partners (/partners/compute: Slurm Mode A/B & SSH pools) |
 | **Media contact** | justin@nothingup.org (direct enquiries to Justin; team remains low-profile initially to focus on charitable goals) |
 
-## 2. The Fleet: Ned Kelly 100M & Edith Cowan 70M
+## 2. The Fleet: Ned Kelly 100M
 
-Every Nothing Up model is trained from scratch on a documented corpus manifest, evaluated head-to-head on neutral harnesses against larger public baselines at /leaderboard, and sealed with a signed Model Passport. Edith Cowan 70M is docked and live; the flagship, Ned Kelly 100M, is in pre-training.
-
-### Edith Cowan 70M (Live · Docked)
-
-*Australian safety, voice, reasoning & strategy model · 71.6M parameters*
-
-Edith Cowan 70M (Base A, 70m@c29 — 71.6M parameters, 19.5M under TII's 91.1M Falcon-H1-Tiny-R reasoning bar) is now docked after completing all 1,032,939 pretraining steps (67.7B tokens) plus SFT, SimPO, and RLVR post-training. She leads the 46-model leaderboard on Australian conversational voice, NVIDIA When2Call tool restraint, Task BPB, and Ontology v2 RBAC, while outperforming models 5× to 38× her size on Australian safety ratings. Next up in her class: commercial-clean Base B (70m@c30, 4:1 GDN+NoPE) and the 0.5B flagship (Fred Emery).
-
-- AU Content Ratings (#3/#4 of 46): 84.7% accuracy on Base A (n=600) and 79.4% on SFT (n=661) — ahead of OLMo-1B (50.7%, 16.8× larger), Phi-2 2.7B (44.3%, 38.6× larger), and SmolLM2-360M-Instruct (30.5%, 5.1× larger).
-- International safety benchmarks: #2 overall on Artificial Analysis Iris Safety (31.2% vs Gemma-3-270M at 11.3%) and #4 on AA Fortress (26.0% vs Gemma-3-270M at 15.6%).
-- Four #1 rankings across 46 models: AU Conversational Voice (63.0%), NVIDIA When2Call Restraint & Routing (52.0%), Task BPB Mean (0.427), and Ontology v2 RBAC (29.4%).
-- Serves as the teacher model in /new-here/training and the strategic opponent in Sovereign Australia (/play/masaq-risk).
-
-| | |
-|---|---|
-| **Status** | Live & docked (Base A: 70m@c29, 1,032,939 steps, 67.7B tokens; base, sft, simpo & rlvr variants live) |
-| **Parameters** | 70.0M base / 71.6M SFT (71,619,852) |
-| **AU Content Ratings** | 84.7% base (n=600) · 79.4% SFT (n=661) |
-| **Leaderboard #1s** | AU Voice (63.0%) · When2Call (52.0%) · Task BPB (0.427) · Ontology v2 RBAC (29.4%) |
-| **Next in class** | Edith Base B (70m@c30, 100% commercial-clean 4:1 GDN+NoPE) · Fred Emery 0.5B flagship |
+Every Nothing Up model is trained from scratch on a documented corpus manifest, evaluated head-to-head on neutral harnesses against larger public baselines at /leaderboard, and sealed with a signed Model Passport. The flagship, Ned Kelly 100M, is in pre-training.
 
 ### Ned Kelly 100M, the flagship (In pre-training · test bench live)
 
@@ -97,14 +78,12 @@ Live head-to-head accuracy on the 7-level Australian Classification Board Conten
 
 | Model | Parameters | Accuracy | Items | Note |
 |---|---|---|---|---|
-| Edith Cowan 70M (Base A:base) | 70.0M | 84.7% | 600 | #3 of 46 · docked (1,032,939 steps) |
-| Edith Cowan 70M (Base A:sft) | 71.6M | 79.4% | 661 | #4 of 46 · SFT variant |
-| OLMo-1B (base) | 1.18B | 50.7% | 600 | #6 of 46 · 16.8× larger than Edith |
-| Phi-2 (base) | 2.70B | 44.3% | 600 | #7 of 46 · 38.6× larger than Edith |
-| SmolLM2-360M-Instruct | 360M | 30.5% | 600 | #10 of 46 · 5.1× larger than Edith |
-| Falcon3-1B-Instruct | 1.00B | 26.5% | 600 | #14 of 46 · 14.3× larger than Edith |
-| Qwen2.5-0.5B-Instruct | 500M | 24.7% | 600 | #16 of 46 · 7.1× larger than Edith |
-| Qwen3.5-0.8B-Instruct | 800M | 23.2% | 600 | #19 of 46 · 11.4× larger than Edith |
+| OLMo-1B (base) | 1.18B | 50.7% | 600 | Public baseline · 11.4× larger than 100M |
+| Phi-2 (base) | 2.70B | 44.3% | 600 | Public baseline · 26.2× larger than 100M |
+| SmolLM2-360M-Instruct | 360M | 30.5% | 600 | Public baseline · 3.5× larger than 100M |
+| Falcon3-1B-Instruct | 1.00B | 26.5% | 600 | Public baseline · 9.7× larger than 100M |
+| Qwen2.5-0.5B-Instruct | 500M | 24.7% | 600 | Public baseline · 4.8× larger than 100M |
+| Qwen3.5-0.8B-Instruct | 800M | 23.2% | 600 | Public baseline · 7.8× larger than 100M |
 
 ## 3. The Factory: Build, Fine-Tune & Sandbox Sovereign Models (100M–7B)
 
@@ -134,9 +113,9 @@ The Factory UI, Engine, Desktop app, TUI, and verification harnesses are license
 
 ## 4. Sovereign Australia (Masaq's Reach) & Journalist Insights
 
-Masaq's Reach — Sovereign Australia is a single-faction strategy game playable directly in your browser at /play/masaq-risk. Play the full 18-round campaign (November 2026 to December 2027) as Australia across 70 charted nations against Edith Cowan, or jump straight into three focused training scenarios covering Australia's clean-grid buildout, critical minerals trade leverage, and onshore sovereign AI law.
+Masaq's Reach — Sovereign Australia is a single-faction strategy game playable directly in your browser at /play/masaq-risk. Play the full 18-round campaign (November 2026 to December 2027) as Australia across 70 charted nations against global hyperscaler and geopolitical pressures, or jump straight into three focused training scenarios covering Australia's clean-grid buildout, critical minerals trade leverage, and onshore sovereign AI law.
 
-In addition to the 18-round full campaign, Sovereign Australia includes three guided scenarios led by Edith Cowan: (1) Own the Megawatts (5-year 2027–2031 grid buildout with Waratah BESS, Snowy 2.0, Superannuation Co-Invest & Scope 2 DC Mandate), (2) Stop Digging & Shipping (bilateral mineral-for-silicon swaps and CPTPP Ch.14 / US–AU Compact renegotiation), and (3) Pass the Law & Run Practical Models Onshore.
+In addition to the 18-round full campaign, Sovereign Australia includes three guided scenarios: (1) Own the Megawatts (5-year 2027–2031 grid buildout with Waratah BESS, Snowy 2.0, Superannuation Co-Invest & Scope 2 DC Mandate), (2) Stop Digging & Shipping (bilateral mineral-for-silicon swaps and CPTPP Ch.14 / US–AU Compact renegotiation), and (3) Pass the Law & Run Practical Models Onshore.
 
 **For journalists (/press/insights):** Journalists covering Australian energy, data centres, or AI policy can generate story referral links (?ref=), copy an <iframe> article embed, and view MEAA-ethics-safe, zero-PII electorate-level reader simulation metrics at /press/insights.
 
@@ -152,10 +131,10 @@ In addition to the 18-round full campaign, Sovereign Australia includes three gu
 
 ### How to play
 
-- **01. Issue 3 strategic orders each round** — Each of the 18 campaign rounds gives you 3 actions before ending the turn and facing Edith Cowan's world-pressure response (or play the 3 guided 3–5 round training scenarios).
+- **01. Issue 3 strategic orders each round** — Each of the 18 campaign rounds gives you 3 actions before ending the turn and facing the world-pressure response (or play the 3 guided 3–5 round training scenarios).
 - **02. Close the 5 silicon & research supply links** — Negotiate bilateral deals across equipment, fabs, packaging, open research, and subsea cables using Australia's critical minerals leverage and treaty renegotiations.
 - **03. Build clean energy before sovereign data centres** — Commission firm clean projects (Pilbara solar, SA solar-battery, Bass wind, Snowy & Tasmanian hydro, HVDC interconnect) and pass Scope 2 / Superannuation co-investment reforms so every sovereign data centre is backed by domestic clean megawatts.
-- **04. Train sovereign models onshore with consent** — Advance through the four model rungs — Ned Kelly, Edith Cowan, the Working Fleet, and First Nations models — while maintaining ≥80% consent integrity.
+- **04. Train sovereign models onshore with consent** — Advance through the sovereign model rungs — starting with Ned Kelly 100M, the Working Fleet, and First Nations models — while maintaining ≥80% consent integrity.
 
 **Victory (Sovereign Sufficiency)**
 
@@ -170,7 +149,7 @@ In addition to the 18-round full campaign, Sovereign Australia includes three gu
 - Grid Blackout — grid stability drops to 0%.
 - Calendar Expired — Round 18 ends before Sovereign Sufficiency is reached.
 
-Every match is deterministic and replayable offline: Edith Cowan's turn is logged explicitly in the match record so any game can be verified and replayed.
+Every match is deterministic and replayable offline: every world-pressure turn is logged explicitly in the match record so any game can be verified and replayed.
 
 ## Links
 
@@ -183,7 +162,7 @@ Every match is deterministic and replayable offline: Edith Cowan's turn is logge
 - The Library: /library — five audited wings, 25 rooms, every source and licence recorded
 - Cohort 1 & Universities: /universities — A$500/mo sovereign GPU credits (0% equity) & 13 AU university hubs
 - Compute Partners: /partners/compute — Slurm Mode A/B scavenger partitions, SSH GPU pools & Efficiency Registry
-- Sovereign Australia: /play/masaq-risk — play Sovereign Australia vs Edith Cowan
+- Sovereign Australia: /play/masaq-risk — play Sovereign Australia in your browser
 - Press & Story Insights: /press/insights — journalist ?ref= story links, article embeds & zero-PII electorate insights
 - The Press Desk: /press/desk — media outlets by country
 - Media contact: mailto:justin@nothingup.org — direct media enquiries to Justin

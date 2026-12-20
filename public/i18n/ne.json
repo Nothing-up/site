@@ -1,4 +1,5 @@
-{"${0} hard stop":"${0} मा कडा रोक",
+{
+"${0} hard stop":"${0} मा कडा रोक",
 "(For ${0} local Mac/PC runs, use the Desktop App or":"(${0} का स्थानीय Mac/PC रनका लागि डेस्कटप एप प्रयोग गर्नुहोस् वा",
 ") and is automatically killed if total spend reaches":") र कुल खर्च यति पुगेमा आफैँ बन्द गरिन्छ:",
 "), each with its size variants. Scores are the vendor’s own (model card or tech report, linked) unless marked":"), हरेकका आकार-रूपहरूसहित। अङ्कहरू विक्रेताकै हुन् (मोडेल कार्ड वा प्राविधिक प्रतिवेदन, लिङ्कसहित), अन्यथा चिन्ह लगाइएको भए बाहेक",
@@ -150,9 +151,6 @@
 "Easy enough that small models separate on it.":"साना मोडेल छुट्याउन सकिने गरी सजिलो।",
 "Easy {0} · Challenge {1}":"Easy {0} · Challenge {1}",
 "Economy":"किफायती",
-"Edith (70M)":"Edith (70M)",
-"Edith Cowan (70M) — {0}× RTX {1} (Cloud)":"Edith Cowan (70M) — {0}× RTX {1} (क्लाउड)",
-"Edith Cowan course objectives, practice and submissions":"Edith Cowan पाठ्यक्रमका उद्देश्य, अभ्यास र बुझाइएका कामहरू",
 "Eight environments, among them an operating system, a database, a knowledge graph, a card game, web shopping and web browsing, scoring a model as an agent across all of them.":"आठ परिवेश, जसमा अपरेटिङ सिस्टम, डाटाबेस, ज्ञान ग्राफ, कार्ड खेल, वेब सपिङ र वेब ब्राउजिङ पर्छन्; यी सबैमा मोडेललाई एजेन्टका रूपमा अङ्क दिइन्छ।",
 "Eight hundred and twelve long tasks on self-hosted websites (a shop, a forum, a code host, a content system), scored by whether the final state is right: the standard test of a web agent.":"आफैँ होस्ट गरिएका वेबसाइट (पसल, फोरम, कोड होस्ट, सामग्री प्रणाली) मा आठ सय बाह्र लामा कार्य, अन्तिम अवस्था सही छ कि छैन भनेर अङ्क दिइन्छ: वेब एजेन्टको मानक परीक्षा।",
 "Eight hundred short Python functions, each with an input: the model says what the function returns, and the answer is checked by running it. Reading code rather than writing it.":"प्रत्येकमा इनपुटसहित आठ सय छोटा Python फङ्सन: मोडेलले फङ्सनले के फर्काउँछ भन्छ, र उत्तर चलाएर जाँचिन्छ। कोड लेख्ने होइन, पढ्ने।",
@@ -323,7 +321,6 @@
 "NVIDIA":"NVIDIA",
 "Named in the repair vocabulary; no trainer yet. SimPO covers the same ground without the reference copy.":"मर्मत शब्दावलीमा नाम छ; अहिलेसम्म ट्रेनर छैन। SimPO ले सन्दर्भ-प्रति बिना उही काम गर्छ।",
 "Near saturation for strong models.":"बलिया मोडेलका लागि संतृप्तको नजिक।",
-"Ned Kelly 7M · Edith Cowan 70M · Fred Emery 500M":"Ned Kelly 7M · Edith Cowan 70M · Fred Emery 500M",
 "Ned Kelly 7m":"Ned Kelly 7m",
 "Needs Aider's editing harness and six toolchains.":"Aider को सम्पादन हार्नेस र छ टुलचेन चाहिन्छ।",
 "Needs a browsing tool, so it grades the agent as a whole and not the model.":"ब्राउजिङ टुल चाहिन्छ, त्यसैले यसले मोडेललाई होइन, पूरै एजेन्टलाई अङ्क दिन्छ।",
@@ -747,4 +744,5 @@
 "— and each decision may name the policy it backs, so a rule on the Liberty Machine can be read with the decision behind it rather than taken on trust.":"— र हरेक निर्णयले आफूले समर्थन गर्ने नीतिको नाम लिन सक्छ, ताकि Liberty Machine को कुनै नियम भरोसामा मात्र नभई त्यसको पछाडिको निर्णयसँगै पढ्न सकियोस्।",
 "— one row a decision in":"— एउटा निर्णयको एउटा पङ्क्ति, यहाँ:",
 "‘Not attempted’ is a legal answer, so it rewards a model that knows what it does not know.":"‘प्रयास नगरिएको’ वैध उत्तर हो, त्यसैले आफूले नजानेको कुरा जान्ने मोडेललाई यसले पुरस्कृत गर्छ।",
-"← earlier":"← पहिलेका"}
+"← earlier":"← पहिलेका"
+}

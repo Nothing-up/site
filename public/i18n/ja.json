@@ -1,4 +1,5 @@
-{"${0} hard stop":"${0} で強制停止",
+{
+"${0} hard stop":"${0} で強制停止",
 "${0} quote Δ":"${0} 見積もり差 Δ",
 "% code/JSON/schemas) ·":"% コード／JSON／スキーマ）·",
 "% embed":"% 埋め込み",
@@ -256,10 +257,6 @@
 "Economy":"エコノミー",
 "Edge":"エッジ",
 "Edge 70M (16k SPM-BPE)":"Edge 70M（16k SPM-BPE）",
-"Edith (70M)":"Edith（70M）",
-"Edith Cowan (70M) — {0}× RTX {1} (Cloud)":"Edith Cowan（70M）— {0}× RTX {1}（クラウド）",
-"Edith Cowan course objectives, practice and submissions":"Edith Cowan コースの目標、演習、提出物",
-"Edith Cowan: the book as textbook, Canary Lab, and browser bench":"Edith Cowan：教科書としての本、Canary Lab、ブラウザでのベンチ",
 "Effective 8k context span":"実効 8k コンテキスト幅",
 "Eight environments, among them an operating system, a database, a knowledge graph, a card game, web shopping and web browsing, scoring a model as an agent across all of them.":"オペレーティングシステム、データベース、ナレッジグラフ、カードゲーム、ウェブ買い物、ウェブ閲覧を含む 8 つの環境で、モデルをエージェントとして採点します。",
 "Eight hundred and twelve long tasks on self-hosted websites (a shop, a forum, a code host, a content system), scored by whether the final state is right: the standard test of a web agent.":"セルフホストのウェブサイト（店、フォーラム、コードホスト、コンテンツシステム）上の 812 件の長いタスクを、最終状態が正しいかどうかで採点します。ウェブエージェントの標準的なテストです。",
@@ -516,7 +513,6 @@
 "Named in the repair vocabulary; no trainer yet. SimPO covers the same ground without the reference copy.":"修理の語彙に名前はあるが、まだトレーナーはありません。SimPO が参照コピーなしで同じ範囲をカバーします。",
 "Nanbeige":"Nanbeige",
 "Near saturation for strong models.":"強いモデルでは飽和に近づいています。",
-"Ned Kelly 7M · Edith Cowan 70M · Fred Emery 500M":"Ned Kelly 7M · Edith Cowan 70M · Fred Emery 500M",
 "Ned Kelly 7m":"Ned Kelly 7m",
 "Needs Aider's editing harness and six toolchains.":"Aider の編集ハーネスと 6 つのツールチェーンが必要です。",
 "Needs a browsing tool, so it grades the agent as a whole and not the model.":"ブラウジングツールが要るので、モデル単体ではなくエージェント全体を採点します。",
@@ -559,7 +555,6 @@
 "OSWorld (Xie et al., {0})":"OSWorld (Xie et al., {0})",
 "Occiglot":"Occiglot",
 "Off (unique blocks)":"オフ（固有ブロック）",
-"Official Edith Cowan (70M) tokeniser — pre-sharded across the Library with balanced prose density and a compact {0}% embedding share.":"公式 Edith Cowan（70M）トークナイザ — ライブラリ全体で事前にシャード化済み。散文の密度がバランスよく、埋め込みの比率は {0}% とコンパクトです。",
 "Offline copy of the licence check, {0}.":"ライセンス確認のオフライン版、{0}。",
 "On an iPad or iPhone: tap":"iPad または iPhone で：タップ",
 "On-demand high-bandwidth NVLink cluster — finishes in a fraction of the time at peak $/hr.":"オンデマンドの高帯域 NVLink クラスタ — ピーク時の $/時で、わずかな時間で終わります。",
@@ -1247,4 +1242,5 @@
 "← leaderboard":"← リーダーボード",
 "→ Verifiers → Grader:":"→ 検証器 → 採点器：",
 "≤ 80M params":"≤ 80M パラメータ",
-"⟲ the board":"⟲ ボード"}
+"⟲ the board":"⟲ ボード"
+}
