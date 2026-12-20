@@ -69,6 +69,8 @@ export interface FlagshipAskOptions {
   thinkTokens?: number;
   system?: string;
   tools?: FlagshipToolDef[];
+  /** Override maximum tool-calling rounds per turn (defaults to MAX_TOOL_ROUNDS = 8). */
+  maxToolRounds?: number;
   tiers?: Record<string, string>;
   executeTool?: (
     name: string,
@@ -88,8 +90,18 @@ export interface FlagshipAskOptions {
 
 /** serve_flagship.py's STOP: the marks that end a reply (never emitted, never fed back). */
 const STOP_MARKS = ['</answer>', '<end>', '<question>', '<eos>', '<bos>', '<tool_response>', '<tools>'];
-const MAX_TOOL_ROUNDS = 4;
+export const MAX_TOOL_ROUNDS = 8;
 const DEFAULT_SAMPLING: FlagshipSampling = { temperature: 0.7, top_p: 0.9, min_p: 0.05, repetition_penalty: 1.1 };
+
+/** Truncate oversized `<tool_response>` payloads so huge outputs never evict the user's question. */
+export function truncateToolResponse(raw: string, maxChars: number): string {
+  const limit = Math.max(64, Math.floor(maxChars));
+  if (raw.length <= limit) return raw;
+  const dropped = raw.length - limit;
+  const marker = `\n... [truncated ${dropped} chars]`;
+  const keep = Math.max(1, limit - marker.length);
+  return `${raw.slice(0, keep)}\n... [truncated ${raw.length - keep} chars]`;
+}
 
 interface ToolRecord {
   name: string;
@@ -313,7 +325,9 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
 
   const sampling: FlagshipSampling = { ...DEFAULT_SAMPLING, ...opts.sampling };
   const tools = opts.tools ?? [];
-  const maxRounds = tools.length && opts.executeTool ? MAX_TOOL_ROUNDS : 0;
+  const requestedRounds = opts.maxToolRounds !== undefined ? Math.max(0, Math.floor(opts.maxToolRounds)) : MAX_TOOL_ROUNDS;
+  const maxRounds = tools.length && opts.executeTool ? requestedRounds : 0;
+  const maxToolResponseChars = Math.min(6000, Math.floor(ctx * 1.5));
   const offeredAt = (round: number): FlagshipToolDef[] | undefined =>
     round < maxRounds ? tools : undefined;
 
@@ -448,7 +462,7 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
         };
         toolCallsOut.push(entry);
         opts.onToolDone?.({ ...start, result });
-        msgs.push({ role: 'tool', content: JSON.stringify(result) });
+        msgs.push({ role: 'tool', content: truncateToolResponse(JSON.stringify(result), maxToolResponseChars) });
       }
       finish = 'tool_calls';
       continue;

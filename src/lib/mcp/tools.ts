@@ -103,15 +103,80 @@ export interface Offered { tools: McpTool[]; perms: Record<string, Perm>; total:
 
 const words = (s: string): string[] => s.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2);
 
-/** Rank tools by how much of the question their name and description share, rarer words counting more. */
+const SMALL_SERVER_GROUP_MAX = 6;
+
+/**
+ * Rank tools by how much of the question their name and description share, rarer words counting more.
+ * Keeps matched servers' scores visible so `selectTopTools` can keep companion tools together.
+ */
 export function rankTools(question: string, tools: McpTool[]): McpTool[] {
   const q = new Set(words(question));
   if (!q.size) return tools;
-  const docs = tools.map((t) => new Set(words(`${t.server} ${t.tool.replace(/_/g, ' ')} ${t.title || ''} ${t.description}`)));
+  const docs = tools.map((t) => new Set(words(`${t.server} ${t.tool.replace(/[_-]/g, ' ')} ${t.title || ''} ${t.description}`)));
   const df = new Map<string, number>();
   docs.forEach((d) => d.forEach((w) => df.set(w, (df.get(w) || 0) + 1)));
   const score = (d: Set<string>): number => [...q].reduce((a, w) => a + (d.has(w) ? Math.log(1 + tools.length / (df.get(w) || 1)) : 0), 0);
-  return tools.map((t, i) => ({ t, s: score(docs[i]), i })).sort((a, b) => b.s - a.s || a.i - b.i).map((x) => x.t);
+  const raw = tools.map((t, i) => ({ t, s: score(docs[i]!), i }));
+  const byServer = new Map<string, { tools: McpTool[]; maxScore: number }>();
+  for (const r of raw) {
+    const g = byServer.get(r.t.server);
+    if (g) {
+      g.tools.push(r.t);
+      if (r.s > g.maxScore) g.maxScore = r.s;
+    } else {
+      byServer.set(r.t.server, { tools: [r.t], maxScore: r.s });
+    }
+  }
+  return raw
+    .sort((a, b) => {
+      if (b.s !== a.s) return b.s - a.s;
+      const ga = byServer.get(a.t.server)!;
+      const gb = byServer.get(b.t.server)!;
+      // Tie-break by matched server affinity so companion tools from small servers stay adjacent.
+      if (gb.maxScore !== ga.maxScore && (ga.tools.length <= SMALL_SERVER_GROUP_MAX || gb.tools.length <= SMALL_SERVER_GROUP_MAX)) {
+        return gb.maxScore - ga.maxScore;
+      }
+      return a.i - b.i;
+    })
+    .map((x) => x.t);
+}
+
+/**
+ * Select up to `topK` tools while keeping companion tools from matched small servers (<= 6 tools)
+ * grouped together, so step-2 tools (e.g. `context7.query-docs`, `deepwiki.read_wiki_contents`)
+ * are not pruned when step-1 matches the question.
+ */
+export function selectTopTools(question: string, tools: McpTool[], topK: number): McpTool[] {
+  if (!(topK > 0) || tools.length <= topK) return tools;
+  const ranked = rankTools(question, tools);
+  const byServer = new Map<string, McpTool[]>();
+  for (const t of ranked) {
+    const list = byServer.get(t.server);
+    if (list) list.push(t);
+    else byServer.set(t.server, [t]);
+  }
+  const picked: McpTool[] = [];
+  const seen = new Set<string>();
+  const add = (t: McpTool): void => {
+    const key = t.schema.function.name;
+    if (seen.has(key) || picked.length >= topK) return;
+    seen.add(key);
+    picked.push(t);
+  };
+  for (const t of ranked) {
+    if (picked.length >= topK) break;
+    if (seen.has(t.schema.function.name)) continue;
+    const group = byServer.get(t.server) || [t];
+    if (group.length <= SMALL_SERVER_GROUP_MAX) {
+      const remaining = group.filter((g) => !seen.has(g.schema.function.name));
+      if (picked.length + remaining.length <= topK) {
+        for (const g of remaining) add(g);
+        continue;
+      }
+    }
+    add(t);
+  }
+  return picked;
 }
 
 /**
@@ -133,7 +198,7 @@ export async function toolsFor(question: string, opt: { servers?: string[]; topK
     }
   });
   const k = opt.topK ?? loadPrefs().topK;
-  const tools = k > 0 && all.length > k ? rankTools(question, all).slice(0, k) : all;
+  const tools = k > 0 && all.length > k ? selectTopTools(question, all, k) : all;
   return { tools, perms, total: all.length };
 }
 
