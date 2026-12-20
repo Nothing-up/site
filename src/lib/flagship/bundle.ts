@@ -11,7 +11,7 @@ import {
 } from '@nothingup/factory-ui/lib/nedkelly/gpu/gdn_runtime';
 import { ByteBpe, type ByteBpeJson } from './bytebpe';
 
-export const FLAGSHIP_CACHE_NAME = 'nothingup-flagship-v1';
+export const FLAGSHIP_CACHE_NAME = 'nothingup-flagship-v2';
 
 export interface FlagshipStepOptions {
   skipLogits?: boolean;

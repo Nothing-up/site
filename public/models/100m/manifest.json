@@ -1,7 +1,7 @@
 {
   "format": "nothingup-gdn-q4-v1",
   "group_size": 32,
-  "total_bytes": 65058512,
+  "total_bytes": 64724688,
   "model": {
     "vocab_size": 32768,
     "hidden_size": 512,
@@ -3820,42 +3820,6 @@
       "offset": 54236880,
       "bytes": 2048
     },
-    "mtp_heads.0.e_norm.weight": {
-      "dtype": "f32",
-      "shape": [
-        512
-      ],
-      "offset": 54238928,
-      "bytes": 2048
-    },
-    "mtp_heads.0.h_norm.weight": {
-      "dtype": "f32",
-      "shape": [
-        512
-      ],
-      "offset": 54240976,
-      "bytes": 2048
-    },
-    "mtp_heads.0.out_norm.weight": {
-      "dtype": "f32",
-      "shape": [
-        512
-      ],
-      "offset": 54243024,
-      "bytes": 2048
-    },
-    "mtp_heads.0.proj.weight": {
-      "dtype": "q4_0",
-      "shape": [
-        512,
-        1024
-      ],
-      "group_size": 32,
-      "offset": 54245072,
-      "bytes": 262144,
-      "scales_offset": 54507216,
-      "scales_bytes": 65536
-    },
     "tok.weight": {
       "dtype": "q4_0",
       "shape": [
@@ -3863,9 +3827,9 @@
         512
       ],
       "group_size": 32,
-      "offset": 54572752,
+      "offset": 54238928,
       "bytes": 8388608,
-      "scales_offset": 62961360,
+      "scales_offset": 62627536,
       "scales_bytes": 2097152
     }
   }
