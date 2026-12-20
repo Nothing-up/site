@@ -7,7 +7,8 @@
 // /settings/mcp/callback is where a server's sign-in window comes back to. The code is lib/mcp.
 import { useEffect, useState } from 'react';
 import { TabNav } from '@/components/TabNav';
-import { finishSignIn } from '@/lib/mcp';
+import { finishSignIn, installOpenPublicServers, OPEN_PUBLIC_MCP_SERVERS } from '@/lib/mcp';
+import { btnCls, cardCls } from '@/lib/ui';
 import { ServersTab } from './ServersTab';
 import { ServerDetail } from './ServerDetail';
 import { TestBench } from './TestBench';
@@ -29,12 +30,22 @@ function Callback() {
 
 export default function McpSettings() {
   const [sub, setSub] = useState<Sub>('servers');
+  const [presetMsg, setPresetMsg] = useState('');
   useEffect(() => {
     const read = (): void => setSub(subOf());
     read();
     window.addEventListener('popstate', read);
     return () => window.removeEventListener('popstate', read);
   }, []);
+
+  const addAllOpen = (): void => {
+    const { added, skipped } = installOpenPublicServers();
+    if (added.length > 0) {
+      setPresetMsg(`Added ${added.length} open MCP server${added.length === 1 ? '' : 's'}${skipped ? ` (${skipped} already installed)` : ''}.`);
+    } else {
+      setPresetMsg(`All ${OPEN_PUBLIC_MCP_SERVERS.length} open MCP servers are already installed.`);
+    }
+  };
 
   if (sub === 'callback') return <Callback />;
   const tab = sub === 'server' ? 'servers' : sub;
@@ -52,6 +63,19 @@ export default function McpSettings() {
           onClick: () => goMcp(HREF[k]),
         }))}
       />
+      {sub === 'servers' ? (
+        <div className={cardCls(false, 'panel')} style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', justifyContent: 'space-between' }}>
+          <span className="s" style={{ maxWidth: '64ch' }}>
+            Quick start: install the 8 verified open, no-login public MCP servers (Context7, DeepWiki, Microsoft Learn, Cloudflare Docs, Hugging Face, Firecrawl, CoinGecko, Astro Docs) with read-only auto-approval.
+          </span>
+          <span style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+            <button type="button" className={btnCls('default')} onClick={addAllOpen}>
+              Add 8 Open MCP Servers (No Login)
+            </button>
+            {presetMsg ? <span className="s" role="status">{presetMsg}</span> : null}
+          </span>
+        </div>
+      ) : null}
       {sub === 'servers' ? <ServersTab /> : null}
       {sub === 'server' ? <ServerDetail /> : null}
       {sub === 'test' ? <TestBench /> : null}

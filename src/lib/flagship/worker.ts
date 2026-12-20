@@ -1,0 +1,236 @@
+/**
+ * Dedicated Web Worker entrypoint for Ned Kelly 100M in-browser inference.
+ *
+ * Hosts `loadFlagshipOnce` + `askFlagship` off the main UI thread so Q4 Gated-DeltaNet / WebGPU
+ * stepping never blocks scrolling, typing, or streaming paints. Relays `executeTool` and
+ * `onApprove` callbacks back to the main thread over structured postMessage RPC.
+ */
+
+import { loadFlagshipOnce, type FlagshipBundle } from './bundle';
+import {
+  askFlagship,
+  type FlagshipAskOptions,
+  type FlagshipReply,
+  type FlagshipSampling,
+  type FlagshipToolDef,
+  type FlagshipToolProgress,
+  type FlagshipTurn,
+} from './chat';
+
+export interface WorkerAskPayload {
+  bundleUrl: string;
+  preferWebGPU?: boolean;
+  turns: FlagshipTurn[];
+  tokens: number;
+  sampling?: Partial<FlagshipSampling>;
+  thinking?: boolean | null;
+  thinkTokens?: number;
+  system?: string;
+  tools?: FlagshipToolDef[];
+  maxToolRounds?: number;
+  constrainedTools?: boolean;
+  prefixCache?: boolean;
+  tiers?: Record<string, string>;
+  hasExecutor: boolean;
+  hasApprover: boolean;
+  run?: string;
+  step?: string | null;
+}
+
+export type FlagshipWorkerRequest =
+  | { type: 'load'; id: string; bundleUrl: string; preferWebGPU?: boolean }
+  | { type: 'ask'; id: string; payload: WorkerAskPayload }
+  | { type: 'abort'; id: string }
+  | {
+      type: 'tool_response';
+      reqId: string;
+      result: { result: Record<string, unknown>; tier?: string } | null;
+      error?: string;
+    }
+  | { type: 'approve_response'; reqId: string; approved: boolean };
+
+export type FlagshipWorkerEvent =
+  | { type: 'loaded'; id: string; backend: 'webgpu' | 'cpu' }
+  | { type: 'prefill'; id: string; done: number; total: number }
+  | { type: 'token'; id: string; text: string }
+  | { type: 'reasoning'; id: string; text: string }
+  | { type: 'tool_start'; id: string; call: FlagshipToolProgress }
+  | { type: 'tool_done'; id: string; call: FlagshipToolProgress }
+  | {
+      type: 'tool_request';
+      id: string;
+      reqId: string;
+      name: string;
+      arguments: Record<string, unknown>;
+    }
+  | {
+      type: 'approve_request';
+      id: string;
+      reqId: string;
+      name: string;
+      arguments: Record<string, unknown>;
+      tier?: string;
+    }
+  | { type: 'done'; id: string; reply: FlagshipReply }
+  | { type: 'error'; id: string; message: string; aborted?: boolean };
+
+interface WorkerScopeLike {
+  postMessage(msg: FlagshipWorkerEvent): void;
+  addEventListener(type: 'message', listener: (ev: MessageEvent<FlagshipWorkerRequest>) => void): void;
+}
+
+const activeControllers = new Map<string, AbortController>();
+const pendingToolCalls = new Map<
+  string,
+  {
+    resolve: (val: { result: Record<string, unknown>; tier?: string } | null) => void;
+    reject: (err: Error) => void;
+  }
+>();
+const pendingApprovals = new Map<string, (approved: boolean) => void>();
+const bundleCache = new Map<string, Promise<FlagshipBundle>>();
+let rpcSeq = 0;
+
+function getBundle(bundleUrl: string, preferWebGPU?: boolean): Promise<FlagshipBundle> {
+  const key = `${bundleUrl}::${preferWebGPU === false ? 'cpu' : 'auto'}`;
+  let p = bundleCache.get(key);
+  if (!p) {
+    p = loadFlagshipOnce(bundleUrl, { preferWebGPU: preferWebGPU ?? true });
+    p.catch(() => bundleCache.delete(key));
+    bundleCache.set(key, p);
+  }
+  return p;
+}
+
+export function attachFlagshipWorker(scope: WorkerScopeLike): void {
+  const emit = (msg: FlagshipWorkerEvent): void => {
+    scope.postMessage(msg);
+  };
+
+  scope.addEventListener('message', (ev: MessageEvent<FlagshipWorkerRequest>) => {
+    const msg = ev.data;
+    if (!msg) return;
+
+    if (msg.type === 'abort') {
+      const ctl = activeControllers.get(msg.id);
+      if (ctl) ctl.abort();
+      return;
+    }
+
+    if (msg.type === 'tool_response') {
+      const waiter = pendingToolCalls.get(msg.reqId);
+      if (!waiter) return;
+      pendingToolCalls.delete(msg.reqId);
+      if (msg.error) waiter.reject(new Error(msg.error));
+      else waiter.resolve(msg.result);
+      return;
+    }
+
+    if (msg.type === 'approve_response') {
+      const waiter = pendingApprovals.get(msg.reqId);
+      if (!waiter) return;
+      pendingApprovals.delete(msg.reqId);
+      waiter(msg.approved);
+      return;
+    }
+
+    if (msg.type === 'load') {
+      getBundle(msg.bundleUrl, msg.preferWebGPU).then(
+        (bundle) => emit({ type: 'loaded', id: msg.id, backend: bundle.backend ?? bundle.runtime?.backend ?? 'cpu' }),
+        (err: unknown) => emit({ type: 'error', id: msg.id, message: err instanceof Error ? err.message : String(err) }),
+      );
+      return;
+    }
+
+    if (msg.type === 'ask') {
+      const ctl = new AbortController();
+      activeControllers.set(msg.id, ctl);
+      const { payload } = msg;
+
+      void (async () => {
+        try {
+          const bundle = await getBundle(payload.bundleUrl, payload.preferWebGPU);
+          const askOpts: FlagshipAskOptions = {
+            turns: payload.turns,
+            tokens: payload.tokens,
+            sampling: payload.sampling,
+            thinking: payload.thinking,
+            thinkTokens: payload.thinkTokens,
+            system: payload.system,
+            tools: payload.tools,
+            maxToolRounds: payload.maxToolRounds,
+            constrainedTools: payload.constrainedTools,
+            prefixCache: payload.prefixCache,
+            tiers: payload.tiers,
+            run: payload.run,
+            step: payload.step,
+            signal: ctl.signal,
+            onPrefill: (done, total) => emit({ type: 'prefill', id: msg.id, done, total }),
+            onToken: (text) => emit({ type: 'token', id: msg.id, text }),
+            onReasoning: (text) => emit({ type: 'reasoning', id: msg.id, text }),
+            onToolStart: (call) => emit({ type: 'tool_start', id: msg.id, call }),
+            onToolDone: (call) => emit({ type: 'tool_done', id: msg.id, call }),
+          };
+
+          if (payload.hasExecutor) {
+            askOpts.executeTool = (name, args, signal) =>
+              new Promise((resolve, reject) => {
+                if (signal?.aborted) {
+                  reject(new Error('The answer was stopped.'));
+                  return;
+                }
+                const reqId = `tool_${(rpcSeq += 1)}`;
+                const onAbort = () => {
+                  pendingToolCalls.delete(reqId);
+                  reject(new Error('The answer was stopped.'));
+                };
+                signal?.addEventListener('abort', onAbort, { once: true });
+                pendingToolCalls.set(reqId, {
+                  resolve: (val) => {
+                    signal?.removeEventListener('abort', onAbort);
+                    resolve(val);
+                  },
+                  reject: (err) => {
+                    signal?.removeEventListener('abort', onAbort);
+                    reject(err);
+                  },
+                });
+                emit({ type: 'tool_request', id: msg.id, reqId, name, arguments: args });
+              });
+          }
+
+          if (payload.hasApprover) {
+            askOpts.onApprove = (name, args, tier) =>
+              new Promise((resolve) => {
+                const reqId = `appr_${(rpcSeq += 1)}`;
+                pendingApprovals.set(reqId, resolve);
+                emit({ type: 'approve_request', id: msg.id, reqId, name, arguments: args, tier });
+              });
+          }
+
+          const reply = await askFlagship(bundle, askOpts);
+          emit({ type: 'done', id: msg.id, reply });
+        } catch (err: unknown) {
+          const isAbort = ctl.signal.aborted || (err instanceof Error && err.name === 'AbortError');
+          emit({
+            type: 'error',
+            id: msg.id,
+            message: err instanceof Error ? err.message : String(err),
+            aborted: isAbort,
+          });
+        } finally {
+          activeControllers.delete(msg.id);
+        }
+      })();
+    }
+  });
+}
+
+// Auto-bind only inside a real DedicatedWorkerGlobalScope (not when imported in SSR / Node / Vitest tests)
+if (
+  typeof self !== 'undefined' &&
+  typeof (self as unknown as { importScripts?: unknown }).importScripts === 'function' &&
+  typeof (self as unknown as { postMessage?: unknown }).postMessage === 'function'
+) {
+  attachFlagshipWorker(self as unknown as WorkerScopeLike);
+}

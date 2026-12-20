@@ -7,10 +7,12 @@
 // (nothingup-engine/scripts/serve_flagship.py), which forwards to public https addresses and nowhere else.
 
 import { FLAGSHIP_SERVER, pageIsLocal } from '../providers';
+import { isOpenPublicMcpUrl } from './presets';
 import { authOf, loadPrefs, setAuth, type McpAuth } from './store';
 
 export const PROTOCOL = '2025-06-18';
 const PROXY = `http://localhost:${FLAGSHIP_SERVER.port}/mcp/proxy`;
+const PUBLIC_PROXY = '/api/mcp/public-proxy';
 
 /** The server wants a sign-in: `metadata` is its protected-resource document, when it named one. */
 export class NeedsSignIn extends Error {
@@ -23,18 +25,32 @@ let rpcId = 0;
 
 const canProxy = (): boolean => pageIsLocal() && loadPrefs().proxy === 'local';
 
-/** fetch, and on a refused page (CORS) the same request through the local proxy, when that is allowed. */
+/** fetch, and on a refused page (CORS) retry via the hardened public relay (for the 8 allowlisted URLs) or local proxy. */
 export async function reach(url: string, init: RequestInit, proxied?: boolean): Promise<{ r: Response; proxied: boolean }> {
-  const via = (p: boolean): string => (p ? `${PROXY}?url=${encodeURIComponent(url)}` : url);
+  const proxyBase = isOpenPublicMcpUrl(url) ? PUBLIC_PROXY : PROXY;
+  const via = (p: boolean): string => (p ? `${proxyBase}?url=${encodeURIComponent(url)}` : url);
   if (proxied !== undefined) return { r: await fetch(via(proxied), init), proxied };
   try {
     return { r: await fetch(url, init), proxied: false };
   } catch (e) {
-    if (!(e instanceof TypeError) || !canProxy()) {
-      throw new Error(e instanceof TypeError ? 'the server refuses requests from web pages, or did not answer' : (e as Error).message);
+    if (!(e instanceof TypeError)) {
+      throw new Error((e as Error).message);
+    }
+    if (isOpenPublicMcpUrl(url)) {
+      try {
+        return { r: await fetch(`${PUBLIC_PROXY}?url=${encodeURIComponent(url)}`, init), proxied: true };
+      } catch {
+        // If the public relay isn't reachable on localhost, fall through to local proxy when enabled
+        if (!canProxy()) {
+          throw new Error('the server refuses requests from web pages, and the public MCP relay did not answer');
+        }
+      }
+    }
+    if (!canProxy()) {
+      throw new Error('the server refuses requests from web pages, or did not answer');
     }
     try {
-      return { r: await fetch(via(true), init), proxied: true };
+      return { r: await fetch(`${PROXY}?url=${encodeURIComponent(url)}`, init), proxied: true };
     } catch {
       throw new Error('the server refuses requests from web pages, and the proxy on this computer is not running (start serve_flagship.py)');
     }
