@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useApi } from '@/lib/useApi';
 
 type DomainScore = { nll: number; ppl: number; bpb: number };
@@ -111,7 +111,6 @@ type FollowupTable = {
   }[];
 };
 
-/** What happened after the bake-off was decided: later arms, their interim scores, and corrections to this report. */
 type Followup = {
   status: string;
   updated: string;
@@ -121,6 +120,12 @@ type Followup = {
   tables: FollowupTable[];
   corrections: string[];
   runs: { short: string; run_id: string }[];
+  decision_point?: string;
+  charter_v6_decision?: {
+    decision: string;
+    lr: string;
+    stage1_total_tokens_b: number;
+  };
 };
 
 type Experiment100mPayload = {
@@ -143,17 +148,6 @@ type Experiment100mPayload = {
     total_gpu_usd: number;
     eval_hardware: string;
   };
-  pairwise_gaps: Record<
-    string,
-    {
-      gap_at_1k_bin: number | null;
-      gap_at_12k_bin: number | null;
-      log10_slope_per_decade: number;
-      log_linear_crossover_B_tokens: number | null;
-      chinchilla_projected_gap_pre_cooldown: Record<string, number>;
-      chinchilla_projected_gap_with_wsd: Record<string, number>;
-    }
-  >;
   arms: ArmRecord[];
   verdict: {
     status: string;
@@ -165,15 +159,58 @@ type Experiment100mPayload = {
   followup?: Followup;
 };
 
-type SectionKey = 'all' | 'since' | 'scaling' | 'context' | 'benchmarks' | 'edge';
+const ARM_PLAIN: Record<
+  ArmRecord['key'],
+  { name: string; pitch: string; layout: string }
+> = {
+  arm1: {
+    name: 'Arm 1 · 4:1 Hybrid',
+    pitch: '20 fast memory layers + 5 full-attention layers. Built for tiny chat memory and long conversations.',
+    layout: '20 fast memory + 5 attention',
+  },
+  arm2: {
+    name: 'Arm 2 · 3:1 Hybrid',
+    pitch: '18 fast memory layers + 6 full-attention layers. Slightly more attention, slightly more memory.',
+    layout: '18 fast memory + 6 attention',
+  },
+  arm3: {
+    name: 'Arm 3 · Standard Transformer',
+    pitch: '25 classic attention layers (the standard design). Strong on short text, heavy on long-chat memory.',
+    layout: '25 classic attention layers',
+  },
+};
 
-const SECTIONS: { id: SectionKey; label: string }[] = [
-  { id: 'all', label: 'All Results' },
-  { id: 'since', label: 'Arms 4 & 5' },
-  { id: 'scaling', label: 'Scaling & Loss' },
-  { id: 'context', label: 'Long Context & MCP' },
-  { id: 'benchmarks', label: 'Benchmarks' },
-  { id: 'edge', label: 'Edge & Quant' },
+const GLOSSARY = [
+  {
+    term: 'Token',
+    meaning:
+      'A word or piece of a word (~¾ of an English word). Reading 2 billion tokens is roughly 20,000 novels; 40 billion is our Stage 1 reading budget.',
+  },
+  {
+    term: 'Error (bits per byte / loss)',
+    meaning:
+      'How surprised the model is by unseen text or tool calls. Lower is always better. Gaps smaller than ~1% on a single run count as ties.',
+  },
+  {
+    term: 'Context window',
+    meaning:
+      'How much conversation the model can keep in mind at once. We trained these test runs at 2,048 tokens, then surprised them with 4,096 and 8,192 tokens.',
+  },
+  {
+    term: 'Learning rate',
+    meaning:
+      'Step size during training. Too high and the model bounces noisily around good weights; too low and it learns too slowly.',
+  },
+  {
+    term: 'Weight averaging (EMA)',
+    meaning:
+      'Blending recent training snapshots into a smooth running average. It removes step-to-step wobble for free without extra GPU time.',
+  },
+  {
+    term: '4-bit quantization',
+    meaning:
+      'Compressing each weight from 16 bits down to 4 bits so the finished 100M model shrinks to ~60 MB and runs privately on a laptop or phone.',
+  },
 ];
 
 function fmt(val: number | null | undefined, digits = 2, suffix = ''): string {
@@ -201,155 +238,53 @@ function bestIndex(vals: (number | null | undefined)[], dir: 'high' | 'low'): nu
       bestIdx = idx;
     }
   });
-  // Require at least 2 valid values so a single arm doesn't falsely highlight
   const validCount = vals.filter((v) => v !== null && v !== undefined && !Number.isNaN(v)).length;
   return validCount >= 2 ? bestIdx : null;
 }
 
-function ScalingChart({ arms }: { arms: ArmRecord[] }) {
-  const milestones = [
-    { key: '1k', label: '1k' },
-    { key: '3k', label: '3k' },
-    { key: '5k', label: '5k' },
-    { key: '7k', label: '7k' },
-    { key: '10k', label: '10k' },
-    { key: '12k_pre_cooldown', label: '12.2k' },
-    { key: '15.2k_final', label: '15.2k' },
-  ];
+function fmtFollowup(v: number | string | null, format: FollowupFormat = 'text'): string {
+  if (typeof v === 'string') return v;
+  if (format === 'pct') return fmtPct(v, 1);
+  return fmt(v, format === 'bpb' ? 3 : 4);
+}
 
-  const W = 520;
-  const H = 220;
-  const padL = 44;
-  const padR = 16;
-  const padT = 16;
-  const padB = 34;
-  const yMin = 2.4;
-  const yMax = 3.25;
-
-  const xPos = (idx: number) => padL + (idx / (milestones.length - 1)) * (W - padL - padR);
-  const yPos = (v: number) => padT + ((yMax - v) / (yMax - yMin)) * (H - padT - padB);
-
-  const projPoints = ['2B', '5B', '10B', '20B'];
-  const yMinP = 2.24;
-  const yMaxP = 2.46;
-  const xPosP = (idx: number) => padL + (idx / (projPoints.length - 1)) * (W - padL - padR);
-  const yPosP = (v: number) => padT + ((yMaxP - v) / (yMaxP - yMinP)) * (H - padT - padB);
-
+function DataTable({ table, hideTitle = false }: { table: FollowupTable; hideTitle?: boolean }) {
   return (
-    <div className="e100-chart-grid">
-      <div className="e100-chart-box">
-        <div className="e100-chart-title">
-          Measured Training Loss · 200-step Mean (1k → 15.2k steps)
-        </div>
-        <svg viewBox={`0 0 ${W} ${H}`} className="e100-svg" role="img" aria-label="Measured training loss trajectory across 3 arms">
-          {[2.45, 2.65, 2.85, 3.05, 3.25].map((tick) => (
-            <g key={tick}>
-              <line x1={padL} x2={W - padR} y1={yPos(tick)} y2={yPos(tick)} stroke="rgba(201,162,74,0.12)" />
-              <text x={padL - 8} y={yPos(tick) + 4} textAnchor="end" fill="#8b7a5e" fontSize="10" fontFamily="ui-monospace, monospace">
-                {tick.toFixed(2)}
-              </text>
-            </g>
-          ))}
-          {milestones.map((m, i) => (
-            <text
-              key={m.key}
-              x={xPos(i)}
-              y={H - 10}
-              textAnchor="middle"
-              fill="#8b7a5e"
-              fontSize="10"
-              fontFamily="ui-monospace, monospace"
-            >
-              {m.label}
-            </text>
-          ))}
-          {arms.map((arm) => {
-            const pts = milestones
-              .map((m, i) => {
-                const v = arm.training.milestones[m.key];
-                return v != null ? { x: xPos(i), y: yPos(v), v } : null;
-              })
-              .filter(Boolean) as { x: number; y: number; v: number }[];
-            const d = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
-            return (
-              <g key={arm.key}>
-                <path d={d} fill="none" stroke={arm.color} strokeWidth="2.4" />
-                {pts.map((p, i) => (
-                  <circle key={i} cx={p.x} cy={p.y} r="3" fill={arm.color} />
-                ))}
-              </g>
-            );
-          })}
-        </svg>
-        <div className="e100-legend">
-          {arms.map((arm) => (
-            <span key={arm.key} className="e100-legend-item">
-              <span className="e100-dot" style={{ background: arm.color }} />
-              {arm.short}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      <div className="e100-chart-box">
-        <div className="e100-chart-title">
-          Rough Power-Law Projection (2B → 20B tokens)
-        </div>
-        <svg viewBox={`0 0 ${W} ${H}`} className="e100-svg" role="img" aria-label="Chinchilla scaling projections to 20B tokens">
-          {[2.25, 2.30, 2.35, 2.40, 2.45].map((tick) => (
-            <g key={tick}>
-              <line x1={padL} x2={W - padR} y1={yPosP(tick)} y2={yPosP(tick)} stroke="rgba(201,162,74,0.12)" />
-              <text x={padL - 8} y={yPosP(tick) + 4} textAnchor="end" fill="#8b7a5e" fontSize="10" fontFamily="ui-monospace, monospace">
-                {tick.toFixed(2)}
-              </text>
-            </g>
-          ))}
-          {projPoints.map((lbl, i) => (
-            <text
-              key={lbl}
-              x={xPosP(i)}
-              y={H - 10}
-              textAnchor="middle"
-              fill="#8b7a5e"
-              fontSize="10"
-              fontFamily="ui-monospace, monospace"
-            >
-              {lbl}
-            </text>
-          ))}
-          {arms.map((arm) => {
-            const proj = arm.training.chinchilla_fit.projections_with_wsd || {};
-            const pts = projPoints
-              .map((k, i) => {
-                const v = proj[k]?.loss;
-                return v != null ? { x: xPosP(i), y: yPosP(v), v } : null;
-              })
-              .filter(Boolean) as { x: number; y: number; v: number }[];
-            const d = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
-            return (
-              <g key={arm.key}>
-                <path
-                  d={d}
-                  fill="none"
-                  stroke={arm.color}
-                  strokeWidth="2.4"
-                  strokeDasharray={arm.key === 'arm3' ? '5 4' : undefined}
-                />
-                {pts.map((p, i) => (
-                  <circle key={i} cx={p.x} cy={p.y} r="3.2" fill={arm.color} />
-                ))}
-              </g>
-            );
-          })}
-        </svg>
-        <div className="e100-legend">
-          {arms.map((arm) => (
-            <span key={arm.key} className="e100-legend-item">
-              <span className="e100-dot" style={{ background: arm.color }} />
-              {arm.short} (α={fmt(arm.training.chinchilla_fit.alpha, 3)})
-            </span>
-          ))}
-        </div>
+    <div className="e100-table-block">
+      {!hideTitle && <h3 className="e100-subhead">{table.title}</h3>}
+      {table.note && <p className="e100-since-note">{table.note}</p>}
+      <div className="e100-table-wrap">
+        <table className="e100-table">
+          <thead>
+            <tr>
+              {table.columns.map((c) => (
+                <th key={c}>{c}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {table.rows.map((r) => {
+              const nums = r.values.map((v) => (typeof v === 'number' ? v : null));
+              const best = r.dir ? bestIndex(nums, r.dir) : null;
+              return (
+                <tr key={r.label}>
+                  <td>
+                    <div className="e100-row-label">{r.label}</div>
+                    {r.note && <div className="e100-row-note">{r.note}</div>}
+                  </td>
+                  {r.values.map((v, i) => (
+                    <td
+                      key={table.columns[i + 1] ?? i}
+                      className={`e100-num ${best !== null && nums[i] === nums[best] ? 'e100-best' : ''}`}
+                    >
+                      {fmtFollowup(v, r.format)}
+                    </td>
+                  ))}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
       </div>
     </div>
   );
@@ -386,7 +321,7 @@ function BarRow({
           const isBest = best === idx;
           return (
             <div key={arm.key} className="e100-bar-row">
-              <span className="e100-bar-arm">{arm.short}</span>
+              <span className="e100-bar-arm">{ARM_PLAIN[arm.key].name.replace(/^Arm \d · /, '')}</span>
               <div className="e100-bar-track">
                 {v != null ? (
                   <div
@@ -394,7 +329,7 @@ function BarRow({
                     style={{
                       width: `${pct}%`,
                       background: arm.color,
-                      opacity: isBest ? 1 : 0.62,
+                      opacity: isBest ? 1 : 0.6,
                     }}
                   />
                 ) : (
@@ -439,758 +374,662 @@ function MetricRow({
   );
 }
 
-function fmtFollowup(v: number | string | null, format: FollowupFormat = 'text'): string {
-  if (typeof v === 'string') return v;
-  if (format === 'pct') return fmtPct(v, 1);
-  return fmt(v, format === 'bpb' ? 3 : 4);
-}
+function ScalingChart({ arms }: { arms: ArmRecord[] }) {
+  const milestones = [
+    { key: '1k', label: '1k' },
+    { key: '3k', label: '3k' },
+    { key: '5k', label: '5k' },
+    { key: '7k', label: '7k' },
+    { key: '10k', label: '10k' },
+    { key: '12k_pre_cooldown', label: '12.2k' },
+    { key: '15.2k_final', label: '15.2k' },
+  ];
 
-function FollowupSection({ followup }: { followup: Followup }) {
+  const W = 520;
+  const H = 210;
+  const padL = 44;
+  const padR = 16;
+  const padT = 16;
+  const padB = 32;
+  const yMin = 2.4;
+  const yMax = 3.25;
+
+  const xPos = (idx: number) => padL + (idx / (milestones.length - 1)) * (W - padL - padR);
+  const yPos = (v: number) => padT + ((yMax - v) / (yMax - yMin)) * (H - padT - padB);
+
   return (
-    <section className="e100-section" aria-labelledby="e100-since">
-      <div className="e100-section-head">
-        <h2 id="e100-since">{followup.headline}</h2>
-        <p>{followup.summary}</p>
+    <div className="e100-chart-box">
+      <div className="e100-chart-title">
+        Measured training loss across the 2B-token race (steps 1k → 15.2k · lower is better)
       </div>
-      <p className="e100-since-status">
-        {followup.status} · updated {followup.updated}
-      </p>
-      <ul className="e100-verdict-reasons">
-        {followup.points.map((p) => (
-          <li key={p}>{p}</li>
+      <svg viewBox={`0 0 ${W} ${H}`} className="e100-svg" role="img" aria-label="Measured training loss across 3 arms">
+        {[2.45, 2.65, 2.85, 3.05, 3.25].map((tick) => (
+          <g key={tick}>
+            <line x1={padL} x2={W - padR} y1={yPos(tick)} y2={yPos(tick)} stroke="rgba(201,162,74,0.12)" />
+            <text
+              x={padL - 8}
+              y={yPos(tick) + 4}
+              textAnchor="end"
+              fill="#8b7a5e"
+              fontSize="10"
+              fontFamily="ui-monospace, monospace"
+            >
+              {tick.toFixed(2)}
+            </text>
+          </g>
         ))}
-      </ul>
-
-      {followup.tables.map((t) => (
-        <React.Fragment key={t.title}>
-          <h3 className="e100-subhead">{t.title}</h3>
-          {t.note && <p className="e100-since-note">{t.note}</p>}
-          <div className="e100-table-wrap">
-            <table className="e100-table">
-              <thead>
-                <tr>
-                  {t.columns.map((c) => (
-                    <th key={c}>{c}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {t.rows.map((r) => {
-                  const nums = r.values.map((v) => (typeof v === 'number' ? v : null));
-                  const best = r.dir ? bestIndex(nums, r.dir) : null;
-                  return (
-                    <tr key={r.label}>
-                      <td>
-                        <div className="e100-row-label">{r.label}</div>
-                        {r.note && <div className="e100-row-note">{r.note}</div>}
-                      </td>
-                      {r.values.map((v, i) => (
-                        <td key={t.columns[i + 1]} className={`e100-num ${best !== null && nums[i] === nums[best] ? 'e100-best' : ''}`}>
-                          {fmtFollowup(v, r.format)}
-                        </td>
-                      ))}
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        </React.Fragment>
-      ))}
-
-      <h3 className="e100-subhead">Corrections to this report</h3>
-      <ul className="e100-verdict-reasons">
-        {followup.corrections.map((c) => (
-          <li key={c}>{c}</li>
+        {milestones.map((m, i) => (
+          <text
+            key={m.key}
+            x={xPos(i)}
+            y={H - 10}
+            textAnchor="middle"
+            fill="#8b7a5e"
+            fontSize="10"
+            fontFamily="ui-monospace, monospace"
+          >
+            {m.label}
+          </text>
         ))}
-      </ul>
-    </section>
+        {arms.map((arm) => {
+          const pts = milestones
+            .map((m, i) => {
+              const v = arm.training.milestones[m.key];
+              return v != null ? { x: xPos(i), y: yPos(v), v } : null;
+            })
+            .filter(Boolean) as { x: number; y: number; v: number }[];
+          const d = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+          return (
+            <g key={arm.key}>
+              <path d={d} fill="none" stroke={arm.color} strokeWidth="2.4" />
+              {pts.map((p, i) => (
+                <circle key={i} cx={p.x} cy={p.y} r="3" fill={arm.color} />
+              ))}
+            </g>
+          );
+        })}
+      </svg>
+      <div className="e100-legend">
+        {arms.map((arm) => (
+          <span key={arm.key} className="e100-legend-item">
+            <span className="e100-dot" style={{ background: arm.color }} />
+            {ARM_PLAIN[arm.key].name}
+          </span>
+        ))}
+      </div>
+    </div>
   );
 }
 
 function Experiment100mResultsView({ DATA }: { DATA: Experiment100mPayload }) {
-  const [section, setSection] = useState<SectionKey>('all');
   const arms = DATA.arms;
-  const show = (k: SectionKey) => section === 'all' || section === k;
+  const followup = DATA.followup;
+  const tables = followup?.tables ?? [];
+
+  const mainFiveArmTable = tables.find((t) => t.title.toLowerCase().includes('all five arms'));
+  const emaTable = tables.find((t) => t.title.toLowerCase().includes('averaging'));
+  const lrTable = tables.find((t) => t.title.toLowerCase().includes('learning-rate test'));
+  const remainingTables = tables.filter(
+    (t) => t !== mainFiveArmTable && t !== emaTable && t !== lrTable
+  );
 
   return (
     <div className="e100-root">
       {/* Hero */}
       <header className="e100-hero">
         <div className="e100-eyebrow">
-          <span>THE FACTORY · PRE-FLIGHT HULL SCREEN</span>
+          <span>THE FACTORY · NED KELLY 100M · OPEN LAB NOTEBOOK</span>
           <span className="e100-sep">·</span>
-          <span>{DATA.screen_id}</span>
-          <span className="e100-sep">·</span>
-          <span>{DATA.date}</span>
+          <span>UPDATED {followup?.updated ?? DATA.date}</span>
         </div>
-        <h1 className="e100-h1">{DATA.title}</h1>
-        <p className="e100-subtitle">{DATA.subtitle}</p>
+        <h1 className="e100-h1">How we chose Ned Kelly’s design</h1>
+        <p className="e100-subtitle">
+          Before spending days of GPU time training our small 100M-parameter model from scratch, we ran short, cheap
+          practice races (~$3 each) on identical reading material to test the brain design, training recipe, and
+          learning speed. Everything below comes straight from our live database—including the bugs and false starts we
+          caught along the way.
+        </p>
 
         <div className="e100-proto-grid">
           <div className="e100-proto-pill">
-            <span className="k">Budget</span>
-            <span className="v">2.00B tok × 3 arms (6.00B total)</span>
+            <span className="k">Model size</span>
+            <span className="v">100M parameters (~60 MB at 4-bit)</span>
           </div>
           <div className="e100-proto-pill">
-            <span className="k">Byte Stream</span>
-            <span className="v">Identical pack · seed={DATA.protocol.seed}</span>
+            <span className="k">First 3-way race cost</span>
+            <span className="v">${DATA.protocol.total_gpu_usd.toFixed(2)} USD total (3× RTX 5090)</span>
           </div>
           <div className="e100-proto-pill">
-            <span className="k">Tokeniser</span>
-            <span className="v">nothingup-32k-mcp-v1 (32k)</span>
+            <span className="k">Fair test rule</span>
+            <span className="v">Identical 2B tokens · same order</span>
           </div>
           <div className="e100-proto-pill">
-            <span className="k">Schedule</span>
-            <span className="v">Slow slope · LR 0.00080 → 0.00068</span>
-          </div>
-          <div className="e100-proto-pill">
-            <span className="k">Total GPU Spend</span>
-            <span className="v">${DATA.protocol.total_gpu_usd.toFixed(2)} USD (3× RTX 5090)</span>
+            <span className="k">Current plan</span>
+            <span className="v">Charter v6 · 10B → 40B slope</span>
           </div>
         </div>
       </header>
 
-      {/* Verdict Banner */}
-      <section className={`e100-verdict ${DATA.verdict.winner_key ? 'decided' : 'pending'}`}>
-        <div className="e100-verdict-kicker">
-          {DATA.verdict.winner_key ? 'PRE-FLIGHT SELECTION VERDICT' : 'LIVE SCORING STATUS'}
+      {/* Plain-English Verdict (TL;DR) */}
+      <section className="e100-verdict decided" aria-labelledby="e100-tldr">
+        <div className="e100-verdict-kicker">THE SHORT VERSION</div>
+        <h2 id="e100-tldr" className="e100-verdict-title">
+          {DATA.verdict.headline}
+        </h2>
+        <p className="e100-verdict-body">
+          If you only read one box on this page, read this one:
+        </p>
+        <ul className="e100-verdict-reasons">
+          <li>
+            <strong>1. Brain design (Arm 1 · 4:1 Hybrid):</strong> Uses <strong>4.7× less memory</strong> in a long
+            8,000-token chat than a standard Transformer (42.7 MB vs 200 MB), and was the <strong>only</strong> design
+            that remembered exact IDs when chats grew 2×–4× longer than it trained on.
+          </li>
+          <li>
+            <strong>2. Training recipe (Arm 5 · AdamW + clean boundaries):</strong> Stopping unrelated documents from
+            bleeding into each other, adding a gentle warm-up, and averaging recent saves cut tool-calling error by{' '}
+            <strong>8%</strong>. Plain <code>AdamW</code> tied the newer <code>Muon</code> optimizer, so we chose the
+            simpler one.
+          </li>
+          <li>
+            <strong>3. Learning speed (Charter v6):</strong> At 10B tokens we raced full speed against half speed. Half
+            speed had a modest edge (2.9% less error on tools, 0.7% on text—within our 1% single-run tie rule on text).
+            Ned Kelly continues from her clean <strong>10B averaged checkpoint</strong> on a downward slope (
+            <code>0.000784 → 0.00040</code>) to 40B tokens.
+          </li>
+        </ul>
+
+        <div className="e100-callout">
+          <strong>Important note for newcomers:</strong> Every score on this page is a <em>Stage 1 base model</em>—it
+          has only learned to read and predict text and tool patterns. It is not a finished chat assistant yet;
+          reliable tool calling is taught in Stages 2–4 (long-context, instruction tuning, and practice drills).
         </div>
-        <h2 className="e100-verdict-title">{DATA.verdict.headline}</h2>
-        <p className="e100-verdict-body">{DATA.verdict.summary}</p>
-        {DATA.verdict.reasons.length > 0 && (
-          <ul className="e100-verdict-reasons">
-            {DATA.verdict.reasons.map((r, i) => (
-              <li key={i}>{r}</li>
-            ))}
-          </ul>
-        )}
       </section>
 
-      {/* 3 Arm Cards */}
-      <section className="e100-arm-cards" aria-label="Candidate hull architectures">
-        {arms.map((arm) => {
-          const isWinner = DATA.verdict.winner_key === arm.key;
-          return (
-            <article
-              key={arm.key}
-              className={`e100-arm-card ${isWinner ? 'winner' : ''}`}
-              style={{ borderTopColor: arm.color }}
-            >
-              <div className="e100-arm-top">
-                <span className="e100-arm-badge" style={{ color: arm.color, borderColor: arm.color }}>
-                  {arm.short}
-                </span>
-                {isWinner ? (
-                  <span className="e100-winner-tag">SELECTED HULL</span>
-                ) : (
-                  <span className={`e100-status-tag ${arm.eval_status}`}>
-                    {arm.eval_status === 'complete' ? 'SCORED' : 'SCORING…'}
+      {/* STEP 1: BRAIN DESIGN */}
+      <section className="e100-section" aria-labelledby="step-1">
+        <div className="e100-section-head">
+          <div className="e100-step-kicker">STEP 1 · ARCHITECTURE</div>
+          <h2 id="step-1">Picking the brain design (3-way race, $8.47 total)</h2>
+          <p>
+            A standard Transformer re-reads every earlier word at every step—great for short text, but memory balloons
+            as a conversation grows. A <strong>hybrid</strong> keeps a compact running summary on most layers and saves
+            full attention for just a few layers. We trained three designs on the exact same 2 billion tokens at a
+            2,048-token window, then tested how well they held up at 2× and 4× longer chats.
+          </p>
+        </div>
+
+        <div className="e100-arm-cards">
+          {arms.map((arm) => {
+            const isWinner = DATA.verdict.winner_key === arm.key;
+            const plain = ARM_PLAIN[arm.key];
+            const cache8k = arm.eval?.latency_and_memory['8192']?.total_cache_mb;
+            const uuid4k = arm.eval?.mcp_multiturn_uuid['4096']?.uuid_exact;
+            const niah8k = arm.eval?.niah_bpb['niah/extrap/8192/recall'];
+            return (
+              <article
+                key={arm.key}
+                className={`e100-arm-card ${isWinner ? 'winner' : ''}`}
+                style={{ borderTopColor: arm.color }}
+              >
+                <div className="e100-arm-top">
+                  <span className="e100-arm-badge" style={{ color: arm.color, borderColor: arm.color }}>
+                    {plain.name}
                   </span>
-                )}
-              </div>
-              <h3 className="e100-arm-title">{arm.title}</h3>
-              <p className="e100-arm-tagline">{arm.tagline}</p>
+                  {isWinner ? (
+                    <span className="e100-winner-tag">WINNER</span>
+                  ) : (
+                    <span className="e100-status-tag">RUNNER-UP</span>
+                  )}
+                </div>
+                <p className="e100-arm-tagline">{plain.pitch}</p>
+                <dl className="e100-arm-specs">
+                  <div>
+                    <dt>8k chat memory</dt>
+                    <dd>{fmt(cache8k, 1, ' MB')}</dd>
+                  </div>
+                  <div>
+                    <dt>Exact ID @ 4k</dt>
+                    <dd>{uuid4k != null ? `${Math.round(uuid4k * 6)}/6 (${fmtPct(uuid4k, 0)})` : '—'}</dd>
+                  </div>
+                  <div>
+                    <dt>Buried facts @ 8k</dt>
+                    <dd>{fmtPct(niah8k, 1)}</dd>
+                  </div>
+                  <div>
+                    <dt>Test cost</dt>
+                    <dd>{arm.training.est_gpu_usd ? `$${arm.training.est_gpu_usd.toFixed(2)}` : '—'}</dd>
+                  </div>
+                </dl>
+              </article>
+            );
+          })}
+        </div>
 
-              <dl className="e100-arm-specs">
-                <div>
-                  <dt>Layers</dt>
-                  <dd>
-                    {arm.gdn_layers} GDN + {arm.attn_layers} Attn
-                  </dd>
-                </div>
-                <div>
-                  <dt>Positions</dt>
-                  <dd>{arm.pos_encoding}</dd>
-                </div>
-                <div>
-                  <dt>5090 Speed</dt>
-                  <dd>{(arm.tok_per_s_5090 / 1000).toFixed(0)}k tok/s · {arm.vram_gb} GB</dd>
-                </div>
-                <div>
-                  <dt>Wall / Cost</dt>
-                  <dd>
-                    {arm.training.wall_minutes ? `${arm.training.wall_minutes.toFixed(0)}m` : '—'} ·{' '}
-                    {arm.training.est_gpu_usd ? `$${arm.training.est_gpu_usd.toFixed(2)}` : '—'}
-                  </dd>
-                </div>
-                <div>
-                  <dt>Final Train Loss</dt>
-                  <dd>{fmt(arm.training.milestones['15.2k_final'], 4)}</dd>
-                </div>
-                <div>
-                  <dt>Held-Out PPL</dt>
-                  <dd>{fmt(arm.eval?.heldout_final.overall.ppl, 2)}</dd>
-                </div>
-              </dl>
-            </article>
-          );
-        })}
+        <div className="e100-bar-grid">
+          <BarRow
+            label="Memory needed for an 8,000-token chat"
+            sublabel="Smaller is better · matters hugely on laptops & phones"
+            arms={arms}
+            values={arms.map((a) => a.eval?.latency_and_memory['8192']?.total_cache_mb)}
+            maxVal={210}
+            formatVal={(v) => fmt(v, 1, ' MB')}
+            dir="low"
+          />
+          <BarRow
+            label="Finds a buried fact at 8,000 tokens (4× training length)"
+            sublabel="Higher is better · tested with zero long-context training"
+            arms={arms}
+            values={arms.map((a) => a.eval?.niah_bpb['niah/extrap/8192/recall'])}
+            maxVal={1.0}
+            formatVal={(v) => fmtPct(v, 1)}
+            dir="high"
+          />
+        </div>
       </section>
 
-      {/* Section Filter Tabs */}
-      <div className="e100-filter-bar" role="tablist" aria-label="Result sections">
-        {SECTIONS.filter((s) => s.id !== 'since' || DATA.followup).map((s) => (
-          <button
-            key={s.id}
-            type="button"
-            role="tab"
-            aria-selected={section === s.id}
-            className={`e100-filter-btn ${section === s.id ? 'active' : ''}`}
-            onClick={() => setSection(s.id)}
-          >
-            {s.label}
-          </button>
-        ))}
-      </div>
-
-      {show('since') && DATA.followup && <FollowupSection followup={DATA.followup} />}
-
-      {/* SECTION 1: SCALING & LOSS */}
-      {show('scaling') && (
-        <section className="e100-section">
+      {/* STEP 2: TRAINING RECIPE */}
+      {followup && (
+        <section className="e100-section" aria-labelledby="step-2">
           <div className="e100-section-head">
-            <h2>1 · Training Loss & Chinchilla Scaling Curves (2B → 20B)</h2>
+            <div className="e100-step-kicker">STEP 2 · TRAINING RECIPE</div>
+            <h2 id="step-2">Fixing how we train it (Arms 4 & 5)</h2>
             <p>
-              Steps 1,500 → 12,207 fitted to L(D) = L∞ + A·D⁻ᵅ, then lowered by each arm's measured loss drop over
-              steps 12,208 → 15,259. That drop was first published as a cooldown gain, but no cooldown ran, so treat the
-              projections as rough.
+              Once Arm 1 won the architecture race, we kept its exact design and fixed four training hygiene issues:
+              adding a gentle warm-up, resetting memory between unrelated documents so one text cannot bleed into the
+              next (<code>doc_mask</code>), adding a stability guardrail (<code>z-loss</code>), and training in cleaner
+              16-bit math instead of noisy 8-bit math. We ran that clean recipe with two optimizers:{' '}
+              <strong>Muon</strong> (Arm 4) and plain <strong>AdamW</strong> (Arm 5).
             </p>
           </div>
 
-          <ScalingChart arms={arms} />
-
-          <div className="e100-table-wrap">
-            <table className="e100-table">
-              <thead>
-                <tr>
-                  <th>Metric</th>
-                  {arms.map((a) => (
-                    <th key={a.key} style={{ color: a.color }}>
-                      {a.short}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                <MetricRow
-                  label="Step 1,000 train loss (200-step mean)"
-                  values={arms.map((a) => a.training.milestones['1k'])}
-                  formatVal={(v) => fmt(v, 4)}
-                  dir="low"
-                />
-                <MetricRow
-                  label="Step 12,207 train loss"
-                  values={arms.map((a) => a.training.milestones['12k_pre_cooldown'])}
-                  formatVal={(v) => fmt(v, 4)}
-                  dir="low"
-                />
-                <MetricRow
-                  label="Step 15,259 final train loss"
-                  values={arms.map((a) => a.training.milestones['15.2k_final'])}
-                  formatVal={(v) => fmt(v, 4)}
-                  dir="low"
-                />
-                <MetricRow
-                  label="Loss drop, step 12,207 → 15,259"
-                  note="Ordinary training: the learning rate only eased from 0.00070 to 0.00068"
-                  values={arms.map((a) => a.training.chinchilla_fit.wsd_cooldown_drop)}
-                  formatVal={(v) => fmt(v, 4)}
-                  dir="high"
-                />
-                <MetricRow
-                  label="Chinchilla scaling exponent α"
-                  note="Higher α = steeper loss improvement per token"
-                  values={arms.map((a) => a.training.chinchilla_fit.alpha)}
-                  formatVal={(v) => fmt(v, 4)}
-                  dir="high"
-                />
-                <MetricRow
-                  label="Projected loss at 5B tokens (rough)"
-                  values={arms.map((a) => a.training.chinchilla_fit.projections_with_wsd?.['5B']?.loss)}
-                  formatVal={(v) => fmt(v, 4)}
-                  dir="low"
-                />
-                <MetricRow
-                  label="Projected loss at 10B tokens (rough)"
-                  values={arms.map((a) => a.training.chinchilla_fit.projections_with_wsd?.['10B']?.loss)}
-                  formatVal={(v) => fmt(v, 4)}
-                  dir="low"
-                />
-                <MetricRow
-                  label="Projected loss at 20B tokens (rough)"
-                  values={arms.map((a) => a.training.chinchilla_fit.projections_with_wsd?.['20B']?.loss)}
-                  formatVal={(v) => fmt(v, 4)}
-                  dir="low"
-                />
-              </tbody>
-            </table>
+          <div className="e100-takeaway">
+            <strong>Result:</strong> Both Arms 4 and 5 cut error on tool questions by <strong>~8%</strong> compared to
+            Arm 1 and finished in a statistical tie with each other (under 1% apart). We picked{' '}
+            <strong>Arm 5 (AdamW)</strong> as our tie-breaker because it has fewer moving parts to tune, scored higher
+            on knowing when to call a tool (71.5% vs 65.0%), and lost slightly less quality when squeezed to 4-bit.
           </div>
 
-          <h3 className="e100-subhead">Unseen Held-Out Multi-Domain Perplexity Trajectory (zero training overlap)</h3>
-          <div className="e100-table-wrap">
-            <table className="e100-table">
-              <thead>
-                <tr>
-                  <th>Checkpoint / Domain</th>
-                  {arms.map((a) => (
-                    <th key={a.key} style={{ color: a.color }}>
-                      {a.short}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                <MetricRow
-                  label="step-5000 Overall PPL (~0.66B tok)"
-                  values={arms.map((a) => a.eval?.heldout_trajectory['step-5000']?.overall.ppl)}
-                  formatVal={(v) => fmt(v, 2)}
-                  dir="low"
-                />
-                <MetricRow
-                  label="step-10000 Overall PPL (~1.31B tok)"
-                  values={arms.map((a) => a.eval?.heldout_trajectory['step-10000']?.overall.ppl)}
-                  formatVal={(v) => fmt(v, 2)}
-                  dir="low"
-                />
-                <MetricRow
-                  label="step-12207 Overall PPL (~1.60B tok)"
-                  values={arms.map((a) => a.eval?.heldout_trajectory['step-12207']?.overall.ppl)}
-                  formatVal={(v) => fmt(v, 2)}
-                  dir="low"
-                />
-                <MetricRow
-                  label="step-15259 Final Overall PPL"
-                  values={arms.map((a) => a.eval?.heldout_final.overall.ppl)}
-                  formatVal={(v) => fmt(v, 2)}
-                  dir="low"
-                />
-                <MetricRow
-                  label="step-15259 Final Overall BPB"
-                  values={arms.map((a) => a.eval?.heldout_final.overall.bpb)}
-                  formatVal={(v) => fmt(v, 4)}
-                  dir="low"
-                />
-                <MetricRow
-                  label="Domain · General English PPL"
-                  values={arms.map((a) => a.eval?.heldout_final.english.ppl)}
-                  formatVal={(v) => fmt(v, 2)}
-                  dir="low"
-                />
-                <MetricRow
-                  label="Domain · Australian Civic / Legal PPL"
-                  values={arms.map((a) => a.eval?.heldout_final.australian.ppl)}
-                  formatVal={(v) => fmt(v, 2)}
-                  dir="low"
-                />
-                <MetricRow
-                  label="Domain · Code (Python / TS / SQL) PPL"
-                  values={arms.map((a) => a.eval?.heldout_final.code.ppl)}
-                  formatVal={(v) => fmt(v, 2)}
-                  dir="low"
-                />
-                <MetricRow
-                  label="Domain · Unseen MCP Tool Turns PPL"
-                  values={arms.map((a) => a.eval?.heldout_final.mcp_tools.ppl)}
-                  formatVal={(v) => fmt(v, 2)}
-                  dir="low"
-                />
-              </tbody>
-            </table>
-          </div>
+          {mainFiveArmTable && <DataTable table={mainFiveArmTable} />}
         </section>
       )}
 
-      {/* SECTION 2: LONG CONTEXT & MULTI-TURN MCP */}
-      {show('context') && (
-        <section className="e100-section">
+      {/* STEP 3: FALSE STALL & WEIGHT AVERAGING */}
+      {followup && (
+        <section className="e100-section" aria-labelledby="step-3">
           <div className="e100-section-head">
-            <h2>2 · Zero-Shot Long-Context Extrapolation (4k / 8k) & Multi-Turn MCP Recall</h2>
+            <div className="e100-step-kicker">STEP 3 · WHAT OUR FIRST BIG RUN TAUGHT US</div>
+            <h2 id="step-3">The “false stall” and why weight averaging changed everything</h2>
             <p>
-              Every arm was trained strictly at 2,048 tokens. These probes test whether a hull can survive 2×–4×
-              longer agentic tool chains zero-shot without losing exact UUIDs, parameters, or structured values.
+              Our first full training run looked like it had hit a wall around 28 billion tokens, so we paused it and
+              dug into the saves. What we found changed how we train every model from here on:
             </p>
           </div>
 
-          <div className="e100-bar-grid">
-            <BarRow
-              label="NIAH 2k In-Context Gain (bpb)"
-              sublabel="Trained context · higher is better"
-              arms={arms}
-              values={arms.map((a) => a.eval?.niah_bpb['niah/gain'])}
-              maxVal={3.5}
-              formatVal={(v) => fmt(v, 2)}
-            />
-            <BarRow
-              label="NIAH 4k Zero-Shot Extrapolation Gain (bpb)"
-              sublabel="2× training length"
-              arms={arms}
-              values={arms.map((a) => a.eval?.niah_bpb['niah/extrap/4096/gain'])}
-              maxVal={3.5}
-              formatVal={(v) => fmt(v, 2)}
-            />
-            <BarRow
-              label="NIAH 8k Zero-Shot Extrapolation Gain (bpb)"
-              sublabel="4× training length"
-              arms={arms}
-              values={arms.map((a) => a.eval?.niah_bpb['niah/extrap/8192/gain'])}
-              maxVal={3.5}
-              formatVal={(v) => fmt(v, 2)}
-            />
-            <BarRow
-              label="Multi-Turn MCP Exact-UUID Token Accuracy @ 2k"
-              sublabel="Exact deployment UUID after distractor tool calls"
-              arms={arms}
-              values={arms.map((a) => a.eval?.mcp_multiturn_uuid['2048']?.tok_exact)}
-              maxVal={1.0}
-              formatVal={(v) => fmtPct(v, 1)}
-            />
-            <BarRow
-              label="Multi-Turn MCP Exact-UUID Token Accuracy @ 4k"
-              sublabel="Zero-shot 2× context tool chain"
-              arms={arms}
-              values={arms.map((a) => a.eval?.mcp_multiturn_uuid['4096']?.tok_exact)}
-              maxVal={1.0}
-              formatVal={(v) => fmtPct(v, 1)}
-            />
-            <BarRow
-              label="256-Token Structured Induction Copy Exact"
-              sublabel="Verbatim span repeat probe"
-              arms={arms}
-              values={arms.map((a) => a.eval?.niah_bpb['copying/exact'])}
-              maxVal={1.0}
-              formatVal={(v) => fmtPct(v, 2)}
-            />
+          <ul className="e100-verdict-reasons e100-lesson-list">
+            <li>
+              <strong>Single saves were wobbling wildly:</strong> At a high learning rate, two saves just 100M tokens
+              apart differed by <strong>21%</strong> on tool error—making a slowly improving model look broken.
+            </li>
+            <li>
+              <strong>Averaging nearby saves erased the wobble for free:</strong> Blending recent snapshots together
+              (called <strong>EMA</strong>) matched the score of a full end-of-run cooldown without even stopping.
+            </li>
+            <li>
+              <strong>75B tokens was overkill for Stage 1:</strong> Even after smoothing out the wobble, text error fell
+              only 0.4% from 20.8B to 28.3B tokens. So we cut Stage 1 from 75B down to <strong>40B tokens</strong>,
+              locked all rules into Postgres so launches can’t drift, and restarted cleanly.
+            </li>
+          </ul>
+
+          {emaTable && <DataTable table={emaTable} />}
+        </section>
+      )}
+
+      {/* STEP 4: LEARNING RATE TEST AT 10B */}
+      {followup && lrTable && (
+        <section className="e100-section" aria-labelledby="step-4">
+          <div className="e100-section-head">
+            <div className="e100-step-kicker">STEP 4 · LEARNING SPEED CHECK AT 10B TOKENS</div>
+            <h2 id="step-4">Testing full speed vs half speed before going to 40B</h2>
+            <p>
+              Every test up to this point used the same learning rate (<code>0.0008</code>). When our clean restart hit
+              10 billion tokens, we paused and raced two short 1B-token copies from the same checkpoint: one at{' '}
+              <strong>full speed</strong> (<code>0.000784</code>) and one at <strong>half speed</strong> (
+              <code>0.000392</code>).
+            </p>
           </div>
 
-          <div className="e100-table-wrap">
-            <table className="e100-table">
-              <thead>
-                <tr>
-                  <th>Long-Context & Recall Metric</th>
-                  {arms.map((a) => (
-                    <th key={a.key} style={{ color: a.color }}>
-                      {a.short}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                <MetricRow
-                  label="NIAH 2k exact recall"
-                  values={arms.map((a) => a.eval?.niah_bpb['niah/recall'])}
-                  formatVal={(v) => fmtPct(v, 1)}
-                  dir="high"
-                />
-                <MetricRow
-                  label="NIAH 4k zero-shot exact recall"
-                  values={arms.map((a) => a.eval?.niah_bpb['niah/extrap/4096/recall'])}
-                  formatVal={(v) => fmtPct(v, 1)}
-                  dir="high"
-                />
-                <MetricRow
-                  label="NIAH 8k zero-shot exact recall"
-                  values={arms.map((a) => a.eval?.niah_bpb['niah/extrap/8192/recall'])}
-                  formatVal={(v) => fmtPct(v, 1)}
-                  dir="high"
-                />
-                <MetricRow
-                  label="MCP Multi-Turn Exact-UUID @ 2,048 tok"
-                  note="Share of 6 multi-turn tool chains with 100% exact deployment UUID"
-                  values={arms.map((a) => a.eval?.mcp_multiturn_uuid['2048']?.uuid_exact)}
-                  formatVal={(v) => fmtPct(v, 0)}
-                  dir="high"
-                />
-                <MetricRow
-                  label="MCP Multi-Turn UUID NLL @ 4,096 tok"
-                  note="Zero-shot 2× context tool chain · lower is better"
-                  values={arms.map((a) => a.eval?.mcp_multiturn_uuid['4096']?.nll)}
-                  formatVal={(v) => fmt(v, 3)}
-                  dir="low"
-                />
-              </tbody>
-            </table>
+          <p className="e100-since-status">
+            {followup.status} · updated {followup.updated}
+          </p>
+
+          <DataTable table={lrTable} hideTitle />
+
+          {followup.decision_point && (
+            <div className="e100-takeaway">
+              <strong>What we decided for Charter v6:</strong> Half speed edged out full speed on tool questions (2.9%
+              less error) and by 0.7% on unseen text (inside our 1% tie rule). That tells us full speed isn’t broken,
+              just noisy. So Ned Kelly resumes from her clean <strong>10B averaged checkpoint</strong> on a smooth
+              downward slope (<code>0.000784 → 0.00040</code>) to 40B tokens, then hands that calmer rate directly into
+              Stage 2.
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* TRANSPARENCY: MISTAKES & CORRECTIONS */}
+      {followup && followup.corrections.length > 0 && (
+        <section className="e100-section e100-honesty" aria-labelledby="honesty">
+          <div className="e100-section-head">
+            <div className="e100-step-kicker">FULL TRANSPARENCY</div>
+            <h2 id="honesty">Mistakes & corrections we made in public</h2>
+            <p>
+              Real model training is messy. Rather than quietly rewriting history when a bug shows up, we list every
+              error we caught and how it changed our engine:
+            </p>
           </div>
-          {/* Explicit clean 1k/2k/4k UUID summary strip */}
-          <div className="e100-uuid-strip">
-            {arms.map((a) => (
-              <div key={a.key} className="e100-uuid-card">
-                <div className="e100-uuid-arm" style={{ color: a.color }}>
-                  {a.short} · Multi-Turn UUID NLL / Exact
-                </div>
-                {a.eval ? (
-                  <div className="e100-uuid-vals">
-                    <span>
-                      <strong>1k:</strong> {fmtPct(a.eval.mcp_multiturn_uuid['1024']?.uuid_exact, 0)} exact (NLL{' '}
-                      {fmt(a.eval.mcp_multiturn_uuid['1024']?.nll, 2)})
-                    </span>
-                    <span>
-                      <strong>2k:</strong> {fmtPct(a.eval.mcp_multiturn_uuid['2048']?.uuid_exact, 0)} exact (NLL{' '}
-                      {fmt(a.eval.mcp_multiturn_uuid['2048']?.nll, 2)})
-                    </span>
-                    <span>
-                      <strong>4k:</strong> {fmtPct(a.eval.mcp_multiturn_uuid['4096']?.tok_exact, 1)} tok (NLL{' '}
-                      {fmt(a.eval.mcp_multiturn_uuid['4096']?.nll, 2)})
-                    </span>
-                  </div>
-                ) : (
-                  <div className="e100-uuid-vals">Scoring…</div>
-                )}
-              </div>
+          <ul className="e100-verdict-reasons">
+            {followup.corrections.map((c) => (
+              <li key={c}>{c}</li>
             ))}
-          </div>
+            <li>
+              Our first full flagship run accidentally launched without the agreed training settings. We paused it,
+              moved every charter rule into Postgres so launches are checked automatically before hiring GPUs, and
+              restarted cleanly from scratch.
+            </li>
+          </ul>
         </section>
       )}
 
-      {/* SECTION 3: INDUSTRY & AGENTIC BENCHMARKS */}
-      {show('benchmarks') && (
-        <section className="e100-section">
-          <div className="e100-section-head">
-            <h2>3 · Tool-Calling, Reasoning & Linguistic Benchmarks (Base Models · Pre-SFT)</h2>
-            <p>
-              Zero-shot base model scores immediately after 2.00B pretraining tokens (before SFT, RLVR, or tool-calling
-              post-training). Measures raw architectural aptitude for tool decisions, syntax, and abstention.
+      {/* NEWCOMER GLOSSARY */}
+      <section className="e100-section" aria-labelledby="glossary">
+        <div className="e100-section-head">
+          <div className="e100-step-kicker">NEW TO LLMs?</div>
+          <h2 id="glossary">Six terms, in plain English</h2>
+        </div>
+        <div className="e100-glossary-grid">
+          {GLOSSARY.map((item) => (
+            <div key={item.term} className="e100-glossary-card">
+              <div className="e100-glossary-term">{item.term}</div>
+              <p className="e100-glossary-def">{item.meaning}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* COLLAPSIBLE FULL LAB DATA (100% transparent, zero clutter by default) */}
+      <section className="e100-section" aria-labelledby="lab-data">
+        <div className="e100-section-head">
+          <div className="e100-step-kicker">SHOW YOUR WORK</div>
+          <h2 id="lab-data">Full lab tables, benchmarks & run IDs</h2>
+          <p>
+            Every raw measurement from the 5 arms, the paused flagship run, and the Apple Silicon / 4-bit checks is
+            kept open below if you want to verify the math yourself.
+          </p>
+        </div>
+
+        <details className="e100-drawer">
+          <summary>Training loss curves, recipe table & paused flagship trajectory</summary>
+          <div className="e100-drawer-body">
+            <ScalingChart arms={arms} />
+            {remainingTables.map((t) => (
+              <DataTable key={t.title} table={t} />
+            ))}
+            <h3 className="e100-subhead">Unseen held-out perplexity by domain (Arms 1–3, step 15,259)</h3>
+            <p className="e100-since-note">Lower is better. Zero overlap with the training pack.</p>
+            <div className="e100-table-wrap">
+              <table className="e100-table">
+                <thead>
+                  <tr>
+                    <th>Domain</th>
+                    {arms.map((a) => (
+                      <th key={a.key} style={{ color: a.color }}>
+                        {a.short}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <MetricRow
+                    label="Overall perplexity"
+                    values={arms.map((a) => a.eval?.heldout_final.overall.ppl)}
+                    formatVal={(v) => fmt(v, 2)}
+                    dir="low"
+                  />
+                  <MetricRow
+                    label="Overall error (bits per byte)"
+                    values={arms.map((a) => a.eval?.heldout_final.overall.bpb)}
+                    formatVal={(v) => fmt(v, 4)}
+                    dir="low"
+                  />
+                  <MetricRow
+                    label="General English PPL"
+                    values={arms.map((a) => a.eval?.heldout_final.english.ppl)}
+                    formatVal={(v) => fmt(v, 2)}
+                    dir="low"
+                  />
+                  <MetricRow
+                    label="Australian civic & legal PPL"
+                    values={arms.map((a) => a.eval?.heldout_final.australian.ppl)}
+                    formatVal={(v) => fmt(v, 2)}
+                    dir="low"
+                  />
+                  <MetricRow
+                    label="Code (Python / TS / SQL) PPL"
+                    values={arms.map((a) => a.eval?.heldout_final.code.ppl)}
+                    formatVal={(v) => fmt(v, 2)}
+                    dir="low"
+                  />
+                  <MetricRow
+                    label="Unseen MCP tool turns PPL"
+                    values={arms.map((a) => a.eval?.heldout_final.mcp_tools.ppl)}
+                    formatVal={(v) => fmt(v, 2)}
+                    dir="low"
+                  />
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <details className="e100-drawer">
+          <summary>Long-context recall, base benchmarks & Apple Silicon / 4-bit measurements</summary>
+          <div className="e100-drawer-body">
+            <h3 className="e100-subhead">Long-context & exact ID recall (Arms 1–3, trained at 2,048 tokens)</h3>
+            <div className="e100-table-wrap">
+              <table className="e100-table">
+                <thead>
+                  <tr>
+                    <th>Metric</th>
+                    {arms.map((a) => (
+                      <th key={a.key} style={{ color: a.color }}>
+                        {a.short}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <MetricRow
+                    label="Buried fact recall @ 2,048 tokens (trained length)"
+                    values={arms.map((a) => a.eval?.niah_bpb['niah/recall'])}
+                    formatVal={(v) => fmtPct(v, 1)}
+                    dir="high"
+                  />
+                  <MetricRow
+                    label="Buried fact recall @ 4,096 tokens (2× zero-shot)"
+                    values={arms.map((a) => a.eval?.niah_bpb['niah/extrap/4096/recall'])}
+                    formatVal={(v) => fmtPct(v, 1)}
+                    dir="high"
+                  />
+                  <MetricRow
+                    label="Buried fact recall @ 8,192 tokens (4× zero-shot)"
+                    values={arms.map((a) => a.eval?.niah_bpb['niah/extrap/8192/recall'])}
+                    formatVal={(v) => fmtPct(v, 1)}
+                    dir="high"
+                  />
+                  <MetricRow
+                    label="Exact multi-turn UUID @ 2,048 tokens (6 chains)"
+                    values={arms.map((a) => a.eval?.mcp_multiturn_uuid['2048']?.uuid_exact)}
+                    formatVal={(v) => fmtPct(v, 0)}
+                    dir="high"
+                  />
+                  <MetricRow
+                    label="Exact multi-turn UUID @ 4,096 tokens (6 chains)"
+                    values={arms.map((a) => a.eval?.mcp_multiturn_uuid['4096']?.uuid_exact)}
+                    formatVal={(v) => fmtPct(v, 0)}
+                    dir="high"
+                  />
+                </tbody>
+              </table>
+            </div>
+
+            <h3 className="e100-subhead">Early base-model benchmarks (Arms 1–3, pre-SFT)</h3>
+            <p className="e100-since-note">
+              When2Call and ARC-Easy gaps here are within noise; shown for completeness.
+            </p>
+            <div className="e100-table-wrap">
+              <table className="e100-table">
+                <thead>
+                  <tr>
+                    <th>Benchmark</th>
+                    {arms.map((a) => (
+                      <th key={a.key} style={{ color: a.color }}>
+                        {a.short}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <MetricRow
+                    label="BLiMP English grammar (3,350 pairs)"
+                    values={arms.map((a) => a.eval?.blimp['blimp/accuracy'])}
+                    formatVal={(v) => fmtPct(v, 2)}
+                    dir="high"
+                  />
+                  <MetricRow
+                    label="When2Call normalized accuracy (n=400)"
+                    values={arms.map((a) => a.eval?.when2call['when2call/acc_norm'])}
+                    formatVal={(v) => fmtPct(v, 2)}
+                    dir="high"
+                  />
+                  <MetricRow
+                    label="BFCL irrelevance abstention (n=25)"
+                    values={arms.map((a) => a.eval?.bfcl['bfcl/irrelevance/accuracy'])}
+                    formatVal={(v) => fmtPct(v, 1)}
+                    dir="high"
+                  />
+                  <MetricRow
+                    label="ARC-Easy science reasoning (n=200)"
+                    values={arms.map((a) => a.eval?.arc_ai2['arc_easy/accuracy'])}
+                    formatVal={(v) => fmtPct(v, 1)}
+                    dir="high"
+                  />
+                </tbody>
+              </table>
+            </div>
+
+            <h3 className="e100-subhead">Apple Silicon speed, chat memory & 4-bit compression (Arms 1–3)</h3>
+            <div className="e100-table-wrap">
+              <table className="e100-table">
+                <thead>
+                  <tr>
+                    <th>Metric</th>
+                    {arms.map((a) => (
+                      <th key={a.key} style={{ color: a.color }}>
+                        {a.short}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <MetricRow
+                    label="Chat cache RAM @ 2,048 tokens (FP16)"
+                    values={arms.map((a) => a.eval?.latency_and_memory['2048']?.total_cache_mb)}
+                    formatVal={(v) => fmt(v, 1, ' MB')}
+                    dir="low"
+                  />
+                  <MetricRow
+                    label="Chat cache RAM @ 8,192 tokens (FP16)"
+                    values={arms.map((a) => a.eval?.latency_and_memory['8192']?.total_cache_mb)}
+                    formatVal={(v) => fmt(v, 1, ' MB')}
+                    dir="low"
+                  />
+                  <MetricRow
+                    label="Apple Silicon prefill @ 8,192 tokens"
+                    values={arms.map((a) => a.eval?.latency_and_memory['8192']?.prefill_ms_median)}
+                    formatVal={(v) => fmt(v, 0, ' ms')}
+                    dir="low"
+                  />
+                  <MetricRow
+                    label="8-bit compression penalty (ΔPPL · lower is better)"
+                    values={arms.map((a) => a.eval?.quantization.int8_per_channel.delta_ppl)}
+                    formatVal={(v) => fmtSigned(v, 3)}
+                    dir="low"
+                  />
+                  <MetricRow
+                    label="4-bit compression penalty (ΔPPL · lower is better)"
+                    values={arms.map((a) => a.eval?.quantization.int4_group64.delta_ppl)}
+                    formatVal={(v) => fmtSigned(v, 3)}
+                    dir="low"
+                  />
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <details className="e100-drawer">
+          <summary>Exact run IDs, dataset pack & live database JSON</summary>
+          <div className="e100-drawer-body">
+            <div className="e100-prov-grid">
+              {arms.map((a) => (
+                <div key={a.key} className="e100-prov-item">
+                  <div className="e100-prov-arm" style={{ color: a.color }}>
+                    {ARM_PLAIN[a.key].name}
+                  </div>
+                  <code>run_id: {a.run_id}</code>
+                </div>
+              ))}
+              {followup?.runs.map((r) => (
+                <div key={r.run_id} className="e100-prov-item">
+                  <div className="e100-prov-arm">{r.short}</div>
+                  <code>run_id: {r.run_id}</code>
+                </div>
+              ))}
+            </div>
+            <div className="e100-prov-meta">
+              <span>
+                Screen ID: <code>{DATA.screen_id}</code>
+              </span>
+              <span>
+                Tokeniser SHA: <code>{DATA.protocol.tokeniser_sha}</code>
+              </span>
+              <span>
+                Pack: <code>{DATA.protocol.dataset_pack}</code>
+              </span>
+              <span>Eval hardware: {DATA.protocol.eval_hardware}</span>
+            </div>
+            <p className="e100-since-note">
+              Raw live payload:{' '}
+              <a href="/api/charter-screen/screen-20261215-mcp100m" className="e100-inline-link">
+                /api/charter-screen/screen-20261215-mcp100m
+              </a>
             </p>
           </div>
+        </details>
+      </section>
 
-          <div className="e100-table-wrap">
-            <table className="e100-table">
-              <thead>
-                <tr>
-                  <th>Benchmark / Metric</th>
-                  {arms.map((a) => (
-                    <th key={a.key} style={{ color: a.color }}>
-                      {a.short}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                <MetricRow
-                  label="BLiMP Linguistic Grammar (3,350 pairs)"
-                  note="Overall accuracy across 67 minimal-pair syntax/morphology phenomena"
-                  values={arms.map((a) => a.eval?.blimp['blimp/accuracy'])}
-                  formatVal={(v) => fmtPct(v, 2)}
-                  dir="high"
-                />
-                <MetricRow
-                  label="BLiMP Macro Terms"
-                  values={arms.map((a) => a.eval?.blimp['blimp/macro_terms'])}
-                  formatVal={(v) => fmtPct(v, 2)}
-                  dir="high"
-                />
-                <MetricRow
-                  label="When2Call Normalized Accuracy (n=400)"
-                  note="Deciding whether to call a tool, ask for info, or abstain"
-                  values={arms.map((a) => a.eval?.when2call['when2call/acc_norm'])}
-                  formatVal={(v) => fmtPct(v, 2)}
-                  dir="high"
-                />
-                <MetricRow
-                  label="When2Call Macro-F1"
-                  values={arms.map((a) => a.eval?.when2call['when2call/macro_f1'])}
-                  formatVal={(v) => fmtPct(v, 2)}
-                  dir="high"
-                />
-                <MetricRow
-                  label="When2Call Hallucination Rate"
-                  note="Lower is better"
-                  values={arms.map((a) => a.eval?.when2call['when2call/hallucination'])}
-                  formatVal={(v) => fmtPct(v, 2)}
-                  dir="low"
-                />
-                <MetricRow
-                  label="BFCL Irrelevance Abstention (n=25)"
-                  note="Refusing to invoke an irrelevant tool"
-                  values={arms.map((a) => a.eval?.bfcl['bfcl/irrelevance/accuracy'])}
-                  formatVal={(v) => fmtPct(v, 1)}
-                  dir="high"
-                />
-                <MetricRow
-                  label="BFCL Single-Turn Composite (n=100)"
-                  values={arms.map((a) => a.eval?.bfcl['bfcl/single_turn'])}
-                  formatVal={(v) => fmtPct(v, 1)}
-                  dir="high"
-                />
-                <MetricRow
-                  label="MCP <tool_call> Log-Prob Calibration Margin"
-                  note="log P(<tool_call> | should_call) − log P(<tool_call> | should_abstain)"
-                  values={arms.map((a) => a.eval?.mcp_grammar_calibration.tc_logp_margin)}
-                  formatVal={(v) => fmtSigned(v, 3)}
-                  dir="high"
-                />
-                <MetricRow
-                  label="MCP Grammar · Valid JSON Rate (pre-SFT)"
-                  values={arms.map((a) => a.eval?.mcp_grammar_calibration.valid_json_rate)}
-                  formatVal={(v) => fmtPct(v, 0)}
-                  dir="high"
-                />
-                <MetricRow
-                  label="MCP Grammar · Abstention Restraint Rate"
-                  values={arms.map((a) => a.eval?.mcp_grammar_calibration.abstain_restraint_rate)}
-                  formatVal={(v) => fmtPct(v, 0)}
-                  dir="high"
-                />
-                <MetricRow
-                  label="ARC-Easy Science Reasoning (n=200)"
-                  values={arms.map((a) => a.eval?.arc_ai2['arc_easy/accuracy'])}
-                  formatVal={(v) => fmtPct(v, 1)}
-                  dir="high"
-                />
-                <MetricRow
-                  label="ARC-Challenge Science Reasoning (n=200)"
-                  values={arms.map((a) => a.eval?.arc_ai2['arc_challenge/accuracy'])}
-                  formatVal={(v) => fmtPct(v, 1)}
-                  dir="high"
-                />
-              </tbody>
-            </table>
-          </div>
-        </section>
-      )}
-
-      {/* SECTION 4: EDGE DEPLOYMENT & QUANTIZATION */}
-      {show('edge') && (
-        <section className="e100-section">
-          <div className="e100-section-head">
-            <h2>4 · Edge Deployment Physics (Apple Silicon MPS & INT8 / INT4 Quantization)</h2>
-            <p>
-              A flagship 100M MCP agent lives on laptops, phones, and local desktops. Measured Apple Silicon MPS
-              prefill latency, analytical FP16 KV + GDN state memory, and weight-only quantization resilience.
-            </p>
-          </div>
-
-          <div className="e100-bar-grid">
-            <BarRow
-              label="Total KV + Recurrent State RAM @ 8,192 Context (MB)"
-              sublabel="Lower is better · FP16 cache footprint"
-              arms={arms}
-              values={arms.map((a) => a.eval?.latency_and_memory['8192']?.total_cache_mb)}
-              maxVal={210}
-              formatVal={(v) => fmt(v, 1, ' MB')}
-              dir="low"
-            />
-            <BarRow
-              label="Apple Silicon MPS Prefill Latency @ 8,192 Context (ms)"
-              sublabel="Lower is better · median of 3 runs"
-              arms={arms}
-              values={arms.map((a) => a.eval?.latency_and_memory['8192']?.prefill_ms_median)}
-              maxVal={1800}
-              formatVal={(v) => fmt(v, 0, ' ms')}
-              dir="low"
-            />
-            <BarRow
-              label="INT4 Group-64 Quantization Degradation (ΔPPL)"
-              sublabel="Lower is better · held-out PPL increase vs BF16"
-              arms={arms}
-              values={arms.map((a) => a.eval?.quantization.int4_group64.delta_ppl)}
-              maxVal={2.2}
-              formatVal={(v) => fmtSigned(v, 3)}
-              dir="low"
-            />
-          </div>
-
-          <div className="e100-table-wrap">
-            <table className="e100-table">
-              <thead>
-                <tr>
-                  <th>Edge Metric</th>
-                  {arms.map((a) => (
-                    <th key={a.key} style={{ color: a.color }}>
-                      {a.short}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                <MetricRow
-                  label="MPS Prefill @ 512 tokens"
-                  values={arms.map((a) => a.eval?.latency_and_memory['512']?.prefill_ms_median)}
-                  formatVal={(v) => fmt(v, 1, ' ms')}
-                  dir="low"
-                />
-                <MetricRow
-                  label="MPS Prefill @ 2,048 tokens"
-                  values={arms.map((a) => a.eval?.latency_and_memory['2048']?.prefill_ms_median)}
-                  formatVal={(v) => fmt(v, 1, ' ms')}
-                  dir="low"
-                />
-                <MetricRow
-                  label="MPS Prefill @ 4,096 tokens"
-                  values={arms.map((a) => a.eval?.latency_and_memory['4096']?.prefill_ms_median)}
-                  formatVal={(v) => fmt(v, 1, ' ms')}
-                  dir="low"
-                />
-                <MetricRow
-                  label="MPS Prefill @ 8,192 tokens"
-                  values={arms.map((a) => a.eval?.latency_and_memory['8192']?.prefill_ms_median)}
-                  formatVal={(v) => fmt(v, 1, ' ms')}
-                  dir="low"
-                />
-                <MetricRow
-                  label="MPS Throughput @ 8,192 tokens"
-                  values={arms.map((a) => a.eval?.latency_and_memory['8192']?.prefill_tok_s)}
-                  formatVal={(v) => (v != null ? `${Math.round(v).toLocaleString()} tok/s` : '—')}
-                  dir="high"
-                />
-                <MetricRow
-                  label="KV + State RAM @ 2,048 tokens (FP16)"
-                  values={arms.map((a) => a.eval?.latency_and_memory['2048']?.total_cache_mb)}
-                  formatVal={(v) => fmt(v, 1, ' MB')}
-                  dir="low"
-                />
-                <MetricRow
-                  label="KV + State RAM @ 8,192 tokens (FP16)"
-                  values={arms.map((a) => a.eval?.latency_and_memory['8192']?.total_cache_mb)}
-                  formatVal={(v) => fmt(v, 1, ' MB')}
-                  dir="low"
-                />
-                <MetricRow
-                  label="INT8 Per-Channel Quantization ΔPPL"
-                  values={arms.map((a) => a.eval?.quantization.int8_per_channel.delta_ppl)}
-                  formatVal={(v) => fmtSigned(v, 3)}
-                  dir="low"
-                />
-                <MetricRow
-                  label="INT4 Group-64 Quantization ΔPPL"
-                  values={arms.map((a) => a.eval?.quantization.int4_group64.delta_ppl)}
-                  formatVal={(v) => fmtSigned(v, 3)}
-                  dir="low"
-                />
-              </tbody>
-            </table>
-          </div>
-        </section>
-      )}
-
-      {/* Reproducibility & Provenance */}
+      {/* Next Actions */}
       <footer className="e100-prov">
-        <h3>Provenance & Reproducibility</h3>
-        <div className="e100-prov-grid">
-          {arms.map((a) => (
-            <div key={a.key} className="e100-prov-item">
-              <div className="e100-prov-arm" style={{ color: a.color }}>
-                {a.short}
-              </div>
-              <code>run_id: {a.run_id}</code>
-              <code>checkpoints: step-5000, 10000, 12207, 15000, 15259</code>
-            </div>
-          ))}
-          {DATA.followup?.runs.map((r) => (
-            <div key={r.run_id} className="e100-prov-item">
-              <div className="e100-prov-arm">{r.short}</div>
-              <code>run_id: {r.run_id}</code>
-            </div>
-          ))}
-        </div>
-        <div className="e100-prov-meta">
-          <span>Tokeniser SHA: <code>{DATA.protocol.tokeniser_sha}</code></span>
-          <span>Pack: <code>{DATA.protocol.dataset_pack}</code></span>
-          <span>Eval harness: {DATA.protocol.eval_hardware}</span>
-        </div>
+        <h3>Read the full blueprint or run your own test</h3>
+        <p className="e100-since-note">
+          Everything we learned here feeds straight into Charter v6 for Ned Kelly 100M—and you can run the exact same
+          kind of capped practice race for your own model in The Factory.
+        </p>
         <div className="e100-actions">
-          <a href="/factory/scratch" className="e100-btn primary">
-            Configure Flagship 100M Pretrain →
+          <a href="/factory/models/ned-kelly" className="e100-btn primary">
+            Read Ned Kelly’s full spec →
           </a>
           <a href="/factory/scratch#screen" className="e100-btn">
             Run your own bake-off →
@@ -1203,6 +1042,6 @@ function Experiment100mResultsView({ DATA }: { DATA: Experiment100mPayload }) {
 
 export default function Experiment100mResults() {
   const { data } = useApi<Experiment100mPayload>('/api/charter-screen/screen-20261215-mcp100m', 300000);
-  if (!data) return <div className="e100-root">Loading the 100M Pre-Flight Hull Screen…</div>;
+  if (!data) return <div className="e100-root">Loading Ned Kelly’s bake-off results…</div>;
   return <Experiment100mResultsView DATA={data} />;
 }

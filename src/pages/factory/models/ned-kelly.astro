@@ -1,7 +1,7 @@
 ---
-// Ned Kelly 100M (/factory/models/ned-kelly), 18 December 2026: the flagship's own page under the Factory's Models tab.
-// The body is the spec post, "A Small Boat for a Very Big Ocean" (field notes, 17 December), ported whole with its
-// own reading style (styles/field-notes.css, scoped to .fn); the strip above it says where she is now.
+// Ned Kelly 100M (/factory/models/ned-kelly), updated 20 December 2026 (Charter v6): the flagship's own page under
+// the Factory's Models tab. The body is the spec post, "A Small Boat for a Very Big Ocean" (field notes, updated for
+// Charter v6), with its own reading style (styles/field-notes.css, scoped to .fn); the strip above says where she is now.
 import Layout from '../../../layouts/Layout.astro';
 import FactoryModes from '../../../components/FactoryModes.astro';
 import ModelSubTabs from '../../../components/ModelSubTabs.astro';
@@ -16,7 +16,7 @@ const claimManifest = manifest as { launch_id: string | null; charter?: string; 
 <Layout
   carved
   title="Ned Kelly 100M — Models — The Factory — Nothing Up"
-  description="Inside the Nothing Up 100M flagship spec: a 100-million-parameter MCP tool caller trained on 100 billion tokens, built to fit in 60 MB and run in a browser or on a phone."
+  description="Inside the Nothing Up 100M flagship spec (Charter v6): a 100-million-parameter MCP tool caller trained on 65 billion tokens, built to fit in ~60 MB and run in a browser or on a phone."
   image="/field-notes/ned-kelly-100m/01-hero-pocket-operator.webp"
   ogType="article"
 >
@@ -30,8 +30,8 @@ const claimManifest = manifest as { launch_id: string | null; charter?: string; 
         <span>103,093,157 parameters · built to call MCP tools</span>
       </div>
       <dl class="nk-facts">
-        <div><dt>Status</dt><dd>In pre-training, Stage 1</dd></div>
-        <div><dt>Progress</dt><dd>20.8B of 100B tokens <small>(18 Dec)</small></dd></div>
+        <div><dt>Status</dt><dd>In pre-training, Stage 1 <small>(Charter v6)</small></dd></div>
+        <div><dt>Progress</dt><dd>10.0B of 65B tokens <small>(20 Dec)</small></dd></div>
         <div><dt>Release</dt><dd>After the nine-check gate</dd></div>
       </dl>
       <nav class="nk-links" aria-label="Ned Kelly elsewhere">

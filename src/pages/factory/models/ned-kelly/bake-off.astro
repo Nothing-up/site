@@ -11,7 +11,7 @@ import Experiment100mResults from '../../../../components/islands/Experiment100m
 <Layout
   carved
   title="The bake-off — Ned Kelly 100M — Models — The Factory — Nothing Up"
-  description="Controlled 3-arm architecture bake-off at 2.00B identical tokens comparing 4:1 GDN, 3:1 GDN, and Pure GQA across 10 evaluation suites and Chinchilla scaling curves before training the flagship Nothing Up 100M MCP model, plus the follow-up test of Muon against AdamW."
+  description="Plain-English lab notebook of the cheap ~$3 practice races we ran to choose Ned Kelly 100M's architecture, training recipe, and learning rate—including every mistake we caught along the way."
 >
   <FactoryModes current="models" />
   <ModelSubTabs current="bake-off" />
@@ -536,5 +536,110 @@ import Experiment100mResults from '../../../../components/islands/Experiment100m
   .e100-btn.primary:hover {
     background: #dbb55e;
     color: #0b0a09;
+  }
+  .e100-step-kicker {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #c9a24a;
+    margin-bottom: 6px;
+  }
+  .e100-callout {
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-left: 3px solid #c9a24a;
+    background: rgba(11, 10, 9, 0.55);
+    font-size: 13px;
+    line-height: 1.55;
+    color: #d8c8a8;
+  }
+  .e100-takeaway {
+    margin: 0 0 18px;
+    padding: 13px 16px;
+    border: 1px solid rgba(201, 162, 74, 0.3);
+    background: rgba(201, 162, 74, 0.06);
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #ede2cc;
+  }
+  .e100-lesson-list {
+    margin-bottom: 18px;
+  }
+  .e100-honesty {
+    padding: 20px 22px;
+    border: 1px solid rgba(201, 162, 74, 0.28);
+    background: rgba(201, 162, 74, 0.04);
+  }
+  .e100-glossary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  .e100-glossary-card {
+    padding: 14px 16px;
+    border: 1px solid rgba(201, 162, 74, 0.18);
+    background: rgba(13, 12, 10, 0.92);
+  }
+  .e100-glossary-term {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #c9a24a;
+    margin-bottom: 6px;
+  }
+  .e100-glossary-def {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #d8c8a8;
+  }
+  .e100-drawer {
+    margin-bottom: 12px;
+    border: 1px solid rgba(201, 162, 74, 0.22);
+    background: rgba(13, 12, 10, 0.92);
+  }
+  .e100-drawer summary {
+    padding: 13px 16px;
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #fff8ec;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .e100-drawer summary::-webkit-details-marker {
+    display: none;
+  }
+  .e100-drawer summary::after {
+    content: '+';
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 16px;
+    color: #c9a24a;
+  }
+  .e100-drawer[open] summary::after {
+    content: '−';
+  }
+  .e100-drawer[open] summary {
+    border-bottom: 1px solid rgba(201, 162, 74, 0.16);
+  }
+  .e100-drawer-body {
+    padding: 16px;
+  }
+  .e100-table-block {
+    margin-bottom: 18px;
+  }
+  .e100-inline-link {
+    color: #c9a24a;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .e100-root code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.9em;
+    color: #f4ead6;
   }
 </style>
