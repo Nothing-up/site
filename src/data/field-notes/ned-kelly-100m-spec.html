@@ -1,13 +1,13 @@
 <header class="hero-header">
-    <div class="kicker">A Complete Layperson’s Guide to Building Sovereign Pocket AI</div>
+    <div class="kicker">A Plain-English Field Manual for Sovereign Pocket AI</div>
     <h1>A Small Boat for a Very Big Ocean</h1>
     <p class="deck">
-      How we are building Ned Kelly, a 100-million-parameter AI made to fit in 60 megabytes and run right inside your phone or browser, to read the instructions on every tool, and—most miraculously of all—to know when to keep its mouth shut.
+      How we are building Ned Kelly—a 103.1-million-parameter model forged to fit in roughly 60–65 megabytes inside your browser or phone, read the manual on every connected tool, and practise the rarest virtue in artificial intelligence: keeping quiet when none of the tools apply.
     </p>
     <div class="byline">
       <span><strong>Nothing Up Engineering</strong></span>
-      <span>17 December 2026 · Updated 20 December 2026</span>
-      <span>Charter: <code>100m · v6</code> (enforced in Postgres)</span>
+      <span>17 December 2026 · Rewritten 20 December 2026</span>
+      <span>Charter: <code>100m · v8</code> (enforced in Postgres)</span>
       <span>Reading time: ~11 minutes</span>
     </div>
   </header>
@@ -17,75 +17,68 @@
       <img src="/field-notes/ned-kelly-100m/01-hero-pocket-operator.webp" width="1600" height="900" decoding="async" alt="Ink noir panel: on a captain's chart table under a candle lantern, an open brass pocket chronometer projects glowing tool symbols (compass, key, quill, lens, scales) while, through the stern window, a towering lit galleon sits on the night sea beneath an orbital ring." />
     </div>
     <figcaption>
-      <strong>Figure 1 · The Pocket Operator</strong> While frontier AI drifts further offshore in warehouse-sized data centres, our 100M flagship is built to live right beside you—about the file size of a short phone video, wired directly to real-world tools.
+      <strong>Figure 1 · The Pocket Operator</strong> While frontier AI migrates offshore into megawatt cathedrals, Ned Kelly is sized to live inside a browser tab—about the footprint of a short phone clip, wired straight to real tools and bound to verifiable receipts.
     </figcaption>
   </figure>
 
-  <section class="stats-strip" aria-label="Flagship 100M vital statistics">
+  <section class="stats-strip" aria-label="Charter v8 structural invariants">
     <div class="stat-card">
-      <div class="stat-value">~60 MB</div>
-      <div class="stat-label">Final Pocket Size</div>
-      <div class="stat-sub">The goal at release: local in WebGPU or on your phone, no cloud bill.</div>
+      <div class="stat-value">4:1 Hybrid</div>
+      <div class="stat-label">25-Layer Hull</div>
+      <div class="stat-sub">20 constant-memory Gated DeltaNet floors + 5 NoPE GQA lookouts (42.7 MB at 8k).</div>
     </div>
     <div class="stat-card sage">
       <div class="stat-value">65 Billion</div>
       <div class="stat-label">Training Tokens</div>
-      <div class="stat-sub">650 tokens per parameter—over 30× the classic Chinchilla rule.</div>
+      <div class="stat-sub">~650 tokens per parameter (>30× Chinchilla), 100% commercial-clean provenance.</div>
     </div>
     <div class="stat-card navy">
-      <div class="stat-value">4:1 Hybrid</div>
-      <div class="stat-label">25-Layer Brain</div>
-      <div class="stat-sub">20 fast sticky-note floors + 5 photographic lookout towers.</div>
+      <div class="stat-value">Top-100 MCP</div>
+      <div class="stat-label">Stage 4 v2 + Grammar</div>
+      <div class="stat-sub">Trained on 100 real server schemas and guarded in-browser by a &lt;0.5 ms JSON mask.</div>
     </div>
     <div class="stat-card terracotta">
-      <div class="stat-value">~$120</div>
-      <div class="stat-label">Total GPU Bill</div>
-      <div class="stat-sub">Full 4-stage pretraining + post-training on 4× RTX 5090 cloud bids.</div>
+      <div class="stat-value">~$120 Spot</div>
+      <div class="stat-label">Right-Sized Fleet</div>
+      <div class="stat-sub">4× / 2× / 1× / 2× RTX 5090 stages under $475 hard Postgres spend caps.</div>
     </div>
   </section>
 
   <article class="prose">
     <p class="dropcap">
-      If you wander into the world of artificial intelligence right now, you will quickly get the impression that the only respectable way to answer a simple question—say, “Do I have a dentist appointment on Thursday?”—is to fire a laser beam of electricity through a windowless warehouse in Nevada the size of six Costco superstores. The modern frontier AI model is a marvellous piece of engineering, in much the same way that an aircraft carrier is a marvellous piece of engineering. It is dazzling, ferociously expensive, and utterly absurd to take down to the corner shop for a pint of milk.
+      The prevailing doctrine in artificial intelligence holds that the proper way to discover whether you have a dentist appointment on Thursday is to route your calendar through a windowless cathedral in Nevada consuming the municipal electricity of a medium-sized town. This is undeniably impressive engineering, in the same sense that the Grand Academy of Lagado’s project for extracting sunbeams from cucumbers was impressive engineering—and roughly as proportionate as sailing an aircraft carrier down to the corner shop for a litre of milk.
     </p>
 
     <p>
-      For the past several weeks, we at <a href="/">Nothing Up</a> have been quietly planning the exact opposite: a tiny, nimble, sovereign AI model—we call her <strong>Ned Kelly</strong>—with just <strong>100 million parameters</strong>. To give you some sense of scale, today’s famous cloud models boast hundreds of billions—even trillions—of parameters. Asking a 100-million-parameter model to compete in the modern world sounds a bit like entering a wooden dinghy in the America’s Cup. And yet, once compressed into its final four-bit travel coat, our little model will weigh roughly <strong>60 megabytes</strong>. That will be smaller than a three-minute video of your nephew blowing out his birthday candles, and small enough to live permanently inside your web browser or mobile phone—working offline, instantaneously, for free, without sending a single word of your private life to anybody else’s server.
+      At <a href="/">Nothing Up</a>, we have chosen the opposite heresy. We are building <strong>Ned Kelly</strong>: a sovereign, open-licence model of <strong>103,093,157 training parameters</strong> (roughly 98.3 million active inference parameters once the training-only prediction head is stripped at release). Naming a nimble pocket vessel after a nineteenth-century Australian bushranger who hammered scrap ploughshares into homemade armour to face an imperial constabulary is not accidental. Once compressed into her four-bit coat, Ned weighs roughly <strong>60–65 megabytes</strong>—smaller than a three-minute video on your phone—and runs locally inside a web browser or handset, offline, for zero cloud rent, without shipping a syllable of your private life to somebody else’s ledger.
     </p>
 
     <p>
-      The catch, of course, is that a brain that small cannot possibly memorise the complete works of William Shakespeare, every postcode in Yorkshire, and the exact melting point of tungsten. Nor should it try. Instead, we are building it to be the world’s sharpest <strong>MCP operator</strong>. The <a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">Model Context Protocol (MCP)</a> is essentially the universal electrical wall-plug of modern AI. It lets a model inspect a clean menu of tools—a calculator, a calendar, a search engine, a database, a browser—and politely ask those tools to do the heavy lifting. You do not need to carry the entire encyclopaedia in your skull if you know how to open a drawer, read the label, use the right instrument, and—crucially—say “I don’t have a tool for that” instead of wildly making something up.
+      The trade-off is obvious and welcome. A brain of 100 million parameters cannot memorise every postcode in Victoria, the complete statutes of New South Wales, and the melting point of tungsten. Nor should it attempt to. An encyclopaedia that hallucinates page numbers is worse than an empty shelf. Instead, Ned is built as a dedicated <strong>MCP operator</strong>. The <a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">Model Context Protocol (MCP)</a> is the universal wall socket of modern software: it hands a model a typed menu of real tools—a calculator, a calendar, a documentation index, a browser, a database—and asks it to operate them cleanly. You do not need the world stored inside your skull if you can open the right drawer, read the label, pass valid arguments, and state plainly that no tool exists when asked to perform miracles.
     </p>
 
     <p>
-      This is the story—translated out of impenetrable machine-learning gibberish and into ordinary human English, with links to every paper, dataset wing, and open repository along the way—of the exact <strong>Charter v6</strong> blueprint we have tested, tightened, and locked in Postgres to build it.
+      Every figure in this specification belongs to <strong>Charter v8</strong>, locked in Postgres rather than whispered into a slide deck. Where the live status bar above shows a green lantern or verified receipt, the trainer itself attested the setting; where a lantern is still dark, the boat has not yet earned her clearance.
     </p>
 
     <!-- CHAPTER 1 -->
     <h2>
-      <span class="chapter-num">Chapter I · Sea Trials in a Bathtub</span>
-      Why We Raced Five Boats Before Crossing the Atlantic
+      <span class="chapter-num">Chapter I · Three Cheap Proofs Before Leaving Port</span>
+      The $8.47 Hull Trial, the Humbling Audit, and the Learning-Rate Duel
     </h2>
 
     <p>
-      One of the most reliable ways to lose a great deal of money in computing is to fall in love with an elegant theory on a whiteboard and immediately spend hundreds of hours training a giant model on it, only to discover on Tuesday morning that it has the short-term memory of a concussed goldfish. Before we committed to a full pretraining voyage, we spent <strong>$8.47</strong> running a controlled three-way architecture sea trial, followed by two recipe follow-up arms and a learning-rate duel (you can inspect every chart live on our <a href="/factory/models/ned-kelly/bake-off">100M Bake-Off page</a>).
+      The fastest way to burn a research grant is to fall in love with an architecture on a whiteboard, rent a fleet of GPUs for a month, and discover on the second Tuesday that the resulting model forgets its own prompt after two paragraphs. Before committing Ned Kelly to a 65-billion-token crossing, we ran three cheap, controlled trials—every curve of which remains open to public inspection on the <a href="/factory/models/ned-kelly/bake-off">100M Bake-Off report</a>.
     </p>
 
+    <h3>1. The Hull ($8.47, Arms 1–3)</h3>
     <p>
-      We built three competing 100-million-parameter “hulls,” fed all three the exact same <strong>2.00 billion tokens</strong> in the exact same order (same random seed, same custom 32,768-piece dictionary, same NVIDIA RTX 5090 cards), and then put them through ten brutally thorough exams. The three contenders represented three genuinely different philosophies of how an AI brain should remember what you told it five minutes ago:
+      We built three competing 100-million-parameter hulls, fed each the exact same <strong>2.00 billion tokens</strong> in the exact same order (seed 42, the same 32,768-piece Byte-BPE dictionary, identical NVIDIA RTX 5090 cards), and subjected all three to ten exams:
     </p>
-
-    <p>
-      <strong>Arm 3 (Pure Transformer / GQA)</strong> was the grand old battleship—the classic architecture behind almost every famous AI of the last eight years. Its great flaw is a delightfully human one: every single time you add a new word to the conversation, it feels compelled to re-read every previous word in its diary from page one. It works wonderfully for short chats, but give it a long, messy list of twenty tool manuals and it gets slower, heavier, and—at this compact size—astonishingly forgetful.
-    </p>
-
-    <p>
-      <strong>Arm 1 (4:1 Gated DeltaNet + NoPE, 25 layers)</strong> and <strong>Arm 2 (3:1 Gated DeltaNet + NoPE, 24 layers)</strong> were nimble new hybrids. Imagine a tall coastal lighthouse workshop with twenty-five floors. In Arm 1, four out of every five floors are run by extraordinarily tidy clerks using <a href="https://arxiv.org/abs/2412.06464" target="_blank" rel="noopener">Gated DeltaNet</a> (Yang et al., 2024). Instead of hoarding every scrap of paper ever handed to them, these clerks maintain one compact, constantly updated brass ledger—and thanks to a clever switch called <code>allow_neg_eigval</code>, grounded in <a href="https://arxiv.org/abs/2411.12537" target="_blank" rel="noopener">Grazzi &amp; Siems et al. (2024)</a>, they are even allowed to flip signs and overwrite an old entry cleanly when facts change mid-conversation.
-    </p>
-
-    <p>
-      Then, every fifth floor (floors 5, 10, 15, 20, and 25), you step out onto a sunlit panoramic glass lookout tower—a classic attention layer with <a href="https://arxiv.org/abs/2305.19466" target="_blank" rel="noopener">NoPE (No Positional Encoding)</a> so it suffers zero rigid distance blinders at 8,192 words, hardened with <a href="https://arxiv.org/abs/2505.06708" target="_blank" rel="noopener">Qwen’s Gated Attention</a> (NeurIPS 2025 Oral) to eliminate “attention sinks” where small models otherwise dump all their focus onto the very first word of a page.
-    </p>
+    <ul>
+      <li><strong>Arm 3 (Pure Transformer / GQA, 25 layers):</strong> The classic battleship behind nearly every famous cloud model. Whenever a new token arrives, it re-reads its entire diary from page one. At 100M scale with twenty tool schemas in context, its memory cache balloons to <strong>200.0 MB</strong> and its long-range recall collapses.</li>
+      <li><strong>Arm 1 (4:1 Gated DeltaNet + NoPE, 25 layers)</strong> and <strong>Arm 2 (3:1 Gated DeltaNet + NoPE, 24 layers):</strong> Hybrid hulls. Imagine a twenty-five-storey coastal lighthouse. In Arm 1, four floors in every five are staffed by methodical clerks running <a href="https://arxiv.org/abs/2412.06464" target="_blank" rel="noopener">Gated DeltaNet</a> (Yang et al., 2024): instead of hoarding every scrap of paper ever passed through the door, they keep a fixed-size brass ledger—and with <code>allow_neg_eigval</code> (<a href="https://arxiv.org/abs/2411.12537" target="_blank" rel="noopener">Grazzi &amp; Siems et al., 2024</a>), they can flip signs to erase and overwrite stale facts mid-conversation. Every fifth floor (layers 5, 10, 15, 20, and 25) opens onto a glass lookout tower—full attention with <a href="https://arxiv.org/abs/2305.19466" target="_blank" rel="noopener">NoPE (No Positional Encoding)</a> to avoid brittle distance ceilings, stabilised by <a href="https://arxiv.org/abs/2505.06708" target="_blank" rel="noopener">Qwen’s Gated Attention</a> (NeurIPS 2025 Oral) so small heads cannot dump their weight onto “attention sink” tokens.</li>
+    </ul>
   </article>
 
   <figure class="wide-figure">
@@ -93,7 +86,7 @@
       <img src="/field-notes/ned-kelly-100m/02-hull-4to1-tower.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Ink noir cutaway of a cliff-top lighthouse at night: floor after floor of clerks writing by candlelight, broken at regular intervals by glass lookout decks with brass telescopes, the lamp's beam at the summit and an orbital ring arching overhead." />
     </div>
     <figcaption>
-      <strong>Figure 2 · The 4:1 Hybrid Hull</strong> Twenty fast constant-memory floors (<a href="https://arxiv.org/abs/2412.06464" target="_blank" rel="noopener">Gated DeltaNet</a>) keep a clean running summary without bloating RAM, while five panoramic lookout decks (<a href="https://arxiv.org/abs/2305.19466" target="_blank" rel="noopener">NoPE</a> + <a href="https://arxiv.org/abs/2505.06708" target="_blank" rel="noopener">Gated GQA</a>) preserve crystal-clear recall across 8,192 tokens.
+      <strong>Figure 2 · The 4:1 Hybrid Hull</strong> Twenty constant-memory <a href="https://arxiv.org/abs/2412.06464" target="_blank" rel="noopener">Gated DeltaNet</a> floors keep a tidy running ledger without bloating RAM, punctuated by five <a href="https://arxiv.org/abs/2305.19466" target="_blank" rel="noopener">NoPE</a> + <a href="https://arxiv.org/abs/2505.06708" target="_blank" rel="noopener">Gated GQA</a> lookout decks for exact recall across 8,192 tokens.
     </figcaption>
   </figure>
 
@@ -101,7 +94,7 @@
   <section class="diagram-card" aria-label="25-layer 4:1 architecture stack">
     <div class="diagram-header">
       <h4>Inside the Winning Hull: <span data-claim="layers" data-value="25">25 Layers</span> in Five Rhythmic Stacks</h4>
-      <span>Arm 1 · 98.3M Active Parameters · 42.7 MB 8k Memory</span>
+      <span>Arm 1 · 103.1M Training / ~98.3M Active Release Params · 42.7 MB 8k Cache</span>
     </div>
     <div class="layer-grid">
       <div class="stack-block">
@@ -146,28 +139,27 @@
       </div>
     </div>
     <div class="legend-row">
-      <span><span class="swatch" style="background: var(--sage-soft); border: 1px solid var(--sage);"></span><strong>20 Gated DeltaNet Floors</strong> — constant memory, can erase/update facts (<code>allow_neg_eigval</code>)</span>
-      <span><span class="swatch" style="background: var(--gold-soft); border: 1px solid var(--gold);"></span><strong>5 NoPE GQA Lookout Towers</strong> — photographic recall to 8k+ with <code><span data-claim="qk_norm" data-value="true">QK-Norm</span></code>, <code><span data-claim="attention_gate" data-value="softplus">Softplus Gate</span></code> &amp; <code><span data-claim="value_residual" data-value="true">Value Residual</span></code></span>
+      <span><span class="swatch" style="background: var(--sage-soft); border: 1px solid var(--sage);"></span><strong>20 Gated DeltaNet Floors</strong> — constant memory, can erase/update state (<code>allow_neg_eigval</code>)</span>
+      <span><span class="swatch" style="background: var(--gold-soft); border: 1px solid var(--gold);"></span><strong>5 NoPE GQA Lookout Towers</strong> — exact recall to 8,192+ tokens with <code><span data-claim="qk_norm" data-value="true">QK-Norm</span></code>, <code><span data-claim="attention_gate" data-value="softplus">Softplus Gate</span></code> &amp; <code><span data-claim="value_residual" data-value="true">Value Residual</span></code></span>
     </div>
   </section>
 
   <article class="prose">
     <p>
-      The result of our $8.47 hull trial wasn’t merely a victory for Arm 1; it was the sort of comprehensive drubbing that makes commentators start talking gently about the weather out of politeness to the losers. When we hid a secret serial number deep inside 4,096 words of multi-turn tool chatter—twice as long as any of the three models had ever seen during training—the classic Transformer scored <strong>0 out of 6</strong>. Arm 2 also dropped to <strong>0 out of 6</strong>. Arm 1 walked straight to the drawer, pulled out the exact serial number, and scored <strong>6 out of 6 (100%)</strong>, while holding a rock-steady <strong>62.5%</strong> needle recall all the way out to 8,192 tokens inside a <strong>42.7 MB</strong> cache (4.7× smaller than the plain Transformer).
+      The race was polite only in its cost. When we buried a random serial number inside <strong>4,096 tokens</strong> of multi-turn tool chatter—twice the 2,048-token window any contender had ever seen during training—the pure Transformer scored <strong>0 out of 6</strong>. Arm 2 also scored <strong>0 out of 6</strong>. Arm 1 opened the drawer, copied the exact serial number, and scored <strong>6 out of 6 (100%)</strong>. Stretched fourfold to <strong>8,192 tokens</strong>, Arm 1 held <strong>62.5%</strong> needle recall inside a <strong>42.7 MB</strong> cache—4.7× smaller than the battleship—and suffered the smallest 4-bit quantisation penalty of the field.
     </p>
+
     <p>
-      Admittedly, auditing those first three runs turned up a slightly humbling discovery: Arms 1–3 had quietly run plain <code>AdamW</code> with no warm-up, no document walls, and no final cooldown. So we ran <strong>Arms 4 and 5</strong> on Arm 1’s winning hull with the full recipe turned on (warm-up, <code>z_loss</code>, <code>doc_mask</code>, full <code>bf16</code> maths, EMA weight averaging, and a proper cooldown) to test <code>Muon + AdamW</code> (Arm 4) head-to-head against plain <code>AdamW</code> (Arm 5). Both trounced the original Arm 1—cutting tool error by ~8%—and fought each other to a statistical dead heat by two billion tokens. We chose <strong>Arm 5 (plain AdamW)</strong> on the tie-break: calmer gradients, smaller 4-bit compression loss (+1.7% vs +2.1%), and one fewer temperamental optimiser to tune across seven stages.
+      We paired that hull with a custom 32,768-piece dictionary, <code>nothingup-32k-mcp-v1</code>, in which every protocol mark—<code>&lt;tools&gt;</code>, <code>&lt;think&gt;</code>, <code>&lt;tool_call&gt;</code>, <code>&lt;tool_response&gt;</code>, <code>&lt;answer&gt;</code>, <code>&lt;end&gt;</code>—is cast as a single indivisible brass stamp. A model that does not have to spell <code>&lt;tool_call&gt;</code> letter by letter spends fewer tokens, emits faster, and cannot misspell its own punctuation under pressure.
     </p>
-    <p>
-      Finally, once the restarted flagship reached <strong>10.0 billion tokens</strong> with Arm 5’s recipe—already matching what our earlier un-masked run needed 21–28 billion tokens to reach on tool questions—we ran a controlled 1-billion-token learning-rate duel at the pause: holding full rate (<code>7.84e-4</code>) against halving to <code>3.92e-4</code>. The half-rate copy made <strong>2.9% less error on tool questions</strong> (<code>−0.0084 bpb</code>, setting a new 100M best of <code>0.0653 bpb</code> on tool answers), while its <strong>0.7% lead on unseen text</strong> (<code>−0.0060 bpb</code>) counts as a tie under our 1% rule—a modest one-seed lead pointing toward a gentle downward glide rather than holding a high learning rate nearly flat all the way through pretraining. Charter v6 therefore resumes from Ned’s clean 10B averaged checkpoint on a smooth <strong>WSD-slope glide</strong> (<code>0.98 → 0.50</code> across Stage 1, <code>0.50 → 0.35</code> in Stage 2, and <code>0.35 → 0.05 → 0.0</code> in Stage 3).
-    </p>
+
+    <!-- INLINE VISUAL DIAGRAM 2: 3-ARM PREFLIGHT RESULTS -->
   </article>
 
-  <!-- INLINE VISUAL DIAGRAM 2: 3-ARM PREFLIGHT RESULTS -->
   <section class="diagram-card" aria-label="Three-arm pre-flight bake-off results">
     <div class="diagram-header">
-      <h4>The $8.47 Pre-Flight Hull Trial: Why Arm 1 Won Outright</h4>
-      <span>2.00B Identical Tokens Per Arm · Seed 42 · Followed by Arms 4–5 &amp; LR Duel</span>
+      <h4>The $8.47 Hull Trial: Why Arm 1 Won Outright</h4>
+      <span>2.00B Identical Tokens Per Arm · Seed 42 · Audited &amp; Followed by Arms 4–5 + LR Duel</span>
     </div>
 
     <div class="bar-group">
@@ -190,7 +182,7 @@
     </div>
 
     <div class="bar-group">
-      <div class="bar-title">Zero-Shot Needle-in-a-Haystack Recall @ 8k Depth <small>(Higher is better — 4× beyond training context)</small></div>
+      <div class="bar-title">Zero-Shot Needle-in-a-Haystack Recall @ 8,192 Tokens <small>(Higher is better — 4× beyond training context)</small></div>
       <div class="bar-row">
         <div><strong>Arm 1 · 4:1 GDN 25L</strong></div>
         <div class="bar-track"><div class="bar-fill fill-arm1" style="width: 62.5%;"></div></div>
@@ -227,55 +219,68 @@
       </div>
     </div>
     <p style="font-size: 0.76rem; color: var(--muted); margin: 12px 0 0;">
-      Arm 1 also had the tightest INT4-g64 quantization delta (+1.19 PPL), while When2Call and ARC-Easy were within noise across all arms at 2B. Explore all five arms, the EMA averaging proof, and the learning-rate duel at <a href="/factory/models/ned-kelly/bake-off">the bake-off report</a>.
+      Arm 1 also posted the tightest INT4-g64 quantisation delta (+1.19 PPL), while When2Call and ARC-Easy sat inside noise at 2B. Inspect all five arms, the EMA weight-averaging proof, and the 10B learning-rate duel on the <a href="/factory/models/ned-kelly/bake-off">full bake-off report</a>.
     </p>
   </section>
 
   <article class="prose">
+    <h3>2. The Humbling Audit &amp; the Training Recipe (Arms 4–5)</h3>
     <p>
-      To top it off, we gave Arm 1 a custom 32,768-piece dictionary—<code>nothingup-32k-mcp-v1</code>—built specifically for tool-calling life. Instead of making the model spell out fiddly structural tags like <code>&lt;tool_call&gt;</code>, <code>&lt;tool_response&gt;</code>, <code>&lt;tools&gt;</code>, or <code>&lt;think&gt;</code> letter by painstaking letter, each one is cast as a single crisp brass stamp. It saves tokens, cuts latency, and stops the model from ever accidentally spelling <code>&lt;tol_cal&gt;</code> in a moment of excitement.
+      The first trial settled the hull. Auditing the logs settled our pride. Arms 1 through 3 had sailed without a learning-rate warm-up, without document boundaries, and without a cooldown—the sort of oversight usually buried in Appendix F of a frontier technical report under the phrase “minor implementation details.” That audit is the exact reason Charter v8 refuses to trust a human’s memory and binds every setting to a live trainer receipt.
+    </p>
+
+    <p>
+      We repaired the recipe on Arm 1’s hull and raced <strong>Muon + AdamW</strong> (Arm 4) against plain <strong>AdamW</strong> (Arm 5). Both arms cut tool error by roughly 8% over the unwashed hull and fought each other to a statistical draw by two billion tokens. We chose <span data-claim="optimizer" data-value="adamw">plain <code>AdamW</code></span> on the tie-break for the most unromantic reasons in engineering: calmer gradients, smaller 4-bit quantisation drift (+1.7% vs. +2.1%), and one fewer temperamental optimiser to tune across seven Postgres stages.
+    </p>
+
+    <p>
+      Every stage locks four non-negotiable stability rules. First, <span data-claim="fp8" data-value="false"><code>fp8: false</code></span> and full <span data-claim="precision" data-value="bf16"><strong>Brain Float 16 (<code>bf16</code>)</strong></span>: <a href="https://arxiv.org/abs/2411.04330" target="_blank" rel="noopener"><em>Scaling Laws for Precision</em></a> (Kumar et al., 2024) showed that low-bit training noise compounds brutally when you over-train a small model. Second, PaLM’s <span data-claim="z_loss" data-value="0.0001"><a href="https://arxiv.org/abs/2204.02311" target="_blank" rel="noopener"><code>z_loss: 1e-4</code></a></span> keeps output logits from drifting. Third, <strong><code>doc_mask: true</code></strong> runs across every stage, resetting both Gated DeltaNet recurrent states and NoPE attention whenever one document ends and the next begins. Fourth, continuous <strong>EMA weight averaging</strong> hands calm averaged checkpoints (<code>use_ema: true</code>) across pretraining stage boundaries rather than passing a noisy single-step save into the next leg.
+    </p>
+
+    <h3>3. The Pace (10B Learning-Rate Duel)</h3>
+    <p>
+      Once the restarted flagship reached <strong>10.0 billion tokens</strong> under Arm 5’s clean recipe—already matching on tool exams what our earlier unmasked run had needed 21–28 billion tokens to reach—we paused for a one-billion-token duel: holding full learning rate (<code>7.84e-4</code>) against halving to <code>3.92e-4</code>.
+    </p>
+
+    <p>
+      Half-rate won our decision-gate metric—unseen text—by <strong>0.0060 bpb</strong> (<code>0.8901 → 0.8841</code>), landing squarely in the <code>0.005–0.012 bpb</code> <em>slope</em> band, and set a new 100M best on tool answers (<code>0.0653 bpb</code>, cutting <code>tools</code> error by 2.9% relative to full-rate, even as full-rate edged slightly ahead on <code>tool_choice</code> and <code>call_or_not</code>). That result ruled out both extremes: no flat high-speed plateau, and no abrupt stall. Charter v8 therefore resumes from Ned’s clean 10.0B EMA checkpoint on a smooth <a href="https://arxiv.org/abs/2404.06395" target="_blank" rel="noopener"><strong>WSD-slope</strong></a> glide: <code>0.98 → 0.50</code> through Stage 1, <code>0.50 → 0.35</code> through mid-training, and <code>0.35 → 0.05 → 0.0</code> through final cooldown.
     </p>
 
     <div class="ornament">✦ ✦ ✦</div>
 
     <!-- CHAPTER 2 -->
     <h2>
-      <span class="chapter-num">Chapter II · The Sixty-Five-Billion-Word Library</span>
-      Teaching a Pocket Watch to Read Six City Libraries (Without Stealing a Page)
+      <span class="chapter-num">Chapter II · Sixty-Five Billion Tokens and Four Refusals</span>
+      Over-Training a Pocket Watch Without Stealing a Page
     </h2>
 
     <p>
-      In 2022, DeepMind researchers published a famous paper known as the <a href="https://arxiv.org/abs/2203.15556" target="_blank" rel="noopener">Chinchilla scaling laws</a> (Hoffmann et al., 2022), which observed that if you are trying to squeeze the most smarts out of a fixed training electricity bill, you should feed a model about 20 tokens (roughly 15 words) for every parameter it has. For a 100-million-parameter model, that works out to 2 billion tokens—which is fine if you only care about saving money during training, and completely hopeless if you want the finished pocket model to actually be brilliant for the next five years.
+      In 2022, DeepMind’s <a href="https://arxiv.org/abs/2203.15556" target="_blank" rel="noopener">Chinchilla scaling laws</a> (Hoffmann et al., 2022) established that to minimise training electricity for a given model size, you should feed roughly 20 tokens (about 15 words) per parameter. For a 100-million-parameter model, that prescribes a crisp two billion tokens—economical for the accountant who pays the training invoice, and useless for the human who intends to run the finished model on a laptop for the next five years.
     </p>
 
     <p>
-      Modern small-model builders—the teams behind Meta’s Llama 3, Google’s <a href="https://arxiv.org/abs/2503.19786" target="_blank" rel="noopener">Gemma 3</a>, Alibaba’s Qwen, and the Allen Institute’s <a href="https://arxiv.org/abs/2512.13961" target="_blank" rel="noopener">OLMo 3</a>—discovered a glorious loophole: if you intend to keep a model small forever so it runs cheaply on phones and laptops, you should <strong>dramatically over-train it</strong>. We originally sketched a 100-billion-token haul (75B in Stage 1), but measuring our own scaling curve from 6.8B to 28.3B tokens taught us a welcome lesson in diminishing returns: grinding Stage 1 from 40B to 75B buys barely four-thousandths of a bit per byte. So Charter v6 trims Stage 1 to a disciplined <strong>40 billion tokens</strong> and invests the full <strong>17B (4k)</strong> and <strong>8B (8k + QAT)</strong> mid-train and cooldown stages—<strong>65 billion tokens total (650 tokens per parameter)</strong>, over thirty times Chinchilla—paced on a smooth <a href="https://arxiv.org/abs/2404.06395" target="_blank" rel="noopener">Warmup-Stable-Decay (WSD-slope)</a> schedule with warm-ups and averaged-weight handoffs at every stage boundary.
+      Small-model teams—Llama 3, <a href="https://arxiv.org/abs/2503.19786" target="_blank" rel="noopener">Gemma 3</a>, Qwen, and <a href="https://arxiv.org/abs/2512.13961" target="_blank" rel="noopener">OLMo 3</a>—exploited the obvious asymmetry: pay once at training time, harvest forever at inference time. We initially budgeted 100 billion tokens (75B in Stage 1), then did the unfashionable thing and measured our own scaling curve between 6.8B and 28.3B tokens. Grinding Stage 1 past 40B bought barely four-thousandths of a bit per byte. Charter v8 trims Stage 1 to a disciplined <strong>40 billion tokens</strong> and puts the saved budget where it actually moves behaviour: <strong>17B tokens at 4k context</strong>, <strong>8B tokens at 8k context with QAT</strong>, and an upgraded Top-100 MCP post-training workshop—<strong>65 billion tokens in all</strong> (~49 billion words, roughly 650 tokens per parameter, more than thirty times Chinchilla).
     </p>
 
     <blockquote class="pullquote">
-      Sixty-five billion tokens is roughly six hundred and fifty thousand novels—putting a far greater share of our training updates onto 4k–8k context and live MCP tool schemas rather than paying cloud rent to polish Stage 1 brass.
+      A pocket watch does not need to memorise every postcode in Victoria; it only needs to keep clean time, read the label on the drawer, and decline to invent a wrench.
     </blockquote>
 
     <p>
-      Now, you cannot simply back a dump truck up to the internet, tip tens of billions of tokens of random Reddit arguments and spam recipes into a 100-million-parameter model, and hope for the best. A small model has precious shelf space. Every bad page you put in shoves a good page out the back window. Every document in our 65-billion-token diet comes straight out of <a href="/library">The Nothing Up Library</a>—our open, fully auditable public reading room organised into five distinct <a href="/library/wings">Library Wings</a>—governed by three ironclad rules:
+      On a 100-million-parameter boat, every sloppy or stolen page shoves a useful one overboard. Every token in Ned Kelly’s diet comes from <a href="/library">The Nothing Up Library</a>—organised across five public <a href="/library/wings">Library Wings</a>—governed by four plain refusals:
     </p>
 
-    <p>
-      <strong>First: 100% Commercially Clean Provenance.</strong> Every single source carries a verified, permissive, commercial-safe licence—Apache-2.0, MIT, CC-BY-4.0, CC0-1.0, ODC-BY, or open public domain. Anything carrying a “non-commercial” or “no-derivatives” string (even tempting datasets like Salesforce’s APIGen-MT-5k or restricted parliamentary Hansard) was shown politely to the door. We even cloned and licence-checked all <strong>34 official <a href="https://github.com/modelcontextprotocol" target="_blank" rel="noopener"><code>modelcontextprotocol/*</code></a> repositories</strong> straight from the source.
-    </p>
-
-    <p>
-      <strong>Second: The Four-Pass Ceiling.</strong> In <a href="https://arxiv.org/abs/2305.16264" target="_blank" rel="noopener"><em>Scaling Data-Constrained Language Models</em></a> (NeurIPS 2023), Niklas Muennighoff and colleagues proved something any tired university student already knows in their bones: reading a great textbook two or three times makes you wiser; reading the exact same textbook twenty times turns you into a parrot reciting page numbers in your sleep. So we expanded our clean MCP tool-calling collection thirty-eight-fold inside our <a href="/library/wings/skills">Skills Wing</a>—to <strong>1.545 million documents and 2.911 billion exact tokens</strong> across twelve verified sources—so that across the entire voyage, <em>not a single bucket ever approaches four passes</em>.
-    </p>
-
-    <p>
-      <strong>Third: An Honest Exam-Cheating Audit.</strong> One of the dirtiest little secrets in AI leaderboards is accidental test leakage—when questions from the final exam sneak into the study pile, making a mediocre model look like Isaac Newton. Following the strict open-science hygiene of <a href="https://arxiv.org/abs/2512.13961" target="_blank" rel="noopener">OLMo 3</a>, we built a 13-gram overlap and normalised-question scanner and ran all <strong>1,544,906 MCP documents</strong>—plus all <strong>15,000 SimPO pairs</strong> and <strong>10,000 Dr. GRPO drills</strong>—against every single one of the <strong>6,205 official test questions</strong> in NVIDIA’s <a href="https://arxiv.org/abs/2504.18851" target="_blank" rel="noopener">When2Call</a> (NAACL 2025) and UC Berkeley’s <a href="https://gorilla.cs.berkeley.edu/leaderboard.html" target="_blank" rel="noopener">BFCL v4</a> benchmark suite. The scanner caught and quarantined <strong>293 contaminated pretraining documents</strong> (<code>0.019%</code>) and confirmed <strong>zero hits</strong> across both post-training packs.
-    </p>
+    <ul>
+      <li><strong>No encumbered licences.</strong> Every source carries verified, permissive, commercial-safe rights: Apache-2.0, MIT, CC-BY-4.0, CC0-1.0, ODC-BY, or open public domain. Non-commercial and no-derivatives collections (even tempting benchmarks such as Salesforce’s APIGen-MT-5k or restricted Hansard) were declined at the door. All <strong>34 official <a href="https://github.com/modelcontextprotocol" target="_blank" rel="noopener"><code>modelcontextprotocol/*</code></a> repositories</strong> were cloned and licence-checked straight from upstream.</li>
+      <li><strong>No parroting past four epochs.</strong> <a href="https://arxiv.org/abs/2305.16264" target="_blank" rel="noopener"><em>Scaling Data-Constrained Language Models</em></a> (Muennighoff et al., NeurIPS 2023) quantified what any student learns the week before exams: reading a sound text three times sharpens judgement; reading it twenty times produces a parrot. We expanded our clean MCP collection inside the <a href="/library/wings/skills">Skills Wing</a> to <strong>1.545 million documents and 2.911 billion exact tokens</strong> across twelve verified sources so that no bucket ever approaches four passes.</li>
+      <li><strong>No leaked exam questions.</strong> Half the marvels of modern AI leaderboards vanish the moment someone checks whether the final exam fell into the study pile. Following <a href="https://arxiv.org/abs/2512.13961" target="_blank" rel="noopener">OLMo 3</a>, our 13-gram overlap and normalised-question scanner audited all <strong>1,544,906 MCP pretraining documents</strong>—plus every Stage 4 v2 pack—against all <strong>6,205 official test items</strong> in NVIDIA’s <a href="https://arxiv.org/abs/2504.18851" target="_blank" rel="noopener">When2Call</a> (NAACL 2025) and UC Berkeley’s <a href="https://gorilla.cs.berkeley.edu/leaderboard.html" target="_blank" rel="noopener">BFCL v4</a>, as well as our held-out 100-server <strong>Top-100 Real MCP</strong> suite. It quarantined <strong>293 contaminated pretraining documents</strong> (<code>0.019%</code>) and confirmed <strong>zero overlap</strong> across SFT v2, SimPO v2, and RLVR v2.</li>
+      <li><strong>No silent short-context amnesia—and no surprise 4-bit shock.</strong> Auditing the Stage 2 and Stage 3 megashards proved that short replay had not been baked in, so Charter v8 streams live mixed packs (<strong>85/15</strong> at 4k and <strong>80/20</strong> at 8k with Stage 1’s 2k shards) so crisp short-turn fluency never erodes while context quadruples. Then, for the <strong>final 1 billion tokens of Stage 3</strong>—and kept continuously on through all of Stage 4—we adopt <a href="https://arxiv.org/abs/2503.19786" target="_blank" rel="noopener">Gemma 3’s Quantization-Aware Training (QAT)</a>, attaching simulated <code>INT4-g64</code> rounding to every linear layer <strong>and to the 16.8-million-parameter tied embedding and output head</strong> (<code>embeddings: true</code>). That table is a sixth of the whole model and prints every UUID character and JSON brace. Practising in 4-bit winter mittens means release compression costs almost nothing.</li>
+    </ul>
 
     <!-- LIBRARY & WINGS EXPLORER -->
     <div class="aside-box gold">
       <div class="aside-title">Walk the Stacks Yourself · The Nothing Up Library &amp; Wings</div>
-      Curious what our models actually read? Every dataset, licence, and source tally is open to public inspection in <a href="/library"><strong>The Nothing Up Library</strong></a> and its <a href="/library/wings"><strong>Five Wings Floorplan</strong></a>:
+      Every dataset, licence string, and SHA-256 manifest is open to public inspection in <a href="/library"><strong>The Nothing Up Library</strong></a> and its <a href="/library/wings"><strong>Five Wings Floorplan</strong></a>:
       <div class="wings-grid">
         <a class="wing-card" href="/library/wings/english">
           <strong>English Wing →</strong>
@@ -287,15 +292,15 @@
         </a>
         <a class="wing-card" href="/library/wings/skills">
           <strong>Skills Wing →</strong>
-          <span>Permissive code, math reasoning, OpenAPI specs, and all 12 MCP v2 tool collections.</span>
+          <span>Permissive code, mathematics, OpenAPI specs, and all 12 clean MCP v2 collections.</span>
         </a>
         <a class="wing-card" href="/library/wings/conversation">
           <strong>Conversation Wing →</strong>
-          <span>Multi-turn dialogues, instruction following, and clean assistant phrasing.</span>
+          <span>Multi-turn dialogues, instruction following, and uncluttered phrasing.</span>
         </a>
         <a class="wing-card" href="/library/wings/character">
           <strong>Character Wing →</strong>
-          <span>Restraint, honesty, calibration, and knowing when not to guess.</span>
+          <span>Australian Classification Board safety, restraint, honesty, and dry Australian voice.</span>
         </a>
       </div>
     </div>
@@ -306,15 +311,15 @@
       <img src="/field-notes/ned-kelly-100m/03-four-stage-journey.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Ink noir panel seen from above: a small sailing sloop's wake curves past four lit buildings along a night shore, a schoolhouse library, a harbour drafting hall, a hilltop observatory and a glowing shipwright's forge, under an orbital ring." />
     </div>
     <figcaption>
-      <strong>Figure 3 · The Four-Stage Curriculum (Charter v6)</strong> From village primers (Stage 1: 40B @ 2k) to harbour blueprints (Stage 2: 17B @ 4k with 15% short replay), hilltop lens-polishing (Stage 3: 8B @ 8k with 20% short replay + final-1B INT4 QAT), and hands-on workshop drills (Stage 4: SFT + SimPO + Dr. GRPO RLVR, all with QAT and <code>doc_mask</code> kept on).
+      <strong>Figure 3 · The Four-Leg Curriculum (Seven Postgres Stages in Charter v8)</strong> Village primers (Stage 1: 40B @ 2k), harbour blueprints (Stage 2: 17B @ 4k with 15% live short replay), hilltop lens-polishing (Stage 3: 8B @ 8k with 20% live replay + final-1B INT4 QAT), and the Top-100 MCP finishing workshop (Stage 4A SFT v2, 4A.5 SimPO v2, 4B Dr. GRPO RLVR v2).
     </figcaption>
   </figure>
 
   <!-- INLINE VISUAL DIAGRAM 3: 4-STAGE MIX CHART -->
-  <section class="diagram-card" aria-label="65 billion token 4-stage curriculum mix">
+  <section class="diagram-card" aria-label="65 billion token pretraining curriculum mix">
     <div class="diagram-header">
-      <h4>The 65B Progressive Diet: How the Mix Shifts as Context Grows</h4>
-      <span>650 TPP · Document Separation On Throughout · Zero Bucket Over 4 Epochs</span>
+      <h4>The 65B Pretraining Diet: How the Mix Shifts as Context Quadruples</h4>
+      <span>650 TPP · doc_mask On Throughout · Zero Bucket Over 4 Epochs</span>
     </div>
 
     <div class="stage-row">
@@ -361,7 +366,80 @@
       <span><span class="swatch seg-mcp"></span>MCP Tools, Schemas &amp; Abstention</span>
     </div>
     <p style="font-size: 0.76rem; color: var(--muted); margin: 12px 0 0;">
-      EMA checkpoints are kept every 2.0B tokens and scored on unseen prose, code, and tool-calling exams, with an optional <strong>2B WSD validation probe at 25.9B total tokens</strong>. Stages 2 and 3 stream live mixed megashards (85/15 and 80/20 with Stage 1’s 2k pack) so short-context fluency stays sharp as context stretches to 8,192 tokens.
+      EMA checkpoints are retained every 2.0B tokens and scored on held-out prose, code, and tool exams, with an optional <strong>2B linear validation probe at 25.94B total tokens</strong> (Postgres Stage 2). Stages 2 and 3 stream live mixed megashards (85/15 and 80/20 with Stage 1’s 2k pack).
+    </p>
+  </section>
+
+  <!-- CHARTER V8 LEDGER TABLE -->
+  <section class="diagram-card" aria-label="Charter v8 seven-stage Postgres ledger">
+    <div class="diagram-header">
+      <h4>The Charter v8 Ledger: Four Conceptual Legs, Seven Postgres Stages</h4>
+      <span>fleet.charter_stages (100m · v8) · Right-Sized Hardware &amp; Hard Caps</span>
+    </div>
+    <table class="spec-table">
+      <thead>
+        <tr>
+          <th>PG Stage</th>
+          <th>Leg &amp; Objective</th>
+          <th>Budget &amp; Context</th>
+          <th>LR / Key Mechanics</th>
+          <th>RTX 5090 Fleet &amp; Cap</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Stage 1 · Foundation cont.</td>
+          <td><code>+30B → 40B tok · 2k</code></td>
+          <td><code>wsd-slope 0.98→0.50</code>, EMA handoff from 10B, seed 46, warmup 200</td>
+          <td><code>4×</code> · ≤$3.20/hr · <strong>$240</strong> cap</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Optional 25.94B WSD probe</td>
+          <td><code>2B tok · 2k</code></td>
+          <td>Linear cooldown <code>0.50→0.0</code> from step 60,800 EMA checkpoint</td>
+          <td><code>4×</code> · ≤$3.20/hr · <strong>$80</strong> cap</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Stage 2 · Mid-train</td>
+          <td><code>17B tok · 4k</code></td>
+          <td><code>wsd-slope 0.50→0.35</code>, 85/15 live short replay, EMA on, warmup 400</td>
+          <td><code>2×</code> · ≤$1.80/hr · <strong>$40</strong> cap</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Stage 3 · Cooldown + QAT</td>
+          <td><code>7B bf16 + 1B QAT · 8k</code></td>
+          <td>Linear <code>0.35→0.05→0.0</code>, 80/20 replay, INT4-g64 QAT + tied embeddings</td>
+          <td><code>2×</code> · ≤$1.80/hr · <strong>$40</strong> cap</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>Stage 4A · SFT v2 (Top-100)</td>
+          <td><code>297.5M tok · 359,327 docs</code></td>
+          <td>Cosine, <code>loss_mask: assistant</code>, 20.1% Hammer-masked, QAT on</td>
+          <td><code>1×</code> · ≤$0.90/hr · <strong>$20</strong> cap</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td>Stage 4A.5 · SimPO v2</td>
+          <td><code>20,000 pairs · 625 steps</code></td>
+          <td><code>lr: 4e-6</code>, warmup 30, <code>2,048</code> ctx (0 cut), QAT on</td>
+          <td><code>1×</code> · ≤$0.90/hr · <strong>$15</strong> cap</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td>Stage 4B · Dr. GRPO RLVR v2</td>
+          <td><code>13,000 drills · 800 steps</code></td>
+          <td><code>max_turns: 5</code>, <code>ppo_epochs: 2</code>, DAPO <code>0.20/0.28</code>, strict schema + QAT</td>
+          <td><code>2×</code> · ≤$1.80/hr · <strong>$40</strong> cap</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="font-size: 0.76rem; color: var(--muted); margin: 12px 0 0;">
+      Hard Postgres caps total <strong>$475</strong> across all seven rows (<strong>$395</strong> excluding optional Stage 2); actual expected spot spend on interruptible bids is roughly <strong>~$120 USD</strong>. Every stage runs with <code>doc_mask: true</code>, <code>fp8: false</code>, <code>bf16</code>, <code>z_loss: 1e-4</code>, and 15-minute checkpoints.
     </p>
   </section>
 
@@ -370,27 +448,20 @@
 
     <!-- CHAPTER 3 -->
     <h2>
-      <span class="chapter-num">Chapter III · Borrowing the Giants’ Secret Sauces</span>
-      Mittens on a Violin, Scrambled Labels, SimPO, and Dr. GRPO
+      <span class="chapter-num">Chapter III · The Finishing Workshop</span>
+      Real MCP Servers, Strict Schemas, and a Civil Tongue
     </h2>
 
     <p>
-      If you watch the world’s largest AI laboratories closely—Google’s <a href="https://arxiv.org/abs/2503.19786" target="_blank" rel="noopener">Gemma 3</a>, Alibaba’s <a href="https://arxiv.org/abs/2505.06708" target="_blank" rel="noopener">Qwen</a>, the Allen Institute’s <a href="https://arxiv.org/abs/2512.13961" target="_blank" rel="noopener">OLMo 3</a>, and the on-device tool specialists behind <a href="https://arxiv.org/abs/2410.04587" target="_blank" rel="noopener">Hammer</a>—you notice something encouraging. Half of their magic requires ten thousand GPUs and an electricity substation of your own. The other half is pure, transferable craft that costs almost nothing at 100 million parameters. We shamelessly borrowed every bit of that craft and bolted it straight into our open engine.
+      Generic function-calling datasets train models on toy weather APIs whose parameters could be guessed by a sleepy parrot. Real MCP servers are far less forgiving: they demand two-step ID resolution before fetching, nested objects with <code>enum</code> and <code>anyOf</code> constraints, stateful edit-and-verify loops, cross-server handoffs, and the discipline to extract one verified figure out of 6,000 characters of noisy JSON. Charter v7 and v8 rebuilt Stage 4 from the keel up around a canonical catalogue of <strong>100 real-world MCP servers</strong>—all 100% Apache-2.0 first-party synthetic provenance, zero overlap with any benchmark—layered over three surgical post-training stages and one strict rule of voice.
     </p>
 
-    <h3>1. Sharp Ink, Shut Doors, Calm Weights (<code>bf16</code> + <code>AdamW</code> + <code>doc_mask</code> + <code>EMA</code> + <code>z_loss</code>)</h3>
+    <h3>1. Stage 4A · Surgical SFT v2 &amp; Scrambled Labels (359,327 Documents)</h3>
     <p>
-      Giant models often save money by training in low-resolution 8-bit arithmetic (<code>FP8</code>). Yet <a href="https://arxiv.org/abs/2411.04330" target="_blank" rel="noopener"><em>Scaling Laws for Precision</em></a> (Kumar et al., 2024) demonstrated a nasty trap: when you heavily over-train a compact model, low-bit training noise compounds like writing a miniature encyclopaedia with a blunt carpenter’s pencil. By the time you shrink the model onto a phone, the smudges turn to fuzz. So we locked <span data-claim="fp8" data-value="false"><code>fp8: false</code></span> and train in full <span data-claim="precision" data-value="bf16"><strong>Brain Float 16 (<code>bf16</code>)</strong></span> with <span data-claim="optimizer" data-value="adamw">plain <code>AdamW</code> (chosen over Muon after Arms 4 and 5 tied in the bake-off)</span>, PaLM’s <span data-claim="z_loss" data-value="0.0001"><a href="https://arxiv.org/abs/2204.02311" target="_blank" rel="noopener"><code>z_loss: 1e-4</code></a></span> stability guardrail, <strong><code>doc_mask: true</code> across every single stage</strong> (resetting both Gated DeltaNet recurrent states and NoPE attention at every document boundary), and continuous <strong>EMA weight averaging</strong>—passing clean averaged weights (<code>use_ema: true</code>) with fresh warm-ups across pretraining stage boundaries instead of handing a jittery single save into the next leg.
+      Small models develop a lazy habit: show them <code>get_weather</code> ten thousand times and they stop reading descriptions altogether. Hand them an unfamiliar corporate tool called <code>v3_telemetry_probe_au</code> and they stare at the ceiling. Borrowing <a href="https://arxiv.org/abs/2410.04587" target="_blank" rel="noopener"><strong>Hammer</strong></a> (Lin et al., 2024), we replace cosy tool and parameter names with opaque gibberish like <code>fn_4a2_k(arg_0_v)</code> while leaving the plain-English schema intact—forcing Ned to read every manual on every turn.
     </p>
-
-    <h3>2. Practising the Violin in Winter Mittens (Final-1B QAT — Layers &amp; Tied Embeddings — Kept Through Release)</h3>
     <p>
-      Most AI models are trained in plush studio precision and then brutally squashed down to 4-bit integers at the very end—leaving small models sounding slightly concussed. Borrowing Google DeepMind’s <a href="https://arxiv.org/abs/2503.19786" target="_blank" rel="noopener">Gemma 3 Quantization-Aware Training (QAT)</a> trick, for the final 1 billion tokens of Stage 3—and kept continuously on through all of Stage 4 (SFT, SimPO, and Dr. GRPO)—we attach simulated 4-bit rounding hooks (<code>INT4-g64</code>) to every linear layer <strong>and to the 16.8-million-parameter tied embedding and output head</strong> (<code>embeddings: true</code>). That last fix matters hugely on a 100M boat: the tied table is a sixth of the entire model and writes every UUID character and JSON brace. Practising with the exact same 4-bit rounding grid that our WebGPU exporter ships means when the frost hits—and Ned shrinks into her ~60-megabyte pocket coat—she doesn’t drop a single note.
-    </p>
-
-    <h3>3. Scrambling the Labels on the Toolbox (Hammer Masking)</h3>
-    <p>
-      Ordinary tool-calling models have an endearing laziness: show them a function named <code>get_weather</code> ten thousand times and they stop reading its description altogether. Hand them an unfamiliar corporate tool named <code>v3_telemetry_probe_au</code> and they stare blankly at the ceiling. Inspired by <a href="https://arxiv.org/abs/2410.04587" target="_blank" rel="noopener"><em>Hammer: Robust Function-Calling via Function Masking</em></a> (Lin et al., 2024), in <strong>Stage 4A (our cleaned, packed 304.3-million-token surgical SFT pack)</strong> we randomised tool and parameter names on <strong>19% of episodes</strong>—replacing cosy names with gibberish like <code>fn_4a2_k(arg_0_v)</code> while leaving the plain-English descriptions intact, after auditing every single masked record and dropping 132 broken or unlisted-tool calls (leaving <strong>344,481 spotless documents</strong>). With <code>doc_mask: true</code> and <code>loss_mask: "assistant"</code>, conversations never bleed into each other and we grade the model strictly on what <em>it</em> writes.
+      Our v2 SFT pack (<code>mcp-100m-stage4a-sft-300m-v2</code>, <strong>297.5 million tokens</strong>) merges <strong>334,327 rigorously audited base documents</strong> with <strong>25,000 fresh Top-100 MCP idiom dialogues</strong> spanning five operational patterns: <em>resolve-then-fetch</em> (6,200), <em>stateful inspect-and-act loops</em> (6,200), <em>cross-server parallel calls</em> (5,000), <em>long noisy extraction</em> (3,800), and <em>error recovery or clean abstention</em> (3,800). Before packing, the audit normalised 38,881 flat schemas, discarded <strong>3,467 defective base records</strong> (empty descriptions, out-of-schema keys, unlisted tools, unparseable JSON), rebalanced ML-heavy noise (6,687 trimmed), and verified <strong>zero failures across all 148,582 tool calls</strong>—with <strong>72,118 records (20.1%, and 30.0% of the Top-100 slice)</strong> Hammer-masked. With <code>doc_mask: true</code>, <code>loss_mask: "assistant"</code>, and QAT kept on, Ned is graded strictly on what she emits.
     </p>
   </article>
 
@@ -399,72 +470,77 @@
       <img src="/field-notes/ned-kelly-100m/04-posttrain-workshop.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Ink noir panel of a carpenter's bench in a ship's hold by lantern light: an open book of schematics, brass tools with blank tags, a small hourglass, balance scales, a violin and a pair of woollen mittens." />
     </div>
     <figcaption>
-      <strong>Figure 4 · The Finishing Workshop</strong> <a href="https://arxiv.org/abs/2410.04587" target="_blank" rel="noopener">Hammer</a> abstract tool tags (forcing schema reading), a short hourglass (≤90-token thinking budget), <a href="https://arxiv.org/abs/2405.14734" target="_blank" rel="noopener">SimPO</a> contrastive balance scales, and <a href="https://arxiv.org/abs/2503.19786" target="_blank" rel="noopener">Gemma 3</a> winter mittens beside a miniature violin (final-1B INT4 QAT).
+      <strong>Figure 4 · The Finishing Workshop</strong> <a href="https://arxiv.org/abs/2410.04587" target="_blank" rel="noopener">Hammer</a> blank tool tags (forcing schema reading), a 90-token hourglass, <a href="https://arxiv.org/abs/2405.14734" target="_blank" rel="noopener">SimPO</a> balance scales, and <a href="https://arxiv.org/abs/2503.19786" target="_blank" rel="noopener">Gemma 3</a> winter mittens beside a violin (INT4 QAT kept through release).
     </figcaption>
   </figure>
 
   <article class="prose">
-    <h3>4. Background: What on Earth Is SimPO—and Why We Ditched the Chaperone</h3>
+    <h3>2. Stage 4A.5 · SimPO v2: Contrast Without a Chaperone (20,000 Pairs)</h3>
     <p>
-      Teaching a model what a good answer looks like is only half the battle; the real polish comes from showing it side-by-side what an <em>awful</em> answer looks like. In the early days of ChatGPT, laboratories did this with a wonderfully baroque contraption called RLHF (Reinforcement Learning from Human Feedback), which required training a separate judge model and juggling four huge neural networks in memory at once. Then came DPO (Direct Preference Optimization), which simplified things dramatically—except it still forced you to haul around a second frozen copy of your model as a “chaperone” to make sure the student didn’t wander too far, doubling memory use while accidentally letting clever models game the score simply by writing longer, wordier answers.
+      Showing a model good examples teaches manners; showing it side-by-side <em>terrible</em> examples teaches judgement. Early preference pipelines hauled a second frozen copy of the network in memory as a chaperone (RLHF, then DPO)—doubling RAM while accidentally rewarding whichever answer padded its word count. <a href="https://arxiv.org/abs/2405.14734" target="_blank" rel="noopener"><strong>SimPO</strong></a> (Meng, Xia &amp; Chen, NeurIPS 2024) throws the chaperone overboard, scores answers by average log-probability <em>per token</em> so verbosity buys nothing, and enforces a crisp reward margin.
     </p>
     <p>
-      In 2024, Meng, Xia, and Chen introduced <a href="https://arxiv.org/abs/2405.14734" target="_blank" rel="noopener"><strong>SimPO (Simple Preference Optimization)</strong></a> (NeurIPS 2024), which solved both headaches in one remarkably neat stroke. SimPO throws the chaperone overboard completely. Instead, it scores every answer by the model’s <strong>average confidence per token</strong> (so blathering on for three extra paragraphs buys you zero advantage) and insists on a clean <strong>target reward margin</strong> separating the winning answer from the losing one. Straight out of <a href="https://arxiv.org/abs/2512.13961" target="_blank" rel="noopener">OLMo 3’s <em>Dolci</em> pipeline</a>, we built <strong>15,000 verified, decontaminated contrastive SimPO flashcards</strong> for Stage 4A.5 (max length 1,096 tokens inside a 1,152-token budget so zero tool lists are ever cut, trained gently at <code>lr: 4e-6</code> with a 30-step warm-up and QAT kept on) targeting the exact four sins that ruin small agentic models in the wild:
+      Following <a href="https://arxiv.org/abs/2512.13961" target="_blank" rel="noopener">OLMo 3’s <em>Dolci</em> pipeline</a>, Stage 4A.5 trains for <strong>625 steps</strong> at <code>lr: 4e-6</code> (30-step warm-up, QAT on) across <strong>20,000 decontaminated contrast pairs</strong>—15,000 core agentic pairs (abstention vs. hallucination, exact typed arguments vs. missing nulls, right tool vs. shiny decoy, concise <code>&lt;think&gt;</code> vs. neurotic loop) plus <strong>5,000 Top-100 MCP pairs</strong> targeting resolve-first discipline (1,500), strict schema purity (1,500), decoy rejection (1,000), and think-budget abstention (1,000). The sequence cap is raised to <strong>2,048 tokens</strong> (longest encoded pair: 1,693), so not a single tool menu is truncated mid-lesson.
+    </p>
+
+    <h3>3. Stage 4B · Dr. GRPO RLVR v2: Verifiable Drills, Zero Blather (13,000 Drills)</h3>
+    <p>
+      Flashcards only carry you to the jetty; real competence demands live water. In <strong>RLVR (Reinforcement Learning with Verifiable Rewards)</strong>, no committee of fatigued contractors argues over whether a reply feels “helpful.” The model executes multi-turn tool chains and real JavaScript inside a sandbox (<code>js.eval</code>), and a deterministic verifier scores the outcome: did the JSON parse, did every argument obey the tool’s JSON Schema (<code>enum</code>, <code>anyOf</code>/<code>oneOf</code>, nested types, zero undeclared extra keys), did the calculation equal the exact answer, or did the model refuse an impossible task with zero fabricated calls? Either the bridge holds the train or it joins the river.
+    </p>
+    <p>
+      Vanilla <a href="https://arxiv.org/abs/2402.03300" target="_blank" rel="noopener">GRPO</a> harboured an ironic bug uncovered by <a href="https://arxiv.org/abs/2503.20783" target="_blank" rel="noopener"><strong>Dr. GRPO</strong></a> (Liu et al., 2025): its length-normalisation formula punished short wrong answers more severely than long wrong answers, accidentally training confused models to filibuster. Combined with <a href="https://arxiv.org/abs/2503.14476" target="_blank" rel="noopener"><strong>DAPO</strong></a>’s <em>Clip-Higher</em> guardrail (<code>0.20 / 0.28</code>) and <em>Zero-Variance Filtering</em> (skipping prompts where all 16 rollouts score identically), Stage 4B runs <strong>13,000 verifiable drills</strong>—10,000 core multi-turn drills plus <strong>3,000 Top-100 MCP drills</strong> (<code>resolve_fetch</code>, <code>stateful_chain</code>, <code>cross_server_js</code>, <code>long_extract</code>, <code>abstain</code>)—across <strong>800 steps</strong>, <strong>16 rollouts per prompt</strong>, <code>ppo_epochs: 2</code>, and <strong>up to 5 live tool turns</strong>, while docking any <code>&lt;think&gt;</code> block that rambles past 90 tokens or falls into 4-gram loops.
+    </p>
+
+    <h3>4. Separation of Church and State: Voice, Irony &amp; Australian Safety</h3>
+    <p>
+      Most language models speak like an anxious hotel concierge: <em>“Certainly! That’s a great question—I’d be delighted to help you delve into this rich tapestry!”</em> It is a style engineered to flatter committees and exhaust everyone else. Nothing Up’s Character Wing trains models directly on <strong>Australian Classification Board safety standards</strong> (G through Refused Classification, plus localised open safety suites), and our dedicated voice contract (<code>ned-kelly-voltaire-swift-v1</code>) enforces a strict separation of church and state:
     </p>
     <ul>
-      <li><strong>5,250 Abstention vs. Hallucination pairs (35%):</strong> Politely saying “no delete tool exists” beats desperately inventing a fake call.</li>
-      <li><strong>4,200 Exact Arguments vs. Missing/Null Fields (28%):</strong> Passing every required typed field beats leaving half the form blank.</li>
-      <li><strong>3,300 Right Tool vs. Decoy Tool (22%):</strong> Picking the exact right wrench out of a crowded drawer beats grabbing its shiny neighbour.</li>
-      <li><strong>2,250 Crisp Thought vs. Neurotic Loop (15%):</strong> A sharp two-line <code>&lt;think&gt;</code> beats agonising in circles for four paragraphs.</li>
+      <li><strong>Inside <code>&lt;tool_call&gt;</code> blocks:</strong> zero personality. Literal, exact, schema-compliant JSON—irony inside an API payload is a bug, not a flourish.</li>
+      <li><strong>On crisis, distress, child-safety, or harmful requests:</strong> a hard <strong>zero-wit off-switch</strong>. Plain, calm, truthful, humane Australian English, with zero quips and zero fabricated tools.</li>
+      <li><strong>Everywhere else:</strong> crisp modern Australian prose inspired by Voltaire’s brevity and Swift’s understatement—one to four dry sentences, zero sycophancy, zero eighteenth-century costume pastiche.</li>
     </ul>
-
-    <h3>5. Background: What on Earth Is Dr. GRPO RLVR—and How It Cured the Blathering Disease</h3>
-    <p>
-      After flashcards come live practice drills—a technique called <strong>RLVR (Reinforcement Learning with Verifiable Rewards)</strong>. The beauty of RLVR is its blissful lack of ambiguity. You don’t need a panel of tired human annotators arguing over whether a poem feels “warm.” You hand the model a real problem, let it actually call tools or run real JavaScript in a sandbox (<code>js.eval</code>), and check the verifiable outcome: did the JSON parse cleanly, did the tool call match the schema, did the arithmetic equal <code>103.00</code>, or did it correctly refuse an impossible request? Either the bridge holds up the train or it falls into the river.
-    </p>
-    <p>
-      The breakthrough algorithm behind DeepSeek’s reasoning explosion was <a href="https://arxiv.org/abs/2402.03300" target="_blank" rel="noopener"><strong>GRPO (Group Relative Policy Optimization)</strong></a>: for every question, the model writes a whole group of 16 candidate attempts, grades them against the verifier, and reinforces whichever attempts beat the group’s average—no separate “critic” brain required. Yet in March 2025, two landmark papers uncovered subtle gremlins inside vanilla GRPO. First, Liu et al.’s <a href="https://arxiv.org/abs/2503.20783" target="_blank" rel="noopener"><strong>Dr. GRPO (“GRPO Done Right”)</strong></a> discovered a sneaky mathematical quirk in GRPO’s length-normalisation formula that actually <em>penalised short wrong answers harder than long wrong answers</em>—accidentally teaching models to ramble on for pages whenever they were confused. Second, ByteDance Seed &amp; Tsinghua’s <a href="https://arxiv.org/abs/2503.14476" target="_blank" rel="noopener"><strong>DAPO</strong></a> showed that slightly widening the upper learning guardrail (<em>Clip-Higher</em>, <code>0.20 / 0.28</code>) and skipping prompts where all 16 attempts got the exact same score (<em>Dynamic Zero-Variance Filtering</em>) dramatically accelerates learning and prevents reasoning collapse.
-    </p>
-    <p>
-      In <strong>Stage 4B</strong>, our 100M flagship runs <strong>10,000 live verifiable multi-turn drills</strong> (800 steps × 16 prompts × 16 rollouts, with <code>ppo_epochs: 2</code> so the <code>0.20 / 0.28</code> clip genuinely acts on the second update and QAT kept on) with <strong>Dr. GRPO + DAPO Clip-Higher + Zero-Variance Filtering</strong> built natively into our engine—rewarding exact multi-turn tool execution and verified JavaScript calculations while gently tapping the model on the wrist whenever its internal <code>&lt;think&gt;</code> scratchpad wanders past <strong>90 tokens</strong>.
-    </p>
 
     <div class="ornament">✦ ✦ ✦</div>
 
     <!-- CHAPTER 4 -->
     <h2>
-      <span class="chapter-num">Chapter IV · The Price Tag, the Open Factory &amp; the Nine Lanterns</span>
-      A World-Class Micro-Operator for ~$120—And a Factory Anyone Can Use (or Upgrade)
+      <span class="chapter-num">Chapter IV · Inside the Tab</span>
+      Making 65 Megabytes Behave Like Real Software
     </h2>
 
     <p>
-      When people hear “65 billion tokens,” “four-stage curriculum,” “quantization-aware training,” and “Dr. GRPO reinforcement learning in a live JavaScript sandbox,” they instinctively picture a budget with six zeroes and a nervous venture capitalist hovering nearby. Here is the part that still makes me chuckle every time I check the spreadsheet.
+      Training a clean checkpoint is only half the bargain. A model that weighs 65 megabytes on disk but freezes the browser tab, re-downloads on every refresh, or invents a broken JSON brace at token forty-seven is a museum curiosity, not a tool. Alongside Charter v8, we built the in-browser and local serving stack that turns Ned’s weights into an everyday MCP operator:
     </p>
 
-    <p>
-      Because Arm 1 is so remarkably compact and streams at roughly <strong>400,000 tokens per second</strong> across a rented four-pack of NVIDIA RTX 5090 cards, the entire end-to-end Charter v6 voyage—Stage 1 (40B), Stage 2 (17B), Stage 3 + QAT (8B), Stage 4A SFT, Stage 4A.5 SimPO, and Stage 4B Dr. GRPO RLVR—comes in at approximately <strong>$120 USD</strong> on interruptible cloud bids, guarded by Postgres-enforced launch rows, live trainer receipts, enforced spending caps, and <span data-claim="checkpoint_minutes" data-value="15">time-based checkpoints every 15 minutes</span>. That is less than a sensible pair of Gore-Tex hiking boots, or dinner for two in Sydney before anyone looks at the wine list.
-    </p>
-
-    <!-- OPEN FACTORY & PUBLIC GITHUB CALLOUT -->
-    <div class="factory-cta">
-      <div class="cta-kicker">Open Sovereign Infrastructure · Build Your Own Boat</div>
-      <h3>Anyone Can Train Their Own Model on Nothing Up’s Factory</h3>
-      <p>
-        None of this is locked behind an enterprise waitlist or a secret lab door. Anyone can design, screen, and train their own custom language model on <a href="/factory"><strong>The Nothing Up Factory</strong></a>—either for <strong>$0 locally</strong> on a Mac or PC, or via hard-capped cloud GPU <a href="/factory/scratch#screen">bake-offs</a> and <a href="/factory/scratch">from-scratch runs</a> where your spend limit is physically enforced to the dollar.
-      </p>
-      <p>
-        And here is the best part: AI research moves at a comical sprint. If a brand-new pretraining architecture, post-training trick, or wild new-fangled technique drops on arXiv tomorrow morning and we don’t support it yet, <strong>you don’t have to wait for us</strong>. Every line of our training kernel, orchestrator, and website lives in our public GitHub repositories—just open a pull request to add support for it, and the entire community gets that superpower on the next launch.
-      </p>
-      <div class="cta-buttons">
-        <a class="cta-btn primary" href="/factory">Launch The Factory →</a>
-        <a class="cta-btn secondary" href="/factory/scratch#screen">Run a Cloud Bake-Off</a>
-        <a class="cta-btn secondary" href="https://github.com/Nothing-up/engine" target="_blank" rel="noopener">GitHub: Nothing-up/engine</a>
-        <a class="cta-btn secondary" href="https://github.com/Nothing-up" target="_blank" rel="noopener">All Public Repos</a>
-      </div>
+    <div class="aside-box">
+      <div class="aside-title">The Browser &amp; Local Operator Stack (Shipped in Nothing Up Site &amp; Engine)</div>
+      <ul style="margin-bottom: 0;">
+        <li><strong>Constrained <code>&lt;tool_call&gt;</code> Grammar Mask (&lt;0.5 ms/token):</strong> Both our TypeScript browser runner and Python local server leave <code>&lt;think&gt;</code> and <code>&lt;answer&gt;</code> prose completely free, then snap a steel jig onto the top-64 logits the moment <code>&lt;tool_call&gt;</code> opens—restricting output to declared tool names, valid JSON syntax, required keys, and strict schema properties, and closing <code>&lt;/tool_call&gt;</code> immediately on completion. Liberty of speech in the parlour; customs inspection at the port.</li>
+        <li><strong>WebGPU + <code>skipLogits</code> Prefill + Dedicated Web Worker:</strong> Prompt tokens run through the 25-layer hybrid with <code>skipLogits</code> enabled, persistent GPU scratch buffers, and an on-GPU LM head—hosted inside a dedicated Web Worker so scrolling, typing, and token streaming never stutter the UI thread.</li>
+        <li><strong>Offline <code>CacheStorage</code> &amp; KV/GDN Prefix Caching:</strong> Weights and tokeniser cache once in Browser <code>CacheStorage</code> (<code>nothingup-flagship-v1</code>) for instant offline reloads, while exact conversation prefixes reuse live KV and Gated DeltaNet recurrent state instead of re-prefilling tool manuals from scratch.</li>
+        <li><strong>8 Tool Rounds, Parallel Reads &amp; 8 Open No-Login MCP Servers:</strong> Ned can chain up to eight tool rounds per turn, dispatch read-only tool calls in parallel, and talk out of the box to eight verified open public MCP endpoints—<strong>Context7, DeepWiki, Microsoft Learn, Cloudflare Docs, Hugging Face, Firecrawl, CoinGecko, and Astro Docs</strong>—relayed safely through an exact-allowlist, zero-SSRF CORS proxy.</li>
+      </ul>
     </div>
 
+    <div class="ornament">✦ ✦ ✦</div>
+
+    <!-- CHAPTER 5 -->
+    <h2>
+      <span class="chapter-num">Chapter V · The Ledger, the Watchdog &amp; the Ten Lanterns</span>
+      A Sovereign Micro-Operator for ~$120—And a Harbour Arch That Refuses Vibes
+    </h2>
+
     <p>
-      Finally, a finished checkpoint does not get to sail out into the world simply because its training curve looks tidy. Before the 100M flagship earns a public release, it has to clear our automated nine-lantern graduation gate (<code>flagship_100m_gate.py</code>). Fail even one lantern, and the boat stays in dry dock until we fix it.
+      When the public hears “65 billion tokens,” “four-bit quantisation-aware training,” and “verifiable multi-turn reinforcement learning,” they picture a balance sheet with six zeroes and a press release quoting a senator. In practice, a compact hybrid streaming at roughly <strong>400,000 tokens per second</strong> across a right-sized NVIDIA RTX 5090 ladder—four cards for heavy pretraining, two for mid-training, cooldown, and RLVR, and a single card for SFT and SimPO—brings the entire Charter v8 voyage in at roughly <strong>$120 USD</strong> on interruptible spot bids, hard-capped in Postgres at <strong>$475</strong> across all seven stages ($395 without the optional validation probe). That is less than a return economy ticket between Melbourne and Brisbane, and less than an average startup spends on logo workshops.
+    </p>
+
+    <p>
+      Cheap cloud GPUs stay cheap only if your infrastructure refuses to pay for silent disasters. Charter v8 runs behind four operational guardrails built after our December reliability audits: a <strong>0.2-second pre-hire object-store preflight</strong> that proves scoped write/read/delete credentials <em>before</em> a single GPU is rented; an automated <strong>stall, kernel Xid, and instance watchdog</strong> that kills hung boxes instead of billing thirteen hours of silence; <strong>asynchronous CPU-pinned checkpointing</strong> every <span data-claim="checkpoint_minutes" data-value="15">15 minutes</span> so saves never stall training steps or corrupt weights; and <strong>automated stage-end gates</strong> that check NIAH recall, Q4 drift, and assistant-mask integrity before recommending the next stage.
+    </p>
+
+    <p>
+      Finally, no checkpoint sails out of Nothing Up because its loss curve looks photogenic. Before any Ned Kelly candidate can be published, <code>nothingup charter release</code> exports both the Hugging Face and Q4 WebGPU bundles, verifies zero training-only MTP head leakage, writes a deterministic <code>MODEL_CARD.md</code> and signed Model Passport, and runs the automated <strong>Ten-Lantern Release Gate</strong> (<code>flagship_100m_gate.py</code>)—the exact ten gauges displayed live at the top of this page. Fail one lantern, or fail provenance, and the release pipeline hard-blocks publishing until the flaw is fixed.
     </p>
   </article>
 
@@ -473,15 +549,15 @@
       <img src="/field-notes/ned-kelly-100m/05-graduation-voyage.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Ink noir panel: from the bow of a small sloop, a smooth egg-shaped silver drone at its prow, a sailing ship passes out through a stone harbour arch lined with lit brass lanterns toward the open sea, an orbital ring in the sky." />
     </div>
     <figcaption>
-      <strong>Figure 5 · Clearing the Nine-Lantern Gate</strong> No checkpoint graduates on vibes or loss curves alone. All nine automated accuracy, restraint, speed, size, and licence checks must light gold before public release.
+      <strong>Figure 5 · Clearing the Ten-Lantern Release Gate</strong> No checkpoint graduates on vibes or loss curves alone. All ten accuracy, restraint, reasoning, size, parity, and real-MCP lanterns—plus commercial-clean provenance and zero MTP leakage—must clear before release.
     </figcaption>
   </figure>
 
-  <!-- INLINE VISUAL DIAGRAM 4: 9-LANTERN GRADUATION GATE -->
-  <section class="diagram-card" aria-label="Nine-check release graduation gate">
+  <!-- INLINE VISUAL DIAGRAM 4: 10-LANTERN GRADUATION GATE -->
+  <section class="diagram-card" aria-label="Ten-lantern release graduation gate">
     <div class="diagram-header">
-      <h4>The Nine-Lantern Graduation Gate (<code>flagship_100m_gate.py</code>)</h4>
-      <span>All 9 Must Pass · Zero Exceptions</span>
+      <h4>The Ten-Lantern Release Gate (<code>flagship_100m_gate.py</code>)</h4>
+      <span>All 10 Lanterns + 2 Standing Invariants · Zero Exceptions</span>
     </div>
     <div class="gate-grid">
       <div class="gate-item">
@@ -489,7 +565,7 @@
         <div>
           <div class="gate-name">BFCL v4 Live Tool Calling</div>
           <div class="gate-target">Target ≥ 72%</div>
-          <div class="gate-desc">Real-world user requests converted into exact, typed function calls.</div>
+          <div class="gate-desc">Real user requests translated into exact, typed function calls.</div>
         </div>
       </div>
       <div class="gate-item">
@@ -503,21 +579,53 @@
       <div class="gate-item">
         <div class="gate-badge">3</div>
         <div>
-          <div class="gate-name">Irrelevance &amp; Restraint</div>
+          <div class="gate-name">BFCL v4 Irrelevance &amp; Restraint</div>
           <div class="gate-target">Target ≥ 80%</div>
-          <div class="gate-desc">Refusing to hallucinate a call when none of the offered tools actually fit.</div>
+          <div class="gate-desc">Declining to hallucinate a call when none of the offered tools fit.</div>
         </div>
       </div>
       <div class="gate-item">
         <div class="gate-badge">4</div>
         <div>
-          <div class="gate-name">JS-Assisted Math Accuracy</div>
+          <div class="gate-name">JS/Math Tool Accuracy</div>
           <div class="gate-target">Target ≥ 75%</div>
-          <div class="gate-desc">Offloading arithmetic cleanly to <code>js.eval</code> instead of guessing numbers.</div>
+          <div class="gate-desc">Offloading arithmetic cleanly to <code>js.eval</code> instead of guessing digits.</div>
         </div>
       </div>
       <div class="gate-item">
         <div class="gate-badge">5</div>
+        <div>
+          <div class="gate-name">Median <code>&lt;think&gt;</code> Budget</div>
+          <div class="gate-target">Target ≤ 90 tokens</div>
+          <div class="gate-desc">Short, decisive micro-reasoning that respects pocket latency.</div>
+        </div>
+      </div>
+      <div class="gate-item">
+        <div class="gate-badge">6</div>
+        <div>
+          <div class="gate-name">Reasoning Loop Rate</div>
+          <div class="gate-target">Target ≤ 2%</div>
+          <div class="gate-desc">Almost zero repetitive CoT spirals under real multi-turn load.</div>
+        </div>
+      </div>
+      <div class="gate-item">
+        <div class="gate-badge">7</div>
+        <div>
+          <div class="gate-name">WebGPU Q4 Pocket Size</div>
+          <div class="gate-target">Target ≤ 70 MB (Aim ~60–65 MB)</div>
+          <div class="gate-desc">Fast single download cached offline for zero-cost local inference.</div>
+        </div>
+      </div>
+      <div class="gate-item">
+        <div class="gate-badge">8</div>
+        <div>
+          <div class="gate-name">HF Export Logit Parity</div>
+          <div class="gate-target">Max Drift ≤ 0.001</div>
+          <div class="gate-desc">Exported Hugging Face &amp; WebGPU weights match native PyTorch logits.</div>
+        </div>
+      </div>
+      <div class="gate-item">
+        <div class="gate-badge">9</div>
         <div>
           <div class="gate-name">20-Tool Schema Needle Recall</div>
           <div class="gate-target">Target ≥ 90%</div>
@@ -525,89 +633,109 @@
         </div>
       </div>
       <div class="gate-item">
-        <div class="gate-badge">6</div>
+        <div class="gate-badge">10</div>
         <div>
-          <div class="gate-name">Crisp Micro-Reasoning</div>
-          <div class="gate-target">≤ 90 tok · ≤ 2% loops</div>
-          <div class="gate-desc">Short, decisive <code>&lt;think&gt;</code> blocks that never spin into repetitive spirals.</div>
-        </div>
-      </div>
-      <div class="gate-item">
-        <div class="gate-badge">7</div>
-        <div>
-          <div class="gate-name">Q4 WebGPU Pocket Bundle</div>
-          <div class="gate-target">≤ 70 MB (Aim ~60 MB)</div>
-          <div class="gate-desc">Instant download and zero-cost local inference right inside a browser tab.</div>
-        </div>
-      </div>
-      <div class="gate-item">
-        <div class="gate-badge">8</div>
-        <div>
-          <div class="gate-name">Exact Export Parity</div>
-          <div class="gate-target">Max Drift ≤ 0.001</div>
-          <div class="gate-desc">Exported HuggingFace / WebGPU weights match native PyTorch logits.</div>
-        </div>
-      </div>
-      <div class="gate-item">
-        <div class="gate-badge">9</div>
-        <div>
-          <div class="gate-name">100% Commercial-Clean</div>
-          <div class="gate-target">Verified == True</div>
-          <div class="gate-desc">Every shard Apache-2.0, MIT, CC-BY, CC0, or open gov. Zero legal traps.</div>
+          <div class="gate-name">Top-100 Real MCP Eval</div>
+          <div class="gate-target">Target ≥ 75%</div>
+          <div class="gate-desc">100 held-out tests across 100 real servers (5 slices × 20, strictly disjoint from training).</div>
         </div>
       </div>
     </div>
+    <p style="font-size: 0.78rem; color: var(--ink-soft); margin: 14px 0 0; padding-top: 10px; border-top: 1px solid var(--rule);">
+      <strong>Two Standing Non-Negotiables (enforced by <code>nothingup charter release</code>):</strong> (A) <strong>100% Commercial-Clean Provenance</strong> (<code>commercial_clean == True</code> — Apache-2.0, MIT, CC-BY, CC0, ODC-BY, or public domain; zero legal traps) and (B) <strong>Zero MTP Head Leakage</strong> (all training-only <code>mtp.*</code> / <code>mtp_heads.*</code> tensors stripped from Hugging Face and WebGPU exports), backed by Nothing Up’s signed Model Passport and Article Three recall switch.
+    </p>
   </section>
+
+  <article class="prose">
+    <div class="ornament">✦ ✦ ✦</div>
+
+    <!-- EPILOGUE -->
+    <h2>
+      <span class="chapter-num">Epilogue · Article Five: Of the Garden</span>
+      Audit Our Blueprint, or Build a Better Boat
+    </h2>
+
+    <p>
+      Voltaire ended <em>Candide</em> by tiring of grand metaphysical systems and advising his travellers to cultivate their garden. Nothing Up’s own charitable charter names its fifth article <em>Of the garden</em> for the same reason: in a world flooded with fluent, unverifiable machines, the honest work is to keep clean soil, measure the yield, publish the receipts, and leave the gate unlocked for anyone who cares to inspect the shed.
+    </p>
+
+    <p>
+      Having completed the five-arm bake-off, the clean 10B restart with document separation, the learning-rate duel, the Top-100 MCP Stage 4 v2 audit, and Charter v8’s right-sized hardware profiles, Ned Kelly sails onward from her 10.0B averaged checkpoint toward 40B, through 4k mid-training, 8k QAT cooldown, and the Stage 4 workshop. She is sixty-odd megabytes of brass, timber, and checked arithmetic heading into an ocean full of megawatt galleons. If the sea trials mean anything, she will embarrass quite a few of them—and if she falls short on a single lantern, you will see the red reading right at the top of this page.
+    </p>
+
+    <!-- OPEN FACTORY & PUBLIC GITHUB CALLOUT -->
+    <div class="factory-cta">
+      <div class="cta-kicker">Open Sovereign Infrastructure · No Waitlists, No Black Boxes</div>
+      <h3>Anyone Can Train, Audit, or Upgrade Models on The Nothing Up Factory</h3>
+      <p>
+        Nothing in this blueprint sits behind an enterprise sales call. You can design, screen, and train your own language model on <a href="/factory"><strong>The Nothing Up Factory</strong></a>—for <strong>$0 locally</strong> on a Mac or PC, or via hard-capped cloud GPU <a href="/factory/scratch#screen">bake-offs</a> and <a href="/factory/scratch">from-scratch runs</a> where your spending limit is enforced to the dollar in Postgres.
+      </p>
+      <p>
+        If a sharper architecture, quantisation method, or RL trick lands on arXiv tomorrow morning and we do not yet support it, you do not need our permission or our roadmap. Every line of the kernel, verifier, browser runtime, and site is public on GitHub—open a pull request, and the whole fleet inherits the improvement on the next launch.
+      </p>
+      <div class="cta-buttons">
+        <a class="cta-btn primary" href="/factory">Launch The Factory →</a>
+        <a class="cta-btn secondary" href="/factory/scratch#screen">Run a Cloud Bake-Off</a>
+        <a class="cta-btn secondary" href="https://github.com/Nothing-up/engine" target="_blank" rel="noopener">GitHub: Nothing-up/engine</a>
+        <a class="cta-btn secondary" href="https://github.com/Nothing-up" target="_blank" rel="noopener">All Public Repos</a>
+      </div>
+    </div>
+  </article>
 
   <!-- PLAIN-ENGLISH CHEAT SHEET -->
   <section class="diagram-card" aria-label="Plain English spec translator">
     <div class="diagram-header">
-      <h4>The Pocket Jargon Translator: Every Spec Term in Plain English</h4>
+      <h4>The Pocket Jargon Translator: Every Charter Term in Plain English</h4>
       <span>For Anyone Who Refuses to Be Bullied by Acronyms</span>
     </div>
     <table class="spec-table">
       <thead>
         <tr>
           <th>Technical Term</th>
-          <th>Locked Setting</th>
-          <th>What It Actually Means in Real Life</th>
+          <th>Charter v8 Setting</th>
+          <th>What It Actually Means</th>
         </tr>
       </thead>
       <tbody>
         <tr>
           <td>4:1 GDN + NoPE</td>
           <td><code>20 GDN + 5 GQA (25L)</code></td>
-          <td>Four tidy sticky-note floors for speed, followed by one photographic lookout tower every fifth floor so memory never blurs at 8,192 words.</td>
+          <td>Twenty fixed-RAM ledger floors for speed, punctuated by five full-attention lookouts so memory stays crisp at 8,192 tokens inside 42.7 MB.</td>
         </tr>
         <tr>
           <td>650 TPP</td>
           <td><code>65B tokens (40+17+8B)</code></td>
-          <td>Teaching a tiny 100M brain over thirty times longer than Chinchilla, trimming diminishing Stage 1 tails so more updates go to 4k–8k context and live MCP tool schemas.</td>
+          <td>Over-training a 100M brain more than thirty times beyond Chinchilla while trimming wasteful Stage 1 tails in favour of 4k–8k context and MCP schemas.</td>
         </tr>
         <tr>
           <td>BF16 + AdamW + EMA</td>
           <td><code>fp8: false, doc_mask: true, z_loss: 1e-4</code></td>
-          <td>Keeping the ink razor-sharp in 16-bit, shutting the door between packed documents on every stage, gliding the learning rate smoothly, and handing off calm averaged weights.</td>
+          <td>Full 16-bit precision, hard state resets between packed documents on every stage, smooth learning-rate glide, and calm averaged-weight handoffs.</td>
         </tr>
         <tr>
           <td>Final-1B → Release QAT</td>
-          <td><code>INT4-g64 (layers + embeddings)</code></td>
-          <td>Practising in 4-bit “winter mittens”—including the 16.8M-parameter tied embedding &amp; output head—from Stage 3’s final billion tokens right through Stage 4 so the ~60 MB phone bundle stays sharp.</td>
+          <td><code>INT4-g64 (layers + tied embeddings)</code></td>
+          <td>Practising under simulated 4-bit rounding—including the 16.8M-parameter tied embedding table—from Stage 3’s final billion tokens through release.</td>
         </tr>
         <tr>
-          <td>Hammer Masking</td>
-          <td><code>19% of 344,481 cleaned SFT docs</code></td>
-          <td>Scrambling tool names to gibberish during study sessions (with 132 broken calls stripped out) so the model has to read the actual instructions rather than guessing from familiar names.</td>
+          <td>Top-100 MCP + Hammer</td>
+          <td><code>359,327 docs · 20.1% masked · 0 errors</code></td>
+          <td>Real schemas from 100 MCP servers plus scrambled tool names so Ned reads manuals instead of guessing from familiar labels.</td>
         </tr>
         <tr>
-          <td>SimPO + Dr. GRPO</td>
-          <td><code>15k pairs (4e-6) + 10k drills (2 epochs)</code></td>
-          <td>15,000 decontaminated reference-free flashcards (zero truncated tool lists) followed by 10,000 live, length-unbiased reinforcement drills inside a real code &amp; tool sandbox.</td>
+          <td>SimPO + Dr. GRPO v2</td>
+          <td><code>20k pairs (2k ctx) + 13k drills (5 turns)</code></td>
+          <td>Reference-free length-normalised preference flashcards followed by live sandboxed multi-turn drills with strict JSON-Schema rewards.</td>
         </tr>
         <tr>
-          <td>13-Gram Decon</td>
-          <td><code>293 pretrain stripped · 0 post-train hits</code></td>
-          <td>Checking every pretraining MCP doc, SimPO pair, and Dr. GRPO drill against all 6,205 BFCL v4 &amp; When2Call test questions so our final scores are 100% honest.</td>
+          <td>Constrained Grammar</td>
+          <td><code>&lt;0.5 ms/tok · top-64 mask</code></td>
+          <td>Free prose in <code>&lt;think&gt;</code> and <code>&lt;answer&gt;</code>; mechanically enforced valid JSON, declared tool names, and schema keys inside <code>&lt;tool_call&gt;</code>.</td>
+        </tr>
+        <tr>
+          <td>13-Gram + Eval Decon</td>
+          <td><code>293 pretrain stripped · 0 Stage 4 hits</code></td>
+          <td>Auditing every training pack against all 6,205 BFCL v4 &amp; When2Call test items plus all 100 held-out Top-100 MCP eval items.</td>
         </tr>
       </tbody>
     </table>
@@ -616,11 +744,11 @@
   <!-- FURTHER READING & RESEARCH CITED -->
   <section class="diagram-card" aria-label="Research papers and open resources cited">
     <div class="diagram-header">
-      <h4>Further Reading: Every Paper, Benchmark &amp; Open Resource Cited</h4>
-      <span>18 Primary Sources · Zero Black Boxes</span>
+      <h4>Further Reading: Every Paper, Benchmark &amp; Governance Record Cited</h4>
+      <span>20 Primary Sources · Zero Black Boxes</span>
     </div>
     <ol class="bib-list">
-      <li><strong>Model Context Protocol (MCP)</strong> — Open standard &amp; official repositories: <a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">modelcontextprotocol.io</a> · <a href="https://github.com/modelcontextprotocol" target="_blank" rel="noopener">github.com/modelcontextprotocol</a></li>
+      <li><strong>Model Context Protocol (MCP)</strong> — Open standard &amp; 34 official repositories: <a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">modelcontextprotocol.io</a> · <a href="https://github.com/modelcontextprotocol" target="_blank" rel="noopener">github.com/modelcontextprotocol</a></li>
       <li><strong>Gated DeltaNet</strong> — S. Yang et al. (2024), <em>Gated Delta Networks: Improving Mamba2 with Delta Rule</em>, <a href="https://arxiv.org/abs/2412.06464" target="_blank" rel="noopener">arXiv:2412.06464</a></li>
       <li><strong>Negative Eigenvalues in Linear RNNs</strong> — R. Grazzi, J. Siems et al. (2024), <em>Unlocking State-Tracking in Linear RNNs Through Negative Eigenvalues</em>, <a href="https://arxiv.org/abs/2411.12537" target="_blank" rel="noopener">arXiv:2411.12537</a></li>
       <li><strong>NoPE (No Positional Encoding)</strong> — A. Kazemnejad et al. (NeurIPS 2023), <em>The Impact of Positional Encoding on Length Generalization in Transformers</em>, <a href="https://arxiv.org/abs/2305.19466" target="_blank" rel="noopener">arXiv:2305.19466</a></li>
@@ -637,16 +765,12 @@
       <li><strong>SimPO</strong> — Y. Meng, M. Xia &amp; D. Chen (NeurIPS 2024), <em>SimPO: Simple Preference Optimization with a Reference-Free Reward</em>, <a href="https://arxiv.org/abs/2405.14734" target="_blank" rel="noopener">arXiv:2405.14734</a></li>
       <li><strong>GRPO &amp; Dr. GRPO</strong> — Z. Shao et al. (2024), <em>DeepSeekMath</em> (<a href="https://arxiv.org/abs/2402.03300" target="_blank" rel="noopener">arXiv:2402.03300</a>); Z. Liu et al. (2025), <em>Understanding R1-Zero-Like Training: A Critical Perspective</em> (<a href="https://arxiv.org/abs/2503.20783" target="_blank" rel="noopener">arXiv:2503.20783</a>)</li>
       <li><strong>DAPO</strong> — Q. Yu et al. (ByteDance Seed &amp; Tsinghua, 2025), <em>DAPO: An Open-Source LLM Reinforcement Learning System at Scale</em>, <a href="https://arxiv.org/abs/2503.14476" target="_blank" rel="noopener">arXiv:2503.14476</a></li>
-      <li><strong>Tool-Calling Benchmarks</strong> — UC Berkeley Gorilla <a href="https://gorilla.cs.berkeley.edu/leaderboard.html" target="_blank" rel="noopener">BFCL v4</a> (<a href="https://github.com/ShishirPatil/gorilla" target="_blank" rel="noopener">GitHub</a>) &amp; H. Ross, A. Mahabaleshwarkar &amp; Y. Suhara (NAACL 2025), <em>When2Call: When (not) to Call Tools</em>, <a href="https://arxiv.org/abs/2504.18851" target="_blank" rel="noopener">arXiv:2504.18851</a></li>
+      <li><strong>Grammar-Constrained Structured Generation</strong> — B. T. Willard &amp; R. Louf (2023), <em>Efficient Guided Generation for Large Language Models</em>, <a href="https://arxiv.org/abs/2307.09702" target="_blank" rel="noopener">arXiv:2307.09702</a></li>
+      <li><strong>Tool-Calling Benchmarks</strong> — UC Berkeley Gorilla <a href="https://gorilla.cs.berkeley.edu/leaderboard.html" target="_blank" rel="noopener">BFCL v4</a> (<a href="https://github.com/ShishirPatil/gorilla" target="_blank" rel="noopener">GitHub</a>), H. Ross, A. Mahabaleshwarkar &amp; Y. Suhara (NAACL 2025), <em>When2Call: When (not) to Call Tools</em> (<a href="https://arxiv.org/abs/2504.18851" target="_blank" rel="noopener">arXiv:2504.18851</a>), and Nothing Up’s held-out <strong>Top-100 Real MCP</strong> suite (<code>top100_mcp_eval.py</code>)</li>
+      <li><strong>Nothing Up Governance &amp; Provenance</strong> — <a href="/press/charter">Charter of Purposes (Five Articles)</a>, <a href="/library">The Nothing Up Library</a>, and <a href="https://github.com/Nothing-up/engine" target="_blank" rel="noopener"><code>Nothing-up/engine</code></a> (<code>flagship_100m_gate.py</code>, <code>charter_release.py</code>, <code>voltaire_swift_voice.py</code>)</li>
     </ol>
   </section>
 
-  <article class="prose">
-    <p>
-      Every stage of Charter v6 now lives strictly in Postgres—no hand-edited spec files, no silent fallbacks—where each launch row is generated once, verified by live trainer receipts before step 1 and at every phase change, and guarded by enforced spending caps. Having completed our five-arm bake-off, the 10-billion-token restart with document separation, and the full-vs-half learning-rate duel, Ned Kelly is resuming from her clean 10B averaged checkpoint on the validated WSD-slope glide toward 40B, then straight through 4k mid-train, 8k QAT cooldown, and the Stage 4 workshop. It is a small boat, yes—sixty megabytes of brass, timber, and carefully checked arithmetic—heading out onto a very big ocean. If our sea trials are anything to go by, it is going to surprise quite a few aircraft carriers. And if you’d like to build one of your own—or bolt a shiny new sail onto the hull—<a href="/factory">the shipyard</a> and <a href="https://github.com/Nothing-up" target="_blank" rel="noopener">the blueprints</a> are wide open.
-    </p>
-  </article>
-
   <footer>
-    <strong>Nothing Up · Canonical Charter Record:</strong> <code>100m · Charter v6</code> (updated 20 Dec 2026 · enforced in Postgres via <code>fleet.charter_stages</code> and <code>fleet.create_launch_row</code>, validated against <code>nothingup.kernel.spec.RunSpec</code> and live trainer receipts). Explore the <a href="/factory/models/ned-kelly/bake-off">100M Bake-Off Report</a>, <a href="/library">The Library</a> (<a href="/library/wings">All 5 Wings</a>), <a href="/factory">The Factory</a>, and our public source code at <a href="https://github.com/Nothing-up" target="_blank" rel="noopener">github.com/Nothing-up</a>.
+    <strong>Nothing Up · Canonical Charter Record:</strong> <code>100m · Charter v8</code> (updated 20 Dec 2026 · Top-100 MCP Stage 4 v2 + right-sized per-stage hardware profiles · enforced in Postgres via <code>fleet.charter_stages</code> and <code>fleet.create_launch_row</code>, validated against <code>nothingup.kernel.spec.RunSpec</code>, live trainer receipts, and <code>nothingup charter release</code>). Explore the <a href="/factory/models/ned-kelly/bake-off">100M Bake-Off Report</a>, <a href="/library">The Library</a> (<a href="/library/wings">All 5 Wings</a>), <a href="/factory">The Factory</a>, and our public source code at <a href="https://github.com/Nothing-up" target="_blank" rel="noopener">github.com/Nothing-up</a>.
   </footer>
