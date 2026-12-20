@@ -26,6 +26,7 @@ export interface FlagshipMeta extends Meta {
   exchanges?: number;
   exchanges_dropped?: number;
   prefill_reused_tokens?: number;
+  backend?: 'webgpu' | 'cpu';
 }
 export interface FlagshipReply extends Reply {
   meta?: FlagshipMeta;
@@ -192,24 +193,76 @@ function parseToolCall(raw: string): ToolRecord {
 
 type ReaderEvent = { kind: 'text' | 'reasoning'; text: string } | { kind: 'call'; call: ToolRecord };
 
+const stripAnswerTags = (s: string): string => s.replace(/<\/?answer>/g, '');
+
+/**
+ * Detects degenerate repetition at the tail of generated token IDs:
+ * - the same single token repeated >= 6 consecutive times, OR
+ * - the same n-gram of length 2..8 repeated >= 4 consecutive times.
+ */
+export function hasDegenerateRepetition(generated: readonly number[]): boolean {
+  const len = generated.length;
+  if (len >= 6) {
+    const last = generated[len - 1];
+    let same = true;
+    for (let i = 2; i <= 6; i++) {
+      if (generated[len - i] !== last) {
+        same = false;
+        break;
+      }
+    }
+    if (same) return true;
+  }
+  for (let n = 2; n <= 8; n++) {
+    if (len < n * 4) continue;
+    const base = len - n;
+    let repeated = true;
+    for (let r = 1; r <= 3 && repeated; r++) {
+      const start = len - n * (r + 1);
+      for (let j = 0; j < n; j++) {
+        if (generated[start + j] !== generated[base + j]) {
+          repeated = false;
+          break;
+        }
+      }
+    }
+    if (repeated) return true;
+  }
+  return false;
+}
+
 /** serve_flagship.py `Reader`: the drawn tokens into text, reasoning and tool calls. */
-class Reader {
+export class Reader {
   mode: 'text' | 'think' | 'call' = 'text';
   calls: ToolRecord[] = [];
   private buf: number[] = [];
   private sent = '';
   private readonly tok: ByteBpe;
-  private readonly mk: { think: number; thinkClose: number; callOpen: number; callClose: number };
+  private readonly mk: {
+    think: number;
+    thinkClose: number;
+    callOpen: number;
+    callClose: number;
+    answerOpen: number;
+    answerClose: number;
+  };
 
   constructor(tok: ByteBpe) {
     this.tok = tok;
     const id = (s: string): number => tok.pieceId(s) ?? -1;
-    this.mk = { think: id('<think>'), thinkClose: id('</think>'), callOpen: id('<tool_call>'), callClose: id('</tool_call>') };
+    this.mk = {
+      think: id('<think>'),
+      thinkClose: id('</think>'),
+      callOpen: id('<tool_call>'),
+      callClose: id('</tool_call>'),
+      answerOpen: id('<answer>'),
+      answerClose: id('</answer>'),
+    };
   }
 
   private flushText(): string {
     if (!this.buf.length) return '';
-    const whole = this.tok.decode(this.buf);
+    const whole = stripAnswerTags(this.tok.decode(this.buf));
     if (whole.endsWith('\ufffd')) return ''; // half a character: wait for the rest
     const out = whole.slice(this.sent.length);
     this.sent = whole;
@@ -219,6 +272,15 @@ class Reader {
   feed(t: number): ReaderEvent[] {
     const out: ReaderEvent[] = [];
     const m = this.mk;
+    if (t === m.answerOpen || t === m.answerClose) {
+      const rest = this.flushText();
+      if (rest && (this.mode === 'text' || this.mode === 'think')) {
+        out.push({ kind: this.mode === 'think' ? 'reasoning' : 'text', text: rest });
+      }
+      this.buf = [];
+      this.sent = '';
+      return out;
+    }
     if (t === m.think || t === m.thinkClose || t === m.callOpen || t === m.callClose) {
       const rest = this.flushText();
       if (rest && (this.mode === 'text' || this.mode === 'think')) {
@@ -451,7 +513,7 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
     if (pids.length >= ctx - 8) throw new Error('this conversation is longer than the 100M’s 2,048-token context');
     lastPrompt = prompt;
     promptTokens = pids.length;
-    const room = Math.min(Math.max(256, Math.round(opts.tokens)), ctx - pids.length);
+    const room = Math.min(Math.max(16, Math.round(opts.tokens)), ctx - pids.length);
     if (room <= 0) break;
 
     // Incremental KV + GDN prefix cache: skip reset() when cachedIds is an exact prefix of pids.
@@ -509,6 +571,10 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
       }
       seen.push(next);
       generated.push(next);
+      if (hasDegenerateRepetition(generated)) {
+        roundStopped = true;
+        break;
+      }
       n += 1;
       drawn += 1;
       for (const ev of reader.feed(next)) handle(ev);
@@ -519,7 +585,7 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
     }
     for (const ev of reader.finalize()) handle(ev);
 
-    const text = roundText.trim();
+    const text = stripAnswerTags(roundText).trim();
     const reason = roundReason.trim();
     if (text) answers.push(text);
     if (reason) reasons.push(reason);
@@ -635,6 +701,7 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
     exchanges_dropped: 0,
     seconds,
     tok_s: seconds > 0 ? roundTo(answerTokens / seconds, 1) : undefined,
+    backend: bundle.backend ?? runtime.backend ?? 'cpu',
     finish: finish === 'tool_calls' && opts.executeTool ? finish : finish === 'length' ? 'length' : 'stop',
     rendered: lastPrompt,
   };

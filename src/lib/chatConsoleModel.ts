@@ -134,7 +134,7 @@ export type Model = ChatModelRow & {
     tools?: { format: string | null; why?: string } | null;
   }) | null;
 };
-export interface Meta { prompt_tokens?: number; answer_tokens?: number; reasoning_tokens?: number; cached_tokens?: number; cache_pct?: number; dropped_turns?: number; finish?: string; seconds?: number; tok_s?: number; settings?: { max_tokens?: number; [key: string]: unknown }; think_capped?: boolean; tool_calls?: ToolCall[]; memory_injected?: boolean; arranged?: Arrangement | null; kept?: { id?: number }[]; rendered?: string }
+export interface Meta { prompt_tokens?: number; answer_tokens?: number; reasoning_tokens?: number; cached_tokens?: number; cache_pct?: number; dropped_turns?: number; finish?: string; seconds?: number; tok_s?: number; backend?: 'webgpu' | 'cpu'; settings?: { max_tokens?: number; [key: string]: unknown }; think_capped?: boolean; tool_calls?: ToolCall[]; memory_injected?: boolean; arranged?: Arrangement | null; kept?: { id?: number }[]; rendered?: string }
 export interface Say { role: 'you' | 'thorp'; text: string; model?: string; meta?: Meta; thinking?: string }
 export interface Reply { answer?: string; reasoning?: string; error?: string; step?: string; meta?: Meta }
 // the answer while it is being written: reasoning, answer, completed tool calls, and live running tools

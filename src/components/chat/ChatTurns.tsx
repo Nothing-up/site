@@ -21,6 +21,11 @@ export function SayMeta({ meta, context, budget }: { meta: Meta; context: number
       {meta.dropped_turns ? <span className="warn">{meta.dropped_turns} turns left out</span> : null}
       {meta.seconds != null ? <span>{meta.seconds}s</span> : null}
       {meta.tok_s != null ? <span>{meta.tok_s} tok/s</span> : null}
+      {meta.backend ? (
+        <span className="dim" title={meta.backend === 'webgpu' ? 'in-browser WebGPU inference' : 'in-browser CPU fallback inference'}>
+          {meta.backend === 'webgpu' ? 'WebGPU' : 'CPU'}
+        </span>
+      ) : null}
       {meta.memory_injected ? <span title="your core memories and relevant history were injected into this turn">✦ memory</span> : null}
       <span className="dim">{num(meta.settings?.max_tokens ?? budget)} budget</span>
     </div>

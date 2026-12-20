@@ -36,11 +36,12 @@ export interface BrowserToolkit {
 const TOOLS: FlagshipToolDef[] = [
   {
     name: 'browser.read_page',
-    description: 'Read the visible text content of the active page or specified path.',
+    description:
+      'Read the visible text content of the currently open page (omit path or pass "" for the active page, or pass a site path starting with "/" such as "/factory/").',
     parameters: {
       type: 'object',
       properties: { path: { type: 'string' } },
-      required: ['path'],
+      required: [],
     },
   },
   {
@@ -60,6 +61,19 @@ const TOOLS: FlagshipToolDef[] = [
 ];
 
 const NAMES = new Set(TOOLS.map((t) => t.name));
+
+const NON_SITE_PATH_RE = /(?:^\/workspace(?:\/|$)|\s|\.\.|\.(?:py|ts|tsx|js|rs|go|cpp|c|java|rb|sh)(?:[?#].*)?$)/i;
+
+function isNonSitePath(raw: string): boolean {
+  if (NON_SITE_PATH_RE.test(raw)) return true;
+  try {
+    const parsed = new URL(raw, 'https://nothingup.org/');
+    if (NON_SITE_PATH_RE.test(parsed.pathname)) return true;
+  } catch {
+    return true;
+  }
+  return false;
+}
 
 const squash = (s: string): string => s.replace(/\s+/g, ' ').trim();
 
@@ -93,7 +107,7 @@ export function browserToolkit(opts: BrowserToolkitOptions): BrowserToolkit {
 
   const readPage = async (args: Record<string, unknown>): Promise<string> => {
     const path = typeof args.path === 'string' ? args.path.trim() : '';
-    if (!path) {
+    if (!path || isNonSitePath(path)) {
       if (!page) return 'there is no page open';
       return renderPage(page.title || '', page.text || '');
     }
