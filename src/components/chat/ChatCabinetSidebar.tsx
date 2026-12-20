@@ -11,16 +11,15 @@ import {
   type Thread,
 } from '@/lib/conversations';
 import { ago, lastLine, type Panes } from '@/lib/chatConsoleModel';
+import { PUBLIC_EDITION } from '@/lib/providers';
 
 const MemoryCabinet = lazy(() => import('../CabinetPanels').then((m) => ({ default: m.MemoryCabinet })));
-const LmsCabinet = lazy(() => import('../CabinetPanels').then((m) => ({ default: m.LmsCabinet })));
 const ToolsCabinet = lazy(() => import('../CabinetPanels').then((m) => ({ default: m.ToolsCabinet })));
 
-export type CabinetView = 'chats' | 'memory' | 'lms' | 'tools';
+export type CabinetView = 'chats' | 'memory' | 'tools';
 
 export interface CabinetCounts {
   memories: number | null;
-  lmsDue: number | null;
   tools: number | null;
 }
 
@@ -109,39 +108,36 @@ export function ChatCabinetSidebar({
   fileInto,
   deleteWithUndo,
 }: ChatCabinetSidebarProps) {
+  const effectiveView: CabinetView = PUBLIC_EDITION ? 'chats' : cabView;
   return (
-    <section id="consolepast" className={`consolecol consolepast${shown.past ? ' on' : ''}`} aria-label="cabinet" inert={!panes.past}>
+    <section id="consolepast" className={`consolecol consolepast${shown.past ? ' on' : ''}`} aria-label={PUBLIC_EDITION ? 'history' : 'cabinet'} inert={!panes.past}>
       <div className="consolecolhead">
-        <b>Cabinet</b>
-        {cabView === 'chats' ? (
+        <b>{PUBLIC_EDITION ? 'History' : 'Cabinet'}</b>
+        {effectiveView === 'chats' ? (
           <>
             <span className="note">{threads.length}</span>
             <Tip label="make a folder to file chats in"><button type="button" className="consolbtn" onClick={() => setNewFolder((v) => (v === null ? '' : null))} aria-pressed={newFolder !== null}>+ Folder</button></Tip>
           </>
         ) : null}
-        <button type="button" className="consolbtn" onClick={() => { startNewChat(); setPanes((p) => ({ ...p, chat: true })); }} disabled={busy} title="start a new conversation with this model">+ New chat</button>
+        <button type="button" className="consolbtn" onClick={() => { startNewChat(); setPanes((p) => ({ ...p, chat: true })); }} disabled={busy} title="start a new conversation">+ New</button>
         {!panes.chat ? (
           <Tip label="minimise console (Esc)"><button type="button" className="consolbtn consolemin" onClick={closeAll} aria-label="minimise console">▾</button></Tip>
         ) : null}
       </div>
-      <TabNav
-        level="sub"
-        ariaLabel="cabinet views"
-        items={[
-          { key: 'chats', label: `chats${threads.length ? ` (${threads.length})` : ''}`, title: 'saved threads, folders, archive, questions and kept pages', active: cabView === 'chats', onClick: () => setCabView('chats') },
-          { key: 'memory', label: `memory${cabCounts.memories != null ? ` (${cabCounts.memories})` : ''}`, title: 'always-in-context core memories and recalled history', active: cabView === 'memory', onClick: () => setCabView('memory') },
-          { key: 'lms', label: `LMS${cabCounts.lmsDue ? ` (${cabCounts.lmsDue})` : ''}`, title: 'Edith Cowan course objectives, practice and submissions', active: cabView === 'lms', onClick: () => setCabView('lms') },
-          { key: 'tools', label: `tools${cabCounts.tools != null ? ` (${cabCounts.tools})` : ''}`, title: 'all 24 active tools across the 5 namespaces, safety tiers and sealed telemetry', active: cabView === 'tools', onClick: () => setCabView('tools') },
-        ]}
-      />
-      {cabView === 'memory' ? (
+      {!PUBLIC_EDITION ? (
+        <TabNav
+          level="sub"
+          ariaLabel="cabinet views"
+          items={[
+            { key: 'chats', label: `chats${threads.length ? ` (${threads.length})` : ''}`, title: 'saved threads, folders, archive, questions and kept pages', active: effectiveView === 'chats', onClick: () => setCabView('chats') },
+            { key: 'memory', label: `memory${cabCounts.memories != null ? ` (${cabCounts.memories})` : ''}`, title: 'always-in-context core memories and recalled history', active: effectiveView === 'memory', onClick: () => setCabView('memory') },
+            { key: 'tools', label: `tools${cabCounts.tools != null ? ` (${cabCounts.tools})` : ''}`, title: 'active tools across namespaces, safety tiers and sealed telemetry', active: effectiveView === 'tools', onClick: () => setCabView('tools') },
+          ]}
+        />
+      ) : null}
+      {effectiveView === 'memory' ? (
         <Suspense fallback={<p className="note">opening…</p>}><MemoryCabinet onCount={(n) => setCabCounts((c) => ({ ...c, memories: n }))} /></Suspense>
-      ) : cabView === 'lms' ? (
-        <Suspense fallback={<p className="note">opening…</p>}><LmsCabinet
-          onCount={(due) => setCabCounts((c) => ({ ...c, lmsDue: due }))}
-          onPractise={(prompt) => injectPrompt(prompt)}
-        /></Suspense>
-      ) : cabView === 'tools' ? (
+      ) : effectiveView === 'tools' ? (
         <Suspense fallback={<p className="note">opening…</p>}><ToolsCabinet
           onCount={(n) => setCabCounts((c) => ({ ...c, tools: n }))}
           onTry={(prompt) => injectPrompt(prompt)}
@@ -152,7 +148,7 @@ export function ChatCabinetSidebar({
           type="search"
           value={pastQuery}
           onChange={(e) => setPastQuery(e.target.value)}
-          placeholder="search titles, models, folders…"
+          placeholder="search titles, folders…"
           aria-label="search past chats"
         />
       </div>
@@ -184,7 +180,13 @@ export function ChatCabinetSidebar({
           </div>
         ) : null}
         {pastMsg ? <p className="consolewarn">{pastMsg}</p> : null}
-        {threads.length === 0 ? <p className="note consolepastempty">No conversations yet. Ask a model something and it is kept here, in this browser and in Postgres.</p> : null}
+        {threads.length === 0 ? (
+          <p className="note consolepastempty">
+            {PUBLIC_EDITION
+              ? 'No conversations yet. Ask Ned Kelly 100M something and it is kept in this browser.'
+              : 'No conversations yet. Ask Ned Kelly 100M something and it is kept here, in this browser and in Postgres.'}
+          </p>
+        ) : null}
         {pastQ && !pastGroups.length ? <p className="note consolepastempty">Nothing matches “{pastQuery.trim()}”.</p> : null}
         {pastGroups.map((g) => {
           const isShut = !pastQ && shut.includes(g.name || '~unfiled');

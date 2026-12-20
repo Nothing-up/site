@@ -6,7 +6,7 @@
  * `onApprove` callbacks back to the main thread over structured postMessage RPC.
  */
 
-import { loadFlagshipOnce, type FlagshipBundle } from './bundle';
+import { loadFlagshipOnce, type FlagshipBundle, type FlagshipLoadProgress } from './bundle';
 import {
   askFlagship,
   type FlagshipAskOptions,
@@ -50,6 +50,8 @@ export type FlagshipWorkerRequest =
   | { type: 'approve_response'; reqId: string; approved: boolean };
 
 export type FlagshipWorkerEvent =
+  | { type: 'download'; id: string; loaded: number; total: number }
+  | { type: 'init'; id: string; loaded: number; total: number }
   | { type: 'loaded'; id: string; backend: 'webgpu' | 'cpu' }
   | { type: 'prefill'; id: string; done: number; total: number }
   | { type: 'token'; id: string; text: string }
@@ -91,13 +93,20 @@ const pendingApprovals = new Map<string, (approved: boolean) => void>();
 const bundleCache = new Map<string, Promise<FlagshipBundle>>();
 let rpcSeq = 0;
 
-function getBundle(bundleUrl: string, preferWebGPU?: boolean): Promise<FlagshipBundle> {
+function getBundle(
+  bundleUrl: string,
+  preferWebGPU?: boolean,
+  onProgress?: (progress: FlagshipLoadProgress) => void,
+): Promise<FlagshipBundle> {
   const key = `${bundleUrl}::${preferWebGPU === false ? 'cpu' : 'auto'}`;
   let p = bundleCache.get(key);
   if (!p) {
-    p = loadFlagshipOnce(bundleUrl, { preferWebGPU: preferWebGPU ?? true });
+    p = loadFlagshipOnce(bundleUrl, { preferWebGPU: preferWebGPU ?? true, onProgress });
     p.catch(() => bundleCache.delete(key));
     bundleCache.set(key, p);
+  } else if (onProgress) {
+    // Also subscribe to an in-flight load if one is still downloading/initializing
+    void loadFlagshipOnce(bundleUrl, { preferWebGPU: preferWebGPU ?? true, onProgress });
   }
   return p;
 }
@@ -135,7 +144,9 @@ export function attachFlagshipWorker(scope: WorkerScopeLike): void {
     }
 
     if (msg.type === 'load') {
-      getBundle(msg.bundleUrl, msg.preferWebGPU).then(
+      getBundle(msg.bundleUrl, msg.preferWebGPU, (p) => {
+        emit({ type: p.phase, id: msg.id, loaded: p.loaded, total: p.total });
+      }).then(
         (bundle) => emit({ type: 'loaded', id: msg.id, backend: bundle.backend ?? bundle.runtime?.backend ?? 'cpu' }),
         (err: unknown) => emit({ type: 'error', id: msg.id, message: err instanceof Error ? err.message : String(err) }),
       );
@@ -149,7 +160,9 @@ export function attachFlagshipWorker(scope: WorkerScopeLike): void {
 
       void (async () => {
         try {
-          const bundle = await getBundle(payload.bundleUrl, payload.preferWebGPU);
+          const bundle = await getBundle(payload.bundleUrl, payload.preferWebGPU, (p) => {
+            emit({ type: p.phase, id: msg.id, loaded: p.loaded, total: p.total });
+          });
           const askOpts: FlagshipAskOptions = {
             turns: payload.turns,
             tokens: payload.tokens,

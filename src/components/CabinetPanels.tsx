@@ -1,17 +1,13 @@
 /**
- * The Cabinet (left panel of the Chat Console): Memory, LMS, and Tools panels (25 November 2026).
+ * The Cabinet (left panel of the Chat Console): Memory and Tools panels.
  *
- * Turns the left third of the bottom drawer from a bare chat list into a 4-tab persistent agent cockpit:
- *   - Chats  (rendered by ChatConsole: threads, folders, archive, questions, kept pages)
+ * Turns the left third of the bottom drawer into a persistent agent cockpit:
+ *   - Chats  (rendered by ChatConsole: threads, folders, archive)
  *   - Memory (MemoryCabinet: always-in-context core + recalled history, inline add, forget/restore)
- *   - LMS    (LmsCabinet: Edith Cowan's 5-part / 15-objective curriculum overlaid with live s4.lms_* state,
- *             1-click "Practise in chat →" and quick progress logging)
- *   - Tools  (ToolsCabinet: all 24 active tools across the 5 namespaces, safety tiers, live call_receipt
- *             telemetry, recent errors, and 1-click "Try in chat →" prompts)
+ *   - Tools  (ToolsCabinet: active tools across namespaces, safety tiers, live call_receipt telemetry)
  */
 
 import { useEffect, useMemo, useState } from 'react';
-import { COURSE, PARTS } from '@/data/curriculum';
 import { namespaceOf, toolSay } from './ToolCard';
 import { Select } from '@/components/ui/select';
 import { Tip } from '@/components/ui/tooltip';
@@ -27,34 +23,6 @@ export interface MemoryRow {
   active: boolean;
   source?: string | null;
   created_at?: string | null;
-}
-
-interface LmsProgress {
-  objective_key: string;
-  status: string;
-  evidence_count: number;
-  last_outcome?: string | null;
-  next_review?: string | null;
-  part?: number | null;
-  title?: string | null;
-}
-
-interface LmsSubmission {
-  id: number;
-  project_id: string;
-  status: string;
-  artifact?: string | null;
-  updated_at?: string | null;
-}
-
-interface LmsData {
-  available: boolean;
-  course?: string;
-  progress: LmsProgress[];
-  next: LmsProgress[];
-  events: { id: number; objective_key?: string | null; kind: string; outcome?: string | null; note?: string | null; created_at?: string | null }[];
-  submissions: LmsSubmission[];
-  note?: string;
 }
 
 interface ToolCatalogSchema {
@@ -87,7 +55,6 @@ interface ToolHealthData {
 
 export interface CabinetCounts {
   memories: number | null;
-  lmsDue: number | null;
   tools: number | null;
 }
 
@@ -310,203 +277,7 @@ export function MemoryCabinet({
   );
 }
 
-// ---- 2. LMS Cabinet (Edith Cowan Progress Record) ----------------------------------------------------
-
-const STATUS_LABEL: Record<string, { label: string; cls: string }> = {
-  secure: { label: 'secure', cls: 'ok' },
-  practising: { label: 'practising', cls: 'warn' },
-  needs_review: { label: 'review due', cls: 'bad' },
-  introduced: { label: 'introduced', cls: '' },
-  not_started: { label: 'not started', cls: '' },
-};
-
-export function LmsCabinet({
-  onPractise,
-  onCount,
-}: {
-  onPractise: (prompt: string) => void;
-  onCount?: (due: number) => void;
-}) {
-  const [data, setData] = useState<LmsData | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [err, setErr] = useState('');
-  const [openPart, setOpenPart] = useState<number>(1);
-  const [busyKey, setBusyKey] = useState('');
-
-  const load = async () => {
-    setLoading(true);
-    setErr('');
-    try {
-      const r = await fetch('/api/lms/read?events=20');
-      if (r.status === 401) {
-        setErr('Log in at /login to sync your LMS record (the 15-objective curriculum map is shown below).');
-        setData({ available: false, progress: [], next: [], events: [], submissions: [] });
-        return;
-      }
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      const d = (await r.json()) as LmsData;
-      setData(d);
-      onCount?.((d.next || []).length);
-    } catch (e) {
-      setErr(String((e as Error)?.message || e));
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => { void load(); }, []);
-
-  const byKey = useMemo(() => {
-    const m = new Map<string, LmsProgress>();
-    for (const p of data?.progress || []) m.set(p.objective_key, p);
-    return m;
-  }, [data]);
-
-  const totalObj = PARTS.reduce((n, p) => n + p.objectives.length, 0);
-  const secureCount = (data?.progress || []).filter((p) => p.status === 'secure').length;
-  const activeCount = (data?.progress || []).filter((p) => p.status === 'practising' || p.status === 'needs_review').length;
-
-  const logPractice = async (objectiveKey: string, outcome: 'partly' | 'met') => {
-    setBusyKey(objectiveKey);
-    try {
-      const r = await fetch('/api/lms/note', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
-          objective_key: objectiveKey,
-          kind: outcome === 'met' ? 'check' : 'practice',
-          outcome,
-          note: outcome === 'met' ? 'Marked secure from Console LMS Cabinet' : 'Practised from Console LMS Cabinet',
-        }),
-      });
-      if (r.ok) await load();
-    } finally {
-      setBusyKey('');
-    }
-  };
-
-  return (
-    <div className="cab-pane">
-      <div className="cab-kpi-strip">
-        <div className="tc-health-kpi"><span>Course</span><b>Edith Cowan</b></div>
-        <div className="tc-health-kpi"><span>Secure</span><b>{secureCount} / {totalObj}</b></div>
-        <div className="tc-health-kpi"><span>In practice</span><b>{activeCount}</b></div>
-      </div>
-
-      <div className="cab-bar">
-        <span className="cab-dim">{COURSE.title} · 5 parts, {totalObj} objectives</span>
-        <a className="tc-btn" href="/new-here/training">Open Training ↗</a>
-        <button type="button" className="tc-btn" onClick={() => void load()} disabled={loading}>↻</button>
-      </div>
-
-      {err ? <p className="cab-err">{err}</p> : null}
-      {data?.note ? <p className="cab-note">{data.note}</p> : null}
-
-      {data?.next?.length ? (
-        <div className="cab-sec">
-          <div className="cab-sec-head"><b>Up next for review</b><span>{data.next.length} queued</span></div>
-          {data.next.map((item) => {
-            const st = STATUS_LABEL[item.status] || { label: item.status, cls: '' };
-            return (
-              <div key={item.objective_key} className="cab-item">
-                <div className="cab-item-main">
-                  <div className="cab-item-meta">
-                    <span className={`tc-badge ${st.cls}`}>{st.label}</span>
-                    <span>{item.objective_key}</span>
-                    {item.next_review ? <span>review {String(item.next_review).slice(0, 10)}</span> : null}
-                  </div>
-                  <div className="cab-item-text">{item.title || item.objective_key}</div>
-                </div>
-                <button
-                  type="button"
-                  className="tc-btn primary"
-                  onClick={() => onPractise(`Tutor me on Edith Cowan objective ${item.objective_key}: "${item.title || item.objective_key}". Quiz me with one concrete question first and check my reasoning.`)}
-                >
-                  Practise →
-                </button>
-              </div>
-            );
-          })}
-        </div>
-      ) : null}
-
-      <div className="cab-sec">
-        <div className="cab-sec-head"><b>Curriculum map</b><span>click a part to practise</span></div>
-        {PARTS.map((part) => {
-          const isOpen = openPart === part.n;
-          const partSecure = part.objectives.filter((o) => byKey.get(o.key)?.status === 'secure').length;
-          return (
-            <Collapsible key={part.n} render={<div className="cab-group" />} open={isOpen} onOpenChange={(o) => setOpenPart(o ? part.n : 0)}>
-              <CollapsibleTrigger className="cab-group-head">
-                <span className="tc-chev" style={{ transform: isOpen ? 'rotate(90deg)' : undefined }}>▸</span>
-                <b>Part {part.numeral} · {part.title}</b>
-                <span className="cab-count">{partSecure}/{part.objectives.length}</span>
-              </CollapsibleTrigger>
-                <CollapsiblePanel className="cab-group-body">
-                  {part.objectives.map((obj) => {
-                    const p = byKey.get(obj.key);
-                    const st = STATUS_LABEL[p?.status || 'not_started'] || STATUS_LABEL.not_started;
-                    return (
-                      <div key={obj.key} className="cab-item">
-                        <div className="cab-item-main">
-                          <div className="cab-item-meta">
-                            <span className={`tc-badge ${st.cls}`}>{st.label}</span>
-                            <span>{obj.key}</span>
-                            {p?.evidence_count ? <span>{p.evidence_count} evidence</span> : null}
-                          </div>
-                          <div className="cab-item-text">{obj.title}</div>
-                        </div>
-                        <div className="cab-item-acts">
-                          <Tip label="Open a tutoring session for this objective in the chat console"><button
-                            type="button"
-                            className="tc-btn primary"
-                            onClick={() => onPractise(`Tutor me on Edith Cowan Part ${part.numeral} (${obj.key}): "${obj.title}". Use the local library if helpful, and start with one sharp question.`)}
-                          >
-                            Practise
-                          </button></Tip>
-                          {data?.available ? (
-                            <button
-                              type="button"
-                              className="tc-btn"
-                              disabled={busyKey === obj.key}
-                              onClick={() => void logPractice(obj.key, p?.status === 'practising' ? 'met' : 'partly')}
-                              title={p?.status === 'practising' ? 'Mark checked & secure' : 'Log a practice step'}
-                            >
-                              {busyKey === obj.key ? '…' : p?.status === 'practising' ? 'Check ✓' : '+ Log'}
-                            </button>
-                          ) : null}
-                        </div>
-                      </div>
-                    );
-                  })}
-                  <div className="cab-proj">
-                    <span>Project: <b>{part.project.title}</b></span>
-                    <span className={`tc-badge ${part.project.open ? 'ok' : ''}`}>{part.project.open ? 'open' : 'brief'}</span>
-                  </div>
-                </CollapsiblePanel>
-            </Collapsible>
-          );
-        })}
-      </div>
-
-      {data?.submissions?.length ? (
-        <div className="cab-sec">
-          <div className="cab-sec-head"><b>Submissions</b><span>{data.submissions.length}</span></div>
-          {data.submissions.slice(0, 5).map((s) => (
-            <div key={s.id} className="cab-item">
-              <div className="cab-item-main">
-                <div className="cab-item-meta"><span className="tc-badge">{s.status}</span><span>{s.project_id}</span></div>
-                {s.artifact ? <div className="cab-item-text">{s.artifact.slice(0, 120)}</div> : null}
-              </div>
-            </div>
-          ))}
-        </div>
-      ) : null}
-    </div>
-  );
-}
-
-// ---- 3. Tools & Receipts Cabinet ---------------------------------------------------------------------
+// ---- 2. Tools & Receipts Cabinet ---------------------------------------------------------------------
 
 export function ToolsCabinet({
   onTry,

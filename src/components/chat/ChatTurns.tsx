@@ -6,29 +6,50 @@ import type { DrakeGameConfig } from '@/lib/drakeEngine';
 import RichText from '@/lib/richtext';
 import { num, type Meta, type Say } from '@/lib/chatConsoleModel';
 
-/** The machine's own numbers, kept out of the answer's line: dim, tabular, and quiet under the prose. */
-export function SayMeta({ meta, context, budget }: { meta: Meta; context: number | null; budget: number }) {
+/** The machine's own numbers, progressively disclosed under a calm single-line summary. */
+export function SayMeta({
+  meta,
+  context,
+  budget,
+  debug = false,
+}: {
+  meta: Meta;
+  context: number | null;
+  budget: number;
+  debug?: boolean;
+}) {
   const used = (meta.prompt_tokens ?? 0) + (meta.answer_tokens ?? 0) + (meta.reasoning_tokens ?? 0);
   const share = context ? Math.round((100 * used) / context) : null;
+  const summaryParts: string[] = [];
+  if (meta.backend) summaryParts.push(meta.backend === 'webgpu' ? 'WebGPU' : 'CPU');
+  if (meta.tok_s != null) summaryParts.push(`${meta.tok_s} tok/s`);
+  if (meta.seconds != null) summaryParts.push(`${meta.seconds}s`);
+  if (!summaryParts.length) summaryParts.push(`${num(meta.answer_tokens)} tokens`);
   return (
-    <div className="consolemeta">
-      {meta.reasoning_tokens ? (
-        <span className="think">{meta.reasoning_tokens.toLocaleString()} thought{meta.think_capped ? ', capped' : ''}</span>
-      ) : null}
-      <span>{num(meta.prompt_tokens)} → {num(meta.answer_tokens)} tokens</span>
-      {share != null ? <span>{share < 1 && used > 0 ? '<1' : share}% of {Math.round(context! / 1000)}k window</span> : null}
-      {meta.cache_pct != null ? <span className={meta.cached_tokens ? 'ok' : 'dim'}>{meta.cache_pct}% cached</span> : null}
-      {meta.dropped_turns ? <span className="warn">{meta.dropped_turns} turns left out</span> : null}
-      {meta.seconds != null ? <span>{meta.seconds}s</span> : null}
-      {meta.tok_s != null ? <span>{meta.tok_s} tok/s</span> : null}
-      {meta.backend ? (
-        <span className="dim" title={meta.backend === 'webgpu' ? 'in-browser WebGPU inference' : 'in-browser CPU fallback inference'}>
-          {meta.backend === 'webgpu' ? 'WebGPU' : 'CPU'}
-        </span>
-      ) : null}
-      {meta.memory_injected ? <span title="your core memories and relevant history were injected into this turn">✦ memory</span> : null}
-      <span className="dim">{num(meta.settings?.max_tokens ?? budget)} budget</span>
-    </div>
+    <details className="consolemeta-details" open={debug}>
+      <summary className="consolemeta-summary" title="Show turn telemetry details">
+        <span>{summaryParts.join(' · ')}</span>
+        <span className="consolemeta-info" aria-hidden="true">ⓘ</span>
+      </summary>
+      <div className="consolemeta">
+        {meta.reasoning_tokens ? (
+          <span className="think">{meta.reasoning_tokens.toLocaleString()} thought{meta.think_capped ? ', capped' : ''}</span>
+        ) : null}
+        <span>{num(meta.prompt_tokens)} → {num(meta.answer_tokens)} tokens</span>
+        {share != null ? <span>{share < 1 && used > 0 ? '<1' : share}% of {Math.round(context! / 1000)}k window</span> : null}
+        {meta.cache_pct != null ? <span className={meta.cached_tokens ? 'ok' : 'dim'}>{meta.cache_pct}% cached</span> : null}
+        {meta.dropped_turns ? <span className="warn">{meta.dropped_turns} turns left out</span> : null}
+        {meta.seconds != null ? <span>{meta.seconds}s</span> : null}
+        {meta.tok_s != null ? <span>{meta.tok_s} tok/s</span> : null}
+        {meta.backend ? (
+          <span className="dim" title={meta.backend === 'webgpu' ? 'in-browser WebGPU inference' : 'in-browser CPU fallback inference'}>
+            {meta.backend === 'webgpu' ? 'WebGPU' : 'CPU'}
+          </span>
+        ) : null}
+        {meta.memory_injected ? <span title="your core memories and relevant history were injected into this turn">✦ memory</span> : null}
+        <span className="dim">{num(meta.settings?.max_tokens ?? budget)} budget</span>
+      </div>
+    </details>
   );
 }
 
@@ -40,20 +61,22 @@ export interface TurnActs {
   copySay: (i: number, text: string) => void;
   startEdit: (i: number) => void;
   retry: (i: number) => void;
+  continueTurn: (i: number) => void;
   pinSupplement: (p: Supplement) => void;
   openGame: (g: DrakeGameConfig) => void;
   ask: (q: string) => void;
 }
-export const Turns = memo(function Turns({ says, folded, copied, busy, tokens, modelName, context, canEdit, act }: {
+export const Turns = memo(function Turns({ says, folded, copied, busy, tokens, modelName, context, canEdit, debug = false, act }: {
   says: Say[]; folded: Set<number>; copied: number | null; busy: boolean; tokens: number; modelName?: string; canEdit: boolean;
-  context: number | null; act: { current: TurnActs };
+  context: number | null; debug?: boolean; act: { current: TurnActs };
 }) {
   return (
     <>
       {says.map((s, i) => {
         const shut = folded.has(i);
+        const isLast = i === says.length - 1;
         return (
-        <article key={i} className={`consolemsg ${s.role === 'you' ? 'is-you' : 'is-model'}${shut ? ' folded' : ''}`}>
+        <article key={i} className={`consolemsg ${s.role === 'you' ? 'is-you' : 'is-model'}${shut ? ' folded' : ''}${isLast ? ' is-last' : ''}`}>
           <div className="consolemsghead" onClick={() => act.current.toggleFold(i)}>
             <button type="button" className="consolefold" aria-expanded={!shut} aria-label={shut ? 'open this turn' : 'fold this turn'}>
               <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
@@ -96,8 +119,17 @@ export const Turns = memo(function Turns({ says, folded, copied, busy, tokens, m
           {s.role === 'thorp' && s.meta?.answer_tokens === 0 && s.meta?.finish === 'length' ? (
             <p className="consolewarn">The whole {s.meta.settings?.max_tokens ?? tokens}-token budget went to thinking, so no answer was written: raise the budget or turn thinking off.</p>
           ) : null}
-          {s.meta ? <SayMeta meta={s.meta} context={context} budget={tokens} /> : null}
+          {s.meta ? <SayMeta meta={s.meta} context={context} budget={tokens} debug={debug} /> : null}
           <div className="consolemsgacts">
+            {s.role === 'thorp' && s.meta?.finish === 'length' ? (
+              <button
+                type="button"
+                className="consolecontinue"
+                onClick={() => act.current.continueTurn(i)}
+                disabled={busy}
+                title="Continue generating from where the token budget stopped"
+              >Continue</button>
+            ) : null}
             {s.text ? <button type="button" onClick={() => act.current.copySay(i, s.text)}>{copied === i ? 'copied' : 'copy'}</button> : null}
             {s.role === 'you'
               ? (canEdit ? <button type="button" onClick={() => act.current.startEdit(i)} disabled={busy} title="put this question back in the box: sending replaces it and everything after it">edit</button> : null)

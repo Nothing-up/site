@@ -7,9 +7,13 @@
  * back transparently to in-thread `loadFlagshipOnce` + `askFlagship`.
  */
 
-import { loadFlagshipOnce, type FlagshipBundle } from './bundle';
+import { loadFlagshipOnce, type FlagshipBundle, type FlagshipLoadProgress } from './bundle';
 import { askFlagship, type FlagshipAskOptions, type FlagshipReply } from './chat';
 import type { FlagshipWorkerEvent, FlagshipWorkerRequest } from './worker';
+
+export interface FlagshipClientAskOptions extends FlagshipAskOptions {
+  onLoadProgress?: (progress: FlagshipLoadProgress) => void;
+}
 
 export interface WorkerLike {
   postMessage(msg: FlagshipWorkerRequest): void;
@@ -74,24 +78,24 @@ export class FlagshipWorkerClient {
     return this.worker;
   }
 
-  private async ensureFallbackBundle(): Promise<FlagshipBundle> {
+  private async ensureFallbackBundle(onProgress?: (progress: FlagshipLoadProgress) => void): Promise<FlagshipBundle> {
     if (!this.fallbackBundle) {
-      this.fallbackBundle = await loadFlagshipOnce(this.bundleUrl, { preferWebGPU: this.preferWebGPU });
+      this.fallbackBundle = await loadFlagshipOnce(this.bundleUrl, { preferWebGPU: this.preferWebGPU, onProgress });
     }
     return this.fallbackBundle;
   }
 
   /** Preload the Q4 flagship bundle in the worker (or in-thread fallback). */
-  async load(): Promise<{ backend: 'webgpu' | 'cpu'; mode: 'worker' | 'inline' }> {
+  async load(opts?: { onProgress?: (progress: FlagshipLoadProgress) => void }): Promise<{ backend: 'webgpu' | 'cpu'; mode: 'worker' | 'inline' }> {
     if (!this.usingWorker) {
-      const b = await this.ensureFallbackBundle();
+      const b = await this.ensureFallbackBundle(opts?.onProgress);
       return { backend: b.backend ?? b.runtime?.backend ?? 'cpu', mode: 'inline' };
     }
     let worker: WorkerLike;
     try {
       worker = this.ensureWorker();
     } catch {
-      const b = await this.ensureFallbackBundle();
+      const b = await this.ensureFallbackBundle(opts?.onProgress);
       return { backend: b.backend ?? b.runtime?.backend ?? 'cpu', mode: 'inline' };
     }
     const id = `load_${(this.seq += 1)}`;
@@ -99,7 +103,9 @@ export class FlagshipWorkerClient {
       const onMessage = (ev: MessageEvent<FlagshipWorkerEvent>) => {
         const msg = ev.data;
         if (!msg || msg.id !== id) return;
-        if (msg.type === 'loaded') {
+        if (msg.type === 'download' || msg.type === 'init') {
+          opts?.onProgress?.({ phase: msg.type, loaded: msg.loaded, total: msg.total });
+        } else if (msg.type === 'loaded') {
           cleanup();
           resolve({ backend: msg.backend, mode: 'worker' });
         } else if (msg.type === 'error') {
@@ -122,11 +128,11 @@ export class FlagshipWorkerClient {
   }
 
   /** Run a flagship turn off the main thread when Workers exist, or in-thread otherwise. */
-  async ask(opts: FlagshipAskOptions): Promise<FlagshipReply> {
+  async ask(opts: FlagshipClientAskOptions): Promise<FlagshipReply> {
     if (opts.signal?.aborted) throw makeAbortError();
 
     if (!this.usingWorker) {
-      const bundle = await this.ensureFallbackBundle();
+      const bundle = await this.ensureFallbackBundle(opts.onLoadProgress);
       return askFlagship(bundle, opts);
     }
 
@@ -134,7 +140,7 @@ export class FlagshipWorkerClient {
     try {
       worker = this.ensureWorker();
     } catch {
-      const bundle = await this.ensureFallbackBundle();
+      const bundle = await this.ensureFallbackBundle(opts.onLoadProgress);
       return askFlagship(bundle, opts);
     }
 
@@ -162,6 +168,10 @@ export class FlagshipWorkerClient {
         if (!msg || msg.id !== id || settled) return;
 
         switch (msg.type) {
+          case 'download':
+          case 'init':
+            opts.onLoadProgress?.({ phase: msg.type, loaded: msg.loaded, total: msg.total });
+            break;
           case 'prefill':
             opts.onPrefill?.(msg.done, msg.total);
             break;

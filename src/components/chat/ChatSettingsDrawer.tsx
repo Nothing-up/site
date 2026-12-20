@@ -2,13 +2,10 @@ import type { Dispatch, SetStateAction } from 'react';
 import { Button } from '@ui-sdk/react/button';
 import { TabNav } from '../TabNav';
 import { Tip } from '@/components/ui/tooltip';
-import { ConsoleCheckbox, ConsoleSelect, ConsoleSlider, ConsoleSwitch, type Choice } from '../ConsoleControls';
-import { PUBLIC_EDITION, connKey, type Connection, type ModelInfo, type Probe } from '@/lib/providers';
+import { ConsoleCheckbox, ConsoleSelect, ConsoleSlider, ConsoleSwitch } from '../ConsoleControls';
+import type { Connection } from '@/lib/providers';
 import {
   KNOBS,
-  convoKeyOf,
-  isEdithCowan,
-  isGemma,
   type Meta,
   type Model,
   type Panes,
@@ -26,12 +23,6 @@ export interface ChatSettingsDrawerProps {
   showSetView: (v: 'settings' | 'prompt') => void;
   conn: Connection | null | undefined;
   chosen: Model | null;
-  models: Model[] | null;
-  instruct: Model[];
-  localModels: { probe: Probe; model: ModelInfo }[];
-  probingInkling: boolean;
-  pickModelChoice: (v: string) => Promise<void>;
-  localKey: (provider: string, model: string) => string;
   health: { ok: boolean } | null;
   step: string;
   setStep: (v: string) => void;
@@ -84,12 +75,6 @@ export function ChatSettingsDrawer({
   showSetView,
   conn,
   chosen,
-  models,
-  instruct,
-  localModels,
-  probingInkling,
-  pickModelChoice,
-  localKey,
   health,
   step,
   setStep,
@@ -145,178 +130,17 @@ export function ChatSettingsDrawer({
         level="sub"
         ariaLabel="settings views"
         items={[
-          { key: 'settings', label: 'settings', title: 'the model, thinking, tools, budget and the sampler', active: setView === 'settings', onClick: () => showSetView('settings') },
-          { key: 'prompt', label: 'prompt', title: 'the instruction the model is given: what its own template writes, and ours to insert', active: setView === 'prompt', onClick: () => showSetView('prompt') },
+          { key: 'settings', label: 'settings', title: 'text size, tools, MCP and advanced controls', active: setView === 'settings', onClick: () => showSetView('settings') },
+          { key: 'prompt', label: 'prompt', title: 'the instruction Ned Kelly 100M reads before your question', active: setView === 'prompt', onClick: () => showSetView('prompt') },
         ]}
       />
       <div className="consolesetlist">
         {setView === 'settings' ? (<>
-        <div className="consolesetrow">
-          <span className="consolesetname">model</span>
-          <ConsoleSelect
-            label="model"
-            value={
-              conn && conn.wire !== 'thorp'
-                ? conn.where === 'cloud'
-                  ? connKey(conn)
-                  : conn.where === 'local' && !/inkling/i.test(conn.model || '')
-                    ? localKey(conn.provider, conn.model)
-                    : 'inkling-2'
-                : chosen && isGemma(chosen)
-                  ? 'gemma-4-12b'
-                  : chosen && isEdithCowan(chosen)
-                    ? 'edith-cowan-70m'
-                    : chosen
-                      ? `server:${convoKeyOf(chosen)}`
-                      : ''
-            }
-            disabled={probingInkling}
-            onChange={(v) => void pickModelChoice(v)}
-            choices={((): Choice[] => {
-              const edith = instruct.find(isEdithCowan);
-              const out: Choice[] = [];
-              if (edith) out.push({ value: 'edith-cowan-70m', label: `Edith Cowan 70m${edith.run?.run ? ` (${edith.run.run}, ${edith.run.step})` : ''}` });
-              for (const m of instruct.filter((m) => !isGemma(m) && !isEdithCowan(m))) {
-                out.push({ value: `server:${convoKeyOf(m)}`, label: m.name });
-              }
-              // our own 100M flagship first when its server answers (serve_flagship.py), on either edition
-              for (const l of localModels.filter((l) => l.probe.server.id === 'nothingup')) {
-                out.unshift({ value: localKey(l.probe.server.id, l.model.id), label: `${l.model.label || l.model.id} (local)` });
-              }
-              if (!PUBLIC_EDITION) {
-                out.push({ value: 'inkling-2', label: probingInkling ? 'Inkling 2 Mini · checking local…' : 'Inkling 2 Mini (local)' });
-                for (const l of localModels.filter((l) => !/inkling/i.test(l.model.id) && l.probe.server.id !== 'nothingup')) {
-                  out.push({ value: localKey(l.probe.server.id, l.model.id), label: `${l.model.label || l.model.id} (${l.probe.label || l.probe.server.label}, local)` });
-                }
-              }
-              if (conn && conn.where === 'local' && !/inkling/i.test(conn.model || '') && !localModels.some((l) => localKey(l.probe.server.id, l.model.id) === localKey(conn.provider, conn.model))) {
-                out.push({ value: localKey(conn.provider, conn.model), label: `${conn.modelLabel || conn.model} (local)` });
-              }
-              if (conn && conn.where === 'cloud') out.push({ value: connKey(conn), label: `${conn.modelLabel || conn.model} (${conn.label})` });
-              if (!PUBLIC_EDITION) {
-                out.push({ value: 'gemma-4-12b', label: `Gemma 4 12B${instruct.some(isGemma) ? '' : ' (not downloaded)'}`, disabled: !instruct.some(isGemma) });
-                out.push({ value: '__connect__', label: 'Connect local or cloud model…' });
-              }
-              return out;
-            })()}
-          />
-          {conn && conn.provider === 'nothingup' && health && !health.ok ? (
-            <span className="consolesetwhy">
-              the 100M is not running — start it with <code>cd nothingup-engine && uv run python scripts/serve_flagship.py --watch 30</code>
-            </span>
-          ) : conn && conn.wire !== 'thorp' && health && !health.ok ? (
-            <span className="consolesetwhy">
-              not running locally yet — start with <code>ollama run inkling-2-mini</code> or <code>llama-server -hf ggml-org/Inkling-2-Mini-GGUF:IQ4_NL --port 8080 --jinja</code>
-            </span>
-          ) : null}
-        </div>
-        {chosen?.checkpoints?.length ? (
+        {conn && conn.provider === 'nothingup' && health && !health.ok ? (
           <div className="consolesetrow">
-            <span className="consolesetname">checkpoint</span>
-            <ConsoleSelect
-              label="checkpoint"
-              value={step}
-              onChange={setStep}
-              title="every checkpoint this leg kept, with its reading on held-out exchanges: bits per byte (lower is better) and how often it ends its own turn"
-              choices={[
-                { value: '', label: `${chosen.pinned && !chosen.facts?.at_sea ? 'flagship' : 'latest'} (step ${chosen.run?.step?.replace('step-', '')})` },
-                ...[...chosen.checkpoints].reverse().map((c) => ({
-                  value: String(c.step),
-                  label: `step ${c.step}${c.bpb != null ? ` · ${c.bpb.toFixed(2)} bpb` : ''}${c.stopped != null ? ` · ends turn ${Math.round(c.stopped * 100)}%` : ''}`,
-                })),
-              ]}
-            />
-          </div>
-        ) : null}
-        <div className="consolesetrow">
-          <span className="consolesetname">thinking</span>
-          <ConsoleSwitch
-            label="thinking"
-            checked={thinkingToggle ? think : thinkingAuto}
-            disabled={!thinkingToggle && !thinkingAuto}
-            inert={!thinkingToggle && !thinkingAuto}
-            onChange={setThink}
-            word={thinkingAuto ? 'auto' : thinkOn ? 'on' : 'off'}
-            title={thinking?.why || (thinkingToggle ? 'the model\'s own reasoning mode: off asks it to answer directly' : 'this model has no reasoning mode')}
-          />
-          {thinkOn ? (
-            chosen?.via ? (
-              <span className="consolesetline" title="how much reasoning effort to request from the model (sends reasoning_effort)">
-                <span className="consolesetwhy">effort</span>
-                <ConsoleSelect
-                  label="reasoning effort"
-                  value={reasoningEffort}
-                  onChange={(v) => setReasoningEffort(v as 'low' | 'medium' | 'high')}
-                  choices={['low', 'medium', 'high'].map((v) => ({ value: v, label: v }))}
-                />
-              </span>
-            ) : (
-              <span className="consolesetline" title={thinkCapNow ? `the reasoning is closed at ${thinkCapNow.toLocaleString()} tokens and the answer written in the rest of the budget (never more than half the budget)` : 'no cap: the reasoning and the answer share the budget as they fall'}>
-                <span className="consolesetwhy">capped at</span>
-                <ConsoleSelect
-                  label="thinking cap"
-                  value={String(thinkCap)}
-                  onChange={(v) => setThinkCap(Number(v))}
-                  choices={[
-                    ...[256, 512, 1024, 2048, 4096, 8192].map((n) => ({ value: String(n), label: `${Math.min(n, Math.floor(tokens / 2)).toLocaleString()} tokens` })),
-                    { value: '0', label: 'no cap' },
-                  ]}
-                />
-              </span>
-            )
-          ) : !thinkingToggle && !thinkingAuto ? <span className="consolesetwhy">{thinking?.why || 'this model has no reasoning mode'}</span> : null}
-        </div>
-        <div className="consolesetrow">
-          <span className="consolesetname">tools</span>
-          <ConsoleSwitch
-            label="tools"
-            checked={toolsOk && useTools}
-            disabled={!toolsOk}
-            inert={!toolsOk}
-            onChange={setUseTools}
-            title={toolsOk ? (chosen?.kind === 'foreign' ? `Liberty Machine (S1–S5), queue, leaderboard, news, live web search, library lookup, browser DOM read/write/panel, JS sandbox, memory, and local voice drone: ${toolsInfo?.why || ''}` : (toolsInfo?.why || '')) : (toolsInfo?.why || 'tools are for connected models and our ships taught the tool leg')}
-          />
-          {toolsOk && useTools ? (
-            <ConsoleCheckbox
-              label="auto-approve acting tools"
-              checked={trustActing}
-              onChange={setTrustActing}
-              title="When off, acting tools like browser.browse and comms.call ask for your approval before running"
-              confirm="Lets the model run acting tools (browsing, calls) without asking you first, for this session"
-            >
-              <span className="consolesetwhy">auto-approve acting tools this session</span>
-            </ConsoleCheckbox>
-          ) : null}
-          {!toolsOk ? <span className="consolesetwhy">{toolsInfo?.why || 'tools are for the foreign ships whose chat template takes them, and our ships taught the tool leg'}</span> : null}
-        </div>
-        {toolsOk ? <McpServersRow toolsOn={useTools} /> : null}
-        <div className="consolesetrow" title="the whole completion's budget: the reasoning and the answer share it">
-          <span className="consolesetname">budget</span>
-          <ConsoleSelect
-            label="token budget"
-            value={String(budgetShare)}
-            onChange={(v) => setBudgetShare(Number(v))}
-            title={contextWindow ? `a share of the ${contextWindow.toLocaleString()}-token window: ${tokens.toLocaleString()} tokens` : 'this model\'s window is not known, so the budget is a fixed 4096 tokens'}
-            choices={[0.1, 0.25, 0.5, 0.75].map((p) => ({ value: String(p), label: `${Math.round(p * 100)}% of the window${contextWindow ? ` · ${Math.max(1, Math.round(p * contextWindow)).toLocaleString()} tokens` : ''}` }))}
-          />
-          {!contextWindow ? <span className="consolesetwhy">the window is not known, so the budget is a fixed 4,096 tokens</span> : null}
-          {chosen?.via && browserTokens < tokens ? <span className="consolesetwhy">a model connected from this browser is asked for {browserTokens.toLocaleString()} tokens at most</span> : null}
-        </div>
-        {chosen?.kind === 'foreign' ? (
-          <div className="consolesetrow">
-            <span className="consolesetname">sampling</span>
-            <div className="consolesampling">
-              {KNOBS.map((k) => (
-                <div key={k.key} className="consolesample" title={k.why}>
-                  <span className="consolesamplename">{k.label}</span>
-                  <ConsoleSlider label={k.label} min={k.min} max={k.max} step={k.step} value={sampling[k.key]} onChange={(v) => setSample(k.key, v)} />
-                  <span className="consolesampleval">{sampling[k.key].toFixed(2)}</span>
-                </div>
-              ))}
-            </div>
-            <span className="consolesetline">
-              <Button className="consolbtn" onClick={resetSampling} title="the healthy four: temperature 0.70, top-p 0.90, min-p 0.05, repeat 1.10" aria-label="reset sampling to the defaults">defaults</Button>
-              <span className="consolesetwhy">a model that repeats itself wants less temperature or more repeat</span>
+            <span className="consolesetname">local server</span>
+            <span className="consolesetwhy">
+              Local Ned Kelly 100M server is not running — falling back to in-browser Q4 weights. To run locally: <code>cd nothingup-engine && uv run python scripts/serve_flagship.py --watch 30</code>
             </span>
           </div>
         ) : null}
@@ -329,9 +153,122 @@ export function ChatSettingsDrawer({
           </span>
         </div>
         <div className="consolesetrow">
-          <span className="consolesetname">debug</span>
-          <ConsoleSwitch label="debug" checked={debug} onChange={setDebug} title="show the last request and reply beside the chat" />
+          <span className="consolesetname">tools</span>
+          <ConsoleSwitch
+            label="tools"
+            checked={toolsOk && useTools}
+            disabled={!toolsOk}
+            inert={!toolsOk}
+            onChange={setUseTools}
+            title={toolsOk ? (toolsInfo?.why || 'Enable page tools and active MCP servers') : (toolsInfo?.why || 'tools are unavailable right now')}
+          />
+          {toolsOk && useTools ? (
+            <ConsoleCheckbox
+              label="auto-approve acting tools"
+              checked={trustActing}
+              onChange={setTrustActing}
+              title="When off, acting tools ask for your approval before running"
+              confirm="Lets the model run acting tools without asking you first, for this session"
+            >
+              <span className="consolesetwhy">auto-approve acting tools this session</span>
+            </ConsoleCheckbox>
+          ) : null}
+          {!toolsOk ? <span className="consolesetwhy">{toolsInfo?.why || 'tools are unavailable right now'}</span> : null}
         </div>
+        {toolsOk ? <McpServersRow toolsOn={useTools} /> : null}
+        <details className="consolesetadv">
+          <summary>Advanced</summary>
+          <div className="consolesetadv-body">
+            {chosen?.checkpoints?.length ? (
+              <div className="consolesetrow">
+                <span className="consolesetname">checkpoint</span>
+                <ConsoleSelect
+                  label="checkpoint"
+                  value={step}
+                  onChange={setStep}
+                  title="every checkpoint kept, with its reading on held-out exchanges"
+                  choices={[
+                    { value: '', label: `${chosen.pinned && !chosen.facts?.at_sea ? 'flagship' : 'latest'} (step ${chosen.run?.step?.replace('step-', '')})` },
+                    ...[...chosen.checkpoints].reverse().map((c) => ({
+                      value: String(c.step),
+                      label: `step ${c.step}${c.bpb != null ? ` · ${c.bpb.toFixed(2)} bpb` : ''}${c.stopped != null ? ` · ends turn ${Math.round(c.stopped * 100)}%` : ''}`,
+                    })),
+                  ]}
+                />
+              </div>
+            ) : null}
+            <div className="consolesetrow">
+              <span className="consolesetname">thinking</span>
+              <ConsoleSwitch
+                label="thinking"
+                checked={thinkingToggle ? think : thinkingAuto}
+                disabled={!thinkingToggle && !thinkingAuto}
+                inert={!thinkingToggle && !thinkingAuto}
+                onChange={setThink}
+                word={thinkingAuto ? 'auto' : thinkOn ? 'on' : 'off'}
+                title={thinking?.why || (thinkingToggle ? 'the model\'s own reasoning mode: off asks it to answer directly' : 'this model has no reasoning mode')}
+              />
+              {thinkOn ? (
+                chosen?.via ? (
+                  <span className="consolesetline" title="how much reasoning effort to request">
+                    <span className="consolesetwhy">effort</span>
+                    <ConsoleSelect
+                      label="reasoning effort"
+                      value={reasoningEffort}
+                      onChange={(v) => setReasoningEffort(v as 'low' | 'medium' | 'high')}
+                      choices={['low', 'medium', 'high'].map((v) => ({ value: v, label: v }))}
+                    />
+                  </span>
+                ) : (
+                  <span className="consolesetline" title={thinkCapNow ? `the reasoning is closed at ${thinkCapNow.toLocaleString()} tokens and the answer written in the rest of the budget` : 'no cap: the reasoning and the answer share the budget'}>
+                    <span className="consolesetwhy">capped at</span>
+                    <ConsoleSelect
+                      label="thinking cap"
+                      value={String(thinkCap)}
+                      onChange={(v) => setThinkCap(Number(v))}
+                      choices={[
+                        ...[256, 512, 1024, 2048, 4096, 8192].map((n) => ({ value: String(n), label: `${Math.min(n, Math.floor(tokens / 2)).toLocaleString()} tokens` })),
+                        { value: '0', label: 'no cap' },
+                      ]}
+                    />
+                  </span>
+                )
+              ) : !thinkingToggle && !thinkingAuto ? <span className="consolesetwhy">{thinking?.why || 'this model has no reasoning mode'}</span> : null}
+            </div>
+            <div className="consolesetrow" title="the whole completion's budget: reasoning and answer share it">
+              <span className="consolesetname">budget</span>
+              <ConsoleSelect
+                label="token budget"
+                value={String(budgetShare)}
+                onChange={(v) => setBudgetShare(Number(v))}
+                title={contextWindow ? `a share of the ${contextWindow.toLocaleString()}-token window: ${tokens.toLocaleString()} tokens` : 'fixed 4096-token budget'}
+                choices={[0.1, 0.25, 0.5, 0.75].map((p) => ({ value: String(p), label: `${Math.round(p * 100)}% of the window${contextWindow ? ` · ${Math.max(1, Math.round(p * contextWindow)).toLocaleString()} tokens` : ''}` }))}
+              />
+              {!contextWindow ? <span className="consolesetwhy">the window is not known, so the budget is a fixed 4,096 tokens</span> : null}
+              {chosen?.via && browserTokens < tokens ? <span className="consolesetwhy">local requests ask for {browserTokens.toLocaleString()} tokens at most</span> : null}
+            </div>
+            <div className="consolesetrow">
+              <span className="consolesetname">sampling</span>
+              <div className="consolesampling">
+                {KNOBS.map((k) => (
+                  <div key={k.key} className="consolesample" title={k.why}>
+                    <span className="consolesamplename">{k.label}</span>
+                    <ConsoleSlider label={k.label} min={k.min} max={k.max} step={k.step} value={sampling[k.key]} onChange={(v) => setSample(k.key, v)} />
+                    <span className="consolesampleval">{sampling[k.key].toFixed(2)}</span>
+                  </div>
+                ))}
+              </div>
+              <span className="consolesetline">
+                <Button className="consolbtn" onClick={resetSampling} title="the healthy four: temperature 0.70, top-p 0.90, min-p 0.05, repeat 1.10" aria-label="reset sampling to the defaults">defaults</Button>
+                <span className="consolesetwhy">less temperature or more repeat reduces loops</span>
+              </span>
+            </div>
+            <div className="consolesetrow">
+              <span className="consolesetname">debug</span>
+              <ConsoleSwitch label="debug" checked={debug} onChange={setDebug} title="expand telemetry and show the last request and reply beside the chat" />
+            </div>
+          </div>
+        </details>
         </>) : (
           <div className="consoleprompt">
             <div className="consolepromptblock">

@@ -34,27 +34,75 @@ export interface FlagshipBundle {
   backend?: 'webgpu' | 'cpu';
 }
 
+export interface FlagshipLoadProgress {
+  phase: 'download' | 'init';
+  loaded: number;
+  total: number;
+}
+
 export interface LoadFlagshipOptions {
   preferWebGPU?: boolean;
+  onProgress?: (progress: FlagshipLoadProgress) => void;
 }
 
 const loading = new Map<string, Promise<FlagshipBundle>>();
 const loaded = new Map<string, FlagshipBundle>();
+const progressListeners = new Map<string, Set<(progress: FlagshipLoadProgress) => void>>();
 
 /** The bundle already in memory, if it has been loaded (so the console only says "loading…" the first time). */
 export function flagshipLoaded(bundle = '/models/100m/'): FlagshipBundle | undefined {
   return loaded.get(bundle.endsWith('/') ? bundle : `${bundle}/`);
 }
 
-/** Fetch a bundle asset through Browser CacheStorage (`nothingup-flagship-v1`), falling back cleanly when unavailable. */
-export async function cachedFetch(url: string): Promise<Response> {
+/** Read a streaming Response body while reporting downloaded byte progress, reconstructing a fresh Response. */
+async function readWithProgress(
+  net: Response,
+  onProgress: (progress: FlagshipLoadProgress) => void,
+): Promise<Response> {
+  if (!net.body || typeof net.body.getReader !== 'function') {
+    return net;
+  }
+  const totalHeader = net.headers?.get('content-length');
+  const total = totalHeader ? Number(totalHeader) : 0;
+  const reader = net.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let loadedBytes = 0;
+  onProgress({ phase: 'download', loaded: 0, total: Number.isFinite(total) && total > 0 ? total : 0 });
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    if (value && value.byteLength > 0) {
+      chunks.push(value);
+      loadedBytes += value.byteLength;
+      onProgress({ phase: 'download', loaded: loadedBytes, total: Number.isFinite(total) && total > 0 ? total : 0 });
+    }
+  }
+  const combined = new Uint8Array(loadedBytes);
+  let offset = 0;
+  for (const chunk of chunks) {
+    combined.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return new Response(combined, {
+    status: net.status,
+    statusText: net.statusText,
+    headers: net.headers,
+  });
+}
+
+/** Fetch a bundle asset through Browser CacheStorage (`nothingup-flagship-v3`), falling back cleanly when unavailable. */
+export async function cachedFetch(
+  url: string,
+  onProgress?: (progress: FlagshipLoadProgress) => void,
+): Promise<Response> {
   if (typeof caches !== 'undefined' && caches && typeof caches.open === 'function') {
     try {
       const cache = await caches.open(FLAGSHIP_CACHE_NAME);
       const hit = await cache.match(url);
       if (hit && hit.ok) return hit;
-      const net = await fetch(url);
-      if (!net.ok) throw new Error(`100m: ${url} answered ${net.status}`);
+      const raw = await fetch(url);
+      if (!raw.ok) throw new Error(`100m: ${url} answered ${raw.status}`);
+      const net = onProgress ? await readWithProgress(raw, onProgress) : raw;
       try {
         await cache.put(url, net.clone());
       } catch {
@@ -66,21 +114,43 @@ export async function cachedFetch(url: string): Promise<Response> {
       // CacheStorage API threw (e.g., insecure origin or private mode): fall back to direct fetch
     }
   }
-  const r = await fetch(url);
-  if (!r.ok) throw new Error(`100m: ${url} answered ${r.status}`);
-  return r;
+  const raw = await fetch(url);
+  if (!raw.ok) throw new Error(`100m: ${url} answered ${raw.status}`);
+  return onProgress ? readWithProgress(raw, onProgress) : raw;
 }
 
 /** Load `/models/100m/` (or any bundle base URL) once; concurrent callers share the one download. */
 export function loadFlagshipOnce(bundle = '/models/100m/', opts?: LoadFlagshipOptions): Promise<FlagshipBundle> {
   const base = bundle.endsWith('/') ? bundle : `${bundle}/`;
+  const already = loaded.get(base);
+  if (already) return Promise.resolve(already);
+
+  if (opts?.onProgress) {
+    let set = progressListeners.get(base);
+    if (!set) {
+      set = new Set();
+      progressListeners.set(base, set);
+    }
+    set.add(opts.onProgress);
+  }
+
   let p = loading.get(base);
   if (p) return p;
+
+  const emitProgress = (progress: FlagshipLoadProgress): void => {
+    const set = progressListeners.get(base);
+    if (!set) return;
+    for (const fn of set) {
+      try { fn(progress); } catch { /* listener error should not fail load */ }
+    }
+  };
+
   p = Promise.all([
     cachedFetch(`${base}manifest.json`).then((r) => r.json() as Promise<GDNBundleManifest>),
     cachedFetch(`${base}tokenizer.json`).then((r) => r.json() as Promise<ByteBpeJson>),
-    cachedFetch(`${base}weights.bin`).then((r) => r.arrayBuffer()),
+    cachedFetch(`${base}weights.bin`, emitProgress).then((r) => r.arrayBuffer()),
   ]).then(async ([manifest, tokJson, buffer]) => {
+    emitProgress({ phase: 'init', loaded: 0, total: 1 });
     const cpu = new NothingUpGDNCPU(manifest, buffer);
     let runtime: FlagshipRuntime | undefined;
     let backend: 'webgpu' | 'cpu' = 'cpu';
@@ -110,9 +180,12 @@ export function loadFlagshipOnce(bundle = '/models/100m/', opts?: LoadFlagshipOp
       backend,
     };
     loaded.set(base, fb);
+    emitProgress({ phase: 'init', loaded: 1, total: 1 });
     return fb;
   });
-  p.catch(() => loading.delete(base));
+  p.catch(() => loading.delete(base)).finally(() => {
+    progressListeners.delete(base);
+  });
   loading.set(base, p);
   return p;
 }

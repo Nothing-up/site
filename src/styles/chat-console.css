@@ -1,0 +1,456 @@
+/* Site-local simplicity & polish styles for the Ned Kelly 100M chat console.
+ * Uses the carved oak & brass tokens from @nothingup/web-core without editing node_modules.
+ */
+
+/* ---- 1. Calm single-row header ------------------------------------------- */
+
+.console .consolemain .consolehead {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 8px 14px;
+  overflow: visible;
+}
+
+.console .consoleidentity {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--parchment);
+  font-family: var(--display);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.console .consoleidentity-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.console .consoleidentity-tag {
+  color: var(--sand-dim);
+  font-family: var(--sans);
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid color-mix(in srgb, var(--brass) 24%, transparent);
+  border-radius: var(--r-carve);
+  padding: 1px 5px;
+}
+
+.console .consolehead-more {
+  min-width: 28px;
+  padding: 3px 7px;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.consolemenu-sep {
+  height: 1px;
+  margin: 4px 8px;
+  background: color-mix(in srgb, var(--brass) 16%, transparent);
+}
+
+.consolemenu-meter {
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: var(--fs-xs);
+  color: var(--sand-dim);
+}
+
+.console .consoletitlebar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-bottom: 1px solid var(--wood-edge);
+  background: var(--wood-2);
+}
+
+.console .consoletitlebar .consoletitleform {
+  flex: 1 1 auto;
+  display: flex;
+  gap: 6px;
+}
+
+.console .consoletitlebar input {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: var(--wood-black);
+  color: var(--parchment);
+  border: 1px solid var(--brass-dim);
+  border-radius: var(--r-carve);
+  padding: 4px 8px;
+  font-size: var(--fs-sm);
+}
+
+.console .consoletitlebar input:focus {
+  outline: none;
+  border-color: var(--brass);
+}
+
+.console .consolesavemsg {
+  font-size: var(--fs-xs);
+  color: var(--brass-hi);
+  white-space: nowrap;
+}
+
+/* ---- 2. Honest download / init / prefill progress bar -------------------- */
+
+.console .consoleprogress {
+  display: grid;
+  gap: 7px;
+  max-width: 340px;
+  margin: 8px 0 4px;
+}
+
+.console .consoleprogress-label {
+  font-size: var(--fs-xs);
+  color: var(--sand);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.console .consoleprogress-track {
+  position: relative;
+  height: 3px;
+  width: 100%;
+  background: color-mix(in srgb, var(--wood-edge) 90%, transparent);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.console .consoleprogress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--brass-dim), var(--brass), var(--brass-hi));
+  border-radius: 2px;
+  transition: width 160ms var(--ease-field);
+}
+
+.console .consoleprogress-fill.is-indeterminate {
+  position: absolute;
+  inset-block: 0;
+  width: 38%;
+  animation: console-progress-sweep 1.35s ease-in-out infinite;
+}
+
+@keyframes console-progress-sweep {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(280%); }
+}
+
+/* ---- 3. Centered Ned Kelly 100M welcome state ---------------------------- */
+
+.console .consolewelcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+  padding: 40px 20px 28px;
+  max-width: 52ch;
+  margin: 12px auto 0;
+}
+
+.console .consolewelcome-sigil {
+  width: 28px;
+  height: 28px;
+  color: var(--brass);
+  opacity: 0.88;
+}
+
+.console .consolewelcome-title {
+  margin: 0;
+  color: var(--parchment);
+  font-family: var(--display);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.04em;
+}
+
+.console .consolewelcome-copy {
+  margin: 0;
+  color: var(--sand-dim);
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+  max-width: 44ch;
+}
+
+.console .consolewelcome-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.console .consolewelcome-chip {
+  appearance: none;
+  background: color-mix(in srgb, var(--wood-2) 85%, transparent);
+  color: var(--vellum);
+  border: 1px solid color-mix(in srgb, var(--brass) 28%, transparent);
+  border-radius: var(--r-carve);
+  padding: 7px 12px;
+  font-family: var(--sans);
+  font-size: var(--fs-xs);
+  line-height: 1.3;
+  cursor: pointer;
+  transition: border-color var(--t-field) var(--ease-field), color var(--t-field) var(--ease-field), background var(--t-field) var(--ease-field);
+}
+
+.console .consolewelcome-chip:hover:not(:disabled),
+.console .consolewelcome-chip:focus-visible:not(:disabled) {
+  outline: none;
+  border-color: var(--brass);
+  color: var(--brass-glow);
+  background: color-mix(in srgb, var(--brass) 10%, var(--wood-2));
+}
+
+.console .consolewelcome-chip:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* ---- 4. Composer wrapper + quiet quick-control pill strip ---------------- */
+
+.console .consolecomposer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 76ch;
+  margin: 0 auto;
+  border-top: 1px solid var(--wood-edge);
+  background: var(--wood-black);
+}
+
+.console .consolecomposer .consoleinput {
+  border-top: 0;
+  padding: 10px 16px 6px;
+  background: transparent;
+}
+
+.console .consolepills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 0 16px 9px;
+}
+
+.console .consolechip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  color: var(--sand-dim);
+  border: 1px solid color-mix(in srgb, var(--wood-edge) 95%, transparent);
+  border-radius: var(--r-carve);
+  padding: 2px 8px;
+  font-family: var(--sans);
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: border-color var(--t-field) var(--ease-field), color var(--t-field) var(--ease-field), background var(--t-field) var(--ease-field);
+}
+
+.console .consolechip:hover:not(:disabled),
+.console .consolechip:focus-visible:not(:disabled) {
+  outline: none;
+  color: var(--parchment);
+  border-color: var(--brass-dim);
+}
+
+.console .consolechip.on {
+  color: var(--brass-hi);
+  border-color: color-mix(in srgb, var(--brass) 42%, transparent);
+  background: color-mix(in srgb, var(--brass) 7%, transparent);
+}
+
+.console .consolechip:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.console .consolechip-link {
+  color: var(--sand-2);
+  font-size: var(--fs-2xs);
+  text-decoration: none;
+  padding: 2px 4px;
+  border-radius: var(--r-carve);
+  transition: color var(--t-field) var(--ease-field);
+}
+
+.console .consolechip-link:hover,
+.console .consolechip-link:focus-visible {
+  color: var(--brass-hi);
+  outline: none;
+}
+
+@media (max-width: 640px) {
+  .console .consolecomposer { max-width: none; }
+  .console .consolecomposer .consoleinput { padding: 10px 14px 6px; }
+  .console .consolepills { padding: 0 14px 8px; }
+}
+
+/* ---- 5. Settings "Advanced" disclosure ----------------------------------- */
+
+.console .consolesetadv {
+  margin-top: 8px;
+  border-top: 1px solid var(--wood-edge);
+}
+
+.console .consolesetadv > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0;
+  list-style: none;
+  cursor: pointer;
+  color: var(--sand);
+  font-family: var(--display);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-medium);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.14em;
+  user-select: none;
+}
+
+.console .consolesetadv > summary::-webkit-details-marker {
+  display: none;
+}
+
+.console .consolesetadv > summary::before {
+  content: '▸';
+  color: var(--brass-dim);
+  font-size: 0.9em;
+  transition: transform 140ms var(--ease-field), color 140ms var(--ease-field);
+}
+
+.console .consolesetadv[open] > summary::before {
+  transform: rotate(90deg);
+  color: var(--brass);
+}
+
+.console .consolesetadv > summary:hover {
+  color: var(--brass-hi);
+}
+
+.console .consolesetadv-body {
+  padding-bottom: 6px;
+}
+
+/* ---- 6. Progressive-disclosure SayMeta, hover actions, Continue & cursor - */
+
+.console .consolemeta-details {
+  margin: 8px 0 0;
+}
+
+.console .consolemeta-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  list-style: none;
+  cursor: pointer;
+  color: var(--sand-1);
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  user-select: none;
+  transition: color var(--t-field) var(--ease-field);
+}
+
+.console .consolemeta-summary::-webkit-details-marker {
+  display: none;
+}
+
+.console .consolemeta-summary:hover,
+.console .consolemeta-summary:focus-visible {
+  outline: none;
+  color: var(--sand);
+}
+
+.console .consolemeta-info {
+  color: var(--brass-dim);
+  font-size: var(--fs-2xs);
+}
+
+.console .consolemeta-details[open] .consolemeta-info {
+  color: var(--brass);
+}
+
+.console .consolemeta-details .consolemeta {
+  margin: 4px 0 0;
+  opacity: 1 !important;
+}
+
+.console .consolemsgacts button.consolecontinue {
+  color: var(--brass-hi);
+  border-color: color-mix(in srgb, var(--brass) 35%, transparent);
+}
+
+.console .consolemsgacts button.consolecontinue:hover:not(:disabled),
+.console .consolemsgacts button.consolecontinue:focus-visible:not(:disabled) {
+  color: var(--brass-glow);
+  border-color: var(--brass);
+  background: color-mix(in srgb, var(--brass) 8%, transparent);
+}
+
+/* Softly hide turn metadata & actions until hover/focus on pointer devices; keep latest turn softly visible. */
+@media (hover: hover) {
+  .console .consolemsg:not(.is-live):not(.is-last) .consolemeta-details,
+  .console .consolemsg:not(.is-live):not(.is-last) .consolemsgacts {
+    opacity: 0;
+    transition: opacity 150ms var(--ease-field);
+  }
+  .console .consolemsg.is-last .consolemeta-details,
+  .console .consolemsg.is-last .consolemsgacts {
+    opacity: 0.72;
+    transition: opacity 150ms var(--ease-field);
+  }
+  .console .consolemsg:hover .consolemeta-details,
+  .console .consolemsg:focus-within .consolemeta-details,
+  .console .consolemsg:hover .consolemsgacts,
+  .console .consolemsg:focus-within .consolemsgacts,
+  .console .consolemsg .consolemeta-details[open] {
+    opacity: 1;
+  }
+}
+
+/* Pulsing brass streaming cursor (single cursor at end of last streamed block) */
+.console .consolemsg.is-live .consolemsgtext.is-streaming > :last-child::after,
+.console .consolemsg.is-live .consolemsgtext.is-streaming:empty::after {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 0.95em;
+  margin-inline-start: 3px;
+  vertical-align: -0.14em;
+  border-radius: 1px;
+  background: var(--brass);
+  animation: console-cursor-pulse 950ms ease-in-out infinite;
+}
+
+@keyframes console-cursor-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.22; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .console .consoleprogress-fill.is-indeterminate { animation: none; width: 100%; opacity: 0.6; }
+  .console .consolemsg.is-live .consolemsgtext.is-streaming > :last-child::after,
+  .console .consolemsg.is-live .consolemsgtext.is-streaming:empty::after { animation: none; }
+  .console .consolemeta-details,
+  .console .consolemsgacts,
+  .console .consolesetadv > summary::before { transition: none; }
+}
