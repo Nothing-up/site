@@ -40,7 +40,7 @@ const claimManifest = manifest as {
   </main>
 </Layout>
 
-<style>
+<style is:global>
   .nk-page { padding-bottom: 48px; }
   .nk-status {
     max-width: 1060px;
@@ -80,7 +80,7 @@ const claimManifest = manifest as {
     border: 1px solid rgba(201, 162, 74, 0.35);
   }
   .nk-links a:hover { border-color: #c9a24a; color: #fff8ec; }
-  .fn {
+  .nk-page .fn {
     max-width: 1060px;
     margin: 18px auto 0;
     padding: 8px 0 40px;
@@ -156,7 +156,7 @@ const claimManifest = manifest as {
   .nk-lantern-val { color: #efe4cc; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
   .nk-lantern-val small { color: #8b7a5e; }
   @media (max-width: 780px) {
-    .nk-status, .nk-lanterns, .fn, .nk-claims { margin-left: 10px; margin-right: 10px; }
+    .nk-status, .nk-lanterns, .nk-page .fn, .nk-claims { margin-left: 10px; margin-right: 10px; }
     .nk-links { margin-left: 0; }
   }
 </style>
