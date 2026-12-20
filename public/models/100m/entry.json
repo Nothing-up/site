@@ -54,8 +54,8 @@
   "gdn": "nothingup-gdn-q4-v1",
   "thinking": {
    "mode": "toggle",
-   "default": false,
-   "why": "mid-pretraining micro-reasoning: on lets it open <think> after <answer> (held to the thinking budget); off forbids the token so it answers straight"
+   "default": true,
+   "why": "micro-reasoning: on by default so Ned Kelly thinks briefly before calling tools or declining (turn off for a direct answer)"
   },
   "tools": {
    "format": "flagship-tools",
