@@ -53,14 +53,14 @@ it('renders the flagship turn and holds the bundle’s card', () => {
   expect(entry.bundleMb).toBe(65)
   expect(facts.gdn).toBe('nothingup-gdn-q4-v1')
   expect(facts.context).toBe(2048)
-  expect((entry.run as { step: string }).step).toBe('step-1183')
+  expect((entry.run as { step: string }).step).toBe('step-250')
   const b = bundle()
   expect(b.manifest.model.hidden_size).toBe(512)
   expect(b.manifest.model.num_hidden_layers).toBe(25)
   expect(b.manifest.model.layer_types.filter((t) => t === 'full_attention').length).toBe(5)
 })
 
-it('holds the Q4 logits to the dequantised PyTorch model: "The" (id 550) after the 2+2 prompt', () => {
+it('holds the Q4 logits to the dequantised PyTorch model: "2" (id 44) after the 2+2 prompt', () => {
   const b = bundle()
   const ids = b.tok.encode(renderPrompt([{ role: 'user', content: 'What is 2+2?' }]))
   expect(ids).toEqual([3, 1794, 344, 247, 44, 37, 44, 57, 23, 225, 4])
@@ -68,8 +68,8 @@ it('holds the Q4 logits to the dequantised PyTorch model: "The" (id 550) after t
   for (const id of ids) logits = b.cpu.step(id)
   let best = 0
   for (let i = 1; i < logits.length; i++) if (logits[i] > logits[best]) best = i
-  expect(best).toBe(550)
-  expect(b.tok.decode([best])).toBe('The')
+  expect(best).toBe(44)
+  expect(b.tok.decode([best])).toBe('2')
 }, 30000)
 
 it('runs the browser toolkit without a worker for the page and the clock', async () => {

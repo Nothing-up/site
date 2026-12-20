@@ -2,19 +2,19 @@
  "kind": "thorp",
  "talks": true,
  "lab": "Nothing Up",
- "ship_key": "run:100m@c6-s1-sft-preview-12b-voltaire-s47",
+ "ship_key": "run:100m@c6-s6-smoke-s6-simpo-v2-2k-s52",
  "name": "Ned Kelly 100M · in your browser",
  "params": 102567333,
  "available": true,
  "bundle": "/models/100m/",
  "bundleMb": 65,
  "run": {
-  "run": "100m@c6-s1-sft-preview-12b-voltaire-s47",
-  "run_id": "add2d6204821addb0f54217c80c64b90ee70d95b",
-  "step": "step-1183"
+  "run": "100m@c6-s6-smoke-s6-simpo-v2-2k-s52",
+  "run_id": "a1137ca72ac62de4e7ddccee5567551f6eebcaa5",
+  "step": "step-250"
  },
  "runs": [
-  "100m@c6-s1-sft-preview-12b-voltaire-s47"
+  "100m@c6-s6-smoke-s6-simpo-v2-2k-s52"
  ],
  "facts": {
   "preset": "100m",
@@ -46,11 +46,11 @@
    "<tools>",
    "</tools>"
   ],
-  "train_tokens": 12147350000,
-  "total_steps": 1183,
+  "train_tokens": 12176000000,
+  "total_steps": 250,
   "tuning": "instruct",
-  "train_on": "Early SFT preview (12.0B Stage 1 EMA + 155M QAT SFT: 96% Stage 4A v2 + 4% Voltaire/Swift; full 65B Charter v6 training in progress)",
-  "step": "step-1183 (12B early SFT preview)",
+  "train_on": "Early SFT v3 + SimPO v2 preview (12.0B Stage 1 EMA + 175M QAT SFT v3 + 250-step SimPO v2-2k; full 65B Charter v6 training in progress)",
+  "step": "step-250 (12B SFT v3 + SimPO v2 preview)",
   "gdn": "nothingup-gdn-q4-v1",
   "thinking": {
    "mode": "toggle",
