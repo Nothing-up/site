@@ -1,8 +1,7 @@
 ---
-// Ned Kelly 100M's sub-tabs (18 December 2026): the spec post and the bake-off that chose her hull. This was the
-// Experiments sub-tab bar (lab | 100M pre-flight) until Experiments folded into Train from scratch and Fine-tune.
+// Ned Kelly 100M's sub-tabs: the spec post, the bake-off that chose her hull, and the testing methodology & comparisons.
 interface Props {
-  current: 'spec' | 'bake-off';
+  current: 'spec' | 'bake-off' | 'testing';
 }
 
 const { current } = Astro.props;
@@ -19,6 +18,12 @@ const tabs = [
     label: 'The bake-off',
     href: '/factory/models/ned-kelly/bake-off',
     meta: '3 arms + 2 follow-up',
+  },
+  {
+    id: 'testing' as const,
+    label: 'Testing',
+    href: '/factory/models/ned-kelly/testing',
+    meta: 'methodology & scores',
   },
 ];
 ---
