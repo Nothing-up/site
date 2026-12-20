@@ -120,7 +120,7 @@ function fakeBundle(roundOutputs: string[], ctx = 4096): FlagshipBundle {
     reset: () => {
       history = []
       emitting = false
-      roundIdx += 1
+      roundIdx = 0
       emitPos = 0
       void seenResets
       void callCount
@@ -130,10 +130,11 @@ function fakeBundle(roundOutputs: string[], ctx = 4096): FlagshipBundle {
       const logits = new Float32Array(vocabSize)
       logits.fill(-100)
       history.push(tokenId)
-      if (
+      const isAnsEnd =
         history.length >= ansTail.length &&
         ansTail.every((t, k) => history[history.length - ansTail.length + k] === t)
-      ) {
+      if (isAnsEnd) {
+        if (emitting) roundIdx += 1
         emitting = true
         emitPos = 0
       } else if (!emitting) {
@@ -172,7 +173,11 @@ describe('Top-100 MCP browser runtime upgrades', () => {
       turns: [{ role: 'user', content: 'Inspect database in 6 steps.' }],
       tokens: 256,
       sampling: { temperature: 0, repetition_penalty: 1 },
-      tools: [{ name: 'sqlite.read_query', description: 'Run SQL', parameters: { type: 'object', properties: {} } }],
+      tools: [
+        { name: 'sqlite.list_tables', description: 'List tables', parameters: { type: 'object', properties: {} } },
+        { name: 'sqlite.describe_table', description: 'Describe table', parameters: { type: 'object', properties: { table_name: { type: 'string' } } } },
+        { name: 'sqlite.read_query', description: 'Run SQL', parameters: { type: 'object', properties: { query: { type: 'string' } } } },
+      ],
       executeTool: async (_name, _args) => ({ result: { ok: true } }),
     })
     expect(reply.meta?.tool_calls).toHaveLength(6)
@@ -193,7 +198,11 @@ describe('Top-100 MCP browser runtime upgrades', () => {
       tokens: 256,
       maxToolRounds: 2,
       sampling: { temperature: 0, repetition_penalty: 1 },
-      tools: [{ name: 'git.status', description: 'Status', parameters: { type: 'object', properties: {} } }],
+      tools: [
+        { name: 'git.status', description: 'Status', parameters: { type: 'object', properties: {} } },
+        { name: 'git.diff', description: 'Diff', parameters: { type: 'object', properties: {} } },
+        { name: 'git.log', description: 'Log', parameters: { type: 'object', properties: {} } },
+      ],
       executeTool: async () => ({ result: { ok: true } }),
     })
     expect(reply.meta?.tool_calls).toHaveLength(2)

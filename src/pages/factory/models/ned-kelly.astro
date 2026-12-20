@@ -11,12 +11,26 @@ import '../../../styles/field-notes.css';
 
 // Written from Postgres by `nothingup charter claims`; empty until a launch row exists.
 type Claim = { key: string; label: string; value: string; source: string; state: string; receipt_source?: string };
-const claimManifest = manifest as { launch_id: string | null; charter?: string; state?: string; claims: Claim[] };
+type StageRow = { ordinal: number; name?: string; status?: string };
+const claimManifest = manifest as {
+  launch_id: string | null;
+  charter?: string;
+  version?: number;
+  stage?: number;
+  state?: string;
+  claims: Claim[];
+  stages?: StageRow[];
+  scores?: Record<string, number | string | null>;
+};
+const statusLabel = claimManifest.launch_id
+  ? `${claimManifest.charter ?? 'Charter v7'}${claimManifest.stage ? ` · Stage ${claimManifest.stage}` : ''}`
+  : 'Stage 4 v2 ready';
+const charterBadge = claimManifest.version ? `Charter v${claimManifest.version}` : 'Charter v7';
 ---
 <Layout
   carved
   title="Ned Kelly 100M — Models — The Factory — Nothing Up"
-  description="Inside the Nothing Up 100M flagship spec (Charter v6): a 100-million-parameter MCP tool caller trained on 65 billion tokens, built to fit in ~60 MB and run in a browser or on a phone."
+  description="Inside the Nothing Up 100M flagship spec (Charter v7, Top-100 MCP Stage 4 v2): a 100-million-parameter MCP tool caller trained on 65 billion tokens, built to fit in ~60 MB and run in a browser or on a phone."
   image="/field-notes/ned-kelly-100m/01-hero-pocket-operator.webp"
   ogType="article"
 >
@@ -30,8 +44,8 @@ const claimManifest = manifest as { launch_id: string | null; charter?: string; 
         <span>103,093,157 parameters · built to call MCP tools</span>
       </div>
       <dl class="nk-facts">
-        <div><dt>Status</dt><dd>In pre-training, Stage 1 <small>(Charter v6)</small></dd></div>
-        <div><dt>Progress</dt><dd>10.0B of 65B tokens <small>(20 Dec)</small></dd></div>
+        <div><dt>Status</dt><dd>{statusLabel} <small>({charterBadge} · Top-100 MCP Stage 4 v2)</small></dd></div>
+        <div><dt>Progress</dt><dd>{claimManifest.launch_id ? `Live: ${claimManifest.state ?? 'running'}` : '10.0B of 65B tokens'} <small>(20 Dec)</small></dd></div>
         <div><dt>Release</dt><dd>After the nine-check gate</dd></div>
       </dl>
       <nav class="nk-links" aria-label="Ned Kelly elsewhere">
@@ -57,6 +71,13 @@ const claimManifest = manifest as { launch_id: string | null; charter?: string; 
             </li>
           ))}
         </ul>
+        {claimManifest.scores && Object.keys(claimManifest.scores).length > 0 && (
+          <dl class="nk-live-scores">
+            {Object.entries(claimManifest.scores).map(([metric, val]) => (
+              <div><dt>{metric}</dt><dd>{val === null ? '—' : String(val)}</dd></div>
+            ))}
+          </dl>
+        )}
       </section>
     )}
   </main>
@@ -132,6 +153,16 @@ const claimManifest = manifest as { launch_id: string | null; charter?: string; 
   }
   .nk-claim-state.is-verified { color: #7cc47f; }
   .nk-claim-state.is-running { color: #e4b65b; }
+  .nk-live-scores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    margin: 14px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid rgba(201, 162, 74, 0.2);
+  }
+  .nk-live-scores dt { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: #8b7a5e; }
+  .nk-live-scores dd { margin: 2px 0 0; font-size: 13px; color: #efe4cc; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
   @media (max-width: 780px) {
     .nk-status, .fn, .nk-claims { margin-left: 10px; margin-right: 10px; }
     .nk-links { margin-left: 0; }

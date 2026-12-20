@@ -25,13 +25,15 @@ export interface FlagshipMeta extends Meta {
   page?: null;
   exchanges?: number;
   exchanges_dropped?: number;
+  prefill_reused_tokens?: number;
 }
 export interface FlagshipReply extends Reply {
   meta?: FlagshipMeta;
 }
 import type { ToolCall } from '@/components/ToolCard';
 import type { ByteBpe } from './bytebpe';
-import type { FlagshipBundle } from './bundle';
+import type { FlagshipBundle, FlagshipRuntime, FlagshipStepOptions } from './bundle';
+import { ToolCallGrammarMask } from './grammar';
 
 export interface FlagshipToolDef {
   name: string;
@@ -71,6 +73,10 @@ export interface FlagshipAskOptions {
   tools?: FlagshipToolDef[];
   /** Override maximum tool-calling rounds per turn (defaults to MAX_TOOL_ROUNDS = 8). */
   maxToolRounds?: number;
+  /** Enforce grammar-constrained `<tool_call>` JSON & declared tool schemas (default: true when tools are offered). */
+  constrainedTools?: boolean;
+  /** Reuse KV + GDN recurrent state across exact prefix extensions (default: true). */
+  prefixCache?: boolean;
   tiers?: Record<string, string>;
   executeTool?: (
     name: string,
@@ -256,53 +262,125 @@ class Reader {
   }
 }
 
-/** serve_flagship.py `generate`'s sampler: repeat penalty, temperature, min-p, top-p, or argmax at 0. */
-function nextToken(logits: Float32Array, seen: number[], o: FlagshipSampling, ban?: number | null): number {
+/** Return the length of the longest common prefix of two token-ID arrays. */
+export function longestCommonPrefix(a: readonly number[], b: readonly number[]): number {
+  const limit = Math.min(a.length, b.length);
+  let i = 0;
+  while (i < limit && a[i] === b[i]) i += 1;
+  return i;
+}
+
+/** Tracks the exact token IDs currently loaded into a bundle's hybrid KV + GDN state. */
+export class PrefixCache {
+  cachedIds: number[] = [];
+  lastLogits: Float32Array | null = null;
+
+  clear(): void {
+    this.cachedIds = [];
+    this.lastLogits = null;
+  }
+
+  reusablePrefix(nextPromptIds: readonly number[]): number {
+    if (!this.lastLogits || this.cachedIds.length === 0) return 0;
+    const lcp = longestCommonPrefix(this.cachedIds, nextPromptIds);
+    return lcp > 0 && lcp === this.cachedIds.length ? lcp : 0;
+  }
+
+  recordPrefill(promptIds: readonly number[], logits: Float32Array): void {
+    this.cachedIds = promptIds.slice();
+    this.lastLogits = new Float32Array(logits);
+  }
+
+  recordDecodeStep(tokenId: number, logits: Float32Array): void {
+    this.cachedIds.push(tokenId);
+    this.lastLogits = new Float32Array(logits);
+  }
+}
+
+const bundleCaches = new WeakMap<object, PrefixCache>();
+
+export function getPrefixCache(bundle: FlagshipBundle): PrefixCache {
+  let cache = bundleCaches.get(bundle);
+  if (!cache) {
+    cache = new PrefixCache();
+    bundleCaches.set(bundle, cache);
+  }
+  return cache;
+}
+
+export function resetPrefixCache(bundle: FlagshipBundle): void {
+  const cache = bundleCaches.get(bundle);
+  if (cache) cache.clear();
+}
+
+function getRuntime(bundle: FlagshipBundle): FlagshipRuntime {
+  if (bundle.runtime) return bundle.runtime;
+  return {
+    backend: bundle.backend ?? 'cpu',
+    reset: () => bundle.cpu.reset(),
+    step: (tokenId: number, stepOpts?: FlagshipStepOptions) =>
+      (bundle.cpu.step as (t: number, o?: FlagshipStepOptions) => Float32Array)(tokenId, stepOpts),
+  };
+}
+
+/** serve_flagship.py `generate`'s sampler: repeat penalty, grammar mask, temperature, min-p, top-p, or argmax at 0. */
+function nextToken(
+  rawLogits: Float32Array,
+  seen: number[],
+  o: FlagshipSampling,
+  ban?: number | null,
+  grammar?: ToolCallGrammarMask | null,
+  generatedIds?: readonly number[],
+): number {
+  const logits = new Float32Array(rawLogits);
   const n = logits.length;
   if (o.repetition_penalty && o.repetition_penalty !== 1) {
     const uniq = new Set(seen.slice(-64));
     for (const id of uniq) {
       if (id < 0 || id >= n) continue;
-      const v = logits[id];
+      const v = logits[id]!;
       logits[id] = v > 0 ? v / o.repetition_penalty : v * o.repetition_penalty;
     }
   }
   if (ban !== null && ban !== undefined && ban >= 0 && ban < n) logits[ban] = -Infinity;
+  if (grammar && generatedIds) grammar.apply(generatedIds, logits);
   if (o.temperature <= 0) {
     let best = 0;
-    for (let i = 1; i < n; i++) if (logits[i] > logits[best]) best = i;
+    for (let i = 1; i < n; i++) if (logits[i]! > logits[best]!) best = i;
     return best;
   }
   let mx = -Infinity;
-  for (let i = 0; i < n; i++) if (logits[i] > mx) mx = logits[i];
+  for (let i = 0; i < n; i++) if (logits[i]! > mx) mx = logits[i]!;
   let sum = 0;
   for (let i = 0; i < n; i++) {
-    const p = Math.exp((logits[i] - mx) / o.temperature);
+    const p = Math.exp((logits[i]! - mx) / o.temperature);
     logits[i] = p;
     sum += p;
   }
-  for (let i = 0; i < n; i++) logits[i] /= sum;
-  const floor = o.min_p > 0 ? (o.min_p * Math.max(...logits)) : 0;
+  for (let i = 0; i < n; i++) logits[i] = logits[i]! / sum;
+  let maxProb = 0;
+  for (let i = 0; i < n; i++) if (logits[i]! > maxProb) maxProb = logits[i]!;
+  const floor = o.min_p > 0 ? o.min_p * maxProb : 0;
   const cand: number[] = [];
-  for (let i = 0; i < n; i++) if (logits[i] >= floor && logits[i] > 0) cand.push(i);
+  for (let i = 0; i < n; i++) if (logits[i]! >= floor && logits[i]! > 0) cand.push(i);
   if (!cand.length) return 0;
 
   let pool = cand;
   if (o.top_p > 0 && o.top_p < 1) {
-    cand.sort((a, b) => logits[b] - logits[a]);
+    cand.sort((a, b) => logits[b]! - logits[a]!);
     pool = [];
     let cum = 0;
     for (const i of cand) {
       pool.push(i);
-      cum += logits[i];
+      cum += logits[i]!;
       if (cum >= o.top_p) break;
     }
   }
   let total = 0;
-  for (const i of pool) total += logits[i];
+  for (const i of pool) total += logits[i]!;
   let r = Math.random() * total;
   for (const i of pool) {
-    r -= logits[i];
+    r -= logits[i]!;
     if (r <= 0) return i;
   }
   return pool[pool.length - 1]!;
@@ -314,7 +392,11 @@ function countTokens(tok: ByteBpe, text: string): number {
 
 /** Ask the in-browser 100M one turn: render, prefill, stream, run tool rounds. The console's Reply. */
 export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptions): Promise<FlagshipReply> {
-  const { manifest, tok, cpu } = bundle;
+  const { manifest, tok } = bundle;
+  const runtime = getRuntime(bundle);
+  const usePrefixCache = opts.prefixCache ?? true;
+  const prefixCache = getPrefixCache(bundle);
+  const useConstrainedTools = (opts.constrainedTools ?? true) && (opts.tools?.length ?? 0) > 0;
   const cfg = manifest.model;
   const ctx = cfg.max_position_embeddings;
   const started = performance.now();
@@ -347,6 +429,7 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
   const reasons: string[] = [];
   const toolCallsOut: ToolCall[] = [];
   let promptTokens = 0;
+  let prefillReusedTokens = 0;
   let finish: 'stop' | 'length' | 'tool_calls' = 'stop';
   let lastPrompt = '';
   let drawn = 0;
@@ -355,13 +438,14 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
   for (let round = 0; round <= maxRounds; round++) {
     check();
     // fit the window: drop the oldest message until the prompt leaves room for an answer
-    let prompt = renderPrompt(msgs, offeredAt(round));
+    const roundTools = offeredAt(round);
+    let prompt = renderPrompt(msgs, roundTools);
     let pids = tok.encode(prompt);
     while (pids.length > ctx - 64) {
       const i = msgs.findIndex((m) => m.role !== 'system');
       if (i < 0 || msgs.filter((m) => m.role !== 'system').length <= 1) break;
       msgs.splice(i, 1);
-      prompt = renderPrompt(msgs, offeredAt(round));
+      prompt = renderPrompt(msgs, roundTools);
       pids = tok.encode(prompt);
     }
     if (pids.length >= ctx - 8) throw new Error('this conversation is longer than the 100M’s 2,048-token context');
@@ -370,18 +454,30 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
     const room = Math.min(Math.max(256, Math.round(opts.tokens)), ctx - pids.length);
     if (room <= 0) break;
 
-    // prefill: one token at a time (the runtime is a recurrent step, there is no batched pass)
-    cpu.reset();
+    // Incremental KV + GDN prefix cache: skip reset() when cachedIds is an exact prefix of pids.
     let logits: Float32Array = new Float32Array(cfg.vocab_size);
-    for (let i = 0; i < pids.length; i++) {
-      logits = cpu.step(pids[i]!);
-      if (opts.onPrefill && (i % 16 === 0 || i === pids.length - 1)) opts.onPrefill(i + 1, pids.length);
+    const reuse = usePrefixCache ? prefixCache.reusablePrefix(pids) : 0;
+    if (reuse > 0 && prefixCache.lastLogits) {
+      prefillReusedTokens += reuse;
+      logits = new Float32Array(prefixCache.lastLogits);
+      if (opts.onPrefill && reuse === pids.length) opts.onPrefill(pids.length, pids.length);
+    } else {
+      runtime.reset();
+      prefixCache.clear();
+    }
+    for (let i = reuse; i < pids.length; i++) {
+      const isLast = i === pids.length - 1;
+      logits = await runtime.step(pids[i]!, isLast ? undefined : { skipLogits: true });
+      if (opts.onPrefill && (i % 16 === 0 || isLast)) opts.onPrefill(i + 1, pids.length);
       if ((i & 15) === 15) await tick();
       check();
     }
+    if (usePrefixCache) prefixCache.recordPrefill(pids, logits);
 
     const reader = new Reader(tok);
+    const grammar = useConstrainedTools && roundTools?.length ? new ToolCallGrammarMask(tok, roundTools) : null;
     const seen = pids.slice();
+    const generated: number[] = [];
     let n = 0;
     let thinkTokens = 0;
     let roundText = '';
@@ -405,18 +501,20 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
         // the thinking budget is spent: end the thought, whatever the sample says
         next = thinkCloseId ?? 0;
       } else {
-        next = nextToken(logits, seen, sampling, opts.thinking === false ? thinkId ?? null : null);
+        next = nextToken(logits, seen, sampling, opts.thinking === false ? thinkId ?? null : null, grammar, generated);
       }
       if (stops.has(next)) {
         roundStopped = true;
         break;
       }
       seen.push(next);
+      generated.push(next);
       n += 1;
       drawn += 1;
       for (const ev of reader.feed(next)) handle(ev);
       if (reader.mode === 'think') thinkTokens += 1;
-      logits = cpu.step(next);
+      logits = await runtime.step(next);
+      if (usePrefixCache) prefixCache.recordDecodeStep(next, logits);
       if ((n & 1) === 0) await tick();
     }
     for (const ev of reader.finalize()) handle(ev);
@@ -434,35 +532,71 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
         content: text,
         calls: reader.calls.map((c) => ({ name: c.name, arguments: c.arguments })),
       });
-      for (let k = 0; k < reader.calls.length; k++) {
-        const c = reader.calls[k]!;
-        const tier = opts.tiers?.[c.name] ?? 'read_only';
-        const start = { round: round + 1, name: c.name, arguments: c.arguments, tier };
-        opts.onToolStart?.(start);
-        let result: Record<string, unknown>;
+      // Partition consecutive tool calls into batches: consecutive `read_only` calls run concurrently
+      // via Promise.all (preserving order); each `acting` call runs sequentially for onApprove dialogs.
+      const runOneCall = async (
+        c: ToolRecord,
+        tier: string,
+        start: FlagshipToolProgress,
+      ): Promise<Record<string, unknown>> => {
         let allowed = true;
         if (tier === 'acting' && opts.onApprove) allowed = await opts.onApprove(c.name, c.arguments, tier);
-        if (!allowed) {
-          result = { error: 'declined by the user before running' };
-        } else {
-          try {
-            const hit = await opts.executeTool(c.name, c.arguments, signal);
-            result = hit ? hit.result : { error: `no tool named ${c.name}` };
-          } catch (e) {
-            if (signal?.aborted) throw aborted();
-            result = { error: String((e as Error)?.message ?? e) };
-          }
+        if (!allowed) return { error: 'declined by the user before running' };
+        try {
+          const hit = await opts.executeTool!(c.name, c.arguments, signal);
+          return hit ? hit.result : { error: `no tool named ${c.name}` };
+        } catch (e) {
+          if (signal?.aborted) throw aborted();
+          return { error: String((e as Error)?.message ?? e) };
         }
-        const entry: ToolCall = {
-          round: round + 1,
-          name: c.name,
-          arguments: c.arguments,
-          result,
-          tier,
-        };
-        toolCallsOut.push(entry);
-        opts.onToolDone?.({ ...start, result });
-        msgs.push({ role: 'tool', content: truncateToolResponse(JSON.stringify(result), maxToolResponseChars) });
+      };
+
+      let k = 0;
+      while (k < reader.calls.length) {
+        const firstTier = opts.tiers?.[reader.calls[k]!.name] ?? 'read_only';
+        if (firstTier === 'read_only') {
+          const batch: Array<{ call: ToolRecord; tier: string; start: FlagshipToolProgress }> = [];
+          while (k < reader.calls.length) {
+            const c = reader.calls[k]!;
+            const tier = opts.tiers?.[c.name] ?? 'read_only';
+            if (tier !== 'read_only') break;
+            const start: FlagshipToolProgress = { round: round + 1, name: c.name, arguments: c.arguments, tier };
+            batch.push({ call: c, tier, start });
+            opts.onToolStart?.(start);
+            k += 1;
+          }
+          const results = await Promise.all(batch.map((item) => runOneCall(item.call, item.tier, item.start)));
+          for (let j = 0; j < batch.length; j++) {
+            const item = batch[j]!;
+            const result = results[j]!;
+            const entry: ToolCall = {
+              round: round + 1,
+              name: item.call.name,
+              arguments: item.call.arguments,
+              result,
+              tier: item.tier,
+            };
+            toolCallsOut.push(entry);
+            opts.onToolDone?.({ ...item.start, result });
+            msgs.push({ role: 'tool', content: truncateToolResponse(JSON.stringify(result), maxToolResponseChars) });
+          }
+        } else {
+          const c = reader.calls[k]!;
+          const start: FlagshipToolProgress = { round: round + 1, name: c.name, arguments: c.arguments, tier: firstTier };
+          opts.onToolStart?.(start);
+          const result = await runOneCall(c, firstTier, start);
+          const entry: ToolCall = {
+            round: round + 1,
+            name: c.name,
+            arguments: c.arguments,
+            result,
+            tier: firstTier,
+          };
+          toolCallsOut.push(entry);
+          opts.onToolDone?.({ ...start, result });
+          msgs.push({ role: 'tool', content: truncateToolResponse(JSON.stringify(result), maxToolResponseChars) });
+          k += 1;
+        }
       }
       finish = 'tool_calls';
       continue;
@@ -494,6 +628,7 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
     kept: [],
     arranged: null,
     prompt_tokens: promptTokens,
+    prefill_reused_tokens: prefillReusedTokens,
     answer_tokens: answerTokens,
     reasoning_tokens: reasoningTokens,
     exchanges: 0,
