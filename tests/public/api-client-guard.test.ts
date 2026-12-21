@@ -12,7 +12,10 @@ import { fileURLToPath } from 'node:url';
 import { ApiError, multipartPost } from '@nothingup/web-core/lib/api';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const factoryUiRoot = resolve(here, '../../../nothingup-factory/packages/factory-ui/src');
+const localFactoryUiRoot = resolve(here, '../../../nothingup-factory/packages/factory-ui/src');
+const installedFactoryUiRoot = resolve(here, '../../node_modules/@nothingup/factory-ui/src');
+const factoryUiRoot =
+  process.env.CI !== 'true' && existsSync(localFactoryUiRoot) ? localFactoryUiRoot : installedFactoryUiRoot;
 
 function walkFiles(dir: string): string[] {
   if (!existsSync(dir)) return [];
