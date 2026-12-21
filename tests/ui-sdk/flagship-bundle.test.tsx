@@ -9,7 +9,7 @@ import { it, expect } from 'vitest'
 import { ByteBpe } from '@/lib/flagship/bytebpe'
 import { renderPrompt } from '@/lib/flagship/chat'
 import { browserToolkit } from '@/lib/flagship/browserTools'
-import { NothingUpGDNCPU, type GDNBundleManifest } from '@nothingup/factory-ui/lib/nedkelly/gpu/gdn_runtime'
+import { NothingUpGDNCPU, type GDNBundleManifest } from '@nothingup/factory-ui/lib/runtime/gdn/gdn_runtime'
 
 const ROOT = 'public/models/100m'
 const readJson = <T,>(name: string): T => JSON.parse(readFileSync(`${ROOT}/${name}`, 'utf8')) as T

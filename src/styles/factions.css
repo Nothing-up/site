@@ -72,7 +72,7 @@
   opacity: .92;
 }
 .factionexpand svg { width: 14px; height: 14px; }
-.factionexpand:hover, .factionexpand:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--bg); outline: none; }
+.factionexpand:hover, .factionexpand:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--bg); }
 
 .factionmodalbox { width: min(560px, 100%); }
 .factionmodalhead { display: flex; align-items: center; gap: 10px; padding-inline-end: 26px; }
@@ -238,7 +238,7 @@
   color: var(--white);
   cursor: pointer;
 }
-.alliancecard .flipmark:hover, .alliancecard .flipmark:focus-visible { background: color-mix(in srgb, var(--black) 75%, transparent); border-color: var(--accent); outline: none; }
+.alliancecard .flipmark:hover, .alliancecard .flipmark:focus-visible { background: color-mix(in srgb, var(--black) 75%, transparent); border-color: var(--accent); }
 .alliancecard .flipmark svg { width: 14px; height: 14px; display: block; }
 .alliancecard .aflags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; }
 .alliancecard .acount { margin-top: 2px; color: color-mix(in srgb, var(--cream-5) 85%, transparent); font-family: var(--display); font-size: var(--fs-md); letter-spacing: .12em; font-variant-caps: all-small-caps; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 2px color-mix(in srgb, var(--black) 90%, transparent); }
@@ -278,7 +278,6 @@
 .alliancecard .amember > a:hover, .alliancecard .amember > a:focus-visible {
   background: color-mix(in srgb, var(--brass) 8%, transparent);
   box-shadow: inset 2px 0 var(--brass);
-  outline: none;
 }
 .alliancecard .amember .flag { width: 20px; height: 14px; flex: none; box-shadow: 0 0 0 1px color-mix(in srgb, var(--black) 35%, transparent); }
 .alliancecard .amember b { font-family: var(--display); font-size: var(--fs-lg); font-weight: var(--fw-medium); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -296,7 +295,7 @@
   color: var(--muted);
   cursor: pointer;
 }
-.alliancecard .amemberexpand:hover, .alliancecard .amemberexpand:focus-visible { border-color: var(--accent); color: var(--text); outline: none; }
+.alliancecard .amemberexpand:hover, .alliancecard .amemberexpand:focus-visible { border-color: var(--accent); color: var(--text); }
 .alliancecard .amemberexpand svg { width: 13px; height: 13px; }
 
 @media (max-width: 1000px) { .alliancegrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
@@ -337,7 +336,12 @@
   background: var(--panel);
   border-radius: var(--r-sm);
 }
-.reachjumpbox:focus-within { border-color: var(--accent); }
+.reachjumpbox:focus-within {
+  border-color: var(--accent);
+  outline: 1px solid var(--brass-glow);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brass) 22%, transparent);
+}
 .reachjumpicon { width: 15px; height: 15px; flex: none; color: var(--muted); }
 .reachjumpinput {
   flex: 1;
@@ -398,7 +402,7 @@
   min-width: 0;
   transition: border-color var(--t-field) var(--ease-field), background-color var(--t-field) var(--ease-field);
 }
-.reachjumplab:hover, .reachjumplab:focus-visible { border-color: var(--accent); background: color-mix(in srgb, var(--brass) 10%, var(--raise)); outline: none; }
+.reachjumplab:hover, .reachjumplab:focus-visible { border-color: var(--accent); background: color-mix(in srgb, var(--brass) 10%, var(--raise)); }
 .reachjumplab .flag { width: 18px; height: 12px; flex: none; }
 .reachjumplab b { font-weight: var(--fw-semi); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .reachjumpmeta { color: var(--muted); font-size: var(--fs-xs); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -445,7 +449,7 @@
   text-decoration: none;
   transition: background-color var(--t-field) var(--ease-field), border-color var(--t-field) var(--ease-field);
 }
-.blocshelflink:hover, .blocshelflink:focus-visible { background: color-mix(in srgb, var(--accent) 12%, transparent); border-color: var(--accent); outline: none; }
+.blocshelflink:hover, .blocshelflink:focus-visible { background: color-mix(in srgb, var(--accent) 12%, transparent); border-color: var(--accent); }
 
 /* Scannable Countries directory & direct 1-click lab chips */
 .countrydirwrap, .labsdirwrap { margin-top: 14px; }
@@ -510,7 +514,7 @@
   color: var(--muted);
   cursor: pointer;
 }
-.countrytileexpand:hover, .countrytileexpand:focus-visible { border-color: var(--accent); color: var(--text); outline: none; }
+.countrytileexpand:hover, .countrytileexpand:focus-visible { border-color: var(--accent); color: var(--text); }
 .countrytileexpand svg { width: 12px; height: 12px; }
 .countrytilelabs {
   display: flex;
@@ -534,7 +538,6 @@
   border-color: var(--accent);
   color: var(--accent);
   background: color-mix(in srgb, var(--brass) 10%, var(--panel));
-  outline: none;
 }
 .labchipext { color: var(--muted); font-size: 10px; }
 .labchipmore { color: var(--muted); border-style: dashed; }
@@ -550,7 +553,7 @@
   font-size: var(--fs-xs);
   cursor: pointer;
 }
-.reachcountryselect:hover, .reachcountryselect:focus-visible { border-color: var(--accent); outline: none; }
+.reachcountryselect:hover, .reachcountryselect:focus-visible { border-color: var(--accent); }
 
 @media (max-width: 600px) {
   .countrydir { grid-template-columns: 1fr; }

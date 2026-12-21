@@ -7,7 +7,7 @@ import { RECORD_PAGES, recordHref } from '@/lib/records';
 
 vi.mock('@/lib/go', () => ({ go: vi.fn() }));
 
-import { DESTINATIONS, destKey, filterDestinations, reachDestinations } from '@/components/islands/CommandPalette';
+import { DESTINATIONS, destKey, filterDestinations, reachDestinations } from '@/components/palette/CommandPaletteInner';
 
 describe('CommandPalette destinations', () => {
   it('assigns a unique destKey to every static destination', () => {

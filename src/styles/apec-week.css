@@ -99,7 +99,7 @@
   cursor: pointer;
   transition: border-color var(--t-field) var(--ease-field), color var(--t-field) var(--ease-field);
 }
-.aw-flipback:hover, .aw-flipback:focus-visible { outline: none; border-color: var(--brass); color: var(--text); }
+.aw-flipback:hover, .aw-flipback:focus-visible { border-color: var(--brass); color: var(--text); }
 .aw-flipback svg { width: 12px; height: 12px; }
 .aw-back blockquote { margin: auto 0; color: var(--text); font-family: var(--display); font-size: var(--fs-lg); font-style: italic; line-height: 1.45; }
 .aw-figure { display: block; padding-top: 9px; color: var(--muted); font-family: var(--display); font-size: var(--fs-sm); font-style: italic; line-height: 1.35; background: var(--incised); }
@@ -173,7 +173,6 @@
   transition: box-shadow var(--t-field) var(--ease-field), filter var(--t-field) var(--ease-field);
 }
 .aw-askmain:hover, .aw-askmain:focus-visible {
-  outline: none;
   filter: brightness(1.06);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--brass) 38%, transparent), 0 10px 28px -8px var(--brass-hi);
 }
@@ -197,7 +196,7 @@
   transition: border-color var(--t-field) var(--ease-field), background-color var(--t-field) var(--ease-field);
 }
 .aw-chip svg { width: 14px; height: 14px; color: var(--brass); }
-.aw-chip:hover, .aw-chip:focus-visible { outline: none; border-color: var(--brass); background: color-mix(in srgb, var(--brass) 10%, transparent); }
+.aw-chip:hover, .aw-chip:focus-visible { border-color: var(--brass); background: color-mix(in srgb, var(--brass) 10%, transparent); }
 
 /* the sources, small, in two columns under the work */
 .aw-sources { margin-top: 18px; padding-top: 12px; background: var(--incised); }
@@ -253,7 +252,7 @@
   cursor: pointer;
   transition: border-color var(--t-field) var(--ease-field), background-color var(--t-field) var(--ease-field);
 }
-.ao-open:hover, .ao-open:focus-visible { outline: none; border-color: var(--brass); background: color-mix(in srgb, var(--brass) 12%, transparent); }
+.ao-open:hover, .ao-open:focus-visible { border-color: var(--brass); background: color-mix(in srgb, var(--brass) 12%, transparent); }
 .ao-open svg { width: 20px; height: 20px; flex: none; color: var(--brass); }
 .ao-open span { display: flex; flex-direction: column; gap: 1px; }
 .ao-open b { font-family: var(--display); font-size: var(--fs-lg); font-weight: var(--fw-medium); }
@@ -386,7 +385,7 @@
 }
 .aw-year b { font-family: var(--display); font-size: var(--fs-lg); font-weight: var(--fw-medium); color: var(--text); }
 .aw-year span { font-size: var(--fs-sm); }
-.aw-year:hover, .aw-year:focus-visible { outline: none; border-color: var(--brass-dim); color: var(--text); }
+.aw-year:hover, .aw-year:focus-visible { border-color: var(--brass-dim); color: var(--text); }
 .aw-year.on { border-color: var(--brass); color: var(--brass-pale); box-shadow: inset 0 -2px var(--brass); }
 .aw-year.on b { color: var(--brass-pale); }
 

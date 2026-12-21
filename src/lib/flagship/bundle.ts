@@ -8,7 +8,7 @@ import {
   NothingUpGDNCPU,
   createNothingUpGDNRuntime,
   type GDNBundleManifest,
-} from '@nothingup/factory-ui/lib/nedkelly/gpu/gdn_runtime';
+} from '@nothingup/factory-ui/lib/runtime/gdn/gdn_runtime';
 import { ByteBpe, type ByteBpeJson } from './bytebpe';
 
 export const FLAGSHIP_CACHE_NAME = 'nothingup-flagship-v3';

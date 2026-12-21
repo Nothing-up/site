@@ -118,7 +118,7 @@ main .readbar a.inline-flex:hover { color: var(--accent); }
   overflow-y: auto;
   overscroll-behavior: contain;
 }
-.readingpane.expanded:focus { outline: none; }
+.readingpane.expanded:focus:not(:focus-visible) { outline: none; }
 
 /* ---- every pane's: the part or page picker in the bar, the wait, and the turn of the page (27 November: moved
    from first-cards.css, where only the book's own reader had them, so a Library book wears them too) ---- */

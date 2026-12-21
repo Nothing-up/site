@@ -1,6 +1,7 @@
 // /lms (25 November): the reviewer's side of the course record. Submitted projects, oldest first; a decision
 // and a note from the logged-in operator. The member API is the student's side; this is the person's signature.
 import { useCallback, useEffect, useState } from 'react';
+import { api } from '@/lib/api';
 import { Select } from '@/components/ui/select';
 
 interface Submission {
@@ -49,13 +50,7 @@ function Card({ sub, onDone }: { sub: Submission; onDone: () => void }) {
   const review = async (): Promise<void> => {
     setBusy(true); setError('');
     try {
-      const r = await fetch('/api/lms/review', {
-        method: 'POST', credentials: 'same-origin',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ submission_id: sub.id, decision, note }),
-      });
-      const body = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error((body as { error?: string }).error || `${r.status} ${r.statusText}`);
+      await api.post('/api/lms/review', { submission_id: sub.id, decision, note }, { credentials: 'same-origin' });
       onDone();
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
@@ -100,10 +95,8 @@ export default function LmsQueue() {
   const load = useCallback(async (): Promise<void> => {
     setLoading(true); setError('');
     try {
-      const r = await fetch('/api/lms/queue', { credentials: 'same-origin', cache: 'no-store' });
-      const body = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error((body as { error?: string }).error || `${r.status} ${r.statusText}`);
-      setData(body as Queue);
+      const body = await api.get<Queue>('/api/lms/queue', { credentials: 'same-origin', cache: 'no-store' });
+      setData(body);
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {

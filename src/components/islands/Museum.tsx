@@ -21,6 +21,7 @@ import { PUBLIC_EDITION } from '@/lib/edition';
 import { TabNav } from '@/components/TabNav';
 import { libraryTabs } from '@/lib/libraryTabs';
 import MuseumReader from './MuseumReader';
+import '@/styles/museum.css';
 
 export const MEMORY = '/library/museum';
 const MUSEUM_TITLE = 'The Museum';

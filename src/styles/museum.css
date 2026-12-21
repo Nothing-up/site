@@ -1,0 +1,64 @@
+/* Museum (Sleeper Service) styles — extracted from @nothingup/web-core/global.css
+ * Imported by nothingup-site/src/components/islands/Museum.tsx. */
+
+/* Sleeper Service, the museum Orbital (components/islands/Museum.tsx): wall text beside a plate, exhibit labels as a
+   museum hangs them, and the floor plan with the threshold drawn across it */
+.museumhall { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px; align-items: start; }
+.museumhall .hallplate { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-md); }
+.museumhall p { font-size: var(--fs-sm); line-height: 1.55; margin: 6px 0 0; }
+@media (max-width: 760px) { .museumhall { grid-template-columns: 1fr; } }
+.placards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; margin: 14px 0 18px; }
+.placards.single { grid-template-columns: minmax(0, 720px); }
+.placard { border: 1px solid var(--line); border-inline-start: 3px solid var(--accent); border-radius: var(--r-md); background: var(--panel); padding: 14px 16px; }
+.placard.sealed { border-inline-start-color: var(--muted); background: repeating-linear-gradient(135deg, var(--panel) 0 14px, transparent 14px 16px); }
+.placard h3 { margin: 0; font-family: var(--serif); font-size: var(--fs-md); font-weight: var(--fw-semi); letter-spacing: .01em; }
+.placard h3 a { color: var(--text); text-decoration: none; }
+.placard h3 a:hover { color: var(--accent); }
+.placard .pmeta { margin-top: 2px; color: var(--muted); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .07em; }
+.placard p { margin: 8px 0 0; font-size: var(--fs-sm); line-height: 1.55; }
+.placard .pwhy { font-style: italic; color: var(--muted); }
+.placard .pcredit { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); font-size: var(--fs-xs); color: var(--muted); }
+.placard .ppills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.placard .pnote { font-size: var(--fs-xs); color: var(--muted); }
+.floorplan { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 10px 0 18px; }
+.floorplan .room { flex: 1 1 140px; display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); color: var(--text); text-decoration: none; }
+.floorplan .room:hover { border-color: var(--accent); }
+.floorplan .room.empty { opacity: .6; }
+.floorplan .room.sealed { border-style: dashed; background: repeating-linear-gradient(135deg, var(--panel) 0 10px, transparent 10px 12px); }
+.floorplan .threshold { flex: 0 0 auto; display: flex; align-items: center; padding: 0 2px; border-inline-start: 3px double var(--accent); }
+.floorplan .threshold span { writing-mode: vertical-rl; transform: rotate(180deg); color: var(--accent); font-size: var(--fs-xs); letter-spacing: .1em; }
+.discdoor.sealedwing img { filter: grayscale(.6) brightness(.8); }
+/* 19 November, the carving (UI.md): Sleeper Service is cut as a museum. A door, a wall label and a room are the kit's
+   .bay; the text on them is set in the display face, a label's dates and a door's kind in small capitals, and the
+   credit line stands under an incised rule. A door lights, it does not lift. */
+/* `main a` would colour a door's and a room's words as a link (and underline them on hover): they are wall labels, in paper */
+.discdoor.bay, .floorplan .room.bay { color: var(--text); text-decoration: none; }
+.discdoor.bay:hover b, .discdoor.bay:focus-visible b, .floorplan .room.bay:hover b, .floorplan .room.bay:focus-visible b { color: var(--accent); }
+.discdoor.bay:hover, .discdoor.bay:focus-visible { transform: none; }
+.discdoor.bay b { font-family: var(--display); font-size: var(--fs-2xl); font-weight: var(--fw-medium); line-height: 1.1; }
+.discdoor.bay .dk { color: var(--brass); font-family: var(--display); font-size: var(--fs-md); text-transform: none; font-variant-caps: all-small-caps; letter-spacing: .12em; }
+.discdoor.bay p { color: var(--cream-2); font-family: var(--display); font-size: var(--fs-md); line-height: 1.42; }
+.museumhall.bay { padding: 18px 20px; }
+.museumhall .hallplate { border-radius: var(--r-carve); border: 1px solid var(--brass-dim); }
+.museumhall h2 { margin: 0 0 4px; color: var(--text); font-family: var(--display); font-size: var(--fs-2xl); font-weight: var(--fw-medium); text-transform: none; letter-spacing: .005em; line-height: 1.12; }
+.museumhall p { font-family: var(--display); font-size: var(--fs-lg); line-height: 1.45; color: var(--cream-2); }
+.museumhall p.note { font-size: var(--fs-md); color: var(--muted); font-style: italic; }
+.placard.bay { padding: 18px 20px; border-color: var(--brass-dim); border-radius: var(--r-carve); }
+.placard.bay.sealed { border-style: dashed; border-color: var(--ash); }
+.placard.bay h3 { font-family: var(--display); font-size: var(--fs-xl); font-weight: var(--fw-medium); line-height: 1.12; text-shadow: 0 -1px 0 color-mix(in srgb, var(--black) 85%, transparent); }
+.placard.bay .pmeta { margin-top: 4px; color: var(--brass); font-family: var(--display); font-size: var(--fs-md); text-transform: none; font-variant-caps: all-small-caps; letter-spacing: .12em; }
+.placard.bay p { font-family: var(--display); font-size: var(--fs-md); line-height: 1.5; color: var(--cream-2); }
+.placard.bay .pwhy { color: var(--muted); font-style: italic; }
+.placard.bay .pcredit { border-top: 0; padding-top: 14px; background: var(--incised); color: var(--muted); font-family: var(--display); font-size: var(--fs-base); font-style: italic; }
+.placard.bay .pnote { font-family: var(--sans); font-size: var(--fs-xs); font-style: normal; color: var(--muted); }
+.floorplan .room.bay { border-color: var(--brass-dim); border-radius: var(--r-carve); }
+.floorplan .room.bay.sealed { border-style: dashed; border-color: var(--ash); }
+.floorplan .room.bay b { font-family: var(--display); font-size: var(--fs-lg); font-weight: var(--fw-medium); }
+.floorplan .threshold span { font-family: var(--display); font-size: var(--fs-md); font-variant-caps: all-small-caps; letter-spacing: .14em; }
+.lenders .bay { padding: 16px 18px 18px; }
+.lenders h2 { color: var(--text); font-family: var(--display); font-size: var(--fs-xl); font-weight: var(--fw-medium); text-transform: none; letter-spacing: 0; }
+.lenders h2 .note { margin-inline-start: 8px; color: var(--muted); font-family: var(--sans); font-size: var(--fs-sm); font-weight: var(--fw-normal); }
+.lenders p { font-family: var(--display); font-size: var(--fs-md); line-height: 1.45; color: var(--cream-2); }
+.lenders p.note { color: var(--muted); font-style: italic; }
+.lenders { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.lenders .flag { height: 14px; vertical-align: -2px; }

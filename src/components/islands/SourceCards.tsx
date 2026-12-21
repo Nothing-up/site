@@ -52,7 +52,7 @@ function Plate({ keys, name, eager = false, fallbackText = true }: { keys: strin
   if (!key) return fallbackText ? <span className="homeart platetext" aria-hidden="true">{name}</span> : null;
   const src = artSrc(key);
   if (!src) return fallbackText ? <span className="homeart platetext" aria-hidden="true">{name}</span> : null;
-  return <img className="homeart" src={src} alt="" loading={eager ? undefined : 'lazy'} onError={(e) => e.currentTarget.remove()} />;
+  return <img className="homeart" src={src} alt="" width={1024} height={576} loading={eager ? undefined : 'lazy'} decoding="async" onError={(e) => e.currentTarget.remove()} />;
 }
 
 export const sourceHref = (key: string): string => `/library/sources/${encodeURIComponent(key)}`;

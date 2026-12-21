@@ -277,7 +277,7 @@ function shipCard(s: FleetShip) {  // the console keys a model by its harbour ke
   const model = s.model || s.key;
   return (
     <div key={s.key} className={cardCls(false, 'card classcard labship')}>
-      <img className="cardart ship" src={artSrc(s.key)} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} />
+      <img className="cardart ship" src={artSrc(s.key)} alt="" width={1024} height={576} loading="lazy" decoding="async" onError={(e) => e.currentTarget.remove()} />
       <div className="top"><span className="preset">{s.params ? big(s.params) : '–'}</span><span className="nm">{s.label}</span></div>
       <div className="foot">
         <span>{s.read ? 'read on our decks' : 'not read yet'}</span>
@@ -342,7 +342,7 @@ function LabPage() {
           ? <a className={crumbCls('back')} href="/open-source">← Open source</a>
           : <a className={crumbCls('back')} href="/countries/directory">← countries</a>}{' '}
         {d?.country ? (
-          <img className="flag" src={`/flags/${encodeURIComponent(d.country)}.svg`} alt={d.country_name} title={d.country_name} />
+          <img className="flag" src={`/flags/${encodeURIComponent(d.country)}.svg`} alt={d.country_name} title={d.country_name} width={30} height={20} decoding="async" />
         ) : null}{' '}
         {d?.short || key}{' '}
         <span className="q">{d?.blurb || 'AI lab profile'}</span>
@@ -365,7 +365,7 @@ function LabPage() {
             <>
           <HouseStats d={d} />
           <div className="labprofile">
-            {d.art ? <img className="labhero" src={artSrc(d.art)} alt={`${d.short || d.name}, the house’s plate`} fetchPriority="high" onError={(e) => e.currentTarget.remove()} /> : null}
+            {d.art ? <img className="labhero" src={artSrc(d.art)} alt={`${d.short || d.name}, the house’s plate`} width={1024} height={576} fetchPriority="high" decoding="async" onError={(e) => e.currentTarget.remove()} /> : null}
             <section className={cardCls(false, 'panel')}>
               <h2>The house <span className="note">{d.country_name} · {d.hq} · since {d.founded}</span></h2>
               <p>{d.description || d.blurb}</p>

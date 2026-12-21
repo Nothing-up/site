@@ -6,6 +6,7 @@
 // Reads /api/library/tree, /api/library/room and /api/library/room_books (thorp/corpus/library_rooms.py). Filters,
 // the shelf, the mode and the page live in the address, so a filtered room can be linked and reloaded.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { api } from '@/lib/api';
 import { useApi } from '@/lib/useApi';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
 import { TabNav } from '@/components/TabNav';
@@ -191,9 +192,7 @@ function LibraryRoom({ wingKey, roomKey, wingName, roomName, roomAbout }: {
       if (filters.ymax) q.set('year_max', filters.ymax);
       if (filters.sort !== 'title') q.set('sort', filters.sort);
       if (filters.order !== 'asc') q.set('order', filters.order);
-      const res = await fetch(`/api/library/room_books?${q}`);
-      if (!res.ok) throw new Error(`${res.status} ${(await res.text()).slice(0, 160)}`);
-      const p = (await res.json()) as BooksPayload;
+      const p = await api.get<BooksPayload>(`/api/library/room_books?${q}`);
       if (my !== seq.current) return; // a newer question has been asked
       setBooks(p.books);
       setTotal(p.total);

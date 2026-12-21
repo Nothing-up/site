@@ -18,6 +18,7 @@
 // The heads' kinds, roles and the bands are the model's own (thorp/wiring.py's reading, s4 wiring-<model>).
 
 import { useEffect, useRef, useState } from 'react';
+import { api } from '@/lib/api';
 import { useApi } from '@/lib/useApi';
 import { emptyCls, pillCls } from '@/lib/ui';
 import '@/styles/head-wiring.css';
@@ -186,14 +187,9 @@ function Playback({ model }: { model: string }) {
     setErr('');
     setPlaying(false);
     try {
-      const res = await fetch('/api/wiring/ask', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model, prompt, map: false }),
-      });
-      const j = await res.json();
-      if (!res.ok || j.error) throw new Error(j.error || `the server answered ${res.status}`);
-      setAsk(j as Ask);
+      const j = await api.post<Ask & { error?: string }>('/api/wiring/ask', { model, prompt, map: false });
+      if (j.error) throw new Error(j.error);
+      setAsk(j);
       setAt(0);
       setPlaying(true); // to watch it, it plays: the question read, then the answer written
     } catch (e) {

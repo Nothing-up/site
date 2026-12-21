@@ -1,6 +1,6 @@
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
-import { BeginnerBench, PipelinesStudio } from '@nothingup/factory-ui';
+import { PipelinesStudio, SimpleScratchBench } from '@nothingup/factory-ui';
 
 const MOCK_CATALOGUE = {
   templates: [
@@ -162,15 +162,10 @@ test('PipelinesStudio loads US Healthcare starter template, displays HF shard ma
   });
 });
 
-test('Bench Step 3 lists user-sharded regional packs and attaches them on click', async () => {
-  render(<BeginnerBench mode="intermediate" />);
+test('SimpleScratchBench lists user-sharded regional packs and attaches them on click', async () => {
+  render(<SimpleScratchBench />);
 
-  const userPacksBox = screen.getByTestId('bench-user-packs');
-  await waitFor(() => {
-    expect(within(userPacksBox).getByText(/US Healthcare & Clinical Pack/i)).toBeTruthy();
-  });
-
-  const packBtn = within(userPacksBox).getByRole('button', { name: /US Healthcare & Clinical Pack/i });
+  const packBtn = await screen.findByRole('button', { name: /US Healthcare & Clinical Pack/i });
   expect(packBtn.getAttribute('aria-pressed')).toBe('false');
   fireEvent.click(packBtn);
   expect(packBtn.getAttribute('aria-pressed')).toBe('true');

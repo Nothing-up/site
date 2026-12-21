@@ -44,7 +44,7 @@ function Wings() {
           <a key={w.key} className="wing-card bay field" href={`/library/wings/${w.key === 'character' ? 'on-character' : w.key}`} role="listitem">
             {/* the wing's plate (22 November: wing-<key>, drawn by generate_art.py); a wing without one shows none */}
             <div className="wing-plate">
-              <img src={artSrc(`wing-${w.key}`)} alt="" loading="lazy" onError={(e) => e.currentTarget.parentElement?.remove()} />
+              <img src={artSrc(`wing-${w.key}`)} alt="" width={1024} height={576} loading="lazy" decoding="async" onError={(e) => e.currentTarget.parentElement?.remove()} />
             </div>
             <h3 className="inscribed">{w.name}</h3>
             <p>{w.line}</p>

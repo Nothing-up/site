@@ -13,7 +13,7 @@ import { fmt, fmtParams, postJSON, sizeName } from '@/lib/format';
 import RichText from '@/lib/richtext';
 import ConversationSidebar from './ConversationSidebar';
 import { autoTitle, getThread, loadThread, markSaved, newId, saveThread, threadsFor, type StoredMessage, type Thread } from '@/lib/conversations';
-import { chatHref } from './CommandPalette';
+import { chatHref } from '@/components/palette/chatHref';
 import { sectionProps, useApi } from '@/lib/useApi';
 import type { ChatModelRow } from '@/lib/apiTypes';
 import { go } from '@/lib/go';

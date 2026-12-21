@@ -9,6 +9,7 @@
 // queue lines through /api/lab_model_queue.
 
 import { useEffect, useMemo, useState } from 'react';
+import { api } from '@/lib/api';
 import { big, safeHref } from '@/lib/format';
 import { btnCls, cardCls, emptyCls, fieldCls, pillCls, toggleCls } from '@/lib/ui';
 import { PUBLIC_EDITION } from '@/lib/edition';
@@ -341,9 +342,7 @@ export default function LabModels({ lab, ships = [] }: { lab: string; ships?: { 
 
   const load = useMemo(() => async (): Promise<void> => {
     try {
-      const r = await fetch(`/api/lab_models?lab=${encodeURIComponent(lab)}`);
-      if (!r.ok) throw new Error(`${r.status} ${r.statusText}`);
-      setData((await r.json()) as HfData);
+      setData(await api.get<HfData>(`/api/lab_models?lab=${encodeURIComponent(lab)}`));
       setError('');
     } catch (e) {
       setError(String((e as Error)?.message ?? e));
@@ -362,12 +361,7 @@ export default function LabModels({ lab, ships = [] }: { lab: string; ships?: { 
   const download = async (m: HfModel): Promise<void> => {
     setBusy(m.model);
     try {
-      const r = await fetch('/api/lab_download', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ model: m.model, lab, label: m.label, params: m.params }),
-      });
-      if (!r.ok) throw new Error(await r.text());
+      await api.post('/api/lab_download', { model: m.model, lab, label: m.label, params: m.params }, { allowEmpty: true });
       await load();
     } catch (e) {
       setError(String((e as Error)?.message ?? e));
@@ -381,9 +375,7 @@ export default function LabModels({ lab, ships = [] }: { lab: string; ships?: { 
     setTests(null);
     setQueueMsg('');
     try {
-      const r = await fetch(`/api/lab_model_tests?model=${encodeURIComponent(m.model)}`);
-      if (!r.ok) throw new Error(`${r.status} ${r.statusText}`);
-      const d = (await r.json()) as TestsData;
+      const d = await api.get<TestsData>(`/api/lab_model_tests?model=${encodeURIComponent(m.model)}`);
       setTests(d);
       setChosen(new Set(d.tests.filter((t) => supported(t) && !t.scored).map((t) => t.key)));
       window.setTimeout(() => document.getElementById('labtests')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
@@ -397,13 +389,7 @@ export default function LabModels({ lab, ships = [] }: { lab: string; ships?: { 
     setQueueing(true);
     setQueueMsg('');
     try {
-      const r = await fetch('/api/lab_model_queue', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ lab, model: testModel, tests: [...chosen] }),
-      });
-      const d = await r.json();
-      if (!r.ok) throw new Error(d?.error || `${r.status} ${r.statusText}`);
+      const d = await api.post<{ queued?: unknown[]; skipped?: unknown[] }>('/api/lab_model_queue', { lab, model: testModel, tests: [...chosen] });
       setQueueMsg(
         `queued ${d.queued?.length || 0} investigation${d.queued?.length === 1 ? '' : 's'} at the bottom`
         + (d.skipped?.length ? `; ${d.skipped.length} already there` : '')

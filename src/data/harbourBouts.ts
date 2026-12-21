@@ -63,15 +63,15 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
     opponentTuning: 'Finished Instruct + RL + Safety',
     core24Record: '11W – 3T – 10L',
     all37Record: '11W – 4T – 22L (pre-SFT)',
-    heroImage: '/bouts/bout-liquid.jpg',
+    heroImage: '/bouts/bout-liquid.webp',
     heroAlt: 'Harbour quay prize ring: compact iron-armoured Ned Kelly facing a towering liquid-silver MIT automaton under one brass oil lantern.',
     secondaryImages: [
       {
-        src: '/bouts/bout-liquid-uppercut.jpg',
+        src: '/bouts/bout-liquid-uppercut.webp',
         caption: 'Rounds 1–2: Ned Kelly doubles Liquid AI on BFCL Single-Turn (33.3% vs 16.7%) and takes #1 of 54 overall on When2Call (46.0% vs 29.9%).',
       },
       {
-        src: '/bouts/bout-liquid-ledger.jpg',
+        src: '/bouts/bout-liquid-ledger.webp',
         caption: 'Rounds 3–4: The judges’ ledger — Ned sweeps LAMBADA (+11.4), ARC-Easy (+9.5), ARC-Challenge (+6.4), WinoGrande (+2.2), and holds RULER at 100%.',
       },
     ],
@@ -117,7 +117,7 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
     opponentTuning: 'Finished Reasoning Models',
     core24Record: '14W–2T–8L (360M) · 16W–2T–6L (140M)',
     all37Record: '17W–5T–15L (360M) · 19W–6T–12L (140M)',
-    heroImage: '/bouts/bout-meta.jpg',
+    heroImage: '/bouts/bout-meta.webp',
     heroAlt: 'Wet timber harbour prize ring: compact iron-armoured Ned Kelly standing low against twin towering blue-steel and smoked-glass clockwork golems.',
     lede:
       'No "wait for SFT" asterisk required on this card. Ned Kelly’s raw 30.6B base checkpoint beats BOTH of Meta’s finished MobileLLM-R1 reasoning models — including the 360M heavyweight at 3.5× Ned’s parameter count — not just on Core 24, but across the entire 37-benchmark board.',
@@ -157,7 +157,7 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
     opponentTuning: 'Purpose-built Tool-Calling Fine-Tune',
     core24Record: '12W – 3T – 9L',
     all37Record: '12W – 5T – 20L (pre-SFT)',
-    heroImage: '/bouts/bout-google.jpg',
+    heroImage: '/bouts/bout-google.webp',
     heroAlt: 'Harbour prize ring: compact iron-armoured Ned Kelly squaring up against a towering cathedral brass and stained-glass automaton stepping off an immense galleon.',
     lede:
       'Google DeepMind trained Gemma-3-270M on roughly 6 trillion tokens — nearly 200× Ned Kelly’s 30.6B diet — and released a dedicated tool-calling specialist. On our unified Core 24 harness, Ned Kelly’s unfinished 103M base already leads 12W–3T–9L.',
@@ -199,7 +199,7 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
     opponentTuning: 'Finished Instruct',
     core24Record: '13W – 3T – 8L',
     all37Record: '13W – 4T – 20L (pre-SFT)',
-    heroImage: '/bouts/bout-alibaba.jpg',
+    heroImage: '/bouts/bout-alibaba.webp',
     heroAlt: 'Rain-slicked wooden harbour prize ring: iron-armoured Ned Kelly facing a towering lacquered-iron dragon-armoured merchant fleet captain.',
     lede:
       'Sovereign Australian open AI doesn’t just hold its own against US venture-backed labs — it beats Alibaba’s 300M mobile inference specialist 13W–3T–8L on Core 24 at a third of the parameter weight.',
@@ -235,7 +235,7 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
     opponentTuning: 'Finished Instruct, Reasoning & Tool-Calling',
     core24Record: '16W–2T–6L (Reas) · 15W–1T–8L (Inst) · 12W–2T–10L (Tool)',
     all37Record: '16W–4T–17L (Inst & Reas) · 13W–3T–21L (Tool)',
-    heroImage: '/bouts/bout-tii.jpg',
+    heroImage: '/bouts/bout-tii.webp',
     heroAlt: 'Stone harbour quay prize ring: dented black-iron Ned Kelly facing a gilded-bronze winged desert-falcon knight stepping off a royal treasure galley.',
     lede:
       'Same weight class, opposite financial universes. Abu Dhabi’s state-funded Technology Innovation Institute poured sovereign wealth backing into three finished hybrid 90M specialists — Instruct, Reasoning, and Tool-Calling. Ned Kelly beats all three on Core 24.',
@@ -272,7 +272,7 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
     opponentTuning: 'Finished Instruct (SFT + DPO)',
     core24Record: '12W – 2T – 10L',
     all37Record: '13W – 3T – 21L (pre-SFT)',
-    heroImage: '/bouts/bout-huggingface.jpg',
+    heroImage: '/bouts/bout-huggingface.webp',
     heroAlt: 'Moonlit southern quay prize ring: iron-armoured Ned Kelly touching taped gloves in mutual respect with a weathered fellow shipwright boxer.',
     lede:
       'We love Hugging Face — SmolLM2-135M is the open-source standard everyone measures against. Beating a finished 2-trillion-token champion 12W–2T–10L on Core 24 after just 30.6B tokens is pure proof that modern hybrid 4:1 Gated DeltaNet architectures punch a weight class above standard Transformers.',
@@ -310,7 +310,7 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
     opponentTuning: 'Finished Enterprise Instruct',
     core24Record: '4W – 1T – 19L (IBM holds the belt)',
     all37Record: '4W – 2T – 31L (Rematch scheduled)',
-    heroImage: '/bouts/bout-ibm.jpg',
+    heroImage: '/bouts/bout-ibm.webp',
     heroAlt: 'Misty age-of-sail harbour at night: iron-armoured Ned Kelly wrapping fresh canvas tape beside a glowing dockside forge as a colossal granite-and-slate ironclad battleship looms out of the fog.',
     lede:
       'No cherry-picking. IBM’s Granite-4.0-350M-Instruct is the undisputed heavyweight champion of the sub-400M division right now (73.7% BFCL, 35% HumanEval, 32.5% GSM8K). Putting the one fighter currently beating us right on the front of the fight card keeps us honest — and sets the target for our 65B + SFT rematch.',

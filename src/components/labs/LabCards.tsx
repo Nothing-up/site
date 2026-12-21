@@ -186,7 +186,10 @@ export function labCard(h: House) {
           className="cardart ship"
           src={artSrc(h.art)}
           alt=""
+          width={1024}
+          height={576}
           loading="lazy"
+          decoding="async"
           onError={(e) => e.currentTarget.remove()}
         />
       ) : (
@@ -196,7 +199,10 @@ export function labCard(h: House) {
               className="cardart-flag"
               src={`/flags/${encodeURIComponent(h.country)}.svg`}
               alt=""
+              width={44}
+              height={30}
               loading="lazy"
+              decoding="async"
             />
           ) : null}
           <span className="cardart-monogram">{h.short}</span>
@@ -212,7 +218,10 @@ export function labCard(h: House) {
             src={`/flags/${encodeURIComponent(h.country)}.svg`}
             alt={h.country_name}
             title={h.country_name}
+            width={22}
+            height={15}
             loading="lazy"
+            decoding="async"
           />
         ) : null}
       </div>
@@ -323,7 +332,7 @@ export function GroupingCard({ s, openReading, hubCount = 0 }: { s: GroupingSect
           >
             <RotateCw aria-hidden="true" />
           </button></Tip>
-          <img className="groupart" src={artSrc(`masaq-group-${s.key}`)} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} />
+          <img className="groupart" src={artSrc(`masaq-group-${s.key}`)} alt="" width={1024} height={576} loading="lazy" decoding="async" onError={(e) => e.currentTarget.remove()} />
           <div className="agrad" aria-hidden="true" />
           <div className="agroupbody">
             {/* Cap visible flags on the front face so large blocs like APEC stay clean and readable */}
@@ -336,7 +345,7 @@ export function GroupingCard({ s, openReading, hubCount = 0 }: { s: GroupingSect
                   onClick={(e) => e.stopPropagation()}
                   onKeyDown={(e) => e.stopPropagation()}
                 >
-                  <img className="flag" src={`/flags/${encodeURIComponent(g.country)}.svg`} alt={g.name} loading="lazy" />
+                  <img className="flag" src={`/flags/${encodeURIComponent(g.country)}.svg`} alt={g.name} width={13} height={9} loading="lazy" decoding="async" />
                 </a></Tip>
               ))}
               {s.factions.length > 10 ? (
@@ -344,7 +353,7 @@ export function GroupingCard({ s, openReading, hubCount = 0 }: { s: GroupingSect
               ) : null}
               {s.key === 'unaligned' ? (
                 <Tip label="Open source"><a href="/open-source" className="aflag" aria-label="Open source collectives" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
-                  <img className="flag" src={artSrc('masaq-hub')} alt="Open source" loading="lazy" onError={(e) => e.currentTarget.remove()} />
+                  <img className="flag" src={artSrc('masaq-hub')} alt="Open source" width={13} height={9} loading="lazy" decoding="async" onError={(e) => e.currentTarget.remove()} />
                 </a></Tip>
               ) : null}
             </div>
@@ -365,7 +374,7 @@ export function GroupingCard({ s, openReading, hubCount = 0 }: { s: GroupingSect
                 {s.key === 'unaligned' ? (
                   <div key="hub" className="amember" role="listitem">
                     <a href="/open-source">
-                      <img className="flag" src={artSrc('masaq-hub')} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} />
+                      <img className="flag" src={artSrc('masaq-hub')} alt="" width={20} height={14} loading="lazy" decoding="async" onError={(e) => e.currentTarget.remove()} />
                       <b>Open source</b>
                       <span>· {plural(hubCount, 'collective', 'collectives')} across borders</span>
                     </a>
@@ -374,7 +383,7 @@ export function GroupingCard({ s, openReading, hubCount = 0 }: { s: GroupingSect
                 {s.factions.map((g) => (
                   <div key={g.country} className="amember" role="listitem">
                     <a href={`/countries/${encodeURIComponent(g.country)}/labs`}>
-                      <img className="flag" src={`/flags/${encodeURIComponent(g.country)}.svg`} alt="" loading="lazy" />
+                      <img className="flag" src={`/flags/${encodeURIComponent(g.country)}.svg`} alt="" width={20} height={14} loading="lazy" decoding="async" />
                       <b>{g.name}</b>
                       {bestOf(g) ? <span>· {bestOf(g)}</span> : null}
                     </a>
@@ -409,7 +418,7 @@ export function CountryTile({ g, openReading, maxLabs = 4 }: { g: FactionGroup; 
     <article className="countrytile bay fine field">
       <div className="countrytilehead">
         <a className="countrytilelink" href={href}>
-          <img className="flag" src={`/flags/${encodeURIComponent(g.country)}.svg`} alt="" loading="lazy" />
+          <img className="flag" src={`/flags/${encodeURIComponent(g.country)}.svg`} alt="" width={20} height={14} loading="lazy" decoding="async" />
           <span className="countrytilename">{g.name}</span>
           <span className="countrytilecount">
             {plural(g.labs.length, 'lab', 'labs')}

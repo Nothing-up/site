@@ -109,7 +109,7 @@ function MenuCrumb({ c, current, path, open, setOpen }: {
         aria-current={current ? 'page' : undefined}
         onClick={() => setOpen(!open)}
       >
-        {c.icon ? <img className="trailmark" src={c.icon} alt="" /> : null}
+        {c.icon ? <img className="trailmark" src={c.icon} alt="" width={14} height={14} decoding="async" /> : null}
         {c.label}
         <svg viewBox="0 0 10 6" width="9" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
       </button>
@@ -128,7 +128,7 @@ function MenuCrumb({ c, current, path, open, setOpen }: {
                   aria-current={isHere && !current ? 'page' : undefined}
                   data-here={isHere ? 'true' : undefined}
                 >
-                  <span>{m.icon ? <img className="trailmark" src={m.icon} alt="" /> : null}{m.label}</span>
+                  <span>{m.icon ? <img className="trailmark" src={m.icon} alt="" width={14} height={14} decoding="async" /> : null}{m.label}</span>
                   {m.note ? <span className="s">{m.note}</span> : null}
                 </a>
               </Fragment>
@@ -221,8 +221,8 @@ function Breadcrumbs({ initialPath = '/' }: { initialPath?: string }) {
           return (
             <li key={c.href + i}>
               {last
-                ? <span aria-current="page">{c.icon ? <img className="trailmark" src={c.icon} alt="" /> : null}{c.label}</span>
-                : <a href={c.href}>{c.icon ? <img className="trailmark" src={c.icon} alt="" /> : null}{c.label}</a>}
+                ? <span aria-current="page">{c.icon ? <img className="trailmark" src={c.icon} alt="" width={14} height={14} decoding="async" /> : null}{c.label}</span>
+                : <a href={c.href}>{c.icon ? <img className="trailmark" src={c.icon} alt="" width={14} height={14} decoding="async" /> : null}{c.label}</a>}
             </li>
           );
         })}

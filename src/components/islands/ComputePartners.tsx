@@ -7,6 +7,7 @@
 //   5. Collapsible Slurm (Mode B / Mode A) & SSH technical integration workbench (auto-opens on deep links)
 
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { ApiError, api } from '@/lib/api';
 import {
   ArrowRight,
   Check,
@@ -172,27 +173,22 @@ function ComputePartners() {
     setSubmitting(true);
     try {
       const parsedGpus = Math.max(1, Number.parseInt(gpus, 10) || 1);
-      const resp = await fetch('/api/marketplace/offer', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: name.trim(),
-          contact: contact.trim(),
-          hardware: isCreditOnly ? '' : hardware.trim(),
-          gpus: isCreditOnly ? 1 : parsedGpus,
-          availability: availability.trim(),
-          location: isCreditOnly ? '' : location.trim(),
-          notes: notes.trim(),
-        }),
+      const data = await api.post<{ id?: number }>('/api/marketplace/offer', {
+        name: name.trim(),
+        contact: contact.trim(),
+        hardware: isCreditOnly ? '' : hardware.trim(),
+        gpus: isCreditOnly ? 1 : parsedGpus,
+        availability: availability.trim(),
+        location: isCreditOnly ? '' : location.trim(),
+        notes: notes.trim(),
       });
-      if (!resp.ok) {
-        const body = (await resp.json().catch(() => ({}))) as { error?: string; detail?: string };
-        throw new Error(body.error || body.detail || `HTTP ${resp.status}`);
-      }
-      const data = (await resp.json()) as { id?: number };
       setSubmittedOfferId(data.id ?? 1);
     } catch (err) {
-      setSubmitError(err instanceof Error ? err.message : 'Could not reach /api/marketplace/offer.');
+      const detail =
+        err instanceof ApiError && err.data && typeof err.data === 'object' && 'detail' in err.data && typeof (err.data as { detail?: unknown }).detail === 'string'
+          ? (err.data as { detail: string }).detail
+          : '';
+      setSubmitError(detail || (err instanceof Error ? err.message : 'Could not reach /api/marketplace/offer.'));
     } finally {
       setSubmitting(false);
     }

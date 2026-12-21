@@ -8,6 +8,7 @@ import McpSettings from '../settings/mcp/McpSettings';
 import PasskeyManager from '@/components/PasskeyManager';
 import { LoginForm } from '@/components/LoginGate';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
+import { api } from '@/lib/api';
 import { isLocal } from '@/lib/edition';
 import {
   createApiKey,
@@ -531,9 +532,7 @@ function ModelsTab() {
     let live = true;
     (async () => {
       try {
-        const r = await fetch('/api/chat/models');
-        if (!r.ok) throw new Error(`${r.status} ${r.statusText}`);
-        const d = await r.json() as {
+        const d = await api.get<{
           models?: Array<{
             available?: boolean;
             kind?: string;
@@ -543,7 +542,7 @@ function ModelsTab() {
             run?: { run?: string } | null;
             facts?: { sop?: string } | null;
           }>;
-        };
+        }>('/api/chat/models');
         const rows = (d.models || [])
           .filter((m) => m.available && m.kind !== 'foreign' && (m.run || m.model))
           .map((m) => ({ key: `ship:${m.ship_key}`, name: m.name, note: m.facts?.sop || m.run?.run || '' }));

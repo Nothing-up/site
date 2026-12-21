@@ -6,6 +6,7 @@
 // served from this computer the request goes through the flagship server's /mcp/proxy instead
 // (nothingup-engine/scripts/serve_flagship.py), which forwards to public https addresses and nowhere else.
 
+import { desktopAuthHeaders, publicUrl } from '@/lib/api';
 import { FLAGSHIP_SERVER, pageIsLocal } from '../providers';
 import { isOpenPublicMcpUrl } from './presets';
 import { authOf, loadPrefs, setAuth, type McpAuth } from './store';
@@ -25,20 +26,41 @@ let rpcId = 0;
 
 const canProxy = (): boolean => pageIsLocal() && loadPrefs().proxy === 'local';
 
+const viaUrl = (p: boolean, proxyBase: string, url: string): string => {
+  if (!p) return url;
+  const full = `${proxyBase}?url=${encodeURIComponent(url)}`;
+  return proxyBase === PUBLIC_PROXY ? publicUrl(full) : full;
+};
+
+const withProxyHeaders = (init: RequestInit, usePublicProxy: boolean): RequestInit => {
+  if (!usePublicProxy) return init;
+  const extra = desktopAuthHeaders();
+  if (!Object.keys(extra).length) return init;
+  return { ...init, headers: { ...(init.headers as Record<string, string> | undefined), ...extra } };
+};
+
 /** fetch, and on a refused page (CORS) retry via the hardened public relay (for the 8 allowlisted URLs) or local proxy. */
 export async function reach(url: string, init: RequestInit, proxied?: boolean): Promise<{ r: Response; proxied: boolean }> {
-  const proxyBase = isOpenPublicMcpUrl(url) ? PUBLIC_PROXY : PROXY;
-  const via = (p: boolean): string => (p ? `${proxyBase}?url=${encodeURIComponent(url)}` : url);
-  if (proxied !== undefined) return { r: await fetch(via(proxied), init), proxied };
+  const usePublicProxy = isOpenPublicMcpUrl(url);
+  const proxyBase = usePublicProxy ? PUBLIC_PROXY : PROXY;
+  if (proxied !== undefined) {
+    return {
+      r: await fetch(viaUrl(proxied, proxyBase, url), withProxyHeaders(init, proxied && usePublicProxy)),
+      proxied,
+    };
+  }
   try {
     return { r: await fetch(url, init), proxied: false };
   } catch (e) {
     if (!(e instanceof TypeError)) {
       throw new Error((e as Error).message);
     }
-    if (isOpenPublicMcpUrl(url)) {
+    if (usePublicProxy) {
       try {
-        return { r: await fetch(`${PUBLIC_PROXY}?url=${encodeURIComponent(url)}`, init), proxied: true };
+        return {
+          r: await fetch(publicUrl(`${PUBLIC_PROXY}?url=${encodeURIComponent(url)}`), withProxyHeaders(init, true)),
+          proxied: true,
+        };
       } catch {
         // If the public relay isn't reachable on localhost, fall through to local proxy when enabled
         if (!canProxy()) {

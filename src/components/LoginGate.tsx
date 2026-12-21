@@ -6,7 +6,15 @@
 
 import { useEffect, useState, type ReactNode } from 'react';
 import {
-  logInWithPasskey,
+  PasskeySignInButton,
+  authInputStyle as inputStyle,
+  authLinkBtnStyle as linkBtnStyle,
+  authMutedStyle as muted,
+  authPrimaryBtnStyle as primaryBtnStyle,
+  authSecondaryBtnStyle as secondaryBtnStyle,
+  formatPasskeyError,
+} from '@nothingup/web-core/components/AuthPrimitives';
+import {
   lookupInvite,
   requestEmailCode,
   setupFirstPasskey,
@@ -16,46 +24,6 @@ import {
   type LoginState,
 } from '@/lib/login';
 import { passkeySupported } from '@/lib/passkey';
-
-const muted = { color: 'var(--muted)' } as const;
-const inputStyle = {
-  width: '100%',
-  background: 'var(--bg)',
-  color: 'inherit',
-  border: '1px solid var(--line)',
-  borderRadius: 6,
-  padding: '8px 10px',
-  font: 'inherit',
-} as const;
-const primaryBtnStyle = {
-  background: 'var(--accent)',
-  color: 'var(--card-ink)',
-  border: 0,
-  borderRadius: 6,
-  padding: '9px 12px',
-  font: 'inherit',
-  fontWeight: 'var(--fw-semi)',
-  cursor: 'pointer',
-} as const;
-const secondaryBtnStyle = {
-  background: 'none',
-  color: 'inherit',
-  border: '1px solid var(--line)',
-  borderRadius: 6,
-  padding: '8px 12px',
-  font: 'inherit',
-  cursor: 'pointer',
-} as const;
-const linkBtnStyle = {
-  background: 'none',
-  border: 0,
-  padding: 0,
-  color: 'var(--accent)',
-  font: 'inherit',
-  fontSize: 'var(--fs-sm)',
-  cursor: 'pointer',
-  textDecoration: 'underline',
-} as const;
 
 const defaultHandleFromEmail = (email: string): string =>
   email
@@ -159,27 +127,6 @@ export function LoginForm({
     }
   };
 
-  const sendPasskey = async () => {
-    setBusy(true);
-    setErr('');
-    setNotice('');
-    try {
-      const state = await logInWithPasskey();
-      onSignedIn?.(state, 'passkey');
-    } catch (x) {
-      const msg = String((x as Error)?.message ?? x);
-      if (msg.includes('NotAllowedError')) {
-        setErr(
-          'No matching passkey was found on this device, or the prompt was cancelled. Sign in with your email code instead.',
-        );
-      } else {
-        setErr(msg);
-      }
-    } finally {
-      setBusy(false);
-    }
-  };
-
   const createFirst = async (e: React.FormEvent) => {
     e.preventDefault();
     setBusy(true);
@@ -188,11 +135,11 @@ export function LoginForm({
       const state = await setupFirstPasskey(label.trim());
       onSignedIn?.(state, 'passkey');
     } catch (x) {
-      const msg = String((x as Error)?.message ?? x);
       setErr(
-        msg.includes('NotAllowedError')
-          ? 'Passkey creation was cancelled or this browser could not reach a passkey authenticator.'
-          : msg,
+        formatPasskeyError(
+          x,
+          'Passkey creation was cancelled or this browser could not reach a passkey authenticator.',
+        ),
       );
     } finally {
       setBusy(false);
@@ -383,14 +330,15 @@ export function LoginForm({
                 <span style={{ height: 1, background: 'var(--line)' }} />
               </div>
 
-              <button
-                type="button"
+              <PasskeySignInButton
+                variant="secondary"
                 disabled={busy}
-                onClick={() => void sendPasskey()}
-                style={secondaryBtnStyle}
-              >
-                {busy ? 'Waiting for passkey…' : 'Sign in with passkey'}
-              </button>
+                notAllowedMessage="No matching passkey was found on this device, or the prompt was cancelled. Sign in with your email code instead."
+                onBusyChange={setBusy}
+                onStart={() => { setErr(''); setNotice(''); }}
+                onSignedIn={(state) => onSignedIn?.(state, 'passkey')}
+                onError={setErr}
+              />
             </>
           ) : null}
 

@@ -16,6 +16,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { MouseEvent as ReactMouseEvent } from 'react';
 import { btnCls, cardCls, checkCls, crumbCls, emptyCls, selectCls } from '@/lib/ui';
+import { api } from '@/lib/api';
 import { routePath, sectionProps, useApi, useRoute } from '@/lib/useApi';
 import ApiNote from '@/components/ApiNote';
 import { Modal, ModalClose } from '@/components/ui/modal';
@@ -505,8 +506,7 @@ function Discoveries() {
     const get = (k: string): Promise<ChainApiData | null> =>
       pulled.current[k]
         ? Promise.resolve(pulled.current[k])
-        : fetch(`/api/chain?key=${encodeURIComponent(k)}`)
-            .then((r) => (r.ok ? (r.json() as Promise<ChainApiData>) : null))
+        : api.get<ChainApiData>(`/api/chain?key=${encodeURIComponent(k)}`)
             .then((x) => {
               if (x) pulled.current[k] = x;
               return x;

@@ -12,6 +12,7 @@ import { Tip } from '@/components/ui/tooltip';
 import { ChatCabinetSidebar, type CabinetCounts, type CabinetView } from './ChatCabinetSidebar';
 import { ChatSettingsDrawer } from './ChatSettingsDrawer';
 import RichText from '@/lib/richtext';
+import { desktopAuthHeaders, publicUrl } from '@/lib/api';
 import {
   FLAGSHIP_SERVER, PUBLIC_EDITION, SERVER_CONNECTION, chatStream, localConnection, pageIsLocal,
   probeLocal, stillThere,
@@ -142,7 +143,14 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
   const shown = open ? panes : lastPanes.current;
   const wasOpen = useRef(open);
   const opening = open && !wasOpen.current;
-  useEffect(() => { wasOpen.current = open; });
+  const lastFocusedRef = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    if (open && !wasOpen.current && typeof document !== 'undefined') {
+      const active = document.activeElement;
+      lastFocusedRef.current = active instanceof HTMLElement ? active : null;
+    }
+    wasOpen.current = open;
+  });
   useEffect(() => {
     if (open && isOperator) syncThreadsOnce();
   }, [open, isOperator]);
@@ -161,7 +169,19 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
     }
     return { ...p, [k]: next };
   });
-  const closeAll = (): void => setPanes(NONE);
+  const closeAll = (): void => {
+    setPanes(NONE);
+    requestAnimationFrame(() => {
+      const prev = lastFocusedRef.current;
+      if (prev && prev.isConnected && !rootRef.current?.contains(prev)) {
+        prev.focus({ preventScroll: true });
+      } else {
+        const pill = document.querySelector<HTMLElement>('.consolepill');
+        pill?.focus({ preventScroll: true });
+      }
+      lastFocusedRef.current = null;
+    });
+  };
   const rootRef = useRef<HTMLDivElement | null>(null);
 
   // Past chats & cabinet state (Chats on public; Chats · Memory · Tools on private edition)
@@ -972,7 +992,12 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
             step: chosen.run?.step,
           });
         } else {
-          const r = await fetch('/api/chat/stream', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: ctl.signal });
+          const r = await fetch(publicUrl('/api/chat/stream'), {
+            method: 'POST',
+            headers: { 'content-type': 'application/json', ...desktopAuthHeaders() },
+            body: JSON.stringify(body),
+            signal: ctl.signal,
+          });
           if (r.status === 404) throw new Error('this dashboard has no /api/chat/stream yet: restart thorp dash');
           if (r.status === 401) throw new Error(NEEDS_LOGIN);
           if (!r.ok || !r.body) throw new Error(`the dashboard answered ${r.status}`);

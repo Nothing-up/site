@@ -121,7 +121,7 @@ const breadcrumbLd = PUBLIC_EDITION && site && trail.length >= 2
   <body class={carved ? 'carved' : undefined}>
     <a class="skiplink" href="#main-content">Skip to main content</a>
     <Header />
-    {PUBLIC_EDITION && <ApiStatus client:load transition:persist="apistatus" />}
+    {PUBLIC_EDITION && <ApiStatus client:idle transition:persist="apistatus" />}
     <!-- The page's own ground, between the fixed chrome above and the terminal below (25 November, Justin:
          "in between the header and the chat terminal, everything should be fixed ... whatever's between the
          header and the chat terminal should be fixed wherever practical"). The header (which now carries the
@@ -142,7 +142,7 @@ const breadcrumbLd = PUBLIC_EDITION && site && trail.length >= 2
           )}
           <a href="/licensing">Licensing</a>
           <a href="https://github.com/Nothing-up">GitHub</a>
-          <LanguagePicker client:load transition:persist="language" />
+          <LanguagePicker client:idle transition:persist="language" />
         </footer>
       )}
     </div>
@@ -153,10 +153,10 @@ const breadcrumbLd = PUBLIC_EDITION && site && trail.length >= 2
     <!-- the site's language (13 November, Justin): the Liberty Machine holds the choice made in the console's settings and
          PLaMo 3 Translate puts the page into it in this browser. The public edition has no API behind it, so there the
          languages are the store's list as built and the choice is the visitor's own (lib/siteLanguage.ts, 20 November). -->
-    <SiteTranslator client:load transition:persist="translator" />
-    <TranslationModal client:load transition:persist="transmodal" />
+    <SiteTranslator client:idle transition:persist="translator" />
+    <TranslationModal client:idle transition:persist="transmodal" />
     <!-- the site's one confirm question (lib/ask.ts) as a ui-sdk Alert Dialog -->
-    <Overlays client:load transition:persist="overlays" />
+    <Overlays client:idle transition:persist="overlays" />
     <ClientRouter />
     <!-- the keyboard of every tab row on every page (lib/tabs.ts): arrows, Home and End; installed once -->
     <script>

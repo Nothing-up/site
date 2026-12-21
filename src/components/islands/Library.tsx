@@ -708,9 +708,8 @@ function ShelfDetail({ x }: { x: Shelf }) {
   useEffect(() => {
     if (cache.current.has(x.path)) { setBooks(cache.current.get(x.path)); return; }
     let live = true;
-    fetch('/api/library_books?path=' + encodeURIComponent(x.path))
-      .then((r) => r.json())
-      .then((d: KnownBook[]) => { cache.current.set(x.path, d); if (live) setBooks(d); })
+    api.get<KnownBook[]>('/api/library_books?path=' + encodeURIComponent(x.path))
+      .then((d) => { cache.current.set(x.path, d); if (live) setBooks(d); })
       .catch(() => { cache.current.set(x.path, null); if (live) setBooks(null); });
     return () => { live = false; };
   }, [x.path]);

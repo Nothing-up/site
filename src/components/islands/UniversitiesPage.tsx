@@ -7,6 +7,7 @@
 //   5. Compact expandable directory of 13 Australian University Startup Hubs & AI Institutes
 
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { ApiError, api } from '@/lib/api';
 import {
   ArrowRight,
   BookOpen,
@@ -135,31 +136,27 @@ function UniversitiesPage() {
     setSubmitError(null);
     setSubmitting(true);
     try {
-      const resp = await fetch('/api/universities/intake', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          kind,
-          institution: institution.trim(),
-          hub_or_faculty: hubOrFaculty.trim(),
-          state: uniState.trim(),
-          contact_name: contactName.trim(),
-          contact_email: contactEmail.trim(),
-          course_or_project: courseOrProject.trim(),
-          cohort_size: cohortSize.trim() ? Number(cohortSize) : null,
-          notes: notes.trim(),
-        }),
+      const data = await api.post<{ id?: number }>('/api/universities/intake', {
+        kind,
+        institution: institution.trim(),
+        hub_or_faculty: hubOrFaculty.trim(),
+        state: uniState.trim(),
+        contact_name: contactName.trim(),
+        contact_email: contactEmail.trim(),
+        course_or_project: courseOrProject.trim(),
+        cohort_size: cohortSize.trim() ? Number(cohortSize) : null,
+        notes: notes.trim(),
       });
-      if (!resp.ok) {
-        const body = (await resp.json().catch(() => ({}))) as { error?: string; detail?: string };
-        throw new Error(body.error || body.detail || `HTTP ${resp.status}`);
-      }
-      const data = (await resp.json()) as { id?: number };
       setSubmittedId(data.id ?? 1);
     } catch (err) {
+      const detail =
+        err instanceof ApiError && err.data && typeof err.data === 'object' && 'detail' in err.data && typeof (err.data as { detail?: unknown }).detail === 'string'
+          ? (err.data as { detail: string }).detail
+          : '';
+      const message = detail || (err instanceof Error ? err.message : '');
       setSubmitError(
-        err instanceof Error
-          ? `${err.message} — if viewing a static preview, you can also raise an intake note on our public repository.`
+        message
+          ? `${message} — if viewing a static preview, you can also raise an intake note on our public repository.`
           : 'Could not reach /api/universities/intake.',
       );
     } finally {

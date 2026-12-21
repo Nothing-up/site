@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState, type KeyboardEvent } from 'react';
 import { HARBOUR_BOUTS, NED_CORNER, type HarbourBout } from '@/data/harbourBouts';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
 import '@/styles/harbour-bouts.css';
@@ -8,9 +8,27 @@ function HarbourBoutsInner({ initialSlug }: { initialSlug?: string }) {
     ? Math.max(0, HARBOUR_BOUTS.findIndex((b) => b.slug === initialSlug))
     : 0;
   const [activeSlug, setActiveSlug] = useState<string>(HARBOUR_BOUTS[initialIndex].slug);
+  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   const bout: HarbourBout =
     HARBOUR_BOUTS.find((b) => b.slug === activeSlug) ?? HARBOUR_BOUTS[0];
+
+  const selectBout = (slug: string, opts?: { focus?: boolean }) => {
+    setActiveSlug(slug);
+    if (opts?.focus) tabRefs.current[slug]?.focus();
+  };
+
+  const onTabKeyDown = (e: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const count = HARBOUR_BOUTS.length;
+    let nextIdx: number | null = null;
+    if (e.key === 'ArrowRight') nextIdx = (index + 1) % count;
+    else if (e.key === 'ArrowLeft') nextIdx = (index - 1 + count) % count;
+    else if (e.key === 'Home') nextIdx = 0;
+    else if (e.key === 'End') nextIdx = count - 1;
+    if (nextIdx === null) return;
+    e.preventDefault();
+    selectBout(HARBOUR_BOUTS[nextIdx].slug, { focus: true });
+  };
 
   return (
     <section className="hb-section" id="harbour-bouts" aria-label="Harbour Bouts — Official Fight Reports">
@@ -29,19 +47,24 @@ function HarbourBoutsInner({ initialSlug }: { initialSlug?: string }) {
 
       {/* 7-Bout Fight Card Selector */}
       <div className="hb-cards" role="tablist" aria-label="Select a Harbour Bout">
-        {HARBOUR_BOUTS.map((b) => {
+        {HARBOUR_BOUTS.map((b, index) => {
           const active = b.slug === bout.slug;
           return (
             <button
               key={b.slug}
+              ref={(el) => { tabRefs.current[b.slug] = el; }}
               type="button"
               role="tab"
+              id={`hb-tab-${b.slug}`}
               aria-selected={active}
+              aria-controls="hb-bout-panel"
+              tabIndex={active ? 0 : -1}
               className={`hb-card${active ? ' is-active' : ''}`}
-              onClick={() => setActiveSlug(b.slug)}
+              onClick={() => selectBout(b.slug)}
+              onKeyDown={(e) => onTabKeyDown(e, index)}
             >
               <div className="hb-card-art">
-                <img src={b.heroImage} alt={b.heroAlt} loading="lazy" />
+                <img src={b.heroImage} alt={b.heroAlt} width={1920} height={1072} loading="lazy" decoding="async" />
                 <span className="hb-card-tier">
                   Bout {b.boutNumber} · {b.cardTier}
                 </span>
@@ -61,9 +84,16 @@ function HarbourBoutsInner({ initialSlug }: { initialSlug?: string }) {
       </div>
 
       {/* Active Bout Full Report */}
-      <article className="hb-stage" aria-live="polite">
+      <article
+        className="hb-stage"
+        id="hb-bout-panel"
+        role="tabpanel"
+        aria-labelledby={`hb-tab-${bout.slug}`}
+        tabIndex={0}
+        aria-live="polite"
+      >
         <div className="hb-stage-hero">
-          <img src={bout.heroImage} alt={bout.heroAlt} />
+          <img src={bout.heroImage} alt={bout.heroAlt} width={1920} height={1072} decoding="async" />
           <div className="hb-stage-vignette" />
           <div className="hb-stage-overlay">
             <div>
@@ -172,7 +202,7 @@ function HarbourBoutsInner({ initialSlug }: { initialSlug?: string }) {
             <div className="hb-secondary-plates">
               {bout.secondaryImages.map((img) => (
                 <figure key={img.src}>
-                  <img src={img.src} alt={img.caption} loading="lazy" />
+                  <img src={img.src} alt={img.caption} width={1920} height={1072} loading="lazy" decoding="async" />
                   <figcaption>{img.caption}</figcaption>
                 </figure>
               ))}

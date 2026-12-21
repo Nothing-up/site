@@ -19,6 +19,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { TabNav } from '../TabNav';
 import { TRAINING_TABS, trainingHref, type TrainingTab } from '@/lib/training-tabs';
+import { api } from '@/lib/api';
 import { PUBLIC_EDITION } from '@/lib/edition';
 import { btnCls } from '@/lib/ui';
 import { scrollPageToTop } from '@/lib/pageScroll';
@@ -248,19 +249,13 @@ function Training({ act = 'learning', lessons = [] }: { act?: Tab; lessons?: Les
     setAskState('sending');
     setAskError(null);
     try {
-      const response = await fetch('/api/workshop/compute', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
-          size: askSize,
-          reason: askReason,
-          affiliation: pass?.affiliation ?? '',
-          name: pass?.name ?? '',
-          score: pass?.score ?? null,
-        }),
+      await api.post('/api/workshop/compute', {
+        size: askSize,
+        reason: askReason,
+        affiliation: pass?.affiliation ?? '',
+        name: pass?.name ?? '',
+        score: pass?.score ?? null,
       });
-      const body = (await response.json().catch(() => ({}))) as { error?: string; id?: number };
-      if (!response.ok) throw new Error(body.error || `the store said ${response.status}`);
       setAskState('sent');
     } catch (err) {
       setAskError(err instanceof Error ? err.message : String(err));

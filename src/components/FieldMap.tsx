@@ -35,7 +35,7 @@ export function AxisDoors() {
     <div className="discdoors">
       {AXES.map((a) => (
         <a className="discdoor" href={axisHref(a)} key={a.key}>
-          <img src={artOf(a)} alt="" loading="lazy" style={{ height: 300 }} />
+          <img src={artOf(a)} alt="" width={1024} height={576} loading="lazy" decoding="async" style={{ height: 300 }} />
           <div className="db">
             <span className="dk">Axis {a.n} · {a.categories.length} categories</span>
             <b>{a.name}</b>
@@ -47,7 +47,7 @@ export function AxisDoors() {
       {/* the chips (13 November, Justin: "a card here ... that focuses purely on chips"): the field's research on the
           hardware models train on, a page of five tabs (components/Chips.tsx) */}
       <a className="discdoor" href={`${DB}/chips`}>
-        <img src="/art/discoveries-chips.webp" alt="" loading="lazy" style={{ height: 300 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+        <img src="/art/discoveries-chips.webp" alt="" width={1024} height={576} loading="lazy" decoding="async" style={{ height: 300 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
         <div className="db">
           <span className="dk">The hardware · {CHIP_TABS.length} tabs</span>
           <b>Chips</b>
@@ -65,7 +65,7 @@ function OursCards({ ours }: { ours: OurWork[] }) {
     <div className="discdoors">
       {ours.map((o) => (
         <a className="discdoor" href={o.href} key={o.key}>
-          {o.image ? <img src={o.image} alt="" loading="lazy" /> : null}
+          {o.image ? <img src={o.image} alt="" width={1024} height={576} loading="lazy" decoding="async" /> : null}
           <div className="db">
             <span className="dk">from our fleet</span>
             <b>{o.title}</b>
@@ -185,7 +185,7 @@ export function FieldMapView({ slug, cat }: { slug: string; cat: string | null }
           const tricks = tricksIn(axis.key, c.key);
           return (
             <a className="discdoor" href={`${axisHref(axis)}/${slugOf(c)}`} key={c.key}>
-              {c.image ? <img src={c.image} alt="" loading="lazy" /> : null}
+              {c.image ? <img src={c.image} alt="" width={1024} height={576} loading="lazy" decoding="async" /> : null}
               <div className="db">
                 <span className="dk">{found.length} in the field{ours.length ? ` · ${ours.length} of ours` : ''}{tricks.length ? ` · ${tricks.length} tricks` : ''}</span>
                 <b>{c.name}</b>

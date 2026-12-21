@@ -14,6 +14,12 @@ import {
 } from '@/lib/login';
 import { passkeySupported } from '@/lib/passkey';
 import PasskeyManager from '@/components/PasskeyManager';
+import {
+  authInputStyle,
+  authPrimaryBtnStyle,
+  authSecondaryBtnStyle,
+  formatPasskeyError,
+} from '@nothingup/web-core/components/AuthPrimitives';
 import { EnrollPasskeyCard } from '@nothingup/web-core/components/EnrollPasskeyCard';
 import { LoginForm } from '../LoginGate';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
@@ -39,7 +45,7 @@ function PasskeyUpsellCard({ destination, onFinish }: { destination: string; onF
       onFinish();
     } catch (x) {
       const msg = String((x as Error)?.message ?? x);
-      if (!msg.includes('NotAllowedError')) setErr(msg);
+      if (!msg.includes('NotAllowedError')) setErr(formatPasskeyError(x));
     } finally {
       setBusy(false);
     }
@@ -66,20 +72,14 @@ function PasskeyUpsellCard({ destination, onFinish }: { destination: string; onF
           value={label}
           onChange={(e) => setLabel(e.target.value)}
           maxLength={80}
-          style={{
-            width: '100%', background: 'var(--bg)', color: 'inherit',
-            border: '1px solid var(--line)', borderRadius: 6, padding: '8px 10px', font: 'inherit',
-          }}
+          style={authInputStyle}
         />
       </label>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
         <button
           type="submit"
           disabled={busy}
-          style={{
-            flex: 1, background: 'var(--accent)', color: 'var(--card-ink)', border: 0, borderRadius: 6,
-            padding: '9px 12px', font: 'inherit', fontWeight: 'var(--fw-semi)', cursor: 'pointer',
-          }}
+          style={{ ...authPrimaryBtnStyle, flex: 1 }}
         >
           {busy ? 'Waiting for passkey…' : 'Add passkey'}
         </button>
@@ -87,10 +87,7 @@ function PasskeyUpsellCard({ destination, onFinish }: { destination: string; onF
           type="button"
           disabled={busy}
           onClick={onFinish}
-          style={{
-            background: 'none', color: 'inherit', border: '1px solid var(--line)', borderRadius: 6,
-            padding: '9px 12px', font: 'inherit', cursor: 'pointer',
-          }}
+          style={{ ...authSecondaryBtnStyle, padding: '9px 12px' }}
         >
           Skip for now →
         </button>
@@ -197,10 +194,7 @@ function LoginPage() {
         <button
           type="button"
           onClick={() => void logOut()}
-          style={{
-            justifySelf: 'start', background: 'none', color: 'inherit', border: '1px solid var(--line)',
-            borderRadius: 6, padding: '6px 10px', font: 'inherit', cursor: 'pointer', marginTop: 4,
-          }}
+          style={{ ...authSecondaryBtnStyle, justifySelf: 'start', padding: '6px 10px', marginTop: 4 }}
         >
           Sign out
         </button>

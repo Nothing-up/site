@@ -14,16 +14,23 @@ import { rootCertificates } from 'node:tls';
 import { fileURLToPath } from 'node:url';
 
 // When developing locally alongside a sibling `nothingup-factory` checkout, alias `@nothingup/factory-ui`
-// directly to the local workspace so edits appear immediately on localhost:4321 without a GitHub push.
+// and `@nothingup/web-core` directly to the local workspace so edits appear immediately on localhost:4321 without a GitHub push.
 const LOCAL_FACTORY_UI = fileURLToPath(new URL('../nothingup-factory/packages/factory-ui', import.meta.url));
+const LOCAL_WEB_CORE = fileURLToPath(new URL('../nothingup-factory/packages/web-core', import.meta.url));
 const SITE_PKG_JSON = fileURLToPath(new URL('./package.json', import.meta.url));
 const USE_LOCAL_FACTORY = process.env.CI !== 'true' && process.env.PUBLIC_EDITION !== '1' && existsSync(LOCAL_FACTORY_UI);
+const USE_LOCAL_WEB_CORE = process.env.CI !== 'true' && process.env.PUBLIC_EDITION !== '1' && existsSync(LOCAL_WEB_CORE);
+
+const SITE_FONTSOURCE_GARAMOND = fileURLToPath(new URL('./node_modules/@fontsource-variable/eb-garamond', import.meta.url));
 
 const pinSiteDepsForLocalFactory = {
   name: 'pin-site-deps-for-local-factory',
   enforce: 'pre',
   async resolveId(source, importer, options) {
-    if (!USE_LOCAL_FACTORY || !importer || !importer.startsWith(LOCAL_FACTORY_UI)) return null;
+    if (!importer) return null;
+    const fromFactory = existsSync(LOCAL_FACTORY_UI) && importer.startsWith(LOCAL_FACTORY_UI);
+    const fromWebCore = existsSync(LOCAL_WEB_CORE) && importer.startsWith(LOCAL_WEB_CORE);
+    if (!fromFactory && !fromWebCore) return null;
     if (
       source === 'react' ||
       source.startsWith('react/') ||
@@ -31,8 +38,17 @@ const pinSiteDepsForLocalFactory = {
       source.startsWith('react-dom/') ||
       source === '@ui-sdk/react' ||
       source.startsWith('@ui-sdk/react/') ||
-      source === '@nothingup/web-core' ||
-      source.startsWith('@nothingup/web-core/')
+      source === '@ui-sdk/core' ||
+      source.startsWith('@ui-sdk/core/') ||
+      source === 'class-variance-authority' ||
+      source === 'clsx' ||
+      source === 'tailwind-merge' ||
+      source === 'echarts' ||
+      source.startsWith('echarts/') ||
+      source === 'lucide-react' ||
+      source.startsWith('lucide-react/') ||
+      source.startsWith('@fontsource-variable/') ||
+      (!USE_LOCAL_WEB_CORE && (source === '@nothingup/web-core' || source.startsWith('@nothingup/web-core/')))
     ) {
       return this.resolve(source, SITE_PKG_JSON, { ...options, skipSelf: true });
     }
@@ -137,12 +153,24 @@ export default defineConfig({
     // pre-bundled it against its own copy; the whole island then unmounted and the page would not load)
     resolve: {
       dedupe: ['react', 'react-dom', '@ui-sdk/react'],
-      ...(USE_LOCAL_FACTORY
+      ...(USE_LOCAL_FACTORY || USE_LOCAL_WEB_CORE
         ? {
             alias: [
-              { find: /^@nothingup\/factory-ui\/styles\.css$/, replacement: `${LOCAL_FACTORY_UI}/styles.css` },
-              { find: /^@nothingup\/factory-ui\/(.+)$/, replacement: `${LOCAL_FACTORY_UI}/src/$1` },
-              { find: /^@nothingup\/factory-ui$/, replacement: `${LOCAL_FACTORY_UI}/index.ts` },
+              ...(USE_LOCAL_FACTORY
+                ? [
+                    { find: /^@nothingup\/factory-ui\/styles\.css$/, replacement: `${LOCAL_FACTORY_UI}/styles.css` },
+                    { find: /^@nothingup\/factory-ui\/(.+)$/, replacement: `${LOCAL_FACTORY_UI}/src/$1` },
+                    { find: /^@nothingup\/factory-ui$/, replacement: `${LOCAL_FACTORY_UI}/index.ts` },
+                  ]
+                : []),
+              ...(USE_LOCAL_WEB_CORE
+                ? [
+                    { find: /^@fontsource-variable\/eb-garamond\/(.+)$/, replacement: `${SITE_FONTSOURCE_GARAMOND}/$1` },
+                    { find: /^@nothingup\/web-core\/(tokens|ui|tool-cards|global|carving|carving-base)\.css$/, replacement: `${LOCAL_WEB_CORE}/src/styles/$1.css` },
+                    { find: /^@nothingup\/web-core\/(.+)$/, replacement: `${LOCAL_WEB_CORE}/src/$1` },
+                    { find: /^@nothingup\/web-core$/, replacement: `${LOCAL_WEB_CORE}/index.ts` },
+                  ]
+                : []),
             ],
           }
         : {}),
@@ -161,7 +189,7 @@ export default defineConfig({
     },
     // THORP_API overrides the API target (defaults to the live Azure Container App; set THORP_API=http://localhost:8787 for a local server)
     server: {
-      ...(USE_LOCAL_FACTORY ? { fs: { allow: ['..'] } } : {}),
+      ...(USE_LOCAL_FACTORY || USE_LOCAL_WEB_CORE ? { fs: { allow: ['..'] } } : {}),
       proxy: {
         '/api': {
           target: API_TARGET,

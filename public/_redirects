@@ -102,3 +102,21 @@
 /leaderboard/records/transparent-on-evil/  /leaderboard  301
 /leaderboard/thorp  /leaderboard  301
 /leaderboard/thorp/*  /leaderboard  301
+
+# Legacy /ends-of-invention/factory/* routes: moved standalone to /factory.
+/ends-of-invention/factory  /factory  301
+/ends-of-invention/factory/  /factory  301
+/ends-of-invention/factory/begin  /factory/scratch?mode=simple  301
+/ends-of-invention/factory/begin/  /factory/scratch?mode=simple  301
+/ends-of-invention/factory/browser  /factory  301
+/ends-of-invention/factory/browser/  /factory  301
+/ends-of-invention/factory/experiments  /factory/scratch?screen=1  301
+/ends-of-invention/factory/experiments/  /factory/scratch?screen=1  301
+/ends-of-invention/factory/finetune  /factory/finetune  301
+/ends-of-invention/factory/finetune/  /factory/finetune  301
+/ends-of-invention/factory/intermediate  /factory/scratch?mode=simple  301
+/ends-of-invention/factory/intermediate/  /factory/scratch?mode=simple  301
+/ends-of-invention/factory/pipelines  /factory/pipelines  301
+/ends-of-invention/factory/pipelines/  /factory/pipelines  301
+/ends-of-invention/factory/scratch  /factory/scratch  301
+/ends-of-invention/factory/scratch/  /factory/scratch  301

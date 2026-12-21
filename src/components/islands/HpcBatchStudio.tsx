@@ -5,6 +5,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { Check, ChevronDown, ChevronUp, Copy, Download, Server, Terminal } from 'lucide-react';
+import { api } from '@/lib/api';
 import { btnCls, cardCls, pillCls } from '@/lib/ui';
 import { Select } from '@/components/ui/select';
 
@@ -253,19 +254,15 @@ export default function HpcBatchStudio({ open = true, onToggle }: HpcBatchStudio
     if (!open) return;
     let cancelled = false;
     const timer = window.setTimeout(() => {
-      fetch('/api/factory/hpc/script', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      api
+        .post<HpcScriptPack & { ok?: boolean }>('/api/factory/hpc/script', {
           target,
           model_class: modelClass,
           project,
           queue,
           devices,
           walltime_hours: hours,
-        }),
-      })
-        .then((r) => (r.ok ? (r.json() as Promise<HpcScriptPack & { ok?: boolean }>) : null))
+        })
         .then((data) => {
           if (!cancelled && data && data.job_script && data.target === target) setLivePack(data);
         })

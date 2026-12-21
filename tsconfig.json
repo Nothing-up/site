@@ -6,7 +6,27 @@
     "jsx": "react-jsx",
     "jsxImportSource": "react",
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@nothingup/factory-ui": [
+        "../nothingup-factory/packages/factory-ui/index.ts",
+        "./node_modules/@nothingup/factory-ui/index.ts"
+      ],
+      "@nothingup/factory-ui/*": [
+        "../nothingup-factory/packages/factory-ui/src/*",
+        "./node_modules/@nothingup/factory-ui/src/*"
+      ],
+      "@nothingup/web-core": [
+        "../nothingup-factory/packages/web-core/index.ts",
+        "./node_modules/@nothingup/web-core/index.ts"
+      ],
+      "@nothingup/web-core/*": [
+        "../nothingup-factory/packages/web-core/src/*",
+        "./node_modules/@nothingup/web-core/src/*"
+      ],
+      "react": ["./node_modules/@types/react/index.d.ts"],
+      "react/jsx-runtime": ["./node_modules/@types/react/jsx-runtime.d.ts"],
+      "react-dom": ["./node_modules/@types/react-dom/index.d.ts"],
+      "react-dom/client": ["./node_modules/@types/react-dom/client.d.ts"]
     }
   }
 }

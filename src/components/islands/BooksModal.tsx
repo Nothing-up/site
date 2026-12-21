@@ -3,6 +3,7 @@
 // /api/collection_books (thorp/library_books.py): each book with its rights and two answers, may it be read here and
 // may a copy be given for a Kindle (/api/book/epub). A selection of several lists shows one list at a time.
 import { useEffect, useState } from 'react';
+import { api } from '@/lib/api';
 import { Dialog, DialogBackdrop, DialogClose, DialogContent, DialogTitle } from '@ui-sdk/react/dialog';
 import '@/styles/books-modal.css';
 import { Select } from '@/components/ui/select';
@@ -64,10 +65,7 @@ export default function BooksModal({ target, onClose }: { target: BooksTarget; o
       if (target.mode) sp.set('mode', target.mode);
       if (target.packing) sp.set('packing', target.packing);
       if (target.tokeniser) sp.set('tokeniser', target.tokeniser);
-      const u = `/api/collection_books?${sp.toString()}`;
-      const r = await fetch(u);
-      if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || `${r.status}`);
-      const p: Page = await r.json();
+      const p = await api.get<Page>(`/api/collection_books?${sp.toString()}`);
       setPage(p);
       setBooks((prev) => (offset ? [...prev, ...p.books] : p.books));
     } catch (e) {

@@ -1,63 +1,64 @@
-// Single declarative table of retired URL 301 redirects (used by Astro dev middleware and synced with public/_redirects).
-export const EXACT_REDIRECTS = {
-  '/muse': '/settings/privacy',
-  '/provider-chamber': '/partners/compute',
-  '/orbitals': '/',
-  '/orbitals/network': '/press/desk',
-  '/orbitals/network/desk': '/press/desk',
-  '/orbitals/masaq/network': '/press/desk',
-  '/orbitals/masaq/network/desk': '/press/desk',
-  '/library/lab': '/library',
-  '/mcp-playground': '/settings/mcp/test',
-  // the old Ned Kelly class (400k, 7m) and its in-browser runner, retired 18 December 2026: Ned Kelly is the 100M now
-  '/ned-kelly': '/factory/models/ned-kelly',
-  // Experiments folded into the runs it decides (18 December 2026): its screens sit under Screen first, and the
-  // 100M pre-flight report moved beside Ned Kelly
-  '/factory/experiments': '/factory/scratch?screen=1',
-  '/factory/experiments/100m': '/factory/models/ned-kelly/bake-off',
-  // one record from 18 December 2026, MCP tool calling: the smallest-tool-caller record became it, the other four went
-  '/leaderboard/records': '/leaderboard',
-  '/leaderboard/records/smallest-tool-caller': '/leaderboard/records/mcp-tool-caller',
-  '/leaderboard/records/speaks-australian': '/leaderboard',
-  '/leaderboard/records/smallest-reasoner': '/leaderboard',
-  '/leaderboard/records/child-safe': '/leaderboard',
-  '/leaderboard/records/transparent-on-evil': '/leaderboard',
-  '/ships/7m': '/press/models',
-  '/ships/400k': '/press/models',
-  '/new-here/warfare': '/book',
-  '/orbitals/network/writings': '/book',
-  '/orbitals/masaq/network/writings': '/book',
-  '/orbitals/masaq/press': '/press/insights',
-  '/orbitals/masaq/countries': '/countries/directory',
-  '/orbitals/masaq/factions': '/countries/directory',
-};
+// Single source of truth: parses public/_redirects directly for Astro dev middleware and tests.
+import { readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-/** Ordered from most specific to least specific prefix. */
-export const PREFIX_REDIRECTS = [
-  ['/sleeper-service/discoveries', '/library/discoveries'],
-  ['/discoveries', '/library/discoveries'],
-  ['/sleeper-service', '/library/museum'],
-  ['/orbitals/sleeper-service', '/library/museum'],
-  ['/writings', '/book', true],
-  // our ships' own leaderboard pages (18 December 2026): Ned Kelly 100M is the only one of ours on the board
-  ['/leaderboard/thorp', '/leaderboard', true],
-  ['/orbitals/hub', '/open-source'],
-  ['/orbitals/masaq/hub', '/open-source'],
-  ['/orbitals/masaq/market', '/market'],
-  ['/orbitals/masaq', '/countries'],
-  ['/orbitals/masaq-reach', '/countries'],
-  ['/masaq', '/countries'],
-];
+const REDIRECTS_PATH = import.meta.url.startsWith('file:')
+  ? resolve(dirname(fileURLToPath(import.meta.url)), '../public/_redirects')
+  : resolve(process.cwd(), 'public/_redirects');
 
-export function resolveRedirect(rawPath) {
-  const p = rawPath.replace(/\/+$/, '') || '/';
-  if (p in EXACT_REDIRECTS) return EXACT_REDIRECTS[p];
-  for (const [from, to, collapse] of PREFIX_REDIRECTS) {
-    if (p === from || p.startsWith(from + '/')) {
-      return collapse ? to : to + p.slice(from.length);
+function normalizePath(rawPath) {
+  return rawPath.replace(/\/+$/, '') || '/';
+}
+
+/**
+ * Parse a Netlify `_redirects` file into ordered redirect rules (301/302 only).
+ * Ignores blank lines, comments, and 200 rewrites/API proxies.
+ */
+export function parseRedirects(content) {
+  const rules = [];
+  for (const rawLine of content.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith('#')) continue;
+    const parts = line.split(/\s+/);
+    if (parts.length < 2) continue;
+    const [from, to, rawStatus] = parts;
+    const status = rawStatus ? Number.parseInt(rawStatus.replace(/!$/, ''), 10) : 301;
+    if (status !== 301 && status !== 302) continue;
+    if (from.endsWith('/*')) {
+      rules.push({ kind: 'prefix', prefix: from.slice(0, -2), to, status });
+    } else {
+      rules.push({ kind: 'exact', from: normalizePath(from), to, status });
+    }
+  }
+  return rules;
+}
+
+export const REDIRECT_RULES = parseRedirects(readFileSync(REDIRECTS_PATH, 'utf8'));
+
+export function resolveRedirectEntry(rawPath, rules = REDIRECT_RULES) {
+  const p = normalizePath(rawPath);
+  for (const rule of rules) {
+    if (rule.kind === 'exact') {
+      if (p === rule.from) return { target: rule.to, status: rule.status };
+    } else if (p.startsWith(rule.prefix + '/')) {
+      const splat = p.slice(rule.prefix.length + 1);
+      const target = rule.to.includes(':splat') ? rule.to.replace(':splat', splat) : rule.to;
+      return { target, status: rule.status };
     }
   }
   return null;
+}
+
+export function resolveRedirect(rawPath, rules = REDIRECT_RULES) {
+  return resolveRedirectEntry(rawPath, rules)?.target ?? null;
+}
+
+export function formatRedirectLocation(target, queryString) {
+  if (!queryString) return target;
+  const qs = queryString.startsWith('?') ? queryString.slice(1) : queryString;
+  if (!qs) return target;
+  return `${target}${target.includes('?') ? '&' : '?'}${qs}`;
 }
 
 export function retiredRedirectPlugin() {
@@ -66,11 +67,13 @@ export function retiredRedirectPlugin() {
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         if (!req.url || (req.method !== 'GET' && req.method !== 'HEAD')) return next();
-        const [rawPath, qs] = req.url.split('?');
-        const target = resolveRedirect(rawPath);
-        if (target) {
-          res.statusCode = 301;
-          res.setHeader('Location', target + (qs ? `${target.includes('?') ? '&' : '?'}${qs}` : ''));
+        const qIndex = req.url.indexOf('?');
+        const rawPath = qIndex === -1 ? req.url : req.url.slice(0, qIndex);
+        const qs = qIndex === -1 ? '' : req.url.slice(qIndex + 1);
+        const entry = resolveRedirectEntry(rawPath);
+        if (entry) {
+          res.statusCode = entry.status;
+          res.setHeader('Location', formatRedirectLocation(entry.target, qs));
           res.end();
           return;
         }

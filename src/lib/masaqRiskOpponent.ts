@@ -4,6 +4,7 @@
  * Priority 1: Server Ned Kelly 100M (/api/chat/models + /api/chat/stream)
  * Priority 2: Deterministic World Doctrine offline fallback.
  */
+import { desktopAuthHeaders, publicUrl } from '@/lib/api';
 import type { AustraliaState, PressureLetter, WorldPressureOption } from '@nothingup/games/masaq-risk/sim/types';
 
 export interface OpponentTurnRequest {
@@ -99,9 +100,9 @@ export async function detectOpponentTier(): Promise<{
 }
 
 async function queryServerOpponent(modelKey: string, prompt: string): Promise<string> {
-  const r = await fetch('/api/chat/stream', {
+  const r = await fetch(publicUrl('/api/chat/stream'), {
     method: 'POST',
-    headers: { 'content-type': 'application/json' },
+    headers: { 'content-type': 'application/json', ...desktopAuthHeaders() },
     body: JSON.stringify({ model: modelKey, prompt, max_tokens: 96, temperature: 0.2 }),
   });
   if (!r.ok) throw new Error(`chat stream ${r.status}`);
