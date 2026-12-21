@@ -1,1 +1,449 @@
 @import '@nothingup/factory-ui/styles/training.css';
+
+/* Site-scoped overrides and additions for the rebuilt /new-here/training (v39, 31 chapters).
+   Kept here after @nothingup/factory-ui so both local dev and PUBLIC_EDITION=1 builds pick them up. */
+
+/* Course Map: compact standalone /book/<slug> link beside each interactive chapter button */
+.coursemapgrid li {
+  grid-template-columns: 22px 1fr auto;
+  align-items: baseline;
+  gap: 6px;
+}
+.coursemapext {
+  color: var(--ash);
+  font-size: var(--fs-xs);
+  text-decoration: none;
+  padding: 0 2px;
+}
+.coursemapext:hover {
+  color: var(--brass-pale);
+}
+
+/* Part-grouped chapter rail in Learning */
+.lesson {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.lessonrail {
+  display: grid;
+  gap: 6px;
+  position: sticky;
+  top: 76px;
+}
+.lessonpart {
+  border: 1px solid color-mix(in srgb, var(--brass) 18%, transparent);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--black) 20%, transparent);
+  overflow: hidden;
+}
+.lessonpart.on {
+  border-color: color-mix(in srgb, var(--brass) 42%, transparent);
+}
+.lessonparthead {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  background: none;
+  border: 0;
+  padding: 8px 10px;
+  display: grid;
+  grid-template-columns: max-content 1fr max-content;
+  gap: 8px;
+  align-items: baseline;
+  color: var(--vellum);
+  cursor: pointer;
+}
+.lessonparthead:hover {
+  background: color-mix(in srgb, var(--brass) 8%, transparent);
+}
+.lessonpartnum {
+  font-size: var(--fs-2xs, 0.7rem);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--brass);
+  font-variant-numeric: tabular-nums;
+}
+.lessonparttitle {
+  font-size: var(--fs-xs);
+  color: var(--parchment);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lessonpartmeta {
+  font-size: var(--fs-2xs, 0.7rem);
+  color: var(--ash);
+  font-variant-numeric: tabular-nums;
+}
+.lessonpart .lessonlist {
+  position: static;
+  padding: 0 6px 6px;
+  gap: 4px;
+}
+.lessonpick {
+  grid-template-columns: 24px 1fr auto;
+  padding: 7px 8px;
+}
+
+/* Readable measure and full block rendering inside .lessonbody */
+.lessonbody {
+  min-width: 0;
+}
+.lessonbody > h2,
+.lessonbody .lessonsource,
+.lessonbody .textbook,
+.lessonbody .lessonprose,
+.lessonbody .lessonnotes,
+.lessonbody .lessonacts {
+  max-width: 82ch;
+}
+.lessonprose > p:first-of-type::first-letter {
+  font-size: 2.6em;
+  float: left;
+  line-height: 0.9;
+  padding: 2px 8px 0 0;
+  color: var(--brass);
+}
+.lessonbody > p:first-of-type::first-letter {
+  font-size: inherit;
+  float: none;
+  line-height: inherit;
+  padding: 0;
+  color: inherit;
+}
+.lessonprose p,
+.lessonprose blockquote,
+.lessonprose li {
+  max-width: 78ch;
+}
+.lessonprose a {
+  color: var(--verdigris);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--verdigris) 45%, transparent);
+  text-underline-offset: 2px;
+}
+.lessonprose a:hover {
+  text-decoration-color: var(--verdigris);
+}
+.lessonsubheading {
+  font-size: var(--fs-sm);
+  color: var(--brass-pale);
+  margin: 16px 0 6px;
+  font-weight: var(--fw-semi);
+}
+.lessonsourcebtn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--brass);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.lessonsourcebtn:hover {
+  color: var(--brass-pale);
+}
+.lessonpeek {
+  border-bottom: 1px dotted var(--brass-dim);
+  color: var(--cream-3);
+}
+.lessonloading,
+.lessonerror {
+  color: var(--ash);
+  font-size: var(--fs-sm);
+  padding: 12px 0;
+}
+.lessonerror a {
+  color: var(--brass);
+}
+
+/* Diagrams: parchment frame matching /book/[slug] — no dark inverted gray clash */
+.lessondiagram {
+  margin: 16px 0 20px;
+  padding: 12px;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid var(--brass-dim);
+  border-radius: var(--r-md, 10px);
+  background: var(--parchment);
+}
+.lessondiagram img {
+  display: block;
+  width: auto;
+  max-width: min(100%, 620px);
+  height: auto;
+  border-radius: 2px;
+  filter: none;
+}
+
+/* Tables and lists in chapter prose */
+.lessontablewrap {
+  margin: 14px 0 18px;
+  overflow-x: auto;
+  border: 1px solid color-mix(in srgb, var(--brass) 28%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--black) 24%, var(--panel));
+}
+.lessontable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-xs);
+  line-height: 1.48;
+}
+.lessontable th,
+.lessontable td {
+  padding: 8px 10px;
+  border-bottom: 1px solid color-mix(in srgb, var(--brass) 16%, transparent);
+  vertical-align: top;
+  text-align: left;
+}
+.lessontable thead th {
+  background: color-mix(in srgb, var(--brass) 10%, var(--panel));
+  color: var(--brass-pale);
+  font-weight: var(--fw-semi);
+}
+.lessontable tbody tr:last-child td {
+  border-bottom: 0;
+}
+.lessonlist-block {
+  margin: 8px 0 14px;
+  padding-left: 1.4em;
+  color: var(--vellum);
+  font-size: var(--fs-sm);
+  line-height: 1.65;
+  display: grid;
+  gap: 5px;
+}
+
+/* Teaching-edition project button */
+button.textbookproject {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+button.textbookproject:hover {
+  border-color: var(--brass);
+}
+
+/* Heads act link cluster */
+.headsactlinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.headslink {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border: 1px solid color-mix(in srgb, var(--brass) 30%, transparent);
+  border-radius: 8px;
+  font-size: var(--fs-sm);
+  text-decoration: none;
+}
+.headslink:hover {
+  background: color-mix(in srgb, var(--brass) 12%, transparent);
+}
+
+/* Questions mode bar and Part pills */
+.questionspanel {
+  display: grid;
+  gap: 12px;
+}
+.qmodebar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 12px;
+}
+.qmodebtn {
+  font: inherit;
+  font-size: var(--fs-sm);
+  color: var(--vellum);
+  background: color-mix(in srgb, var(--black) 24%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brass) 24%, transparent);
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.qmodebtn .note {
+  color: var(--ash);
+  font-size: var(--fs-xs);
+}
+.qmodebtn:hover {
+  border-color: color-mix(in srgb, var(--brass) 52%, transparent);
+}
+.qmodebtn.on {
+  border-color: var(--brass);
+  background: color-mix(in srgb, var(--brass) 14%, transparent);
+  color: var(--parchment);
+}
+.qpartpills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.qpartpill {
+  font: inherit;
+  font-size: var(--fs-xs);
+  color: var(--vellum);
+  background: color-mix(in srgb, var(--black) 22%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brass) 22%, transparent);
+  border-radius: 999px;
+  padding: 5px 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.qpartpill .note {
+  color: var(--ash);
+}
+.qpartpill.on {
+  border-color: var(--brass);
+  background: color-mix(in srgb, var(--brass) 16%, transparent);
+  color: var(--parchment);
+}
+.qgroup {
+  display: grid;
+  gap: 8px;
+}
+.qgrouphead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 4px;
+}
+.qgrouphead h3 {
+  margin: 0;
+  font-size: var(--fs-md);
+  color: var(--parchment);
+}
+
+/* Project switcher strip */
+.projectwrap {
+  display: grid;
+  gap: 12px;
+}
+.projectswitcher {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 8px;
+}
+.projectpill {
+  text-align: left;
+  font: inherit;
+  background: color-mix(in srgb, var(--black) 24%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brass) 22%, transparent);
+  border-radius: 9px;
+  padding: 9px 11px;
+  color: var(--vellum);
+  cursor: pointer;
+  display: grid;
+  gap: 3px;
+  align-content: start;
+}
+.projectpill > span:first-child {
+  font-size: var(--fs-2xs, 0.7rem);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ash);
+}
+.projectpill b {
+  font-size: var(--fs-sm);
+  color: var(--parchment);
+  line-height: 1.28;
+}
+.projectpill .training-open,
+.projectpill .training-lock {
+  justify-self: start;
+  margin-top: 2px;
+}
+.projectpill:hover {
+  border-color: color-mix(in srgb, var(--brass) 50%, transparent);
+}
+.projectpill.on {
+  border-color: var(--brass);
+  background: color-mix(in srgb, var(--brass) 13%, transparent);
+}
+.projectfields .trainer-wide {
+  grid-column: 1 / -1;
+}
+
+/* Building 4-card grid */
+.building {
+  display: grid;
+  gap: 14px;
+}
+.buildinggrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.buildingcard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.buildingcard .smallcaps {
+  color: var(--brass);
+  font-size: var(--fs-xs);
+}
+.buildingcard h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: var(--fs-lg);
+  color: var(--parchment);
+}
+.buildingcard p {
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: 1.58;
+  color: var(--vellum);
+}
+.buildingcard code {
+  color: var(--brass-pale);
+  font-family: var(--mono);
+  font-size: 0.88em;
+}
+.buildingcard a:not([class]) {
+  color: var(--verdigris);
+}
+.buildinglinks {
+  margin-top: auto;
+  padding-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Responsive adjustments and mobile floating Chat pill clearance */
+@media (max-width: 860px) {
+  .lesson {
+    grid-template-columns: 1fr;
+  }
+  .lessonrail {
+    position: static;
+  }
+  .buildinggrid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 720px) {
+  .training {
+    padding-bottom: 72px;
+  }
+  .lessonacts {
+    flex-wrap: wrap;
+  }
+}

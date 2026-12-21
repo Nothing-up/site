@@ -116,7 +116,7 @@ export const HEADS_SOURCES: Array<{ label: string; href?: string }> = [
   { label: 'Olsson et al., In-context Learning and Induction Heads (2022)', href: 'https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html' },
   { label: 'Feucht, Todd, Wallace and Bau, The Dual-Route Model of Induction (2025)', href: 'https://arxiv.org/abs/2504.03022' },
   { label: 'Todd et al., Function Vectors in Large Language Models (2023)', href: 'https://arxiv.org/abs/2310.15213' },
-  { label: 'Hendel, Geva and Globerson, In-Context Learning Creates Task Vectors (2023)' },
+  { label: 'Hendel, Geva and Globerson, In-Context Learning Creates Task Vectors (2023)', href: 'https://arxiv.org/abs/2310.15916' },
   { label: 'Wang et al., Interpretability in the Wild: a Circuit for Indirect Object Identification in GPT-2 Small (2022)', href: 'https://arxiv.org/abs/2211.00593' },
   { label: 'Hong et al., How Transformers Solve Propositional Logic Problems: A Mechanistic Analysis (2024)', href: 'https://arxiv.org/abs/2411.04105' },
   { label: 'Yin and Steinhardt, Which Attention Heads Matter for In-Context Learning? (2025)', href: 'https://arxiv.org/abs/2502.14010' },

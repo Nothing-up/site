@@ -255,10 +255,10 @@ function UniversitiesPage() {
             </p>
             <ul className="uni-track-list">
               <li>
-                <b>0–15m:</b> Train a live transformer in the browser (<a href="/new-here/training">Canary Lab</a>)
+                <b>0–15m:</b> Test Ned Kelly 100M live in the browser (<a href="/settings/mcp/test">MCP test bench</a>) &amp; run the <a href="/new-here/training/project">Canary Lab</a>
               </li>
               <li>
-                <b>15–30m:</b> Compose a 70M spec on <a href="/factory">/factory</a> with licence gates
+                <b>15–30m:</b> Compose a 100M spec on <a href="/factory">/factory</a> with licence gates
               </li>
               <li>
                 <b>30–45m:</b> Inspect signed Model Passports &amp; run weights on Mac labs

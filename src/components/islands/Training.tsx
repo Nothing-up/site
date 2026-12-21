@@ -1,42 +1,46 @@
-// The workshop (18 November): the course the site runs now that the repository stays private.
+// The Nothing Up course (/new-here/training/<act>), synced to @nothingup/book v39 (5 parts, 31 chapters,
+// 69 check questions) and the live December 2026 Factory platform.
 //
-// Five acts, each with its own address (/new-here/training/<act>, 19 November). **Learning** is the five essays — the
-// guesser, the count, Lane A's page, Lane B's shape-before-task, the reading. **Nature** is what a model is, not only
-// what it says (it was a tab of New here? until 19 November). **Heads** is one article in the manner of the
-// Encyclopédie, sorting attention heads by what they do (22 November; `src/data/heads.ts`); it is a reading and
-// the questions do not ask about it. **Questions** is the passport and the fifteen
-// questions; nine correct opens the third. **Building** is the bench, and it is the only tab that ends with a
-// model. The gate is a teaching gate, not a lock: the weights are a public file, and the copy says so.
-//
-// The essays live in `src/data/workshop.ts`, generated from `docs/reports/workshop-essays-2026-11-18.md`. Progress
-// and the pass are the browser's (`nums.workshop.v1`); the store and the muster roll come next.
-//
-// The reading mirrors the book (20 November, Justin: "the training should just mirror the books content, so if i
-// change the training content it reflects in the book and vice versa"). A lesson is a chapter's own file and its
-// questions are in that chapter's notes file (`lib/bookLesson.ts`, handed in by the page as `lessons`); nothing of
-// it is copied here. The first is chapter 2, The Guessing Machine, which took the place of the first essay and
-// its three questions. The other four essays stay until the chapters they draft are written.
-import { useCallback, useEffect, useMemo, useState } from 'react';
+// Six acts, each with its own address:
+// - **Learning** — all 31 numbered chapters from `@nothingup/book`, rendered with tables, lists, peek captions,
+//   intrinsic-dimension diagrams, footnotes, and teaching-edition objectives. Switching chapters fetches
+//   `/new-here/training/lessons/<slug>.json` on demand and caches it in memory.
+// - **The nature** — what a model is, linking to live public destinations (Ned Kelly 100M, Personas, MCP test bench,
+//   Leaderboard).
+// - **Heads** — the Diderot-style Encyclopédie article and figured system of attention heads.
+// - **Questions** — Core Certification (15 questions, 3 per Part, 11/15 pass mark) plus By-Part practice across
+//   all 69 book questions.
+// - **Project** — all 5 Part Projects (Part III Canary Lab open for drafting and LMS submission; Parts I, II, IV, V
+//   readable briefs with local notes).
+// - **Building** — the 2026 four-rung build path (WebGPU MCP test bench, local Apache-2.0 Factory, Scratch/Fine-tune
+//   100M–7B + Library wings, Cohort 1 & Universities) plus certified Passport compute requests.
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { TabNav } from '../TabNav';
 import { TRAINING_TABS, trainingHref, type TrainingTab } from '@/lib/training-tabs';
 import { api } from '@/lib/api';
-import { PUBLIC_EDITION } from '@/lib/edition';
 import { btnCls } from '@/lib/ui';
 import { scrollPageToTop } from '@/lib/pageScroll';
-
-import { ESSAYS, PASS_MARK, QUESTIONS } from '@/data/workshop';
-import type { Essay } from '@/data/workshop';
 import { HEADS_ARTICLE, HEADS_NOTE, HEADS_RUBRIC, HEADS_SOURCES, HEADS_SYSTEM } from '@/data/heads';
-import type { Lesson, LessonNote } from '@/lib/bookLesson';
+import type { Lesson, LessonMeta, LessonNote } from '@/lib/bookLesson';
 import { inline } from '@/lib/inline';
 import TrainingProject from './TrainingProject';
-import { CHAPTERS, COURSE, OBJECTIVES, PARTS, chapterForNumber, partForChapter, projectForPart } from '@/data/curriculum';
+import {
+  CHAPTERS,
+  CORE_CERT_SLUGS,
+  CORE_PASS_MARK,
+  COURSE,
+  PARTS,
+  objectivesForSlug,
+  partForNumber,
+  partForSlug,
+  projectForPart,
+} from '@/data/curriculum';
 import { Select } from '@/components/ui/select';
-import { Tip } from '@/components/ui/tooltip';
+import { withErrorBoundary } from '@/components/IslandErrorBoundary';
 
-const KEY = 'nums.workshop.v1';
-const READ_KEY = 'nums.workshop.read.v1';
-const ANSWERS_KEY = 'nums.workshop.answers.v1';
+const PASS_KEY = 'nums.course.pass.v2';
+const READ_KEY = 'nums.course.read.v2';
+const ANSWERS_KEY = 'nums.course.answers.v2';
 
 type Tab = TrainingTab;
 
@@ -49,7 +53,9 @@ const TABS: Array<{ key: Tab; label: string }> = [
   { key: 'building', label: 'Building' },
 ];
 
-/** The act the address names: /new-here/training/<act>, or the first when the address stops at /training. */
+const COMPUTE_SIZES = ['100m', '300m', '1B', '3B', '7B'] as const;
+
+/** The act the address names: /new-here/training/<act>, or 'learning' when the address stops at /training. */
 const actOf = (path: string): Tab => {
   const last = path.replace(/\/+$/, '').split('/').pop() ?? '';
   return (TRAINING_TABS as readonly string[]).includes(last) ? (last as Tab) : 'learning';
@@ -64,43 +70,84 @@ interface Pass {
   at: string;
 }
 
-/** One thing to read in the Learning act: a chapter of the book, or an essay that no chapter has replaced yet. */
-interface Reading {
-  id: string;
-  title: string;
-  lesson?: Lesson;
-  essay?: Essay;
-}
-
-/** A question as the Questions act asks it, whichever file it came from. */
 interface Asked {
   id: string;
-  /** its place: the reading's number and its own, as "1.2" */
   label: string;
-  /** the title of the reading it is about */
+  slug: string;
+  part: number;
   from: string;
   prompt: string;
   options: string[];
   answer: number;
 }
 
-/** A paragraph of a chapter: its inline marks set, and each `[^id]` marker a numbered link to Luck's note below. */
-function withNotes(text: string, notes: LessonNote[], lessonId: string) {
-  return text.split(/(\[\^[A-Za-z0-9-]+\])/g).map((part, i) => {
-    const m = /^\[\^([A-Za-z0-9-]+)\]$/.exec(part);
-    const note = m ? notes.find((n) => n.id === m[1]) : undefined;
-    if (!note) return <span key={i}>{inline(part)}</span>;
-    return (
-      <sup key={i} className="lessonmark">
-        <a href={`#${lessonId}-note-${note.n}`} id={`${lessonId}-mark-${note.n}`} aria-label={`note ${note.n}`}>{note.n}</a>
-      </sup>
-    );
-  });
+function safeHref(href: string): string | null {
+  if (/^(?:https?:\/\/|mailto:)/i.test(href)) return href;
+  if (href.startsWith('/') || href.startsWith('#')) return href;
+  return null;
+}
+
+/** Render markdown prose inside React with links, `peek:` captions, footnote markers, bold, italic, and code. */
+function renderRichInline(text: string, notes: LessonNote[], lessonId: string): ReactNode[] {
+  const nodes: ReactNode[] = [];
+  const tokenRe = /\[([^\]]+)\]\(([^)\s]+)\)|\[\^([A-Za-z0-9-]+)\]/g;
+  let last = 0;
+  let idx = 0;
+  for (const m of text.matchAll(tokenRe)) {
+    const start = m.index ?? 0;
+    if (start > last) {
+      nodes.push(<span key={`t${idx++}`}>{inline(text.slice(last, start))}</span>);
+    }
+    if (m[1] !== undefined && m[2] !== undefined) {
+      const label = m[1];
+      const href = m[2];
+      if (href.startsWith('peek:')) {
+        nodes.push(
+          <span key={`p${idx++}`} className="lessonpeek" title="A picture in the printed book">
+            {inline(label)}
+          </span>,
+        );
+      } else {
+        const safe = safeHref(href);
+        nodes.push(
+          safe ? (
+            <a
+              key={`a${idx++}`}
+              href={safe}
+              {...(/^https?:\/\//i.test(safe) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            >
+              {inline(label)}
+            </a>
+          ) : (
+            <span key={`u${idx++}`}>{inline(label)}</span>
+          ),
+        );
+      }
+    } else if (m[3] !== undefined) {
+      const note = notes.find((n) => n.id === m[3]);
+      if (note) {
+        nodes.push(
+          <sup key={`fn${idx++}`} className="lessonmark">
+            <a href={`#${lessonId}-note-${note.n}`} id={`${lessonId}-mark-${note.n}`} aria-label={`note ${note.n}`}>
+              {note.n}
+            </a>
+          </sup>,
+        );
+      } else {
+        nodes.push(<span key={`fn${idx++}`}>{m[0]}</span>);
+      }
+    }
+    last = start + m[0].length;
+  }
+  if (last < text.length) {
+    nodes.push(<span key={`t${idx++}`}>{inline(text.slice(last))}</span>);
+  }
+  return nodes;
 }
 
 function loadPass(): Pass | null {
   try {
-    const raw = window.localStorage.getItem(KEY);
+    const raw = window.localStorage.getItem(PASS_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Pass;
     return typeof parsed === 'object' && parsed !== null ? parsed : null;
@@ -108,7 +155,6 @@ function loadPass(): Pass | null {
     return null;
   }
 }
-
 
 function loadRead(): Set<string> {
   try {
@@ -131,12 +177,17 @@ function loadAnswers(): Record<string, number> {
   }
 }
 
-import { withErrorBoundary } from '@/components/IslandErrorBoundary';
-
-function Training({ act = 'learning', lessons = [] }: { act?: Tab; lessons?: Lesson[] }) {
-  // the workshop's acts are addresses of their own (/new-here/training/questions). The act switches in place, so the
-  // answers survive a move between acts, and the address is pushed with it; Back and Forward walk the acts.
+function Training({
+  act = 'learning',
+  lessonIndex = [],
+  initialLesson = null,
+}: {
+  act?: Tab;
+  lessonIndex?: LessonMeta[];
+  initialLesson?: Lesson | null;
+}) {
   const [tab, setTabState] = useState<Tab>(act);
+
   useEffect(() => {
     const onAddress = (): void => {
       if (location.pathname.startsWith('/new-here/training')) setTabState(actOf(location.pathname));
@@ -144,40 +195,51 @@ function Training({ act = 'learning', lessons = [] }: { act?: Tab; lessons?: Les
     window.addEventListener('popstate', onAddress);
     return () => window.removeEventListener('popstate', onAddress);
   }, []);
+
   const setTab = useCallback((key: Tab): void => {
     setTabState(key);
     if (location.pathname !== trainingHref(key)) history.pushState(null, '', trainingHref(key));
     scrollPageToTop('instant');
   }, []);
-  // the reading, in order: the book's chapters first, then the essays no chapter has replaced
-  const readings = useMemo<Reading[]>(
-    () => [
-      ...lessons.map((l) => ({ id: l.id, title: l.title, lesson: l })),
-      ...ESSAYS.map((e) => ({ id: e.id, title: e.title, essay: e })),
-    ],
-    [lessons],
+
+  // Build lesson cache seeded with the SSR'd initialLesson for instant first paint.
+  const defaultSlug = initialLesson?.slug ?? lessonIndex[0]?.slug ?? 'the-guessing-machine';
+  const [activeSlug, setActiveSlug] = useState<string>(defaultSlug);
+  const [lessonCache, setLessonCache] = useState<Record<string, Lesson>>(() =>
+    initialLesson ? { [initialLesson.slug]: initialLesson } : {},
   );
-  const questions = useMemo<Asked[]>(
-    () => [
-      ...lessons.flatMap((l, li) =>
-        l.questions.map((q, qi) => ({ ...q, label: `${li + 1}.${qi + 1}`, from: l.title })),
-      ),
-      ...QUESTIONS.map((q) => ({ ...q, label: q.id, from: ESSAYS.find((e) => e.id === q.essay)?.title ?? '' })),
-    ],
-    [lessons],
+  const [loadingSlug, setLoadingSlug] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+
+  const activeMeta = useMemo(
+    () => lessonIndex.find((m) => m.slug === activeSlug) ?? lessonIndex[0] ?? null,
+    [lessonIndex, activeSlug],
   );
-  const [readingId, setReadingId] = useState(readings[0].id);
+  const activeLesson = lessonCache[activeSlug] ?? (initialLesson?.slug === activeSlug ? initialLesson : null);
+  const [openPart, setOpenPart] = useState<number>(() => activeMeta?.part ?? 1);
+
+  // Questions state
+  const [questionMode, setQuestionMode] = useState<'core' | 'part'>('core');
+  const [selectedQuestionPart, setSelectedQuestionPart] = useState<number>(1);
   const [answers, setAnswers] = useState<Record<string, number>>({});
-  const [read, setRead] = useState<Set<string>>(new Set());
+  const [coreResult, setCoreResult] = useState<{ score: number; total: number; passed: boolean } | null>(null);
+  const [partResults, setPartResults] = useState<Record<number, { score: number; total: number }>>({});
+
+  // Project state
+  const [selectedProjectPart, setSelectedProjectPart] = useState<number>(3);
   const [projectSaved, setProjectSaved] = useState(false);
   const [projectSubmitted, setProjectSubmitted] = useState(false);
+
+  // Passport / reading progress
+  const [read, setRead] = useState<Set<string>>(new Set());
   const [name, setName] = useState('');
   const [affiliation, setAffiliation] = useState('');
   const [none, setNone] = useState(false);
-  const [result, setResult] = useState<{ score: number; total: number; passed: boolean } | null>(null);
   const [pass, setPass] = useState<Pass | null>(null);
   const [ready, setReady] = useState(false);
-  const [askSize, setAskSize] = useState('70m');
+
+  // Compute request state
+  const [askSize, setAskSize] = useState<string>('100m');
   const [askReason, setAskReason] = useState('');
   const [askState, setAskState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [askError, setAskError] = useState<string | null>(null);
@@ -186,65 +248,216 @@ function Training({ act = 'learning', lessons = [] }: { act?: Tab; lessons?: Les
     setPass(loadPass());
     setAnswers(loadAnswers());
     setRead(loadRead());
-    try { setProjectSaved(!!window.localStorage.getItem('nums.workshop.project.v1')); } catch { /* blocked */ }
+    try {
+      setProjectSaved(!!window.localStorage.getItem('nums.workshop.project.v1'));
+    } catch {
+      /* blocked */
+    }
     setReady(true);
   }, []);
 
-  // The local record of what has been read and answered: the browser's for now, the `lms` record when the pilot
-  // opens. Every write is guarded so a private window still works for the visit.
   useEffect(() => {
     if (!ready) return;
-    try { window.localStorage.setItem(READ_KEY, JSON.stringify([...read])); } catch { /* blocked */ }
+    try {
+      window.localStorage.setItem(READ_KEY, JSON.stringify([...read]));
+    } catch {
+      /* blocked */
+    }
   }, [read, ready]);
+
   useEffect(() => {
     if (!ready) return;
-    try { window.localStorage.setItem(ANSWERS_KEY, JSON.stringify(answers)); } catch { /* blocked */ }
+    try {
+      window.localStorage.setItem(ANSWERS_KEY, JSON.stringify(answers));
+    } catch {
+      /* blocked */
+    }
   }, [answers, ready]);
 
-  const markRead = useCallback((id: string): void => {
-    setRead((prev) => (prev.has(id) ? prev : new Set(prev).add(id)));
+  // Fetch chapter JSON on demand when switching to an uncached slug.
+  useEffect(() => {
+    if (!activeSlug || lessonCache[activeSlug]) {
+      setLoadingSlug(null);
+      setLoadError(null);
+      return;
+    }
+    let cancelled = false;
+    setLoadingSlug(activeSlug);
+    setLoadError(null);
+    fetch(`/new-here/training/lessons/${encodeURIComponent(activeSlug)}.json`)
+      .then(async (res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return (await res.json()) as Lesson;
+      })
+      .then((data) => {
+        if (cancelled) return;
+        setLessonCache((prev) => ({ ...prev, [data.slug]: data }));
+        setLoadingSlug(null);
+      })
+      .catch((err: unknown) => {
+        if (cancelled) return;
+        setLoadError(err instanceof Error ? err.message : String(err));
+        setLoadingSlug(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [activeSlug, lessonCache]);
+
+  const selectChapter = useCallback(
+    (slug: string, switchTab = true): void => {
+      setActiveSlug(slug);
+      const meta = lessonIndex.find((m) => m.slug === slug);
+      if (meta) setOpenPart(meta.part);
+      if (switchTab) setTab('learning');
+    },
+    [lessonIndex, setTab],
+  );
+
+  const openProject = useCallback(
+    (partNum: number): void => {
+      setSelectedProjectPart(partNum);
+      setTab('project');
+    },
+    [setTab],
+  );
+
+  const openChapterCheck = useCallback(
+    (partNum: number): void => {
+      setQuestionMode('part');
+      setSelectedQuestionPart(partNum);
+      setTab('questions');
+    },
+    [setTab],
+  );
+
+  const markRead = useCallback((slug: string): void => {
+    setRead((prev) => (prev.has(slug) ? prev : new Set(prev).add(slug)));
   }, []);
 
-  const reading = useMemo(() => readings.find((r) => r.id === readingId) ?? readings[0], [readings, readingId]);
-  const at = readings.findIndex((r) => r.id === reading.id);
-  const { lesson, essay } = reading;
-  const part = partForChapter(lesson?.chapter);
-  const chapter = chapterForNumber(lesson?.chapter ?? 0);
-  const chapterObjectives = (chapter?.objectives ?? [])
-    .map((k) => OBJECTIVES.find((o) => o.key === k))
-    .filter((o): o is NonNullable<typeof o> => !!o);
-  const partProject = partForChapter(lesson?.chapter)?.project;
-  const canaryProject = projectForPart(3);
-  // The project tab is Part III's room, even when the last reading opened was Part I's chapter.
-  const shownPart = tab === 'project' ? PARTS.find((p) => p.n === 3) : part;
+  // Flatten all 69 book questions across the 31 chapters.
+  const allQuestions = useMemo<Asked[]>(
+    () =>
+      lessonIndex.flatMap((m) =>
+        m.questions.map((q, qi) => ({
+          ...q,
+          label: `${m.chapter}.${qi + 1}`,
+          slug: m.slug,
+          part: m.part,
+          from: m.title,
+        })),
+      ),
+    [lessonIndex],
+  );
 
-  const answered = Object.keys(answers).length;
-  const nextReading = readings.find((r) => !read.has(r.id)) ?? null;
+  // Core Certification: 5 representative chapters (1 per Part, 3 Q each) = 15 questions.
+  const coreQuestions = useMemo<Asked[]>(() => {
+    const picked: Asked[] = [];
+    for (const slug of CORE_CERT_SLUGS) {
+      for (const q of allQuestions) {
+        if (q.slug === slug) picked.push(q);
+      }
+    }
+    return picked;
+  }, [allQuestions]);
+
+  const partQuestions = useMemo<Asked[]>(
+    () => allQuestions.filter((q) => q.part === selectedQuestionPart),
+    [allQuestions, selectedQuestionPart],
+  );
+
+  const chapterGroupsForPart = useMemo(() => {
+    const map = new Map<string, { slug: string; chapter: number; title: string; questions: Asked[] }>();
+    for (const q of partQuestions) {
+      const existing = map.get(q.slug);
+      if (existing) existing.questions.push(q);
+      else {
+        const meta = lessonIndex.find((m) => m.slug === q.slug);
+        map.set(q.slug, { slug: q.slug, chapter: meta?.chapter ?? 0, title: q.from, questions: [q] });
+      }
+    }
+    return [...map.values()];
+  }, [partQuestions, lessonIndex]);
+
+  const coreAnswered = coreQuestions.filter((q) => answers[q.id] !== undefined).length;
+  const totalAnswered = allQuestions.filter((q) => answers[q.id] !== undefined).length;
+  const partAnswered = partQuestions.filter((q) => answers[q.id] !== undefined).length;
+
+  const at = lessonIndex.findIndex((m) => m.slug === activeMeta?.slug);
+  const currentPart = partForSlug(activeMeta?.slug) ?? partForNumber(activeMeta?.part);
+  const chapterObjectives = objectivesForSlug(activeMeta?.slug);
+  const partProject = currentPart?.project;
+  const allProjects = useMemo(() => PARTS.map((p) => p.project), []);
+
+  // Status bar reflects the active act/chapter's Part dynamically.
+  const shownPart =
+    tab === 'project'
+      ? partForNumber(selectedProjectPart)
+      : tab === 'questions' && questionMode === 'part'
+        ? partForNumber(selectedQuestionPart)
+        : tab === 'heads'
+          ? partForNumber(2)
+          : tab === 'building'
+            ? partForNumber(3)
+            : currentPart;
+
+  const nextUnread = lessonIndex.find((m) => !read.has(m.slug)) ?? null;
   const place = none ? 'none' : affiliation.trim();
-  const canSubmit = place.length > 0 && answered === questions.length;
+  const canSubmitCore = place.length > 0 && coreQuestions.length > 0 && coreAnswered === coreQuestions.length;
 
-  const submit = (): void => {
-    const score = questions.filter((q) => answers[q.id] === q.answer).length;
+  const submitCore = (): void => {
+    const score = coreQuestions.filter((q) => answers[q.id] === q.answer).length;
+    const total = coreQuestions.length;
+    const passed = score >= CORE_PASS_MARK;
     const record: Pass = {
-      passed: score >= PASS_MARK,
+      passed,
       score,
-      total: questions.length,
+      total,
       affiliation: place,
       name: name.trim(),
       at: new Date().toISOString(),
     };
-    setResult({ score, total: questions.length, passed: record.passed });
-    if (record.passed) {
+    setCoreResult({ score, total, passed });
+    if (passed) {
       setPass(record);
       try {
-        window.localStorage.setItem(KEY, JSON.stringify(record));
+        window.localStorage.setItem(PASS_KEY, JSON.stringify(record));
       } catch {
-        // a browser that refuses storage still gets the pass for this visit
+        // private browsing still gets the pass for this session
       }
     }
   };
 
-  /** Ask the factory for a bigger model than a tab can hold. The row is the request; the store keeps it. */
+  const submitPart = (partNum: number): void => {
+    const qs = allQuestions.filter((q) => q.part === partNum);
+    const score = qs.filter((q) => answers[q.id] === q.answer).length;
+    setPartResults((prev) => ({ ...prev, [partNum]: { score, total: qs.length } }));
+  };
+
+  const resetPart = (partNum: number): void => {
+    const ids = new Set(allQuestions.filter((q) => q.part === partNum).map((q) => q.id));
+    setAnswers((prev) => {
+      const next = { ...prev };
+      for (const id of ids) delete next[id];
+      return next;
+    });
+    setPartResults((prev) => {
+      const next = { ...prev };
+      delete next[partNum];
+      return next;
+    });
+  };
+
+  const resetCore = (): void => {
+    const ids = new Set(coreQuestions.map((q) => q.id));
+    setAnswers((prev) => {
+      const next = { ...prev };
+      for (const id of ids) delete next[id];
+      return next;
+    });
+    setCoreResult(null);
+  };
+
   const askCompute = async (): Promise<void> => {
     setAskState('sending');
     setAskError(null);
@@ -269,20 +482,21 @@ function Training({ act = 'learning', lessons = [] }: { act?: Tab; lessons?: Les
         <div className="training-face" aria-hidden="true">✦</div>
         <div>
           <h2>
-            Nothing Up · the course <span className="note">six acts: read, the nature, heads, answer, the project, build</span>
+            Nothing Up · the course{' '}
+            <span className="note">six acts: read, the nature, heads, answer, the project, build</span>
           </h2>
           <p>
-            The repository is not public yet, so the course is not a set of commands. Built around our 50m teacher
-            class, the reading is the book&apos;s own chapters as they are set — one chapter live so far — and four
-            essays about the bench and its two lanes; then fifteen questions, the Part III Canary Lab project, and the
-            bench where you train a 400k in this tab and read it honestly.
+            Built directly from <i>Nothing Up My Sleeve</i> ({COURSE.version} — {PARTS.length} parts,{' '}
+            {lessonIndex.length || CHAPTERS.length} chapters, {allQuestions.length} check questions), paired with the
+            open-source Apache-2.0 <b>Factory</b> (local MLX, CUDA, and <code>nothingup-tui</code>, 100M–7B), the{' '}
+            <b>Ned Kelly 100M</b> live in-browser MCP test bench, and the Part III <b>Canary Lab</b> project.
           </p>
         </div>
       </section>
 
       <TabNav
         level="sub"
-        ariaLabel="the workshop"
+        ariaLabel="the course"
         items={TABS.map((t) => ({
           key: t.key,
           active: tab === t.key,
@@ -290,7 +504,8 @@ function Training({ act = 'learning', lessons = [] }: { act?: Tab; lessons?: Les
           onClick: () => setTab(t.key),
           label: (
             <>
-              {t.label}{t.key === 'building' && pass?.passed ? ' ' : ''}
+              {t.label}
+              {t.key === 'building' && pass?.passed ? ' ' : ''}
               {t.key === 'building' && pass?.passed ? <span className="training-open">certified</span> : null}
             </>
           ),
@@ -298,182 +513,382 @@ function Training({ act = 'learning', lessons = [] }: { act?: Tab; lessons?: Les
       />
 
       <div className="trainingstatus" role="status" aria-live="polite">
-        <span className="tscell"><i>part</i><b>{shownPart ? `Part ${shownPart.numeral} · ${shownPart.title}` : 'The workshop'}</b></span>
-        <span className="tscell"><i>readings set</i><b>{read.size} / {readings.length}</b></span>
-        <span className="tscell"><i>questions set</i><b>{answered} / {questions.length}</b></span>
-        <span className="tscell"><i>bench</i><b>{pass?.passed ? 'certified' : 'open'}</b></span>
-        <span className="tscell"><i>project</i><b>{projectSubmitted ? 'submitted' : projectSaved ? 'draft saved' : 'not started'}</b></span>
+        <span className="tscell">
+          <i>part</i>
+          <b>{shownPart ? `Part ${shownPart.numeral} · ${shownPart.title}` : 'The course'}</b>
+        </span>
+        <span className="tscell">
+          <i>chapters read</i>
+          <b>{read.size} / {lessonIndex.length}</b>
+        </span>
+        <span className="tscell">
+          <i>{questionMode === 'part' && tab === 'questions' ? 'checks' : 'core check'}</i>
+          <b>
+            {questionMode === 'part' && tab === 'questions'
+              ? `${totalAnswered} / ${allQuestions.length}`
+              : `${coreAnswered} / ${coreQuestions.length}`}
+          </b>
+        </span>
+        <span className="tscell">
+          <i>passport</i>
+          <b>{pass?.passed ? 'certified' : 'open'}</b>
+        </span>
+        <span className="tscell">
+          <i>project</i>
+          <b>{projectSubmitted ? 'submitted' : projectSaved ? 'draft saved' : 'not started'}</b>
+        </span>
         <span className="tsnext">
-          Next: {tab === 'project'
-            ? projectSaved ? 'the project rules, then the bench' : 'save the Canary Lab draft'
-            : nextReading ? nextReading.title : pass?.passed ? 'the bench' : 'the questions'}
+          Next:{' '}
+          {tab === 'project'
+            ? projectSaved
+              ? 'review the rules, then build'
+              : 'save the Canary Lab draft'
+            : nextUnread
+              ? nextUnread.title
+              : pass?.passed
+                ? 'Building'
+                : 'Core Certification'}
         </span>
       </div>
 
       <details className="coursemap">
         <summary>
           The course map
-          <span className="note">{COURSE.title} · {PARTS.length} parts · {CHAPTERS.length} chapters · 5 projects</span>
+          <span className="note">
+            {COURSE.title} ({COURSE.version}) · {PARTS.length} parts · {lessonIndex.length || CHAPTERS.length} chapters ·{' '}
+            {allQuestions.length} checks · {PARTS.length} projects
+          </span>
         </summary>
         <div className="coursemapgrid">
-          {PARTS.map((p) => (
-            <section key={p.n}>
-              <h4>Part {p.numeral} · {p.title}</h4>
-              <ol>
-                {p.chapters.map((c) => {
-                  const liveLesson = readings.find((r) => r.lesson?.chapter === c.n);
-                  return (
-                    <li key={c.n} className={c.n === lesson?.chapter ? 'on' : undefined}>
-                      <span>{String(c.n).padStart(2, '0')}</span>
-                      {liveLesson ? (
+          {PARTS.map((p) => {
+            const partChapters = lessonIndex.filter((m) => m.part === p.n);
+            return (
+              <section key={p.n}>
+                <h4>Part {p.numeral} · {p.title}</h4>
+                <ol>
+                  {partChapters.map((c) => {
+                    const isCurrent = c.slug === activeMeta?.slug;
+                    const isRead = read.has(c.slug);
+                    return (
+                      <li key={c.slug} className={isCurrent ? 'on' : undefined}>
+                        <span>{String(c.chapter).padStart(2, '0')}</span>
                         <button
                           type="button"
                           className="coursemaplink live"
-                          onClick={() => { setReadingId(liveLesson.id); setTab('learning'); }}
+                          onClick={() => selectChapter(c.slug, true)}
                         >
                           {c.title}
+                          {isRead ? ' ✓' : ''}
                         </button>
-                      ) : (
-                        <Tip label="Read in the book"><a className="coursemaplink" href="/book/read">
-                          {c.title}
-                        </a></Tip>
-                      )}
-                    </li>
-                  );
-                })}
-              </ol>
-              <p className="coursemapproject">
-                {p.project.open ? (
-                  <button type="button" className="coursemaplink live" onClick={() => setTab('project')}>
+                        <a
+                          className="coursemapext"
+                          href={`/book/${c.slug}`}
+                          title={`Open ${c.title} in the standalone book`}
+                          aria-label={`Open ${c.title} in the book`}
+                        >
+                          ↗
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ol>
+                <p className="coursemapproject">
+                  <button
+                    type="button"
+                    className="coursemaplink live"
+                    onClick={() => openProject(p.n)}
+                  >
                     Project: {p.project.title}
                   </button>
-                ) : (
-                  <span>Project: {p.project.title}</span>
-                )}
-                <span className={p.project.open ? 'training-open' : 'training-lock'}>{p.project.open ? 'open' : 'brief'}</span>
-              </p>
-            </section>
-          ))}
+                  <span className={p.project.open ? 'training-open' : 'training-lock'}>
+                    {p.project.open ? 'open' : 'brief'}
+                  </span>
+                </p>
+              </section>
+            );
+          })}
         </div>
       </details>
 
       {tab === 'learning' ? (
         <section className="lesson">
-          <ol className="lessonlist">
-            {readings.map((r, i) => (
-              <li key={r.id}>
-                <button
-                  type="button"
-                  className={r.id === reading.id ? 'lessonpick on' : 'lessonpick'}
-                  onClick={() => setReadingId(r.id)}
-                >
-                  <b>{String(i + 1).padStart(2, '0')}</b>
-                  <span>{r.title}</span>
-                  <span className="lessonpicktick" aria-hidden="true">{read.has(r.id) ? '✓' : ''}</span>
-                </button>
-              </li>
-            ))}
-          </ol>
+          <nav className="lessonrail" aria-label="Course chapters by part">
+            {PARTS.map((p) => {
+              const partChapters = lessonIndex.filter((m) => m.part === p.n);
+              const isExpanded = openPart === p.n;
+              const readInPart = partChapters.filter((c) => read.has(c.slug)).length;
+              return (
+                <section key={p.n} className={isExpanded ? 'lessonpart on' : 'lessonpart'}>
+                  <button
+                    type="button"
+                    className="lessonparthead"
+                    aria-expanded={isExpanded}
+                    onClick={() => setOpenPart(isExpanded ? 0 : p.n)}
+                  >
+                    <span className="lessonpartnum">Part {p.numeral}</span>
+                    <span className="lessonparttitle">{p.title}</span>
+                    <span className="lessonpartmeta">{readInPart}/{partChapters.length}</span>
+                  </button>
+                  {isExpanded ? (
+                    <ol className="lessonlist">
+                      {partChapters.map((c) => (
+                        <li key={c.slug}>
+                          <button
+                            type="button"
+                            className={c.slug === activeMeta?.slug ? 'lessonpick on' : 'lessonpick'}
+                            onClick={() => selectChapter(c.slug, false)}
+                          >
+                            <b>{String(c.chapter).padStart(2, '0')}</b>
+                            <span>{c.title}</span>
+                            <span className="lessonpicktick" aria-hidden="true">
+                              {read.has(c.slug) ? '✓' : c.questions.length ? '·' : ''}
+                            </span>
+                          </button>
+                        </li>
+                      ))}
+                    </ol>
+                  ) : null}
+                </section>
+              );
+            })}
+          </nav>
 
-          <article className="lessonbody panel" key={reading.id}>
-            <h2>
-              {reading.title}{' '}
-              <span className="note">
-                {lesson ? `chapter ${lesson.chapter} of the book` : 'essay'} · reading {at + 1} of {readings.length}
-              </span>
-            </h2>
-            {lesson ? (
+          <article className="lessonbody panel" key={activeMeta?.slug ?? 'empty'}>
+            {activeMeta ? (
               <>
+                <h2>
+                  {activeLesson?.title ?? activeMeta.title}{' '}
+                  <span className="note">
+                    Part {activeMeta.partRoman} · chapter {activeMeta.chapter} of {lessonIndex.length}
+                  </span>
+                </h2>
                 <div className="lessonsource">
-                  This is the book&apos;s chapter, set from the file the book is built from. <a href="/book/read">Read the whole book →</a>
+                  <span>
+                    Set straight from <i>Nothing Up My Sleeve</i> ({COURSE.version}).{' '}
+                  </span>
+                  <a href={`/book/${activeMeta.slug}`}>Open standalone chapter →</a>
+                  {' · '}
+                  <a href="/book/read">Read the whole book →</a>
+                  {activeMeta.questions.length > 0 ? (
+                    <>
+                      {' · '}
+                      <button
+                        type="button"
+                        className="lessonsourcebtn"
+                        onClick={() => openChapterCheck(activeMeta.part)}
+                      >
+                        Check this chapter ({activeMeta.questions.length} questions) →
+                      </button>
+                    </>
+                  ) : null}
                 </div>
+
                 <aside className="textbook" aria-label="The teaching edition's apparatus">
                   <div className="textbookhead">
-                    <span className="smallcaps">{part ? `Part ${part.numeral} · ${part.title}` : 'The book'}</span>
-                    <span className="note">chapter {lesson.chapter} of {CHAPTERS.length}</span>
+                    <span className="smallcaps">
+                      {currentPart ? `Part ${currentPart.numeral} · ${currentPart.title}` : `Part ${activeMeta.partRoman}`}
+                    </span>
+                    <span className="note">chapter {activeMeta.chapter} of {lessonIndex.length}</span>
                   </div>
                   {chapterObjectives.length ? (
                     <div className="textbookobjs">
                       <span className="textbooklabel">This chapter teaches</span>
-                      <ul>{chapterObjectives.map((o) => <li key={o.key}>{o.title}</li>)}</ul>
+                      <ul>
+                        {chapterObjectives.map((o) => (
+                          <li key={o.key}>{o.title}</li>
+                        ))}
+                      </ul>
                     </div>
                   ) : null}
                   {partProject ? (
-                    partProject.open ? (
-                      <a className="textbookproject" href="/new-here/training/project">
-                        <span className="smallcaps">Part project</span>
-                        <b>{partProject.title}</b>
-                        <span className="training-open">open</span>
-                      </a>
-                    ) : (
-                      <div className="textbookproject">
-                        <span className="smallcaps">Part project</span>
-                        <b>{partProject.title}</b>
-                        <span className="training-lock">brief</span>
-                      </div>
-                    )
+                    <button
+                      type="button"
+                      className="textbookproject"
+                      onClick={() => openProject(partProject.part)}
+                    >
+                      <span className="smallcaps">Part project</span>
+                      <b>{partProject.title}</b>
+                      <span className={partProject.open ? 'training-open' : 'training-lock'}>
+                        {partProject.open ? 'open' : 'brief'}
+                      </span>
+                    </button>
                   ) : null}
-                  <p className="textbooknote">The prose is the book&apos;s; the objectives, the project and the checks are the teaching edition&apos;s apparatus.</p>
+                  <p className="textbooknote">
+                    The prose is the book&apos;s; the objectives, the project, and the checks are the teaching
+                    edition&apos;s apparatus.
+                  </p>
                 </aside>
-                {/* the book's own prose is marked data-book-text: the shipped translations leave it in English, as they
-                    leave the Book (scripts/i18n-extract.ts), and only PLaMo, if the reader asks, translates it */}
-                {lesson.blocks.map((b, i) =>
-                  b.kind === 'heading' ? (
-                    <h3 key={i} data-book-text="">{b.text}</h3>
-                  ) : b.kind === 'epigraph' ? (
-                    <blockquote key={i} data-book-text="">{inline(b.text)}</blockquote>
-                  ) : b.kind === 'code' ? (
-                    <pre key={i}><code>{b.text}</code></pre>
-                  ) : b.kind === 'diagram' ? (
-                    b.src ? (
-                      <figure key={i} className="lessondiagram"><img src={b.src} alt="diagram" loading="lazy" /></figure>
-                    ) : (
-                      <div key={i} className="lessonsource">A diagram stands here in the book; it is redrawn at the book&apos;s next build.</div>
-                    )
-                  ) : (
-                    <p key={i} data-book-text="">{withNotes(b.text, lesson.notes, lesson.id)}</p>
-                  ),
-                )}
-                {lesson.notes.length ? (
-                  <section className="lessonnotes" aria-label="Quentin Luck's notes" data-book-text="">
-                    <h3>Quentin Luck&apos;s notes</h3>
-                    <ol>
-                      {lesson.notes.map((n) => (
-                        <li key={n.id} id={`${lesson.id}-note-${n.n}`}>
-                          {n.body.map((para, i) => (
-                            <span key={i} className="lessonnotepara">{inline(para)}</span>
-                          ))}{' '}
-                          <a href={`#${lesson.id}-mark-${n.n}`} aria-label={`back to the text at note ${n.n}`}>↩</a>
-                        </li>
-                      ))}
-                    </ol>
-                  </section>
+
+                {loadingSlug === activeMeta.slug && !activeLesson ? (
+                  <p className="lessonloading">Loading chapter text…</p>
+                ) : loadError && !activeLesson ? (
+                  <div className="lessonerror">
+                    <p>Could not load this chapter inline ({loadError}).</p>
+                    <a href={`/book/${activeMeta.slug}`}>Open {activeMeta.title} directly in the book →</a>
+                  </div>
+                ) : activeLesson ? (
+                  <>
+                    <div className="lessonprose" data-book-text="">
+                      {activeLesson.blocks.map((b, i) => {
+                        if (b.kind === 'heading') {
+                          return b.level === 2 ? (
+                            <h3 key={i} id={b.id}>{renderRichInline(b.text, activeLesson.notes, activeLesson.id)}</h3>
+                          ) : (
+                            <h4 key={i} id={b.id} className="lessonsubheading">
+                              {renderRichInline(b.text, activeLesson.notes, activeLesson.id)}
+                            </h4>
+                          );
+                        }
+                        if (b.kind === 'epigraph') {
+                          return (
+                            <blockquote key={i}>
+                              {renderRichInline(b.text, activeLesson.notes, activeLesson.id)}
+                            </blockquote>
+                          );
+                        }
+                        if (b.kind === 'code') {
+                          return (
+                            <pre key={i}><code>{b.text}</code></pre>
+                          );
+                        }
+                        if (b.kind === 'table') {
+                          return (
+                            <div key={i} className="lessontablewrap">
+                              <table className="lessontable">
+                                <thead>
+                                  <tr>
+                                    {b.head.map((cell, ci) => (
+                                      <th key={ci} scope="col">
+                                        {renderRichInline(cell, activeLesson.notes, activeLesson.id)}
+                                      </th>
+                                    ))}
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  {b.rows.map((row, ri) => (
+                                    <tr key={ri}>
+                                      {row.map((cell, ci) => (
+                                        <td key={ci}>
+                                          {renderRichInline(cell, activeLesson.notes, activeLesson.id)}
+                                        </td>
+                                      ))}
+                                    </tr>
+                                  ))}
+                                </tbody>
+                              </table>
+                            </div>
+                          );
+                        }
+                        if (b.kind === 'list') {
+                          return b.ordered ? (
+                            <ol key={i} className="lessonlist-block">
+                              {b.items.map((item, ii) => (
+                                <li key={ii}>{renderRichInline(item, activeLesson.notes, activeLesson.id)}</li>
+                              ))}
+                            </ol>
+                          ) : (
+                            <ul key={i} className="lessonlist-block">
+                              {b.items.map((item, ii) => (
+                                <li key={ii}>{renderRichInline(item, activeLesson.notes, activeLesson.id)}</li>
+                              ))}
+                            </ul>
+                          );
+                        }
+                        if (b.kind === 'diagram') {
+                          return b.src ? (
+                            <figure key={i} className="lessondiagram">
+                              <img
+                                src={b.src}
+                                width={b.width}
+                                height={b.height}
+                                alt={`Diagram from ${activeLesson.title}`}
+                                loading="lazy"
+                                decoding="async"
+                              />
+                            </figure>
+                          ) : (
+                            <div key={i} className="lessonsource">
+                              A diagram stands here in the book; it is redrawn at the book&apos;s next build.
+                            </div>
+                          );
+                        }
+                        return (
+                          <p key={i}>{renderRichInline(b.text, activeLesson.notes, activeLesson.id)}</p>
+                        );
+                      })}
+                    </div>
+
+                    {activeLesson.notes.length ? (
+                      <section className="lessonnotes" aria-label="Quentin Luck's notes" data-book-text="">
+                        <h3>Quentin Luck&apos;s notes</h3>
+                        <ol>
+                          {activeLesson.notes.map((n) => (
+                            <li key={n.id} id={`${activeLesson.id}-note-${n.n}`}>
+                              {n.body.map((para, i) => (
+                                <span key={i} className="lessonnotepara">
+                                  {renderRichInline(para, activeLesson.notes, activeLesson.id)}
+                                </span>
+                              ))}{' '}
+                              <a
+                                href={`#${activeLesson.id}-mark-${n.n}`}
+                                aria-label={`back to the text at note ${n.n}`}
+                              >
+                                ↩
+                              </a>
+                            </li>
+                          ))}
+                        </ol>
+                      </section>
+                    ) : null}
+                  </>
                 ) : null}
+
+                <div className="lessonacts">
+                  {at > 0 ? (
+                    <button
+                      type="button"
+                      className="training-ghost"
+                      onClick={() => selectChapter(lessonIndex[at - 1].slug, false)}
+                    >
+                      ← previous
+                    </button>
+                  ) : (
+                    <span />
+                  )}
+                  <button
+                    type="button"
+                    className={read.has(activeMeta.slug) ? 'training-ghost lessonread on' : 'training-ghost lessonread'}
+                    onClick={() => markRead(activeMeta.slug)}
+                    aria-pressed={read.has(activeMeta.slug)}
+                  >
+                    {read.has(activeMeta.slug) ? '✓ read' : 'mark read'}
+                  </button>
+                  {at < lessonIndex.length - 1 ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        markRead(activeMeta.slug);
+                        selectChapter(lessonIndex[at + 1].slug, false);
+                      }}
+                    >
+                      next →
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        markRead(activeMeta.slug);
+                        setTab('questions');
+                      }}
+                    >
+                      to the questions →
+                    </button>
+                  )}
+                </div>
               </>
-            ) : null}
-            {essay ? essay.body.map((p, i) => <p key={i}>{inline(p)}</p>) : null}
-            <div className="lessonacts">
-              {at > 0 ? (
-                <button type="button" className="training-ghost" onClick={() => setReadingId(readings[at - 1].id)}>
-                  ← previous
-                </button>
-              ) : (
-                <span />
-              )}
-              <button
-                type="button"
-                className={read.has(reading.id) ? 'training-ghost lessonread on' : 'training-ghost lessonread'}
-                onClick={() => markRead(reading.id)}
-                aria-pressed={read.has(reading.id)}
-              >
-                {read.has(reading.id) ? '✓ read' : 'mark read'}
-              </button>
-              {at < readings.length - 1 ? (
-                <button type="button" onClick={() => { markRead(reading.id); setReadingId(readings[at + 1].id); }}>next →</button>
-              ) : (
-                <button type="button" onClick={() => { markRead(reading.id); setTab('questions'); }}>to the questions →</button>
-              )}
-            </div>
+            ) : (
+              <p>No book chapters were loaded.</p>
+            )}
           </article>
         </section>
       ) : null}
@@ -493,23 +908,32 @@ function Training({ act = 'learning', lessons = [] }: { act?: Tab; lessons?: Les
                 the man and not a fault in his handwriting.
               </p>
               <p>
-                The factory surfaces them. A ship&apos;s page shows the hull it was built on; an outside model&apos;s page shows
-                its head census, head by head; the personas page shows the directions it thinks along — the traits it
-                would deny if it could deny anything. Published, they can be tested, disputed and proved wrong in
-                public, which is the point: research is the only flattery that does not corrupt.
+                The open Factory surfaces them. <b>Ned Kelly 100M</b> publishes its Charter v9 hull specification and
+                Ten-Lantern release gate; the personas and discoveries pages document the trait directions models think
+                along; the browser MCP test bench lets you probe tool-calling live; and the leaderboard keeps neutral
+                harness readings in public so claims can be checked, disputed, and reproduced.
               </p>
               <ul className="naturedoors">
-                {!PUBLIC_EDITION ? <li><a href="/ships/400k">The hull</a> <span>layers, heads, context</span></li> : null}
-                <li><a href="/foreign/qwen3-4b#heads">The heads</a> <span>the census, head by head</span></li>
-                {!PUBLIC_EDITION
-                  ? <li><a href="/library/discoveries/personas">The personas</a> <span>the directions it thinks in</span></li>
-                  : <li><a href="/leaderboard">The leaderboard</a> <span>the field and the records</span></li>}
+                <li>
+                  <a href="/factory/models/ned-kelly">Ned Kelly 100M</a>{' '}
+                  <span>hull architecture, Charter v9 live status, and Ten-Lantern release gate</span>
+                </li>
+                <li>
+                  <a href="/library/discoveries/personas">The personas &amp; discoveries</a>{' '}
+                  <span>trait directions and interpretability notes</span>
+                </li>
+                <li>
+                  <a href="/settings/mcp/test">The MCP test bench</a>{' '}
+                  <span>test Ned Kelly 100M live in the browser against real MCP servers</span>
+                </li>
+                <li>
+                  <a href="/leaderboard">The leaderboard</a>{' '}
+                  <span>neutral harness readings and Harbour Bouts</span>
+                </li>
               </ul>
               <div className="newhereacts">
-                {!PUBLIC_EDITION
-                  ? <a className={btnCls('default')} href="/ships/400k">Open a hull</a>
-                  : <a className={btnCls('default')} href="/leaderboard">Open the leaderboard</a>}
-                <a className={btnCls('outline')} href="/foreign/qwen3-4b#heads">Read the heads</a>
+                <a className={btnCls('default')} href="/factory/models/ned-kelly">Open Ned Kelly 100M</a>
+                <a className={btnCls('outline')} href="/settings/mcp/test">Try the MCP test bench</a>
               </div>
             </div>
           </div>
@@ -556,12 +980,29 @@ function Training({ act = 'learning', lessons = [] }: { act?: Tab; lessons?: Les
             <ol className="headssources">
               {HEADS_SOURCES.map((src) => (
                 <li key={src.label}>
-                  {src.href ? <a href={src.href} target="_blank" rel="noreferrer">{src.label}</a> : src.label}
+                  {src.href ? (
+                    <a href={src.href} target="_blank" rel="noopener noreferrer">
+                      {src.label}
+                    </a>
+                  ) : (
+                    src.label
+                  )}
                 </li>
               ))}
             </ol>
             <div className="lessonacts">
-              <a className="training-ghost" href="/foreign/qwen3-4b#heads">Read a census of heads →</a>
+              <div className="headsactlinks">
+                <button
+                  type="button"
+                  className="training-ghost"
+                  onClick={() => selectChapter('circuits', true)}
+                >
+                  Open Chapter 10: Circuits →
+                </button>
+                <a className="training-ghost headslink" href="/library/discoveries">
+                  Explore Discoveries →
+                </a>
+              </div>
               <button type="button" onClick={() => setTab('questions')}>to the questions →</button>
             </div>
           </article>
@@ -570,139 +1011,338 @@ function Training({ act = 'learning', lessons = [] }: { act?: Tab; lessons?: Les
 
       {tab === 'questions' ? (
         <section className="questionspanel">
-          <div className="passport panel">
-            <h2>
-              The passport <span className="note">two fields, and one of them may be &ldquo;none&rdquo;</span>
-            </h2>
-            <p>
-              The early students are the first company: the people who can say they read the essays and trained a
-              model before it was fashionable. Say where you are, or say none. Your name is optional.
-            </p>
-            <div className="passportgrid">
-              <label className="trainer-field">
-                <span>name <i>optional</i></span>
-                <input value={name} onChange={(e) => setName(e.target.value)} placeholder="your name" />
-              </label>
-              <label className="trainer-field">
-                <span>school or university <i>or none</i></span>
-                <input
-                  value={affiliation}
-                  onChange={(e) => {
-                    setAffiliation(e.target.value);
-                    if (e.target.value.trim()) setNone(false);
-                  }}
-                  placeholder="the institution you are with"
-                  disabled={none}
-                />
-              </label>
-              <label className="passportnone">
-                <input
-                  type="checkbox"
-                  checked={none}
-                  onChange={(e) => {
-                    setNone(e.target.checked);
-                    if (e.target.checked) setAffiliation('');
-                  }}
-                />
-                <span>I am not affiliated with a school or university</span>
-              </label>
-            </div>
-          </div>
-
-          {questions.map((q) => (
-            <fieldset className="qitem panel" key={q.id}>
-              <legend>
-                {q.label} <span className="note">{q.from}</span>
-              </legend>
-              <p>{q.prompt}</p>
-              <div className="qopts">
-                {q.options.map((option, i) => (
-                  <label key={i} className={result ? (i === q.answer ? 'qopt right' : answers[q.id] === i ? 'qopt wrong' : 'qopt') : 'qopt'}>
-                    <input
-                      type="radio"
-                      name={q.id}
-                      checked={answers[q.id] === i}
-                      onChange={() => setAnswers((prev) => ({ ...prev, [q.id]: i }))}
-                      disabled={!!result}
-                    />
-                    <span>{option}</span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-          ))}
-
-          <div className="qsubmit">
-            <button type="button" onClick={submit} disabled={!canSubmit || !!result}>
-              {result ? 'answered' : `check the answers (${answered}/${questions.length})`}
+          <div className="qmodebar panel" role="tablist" aria-label="Question sets">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={questionMode === 'core'}
+              className={questionMode === 'core' ? 'qmodebtn on' : 'qmodebtn'}
+              onClick={() => setQuestionMode('core')}
+            >
+              Core Certification <span className="note">{coreQuestions.length} questions · {CORE_PASS_MARK} to pass</span>
             </button>
-            {!canSubmit && !result ? (
-              <span className="qwhy">
-                {place.length === 0 ? 'say where you are, or say none · ' : ''}
-                {answered < questions.length ? `${questions.length - answered} questions still open` : ''}
-              </span>
-            ) : null}
+            <button
+              type="button"
+              role="tab"
+              aria-selected={questionMode === 'part'}
+              className={questionMode === 'part' ? 'qmodebtn on' : 'qmodebtn'}
+              onClick={() => setQuestionMode('part')}
+            >
+              By Part <span className="note">all {allQuestions.length} book questions</span>
+            </button>
           </div>
 
-          {result ? (
-            <div className={result.passed ? 'verdict pass' : 'verdict fail'}>
-              <b>
-                {result.score} of {result.total}
-              </b>
-              <span>
-                {result.passed
-                  ? ` — passed (${PASS_MARK} needed). The building tab is open.`
-                  : ` — ${PASS_MARK} needed. Read the piece named beside each wrong answer and try again; the marks only exist to make you read.`}
-              </span>
-              {result.passed ? (
-                <button type="button" className="verdictgo" onClick={() => setTab('building')}>
-                  to the bench →
+          {questionMode === 'core' ? (
+            <>
+              <div className="passport panel">
+                <h2>
+                  The passport <span className="note">two fields, and one of them may be &ldquo;none&rdquo;</span>
+                </h2>
+                <p>
+                  Fifteen representative questions — three from each of Parts I–V of <i>Nothing Up My Sleeve</i>.
+                  Score {CORE_PASS_MARK} of {coreQuestions.length} to certify your passport and unlock Factory compute
+                  requests. Your name is optional.
+                </p>
+                <div className="passportgrid">
+                  <label className="trainer-field">
+                    <span>name <i>optional</i></span>
+                    <input value={name} onChange={(e) => setName(e.target.value)} placeholder="your name" />
+                  </label>
+                  <label className="trainer-field">
+                    <span>school or university <i>or none</i></span>
+                    <input
+                      value={affiliation}
+                      onChange={(e) => {
+                        setAffiliation(e.target.value);
+                        if (e.target.value.trim()) setNone(false);
+                      }}
+                      placeholder="the institution you are with"
+                      disabled={none}
+                    />
+                  </label>
+                  <label className="passportnone">
+                    <input
+                      type="checkbox"
+                      checked={none}
+                      onChange={(e) => {
+                        setNone(e.target.checked);
+                        if (e.target.checked) setAffiliation('');
+                      }}
+                    />
+                    <span>I am not affiliated with a school or university</span>
+                  </label>
+                </div>
+              </div>
+
+              {coreQuestions.map((q) => (
+                <fieldset className="qitem panel" key={q.id}>
+                  <legend>
+                    {q.label}{' '}
+                    <span className="note">
+                      Part {partForNumber(q.part)?.numeral ?? q.part} · {q.from}
+                    </span>
+                  </legend>
+                  <p>{q.prompt}</p>
+                  <div className="qopts">
+                    {q.options.map((option, i) => (
+                      <label
+                        key={i}
+                        className={
+                          coreResult
+                            ? i === q.answer
+                              ? 'qopt right'
+                              : answers[q.id] === i
+                                ? 'qopt wrong'
+                                : 'qopt'
+                            : 'qopt'
+                        }
+                      >
+                        <input
+                          type="radio"
+                          name={`core-${q.id}`}
+                          checked={answers[q.id] === i}
+                          onChange={() => setAnswers((prev) => ({ ...prev, [q.id]: i }))}
+                          disabled={!!coreResult}
+                        />
+                        <span>{option}</span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+              ))}
+
+              <div className="qsubmit">
+                <button type="button" onClick={submitCore} disabled={!canSubmitCore || !!coreResult}>
+                  {coreResult ? 'answered' : `check the answers (${coreAnswered}/${coreQuestions.length})`}
                 </button>
-              ) : (
+                {!canSubmitCore && !coreResult ? (
+                  <span className="qwhy">
+                    {place.length === 0 ? 'say where you are, or say none · ' : ''}
+                    {coreAnswered < coreQuestions.length
+                      ? `${coreQuestions.length - coreAnswered} questions still open`
+                      : ''}
+                  </span>
+                ) : null}
+              </div>
+
+              {coreResult ? (
+                <div className={coreResult.passed ? 'verdict pass' : 'verdict fail'}>
+                  <b>
+                    {coreResult.score} of {coreResult.total}
+                  </b>
+                  <span>
+                    {coreResult.passed
+                      ? ` — passed (${CORE_PASS_MARK} needed). Your passport is certified and compute requests are open.`
+                      : ` — ${CORE_PASS_MARK} needed. Re-read the chapter beside any missed question and try again.`}
+                  </span>
+                  {coreResult.passed ? (
+                    <button type="button" className="verdictgo" onClick={() => setTab('building')}>
+                      to Building →
+                    </button>
+                  ) : (
+                    <button type="button" className="verdictgo" onClick={resetCore}>
+                      try again
+                    </button>
+                  )}
+                </div>
+              ) : null}
+            </>
+          ) : (
+            <>
+              <div className="qpartpills" role="tablist" aria-label="Filter questions by part">
+                {PARTS.map((p) => {
+                  const count = allQuestions.filter((q) => q.part === p.n).length;
+                  const active = selectedQuestionPart === p.n;
+                  return (
+                    <button
+                      key={p.n}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      className={active ? 'qpartpill on' : 'qpartpill'}
+                      onClick={() => setSelectedQuestionPart(p.n)}
+                    >
+                      Part {p.numeral} <span className="note">{count}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {chapterGroupsForPart.map((grp) => (
+                <section key={grp.slug} className="qgroup">
+                  <header className="qgrouphead">
+                    <h3>
+                      Chapter {grp.chapter} · {grp.title}
+                    </h3>
+                    <button
+                      type="button"
+                      className="lessonsourcebtn"
+                      onClick={() => selectChapter(grp.slug, true)}
+                    >
+                      Read chapter →
+                    </button>
+                  </header>
+                  {grp.questions.map((q) => {
+                    const checked = partResults[selectedQuestionPart];
+                    return (
+                      <fieldset className="qitem panel" key={q.id}>
+                        <legend>{q.label}</legend>
+                        <p>{q.prompt}</p>
+                        <div className="qopts">
+                          {q.options.map((option, i) => (
+                            <label
+                              key={i}
+                              className={
+                                checked
+                                  ? i === q.answer
+                                    ? 'qopt right'
+                                    : answers[q.id] === i
+                                      ? 'qopt wrong'
+                                      : 'qopt'
+                                  : 'qopt'
+                              }
+                            >
+                              <input
+                                type="radio"
+                                name={`part-${q.id}`}
+                                checked={answers[q.id] === i}
+                                onChange={() => setAnswers((prev) => ({ ...prev, [q.id]: i }))}
+                                disabled={!!checked}
+                              />
+                              <span>{option}</span>
+                            </label>
+                          ))}
+                        </div>
+                      </fieldset>
+                    );
+                  })}
+                </section>
+              ))}
+
+              <div className="qsubmit">
                 <button
                   type="button"
-                  className="verdictgo"
-                  onClick={() => {
-                    setResult(null);
-                    setAnswers({});
-                  }}
+                  onClick={() => submitPart(selectedQuestionPart)}
+                  disabled={!!partResults[selectedQuestionPart] || partAnswered === 0}
                 >
-                  try again
+                  {partResults[selectedQuestionPart]
+                    ? 'checked'
+                    : `check Part ${partForNumber(selectedQuestionPart)?.numeral ?? selectedQuestionPart} (${partAnswered}/${partQuestions.length})`}
                 </button>
-              )}
-            </div>
-          ) : null}
+                {partResults[selectedQuestionPart] ? (
+                  <button
+                    type="button"
+                    className="training-ghost"
+                    onClick={() => resetPart(selectedQuestionPart)}
+                  >
+                    reset Part {partForNumber(selectedQuestionPart)?.numeral ?? selectedQuestionPart}
+                  </button>
+                ) : null}
+              </div>
+
+              {partResults[selectedQuestionPart] ? (
+                <div className="verdict pass">
+                  <b>
+                    {partResults[selectedQuestionPart].score} of {partResults[selectedQuestionPart].total}
+                  </b>
+                  <span>
+                    {' '}
+                    on Part {partForNumber(selectedQuestionPart)?.numeral ?? selectedQuestionPart}. Highlighted answers
+                    show the book&apos;s key.
+                  </span>
+                </div>
+              ) : null}
+            </>
+          )}
         </section>
       ) : null}
 
       {tab === 'project' ? (
-        canaryProject ? (
-          <TrainingProject project={canaryProject} onSaved={setProjectSaved} onSubmitted={() => setProjectSubmitted(true)} />
-        ) : (
-          <section className="panel"><p>The first project is not set yet.</p></section>
-        )
+        <TrainingProject
+          projects={allProjects}
+          activePart={selectedProjectPart}
+          onSelectPart={setSelectedProjectPart}
+          onSaved={setProjectSaved}
+          onSubmitted={() => setProjectSubmitted(true)}
+        />
       ) : null}
 
       {tab === 'building' ? (
         <section className="building">
           <p className="buildinglead">
-            Ready to build? Open <a href="/factory">The Factory</a> to run locally on Mac (MLX), Windows (CUDA), or
-            SSH with <code>thorp tui</code>—or configure a sovereign GPU run. Want to certify your passport or request
-            factory compute for a larger model? Answer the fifteen questions in{' '}
-            <button type="button" className="verdictgo" onClick={() => setTab('questions')}>Questions</button>.
+            The Apache-2.0 Factory is open to everyone — no certificate required to run locally or probe Ned Kelly
+            100M in the browser. Start at any rung below, or certify your passport in{' '}
+            <button type="button" className="verdictgo" onClick={() => setTab('questions')}>Questions</button>{' '}
+            to request sovereign Factory compute.
           </p>
+
+          <div className="buildinggrid">
+            <article className="buildingcard panel">
+              <span className="smallcaps">Rung 1 · Zero install</span>
+              <h3>Try Ned Kelly 100M in your browser</h3>
+              <p>
+                Run the WebGPU Q4 runtime against real MCP servers, or inspect Ned Kelly 100M&apos;s Charter v9 spec,
+                bake-off, and 37 testing standards.
+              </p>
+              <div className="buildinglinks">
+                <a className={btnCls('default')} href="/settings/mcp/test">Open MCP test bench</a>
+                <a className={btnCls('outline')} href="/factory/models/ned-kelly">Ned Kelly 100M spec</a>
+              </div>
+            </article>
+
+            <article className="buildingcard panel">
+              <span className="smallcaps">Rung 2 · Local ($0)</span>
+              <h3>Run the open-source Factory locally</h3>
+              <p>
+                Train and evaluate on Apple Silicon (MLX), Windows/Linux (CUDA), or SSH via <code>nothingup-tui</code>.
+                Apache-2.0 code lives at{' '}
+                <a href="https://github.com/Nothing-up" target="_blank" rel="noopener noreferrer">
+                  github.com/Nothing-up
+                </a>.
+              </p>
+              <pre className="training-cmd">curl -fsSL https://nothingup.org/install.sh | sh</pre>
+              <div className="buildinglinks">
+                <a className={btnCls('outline')} href="/factory">Open The Factory →</a>
+              </div>
+            </article>
+
+            <article className="buildingcard panel">
+              <span className="smallcaps">Rung 3 · 100M–7B</span>
+              <h3>Train from scratch or fine-tune</h3>
+              <p>
+                Use Screen First bake-offs to pick hulls and mixes, fine-tune checkpoints locally or hosted, and source
+                licence-audited corpora from the five Library wings (25 rooms).
+              </p>
+              <div className="buildinglinks">
+                <a className={btnCls('outline')} href="/factory/scratch">Train from scratch →</a>
+                <a className={btnCls('outline')} href="/factory/finetune">Fine-tune →</a>
+                <a className={btnCls('outline')} href="/library/wings">Library wings →</a>
+              </div>
+            </article>
+
+            <article className="buildingcard panel">
+              <span className="smallcaps">Rung 4 · Sovereign GPU</span>
+              <h3>Cohort 1 &amp; University Compute Grants</h3>
+              <p>
+                Student founders and university labs receive A$500/mo in sovereign GPU credits at 0% equity, plus
+                45-minute zero-install course workshops.
+              </p>
+              <div className="buildinglinks">
+                <a className={btnCls('outline')} href="/universities">Australian Universities →</a>
+                <a className={btnCls('outline')} href="/partners/compute">Compute partners →</a>
+              </div>
+            </article>
+          </div>
 
           {pass?.passed ? (
             <section className="ask panel" id="the-compute">
               <h2>
-                A bigger model <span className="note">the factory&apos;s compute, if you have a reason</span>
+                Request Factory compute <span className="note">certified passport unlocked</span>
               </h2>
               <p>
-                Local runs top out where your own hardware tops out. If you would rather train on our ladder — a{' '}
-                <b>100m</b> (Ned Kelly) or a <b>0.3B–7B</b> custom run in{' '}
-                <a href="/factory">The Factory</a> — on the factory&apos;s machines, ask for
-                one and give a reason a person can read. The asking is free and the reason is the point: the factory
-                says yes when the queue has room, and says no in writing.
+                Local runs top out where your own hardware tops out. Request a run on the Factory&apos;s sovereign GPU
+                ladder — <b>100m</b>, <b>300m</b>, <b>1B</b>, <b>3B</b>, or <b>7B</b> — and give a reason a person can
+                read.
               </p>
               <div className="askgrid">
                 <label className="trainer-field">
@@ -712,7 +1352,7 @@ function Training({ act = 'learning', lessons = [] }: { act?: Tab; lessons?: Les
                     onChange={(e) => setAskSize(e.target.value)}
                     disabled={askState === 'sending' || askState === 'sent'}
                   >
-                    {['70m', '100m', '0.3B', '0.5B'].map((v) => (
+                    {COMPUTE_SIZES.map((v) => (
                       <option key={v} value={v}>{v}</option>
                     ))}
                   </Select>
@@ -757,19 +1397,24 @@ function Training({ act = 'learning', lessons = [] }: { act?: Tab; lessons?: Les
             </section>
           ) : (
             <section className="gate panel" id="the-compute">
-              <h2>Certify your passport &amp; request factory compute <span className="note">nine of fifteen</span></h2>
+              <h2>
+                Certify your passport &amp; request Factory compute{' '}
+                <span className="note">{CORE_PASS_MARK} of {coreQuestions.length}</span>
+              </h2>
               <p>
-                Local runs in <a href="/factory">The Factory</a> are open to everyone. Pass the fifteen-question check to certify your workshop
-                passport and unlock compute requests for larger runs — or explore{' '}
-                <a href="/factory/scratch">Train From Scratch</a> to design a custom 0.3B model.
+                Local runs in <a href="/factory">The Factory</a> and the browser MCP test bench are open to everyone.
+                Pass the {coreQuestions.length}-question Core Certification check to certify your passport and unlock
+                sovereign compute requests (100m–7B).
               </p>
               <p>
                 {ready && pass && !pass.passed
                   ? `Your last attempt was ${pass.score} of ${pass.total}. `
                   : ''}
-                Read the lessons, then take the fifteen questions whenever you&apos;re ready.
+                Read any chapter from the Course Map, then take Core Certification whenever you&apos;re ready.
               </p>
-              <button type="button" onClick={() => setTab('questions')}>to the questions →</button>
+              <button type="button" onClick={() => { setQuestionMode('core'); setTab('questions'); }}>
+                to Core Certification →
+              </button>
             </section>
           )}
         </section>
