@@ -4,11 +4,13 @@
 // came off it, with their records. The size bands and categories of test are pages of their own beside this one.
 import Layout from '../../layouts/Layout.astro';
 import Records from '../../components/islands/Records';
+import HarbourBouts from '../../components/islands/HarbourBouts';
 import FleetLeaderboard from '../../components/islands/FleetLeaderboard';
 ---
 <Layout carved>
   <main id="main-content">
     <Records client:load />
+    <HarbourBouts client:load />
     <FleetLeaderboard client:load />
   </main>
 </Layout>

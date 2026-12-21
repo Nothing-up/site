@@ -1,0 +1,475 @@
+/* Harbour Bouts — Fight Report series folded into /leaderboard & /leaderboard/bouts/[slug].
+   Matches Nothing Up's carving.css palette (brass, parchment, vellum, wood, deep teal). */
+
+.hb-section {
+  display: grid;
+  gap: 18px;
+  margin: 26px 0 34px;
+}
+
+.hb-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hb-kicker {
+  font-family: var(--display);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.14em;
+  color: var(--brass);
+  font-size: var(--fs-sm);
+}
+
+.hb-title {
+  font-family: var(--display);
+  font-size: var(--fs-2xl);
+  color: var(--parchment);
+  line-height: 1.15;
+  margin: 2px 0 4px;
+}
+
+.hb-sub {
+  font-size: var(--fs-sm);
+  color: var(--sand);
+  max-width: 72ch;
+}
+
+.hb-record-pill {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border: 1px solid var(--brass);
+  background: color-mix(in srgb, var(--brass) 14%, transparent);
+  color: var(--parchment);
+  border-radius: var(--r-carve);
+}
+
+/* Fight Card Selector Strip */
+.hb-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 12px;
+}
+
+.hb-card {
+  appearance: none;
+  text-align: left;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-carve);
+  background: color-mix(in srgb, var(--wood-2, #12161c) 90%, transparent);
+  color: var(--parchment);
+  overflow: hidden;
+  cursor: pointer;
+  display: grid;
+  grid-template-rows: 124px 1fr;
+  transition: border-color var(--t-field, 180ms) ease, transform var(--t-field, 180ms) ease, box-shadow var(--t-field, 180ms) ease;
+}
+
+.hb-card:hover,
+.hb-card:focus-visible {
+  border-color: var(--brass);
+  transform: translateY(-2px);
+}
+
+.hb-card.is-active {
+  border-color: var(--brass);
+  box-shadow: 0 0 0 1px var(--brass), 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+.hb-card-art {
+  position: relative;
+  overflow: hidden;
+  background: #07090c;
+}
+
+.hb-card-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hb-card-tier {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  background: rgba(7, 9, 12, 0.85);
+  border: 1px solid color-mix(in srgb, var(--brass) 65%, transparent);
+  color: var(--brass);
+}
+
+.hb-card-body {
+  padding: 11px 13px 13px;
+  display: grid;
+  gap: 5px;
+  align-content: start;
+}
+
+.hb-card-opp {
+  font-family: var(--display);
+  font-size: var(--fs-md);
+  color: var(--parchment);
+  line-height: 1.2;
+}
+
+.hb-card-meta {
+  font-size: var(--fs-xs);
+  color: var(--sand);
+}
+
+.hb-card-verdict {
+  margin-top: 3px;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--good);
+}
+
+.hb-card-verdict.is-boss {
+  color: var(--brass);
+}
+
+/* Active Fight Report Stage */
+.hb-stage {
+  border: 1px solid color-mix(in srgb, var(--brass) 55%, var(--line));
+  border-radius: var(--r-carve);
+  background: color-mix(in srgb, var(--wood-2, #10141a) 95%, transparent);
+  overflow: hidden;
+}
+
+.hb-stage-hero {
+  position: relative;
+  aspect-ratio: 21 / 9;
+  min-height: 240px;
+  max-height: 440px;
+  width: 100%;
+  overflow: hidden;
+  background: #06080b;
+}
+
+.hb-stage-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hb-stage-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8, 10, 13, 0.96) 0%, rgba(8, 10, 13, 0.45) 45%, rgba(8, 10, 13, 0.15) 100%);
+}
+
+.hb-stage-overlay {
+  position: absolute;
+  bottom: 18px;
+  left: 22px;
+  right: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.hb-stage-title {
+  font-family: var(--display);
+  font-size: clamp(20px, 2.5vw, 32px);
+  color: var(--parchment);
+  line-height: 1.15;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.95);
+}
+
+.hb-stage-sub {
+  font-size: var(--fs-sm);
+  color: var(--vellum);
+  margin-top: 4px;
+  max-width: 66ch;
+}
+
+.hb-stage-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 7px 13px;
+  border-radius: var(--r-carve);
+  border: 1px solid var(--brass);
+  color: var(--parchment);
+  background: rgba(8, 10, 13, 0.78);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.hb-btn:hover {
+  background: var(--brass);
+  color: #0b0d10;
+}
+
+.hb-btn.primary {
+  background: var(--brass);
+  color: #0b0d10;
+  font-weight: 700;
+}
+
+.hb-btn.primary:hover {
+  filter: brightness(1.1);
+}
+
+.hb-stage-body {
+  padding: 20px 22px 24px;
+  display: grid;
+  gap: 20px;
+}
+
+.hb-lede {
+  font-size: var(--fs-md);
+  line-height: 1.6;
+  color: var(--parchment);
+  margin: 0;
+}
+
+/* Tape + CompuBox 2-Column Grid */
+.hb-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.hb-panel {
+  border: 1px solid var(--line);
+  border-radius: var(--r-carve);
+  padding: 15px 16px;
+  background: color-mix(in srgb, var(--wood-3, #171d25) 55%, transparent);
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.hb-panel-title {
+  font-family: var(--display);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.12em;
+  color: var(--brass);
+  font-size: var(--fs-sm);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 6px;
+}
+
+.hb-tape {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.hb-tape th,
+.hb-tape td {
+  padding: 7px 6px;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 65%, transparent);
+  vertical-align: top;
+}
+
+.hb-tape tr:last-child td {
+  border-bottom: none;
+}
+
+.hb-tape .ned {
+  color: var(--brass);
+  text-align: right;
+  width: 36%;
+}
+
+.hb-tape .mid {
+  color: var(--sand);
+  text-align: center;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  width: 28%;
+}
+
+.hb-tape .opp {
+  color: var(--vellum);
+  text-align: left;
+  width: 36%;
+}
+
+/* Punch Bars */
+.hb-punch {
+  display: grid;
+  gap: 4px;
+}
+
+.hb-punch-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: var(--fs-xs);
+}
+
+.hb-punch-name {
+  color: var(--parchment);
+  font-weight: 600;
+}
+
+.hb-punch-delta {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 11px;
+  color: var(--good);
+}
+
+.hb-punch-delta.tie {
+  color: #8ee2f0;
+}
+
+.hb-punch-delta.loss {
+  color: var(--sand);
+}
+
+.hb-bar-row {
+  display: grid;
+  grid-template-columns: 64px 1fr 56px;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 11px;
+  color: var(--sand);
+}
+
+.hb-bar-track {
+  height: 8px;
+  background: rgba(6, 8, 11, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.hb-bar-fill.ned {
+  height: 100%;
+  background: linear-gradient(90deg, var(--brass), #eab557);
+}
+
+.hb-bar-fill.opp {
+  height: 100%;
+  background: linear-gradient(90deg, #4b5d6d, #8da3b8);
+}
+
+.hb-bar-val {
+  text-align: right;
+  color: var(--parchment);
+}
+
+/* Narrative & Honest Corner */
+.hb-rounds {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.hb-round-box {
+  border-left: 2px solid var(--brass);
+  padding: 4px 0 4px 14px;
+}
+
+.hb-round-box h4 {
+  font-family: var(--display);
+  font-size: var(--fs-md);
+  color: var(--parchment);
+  margin: 0 0 6px;
+}
+
+.hb-round-box p {
+  font-size: var(--fs-sm);
+  color: var(--vellum);
+  line-height: 1.55;
+  margin: 0;
+}
+
+.hb-honest {
+  border: 1px solid var(--line);
+  border-left: 3px solid #6b8899;
+  padding: 12px 15px;
+  background: rgba(8, 12, 16, 0.55);
+  font-size: var(--fs-sm);
+  color: var(--vellum);
+  line-height: 1.55;
+}
+
+.hb-honest strong {
+  color: var(--parchment);
+}
+
+.hb-cta-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-sm);
+  color: var(--sand);
+}
+
+.hb-cta-bar strong {
+  color: var(--parchment);
+}
+
+.hb-secondary-plates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.hb-secondary-plates figure {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-carve);
+  overflow: hidden;
+  background: #080a0d;
+}
+
+.hb-secondary-plates img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.hb-secondary-plates figcaption {
+  padding: 10px 12px;
+  font-size: var(--fs-xs);
+  color: var(--sand);
+  line-height: 1.45;
+}
+
+@media (max-width: 860px) {
+  .hb-grid {
+    grid-template-columns: 1fr;
+  }
+  .hb-stage-hero {
+    aspect-ratio: 16 / 9;
+  }
+}

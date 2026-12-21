@@ -1,0 +1,22 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import HarbourBouts from '../../../components/islands/HarbourBouts';
+import { HARBOUR_BOUTS } from '../../../data/harbourBouts';
+
+export function getStaticPaths() {
+  return HARBOUR_BOUTS.map((bout) => ({
+    params: { slug: bout.slug },
+    props: { bout },
+  }));
+}
+
+const { bout } = Astro.props;
+---
+<Layout carved title={`${bout.title} — Harbour Bouts | Nothing Up`} description={bout.subtitle}>
+  <main id="main-content">
+    <p style="margin: 14px 0 0; font-size: var(--fs-xs);">
+      <a href="/leaderboard" style="color: var(--brass); text-decoration: none;">← Back to Full Leaderboard &amp; Fight Card</a>
+    </p>
+    <HarbourBouts client:load initialSlug={bout.slug} />
+  </main>
+</Layout>
