@@ -116,8 +116,8 @@ export default function NedKellyLiveStatus({
             <dt>Progress</dt>
             <dd>
               {data.launch_id
-                ? `Stage 3 sailing · 42.07B+ / 65B (${data.state ?? 'verified'})`
-                : '42.07B+ of 65B tokens'}{' '}
+                ? `Stage 3 sailing · 46.34B+ / 65B (${data.state ?? 'verified'})`
+                : '46.34B+ of 65B tokens'}{' '}
               <small>(21 Dec)</small>
             </dd>
           </div>
