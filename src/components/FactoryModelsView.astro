@@ -15,6 +15,20 @@ const models = [
       { label: 'Shoulders of giants', href: '/factory/models/ned-kelly/giants' },
     ],
   },
+  {
+    name: '400M Hull (Next Model)',
+    href: '/factory/models/400m',
+    image: '/art/charter-ship.webp',
+    status: 'Pre-Bake-Off Blueprint · 5 Songlin Yang Upgrades · 16K–32K Target',
+    blurb:
+      'Next ship in drydock: a ~400M-parameter hybrid MCP agent (~240–260 MB at INT4-g64 QAT) built on Ned Kelly 100M’s Charter v10 recipe. Pre-flight 6-arm bake-off will race Kimi Delta Attention (KDA via chunk_kda), Gated DeltaNet-2 decoupled erase/write gates, PaTH-FoX lookout towers, Log-Linear O(log T) state, and KL-guided hybrid layer placement.',
+    links: [
+      { label: '5 Upgrades Plan', href: '/factory/models/400m#five-upgrades' },
+      { label: '6-Arm Bake-Off Matrix', href: '/factory/models/400m#bakeoff-matrix' },
+      { label: 'Promotion Gates', href: '/factory/models/400m#promotion-gates' },
+      { label: 'Songlin Yang Profile', href: '/factory/models/ned-kelly/giants?tab=songlin-yang' },
+    ],
+  },
 ];
 ---
 
@@ -61,7 +75,7 @@ const models = [
     text-decoration: none;
     color: inherit;
   }
-  .fm-card img { width: 100%; height: auto; display: block; }
+  .fm-card img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
   .fm-body { padding: 14px 16px 14px; display: flex; flex-direction: column; gap: 4px; }
   .fm-body strong { font-size: 19px; color: #fff8ec; }
   .fm-body p { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: #cbbd9f; }
@@ -73,6 +87,7 @@ const models = [
     color: #c9a24a;
   }
   .fm-card-tabs {
+    margin-top: auto;
     display: flex;
     flex-wrap: wrap;
     gap: 8px;

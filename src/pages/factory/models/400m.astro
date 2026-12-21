@@ -1,0 +1,686 @@
+---
+// Next Model Blueprint — 400M Hull (/factory/models/400m):
+// Rough pre-bake-off architecture plan detailing how we will race 5 Songlin Yang research improvements
+// (KDA, Gated DeltaNet-2, PaTH/PaTH-FoX, Log-Linear GDN, and KL-Guided Hybrid Layer Selection)
+// before locking the 400M Charter.
+import Layout from '../../../layouts/Layout.astro';
+import FactoryModes from '../../../components/FactoryModes.astro';
+import {
+  MODEL_400M_ARMS,
+  MODEL_400M_GATES,
+  MODEL_400M_STATS,
+  MODEL_400M_UPGRADES,
+} from '../../../data/model-400m-bakeoff';
+
+function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
+  return text.split(/(`[^`]+`)/g).map((part) =>
+    part.startsWith('`') && part.endsWith('`') && part.length > 2
+      ? { text: part.slice(1, -1), isCode: true }
+      : { text: part, isCode: false },
+  );
+}
+---
+
+<Layout
+  carved
+  title="400M Hull (Pre-Bake-Off) — Models — The Factory — Nothing Up"
+  description="Pre-bake-off blueprint for Nothing Up's next 400M model: how we will test 5 Songlin Yang architecture upgrades (KDA, Gated DeltaNet-2, PaTH-FoX, Log-Linear Gated DeltaNet, and KL-Guided Layer Selection) in a 6-arm bake-off."
+  image="/art/charter-ship.webp"
+>
+  <FactoryModes current="models" />
+
+  <nav class="m400-subtabs" aria-label="400M Hull sections">
+    <span class="m400-subtabs-kicker">400M Hull · Pre-Bake-Off</span>
+    <div class="m400-subtabs-list">
+      <a href="#five-upgrades" class="m400-subtab active">
+        <span>5 Songlin Yang Upgrades</span>
+        <span class="m400-subtab-meta">Rough implementation plan</span>
+      </a>
+      <a href="#bakeoff-matrix" class="m400-subtab">
+        <span>6-Arm Bake-Off Matrix</span>
+        <span class="m400-subtab-meta">Control + Arms 1–5</span>
+      </a>
+      <a href="#promotion-gates" class="m400-subtab">
+        <span>Promotion Gates</span>
+        <span class="m400-subtab-meta">QAT &amp; WebGPU parity</span>
+      </a>
+      <a href="/factory/models/ned-kelly/giants?tab=songlin-yang" class="m400-subtab">
+        <span>Songlin Yang Profile</span>
+        <span class="m400-subtab-meta">Giants spotlight →</span>
+      </a>
+    </div>
+  </nav>
+
+  <main id="main-content" class="m400-page">
+    <!-- HERO -->
+    <header class="m400-hero">
+      <div class="m400-eyebrow">
+        <span>Next Model · Drydock Blueprint</span>
+        <span class="m400-sep">·</span>
+        <span>400M Parameter Class</span>
+        <span class="m400-sep">·</span>
+        <span>Pre-Bake-Off Design</span>
+      </div>
+      <div class="m400-hero-grid">
+        <div>
+          <h1 class="m400-h1">400M Hull — The Next Bake-Off</h1>
+          <p class="m400-lede">
+            While <a href="/factory/models/ned-kelly">Ned Kelly 100M</a> finishes Charter v10, our next ship is a{' '}
+            <strong>~400M-parameter hybrid MCP agent</strong> (~240–260 MB at INT4-g64 QAT, targeting 16K–32K context).
+            Before locking a single hyperparameter, we will run a controlled{' '}
+            <strong>6-arm pre-flight bake-off</strong> testing five follow-on breakthroughs from{' '}
+            <a href="/factory/models/ned-kelly/giants?tab=songlin-yang">Songlin Yang’s 2025–2026 research</a> against
+            Ned Kelly’s proven 4:1 Gated DeltaNet + NoPE baseline.
+          </p>
+          <div class="m400-hero-actions">
+            <a class="m400-btn is-primary" href="#five-upgrades">Read the 5 Upgrades ↓</a>
+            <a class="m400-btn" href="#bakeoff-matrix">View 6-Arm Matrix</a>
+            <a class="m400-btn" href="/factory/models">← All Factory Models</a>
+          </div>
+        </div>
+        <figure class="m400-hero-art">
+          <img
+            src="/art/charter-ship.webp"
+            alt="A larger wooden hull in drydock inspected by lantern light before launch"
+            width="1600"
+            height="900"
+            decoding="async"
+          />
+          <figcaption>400M next hull in drydock — rough blueprint ahead of pre-flight bake-off.</figcaption>
+        </figure>
+      </div>
+
+      <div class="m400-kpis">
+        {MODEL_400M_STATS.map((s) => (
+          <div class="m400-kpi">
+            <div class="m400-kpi-val">{s.value}</div>
+            <div class="m400-kpi-lbl">{s.label}</div>
+            <div class="m400-kpi-sub">{s.sub}</div>
+          </div>
+        ))}
+      </div>
+    </header>
+
+    <!-- SECTION 1: THE 5 IMPROVEMENTS -->
+    <section id="five-upgrades" class="m400-section" aria-labelledby="m400-upgrades-h">
+      <div class="m400-sec-head">
+        <div class="m400-kicker">Part I · Rough Implementation Plan</div>
+        <h2 id="m400-upgrades-h" class="m400-h2">Five Songlin Yang Improvements Entering the 400M Bake-Off</h2>
+        <p class="m400-sec-sub">
+          Ned Kelly 100M proved that 4:1 Gated DeltaNet + NoPE + <code>fla-core</code> works on rented RTX 5090s and
+          offline WebGPU. Here is how we plan to wire five newer linear-attention and hybrid-architecture upgrades into
+          <code>nothingup-engine</code> and test each one cleanly on the 400M hull.
+        </p>
+      </div>
+
+      <div class="m400-upgrade-list">
+        {MODEL_400M_UPGRADES.map((u) => (
+          <article id={u.id} class="m400-upgrade-card">
+            <div class="m400-upgrade-rail">
+              <span class="m400-upgrade-num">{u.number}</span>
+              <span class="m400-upgrade-arm">{u.arm}</span>
+              <span class="m400-upgrade-prio">{u.priority}</span>
+            </div>
+            <div class="m400-upgrade-body">
+              <div class="m400-upgrade-top">
+                <span class="m400-target">
+                  {splitInlineCode(u.targetComponent).map((seg) =>
+                    seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                  )}
+                </span>
+                <a href={u.paperUrl} target="_blank" rel="noopener noreferrer" class="m400-paper-link">
+                  {u.paperTag} ↗
+                </a>
+              </div>
+              <h3 class="m400-upgrade-title">{u.name}</h3>
+              <p class="m400-upgrade-summary">{u.summary}</p>
+              <div class="m400-detail-grid">
+                <div class="m400-detail-box">
+                  <div class="m400-detail-lbl">How we’ll implement it</div>
+                  <p>
+                    {splitInlineCode(u.howWeImplement).map((seg) =>
+                      seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                    )}
+                  </p>
+                </div>
+                <div class="m400-detail-box">
+                  <div class="m400-detail-lbl">What the bake-off tests</div>
+                  <p>
+                    {splitInlineCode(u.bakeOffTest).map((seg) =>
+                      seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                    )}
+                  </p>
+                </div>
+                <div class="m400-detail-box">
+                  <div class="m400-detail-lbl">WebGPU / Browser trade-off</div>
+                  <p>
+                    {splitInlineCode(u.browserTradeoff).map((seg) =>
+                      seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                    )}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- SECTION 2: 6-ARM BAKE-OFF MATRIX -->
+    <section id="bakeoff-matrix" class="m400-section" aria-labelledby="m400-matrix-h">
+      <div class="m400-sec-head">
+        <div class="m400-kicker">Part II · Experimental Design</div>
+        <h2 id="m400-matrix-h" class="m400-h2">Proposed 6-Arm Pre-Flight Bake-Off Matrix</h2>
+        <p class="m400-sec-sub">
+          Just like Ned Kelly 100M’s 5-arm bake-off, every arm changes one architectural axis at a time on the exact
+          same commercial-clean token stream before we combine the winners into Arm 5 and lock Charter v1.
+        </p>
+      </div>
+
+      <div class="m400-table-scroll">
+        <table class="m400-table">
+          <thead>
+            <tr>
+              <th>Arm</th>
+              <th>Linear Layers (80%)</th>
+              <th>Lookout Towers (20%)</th>
+              <th>Layer Map</th>
+              <th>Question &amp; Promotion Bar</th>
+            </tr>
+          </thead>
+          <tbody>
+            {MODEL_400M_ARMS.map((row) => (
+              <tr>
+                <td class="m400-arm-col">
+                  <div class="m400-arm-badge">{row.arm}</div>
+                  <div class="m400-arm-name">{row.name}</div>
+                </td>
+                <td>
+                  {splitInlineCode(row.linearMixer).map((seg) =>
+                    seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                  )}
+                </td>
+                <td>{row.lookoutAttention}</td>
+                <td class="mono">
+                  {splitInlineCode(row.layerPlacement).map((seg) =>
+                    seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                  )}
+                </td>
+                <td>
+                  <div>{row.primaryQuestion}</div>
+                  <div class="m400-gate-note">Gate: {row.gateMetric}</div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 3: PROMOTION GATES -->
+    <section id="promotion-gates" class="m400-section" aria-labelledby="m400-gates-h">
+      <div class="m400-sec-head">
+        <div class="m400-kicker">Part III · Charter Discipline</div>
+        <h2 id="m400-gates-h" class="m400-h2">Non-Negotiable Promotion Gates</h2>
+      </div>
+      <div class="m400-gates-card">
+        <ul class="m400-gates-list">
+          {MODEL_400M_GATES.map((gate) => (
+            <li>{gate}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <footer class="m400-footer">
+      <p>
+        <strong>Status:</strong> Drydock blueprint only — no GPU spend committed until Ned Kelly 100M completes Charter
+        v10 Stages 3–7. Review Ned Kelly’s baseline on <a href="/factory/models/ned-kelly">Spec &amp; Bake-Off</a> or
+        read the <a href="/factory/models/ned-kelly/giants?tab=songlin-yang">Songlin Yang Giant Profile</a>.
+      </p>
+    </footer>
+  </main>
+</Layout>
+
+<style>
+  .m400-subtabs {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 8px 16px;
+    background: rgba(16, 14, 11, 0.94);
+    border-bottom: 1px solid rgba(201, 162, 74, 0.18);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  .m400-subtabs-kicker {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #7c6738;
+    margin-right: 4px;
+  }
+  .m400-subtabs-list {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .m400-subtab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    text-decoration: none;
+    border: 1px solid rgba(201, 162, 74, 0.2);
+    background: rgba(255, 248, 236, 0.02);
+    color: #b7a78b;
+    font-size: 12px;
+    font-weight: 600;
+    transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+  }
+  .m400-subtab:hover {
+    color: #f4ead6;
+    border-color: rgba(201, 162, 74, 0.45);
+    background: rgba(201, 162, 74, 0.07);
+  }
+  .m400-subtab.active {
+    color: #fff8ec;
+    border-color: #c9a24a;
+    background: rgba(201, 162, 74, 0.14);
+  }
+  .m400-subtab-meta {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10px;
+    font-weight: 400;
+    color: #c9a24a;
+    padding: 1px 6px;
+    border: 1px solid rgba(201, 162, 74, 0.26);
+  }
+
+  .m400-page {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 32px 20px 84px;
+    color: #e8dcc4;
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  .m400-hero {
+    border-bottom: 1px solid rgba(201, 162, 74, 0.22);
+    padding-bottom: 28px;
+  }
+  .m400-eyebrow {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #c9a24a;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .m400-sep { color: #6b5628; }
+  .m400-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+    margin-bottom: 24px;
+  }
+  .m400-h1 {
+    font-family: 'EB Garamond Variable', Georgia, 'Times New Roman', serif;
+    font-size: clamp(30px, 4vw, 44px);
+    line-height: 1.1;
+    font-weight: 500;
+    color: #fff8ec;
+    margin: 0 0 14px;
+  }
+  .m400-lede {
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: #cfc1a5;
+    margin: 0 0 20px;
+  }
+  .m400-lede a {
+    color: #f0cf82;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .m400-lede strong { color: #fff8ec; }
+  .m400-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .m400-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid rgba(201, 162, 74, 0.34);
+    background: rgba(255, 248, 236, 0.03);
+    color: #e8dcc4;
+  }
+  .m400-btn:hover {
+    border-color: #f0cf82;
+    color: #fff8ec;
+    background: rgba(201, 162, 74, 0.14);
+  }
+  .m400-btn.is-primary {
+    background: #c9a24a;
+    border-color: #c9a24a;
+    color: #100e0b;
+  }
+  .m400-btn.is-primary:hover {
+    background: #dfba64;
+    border-color: #dfba64;
+    color: #100e0b;
+  }
+  .m400-hero-art {
+    margin: 0;
+    border: 1px solid rgba(201, 162, 74, 0.28);
+    background: rgba(16, 14, 11, 0.8);
+  }
+  .m400-hero-art img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .m400-hero-art figcaption {
+    padding: 8px 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10.5px;
+    color: #a8987b;
+    border-top: 1px solid rgba(201, 162, 74, 0.16);
+  }
+
+  .m400-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+  }
+  .m400-kpi {
+    background: rgba(255, 248, 236, 0.03);
+    border: 1px solid rgba(201, 162, 74, 0.24);
+    padding: 15px 17px;
+  }
+  .m400-kpi-val {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 24px;
+    font-weight: 700;
+    color: #f0cf82;
+  }
+  .m400-kpi-lbl {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #fff8ec;
+    margin-top: 3px;
+  }
+  .m400-kpi-sub {
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: #a8987b;
+    margin-top: 5px;
+  }
+
+  .m400-section {
+    margin-top: 42px;
+  }
+  .m400-sec-head {
+    margin-bottom: 18px;
+  }
+  .m400-kicker {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #c9a24a;
+    margin-bottom: 6px;
+  }
+  .m400-h2 {
+    font-family: 'EB Garamond Variable', Georgia, serif;
+    font-size: clamp(23px, 3vw, 31px);
+    font-weight: 500;
+    color: #fff8ec;
+    margin: 0 0 8px;
+  }
+  .m400-sec-sub {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #bfb196;
+    max-width: 860px;
+    margin: 0;
+  }
+  .m400-sec-sub code,
+  .m400-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.9em;
+    color: #f0cf82;
+    background: rgba(201, 162, 74, 0.08);
+    padding: 1px 5px;
+    border: 1px solid rgba(201, 162, 74, 0.2);
+    text-transform: none;
+  }
+
+  .m400-upgrade-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .m400-upgrade-card {
+    display: grid;
+    grid-template-columns: 124px 1fr;
+    gap: 18px;
+    border: 1px solid rgba(201, 162, 74, 0.24);
+    background: rgba(16, 14, 11, 0.82);
+    padding: 20px;
+  }
+  .m400-upgrade-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border-right: 1px solid rgba(201, 162, 74, 0.18);
+    padding-right: 14px;
+  }
+  .m400-upgrade-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 26px;
+    font-weight: 700;
+    color: #f0cf82;
+    line-height: 1;
+  }
+  .m400-upgrade-arm {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #fff8ec;
+  }
+  .m400-upgrade-prio {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10px;
+    padding: 2px 6px;
+    width: fit-content;
+    border: 1px solid rgba(124, 196, 127, 0.34);
+    background: rgba(124, 196, 127, 0.08);
+    color: #96d699;
+  }
+  .m400-upgrade-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+  .m400-upgrade-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+  }
+  .m400-target {
+    text-transform: uppercase;
+    color: #c9a24a;
+  }
+  .m400-paper-link {
+    color: #dfd0b2;
+    border: 1px solid rgba(201, 162, 74, 0.28);
+    padding: 2px 8px;
+    text-decoration: none;
+  }
+  .m400-paper-link:hover {
+    color: #fff8ec;
+    border-color: #f0cf82;
+  }
+  .m400-upgrade-title {
+    font-family: 'EB Garamond Variable', Georgia, serif;
+    font-size: 23px;
+    font-weight: 500;
+    color: #fff8ec;
+    margin: 0;
+    line-height: 1.2;
+  }
+  .m400-upgrade-summary {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #d6c8ad;
+    margin: 0;
+  }
+  .m400-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 2px;
+  }
+  .m400-detail-box {
+    border: 1px solid rgba(201, 162, 74, 0.16);
+    background: rgba(255, 248, 236, 0.02);
+    padding: 11px 13px;
+  }
+  .m400-detail-lbl {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #c9a24a;
+    margin-bottom: 6px;
+  }
+  .m400-detail-box p {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #cfc1a5;
+  }
+
+  .m400-table-scroll {
+    overflow-x: auto;
+    border: 1px solid rgba(201, 162, 74, 0.22);
+    background: rgba(16, 14, 11, 0.82);
+  }
+  .m400-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .m400-table th {
+    text-align: left;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #c9a24a;
+    background: rgba(201, 162, 74, 0.08);
+    padding: 11px 12px;
+    border-bottom: 1px solid rgba(201, 162, 74, 0.22);
+    white-space: nowrap;
+  }
+  .m400-table td {
+    padding: 12px;
+    border-bottom: 1px solid rgba(201, 162, 74, 0.12);
+    vertical-align: top;
+    color: #dfd2b7;
+    line-height: 1.5;
+  }
+  .m400-table .mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+  }
+  .m400-arm-col { min-width: 170px; }
+  .m400-arm-badge {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: #f0cf82;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .m400-arm-name {
+    font-weight: 600;
+    color: #fff8ec;
+    margin-top: 2px;
+  }
+  .m400-gate-note {
+    margin-top: 5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    color: #96d699;
+  }
+
+  .m400-gates-card {
+    border: 1px solid rgba(201, 162, 74, 0.24);
+    background: rgba(16, 14, 11, 0.8);
+    padding: 18px 22px;
+  }
+  .m400-gates-list {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #d6c8ad;
+  }
+
+  .m400-footer {
+    margin-top: 40px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(201, 162, 74, 0.22);
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: #b7a78b;
+  }
+  .m400-footer a {
+    color: #e0bd6d;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  @media (max-width: 900px) {
+    .m400-hero-grid { grid-template-columns: 1fr; }
+    .m400-detail-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 700px) {
+    .m400-upgrade-card {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .m400-upgrade-rail {
+      flex-direction: row;
+      align-items: center;
+      flex-wrap: wrap;
+      border-right: none;
+      border-bottom: 1px solid rgba(201, 162, 74, 0.18);
+      padding-right: 0;
+      padding-bottom: 10px;
+    }
+  }
+</style>
