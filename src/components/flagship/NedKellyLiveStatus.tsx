@@ -136,6 +136,7 @@ export default function NedKellyLiveStatus({
         </dl>
         <nav className="nk-links" aria-label="Ned Kelly elsewhere">
           <a href="/factory/models/ned-kelly/bake-off">The bake-off</a>
+          <a href="/factory/models/ned-kelly/giants">Shoulders of giants</a>
           <a href="/settings/mcp/test">Test bench</a>
           <a href="/leaderboard">Records</a>
         </nav>

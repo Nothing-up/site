@@ -376,6 +376,8 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
       if (c === 'ned-kelly') {
         add('Ned Kelly 100M', '/factory/models/ned-kelly');
         if (d === 'bake-off') add('The bake-off', '/factory/models/ned-kelly/bake-off');
+        else if (d === 'testing') add('Testing', '/factory/models/ned-kelly/testing');
+        else if (d === 'giants') add('Shoulders of giants', '/factory/models/ned-kelly/giants');
       }
     }
     else add('Run locally', '/factory');

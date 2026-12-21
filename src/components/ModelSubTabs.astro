@@ -1,7 +1,7 @@
 ---
 // Ned Kelly 100M's sub-tabs: the spec post, the bake-off that chose her hull, and the testing methodology & comparisons.
 interface Props {
-  current: 'spec' | 'bake-off' | 'testing';
+  current: 'spec' | 'bake-off' | 'testing' | 'giants';
 }
 
 const { current } = Astro.props;
@@ -24,6 +24,12 @@ const tabs = [
     label: 'Testing',
     href: '/factory/models/ned-kelly/testing',
     meta: 'methodology & scores',
+  },
+  {
+    id: 'giants' as const,
+    label: 'Shoulders of giants',
+    href: '/factory/models/ned-kelly/giants',
+    meta: 'stages, library & OSS',
   },
 ];
 ---
