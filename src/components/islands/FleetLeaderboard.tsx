@@ -1,7 +1,10 @@
 // Every model we test, on every test we run (/leaderboard). Reads GET /api/fleet/leaderboard through lib/fleetBoard.ts,
 // which leaves the outside models and Ned Kelly 100M. It opens on tool calling, the one thing we hold a record attempt in.
 
-import { isFlagship, leaderboardView, mixedRuns, OUR_VERSION } from '@/lib/fleetBoard';
+import {
+  isFlagship, leaderboardView, mixedRuns, OUR_VERSION,
+  type FleetBenchmark, type FleetLeaderboardEntry, type FleetLeaderboardResponse, type FleetModel,
+} from '@/lib/fleetBoard';
 import { useEffect, useMemo, useState } from 'react';
 import '@/styles/fleet-leaderboard.css';
 import { emptyCls } from '@/lib/ui';
@@ -9,13 +12,9 @@ import { useApi } from '@/lib/useApi';
 import { BANDS, bandOfParamsM, type SizeBand } from '@/scripts/views/bands';
 import ApiNote from '@/components/ApiNote';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
-import type { components } from '@/types/publicApi';
 import { COMPARE_MAX, CompareTray, LeaderboardCompare } from './LeaderboardCompare';
 
-export type FleetLeaderboardResponse = components['schemas']['FleetLeaderboardResponse'];
-export type FleetBenchmark = components['schemas']['FleetBenchmark'];
-export type FleetModel = components['schemas']['FleetModel'];
-export type FleetLeaderboardEntry = components['schemas']['FleetLeaderboardEntry'];
+export type { FleetBenchmark, FleetLeaderboardEntry, FleetLeaderboardResponse, FleetModel };
 
 type ViewMode = 'matrix' | 'benchmarks' | 'models' | 'compare';
 type SuiteFilter =

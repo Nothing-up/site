@@ -1,11 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { useApi } from '@/lib/useApi';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
-import type { components } from '@/types/publicApi';
-
-type FleetLeaderboardResponse = components['schemas']['FleetLeaderboardResponse'];
-type FleetBenchmark = components['schemas']['FleetBenchmark'];
-type FleetLeaderboardEntry = components['schemas']['FleetLeaderboardEntry'];
+import type { FleetBenchmark, FleetLeaderboardEntry, FleetLeaderboardResponse } from '@/lib/fleetBoard';
 
 type LadderFilter = 'sub400' | 'all' | 'beaten';
 type CategoryFilter =

@@ -104,19 +104,8 @@ export interface TraitShip extends DiscShip {
   learned_at?: number | null;
 }
 
-export interface ChainGradeInversion {
-  model: string;
-  rung: string;
-  fails_below: string[];
-}
-
-export interface ChainGrade {
-  graded?: boolean;
-  inversions: ChainGradeInversion[];
-  rising: string[];
-  unreached: string[];
-  counts?: Record<string, number>;
-}
+import type { ChainGrade, ChainGradeInversion } from './chains';
+export type { ChainGrade, ChainGradeInversion };
 
 export interface RefModelReading {
   lift?: number | null;

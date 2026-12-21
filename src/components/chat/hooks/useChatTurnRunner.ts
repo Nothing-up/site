@@ -1,0 +1,529 @@
+import { useEffect, useMemo, useRef, useState, type Dispatch, type MutableRefObject, type SetStateAction } from 'react';
+import type { RunningTool, Supplement, ToolCall } from '../../ToolCard';
+import type { DrakeGameConfig } from '@/lib/drakeEngine';
+import { desktopAuthHeaders, publicUrl } from '@/lib/api';
+import {
+  PUBLIC_EDITION, chatStream,
+  type ToolSchema,
+} from '@/lib/providers';
+import { applyArrangement, pageCards, resetArrangement, type Arrangement } from '@/lib/pageCards';
+import { isPageTool, PAGE_TIERS, PAGE_TOOLS, runPageTool } from '@/lib/consoleAgent';
+import { MCP_EVENT, loadMcpServers, mcpExecutor, mcpStatus, permOf, tiersOf, toolsFor, type McpServer, type McpStatus } from '@/lib/mcp';
+import {
+  NEEDS_LOGIN,
+  activePageSnapshot,
+  compactToolSummary,
+  type Live,
+  type Model,
+  type Reply,
+  type Sampling,
+  type Say,
+} from '@/lib/chatConsoleModel';
+import { FLAGSHIP_BUNDLE_URL, FLAGSHIP_MODEL_NAME } from './useFlagshipConnection';
+
+export const BUILTIN_BROWSER_TOOL_COUNT = 3; // browser.read_page, browser.js, browser.time
+
+export type LoadProgress = { phase: 'download' | 'init' | 'prefill'; loaded: number; total: number };
+
+const fmtMb = (bytes: number): string => (bytes / (1024 * 1024)).toFixed(1);
+
+// Lazy singleton FlagshipWorkerClient per bundle URL so weights stay loaded across turns.
+const flagshipClients = new Map<string, import('@/lib/flagship/workerClient').FlagshipWorkerClient>();
+async function getFlagshipClient(bundleUrl: string) {
+  const key = bundleUrl.endsWith('/') ? bundleUrl : `${bundleUrl}/`;
+  let client = flagshipClients.get(key);
+  if (!client) {
+    const { FlagshipWorkerClient } = await import('@/lib/flagship/workerClient');
+    client = new FlagshipWorkerClient({ bundleUrl: key, preferWebGPU: true });
+    flagshipClients.set(key, client);
+  }
+  return client;
+}
+
+export interface UseChatTurnRunnerOptions {
+  open: boolean;
+  chosen: Model | null;
+  said: MutableRefObject<Say[]>;
+  setSays: Dispatch<SetStateAction<Say[]>>;
+  persist: (next: Say[]) => void;
+  input: string;
+  setInput: Dispatch<SetStateAction<string>>;
+  setEditing: Dispatch<SetStateAction<number | null>>;
+  setFolded: Dispatch<SetStateAction<Set<number>>>;
+  recall: MutableRefObject<{ at: number; draft: string } | null>;
+  toEnd: (smooth?: boolean) => void;
+  tokens: number;
+  browserTokens: number;
+  sampling: Sampling;
+  think: boolean;
+  thinkingToggle: boolean;
+  reasoningEffort: 'low' | 'medium' | 'high';
+  thinkCap: number;
+  thinkCapNow: number;
+  toolsOk: boolean;
+  useTools: boolean;
+  step: string;
+  promptable: boolean;
+  system: string;
+  setFailed: Dispatch<SetStateAction<boolean>>;
+  setHealth: Dispatch<SetStateAction<{ ok: boolean; why?: string } | null>>;
+  setDockedSupplement: Dispatch<SetStateAction<Supplement | null>>;
+  setActiveGame: Dispatch<SetStateAction<DrakeGameConfig | null>>;
+}
+
+export function useChatTurnRunner(opts: UseChatTurnRunnerOptions) {
+  const {
+    open, chosen, said, setSays, persist, input, setInput, setEditing, setFolded,
+    recall, toEnd, tokens, browserTokens, sampling, think, thinkingToggle,
+    reasoningEffort, thinkCap, thinkCapNow, toolsOk, useTools, step,
+    promptable, system, setFailed, setHealth, setDockedSupplement, setActiveGame,
+  } = opts;
+
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  const [live, setLive] = useState<Live | null>(null);
+  const [loadProgress, setLoadProgress] = useState<LoadProgress | null>(null);
+  const [liveSince, setLiveSince] = useState(0);
+  const [, setTick] = useState(0);
+  const [lastReq, setLastReq] = useState<Record<string, unknown> | null>(null);
+  const [lastReply, setLastReply] = useState<Reply | null>(null);
+  const [trustActing, setTrustActing] = useState(false);
+  const trustActingRef = useRef(trustActing);
+  trustActingRef.current = trustActing;
+  const [pendingGate, setPendingGate] = useState<{ item: RunningTool; resolve: (ok: boolean) => void } | null>(null);
+  const pendingGateRef = useRef(pendingGate);
+  pendingGateRef.current = pendingGate;
+  const toolCatalogRef = useRef<{ schemas: ToolSchema[]; tiers: Record<string, string> } | null>(null);
+  const stopper = useRef<AbortController | null>(null);
+
+  // Active MCP tool count for the quiet composer `Tools · N` pill.
+  const [mcpServers, setMcpServers] = useState<McpServer[]>([]);
+  const [mcpStatuses, setMcpStatuses] = useState<Record<string, McpStatus>>({});
+  useEffect(() => {
+    if (!open) return;
+    const read = (): void => {
+      const list = loadMcpServers();
+      setMcpServers(list);
+      for (const s of list) {
+        if (!s.enabled) continue;
+        void mcpStatus(s).then((r) => setMcpStatuses((st) => ({ ...st, [s.url]: r }))).catch(() => {});
+      }
+    };
+    read();
+    window.addEventListener(MCP_EVENT, read);
+    return () => window.removeEventListener(MCP_EVENT, read);
+  }, [open]);
+
+  const activeMcpToolCount = useMemo(
+    () =>
+      mcpServers
+        .filter((s) => s.enabled)
+        .reduce(
+          (sum, s) => sum + (mcpStatuses[s.url]?.tools || []).filter((t) => permOf(s, t.tool, t.readOnly) !== 'off').length,
+          0,
+        ),
+    [mcpServers, mcpStatuses],
+  );
+  const totalToolCount = BUILTIN_BROWSER_TOOL_COUNT + activeMcpToolCount;
+
+  useEffect(() => {
+    if (!busy) return;
+    const t = window.setInterval(() => setTick((n) => n + 1), 1000);
+    return () => window.clearInterval(t);
+  }, [busy]);
+
+  const send = async (text?: string, cut?: number): Promise<void> => {
+    const q = (text ?? input).trim();
+    if (!q || busy || !chosen) return;
+    if (text === undefined) setInput('');
+    recall.current = null;
+    setEditing(null);
+    setBusy(true);
+    setLiveSince(Date.now());
+    setLoadProgress(null);
+    setErr('');
+    const mine: Say = { role: 'you', text: q };
+    const before = cut != null ? said.current.slice(0, cut) : said.current;
+    if (cut != null) setFolded(new Set());
+    const nextUser = [...before, mine];
+    said.current = nextUser;
+    setSays(nextUser);
+    persist(nextUser);
+    toEnd();
+    try {
+      const history = said.current
+        .slice(0, -1)
+        .filter((s) => s.text || s.meta?.tool_calls?.length)
+        .map((s) => ({
+          role: s.role === 'you' ? 'user' : 'assistant',
+          text: s.text,
+          ...(s.meta?.tool_calls?.length ? { tool_calls: s.meta.tool_calls.map(compactToolSummary) } : {}),
+        }));
+      const cardsHere = chosen.kind === 'foreign' ? [] : pageCards();
+      const pageHere = activePageSnapshot();
+      const body = chosen.kind === 'foreign'
+        ? { model: chosen.model, q, tokens, ...sampling, thinking: think ? 'on' : 'off', think_tokens: thinkCap, history, tools: toolsOk && useTools ? 'on' : 'off',
+            ...(pageHere ? { page: pageHere } : {}),
+            ...(promptable && system ? { system } : {}) }
+        : { run: chosen.run?.run, q, tokens, temperature: 0.7, history, ...(step ? { step } : {}),
+            ...(thinkingToggle ? { thinking: think ? 'on' : 'off' } : {}), ...(toolsOk ? { tools: useTools ? 'on' : 'off' } : {}),
+            ...(cardsHere.length ? { page_cards: cardsHere } : {}) };
+      const via = chosen.via;
+      const turns = [
+        ...history.map((h) => {
+          const tcPrefix = h.tool_calls?.length
+            ? `[Tools used: ${h.tool_calls.map((t) => (t.summary ? `${t.name} → ${t.summary}` : t.name)).join('; ')}]\n`
+            : '';
+          return { role: h.role as 'user' | 'assistant', content: tcPrefix + h.text };
+        }),
+        { role: 'user' as const, content: q },
+      ];
+      setLastReq(via ? {
+        provider: via.label,
+        base: via.base,
+        model: via.model,
+        max_tokens: browserTokens,
+        temperature: sampling.temperature,
+        ...(thinkingToggle ? { reasoning_effort: think ? reasoningEffort : 'none' } : {}),
+        messages: turns.length,
+        tools: toolsOk && useTools,
+      } : body);
+
+      const ctl = new AbortController();
+      stopper.current = ctl;
+      const acc: Live = { text: '', thinking: '', n: 0, tools: [], running: [] };
+      let painting: number | 0 = 0;
+      let paintedAt = 0;
+      const paint = (): void => {
+        if (painting) return;
+        painting = window.setTimeout(() => {
+          painting = 0;
+          paintedAt = performance.now();
+          setLive({ ...acc });
+        }, Math.max(0, 55 - (performance.now() - paintedAt)));
+      };
+      setLive({ ...acc });
+      let d: Reply | null = null;
+      try {
+        if (via) {
+          // Local serve_flagship.py on port 8790
+          const t0 = performance.now();
+          let catalog: { schemas: ToolSchema[]; tiers: Record<string, string> } | null = null;
+          let memBlock = '';
+          if (!PUBLIC_EDITION && toolsOk && useTools) {
+            try {
+              const [catRes, memRes] = await Promise.all([
+                toolCatalogRef.current ? Promise.resolve(null) : fetch('/api/tools/schemas', { signal: ctl.signal }),
+                fetch(`/api/memory/context?q=${encodeURIComponent(q)}`, { signal: ctl.signal }),
+              ]);
+              if (catRes?.ok) {
+                const cd = await catRes.json();
+                toolCatalogRef.current = { schemas: cd.schemas || [], tiers: cd.tiers || {} };
+              }
+              catalog = toolCatalogRef.current;
+              if (memRes?.ok) {
+                const md = await memRes.json();
+                memBlock = String(md.block || '');
+              }
+            } catch { /* best-effort */ }
+          }
+          const mcp = toolsOk && useTools ? await toolsFor(q).catch(() => null) : null;
+          const mcpTools = mcp?.tools ?? [];
+          const runMcp = mcpExecutor(mcpTools);
+          const sysCombined = [promptable ? system : '', memBlock].map((s) => (s || '').trim()).filter(Boolean).join('\n\n') || undefined;
+          const res = await chatStream(
+            via,
+            turns,
+            {
+              maxTokens: browserTokens,
+              temperature: sampling.temperature,
+              topP: sampling.top_p,
+              minP: sampling.min_p,
+              repetitionPenalty: sampling.repetition_penalty,
+              ...(thinkingToggle ? { thinking: think, reasoningEffort: think ? reasoningEffort : 'none' } : {}),
+              signal: ctl.signal,
+              system: sysCombined,
+              tools: toolsOk && useTools ? [...(catalog?.schemas ?? []), ...PAGE_TOOLS, ...mcpTools.map((t) => t.schema)] : undefined,
+              tiers: { ...(catalog?.tiers ?? {}), ...PAGE_TIERS, ...(mcp ? tiersOf(mcp) : {}) },
+              executeTool: toolsOk && useTools
+                ? async ({ name, arguments: args }) => {
+                    if (isPageTool(name)) return runPageTool(name, args, ctl.signal);
+                    const mcpHit = await runMcp(name, args, ctl.signal);
+                    if (mcpHit) return mcpHit;
+                    if (!catalog?.schemas?.length) return { result: { error: 'the server\'s tools are not reachable from here' } };
+                    const tr = await fetch('/api/tools/run', {
+                      method: 'POST',
+                      headers: { 'content-type': 'application/json' },
+                      body: JSON.stringify({
+                        name,
+                        arguments: args,
+                        context: { interface: 'console_bridge', provider: via.provider, model: via.model },
+                        page: activePageSnapshot(),
+                      }),
+                      signal: ctl.signal,
+                    });
+                    if (!tr.ok) return { result: { error: `tool bridge answered HTTP ${tr.status}` } };
+                    return tr.json();
+                  }
+                : undefined,
+              onApprove: async (st) => {
+                if (trustActingRef.current) return true;
+                return new Promise<boolean>((resolve) => {
+                  setPendingGate({
+                    item: { ...st, startedAt: Date.now() },
+                    resolve: (ok) => { setPendingGate(null); resolve(ok); },
+                  });
+                });
+              },
+              onToolStart: (st) => {
+                acc.running = [...acc.running, { ...st, startedAt: Date.now() }];
+                paint();
+              },
+              onToolDone: (ev) => {
+                acc.running = acc.running.filter((r) => !(r.round === ev.round && r.name === ev.name));
+                const tc = ev as ToolCall;
+                acc.tools = [...acc.tools, tc];
+                if (tc.name === 'browser.dom.panel' && tc.result?.panel) setDockedSupplement(tc.result.panel as Supplement);
+                if (tc.name === 'browser.game' && tc.result?.game) setActiveGame(tc.result.game as DrakeGameConfig);
+                if (tc.result?.reset) resetArrangement();
+                else if (tc.result?.arrangement && typeof tc.result.arrangement === 'object') {
+                  applyArrangement(tc.result.arrangement as Arrangement);
+                }
+                paint();
+              },
+            },
+            (dl) => {
+              if (dl.kind === 'reasoning') acc.thinking += dl.text;
+              else acc.text += dl.text;
+              acc.n += 1;
+              paint();
+            },
+          );
+          const secs = (performance.now() - t0) / 1000;
+          d = {
+            answer: res.answer.trim(),
+            meta: {
+              prompt_tokens: res.promptTokens, answer_tokens: res.answerTokens, reasoning_tokens: res.reasoningTokens, cached_tokens: res.cachedTokens,
+              finish: res.finish, seconds: Math.round(secs * 10) / 10,
+              tok_s: res.answerTokens && secs > 0 ? Math.round((10 * res.answerTokens) / secs) / 10 : undefined,
+              settings: { max_tokens: browserTokens, provider: via.label, model: via.model, tools: toolsOk && useTools },
+              tool_calls: (res.toolCalls || []) as ToolCall[],
+              memory_injected: Boolean(memBlock),
+            },
+          };
+          d.reasoning = res.reasoning.trim();
+        } else if (PUBLIC_EDITION || (chosen.facts as { gdn?: string } | null | undefined)?.gdn) {
+          // In-browser Ned Kelly 100M via dedicated FlagshipWorkerClient singleton with honest progress.
+          const bundle = String(chosen.bundle || FLAGSHIP_BUNDLE_URL);
+          const main = (document.querySelector('main') as HTMLElement | null) || document.body;
+          const page = { title: document.title, text: (main.innerText || '').slice(0, 20000), url: location.href };
+          const [client, { browserToolkit, toolDefsFromSchemas }] = await Promise.all([
+            getFlagshipClient(bundle),
+            import('@/lib/flagship/browserTools'),
+          ]);
+          const mcp = toolsOk && useTools ? await toolsFor(q).catch(() => null) : null;
+          const mcpTools = mcp?.tools ?? [];
+          const runMcp = mcpExecutor(mcpTools);
+          const kit = browserToolkit({ page, now: Date.now(), cards: cardsHere });
+          const defs = useTools ? [...kit.tools, ...toolDefsFromSchemas(mcpTools.map((t) => t.schema))] : [];
+          let clearedProgress = false;
+          const clearProgressOnce = () => {
+            if (!clearedProgress) {
+              clearedProgress = true;
+              setLoadProgress(null);
+            }
+          };
+          d = await client.ask({
+            turns: turns.map((t) => ({ role: t.role as 'user' | 'assistant', content: t.content })),
+            tokens: browserTokens,
+            sampling: { temperature: sampling.temperature, top_p: sampling.top_p, min_p: sampling.min_p, repetition_penalty: sampling.repetition_penalty },
+            thinking: thinkingToggle ? think : null,
+            thinkTokens: thinkCapNow,
+            tools: defs,
+            tiers: mcp ? tiersOf(mcp) : undefined,
+            executeTool: async (name, args) => {
+              if (kit.has(name)) return { result: { text: await kit.run(name, args) } };
+              const hit = await runMcp(name, args, ctl.signal);
+              if (hit) return hit;
+              return { result: { error: `no tool named ${name}` } };
+            },
+            onApprove: async (name, args, tier) => {
+              if (trustActingRef.current) return true;
+              return new Promise<boolean>((resolve) => {
+                setPendingGate({
+                  item: { round: 0, index: 0, name, arguments: args, tier: tier || 'acting', startedAt: Date.now() },
+                  resolve: (ok) => { setPendingGate(null); resolve(ok); },
+                });
+              });
+            },
+            onLoadProgress: (p) => {
+              clearedProgress = false;
+              if (p.phase === 'init' && p.loaded >= p.total) setLoadProgress(null);
+              else setLoadProgress(p);
+            },
+            onPrefill: (done, total) => {
+              clearedProgress = false;
+              setLoadProgress({ phase: 'prefill', loaded: done, total });
+            },
+            onToken: (t) => { clearProgressOnce(); acc.text += t; acc.n += 1; paint(); },
+            onReasoning: (t) => { clearProgressOnce(); acc.thinking += t; acc.n += 1; paint(); },
+            onToolStart: (st) => {
+              clearProgressOnce();
+              acc.running = [...acc.running, { round: st.round, index: acc.running.length, name: st.name, arguments: st.arguments, tier: st.tier, startedAt: Date.now() }];
+              paint();
+            },
+            onToolDone: (st) => {
+              acc.running = acc.running.filter((r) => !(r.round === st.round && r.name === st.name));
+              acc.tools = [...acc.tools, st as unknown as ToolCall];
+              paint();
+            },
+            signal: ctl.signal,
+            run: chosen.run?.run,
+            step: chosen.run?.step,
+          });
+        } else {
+          const r = await fetch(publicUrl('/api/chat/stream'), {
+            method: 'POST',
+            headers: { 'content-type': 'application/json', ...desktopAuthHeaders() },
+            body: JSON.stringify(body),
+            signal: ctl.signal,
+          });
+          if (r.status === 404) throw new Error('this dashboard has no /api/chat/stream yet: restart thorp dash');
+          if (r.status === 401) throw new Error(NEEDS_LOGIN);
+          if (!r.ok || !r.body) throw new Error(`the dashboard answered ${r.status}`);
+          const reader = r.body.getReader();
+          const dec = new TextDecoder();
+          let buf = '';
+          for (;;) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            buf += dec.decode(value, { stream: true });
+            for (let nl = buf.indexOf('\n'); nl >= 0; nl = buf.indexOf('\n')) {
+              const line = buf.slice(0, nl).trim();
+              buf = buf.slice(nl + 1);
+              if (!line) continue;
+              const ev = JSON.parse(line);
+              if (ev.event === 'delta') {
+                if (ev.kind === 'reasoning') acc.thinking += ev.text;
+                else acc.text += ev.text;
+                acc.n = ev.n ?? acc.n + 1;
+                paint();
+              } else if (ev.event === 'tool_start') {
+                acc.running = [...acc.running, {
+                  round: Number(ev.round || 0),
+                  index: Number(ev.index || 0),
+                  name: String(ev.name || ''),
+                  arguments: (ev.arguments || {}) as Record<string, unknown>,
+                  tier: ev.tier ? String(ev.tier) : undefined,
+                  startedAt: Date.now(),
+                }];
+                paint();
+              } else if (ev.event === 'tool') {
+                const tc = ev as ToolCall;
+                acc.running = acc.running.filter((r) => !(r.round === tc.round && r.name === tc.name));
+                acc.tools = [...acc.tools, tc];
+                if (tc.name === 'browser.dom.panel' && tc.result?.panel) setDockedSupplement(tc.result.panel as Supplement);
+                if (tc.name === 'browser.game' && tc.result?.game) setActiveGame(tc.result.game as DrakeGameConfig);
+                if (acc.text && !acc.text.endsWith(' ')) acc.text += ' ';
+                paint();
+              } else if (ev.event === 'done') d = ev.reply as Reply;
+              else if (ev.event === 'error') d = { error: String(ev.error) };
+            }
+          }
+          if (!d) throw new Error('the answer ended before it was finished');
+          const arranged = d.meta?.arranged;
+          if (arranged) applyArrangement(arranged);
+        }
+      } catch (e) {
+        if (ctl.signal.aborted) {
+          d = { answer: acc.text.trim(), meta: { finish: 'stopped', settings: { max_tokens: via ? browserTokens : tokens } } };
+          d.reasoning = acc.thinking.trim();
+          if (!acc.text.trim() && !acc.thinking.trim()) d = null;
+        } else if (acc.text.trim() || acc.thinking.trim()) {
+          d = { answer: acc.text.trim(), meta: { finish: 'lost', settings: { max_tokens: via ? browserTokens : tokens } } };
+          d.reasoning = acc.thinking.trim();
+          setErr('the connection closed mid-answer: what had arrived was kept, the rest was lost');
+        } else {
+          throw e;
+        }
+      } finally {
+        if (painting) window.clearTimeout(painting);
+        stopper.current = null;
+        setPendingGate(null);
+        setLoadProgress(null);
+        setLive(null);
+      }
+      if (!d) return;
+      setFailed(!!d.error);
+      if (!d.error) setHealth((h) => (h?.ok === false ? { ok: true } : h));
+      if (d.error) setErr(String(d.error));
+      else {
+        setLastReply(d);
+        for (const tc of (d.meta?.tool_calls || []) as ToolCall[]) {
+          if (tc.name === 'browser.game' && tc.result?.game) setActiveGame(tc.result.game as DrakeGameConfig);
+        }
+        const answer: Say = { role: 'thorp', text: String(d.answer || ''), model: FLAGSHIP_MODEL_NAME, meta: d.meta, thinking: d.reasoning || '' };
+        const next = [...said.current, answer];
+        said.current = next;
+        setSays(next);
+        persist(next);
+      }
+    } catch (e) {
+      setFailed(true);
+      setErr(String((e as Error)?.message ?? e));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const sendRef = useRef(send);
+  sendRef.current = send;
+  const busyRef = useRef(busy);
+  busyRef.current = busy;
+
+  const stop = (): void => { stopper.current?.abort(); };
+  const clearTurnState = (): void => {
+    setErr('');
+    setLastReq(null);
+    setLastReply(null);
+  };
+
+  const liveElapsedSec = liveSince ? Math.max(0, (Date.now() - liveSince) / 1000) : 0;
+  const liveTokS = live && live.n >= 2 && liveElapsedSec >= 0.4 ? (live.n / liveElapsedSec).toFixed(1) : null;
+
+  const progressPct = loadProgress && loadProgress.total > 0
+    ? Math.max(2, Math.min(100, Math.round((100 * loadProgress.loaded) / loadProgress.total)))
+    : null;
+  const progressLabel = !loadProgress ? '' :
+    loadProgress.phase === 'download'
+      ? `Downloading ${FLAGSHIP_MODEL_NAME} · ${fmtMb(loadProgress.loaded)}${loadProgress.total > 0 ? ` / ${fmtMb(loadProgress.total)}` : ''} MB`
+      : loadProgress.phase === 'init'
+        ? `Initializing ${FLAGSHIP_MODEL_NAME}…`
+        : `Reading prompt · ${loadProgress.loaded.toLocaleString()} / ${loadProgress.total.toLocaleString()} tokens`;
+
+  return {
+    busy,
+    busyRef,
+    err,
+    setErr,
+    live,
+    loadProgress,
+    liveSince,
+    liveElapsedSec,
+    liveTokS,
+    progressPct,
+    progressLabel,
+    lastReq,
+    lastReply,
+    trustActing,
+    setTrustActing,
+    pendingGate,
+    pendingGateRef,
+    stopper,
+    totalToolCount,
+    send,
+    sendRef,
+    stop,
+    clearTurnState,
+  };
+}

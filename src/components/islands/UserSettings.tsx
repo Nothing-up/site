@@ -29,12 +29,12 @@ import { passkeySupported } from '@/lib/passkey';
 import { btnCls, cardCls, emptyCls, fieldCls, pillCls } from '@/lib/ui';
 import { routePath, sectionProps, useRoute } from '@/lib/useApi';
 
-import type { components } from '@/types/publicApi';
+import { fmtAud } from '@nothingup/web-core/lib/format';
+import type { TrainingQuotaReport } from '@/types/settings';
 import { Select } from '@/components/ui/select';
-import { fmtAud, PREF_KEY, readPrefs, TrainingTab } from '../settings/TrainingTab';
+import { PREF_KEY, readPrefs, TrainingTab } from '../settings/TrainingTab';
 import { BillingTab } from '../settings/BillingTab';
 
-type TrainingQuotaReport = components['schemas']['TrainingQuotaReport'];
 type View = 'account' | 'keys' | 'training' | 'billing' | 'privacy' | 'models' | 'browser' | 'mcp';
 
 const TABS: { view: View; label: string; href: string }[] = [

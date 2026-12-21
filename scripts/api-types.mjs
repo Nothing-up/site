@@ -12,7 +12,10 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const engineDir = resolve(process.env.ENGINE_DIR || join(here, '..', 'engine'));
+const defaultEngineDir = existsSync(join(here, '..', 'nothingup-engine'))
+  ? join(here, '..', 'nothingup-engine')
+  : join(here, '..', 'engine');
+const engineDir = resolve(process.env.ENGINE_DIR || defaultEngineDir);
 const schema = join(here, '.api-schema.json');
 const out = join(here, 'src', 'types', 'api.gen.ts');
 const npmCache = join(here, '.npm-cache');

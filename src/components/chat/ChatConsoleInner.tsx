@@ -1,72 +1,55 @@
 // The chat console: a carved oak and brass drawer powered exclusively by Ned Kelly 100M
 // (in-browser Q4 WebGPU/CPU from /models/100m/, or seamless local serve_flagship.py on port 8790 when running locally).
 
-import { lazy, Suspense, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { ContextMeter } from '../ContextMeter';
 import {
-  ApprovalGateCard, DockedSupplement, RunningToolCard, ToolCard,
-  type RunningTool, type Supplement, type ToolCall,
+  ApprovalGateCard, DockedSupplement, RunningToolCard, ToolCard, type Supplement,
 } from '../ToolCard';
 import type { DrakeGameConfig } from '@/lib/drakeEngine';
 import { Tip } from '@/components/ui/tooltip';
-import { ChatCabinetSidebar, type CabinetCounts, type CabinetView } from './ChatCabinetSidebar';
+import { ChatCabinetSidebar } from './ChatCabinetSidebar';
 import { ChatSettingsDrawer } from './ChatSettingsDrawer';
 import RichText from '@/lib/richtext';
-import { desktopAuthHeaders, publicUrl } from '@/lib/api';
+import { PUBLIC_EDITION } from '@/lib/providers';
 import {
-  FLAGSHIP_SERVER, PUBLIC_EDITION, SERVER_CONNECTION, chatStream, localConnection, pageIsLocal,
-  probeLocal, stillThere,
-  type Connection, type ModelInfo, type Probe, type ToolSchema,
-} from '@/lib/providers';
-import {
-  autoTitle, fileThreads, getThread, listFolders, listThreads, loadThread,
-  newId, removeThread, renameThread, restoreThread, saveThread, setThreadSaved, subscribe, syncThreadsOnce,
+  autoTitle, getThread, listThreads, loadThread,
+  newId, renameThread, saveThread, setThreadSaved, syncThreadsOnce,
   type StoredMessage, type Thread,
 } from '@/lib/conversations';
-import { applyArrangement, pageCards, resetArrangement, type Arrangement } from '@/lib/pageCards';
 import { useLogin } from '@/lib/login';
 import { Textarea } from '@ui-sdk/react/textarea';
 import { useShortcut, useShortcutHint } from '@ui-sdk/react/shortcuts';
 import { Menu, MenuContent, MenuItem, MenuTrigger } from '@ui-sdk/react/menu';
 import { createScrollAreaController, ScrollArea, ScrollAreaContent, ScrollAreaScrollToEnd, ScrollAreaViewport } from '@ui-sdk/react/scroll-area';
-import { isPageTool, PAGE_TIERS, PAGE_TOOLS, runPageTool } from '@/lib/consoleAgent';
-import { MCP_EVENT, loadMcpServers, mcpExecutor, mcpStatus, permOf, tiersOf, toolsFor, type McpServer, type McpStatus } from '@/lib/mcp';
 import {
+  NEEDS_LOGIN,
   NONE,
   anyOpen,
-  NEEDS_LOGIN,
-  lastLine,
   loadSystems,
   saveSystems,
   presetOf,
   SAMPLING_DEFAULTS,
   SAMPLING_SLOT,
   loadSampling,
-  compactToolSummary,
-  activePageSnapshot,
   convoKeyOf,
   hrefOf,
-  modelOfConnection,
-  type Panes,
   type Systems,
   type TemplatePrompt,
   type Sampling,
-  type Model,
   type Meta,
   type Say,
-  type Reply,
-  type Live,
 } from '@/lib/chatConsoleModel';
 import { Turns, type TurnActs } from './ChatTurns';
+import { useDrawerPanes } from './hooks/useDrawerPanes';
+import { useCabinetArchive } from './hooks/useCabinetArchive';
+import { FLAGSHIP_MODEL_NAME, useFlagshipConnection } from './hooks/useFlagshipConnection';
+import { useChatTurnRunner } from './hooks/useChatTurnRunner';
 import '@/styles/chat-console.css';
 
 export { SAMPLING_DEFAULTS, type Sampling } from '@/lib/chatConsoleModel';
 
 const DrakeGameTheatre = lazy(() => import('../DrakeGameFrame').then((m) => ({ default: m.DrakeGameTheatre })));
-
-const FLAGSHIP_MODEL_NAME = 'Ned Kelly 100M';
-const FLAGSHIP_BUNDLE_URL = '/models/100m/';
-const BUILTIN_BROWSER_TOOL_COUNT = 3; // browser.read_page, browser.js, browser.time
 
 const STARTER_PROMPTS = [
   'Summarise this page',
@@ -74,23 +57,6 @@ const STARTER_PROMPTS = [
   'Calculate 37 × 41 + 1901 with JS',
   'Introduce yourself in one sentence',
 ] as const;
-
-type LoadProgress = { phase: 'download' | 'init' | 'prefill'; loaded: number; total: number };
-
-const fmtMb = (bytes: number): string => (bytes / (1024 * 1024)).toFixed(1);
-
-// Lazy singleton FlagshipWorkerClient per bundle URL so weights stay loaded across turns.
-const flagshipClients = new Map<string, import('@/lib/flagship/workerClient').FlagshipWorkerClient>();
-async function getFlagshipClient(bundleUrl: string) {
-  const key = bundleUrl.endsWith('/') ? bundleUrl : `${bundleUrl}/`;
-  let client = flagshipClients.get(key);
-  if (!client) {
-    const { FlagshipWorkerClient } = await import('@/lib/flagship/workerClient');
-    client = new FlagshipWorkerClient({ bundleUrl: key, preferWebGPU: true });
-    flagshipClients.set(key, client);
-  }
-  return client;
-}
 
 export interface ChatConsoleInnerProps { initialOpen?: boolean; initialEvents?: Event[] }
 
@@ -119,7 +85,10 @@ const toStored = (s: Say): StoredMessage => {
 function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerProps = {}) {
   const login = useLogin();
   const isOperator = !PUBLIC_EDITION && !!login?.logged_in;
-  const [panes, setPanes] = useState<Panes>(() => (initialOpen ? { past: false, chat: true, set: false } : NONE));
+  const onOpenOperator = useCallback(() => {
+    if (isOperator) syncThreadsOnce();
+  }, [isOperator]);
+
   useEffect(() => {
     if (!initialEvents || !initialEvents.length) return;
     const pending = [...initialEvents];
@@ -127,250 +96,43 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
       for (const ev of pending) window.dispatchEvent(ev);
     });
   }, []);
-  const open = anyOpen(panes);
-  const lastPanes = useRef<Panes>({ past: false, chat: true, set: false });
-  useEffect(() => {
-    try {
-      const p = JSON.parse(localStorage.getItem('thorp.chat.consolepanes') || 'null');
-      if (p && anyOpen(p)) lastPanes.current = { past: !!p.past, chat: !!p.chat, set: !!p.set };
-    } catch { /* storage blocked */ }
-  }, []);
-  useEffect(() => {
-    if (!open) return;
-    lastPanes.current = panes;
-    try { localStorage.setItem('thorp.chat.consolepanes', JSON.stringify(panes)); } catch { /* blocked */ }
-  }, [panes, open]);
-  const shown = open ? panes : lastPanes.current;
-  const wasOpen = useRef(open);
-  const opening = open && !wasOpen.current;
-  const lastFocusedRef = useRef<HTMLElement | null>(null);
-  useEffect(() => {
-    if (open && !wasOpen.current && typeof document !== 'undefined') {
-      const active = document.activeElement;
-      lastFocusedRef.current = active instanceof HTMLElement ? active : null;
-    }
-    wasOpen.current = open;
-  });
-  useEffect(() => {
-    if (open && isOperator) syncThreadsOnce();
-  }, [open, isOperator]);
 
-  const [pinned, setPinned] = useState(false);
-  useEffect(() => {
-    try { if (localStorage.getItem('thorp.chat.pinned') === '1') setPinned(true); } catch { /* blocked */ }
-  }, []);
-  const togglePane = (k: keyof Panes): void => setPanes((p) => {
-    const next = !p[k];
-    if (next && typeof window !== 'undefined' && window.innerWidth <= 760) {
-      return { past: k === 'past', chat: k === 'chat', set: k === 'set' };
-    }
-    if (next && !anyOpen(p) && k !== 'chat') {
-      return { ...NONE, chat: true, [k]: true };
-    }
-    return { ...p, [k]: next };
-  });
-  const closeAll = (): void => {
-    setPanes(NONE);
-    requestAnimationFrame(() => {
-      const prev = lastFocusedRef.current;
-      if (prev && prev.isConnected && !rootRef.current?.contains(prev)) {
-        prev.focus({ preventScroll: true });
-      } else {
-        const pill = document.querySelector<HTMLElement>('.consolepill');
-        pill?.focus({ preventScroll: true });
-      }
-      lastFocusedRef.current = null;
-    });
-  };
-  const rootRef = useRef<HTMLDivElement | null>(null);
+  const drawer = useDrawerPanes({ initialOpen, onOpenOperator });
+  const {
+    panes, setPanes, open, shown, opening, openCols,
+    rootRef, panelRef, pinned, togglePinned, togglePane, toggleOpen, closeAll,
+    panelH, setPanel, resizing, answerFs, setAnswerFs,
+    onResizeDown, onResizeMove, onResizeUp, resetPanel,
+  } = drawer;
 
-  // Past chats & cabinet state (Chats on public; Chats · Memory · Tools on private edition)
-  const [threads, setThreads] = useState<Thread[]>([]);
-  const [folders, setFolders] = useState<string[]>([]);
-  useEffect(() => {
-    const sync = (): void => { setThreads(listThreads()); setFolders(listFolders()); };
-    sync();
-    return subscribe(sync);
-  }, []);
-  const wantThread = useRef('');
-  const [pastMsg, setPastMsg] = useState('');
-  const [cabView, setCabView] = useState<CabinetView>('chats');
-  const [cabCounts, setCabCounts] = useState<CabinetCounts>({ memories: null, tools: null });
-  const [pastQuery, setPastQuery] = useState('');
-  const [folding, setFolding] = useState('');
-  const [folderDraft, setFolderDraft] = useState('');
-  const [newFolder, setNewFolder] = useState<string | null>(null);
-  const [renaming, setRenaming] = useState<{ from: string; to: string } | null>(null);
-  const [renamingThread, setRenamingThread] = useState<{ id: string; title: string } | null>(null);
-  const [editingTitle, setEditingTitle] = useState<string | null>(null);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [deletedUndo, setDeletedUndo] = useState<Thread | null>(null);
-  const undoTimerRef = useRef<number | 0>(0);
-  useEffect(() => () => { if (undoTimerRef.current) window.clearTimeout(undoTimerRef.current); }, []);
-  const [dropOn, setDropOn] = useState<string | null>(null);
-  const dragId = useRef('');
-  const [shut, setShut] = useState<string[]>([]);
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem('thorp.chat.foldershut');
-      if (raw !== null) {
-        const v = JSON.parse(raw);
-        if (Array.isArray(v)) setShut(v.filter((x) => typeof x === 'string'));
-      }
-    } catch { /* blocked */ }
-  }, []);
-  const toggleShut = (name: string): void => setShut((v) => {
-    const next = v.includes(name) ? v.filter((x) => x !== name) : [...v, name];
-    try { localStorage.setItem('thorp.chat.foldershut', JSON.stringify(next)); } catch { /* blocked */ }
-    return next;
-  });
+  const model = useFlagshipConnection(open);
+  const {
+    modelsErr, conn, health, setHealth, failed, setFailed,
+    chosen, usingLocalServer,
+  } = model;
 
-  // Model state: Ned Kelly 100M only (in-browser Q4 WebGPU/CPU, or seamless local serve_flagship.py on port 8790)
-  const [models, setModels] = useState<Model[] | null>(null);
-  const [modelsErr, setModelsErr] = useState('');
-  const [err, setErr] = useState('');
-  const [conn, setConn] = useState<Connection>(SERVER_CONNECTION);
-  const [health, setHealth] = useState<{ ok: boolean; why?: string } | null>(null);
-  const [failed, setFailed] = useState(false);
-  const [localFlagship, setLocalFlagship] = useState<{ probe: Probe; model: ModelInfo } | null>(null);
-
-  // Seamless local detection for serve_flagship.py (port 8790) only when running on localhost or private edition.
-  useEffect(() => {
-    const shouldProbe = !PUBLIC_EDITION || pageIsLocal();
-    if (!shouldProbe) return;
-    let alive = true;
-    void probeLocal(FLAGSHIP_SERVER)
-      .then((probe) => {
-        if (!alive || probe.state !== 'found' || !probe.models.length) return;
-        const hit = { probe, model: probe.models[0]! };
-        setLocalFlagship(hit);
-        setConn(localConnection(hit.probe, hit.model));
-      })
-      .catch(() => { /* no local flagship server */ });
-    return () => { alive = false; };
-  }, []);
-
-  useEffect(() => {
-    if (conn.wire === 'thorp') { setHealth(null); return; }
-    let alive = true;
-    void stillThere(conn).then((h) => {
-      if (!alive) return;
-      setHealth(h);
-      // If local serve_flagship.py went down, transparently fall back to in-browser Q4 bundle.
-      if (!h.ok && conn.provider === FLAGSHIP_SERVER.id) {
-        setLocalFlagship(null);
-        setConn(SERVER_CONNECTION);
-      }
-    });
-    return () => { alive = false; };
-  }, [conn, open]);
-
-  // Load Ned Kelly 100M model card (public edition reads /models/100m/entry.json; private reads /api/chat/models).
-  useEffect(() => {
-    if (!open || models) return;
-    let alive = true;
-    if (PUBLIC_EDITION) {
-      void fetch(`${FLAGSHIP_BUNDLE_URL}entry.json`)
-        .then((r) => {
-          if (!r.ok) throw new Error(`${FLAGSHIP_BUNDLE_URL}entry.json answered ${r.status}`);
-          return r.json();
-        })
-        .then((m) => {
-          if (!alive) return;
-          setModels([{ ...m, inPage: true, bundle: FLAGSHIP_BUNDLE_URL, bundleMb: m.bundleMb ?? 65 } as Model]);
-        })
-        .catch((e) => {
-          if (alive) {
-            setModels([]);
-            setModelsErr(String((e as Error)?.message ?? e));
-          }
-        });
-    } else {
-      void (async () => {
-        try {
-          const r = await fetch('/api/chat/models');
-          const d = await r.json();
-          if (!alive) return;
-          const all = ((d.models || []) as Model[]).filter((m) => m.available && (m.run || m.model));
-          setModels(all);
-        } catch (e) {
-          if (alive) { setModels([]); setModelsErr(String((e as Error)?.message ?? e)); }
-        }
-      })();
-    }
-    return () => { alive = false; };
-  }, [open, models]);
-
-  const localModel = useMemo(
-    () => (conn.wire !== 'thorp' ? modelOfConnection(conn) : null),
-    [conn],
-  );
-  const serverModel = useMemo(() => {
-    if (!models?.length) return null;
-    return (
-      models.find((m) => /100m|ned\s*kelly/i.test(`${m.name} ${m.ship_key || ''} ${m.run?.run || ''}`)) ||
-      models.find((m) => (m.facts as { gdn?: string } | null | undefined)?.gdn) ||
-      models[0] ||
-      null
-    );
-  }, [models]);
-  const chosen = localModel || serverModel;
-  const usingLocalServer = !!localFlagship && conn.provider === FLAGSHIP_SERVER.id;
-
-  const [step, setStep] = useState('');
-  const [think, setThink] = useState(true);
-  const [useTools, setUseTools] = useState(true);
-  const [dockedSupplement, setDockedSupplement] = useState<Supplement | null>(null);
-  const [activeGame, setActiveGame] = useState<DrakeGameConfig | null>(null);
-  const [trustActing, setTrustActing] = useState(false);
-  const trustActingRef = useRef(trustActing);
-  trustActingRef.current = trustActing;
-  const [pendingGate, setPendingGate] = useState<{ item: RunningTool; resolve: (ok: boolean) => void } | null>(null);
-  const toolCatalogRef = useRef<{ schemas: ToolSchema[]; tiers: Record<string, string> } | null>(null);
-
-  // Active MCP tool count for the quiet composer `Tools · N` pill.
-  const [mcpServers, setMcpServers] = useState<McpServer[]>([]);
-  const [mcpStatuses, setMcpStatuses] = useState<Record<string, McpStatus>>({});
-  useEffect(() => {
-    if (!open) return;
-    const read = (): void => {
-      const list = loadMcpServers();
-      setMcpServers(list);
-      for (const s of list) {
-        if (!s.enabled) continue;
-        void mcpStatus(s).then((r) => setMcpStatuses((st) => ({ ...st, [s.url]: r }))).catch(() => {});
-      }
-    };
-    read();
-    window.addEventListener(MCP_EVENT, read);
-    return () => window.removeEventListener(MCP_EVENT, read);
-  }, [open]);
-
-  const activeMcpToolCount = useMemo(
-    () =>
-      mcpServers
-        .filter((s) => s.enabled)
-        .reduce(
-          (sum, s) => sum + (mcpStatuses[s.url]?.tools || []).filter((t) => permOf(s, t.tool, t.readOnly) !== 'off').length,
-          0,
-        ),
-    [mcpServers, mcpStatuses],
-  );
-  const totalToolCount = BUILTIN_BROWSER_TOOL_COUNT + activeMcpToolCount;
-
+  // Conversation transcript & composer state.
   const [says, setSays] = useState<Say[]>([]);
   const [input, setInput] = useState('');
   const [folded, setFolded] = useState<Set<number>>(() => new Set());
   const [copied, setCopied] = useState<number | null>(null);
   const [editing, setEditing] = useState<number | null>(null);
-  const [busy, setBusy] = useState(false);
   const [threadId, setThreadId] = useState('');
   const threadRef = useRef('');
   useEffect(() => { threadRef.current = threadId; }, [threadId]);
+  const wantThread = useRef('');
+  const [menuOpen, setMenuOpen] = useState(false);
   const [saveMsg, setSaveMsg] = useState('');
-  const [budgetShare, setBudgetShare] = useState(0.1);
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => { setHydrated(true); }, []);
+  const [dockedSupplement, setDockedSupplement] = useState<Supplement | null>(null);
+  const [activeGame, setActiveGame] = useState<DrakeGameConfig | null>(null);
+
+  // Settings drawer state.
+  const [step, setStep] = useState('');
+  const [think, setThink] = useState(true);
+  const [useTools, setUseTools] = useState(true);
+  const [budgetShare, setBudgetShare] = useState(0.1);
   const [sampling, setSampling] = useState<Sampling>(SAMPLING_DEFAULTS);
   useEffect(() => { setSampling(loadSampling()); }, []);
   const setSample = (key: keyof Sampling, v: number): void => {
@@ -396,94 +158,26 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
   const [promptRaw, setPromptRaw] = useState(false);
   const [thinkCap, setThinkCap] = useState(1024);
   const [reasoningEffort, setReasoningEffort] = useState<'low' | 'medium' | 'high'>('medium');
-  const [live, setLive] = useState<Live | null>(null);
-  const [loadProgress, setLoadProgress] = useState<LoadProgress | null>(null);
-  const stopper = useRef<AbortController | null>(null);
+  const [debug, setDebug] = useState(false);
+
   const chatBox = useRef<HTMLDivElement | null>(null);
   const thinkBox = useRef<HTMLPreElement | null>(null);
+  const field = useRef<HTMLTextAreaElement | null>(null);
+  const said = useRef<Say[]>([]);
+  useEffect(() => { said.current = says; }, [says]);
+  const recall = useRef<{ at: number; draft: string } | null>(null);
   const [scroller] = useState(createScrollAreaController);
   const [newBelow, setNewBelow] = useState(false);
   const toEnd = (smooth = false): void => {
     setNewBelow(false);
     scroller.scrollToEnd({ behavior: smooth ? 'smooth' : 'instant' });
   };
-  const [liveSince, setLiveSince] = useState(0);
-  const [, setTick] = useState(0);
-  const recall = useRef<{ at: number; draft: string } | null>(null);
-  const [debug, setDebug] = useState(false);
-  const [lastReq, setLastReq] = useState<Record<string, unknown> | null>(null);
-  const [lastReply, setLastReply] = useState<Reply | null>(null);
-  const [panelH, setPanelH] = useState(0);
-  const [resizing, setResizing] = useState(false);
-  const [answerFs, setAnswerFs] = useState(15.5);
-  const panelRef = useRef<HTMLDivElement | null>(null);
-  const dragRef = useRef<{ y: number; h: number } | null>(null);
-  useEffect(() => {
-    try {
-      const h = Number(localStorage.getItem('thorp.chat.consoleh'));
-      if (h >= 220) setPanelH(h);
-      const fs = Number(localStorage.getItem('thorp.chat.consolefs'));
-      if (fs >= 13 && fs <= 20) setAnswerFs(fs);
-    } catch { /* storage blocked */ }
-  }, []);
-  useEffect(() => {
-    try { if (panelH >= 220) localStorage.setItem('thorp.chat.consoleh', String(Math.round(panelH))); } catch { /* blocked */ }
-  }, [panelH]);
-  useEffect(() => {
-    try { localStorage.setItem('thorp.chat.consolefs', String(answerFs)); } catch { /* blocked */ }
-  }, [answerFs]);
-  const setPanel = (h: number): void => {
-    const max = Math.max(240, window.innerHeight - 40);
-    setPanelH(Math.max(220, Math.min(max, h)));
-  };
-  const onResizeDown = (e: ReactPointerEvent<HTMLDivElement>): void => {
-    dragRef.current = { y: e.clientY, h: panelRef.current?.getBoundingClientRect().height ?? window.innerHeight * 0.72 };
-    setResizing(true);
-    e.currentTarget.setPointerCapture(e.pointerId);
-    e.preventDefault();
-  };
-  const onResizeMove = (e: ReactPointerEvent<HTMLDivElement>): void => {
-    const d = dragRef.current;
-    if (d) setPanel(d.h + (d.y - e.clientY));
-  };
-  const onResizeUp = (e: ReactPointerEvent<HTMLDivElement>): void => {
-    dragRef.current = null;
-    setResizing(false);
-    try { e.currentTarget.releasePointerCapture(e.pointerId); } catch { /* already gone */ }
-  };
-  const resetPanel = (): void => {
-    setPanelH(0);
-    try { localStorage.removeItem('thorp.chat.consoleh'); } catch { /* blocked */ }
-  };
 
-  const field = useRef<HTMLTextAreaElement | null>(null);
-  const said = useRef<Say[]>([]);
-  useEffect(() => { said.current = says; }, [says]);
-
-  const [pendingPrompt, setPendingPrompt] = useState('');
-  const injectPrompt = (prompt: string): void => {
-    setPanes((p) => ({ ...p, chat: true }));
-    setInput(prompt);
-    requestAnimationFrame(() => field.current?.focus({ preventScroll: true }));
-  };
-  useEffect(() => {
-    if (!pendingPrompt) return;
-    const p = pendingPrompt;
-    setPendingPrompt('');
-    injectPrompt(p);
-  }, [pendingPrompt]);
-
-  // Listen for page "Ask Ned Kelly" events (`thorp:chat`).
-  useEffect(() => {
-    const onChat = (e: Event): void => {
-      const d = (e as CustomEvent).detail || {};
-      if (d.settings) setPanes((p) => ({ ...p, set: true }));
-      if (d.ask) setPendingPrompt(String(d.ask));
-      setPanes((p) => (p.chat ? p : { ...p, chat: true }));
-    };
-    window.addEventListener('thorp:chat', onChat);
-    return () => window.removeEventListener('thorp:chat', onChat);
-  }, []);
+  const resetTranscriptRef = useRef<() => void>(() => {});
+  const cabinet = useCabinetArchive({
+    activeThreadId: threadId,
+    onActiveThreadDeleted: useCallback(() => resetTranscriptRef.current(), []),
+  });
 
   const contextWindow = chosen?.facts?.context ?? null;
   const tokens = contextWindow ? Math.max(1, Math.round(budgetShare * contextWindow)) : 4096;
@@ -512,6 +206,103 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
     setSystems(next);
     saveSystems(next);
   };
+
+  const thinking = chosen?.facts?.thinking;
+  const thinkingToggle = thinking?.mode === 'toggle';
+  const thinkingAuto = thinking?.mode === 'auto';
+  useEffect(() => {
+    setThink(thinking?.mode === 'none' ? false : (thinking?.default ?? false));
+  }, [chosen?.ship_key, chosen?.model, thinking?.mode, thinking?.default]);
+  const toolsInfo = chosen?.facts?.tools ?? null;
+  const toolsOk = !!toolsInfo?.format;
+
+  const persist = (next: Say[]): void => {
+    if (!chosen || !next.length) return;
+    const id = threadRef.current;
+    const base: Thread = id && getThread(id) ? (getThread(id) as Thread) : {
+      id: newId(), key: convoKeyOf(chosen), name: FLAGSHIP_MODEL_NAME, kind: chosen.kind,
+      model: chosen.model ?? null, shipKey: chosen.ship_key, href: hrefOf(chosen),
+      title: '', saved: false, createdAt: Date.now(), updatedAt: Date.now(), messages: [],
+    };
+    const stored = next.map(toStored);
+    saveThread({ ...base, title: base.title || autoTitle(stored), messages: stored });
+    if (id !== base.id) {
+      threadRef.current = base.id;
+      setThreadId(base.id);
+    }
+  };
+
+  const runner = useChatTurnRunner({
+    open,
+    chosen,
+    said,
+    setSays,
+    persist,
+    input,
+    setInput,
+    setEditing,
+    setFolded,
+    recall,
+    toEnd,
+    tokens,
+    browserTokens,
+    sampling,
+    think,
+    thinkingToggle,
+    reasoningEffort,
+    thinkCap,
+    thinkCapNow,
+    toolsOk,
+    useTools,
+    step,
+    promptable,
+    system,
+    setFailed,
+    setHealth,
+    setDockedSupplement,
+    setActiveGame,
+  });
+  const {
+    busy, busyRef, err, live, loadProgress, liveSince, liveElapsedSec, liveTokS,
+    progressPct, progressLabel, lastReq, lastReply, trustActing, setTrustActing,
+    pendingGate, pendingGateRef, stopper, totalToolCount, send, sendRef, stop, clearTurnState,
+  } = runner;
+
+  const startNewChat = (): void => {
+    said.current = [];
+    setSays([]);
+    setThreadId('');
+    setInput('');
+    clearTurnState();
+    setSaveMsg('');
+    cabinet.setEditingTitle(null);
+  };
+  resetTranscriptRef.current = startNewChat;
+
+  const [pendingPrompt, setPendingPrompt] = useState('');
+  const injectPrompt = (prompt: string): void => {
+    setPanes((p) => ({ ...p, chat: true }));
+    setInput(prompt);
+    requestAnimationFrame(() => field.current?.focus({ preventScroll: true }));
+  };
+  useEffect(() => {
+    if (!pendingPrompt) return;
+    const p = pendingPrompt;
+    setPendingPrompt('');
+    injectPrompt(p);
+  }, [pendingPrompt]);
+
+  // Listen for page "Ask Ned Kelly" events (`thorp:chat`).
+  useEffect(() => {
+    const onChat = (e: Event): void => {
+      const d = (e as CustomEvent).detail || {};
+      if (d.settings) setPanes((p) => ({ ...p, set: true }));
+      if (d.ask) setPendingPrompt(String(d.ask));
+      setPanes((p) => (p.chat ? p : { ...p, chat: true }));
+    };
+    window.addEventListener('thorp:chat', onChat);
+    return () => window.removeEventListener('thorp:chat', onChat);
+  }, [setPanes]);
 
   useEffect(() => { setStep(''); }, [chosen?.ship_key]);
 
@@ -552,17 +343,17 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
       const targetId = t.id;
       void loadThread(targetId).then((full) => {
         if (full && threadRef.current === targetId) {
-          const hydrated = toSay(full.messages);
-          said.current = hydrated;
-          setSays(hydrated);
+          const hydratedMsgs = toSay(full.messages);
+          said.current = hydratedMsgs;
+          setSays(hydratedMsgs);
         }
       });
     }
   }, [chosen?.kind, chosen?.model, chosen?.ship_key]);
 
   const openThread = (t: Thread): void => {
-    if (busy) { setPastMsg('wait for the answer being written'); return; }
-    setPastMsg('');
+    if (busy) { cabinet.setPastMsg('wait for the answer being written'); return; }
+    cabinet.setPastMsg('');
     const msgs = toSay(t.messages);
     said.current = msgs;
     threadRef.current = t.id;
@@ -572,9 +363,9 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
       const targetId = t.id;
       void loadThread(targetId).then((full) => {
         if (full && threadRef.current === targetId) {
-          const hydrated = toSay(full.messages);
-          said.current = hydrated;
-          setSays(hydrated);
+          const hydratedMsgs = toSay(full.messages);
+          said.current = hydratedMsgs;
+          setSays(hydratedMsgs);
         }
       });
     }
@@ -586,78 +377,22 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
     const frame = requestAnimationFrame(() => scroller.scrollToEnd());
     return () => cancelAnimationFrame(frame);
   }, [panes.chat, threadId, scroller]);
-
-  const thinking = chosen?.facts?.thinking;
-  const thinkingToggle = thinking?.mode === 'toggle';
-  const thinkingAuto = thinking?.mode === 'auto';
-  useEffect(() => {
-    setThink(thinking?.mode === 'none' ? false : (thinking?.default ?? false));
-  }, [chosen?.ship_key, chosen?.model, thinking?.mode, thinking?.default]);
-  const toolsInfo = chosen?.facts?.tools ?? null;
-  const toolsOk = !!toolsInfo?.format;
-
   useEffect(() => {
     if (panes.chat) requestAnimationFrame(() => field.current?.focus({ preventScroll: true }));
   }, [panes.chat]);
 
-  const pendingGateRef = useRef(pendingGate);
-  pendingGateRef.current = pendingGate;
-
-  useShortcut('mod+j', () => setPanes((p) => (anyOpen(p) ? NONE : lastPanes.current)), { allowInInput: true, description: 'Open or close the chat console' });
+  useShortcut('mod+j', toggleOpen, { allowInInput: true, description: 'Open or close the chat console' });
   const jHint = useShortcutHint('mod+j');
   const J = jHint.text || '⌘J';
   useShortcut(open ? 'escape' : null, () => {
     if (pendingGateRef.current) { pendingGateRef.current.resolve(false); return; }
-    if (stopper.current) { stopper.current.abort(); return; }
+    if (stopper.current) { stop(); return; }
     closeAll();
   }, {
     allowInInput: true,
     when: () => !document.querySelector('.tc-game-theatre.is-fill, [popover][data-open]'),
     description: 'Stop the answer, or close the console',
   });
-
-  useEffect(() => {
-    if (!open || pinned) return;
-    const onDown = (e: PointerEvent): void => {
-      if (e.button !== 0) return;
-      const root = rootRef.current;
-      if (!root || !(e.target instanceof Node) || root.contains(e.target)) return;
-      const el = e.target instanceof Element ? e.target : e.target.parentElement;
-      if (el?.closest('.tc-game-theatre, [popover], [data-slot$="-backdrop"]')) return;
-      closeAll();
-    };
-    document.addEventListener('pointerdown', onDown);
-    return () => document.removeEventListener('pointerdown', onDown);
-  }, [open, pinned]);
-
-  useEffect(() => {
-    if (!open) return;
-    const root = rootRef.current;
-    if (!root) return;
-    const canScrollAxis = (el: HTMLElement, delta: number, vert: boolean): boolean => {
-      if (!delta) return false;
-      const style = getComputedStyle(el);
-      const ov = vert ? style.overflowY : style.overflowX;
-      const scrollable = ov === 'auto' || ov === 'scroll' || ov === 'overlay' || (vert && el.tagName === 'TEXTAREA' && ov !== 'hidden');
-      if (!scrollable) return false;
-      const max = vert ? el.scrollHeight - el.clientHeight : el.scrollWidth - el.clientWidth;
-      if (max <= 1) return false;
-      const pos = vert ? el.scrollTop : el.scrollLeft;
-      return delta < 0 ? pos > 0 : pos < max - 1;
-    };
-    const onWheel = (e: WheelEvent): void => {
-      let cur = e.target instanceof HTMLElement ? e.target : e.target instanceof Node ? e.target.parentElement : null;
-      const vert = Math.abs(e.deltaY) >= Math.abs(e.deltaX);
-      const delta = vert ? e.deltaY : e.deltaX;
-      while (cur && root.contains(cur)) {
-        if (canScrollAxis(cur, delta, vert) || (!vert && canScrollAxis(cur, e.deltaY, true))) return;
-        cur = cur.parentElement;
-      }
-      e.preventDefault();
-    };
-    root.addEventListener('wheel', onWheel, { passive: false });
-    return () => root.removeEventListener('wheel', onWheel);
-  }, [open]);
 
   useEffect(() => {
     if (!live) return;
@@ -667,14 +402,7 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
   useEffect(() => {
     if (!scroller.isSticking() && says.length && says[says.length - 1].role === 'thorp') setNewBelow(true);
   }, [says.length]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { setFolded(new Set()); setEditing(null); setEditingTitle(null); }, [threadId]);
-  useEffect(() => {
-    if (!busy) return;
-    const t = window.setInterval(() => setTick((n) => n + 1), 1000);
-    return () => window.clearInterval(t);
-  }, [busy]);
-
-  // Brief confirmation flash for copy/star messages.
+  useEffect(() => { setFolded(new Set()); setEditing(null); cabinet.setEditingTitle(null); }, [threadId]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!saveMsg) return;
     const id = window.setTimeout(() => setSaveMsg(''), 2600);
@@ -708,389 +436,6 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
     return n;
   });
 
-  const last = [...says].reverse().find((s) => s.meta)?.meta;
-  const used = last
-    ? (last.prompt_tokens ?? 0) + (last.answer_tokens ?? 0) + (last.settings?.provider ? 0 : (last.reasoning_tokens ?? 0))
-    : 0;
-  const contextPct = contextWindow && used > 0 ? Math.round((100 * used) / contextWindow) : 0;
-
-  const persist = (next: Say[]): void => {
-    if (!chosen || !next.length) return;
-    const id = threadRef.current;
-    const base: Thread = id && getThread(id) ? (getThread(id) as Thread) : {
-      id: newId(), key: convoKeyOf(chosen), name: FLAGSHIP_MODEL_NAME, kind: chosen.kind,
-      model: chosen.model ?? null, shipKey: chosen.ship_key, href: hrefOf(chosen),
-      title: '', saved: false, createdAt: Date.now(), updatedAt: Date.now(), messages: [],
-    };
-    const stored = next.map(toStored);
-    saveThread({ ...base, title: base.title || autoTitle(stored), messages: stored });
-    if (id !== base.id) {
-      threadRef.current = base.id;
-      setThreadId(base.id);
-    }
-  };
-
-  const threadActs = useRef<TurnActs>(null as unknown as TurnActs);
-  threadActs.current = {
-    toggleFold,
-    copySay,
-    startEdit: (i: number) => startEdit(i),
-    retry: (i: number) => retry(i),
-    continueTurn: () => { if (!busyRef.current) void sendRef.current('Continue from where you stopped.'); },
-    pinSupplement: (p: Supplement) => setDockedSupplement(p),
-    openGame: (g: DrakeGameConfig) => setActiveGame(g),
-    ask: (q: string) => { if (!busyRef.current) void sendRef.current(q); },
-  };
-
-  const send = async (text?: string, cut?: number): Promise<void> => {
-    const q = (text ?? input).trim();
-    if (!q || busy || !chosen) return;
-    if (text === undefined) setInput('');
-    recall.current = null;
-    setEditing(null);
-    setBusy(true);
-    setLiveSince(Date.now());
-    setLoadProgress(null);
-    setErr('');
-    const mine: Say = { role: 'you', text: q };
-    const before = cut != null ? said.current.slice(0, cut) : said.current;
-    if (cut != null) setFolded(new Set());
-    const nextUser = [...before, mine];
-    said.current = nextUser;
-    setSays(nextUser);
-    persist(nextUser);
-    toEnd();
-    try {
-      const history = said.current
-        .slice(0, -1)
-        .filter((s) => s.text || s.meta?.tool_calls?.length)
-        .map((s) => ({
-          role: s.role === 'you' ? 'user' : 'assistant',
-          text: s.text,
-          ...(s.meta?.tool_calls?.length ? { tool_calls: s.meta.tool_calls.map(compactToolSummary) } : {}),
-        }));
-      const cardsHere = chosen.kind === 'foreign' ? [] : pageCards();
-      const pageHere = activePageSnapshot();
-      const body = chosen.kind === 'foreign'
-        ? { model: chosen.model, q, tokens, ...sampling, thinking: think ? 'on' : 'off', think_tokens: thinkCap, history, tools: toolsOk && useTools ? 'on' : 'off',
-            ...(pageHere ? { page: pageHere } : {}),
-            ...(promptable && system ? { system } : {}) }
-        : { run: chosen.run?.run, q, tokens, temperature: 0.7, history, ...(step ? { step } : {}),
-            ...(thinkingToggle ? { thinking: think ? 'on' : 'off' } : {}), ...(toolsOk ? { tools: useTools ? 'on' : 'off' } : {}),
-            ...(cardsHere.length ? { page_cards: cardsHere } : {}) };
-      const via = chosen.via;
-      const turns = [
-        ...history.map((h) => {
-          const tcPrefix = h.tool_calls?.length
-            ? `[Tools used: ${h.tool_calls.map((t) => (t.summary ? `${t.name} → ${t.summary}` : t.name)).join('; ')}]\n`
-            : '';
-          return { role: h.role as 'user' | 'assistant', content: tcPrefix + h.text };
-        }),
-        { role: 'user' as const, content: q },
-      ];
-      setLastReq(via ? {
-        provider: via.label,
-        base: via.base,
-        model: via.model,
-        max_tokens: browserTokens,
-        temperature: sampling.temperature,
-        ...(thinkingToggle ? { reasoning_effort: think ? reasoningEffort : 'none' } : {}),
-        messages: turns.length,
-        tools: toolsOk && useTools,
-      } : body);
-
-      const ctl = new AbortController();
-      stopper.current = ctl;
-      const acc: Live = { text: '', thinking: '', n: 0, tools: [], running: [] };
-      let painting: number | 0 = 0;
-      let paintedAt = 0;
-      const paint = (): void => {
-        if (painting) return;
-        painting = window.setTimeout(() => {
-          painting = 0;
-          paintedAt = performance.now();
-          setLive({ ...acc });
-        }, Math.max(0, 55 - (performance.now() - paintedAt)));
-      };
-      setLive({ ...acc });
-      let d: Reply | null = null;
-      try {
-        if (via) {
-          // Local serve_flagship.py on port 8790
-          const t0 = performance.now();
-          let catalog: { schemas: ToolSchema[]; tiers: Record<string, string> } | null = null;
-          let memBlock = '';
-          if (!PUBLIC_EDITION && toolsOk && useTools) {
-            try {
-              const [catRes, memRes] = await Promise.all([
-                toolCatalogRef.current ? Promise.resolve(null) : fetch('/api/tools/schemas', { signal: ctl.signal }),
-                fetch(`/api/memory/context?q=${encodeURIComponent(q)}`, { signal: ctl.signal }),
-              ]);
-              if (catRes?.ok) {
-                const cd = await catRes.json();
-                toolCatalogRef.current = { schemas: cd.schemas || [], tiers: cd.tiers || {} };
-              }
-              catalog = toolCatalogRef.current;
-              if (memRes?.ok) {
-                const md = await memRes.json();
-                memBlock = String(md.block || '');
-              }
-            } catch { /* best-effort */ }
-          }
-          const mcp = toolsOk && useTools ? await toolsFor(q).catch(() => null) : null;
-          const mcpTools = mcp?.tools ?? [];
-          const runMcp = mcpExecutor(mcpTools);
-          const sysCombined = [promptable ? system : '', memBlock].map((s) => (s || '').trim()).filter(Boolean).join('\n\n') || undefined;
-          const res = await chatStream(
-            via,
-            turns,
-            {
-              maxTokens: browserTokens,
-              temperature: sampling.temperature,
-              topP: sampling.top_p,
-              minP: sampling.min_p,
-              repetitionPenalty: sampling.repetition_penalty,
-              ...(thinkingToggle ? { thinking: think, reasoningEffort: think ? reasoningEffort : 'none' } : {}),
-              signal: ctl.signal,
-              system: sysCombined,
-              tools: toolsOk && useTools ? [...(catalog?.schemas ?? []), ...PAGE_TOOLS, ...mcpTools.map((t) => t.schema)] : undefined,
-              tiers: { ...(catalog?.tiers ?? {}), ...PAGE_TIERS, ...(mcp ? tiersOf(mcp) : {}) },
-              executeTool: toolsOk && useTools
-                ? async ({ name, arguments: args }) => {
-                    if (isPageTool(name)) return runPageTool(name, args, ctl.signal);
-                    const mcpHit = await runMcp(name, args, ctl.signal);
-                    if (mcpHit) return mcpHit;
-                    if (!catalog?.schemas?.length) return { result: { error: 'the server\'s tools are not reachable from here' } };
-                    const tr = await fetch('/api/tools/run', {
-                      method: 'POST',
-                      headers: { 'content-type': 'application/json' },
-                      body: JSON.stringify({
-                        name,
-                        arguments: args,
-                        context: { interface: 'console_bridge', provider: via.provider, model: via.model },
-                        page: activePageSnapshot(),
-                      }),
-                      signal: ctl.signal,
-                    });
-                    if (!tr.ok) return { result: { error: `tool bridge answered HTTP ${tr.status}` } };
-                    return tr.json();
-                  }
-                : undefined,
-              onApprove: async (st) => {
-                if (trustActingRef.current) return true;
-                return new Promise<boolean>((resolve) => {
-                  setPendingGate({
-                    item: { ...st, startedAt: Date.now() },
-                    resolve: (ok) => { setPendingGate(null); resolve(ok); },
-                  });
-                });
-              },
-              onToolStart: (st) => {
-                acc.running = [...acc.running, { ...st, startedAt: Date.now() }];
-                paint();
-              },
-              onToolDone: (ev) => {
-                acc.running = acc.running.filter((r) => !(r.round === ev.round && r.name === ev.name));
-                const tc = ev as ToolCall;
-                acc.tools = [...acc.tools, tc];
-                if (tc.name === 'browser.dom.panel' && tc.result?.panel) setDockedSupplement(tc.result.panel as Supplement);
-                if (tc.name === 'browser.game' && tc.result?.game) setActiveGame(tc.result.game as DrakeGameConfig);
-                if (tc.result?.reset) resetArrangement();
-                else if (tc.result?.arrangement && typeof tc.result.arrangement === 'object') {
-                  applyArrangement(tc.result.arrangement as Arrangement);
-                }
-                paint();
-              },
-            },
-            (dl) => {
-              if (dl.kind === 'reasoning') acc.thinking += dl.text;
-              else acc.text += dl.text;
-              acc.n += 1;
-              paint();
-            },
-          );
-          const secs = (performance.now() - t0) / 1000;
-          d = {
-            answer: res.answer.trim(),
-            meta: {
-              prompt_tokens: res.promptTokens, answer_tokens: res.answerTokens, reasoning_tokens: res.reasoningTokens, cached_tokens: res.cachedTokens,
-              finish: res.finish, seconds: Math.round(secs * 10) / 10,
-              tok_s: res.answerTokens && secs > 0 ? Math.round((10 * res.answerTokens) / secs) / 10 : undefined,
-              settings: { max_tokens: browserTokens, provider: via.label, model: via.model, tools: toolsOk && useTools },
-              tool_calls: (res.toolCalls || []) as ToolCall[],
-              memory_injected: Boolean(memBlock),
-            },
-          };
-          d.reasoning = res.reasoning.trim();
-        } else if (PUBLIC_EDITION || (chosen.facts as { gdn?: string } | null | undefined)?.gdn) {
-          // In-browser Ned Kelly 100M via dedicated FlagshipWorkerClient singleton with honest progress.
-          const bundle = String(chosen.bundle || FLAGSHIP_BUNDLE_URL);
-          const main = (document.querySelector('main') as HTMLElement | null) || document.body;
-          const page = { title: document.title, text: (main.innerText || '').slice(0, 20000), url: location.href };
-          const [client, { browserToolkit, toolDefsFromSchemas }] = await Promise.all([
-            getFlagshipClient(bundle),
-            import('@/lib/flagship/browserTools'),
-          ]);
-          const mcp = toolsOk && useTools ? await toolsFor(q).catch(() => null) : null;
-          const mcpTools = mcp?.tools ?? [];
-          const runMcp = mcpExecutor(mcpTools);
-          const kit = browserToolkit({ page, now: Date.now(), cards: cardsHere });
-          const defs = useTools ? [...kit.tools, ...toolDefsFromSchemas(mcpTools.map((t) => t.schema))] : [];
-          let clearedProgress = false;
-          const clearProgressOnce = () => {
-            if (!clearedProgress) {
-              clearedProgress = true;
-              setLoadProgress(null);
-            }
-          };
-          d = await client.ask({
-            turns: turns.map((t) => ({ role: t.role as 'user' | 'assistant', content: t.content })),
-            tokens: browserTokens,
-            sampling: { temperature: sampling.temperature, top_p: sampling.top_p, min_p: sampling.min_p, repetition_penalty: sampling.repetition_penalty },
-            thinking: thinkingToggle ? think : null,
-            thinkTokens: thinkCapNow,
-            tools: defs,
-            tiers: mcp ? tiersOf(mcp) : undefined,
-            executeTool: async (name, args) => {
-              if (kit.has(name)) return { result: { text: await kit.run(name, args) } };
-              const hit = await runMcp(name, args, ctl.signal);
-              if (hit) return hit;
-              return { result: { error: `no tool named ${name}` } };
-            },
-            onApprove: async (name, args, tier) => {
-              if (trustActingRef.current) return true;
-              return new Promise<boolean>((resolve) => {
-                setPendingGate({
-                  item: { round: 0, index: 0, name, arguments: args, tier: tier || 'acting', startedAt: Date.now() },
-                  resolve: (ok) => { setPendingGate(null); resolve(ok); },
-                });
-              });
-            },
-            onLoadProgress: (p) => {
-              clearedProgress = false;
-              if (p.phase === 'init' && p.loaded >= p.total) setLoadProgress(null);
-              else setLoadProgress(p);
-            },
-            onPrefill: (done, total) => {
-              clearedProgress = false;
-              setLoadProgress({ phase: 'prefill', loaded: done, total });
-            },
-            onToken: (t) => { clearProgressOnce(); acc.text += t; acc.n += 1; paint(); },
-            onReasoning: (t) => { clearProgressOnce(); acc.thinking += t; acc.n += 1; paint(); },
-            onToolStart: (st) => {
-              clearProgressOnce();
-              acc.running = [...acc.running, { round: st.round, index: acc.running.length, name: st.name, arguments: st.arguments, tier: st.tier, startedAt: Date.now() }];
-              paint();
-            },
-            onToolDone: (st) => {
-              acc.running = acc.running.filter((r) => !(r.round === st.round && r.name === st.name));
-              acc.tools = [...acc.tools, st as unknown as ToolCall];
-              paint();
-            },
-            signal: ctl.signal,
-            run: chosen.run?.run,
-            step: chosen.run?.step,
-          });
-        } else {
-          const r = await fetch(publicUrl('/api/chat/stream'), {
-            method: 'POST',
-            headers: { 'content-type': 'application/json', ...desktopAuthHeaders() },
-            body: JSON.stringify(body),
-            signal: ctl.signal,
-          });
-          if (r.status === 404) throw new Error('this dashboard has no /api/chat/stream yet: restart thorp dash');
-          if (r.status === 401) throw new Error(NEEDS_LOGIN);
-          if (!r.ok || !r.body) throw new Error(`the dashboard answered ${r.status}`);
-          const reader = r.body.getReader();
-          const dec = new TextDecoder();
-          let buf = '';
-          for (;;) {
-            const { done, value } = await reader.read();
-            if (done) break;
-            buf += dec.decode(value, { stream: true });
-            for (let nl = buf.indexOf('\n'); nl >= 0; nl = buf.indexOf('\n')) {
-              const line = buf.slice(0, nl).trim();
-              buf = buf.slice(nl + 1);
-              if (!line) continue;
-              const ev = JSON.parse(line);
-              if (ev.event === 'delta') {
-                if (ev.kind === 'reasoning') acc.thinking += ev.text;
-                else acc.text += ev.text;
-                acc.n = ev.n ?? acc.n + 1;
-                paint();
-              } else if (ev.event === 'tool_start') {
-                acc.running = [...acc.running, {
-                  round: Number(ev.round || 0),
-                  index: Number(ev.index || 0),
-                  name: String(ev.name || ''),
-                  arguments: (ev.arguments || {}) as Record<string, unknown>,
-                  tier: ev.tier ? String(ev.tier) : undefined,
-                  startedAt: Date.now(),
-                }];
-                paint();
-              } else if (ev.event === 'tool') {
-                const tc = ev as ToolCall;
-                acc.running = acc.running.filter((r) => !(r.round === tc.round && r.name === tc.name));
-                acc.tools = [...acc.tools, tc];
-                if (tc.name === 'browser.dom.panel' && tc.result?.panel) setDockedSupplement(tc.result.panel as Supplement);
-                if (tc.name === 'browser.game' && tc.result?.game) setActiveGame(tc.result.game as DrakeGameConfig);
-                if (acc.text && !acc.text.endsWith(' ')) acc.text += ' ';
-                paint();
-              } else if (ev.event === 'done') d = ev.reply as Reply;
-              else if (ev.event === 'error') d = { error: String(ev.error) };
-            }
-          }
-          if (!d) throw new Error('the answer ended before it was finished');
-          const arranged = d.meta?.arranged;
-          if (arranged) applyArrangement(arranged);
-        }
-      } catch (e) {
-        if (ctl.signal.aborted) {
-          d = { answer: acc.text.trim(), meta: { finish: 'stopped', settings: { max_tokens: via ? browserTokens : tokens } } };
-          d.reasoning = acc.thinking.trim();
-          if (!acc.text.trim() && !acc.thinking.trim()) d = null;
-        } else if (acc.text.trim() || acc.thinking.trim()) {
-          d = { answer: acc.text.trim(), meta: { finish: 'lost', settings: { max_tokens: via ? browserTokens : tokens } } };
-          d.reasoning = acc.thinking.trim();
-          setErr('the connection closed mid-answer: what had arrived was kept, the rest was lost');
-        } else {
-          throw e;
-        }
-      } finally {
-        if (painting) window.clearTimeout(painting);
-        stopper.current = null;
-        setPendingGate(null);
-        setLoadProgress(null);
-        setLive(null);
-      }
-      if (!d) return;
-      setFailed(!!d.error);
-      if (!d.error) setHealth((h) => (h?.ok === false ? { ok: true } : h));
-      if (d.error) setErr(String(d.error));
-      else {
-        setLastReply(d);
-        for (const tc of (d.meta?.tool_calls || []) as ToolCall[]) {
-          if (tc.name === 'browser.game' && tc.result?.game) setActiveGame(tc.result.game as DrakeGameConfig);
-        }
-        const answer: Say = { role: 'thorp', text: String(d.answer || ''), model: FLAGSHIP_MODEL_NAME, meta: d.meta, thinking: d.reasoning || '' };
-        const next = [...said.current, answer];
-        said.current = next;
-        setSays(next);
-        persist(next);
-      }
-    } catch (e) {
-      setFailed(true);
-      setErr(String((e as Error)?.message ?? e));
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const sendRef = useRef(send);
-  sendRef.current = send;
-  const busyRef = useRef(busy);
-  busyRef.current = busy;
-
   const retry = (i: number): void => {
     let q = i;
     while (q >= 0 && said.current[q]?.role !== 'you') q -= 1;
@@ -1102,13 +447,26 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
     window.setTimeout(() => field.current?.focus(), 0);
   };
   const cancelEdit = (): void => { setEditing(null); setInput(''); };
+
+  const threadActs = useRef<TurnActs>(null as unknown as TurnActs);
+  threadActs.current = {
+    toggleFold,
+    copySay,
+    startEdit,
+    retry,
+    continueTurn: () => { if (!busyRef.current) void sendRef.current('Continue from where you stopped.'); },
+    pinSupplement: (p: Supplement) => setDockedSupplement(p),
+    openGame: (g: DrakeGameConfig) => setActiveGame(g),
+    ask: (q: string) => { if (!busyRef.current) void sendRef.current(q); },
+  };
+
   const onComposerKey = (e: React.KeyboardEvent<HTMLTextAreaElement>): void => {
     if (e.nativeEvent.isComposing) return;
     const el = e.currentTarget;
     if (e.key === 'Escape' && (busy || editing != null)) {
       e.preventDefault();
       e.stopPropagation();
-      if (busy) stopper.current?.abort();
+      if (busy) stop();
       else cancelEdit();
     } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
       const mine = said.current.filter((x) => x.role === 'you').map((x) => x.text);
@@ -1131,68 +489,17 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
     }
   };
 
-  const startNewChat = (): void => {
-    said.current = [];
-    setSays([]);
-    setThreadId('');
-    setInput('');
-    setErr('');
-    setSaveMsg('');
-    setLastReq(null);
-    setLastReply(null);
-    setEditingTitle(null);
-  };
-
-  const deleteWithUndo = (t: Thread): void => {
-    if (undoTimerRef.current) window.clearTimeout(undoTimerRef.current);
-    setDeletedUndo(t);
-    if (t.id === threadId) startNewChat();
-    removeThread(t.id);
-    undoTimerRef.current = window.setTimeout(() => { setDeletedUndo(null); undoTimerRef.current = 0; }, 6000);
-  };
-  const undoDelete = (): void => {
-    if (!deletedUndo) return;
-    if (undoTimerRef.current) { window.clearTimeout(undoTimerRef.current); undoTimerRef.current = 0; }
-    const restored = deletedUndo;
-    setDeletedUndo(null);
-    restoreThread(restored);
-  };
-
-  const pastQ = pastQuery.trim().toLowerCase();
-  const shownThreads = pastQ
-    ? threads.filter((t) => `${t.title} ${t.name} ${t.folder || ''} ${lastLine(t)}`.toLowerCase().includes(pastQ))
-    : threads;
-  const pastGroups = folders.map((f) => ({ name: f, rows: shownThreads.filter((t) => (t.folder || '').trim() === f) }))
-    .concat([{ name: '', rows: shownThreads.filter((t) => !(t.folder || '').trim()) }])
-    .filter((g) => (pastQ ? g.rows.length > 0 : g.name !== '' || g.rows.length > 0 || folders.length > 0));
-  const fileInto = (id: string, folder: string): void => {
-    fileThreads([id], folder);
-    const name = folder.trim() || '~unfiled';
-    if (shut.includes(name)) toggleShut(name);
-  };
-  // All existing threads remain openable since Ned Kelly 100M is the single model.
-  const listed = useMemo(() => new Set(threads.map((t) => t.key)), [threads]);
+  const last = [...says].reverse().find((s) => s.meta)?.meta;
+  const used = last
+    ? (last.prompt_tokens ?? 0) + (last.answer_tokens ?? 0) + (last.settings?.provider ? 0 : (last.reasoning_tokens ?? 0))
+    : 0;
+  const contextPct = contextWindow && used > 0 ? Math.round((100 * used) / contextWindow) : 0;
 
   const dot = busy ? 'wait' : !chosen ? 'off' : failed || health?.ok === false ? 'bad' : 'ok';
   const dotWhy = !chosen ? 'Loading Ned Kelly 100M' : failed ? 'Last turn failed' : busy ? 'Generating' : usingLocalServer ? 'Connected to local serve_flagship.py' : 'Ready in browser';
   const thinkOn = thinkingAuto || (thinkingToggle && think);
-  const hereThread = threads.find((t) => t.id === threadId);
+  const hereThread = cabinet.threads.find((t) => t.id === threadId);
   const hereTitle = hereThread?.title;
-  const openCols = (shown.past ? 1 : 0) + (shown.chat ? 1 : 0) + (shown.set ? 1 : 0);
-
-  // Live elapsed & tok/s
-  const liveElapsedSec = liveSince ? Math.max(0, (Date.now() - liveSince) / 1000) : 0;
-  const liveTokS = live && live.n >= 2 && liveElapsedSec >= 0.4 ? (live.n / liveElapsedSec).toFixed(1) : null;
-
-  const progressPct = loadProgress && loadProgress.total > 0
-    ? Math.max(2, Math.min(100, Math.round((100 * loadProgress.loaded) / loadProgress.total)))
-    : null;
-  const progressLabel = !loadProgress ? '' :
-    loadProgress.phase === 'download'
-      ? `Downloading Ned Kelly 100M · ${fmtMb(loadProgress.loaded)}${loadProgress.total > 0 ? ` / ${fmtMb(loadProgress.total)}` : ''} MB`
-      : loadProgress.phase === 'init'
-        ? 'Initializing Ned Kelly 100M…'
-        : `Reading prompt · ${loadProgress.loaded.toLocaleString()} / ${loadProgress.total.toLocaleString()} tokens`;
 
   return (
     <div
@@ -1240,43 +547,43 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
             shown={shown}
             panes={panes}
             setPanes={setPanes}
-            cabView={cabView}
-            setCabView={setCabView}
-            cabCounts={cabCounts}
-            setCabCounts={setCabCounts}
-            threads={threads}
+            cabView={cabinet.cabView}
+            setCabView={cabinet.setCabView}
+            cabCounts={cabinet.cabCounts}
+            setCabCounts={cabinet.setCabCounts}
+            threads={cabinet.threads}
             threadId={threadId}
-            listed={listed}
-            folders={folders}
-            pastQuery={pastQuery}
-            setPastQuery={setPastQuery}
-            pastQ={pastQ}
-            pastGroups={pastGroups}
-            pastMsg={pastMsg}
-            newFolder={newFolder}
-            setNewFolder={setNewFolder}
-            deletedUndo={deletedUndo}
-            undoDelete={undoDelete}
-            shut={shut}
-            toggleShut={toggleShut}
-            dropOn={dropOn}
-            setDropOn={setDropOn}
-            dragId={dragId}
-            renaming={renaming}
-            setRenaming={setRenaming}
-            renamingThread={renamingThread}
-            setRenamingThread={setRenamingThread}
-            folding={folding}
-            setFolding={setFolding}
-            folderDraft={folderDraft}
-            setFolderDraft={setFolderDraft}
+            listed={cabinet.listed}
+            folders={cabinet.folders}
+            pastQuery={cabinet.pastQuery}
+            setPastQuery={cabinet.setPastQuery}
+            pastQ={cabinet.pastQ}
+            pastGroups={cabinet.pastGroups}
+            pastMsg={cabinet.pastMsg}
+            newFolder={cabinet.newFolder}
+            setNewFolder={cabinet.setNewFolder}
+            deletedUndo={cabinet.deletedUndo}
+            undoDelete={cabinet.undoDelete}
+            shut={cabinet.shut}
+            toggleShut={cabinet.toggleShut}
+            dropOn={cabinet.dropOn}
+            setDropOn={cabinet.setDropOn}
+            dragId={cabinet.dragId}
+            renaming={cabinet.renaming}
+            setRenaming={cabinet.setRenaming}
+            renamingThread={cabinet.renamingThread}
+            setRenamingThread={cabinet.setRenamingThread}
+            folding={cabinet.folding}
+            setFolding={cabinet.setFolding}
+            folderDraft={cabinet.folderDraft}
+            setFolderDraft={cabinet.setFolderDraft}
             busy={busy}
             startNewChat={startNewChat}
             closeAll={closeAll}
             injectPrompt={injectPrompt}
             openThread={openThread}
-            fileInto={fileInto}
-            deleteWithUndo={deleteWithUndo}
+            fileInto={cabinet.fileInto}
+            deleteWithUndo={cabinet.deleteWithUndo}
           />
 
           <section id="consolechatcol" className={`consolecol consolemain${shown.chat ? ' on' : ''}`} aria-label="chat" inert={!panes.chat}>
@@ -1318,7 +625,7 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
                     value="rename"
                     className="consolemenuitem"
                     disabled={!threadId || !says.length}
-                    onSelect={() => setEditingTitle(hereTitle || autoTitle(says as never))}
+                    onSelect={() => cabinet.setEditingTitle(hereTitle || autoTitle(says as never))}
                   >
                     <span className="consolemenuname">Rename chat</span>
                   </MenuItem>
@@ -1364,13 +671,7 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
                       </div>
                     </>
                   ) : null}
-                  <MenuItem value="pin" className="consolemenuitem" onSelect={() => {
-                    setPinned((v) => {
-                      const next = !v;
-                      try { localStorage.setItem('thorp.chat.pinned', next ? '1' : '0'); } catch { /* blocked */ }
-                      return next;
-                    });
-                  }}>
+                  <MenuItem value="pin" className="consolemenuitem" onSelect={togglePinned}>
                     <span className="consolemenuname">{pinned ? 'Unpin drawer' : 'Keep drawer open'}</span>
                   </MenuItem>
                 </MenuContent>
@@ -1389,26 +690,26 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
               </Tip>
             </div>
 
-            {editingTitle !== null && threadId ? (
+            {cabinet.editingTitle !== null && threadId ? (
               <div className="consoletitlebar">
                 <form
                   className="consoletitleform"
                   onSubmit={(e) => {
                     e.preventDefault();
-                    renameThread(threadId, editingTitle);
-                    setEditingTitle(null);
+                    renameThread(threadId, cabinet.editingTitle ?? '');
+                    cabinet.setEditingTitle(null);
                   }}
                 >
                   <input
                     autoFocus
-                    value={editingTitle}
-                    onChange={(e) => setEditingTitle(e.target.value)}
-                    onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); setEditingTitle(null); } }}
+                    value={cabinet.editingTitle}
+                    onChange={(e) => cabinet.setEditingTitle(e.target.value)}
+                    onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); cabinet.setEditingTitle(null); } }}
                     aria-label="rename conversation"
                     placeholder="Conversation title"
                   />
                   <button type="submit" className="consolbtn primary">Save</button>
-                  <button type="button" className="consolbtn" onClick={() => setEditingTitle(null)}>Cancel</button>
+                  <button type="button" className="consolbtn" onClick={() => cabinet.setEditingTitle(null)}>Cancel</button>
                 </form>
               </div>
             ) : null}
@@ -1594,7 +895,7 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
                 />
                 {busy ? (
                   <Tip label="Stop this answer (Esc)">
-                    <button type="button" className="consolbtn primary" onClick={() => stopper.current?.abort()}>Stop</button>
+                    <button type="button" className="consolbtn primary" onClick={stop}>Stop</button>
                   </Tip>
                 ) : (
                   <button type="submit" className="consolbtn primary" disabled={busy || !input.trim() || !chosen}>Send</button>

@@ -5,12 +5,10 @@ import { LoginForm } from '@/components/LoginGate';
 import { useLogin } from '@/lib/login';
 import { btnCls, cardCls, emptyCls, fieldCls, pillCls } from '@/lib/ui';
 import { Select } from '@/components/ui/select';
-import type { components } from '@/types/publicApi';
+import { fmtAud, fmtHours, fmtUsd } from '@nothingup/web-core/lib/format';
+import type { TrainingQuotaReport } from '@/types/settings';
 
-type TrainingQuotaReport = components['schemas']['TrainingQuotaReport'];
-export const fmtAud = (n: number): string => `A$${n.toFixed(2)}`;
-const fmtUsd = (n: number): string => `US$${n.toFixed(2)}`;
-const fmtHours = (h: number): string => (h < 0.1 && h > 0 ? '<0.1h' : `${h.toFixed(1)}h`);
+export { fmtAud };
 const COOLING_LABEL: Record<string, string> = {
   immersion: 'Immersion Cooled',
   direct_liquid: 'Direct Liquid Cooled',

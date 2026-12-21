@@ -59,6 +59,7 @@ export interface ChainGrade {
   inversions: ChainGradeInversion[];
   rising: string[];
   unreached: string[];
+  counts?: Record<string, number>;
 }
 
 export const gradeNote = (g: ChainGrade | null | undefined, nameOf: (k: string) => string, full?: boolean): string => {

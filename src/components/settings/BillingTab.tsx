@@ -11,11 +11,8 @@ import {
 } from '@/lib/login';
 import { btnCls, cardCls, emptyCls, fieldCls, pillCls } from '@/lib/ui';
 import { Select } from '@/components/ui/select';
-import type { components } from '@/types/publicApi';
-
-type TrainingQuotaReport = components['schemas']['TrainingQuotaReport'];
-const fmtAud = (n: number): string => `A$${n.toFixed(2)}`;
-const fmtUsd = (n: number): string => `US$${n.toFixed(2)}`;
+import { fmtAud, fmtUsd } from '@nothingup/web-core/lib/format';
+import type { TrainingQuotaReport } from '@/types/settings';
 const NOT_COUNTRIES = new Set([
   'EU', 'EZ', 'UN', 'QO', 'XA', 'XB', 'ZZ',
   'AN', 'BU', 'CS', 'DD', 'DY', 'FX', 'HV', 'NH', 'RH', 'SU', 'TP', 'VD', 'YD', 'YU', 'ZR',

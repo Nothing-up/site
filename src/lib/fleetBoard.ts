@@ -5,10 +5,15 @@
 import type { components } from '@/types/publicApi';
 import { NED_KELLY, NED_KELLY_KEY, NED_KELLY_PARAMS } from '@/lib/records';
 
-type Board = components['schemas']['FleetLeaderboardResponse'];
-type Model = components['schemas']['FleetModel'];
-type Bench = components['schemas']['FleetBenchmark'];
-type Entry = components['schemas']['FleetLeaderboardEntry'];
+export type FleetLeaderboardResponse = components['schemas']['FleetLeaderboardResponse'];
+export type FleetModel = components['schemas']['FleetModel'];
+export type FleetBenchmark = components['schemas']['FleetBenchmark'];
+export type FleetLeaderboardEntry = components['schemas']['FleetLeaderboardEntry'];
+
+type Board = FleetLeaderboardResponse;
+type Model = FleetModel;
+type Bench = FleetBenchmark;
+type Entry = FleetLeaderboardEntry;
 
 /** The two-tool and five-tool frames were built for the 7m, and 45 of the ontology deck's 47 readings are one score. */
 const RETIRED_TESTS = new Set(['tools-legacy', 'browser-tools', 'ontology-v2']);
