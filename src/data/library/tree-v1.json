@@ -242,6 +242,10 @@
             {
               "key": "education-and-work",
               "name": "Education and work"
+            },
+            {
+              "key": "encyclopaedias-and-reference",
+              "name": "Encyclopaedias and reference"
             }
           ]
         },
@@ -622,6 +626,80 @@
             {
               "key": "child-safety",
               "name": "Child safety"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "irish",
+      "name": "Irish",
+      "about": "Read and write Gaeilge and Hiberno-English: the Irish web, Vicip\u00e9id, the Oireachtas and statute book, bilingual parallel corpora, literature and instruction.",
+      "rooms": [
+        {
+          "key": "gaeilge-web",
+          "name": "Gaeilge on the web",
+          "about": "Cleaned, commercial-clean web prose in Irish (HPLT 2.0 and FineWeb-2 gle_Latn).",
+          "bookcases": [
+            {
+              "key": "hplt-ga",
+              "name": "HPLT 2.0 Irish"
+            },
+            {
+              "key": "fineweb2-ga",
+              "name": "FineWeb-2 Irish"
+            }
+          ]
+        },
+        {
+          "key": "reference-and-encyclopaedias",
+          "name": "Reference and Vicip\u00e9id",
+          "about": "Encyclopaedic and reference prose in Gaeilge.",
+          "bookcases": [
+            {
+              "key": "wikipedia-ga",
+              "name": "Vicip\u00e9id (Irish Wikipedia)"
+            }
+          ]
+        },
+        {
+          "key": "parliament-and-law",
+          "name": "Parliament and law",
+          "about": "Official Irish parliamentary debates (Oireachtas) and statutory text (Irish Statute Book and Bunreacht na h\u00c9ireann).",
+          "bookcases": [
+            {
+              "key": "oireachtas-ga",
+              "name": "Oireachtas (Gaeilge)"
+            },
+            {
+              "key": "irish-statute-book",
+              "name": "Irish Statute Book & Bunreacht"
+            }
+          ]
+        },
+        {
+          "key": "parallel-and-literature",
+          "name": "Parallel texts and literature",
+          "about": "English-Irish parallel translations (EU / OPUS) and pre-1955 public-domain Irish literature.",
+          "bookcases": [
+            {
+              "key": "opus-parallel-ga-en",
+              "name": "EU & OPUS Parallel (EN-GA)"
+            },
+            {
+              "key": "irish-literature",
+              "name": "Irish public-domain literature"
+            }
+          ]
+        },
+        {
+          "key": "bilingual-instruction",
+          "name": "Bilingual instruction and tools",
+          "about": "First-party Apache-2.0 bilingual Gaeilge and Hiberno-English SFT, tool-calling, structured extraction and restraint.",
+          "bookcases": [
+            {
+              "key": "irish-sft-tools",
+              "name": "Gaeilge & Hiberno-English SFT & tools"
             }
           ]
         }

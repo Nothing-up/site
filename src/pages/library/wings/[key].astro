@@ -15,7 +15,7 @@ export function getStaticPaths() {
   // wings by question; the wing on character moved to /library/wings/on-character, its old address now the wing
   const READ_FOR = ['english', 'knowledge', 'skills', 'conversation', 'character'];
   const MOVED = ['general', 'history', 'reasoning', 'tools', 'chat', 'safety', 'who'];
-  return [...READ_FOR, ...MOVED, 'evil', 'on-character', 'australian', 'records', 'xhosa'].map((key) => ({ params: { key } }));
+  return [...READ_FOR, ...MOVED, 'evil', 'on-character', 'australian', 'records', 'xhosa', 'irish'].map((key) => ({ params: { key } }));
 }
 
 const READ_FOR = ['english', 'knowledge', 'skills', 'conversation', 'character'];

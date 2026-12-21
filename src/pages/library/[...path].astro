@@ -11,12 +11,12 @@ import Reader from '../../components/Reader.astro';
 
 export function getStaticPaths() {
   // (getStaticPaths runs before the page's own script, so it names the wings itself)
-  const WINGS = ['english', 'knowledge', 'skills', 'conversation', 'character'];
+  const WINGS = ['english', 'knowledge', 'skills', 'conversation', 'character', 'irish'];
   // Library sections ('held-out', 'sources', 'passport'; Images came out 9 December); legacy Ogden branches were retired in favour of Wings (/library/wings).
   // 12 December: and the five wings, each its rooms (/library/english, ...; the room pages are [wing]/[room].astro)
   return ['held-out', 'sources', 'passport', ...WINGS].map((path) => ({ params: { path } }));
 }
-const WINGS = ['english', 'knowledge', 'skills', 'conversation', 'character'];
+const WINGS = ['english', 'knowledge', 'skills', 'conversation', 'character', 'irish'];
 const path = (Astro.params.path as string) || '';
 ---
 <Layout carved>

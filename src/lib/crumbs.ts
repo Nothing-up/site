@@ -578,7 +578,7 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
     // the wings (21 November): Library › Wings › On evil
     if (b === 'wings') {
       add('Wings', '/library/wings');
-      if (c) add(({ evil: 'On evil', australian: 'Australian', records: 'The records', xhosa: 'Xhosa', english: 'English', knowledge: 'Knowledge', skills: 'Skills', conversation: 'Conversation', character: 'Character' } as Record<string, string>)[c] || labelOf(c), `/library/wings/${c}`);
+      if (c) add(({ evil: 'On evil', australian: 'Australian', records: 'The records', xhosa: 'Xhosa', irish: 'Irish', english: 'English', knowledge: 'Knowledge', skills: 'Skills', conversation: 'Conversation', character: 'Character' } as Record<string, string>)[c] || labelOf(c), `/library/wings/${c}`);
       // a room of a wing (11 December): Library › Wings › Knowledge › Land, food, water and energy
       if (c && d) add(d === 'unsorted' ? 'The holding shelf' : labelOf(d), `/library/wings/${c}/${d}`);
       return out;

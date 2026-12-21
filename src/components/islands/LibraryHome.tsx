@@ -36,7 +36,9 @@ function LibraryHome() {
     <section className="lr" aria-labelledby="lr-h">
       <header className="lr-head">
         <h1 id="lr-h" className="inscribed">The Library</h1>
-        <p className="lr-line">Five wings, five rooms in each. Open a wing for its rooms, a room for its books.</p>
+        <p className="lr-line">
+          {t ? `${t.wings.length} wings` : 'Six wings'}, five rooms in each. Open a wing for its rooms, a room for its books.
+        </p>
       </header>
       <TabNav id="librarynav" ariaLabel="Library sections" items={libraryTabs('wings')} />
       {api.error ? <div className="lull wreck" role="alert"><b>The Library could not be read</b><span>{api.error}</span></div> : null}

@@ -9,7 +9,7 @@ import Reader from '../../../components/Reader.astro';
 export function getStaticPaths() {
   // the codes the library holds books in (the browse payload's languages); a code added later answers in production
   // through the dash's section fallback, and its card appears on /library the moment its books are read
-  return ['en', 'grc', 'la', 'sux', 'de', 'it', 'el', 'he', 'zh', 'pt', 'fr'].map((code) => ({ params: { code } }));
+  return ['en', 'grc', 'la', 'sux', 'de', 'it', 'el', 'he', 'zh', 'pt', 'fr', 'ga'].map((code) => ({ params: { code } }));
 }
 ---
 <Layout carved>
