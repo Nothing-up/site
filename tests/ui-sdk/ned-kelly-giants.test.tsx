@@ -57,4 +57,30 @@ describe('NedKellyGiants ("Standing on the Shoulders of Giants")', () => {
     fireEvent.click(screen.getByRole('tab', { name: /All 7 stages/i }));
     expect(screen.getByRole('heading', { name: /Every Unique Library Dataset Across the Entire 100M Voyage/i })).toBeTruthy();
   });
+
+  it('switches to the Songlin Yang Giant Profile subtab and links back to the ledger', () => {
+    render(<NedKellyGiants />);
+
+    // Default tab is Ledger & 32 Giants, with a Songlin Yang profile subtab available
+    const ledgerTab = screen.getByRole('tab', { name: /Ledger & 32 Giants/i });
+    const songlinTab = screen.getByRole('tab', { name: /Giant Profile: Songlin Yang/i });
+    expect(ledgerTab.getAttribute('aria-selected')).toBe('true');
+    expect(songlinTab.getAttribute('aria-selected')).toBe('false');
+
+    // Open Songlin Yang profile via subtab
+    fireEvent.click(songlinTab);
+    expect(songlinTab.getAttribute('aria-selected')).toBe('true');
+    expect(screen.getByRole('heading', { name: 'Songlin Yang' })).toBeTruthy();
+    expect(screen.getByText(/Gated Delta Networks: Improving Mamba2 with Delta Rule/i)).toBeTruthy();
+    expect(screen.getByText(/Flash Linear Attention \(fla-org\/flash-linear-attention\)/i)).toBeTruthy();
+
+    // Return to Ledger & 32 Giants via Back button, then jump back into profile from a giant card CTA
+    fireEvent.click(screen.getByRole('button', { name: /Back to Ledger & 32 Giants/i }));
+    expect(ledgerTab.getAttribute('aria-selected')).toBe('true');
+
+    const jumpButtons = screen.getAllByRole('button', { name: /Read Giant Profile: Songlin Yang/i });
+    expect(jumpButtons.length).toBe(2);
+    fireEvent.click(jumpButtons[0]);
+    expect(songlinTab.getAttribute('aria-selected')).toBe('true');
+  });
 });

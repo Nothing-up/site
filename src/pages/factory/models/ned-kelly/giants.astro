@@ -564,6 +564,15 @@ import NedKellyGiants from '../../../../components/islands/NedKellyGiants';
     color: #84cf87;
     border: 1px solid rgba(124, 196, 127, 0.28);
     padding: 1px 6px;
+    white-space: nowrap;
+  }
+  .nkg-inline-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.9em;
+    color: #f0cf82;
+    background: rgba(201, 162, 74, 0.08);
+    padding: 1px 5px;
+    border: 1px solid rgba(201, 162, 74, 0.2);
   }
   .nkg-giant-title {
     font-family: 'EB Garamond Variable', Georgia, serif;
@@ -601,6 +610,259 @@ import NedKellyGiants from '../../../../components/islands/NedKellyGiants';
     text-align: center;
     color: #a8987b;
   }
+  /* Giants Page Subtabs (Ledger vs Giant Profiles) */
+  .nkg-subtab-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 14px;
+    margin-bottom: 28px;
+    border: 1px solid rgba(201, 162, 74, 0.24);
+    background: rgba(16, 14, 11, 0.9);
+  }
+  .nkg-subtab-kicker {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #9e8a64;
+    margin-right: 4px;
+  }
+  .nkg-subtab-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .nkg-subtab {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 13px;
+    border: 1px solid rgba(201, 162, 74, 0.24);
+    background: rgba(255, 248, 236, 0.02);
+    color: #c6b79a;
+    font-size: 13px;
+    transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+  }
+  .nkg-subtab:hover {
+    color: #fff8ec;
+    border-color: rgba(201, 162, 74, 0.55);
+    background: rgba(201, 162, 74, 0.08);
+  }
+  .nkg-subtab.active {
+    color: #100e0b;
+    background: #c9a24a;
+    border-color: #c9a24a;
+  }
+  .nkg-subtab-label {
+    font-weight: 600;
+  }
+  .nkg-subtab-meta {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10.5px;
+    padding: 1px 6px;
+    border: 1px solid rgba(201, 162, 74, 0.28);
+    color: #c9a24a;
+  }
+  .nkg-subtab.active .nkg-subtab-meta {
+    color: #100e0b;
+    border-color: rgba(16, 14, 11, 0.35);
+    background: rgba(16, 14, 11, 0.08);
+  }
+
+  /* Inline jump CTA on giant cards linked to a profile */
+  .nkg-giant-profile-cta {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid rgba(201, 162, 74, 0.14);
+  }
+  .nkg-profile-jump {
+    cursor: pointer;
+    background: rgba(201, 162, 74, 0.08);
+    border: 1px solid rgba(201, 162, 74, 0.36);
+    color: #f0cf82;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 11px;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .nkg-profile-jump:hover {
+    background: rgba(201, 162, 74, 0.18);
+    border-color: #f0cf82;
+    color: #fff8ec;
+  }
+
+  /* Giant Profile View */
+  .nkg-profile-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .nkg-profile-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .nkg-profile-head > div:first-child {
+    flex: 1 1 560px;
+  }
+  .nkg-profile-name {
+    font-family: 'EB Garamond Variable', Georgia, serif;
+    font-size: clamp(28px, 3.6vw, 38px);
+    font-weight: 500;
+    line-height: 1.12;
+    color: #fff8ec;
+    margin: 0 0 8px;
+  }
+  .nkg-profile-headline {
+    font-size: 16px;
+    line-height: 1.45;
+    color: #f0cf82;
+    margin: 0 0 10px;
+    font-weight: 500;
+  }
+  .nkg-profile-role {
+    font-size: 13.5px;
+    color: #dfd0b2;
+    margin-bottom: 4px;
+  }
+  .nkg-profile-bg {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    color: #a8987b;
+  }
+  .nkg-profile-summary {
+    font-size: 15px;
+    line-height: 1.65;
+    color: #d6c8ad;
+    margin: 0;
+    max-width: 900px;
+  }
+  .nkg-profile-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .nkg-profile-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    color: #f0cf82;
+    border: 1px solid rgba(201, 162, 74, 0.34);
+    background: rgba(201, 162, 74, 0.08);
+    text-decoration: none;
+    transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+  }
+  .nkg-profile-link:hover {
+    color: #fff8ec;
+    border-color: #f0cf82;
+    background: rgba(201, 162, 74, 0.18);
+  }
+  .nkg-profile-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-top: 4px;
+  }
+  .nkg-profile-essay {
+    border: 1px solid rgba(201, 162, 74, 0.2);
+    background: rgba(16, 14, 11, 0.72);
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .nkg-profile-essay p {
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: #d6c8ad;
+    margin: 0;
+    max-width: 860px;
+  }
+  .nkg-milestone-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .nkg-milestone-card {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 16px;
+    border: 1px solid rgba(201, 162, 74, 0.22);
+    background: rgba(16, 14, 11, 0.78);
+    padding: 18px 20px;
+  }
+  .nkg-milestone-step {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border-right: 1px solid rgba(201, 162, 74, 0.18);
+    padding-right: 12px;
+  }
+  .nkg-milestone-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 22px;
+    font-weight: 700;
+    color: #f0cf82;
+    line-height: 1;
+  }
+  .nkg-milestone-year {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    color: #a8987b;
+  }
+  .nkg-milestone-body {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .nkg-wiring-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .nkg-wiring-card {
+    border: 1px solid rgba(201, 162, 74, 0.22);
+    background: rgba(16, 14, 11, 0.78);
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .nkg-wiring-title {
+    font-family: 'EB Garamond Variable', Georgia, serif;
+    font-size: 19px;
+    font-weight: 500;
+    color: #fff8ec;
+  }
+  .nkg-wiring-spec {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    color: #f0cf82;
+  }
+  .nkg-wiring-spec code {
+    color: #f0cf82;
+    background: rgba(201, 162, 74, 0.08);
+    padding: 2px 6px;
+    border: 1px solid rgba(201, 162, 74, 0.22);
+  }
+  .nkg-wiring-detail {
+    font-size: 13px;
+    line-height: 1.55;
+    color: #d4c6aa;
+    margin: 0;
+  }
+  .nkg-profile-note {
+    margin-top: 18px;
+    margin-bottom: 0;
+  }
+
   .nkg-footer {
     margin-top: 44px;
     padding-top: 20px;
@@ -635,5 +897,21 @@ import NedKellyGiants from '../../../../components/islands/NedKellyGiants';
   @media (max-width: 700px) {
     .nkt-bench-card { padding: 14px; }
     .nkg-export-group { margin-left: 0; }
+    .nkg-wiring-grid {
+      grid-template-columns: 1fr;
+    }
+    .nkg-milestone-card {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .nkg-milestone-step {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 10px;
+      border-right: none;
+      border-bottom: 1px solid rgba(201, 162, 74, 0.18);
+      padding-right: 0;
+      padding-bottom: 8px;
+    }
   }
 </style>

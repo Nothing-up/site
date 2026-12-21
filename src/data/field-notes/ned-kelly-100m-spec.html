@@ -239,7 +239,7 @@
 
     <h3>3. The Pace (10B Learning-Rate Duel)</h3>
     <p>
-      Once the restarted flagship reached <strong>10.0 billion tokens</strong> under Arm 5’s clean recipe—already matching on tool exams what our earlier unmasked run had needed 21–28 billion tokens to reach—we paused for a one-billion-token duel: holding full learning rate (<code>7.84e-4</code>) against halving to <code>3.92e-4</code>.
+      Once Ned Kelly reached <strong>10.0 billion tokens</strong> under Arm 5’s clean recipe (<code>doc_mask: true</code>, BF16, <code>z_loss: 1e-4</code>, AdamW + EMA), we paused for a one-billion-token duel: holding full learning rate (<code>7.84e-4</code>) against halving to <code>3.92e-4</code>.
     </p>
 
     <p>
@@ -259,7 +259,7 @@
     </p>
 
     <p>
-      Small-model teams—Llama 3, <a href="https://arxiv.org/abs/2503.19786" target="_blank" rel="noopener">Gemma 3</a>, Qwen, and <a href="https://arxiv.org/abs/2512.13961" target="_blank" rel="noopener">OLMo 3</a>—exploited the obvious asymmetry: pay once at training time, harvest forever at inference time. We initially budgeted 100 billion tokens (75B in Stage 1), then did the unfashionable thing and measured our own scaling curve between 6.8B and 28.3B tokens. Grinding Stage 1 past 40B bought barely four-thousandths of a bit per byte. Charter v10 caps Stage 1 at a disciplined <strong>40 billion tokens</strong> (completed) and puts the saved budget where it actually moves behaviour: <strong>17B boosted tokens at 4k context</strong> (55% mid-train + 30% 4k anneal booster + 15% 2k replay), <strong>8B boosted tokens at 8k context with final-1B QAT + EMA handoff</strong> (50% cooldown + 35% 4k anneal booster + 15% 2k replay), and our upgraded <strong>Operation Beat Granite</strong> post-training workshop (<strong>SFT v7 + Precision Polish / SimPO v6 / Dr. GRPO RLVR v5 All-9</strong>)—<strong>65 billion pretraining tokens in all</strong> (~49 billion words, roughly 650 tokens per parameter, more than thirty times Chinchilla).
+      Small-model teams—Llama 3, <a href="https://arxiv.org/abs/2503.19786" target="_blank" rel="noopener">Gemma 3</a>, Qwen, and <a href="https://arxiv.org/abs/2512.13961" target="_blank" rel="noopener">OLMo 3</a>—exploited the obvious asymmetry: pay once at training time, harvest forever at inference time. We initially budgeted 100 billion tokens (75B in Stage 1), then did the unfashionable thing and measured our own scaling curve across Stage 1 pretraining. Grinding Stage 1 past 40B bought barely four-thousandths of a bit per byte. Charter v10 caps Stage 1 at a disciplined <strong>40 billion tokens</strong> (completed) and puts the saved budget where it actually moves behaviour: <strong>17B boosted tokens at 4k context</strong> (55% mid-train + 30% 4k anneal booster + 15% 2k replay), <strong>8B boosted tokens at 8k context with final-1B QAT + EMA handoff</strong> (50% cooldown + 35% 4k anneal booster + 15% 2k replay), and our upgraded <strong>Operation Beat Granite</strong> post-training workshop (<strong>SFT v7 + Precision Polish / SimPO v6 / Dr. GRPO RLVR v5 All-9</strong>)—<strong>65 billion pretraining tokens in all</strong> (~49 billion words, roughly 650 tokens per parameter, more than thirty times Chinchilla).
     </p>
 
     <blockquote class="pullquote">

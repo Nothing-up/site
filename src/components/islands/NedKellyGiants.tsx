@@ -2,9 +2,10 @@
 // Shows every Charter v8 stage, every single audited Library dataset & licence included in each stage (from Postgres
 // library.corpus_build_audit), CSV/JSON provenance export, and a full shout-out directory of open-source papers & tools.
 
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import giantsManifest from '../../data/ned-kelly-giants.json';
 import { GIANT_CATEGORIES, GIANTS, type GiantCategory } from '../../data/ned-kelly-giants-oss';
+import { GIANT_PROFILES, type GiantProfile } from '../../data/ned-kelly-giant-profiles';
 
 interface BuildReceipt {
   id: string;
@@ -110,9 +111,36 @@ function downloadBlob(filename: string, content: string, mime: string) {
   URL.revokeObjectURL(url);
 }
 
+function renderRichText(text: string) {
+  const parts = text.split(/(`[^`]+`)/g);
+  return parts.map((part, i) =>
+    part.startsWith('`') && part.endsWith('`') && part.length > 2 ? (
+      <code key={i} className="nkg-inline-code">
+        {part.slice(1, -1)}
+      </code>
+    ) : (
+      <span key={i}>{part}</span>
+    ),
+  );
+}
+
 type StageSelection = number | 'all';
+type PageSubTab = 'ledger' | string;
+
+function resolveInitialSubTab(): PageSubTab {
+  if (typeof window === 'undefined') return 'ledger';
+  const params = new URLSearchParams(window.location.search);
+  const qTab = params.get('tab')?.trim();
+  const hash = window.location.hash.replace(/^#/, '').trim();
+  const candidate = qTab || hash;
+  if (candidate && GIANT_PROFILES.some((p) => p.id === candidate)) {
+    return candidate;
+  }
+  return 'ledger';
+}
 
 export default function NedKellyGiants() {
+  const [activeSubTab, setActiveSubTab] = useState<PageSubTab>(() => resolveInitialSubTab());
   const [selectedStage, setSelectedStage] = useState<StageSelection>(1);
   const [itemQuery, setItemQuery] = useState('');
   const [licenceFilter, setLicenceFilter] = useState<string>('all');
@@ -121,7 +149,85 @@ export default function NedKellyGiants() {
   const [ossCategory, setOssCategory] = useState<'all' | GiantCategory>('all');
   const [ossQuery, setOssQuery] = useState('');
 
+  const pageTabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const stageTabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const subTabBarRef = useRef<HTMLDivElement | null>(null);
+
+  const pageSubTabs = useMemo(
+    () => [
+      {
+        id: 'ledger' as PageSubTab,
+        label: 'Ledger & 32 Giants',
+        meta: `${DATA.summary.stage_count} stages · ${GIANTS.length} giants`,
+      },
+      ...GIANT_PROFILES.map((profile) => ({
+        id: profile.id as PageSubTab,
+        label: profile.tabLabel,
+        meta: profile.tabMeta,
+      })),
+    ],
+    [],
+  );
+
+  const activeProfile: GiantProfile | null = useMemo(
+    () => (activeSubTab === 'ledger' ? null : GIANT_PROFILES.find((p) => p.id === activeSubTab) ?? null),
+    [activeSubTab],
+  );
+
+  const giantToProfileMap = useMemo(() => {
+    const map = new Map<string, GiantProfile>();
+    for (const profile of GIANT_PROFILES) {
+      for (const gid of profile.relatedGiantIds) {
+        map.set(gid, profile);
+      }
+    }
+    return map;
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const onPopOrHash = () => {
+      setActiveSubTab(resolveInitialSubTab());
+    };
+    window.addEventListener('popstate', onPopOrHash);
+    window.addEventListener('hashchange', onPopOrHash);
+    return () => {
+      window.removeEventListener('popstate', onPopOrHash);
+      window.removeEventListener('hashchange', onPopOrHash);
+    };
+  }, []);
+
+  function selectPageSubTab(nextId: PageSubTab, scrollToBar = false) {
+    setActiveSubTab(nextId);
+    if (typeof window !== 'undefined' && window.history?.replaceState) {
+      const url = new URL(window.location.href);
+      if (nextId === 'ledger') {
+        url.searchParams.delete('tab');
+        if (GIANT_PROFILES.some((p) => `#${p.id}` === url.hash)) {
+          url.hash = '';
+        }
+      } else {
+        url.searchParams.set('tab', nextId);
+        url.hash = '';
+      }
+      window.history.replaceState(null, '', url.toString());
+    }
+    if (scrollToBar) {
+      subTabBarRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function onPageTabKeyDown(e: React.KeyboardEvent<HTMLButtonElement>, idx: number) {
+    let next = idx;
+    if (e.key === 'ArrowRight') next = (idx + 1) % pageSubTabs.length;
+    else if (e.key === 'ArrowLeft') next = (idx - 1 + pageSubTabs.length) % pageSubTabs.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = pageSubTabs.length - 1;
+    else return;
+    e.preventDefault();
+    selectPageSubTab(pageSubTabs[next].id);
+    pageTabRefs.current[next]?.focus();
+  }
 
   const stageTabs: { id: StageSelection; short: string; badge: string }[] = useMemo(
     () => [
@@ -339,6 +445,225 @@ export default function NedKellyGiants() {
         </div>
       </header>
 
+      {/* PAGE SUBTABS: LEDGER & 32 GIANTS vs GIANT PROFILES */}
+      <div ref={subTabBarRef} className="nkg-subtab-bar">
+        <span className="nkg-subtab-kicker">Shoulders of Giants</span>
+        <div className="nkg-subtab-list" role="tablist" aria-label="Shoulders of Giants views">
+          {pageSubTabs.map((tab, idx) => {
+            const active = activeSubTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                ref={(el) => {
+                  pageTabRefs.current[idx] = el;
+                }}
+                type="button"
+                role="tab"
+                id={`giants-subtab-${tab.id}`}
+                aria-selected={active}
+                aria-controls={`giants-subpanel-${tab.id}`}
+                tabIndex={active ? 0 : -1}
+                className={`nkg-subtab${active ? ' active' : ''}`}
+                onClick={() => selectPageSubTab(tab.id)}
+                onKeyDown={(e) => onPageTabKeyDown(e, idx)}
+              >
+                <span className="nkg-subtab-label">{tab.label}</span>
+                <span className="nkg-subtab-meta">{tab.meta}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {activeProfile ? (
+        <div
+          id={`giants-subpanel-${activeProfile.id}`}
+          role="tabpanel"
+          aria-labelledby={`giants-subtab-${activeProfile.id}`}
+          className="nkg-profile-panel"
+        >
+          {/* PROFILE HEADER CARD */}
+          <section className="nkt-bench-card nkg-profile-hero" aria-labelledby="nkg-profile-name">
+            <div className="nkg-profile-head">
+              <div>
+                <div className="nkt-bench-kicker">{activeProfile.kicker}</div>
+                <h2 id="nkg-profile-name" className="nkg-profile-name">
+                  {activeProfile.name}
+                </h2>
+                <p className="nkg-profile-headline">{activeProfile.headline}</p>
+                <div className="nkg-profile-role">{activeProfile.roleLine}</div>
+                <div className="nkg-profile-bg">{activeProfile.background}</div>
+              </div>
+              <div className="nkg-profile-actions">
+                <button
+                  type="button"
+                  className="nkt-fbtn"
+                  onClick={() => selectPageSubTab('ledger')}
+                >
+                  ← Back to Ledger &amp; 32 Giants
+                </button>
+              </div>
+            </div>
+
+            <p className="nkg-profile-summary">{renderRichText(activeProfile.summary)}</p>
+
+            <div className="nkg-profile-links" aria-label={`External links for ${activeProfile.name}`}>
+              {activeProfile.links.map((link) => (
+                <a
+                  key={link.url}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="nkg-profile-link"
+                >
+                  {link.label} ↗
+                </a>
+              ))}
+            </div>
+
+            <div className="nkg-profile-stats">
+              {activeProfile.stats.map((st) => (
+                <div key={st.label} className="nkt-kpi">
+                  <div className="nkt-kpi-val">{st.value}</div>
+                  <div className="nkt-kpi-lbl">{st.label}</div>
+                  <div className="nkt-kpi-sub">{st.detail}</div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* WHY IT MATTERS ESSAY */}
+          <section className="nkg-section" aria-labelledby="nkg-profile-why">
+            <div className="nkg-sec-head">
+              <div className="nkt-bench-kicker">Impact Analysis · Why This Work Is Load-Bearing</div>
+              <h3 id="nkg-profile-why" className="nkg-h2">
+                {activeProfile.whyItMattersTitle}
+              </h3>
+            </div>
+            <div className="nkg-profile-essay">
+              {activeProfile.whyItMattersParagraphs.map((para, idx) => (
+                <p key={idx}>{para}</p>
+              ))}
+            </div>
+          </section>
+
+          {/* RESEARCH & OPEN-SOURCE ARC */}
+          <section className="nkg-section" aria-labelledby="nkg-profile-arc">
+            <div className="nkg-sec-head">
+              <div className="nkt-bench-kicker">Key Papers, Kernels &amp; Ecosystem Wave</div>
+              <h3 id="nkg-profile-arc" className="nkg-h2">
+                From Gated Linear Attention to Gated DeltaNet &amp; FLA
+              </h3>
+              <p className="nkg-sec-sub">
+                The progression of papers and open-source kernels that closed the gap between linear-time RNNs and
+                standard Transformers—and made Ned Kelly’s hybrid architecture practical on consumer GPUs.
+              </p>
+            </div>
+
+            <div className="nkg-milestone-list">
+              {activeProfile.milestones.map((m, idx) => (
+                <article key={m.title} className="nkg-milestone-card">
+                  <div className="nkg-milestone-step">
+                    <span className="nkg-milestone-num">0{idx + 1}</span>
+                    <span className="nkg-milestone-year">{m.year}</span>
+                  </div>
+                  <div className="nkg-milestone-body">
+                    <div className="nkg-giant-top">
+                      <span className="nkg-giant-cat">{m.tag}</span>
+                    </div>
+                    <h4 className="nkg-giant-title">
+                      <a href={m.url} target="_blank" rel="noopener noreferrer">
+                        {m.title} ↗
+                      </a>
+                    </h4>
+                    <div className="nkg-giant-by">{m.citation}</div>
+                    <p className="nkg-giant-what">
+                      <strong>Contribution:</strong> {renderRichText(m.summary)}
+                    </p>
+                    <p className="nkg-giant-how">
+                      <strong>In Ned Kelly 100M:</strong> {renderRichText(m.nedConnection)}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          {/* DIRECT WIRING INTO NED KELLY */}
+          <section className="nkg-section" aria-labelledby="nkg-profile-wiring">
+            <div className="nkg-sec-head">
+              <div className="nkt-bench-kicker">Engine Wiring · Exact Footprint in Charter v{DATA.version}</div>
+              <h3 id="nkg-profile-wiring" className="nkg-h2">
+                How {activeProfile.name}’s Work Runs Inside Ned Kelly 100M
+              </h3>
+            </div>
+
+            <div className="nkg-wiring-grid">
+              {activeProfile.nedWiring.map((w) => (
+                <div key={w.title} className="nkg-wiring-card">
+                  <div className="nkg-wiring-title">{w.title}</div>
+                  <div className="nkg-wiring-spec">
+                    <code>{w.spec}</code>
+                  </div>
+                  <p className="nkg-wiring-detail">{w.detail}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* RELATED GIANTS CARDS */}
+          <section className="nkg-section" aria-labelledby="nkg-profile-related">
+            <div className="nkg-sec-head">
+              <div className="nkt-bench-kicker">Credited Entries in the 32-Giant Directory</div>
+              <h3 id="nkg-profile-related" className="nkg-h2">
+                Linked Giants in Ned Kelly’s Ledger
+              </h3>
+            </div>
+            <div className="nkg-oss-grid">
+              {GIANTS.filter((g) => activeProfile.relatedGiantIds.includes(g.id)).map((g) => (
+                <article key={g.id} className="nkg-giant-card">
+                  <div className="nkg-giant-top">
+                    <span className="nkg-giant-cat">
+                      {GIANT_CATEGORIES.find((c) => c.id === g.category)?.label ?? g.category}
+                    </span>
+                    <span className="nkg-giant-lic">{g.licence}</span>
+                  </div>
+                  <h4 className="nkg-giant-title">
+                    <a href={g.url} target="_blank" rel="noopener noreferrer">
+                      {renderRichText(g.name)} ↗
+                    </a>
+                  </h4>
+                  <div className="nkg-giant-by">
+                    {g.authorsOrOrg} · {g.year}
+                  </div>
+                  <p className="nkg-giant-what">
+                    <strong>What it is:</strong> {renderRichText(g.whatItIs)}
+                  </p>
+                  <p className="nkg-giant-how">
+                    <strong>How Ned Kelly uses it:</strong> {renderRichText(g.howNedUsesIt)}
+                  </p>
+                  <div className="nkg-tag-row">
+                    {g.stages.map((st) => (
+                      <span key={st} className="nkg-tag">
+                        {st}
+                      </span>
+                    ))}
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            <div className="nkt-bench-note nkg-profile-note">
+              <strong>Independent credit:</strong> {activeProfile.editorialNote}
+            </div>
+          </section>
+        </div>
+      ) : (
+        <div
+          id="giants-subpanel-ledger"
+          role="tabpanel"
+          aria-labelledby="giants-subtab-ledger"
+        >
       {/* SECTION 1: STAGE-BY-STAGE CHARTER + INSPECTABLE LIBRARY MANIFEST */}
       <section className="nkg-section" aria-labelledby="nkg-stages-heading">
         <div className="nkg-sec-head">
@@ -710,43 +1035,59 @@ export default function NedKellyGiants() {
         </div>
 
         <div className="nkg-oss-grid">
-          {filteredGiants.map((g) => (
-            <article key={g.id} className="nkg-giant-card">
-              <div className="nkg-giant-top">
-                <span className="nkg-giant-cat">
-                  {GIANT_CATEGORIES.find((c) => c.id === g.category)?.label ?? g.category}
-                </span>
-                <span className="nkg-giant-lic">{g.licence}</span>
-              </div>
-              <h3 className="nkg-giant-title">
-                <a href={g.url} target="_blank" rel="noopener noreferrer">
-                  {g.name} ↗
-                </a>
-              </h3>
-              <div className="nkg-giant-by">
-                {g.authorsOrOrg} · {g.year}
-              </div>
-              <p className="nkg-giant-what">
-                <strong>What it is:</strong> {g.whatItIs}
-              </p>
-              <p className="nkg-giant-how">
-                <strong>How Ned Kelly uses it:</strong> {g.howNedUsesIt}
-              </p>
-              <div className="nkg-tag-row">
-                {g.stages.map((st) => (
-                  <span key={st} className="nkg-tag">
-                    {st}
+          {filteredGiants.map((g) => {
+            const linkedProfile = giantToProfileMap.get(g.id);
+            return (
+              <article key={g.id} className="nkg-giant-card">
+                <div className="nkg-giant-top">
+                  <span className="nkg-giant-cat">
+                    {GIANT_CATEGORIES.find((c) => c.id === g.category)?.label ?? g.category}
                   </span>
-                ))}
-              </div>
-            </article>
-          ))}
+                  <span className="nkg-giant-lic">{g.licence}</span>
+                </div>
+                <h3 className="nkg-giant-title">
+                  <a href={g.url} target="_blank" rel="noopener noreferrer">
+                    {renderRichText(g.name)} ↗
+                  </a>
+                </h3>
+                <div className="nkg-giant-by">
+                  {g.authorsOrOrg} · {g.year}
+                </div>
+                <p className="nkg-giant-what">
+                  <strong>What it is:</strong> {renderRichText(g.whatItIs)}
+                </p>
+                <p className="nkg-giant-how">
+                  <strong>How Ned Kelly uses it:</strong> {renderRichText(g.howNedUsesIt)}
+                </p>
+                <div className="nkg-tag-row">
+                  {g.stages.map((st) => (
+                    <span key={st} className="nkg-tag">
+                      {st}
+                    </span>
+                  ))}
+                </div>
+                {linkedProfile && (
+                  <div className="nkg-giant-profile-cta">
+                    <button
+                      type="button"
+                      className="nkg-profile-jump"
+                      onClick={() => selectPageSubTab(linkedProfile.id, true)}
+                    >
+                      Read Giant Profile: {linkedProfile.name} →
+                    </button>
+                  </div>
+                )}
+              </article>
+            );
+          })}
         </div>
 
         {filteredGiants.length === 0 && (
           <div className="nkg-empty-box">No papers or tools match “{ossQuery}”.</div>
         )}
       </section>
+        </div>
+      )}
 
       {/* FOOTER CALLOUT */}
       <footer className="nkg-footer">
