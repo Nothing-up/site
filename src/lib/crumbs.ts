@@ -72,12 +72,12 @@ const COUNTRIES_MENU: MenuItem[] = [
 ];
 
 const FACTORY_MENU: MenuItem[] = [
-  { label: 'Run locally', href: '/factory', note: 'Mac (MLX), Windows (CUDA), and thorp tui ($0)', group: 'The Factory' },
+  { label: 'Models', href: '/factory', note: 'what the Factory has built: Ned Kelly 100M (Charter v9)', group: 'The Factory' },
   { label: 'Train from scratch', href: '/factory/scratch', note: 'sovereign pretrain; screen hulls and mixes first' },
+  { label: 'Run locally', href: '/factory/local', note: 'Mac (MLX), Windows (CUDA), and thorp tui ($0)' },
   { label: 'Fine-tune', href: '/factory/finetune', note: 'Nothing Up bases + open Hugging Face models' },
   { label: 'Inference', href: '/factory/inference', note: 'NVIDIA OpenShell sandboxed inference packages' },
   { label: 'Pipelines', href: '/factory/pipelines', note: 'licence-audited data & shard builder' },
-  { label: 'Models', href: '/factory/models', note: 'what the Factory has built: Ned Kelly 100M' },
 ];
 
 const PRESS_MENU: MenuItem[] = [
@@ -92,7 +92,7 @@ const HOME: Crumb = { label: 'Home', href: '/' };
 const NEW_HERE_MENU: MenuItem[] = [
   { label: 'New here', href: '/new-here', note: 'the three doors', group: 'New here' },
   { label: 'The book', href: '/book', note: 'Nothing Up: read it, download it, send it to a Kindle' },
-  { label: 'Training · The Course', href: '/new-here/training', note: 'the book as textbook and Canary Lab' },
+  { label: 'Training · The Course', href: '/new-here/training', note: '31 book chapters, 69 checks, and the Canary Lab' },
   { label: 'Australian universities', href: '/universities', note: 'Cohort 1 student founders, 45-min course labs & research' },
   { label: 'The Factory', href: '/factory', note: 'train a model locally or on sovereign GPUs' },
   ...(PUBLIC_EDITION
@@ -364,10 +364,11 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
     return out;
   }
 
-  // Standalone Factory (/factory): five intent-based surfaces, plus legacy /ends-of-invention/factory* redirects.
+  // Standalone Factory (/factory): defaults to Models; Run locally lives at /factory/local.
   if (a === 'factory') {
     out.push(HOME, FACTORY);
-    if (b === 'scratch' || b === 'begin' || b === 'intermediate') add('Train from scratch', '/factory/scratch');
+    if (b === 'local') add('Run locally', '/factory/local');
+    else if (b === 'scratch' || b === 'begin' || b === 'intermediate') add('Train from scratch', '/factory/scratch');
     else if (b === 'finetune') add('Fine-tune', '/factory/finetune');
     else if (b === 'inference') add('Inference', '/factory/inference');
     else if (b === 'pipelines') add('Pipelines', '/factory/pipelines');
@@ -380,7 +381,7 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
         else if (d === 'giants') add('Shoulders of giants', '/factory/models/ned-kelly/giants');
       }
     }
-    else add('Run locally', '/factory');
+    else add('Models', '/factory');
     return out;
   }
 

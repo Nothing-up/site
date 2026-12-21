@@ -22,9 +22,9 @@ describe('NedKellyGiants ("Standing on the Shoulders of Giants")', () => {
   it('switches stages and filters library items by search and licence', () => {
     render(<NedKellyGiants />);
 
-    // Switch to Stage 6 (SimPO) and verify Anthropic HH-RLHF & MIT licence appear
+    // Switch to Stage 6 (SimPO v5) and verify Anthropic HH-RLHF & MIT licence appear
     fireEvent.click(screen.getByRole('tab', { name: /Stage 6/i }));
-    expect(screen.getByText(/Stage 6 · SimPO Preference Tuning/i)).toBeTruthy();
+    expect(screen.getByText(/Stage 6 · SimPO v5 Preference Tuning/i)).toBeTruthy();
     expect(screen.getByText(/Anthropic HH-RLHF/i)).toBeTruthy();
 
     // Filter by search
@@ -33,10 +33,10 @@ describe('NedKellyGiants ("Standing on the Shoulders of Giants")', () => {
     expect(screen.getByText(/UltraFeedback Binarized/i)).toBeTruthy();
     expect(screen.queryByText(/Anthropic HH-RLHF/i)).toBeNull();
 
-    // Clear filters & switch to Stage 7 (RLVR)
+    // Clear filters & switch to Stage 7 (RLVR v4)
     fireEvent.click(screen.getByRole('button', { name: /Clear filters/i }));
     fireEvent.click(screen.getByRole('tab', { name: /Stage 7/i }));
-    expect(screen.getByText(/Stage 7 · Dr. GRPO RLVR Drills/i)).toBeTruthy();
+    expect(screen.getByText(/Stage 7 · Dr. GRPO RLVR v4 All-8/i)).toBeTruthy();
     expect(screen.getByText(/BigCode SC2/i)).toBeTruthy();
   });
 

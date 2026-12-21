@@ -14,11 +14,11 @@ const { current } = Astro.props;
 const MODELS = {
   id: 'models' as const,
   label: 'Models',
-  href: '/factory/models',
+  href: '/factory',
   summary: 'What the Factory has built: how each model was designed, trained and tested, starting with the Ned Kelly 100M flagship.',
   built: true,
 };
-const base = factoryModes();
+const base = factoryModes().map((m) => (m.id === 'local' ? { ...m, href: '/factory/local' } : m));
 const primary = base.filter((m) => !m.utility);
 const utility = base.filter((m) => m.utility);
 const scratch = primary.find((m) => m.id === 'scratch');

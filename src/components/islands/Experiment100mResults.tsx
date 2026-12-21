@@ -504,8 +504,8 @@ function Experiment100mResultsView({ DATA }: { DATA: Experiment100mPayload }) {
             <span className="v">Identical 2B tokens · same order</span>
           </div>
           <div className="e100-proto-pill">
-            <span className="k">Current plan</span>
-            <span className="v">Charter v6 · 10B → 40B slope</span>
+            <span className="k">Where it led</span>
+            <span className="v">Charter v9 · 40B Stage 1 done · Stage 3 sailing</span>
           </div>
         </div>
       </header>
@@ -532,10 +532,12 @@ function Experiment100mResultsView({ DATA }: { DATA: Experiment100mPayload }) {
             simpler one.
           </li>
           <li>
-            <strong>3. Learning speed (Charter v6):</strong> At 10B tokens we raced full speed against half speed. Half
-            speed had a modest edge (2.9% less error on tools, 0.7% on text—within our 1% single-run tie rule on text).
-            Ned Kelly continues from her clean <strong>10B averaged checkpoint</strong> on a downward slope (
-            <code>0.000784 → 0.00040</code>) to 40B tokens.
+            <strong>3. Learning speed → Stage 1 completed (40.0B):</strong> At 10B tokens we raced full speed against
+            half speed. Half speed had a modest edge (2.9% less error on tools, 0.7% on text—within our 1% single-run
+            tie rule on text). Ned Kelly sailed from her clean <strong>10B averaged checkpoint</strong> on a downward
+            slope (<code>0.000784 → 0.00040</code>) to finish <strong>40.0B Stage 1 tokens</strong> (
+            <code>d4243f9f@114441</code>) on 21 Dec 2026 and is now actively running{' '}
+            <strong>Charter v9 Stage 3</strong> (17B boosted 4K mid-train, <code>d4d37ec6</code>).
           </li>
         </ul>
 
@@ -708,11 +710,13 @@ function Experiment100mResultsView({ DATA }: { DATA: Experiment100mPayload }) {
 
           {followup.decision_point && (
             <div className="e100-takeaway">
-              <strong>What we decided for Charter v6:</strong> Half speed edged out full speed on tool questions (2.9%
-              less error) and by 0.7% on unseen text (inside our 1% tie rule). That tells us full speed isn’t broken,
-              just noisy. So Ned Kelly resumes from her clean <strong>10B averaged checkpoint</strong> on a smooth
-              downward slope (<code>0.000784 → 0.00040</code>) to 40B tokens, then hands that calmer rate directly into
-              Stage 2.
+              <strong>What we decided (and what happened next):</strong> Half speed edged out full speed on tool
+              questions (2.9% less error) and by 0.7% on unseen text (inside our 1% tie rule). That told us full speed
+              wasn’t broken, just noisy. Ned Kelly resumed from her clean <strong>10B averaged checkpoint</strong> on a
+              smooth downward slope (<code>0.000784 → 0.00040</code>), completed Stage 1, and handed that calm averaged
+              checkpoint directly into <strong>Charter v9 Stage 3</strong> (17B 4K boosted mid-training,{' '}
+              <code>d4d37ec6</code> — already sailing past 42.07B / 65B tokens with Stage 3 <code>@2176</code> EMA at{' '}
+              <strong>54.0% When2Call #1</strong> and a new-best <strong>0.0575 bpb</strong> on tool answers).
             </div>
           )}
         </section>
@@ -1022,14 +1026,21 @@ function Experiment100mResultsView({ DATA }: { DATA: Experiment100mPayload }) {
 
       {/* Next Actions */}
       <footer className="e100-prov">
-        <h3>Read the full blueprint or run your own test</h3>
+        <h3>Read the full blueprint, inspect Stage 3 scores, or run your own test</h3>
         <p className="e100-since-note">
-          Everything we learned here feeds straight into Charter v6 for Ned Kelly 100M—and you can run the exact same
-          kind of capped practice race for your own model in The Factory.
+          Everything we learned here powers Charter v9 (Stage 3 4K boosted mid-train sailing now, followed by 8K QAT
+          cooldown, SFT v6, SimPO v5, and Dr. GRPO v4 All-8)—and you can run the exact same kind of capped practice race
+          for your own model in The Factory.
         </p>
         <div className="e100-actions">
           <a href="/factory/models/ned-kelly" className="e100-btn primary">
-            Read Ned Kelly’s full spec →
+            Read Ned Kelly’s Charter v9 spec →
+          </a>
+          <a href="/factory/models/ned-kelly/testing" className="e100-btn">
+            See live Stage 3 scores →
+          </a>
+          <a href="/factory/models/ned-kelly/giants" className="e100-btn">
+            Standing on the shoulders of giants →
           </a>
           <a href="/factory/scratch#screen" className="e100-btn">
             Run your own bake-off →

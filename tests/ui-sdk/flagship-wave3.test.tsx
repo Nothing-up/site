@@ -264,7 +264,7 @@ describe('Wave-3: NedKellyLiveStatus hydration & Ten-Lantern dashboard', () => {
       render(<NedKellyLiveStatus initial={ssrFallback} />);
     });
     expect(screen.getByText(/Ned Kelly 100M/)).toBeTruthy();
-    expect(screen.getByText(/Stage 4 v2 ready/)).toBeTruthy();
+    expect(screen.getByText(/Stage 1 done \(40\.0B\) · Stage 3 sailing/)).toBeTruthy();
     expect(screen.getByText(/0 of 10 checks green/)).toBeTruthy();
   });
 });

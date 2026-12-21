@@ -1,14 +1,15 @@
 ---
 // The Factory's default landing route (/factory):
-// Run Locally — Mac (MLX), Windows (CUDA), or Terminal UI (`thorp tui`) for $0, plus direct access to Cloud GPU runs.
+// Defaults directly onto the Models tab (starting with Ned Kelly 100M); Run Locally lives at /factory/local.
 import Layout from '../../layouts/Layout.astro';
-import '@/styles/training.css';
 import FactoryModes from '../../components/FactoryModes.astro';
-import { LocalFactory } from '@nothingup/factory-ui';
+import FactoryModelsView from '../../components/FactoryModelsView.astro';
 ---
-<Layout carved title="Run Locally — The Factory — Nothing Up">
-  <FactoryModes current="local" />
-  <main id="main-content">
-    <LocalFactory client:load />
-  </main>
+<Layout
+  carved
+  title="Models — The Factory — Nothing Up"
+  description="What the Nothing Up Factory has built: Ned Kelly 100M (Charter v9, Stage 3 4K boosted mid-train sailing past 42.07B / 65B), open bake-off lab notebook, Stage 3 benchmarks, and full dataset provenance."
+>
+  <FactoryModes current="models" />
+  <FactoryModelsView />
 </Layout>

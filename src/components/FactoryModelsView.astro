@@ -1,0 +1,97 @@
+---
+// Shared Models view rendered on both /factory (default Factory landing) and /factory/models.
+const models = [
+  {
+    name: 'Ned Kelly 100M',
+    href: '/factory/models/ned-kelly',
+    image: '/field-notes/ned-kelly-100m/01-hero-pocket-operator.webp',
+    status: 'Charter v9 · Stage 3 (4K boosted) sailing · 42.07B+ / 65B',
+    blurb:
+      'The flagship: a 103.1M-parameter 4:1 Gated DeltaNet + NoPE MCP tool caller trained on 65B commercial-clean tokens (~60–65 MB at 4-bit). Latest Stage 3 @2176 EMA: When2Call 54.0% (#1 / 54), RULER 100%, WinoGrande 59.0% (#2 sub-400M), and 988-Tool answers 0.0575 bpb.',
+    links: [
+      { label: 'The spec', href: '/factory/models/ned-kelly' },
+      { label: 'The bake-off', href: '/factory/models/ned-kelly/bake-off' },
+      { label: 'Stage 3 Testing', href: '/factory/models/ned-kelly/testing' },
+      { label: 'Shoulders of giants', href: '/factory/models/ned-kelly/giants' },
+    ],
+  },
+];
+---
+
+<main id="main-content" class="fm-page">
+  <h1>Models</h1>
+  <p class="fm-lede">What the Factory has built: how each model was designed, trained, audited, and tested.</p>
+  <div class="fm-grid">
+    {models.map((m) => (
+      <article class="fm-card">
+        <a class="fm-card-hero" href={m.href}>
+          <img src={m.image} alt="" width="1600" height="900" decoding="async" />
+          <div class="fm-body">
+            <span class="fm-status">{m.status}</span>
+            <strong>{m.name}</strong>
+            <p>{m.blurb}</p>
+          </div>
+        </a>
+        <nav class="fm-card-tabs" aria-label={`${m.name} sections`}>
+          {m.links.map((l) => (
+            <a class="fm-tab-link" href={l.href}>{l.label} →</a>
+          ))}
+        </nav>
+      </article>
+    ))}
+  </div>
+</main>
+
+<style>
+  .fm-page { max-width: 1060px; margin: 0 auto; padding: 28px 18px 56px; color: #e8dcc4; }
+  .fm-page h1 { margin: 0 0 6px; font-size: 28px; color: #fff8ec; }
+  .fm-lede { margin: 0 0 22px; color: #a8977a; }
+  .fm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 18px; }
+  .fm-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(201, 162, 74, 0.28);
+    background: rgba(11, 10, 9, 0.6);
+    transition: border-color 0.15s ease;
+  }
+  .fm-card:hover { border-color: #c9a24a; }
+  .fm-card-hero {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+  }
+  .fm-card img { width: 100%; height: auto; display: block; }
+  .fm-body { padding: 14px 16px 14px; display: flex; flex-direction: column; gap: 4px; }
+  .fm-body strong { font-size: 19px; color: #fff8ec; }
+  .fm-body p { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: #cbbd9f; }
+  .fm-status {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #c9a24a;
+  }
+  .fm-card-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 16px 16px;
+    border-top: 1px solid rgba(201, 162, 74, 0.16);
+  }
+  .fm-tab-link {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    color: #e8dcc4;
+    padding: 4px 9px;
+    border: 1px solid rgba(201, 162, 74, 0.3);
+    background: rgba(201, 162, 74, 0.06);
+  }
+  .fm-tab-link:hover {
+    border-color: #c9a24a;
+    color: #fff8ec;
+    background: rgba(201, 162, 74, 0.15);
+  }
+</style>

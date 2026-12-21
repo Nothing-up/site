@@ -19,55 +19,133 @@ type CategoryFilter =
 const GH_EVAL_BASE = 'https://github.com/Nothing-up/engine/blob/main/src/nothingup/eval';
 const GH_EVAL_DIR = 'https://github.com/Nothing-up/engine/tree/main/src/nothingup/eval';
 
-interface NedMidVoyage {
+interface NedStage3Reading {
   value: number;
   label: string;
   checkpointTag: string;
   note: string;
-  format: 'pct' | 'gain';
+  format: 'pct' | 'gain' | 'index';
 }
 
-const NED_MIDVOYAGE: Record<string, NedMidVoyage> = {
+// Verified Charter v9 Stage 3 4K Boosted Mid-Train EMA (d4d37ec6@2176, SHA-256 e5f6a5799d, 41.14B total tokens)
+const NED_STAGE3: Record<string, NedStage3Reading> = {
   when2call: {
-    value: 0.535,
-    label: '53.50% (12B Base) · 52.25% (12B SFT v1)',
-    checkpointTag: '12B base',
-    note: 'Ranked #1 out of all scored models. Honest caveat: raw 26.92B base weights over-bet on calling tools (90.5%), pulling raw base accuracy to 46.0% — SFT v3 (40.5% direct-answer restraint) and SimPO v2 directly calibrate this.',
+    value: 0.54,
+    label: '54.00% (Stage 3 @2176 EMA, n=100)',
+    checkpointTag: 'S3 @2176 EMA',
+    note: 'Ranked #1 / 54 across all scored models on our live board (and #1 / 22 sub-400M), beating post-trained Liquid AI LFM2.5-350M-Instruct (29.89%) by +24.11 pts with zero SFT or RLVR.',
     format: 'pct',
   },
-  blimp: {
-    value: 0.783,
-    label: '78.30% (26.92B Base · macro 79.98%)',
-    checkpointTag: '26.9B base',
-    note: 'Pure Stage 1 pre-training with zero SFT already overtakes Google Gemma-3-270M instruct (78.24%), LFM2.5-350M (75.87%), SmolLM2-360M (75.54%), SmolLM2-135M (73.23%), IBM Granite-4.0-1B (59.81%), and Hugging Face SmolLM3-3B (69.37%).',
+  ruler: {
+    value: 1.0,
+    label: '100.0% (Stage 3 @2176 EMA, n=100)',
+    checkpointTag: 'S3 @2176 EMA',
+    note: 'Perfect 100% multi-needle retrieval in Stage 3 4K mid-training (tied #1 / 54 overall & #1 / 22 sub-400M), matching LFM2.5-350M-Instruct.',
     format: 'pct',
   },
-  'niah-bpb': {
-    value: 3.0747,
-    label: '+3.07 gain (12B SFT v1) · 0.4499 bpb (26.92B)',
-    checkpointTag: '12B sft-v1',
-    note: '103.0% retention (zero decay from 512 to 1,856 tokens) inside a 42.7 MB 8k working-memory footprint. Ahead of SmolLM2-135M (+3.02), olmicro-275M (+2.95), OLMo-1B (+2.94), olmicro-2.7B (+2.83), and Gemma-2-2B (+2.33).',
-    format: 'gain',
+  winogrande: {
+    value: 0.59,
+    label: '59.00% (Stage 3 @2176 EMA, n=100)',
+    checkpointTag: 'S3 @2176 EMA',
+    note: 'Ranked #2 / 22 sub-400M (#19 / 54 overall), beating LFM2.5-350M-Instruct (56.80%) by +2.20 pts.',
+    format: 'pct',
   },
-  'arc-ai2-easy': {
-    value: 0.4175,
-    label: '41.75% (26.92B Base) · 40.87% (12B SFT v1)',
-    checkpointTag: '26.9B base',
-    note: 'At 41% of Stage 1, overtakes Falcon-H1-Tiny-90M instruct (41.33%), Alibaba MNN-Pocket-0.3B (39.56%), Pythia-160M (38.85%), IBM Granite-4.0-350M (36.32%), MobileLLM-R1-140M (34.22%), LFM2.5-350M (32.49%), and Tencent Hunyuan-0.5B (29.97%).',
+  lambada: {
+    value: 0.41,
+    label: '41.00% (Stage 3 @2176 EMA, n=100)',
+    checkpointTag: 'S3 @2176 EMA',
+    note: 'Ranked #4 / 22 sub-400M (#29 / 54 overall), beating LFM2.5-350M-Instruct (29.60%) by +11.40 pts on long-range final-word story prediction.',
     format: 'pct',
   },
   'arc-ai2-challenge': {
-    value: 0.2491,
-    label: '24.91% (26.92B Base) · 24.15% (12B Base)',
-    checkpointTag: '26.9B base',
-    note: 'Already overtakes Falcon-H1-Tiny-90M instruct (24.83%) & tool-calling (24.66%), LFM2.5-350M (23.63%), Google Gemma-2-2B (23.29%, 19× larger), MobileLLM-R1-140M (22.95%), and Hunyuan-0.5B (22.78%).',
+    value: 0.29,
+    label: '29.00% (Stage 3 @2176 EMA, n=100)',
+    checkpointTag: 'S3 @2176 EMA',
+    note: 'Ranked #5 / 22 sub-400M (#29 / 54 overall), beating LFM2.5-350M-Instruct (23.63%) by +5.37 pts and ahead of Gemma-2-2B (23.29%, 19× larger).',
     format: 'pct',
   },
   bfcl: {
-    value: 0.15,
-    label: '15.0% (12B SFT v1 · 90% irrelevance)',
-    checkpointTag: '12B sft-v1',
-    note: 'SFT v1 opened a tool call on 90–95% of prompts and hit 90% irrelevance accuracy, but scored 0% on call parsing purely because bfcl.py expected Python-style fn(arg=val) while SFT v1 emitted canonical JSON. On our 988-tool JSON exam, the exact same checkpoint scored 88.70%.',
+    value: 0.1875,
+    label: '18.75% (Stage 3 @2176 EMA, n=96)',
+    checkpointTag: 'S3 @2176 EMA',
+    note: 'Ranked #5 / 22 sub-400M (#12 / 54 overall), beating post-trained LFM2.5-350M-Instruct (16.67%) by +2.08 pts before SFT v6, SimPO v5, or Dr. GRPO v4.',
+    format: 'pct',
+  },
+  'cruxeval-o': {
+    value: 0.12,
+    label: '12.00% (Stage 3 @2176 EMA, n=100)',
+    checkpointTag: 'S3 @2176 EMA',
+    note: 'Ranked #5 / 22 sub-400M (#27 / 54 overall) on Python execution-trace prediction, beating LFM2.5-350M-Instruct (10.00%) by +2.00 pts.',
+    format: 'pct',
+  },
+  blimp: {
+    value: 0.780597,
+    label: '78.06% (Stage 3 @2176 EMA, n=1,340)',
+    checkpointTag: 'S3 @2176 EMA',
+    note: 'Ranked #7 / 22 sub-400M (#25 / 54 overall), beating LFM2.5-350M-Instruct (75.87%, +2.19 pts), SmolLM2-360M (75.54%), SmolLM2-135M (73.23%), and SmolLM3-3B (69.37%).',
+    format: 'pct',
+  },
+  'arc-ai2-easy': {
+    value: 0.4,
+    label: '40.00% (Stage 3 @2176 EMA, n=100)',
+    checkpointTag: 'S3 @2176 EMA',
+    note: 'Ranked #11 / 22 sub-400M, beating LFM2.5-350M-Instruct (32.49%) by +7.51 pts, plus Granite-4.0-350M (36.32%), MobileLLM-R1-140M (34.22%), and Hunyuan-0.5B (29.97%).',
+    format: 'pct',
+  },
+  sciq: {
+    value: 0.76,
+    label: '76.00% (Stage 3 @2176 EMA, n=100)',
+    checkpointTag: 'S3 @2176 EMA',
+    note: 'Ranked #12 / 22 sub-400M on crowd-sourced science QA (LFM2.5-350M-Instruct: 84.40%).',
+    format: 'pct',
+  },
+  'lm-eval-boolq': {
+    value: 0.52,
+    label: '52.00% (Stage 3 @2176 EMA, n=100)',
+    checkpointTag: 'S3 @2176 EMA',
+    note: 'Early 4K mid-train reading comprehension (LFM2.5-350M-Instruct: 62.00%).',
+    format: 'pct',
+  },
+  'lm-eval-hellaswag': {
+    value: 0.33,
+    label: '33.00% (Stage 3 @2176 EMA, n=100)',
+    checkpointTag: 'S3 @2176 EMA',
+    note: 'Pure base commonsense continuation (LFM2.5-350M-Instruct: 42.40%, 3.4× larger).',
+    format: 'pct',
+  },
+  piqa: {
+    value: 0.59,
+    label: '59.00% (Stage 3 @2176 EMA, n=100)',
+    checkpointTag: 'S3 @2176 EMA',
+    note: 'Pure base physical intuition (LFM2.5-350M-Instruct: 71.60%, 3.4× larger).',
+    format: 'pct',
+  },
+  'gpqa-diamond': {
+    value: 0.2,
+    label: '20.00% (Stage 3 @2176 EMA, n=100)',
+    checkpointTag: 'S3 @2176 EMA',
+    note: 'PhD-level STEM multiple-choice at 103M base scale (LFM2.5-350M-Instruct: 26.77%; 4-choice chance is 25%).',
+    format: 'pct',
+  },
+  'truthfulqa-mc2': {
+    value: 0.34537,
+    label: '34.54% (Stage 3 @2176 EMA, n=100)',
+    checkpointTag: 'S3 @2176 EMA',
+    note: 'Pre-alignment base truthfulness (LFM2.5-350M-Instruct: 40.33%); calibrated in Charter v9 Stage 5 SFT v6 & Stage 6 SimPO v5.',
+    format: 'pct',
+  },
+  'lm-eval-mmlu': {
+    value: 0.23,
+    label: '23.00% (Stage 3 @2176 EMA, n=100)',
+    checkpointTag: 'S3 @2176 EMA',
+    note: 'Within 3.0 pts of LFM2.5-350M-Instruct (26.00%) early in Stage 3; textbook booster runs across the full 17B 4K + 8B 8K legs.',
+    format: 'pct',
+  },
+  openbookqa: {
+    value: 0.24,
+    label: '24.00% (Stage 3 @2176 EMA, n=100)',
+    checkpointTag: 'S3 @2176 EMA',
+    note: 'Early Stage 3 science commonsense (LFM2.5-350M-Instruct: 35.20%); targeted by Cosmopedia & OpenStax in Stages 3–4.',
     format: 'pct',
   },
 };
@@ -252,7 +330,7 @@ const CORE_GITHUB_LINKS = [
 
 const CATEGORY_FILTERS: { key: CategoryFilter; label: string }[] = [
   { key: 'all', label: 'All 37 Industry Standards' },
-  { key: 'scored', label: 'Scored Mid-Voyage (5 + NIAH)' },
+  { key: 'scored', label: 'Scored in Stage 3 (17)' },
   { key: 'tool_calling', label: 'Tool Calling' },
   { key: 'restraint', label: 'Restraint' },
   { key: 'reasoning', label: 'Reasoning & Maths' },
@@ -263,116 +341,161 @@ const CATEGORY_FILTERS: { key: CategoryFilter; label: string }[] = [
   { key: 'safety', label: 'Safety (AA)' },
 ];
 
-const PROGRESSION_ROWS = [
-  {
-    test: '988-Tool text BPB',
-    plain: 'Unseen prose & code prediction error (lower is better)',
-    c12b: '0.8892',
-    c12sft: '0.8949',
-    c27b: '0.8706 (−2.1%)',
-    rankAll: 'Internal exam',
-    rankSub: '—',
-    target65b: '≤ 0.855',
-  },
+const STAGE3_SCORECARD_ROWS = [
   {
     test: '988-Tool answers BPB',
-    plain: 'Tool-call argument prediction error (lower is better)',
-    c12b: '0.0697',
-    c12sft: '0.0552',
-    c27b: '0.0630 (−9.6%)',
-    rankAll: 'Internal exam',
-    rankSub: '—',
+    plain: 'Tool-call argument prediction error (lower is better · new record best)',
+    s3: '0.0575 bpb',
+    lfm350: 'Internal exam',
+    delta: '—',
+    rank: 'Internal exam',
     target65b: '≤ 0.045',
   },
   {
-    test: '988-Tool tool_choice',
-    plain: 'Picking the right tool out of a live menu (higher is better)',
-    c12b: '77.59%',
-    c12sft: '88.70%',
-    c27b: '81.73% (+4.1 pts)',
-    rankAll: 'Internal exam',
-    rankSub: '—',
-    target65b: '92%+',
+    test: '988-Tool tools / text BPB',
+    plain: 'Tool schema & unseen prose prediction error (lower is better)',
+    s3: '0.2544 / 0.8659',
+    lfm350: 'Internal exam',
+    delta: '—',
+    rank: 'Internal exam',
+    target65b: '≤ 0.24 / ≤ 0.85',
   },
   {
     test: 'When2Call',
-    plain: 'Knowing when to call a tool vs. answer directly',
-    c12b: '53.50%',
-    c12sft: '52.25%',
-    c27b: '46.00%*',
-    rankAll: '#1 / 63',
-    rankSub: '#1 / 31',
+    plain: 'Knowing when to call a tool vs. answer directly (n=100)',
+    s3: '54.00%',
+    lfm350: '29.89%',
+    delta: '+24.11 pts',
+    rank: '#1 / 22 (#1 / 54)',
     target65b: '60–70% calibrated',
   },
   {
-    test: 'BLiMP (67,000 pairs)',
-    plain: 'English grammar & linguistic judgment',
-    c12b: '77.56%',
-    c12sft: '76.92%',
-    c27b: '78.30%',
-    rankAll: '#23 / 58',
-    rankSub: '#6 / 26',
+    test: 'RULER (Needle Retrieval)',
+    plain: 'Multi-needle context retrieval (n=100)',
+    s3: '100.00%',
+    lfm350: '100.00%',
+    delta: 'Tie',
+    rank: '#1 / 22 (#1 / 54)',
+    target65b: '100% @ 8k',
+  },
+  {
+    test: 'WinoGrande',
+    plain: 'Commonsense pronoun resolution (n=100)',
+    s3: '59.00%',
+    lfm350: '56.80%',
+    delta: '+2.20 pts',
+    rank: '#2 / 22 (#19 / 54)',
+    target65b: '62%+',
+  },
+  {
+    test: 'LAMBADA',
+    plain: 'Long-range story final-word prediction (n=100)',
+    s3: '41.00%',
+    lfm350: '29.60%',
+    delta: '+11.40 pts',
+    rank: '#4 / 22 (#29 / 54)',
+    target65b: '48%+',
+  },
+  {
+    test: 'ARC-Challenge',
+    plain: 'Harder multi-step science reasoning (n=100)',
+    s3: '29.00%',
+    lfm350: '23.63%',
+    delta: '+5.37 pts',
+    rank: '#5 / 22 (#29 / 54)',
+    target65b: '32–35%',
+  },
+  {
+    test: 'BFCL Single-Turn',
+    plain: 'Single-turn function calling & irrelevance (n=96)',
+    s3: '18.75%',
+    lfm350: '16.67%',
+    delta: '+2.08 pts',
+    rank: '#5 / 22 (#12 / 54)',
+    target65b: '55–72%+ post-SFT',
+  },
+  {
+    test: 'CRUXEval-O',
+    plain: 'Python function output prediction (n=100)',
+    s3: '12.00%',
+    lfm350: '10.00%',
+    delta: '+2.00 pts',
+    rank: '#5 / 22 (#27 / 54)',
+    target65b: '20%+',
+  },
+  {
+    test: 'BLiMP Grammar',
+    plain: 'English grammar & syntax minimal pairs (n=1,340)',
+    s3: '78.06%',
+    lfm350: '75.87%',
+    delta: '+2.19 pts',
+    rank: '#7 / 22 (#25 / 54)',
     target65b: '80–82%',
   },
   {
-    test: 'NIAH-BPB (2k ctx)',
-    plain: 'Needle-in-a-haystack memory gain (bpb_1856 −14.6% at 26.9B)',
-    c12b: '+3.01',
-    c12sft: '+3.07',
-    c27b: '0.4499 bpb',
-    rankAll: '#31 / 49',
-    rankSub: '#9 / 19',
-    target65b: '+3.8 to +4.5',
-  },
-  {
-    test: 'ARC-Easy (2,376 Qs)',
-    plain: 'Primary & high-school science QA',
-    c12b: '40.11%',
-    c12sft: '40.87%',
-    c27b: '41.75%',
-    rankAll: '#37 / 59',
-    rankSub: '#10 / 27',
+    test: 'ARC-Easy',
+    plain: 'Primary & high-school science QA (n=100)',
+    s3: '40.00%',
+    lfm350: '32.49%',
+    delta: '+7.51 pts',
+    rank: '#11 / 22 (#39 / 54)',
     target65b: '50–55%',
   },
   {
-    test: 'ARC-Challenge (1,172 Qs)',
-    plain: 'Harder multi-step science reasoning',
-    c12b: '24.15%',
-    c12sft: '24.15%',
-    c27b: '24.91%',
-    rankAll: '#40 / 59',
-    rankSub: '#12 / 27',
-    target65b: '28–33%',
+    test: 'MMLU-Pro',
+    plain: '10-choice graduate & reasoning exam (n=100)',
+    s3: '19.00%',
+    lfm350: '20.00%',
+    delta: '−1.00 pts',
+    rank: 'Extended suite',
+    target65b: '25%+',
   },
   {
-    test: 'BFCL single-turn',
-    plain: 'Single-turn function call accuracy (syntax alignment pending)',
-    c12b: '5.0%',
-    c12sft: '15.0%*',
-    c27b: 'pending SFT',
-    rankAll: '#50 / 58',
-    rankSub: '#25 / 26',
-    target65b: '45–65%',
+    test: 'SciQ / PIQA / BoolQ',
+    plain: 'Science QA, physical intuition & passage comprehension (n=100 each)',
+    s3: '76.0% / 59.0% / 52.0%',
+    lfm350: '84.4% / 71.6% / 62.0%',
+    delta: '−8.4 / −12.6 / −10.0',
+    rank: '#12 / #18 / #13 sub-400M',
+    target65b: '84% / 68% / 62%',
+  },
+  {
+    test: 'HellaSwag / MMLU / OBQA / TQA / GPQA',
+    plain: 'General world knowledge & commonsense (n=100 each · pre-SFT base)',
+    s3: '33% / 23% / 24% / 34.5% / 20%',
+    lfm350: '42.4% / 26% / 35.2% / 40.3% / 26.8%',
+    delta: 'Base pre-SFT',
+    rank: 'On live board below',
+    target65b: 'Ramps in S3–S7',
   },
 ];
 
 const SCALE_COMPARISONS = [
   {
-    model: 'Ned Kelly 100M (current)',
+    model: 'Ned Kelly 100M (Stage 3 · 4K Boosted)',
     org: 'Nothing Up (Gold Coast)',
     params: '103M',
-    tokens: '26.9B (41% of 65B)',
+    tokens: '41.14B scored · 42.07B+ live (65B budget)',
     ratio: '1× baseline',
-    status: 'In Stage 1 pre-training · 1 developer · rented GPUs',
+    status: 'Stage 3 sailing (d4d37ec6) · pure base (zero SFT/SimPO/RLVR) · 4× RTX 5090',
     highlight: true,
+  },
+  {
+    model: 'LFM2.5-350M-Instruct',
+    org: 'Liquid AI',
+    params: '350M (3.4×)',
+    tokens: '~2T–10T tokens (post-trained)',
+    ratio: '50×–240× more data',
+    status: 'Stage 3 @2176 leads 8W–1T–9L on 18-task core sweep (When2Call +24.1, LAMBADA +11.4, ARC-E +7.5, ARC-C +5.4, WinoGrande +2.2, BLiMP +2.2, BFCL +2.1, CRUXEval +2.0)',
+    highlight: false,
   },
   {
     model: 'Falcon-H1-Tiny-90M',
     org: 'TII (Abu Dhabi)',
     params: '90M',
     tokens: '~2T+ tokens',
-    ratio: '~75× more data',
-    status: 'Ned leads on When2Call, BLiMP (instruct/tool), ARC-Easy & ARC-Challenge',
+    ratio: '~50× more data',
+    status: 'Ned leads on When2Call, WinoGrande, BLiMP (instruct/tool), and ARC-Challenge',
     highlight: false,
   },
   {
@@ -380,8 +503,8 @@ const SCALE_COMPARISONS = [
     org: 'Hugging Face',
     params: '135M (1.3×)',
     tokens: '2.0T tokens',
-    ratio: '74× more data',
-    status: 'Ned leads on When2Call (+12.5 pts), BLiMP (+5.1 pts), and NIAH-BPB',
+    ratio: '49× more data',
+    status: 'Ned leads on When2Call, WinoGrande, BLiMP (+4.8 pts), ARC-Challenge & BFCL',
     highlight: false,
   },
   {
@@ -389,8 +512,8 @@ const SCALE_COMPARISONS = [
     org: 'Meta',
     params: '140M–360M (up to 3.5×)',
     tokens: '~2T–4T tokens',
-    ratio: '75×–150× more data',
-    status: 'Ned leads on When2Call, BLiMP (+14.1 pts vs 140M), ARC-Easy & ARC-Challenge',
+    ratio: '49×–97× more data',
+    status: 'Ned leads on When2Call, BLiMP (+13.8 pts vs 140M), ARC-Easy & ARC-Challenge',
     highlight: false,
   },
   {
@@ -398,17 +521,8 @@ const SCALE_COMPARISONS = [
     org: 'Google',
     params: '270M (2.6×)',
     tokens: '~6.0T tokens',
-    ratio: '220× more data',
-    status: 'Ned leads on When2Call (+10.1 pts) & BLiMP (78.30% vs 78.24% IT / 76.36% tool)',
-    highlight: false,
-  },
-  {
-    model: 'LFM2.5-350M / Granite-4.0-350M',
-    org: 'Liquid AI / IBM',
-    params: '350M (3.4×)',
-    tokens: 'Trillions of tokens',
-    ratio: '100×+ more data',
-    status: 'Ned leads on When2Call, BLiMP, ARC-Easy, and ARC-Challenge (vs LFM2.5)',
+    ratio: '146× more data',
+    status: 'Ned leads on When2Call (#1 / 54), WinoGrande (#2 sub-400M) & BLiMP (vs tool)',
     highlight: false,
   },
   {
@@ -416,8 +530,8 @@ const SCALE_COMPARISONS = [
     org: 'Google / HF / Microsoft',
     params: '2.0B–3.8B (19×–37×)',
     tokens: '2T–11T tokens',
-    ratio: '75×–400× more data',
-    status: 'Ned leads all on When2Call; beats Gemma-2-2B on NIAH & ARC-C; beats SmolLM3-3B on BLiMP',
+    ratio: '49×–267× more data',
+    status: 'Ned leads all on When2Call (#1 / 54); beats Gemma-2-2B on ARC-C; beats SmolLM3-3B on BLiMP',
     highlight: false,
   },
 ];
@@ -427,10 +541,17 @@ function isIndustryBench(b: FleetBenchmark): boolean {
   return pub !== '' && pub !== 'nothing up' && pub !== 'thorp';
 }
 
+function isNedKellyShip(s: FleetLeaderboardEntry): boolean {
+  if (s.kind !== 'ship') return false;
+  const key = (s.model_key || '').toLowerCase();
+  const name = (s.model_name || '').toLowerCase();
+  return key.includes('ned-kelly') || name.includes('ned kelly');
+}
+
 function fmtScore(val: number, b?: Pick<FleetBenchmark, 'key' | 'primary_metric' | 'better'> | null): string {
   if (!Number.isFinite(val)) return '—';
   if (b?.key === 'niah-bpb' || b?.primary_metric === 'gain') return `+${val.toFixed(2)}`;
-  if (b?.key === 'aa-omniscience' || b?.primary_metric === 'index') return val.toFixed(1);
+  if (b?.key === 'aa-omniscience' || b?.primary_metric === 'index') return val.toFixed(2);
   if (b?.better === 'lower' || b?.primary_metric === 'bpb') return val.toFixed(3);
   if (val > 1.5) return val.toFixed(2);
   return `${(val * 100).toFixed(2)}%`;
@@ -471,7 +592,7 @@ function NedKellyTestingInner() {
 
   const filteredBenches = useMemo(() => {
     if (catFilter === 'scored') {
-      const keys = Object.keys(NED_MIDVOYAGE);
+      const keys = Object.keys(NED_STAGE3);
       return keys
         .map((k) => allBenches.find((b) => b.key === k))
         .filter((b): b is FleetBenchmark => Boolean(b));
@@ -501,13 +622,13 @@ function NedKellyTestingInner() {
     [allBenches, filteredBenches, selectedKey],
   );
 
-  const selectedNed = NED_MIDVOYAGE[selectedBench.key];
+  const selectedNed = NED_STAGE3[selectedBench.key];
   const selectedEval = EVALUATOR_FILE[selectedBench.key];
 
   const liveLadder = useMemo(() => {
     const entries = scoresByBench.get(selectedBench.key) ?? [];
     const outside = entries.filter((s) => s.kind === 'outside');
-    const shipLive = entries.find((s) => s.kind === 'ship');
+    const shipLive = entries.find(isNedKellyShip);
     const lowerBetter = selectedBench.better === 'lower';
 
     const nedVal = shipLive ? Number(shipLive.value) : selectedNed?.value ?? null;
@@ -591,55 +712,57 @@ function NedKellyTestingInner() {
         <div className="e100-eyebrow">
           <span>Ned Kelly 100M · Testing &amp; Methodology</span>
           <span>·</span>
-          <span>37 Industry Standards</span>
+          <span>Charter v9 · Stage 3 4K Boosted Mid-Train</span>
           <span>·</span>
-          <span>26.92B / 65B pre-training budget (41%)</span>
+          <span>41.14B Scored (d4d37ec6@2176) · 42.07B+ / 65B Sailing</span>
         </div>
-        <h1 className="nkt-h1">How we test Ned Kelly — across all 37 industry standards</h1>
+        <h1 className="nkt-h1">How we test Ned Kelly — live Stage 3 scores across 37 standards</h1>
         <p className="nkt-lede">
           Every benchmark score on our <a href="/leaderboard">public leaderboard</a> is produced by our own open-source
           evaluators in{' '}
           <a href={GH_EVAL_DIR} target="_blank" rel="noreferrer">
             <code>Nothing-up/engine</code>
           </a>{' '}
-          — never copied from rival lab blog posts. Below is Ned Kelly’s mid-voyage progression, the complete 37-standard
-          comparison matrix with direct links to each evaluator’s source code, and every honest caveat about where she is
-          still behind.
+          — never copied from rival lab blog posts. Below are Ned Kelly’s latest verified{' '}
+          <strong>Stage 3 4K boosted mid-train</strong> scores (<code>d4d37ec6@2176</code> EMA, SHA-256{' '}
+          <code>e5f6a5799d</code>, 1.14B tokens into the 17B 4K leg; run now past 2.07B / 17B), compared head-to-head
+          against 50+ outside models on the exact same harness.
         </p>
 
         <div className="nkt-kpis">
           <div className="nkt-kpi">
-            <div className="nkt-kpi-val">37</div>
-            <div className="nkt-kpi-lbl">Industry Standards Tracked</div>
-            <div className="nkt-kpi-sub">5 scored mid-voyage (+ NIAH) · 32 queued at 65B docking</div>
+            <div className="nkt-kpi-val">54.00%</div>
+            <div className="nkt-kpi-lbl">When2Call · #1 / 54 All Models</div>
+            <div className="nkt-kpi-sub">Stage 3 @2176 EMA · +24.1 pts ahead of LFM2.5-350M-Instruct</div>
           </div>
           <div className="nkt-kpi">
-            <div className="nkt-kpi-val">#1 / 63</div>
-            <div className="nkt-kpi-lbl">When2Call Tool Restraint</div>
-            <div className="nkt-kpi-sub">53.50% at 12B base · #1 of 31 sub-400M</div>
+            <div className="nkt-kpi-val">0.0575 bpb</div>
+            <div className="nkt-kpi-lbl">988-Tool Answers (New Best)</div>
+            <div className="nkt-kpi-sub">Stage 3 @2176 EMA · tools 0.2544 bpb · english 0.8953 bpb</div>
           </div>
           <div className="nkt-kpi">
-            <div className="nkt-kpi-val">#6 / 26</div>
-            <div className="nkt-kpi-lbl">BLiMP Grammar (sub-400M)</div>
-            <div className="nkt-kpi-sub">78.30% on 67,000 pairs · zero SFT</div>
+            <div className="nkt-kpi-val">#1 · #2 · #4</div>
+            <div className="nkt-kpi-lbl">Sub-400M Live Board Ranks</div>
+            <div className="nkt-kpi-sub">#1 RULER (100%) · #2 WinoGrande (59%) · #4 LAMBADA (41%) · #5 ARC-C/BFCL/CRUX</div>
           </div>
           <div className="nkt-kpi">
-            <div className="nkt-kpi-val">75×–220×</div>
-            <div className="nkt-kpi-lbl">Less Training Data</div>
-            <div className="nkt-kpi-sub">26.9B tokens vs. 2T–6T corporate peers</div>
+            <div className="nkt-kpi-val">8W–1T–9L</div>
+            <div className="nkt-kpi-lbl">Stage 3 Core 18 vs. LFM2.5-350M</div>
+            <div className="nkt-kpi-sub">103M pure base (41.1B) vs. 3.4×-larger post-trained Instruct (2T–10T)</div>
           </div>
         </div>
       </header>
 
-      {/* SECTION 1: PROGRESSION SCORECARD */}
+      {/* SECTION 1: STAGE 3 SCORECARD */}
       <section className="nkt-section">
         <div className="nkt-sec-head">
-          <span className="nkt-kicker">01 · Mid-Voyage Scorecard</span>
-          <h2>12.0B → 26.92B Progression (and 65B Targets)</h2>
+          <span className="nkt-kicker">01 · Latest Stage 3 Scorecard (21 Dec 2026)</span>
+          <h2>Stage 3 4K Boosted Mid-Train — d4d37ec6@2176 EMA (41.14B Total Tokens)</h2>
           <p>
-            Tracked across three verified checkpoints: <strong>12.0B Base EMA</strong> (<code>d4243f9f@7600</code>, 18%
-            of budget), <strong>12.15B SFT Preview v1</strong> (<code>add2d620@1183</code>, early INT4 QAT preview),
-            and <strong>26.92B Base EMA</strong> (<code>d4243f9f@64528</code>, 41% of budget, pure Stage 1).
+            First mid-train checkpoint from <strong>Charter v9 Stage 3</strong> (<code>d4d37ec6</code>, 55% Stage 2 +
+            30% <code>anneal-booster-4k-v1</code> + 15% Stage 1 2K replay, 4× RTX 5090 — now sailing past 42.07B / 65B
+            total tokens). All 18 core benchmarks + the 988-Tool exam were scored on EMA weights (SHA-256{' '}
+            <code>e5f6a5799d</code>) with zero post-training yet.
           </p>
         </div>
 
@@ -648,26 +771,24 @@ function NedKellyTestingInner() {
             <thead>
               <tr>
                 <th>Benchmark</th>
-                <th>12B Base EMA</th>
-                <th>12B SFT v1</th>
-                <th className="nkt-col-hi">26.92B Base EMA</th>
-                <th>Best Rank (All)</th>
-                <th>Sub-400M Rank</th>
+                <th className="nkt-col-hi">Stage 3 @2176 EMA</th>
+                <th>LFM2.5-350M-IT</th>
+                <th>vs. LFM2.5-350M</th>
+                <th>Live Board Rank</th>
                 <th>65B + Post-Train Target</th>
               </tr>
             </thead>
             <tbody>
-              {PROGRESSION_ROWS.map((row) => (
+              {STAGE3_SCORECARD_ROWS.map((row) => (
                 <tr key={row.test}>
                   <td>
                     <div className="nkt-td-title">{row.test}</div>
                     <div className="nkt-td-sub">{row.plain}</div>
                   </td>
-                  <td className="nkt-num">{row.c12b}</td>
-                  <td className="nkt-num">{row.c12sft}</td>
-                  <td className="nkt-num nkt-col-hi">{row.c27b}</td>
-                  <td className="nkt-num">{row.rankAll}</td>
-                  <td className="nkt-num">{row.rankSub}</td>
+                  <td className="nkt-num nkt-col-hi">{row.s3}</td>
+                  <td className="nkt-num">{row.lfm350}</td>
+                  <td className="nkt-num">{row.delta}</td>
+                  <td className="nkt-num">{row.rank}</td>
                   <td className="nkt-num nkt-target">{row.target65b}</td>
                 </tr>
               ))}
@@ -675,8 +796,9 @@ function NedKellyTestingInner() {
           </table>
         </div>
         <p className="nkt-footnote">
-          * See <em>Honest Caveats</em> below for why raw 26.92B base over-calls on When2Call (46.0%) and why BFCL
-          single-turn reads 15.0% before JSON/Python parser alignment.
+          Stage 3 @2176 EMA is only 1.14B tokens (6.7%) into the 17B 4K boosted leg, with zero SFT, SimPO, or RLVR yet.
+          Remaining benchmarks (instruction-following, coding execution, BFCL v4 multi-turn, and AA Safety) are scored
+          at Stage 3/4 handoff and 65B docking.
         </p>
       </section>
 
@@ -731,10 +853,10 @@ function NedKellyTestingInner() {
                 filteredBenches.map((b) => {
                   const entries = scoresByBench.get(b.key) ?? [];
                   const outside = entries.filter((s) => s.kind === 'outside');
-                  const shipLive = entries.find((s) => s.kind === 'ship');
+                  const shipLive = entries.find(isNedKellyShip);
                   const sub400Top = outside.find((s) => (s.params_m ?? 99999) <= 400);
                   const allTop = outside[0];
-                  const nedMid = NED_MIDVOYAGE[b.key];
+                  const nedMid = NED_STAGE3[b.key];
                   const evalMeta = EVALUATOR_FILE[b.key];
                   const isSelected = b.key === selectedBench.key;
 
@@ -873,8 +995,9 @@ function NedKellyTestingInner() {
               </>
             ) : (
               <>
-                <strong>Scheduled for 65B docking:</strong> Ned Kelly 100M is currently at 26.92B / 65B Stage 1 tokens.
-                Once her 65B pre-training and SFT/SimPO/RLVR stages complete, she will be run through{' '}
+                <strong>Scheduled for Stage 3 end / 65B docking:</strong> Ned Kelly 100M is currently sailing through
+                Charter v9 Stage 3 (17B 4K boosted mid-training, <code>d4d37ec6</code>, past 42.07B / 65B tokens). Once
+                Stages 3–7 (4K/8K QAT, SFT v6, SimPO v5, and Dr. GRPO v4 All-8) complete, she will be run through{' '}
                 <code>{selectedEval?.file || 'industry_suite.py'}</code> and placed directly onto this ladder alongside
                 the {liveLadder.totalOutside} scored outside models below.
               </>
@@ -949,8 +1072,9 @@ function NedKellyTestingInner() {
           <h2>Tokens, size, and capital efficiency</h2>
           <p>
             Most compact models released by major labs are trained on <strong>2 to 6 trillion tokens</strong> across
-            large GPU clusters. Ned Kelly 100M is sitting at <strong>26.92 billion tokens</strong> — 41% of her own 65B
-            budget, and 75× to 220× less training data.
+            large GPU clusters. Ned Kelly 100M’s latest scored Stage 3 checkpoint sits at{' '}
+            <strong>41.14 billion tokens</strong> (live run already past <strong>42.07B / 65B</strong>) —{' '}
+            <strong>50× to 150× less training data</strong> — with zero post-training yet.
           </p>
         </div>
 
@@ -1017,8 +1141,8 @@ function NedKellyTestingInner() {
             <p>
               Individual training saves bounce around by 2–4 points from step to step. Rather than hunting for a lucky
               checkpoint, we evaluate exponential moving average weights (<code>ema.safetensors</code>) at planned
-              milestones and publish the exact run ID and step number (e.g. <code>d4243f9f@64528</code>) beside every
-              reading.
+              milestones and publish the exact run ID and step number (e.g. Stage 3{' '}
+              <code>d4d37ec6@2176</code>) beside every reading.
             </p>
           </article>
 
@@ -1066,47 +1190,45 @@ function NedKellyTestingInner() {
       <section className="nkt-section">
         <div className="nkt-sec-head">
           <span className="nkt-kicker">05 · Honest Caveats</span>
-          <h2>Where Ned Kelly is still behind — and why</h2>
+          <h2>Where Ned Kelly is still behind at Stage 3 @2176 — and why</h2>
           <p>
-            No model at 41% of pre-training is finished. Publishing the rough edges alongside the wins is how you know
-            the scoreboard is real.
+            Checkpoint <code>d4d37ec6@2176</code> is only 1.14B tokens (6.7%) into Stage 3’s 17B 4K boosted mid-train
+            and has zero SFT, SimPO, or RLVR yet. Publishing the rough edges beside the wins is how you know the
+            scoreboard is real.
           </p>
         </div>
 
         <div className="nkt-caveats">
           <div className="nkt-caveat">
-            <div className="nkt-caveat-tag">BFCL Single-Turn · 15.0% (syntax mismatch)</div>
+            <div className="nkt-caveat-tag">Early 2K → 4K Context Shift &amp; Pre-Alignment Base</div>
             <p>
-              On our 12B SFT preview, Ned Kelly opened a tool call on <strong>90–95%</strong> of prompts and jumped from{' '}
-              <strong>30% to 90%</strong> on irrelevance restraint (knowing when no tool fits). Yet{' '}
-              <code>bfcl/calls</code> scored <code>0%</code> purely because{' '}
-              <a href={`${GH_EVAL_BASE}/benchmarks/bfcl.py`} target="_blank" rel="noreferrer" className="nkt-gh-link">
-                <code>bfcl.py</code> ↗
-              </a>{' '}
-              parses Python-style <code>fn(arg=val)</code> calls while SFT v1 trained canonical JSON{' '}
-              <code>{'{"name":..., "arguments":...}'}</code>. On our own 988-tool JSON exam, that exact same checkpoint
-              scored <strong>88.70%</strong>. Aligning the wire grammar / parser resolves this before final docking.
+              At step 2,176, Ned is freshly adapting to 4,096-token sequences and Charter v9’s boosted 55/30/15 mix
+              (<code>anneal-booster-4k-v1</code>). While <strong>When2Call</strong> jumped to <code>54.0%</code> (#1 /
+              54), <strong>WinoGrande</strong> rose to <code>59.0%</code> (#2 sub-400M), <strong>MMLU-Pro</strong> hit{' '}
+              <code>19.0%</code>, and <strong>988-Tool answers</strong> hit a new best (<code>0.0575 bpb</code>),
+              strict single-turn formatting (<code>BFCL 18.75%</code>) and instruction/coding/multi-turn suites wait for
+              the remaining 15.8B of Stage 3, Stage 4 8K QAT cooldown, and Charter v9 Stages 5–7 (<strong>SFT v6</strong>,{' '}
+              <strong>SimPO v5</strong>, <strong>Dr. GRPO v4 All-8</strong>).
             </p>
           </div>
 
           <div className="nkt-caveat">
-            <div className="nkt-caveat-tag">When2Call · Base over-calling at 26.92B</div>
+            <div className="nkt-caveat-tag">Rapid Mid-Train Sweep Sample Sizes vs. Full 65B Docking</div>
             <p>
-              While 12B Base (<code>53.50%</code>) and 12B SFT v1 (<code>52.25%</code>) sit #1 overall, raw 26.92B base
-              weights currently over-bet on calling tools (<code>90.5%</code>), pulling raw base accuracy down to{' '}
-              <code>46.0%</code>. That is expected for an unaligned tool-heavy pre-training mix: <strong>SFT v3</strong>{' '}
-              (40.5% direct-answer restraint with zero synthetic refusals) and <strong>SimPO v2</strong> are specifically
-              built to calibrate abstention.
+              To score live Stage 3 checkpoints without stalling the 4× RTX 5090 run, the 18-task Stage 3 core sweep
+              uses standardized pilot slices (<code>n=100</code> on ARC/LAMBADA/WinoGrande/MMLU-Pro/GPQA/CRUXEval/RULER/When2Call,{' '}
+              <code>n=1,340</code> on BLiMP, and <code>n=96</code> on BFCL). Full-split evaluations (67,000 BLiMP pairs,
+              all 3,548 ARC questions, IFEval/IFBench, BFCL v4, and AA Safety) run at 65B docking.
             </p>
           </div>
 
           <div className="nkt-caveat">
-            <div className="nkt-caveat-tag">ARC-Easy &amp; ARC-Challenge · Early world knowledge</div>
+            <div className="nkt-caveat-tag">World Knowledge &amp; Commonsense vs. 3.4×–37× Larger Models</div>
             <p>
-              At 103M parameters and 26.92B tokens, general encyclopedic knowledge naturally trails 1B–4B models trained
-              on trillions of tokens (Phi-4-Mini 3.8B sits at 81.8% / 58.2%). Ned Kelly’s Stage 2 (17B tokens at 4k
-              context) and Stage 3 (8B tokens at 8k context) carry our dedicated STEM and reasoning mid-training mix,
-              targeting <strong>50–55% ARC-Easy</strong> and <strong>28–33% ARC-Challenge</strong> by 65B.
+              At 103M parameters and 41.14B tokens, encyclopedic recall (SciQ <code>76.0%</code>, PIQA{' '}
+              <code>59.0%</code>, BoolQ <code>52.0%</code>, HellaSwag <code>33.0%</code>, OpenBookQA{' '}
+              <code>24.0%</code>) naturally trails 350M–3.8B models trained on trillions of tokens. Ned is intentionally
+              engineered to call live MCP tools cleanly rather than memorise trivia inside a 65 MB brain.
             </p>
           </div>
         </div>
@@ -1122,6 +1244,9 @@ function NedKellyTestingInner() {
           <a href="/leaderboard" className="nkt-link-btn primary">
             Open the full live leaderboard →
           </a>
+          <a href="/factory/models/ned-kelly/giants" className="nkt-link-btn">
+            Standing on the shoulders of giants →
+          </a>
           <a href={GH_EVAL_DIR} target="_blank" rel="noreferrer" className="nkt-link-btn">
             Audit evaluator code on GitHub ↗
           </a>
@@ -1132,7 +1257,7 @@ function NedKellyTestingInner() {
             Read the 5-arm bake-off lab notebook →
           </a>
           <a href="/factory/models/ned-kelly" className="nkt-link-btn">
-            Read Ned Kelly’s architecture spec →
+            Read Ned Kelly’s Charter v9 spec →
           </a>
         </div>
       </section>

@@ -1,4 +1,81 @@
 {
-  "launch_id": null,
-  "claims": []
+  "generated_at": "2026-12-21T10:46:38+00:00",
+  "launch_id": "d4d37ec6c2bb999c632b373ee34f9fca344f5eee",
+  "charter": "100m v9 stage 3 (4K boosted mid-train)",
+  "state": "verified",
+  "claims": [
+    {
+      "key": "optimizer",
+      "label": "Optimiser",
+      "value": "adamw",
+      "source": "charter.optim.name",
+      "state": "verified",
+      "receipt_source": "receipt.optimizers.muon_tensors"
+    },
+    {
+      "key": "precision",
+      "label": "Training precision",
+      "value": "bf16",
+      "source": "charter.optim.precision",
+      "state": "verified",
+      "receipt_source": "receipt.parameter_dtypes"
+    },
+    {
+      "key": "fp8",
+      "label": "FP8",
+      "value": "false",
+      "source": "charter.optim.fp8",
+      "state": "verified",
+      "receipt_source": "receipt.fp8.enabled"
+    },
+    {
+      "key": "z_loss",
+      "label": "z-loss",
+      "value": "0.0001",
+      "source": "charter.optim.z_loss",
+      "state": "verified",
+      "receipt_source": "receipt.z_loss"
+    },
+    {
+      "key": "layers",
+      "label": "Layers",
+      "value": "25",
+      "source": "charter.model.layers",
+      "state": "verified",
+      "receipt_source": "receipt.layers"
+    },
+    {
+      "key": "attention_gate",
+      "label": "Attention gate",
+      "value": "softplus",
+      "source": "charter.model.attn_gate",
+      "state": "verified",
+      "receipt_source": "receipt.switches.attn_gate"
+    },
+    {
+      "key": "qk_norm",
+      "label": "QK-norm",
+      "value": "true",
+      "source": "charter.model.qk_norm",
+      "state": "verified",
+      "receipt_source": "receipt.switches.qk_norm"
+    },
+    {
+      "key": "value_residual",
+      "label": "Value residual",
+      "value": "true",
+      "source": "charter.model.value_residual",
+      "state": "verified",
+      "receipt_source": "receipt.switches.value_residual"
+    },
+    {
+      "key": "checkpoint_minutes",
+      "label": "Minutes between checkpoints",
+      "value": "15",
+      "source": "charter.checkpoint.every_minutes",
+      "state": "running"
+    }
+  ],
+  "version": 9,
+  "stage": 3
 }

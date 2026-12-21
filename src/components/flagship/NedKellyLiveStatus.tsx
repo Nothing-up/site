@@ -88,10 +88,10 @@ export default function NedKellyLiveStatus({
     return () => ctl.abort();
   }, [endpoint]);
 
-  const charterBadge = data.version ? `Charter v${data.version}` : 'Charter v8';
+  const charterBadge = data.version ? `Charter v${data.version}` : 'Charter v9';
   const statusLabel = data.launch_id
-    ? `${data.charter ?? charterBadge}${data.stage != null ? ` · Stage ${data.stage}` : ''}`
-    : 'Stage 4 v2 ready';
+    ? `${data.charter ?? charterBadge}${data.stage != null && !(data.charter ?? '').toLowerCase().includes('stage') ? ` · Stage ${data.stage}` : ''}`
+    : 'Stage 1 done (40.0B) · Stage 3 sailing';
   const spent = data.cost_summary?.total_usd_spent;
   const cap = data.cost_summary?.total_spend_cap_usd;
   const lanterns = data.lanterns && data.lanterns.length > 0 ? data.lanterns : DEFAULT_TEN_LANTERNS;
@@ -109,13 +109,16 @@ export default function NedKellyLiveStatus({
           <div>
             <dt>Status</dt>
             <dd>
-              {statusLabel} <small>({charterBadge} · Top-100 MCP Stage 4 v2)</small>
+              {statusLabel} <small>({charterBadge} · Boosted 4K/8K + SFT v6 / SimPO v5 / RLVR v4)</small>
             </dd>
           </div>
           <div>
             <dt>Progress</dt>
             <dd>
-              {data.launch_id ? `Live: ${data.state ?? 'running'}` : '10.0B of 65B tokens'} <small>(20 Dec)</small>
+              {data.launch_id
+                ? `Stage 3 sailing · 42.07B+ / 65B (${data.state ?? 'verified'})`
+                : '42.07B+ of 65B tokens'}{' '}
+              <small>(21 Dec)</small>
             </dd>
           </div>
           {typeof spent === 'number' && Number.isFinite(spent) ? (
@@ -136,6 +139,7 @@ export default function NedKellyLiveStatus({
         </dl>
         <nav className="nk-links" aria-label="Ned Kelly elsewhere">
           <a href="/factory/models/ned-kelly/bake-off">The bake-off</a>
+          <a href="/factory/models/ned-kelly/testing">Stage 3 scores</a>
           <a href="/factory/models/ned-kelly/giants">Shoulders of giants</a>
           <a href="/settings/mcp/test">Test bench</a>
           <a href="/leaderboard">Records</a>

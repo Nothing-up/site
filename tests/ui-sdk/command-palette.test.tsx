@@ -122,9 +122,11 @@ describe('CommandPalette destinations', () => {
     const mabo = filterDestinations(DESTINATIONS, 'Mabo');
     expect(mabo.some((d) => d.href === '/library/museum/exhibits/mabo-papers')).toBe(true);
 
-    // Merged local Factory keywords still find /factory
+    // Local Factory keywords find /factory/local; Models default lives at /factory
     const mlx = filterDestinations(DESTINATIONS, 'mlx');
-    expect(mlx.some((d) => d.href === '/factory')).toBe(true);
+    expect(mlx.some((d) => d.href === '/factory/local')).toBe(true);
+    const models = filterDestinations(DESTINATIONS, 'ned kelly');
+    expect(models.some((d) => d.href === '/factory')).toBe(true);
   });
 
   it('produces unique destKey values when one house has multiple flagships', () => {

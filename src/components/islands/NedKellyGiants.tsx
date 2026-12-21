@@ -40,7 +40,7 @@ interface CharterStage {
   ordinal: number;
   stage_name: string;
   short_title: string;
-  stage_kind: string;
+  stage_kind: string | null;
   phase_badge: string;
   context: number;
   budget_label: string;
@@ -274,7 +274,11 @@ export default function NedKellyGiants() {
       );
     }
     const slug = activeStageObj ? `stage-${activeStageObj.ordinal}` : 'all-7-stages';
-    downloadBlob(`ned-kelly-100m-charter-v8-${slug}-library.csv`, `${lines.join('\n')}\n`, 'text/csv;charset=utf-8');
+    downloadBlob(
+      `ned-kelly-100m-charter-v${DATA.version}-${slug}-library.csv`,
+      `${lines.join('\n')}\n`,
+      'text/csv;charset=utf-8',
+    );
   }
 
   function exportJson() {
@@ -283,7 +287,7 @@ export default function NedKellyGiants() {
       ? { charter: DATA.charter, version: DATA.version, generated_at: DATA.generated_at, stage: activeStageObj }
       : DATA;
     downloadBlob(
-      `ned-kelly-100m-charter-v8-${slug}-library.json`,
+      `ned-kelly-100m-charter-v${DATA.version}-${slug}-library.json`,
       `${JSON.stringify(doc, null, 2)}\n`,
       'application/json;charset=utf-8',
     );
@@ -313,7 +317,7 @@ export default function NedKellyGiants() {
           <div className="nkt-kpi">
             <div className="nkt-kpi-val">{DATA.summary.stage_count} Stages</div>
             <div className="nkt-kpi-lbl">Charter v{DATA.version} Ledger</div>
-            <div className="nkt-kpi-sub">40B pretrain → 17B+3.2B 4k → 8B 8k QAT → SFT → SimPO → Dr. GRPO</div>
+            <div className="nkt-kpi-sub">40B S1 done → 17B 4K boosted sailing → 8B 8K QAT → SFT v6 → SimPO v5 → RLVR v4</div>
           </div>
           <div className="nkt-kpi">
             <div className="nkt-kpi-val">{DATA.summary.unique_library_items} Items</div>
@@ -394,7 +398,8 @@ export default function NedKellyGiants() {
               <div className="nkt-bench-top">
                 <div>
                   <div className="nkt-bench-kicker">
-                    PG Stage {activeStageObj.ordinal} · {activeStageObj.stage_kind.toUpperCase()} ·{' '}
+                    PG Stage {activeStageObj.ordinal} ·{' '}
+                    {(activeStageObj.stage_kind ?? activeStageObj.builds[0]?.kind ?? 'stage').toUpperCase()} ·{' '}
                     {activeStageObj.phase_badge}
                   </div>
                   <h3 className="nkt-bench-title">{activeStageObj.short_title}</h3>

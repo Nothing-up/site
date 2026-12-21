@@ -126,10 +126,18 @@ test('regressions: Countries, Open source, Market, Spain, New here, Library, and
   );
   assert.ok(vendors[2].menu?.length, 'vendors crumb should carry reachSections menu');
 
-  // Standalone Factory (/factory) and legacy /ends-of-invention/factory resolve cleanly
+  // Standalone Factory (/factory defaults to Models; /factory/local is Run locally)
   assert.deepEqual(
     crumbsFor('/factory', false).map((c) => c.label),
+    ['Home', 'The Factory', 'Models'],
+  );
+  assert.deepEqual(
+    crumbsFor('/factory/local', false).map((c) => c.label),
     ['Home', 'The Factory', 'Run locally'],
+  );
+  assert.deepEqual(
+    crumbsFor('/factory/models/ned-kelly/giants', false).map((c) => c.label),
+    ['Home', 'The Factory', 'Models', 'Ned Kelly 100M', 'Shoulders of giants'],
   );
   assert.deepEqual(
     crumbsFor('/factory/scratch', false).map((c) => c.label),

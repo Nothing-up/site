@@ -1,5 +1,5 @@
 ---
-// Ned Kelly 100M's sub-tabs: the spec post, the bake-off that chose her hull, and the testing methodology & comparisons.
+// Ned Kelly 100M's 4 sub-tabs: the Charter v9 spec, the bake-off lab notebook, 40.0B testing & methodology, and Shoulders of Giants.
 interface Props {
   current: 'spec' | 'bake-off' | 'testing' | 'giants';
 }
@@ -11,7 +11,7 @@ const tabs = [
     id: 'spec' as const,
     label: 'The spec',
     href: '/factory/models/ned-kelly',
-    meta: 'how she is built',
+    meta: 'Charter v9 · sailing',
   },
   {
     id: 'bake-off' as const,
@@ -23,13 +23,13 @@ const tabs = [
     id: 'testing' as const,
     label: 'Testing',
     href: '/factory/models/ned-kelly/testing',
-    meta: 'methodology & scores',
+    meta: 'Stage 3 scores & methodology',
   },
   {
     id: 'giants' as const,
     label: 'Shoulders of giants',
     href: '/factory/models/ned-kelly/giants',
-    meta: 'stages, library & OSS',
+    meta: 'Charter v9, library & OSS',
   },
 ];
 ---

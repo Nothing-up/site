@@ -1,0 +1,14 @@
+---
+// The Factory's Run Locally mode (/factory/local):
+// Mac (MLX), Windows (CUDA), or Terminal UI (`thorp tui`) for $0, plus direct access to Cloud GPU runs.
+import Layout from '../../layouts/Layout.astro';
+import '@/styles/training.css';
+import FactoryModes from '../../components/FactoryModes.astro';
+import { LocalFactory } from '@nothingup/factory-ui';
+---
+<Layout carved title="Run Locally — The Factory — Nothing Up">
+  <FactoryModes current="local" />
+  <main id="main-content">
+    <LocalFactory client:load />
+  </main>
+</Layout>
