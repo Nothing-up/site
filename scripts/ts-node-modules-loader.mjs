@@ -36,7 +36,7 @@ export async function resolve(specifier, context, nextResolve) {
     const hit = probeTs(join(LOCAL_WEB_CORE, 'src', sub));
     if (hit) return { url: hit, shortCircuit: true };
   }
-  if (context.parentURL && context.parentURL.includes('/packages/web-core/') && (specifier.startsWith('./') || specifier.startsWith('../')) && !/\\.[a-z]+$/i.test(specifier)) {
+  if (context.parentURL && (context.parentURL.includes('/@nothingup') || context.parentURL.includes('/packages/web-core/')) && (specifier.startsWith('./') || specifier.startsWith('../')) && !/\\.[a-z]+$/i.test(specifier)) {
     const target = fileURLToPath(new URL(specifier, context.parentURL));
     const hit = probeTs(target);
     if (hit) return { url: hit, shortCircuit: true };
