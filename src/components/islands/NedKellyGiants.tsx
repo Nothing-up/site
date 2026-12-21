@@ -317,7 +317,7 @@ export default function NedKellyGiants() {
           <div className="nkt-kpi">
             <div className="nkt-kpi-val">{DATA.summary.stage_count} Stages</div>
             <div className="nkt-kpi-lbl">Charter v{DATA.version} Ledger</div>
-            <div className="nkt-kpi-sub">40B S1 done → 17B 4K boosted sailing → 8B 8K QAT → SFT v6 → SimPO v5 → RLVR v4</div>
+            <div className="nkt-kpi-sub">40B S1 done → 17B 4K (@22048) → 8B 8K QAT EMA → SFT v7 → SimPO v6 → RLVR v5 All-9</div>
           </div>
           <div className="nkt-kpi">
             <div className="nkt-kpi-val">{DATA.summary.unique_library_items} Items</div>
@@ -757,7 +757,8 @@ export default function NedKellyGiants() {
             github.com/Nothing-up
           </a>
           . Browse every book and source licence in <a href="/library">The Library</a>, inspect the{' '}
-          <a href="/factory/models/ned-kelly/bake-off">5-arm bake-off</a>, or check live scores on{' '}
+          <a href="/factory/models/ned-kelly#bake-off">Charter v10 spec &amp; 5-arm bake-off</a>, walk the{' '}
+          <a href="/factory/models/ned-kelly/checkpoints">Checkpoints visual journey</a>, or check live scores on{' '}
           <a href="/factory/models/ned-kelly/testing">Testing &amp; Methodology</a>.
         </p>
         <p className="nkg-stamp">

@@ -88,10 +88,10 @@ export default function NedKellyLiveStatus({
     return () => ctl.abort();
   }, [endpoint]);
 
-  const charterBadge = data.version ? `Charter v${data.version}` : 'Charter v9';
+  const charterBadge = data.version ? `Charter v${data.version}` : 'Charter v10';
   const statusLabel = data.launch_id
     ? `${data.charter ?? charterBadge}${data.stage != null && !(data.charter ?? '').toLowerCase().includes('stage') ? ` · Stage ${data.stage}` : ''}`
-    : 'Stage 1 done (40.0B) · Stage 3 sailing';
+    : 'Stage 1 done (40.0B) · Stage 3 sailing (51.56B+)';
   const spent = data.cost_summary?.total_usd_spent;
   const cap = data.cost_summary?.total_spend_cap_usd;
   const lanterns = data.lanterns && data.lanterns.length > 0 ? data.lanterns : DEFAULT_TEN_LANTERNS;
@@ -109,16 +109,16 @@ export default function NedKellyLiveStatus({
           <div>
             <dt>Status</dt>
             <dd>
-              {statusLabel} <small>({charterBadge} · Boosted 4K/8K + SFT v6 / SimPO v5 / RLVR v4)</small>
+              {statusLabel} <small>({charterBadge} · Stage 4 EMA + SFT v7 / SimPO v6 / RLVR v5 All-9)</small>
             </dd>
           </div>
           <div>
             <dt>Progress</dt>
             <dd>
               {data.launch_id
-                ? `Stage 3 sailing · 46.34B+ / 65B (${data.state ?? 'verified'})`
-                : '46.34B+ of 65B tokens'}{' '}
-              <small>(21 Dec)</small>
+                ? `Stage 3 @22048 EMA · 51.56B+ / 65B (${data.state ?? 'verified'})`
+                : '51.56B+ of 65B tokens'}{' '}
+              <small>(22 Dec)</small>
             </dd>
           </div>
           {typeof spent === 'number' && Number.isFinite(spent) ? (
@@ -133,12 +133,13 @@ export default function NedKellyLiveStatus({
           <div>
             <dt>Release</dt>
             <dd>
-              {passedCount}/{lanterns.length} lanterns passed
+              {passedCount}/{lanterns.length} lanterns · <small>HF embargo ~6 Jan</small>
             </dd>
           </div>
         </dl>
         <nav className="nk-links" aria-label="Ned Kelly elsewhere">
-          <a href="/factory/models/ned-kelly/bake-off">The bake-off</a>
+          <a href="#bake-off">Jump to bake-off</a>
+          <a href="/factory/models/ned-kelly/checkpoints">Checkpoints</a>
           <a href="/factory/models/ned-kelly/testing">Stage 3 scores</a>
           <a href="/factory/models/ned-kelly/giants">Shoulders of giants</a>
           <a href="/settings/mcp/test">Test bench</a>

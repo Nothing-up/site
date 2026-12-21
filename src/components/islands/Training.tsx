@@ -908,15 +908,16 @@ function Training({
                 the man and not a fault in his handwriting.
               </p>
               <p>
-                The open Factory surfaces them. <b>Ned Kelly 100M</b> publishes its Charter v9 hull specification and
-                Ten-Lantern release gate; the personas and discoveries pages document the trait directions models think
-                along; the browser MCP test bench lets you probe tool-calling live; and the leaderboard keeps neutral
-                harness readings in public so claims can be checked, disputed, and reproduced.
+                The open Factory surfaces them. <b>Ned Kelly 100M</b> publishes its Charter v10 hull specification,
+                visual checkpoint journey, and Ten-Lantern release gate; the personas and discoveries pages document the
+                trait directions models think along; the browser MCP test bench lets you probe tool-calling live; and
+                the leaderboard keeps neutral harness readings in public so claims can be checked, disputed, and
+                reproduced.
               </p>
               <ul className="naturedoors">
                 <li>
                   <a href="/factory/models/ned-kelly">Ned Kelly 100M</a>{' '}
-                  <span>hull architecture, Charter v9 live status, and Ten-Lantern release gate</span>
+                  <span>hull architecture, Charter v10 live status, checkpoint journey, and Ten-Lantern release gate</span>
                 </li>
                 <li>
                   <a href="/library/discoveries/personas">The personas &amp; discoveries</a>{' '}
@@ -1281,8 +1282,8 @@ function Training({
               <span className="smallcaps">Rung 1 · Zero install</span>
               <h3>Try Ned Kelly 100M in your browser</h3>
               <p>
-                Run the WebGPU Q4 runtime against real MCP servers, or inspect Ned Kelly 100M&apos;s Charter v9 spec,
-                bake-off, and 37 testing standards.
+                Run the WebGPU Q4 runtime against real MCP servers, or inspect Ned Kelly 100M&apos;s Charter v10 spec,
+                bake-off, checkpoint journey, and 37 testing standards.
               </p>
               <div className="buildinglinks">
                 <a className={btnCls('default')} href="/settings/mcp/test">Open MCP test bench</a>

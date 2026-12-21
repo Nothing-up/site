@@ -263,6 +263,7 @@ test('PUBLIC_EDITION never leaks private paths in crumbs or dropdown menus', () 
   const publicSamples = [
     '/factory',
     '/factory/models',
+    '/factory/models/ned-kelly/checkpoints',
     '/factory/models/ned-kelly/bake-off',
     '/factory/scratch',
     '/factory/finetune',

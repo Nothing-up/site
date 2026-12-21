@@ -55,6 +55,9 @@ test('public/_redirects resolves legacy routes and ignores 200 rewrites/API prox
   assert.equal(resolveRedirect('/ends-of-invention/factory/pipelines'), '/factory/pipelines');
   assert.equal(resolveRedirect('/ends-of-invention/factory/scratch'), '/factory/scratch');
   assert.equal(resolveRedirect('/ends-of-invention/factory/browser'), '/factory');
+  assert.equal(resolveRedirect('/factory/models/ned-kelly/bake-off'), '/factory/models/ned-kelly#bake-off');
+  assert.equal(resolveRedirect('/factory/models/ned-kelly/bake-off/'), '/factory/models/ned-kelly#bake-off');
+  assert.equal(resolveRedirect('/factory/experiments/100m'), '/factory/models/ned-kelly#bake-off');
   assert.equal(resolveRedirect('/api/factory/runs'), null);
   assert.equal(resolveRedirect('/library/sources/custom-source'), null);
 });

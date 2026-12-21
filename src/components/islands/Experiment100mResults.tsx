@@ -461,7 +461,7 @@ function ScalingChart({ arms }: { arms: ArmRecord[] }) {
   );
 }
 
-function Experiment100mResultsView({ DATA }: { DATA: Experiment100mPayload }) {
+function Experiment100mResultsView({ DATA, embedded = false }: { DATA: Experiment100mPayload; embedded?: boolean }) {
   const arms = DATA.arms;
   const followup = DATA.followup;
   const tables = followup?.tables ?? [];
@@ -478,11 +478,15 @@ function Experiment100mResultsView({ DATA }: { DATA: Experiment100mPayload }) {
       {/* Hero */}
       <header className="e100-hero">
         <div className="e100-eyebrow">
-          <span>THE FACTORY · NED KELLY 100M · OPEN LAB NOTEBOOK</span>
+          <span>{embedded ? 'PART II · PRE-FLIGHT BAKE-OFF LAB NOTEBOOK' : 'THE FACTORY · NED KELLY 100M · OPEN LAB NOTEBOOK'}</span>
           <span className="e100-sep">·</span>
           <span>UPDATED {followup?.updated ?? DATA.date}</span>
         </div>
-        <h1 className="e100-h1">How we chose Ned Kelly’s design</h1>
+        {embedded ? (
+          <h2 className="e100-h1">How we chose Ned Kelly’s design (5-arm bake-off &amp; live receipts)</h2>
+        ) : (
+          <h1 className="e100-h1">How we chose Ned Kelly’s design</h1>
+        )}
         <p className="e100-subtitle">
           Before spending days of GPU time training our small 100M-parameter model from scratch, we ran short, cheap
           practice races (~$3 each) on identical reading material to test the brain design, training recipe, and
@@ -505,7 +509,7 @@ function Experiment100mResultsView({ DATA }: { DATA: Experiment100mPayload }) {
           </div>
           <div className="e100-proto-pill">
             <span className="k">Where it led</span>
-            <span className="v">Charter v9 · 40B Stage 1 done · Stage 3 sailing</span>
+            <span className="v">Charter v10 · 51.56B+ / 65B sailing</span>
           </div>
         </div>
       </header>
@@ -532,12 +536,13 @@ function Experiment100mResultsView({ DATA }: { DATA: Experiment100mPayload }) {
             simpler one.
           </li>
           <li>
-            <strong>3. Learning speed → Stage 1 completed (40.0B):</strong> At 10B tokens we raced full speed against
-            half speed. Half speed had a modest edge (2.9% less error on tools, 0.7% on text—within our 1% single-run
-            tie rule on text). Ned Kelly sailed from her clean <strong>10B averaged checkpoint</strong> on a downward
-            slope (<code>0.000784 → 0.00040</code>) to finish <strong>40.0B Stage 1 tokens</strong> (
-            <code>d4243f9f@114441</code>) on 21 Dec 2026 and is now actively running{' '}
-            <strong>Charter v9 Stage 3</strong> (17B boosted 4K mid-train, <code>d4d37ec6</code>).
+            <strong>3. Learning speed → Stage 1 completed (40.0B) → Stage 3 sailing (51.56B+):</strong> At 10B tokens
+            we raced full speed against half speed. Half speed had a modest edge (2.9% less error on tools, 0.7% on
+            text—within our 1% single-run tie rule on text). Ned Kelly sailed from her clean{' '}
+            <strong>10B averaged checkpoint</strong> on a downward slope (<code>0.000784 → 0.00040</code>) to finish{' '}
+            <strong>40.0B Stage 1 tokens</strong> (<code>d4243f9f@114441</code>) and is now past{' '}
+            <strong>51.56B tokens</strong> in <strong>Charter v10 Stage 3</strong> (<code>d4d37ec6@22048</code> EMA:
+            When2Call <strong>63.0% #1</strong>, BFCL <strong>37.5%</strong>, HumanEval+ <strong>11.0%</strong>).
           </li>
         </ul>
 
@@ -714,9 +719,9 @@ function Experiment100mResultsView({ DATA }: { DATA: Experiment100mPayload }) {
               questions (2.9% less error) and by 0.7% on unseen text (inside our 1% tie rule). That told us full speed
               wasn’t broken, just noisy. Ned Kelly resumed from her clean <strong>10B averaged checkpoint</strong> on a
               smooth downward slope (<code>0.000784 → 0.00040</code>), completed Stage 1, and handed that calm averaged
-              checkpoint directly into <strong>Charter v9 Stage 3</strong> (17B 4K boosted mid-training,{' '}
-              <code>d4d37ec6</code> — already sailing past 42.07B / 65B tokens with Stage 3 <code>@2176</code> EMA at{' '}
-              <strong>54.0% When2Call #1</strong> and a new-best <strong>0.0575 bpb</strong> on tool answers).
+              checkpoint directly into <strong>Charter v10 Stage 3</strong> (17B 4K boosted mid-training,{' '}
+              <code>d4d37ec6</code> — past <strong>51.56B / 65B</strong> tokens at <code>@22048</code> EMA with{' '}
+              <strong>63.0% When2Call #1</strong>, <strong>37.5% BFCL</strong>, and <strong>11.0% HumanEval+</strong>).
             </div>
           )}
         </section>
@@ -1026,18 +1031,18 @@ function Experiment100mResultsView({ DATA }: { DATA: Experiment100mPayload }) {
 
       {/* Next Actions */}
       <footer className="e100-prov">
-        <h3>Read the full blueprint, inspect Stage 3 scores, or run your own test</h3>
+        <h3>Walk the checkpoint journey, inspect Stage 3 scores, or run your own test</h3>
         <p className="e100-since-note">
-          Everything we learned here powers Charter v9 (Stage 3 4K boosted mid-train sailing now, followed by 8K QAT
-          cooldown, SFT v6, SimPO v5, and Dr. GRPO v4 All-8)—and you can run the exact same kind of capped practice race
-          for your own model in The Factory.
+          Everything we learned here powers Charter v10 (Operation Beat Granite: Stage 3 4K boosted mid-train at 51.56B+,
+          followed by 8K QAT cooldown EMA, SFT v7 + Polish, SimPO v6, and Dr. GRPO RLVR v5 All-9)—and you can inspect
+          every checkpoint’s impact or run the exact same kind of capped practice race for your own model in The Factory.
         </p>
         <div className="e100-actions">
-          <a href="/factory/models/ned-kelly" className="e100-btn primary">
-            Read Ned Kelly’s Charter v9 spec →
+          <a href="/factory/models/ned-kelly/checkpoints" className="e100-btn primary">
+            Explore the Checkpoints visual journey →
           </a>
           <a href="/factory/models/ned-kelly/testing" className="e100-btn">
-            See live Stage 3 scores →
+            See Stage 3 @22048 scores →
           </a>
           <a href="/factory/models/ned-kelly/giants" className="e100-btn">
             Standing on the shoulders of giants →
@@ -1051,8 +1056,8 @@ function Experiment100mResultsView({ DATA }: { DATA: Experiment100mPayload }) {
   );
 }
 
-export default function Experiment100mResults() {
+export default function Experiment100mResults({ embedded = false }: { embedded?: boolean }) {
   const { data } = useApi<Experiment100mPayload>('/api/charter-screen/screen-20261215-mcp100m', 300000);
   if (!data) return <div className="e100-root">Loading Ned Kelly’s bake-off results…</div>;
-  return <Experiment100mResultsView DATA={data} />;
+  return <Experiment100mResultsView DATA={data} embedded={embedded} />;
 }

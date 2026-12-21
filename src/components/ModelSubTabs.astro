@@ -1,7 +1,7 @@
 ---
-// Ned Kelly 100M's 4 sub-tabs: the Charter v9 spec, the bake-off lab notebook, 40.0B testing & methodology, and Shoulders of Giants.
+// Ned Kelly 100M's 4 sub-tabs: consolidated Spec & Bake-Off (Charter v10), Checkpoints visual journey, Testing & methodology, and Shoulders of Giants.
 interface Props {
-  current: 'spec' | 'bake-off' | 'testing' | 'giants';
+  current: 'spec' | 'checkpoints' | 'testing' | 'giants';
 }
 
 const { current } = Astro.props;
@@ -9,27 +9,27 @@ const { current } = Astro.props;
 const tabs = [
   {
     id: 'spec' as const,
-    label: 'The spec',
+    label: 'Spec & Bake-Off',
     href: '/factory/models/ned-kelly',
-    meta: 'Charter v9 · sailing',
+    meta: 'Charter v10 · 5-arm proof',
   },
   {
-    id: 'bake-off' as const,
-    label: 'The bake-off',
-    href: '/factory/models/ned-kelly/bake-off',
-    meta: '3 arms + 2 follow-up',
+    id: 'checkpoints' as const,
+    label: 'Checkpoints',
+    href: '/factory/models/ned-kelly/checkpoints',
+    meta: 'Visual journey · HF branches',
   },
   {
     id: 'testing' as const,
     label: 'Testing',
     href: '/factory/models/ned-kelly/testing',
-    meta: '37/37 Stage 3 scores',
+    meta: '37/37 · Stage 3 @22048',
   },
   {
     id: 'giants' as const,
     label: 'Shoulders of giants',
     href: '/factory/models/ned-kelly/giants',
-    meta: 'Charter v9, library & OSS',
+    meta: 'Charter v10, library & OSS',
   },
 ];
 ---

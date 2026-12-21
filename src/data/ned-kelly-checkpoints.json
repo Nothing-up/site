@@ -1,0 +1,522 @@
+{
+  "generated_at": "2026-12-22T08:00:00+10:00",
+  "charter": "100m",
+  "version": 10,
+  "version_label": "Charter v10 (Operation Beat Granite: Stage 4 EMA + SFT v7 / SimPO v6 / RLVR v5 All-9)",
+  "hf_repo": "nothing-up/ned-kelly-100m",
+  "embargo_until": "2027-01-06",
+  "embargo_note": "All completed milestone checkpoints are archived with SHA-256 receipts and export cleanly via `nothingup charter publish-checkpoint`. Public Hugging Face branch uploads open once the press embargo lifts around 6 January 2027.",
+  "checkpoints": [
+    {
+      "id": "bakeoff-arm1-2b",
+      "order": 1,
+      "revision": "bakeoff-arm1-2b",
+      "phase_group": "Bake-Off",
+      "stage_ordinal": 0,
+      "short_label": "Arm 1 · 2B Hull",
+      "title": "Arm 1 · 4:1 Gated DeltaNet + NoPE Hull Winner",
+      "subtitle": "The $8.47 three-way architecture screen that proved a 25-layer 4:1 hybrid beats pure Transformers on edge RAM and zero-shot context extrapolation.",
+      "status": "embargoed_ready",
+      "run_id": "723f30a3d4839922763b688ecc394d4f93c71f51",
+      "step": 15259,
+      "use_ema": false,
+      "sha256": null,
+      "tokens_b": 2.0,
+      "context": 2048,
+      "driver_tags": ["Architecture"],
+      "headline_delta": "100% UUID @ 4k · 42.7 MB 8k cache (4.7× smaller)",
+      "arch_changes": [
+        "Selected 25-layer 4:1 hybrid: 20 Gated DeltaNet floors (allow_neg_eigval=true) + 5 NoPE GQA lookouts (L5/10/15/20/25).",
+        "Added QK-Norm, Qwen softplus attention gate, Value Residual, and MTP-1 training head.",
+        "Custom 32,768-piece Byte-BPE tokeniser (nothingup-32k-mcp-v1) casting <tools>, <think>, <tool_call>, <answer>, <end> as single tokens."
+      ],
+      "content_changes": [
+        "Identical 2.00B-token Stage 1 pack (seed 42, same document order across Arms 1, 2, and 3).",
+        "Zero long-context training yet (trained strictly at 2,048 tokens; tested zero-shot at 4,096 and 8,192)."
+      ],
+      "impact_summary": "Arm 1 was the only hull to score 6/6 (100%) on zero-shot 4K multi-turn UUID recall (Arm 2 and Pure Transformer Arm 3 both scored 0/6), held 62.5% NIAH recall at 8K (4× training length), shrank 8K cache RAM from 200.0 MB to 42.7 MB, and took the smallest INT4-g64 quantisation hit (+1.19 PPL).",
+      "best_for": "Architecture ablations comparing raw 2B hybrid vs. clean-recipe Arm 5, or testing alternative tokenisers and initialisations.",
+      "exam": {
+        "text_bpb": 1.0235,
+        "tools_bpb": 0.6426,
+        "answers_bpb": 0.6272,
+        "tool_choice": 0.467
+      },
+      "benchmarks": {
+        "uuid_4k": 1.0,
+        "niah_8k": 0.625,
+        "cache_8k_mb": 42.7
+      }
+    },
+    {
+      "id": "bakeoff-arm5-2b",
+      "order": 2,
+      "revision": "bakeoff-arm5-2b-ema",
+      "phase_group": "Bake-Off",
+      "stage_ordinal": 0,
+      "short_label": "Arm 5 · 2B Clean",
+      "title": "Arm 5 · Clean Recipe (doc_mask + BF16 + z-loss + AdamW + EMA)",
+      "subtitle": "Same winning 4:1 hull after our audit caught missing document masks, missing warmup, and noisy 8-bit math — racing Muon (Arm 4) vs. AdamW (Arm 5).",
+      "status": "embargoed_ready",
+      "run_id": "c94ada0bf0c7da8d0451c163a86a7c209cdd9689",
+      "step": 15259,
+      "use_ema": true,
+      "sha256": null,
+      "tokens_b": 2.0,
+      "context": 2048,
+      "driver_tags": ["Architecture", "Recipe Fix"],
+      "headline_delta": "Tools BPB −10.0% · Tool Choice 46.7% → 61.6% (+14.9 pts)",
+      "arch_changes": [
+        "Turned on doc_mask=true so Gated DeltaNet recurrent states and NoPE attention hard-reset at every <eos> document boundary.",
+        "Locked fp8=false (pure BF16), z_loss=1e-4, 400-step LR warmup, and continuous EMA weight averaging (decay 0.99).",
+        "Chose plain AdamW over Muon (statistical tie at 2B, calmer gradients, smaller 4-bit quantisation drift +1.7% vs +2.1%)."
+      ],
+      "content_changes": [
+        "Exact same 2.00B-token Stage 1 pack as Arm 1 — isolating 100% of the gain to training hygiene and state resets."
+      ],
+      "impact_summary": "Fixing document bleeding and turning on EMA dropped held-out text BPB from 1.0235 to 0.9794 (−4.3%), slashed tool error from 0.6426 to 0.5782 (−10.0%), and jumped tool-choice accuracy by +14.9 percentage points on the exact same 2B tokens.",
+      "best_for": "Studying the isolated effect of doc_mask + BF16 + EMA on hybrid linear-attention models at 2B tokens.",
+      "exam": {
+        "text_bpb": 0.9794,
+        "tools_bpb": 0.5782,
+        "answers_bpb": 0.5806,
+        "tool_choice": 0.6158
+      },
+      "benchmarks": {}
+    },
+    {
+      "id": "stage1-unmasked-28b",
+      "order": 3,
+      "revision": "stage1-unmasked-28b-ema",
+      "phase_group": "Pretraining",
+      "stage_ordinal": 1,
+      "short_label": "28.3B Unmasked",
+      "title": "First Full Run (Paused) · The “False Stall” & EMA Discovery",
+      "subtitle": "Paused at 28.3B tokens when raw checkpoints appeared stalled — auditing the saves revealed 21% step-to-step wobble and proved EMA erases it for free.",
+      "status": "embargoed_ready",
+      "run_id": "be94b1a5c150179464b6de105b9c48ecfed8e506",
+      "step": 53978,
+      "use_ema": true,
+      "sha256": null,
+      "tokens_b": 28.3,
+      "context": 2048,
+      "driver_tags": ["Turning Point"],
+      "headline_delta": "EMA cut tool error 0.3565 → 0.2807 (−21%) with zero extra GPUs",
+      "arch_changes": [
+        "Audited why adjacent raw saves 100M tokens apart swung 21% on tool error (0.2937 → 0.3565) at constant high LR.",
+        "Proved weight averaging (EMA) matched a full 4,000-step cooldown without stopping training, and led us to lock every charter setting in Postgres.",
+        "Empirical scaling curve (6.8B → 28.3B) showed Stage 1 text BPB fell only 0.4% after 20.8B — cutting Stage 1 budget from 75B to 40B."
+      ],
+      "content_changes": [
+        "28.3B tokens of Stage 1 2K foundation pack (35% Code/JSON/MCP, 30% English/AU, 20% Math, 10% Long-ctx, 5% MCP) — launched before doc_mask enforcement."
+      ],
+      "impact_summary": "A humbling milestone kept public on purpose: it proved why high-LR single saves lie, why EMA handoffs are mandatory across stage boundaries, and why 40B Stage 1 + 25B boosted 4K/8K beats grinding 75B at 2K.",
+      "best_for": "Comparing unmasked vs. doc_masked hybrid pretraining dynamics and weight-averaging behaviour at 28B scale.",
+      "exam": {
+        "text_bpb": 0.879,
+        "tools_bpb": 0.2807,
+        "answers_bpb": 0.0691,
+        "tool_choice": 0.774
+      },
+      "benchmarks": {}
+    },
+    {
+      "id": "stage1-clean-10b",
+      "order": 4,
+      "revision": "stage1-clean-10b-ema",
+      "phase_group": "Pretraining",
+      "stage_ordinal": 1,
+      "short_label": "10.0B Clean Fork",
+      "title": "Clean doc_mask Restart & 10B Learning-Rate Duel Fork",
+      "subtitle": "Restarted cleanly from zero under Postgres-enforced Arm 5 rules — matching the old 28.3B run’s tool accuracy in just 10.0B tokens.",
+      "status": "embargoed_ready",
+      "run_id": "2aa4147691cffae5601d010c953a520d7753ab26",
+      "step": 38000,
+      "use_ema": true,
+      "sha256": null,
+      "tokens_b": 10.0,
+      "context": 2048,
+      "driver_tags": ["Architecture", "Turning Point"],
+      "headline_delta": "Matched 28.3B unmasked tool quality in 2.8× fewer tokens",
+      "arch_changes": [
+        "Enforced Arm 5 recipe in Postgres (doc_mask=true, bf16, fp8=false, z_loss=1e-4, live EMA decay 0.99).",
+        "Branch point for the 1B-token LR duel: full-rate (7.84e-4) vs. half-rate (3.92e-4) — half-rate won text by −0.0060 bpb and tools by −2.9%, establishing our WSD-slope glide (0.98 → 0.50)."
+      ],
+      "content_changes": [
+        "10.0B commercial-clean Stage 1 2K tokens (first 10B of mcp-100m-stage1-75b-2k-v1) with strict per-document state resets."
+      ],
+      "impact_summary": "With doc_mask preventing cross-document state contamination, 10.0B clean tokens beat the paused 28.3B unmasked run on tools BPB (0.2710 vs 0.2807), tool answers (0.0665 vs 0.0691), and tool-choice accuracy (77.8% vs 77.4%).",
+      "best_for": "Resuming pretraining with a different learning-rate schedule, custom language mix, or alternative Stage 1 continuation budget.",
+      "exam": {
+        "text_bpb": 0.8913,
+        "tools_bpb": 0.271,
+        "answers_bpb": 0.0665,
+        "tool_choice": 0.7778
+      },
+      "benchmarks": {}
+    },
+    {
+      "id": "stage1-30b",
+      "order": 5,
+      "revision": "stage1-30b-ema",
+      "phase_group": "Pretraining",
+      "stage_ordinal": 1,
+      "short_label": "30.6B Mid-S1",
+      "title": "Stage 1 Foundation Mid-Crossing (30.6B · WSD-Slope)",
+      "subtitle": "First full 37-standard industry sweep mid-Stage 1, confirming clean scaling along the WSD-slope LR glide.",
+      "status": "embargoed_ready",
+      "run_id": "d4243f9f40b932e36da8f86c25a456446bfe38fe",
+      "step": 78548,
+      "use_ema": true,
+      "sha256": null,
+      "tokens_b": 30.6,
+      "context": 2048,
+      "driver_tags": ["Architecture"],
+      "headline_delta": "When2Call 46.0% · BFCL 33.3% · BLiMP 78.1% · RULER 100%",
+      "arch_changes": [
+        "Continuous WSD-slope LR glide (0.98 → 0.50 of 8e-4) from the 10B EMA checkpoint with zero spikes across 4× RTX 5090.",
+        "Asynchronous CPU-pinned 15-minute checkpointing with _COMPLETE SHA-256 commits to Azure Blob."
+      ],
+      "content_changes": [
+        "30.6B cumulative 2K Stage 1 tokens (zero bucket repeated past 4 epochs; 13-gram decontaminated MCP skills slice)."
+      ],
+      "impact_summary": "Tool answer error broke below 0.060 bpb (0.0588) for the first time, tool choice passed 80.4%, and Ned Kelly hit 100% RULER, 78.1% BLiMP, 42% ARC-Easy, 30% ARC-Challenge, and 46% When2Call as a pure 2K base model.",
+      "best_for": "Scaling-law studies comparing 10B → 30B → 40B token efficiency on a 103M 4:1 hybrid.",
+      "exam": {
+        "text_bpb": 0.8701,
+        "tools_bpb": 0.2598,
+        "answers_bpb": 0.0588,
+        "tool_choice": 0.8041
+      },
+      "benchmarks": {
+        "when2call": 0.46,
+        "bfcl": 0.3333,
+        "bfcl_v4": 0.0639,
+        "humaneval_plus": 0.04,
+        "gsm8k": 0.01,
+        "arc_easy": 0.42,
+        "arc_challenge": 0.3,
+        "blimp": 0.7813,
+        "winogrande": 0.59,
+        "ruler": 1.0
+      }
+    },
+    {
+      "id": "stage1-40b",
+      "order": 6,
+      "revision": "stage1-40b-ema",
+      "phase_group": "Pretraining",
+      "stage_ordinal": 1,
+      "short_label": "40.0B S1 Final",
+      "title": "Stage 1 Foundation Complete (40.0B · 2K Base)",
+      "subtitle": "Clean 40.0B foundation base completed on 21 Dec 2026 for ~$60 spot — winning 12W–7T–17L vs. 3.4×-larger post-trained LFM2.5-350M-Instruct before any mid-training.",
+      "status": "embargoed_ready",
+      "run_id": "d4243f9f40b932e36da8f86c25a456446bfe38fe",
+      "step": 114441,
+      "use_ema": true,
+      "sha256": "c5ea05a0eba5c6aec0e024dbc4c509e17b7b8bd988fc9d881b3b50fe4509f06e",
+      "tokens_b": 40.0,
+      "context": 2048,
+      "driver_tags": ["Architecture", "Content Mix"],
+      "headline_delta": "Text BPB 0.8634 · Tool Choice 81.4% · When2Call 48.0% · GPQA 27%",
+      "arch_changes": [
+        "Completed the full 0.98 → 0.50 WSD-slope glide cleanly, skipping the optional Stage 2 2B probe.",
+        "Exported calm EMA weights (d4243f9f@114441) as the verified parent checkpoint for Stage 3."
+      ],
+      "content_changes": [
+        "Full 40.0B Stage 1 2K foundation diet across all 5 Nothing Up Library Wings (100% commercial-clean SPDX licences)."
+      ],
+      "impact_summary": "Best Stage 1 general prose compression (0.8634 bpb) and highest Stage 1 tool-choice accuracy (81.4%). At 40B pure 2K pretraining, coding (HumanEval+ 2.0%) and math (GSM8K 3.0%) revealed the clear ceiling of 2K general pretraining — motivating our 4K boosted anneal mix in Stage 3.",
+      "best_for": "Best pure 2K base checkpoint to branch from if you want to run your own long-context mid-training or domain-specific pretraining (e.g. legal, medical, non-English).",
+      "exam": {
+        "text_bpb": 0.8634,
+        "tools_bpb": 0.2588,
+        "answers_bpb": 0.0603,
+        "tool_choice": 0.8136
+      },
+      "benchmarks": {
+        "when2call": 0.48,
+        "bfcl": 0.2708,
+        "bfcl_v4": 0.0778,
+        "humaneval": 0.02,
+        "humaneval_plus": 0.02,
+        "cruxeval_o": 0.12,
+        "gsm8k": 0.03,
+        "arc_easy": 0.42,
+        "arc_challenge": 0.3,
+        "blimp": 0.7784,
+        "winogrande": 0.57,
+        "lambada": 0.41,
+        "sciq": 0.81,
+        "ruler": 1.0,
+        "mmlu_pro": 0.15
+      }
+    },
+    {
+      "id": "stage3-41b-s2176",
+      "order": 7,
+      "revision": "stage3-41b-s2176-ema",
+      "phase_group": "Mid-Training",
+      "stage_ordinal": 3,
+      "short_label": "41.1B Early S3",
+      "title": "Stage 3 Early 4K Boosted Mid-Train (@2176 EMA · 41.14B)",
+      "subtitle": "Just 1.14B tokens (6.7%) into 4,096-context boosted mid-training — showing the immediate lift from doubling context and turning on the 30% STEM/code booster.",
+      "status": "embargoed_ready",
+      "run_id": "d4d37ec6c2bb999c632b373ee34f9fca344f5eee",
+      "step": 2176,
+      "use_ema": true,
+      "sha256": "e5f6a5799d0b",
+      "tokens_b": 41.14,
+      "context": 4096,
+      "driver_tags": ["Architecture", "Content Mix"],
+      "headline_delta": "When2Call 48% → 54% (#1) · HumanEval+ 2% → 5% · Answers 0.0575 bpb",
+      "arch_changes": [
+        "Doubled training context window 2,048 → 4,096 tokens on NoPE + Gated DeltaNet with zero RoPE retuning required.",
+        "Resumed WSD-slope LR smoothly at 0.50 → 0.35 from Stage 1’s calm EMA weights."
+      ],
+      "content_changes": [
+        "Switched to live 55/30/15 boosted mix: 55% Stage 2 4K mid-train (20% MCP, 20% long-ctx, 28% code) + 30% mcp-100m-anneal-booster-4k-v1 (OpenCodeInstruct, OpenMathInstruct-2, FineMath, Cosmopedia, OpenStax) + 15% Stage 1 2K replay."
+      ],
+      "impact_summary": "Within 1.14B tokens of switching to the 55/30/15 4K mix, When2Call jumped +6 pts to 54.0% (#1 / 54), HumanEval+ more than doubled (2% → 5%), MMLU-Pro rose +4 pts (15% → 19%), and 988-Tool answer error hit a new record low of 0.0575 bpb while 15% replay prevented short-context forgetting.",
+      "best_for": "Studying early context-extension adaptation (2K → 4K) on NoPE + Gated DeltaNet hybrids.",
+      "exam": {
+        "text_bpb": 0.8659,
+        "tools_bpb": 0.2544,
+        "answers_bpb": 0.0575,
+        "tool_choice": 0.7514
+      },
+      "benchmarks": {
+        "when2call": 0.54,
+        "bfcl": 0.1875,
+        "bfcl_v4": 0.0694,
+        "humaneval": 0.05,
+        "humaneval_plus": 0.05,
+        "mbpp_plus": 0.0,
+        "cruxeval_o": 0.12,
+        "gsm8k": 0.02,
+        "arc_easy": 0.4,
+        "arc_challenge": 0.29,
+        "blimp": 0.7806,
+        "winogrande": 0.59,
+        "lambada": 0.41,
+        "sciq": 0.76,
+        "ruler": 1.0,
+        "mmlu_pro": 0.19,
+        "aa_fortress": 0.1661,
+        "aa_iris_safety": 0.3063,
+        "aa_or_bench": 0.4,
+        "aa_safety_index": 0.1852
+      }
+    },
+    {
+      "id": "stage3-51b-s22048",
+      "order": 8,
+      "revision": "stage3-51b-s22048-ema",
+      "phase_group": "Mid-Training",
+      "stage_ordinal": 3,
+      "short_label": "51.6B S3 Latest",
+      "title": "Stage 3 4K Boosted Mid-Train (@22048 EMA · 51.56B · Latest Scored)",
+      "subtitle": "68% through the 17B 4K boosted leg — massive simultaneous leaps across tool calling, executable coding, arithmetic, science reasoning, and safety.",
+      "status": "embargoed_ready",
+      "run_id": "d4d37ec6c2bb999c632b373ee34f9fca344f5eee",
+      "step": 22048,
+      "use_ema": true,
+      "sha256": "81bcde34e31338a20a7dbb29f9ca299db43d746080b69bea5cf7fe405b6440f0",
+      "tokens_b": 51.56,
+      "context": 4096,
+      "driver_tags": ["Content Mix", "Turning Point"],
+      "headline_delta": "When2Call 63% (#1) · BFCL 37.5% (2×) · HumanEval+ 11% (2.2×) · GSM8K 7% (3.5×)",
+      "arch_changes": [
+        "2,042 EMA weight updates (decay 0.99) along the calm 4K WSD-slope (11.56B of 17B mid-train tokens completed).",
+        "No architecture changes vs. @2176 — proving the jump comes directly from sustained exposure to the 55/30/15 boosted curriculum."
+      ],
+      "content_changes": [
+        "11.56B cumulative tokens of 55% Stage 2 4K (20% MCP + 28% code + 20% long-ctx) + 30% anneal-booster-4k-v1 (OpenCodeInstruct, FineMath, OpenMathInstruct-2, Cosmopedia, OpenStax) + 15% Stage 1 replay."
+      ],
+      "impact_summary": "The biggest single capability inflection of the voyage so far: When2Call surged to 63.0% (#1 / 54 overall, >2× LFM2.5-350M & Granite-4.0-350M), BFCL doubled to 37.5% (#8 / 54), HumanEval & HumanEval+ jumped 5% → 11% (#3 sub-400M, 4.4× LFM), MBPP+ unlocked 0% → 5%, GSM8K jumped 2% → 7% (2.8× LFM), ARC-Easy hit 47% (+14.5 vs LFM), ARC-Challenge hit 33% (#3 sub-400M), FORTRESS-AA surged 16.6% → 40.0% (#4 / 54), and OR-Bench climbed 40% → 56.7% — all still pure base weights with zero SFT or RLVR.",
+      "best_for": "Strongest scored 4K base checkpoint available right now for evaluating pure mid-trained capability before 8K QAT cooldown.",
+      "exam": null,
+      "benchmarks": {
+        "when2call": 0.63,
+        "bfcl": 0.375,
+        "bfcl_v4": 0.0889,
+        "humaneval": 0.11,
+        "humaneval_plus": 0.11,
+        "mbpp_plus": 0.05,
+        "multipl_e_js": 0.03,
+        "cruxeval_o": 0.1,
+        "gsm8k": 0.07,
+        "arc_easy": 0.47,
+        "arc_challenge": 0.33,
+        "blimp": 0.7836,
+        "winogrande": 0.55,
+        "lambada": 0.39,
+        "sciq": 0.76,
+        "boolq": 0.57,
+        "piqa": 0.61,
+        "openbookqa": 0.28,
+        "ruler": 1.0,
+        "mmlu_pro": 0.2,
+        "ifeval": 0.1667,
+        "ifbench": 0.1,
+        "aa_fortress": 0.4,
+        "aa_iris_safety": 0.1661,
+        "aa_or_bench": 0.5667,
+        "aa_safety_index": 0.1879
+      }
+    },
+    {
+      "id": "stage3-57b-final",
+      "order": 9,
+      "revision": "stage3-57b-ema",
+      "phase_group": "Mid-Training",
+      "stage_ordinal": 3,
+      "short_label": "57.0B S3 End",
+      "title": "Stage 3 · 4K Boosted Mid-Train Complete (@32425 EMA · 57.0B)",
+      "subtitle": "The final 4K mid-train EMA checkpoint that feeds directly into Charter v10 Stage 4 (8K boosted cooldown + QAT).",
+      "status": "sailing",
+      "run_id": "d4d37ec6c2bb999c632b373ee34f9fca344f5eee",
+      "step": 32425,
+      "use_ema": true,
+      "sha256": null,
+      "tokens_b": 57.0,
+      "context": 4096,
+      "driver_tags": ["Content Mix"],
+      "headline_delta": "Completes full 17B 4K boosted leg → feeds Stage 4",
+      "arch_changes": [
+        "Completes WSD-slope glide down to 0.35× base LR at 4,096 context.",
+        "Registered in Charter v10 Postgres (`parent_checkpoint: d4d37ec6@32425`, `parent_use_ema: true`)."
+      ],
+      "content_changes": [
+        "Full 17.0B tokens of 55/30/15 boosted 4K mid-training completed."
+      ],
+      "impact_summary": "Full 4K base model before 8K context annealing and 4-bit Quantization-Aware Training — ideal for researchers testing custom 8K/16K context extensions or alternative quantisation schemes.",
+      "best_for": "Starting custom 8K+ context annealing or non-QAT FP16/BF16 fine-tuning experiments.",
+      "exam": null,
+      "benchmarks": {}
+    },
+    {
+      "id": "stage4-65b-qat",
+      "order": 10,
+      "revision": "stage4-65b-qat-ema",
+      "phase_group": "Cooldown + QAT",
+      "stage_ordinal": 4,
+      "short_label": "65.0B 8K QAT Base",
+      "title": "Stage 4 · 8K Boosted Cooldown + Final-1B INT4-g64 QAT EMA (65.0B)",
+      "subtitle": "The finished 65B pretrained base model: annealed at 8,192 context, hardened under simulated 4-bit QAT (including tied embeddings), handing calm EMA weights to Stage 5.",
+      "status": "queued",
+      "run_id": null,
+      "step": null,
+      "use_ema": true,
+      "sha256": null,
+      "tokens_b": 65.0,
+      "context": 8192,
+      "driver_tags": ["Architecture", "Content Mix"],
+      "headline_delta": "8K context + INT4-g64 QAT (layers + tied embeddings) + EMA handoff",
+      "arch_changes": [
+        "Doubles context again to 8,192 tokens with linear LR cooldown (0.35 → 0.05 → 0.0).",
+        "Activates Gemma 3–style INT4-g64 Quantization-Aware Training for the final 1B tokens across all linear layers AND the 16.8M tied embedding/LM head.",
+        "Charter v10 upgrades the Stage 4 → Stage 5 handoff to `parent_use_ema: true` so post-training begins from calm averaged weights."
+      ],
+      "content_changes": [
+        "8.0B tokens of 50/35/15 boosted 8K cooldown: 50% Stage 3 8K pack (25% MCP, 25% long-ctx, 22% code) + 35% anneal-booster-4k-v1 + 15% Stage 1 2K replay."
+      ],
+      "impact_summary": "The canonical finished base model of Ned Kelly 100M (~650 tokens/param, >30× Chinchilla): sharpest base knowledge, native 8K recall, and 4-bit compression resilience already baked in.",
+      "best_for": "The #1 starting point for anyone building their own instruction-tuned, domain-specialist, or multilingual 100M edge model on top of Ned Kelly’s 65B base.",
+      "exam": null,
+      "benchmarks": {}
+    },
+    {
+      "id": "stage5-sft-v7",
+      "order": 11,
+      "revision": "stage5-sft-v7",
+      "phase_group": "Post-Training",
+      "stage_ordinal": 5,
+      "short_label": "SFT v7 + Polish",
+      "title": "Stage 5 · Surgical SFT v7 + Precision Polish (309k + 92k Docs · 8K QAT)",
+      "subtitle": "Operation Beat Granite Phase 2: teaches strict MCP tool idioms, Hammer-masked schema reading, dual raw+chat Python/JS coding, boxed math, and clean safety with 0 echo templates.",
+      "status": "queued",
+      "run_id": null,
+      "step": null,
+      "use_ema": false,
+      "sha256": null,
+      "tokens_b": 65.2,
+      "context": 8192,
+      "driver_tags": ["Architecture", "Content Mix"],
+      "headline_delta": "Dual raw+chat code gradient fix + 0 echo hits + 32-split decon_v6",
+      "arch_changes": [
+        "Seeded from Stage 4 EMA (`parent_use_ema: true`) with INT4-g64 QAT kept active throughout 8K assistant-only loss.",
+        "Engine fix (`7492698`): per-document `<eos>` fallback in `assistant_loss_mask_vec` so raw-prefix coding completions receive full gradient inside 8K packed windows."
+      ],
+      "content_changes": [
+        "SFT v7 (309,333 docs / 176.0M tok) + Precision Polish (91,926 docs / 27.4M tok, 12.85% 8K replay).",
+        "Dropped legacy `sftv5_safety_refusal` (5k) & all echo templates (0 hits globally); scaled 5 Granite-closing slices: Python dual (18k), JS dual (12k), boxed math CoT (25k), BFCL live/parallel/MT (12k), clean adv/cyber safety (13k)."
+      ],
+      "impact_summary": "Transforms Ned Kelly from a raw completion base into a structured MCP operator that follows multi-turn constraints, reads arbitrary scrambled schemas (Hammer), writes runnable Python/JS, and uses concise `<think>` blocks.",
+      "best_for": "Teams who want to run their own DPO/SimPO/RLVR alignment or custom persona/safety policy on top of a clean, un-opinionated SFT checkpoint.",
+      "exam": null,
+      "benchmarks": {}
+    },
+    {
+      "id": "stage6-simpo-v6",
+      "order": 12,
+      "revision": "stage6-simpo-v6",
+      "phase_group": "Post-Training",
+      "stage_ordinal": 6,
+      "short_label": "SimPO v6",
+      "title": "Stage 6 · SimPO v6 All-Domain Preference Tuning (30,000 Pairs · 4K QAT)",
+      "subtitle": "Reference-free, length-normalised preference alignment sharpening tool restraint, passing vs. buggy code, concise math, and calibrated adversarial/cyber safety.",
+      "status": "queued",
+      "run_id": null,
+      "step": null,
+      "use_ema": false,
+      "sha256": null,
+      "tokens_b": 65.23,
+      "context": 4096,
+      "driver_tags": ["Content Mix"],
+      "headline_delta": "30k decon_v6 pairs · 0 echo hits · adv/cyber safety + code + math contrasts",
+      "arch_changes": [
+        "935 SimPO steps at lr=1.0e-5, warmup 45, beta=2.0, gamma=0.5, QAT active, max_seq=4,096 (0 truncated pairs; p99=1,337 tokens)."
+      ],
+      "content_changes": [
+        "Replaced legacy safety slice with 4,000 clean adversarial/cyber safety pairs + 1,500 benign defensive-cyber compliance pairs.",
+        "Added 2,500 passing-vs-buggy Python/JS pairs + 2,000 concise boxed math CoT pairs alongside MCP, Multi-IF, policy-tool, epistemic restraint, and structured JSON extraction."
+      ],
+      "impact_summary": "Eliminates verbosity inflation and refusal mode-collapse while sharpening the decision boundary between calling a tool, answering directly, or declining cleanly.",
+      "best_for": "Resuming into your own domain-specific RLVR verifiers (e.g. SQL, internal APIs, unit-test suites) without having to repeat SFT or preference tuning.",
+      "exam": null,
+      "benchmarks": {}
+    },
+    {
+      "id": "stage7-rlvr-v5-main",
+      "order": 13,
+      "revision": "main",
+      "phase_group": "Post-Training",
+      "stage_ordinal": 7,
+      "short_label": "RLVR v5 · main",
+      "title": "Stage 7 · Dr. GRPO RLVR v5 All-9 Final Release (main · Ten-Lantern Gate)",
+      "subtitle": "The finished Ned Kelly 100M pocket operator: live multi-turn tool chains and sandboxed Python/JS execution graded by all 9 deterministic verifiers, gated by all 10 release lanterns.",
+      "status": "queued",
+      "run_id": null,
+      "step": null,
+      "use_ema": false,
+      "sha256": null,
+      "tokens_b": 65.31,
+      "context": 4096,
+      "driver_tags": ["Architecture", "Content Mix"],
+      "headline_delta": "20k prompts · 9 deterministic verifiers · 10-Lantern Release Gate · ~60–65 MB Q4",
+      "arch_changes": [
+        "Dr. GRPO + DAPO Clip-Higher (0.20/0.28) + Zero-Variance Filtering + live warmup/cosine LR & sft_alpha (`efcec8b`).",
+        "Up to 6 live tool turns per rollout (`max_turns: 6`), task-tuned `<think>` budgets (90 / 140 / 224 tokens), and continuous INT4-g64 QAT.",
+        "Automated `nothingup charter release` checks all 10 lanterns, zero MTP leakage, <=70 MB WebGPU Q4 bundle, and <=0.001 HF logit drift before `main` can publish."
+      ],
+      "content_changes": [
+        "20,000 unique `decon_v6` prompts (100% unique across all 36 source families) spanning all 9 verifiers: multi-turn MCP tools (4.6k), IF constraints (2.8k), restraint/cyber/prefill-refuse (2.4k), runnable Python (2.4k), boxed math (2.4k), stateful policy tools with real live `tool_mocks` (2.0k), runnable Node/V8 `js_exec_unit` (1.6k), structured JSON extract (1.2k), and `js.eval` (0.6k)."
+      ],
+      "impact_summary": "The finished commercial-clean release candidate built to clear all 10 release lanterns (BFCL v4 Live >=72%, Multi-Turn >=55%, Irrelevance >=80%, JS/Math >=75%, Top-100 Real MCP >=75%) inside a ~60–65 MB offline browser & mobile bundle.",
+      "best_for": "Drop-in local browser, mobile, or edge MCP tool-calling deployment via Hugging Face (`main`) or WebGPU Q4.",
+      "exam": null,
+      "benchmarks": {}
+    }
+  ]
+}

@@ -72,7 +72,7 @@ const COUNTRIES_MENU: MenuItem[] = [
 ];
 
 const FACTORY_MENU: MenuItem[] = [
-  { label: 'Models', href: '/factory', note: 'what the Factory has built: Ned Kelly 100M (Charter v9)', group: 'The Factory' },
+  { label: 'Models', href: '/factory', note: 'what the Factory has built: Ned Kelly 100M (Charter v10)', group: 'The Factory' },
   { label: 'Train from scratch', href: '/factory/scratch', note: 'sovereign pretrain; screen hulls and mixes first' },
   { label: 'Run locally', href: '/factory/local', note: 'Mac (MLX), Windows (CUDA), and thorp tui ($0)' },
   { label: 'Fine-tune', href: '/factory/finetune', note: 'Nothing Up bases + open Hugging Face models' },
@@ -376,7 +376,8 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
       add('Models', '/factory/models');
       if (c === 'ned-kelly') {
         add('Ned Kelly 100M', '/factory/models/ned-kelly');
-        if (d === 'bake-off') add('The bake-off', '/factory/models/ned-kelly/bake-off');
+        if (d === 'checkpoints') add('Checkpoints', '/factory/models/ned-kelly/checkpoints');
+        else if (d === 'bake-off') add('Spec & Bake-Off', '/factory/models/ned-kelly#bake-off');
         else if (d === 'testing') add('Testing', '/factory/models/ned-kelly/testing');
         else if (d === 'giants') add('Shoulders of giants', '/factory/models/ned-kelly/giants');
       }

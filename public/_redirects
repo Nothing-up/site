@@ -80,12 +80,14 @@
 /ships/400k  /press/models  301
 /gpu-test  /  301
 /gpu-test.html  /  301
-# Experiments folded into the runs it decides (18 December 2026): the pre-training screens sit under Screen first in
-# Train from scratch (the post-training bake-off is in Fine-tune), and the 100M pre-flight report moved to Ned Kelly.
+# Experiments folded into the runs it decides (18 December 2026); on 22 December 2026 the 100M bake-off
+# notebook consolidated onto the Spec & Bake-Off tab (/factory/models/ned-kelly#bake-off) to make room for Checkpoints.
 /factory/experiments  /factory/scratch?screen=1  301
 /factory/experiments/  /factory/scratch?screen=1  301
-/factory/experiments/100m  /factory/models/ned-kelly/bake-off  301
-/factory/experiments/100m/  /factory/models/ned-kelly/bake-off  301
+/factory/experiments/100m  /factory/models/ned-kelly#bake-off  301
+/factory/experiments/100m/  /factory/models/ned-kelly#bake-off  301
+/factory/models/ned-kelly/bake-off  /factory/models/ned-kelly#bake-off  301
+/factory/models/ned-kelly/bake-off/  /factory/models/ned-kelly#bake-off  301
 
 # One record from 18 December 2026, MCP tool calling; the old record pages and our ships' leaderboard pages retired.
 /leaderboard/records  /leaderboard  301
