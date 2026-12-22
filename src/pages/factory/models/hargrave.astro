@@ -1,8 +1,11 @@
 ---
-// Next Model Blueprint — 400M Hull (/factory/models/400m):
-// Rough pre-bake-off architecture & data-science plan detailing how we will pair:
+// Next Model Blueprint — Hargrave 400M (/factory/models/hargrave):
+// Pre-bake-off architecture & data-science plan named after Australian aviation pioneer Lawrence Hargrave
+// (who refused to patent his cellular box-kite blueprints so the world could fly), pairing:
 //   - Track A (Songlin Yang · 5 Architecture Upgrades): KDA, Gated DeltaNet-2, PaTH/PaTH-FoX, Log-Linear GDN, KL-Guided Layer Selection
 //   - Track B (Luca Soldaini · 4 Data & Mixing Upgrades): DataDecide, Olmix, olmOCR 2, OLMo 3 / Dolma 3 mid-training & cooldown
+//   - Track C (Loubna Ben Allal · 3 Small-Model Craft Upgrades): SmolLM3 dual-mode think/no_think, 0–5 classifiers, Smol-constraints
+//   - Track D (Nathan Lambert · 3 Post-Training & RLVR Upgrades): Tülu 3 multi-verifier RLVR, Dolci staging, RewardBench calibration
 import Layout from '../../../layouts/Layout.astro';
 import FactoryModes from '../../../components/FactoryModes.astro';
 import {
@@ -26,14 +29,14 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
 
 <Layout
   carved
-  title="400M Hull (Pre-Bake-Off) — Models — The Factory — Nothing Up"
-  description="Pre-bake-off blueprint for Nothing Up's next 400M model across four open-science tracks: Songlin Yang (5 architecture upgrades), Luca Soldaini (4 data/mixing upgrades), Loubna Ben Allal (3 small-model craft upgrades), and Nathan Lambert (3 RLVR/post-training upgrades)."
+  title="Hargrave 400M (Pre-Bake-Off) — Models — The Factory — Nothing Up"
+  description="Pre-bake-off blueprint for Hargrave 400M — Nothing Up's next sovereign model, named after Australian aviation pioneer Lawrence Hargrave — across four open-science tracks: Songlin Yang (5 architecture upgrades), Luca Soldaini (4 data/mixing upgrades), Loubna Ben Allal (3 small-model craft upgrades), and Nathan Lambert (3 RLVR/post-training upgrades)."
   image="/art/charter-ship.webp"
 >
   <FactoryModes current="models" />
 
-  <nav class="m400-subtabs" aria-label="400M Hull sections">
-    <span class="m400-subtabs-kicker">400M Hull · Pre-Bake-Off</span>
+  <nav class="m400-subtabs" aria-label="Hargrave 400M sections">
+    <span class="m400-subtabs-kicker">Hargrave 400M · Pre-Bake-Off</span>
     <div class="m400-subtabs-list">
       <a href="#five-upgrades" class="m400-subtab active">
         <span>Track A: Songlin Yang (5)</span>
@@ -74,19 +77,28 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
       </div>
       <div class="m400-hero-grid">
         <div>
-          <h1 class="m400-h1">400M Hull — The Next Bake-Off</h1>
+          <h1 class="m400-h1">Hargrave 400M — The Next Bake-Off</h1>
           <p class="m400-lede">
-            While <a href="/factory/models/ned-kelly">Ned Kelly 100M</a> finishes Charter v10, our next ship is a{' '}
-            <strong>~400M-parameter hybrid MCP agent</strong> (~240–260 MB at INT4-g64 QAT, targeting 16K–32K context
-            and 150B–250B+ commercial-clean tokens). Our pre-flight blueprint pairs four open-science tracks:{' '}
-            <a href="/factory/models/ned-kelly/giants?tab=songlin-yang">Songlin Yang</a>’s 5 architecture upgrades
-            (hull &amp; kernels), <a href="/factory/models/ned-kelly/giants?tab=luca-soldaini">Luca Soldaini</a>’s 4
-            data-mixing upgrades (<code>DataDecide</code>, <code>Olmix</code>, <code>olmOCR 2</code>),{' '}
+            While <a href="/factory/models/ned-kelly">Ned Kelly 100M</a> finishes Charter v10, our next ship is{' '}
+            <strong>Hargrave 400M</strong> — a <strong>~400M-parameter hybrid MCP agent</strong> (~240–260 MB at
+            INT4-g64 QAT, targeting 16K–32K context and 150B–250B+ commercial-clean tokens). Named after Australian
+            aviation pioneer <strong>Lawrence Hargrave</strong>, who refused to patent his cellular box-kite blueprints
+            and published every measurement openly to the Royal Society of NSW, our pre-flight blueprint pairs four
+            open-science tracks: <a href="/factory/models/ned-kelly/giants?tab=songlin-yang">Songlin Yang</a>’s 5
+            architecture upgrades (hull &amp; kernels),{' '}
+            <a href="/factory/models/ned-kelly/giants?tab=luca-soldaini">Luca Soldaini</a>’s 4 data-mixing upgrades (
+            <code>DataDecide</code>, <code>Olmix</code>, <code>olmOCR 2</code>),{' '}
             <a href="/factory/models/ned-kelly/giants?tab=loubna-ben-allal">Loubna Ben Allal</a>’s 3 small-model craft
             upgrades (<code>SmolLM3</code> dual-mode <code>think</code>/<code>no_think</code> &amp; 0–5 classifiers),
             and <a href="/factory/models/ned-kelly/giants?tab=nathan-lambert">Nathan Lambert</a>’s 3 post-training
             upgrades (<code>Tülu 3</code> multi-verifier <code>RLVR</code> &amp; <code>RewardBench</code> calibration).
           </p>
+          <blockquote class="m400-epigraph">
+            “Patent fees are so much wasted money. The flying machine of the future will not be born fully fledged… Like
+            everything else it must be evolved gradually. When this is made, a full description should be published as
+            an aid to others. Excellence of design and workmanship will always defy competition.”
+            <cite>— Lawrence Hargrave, Royal Society of New South Wales, c. 1893</cite>
+          </blockquote>
           <div class="m400-hero-actions">
             <a class="m400-btn is-primary" href="#five-upgrades">Track A: Architecture (5) ↓</a>
             <a class="m400-btn" href="#data-upgrades">Track B: Data (4) ↓</a>
@@ -98,12 +110,12 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
         <figure class="m400-hero-art">
           <img
             src="/art/charter-ship.webp"
-            alt="A larger wooden hull in drydock inspected by lantern light before launch"
+            alt="Hargrave 400M hull in drydock inspected by lantern light before launch"
             width="1600"
             height="900"
             decoding="async"
           />
-          <figcaption>400M next hull in drydock — rough blueprint ahead of pre-flight bake-off.</figcaption>
+          <figcaption>Hargrave 400M in drydock — rough blueprint ahead of pre-flight bake-off.</figcaption>
         </figure>
       </div>
 
@@ -122,11 +134,11 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
     <section id="five-upgrades" class="m400-section" aria-labelledby="m400-upgrades-h">
       <div class="m400-sec-head">
         <div class="m400-kicker">Part I · Track A — Architecture (Songlin Yang)</div>
-        <h2 id="m400-upgrades-h" class="m400-h2">Five Songlin Yang Improvements Entering the 400M Bake-Off</h2>
+        <h2 id="m400-upgrades-h" class="m400-h2">Five Songlin Yang Improvements Entering the Hargrave 400M Bake-Off</h2>
         <p class="m400-sec-sub">
           Ned Kelly 100M proved that 4:1 Gated DeltaNet + NoPE + <code>fla-core</code> works on rented RTX 5090s and
           offline WebGPU. Here is how we plan to wire five newer linear-attention and hybrid-architecture upgrades into
-          <code>nothingup-engine</code> and test each one cleanly on the 400M hull.
+          <code>nothingup-engine</code> and test each one cleanly on Hargrave 400M.
         </p>
       </div>
 
@@ -189,7 +201,7 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
         <div class="m400-kicker">Part II · Track B — Data Science &amp; Mixing (Luca Soldaini / Ai2)</div>
         <h2 id="m400-data-h" class="m400-h2">Four Luca Soldaini Data Upgrades Powering Phase 0 &amp; Pretraining</h2>
         <p class="m400-sec-sub">
-          Scaling from 103M to ~400M multiplies token spend ~4×–8×. Before running Arms 0–5, we apply{' '}
+          Scaling from 103M to Hargrave 400M multiplies token spend ~4×–8×. Before running Arms 0–5, we apply{' '}
           <a class="m400-inline-link" href="/factory/models/ned-kelly/giants?tab=luca-soldaini">Luca Soldaini</a>’s
           2025–2026 open-data stack—screening mixes cheaply on our 100M hull with <code>DataDecide</code>, balancing
           stage weights via <code>Olmix</code>, unlocking clean technical PDFs via <code>olmOCR 2</code>, and staging
@@ -240,7 +252,7 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
                   </p>
                 </div>
                 <div class="m400-detail-box">
-                  <div class="m400-detail-lbl">Why 400M needs it</div>
+                  <div class="m400-detail-lbl">Why Hargrave 400M needs it</div>
                   <p>
                     {splitInlineCode(d.why400mNeedsIt).map((seg) =>
                       seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
@@ -315,7 +327,7 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
                   </p>
                 </div>
                 <div class="m400-detail-box">
-                  <div class="m400-detail-lbl">Why 400M needs it</div>
+                  <div class="m400-detail-lbl">Why Hargrave 400M needs it</div>
                   <p>
                     {splitInlineCode(s.why400mNeedsIt).map((seg) =>
                       seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
@@ -333,7 +345,7 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
     <section id="rlvr-upgrades" class="m400-section" aria-labelledby="m400-rlvr-h">
       <div class="m400-sec-head">
         <div class="m400-kicker">Part IV · Track D — Post-Training &amp; RLVR (Nathan Lambert / Ai2)</div>
-        <h2 id="m400-rlvr-h" class="m400-h2">Three Nathan Lambert Upgrades Unlocking 400M’s Reasoning Ceiling</h2>
+        <h2 id="m400-rlvr-h" class="m400-h2">Three Nathan Lambert Upgrades Unlocking Hargrave 400M’s Reasoning Ceiling</h2>
         <p class="m400-sec-sub">
           At 400M parameters, post-training RL compounds much harder than at 100M. We carry{' '}
           <a class="m400-inline-link" href="/factory/models/ned-kelly/giants?tab=nathan-lambert">Nathan Lambert</a>’s{' '}
@@ -390,7 +402,7 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
                   </p>
                 </div>
                 <div class="m400-detail-box">
-                  <div class="m400-detail-lbl">Why 400M needs it</div>
+                  <div class="m400-detail-lbl">Why Hargrave 400M needs it</div>
                   <p>
                     {splitInlineCode(r.why400mNeedsIt).map((seg) =>
                       seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
@@ -412,7 +424,7 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
         <p class="m400-sec-sub">
           Once Phase 0 locks the shared <code>DataDecide</code> + <code>Olmix</code> + <code>olmOCR 2</code> +{' '}
           <code>FineMath/Edu</code> corpus stream, every architecture arm changes one axis at a time on identical
-          tokens before we combine the winners into Arm 5 and lock Charter v1.
+          tokens before we combine the winners into Arm 5 and lock Hargrave 400M Charter v1.
         </p>
       </div>
 
@@ -473,9 +485,9 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
 
     <footer class="m400-footer">
       <p>
-        <strong>Status:</strong> Drydock blueprint only — no GPU spend committed until Ned Kelly 100M completes Charter
-        v10 Stages 3–7. Review Ned Kelly’s baseline on <a href="/factory/models/ned-kelly">Spec &amp; Bake-Off</a>, or
-        read all four Giant Profiles:{' '}
+        <strong>Status:</strong> Hargrave 400M drydock blueprint only — no GPU spend committed until Ned Kelly 100M
+        completes Charter v10 Stages 3–7. Review Ned Kelly’s baseline on{' '}
+        <a href="/factory/models/ned-kelly">Spec &amp; Bake-Off</a>, or read all four Giant Profiles:{' '}
         <a href="/factory/models/ned-kelly/giants?tab=songlin-yang">Songlin Yang</a>,{' '}
         <a href="/factory/models/ned-kelly/giants?tab=luca-soldaini">Luca Soldaini</a>,{' '}
         <a href="/factory/models/ned-kelly/giants?tab=loubna-ben-allal">Loubna Ben Allal</a>, and{' '}
@@ -584,7 +596,7 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
     font-size: 15.5px;
     line-height: 1.65;
     color: #cfc1a5;
-    margin: 0 0 20px;
+    margin: 0 0 16px;
   }
   .m400-lede a {
     color: #f0cf82;
@@ -592,6 +604,26 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
     text-underline-offset: 2px;
   }
   .m400-lede strong { color: #fff8ec; }
+  .m400-epigraph {
+    margin: 0 0 20px;
+    padding: 11px 14px;
+    border-left: 2px solid #c9a24a;
+    background: rgba(201, 162, 74, 0.06);
+    font-family: 'EB Garamond Variable', Georgia, serif;
+    font-size: 15px;
+    line-height: 1.55;
+    color: #e4d6ba;
+    font-style: italic;
+  }
+  .m400-epigraph cite {
+    display: block;
+    margin-top: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10.5px;
+    font-style: normal;
+    letter-spacing: 0.06em;
+    color: #c9a24a;
+  }
   .m400-hero-actions {
     display: flex;
     flex-wrap: wrap;

@@ -1,4 +1,4 @@
-// Pre-bake-off blueprint for Nothing Up's next model: the 400M hull.
+// Pre-bake-off blueprint for Nothing Up's next model: Hargrave 400M.
 // Integrates four complementary research tracks before locking Charter v1:
 //   - Track A (Architecture · Songlin Yang): 5 linear-attention & hybrid upgrades tested in a 6-arm bake-off.
 //   - Track B (Data & Mixing · Luca Soldaini): 4 open-data science upgrades (DataDecide, Olmix, olmOCR 2, OLMo 3 cooldown).
@@ -90,7 +90,7 @@ export const MODEL_400M_UPGRADES: UpgradeItem[] = [
     summary:
       'Replaces Gated DeltaNet’s single scalar decay gate per head with fine-grained, channel-wise decay so individual dimensions of the recurrent memory matrix can forget or retain independently.',
     howWeImplement:
-      'We already have a PyTorch reference for KDA inside `nothingup-engine` (`DeltaNet(..., channel=True)` calling `delta_rule_channel_torch` in `gpt_torch_ext_ssm.py`). For the 400M bake-off, we wire that path directly to `fla`’s fused Triton `chunk_kda` kernel with `cu_seqlens` document-boundary masking so it trains at full RTX 5090 speed instead of falling back to pure PyTorch.',
+      'We already have a PyTorch reference for KDA inside `nothingup-engine` (`DeltaNet(..., channel=True)` calling `delta_rule_channel_torch` in `gpt_torch_ext_ssm.py`). For the Hargrave 400M bake-off, we wire that path directly to `fla`’s fused Triton `chunk_kda` kernel with `cu_seqlens` document-boundary masking so it trains at full RTX 5090 speed instead of falling back to pure PyTorch.',
     bakeOffTest:
       'Race Arm 1 (`KDA` + `NoPE`, same parameter budget and `allow_neg_eigval=true`) head-to-head against Arm 0 (`Gated DeltaNet` + `NoPE`) on 2K/4K validation BPB, BFCL multi-turn state tracking, and JSON argument overwrites.',
     browserTradeoff:
@@ -160,7 +160,7 @@ export const MODEL_400M_UPGRADES: UpgradeItem[] = [
     priority: 'Layer placement / distill',
     targetComponent: 'Global Hybrid Layer Map (`model.layout`)',
     summary:
-      'Instead of placing full-attention lookout towers on a blind uniform 4:1 stride, uses per-layer KL-divergence sensitivity to choose exactly which depths need softmax attention—and optionally bootstraps the 400M hybrid via distillation.',
+      'Instead of placing full-attention lookout towers on a blind uniform 4:1 stride, uses per-layer KL-divergence sensitivity to choose exactly which depths need softmax attention—and optionally bootstraps Hargrave 400M via distillation.',
     howWeImplement:
       'Run a cheap dense-400M pilot (or open teacher) through our KL sensitivity probe to score every layer’s attention replaceability, emit a custom `model.layout` placement schedule, and race that non-uniform layout against a uniform 4:1 stride at the exact same 20% attention budget.',
     bakeOffTest:
@@ -177,7 +177,7 @@ export const MODEL_400M_ARMS: BakeOffArm[] = [
     linearMixer: 'Gated DeltaNet (scalar gate, allow_neg_eigval)',
     lookoutAttention: 'NoPE GQA + Softplus Gate + QK-Norm',
     layerPlacement: 'Uniform 4:1 stride',
-    primaryQuestion: 'Clean 400M baseline carrying over Charter v10’s exact winning recipe.',
+    primaryQuestion: 'Clean Hargrave 400M baseline carrying over Charter v10’s exact winning recipe.',
     gateMetric: 'Reference BPB, tok/s, BFCL & RULER',
   },
   {
@@ -232,19 +232,19 @@ export const MODEL_400M_DATA_UPGRADES: DataUpgradeItem[] = [
     id: 'datadecide',
     number: 'D1',
     phase: 'Phase 0 · Proxy',
-    name: 'DataDecide — 100M Proxy Screening Before Committing 400M Spend',
+    name: 'DataDecide — 100M Proxy Screening Before Committing Hargrave 400M Spend',
     paperTag: 'ICML 2025 · arXiv:2504.11393',
     paperUrl: 'https://arxiv.org/abs/2504.11393',
     priority: 'Run before 400M',
-    targetComponent: 'Pre-Flight Corpus Selection (`100M` proxy → `400M` target)',
+    targetComponent: 'Pre-Flight Corpus Selection (`100M` proxy → `Hargrave 400M` target)',
     summary:
       'Proves that controlled small-scale pretraining runs (~100M–150M params) reliably predict which data recipes, filtering thresholds, and deduplication mixes win at larger target scales.',
     howWeImplement:
-      'Reuse our battle-tested Ned Kelly `100M` hull and RTX 5090 harness to run cheap 4B–8B proxy comparisons across candidate 400M corpora (varying `Dolma 3`, `Common Pile`, `FineMath`, MCP trajectories, and `olmOCR 2` technical PDFs) before burning a single 400M GPU hour.',
+      'Reuse our battle-tested Ned Kelly `100M` hull and RTX 5090 harness to run cheap 4B–8B proxy comparisons across candidate Hargrave 400M corpora (varying `Dolma 3`, `Common Pile`, `FineMath`, MCP trajectories, and `olmOCR 2` technical PDFs) before burning a single 400M GPU hour.',
     bakeOffTest:
-      'Rank candidate data recipes on `DataDecide`-style continuous log-likelihood / Core 24 metrics at 100M and promote only the top-ranked corpus mix into Arm 0–5 of the 400M bake-off.',
+      'Rank candidate data recipes on `DataDecide`-style continuous log-likelihood / Core 24 metrics at 100M and promote only the top-ranked corpus mix into Arm 0–5 of the Hargrave 400M bake-off.',
     why400mNeedsIt:
-      'At ~150B–250B tokens, guessing the wrong pretraining data mix is the single most expensive mistake a 400M charter can make—100M proxies catch weak mixes for pennies.',
+      'At ~150B–250B tokens, guessing the wrong pretraining data mix is the single most expensive mistake Hargrave 400M’s charter can make—100M proxies catch weak mixes for pennies.',
   },
   {
     id: 'olmix',
@@ -351,7 +351,7 @@ export const MODEL_400M_SMOL_UPGRADES: DataUpgradeItem[] = [
     summary:
       'Combines curated synthetic instruction dialogues with explicit constraint-compliance drills (`Smol-constraints`: word counts, JSON keys, structured templates, multi-turn rule retention).',
     howWeImplement:
-      'Build a commercial-clean `Smol-constraints`-style synthetic SFT slice paired with `Hammer` function-name masking so the 400M hull masters strict formatting and cumulative multi-turn rules before Stage 7 RLVR begins.',
+      'Build a commercial-clean `Smol-constraints`-style synthetic SFT slice paired with `Hammer` function-name masking so Hargrave 400M masters strict formatting and cumulative multi-turn rules before Stage 7 RLVR begins.',
     bakeOffTest:
       'Measure pre-RLVR jump on `IFEval`, `IFBench`, and `Multi-IF` (2–3 turn cumulative instructions) without regressing tool-call restraint (`When2Call`).',
     why400mNeedsIt:

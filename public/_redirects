@@ -88,6 +88,9 @@
 /factory/experiments/100m/  /factory/models/ned-kelly#bake-off  301
 /factory/models/ned-kelly/bake-off  /factory/models/ned-kelly#bake-off  301
 /factory/models/ned-kelly/bake-off/  /factory/models/ned-kelly#bake-off  301
+# Renamed 400M Hull to Hargrave 400M (22 December 2026).
+/factory/models/400m  /factory/models/hargrave  301
+/factory/models/400m/  /factory/models/hargrave  301
 
 # One record from 18 December 2026, MCP tool calling; the old record pages and our ships' leaderboard pages retired.
 /leaderboard/records  /leaderboard  301

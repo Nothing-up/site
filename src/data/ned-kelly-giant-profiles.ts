@@ -233,11 +233,11 @@ export const GIANT_PROFILES: GiantProfile[] = [
         detail: 'Defines our staged pretrain → mid-train → cooldown → SFT → preference → RLVR arc',
       },
     ],
-    whyItMattersTitle: 'Why Luca Soldaini Is the #2 Pillar of Ned Kelly — and Central to Our 400M Hull',
+    whyItMattersTitle: 'Why Luca Soldaini Is the #2 Pillar of Ned Kelly — and Central to Hargrave 400M',
     whyItMattersParagraphs: [
       'Most labs publish weights while keeping their training data, filtering heuristics, and stage-by-stage mixing recipes behind closed doors. For an independent team training a 103M flagship on a ~$120 GPU budget with a strict 100% commercial-clean licence policy, closed data is a dead end. Luca Soldaini and Ai2’s OLMo team broke that bottleneck open by treating pretraining data as first-class, reproducible science—releasing Dolma, Dolma 3, olmOCR, DataDecide, Olmix, and the full OLMo 3 lifecycle in the open.',
       'Inside Ned Kelly 100M, six Dolma 3 streams carry 36.9% of all packed pretraining tokens across Stages 1, 3, and 4—nearly 40 billion cleanly filtered, decontaminated tokens covering general English, long-context synthetic prose (`Longmino`), executable code (`CraneCode`), mathematical reasoning (`CraneMath` & `Math Books`), and Nemotron QA. Equally important, OLMo 3’s mid-training and linear-cooldown staging directly shaped Charter v10’s transition from 40B Stage 1 foundation into boosted 4K/8K mid-training and Operation Beat Granite post-training.',
-      'Looking ahead to our 400M hull, his 2025–2026 research (`DataDecide`, `Olmix`, and `olmOCR` / `olmOCR 2`) becomes even more valuable: it lets us use our existing 100M hull as a cheap scientific proxy to pick the winning 400M data mix, adapt mixtures systematically across stages, and unlock clean PDF/technical-manual corpora before committing 4×–8× the compute.',
+      'Looking ahead to Hargrave 400M, his 2025–2026 research (`DataDecide`, `Olmix`, and `olmOCR` / `olmOCR 2`) becomes even more valuable: it lets us use our existing 100M hull as a cheap scientific proxy to pick the winning Hargrave 400M data mix, adapt mixtures systematically across stages, and unlock clean PDF/technical-manual corpora before committing 4×–8× the compute.',
     ],
     arcKicker: 'Key Papers, Corpora & Data-Science Frameworks',
     arcTitle: 'From Dolma to DataDecide, olmOCR & Olmix',
@@ -264,7 +264,7 @@ export const GIANT_PROFILES: GiantProfile[] = [
         summary:
           'Built an open vision-language OCR pipeline (upgraded in `olmOCR 2` with binary unit-test RLVR rewards) that converts complex multi-column PDFs, tables, and equations into clean, linearized plain text at scale.',
         nedConnection:
-          'Powers clean PDF extraction inside OLMo 3’s corpus—and is queued directly into our 400M data pipeline to ingest open RFCs, API manuals, and technical PDFs.',
+          'Powers clean PDF extraction inside OLMo 3’s corpus—and is queued directly into Hargrave 400M’s data pipeline to ingest open RFCs, API manuals, and technical PDFs.',
       },
       {
         tag: 'ICML 2025 · arXiv:2504.11393',
@@ -275,7 +275,7 @@ export const GIANT_PROFILES: GiantProfile[] = [
         summary:
           'Evaluated 25 diverse data recipes up to 100B tokens and 1B parameters, proving that controlled ~150M-scale proxy runs reliably predict which pretraining data recipe wins at larger scales.',
         nedConnection:
-          'Directly enables our 400M pre-flight Phase 0: using our existing 100M hull to screen candidate 400M data mixes cheaply before burning 400M GPU hours.',
+          'Directly enables Hargrave 400M’s pre-flight Phase 0: using our existing 100M hull to screen candidate 400M data mixes cheaply before burning 400M GPU hours.',
       },
       {
         tag: 'arXiv:2512.13961 · Apache-2.0 / ODC-By 1.0',
@@ -297,7 +297,7 @@ export const GIANT_PROFILES: GiantProfile[] = [
         summary:
           'Formalizes data mixing across the full lifecycle of model development—solving both initial mixture optimization and fast “mixture reuse” when new domain pools are added mid-project.',
         nedConnection:
-          'Queued for our 400M hull to replace hand-tuned stage proportions with principled stage-by-stage mixing across pretrain, 16K/32K mid-train, and cooldown.',
+          'Queued for Hargrave 400M to replace hand-tuned stage proportions with principled stage-by-stage mixing across pretrain, 16K/32K mid-train, and cooldown.',
       },
     ],
     nedWiring: [
@@ -320,10 +320,10 @@ export const GIANT_PROFILES: GiantProfile[] = [
           'Follows the open Dolci three-stage post-training order (surgical SFT → preference contrast tuning → verifiable multi-turn RLVR) alongside strict 13-gram benchmark decontamination.',
       },
       {
-        title: '400M Next-Hull Data Engine',
+        title: 'Hargrave 400M Data Engine',
         spec: 'DataDecide + Olmix + olmOCR 2',
         detail:
-          'Feeds directly into our 400M drydock proposal: 100M proxy screening (`DataDecide`), stage-aware mixture reuse (`Olmix`), and open VLM-OCR PDF ingestion (`olmOCR 2`).',
+          'Feeds directly into Hargrave 400M’s drydock blueprint: 100M proxy screening (`DataDecide`), stage-aware mixture reuse (`Olmix`), and open VLM-OCR PDF ingestion (`olmOCR 2`).',
       },
     ],
     relatedGiantIds: ['olmo3-dolci'],
@@ -368,15 +368,15 @@ export const GIANT_PROFILES: GiantProfile[] = [
       },
       {
         value: 'think / no',
-        label: 'Dual-Mode Blueprint (400M)',
-        detail: 'SmolLM3’s dual-mode reasoning toggle queued for our 400M browser agent',
+        label: 'Dual-Mode Blueprint (Hargrave 400M)',
+        detail: 'SmolLM3’s dual-mode reasoning toggle queued for Hargrave 400M’s browser agent',
       },
     ],
     whyItMattersTitle: 'Why Loubna Ben Allal’s Data-Centric Playbook Matters So Much Below 1B Parameters',
     whyItMattersParagraphs: [
       'A 70B model can brute-force noisy web scrapes; a 100M or 400M model cannot afford wasted tokens. Every parameter in a pocket model has to earn its keep. Loubna Ben Allal and Hugging Face’s `HuggingFaceTB` / `BigCode` teams showed systematically that classifier-filtered educational prose (`FineWeb-Edu`), step-by-step mathematical web text (`FineMath`), synthetic textbooks (`Cosmopedia`), and curated educational code (`Stack-Edu`) let compact open models beat rivals 3×–10× their size.',
       'Inside Ned Kelly 100M, those four open streams supply 17.0% of all pretraining tokens (~18.1B tokens across Stages 1, 3, and 4)—including heavy weight in our Stage 3 and Stage 4 anneal boosters (`Cosmopedia` at 19.6%, `FineMath 4+` at 13.9%, and `FineWeb-Edu` at 11.4% of the booster pack). That dense educational diet is a direct driver behind Ned Kelly 100M beating 3.4×-larger `LFM2.5-350M-Instruct` on HumanEval+ (4.4×), MBPP+, GSM8K, and ARC-Challenge before SFT even begins.',
-      'For our upcoming 400M hull, her latest `SmolLM2` and `SmolLM3` work gives us three high-leverage upgrades: `SmolLM3`’s dual-mode `think` / `no_think` switching (cutting browser latency on simple tool calls), 0–5 model-based `FineMath` / `FineWeb-Edu` scoring on our expanded corpus, and `SmolTalk` / `Smol-constraints` synthetic formatting SFT.',
+      'For Hargrave 400M, her latest `SmolLM2` and `SmolLM3` work gives us three high-leverage upgrades: `SmolLM3`’s dual-mode `think` / `no_think` switching (cutting browser latency on simple tool calls), 0–5 model-based `FineMath` / `FineWeb-Edu` scoring on our expanded corpus, and `SmolTalk` / `Smol-constraints` synthetic formatting SFT.',
     ],
     arcKicker: 'Key Papers, Corpora & Small-Model Releases',
     arcTitle: 'From BigCode & FineWeb-Edu to SmolLM2 & SmolLM3',
@@ -425,7 +425,7 @@ export const GIANT_PROFILES: GiantProfile[] = [
         summary:
           'Scaled the Smol playbook to a 3B multilingual reasoner combining NoPE + 128K long-context extension with explicit dual-mode `think` / `no_think` reasoning control and tool calling.',
         nedConnection:
-          'Directly inspires Track C of our 400M proposal: dual-mode `think` / `no_think` control so simple browser tool calls fire instantly without burning thinking tokens.',
+          'Directly inspires Track C of Hargrave 400M: dual-mode `think` / `no_think` control so simple browser tool calls fire instantly without burning thinking tokens.',
       },
     ],
     nedWiring: [
@@ -442,16 +442,16 @@ export const GIANT_PROFILES: GiantProfile[] = [
           'Makes up nearly 45% of our Stage 3 & Stage 4 anneal booster pack—driving sharp pre-SFT jumps on HumanEval+, MBPP+, GSM8K, and ARC-Challenge.',
       },
       {
-        title: '400M Dual-Mode Think Toggle',
+        title: 'Hargrave 400M Dual-Mode Think Toggle',
         spec: 'SmolLM3 pattern · <think> vs direct <tool_call>',
         detail:
-          'Queued in Track C of our 400M proposal so trivial browser tool calls run in `no_think` mode while multi-step plans unlock `<think>` reasoning.',
+          'Queued in Track C of Hargrave 400M so trivial browser tool calls run in `no_think` mode while multi-step plans unlock `<think>` reasoning.',
       },
       {
         title: 'Classifier Filtering & Smol-Constraints',
         spec: '0–5 FineMath/Edu scoring + constraint SFT',
         detail:
-          'Brings lightweight model-based quality scoring and `Smol-constraints`-style instruction SFT into our 400M corpus and SFT stages.',
+          'Brings lightweight model-based quality scoring and `Smol-constraints`-style instruction SFT into Hargrave 400M’s corpus and SFT stages.',
       },
     ],
     relatedGiantIds: ['open-data-stewards'],
@@ -500,7 +500,7 @@ export const GIANT_PROFILES: GiantProfile[] = [
         detail: 'At 400M, verifiable multi-turn RLVR yields far steeper reasoning gains per GPU dollar',
       },
     ],
-    whyItMattersTitle: 'Why Nathan Lambert’s RLVR Playbook Unlocks Our 400M Post-Training Ceiling',
+    whyItMattersTitle: 'Why Nathan Lambert’s RLVR Playbook Unlocks Hargrave 400M’s Post-Training Ceiling',
     whyItMattersParagraphs: [
       'Before `Tülu 3`, reinforcement learning for language models largely meant training an expensive, brittle neural reward model on human preference rankings—way out of reach for a small open team, and notoriously easy to reward-hack. Nathan Lambert and Ai2’s post-training team flipped that script by formalizing `RLVR` (Reinforcement Learning with Verifiable Rewards): grade model rollouts with deterministic, programmatic checks—does the JSON match the MCP schema, do the Python/JS unit tests pass, does the output satisfy every IFBench constraint, does the boxed math answer match?',
       'That exact insight powers Ned Kelly 100M’s entire Stage 5 → Stage 6 → Stage 7 workshop (`SFT v7 + Polish → SimPO v6 → Dr. GRPO RLVR v5 All-9`). Instead of paying for a 70B reward model, our Stage 7 verifier harness runs nine deterministic checks on a single RTX 5090 under a $24 spend cap—teaching Ned Kelly clean multi-turn tool calls, epistemic abstention, structured extraction, and cyber-restraint with zero reward-model hacking.',
@@ -542,7 +542,7 @@ export const GIANT_PROFILES: GiantProfile[] = [
         summary:
           'Published the open reference textbook and code bridge covering preference optimization (DPO/SimPO), policy-gradient stabilizers (PPO/GRPO/Dr. GRPO), KL control, and verifiable-reward RL.',
         nedConnection:
-          'Guides our Charter v10 and 400M post-training hygiene—zero-echo preference deduplication, KL stability, and verifier-reward shaping across SFT, SimPO, and RLVR.',
+          'Guides our Charter v10 and Hargrave 400M post-training hygiene—zero-echo preference deduplication, KL stability, and verifier-reward shaping across SFT, SimPO, and RLVR.',
       },
       {
         tag: 'arXiv:2512.13961 · Apache-2.0 / ODC-By 1.0',
@@ -553,7 +553,7 @@ export const GIANT_PROFILES: GiantProfile[] = [
         summary:
           'Extended the `Tülu 3` recipe to end-to-end reasoning (`Olmo 3 Think`) and tool-calling (`Olmo 3 Instruct`) via the open `Dolci` SFT, preference, and RLVR suites.',
         nedConnection:
-          'Drives Track D of our 400M proposal: scaling multi-verifier RLVR across multi-turn MCP chains, executable JS/Python tests, and verifiable reasoning budgets.',
+          'Drives Track D of Hargrave 400M: scaling multi-verifier RLVR across multi-turn MCP chains, executable JS/Python tests, and verifiable reasoning budgets.',
       },
     ],
     nedWiring: [
@@ -576,7 +576,7 @@ export const GIANT_PROFILES: GiantProfile[] = [
           'Balances adversarial harm refusal against benign defensive compliance so Ned Kelly doesn’t collapse into false over-refusals on technical security or everyday prompts.',
       },
       {
-        title: '400M Multi-Turn RLVR Scaling',
+        title: 'Hargrave 400M Multi-Turn RLVR Scaling',
         spec: 'Track D · Verifiable Multi-Turn MCP + Code + Math',
         detail:
           'At 400M parameters, expands RLVR into deeper multi-step tool chains, adaptive verifier curricula, and `Dolci`-style decontaminated post-training mixes.',

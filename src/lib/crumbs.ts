@@ -380,6 +380,8 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
         else if (d === 'bake-off') add('Spec & Bake-Off', '/factory/models/ned-kelly#bake-off');
         else if (d === 'testing') add('Testing', '/factory/models/ned-kelly/testing');
         else if (d === 'giants') add('Shoulders of giants', '/factory/models/ned-kelly/giants');
+      } else if (c === 'hargrave') {
+        add('Hargrave 400M', '/factory/models/hargrave');
       }
     }
     else add('Models', '/factory');

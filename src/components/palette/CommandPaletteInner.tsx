@@ -246,6 +246,7 @@ export const DESTINATIONS: Dest[] = [
   { group: 'The ships', label: 'Every ship', href: '/ships', note: 'every ship of our fleet, and every run' },
   { group: 'The ships', label: 'The measured mile · 1m', href: '/ships/1m' },
   { group: 'The ships', label: 'Ned Kelly · 100M', href: '/factory/models/ned-kelly', note: 'the flagship: built to call MCP tools', keywords: 'ned kelly flagship 100m mcp tool caller' },
+  { group: 'The ships', label: 'Hargrave · 400M', href: '/factory/models/hargrave', note: 'next model in drydock: 400M hybrid MCP agent across four open-science tracks', keywords: 'hargrave lawrence hargrave 400m next model bake-off blueprint kda datadecide smollm3 rlvr' },
   { group: 'The ships', label: 'The Merlin · 21m', href: '/ships/21m' },
   { group: 'The ships', label: 'Invention · 100m', href: '/ships/100m' },
   { group: 'The ships', label: 'The trader · 350m', href: '/ships/350m', note: 'the largest class' },
