@@ -4,13 +4,13 @@ import NedKellyCheckpoints from '../../src/components/islands/NedKellyCheckpoint
 import manifest from '../../src/data/ned-kelly-checkpoints.json';
 
 describe('NedKellyCheckpoints ("Checkpoints Visual Journey")', () => {
-  it('renders clean Charter v10 visual journey without old unmasked or bake-off arms', () => {
+  it('renders clean Charter v11 visual journey without old unmasked or bake-off arms', () => {
     render(<NedKellyCheckpoints />);
     expect(screen.getByRole('heading', { name: /Resume from any point in Ned Kelly/i })).toBeTruthy();
     expect(screen.getByRole('note', { name: /Press embargo notice/i })).toBeTruthy();
     expect(screen.getByText(/6 January 2027/i)).toBeTruthy();
-    expect(manifest.version).toBe(10);
-    expect(manifest.checkpoints.length).toBeGreaterThanOrEqual(12);
+    expect(manifest.version).toBe(11);
+    expect(manifest.checkpoints.length).toBeGreaterThanOrEqual(14);
 
     // Ensure old paused unmasked run & bake-off arms are excluded from Checkpoints UI
     const ids = manifest.checkpoints.map((c) => c.id);
@@ -20,7 +20,7 @@ describe('NedKellyCheckpoints ("Checkpoints Visual Journey")', () => {
 
     // Every completed checkpoint is scored across the full board
     const completed = manifest.checkpoints.filter((c) => c.status === 'embargoed_ready');
-    expect(completed.length).toBeGreaterThanOrEqual(8);
+    expect(completed.length).toBeGreaterThanOrEqual(11);
     for (const cp of completed) {
       expect(cp.exam).toBeTruthy();
       expect(Object.keys(cp.benchmarks).length).toBeGreaterThanOrEqual(38);
@@ -29,8 +29,13 @@ describe('NedKellyCheckpoints ("Checkpoints Visual Journey")', () => {
     expect(screen.getByText(/AutoModelForCausalLM\.from_pretrained/i)).toBeTruthy();
   });
 
-  it('switches checkpoints along the timeline, switches resume tabs, and filters phases', () => {
+  it('switches checkpoints along the timeline, switches resume tabs, expands metrics, and filters phases', () => {
     render(<NedKellyCheckpoints />);
+
+    // Expand full 43-metric inspector
+    const expandBtn = screen.getByRole('button', { name: /Show all \d+ metrics/i });
+    fireEvent.click(expandBtn);
+    expect(screen.getByRole('button', { name: /Show top 12/i })).toBeTruthy();
 
     // Select 10.0B Clean Stage 1 stop
     fireEvent.click(screen.getByRole('option', { name: /Stage 1 · 10\.0B Clean Foundation/i }));
@@ -42,8 +47,8 @@ describe('NedKellyCheckpoints ("Checkpoints Visual Journey")', () => {
 
     // Filter to Post-Training phase
     fireEvent.click(screen.getByRole('button', { name: 'Post-Training' }));
-    expect(screen.getByRole('option', { name: /Stage 5 · Surgical SFT v7/i })).toBeTruthy();
-    expect(screen.getByRole('option', { name: /Stage 7 · Dr\. GRPO RLVR v5 All-9/i })).toBeTruthy();
+    expect(screen.getByRole('option', { name: /Stage 5 · Charter v11 SFT v8/i })).toBeTruthy();
+    expect(screen.getByRole('option', { name: /Stage 7 · Dr\. GRPO RLVR v6 All-10/i })).toBeTruthy();
     expect(screen.queryByRole('option', { name: /Stage 1 · 10\.0B Clean Foundation/i })).toBeNull();
   });
 
@@ -51,7 +56,7 @@ describe('NedKellyCheckpoints ("Checkpoints Visual Journey")', () => {
     render(<NedKellyCheckpoints />);
 
     fireEvent.click(screen.getByRole('tab', { name: /Coding & Math Surge/i }));
-    expect(screen.getByText(/How the 30% anneal-booster-4k-v1 mix unlocked executable code/i)).toBeTruthy();
+    expect(screen.getByText(/How the boosted 4K\/8K curriculum unlocked executable Python/i)).toBeTruthy();
 
     fireEvent.click(screen.getByRole('tab', { name: /Long-Context 4K \/ 8K/i }));
     expect(screen.getByText(/Multi-key needle \+ variable-tracking recall/i)).toBeTruthy();

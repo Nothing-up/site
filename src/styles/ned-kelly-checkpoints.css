@@ -459,6 +459,30 @@
   line-height: 1.5;
   color: #ddd0b7;
 }
+.nkc-metrics-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.nkc-metrics-toggle {
+  cursor: pointer;
+  padding: 4px 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid rgba(201, 162, 74, 0.35);
+  background: rgba(201, 162, 74, 0.08);
+  color: #f0cf82;
+}
+.nkc-metrics-toggle:hover {
+  border-color: #c9a24a;
+  background: rgba(201, 162, 74, 0.18);
+  color: #fff8ec;
+}
 .nkc-metrics-strip {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
@@ -593,6 +617,26 @@
   border: 1px solid rgba(201, 162, 74, 0.26);
   background: rgba(14, 13, 10, 0.88);
   padding: 18px 20px;
+}
+.nkc-compare-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.nkc-preset-btn {
+  cursor: pointer;
+  padding: 5px 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  border: 1px solid rgba(201, 162, 74, 0.28);
+  background: rgba(255, 248, 236, 0.03);
+  color: #cfc0a2;
+}
+.nkc-preset-btn:hover {
+  border-color: #c9a24a;
+  color: #fff8ec;
+  background: rgba(201, 162, 74, 0.12);
 }
 .nkc-compare-bar {
   display: flex;
