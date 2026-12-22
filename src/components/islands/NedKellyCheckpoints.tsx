@@ -403,6 +403,21 @@ function TrajectoryChart({
   );
 }
 
+const STATUS_RANK: Record<CheckpointRecord['status'], number> = {
+  queued: 0,
+  sailing: 1,
+  embargoed_ready: 2,
+  published: 3,
+};
+
+function mergeCheckpointStatus(
+  base: CheckpointRecord['status'],
+  live?: CheckpointRecord['status'],
+): CheckpointRecord['status'] {
+  if (!live) return base;
+  return STATUS_RANK[live] >= STATUS_RANK[base] ? live : base;
+}
+
 function NedKellyCheckpointsInner() {
   const latestScoredId = useMemo(() => {
     const scored = STATIC_DATA.checkpoints.filter((c) => Object.keys(c.benchmarks || {}).length > 0);
@@ -443,7 +458,7 @@ function NedKellyCheckpointsInner() {
     () =>
       STATIC_DATA.checkpoints.map((cp) => ({
         ...cp,
-        status: liveStatuses[cp.id] ?? cp.status,
+        status: mergeCheckpointStatus(cp.status, liveStatuses[cp.id]),
       })),
     [liveStatuses],
   );
