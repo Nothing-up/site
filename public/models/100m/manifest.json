@@ -1,7 +1,7 @@
 {
   "format": "nothingup-gdn-q4-v1",
-  "group_size": 32,
-  "total_bytes": 64724688,
+  "group_size": 16,
+  "total_bytes": 77522640,
   "model": {
     "vocab_size": 32768,
     "hidden_size": 512,
@@ -37,7 +37,7 @@
     "num_attention_heads": 4,
     "num_key_value_heads": 2,
     "head_dim": 128,
-    "max_position_embeddings": 2048,
+    "max_position_embeddings": 4096,
     "rms_norm_eps": 1e-05,
     "positions": "nope",
     "rope_theta": 10000.0,
@@ -66,11 +66,11 @@
         4,
         512
       ],
-      "group_size": 32,
+      "group_size": 16,
       "offset": 16,
       "bytes": 1024,
       "scales_offset": 1040,
-      "scales_bytes": 256
+      "scales_bytes": 512
     },
     "layers.0.delta.b_proj.weight": {
       "dtype": "q4_0",
@@ -78,18 +78,18 @@
         4,
         512
       ],
-      "group_size": 32,
-      "offset": 1296,
+      "group_size": 16,
+      "offset": 1552,
       "bytes": 1024,
-      "scales_offset": 2320,
-      "scales_bytes": 256
+      "scales_offset": 2576,
+      "scales_bytes": 512
     },
     "layers.0.delta.conv_b": {
       "dtype": "f32",
       "shape": [
         1536
       ],
-      "offset": 2576,
+      "offset": 3088,
       "bytes": 6144
     },
     "layers.0.delta.conv_w": {
@@ -99,7 +99,7 @@
         4,
         1
       ],
-      "offset": 8720,
+      "offset": 9232,
       "bytes": 24576
     },
     "layers.0.delta.dt_bias": {
@@ -107,7 +107,7 @@
       "shape": [
         4
       ],
-      "offset": 33296,
+      "offset": 33808,
       "bytes": 16
     },
     "layers.0.delta.norm.weight": {
@@ -115,7 +115,7 @@
       "shape": [
         128
       ],
-      "offset": 33312,
+      "offset": 33824,
       "bytes": 512
     },
     "layers.0.delta.out_proj.weight": {
@@ -124,11 +124,11 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 33824,
+      "group_size": 16,
+      "offset": 34336,
       "bytes": 131072,
-      "scales_offset": 164896,
-      "scales_bytes": 32768
+      "scales_offset": 165408,
+      "scales_bytes": 65536
     },
     "layers.0.delta.qkv.weight": {
       "dtype": "q4_0",
@@ -136,11 +136,11 @@
         1536,
         512
       ],
-      "group_size": 32,
-      "offset": 197664,
+      "group_size": 16,
+      "offset": 230944,
       "bytes": 393216,
-      "scales_offset": 590880,
-      "scales_bytes": 98304
+      "scales_offset": 624160,
+      "scales_bytes": 196608
     },
     "layers.0.delta.z_proj.weight": {
       "dtype": "q4_0",
@@ -148,18 +148,18 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 689184,
+      "group_size": 16,
+      "offset": 820768,
       "bytes": 131072,
-      "scales_offset": 820256,
-      "scales_bytes": 32768
+      "scales_offset": 951840,
+      "scales_bytes": 65536
     },
     "layers.0.ln1.weight": {
       "dtype": "f32",
       "shape": [
         512
       ],
-      "offset": 853024,
+      "offset": 1017376,
       "bytes": 2048
     },
     "layers.0.ln2.weight": {
@@ -167,7 +167,7 @@
       "shape": [
         512
       ],
-      "offset": 855072,
+      "offset": 1019424,
       "bytes": 2048
     },
     "layers.0.mlp.down.weight": {
@@ -176,11 +176,11 @@
         512,
         1408
       ],
-      "group_size": 32,
-      "offset": 857120,
+      "group_size": 16,
+      "offset": 1021472,
       "bytes": 360448,
-      "scales_offset": 1217568,
-      "scales_bytes": 90112
+      "scales_offset": 1381920,
+      "scales_bytes": 180224
     },
     "layers.0.mlp.gate.weight": {
       "dtype": "q4_0",
@@ -188,11 +188,11 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 1307680,
+      "group_size": 16,
+      "offset": 1562144,
       "bytes": 360448,
-      "scales_offset": 1668128,
-      "scales_bytes": 90112
+      "scales_offset": 1922592,
+      "scales_bytes": 180224
     },
     "layers.0.mlp.up.weight": {
       "dtype": "q4_0",
@@ -200,18 +200,18 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 1758240,
+      "group_size": 16,
+      "offset": 2102816,
       "bytes": 360448,
-      "scales_offset": 2118688,
-      "scales_bytes": 90112
+      "scales_offset": 2463264,
+      "scales_bytes": 180224
     },
     "layers.1.delta.A_log": {
       "dtype": "f32",
       "shape": [
         4
       ],
-      "offset": 2208800,
+      "offset": 2643488,
       "bytes": 16
     },
     "layers.1.delta.a_proj.weight": {
@@ -220,11 +220,11 @@
         4,
         512
       ],
-      "group_size": 32,
-      "offset": 2208816,
+      "group_size": 16,
+      "offset": 2643504,
       "bytes": 1024,
-      "scales_offset": 2209840,
-      "scales_bytes": 256
+      "scales_offset": 2644528,
+      "scales_bytes": 512
     },
     "layers.1.delta.b_proj.weight": {
       "dtype": "q4_0",
@@ -232,18 +232,18 @@
         4,
         512
       ],
-      "group_size": 32,
-      "offset": 2210096,
+      "group_size": 16,
+      "offset": 2645040,
       "bytes": 1024,
-      "scales_offset": 2211120,
-      "scales_bytes": 256
+      "scales_offset": 2646064,
+      "scales_bytes": 512
     },
     "layers.1.delta.conv_b": {
       "dtype": "f32",
       "shape": [
         1536
       ],
-      "offset": 2211376,
+      "offset": 2646576,
       "bytes": 6144
     },
     "layers.1.delta.conv_w": {
@@ -253,7 +253,7 @@
         4,
         1
       ],
-      "offset": 2217520,
+      "offset": 2652720,
       "bytes": 24576
     },
     "layers.1.delta.dt_bias": {
@@ -261,7 +261,7 @@
       "shape": [
         4
       ],
-      "offset": 2242096,
+      "offset": 2677296,
       "bytes": 16
     },
     "layers.1.delta.norm.weight": {
@@ -269,7 +269,7 @@
       "shape": [
         128
       ],
-      "offset": 2242112,
+      "offset": 2677312,
       "bytes": 512
     },
     "layers.1.delta.out_proj.weight": {
@@ -278,11 +278,11 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 2242624,
+      "group_size": 16,
+      "offset": 2677824,
       "bytes": 131072,
-      "scales_offset": 2373696,
-      "scales_bytes": 32768
+      "scales_offset": 2808896,
+      "scales_bytes": 65536
     },
     "layers.1.delta.qkv.weight": {
       "dtype": "q4_0",
@@ -290,11 +290,11 @@
         1536,
         512
       ],
-      "group_size": 32,
-      "offset": 2406464,
+      "group_size": 16,
+      "offset": 2874432,
       "bytes": 393216,
-      "scales_offset": 2799680,
-      "scales_bytes": 98304
+      "scales_offset": 3267648,
+      "scales_bytes": 196608
     },
     "layers.1.delta.z_proj.weight": {
       "dtype": "q4_0",
@@ -302,18 +302,18 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 2897984,
+      "group_size": 16,
+      "offset": 3464256,
       "bytes": 131072,
-      "scales_offset": 3029056,
-      "scales_bytes": 32768
+      "scales_offset": 3595328,
+      "scales_bytes": 65536
     },
     "layers.1.ln1.weight": {
       "dtype": "f32",
       "shape": [
         512
       ],
-      "offset": 3061824,
+      "offset": 3660864,
       "bytes": 2048
     },
     "layers.1.ln2.weight": {
@@ -321,7 +321,7 @@
       "shape": [
         512
       ],
-      "offset": 3063872,
+      "offset": 3662912,
       "bytes": 2048
     },
     "layers.1.mlp.down.weight": {
@@ -330,11 +330,11 @@
         512,
         1408
       ],
-      "group_size": 32,
-      "offset": 3065920,
+      "group_size": 16,
+      "offset": 3664960,
       "bytes": 360448,
-      "scales_offset": 3426368,
-      "scales_bytes": 90112
+      "scales_offset": 4025408,
+      "scales_bytes": 180224
     },
     "layers.1.mlp.gate.weight": {
       "dtype": "q4_0",
@@ -342,11 +342,11 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 3516480,
+      "group_size": 16,
+      "offset": 4205632,
       "bytes": 360448,
-      "scales_offset": 3876928,
-      "scales_bytes": 90112
+      "scales_offset": 4566080,
+      "scales_bytes": 180224
     },
     "layers.1.mlp.up.weight": {
       "dtype": "q4_0",
@@ -354,18 +354,18 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 3967040,
+      "group_size": 16,
+      "offset": 4746304,
       "bytes": 360448,
-      "scales_offset": 4327488,
-      "scales_bytes": 90112
+      "scales_offset": 5106752,
+      "scales_bytes": 180224
     },
     "layers.10.delta.A_log": {
       "dtype": "f32",
       "shape": [
         4
       ],
-      "offset": 4417600,
+      "offset": 5286976,
       "bytes": 16
     },
     "layers.10.delta.a_proj.weight": {
@@ -374,11 +374,11 @@
         4,
         512
       ],
-      "group_size": 32,
-      "offset": 4417616,
+      "group_size": 16,
+      "offset": 5286992,
       "bytes": 1024,
-      "scales_offset": 4418640,
-      "scales_bytes": 256
+      "scales_offset": 5288016,
+      "scales_bytes": 512
     },
     "layers.10.delta.b_proj.weight": {
       "dtype": "q4_0",
@@ -386,18 +386,18 @@
         4,
         512
       ],
-      "group_size": 32,
-      "offset": 4418896,
+      "group_size": 16,
+      "offset": 5288528,
       "bytes": 1024,
-      "scales_offset": 4419920,
-      "scales_bytes": 256
+      "scales_offset": 5289552,
+      "scales_bytes": 512
     },
     "layers.10.delta.conv_b": {
       "dtype": "f32",
       "shape": [
         1536
       ],
-      "offset": 4420176,
+      "offset": 5290064,
       "bytes": 6144
     },
     "layers.10.delta.conv_w": {
@@ -407,7 +407,7 @@
         4,
         1
       ],
-      "offset": 4426320,
+      "offset": 5296208,
       "bytes": 24576
     },
     "layers.10.delta.dt_bias": {
@@ -415,7 +415,7 @@
       "shape": [
         4
       ],
-      "offset": 4450896,
+      "offset": 5320784,
       "bytes": 16
     },
     "layers.10.delta.norm.weight": {
@@ -423,7 +423,7 @@
       "shape": [
         128
       ],
-      "offset": 4450912,
+      "offset": 5320800,
       "bytes": 512
     },
     "layers.10.delta.out_proj.weight": {
@@ -432,11 +432,11 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 4451424,
+      "group_size": 16,
+      "offset": 5321312,
       "bytes": 131072,
-      "scales_offset": 4582496,
-      "scales_bytes": 32768
+      "scales_offset": 5452384,
+      "scales_bytes": 65536
     },
     "layers.10.delta.qkv.weight": {
       "dtype": "q4_0",
@@ -444,11 +444,11 @@
         1536,
         512
       ],
-      "group_size": 32,
-      "offset": 4615264,
+      "group_size": 16,
+      "offset": 5517920,
       "bytes": 393216,
-      "scales_offset": 5008480,
-      "scales_bytes": 98304
+      "scales_offset": 5911136,
+      "scales_bytes": 196608
     },
     "layers.10.delta.z_proj.weight": {
       "dtype": "q4_0",
@@ -456,18 +456,18 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 5106784,
+      "group_size": 16,
+      "offset": 6107744,
       "bytes": 131072,
-      "scales_offset": 5237856,
-      "scales_bytes": 32768
+      "scales_offset": 6238816,
+      "scales_bytes": 65536
     },
     "layers.10.ln1.weight": {
       "dtype": "f32",
       "shape": [
         512
       ],
-      "offset": 5270624,
+      "offset": 6304352,
       "bytes": 2048
     },
     "layers.10.ln2.weight": {
@@ -475,7 +475,7 @@
       "shape": [
         512
       ],
-      "offset": 5272672,
+      "offset": 6306400,
       "bytes": 2048
     },
     "layers.10.mlp.down.weight": {
@@ -484,11 +484,11 @@
         512,
         1408
       ],
-      "group_size": 32,
-      "offset": 5274720,
+      "group_size": 16,
+      "offset": 6308448,
       "bytes": 360448,
-      "scales_offset": 5635168,
-      "scales_bytes": 90112
+      "scales_offset": 6668896,
+      "scales_bytes": 180224
     },
     "layers.10.mlp.gate.weight": {
       "dtype": "q4_0",
@@ -496,11 +496,11 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 5725280,
+      "group_size": 16,
+      "offset": 6849120,
       "bytes": 360448,
-      "scales_offset": 6085728,
-      "scales_bytes": 90112
+      "scales_offset": 7209568,
+      "scales_bytes": 180224
     },
     "layers.10.mlp.up.weight": {
       "dtype": "q4_0",
@@ -508,18 +508,18 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 6175840,
+      "group_size": 16,
+      "offset": 7389792,
       "bytes": 360448,
-      "scales_offset": 6536288,
-      "scales_bytes": 90112
+      "scales_offset": 7750240,
+      "scales_bytes": 180224
     },
     "layers.11.delta.A_log": {
       "dtype": "f32",
       "shape": [
         4
       ],
-      "offset": 6626400,
+      "offset": 7930464,
       "bytes": 16
     },
     "layers.11.delta.a_proj.weight": {
@@ -528,11 +528,11 @@
         4,
         512
       ],
-      "group_size": 32,
-      "offset": 6626416,
+      "group_size": 16,
+      "offset": 7930480,
       "bytes": 1024,
-      "scales_offset": 6627440,
-      "scales_bytes": 256
+      "scales_offset": 7931504,
+      "scales_bytes": 512
     },
     "layers.11.delta.b_proj.weight": {
       "dtype": "q4_0",
@@ -540,18 +540,18 @@
         4,
         512
       ],
-      "group_size": 32,
-      "offset": 6627696,
+      "group_size": 16,
+      "offset": 7932016,
       "bytes": 1024,
-      "scales_offset": 6628720,
-      "scales_bytes": 256
+      "scales_offset": 7933040,
+      "scales_bytes": 512
     },
     "layers.11.delta.conv_b": {
       "dtype": "f32",
       "shape": [
         1536
       ],
-      "offset": 6628976,
+      "offset": 7933552,
       "bytes": 6144
     },
     "layers.11.delta.conv_w": {
@@ -561,7 +561,7 @@
         4,
         1
       ],
-      "offset": 6635120,
+      "offset": 7939696,
       "bytes": 24576
     },
     "layers.11.delta.dt_bias": {
@@ -569,7 +569,7 @@
       "shape": [
         4
       ],
-      "offset": 6659696,
+      "offset": 7964272,
       "bytes": 16
     },
     "layers.11.delta.norm.weight": {
@@ -577,7 +577,7 @@
       "shape": [
         128
       ],
-      "offset": 6659712,
+      "offset": 7964288,
       "bytes": 512
     },
     "layers.11.delta.out_proj.weight": {
@@ -586,11 +586,11 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 6660224,
+      "group_size": 16,
+      "offset": 7964800,
       "bytes": 131072,
-      "scales_offset": 6791296,
-      "scales_bytes": 32768
+      "scales_offset": 8095872,
+      "scales_bytes": 65536
     },
     "layers.11.delta.qkv.weight": {
       "dtype": "q4_0",
@@ -598,11 +598,11 @@
         1536,
         512
       ],
-      "group_size": 32,
-      "offset": 6824064,
+      "group_size": 16,
+      "offset": 8161408,
       "bytes": 393216,
-      "scales_offset": 7217280,
-      "scales_bytes": 98304
+      "scales_offset": 8554624,
+      "scales_bytes": 196608
     },
     "layers.11.delta.z_proj.weight": {
       "dtype": "q4_0",
@@ -610,18 +610,18 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 7315584,
+      "group_size": 16,
+      "offset": 8751232,
       "bytes": 131072,
-      "scales_offset": 7446656,
-      "scales_bytes": 32768
+      "scales_offset": 8882304,
+      "scales_bytes": 65536
     },
     "layers.11.ln1.weight": {
       "dtype": "f32",
       "shape": [
         512
       ],
-      "offset": 7479424,
+      "offset": 8947840,
       "bytes": 2048
     },
     "layers.11.ln2.weight": {
@@ -629,7 +629,7 @@
       "shape": [
         512
       ],
-      "offset": 7481472,
+      "offset": 8949888,
       "bytes": 2048
     },
     "layers.11.mlp.down.weight": {
@@ -638,11 +638,11 @@
         512,
         1408
       ],
-      "group_size": 32,
-      "offset": 7483520,
+      "group_size": 16,
+      "offset": 8951936,
       "bytes": 360448,
-      "scales_offset": 7843968,
-      "scales_bytes": 90112
+      "scales_offset": 9312384,
+      "scales_bytes": 180224
     },
     "layers.11.mlp.gate.weight": {
       "dtype": "q4_0",
@@ -650,11 +650,11 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 7934080,
+      "group_size": 16,
+      "offset": 9492608,
       "bytes": 360448,
-      "scales_offset": 8294528,
-      "scales_bytes": 90112
+      "scales_offset": 9853056,
+      "scales_bytes": 180224
     },
     "layers.11.mlp.up.weight": {
       "dtype": "q4_0",
@@ -662,18 +662,18 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 8384640,
+      "group_size": 16,
+      "offset": 10033280,
       "bytes": 360448,
-      "scales_offset": 8745088,
-      "scales_bytes": 90112
+      "scales_offset": 10393728,
+      "scales_bytes": 180224
     },
     "layers.12.delta.A_log": {
       "dtype": "f32",
       "shape": [
         4
       ],
-      "offset": 8835200,
+      "offset": 10573952,
       "bytes": 16
     },
     "layers.12.delta.a_proj.weight": {
@@ -682,11 +682,11 @@
         4,
         512
       ],
-      "group_size": 32,
-      "offset": 8835216,
+      "group_size": 16,
+      "offset": 10573968,
       "bytes": 1024,
-      "scales_offset": 8836240,
-      "scales_bytes": 256
+      "scales_offset": 10574992,
+      "scales_bytes": 512
     },
     "layers.12.delta.b_proj.weight": {
       "dtype": "q4_0",
@@ -694,18 +694,18 @@
         4,
         512
       ],
-      "group_size": 32,
-      "offset": 8836496,
+      "group_size": 16,
+      "offset": 10575504,
       "bytes": 1024,
-      "scales_offset": 8837520,
-      "scales_bytes": 256
+      "scales_offset": 10576528,
+      "scales_bytes": 512
     },
     "layers.12.delta.conv_b": {
       "dtype": "f32",
       "shape": [
         1536
       ],
-      "offset": 8837776,
+      "offset": 10577040,
       "bytes": 6144
     },
     "layers.12.delta.conv_w": {
@@ -715,7 +715,7 @@
         4,
         1
       ],
-      "offset": 8843920,
+      "offset": 10583184,
       "bytes": 24576
     },
     "layers.12.delta.dt_bias": {
@@ -723,7 +723,7 @@
       "shape": [
         4
       ],
-      "offset": 8868496,
+      "offset": 10607760,
       "bytes": 16
     },
     "layers.12.delta.norm.weight": {
@@ -731,7 +731,7 @@
       "shape": [
         128
       ],
-      "offset": 8868512,
+      "offset": 10607776,
       "bytes": 512
     },
     "layers.12.delta.out_proj.weight": {
@@ -740,11 +740,11 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 8869024,
+      "group_size": 16,
+      "offset": 10608288,
       "bytes": 131072,
-      "scales_offset": 9000096,
-      "scales_bytes": 32768
+      "scales_offset": 10739360,
+      "scales_bytes": 65536
     },
     "layers.12.delta.qkv.weight": {
       "dtype": "q4_0",
@@ -752,11 +752,11 @@
         1536,
         512
       ],
-      "group_size": 32,
-      "offset": 9032864,
+      "group_size": 16,
+      "offset": 10804896,
       "bytes": 393216,
-      "scales_offset": 9426080,
-      "scales_bytes": 98304
+      "scales_offset": 11198112,
+      "scales_bytes": 196608
     },
     "layers.12.delta.z_proj.weight": {
       "dtype": "q4_0",
@@ -764,18 +764,18 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 9524384,
+      "group_size": 16,
+      "offset": 11394720,
       "bytes": 131072,
-      "scales_offset": 9655456,
-      "scales_bytes": 32768
+      "scales_offset": 11525792,
+      "scales_bytes": 65536
     },
     "layers.12.ln1.weight": {
       "dtype": "f32",
       "shape": [
         512
       ],
-      "offset": 9688224,
+      "offset": 11591328,
       "bytes": 2048
     },
     "layers.12.ln2.weight": {
@@ -783,7 +783,7 @@
       "shape": [
         512
       ],
-      "offset": 9690272,
+      "offset": 11593376,
       "bytes": 2048
     },
     "layers.12.mlp.down.weight": {
@@ -792,11 +792,11 @@
         512,
         1408
       ],
-      "group_size": 32,
-      "offset": 9692320,
+      "group_size": 16,
+      "offset": 11595424,
       "bytes": 360448,
-      "scales_offset": 10052768,
-      "scales_bytes": 90112
+      "scales_offset": 11955872,
+      "scales_bytes": 180224
     },
     "layers.12.mlp.gate.weight": {
       "dtype": "q4_0",
@@ -804,11 +804,11 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 10142880,
+      "group_size": 16,
+      "offset": 12136096,
       "bytes": 360448,
-      "scales_offset": 10503328,
-      "scales_bytes": 90112
+      "scales_offset": 12496544,
+      "scales_bytes": 180224
     },
     "layers.12.mlp.up.weight": {
       "dtype": "q4_0",
@@ -816,18 +816,18 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 10593440,
+      "group_size": 16,
+      "offset": 12676768,
       "bytes": 360448,
-      "scales_offset": 10953888,
-      "scales_bytes": 90112
+      "scales_offset": 13037216,
+      "scales_bytes": 180224
     },
     "layers.13.delta.A_log": {
       "dtype": "f32",
       "shape": [
         4
       ],
-      "offset": 11044000,
+      "offset": 13217440,
       "bytes": 16
     },
     "layers.13.delta.a_proj.weight": {
@@ -836,11 +836,11 @@
         4,
         512
       ],
-      "group_size": 32,
-      "offset": 11044016,
+      "group_size": 16,
+      "offset": 13217456,
       "bytes": 1024,
-      "scales_offset": 11045040,
-      "scales_bytes": 256
+      "scales_offset": 13218480,
+      "scales_bytes": 512
     },
     "layers.13.delta.b_proj.weight": {
       "dtype": "q4_0",
@@ -848,18 +848,18 @@
         4,
         512
       ],
-      "group_size": 32,
-      "offset": 11045296,
+      "group_size": 16,
+      "offset": 13218992,
       "bytes": 1024,
-      "scales_offset": 11046320,
-      "scales_bytes": 256
+      "scales_offset": 13220016,
+      "scales_bytes": 512
     },
     "layers.13.delta.conv_b": {
       "dtype": "f32",
       "shape": [
         1536
       ],
-      "offset": 11046576,
+      "offset": 13220528,
       "bytes": 6144
     },
     "layers.13.delta.conv_w": {
@@ -869,7 +869,7 @@
         4,
         1
       ],
-      "offset": 11052720,
+      "offset": 13226672,
       "bytes": 24576
     },
     "layers.13.delta.dt_bias": {
@@ -877,7 +877,7 @@
       "shape": [
         4
       ],
-      "offset": 11077296,
+      "offset": 13251248,
       "bytes": 16
     },
     "layers.13.delta.norm.weight": {
@@ -885,7 +885,7 @@
       "shape": [
         128
       ],
-      "offset": 11077312,
+      "offset": 13251264,
       "bytes": 512
     },
     "layers.13.delta.out_proj.weight": {
@@ -894,11 +894,11 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 11077824,
+      "group_size": 16,
+      "offset": 13251776,
       "bytes": 131072,
-      "scales_offset": 11208896,
-      "scales_bytes": 32768
+      "scales_offset": 13382848,
+      "scales_bytes": 65536
     },
     "layers.13.delta.qkv.weight": {
       "dtype": "q4_0",
@@ -906,11 +906,11 @@
         1536,
         512
       ],
-      "group_size": 32,
-      "offset": 11241664,
+      "group_size": 16,
+      "offset": 13448384,
       "bytes": 393216,
-      "scales_offset": 11634880,
-      "scales_bytes": 98304
+      "scales_offset": 13841600,
+      "scales_bytes": 196608
     },
     "layers.13.delta.z_proj.weight": {
       "dtype": "q4_0",
@@ -918,18 +918,18 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 11733184,
+      "group_size": 16,
+      "offset": 14038208,
       "bytes": 131072,
-      "scales_offset": 11864256,
-      "scales_bytes": 32768
+      "scales_offset": 14169280,
+      "scales_bytes": 65536
     },
     "layers.13.ln1.weight": {
       "dtype": "f32",
       "shape": [
         512
       ],
-      "offset": 11897024,
+      "offset": 14234816,
       "bytes": 2048
     },
     "layers.13.ln2.weight": {
@@ -937,7 +937,7 @@
       "shape": [
         512
       ],
-      "offset": 11899072,
+      "offset": 14236864,
       "bytes": 2048
     },
     "layers.13.mlp.down.weight": {
@@ -946,11 +946,11 @@
         512,
         1408
       ],
-      "group_size": 32,
-      "offset": 11901120,
+      "group_size": 16,
+      "offset": 14238912,
       "bytes": 360448,
-      "scales_offset": 12261568,
-      "scales_bytes": 90112
+      "scales_offset": 14599360,
+      "scales_bytes": 180224
     },
     "layers.13.mlp.gate.weight": {
       "dtype": "q4_0",
@@ -958,11 +958,11 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 12351680,
+      "group_size": 16,
+      "offset": 14779584,
       "bytes": 360448,
-      "scales_offset": 12712128,
-      "scales_bytes": 90112
+      "scales_offset": 15140032,
+      "scales_bytes": 180224
     },
     "layers.13.mlp.up.weight": {
       "dtype": "q4_0",
@@ -970,11 +970,11 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 12802240,
+      "group_size": 16,
+      "offset": 15320256,
       "bytes": 360448,
-      "scales_offset": 13162688,
-      "scales_bytes": 90112
+      "scales_offset": 15680704,
+      "scales_bytes": 180224
     },
     "layers.14.attn.gate_proj.weight": {
       "dtype": "q4_0",
@@ -982,18 +982,18 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 13252800,
+      "group_size": 16,
+      "offset": 15860928,
       "bytes": 131072,
-      "scales_offset": 13383872,
-      "scales_bytes": 32768
+      "scales_offset": 15992000,
+      "scales_bytes": 65536
     },
     "layers.14.attn.k_norm.weight": {
       "dtype": "f32",
       "shape": [
         128
       ],
-      "offset": 13416640,
+      "offset": 16057536,
       "bytes": 512
     },
     "layers.14.attn.k_proj.weight": {
@@ -1002,11 +1002,11 @@
         256,
         512
       ],
-      "group_size": 32,
-      "offset": 13417152,
+      "group_size": 16,
+      "offset": 16058048,
       "bytes": 65536,
-      "scales_offset": 13482688,
-      "scales_bytes": 16384
+      "scales_offset": 16123584,
+      "scales_bytes": 32768
     },
     "layers.14.attn.proj.weight": {
       "dtype": "q4_0",
@@ -1014,18 +1014,18 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 13499072,
+      "group_size": 16,
+      "offset": 16156352,
       "bytes": 131072,
-      "scales_offset": 13630144,
-      "scales_bytes": 32768
+      "scales_offset": 16287424,
+      "scales_bytes": 65536
     },
     "layers.14.attn.q_norm.weight": {
       "dtype": "f32",
       "shape": [
         128
       ],
-      "offset": 13662912,
+      "offset": 16352960,
       "bytes": 512
     },
     "layers.14.attn.q_proj.weight": {
@@ -1034,11 +1034,11 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 13663424,
+      "group_size": 16,
+      "offset": 16353472,
       "bytes": 131072,
-      "scales_offset": 13794496,
-      "scales_bytes": 32768
+      "scales_offset": 16484544,
+      "scales_bytes": 65536
     },
     "layers.14.attn.v_proj.weight": {
       "dtype": "q4_0",
@@ -1046,18 +1046,18 @@
         256,
         512
       ],
-      "group_size": 32,
-      "offset": 13827264,
+      "group_size": 16,
+      "offset": 16550080,
       "bytes": 65536,
-      "scales_offset": 13892800,
-      "scales_bytes": 16384
+      "scales_offset": 16615616,
+      "scales_bytes": 32768
     },
     "layers.14.attn.vmix": {
       "dtype": "f32",
       "shape": [
         1
       ],
-      "offset": 13909184,
+      "offset": 16648384,
       "bytes": 4
     },
     "layers.14.ln1.weight": {
@@ -1065,7 +1065,7 @@
       "shape": [
         512
       ],
-      "offset": 13909200,
+      "offset": 16648400,
       "bytes": 2048
     },
     "layers.14.ln2.weight": {
@@ -1073,7 +1073,7 @@
       "shape": [
         512
       ],
-      "offset": 13911248,
+      "offset": 16650448,
       "bytes": 2048
     },
     "layers.14.mlp.down.weight": {
@@ -1082,11 +1082,11 @@
         512,
         1408
       ],
-      "group_size": 32,
-      "offset": 13913296,
+      "group_size": 16,
+      "offset": 16652496,
       "bytes": 360448,
-      "scales_offset": 14273744,
-      "scales_bytes": 90112
+      "scales_offset": 17012944,
+      "scales_bytes": 180224
     },
     "layers.14.mlp.gate.weight": {
       "dtype": "q4_0",
@@ -1094,11 +1094,11 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 14363856,
+      "group_size": 16,
+      "offset": 17193168,
       "bytes": 360448,
-      "scales_offset": 14724304,
-      "scales_bytes": 90112
+      "scales_offset": 17553616,
+      "scales_bytes": 180224
     },
     "layers.14.mlp.up.weight": {
       "dtype": "q4_0",
@@ -1106,18 +1106,18 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 14814416,
+      "group_size": 16,
+      "offset": 17733840,
       "bytes": 360448,
-      "scales_offset": 15174864,
-      "scales_bytes": 90112
+      "scales_offset": 18094288,
+      "scales_bytes": 180224
     },
     "layers.15.delta.A_log": {
       "dtype": "f32",
       "shape": [
         4
       ],
-      "offset": 15264976,
+      "offset": 18274512,
       "bytes": 16
     },
     "layers.15.delta.a_proj.weight": {
@@ -1126,11 +1126,11 @@
         4,
         512
       ],
-      "group_size": 32,
-      "offset": 15264992,
+      "group_size": 16,
+      "offset": 18274528,
       "bytes": 1024,
-      "scales_offset": 15266016,
-      "scales_bytes": 256
+      "scales_offset": 18275552,
+      "scales_bytes": 512
     },
     "layers.15.delta.b_proj.weight": {
       "dtype": "q4_0",
@@ -1138,18 +1138,18 @@
         4,
         512
       ],
-      "group_size": 32,
-      "offset": 15266272,
+      "group_size": 16,
+      "offset": 18276064,
       "bytes": 1024,
-      "scales_offset": 15267296,
-      "scales_bytes": 256
+      "scales_offset": 18277088,
+      "scales_bytes": 512
     },
     "layers.15.delta.conv_b": {
       "dtype": "f32",
       "shape": [
         1536
       ],
-      "offset": 15267552,
+      "offset": 18277600,
       "bytes": 6144
     },
     "layers.15.delta.conv_w": {
@@ -1159,7 +1159,7 @@
         4,
         1
       ],
-      "offset": 15273696,
+      "offset": 18283744,
       "bytes": 24576
     },
     "layers.15.delta.dt_bias": {
@@ -1167,7 +1167,7 @@
       "shape": [
         4
       ],
-      "offset": 15298272,
+      "offset": 18308320,
       "bytes": 16
     },
     "layers.15.delta.norm.weight": {
@@ -1175,7 +1175,7 @@
       "shape": [
         128
       ],
-      "offset": 15298288,
+      "offset": 18308336,
       "bytes": 512
     },
     "layers.15.delta.out_proj.weight": {
@@ -1184,11 +1184,11 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 15298800,
+      "group_size": 16,
+      "offset": 18308848,
       "bytes": 131072,
-      "scales_offset": 15429872,
-      "scales_bytes": 32768
+      "scales_offset": 18439920,
+      "scales_bytes": 65536
     },
     "layers.15.delta.qkv.weight": {
       "dtype": "q4_0",
@@ -1196,11 +1196,11 @@
         1536,
         512
       ],
-      "group_size": 32,
-      "offset": 15462640,
+      "group_size": 16,
+      "offset": 18505456,
       "bytes": 393216,
-      "scales_offset": 15855856,
-      "scales_bytes": 98304
+      "scales_offset": 18898672,
+      "scales_bytes": 196608
     },
     "layers.15.delta.z_proj.weight": {
       "dtype": "q4_0",
@@ -1208,18 +1208,18 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 15954160,
+      "group_size": 16,
+      "offset": 19095280,
       "bytes": 131072,
-      "scales_offset": 16085232,
-      "scales_bytes": 32768
+      "scales_offset": 19226352,
+      "scales_bytes": 65536
     },
     "layers.15.ln1.weight": {
       "dtype": "f32",
       "shape": [
         512
       ],
-      "offset": 16118000,
+      "offset": 19291888,
       "bytes": 2048
     },
     "layers.15.ln2.weight": {
@@ -1227,7 +1227,7 @@
       "shape": [
         512
       ],
-      "offset": 16120048,
+      "offset": 19293936,
       "bytes": 2048
     },
     "layers.15.mlp.down.weight": {
@@ -1236,11 +1236,11 @@
         512,
         1408
       ],
-      "group_size": 32,
-      "offset": 16122096,
+      "group_size": 16,
+      "offset": 19295984,
       "bytes": 360448,
-      "scales_offset": 16482544,
-      "scales_bytes": 90112
+      "scales_offset": 19656432,
+      "scales_bytes": 180224
     },
     "layers.15.mlp.gate.weight": {
       "dtype": "q4_0",
@@ -1248,11 +1248,11 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 16572656,
+      "group_size": 16,
+      "offset": 19836656,
       "bytes": 360448,
-      "scales_offset": 16933104,
-      "scales_bytes": 90112
+      "scales_offset": 20197104,
+      "scales_bytes": 180224
     },
     "layers.15.mlp.up.weight": {
       "dtype": "q4_0",
@@ -1260,18 +1260,18 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 17023216,
+      "group_size": 16,
+      "offset": 20377328,
       "bytes": 360448,
-      "scales_offset": 17383664,
-      "scales_bytes": 90112
+      "scales_offset": 20737776,
+      "scales_bytes": 180224
     },
     "layers.16.delta.A_log": {
       "dtype": "f32",
       "shape": [
         4
       ],
-      "offset": 17473776,
+      "offset": 20918000,
       "bytes": 16
     },
     "layers.16.delta.a_proj.weight": {
@@ -1280,11 +1280,11 @@
         4,
         512
       ],
-      "group_size": 32,
-      "offset": 17473792,
+      "group_size": 16,
+      "offset": 20918016,
       "bytes": 1024,
-      "scales_offset": 17474816,
-      "scales_bytes": 256
+      "scales_offset": 20919040,
+      "scales_bytes": 512
     },
     "layers.16.delta.b_proj.weight": {
       "dtype": "q4_0",
@@ -1292,18 +1292,18 @@
         4,
         512
       ],
-      "group_size": 32,
-      "offset": 17475072,
+      "group_size": 16,
+      "offset": 20919552,
       "bytes": 1024,
-      "scales_offset": 17476096,
-      "scales_bytes": 256
+      "scales_offset": 20920576,
+      "scales_bytes": 512
     },
     "layers.16.delta.conv_b": {
       "dtype": "f32",
       "shape": [
         1536
       ],
-      "offset": 17476352,
+      "offset": 20921088,
       "bytes": 6144
     },
     "layers.16.delta.conv_w": {
@@ -1313,7 +1313,7 @@
         4,
         1
       ],
-      "offset": 17482496,
+      "offset": 20927232,
       "bytes": 24576
     },
     "layers.16.delta.dt_bias": {
@@ -1321,7 +1321,7 @@
       "shape": [
         4
       ],
-      "offset": 17507072,
+      "offset": 20951808,
       "bytes": 16
     },
     "layers.16.delta.norm.weight": {
@@ -1329,7 +1329,7 @@
       "shape": [
         128
       ],
-      "offset": 17507088,
+      "offset": 20951824,
       "bytes": 512
     },
     "layers.16.delta.out_proj.weight": {
@@ -1338,11 +1338,11 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 17507600,
+      "group_size": 16,
+      "offset": 20952336,
       "bytes": 131072,
-      "scales_offset": 17638672,
-      "scales_bytes": 32768
+      "scales_offset": 21083408,
+      "scales_bytes": 65536
     },
     "layers.16.delta.qkv.weight": {
       "dtype": "q4_0",
@@ -1350,11 +1350,11 @@
         1536,
         512
       ],
-      "group_size": 32,
-      "offset": 17671440,
+      "group_size": 16,
+      "offset": 21148944,
       "bytes": 393216,
-      "scales_offset": 18064656,
-      "scales_bytes": 98304
+      "scales_offset": 21542160,
+      "scales_bytes": 196608
     },
     "layers.16.delta.z_proj.weight": {
       "dtype": "q4_0",
@@ -1362,18 +1362,18 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 18162960,
+      "group_size": 16,
+      "offset": 21738768,
       "bytes": 131072,
-      "scales_offset": 18294032,
-      "scales_bytes": 32768
+      "scales_offset": 21869840,
+      "scales_bytes": 65536
     },
     "layers.16.ln1.weight": {
       "dtype": "f32",
       "shape": [
         512
       ],
-      "offset": 18326800,
+      "offset": 21935376,
       "bytes": 2048
     },
     "layers.16.ln2.weight": {
@@ -1381,7 +1381,7 @@
       "shape": [
         512
       ],
-      "offset": 18328848,
+      "offset": 21937424,
       "bytes": 2048
     },
     "layers.16.mlp.down.weight": {
@@ -1390,11 +1390,11 @@
         512,
         1408
       ],
-      "group_size": 32,
-      "offset": 18330896,
+      "group_size": 16,
+      "offset": 21939472,
       "bytes": 360448,
-      "scales_offset": 18691344,
-      "scales_bytes": 90112
+      "scales_offset": 22299920,
+      "scales_bytes": 180224
     },
     "layers.16.mlp.gate.weight": {
       "dtype": "q4_0",
@@ -1402,11 +1402,11 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 18781456,
+      "group_size": 16,
+      "offset": 22480144,
       "bytes": 360448,
-      "scales_offset": 19141904,
-      "scales_bytes": 90112
+      "scales_offset": 22840592,
+      "scales_bytes": 180224
     },
     "layers.16.mlp.up.weight": {
       "dtype": "q4_0",
@@ -1414,18 +1414,18 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 19232016,
+      "group_size": 16,
+      "offset": 23020816,
       "bytes": 360448,
-      "scales_offset": 19592464,
-      "scales_bytes": 90112
+      "scales_offset": 23381264,
+      "scales_bytes": 180224
     },
     "layers.17.delta.A_log": {
       "dtype": "f32",
       "shape": [
         4
       ],
-      "offset": 19682576,
+      "offset": 23561488,
       "bytes": 16
     },
     "layers.17.delta.a_proj.weight": {
@@ -1434,11 +1434,11 @@
         4,
         512
       ],
-      "group_size": 32,
-      "offset": 19682592,
+      "group_size": 16,
+      "offset": 23561504,
       "bytes": 1024,
-      "scales_offset": 19683616,
-      "scales_bytes": 256
+      "scales_offset": 23562528,
+      "scales_bytes": 512
     },
     "layers.17.delta.b_proj.weight": {
       "dtype": "q4_0",
@@ -1446,18 +1446,18 @@
         4,
         512
       ],
-      "group_size": 32,
-      "offset": 19683872,
+      "group_size": 16,
+      "offset": 23563040,
       "bytes": 1024,
-      "scales_offset": 19684896,
-      "scales_bytes": 256
+      "scales_offset": 23564064,
+      "scales_bytes": 512
     },
     "layers.17.delta.conv_b": {
       "dtype": "f32",
       "shape": [
         1536
       ],
-      "offset": 19685152,
+      "offset": 23564576,
       "bytes": 6144
     },
     "layers.17.delta.conv_w": {
@@ -1467,7 +1467,7 @@
         4,
         1
       ],
-      "offset": 19691296,
+      "offset": 23570720,
       "bytes": 24576
     },
     "layers.17.delta.dt_bias": {
@@ -1475,7 +1475,7 @@
       "shape": [
         4
       ],
-      "offset": 19715872,
+      "offset": 23595296,
       "bytes": 16
     },
     "layers.17.delta.norm.weight": {
@@ -1483,7 +1483,7 @@
       "shape": [
         128
       ],
-      "offset": 19715888,
+      "offset": 23595312,
       "bytes": 512
     },
     "layers.17.delta.out_proj.weight": {
@@ -1492,11 +1492,11 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 19716400,
+      "group_size": 16,
+      "offset": 23595824,
       "bytes": 131072,
-      "scales_offset": 19847472,
-      "scales_bytes": 32768
+      "scales_offset": 23726896,
+      "scales_bytes": 65536
     },
     "layers.17.delta.qkv.weight": {
       "dtype": "q4_0",
@@ -1504,11 +1504,11 @@
         1536,
         512
       ],
-      "group_size": 32,
-      "offset": 19880240,
+      "group_size": 16,
+      "offset": 23792432,
       "bytes": 393216,
-      "scales_offset": 20273456,
-      "scales_bytes": 98304
+      "scales_offset": 24185648,
+      "scales_bytes": 196608
     },
     "layers.17.delta.z_proj.weight": {
       "dtype": "q4_0",
@@ -1516,18 +1516,18 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 20371760,
+      "group_size": 16,
+      "offset": 24382256,
       "bytes": 131072,
-      "scales_offset": 20502832,
-      "scales_bytes": 32768
+      "scales_offset": 24513328,
+      "scales_bytes": 65536
     },
     "layers.17.ln1.weight": {
       "dtype": "f32",
       "shape": [
         512
       ],
-      "offset": 20535600,
+      "offset": 24578864,
       "bytes": 2048
     },
     "layers.17.ln2.weight": {
@@ -1535,7 +1535,7 @@
       "shape": [
         512
       ],
-      "offset": 20537648,
+      "offset": 24580912,
       "bytes": 2048
     },
     "layers.17.mlp.down.weight": {
@@ -1544,11 +1544,11 @@
         512,
         1408
       ],
-      "group_size": 32,
-      "offset": 20539696,
+      "group_size": 16,
+      "offset": 24582960,
       "bytes": 360448,
-      "scales_offset": 20900144,
-      "scales_bytes": 90112
+      "scales_offset": 24943408,
+      "scales_bytes": 180224
     },
     "layers.17.mlp.gate.weight": {
       "dtype": "q4_0",
@@ -1556,11 +1556,11 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 20990256,
+      "group_size": 16,
+      "offset": 25123632,
       "bytes": 360448,
-      "scales_offset": 21350704,
-      "scales_bytes": 90112
+      "scales_offset": 25484080,
+      "scales_bytes": 180224
     },
     "layers.17.mlp.up.weight": {
       "dtype": "q4_0",
@@ -1568,18 +1568,18 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 21440816,
+      "group_size": 16,
+      "offset": 25664304,
       "bytes": 360448,
-      "scales_offset": 21801264,
-      "scales_bytes": 90112
+      "scales_offset": 26024752,
+      "scales_bytes": 180224
     },
     "layers.18.delta.A_log": {
       "dtype": "f32",
       "shape": [
         4
       ],
-      "offset": 21891376,
+      "offset": 26204976,
       "bytes": 16
     },
     "layers.18.delta.a_proj.weight": {
@@ -1588,11 +1588,11 @@
         4,
         512
       ],
-      "group_size": 32,
-      "offset": 21891392,
+      "group_size": 16,
+      "offset": 26204992,
       "bytes": 1024,
-      "scales_offset": 21892416,
-      "scales_bytes": 256
+      "scales_offset": 26206016,
+      "scales_bytes": 512
     },
     "layers.18.delta.b_proj.weight": {
       "dtype": "q4_0",
@@ -1600,18 +1600,18 @@
         4,
         512
       ],
-      "group_size": 32,
-      "offset": 21892672,
+      "group_size": 16,
+      "offset": 26206528,
       "bytes": 1024,
-      "scales_offset": 21893696,
-      "scales_bytes": 256
+      "scales_offset": 26207552,
+      "scales_bytes": 512
     },
     "layers.18.delta.conv_b": {
       "dtype": "f32",
       "shape": [
         1536
       ],
-      "offset": 21893952,
+      "offset": 26208064,
       "bytes": 6144
     },
     "layers.18.delta.conv_w": {
@@ -1621,7 +1621,7 @@
         4,
         1
       ],
-      "offset": 21900096,
+      "offset": 26214208,
       "bytes": 24576
     },
     "layers.18.delta.dt_bias": {
@@ -1629,7 +1629,7 @@
       "shape": [
         4
       ],
-      "offset": 21924672,
+      "offset": 26238784,
       "bytes": 16
     },
     "layers.18.delta.norm.weight": {
@@ -1637,7 +1637,7 @@
       "shape": [
         128
       ],
-      "offset": 21924688,
+      "offset": 26238800,
       "bytes": 512
     },
     "layers.18.delta.out_proj.weight": {
@@ -1646,11 +1646,11 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 21925200,
+      "group_size": 16,
+      "offset": 26239312,
       "bytes": 131072,
-      "scales_offset": 22056272,
-      "scales_bytes": 32768
+      "scales_offset": 26370384,
+      "scales_bytes": 65536
     },
     "layers.18.delta.qkv.weight": {
       "dtype": "q4_0",
@@ -1658,11 +1658,11 @@
         1536,
         512
       ],
-      "group_size": 32,
-      "offset": 22089040,
+      "group_size": 16,
+      "offset": 26435920,
       "bytes": 393216,
-      "scales_offset": 22482256,
-      "scales_bytes": 98304
+      "scales_offset": 26829136,
+      "scales_bytes": 196608
     },
     "layers.18.delta.z_proj.weight": {
       "dtype": "q4_0",
@@ -1670,18 +1670,18 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 22580560,
+      "group_size": 16,
+      "offset": 27025744,
       "bytes": 131072,
-      "scales_offset": 22711632,
-      "scales_bytes": 32768
+      "scales_offset": 27156816,
+      "scales_bytes": 65536
     },
     "layers.18.ln1.weight": {
       "dtype": "f32",
       "shape": [
         512
       ],
-      "offset": 22744400,
+      "offset": 27222352,
       "bytes": 2048
     },
     "layers.18.ln2.weight": {
@@ -1689,7 +1689,7 @@
       "shape": [
         512
       ],
-      "offset": 22746448,
+      "offset": 27224400,
       "bytes": 2048
     },
     "layers.18.mlp.down.weight": {
@@ -1698,11 +1698,11 @@
         512,
         1408
       ],
-      "group_size": 32,
-      "offset": 22748496,
+      "group_size": 16,
+      "offset": 27226448,
       "bytes": 360448,
-      "scales_offset": 23108944,
-      "scales_bytes": 90112
+      "scales_offset": 27586896,
+      "scales_bytes": 180224
     },
     "layers.18.mlp.gate.weight": {
       "dtype": "q4_0",
@@ -1710,11 +1710,11 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 23199056,
+      "group_size": 16,
+      "offset": 27767120,
       "bytes": 360448,
-      "scales_offset": 23559504,
-      "scales_bytes": 90112
+      "scales_offset": 28127568,
+      "scales_bytes": 180224
     },
     "layers.18.mlp.up.weight": {
       "dtype": "q4_0",
@@ -1722,11 +1722,11 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 23649616,
+      "group_size": 16,
+      "offset": 28307792,
       "bytes": 360448,
-      "scales_offset": 24010064,
-      "scales_bytes": 90112
+      "scales_offset": 28668240,
+      "scales_bytes": 180224
     },
     "layers.19.attn.gate_proj.weight": {
       "dtype": "q4_0",
@@ -1734,18 +1734,18 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 24100176,
+      "group_size": 16,
+      "offset": 28848464,
       "bytes": 131072,
-      "scales_offset": 24231248,
-      "scales_bytes": 32768
+      "scales_offset": 28979536,
+      "scales_bytes": 65536
     },
     "layers.19.attn.k_norm.weight": {
       "dtype": "f32",
       "shape": [
         128
       ],
-      "offset": 24264016,
+      "offset": 29045072,
       "bytes": 512
     },
     "layers.19.attn.k_proj.weight": {
@@ -1754,11 +1754,11 @@
         256,
         512
       ],
-      "group_size": 32,
-      "offset": 24264528,
+      "group_size": 16,
+      "offset": 29045584,
       "bytes": 65536,
-      "scales_offset": 24330064,
-      "scales_bytes": 16384
+      "scales_offset": 29111120,
+      "scales_bytes": 32768
     },
     "layers.19.attn.proj.weight": {
       "dtype": "q4_0",
@@ -1766,18 +1766,18 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 24346448,
+      "group_size": 16,
+      "offset": 29143888,
       "bytes": 131072,
-      "scales_offset": 24477520,
-      "scales_bytes": 32768
+      "scales_offset": 29274960,
+      "scales_bytes": 65536
     },
     "layers.19.attn.q_norm.weight": {
       "dtype": "f32",
       "shape": [
         128
       ],
-      "offset": 24510288,
+      "offset": 29340496,
       "bytes": 512
     },
     "layers.19.attn.q_proj.weight": {
@@ -1786,11 +1786,11 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 24510800,
+      "group_size": 16,
+      "offset": 29341008,
       "bytes": 131072,
-      "scales_offset": 24641872,
-      "scales_bytes": 32768
+      "scales_offset": 29472080,
+      "scales_bytes": 65536
     },
     "layers.19.attn.v_proj.weight": {
       "dtype": "q4_0",
@@ -1798,18 +1798,18 @@
         256,
         512
       ],
-      "group_size": 32,
-      "offset": 24674640,
+      "group_size": 16,
+      "offset": 29537616,
       "bytes": 65536,
-      "scales_offset": 24740176,
-      "scales_bytes": 16384
+      "scales_offset": 29603152,
+      "scales_bytes": 32768
     },
     "layers.19.attn.vmix": {
       "dtype": "f32",
       "shape": [
         1
       ],
-      "offset": 24756560,
+      "offset": 29635920,
       "bytes": 4
     },
     "layers.19.ln1.weight": {
@@ -1817,7 +1817,7 @@
       "shape": [
         512
       ],
-      "offset": 24756576,
+      "offset": 29635936,
       "bytes": 2048
     },
     "layers.19.ln2.weight": {
@@ -1825,7 +1825,7 @@
       "shape": [
         512
       ],
-      "offset": 24758624,
+      "offset": 29637984,
       "bytes": 2048
     },
     "layers.19.mlp.down.weight": {
@@ -1834,11 +1834,11 @@
         512,
         1408
       ],
-      "group_size": 32,
-      "offset": 24760672,
+      "group_size": 16,
+      "offset": 29640032,
       "bytes": 360448,
-      "scales_offset": 25121120,
-      "scales_bytes": 90112
+      "scales_offset": 30000480,
+      "scales_bytes": 180224
     },
     "layers.19.mlp.gate.weight": {
       "dtype": "q4_0",
@@ -1846,11 +1846,11 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 25211232,
+      "group_size": 16,
+      "offset": 30180704,
       "bytes": 360448,
-      "scales_offset": 25571680,
-      "scales_bytes": 90112
+      "scales_offset": 30541152,
+      "scales_bytes": 180224
     },
     "layers.19.mlp.up.weight": {
       "dtype": "q4_0",
@@ -1858,18 +1858,18 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 25661792,
+      "group_size": 16,
+      "offset": 30721376,
       "bytes": 360448,
-      "scales_offset": 26022240,
-      "scales_bytes": 90112
+      "scales_offset": 31081824,
+      "scales_bytes": 180224
     },
     "layers.2.delta.A_log": {
       "dtype": "f32",
       "shape": [
         4
       ],
-      "offset": 26112352,
+      "offset": 31262048,
       "bytes": 16
     },
     "layers.2.delta.a_proj.weight": {
@@ -1878,11 +1878,11 @@
         4,
         512
       ],
-      "group_size": 32,
-      "offset": 26112368,
+      "group_size": 16,
+      "offset": 31262064,
       "bytes": 1024,
-      "scales_offset": 26113392,
-      "scales_bytes": 256
+      "scales_offset": 31263088,
+      "scales_bytes": 512
     },
     "layers.2.delta.b_proj.weight": {
       "dtype": "q4_0",
@@ -1890,18 +1890,18 @@
         4,
         512
       ],
-      "group_size": 32,
-      "offset": 26113648,
+      "group_size": 16,
+      "offset": 31263600,
       "bytes": 1024,
-      "scales_offset": 26114672,
-      "scales_bytes": 256
+      "scales_offset": 31264624,
+      "scales_bytes": 512
     },
     "layers.2.delta.conv_b": {
       "dtype": "f32",
       "shape": [
         1536
       ],
-      "offset": 26114928,
+      "offset": 31265136,
       "bytes": 6144
     },
     "layers.2.delta.conv_w": {
@@ -1911,7 +1911,7 @@
         4,
         1
       ],
-      "offset": 26121072,
+      "offset": 31271280,
       "bytes": 24576
     },
     "layers.2.delta.dt_bias": {
@@ -1919,7 +1919,7 @@
       "shape": [
         4
       ],
-      "offset": 26145648,
+      "offset": 31295856,
       "bytes": 16
     },
     "layers.2.delta.norm.weight": {
@@ -1927,7 +1927,7 @@
       "shape": [
         128
       ],
-      "offset": 26145664,
+      "offset": 31295872,
       "bytes": 512
     },
     "layers.2.delta.out_proj.weight": {
@@ -1936,11 +1936,11 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 26146176,
+      "group_size": 16,
+      "offset": 31296384,
       "bytes": 131072,
-      "scales_offset": 26277248,
-      "scales_bytes": 32768
+      "scales_offset": 31427456,
+      "scales_bytes": 65536
     },
     "layers.2.delta.qkv.weight": {
       "dtype": "q4_0",
@@ -1948,11 +1948,11 @@
         1536,
         512
       ],
-      "group_size": 32,
-      "offset": 26310016,
+      "group_size": 16,
+      "offset": 31492992,
       "bytes": 393216,
-      "scales_offset": 26703232,
-      "scales_bytes": 98304
+      "scales_offset": 31886208,
+      "scales_bytes": 196608
     },
     "layers.2.delta.z_proj.weight": {
       "dtype": "q4_0",
@@ -1960,18 +1960,18 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 26801536,
+      "group_size": 16,
+      "offset": 32082816,
       "bytes": 131072,
-      "scales_offset": 26932608,
-      "scales_bytes": 32768
+      "scales_offset": 32213888,
+      "scales_bytes": 65536
     },
     "layers.2.ln1.weight": {
       "dtype": "f32",
       "shape": [
         512
       ],
-      "offset": 26965376,
+      "offset": 32279424,
       "bytes": 2048
     },
     "layers.2.ln2.weight": {
@@ -1979,7 +1979,7 @@
       "shape": [
         512
       ],
-      "offset": 26967424,
+      "offset": 32281472,
       "bytes": 2048
     },
     "layers.2.mlp.down.weight": {
@@ -1988,11 +1988,11 @@
         512,
         1408
       ],
-      "group_size": 32,
-      "offset": 26969472,
+      "group_size": 16,
+      "offset": 32283520,
       "bytes": 360448,
-      "scales_offset": 27329920,
-      "scales_bytes": 90112
+      "scales_offset": 32643968,
+      "scales_bytes": 180224
     },
     "layers.2.mlp.gate.weight": {
       "dtype": "q4_0",
@@ -2000,11 +2000,11 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 27420032,
+      "group_size": 16,
+      "offset": 32824192,
       "bytes": 360448,
-      "scales_offset": 27780480,
-      "scales_bytes": 90112
+      "scales_offset": 33184640,
+      "scales_bytes": 180224
     },
     "layers.2.mlp.up.weight": {
       "dtype": "q4_0",
@@ -2012,18 +2012,18 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 27870592,
+      "group_size": 16,
+      "offset": 33364864,
       "bytes": 360448,
-      "scales_offset": 28231040,
-      "scales_bytes": 90112
+      "scales_offset": 33725312,
+      "scales_bytes": 180224
     },
     "layers.20.delta.A_log": {
       "dtype": "f32",
       "shape": [
         4
       ],
-      "offset": 28321152,
+      "offset": 33905536,
       "bytes": 16
     },
     "layers.20.delta.a_proj.weight": {
@@ -2032,11 +2032,11 @@
         4,
         512
       ],
-      "group_size": 32,
-      "offset": 28321168,
+      "group_size": 16,
+      "offset": 33905552,
       "bytes": 1024,
-      "scales_offset": 28322192,
-      "scales_bytes": 256
+      "scales_offset": 33906576,
+      "scales_bytes": 512
     },
     "layers.20.delta.b_proj.weight": {
       "dtype": "q4_0",
@@ -2044,18 +2044,18 @@
         4,
         512
       ],
-      "group_size": 32,
-      "offset": 28322448,
+      "group_size": 16,
+      "offset": 33907088,
       "bytes": 1024,
-      "scales_offset": 28323472,
-      "scales_bytes": 256
+      "scales_offset": 33908112,
+      "scales_bytes": 512
     },
     "layers.20.delta.conv_b": {
       "dtype": "f32",
       "shape": [
         1536
       ],
-      "offset": 28323728,
+      "offset": 33908624,
       "bytes": 6144
     },
     "layers.20.delta.conv_w": {
@@ -2065,7 +2065,7 @@
         4,
         1
       ],
-      "offset": 28329872,
+      "offset": 33914768,
       "bytes": 24576
     },
     "layers.20.delta.dt_bias": {
@@ -2073,7 +2073,7 @@
       "shape": [
         4
       ],
-      "offset": 28354448,
+      "offset": 33939344,
       "bytes": 16
     },
     "layers.20.delta.norm.weight": {
@@ -2081,7 +2081,7 @@
       "shape": [
         128
       ],
-      "offset": 28354464,
+      "offset": 33939360,
       "bytes": 512
     },
     "layers.20.delta.out_proj.weight": {
@@ -2090,11 +2090,11 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 28354976,
+      "group_size": 16,
+      "offset": 33939872,
       "bytes": 131072,
-      "scales_offset": 28486048,
-      "scales_bytes": 32768
+      "scales_offset": 34070944,
+      "scales_bytes": 65536
     },
     "layers.20.delta.qkv.weight": {
       "dtype": "q4_0",
@@ -2102,11 +2102,11 @@
         1536,
         512
       ],
-      "group_size": 32,
-      "offset": 28518816,
+      "group_size": 16,
+      "offset": 34136480,
       "bytes": 393216,
-      "scales_offset": 28912032,
-      "scales_bytes": 98304
+      "scales_offset": 34529696,
+      "scales_bytes": 196608
     },
     "layers.20.delta.z_proj.weight": {
       "dtype": "q4_0",
@@ -2114,18 +2114,18 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 29010336,
+      "group_size": 16,
+      "offset": 34726304,
       "bytes": 131072,
-      "scales_offset": 29141408,
-      "scales_bytes": 32768
+      "scales_offset": 34857376,
+      "scales_bytes": 65536
     },
     "layers.20.ln1.weight": {
       "dtype": "f32",
       "shape": [
         512
       ],
-      "offset": 29174176,
+      "offset": 34922912,
       "bytes": 2048
     },
     "layers.20.ln2.weight": {
@@ -2133,7 +2133,7 @@
       "shape": [
         512
       ],
-      "offset": 29176224,
+      "offset": 34924960,
       "bytes": 2048
     },
     "layers.20.mlp.down.weight": {
@@ -2142,11 +2142,11 @@
         512,
         1408
       ],
-      "group_size": 32,
-      "offset": 29178272,
+      "group_size": 16,
+      "offset": 34927008,
       "bytes": 360448,
-      "scales_offset": 29538720,
-      "scales_bytes": 90112
+      "scales_offset": 35287456,
+      "scales_bytes": 180224
     },
     "layers.20.mlp.gate.weight": {
       "dtype": "q4_0",
@@ -2154,11 +2154,11 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 29628832,
+      "group_size": 16,
+      "offset": 35467680,
       "bytes": 360448,
-      "scales_offset": 29989280,
-      "scales_bytes": 90112
+      "scales_offset": 35828128,
+      "scales_bytes": 180224
     },
     "layers.20.mlp.up.weight": {
       "dtype": "q4_0",
@@ -2166,18 +2166,18 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 30079392,
+      "group_size": 16,
+      "offset": 36008352,
       "bytes": 360448,
-      "scales_offset": 30439840,
-      "scales_bytes": 90112
+      "scales_offset": 36368800,
+      "scales_bytes": 180224
     },
     "layers.21.delta.A_log": {
       "dtype": "f32",
       "shape": [
         4
       ],
-      "offset": 30529952,
+      "offset": 36549024,
       "bytes": 16
     },
     "layers.21.delta.a_proj.weight": {
@@ -2186,11 +2186,11 @@
         4,
         512
       ],
-      "group_size": 32,
-      "offset": 30529968,
+      "group_size": 16,
+      "offset": 36549040,
       "bytes": 1024,
-      "scales_offset": 30530992,
-      "scales_bytes": 256
+      "scales_offset": 36550064,
+      "scales_bytes": 512
     },
     "layers.21.delta.b_proj.weight": {
       "dtype": "q4_0",
@@ -2198,18 +2198,18 @@
         4,
         512
       ],
-      "group_size": 32,
-      "offset": 30531248,
+      "group_size": 16,
+      "offset": 36550576,
       "bytes": 1024,
-      "scales_offset": 30532272,
-      "scales_bytes": 256
+      "scales_offset": 36551600,
+      "scales_bytes": 512
     },
     "layers.21.delta.conv_b": {
       "dtype": "f32",
       "shape": [
         1536
       ],
-      "offset": 30532528,
+      "offset": 36552112,
       "bytes": 6144
     },
     "layers.21.delta.conv_w": {
@@ -2219,7 +2219,7 @@
         4,
         1
       ],
-      "offset": 30538672,
+      "offset": 36558256,
       "bytes": 24576
     },
     "layers.21.delta.dt_bias": {
@@ -2227,7 +2227,7 @@
       "shape": [
         4
       ],
-      "offset": 30563248,
+      "offset": 36582832,
       "bytes": 16
     },
     "layers.21.delta.norm.weight": {
@@ -2235,7 +2235,7 @@
       "shape": [
         128
       ],
-      "offset": 30563264,
+      "offset": 36582848,
       "bytes": 512
     },
     "layers.21.delta.out_proj.weight": {
@@ -2244,11 +2244,11 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 30563776,
+      "group_size": 16,
+      "offset": 36583360,
       "bytes": 131072,
-      "scales_offset": 30694848,
-      "scales_bytes": 32768
+      "scales_offset": 36714432,
+      "scales_bytes": 65536
     },
     "layers.21.delta.qkv.weight": {
       "dtype": "q4_0",
@@ -2256,11 +2256,11 @@
         1536,
         512
       ],
-      "group_size": 32,
-      "offset": 30727616,
+      "group_size": 16,
+      "offset": 36779968,
       "bytes": 393216,
-      "scales_offset": 31120832,
-      "scales_bytes": 98304
+      "scales_offset": 37173184,
+      "scales_bytes": 196608
     },
     "layers.21.delta.z_proj.weight": {
       "dtype": "q4_0",
@@ -2268,18 +2268,18 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 31219136,
+      "group_size": 16,
+      "offset": 37369792,
       "bytes": 131072,
-      "scales_offset": 31350208,
-      "scales_bytes": 32768
+      "scales_offset": 37500864,
+      "scales_bytes": 65536
     },
     "layers.21.ln1.weight": {
       "dtype": "f32",
       "shape": [
         512
       ],
-      "offset": 31382976,
+      "offset": 37566400,
       "bytes": 2048
     },
     "layers.21.ln2.weight": {
@@ -2287,7 +2287,7 @@
       "shape": [
         512
       ],
-      "offset": 31385024,
+      "offset": 37568448,
       "bytes": 2048
     },
     "layers.21.mlp.down.weight": {
@@ -2296,11 +2296,11 @@
         512,
         1408
       ],
-      "group_size": 32,
-      "offset": 31387072,
+      "group_size": 16,
+      "offset": 37570496,
       "bytes": 360448,
-      "scales_offset": 31747520,
-      "scales_bytes": 90112
+      "scales_offset": 37930944,
+      "scales_bytes": 180224
     },
     "layers.21.mlp.gate.weight": {
       "dtype": "q4_0",
@@ -2308,11 +2308,11 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 31837632,
+      "group_size": 16,
+      "offset": 38111168,
       "bytes": 360448,
-      "scales_offset": 32198080,
-      "scales_bytes": 90112
+      "scales_offset": 38471616,
+      "scales_bytes": 180224
     },
     "layers.21.mlp.up.weight": {
       "dtype": "q4_0",
@@ -2320,18 +2320,18 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 32288192,
+      "group_size": 16,
+      "offset": 38651840,
       "bytes": 360448,
-      "scales_offset": 32648640,
-      "scales_bytes": 90112
+      "scales_offset": 39012288,
+      "scales_bytes": 180224
     },
     "layers.22.delta.A_log": {
       "dtype": "f32",
       "shape": [
         4
       ],
-      "offset": 32738752,
+      "offset": 39192512,
       "bytes": 16
     },
     "layers.22.delta.a_proj.weight": {
@@ -2340,11 +2340,11 @@
         4,
         512
       ],
-      "group_size": 32,
-      "offset": 32738768,
+      "group_size": 16,
+      "offset": 39192528,
       "bytes": 1024,
-      "scales_offset": 32739792,
-      "scales_bytes": 256
+      "scales_offset": 39193552,
+      "scales_bytes": 512
     },
     "layers.22.delta.b_proj.weight": {
       "dtype": "q4_0",
@@ -2352,18 +2352,18 @@
         4,
         512
       ],
-      "group_size": 32,
-      "offset": 32740048,
+      "group_size": 16,
+      "offset": 39194064,
       "bytes": 1024,
-      "scales_offset": 32741072,
-      "scales_bytes": 256
+      "scales_offset": 39195088,
+      "scales_bytes": 512
     },
     "layers.22.delta.conv_b": {
       "dtype": "f32",
       "shape": [
         1536
       ],
-      "offset": 32741328,
+      "offset": 39195600,
       "bytes": 6144
     },
     "layers.22.delta.conv_w": {
@@ -2373,7 +2373,7 @@
         4,
         1
       ],
-      "offset": 32747472,
+      "offset": 39201744,
       "bytes": 24576
     },
     "layers.22.delta.dt_bias": {
@@ -2381,7 +2381,7 @@
       "shape": [
         4
       ],
-      "offset": 32772048,
+      "offset": 39226320,
       "bytes": 16
     },
     "layers.22.delta.norm.weight": {
@@ -2389,7 +2389,7 @@
       "shape": [
         128
       ],
-      "offset": 32772064,
+      "offset": 39226336,
       "bytes": 512
     },
     "layers.22.delta.out_proj.weight": {
@@ -2398,11 +2398,11 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 32772576,
+      "group_size": 16,
+      "offset": 39226848,
       "bytes": 131072,
-      "scales_offset": 32903648,
-      "scales_bytes": 32768
+      "scales_offset": 39357920,
+      "scales_bytes": 65536
     },
     "layers.22.delta.qkv.weight": {
       "dtype": "q4_0",
@@ -2410,11 +2410,11 @@
         1536,
         512
       ],
-      "group_size": 32,
-      "offset": 32936416,
+      "group_size": 16,
+      "offset": 39423456,
       "bytes": 393216,
-      "scales_offset": 33329632,
-      "scales_bytes": 98304
+      "scales_offset": 39816672,
+      "scales_bytes": 196608
     },
     "layers.22.delta.z_proj.weight": {
       "dtype": "q4_0",
@@ -2422,18 +2422,18 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 33427936,
+      "group_size": 16,
+      "offset": 40013280,
       "bytes": 131072,
-      "scales_offset": 33559008,
-      "scales_bytes": 32768
+      "scales_offset": 40144352,
+      "scales_bytes": 65536
     },
     "layers.22.ln1.weight": {
       "dtype": "f32",
       "shape": [
         512
       ],
-      "offset": 33591776,
+      "offset": 40209888,
       "bytes": 2048
     },
     "layers.22.ln2.weight": {
@@ -2441,7 +2441,7 @@
       "shape": [
         512
       ],
-      "offset": 33593824,
+      "offset": 40211936,
       "bytes": 2048
     },
     "layers.22.mlp.down.weight": {
@@ -2450,11 +2450,11 @@
         512,
         1408
       ],
-      "group_size": 32,
-      "offset": 33595872,
+      "group_size": 16,
+      "offset": 40213984,
       "bytes": 360448,
-      "scales_offset": 33956320,
-      "scales_bytes": 90112
+      "scales_offset": 40574432,
+      "scales_bytes": 180224
     },
     "layers.22.mlp.gate.weight": {
       "dtype": "q4_0",
@@ -2462,11 +2462,11 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 34046432,
+      "group_size": 16,
+      "offset": 40754656,
       "bytes": 360448,
-      "scales_offset": 34406880,
-      "scales_bytes": 90112
+      "scales_offset": 41115104,
+      "scales_bytes": 180224
     },
     "layers.22.mlp.up.weight": {
       "dtype": "q4_0",
@@ -2474,18 +2474,18 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 34496992,
+      "group_size": 16,
+      "offset": 41295328,
       "bytes": 360448,
-      "scales_offset": 34857440,
-      "scales_bytes": 90112
+      "scales_offset": 41655776,
+      "scales_bytes": 180224
     },
     "layers.23.delta.A_log": {
       "dtype": "f32",
       "shape": [
         4
       ],
-      "offset": 34947552,
+      "offset": 41836000,
       "bytes": 16
     },
     "layers.23.delta.a_proj.weight": {
@@ -2494,11 +2494,11 @@
         4,
         512
       ],
-      "group_size": 32,
-      "offset": 34947568,
+      "group_size": 16,
+      "offset": 41836016,
       "bytes": 1024,
-      "scales_offset": 34948592,
-      "scales_bytes": 256
+      "scales_offset": 41837040,
+      "scales_bytes": 512
     },
     "layers.23.delta.b_proj.weight": {
       "dtype": "q4_0",
@@ -2506,18 +2506,18 @@
         4,
         512
       ],
-      "group_size": 32,
-      "offset": 34948848,
+      "group_size": 16,
+      "offset": 41837552,
       "bytes": 1024,
-      "scales_offset": 34949872,
-      "scales_bytes": 256
+      "scales_offset": 41838576,
+      "scales_bytes": 512
     },
     "layers.23.delta.conv_b": {
       "dtype": "f32",
       "shape": [
         1536
       ],
-      "offset": 34950128,
+      "offset": 41839088,
       "bytes": 6144
     },
     "layers.23.delta.conv_w": {
@@ -2527,7 +2527,7 @@
         4,
         1
       ],
-      "offset": 34956272,
+      "offset": 41845232,
       "bytes": 24576
     },
     "layers.23.delta.dt_bias": {
@@ -2535,7 +2535,7 @@
       "shape": [
         4
       ],
-      "offset": 34980848,
+      "offset": 41869808,
       "bytes": 16
     },
     "layers.23.delta.norm.weight": {
@@ -2543,7 +2543,7 @@
       "shape": [
         128
       ],
-      "offset": 34980864,
+      "offset": 41869824,
       "bytes": 512
     },
     "layers.23.delta.out_proj.weight": {
@@ -2552,11 +2552,11 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 34981376,
+      "group_size": 16,
+      "offset": 41870336,
       "bytes": 131072,
-      "scales_offset": 35112448,
-      "scales_bytes": 32768
+      "scales_offset": 42001408,
+      "scales_bytes": 65536
     },
     "layers.23.delta.qkv.weight": {
       "dtype": "q4_0",
@@ -2564,11 +2564,11 @@
         1536,
         512
       ],
-      "group_size": 32,
-      "offset": 35145216,
+      "group_size": 16,
+      "offset": 42066944,
       "bytes": 393216,
-      "scales_offset": 35538432,
-      "scales_bytes": 98304
+      "scales_offset": 42460160,
+      "scales_bytes": 196608
     },
     "layers.23.delta.z_proj.weight": {
       "dtype": "q4_0",
@@ -2576,18 +2576,18 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 35636736,
+      "group_size": 16,
+      "offset": 42656768,
       "bytes": 131072,
-      "scales_offset": 35767808,
-      "scales_bytes": 32768
+      "scales_offset": 42787840,
+      "scales_bytes": 65536
     },
     "layers.23.ln1.weight": {
       "dtype": "f32",
       "shape": [
         512
       ],
-      "offset": 35800576,
+      "offset": 42853376,
       "bytes": 2048
     },
     "layers.23.ln2.weight": {
@@ -2595,7 +2595,7 @@
       "shape": [
         512
       ],
-      "offset": 35802624,
+      "offset": 42855424,
       "bytes": 2048
     },
     "layers.23.mlp.down.weight": {
@@ -2604,11 +2604,11 @@
         512,
         1408
       ],
-      "group_size": 32,
-      "offset": 35804672,
+      "group_size": 16,
+      "offset": 42857472,
       "bytes": 360448,
-      "scales_offset": 36165120,
-      "scales_bytes": 90112
+      "scales_offset": 43217920,
+      "scales_bytes": 180224
     },
     "layers.23.mlp.gate.weight": {
       "dtype": "q4_0",
@@ -2616,11 +2616,11 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 36255232,
+      "group_size": 16,
+      "offset": 43398144,
       "bytes": 360448,
-      "scales_offset": 36615680,
-      "scales_bytes": 90112
+      "scales_offset": 43758592,
+      "scales_bytes": 180224
     },
     "layers.23.mlp.up.weight": {
       "dtype": "q4_0",
@@ -2628,11 +2628,11 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 36705792,
+      "group_size": 16,
+      "offset": 43938816,
       "bytes": 360448,
-      "scales_offset": 37066240,
-      "scales_bytes": 90112
+      "scales_offset": 44299264,
+      "scales_bytes": 180224
     },
     "layers.24.attn.gate_proj.weight": {
       "dtype": "q4_0",
@@ -2640,18 +2640,18 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 37156352,
+      "group_size": 16,
+      "offset": 44479488,
       "bytes": 131072,
-      "scales_offset": 37287424,
-      "scales_bytes": 32768
+      "scales_offset": 44610560,
+      "scales_bytes": 65536
     },
     "layers.24.attn.k_norm.weight": {
       "dtype": "f32",
       "shape": [
         128
       ],
-      "offset": 37320192,
+      "offset": 44676096,
       "bytes": 512
     },
     "layers.24.attn.k_proj.weight": {
@@ -2660,11 +2660,11 @@
         256,
         512
       ],
-      "group_size": 32,
-      "offset": 37320704,
+      "group_size": 16,
+      "offset": 44676608,
       "bytes": 65536,
-      "scales_offset": 37386240,
-      "scales_bytes": 16384
+      "scales_offset": 44742144,
+      "scales_bytes": 32768
     },
     "layers.24.attn.proj.weight": {
       "dtype": "q4_0",
@@ -2672,18 +2672,18 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 37402624,
+      "group_size": 16,
+      "offset": 44774912,
       "bytes": 131072,
-      "scales_offset": 37533696,
-      "scales_bytes": 32768
+      "scales_offset": 44905984,
+      "scales_bytes": 65536
     },
     "layers.24.attn.q_norm.weight": {
       "dtype": "f32",
       "shape": [
         128
       ],
-      "offset": 37566464,
+      "offset": 44971520,
       "bytes": 512
     },
     "layers.24.attn.q_proj.weight": {
@@ -2692,11 +2692,11 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 37566976,
+      "group_size": 16,
+      "offset": 44972032,
       "bytes": 131072,
-      "scales_offset": 37698048,
-      "scales_bytes": 32768
+      "scales_offset": 45103104,
+      "scales_bytes": 65536
     },
     "layers.24.attn.v_proj.weight": {
       "dtype": "q4_0",
@@ -2704,18 +2704,18 @@
         256,
         512
       ],
-      "group_size": 32,
-      "offset": 37730816,
+      "group_size": 16,
+      "offset": 45168640,
       "bytes": 65536,
-      "scales_offset": 37796352,
-      "scales_bytes": 16384
+      "scales_offset": 45234176,
+      "scales_bytes": 32768
     },
     "layers.24.attn.vmix": {
       "dtype": "f32",
       "shape": [
         1
       ],
-      "offset": 37812736,
+      "offset": 45266944,
       "bytes": 4
     },
     "layers.24.ln1.weight": {
@@ -2723,7 +2723,7 @@
       "shape": [
         512
       ],
-      "offset": 37812752,
+      "offset": 45266960,
       "bytes": 2048
     },
     "layers.24.ln2.weight": {
@@ -2731,7 +2731,7 @@
       "shape": [
         512
       ],
-      "offset": 37814800,
+      "offset": 45269008,
       "bytes": 2048
     },
     "layers.24.mlp.down.weight": {
@@ -2740,11 +2740,11 @@
         512,
         1408
       ],
-      "group_size": 32,
-      "offset": 37816848,
+      "group_size": 16,
+      "offset": 45271056,
       "bytes": 360448,
-      "scales_offset": 38177296,
-      "scales_bytes": 90112
+      "scales_offset": 45631504,
+      "scales_bytes": 180224
     },
     "layers.24.mlp.gate.weight": {
       "dtype": "q4_0",
@@ -2752,11 +2752,11 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 38267408,
+      "group_size": 16,
+      "offset": 45811728,
       "bytes": 360448,
-      "scales_offset": 38627856,
-      "scales_bytes": 90112
+      "scales_offset": 46172176,
+      "scales_bytes": 180224
     },
     "layers.24.mlp.up.weight": {
       "dtype": "q4_0",
@@ -2764,18 +2764,18 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 38717968,
+      "group_size": 16,
+      "offset": 46352400,
       "bytes": 360448,
-      "scales_offset": 39078416,
-      "scales_bytes": 90112
+      "scales_offset": 46712848,
+      "scales_bytes": 180224
     },
     "layers.3.delta.A_log": {
       "dtype": "f32",
       "shape": [
         4
       ],
-      "offset": 39168528,
+      "offset": 46893072,
       "bytes": 16
     },
     "layers.3.delta.a_proj.weight": {
@@ -2784,11 +2784,11 @@
         4,
         512
       ],
-      "group_size": 32,
-      "offset": 39168544,
+      "group_size": 16,
+      "offset": 46893088,
       "bytes": 1024,
-      "scales_offset": 39169568,
-      "scales_bytes": 256
+      "scales_offset": 46894112,
+      "scales_bytes": 512
     },
     "layers.3.delta.b_proj.weight": {
       "dtype": "q4_0",
@@ -2796,18 +2796,18 @@
         4,
         512
       ],
-      "group_size": 32,
-      "offset": 39169824,
+      "group_size": 16,
+      "offset": 46894624,
       "bytes": 1024,
-      "scales_offset": 39170848,
-      "scales_bytes": 256
+      "scales_offset": 46895648,
+      "scales_bytes": 512
     },
     "layers.3.delta.conv_b": {
       "dtype": "f32",
       "shape": [
         1536
       ],
-      "offset": 39171104,
+      "offset": 46896160,
       "bytes": 6144
     },
     "layers.3.delta.conv_w": {
@@ -2817,7 +2817,7 @@
         4,
         1
       ],
-      "offset": 39177248,
+      "offset": 46902304,
       "bytes": 24576
     },
     "layers.3.delta.dt_bias": {
@@ -2825,7 +2825,7 @@
       "shape": [
         4
       ],
-      "offset": 39201824,
+      "offset": 46926880,
       "bytes": 16
     },
     "layers.3.delta.norm.weight": {
@@ -2833,7 +2833,7 @@
       "shape": [
         128
       ],
-      "offset": 39201840,
+      "offset": 46926896,
       "bytes": 512
     },
     "layers.3.delta.out_proj.weight": {
@@ -2842,11 +2842,11 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 39202352,
+      "group_size": 16,
+      "offset": 46927408,
       "bytes": 131072,
-      "scales_offset": 39333424,
-      "scales_bytes": 32768
+      "scales_offset": 47058480,
+      "scales_bytes": 65536
     },
     "layers.3.delta.qkv.weight": {
       "dtype": "q4_0",
@@ -2854,11 +2854,11 @@
         1536,
         512
       ],
-      "group_size": 32,
-      "offset": 39366192,
+      "group_size": 16,
+      "offset": 47124016,
       "bytes": 393216,
-      "scales_offset": 39759408,
-      "scales_bytes": 98304
+      "scales_offset": 47517232,
+      "scales_bytes": 196608
     },
     "layers.3.delta.z_proj.weight": {
       "dtype": "q4_0",
@@ -2866,18 +2866,18 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 39857712,
+      "group_size": 16,
+      "offset": 47713840,
       "bytes": 131072,
-      "scales_offset": 39988784,
-      "scales_bytes": 32768
+      "scales_offset": 47844912,
+      "scales_bytes": 65536
     },
     "layers.3.ln1.weight": {
       "dtype": "f32",
       "shape": [
         512
       ],
-      "offset": 40021552,
+      "offset": 47910448,
       "bytes": 2048
     },
     "layers.3.ln2.weight": {
@@ -2885,7 +2885,7 @@
       "shape": [
         512
       ],
-      "offset": 40023600,
+      "offset": 47912496,
       "bytes": 2048
     },
     "layers.3.mlp.down.weight": {
@@ -2894,11 +2894,11 @@
         512,
         1408
       ],
-      "group_size": 32,
-      "offset": 40025648,
+      "group_size": 16,
+      "offset": 47914544,
       "bytes": 360448,
-      "scales_offset": 40386096,
-      "scales_bytes": 90112
+      "scales_offset": 48274992,
+      "scales_bytes": 180224
     },
     "layers.3.mlp.gate.weight": {
       "dtype": "q4_0",
@@ -2906,11 +2906,11 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 40476208,
+      "group_size": 16,
+      "offset": 48455216,
       "bytes": 360448,
-      "scales_offset": 40836656,
-      "scales_bytes": 90112
+      "scales_offset": 48815664,
+      "scales_bytes": 180224
     },
     "layers.3.mlp.up.weight": {
       "dtype": "q4_0",
@@ -2918,11 +2918,11 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 40926768,
+      "group_size": 16,
+      "offset": 48995888,
       "bytes": 360448,
-      "scales_offset": 41287216,
-      "scales_bytes": 90112
+      "scales_offset": 49356336,
+      "scales_bytes": 180224
     },
     "layers.4.attn.gate_proj.weight": {
       "dtype": "q4_0",
@@ -2930,18 +2930,18 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 41377328,
+      "group_size": 16,
+      "offset": 49536560,
       "bytes": 131072,
-      "scales_offset": 41508400,
-      "scales_bytes": 32768
+      "scales_offset": 49667632,
+      "scales_bytes": 65536
     },
     "layers.4.attn.k_norm.weight": {
       "dtype": "f32",
       "shape": [
         128
       ],
-      "offset": 41541168,
+      "offset": 49733168,
       "bytes": 512
     },
     "layers.4.attn.k_proj.weight": {
@@ -2950,11 +2950,11 @@
         256,
         512
       ],
-      "group_size": 32,
-      "offset": 41541680,
+      "group_size": 16,
+      "offset": 49733680,
       "bytes": 65536,
-      "scales_offset": 41607216,
-      "scales_bytes": 16384
+      "scales_offset": 49799216,
+      "scales_bytes": 32768
     },
     "layers.4.attn.proj.weight": {
       "dtype": "q4_0",
@@ -2962,18 +2962,18 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 41623600,
+      "group_size": 16,
+      "offset": 49831984,
       "bytes": 131072,
-      "scales_offset": 41754672,
-      "scales_bytes": 32768
+      "scales_offset": 49963056,
+      "scales_bytes": 65536
     },
     "layers.4.attn.q_norm.weight": {
       "dtype": "f32",
       "shape": [
         128
       ],
-      "offset": 41787440,
+      "offset": 50028592,
       "bytes": 512
     },
     "layers.4.attn.q_proj.weight": {
@@ -2982,11 +2982,11 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 41787952,
+      "group_size": 16,
+      "offset": 50029104,
       "bytes": 131072,
-      "scales_offset": 41919024,
-      "scales_bytes": 32768
+      "scales_offset": 50160176,
+      "scales_bytes": 65536
     },
     "layers.4.attn.v_proj.weight": {
       "dtype": "q4_0",
@@ -2994,18 +2994,18 @@
         256,
         512
       ],
-      "group_size": 32,
-      "offset": 41951792,
+      "group_size": 16,
+      "offset": 50225712,
       "bytes": 65536,
-      "scales_offset": 42017328,
-      "scales_bytes": 16384
+      "scales_offset": 50291248,
+      "scales_bytes": 32768
     },
     "layers.4.attn.vmix": {
       "dtype": "f32",
       "shape": [
         1
       ],
-      "offset": 42033712,
+      "offset": 50324016,
       "bytes": 4
     },
     "layers.4.ln1.weight": {
@@ -3013,7 +3013,7 @@
       "shape": [
         512
       ],
-      "offset": 42033728,
+      "offset": 50324032,
       "bytes": 2048
     },
     "layers.4.ln2.weight": {
@@ -3021,7 +3021,7 @@
       "shape": [
         512
       ],
-      "offset": 42035776,
+      "offset": 50326080,
       "bytes": 2048
     },
     "layers.4.mlp.down.weight": {
@@ -3030,11 +3030,11 @@
         512,
         1408
       ],
-      "group_size": 32,
-      "offset": 42037824,
+      "group_size": 16,
+      "offset": 50328128,
       "bytes": 360448,
-      "scales_offset": 42398272,
-      "scales_bytes": 90112
+      "scales_offset": 50688576,
+      "scales_bytes": 180224
     },
     "layers.4.mlp.gate.weight": {
       "dtype": "q4_0",
@@ -3042,11 +3042,11 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 42488384,
+      "group_size": 16,
+      "offset": 50868800,
       "bytes": 360448,
-      "scales_offset": 42848832,
-      "scales_bytes": 90112
+      "scales_offset": 51229248,
+      "scales_bytes": 180224
     },
     "layers.4.mlp.up.weight": {
       "dtype": "q4_0",
@@ -3054,18 +3054,18 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 42938944,
+      "group_size": 16,
+      "offset": 51409472,
       "bytes": 360448,
-      "scales_offset": 43299392,
-      "scales_bytes": 90112
+      "scales_offset": 51769920,
+      "scales_bytes": 180224
     },
     "layers.5.delta.A_log": {
       "dtype": "f32",
       "shape": [
         4
       ],
-      "offset": 43389504,
+      "offset": 51950144,
       "bytes": 16
     },
     "layers.5.delta.a_proj.weight": {
@@ -3074,11 +3074,11 @@
         4,
         512
       ],
-      "group_size": 32,
-      "offset": 43389520,
+      "group_size": 16,
+      "offset": 51950160,
       "bytes": 1024,
-      "scales_offset": 43390544,
-      "scales_bytes": 256
+      "scales_offset": 51951184,
+      "scales_bytes": 512
     },
     "layers.5.delta.b_proj.weight": {
       "dtype": "q4_0",
@@ -3086,18 +3086,18 @@
         4,
         512
       ],
-      "group_size": 32,
-      "offset": 43390800,
+      "group_size": 16,
+      "offset": 51951696,
       "bytes": 1024,
-      "scales_offset": 43391824,
-      "scales_bytes": 256
+      "scales_offset": 51952720,
+      "scales_bytes": 512
     },
     "layers.5.delta.conv_b": {
       "dtype": "f32",
       "shape": [
         1536
       ],
-      "offset": 43392080,
+      "offset": 51953232,
       "bytes": 6144
     },
     "layers.5.delta.conv_w": {
@@ -3107,7 +3107,7 @@
         4,
         1
       ],
-      "offset": 43398224,
+      "offset": 51959376,
       "bytes": 24576
     },
     "layers.5.delta.dt_bias": {
@@ -3115,7 +3115,7 @@
       "shape": [
         4
       ],
-      "offset": 43422800,
+      "offset": 51983952,
       "bytes": 16
     },
     "layers.5.delta.norm.weight": {
@@ -3123,7 +3123,7 @@
       "shape": [
         128
       ],
-      "offset": 43422816,
+      "offset": 51983968,
       "bytes": 512
     },
     "layers.5.delta.out_proj.weight": {
@@ -3132,11 +3132,11 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 43423328,
+      "group_size": 16,
+      "offset": 51984480,
       "bytes": 131072,
-      "scales_offset": 43554400,
-      "scales_bytes": 32768
+      "scales_offset": 52115552,
+      "scales_bytes": 65536
     },
     "layers.5.delta.qkv.weight": {
       "dtype": "q4_0",
@@ -3144,11 +3144,11 @@
         1536,
         512
       ],
-      "group_size": 32,
-      "offset": 43587168,
+      "group_size": 16,
+      "offset": 52181088,
       "bytes": 393216,
-      "scales_offset": 43980384,
-      "scales_bytes": 98304
+      "scales_offset": 52574304,
+      "scales_bytes": 196608
     },
     "layers.5.delta.z_proj.weight": {
       "dtype": "q4_0",
@@ -3156,18 +3156,18 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 44078688,
+      "group_size": 16,
+      "offset": 52770912,
       "bytes": 131072,
-      "scales_offset": 44209760,
-      "scales_bytes": 32768
+      "scales_offset": 52901984,
+      "scales_bytes": 65536
     },
     "layers.5.ln1.weight": {
       "dtype": "f32",
       "shape": [
         512
       ],
-      "offset": 44242528,
+      "offset": 52967520,
       "bytes": 2048
     },
     "layers.5.ln2.weight": {
@@ -3175,7 +3175,7 @@
       "shape": [
         512
       ],
-      "offset": 44244576,
+      "offset": 52969568,
       "bytes": 2048
     },
     "layers.5.mlp.down.weight": {
@@ -3184,11 +3184,11 @@
         512,
         1408
       ],
-      "group_size": 32,
-      "offset": 44246624,
+      "group_size": 16,
+      "offset": 52971616,
       "bytes": 360448,
-      "scales_offset": 44607072,
-      "scales_bytes": 90112
+      "scales_offset": 53332064,
+      "scales_bytes": 180224
     },
     "layers.5.mlp.gate.weight": {
       "dtype": "q4_0",
@@ -3196,11 +3196,11 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 44697184,
+      "group_size": 16,
+      "offset": 53512288,
       "bytes": 360448,
-      "scales_offset": 45057632,
-      "scales_bytes": 90112
+      "scales_offset": 53872736,
+      "scales_bytes": 180224
     },
     "layers.5.mlp.up.weight": {
       "dtype": "q4_0",
@@ -3208,18 +3208,18 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 45147744,
+      "group_size": 16,
+      "offset": 54052960,
       "bytes": 360448,
-      "scales_offset": 45508192,
-      "scales_bytes": 90112
+      "scales_offset": 54413408,
+      "scales_bytes": 180224
     },
     "layers.6.delta.A_log": {
       "dtype": "f32",
       "shape": [
         4
       ],
-      "offset": 45598304,
+      "offset": 54593632,
       "bytes": 16
     },
     "layers.6.delta.a_proj.weight": {
@@ -3228,11 +3228,11 @@
         4,
         512
       ],
-      "group_size": 32,
-      "offset": 45598320,
+      "group_size": 16,
+      "offset": 54593648,
       "bytes": 1024,
-      "scales_offset": 45599344,
-      "scales_bytes": 256
+      "scales_offset": 54594672,
+      "scales_bytes": 512
     },
     "layers.6.delta.b_proj.weight": {
       "dtype": "q4_0",
@@ -3240,18 +3240,18 @@
         4,
         512
       ],
-      "group_size": 32,
-      "offset": 45599600,
+      "group_size": 16,
+      "offset": 54595184,
       "bytes": 1024,
-      "scales_offset": 45600624,
-      "scales_bytes": 256
+      "scales_offset": 54596208,
+      "scales_bytes": 512
     },
     "layers.6.delta.conv_b": {
       "dtype": "f32",
       "shape": [
         1536
       ],
-      "offset": 45600880,
+      "offset": 54596720,
       "bytes": 6144
     },
     "layers.6.delta.conv_w": {
@@ -3261,7 +3261,7 @@
         4,
         1
       ],
-      "offset": 45607024,
+      "offset": 54602864,
       "bytes": 24576
     },
     "layers.6.delta.dt_bias": {
@@ -3269,7 +3269,7 @@
       "shape": [
         4
       ],
-      "offset": 45631600,
+      "offset": 54627440,
       "bytes": 16
     },
     "layers.6.delta.norm.weight": {
@@ -3277,7 +3277,7 @@
       "shape": [
         128
       ],
-      "offset": 45631616,
+      "offset": 54627456,
       "bytes": 512
     },
     "layers.6.delta.out_proj.weight": {
@@ -3286,11 +3286,11 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 45632128,
+      "group_size": 16,
+      "offset": 54627968,
       "bytes": 131072,
-      "scales_offset": 45763200,
-      "scales_bytes": 32768
+      "scales_offset": 54759040,
+      "scales_bytes": 65536
     },
     "layers.6.delta.qkv.weight": {
       "dtype": "q4_0",
@@ -3298,11 +3298,11 @@
         1536,
         512
       ],
-      "group_size": 32,
-      "offset": 45795968,
+      "group_size": 16,
+      "offset": 54824576,
       "bytes": 393216,
-      "scales_offset": 46189184,
-      "scales_bytes": 98304
+      "scales_offset": 55217792,
+      "scales_bytes": 196608
     },
     "layers.6.delta.z_proj.weight": {
       "dtype": "q4_0",
@@ -3310,18 +3310,18 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 46287488,
+      "group_size": 16,
+      "offset": 55414400,
       "bytes": 131072,
-      "scales_offset": 46418560,
-      "scales_bytes": 32768
+      "scales_offset": 55545472,
+      "scales_bytes": 65536
     },
     "layers.6.ln1.weight": {
       "dtype": "f32",
       "shape": [
         512
       ],
-      "offset": 46451328,
+      "offset": 55611008,
       "bytes": 2048
     },
     "layers.6.ln2.weight": {
@@ -3329,7 +3329,7 @@
       "shape": [
         512
       ],
-      "offset": 46453376,
+      "offset": 55613056,
       "bytes": 2048
     },
     "layers.6.mlp.down.weight": {
@@ -3338,11 +3338,11 @@
         512,
         1408
       ],
-      "group_size": 32,
-      "offset": 46455424,
+      "group_size": 16,
+      "offset": 55615104,
       "bytes": 360448,
-      "scales_offset": 46815872,
-      "scales_bytes": 90112
+      "scales_offset": 55975552,
+      "scales_bytes": 180224
     },
     "layers.6.mlp.gate.weight": {
       "dtype": "q4_0",
@@ -3350,11 +3350,11 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 46905984,
+      "group_size": 16,
+      "offset": 56155776,
       "bytes": 360448,
-      "scales_offset": 47266432,
-      "scales_bytes": 90112
+      "scales_offset": 56516224,
+      "scales_bytes": 180224
     },
     "layers.6.mlp.up.weight": {
       "dtype": "q4_0",
@@ -3362,18 +3362,18 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 47356544,
+      "group_size": 16,
+      "offset": 56696448,
       "bytes": 360448,
-      "scales_offset": 47716992,
-      "scales_bytes": 90112
+      "scales_offset": 57056896,
+      "scales_bytes": 180224
     },
     "layers.7.delta.A_log": {
       "dtype": "f32",
       "shape": [
         4
       ],
-      "offset": 47807104,
+      "offset": 57237120,
       "bytes": 16
     },
     "layers.7.delta.a_proj.weight": {
@@ -3382,11 +3382,11 @@
         4,
         512
       ],
-      "group_size": 32,
-      "offset": 47807120,
+      "group_size": 16,
+      "offset": 57237136,
       "bytes": 1024,
-      "scales_offset": 47808144,
-      "scales_bytes": 256
+      "scales_offset": 57238160,
+      "scales_bytes": 512
     },
     "layers.7.delta.b_proj.weight": {
       "dtype": "q4_0",
@@ -3394,18 +3394,18 @@
         4,
         512
       ],
-      "group_size": 32,
-      "offset": 47808400,
+      "group_size": 16,
+      "offset": 57238672,
       "bytes": 1024,
-      "scales_offset": 47809424,
-      "scales_bytes": 256
+      "scales_offset": 57239696,
+      "scales_bytes": 512
     },
     "layers.7.delta.conv_b": {
       "dtype": "f32",
       "shape": [
         1536
       ],
-      "offset": 47809680,
+      "offset": 57240208,
       "bytes": 6144
     },
     "layers.7.delta.conv_w": {
@@ -3415,7 +3415,7 @@
         4,
         1
       ],
-      "offset": 47815824,
+      "offset": 57246352,
       "bytes": 24576
     },
     "layers.7.delta.dt_bias": {
@@ -3423,7 +3423,7 @@
       "shape": [
         4
       ],
-      "offset": 47840400,
+      "offset": 57270928,
       "bytes": 16
     },
     "layers.7.delta.norm.weight": {
@@ -3431,7 +3431,7 @@
       "shape": [
         128
       ],
-      "offset": 47840416,
+      "offset": 57270944,
       "bytes": 512
     },
     "layers.7.delta.out_proj.weight": {
@@ -3440,11 +3440,11 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 47840928,
+      "group_size": 16,
+      "offset": 57271456,
       "bytes": 131072,
-      "scales_offset": 47972000,
-      "scales_bytes": 32768
+      "scales_offset": 57402528,
+      "scales_bytes": 65536
     },
     "layers.7.delta.qkv.weight": {
       "dtype": "q4_0",
@@ -3452,11 +3452,11 @@
         1536,
         512
       ],
-      "group_size": 32,
-      "offset": 48004768,
+      "group_size": 16,
+      "offset": 57468064,
       "bytes": 393216,
-      "scales_offset": 48397984,
-      "scales_bytes": 98304
+      "scales_offset": 57861280,
+      "scales_bytes": 196608
     },
     "layers.7.delta.z_proj.weight": {
       "dtype": "q4_0",
@@ -3464,18 +3464,18 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 48496288,
+      "group_size": 16,
+      "offset": 58057888,
       "bytes": 131072,
-      "scales_offset": 48627360,
-      "scales_bytes": 32768
+      "scales_offset": 58188960,
+      "scales_bytes": 65536
     },
     "layers.7.ln1.weight": {
       "dtype": "f32",
       "shape": [
         512
       ],
-      "offset": 48660128,
+      "offset": 58254496,
       "bytes": 2048
     },
     "layers.7.ln2.weight": {
@@ -3483,7 +3483,7 @@
       "shape": [
         512
       ],
-      "offset": 48662176,
+      "offset": 58256544,
       "bytes": 2048
     },
     "layers.7.mlp.down.weight": {
@@ -3492,11 +3492,11 @@
         512,
         1408
       ],
-      "group_size": 32,
-      "offset": 48664224,
+      "group_size": 16,
+      "offset": 58258592,
       "bytes": 360448,
-      "scales_offset": 49024672,
-      "scales_bytes": 90112
+      "scales_offset": 58619040,
+      "scales_bytes": 180224
     },
     "layers.7.mlp.gate.weight": {
       "dtype": "q4_0",
@@ -3504,11 +3504,11 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 49114784,
+      "group_size": 16,
+      "offset": 58799264,
       "bytes": 360448,
-      "scales_offset": 49475232,
-      "scales_bytes": 90112
+      "scales_offset": 59159712,
+      "scales_bytes": 180224
     },
     "layers.7.mlp.up.weight": {
       "dtype": "q4_0",
@@ -3516,18 +3516,18 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 49565344,
+      "group_size": 16,
+      "offset": 59339936,
       "bytes": 360448,
-      "scales_offset": 49925792,
-      "scales_bytes": 90112
+      "scales_offset": 59700384,
+      "scales_bytes": 180224
     },
     "layers.8.delta.A_log": {
       "dtype": "f32",
       "shape": [
         4
       ],
-      "offset": 50015904,
+      "offset": 59880608,
       "bytes": 16
     },
     "layers.8.delta.a_proj.weight": {
@@ -3536,11 +3536,11 @@
         4,
         512
       ],
-      "group_size": 32,
-      "offset": 50015920,
+      "group_size": 16,
+      "offset": 59880624,
       "bytes": 1024,
-      "scales_offset": 50016944,
-      "scales_bytes": 256
+      "scales_offset": 59881648,
+      "scales_bytes": 512
     },
     "layers.8.delta.b_proj.weight": {
       "dtype": "q4_0",
@@ -3548,18 +3548,18 @@
         4,
         512
       ],
-      "group_size": 32,
-      "offset": 50017200,
+      "group_size": 16,
+      "offset": 59882160,
       "bytes": 1024,
-      "scales_offset": 50018224,
-      "scales_bytes": 256
+      "scales_offset": 59883184,
+      "scales_bytes": 512
     },
     "layers.8.delta.conv_b": {
       "dtype": "f32",
       "shape": [
         1536
       ],
-      "offset": 50018480,
+      "offset": 59883696,
       "bytes": 6144
     },
     "layers.8.delta.conv_w": {
@@ -3569,7 +3569,7 @@
         4,
         1
       ],
-      "offset": 50024624,
+      "offset": 59889840,
       "bytes": 24576
     },
     "layers.8.delta.dt_bias": {
@@ -3577,7 +3577,7 @@
       "shape": [
         4
       ],
-      "offset": 50049200,
+      "offset": 59914416,
       "bytes": 16
     },
     "layers.8.delta.norm.weight": {
@@ -3585,7 +3585,7 @@
       "shape": [
         128
       ],
-      "offset": 50049216,
+      "offset": 59914432,
       "bytes": 512
     },
     "layers.8.delta.out_proj.weight": {
@@ -3594,11 +3594,11 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 50049728,
+      "group_size": 16,
+      "offset": 59914944,
       "bytes": 131072,
-      "scales_offset": 50180800,
-      "scales_bytes": 32768
+      "scales_offset": 60046016,
+      "scales_bytes": 65536
     },
     "layers.8.delta.qkv.weight": {
       "dtype": "q4_0",
@@ -3606,11 +3606,11 @@
         1536,
         512
       ],
-      "group_size": 32,
-      "offset": 50213568,
+      "group_size": 16,
+      "offset": 60111552,
       "bytes": 393216,
-      "scales_offset": 50606784,
-      "scales_bytes": 98304
+      "scales_offset": 60504768,
+      "scales_bytes": 196608
     },
     "layers.8.delta.z_proj.weight": {
       "dtype": "q4_0",
@@ -3618,18 +3618,18 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 50705088,
+      "group_size": 16,
+      "offset": 60701376,
       "bytes": 131072,
-      "scales_offset": 50836160,
-      "scales_bytes": 32768
+      "scales_offset": 60832448,
+      "scales_bytes": 65536
     },
     "layers.8.ln1.weight": {
       "dtype": "f32",
       "shape": [
         512
       ],
-      "offset": 50868928,
+      "offset": 60897984,
       "bytes": 2048
     },
     "layers.8.ln2.weight": {
@@ -3637,7 +3637,7 @@
       "shape": [
         512
       ],
-      "offset": 50870976,
+      "offset": 60900032,
       "bytes": 2048
     },
     "layers.8.mlp.down.weight": {
@@ -3646,11 +3646,11 @@
         512,
         1408
       ],
-      "group_size": 32,
-      "offset": 50873024,
+      "group_size": 16,
+      "offset": 60902080,
       "bytes": 360448,
-      "scales_offset": 51233472,
-      "scales_bytes": 90112
+      "scales_offset": 61262528,
+      "scales_bytes": 180224
     },
     "layers.8.mlp.gate.weight": {
       "dtype": "q4_0",
@@ -3658,11 +3658,11 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 51323584,
+      "group_size": 16,
+      "offset": 61442752,
       "bytes": 360448,
-      "scales_offset": 51684032,
-      "scales_bytes": 90112
+      "scales_offset": 61803200,
+      "scales_bytes": 180224
     },
     "layers.8.mlp.up.weight": {
       "dtype": "q4_0",
@@ -3670,11 +3670,11 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 51774144,
+      "group_size": 16,
+      "offset": 61983424,
       "bytes": 360448,
-      "scales_offset": 52134592,
-      "scales_bytes": 90112
+      "scales_offset": 62343872,
+      "scales_bytes": 180224
     },
     "layers.9.attn.gate_proj.weight": {
       "dtype": "q4_0",
@@ -3682,18 +3682,18 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 52224704,
+      "group_size": 16,
+      "offset": 62524096,
       "bytes": 131072,
-      "scales_offset": 52355776,
-      "scales_bytes": 32768
+      "scales_offset": 62655168,
+      "scales_bytes": 65536
     },
     "layers.9.attn.k_norm.weight": {
       "dtype": "f32",
       "shape": [
         128
       ],
-      "offset": 52388544,
+      "offset": 62720704,
       "bytes": 512
     },
     "layers.9.attn.k_proj.weight": {
@@ -3702,11 +3702,11 @@
         256,
         512
       ],
-      "group_size": 32,
-      "offset": 52389056,
+      "group_size": 16,
+      "offset": 62721216,
       "bytes": 65536,
-      "scales_offset": 52454592,
-      "scales_bytes": 16384
+      "scales_offset": 62786752,
+      "scales_bytes": 32768
     },
     "layers.9.attn.proj.weight": {
       "dtype": "q4_0",
@@ -3714,18 +3714,18 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 52470976,
+      "group_size": 16,
+      "offset": 62819520,
       "bytes": 131072,
-      "scales_offset": 52602048,
-      "scales_bytes": 32768
+      "scales_offset": 62950592,
+      "scales_bytes": 65536
     },
     "layers.9.attn.q_norm.weight": {
       "dtype": "f32",
       "shape": [
         128
       ],
-      "offset": 52634816,
+      "offset": 63016128,
       "bytes": 512
     },
     "layers.9.attn.q_proj.weight": {
@@ -3734,11 +3734,11 @@
         512,
         512
       ],
-      "group_size": 32,
-      "offset": 52635328,
+      "group_size": 16,
+      "offset": 63016640,
       "bytes": 131072,
-      "scales_offset": 52766400,
-      "scales_bytes": 32768
+      "scales_offset": 63147712,
+      "scales_bytes": 65536
     },
     "layers.9.attn.v_proj.weight": {
       "dtype": "q4_0",
@@ -3746,18 +3746,18 @@
         256,
         512
       ],
-      "group_size": 32,
-      "offset": 52799168,
+      "group_size": 16,
+      "offset": 63213248,
       "bytes": 65536,
-      "scales_offset": 52864704,
-      "scales_bytes": 16384
+      "scales_offset": 63278784,
+      "scales_bytes": 32768
     },
     "layers.9.attn.vmix": {
       "dtype": "f32",
       "shape": [
         1
       ],
-      "offset": 52881088,
+      "offset": 63311552,
       "bytes": 4
     },
     "layers.9.ln1.weight": {
@@ -3765,7 +3765,7 @@
       "shape": [
         512
       ],
-      "offset": 52881104,
+      "offset": 63311568,
       "bytes": 2048
     },
     "layers.9.ln2.weight": {
@@ -3773,7 +3773,7 @@
       "shape": [
         512
       ],
-      "offset": 52883152,
+      "offset": 63313616,
       "bytes": 2048
     },
     "layers.9.mlp.down.weight": {
@@ -3782,11 +3782,11 @@
         512,
         1408
       ],
-      "group_size": 32,
-      "offset": 52885200,
+      "group_size": 16,
+      "offset": 63315664,
       "bytes": 360448,
-      "scales_offset": 53245648,
-      "scales_bytes": 90112
+      "scales_offset": 63676112,
+      "scales_bytes": 180224
     },
     "layers.9.mlp.gate.weight": {
       "dtype": "q4_0",
@@ -3794,11 +3794,11 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 53335760,
+      "group_size": 16,
+      "offset": 63856336,
       "bytes": 360448,
-      "scales_offset": 53696208,
-      "scales_bytes": 90112
+      "scales_offset": 64216784,
+      "scales_bytes": 180224
     },
     "layers.9.mlp.up.weight": {
       "dtype": "q4_0",
@@ -3806,18 +3806,18 @@
         1408,
         512
       ],
-      "group_size": 32,
-      "offset": 53786320,
+      "group_size": 16,
+      "offset": 64397008,
       "bytes": 360448,
-      "scales_offset": 54146768,
-      "scales_bytes": 90112
+      "scales_offset": 64757456,
+      "scales_bytes": 180224
     },
     "ln_f.weight": {
       "dtype": "f32",
       "shape": [
         512
       ],
-      "offset": 54236880,
+      "offset": 64937680,
       "bytes": 2048
     },
     "tok.weight": {
@@ -3826,11 +3826,11 @@
         32768,
         512
       ],
-      "group_size": 32,
-      "offset": 54238928,
+      "group_size": 16,
+      "offset": 64939728,
       "bytes": 8388608,
-      "scales_offset": 62627536,
-      "scales_bytes": 2097152
+      "scales_offset": 73328336,
+      "scales_bytes": 4194304
     }
   }
 }

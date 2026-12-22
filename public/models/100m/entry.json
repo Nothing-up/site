@@ -2,19 +2,19 @@
  "kind": "thorp",
  "talks": true,
  "lab": "Nothing Up",
- "ship_key": "run:100m@c6-s6-smoke-s6-simpo-v2-2k-s52",
+ "ship_key": "run:100m@c12-s6-flagship-c12-s6-simpo-v7-fp16emb-s42",
  "name": "Ned Kelly 100M · in your browser",
- "params": 102567333,
+ "params": 103100000,
  "available": true,
  "bundle": "/models/100m/",
- "bundleMb": 65,
+ "bundleMb": 78,
  "run": {
-  "run": "100m@c6-s6-smoke-s6-simpo-v2-2k-s52",
-  "run_id": "a1137ca72ac62de4e7ddccee5567551f6eebcaa5",
-  "step": "step-250"
+  "run": "100m@c12-s6-flagship-c12-s6-simpo-v7-fp16emb-s42",
+  "run_id": "b464f0c0782530c03525d09cc4aeae2031c990fc",
+  "step": "step-840"
  },
  "runs": [
-  "100m@c6-s6-smoke-s6-simpo-v2-2k-s52"
+  "100m@c12-s6-flagship-c12-s6-simpo-v7-fp16emb-s42"
  ],
  "facts": {
   "preset": "100m",
@@ -24,7 +24,7 @@
   "heads": 4,
   "kv_heads": 2,
   "head_dim": 128,
-  "context": 2048,
+  "context": 4096,
   "positions": "nope",
   "backend": "torch",
   "precision": "q4_0",
@@ -46,11 +46,11 @@
    "<tools>",
    "</tools>"
   ],
-  "train_tokens": 12176000000,
-  "total_steps": 250,
+  "train_tokens": 65025000000,
+  "total_steps": 840,
   "tuning": "instruct",
-  "train_on": "Early SFT v3 + SimPO v2 preview (12.0B Stage 1 EMA + 175M QAT SFT v3 + 250-step SimPO v2-2k; full 65B Charter v6 training in progress)",
-  "step": "step-250 (12B SFT v3 + SimPO v2 preview)",
+  "train_on": "Charter v12 Stage 6 Early Preview (64.8B base+midtrain+8K cooldown + FP16-emb INT4-g64 QAT + SFT v8 + Balanced Polish v8 + SimPO v7 @ step-840; Stage 7 Dr.GRPO RLVR v6 All-10 running now)",
+  "step": "step-840 (65B Charter v12 Stage 6 SimPO v7 Early Preview)",
   "gdn": "nothingup-gdn-q4-v1",
   "thinking": {
    "mode": "toggle",
