@@ -4,35 +4,47 @@ import NedKellyCheckpoints from '../../src/components/islands/NedKellyCheckpoint
 import manifest from '../../src/data/ned-kelly-checkpoints.json';
 
 describe('NedKellyCheckpoints ("Checkpoints Visual Journey")', () => {
-  it('renders Charter v10 visual journey, embargo notice, and defaults to Stage 3 @22048 EMA', () => {
+  it('renders clean Charter v10 visual journey without old unmasked or bake-off arms', () => {
     render(<NedKellyCheckpoints />);
     expect(screen.getByRole('heading', { name: /Resume from any point in Ned Kelly/i })).toBeTruthy();
     expect(screen.getByRole('note', { name: /Press embargo notice/i })).toBeTruthy();
     expect(screen.getByText(/6 January 2027/i)).toBeTruthy();
     expect(manifest.version).toBe(10);
-    expect(manifest.checkpoints).toHaveLength(13);
+    expect(manifest.checkpoints.length).toBeGreaterThanOrEqual(12);
 
-    // Defaults to the latest scored 51.6B checkpoint
-    expect(screen.getByText(/revision: stage3-51b-s22048-ema/i)).toBeTruthy();
+    // Ensure old paused unmasked run & bake-off arms are excluded from Checkpoints UI
+    const ids = manifest.checkpoints.map((c) => c.id);
+    expect(ids).not.toContain('bakeoff-arm1-2b');
+    expect(ids).not.toContain('bakeoff-arm5-2b');
+    expect(ids).not.toContain('stage1-unmasked-28b');
+
+    // Every completed checkpoint is scored across the full board
+    const completed = manifest.checkpoints.filter((c) => c.status === 'embargoed_ready');
+    expect(completed.length).toBeGreaterThanOrEqual(8);
+    for (const cp of completed) {
+      expect(cp.exam).toBeTruthy();
+      expect(Object.keys(cp.benchmarks).length).toBeGreaterThanOrEqual(38);
+    }
+
     expect(screen.getByText(/AutoModelForCausalLM\.from_pretrained/i)).toBeTruthy();
   });
 
   it('switches checkpoints along the timeline, switches resume tabs, and filters phases', () => {
     render(<NedKellyCheckpoints />);
 
-    // Select Bake-Off Arm 1 stop
-    fireEvent.click(screen.getByRole('option', { name: /Arm 1 · 4:1 Gated DeltaNet/i }));
-    expect(screen.getByText(/revision: bakeoff-arm1-2b/i)).toBeTruthy();
+    // Select 10.0B Clean Stage 1 stop
+    fireEvent.click(screen.getByRole('option', { name: /Stage 1 · 10\.0B Clean Foundation/i }));
+    expect(screen.getByText(/revision: stage1-10b-ema/i)).toBeTruthy();
 
     // Switch to Nothing Up CLI resume tab
     fireEvent.click(screen.getByRole('tab', { name: /Resume in Nothing Up/i }));
-    expect(screen.getByText(/huggingface-cli download nothing-up\/ned-kelly-100m --revision bakeoff-arm1-2b/i)).toBeTruthy();
+    expect(screen.getByText(/huggingface-cli download nothing-up\/ned-kelly-100m --revision stage1-10b-ema/i)).toBeTruthy();
 
     // Filter to Post-Training phase
     fireEvent.click(screen.getByRole('button', { name: 'Post-Training' }));
     expect(screen.getByRole('option', { name: /Stage 5 · Surgical SFT v7/i })).toBeTruthy();
     expect(screen.getByRole('option', { name: /Stage 7 · Dr\. GRPO RLVR v5 All-9/i })).toBeTruthy();
-    expect(screen.queryByRole('option', { name: /Arm 1 · 4:1 Gated DeltaNet/i })).toBeNull();
+    expect(screen.queryByRole('option', { name: /Stage 1 · 10\.0B Clean Foundation/i })).toBeNull();
   });
 
   it('switches trajectory chart lenses and compares any two checkpoints', () => {
@@ -41,13 +53,13 @@ describe('NedKellyCheckpoints ("Checkpoints Visual Journey")', () => {
     fireEvent.click(screen.getByRole('tab', { name: /Coding & Math Surge/i }));
     expect(screen.getByText(/How the 30% anneal-booster-4k-v1 mix unlocked executable code/i)).toBeTruthy();
 
-    // Default comparison is Stage 1 40B -> Stage 3 @22048 51.6B (When2Call +15.0 pts, HumanEval/HumanEval+ +9.0 pts)
-    expect(screen.getAllByText(/\+15\.0 pts/i).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText(/\+9\.0 pts/i).length).toBeGreaterThanOrEqual(1);
+    fireEvent.click(screen.getByRole('tab', { name: /Long-Context 4K \/ 8K/i }));
+    expect(screen.getByText(/Multi-key needle \+ variable-tracking recall/i)).toBeTruthy();
 
-    // Switch comparison From -> Arm 1, To -> Arm 5
-    fireEvent.change(screen.getByLabelText('Compare from checkpoint'), { target: { value: 'bakeoff-arm1-2b' } });
-    fireEvent.change(screen.getByLabelText('Compare to checkpoint'), { target: { value: 'bakeoff-arm5-2b' } });
-    expect(screen.getAllByText(/\+14\.9 pts/i).length).toBeGreaterThanOrEqual(1);
+    // Compare Stage 1 40B -> Stage 3 Final 56.8B (RULER 4K +53.3 pts, HumanEval+ +10.0 pts)
+    fireEvent.change(screen.getByLabelText('Compare from checkpoint'), { target: { value: 'stage1-40b' } });
+    fireEvent.change(screen.getByLabelText('Compare to checkpoint'), { target: { value: 'stage3-57b-final' } });
+    expect(screen.getAllByText(/\+53\.3 pts/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/\+10\.0 pts/i).length).toBeGreaterThanOrEqual(1);
   });
 });

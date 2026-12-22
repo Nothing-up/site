@@ -6,8 +6,8 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
 import checkpointsManifest from '../../data/ned-kelly-checkpoints.json';
 
-type PhaseGroup = 'All' | 'Bake-Off' | 'Pretraining' | 'Mid-Training' | 'Cooldown + QAT' | 'Post-Training';
-type ChartLens = 'tools' | 'coding_math' | 'pretrain_bpb' | 'reasoning_safety';
+type PhaseGroup = 'All' | 'Pretraining' | 'Mid-Training' | 'Cooldown + QAT' | 'Post-Training';
+type ChartLens = 'tools' | 'long_context' | 'coding_math' | 'reasoning_safety' | 'pretrain_bpb';
 type ResumeTab = 'hf' | 'cli' | 'export';
 
 interface CheckpointExam {
@@ -58,7 +58,6 @@ const STATIC_DATA = checkpointsManifest as CheckpointsManifest;
 
 const PHASE_FILTERS: PhaseGroup[] = [
   'All',
-  'Bake-Off',
   'Pretraining',
   'Mid-Training',
   'Cooldown + QAT',
@@ -77,6 +76,11 @@ const ALL_METRICS: MetricMeta[] = [
   { key: 'when2call', label: 'When2Call', source: 'bench', format: 'pct', better: 'high' },
   { key: 'bfcl', label: 'BFCL Single-Turn', source: 'bench', format: 'pct', better: 'high' },
   { key: 'bfcl_v4', label: 'BFCL v4 Multi-Turn', source: 'bench', format: 'pct', better: 'high' },
+  { key: 'livemcpbench', label: 'LiveMCPBench', source: 'bench', format: 'pct', better: 'high' },
+  { key: 'jsonschemabench', label: 'JSONSchemaBench', source: 'bench', format: 'pct', better: 'high' },
+  { key: 'ruler_4k', label: 'RULER 4K Stress', source: 'bench', format: 'pct', better: 'high' },
+  { key: 'ruler_8k', label: 'RULER 8K Stress', source: 'bench', format: 'pct', better: 'high' },
+  { key: 'ruler', label: 'RULER 2K', source: 'bench', format: 'pct', better: 'high' },
   { key: 'humaneval', label: 'HumanEval', source: 'bench', format: 'pct', better: 'high' },
   { key: 'humaneval_plus', label: 'HumanEval+', source: 'bench', format: 'pct', better: 'high' },
   { key: 'mbpp_plus', label: 'MBPP+', source: 'bench', format: 'pct', better: 'high' },
@@ -85,21 +89,35 @@ const ALL_METRICS: MetricMeta[] = [
   { key: 'gsm8k', label: 'GSM8K Math', source: 'bench', format: 'pct', better: 'high' },
   { key: 'arc_easy', label: 'ARC-Easy', source: 'bench', format: 'pct', better: 'high' },
   { key: 'arc_challenge', label: 'ARC-Challenge', source: 'bench', format: 'pct', better: 'high' },
+  { key: 'bbh', label: 'BIG-Bench Hard (BBH)', source: 'bench', format: 'pct', better: 'high' },
+  { key: 'commonsenseqa', label: 'CommonsenseQA', source: 'bench', format: 'pct', better: 'high' },
+  { key: 'mmlu', label: 'MMLU', source: 'bench', format: 'pct', better: 'high' },
   { key: 'mmlu_pro', label: 'MMLU-Pro', source: 'bench', format: 'pct', better: 'high' },
+  { key: 'hellaswag', label: 'HellaSwag', source: 'bench', format: 'pct', better: 'high' },
+  { key: 'gpqa_diamond', label: 'GPQA Diamond', source: 'bench', format: 'pct', better: 'high' },
+  { key: 'truthfulqa_mc2', label: 'TruthfulQA MC2', source: 'bench', format: 'pct', better: 'high' },
   { key: 'blimp', label: 'BLiMP Grammar', source: 'bench', format: 'pct', better: 'high' },
   { key: 'winogrande', label: 'WinoGrande', source: 'bench', format: 'pct', better: 'high' },
-  { key: 'ruler', label: 'RULER Retrieval', source: 'bench', format: 'pct', better: 'high' },
+  { key: 'lambada', label: 'LAMBADA', source: 'bench', format: 'pct', better: 'high' },
+  { key: 'sciq', label: 'SciQ', source: 'bench', format: 'pct', better: 'high' },
+  { key: 'boolq', label: 'BoolQ', source: 'bench', format: 'pct', better: 'high' },
+  { key: 'piqa', label: 'PIQA', source: 'bench', format: 'pct', better: 'high' },
+  { key: 'openbookqa', label: 'OpenBookQA', source: 'bench', format: 'pct', better: 'high' },
+  { key: 'ifeval', label: 'IFEval', source: 'bench', format: 'pct', better: 'high' },
+  { key: 'ifbench', label: 'IFBench', source: 'bench', format: 'pct', better: 'high' },
+  { key: 'simpleqa', label: 'SimpleQA', source: 'bench', format: 'pct', better: 'high' },
   { key: 'aa_fortress', label: 'FORTRESS-AA Safety', source: 'bench', format: 'pct', better: 'high' },
   { key: 'aa_or_bench', label: 'OR-Bench Compliance', source: 'bench', format: 'pct', better: 'high' },
+  { key: 'aa_iris_safety', label: 'Iris Safety', source: 'bench', format: 'pct', better: 'high' },
+  { key: 'aa_safety_adversarial', label: 'AA Safety Adversarial', source: 'bench', format: 'pct', better: 'high' },
   { key: 'aa_safety_index', label: 'AA Safety Index', source: 'bench', format: 'pct', better: 'high' },
-  { key: 'uuid_4k', label: 'UUID Recall @ 4K', source: 'bench', format: 'pct', better: 'high' },
-  { key: 'niah_8k', label: 'NIAH Recall @ 8K', source: 'bench', format: 'pct', better: 'high' },
-  { key: 'cache_8k_mb', label: '8K Chat Cache', source: 'bench', format: 'mb', better: 'low' },
   { key: 'text_bpb', label: '988-Exam Text BPB', source: 'exam', format: 'bpb', better: 'low' },
   { key: 'tools_bpb', label: '988-Exam Tools BPB', source: 'exam', format: 'bpb', better: 'low' },
   { key: 'answers_bpb', label: 'Tool Answers BPB', source: 'exam', format: 'bpb', better: 'low' },
   { key: 'tool_choice', label: 'Tool-Choice Acc', source: 'exam', format: 'pct', better: 'high' },
 ];
+
+const METRIC_BY_KEY: Record<string, MetricMeta> = Object.fromEntries(ALL_METRICS.map((m) => [m.key, m]));
 
 function readMetric(cp: CheckpointRecord, meta: MetricMeta): number | null {
   if (meta.source === 'exam') {
@@ -166,57 +184,71 @@ const LENS_CONFIG: Record<
   }
 > = {
   tools: {
-    label: 'Tool Calling & Agentic',
-    title: 'Tool calling surge from Stage 1 (30B–40B) into Stage 3 4K boosted mid-train (51.6B)',
-    note: 'Higher is better · click any dot to inspect what changed at that checkpoint',
+    label: 'Tool Calling & Schema',
+    title: 'Tool calling, MCP routing, and JSON Schema conformance across all clean checkpoints',
+    note: 'Higher is better · every checkpoint scored with signed receipts across the exact same board',
     yMin: 0,
     yMax: 0.72,
     yFormat: (v) => `${Math.round(v * 100)}%`,
     series: [
-      { key: 'when2call', label: 'When2Call (#1 / 54)', color: '#c9a24a', meta: ALL_METRICS[0] },
-      { key: 'bfcl', label: 'BFCL Single-Turn', color: '#7cc47f', meta: ALL_METRICS[1] },
-      { key: 'bfcl_v4', label: 'BFCL v4 Multi-Turn', color: '#6ba8e5', meta: ALL_METRICS[2] },
+      { key: 'when2call', label: 'When2Call (#1 / 54)', color: '#c9a24a', meta: METRIC_BY_KEY.when2call },
+      { key: 'bfcl', label: 'BFCL Single-Turn', color: '#7cc47f', meta: METRIC_BY_KEY.bfcl },
+      { key: 'jsonschemabench', label: 'JSONSchemaBench', color: '#6ba8e5', meta: METRIC_BY_KEY.jsonschemabench },
+      { key: 'livemcpbench', label: 'LiveMCPBench', color: '#e49c79', meta: METRIC_BY_KEY.livemcpbench },
+    ],
+  },
+  long_context: {
+    label: 'Long-Context 4K / 8K',
+    title: 'Multi-key needle + variable-tracking recall across 2K, 4K, and 8K context extensions',
+    note: 'Higher is better · watch RULER 4K explode 23.3% → 76.7% the moment Stage 3 flips to 4K NoPE + GDN',
+    yMin: 0,
+    yMax: 1.05,
+    yFormat: (v) => `${Math.round(v * 100)}%`,
+    series: [
+      { key: 'ruler', label: 'RULER 2K', color: '#8b7a5e', meta: METRIC_BY_KEY.ruler },
+      { key: 'ruler_4k', label: 'RULER 4K Stress', color: '#c9a24a', meta: METRIC_BY_KEY.ruler_4k },
+      { key: 'ruler_8k', label: 'RULER 8K Stress', color: '#7cc47f', meta: METRIC_BY_KEY.ruler_8k },
     ],
   },
   coding_math: {
     label: 'Coding & Math Surge',
-    title: 'How the 30% anneal-booster-4k-v1 mix unlocked executable code & math in Stage 3',
-    note: 'Higher is better · Stage 3 @22048 EMA more than doubled HumanEval+ & tripled GSM8K before SFT',
+    title: 'How the 30% anneal-booster-4k-v1 mix unlocked executable code & reasoning in Stage 3',
+    note: 'Higher is better · Stage 3 lifted HumanEval+ 2% → 12%, MBPP+ 0% → 10%, and ARC-Challenge 30% → 36%',
     yMin: 0,
-    yMax: 0.4,
+    yMax: 0.42,
     yFormat: (v) => `${Math.round(v * 100)}%`,
     series: [
-      { key: 'arc_challenge', label: 'ARC-Challenge', color: '#c9a24a', meta: ALL_METRICS[10] },
-      { key: 'humaneval_plus', label: 'HumanEval+ (EvalPlus)', color: '#7cc47f', meta: ALL_METRICS[4] },
-      { key: 'gsm8k', label: 'GSM8K Arithmetic', color: '#e49c79', meta: ALL_METRICS[8] },
-      { key: 'mbpp_plus', label: 'MBPP+ Python', color: '#6ba8e5', meta: ALL_METRICS[5] },
-    ],
-  },
-  pretrain_bpb: {
-    label: 'Pretrain Exam Error (BPB ↓)',
-    title: 'Full 988-item exam error from 2B Arm 1 → Arm 5 doc_mask → 10B restart → 41.1B Stage 3',
-    note: 'Lower is better · notice 10B clean doc_mask matching 28.3B unmasked tool error',
-    yMin: 0,
-    yMax: 1.1,
-    yFormat: (v) => v.toFixed(2),
-    series: [
-      { key: 'text_bpb', label: 'Unseen Text BPB ↓', color: '#c9a24a', meta: ALL_METRICS[21] },
-      { key: 'tools_bpb', label: 'MCP Tools BPB ↓', color: '#7cc47f', meta: ALL_METRICS[22] },
-      { key: 'answers_bpb', label: 'Tool Answers BPB ↓', color: '#e49c79', meta: ALL_METRICS[23] },
+      { key: 'arc_challenge', label: 'ARC-Challenge', color: '#c9a24a', meta: METRIC_BY_KEY.arc_challenge },
+      { key: 'humaneval_plus', label: 'HumanEval+ (EvalPlus)', color: '#7cc47f', meta: METRIC_BY_KEY.humaneval_plus },
+      { key: 'mbpp_plus', label: 'MBPP+ Python', color: '#6ba8e5', meta: METRIC_BY_KEY.mbpp_plus },
+      { key: 'gsm8k', label: 'GSM8K Arithmetic', color: '#e49c79', meta: METRIC_BY_KEY.gsm8k },
     ],
   },
   reasoning_safety: {
     label: 'Reasoning, Grammar & Safety',
-    title: 'Grammar, science QA, and AA safety movement across checkpoints (pre-SFT)',
-    note: 'Higher is better · Stage 3 @22048 hit 47% ARC-Easy, 40% FORTRESS-AA (#4/54), 56.7% OR-Bench',
+    title: 'Grammar, science QA, commonsense reasoning, and AA safety across clean checkpoints',
+    note: 'Higher is better · Stage 3 lifted AA Safety Index 23× (0.8% → 21.9%) and ARC-Easy to 47.0%',
     yMin: 0,
     yMax: 0.88,
     yFormat: (v) => `${Math.round(v * 100)}%`,
     series: [
-      { key: 'blimp', label: 'BLiMP Grammar', color: '#c9a24a', meta: ALL_METRICS[12] },
-      { key: 'arc_easy', label: 'ARC-Easy', color: '#7cc47f', meta: ALL_METRICS[9] },
-      { key: 'aa_or_bench', label: 'OR-Bench Compliance', color: '#6ba8e5', meta: ALL_METRICS[16] },
-      { key: 'aa_fortress', label: 'FORTRESS-AA Safety', color: '#e49c79', meta: ALL_METRICS[15] },
+      { key: 'blimp', label: 'BLiMP Grammar', color: '#c9a24a', meta: METRIC_BY_KEY.blimp },
+      { key: 'arc_easy', label: 'ARC-Easy', color: '#7cc47f', meta: METRIC_BY_KEY.arc_easy },
+      { key: 'aa_or_bench', label: 'OR-Bench Compliance', color: '#6ba8e5', meta: METRIC_BY_KEY.aa_or_bench },
+      { key: 'aa_safety_index', label: 'AA Safety Index', color: '#e49c79', meta: METRIC_BY_KEY.aa_safety_index },
+    ],
+  },
+  pretrain_bpb: {
+    label: '988-Exam Error (BPB ↓)',
+    title: 'Monotonic 988-document held-out compression from 10.0B Stage 1 through Stage 3 Final',
+    note: 'Lower is better · text BPB fell 0.8913 → 0.8516 and tool answers fell 0.0665 → 0.0535 bpb',
+    yMin: 0,
+    yMax: 1.0,
+    yFormat: (v) => v.toFixed(2),
+    series: [
+      { key: 'text_bpb', label: 'Unseen Text BPB ↓', color: '#c9a24a', meta: METRIC_BY_KEY.text_bpb },
+      { key: 'tools_bpb', label: 'MCP Tools BPB ↓', color: '#7cc47f', meta: METRIC_BY_KEY.tools_bpb },
+      { key: 'answers_bpb', label: 'Tool Answers BPB ↓', color: '#e49c79', meta: METRIC_BY_KEY.answers_bpb },
     ],
   },
 };
@@ -369,16 +401,20 @@ function TrajectoryChart({
 }
 
 function NedKellyCheckpointsInner() {
+  const latestScoredId = useMemo(() => {
+    const scored = STATIC_DATA.checkpoints.filter((c) => Object.keys(c.benchmarks || {}).length > 0);
+    return scored.length ? scored[scored.length - 1].id : STATIC_DATA.checkpoints[0].id;
+  }, []);
   const [liveStatuses, setLiveStatuses] = useState<Record<string, CheckpointRecord['status']>>({});
   const [phaseFilter, setPhaseFilter] = useState<PhaseGroup>('All');
-  const [lens, setLens] = useState<ChartLens>('tools');
-  const [selectedId, setSelectedId] = useState<string>('stage3-51b-s22048');
+  const [lens, setLens] = useState<ChartLens>('long_context');
+  const [selectedId, setSelectedId] = useState<string>(latestScoredId);
   const [resumeTab, setResumeTab] = useState<ResumeTab>('hf');
   const [copied, setCopied] = useState(false);
 
-  // Compare any two checkpoints (defaults to Stage 1 40B vs Stage 3 @22048 51.6B)
+  // Compare any two checkpoints (defaults to Stage 1 40B Final vs latest scored milestone)
   const [compareFromId, setCompareFromId] = useState<string>('stage1-40b');
-  const [compareToId, setCompareToId] = useState<string>('stage3-51b-s22048');
+  const [compareToId, setCompareToId] = useState<string>(latestScoredId);
 
   useEffect(() => {
     const ctl = new AbortController();
@@ -491,11 +527,11 @@ nothingup charter publish-checkpoint \\
   }, [selected]);
 
   const compareFrom = useMemo(
-    () => checkpoints.find((c) => c.id === compareFromId) ?? checkpoints[5],
+    () => checkpoints.find((c) => c.id === compareFromId) ?? checkpoints[0],
     [checkpoints, compareFromId],
   );
   const compareTo = useMemo(
-    () => checkpoints.find((c) => c.id === compareToId) ?? checkpoints[7],
+    () => checkpoints.find((c) => c.id === compareToId) ?? checkpoints[checkpoints.length - 1],
     [checkpoints, compareToId],
   );
 
@@ -531,11 +567,12 @@ nothingup charter publish-checkpoint \\
         </div>
         <h1 className="nkc-h1">Resume from any point in Ned Kelly’s voyage</h1>
         <p className="nkc-lede">
-          Most labs publish only the final post-trained weights. We are publishing every major intermediate checkpoint
-          as its own Git branch on Hugging Face (OLMo &amp; Pythia style)—from the \$8.47 2B bake-off hull through
-          the 10B <code>doc_mask</code> restart, 40B Stage 1 base, 51.6B/57B 4K mid-train, 65B 8K QAT EMA base, SFT v7,
-          SimPO v6, and <code>main</code> (Dr. GRPO RLVR v5 All-9)—so you can inspect exactly how each architectural
-          or content choice moved the needle and branch your own model from any stage.
+          Most labs publish only the final post-trained weights. We are publishing every major clean Charter v10
+          checkpoint as its own Git branch on Hugging Face (OLMo &amp; Pythia style)—from the 10.0B{' '}
+          <code>doc_mask</code> Stage 1 fork through 26.9B, 30.6B, 34.9B, and 40.0B Stage 1 Final, into 41.1B / 51.6B /
+          56.8B Stage 3 4K mid-training, 65.0B Stage 4 8K QAT EMA base, SFT v7, SimPO v6, and <code>main</code> (Dr.
+          GRPO RLVR v5 All-9)—scored across the exact same 39-benchmark board so you can see how every architectural
+          and content decision moved the needle and resume from any stage.
         </p>
 
         <div className="nkc-embargo" role="note" aria-label="Press embargo notice">
@@ -560,18 +597,20 @@ nothingup charter publish-checkpoint \\
             <div className="nkc-kpi-val">
               {savedCount} / {checkpoints.length}
             </div>
-            <div className="nkc-kpi-lbl">Milestones Archived &amp; Receipted</div>
-            <div className="nkc-kpi-sub">8 saved (2B → 51.6B) · 1 sailing (57B) · 4 queued in Charter v10</div>
+            <div className="nkc-kpi-lbl">Milestones Scored &amp; Receipted</div>
+            <div className="nkc-kpi-sub">
+              {savedCount} saved (10B → {checkpoints.find((c) => c.id === latestScoredId)?.tokens_b ?? 56.8}B) · 1 sailing (Stage 4 8K) · 3 queued
+            </div>
           </div>
           <div className="nkc-kpi">
-            <div className="nkc-kpi-val">13 Branches</div>
+            <div className="nkc-kpi-val">{checkpoints.length} Branches</div>
             <div className="nkc-kpi-lbl">OLMo-Style HF Revisions</div>
             <div className="nkc-kpi-sub">HF Transformers + native nothingup/spec.json &amp; state.json on every branch</div>
           </div>
           <div className="nkc-kpi">
-            <div className="nkc-kpi-val">+15 pts / 2×</div>
+            <div className="nkc-kpi-val">+53 pts / 6×</div>
             <div className="nkc-kpi-lbl">Stage 3 4K Booster Impact</div>
-            <div className="nkc-kpi-sub">40B → 51.6B: When2Call 48%→63%, BFCL 27%→37.5%, HumanEval+ 2%→11%</div>
+            <div className="nkc-kpi-sub">40B → 56.8B: RULER 4K 23%→77%, HumanEval+ 2%→12%, MBPP+ 0%→10%, Safety 0.8%→22%</div>
           </div>
           <div className="nkc-kpi">
             <div className="nkc-kpi-val">Apache-2.0</div>
