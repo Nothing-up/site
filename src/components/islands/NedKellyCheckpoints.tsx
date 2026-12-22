@@ -200,7 +200,7 @@ const LENS_CONFIG: Record<
   long_context: {
     label: 'Long-Context 4K / 8K',
     title: 'Multi-key needle + variable-tracking recall across 2K, 4K, and 8K context extensions',
-    note: 'Higher is better · watch RULER 4K explode 23.3% → 76.7% the moment Stage 3 flips to 4K NoPE + GDN',
+    note: 'Higher is better · RULER 4K jumped 23.3%→83.3% in Stage 3+4 and RULER 8K exploded 10.0%→83.3% in Stage 4 @4928',
     yMin: 0,
     yMax: 1.05,
     yFormat: (v) => `${Math.round(v * 100)}%`,
@@ -608,9 +608,9 @@ nothingup charter publish-checkpoint \\
             <div className="nkc-kpi-sub">HF Transformers + native nothingup/spec.json &amp; state.json on every branch</div>
           </div>
           <div className="nkc-kpi">
-            <div className="nkc-kpi-val">+53 pts / 6×</div>
-            <div className="nkc-kpi-lbl">Stage 3 4K Booster Impact</div>
-            <div className="nkc-kpi-sub">40B → 56.8B: RULER 4K 23%→77%, HumanEval+ 2%→12%, MBPP+ 0%→10%, Safety 0.8%→22%</div>
+            <div className="nkc-kpi-val">+80 pts 8K / 6.5×</div>
+            <div className="nkc-kpi-lbl">Stage 3 + Stage 4 8K Impact</div>
+            <div className="nkc-kpi-sub">40B → 59.4B: RULER 8K 3.3%→83.3%, RULER 4K 23%→83%, HumanEval+ 2%→13%, Tool-Choice 83.1%</div>
           </div>
           <div className="nkc-kpi">
             <div className="nkc-kpi-val">Apache-2.0</div>
