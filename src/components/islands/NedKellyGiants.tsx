@@ -174,11 +174,13 @@ export default function NedKellyGiants() {
     [activeSubTab],
   );
 
-  const giantToProfileMap = useMemo(() => {
-    const map = new Map<string, GiantProfile>();
+  const giantToProfilesMap = useMemo(() => {
+    const map = new Map<string, GiantProfile[]>();
     for (const profile of GIANT_PROFILES) {
       for (const gid of profile.relatedGiantIds) {
-        map.set(gid, profile);
+        const list = map.get(gid) ?? [];
+        list.push(profile);
+        map.set(gid, list);
       }
     }
     return map;
@@ -542,7 +544,7 @@ export default function NedKellyGiants() {
             </div>
             <div className="nkg-profile-essay">
               {activeProfile.whyItMattersParagraphs.map((para, idx) => (
-                <p key={idx}>{para}</p>
+                <p key={idx}>{renderRichText(para)}</p>
               ))}
             </div>
           </section>
@@ -550,14 +552,11 @@ export default function NedKellyGiants() {
           {/* RESEARCH & OPEN-SOURCE ARC */}
           <section className="nkg-section" aria-labelledby="nkg-profile-arc">
             <div className="nkg-sec-head">
-              <div className="nkt-bench-kicker">Key Papers, Kernels &amp; Ecosystem Wave</div>
+              <div className="nkt-bench-kicker">{activeProfile.arcKicker}</div>
               <h3 id="nkg-profile-arc" className="nkg-h2">
-                From Gated Linear Attention to Gated DeltaNet &amp; FLA
+                {activeProfile.arcTitle}
               </h3>
-              <p className="nkg-sec-sub">
-                The progression of papers and open-source kernels that closed the gap between linear-time RNNs and
-                standard Transformers—and made Ned Kelly’s hybrid architecture practical on consumer GPUs.
-              </p>
+              <p className="nkg-sec-sub">{activeProfile.arcSubtitle}</p>
             </div>
 
             <div className="nkg-milestone-list">
@@ -573,7 +572,7 @@ export default function NedKellyGiants() {
                     </div>
                     <h4 className="nkg-giant-title">
                       <a href={m.url} target="_blank" rel="noopener noreferrer">
-                        {m.title} ↗
+                        {renderRichText(m.title)} ↗
                       </a>
                     </h4>
                     <div className="nkg-giant-by">{m.citation}</div>
@@ -605,7 +604,7 @@ export default function NedKellyGiants() {
                   <div className="nkg-wiring-spec">
                     <code>{w.spec}</code>
                   </div>
-                  <p className="nkg-wiring-detail">{w.detail}</p>
+                  <p className="nkg-wiring-detail">{renderRichText(w.detail)}</p>
                 </div>
               ))}
             </div>
@@ -1036,7 +1035,7 @@ export default function NedKellyGiants() {
 
         <div className="nkg-oss-grid">
           {filteredGiants.map((g) => {
-            const linkedProfile = giantToProfileMap.get(g.id);
+            const linkedProfiles = giantToProfilesMap.get(g.id) ?? [];
             return (
               <article key={g.id} className="nkg-giant-card">
                 <div className="nkg-giant-top">
@@ -1066,15 +1065,18 @@ export default function NedKellyGiants() {
                     </span>
                   ))}
                 </div>
-                {linkedProfile && (
+                {linkedProfiles.length > 0 && (
                   <div className="nkg-giant-profile-cta">
-                    <button
-                      type="button"
-                      className="nkg-profile-jump"
-                      onClick={() => selectPageSubTab(linkedProfile.id, true)}
-                    >
-                      Read Giant Profile: {linkedProfile.name} →
-                    </button>
+                    {linkedProfiles.map((profile) => (
+                      <button
+                        key={profile.id}
+                        type="button"
+                        className="nkg-profile-jump"
+                        onClick={() => selectPageSubTab(profile.id, true)}
+                      >
+                        Read Giant Profile: {profile.name} →
+                      </button>
+                    ))}
                   </div>
                 )}
               </article>

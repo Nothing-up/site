@@ -1,13 +1,16 @@
 ---
 // Next Model Blueprint — 400M Hull (/factory/models/400m):
-// Rough pre-bake-off architecture plan detailing how we will race 5 Songlin Yang research improvements
-// (KDA, Gated DeltaNet-2, PaTH/PaTH-FoX, Log-Linear GDN, and KL-Guided Hybrid Layer Selection)
-// before locking the 400M Charter.
+// Rough pre-bake-off architecture & data-science plan detailing how we will pair:
+//   - Track A (Songlin Yang · 5 Architecture Upgrades): KDA, Gated DeltaNet-2, PaTH/PaTH-FoX, Log-Linear GDN, KL-Guided Layer Selection
+//   - Track B (Luca Soldaini · 4 Data & Mixing Upgrades): DataDecide, Olmix, olmOCR 2, OLMo 3 / Dolma 3 mid-training & cooldown
 import Layout from '../../../layouts/Layout.astro';
 import FactoryModes from '../../../components/FactoryModes.astro';
 import {
   MODEL_400M_ARMS,
+  MODEL_400M_DATA_UPGRADES,
   MODEL_400M_GATES,
+  MODEL_400M_RLVR_UPGRADES,
+  MODEL_400M_SMOL_UPGRADES,
   MODEL_400M_STATS,
   MODEL_400M_UPGRADES,
 } from '../../../data/model-400m-bakeoff';
@@ -24,7 +27,7 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
 <Layout
   carved
   title="400M Hull (Pre-Bake-Off) — Models — The Factory — Nothing Up"
-  description="Pre-bake-off blueprint for Nothing Up's next 400M model: how we will test 5 Songlin Yang architecture upgrades (KDA, Gated DeltaNet-2, PaTH-FoX, Log-Linear Gated DeltaNet, and KL-Guided Layer Selection) in a 6-arm bake-off."
+  description="Pre-bake-off blueprint for Nothing Up's next 400M model across four open-science tracks: Songlin Yang (5 architecture upgrades), Luca Soldaini (4 data/mixing upgrades), Loubna Ben Allal (3 small-model craft upgrades), and Nathan Lambert (3 RLVR/post-training upgrades)."
   image="/art/charter-ship.webp"
 >
   <FactoryModes current="models" />
@@ -33,20 +36,28 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
     <span class="m400-subtabs-kicker">400M Hull · Pre-Bake-Off</span>
     <div class="m400-subtabs-list">
       <a href="#five-upgrades" class="m400-subtab active">
-        <span>5 Songlin Yang Upgrades</span>
-        <span class="m400-subtab-meta">Rough implementation plan</span>
+        <span>Track A: Songlin Yang (5)</span>
+        <span class="m400-subtab-meta">Architecture</span>
+      </a>
+      <a href="#data-upgrades" class="m400-subtab">
+        <span>Track B: Luca Soldaini (4)</span>
+        <span class="m400-subtab-meta">Data &amp; mixing</span>
+      </a>
+      <a href="#smol-upgrades" class="m400-subtab">
+        <span>Track C: Loubna Ben Allal (3)</span>
+        <span class="m400-subtab-meta">Small-model craft</span>
+      </a>
+      <a href="#rlvr-upgrades" class="m400-subtab">
+        <span>Track D: Nathan Lambert (3)</span>
+        <span class="m400-subtab-meta">Post-train &amp; RLVR</span>
       </a>
       <a href="#bakeoff-matrix" class="m400-subtab">
-        <span>6-Arm Bake-Off Matrix</span>
-        <span class="m400-subtab-meta">Control + Arms 1–5</span>
+        <span>6-Arm Matrix</span>
+        <span class="m400-subtab-meta">Control + 1–5</span>
       </a>
       <a href="#promotion-gates" class="m400-subtab">
-        <span>Promotion Gates</span>
-        <span class="m400-subtab-meta">QAT &amp; WebGPU parity</span>
-      </a>
-      <a href="/factory/models/ned-kelly/giants?tab=songlin-yang" class="m400-subtab">
-        <span>Songlin Yang Profile</span>
-        <span class="m400-subtab-meta">Giants spotlight →</span>
+        <span>Gates</span>
+        <span class="m400-subtab-meta">QAT &amp; WebGPU</span>
       </a>
     </div>
   </nav>
@@ -66,16 +77,22 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
           <h1 class="m400-h1">400M Hull — The Next Bake-Off</h1>
           <p class="m400-lede">
             While <a href="/factory/models/ned-kelly">Ned Kelly 100M</a> finishes Charter v10, our next ship is a{' '}
-            <strong>~400M-parameter hybrid MCP agent</strong> (~240–260 MB at INT4-g64 QAT, targeting 16K–32K context).
-            Before locking a single hyperparameter, we will run a controlled{' '}
-            <strong>6-arm pre-flight bake-off</strong> testing five follow-on breakthroughs from{' '}
-            <a href="/factory/models/ned-kelly/giants?tab=songlin-yang">Songlin Yang’s 2025–2026 research</a> against
-            Ned Kelly’s proven 4:1 Gated DeltaNet + NoPE baseline.
+            <strong>~400M-parameter hybrid MCP agent</strong> (~240–260 MB at INT4-g64 QAT, targeting 16K–32K context
+            and 150B–250B+ commercial-clean tokens). Our pre-flight blueprint pairs four open-science tracks:{' '}
+            <a href="/factory/models/ned-kelly/giants?tab=songlin-yang">Songlin Yang</a>’s 5 architecture upgrades
+            (hull &amp; kernels), <a href="/factory/models/ned-kelly/giants?tab=luca-soldaini">Luca Soldaini</a>’s 4
+            data-mixing upgrades (<code>DataDecide</code>, <code>Olmix</code>, <code>olmOCR 2</code>),{' '}
+            <a href="/factory/models/ned-kelly/giants?tab=loubna-ben-allal">Loubna Ben Allal</a>’s 3 small-model craft
+            upgrades (<code>SmolLM3</code> dual-mode <code>think</code>/<code>no_think</code> &amp; 0–5 classifiers),
+            and <a href="/factory/models/ned-kelly/giants?tab=nathan-lambert">Nathan Lambert</a>’s 3 post-training
+            upgrades (<code>Tülu 3</code> multi-verifier <code>RLVR</code> &amp; <code>RewardBench</code> calibration).
           </p>
           <div class="m400-hero-actions">
-            <a class="m400-btn is-primary" href="#five-upgrades">Read the 5 Upgrades ↓</a>
-            <a class="m400-btn" href="#bakeoff-matrix">View 6-Arm Matrix</a>
-            <a class="m400-btn" href="/factory/models">← All Factory Models</a>
+            <a class="m400-btn is-primary" href="#five-upgrades">Track A: Architecture (5) ↓</a>
+            <a class="m400-btn" href="#data-upgrades">Track B: Data (4) ↓</a>
+            <a class="m400-btn" href="#smol-upgrades">Track C: Small-Model (3) ↓</a>
+            <a class="m400-btn" href="#rlvr-upgrades">Track D: RLVR (3) ↓</a>
+            <a class="m400-btn" href="/factory/models">← All Models</a>
           </div>
         </div>
         <figure class="m400-hero-art">
@@ -101,10 +118,10 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
       </div>
     </header>
 
-    <!-- SECTION 1: THE 5 IMPROVEMENTS -->
+    <!-- SECTION 1: TRACK A — 5 ARCHITECTURE IMPROVEMENTS (SONGLIN YANG) -->
     <section id="five-upgrades" class="m400-section" aria-labelledby="m400-upgrades-h">
       <div class="m400-sec-head">
-        <div class="m400-kicker">Part I · Rough Implementation Plan</div>
+        <div class="m400-kicker">Part I · Track A — Architecture (Songlin Yang)</div>
         <h2 id="m400-upgrades-h" class="m400-h2">Five Songlin Yang Improvements Entering the 400M Bake-Off</h2>
         <p class="m400-sec-sub">
           Ned Kelly 100M proved that 4:1 Gated DeltaNet + NoPE + <code>fla-core</code> works on rented RTX 5090s and
@@ -166,14 +183,236 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
       </div>
     </section>
 
-    <!-- SECTION 2: 6-ARM BAKE-OFF MATRIX -->
+    <!-- SECTION 2: TRACK B — 4 DATA & MIXING IMPROVEMENTS (LUCA SOLDAINI) -->
+    <section id="data-upgrades" class="m400-section" aria-labelledby="m400-data-h">
+      <div class="m400-sec-head">
+        <div class="m400-kicker">Part II · Track B — Data Science &amp; Mixing (Luca Soldaini / Ai2)</div>
+        <h2 id="m400-data-h" class="m400-h2">Four Luca Soldaini Data Upgrades Powering Phase 0 &amp; Pretraining</h2>
+        <p class="m400-sec-sub">
+          Scaling from 103M to ~400M multiplies token spend ~4×–8×. Before running Arms 0–5, we apply{' '}
+          <a class="m400-inline-link" href="/factory/models/ned-kelly/giants?tab=luca-soldaini">Luca Soldaini</a>’s
+          2025–2026 open-data stack—screening mixes cheaply on our 100M hull with <code>DataDecide</code>, balancing
+          stage weights via <code>Olmix</code>, unlocking clean technical PDFs via <code>olmOCR 2</code>, and staging
+          16K/32K cooldown with <code>OLMo 3</code> / <code>Dolma 3</code> discipline.
+        </p>
+      </div>
+
+      <div class="m400-upgrade-list">
+        {MODEL_400M_DATA_UPGRADES.map((d) => (
+          <article id={d.id} class="m400-upgrade-card is-data">
+            <div class="m400-upgrade-rail">
+              <span class="m400-upgrade-num">{d.number}</span>
+              <span class="m400-upgrade-arm">{d.phase}</span>
+              <span class="m400-upgrade-prio is-data">{d.priority}</span>
+            </div>
+            <div class="m400-upgrade-body">
+              <div class="m400-upgrade-top">
+                <span class="m400-target">
+                  {splitInlineCode(d.targetComponent).map((seg) =>
+                    seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                  )}
+                </span>
+                <a href={d.paperUrl} target="_blank" rel="noopener noreferrer" class="m400-paper-link">
+                  {d.paperTag} ↗
+                </a>
+              </div>
+              <h3 class="m400-upgrade-title">{d.name}</h3>
+              <p class="m400-upgrade-summary">
+                {splitInlineCode(d.summary).map((seg) =>
+                  seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                )}
+              </p>
+              <div class="m400-detail-grid">
+                <div class="m400-detail-box">
+                  <div class="m400-detail-lbl">How we’ll implement it</div>
+                  <p>
+                    {splitInlineCode(d.howWeImplement).map((seg) =>
+                      seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                    )}
+                  </p>
+                </div>
+                <div class="m400-detail-box">
+                  <div class="m400-detail-lbl">What Phase 0 / Bake-off tests</div>
+                  <p>
+                    {splitInlineCode(d.bakeOffTest).map((seg) =>
+                      seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                    )}
+                  </p>
+                </div>
+                <div class="m400-detail-box">
+                  <div class="m400-detail-lbl">Why 400M needs it</div>
+                  <p>
+                    {splitInlineCode(d.why400mNeedsIt).map((seg) =>
+                      seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                    )}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- SECTION 3: TRACK C — 3 SMALL-MODEL CRAFT UPGRADES (LOUBNA BEN ALLAL) -->
+    <section id="smol-upgrades" class="m400-section" aria-labelledby="m400-smol-h">
+      <div class="m400-sec-head">
+        <div class="m400-kicker">Part III · Track C — Small-Model Craft (Loubna Ben Allal / Hugging Face)</div>
+        <h2 id="m400-smol-h" class="m400-h2">Three Loubna Ben Allal Upgrades for Sub-1B Token Efficiency &amp; Latency</h2>
+        <p class="m400-sec-sub">
+          Borrowing directly from{' '}
+          <a class="m400-inline-link" href="/factory/models/ned-kelly/giants?tab=loubna-ben-allal">Loubna Ben Allal</a>’s
+          <code>SmolLM2</code>, <code>SmolLM3</code>, and <code>FineMath</code> playbook: dual-mode{' '}
+          <code>think</code> / <code>no_think</code> control for instant browser tool calls, 0–5 educational/math
+          quality filtering, and constraint-heavy synthetic SFT.
+        </p>
+      </div>
+
+      <div class="m400-upgrade-list">
+        {MODEL_400M_SMOL_UPGRADES.map((s) => (
+          <article id={s.id} class="m400-upgrade-card is-smol">
+            <div class="m400-upgrade-rail">
+              <span class="m400-upgrade-num">{s.number}</span>
+              <span class="m400-upgrade-arm">{s.phase}</span>
+              <span class="m400-upgrade-prio is-smol">{s.priority}</span>
+            </div>
+            <div class="m400-upgrade-body">
+              <div class="m400-upgrade-top">
+                <span class="m400-target">
+                  {splitInlineCode(s.targetComponent).map((seg) =>
+                    seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                  )}
+                </span>
+                <a href={s.paperUrl} target="_blank" rel="noopener noreferrer" class="m400-paper-link">
+                  {s.paperTag} ↗
+                </a>
+              </div>
+              <h3 class="m400-upgrade-title">
+                {splitInlineCode(s.name).map((seg) =>
+                  seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                )}
+              </h3>
+              <p class="m400-upgrade-summary">
+                {splitInlineCode(s.summary).map((seg) =>
+                  seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                )}
+              </p>
+              <div class="m400-detail-grid">
+                <div class="m400-detail-box">
+                  <div class="m400-detail-lbl">How we’ll implement it</div>
+                  <p>
+                    {splitInlineCode(s.howWeImplement).map((seg) =>
+                      seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                    )}
+                  </p>
+                </div>
+                <div class="m400-detail-box">
+                  <div class="m400-detail-lbl">What the bake-off / SFT tests</div>
+                  <p>
+                    {splitInlineCode(s.bakeOffTest).map((seg) =>
+                      seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                    )}
+                  </p>
+                </div>
+                <div class="m400-detail-box">
+                  <div class="m400-detail-lbl">Why 400M needs it</div>
+                  <p>
+                    {splitInlineCode(s.why400mNeedsIt).map((seg) =>
+                      seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                    )}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- SECTION 4: TRACK D — 3 POST-TRAINING & RLVR UPGRADES (NATHAN LAMBERT) -->
+    <section id="rlvr-upgrades" class="m400-section" aria-labelledby="m400-rlvr-h">
+      <div class="m400-sec-head">
+        <div class="m400-kicker">Part IV · Track D — Post-Training &amp; RLVR (Nathan Lambert / Ai2)</div>
+        <h2 id="m400-rlvr-h" class="m400-h2">Three Nathan Lambert Upgrades Unlocking 400M’s Reasoning Ceiling</h2>
+        <p class="m400-sec-sub">
+          At 400M parameters, post-training RL compounds much harder than at 100M. We carry{' '}
+          <a class="m400-inline-link" href="/factory/models/ned-kelly/giants?tab=nathan-lambert">Nathan Lambert</a>’s{' '}
+          <code>Tülu 3</code>, <code>Dolci</code>, and <code>RewardBench</code> playbook straight into Stages 5–7:
+          deeper multi-verifier <code>RLVR</code>, strict three-stage decontamination, and calibrated safety without
+          false over-refusals.
+        </p>
+      </div>
+
+      <div class="m400-upgrade-list">
+        {MODEL_400M_RLVR_UPGRADES.map((r) => (
+          <article id={r.id} class="m400-upgrade-card is-rlvr">
+            <div class="m400-upgrade-rail">
+              <span class="m400-upgrade-num">{r.number}</span>
+              <span class="m400-upgrade-arm">{r.phase}</span>
+              <span class="m400-upgrade-prio is-rlvr">{r.priority}</span>
+            </div>
+            <div class="m400-upgrade-body">
+              <div class="m400-upgrade-top">
+                <span class="m400-target">
+                  {splitInlineCode(r.targetComponent).map((seg) =>
+                    seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                  )}
+                </span>
+                <a href={r.paperUrl} target="_blank" rel="noopener noreferrer" class="m400-paper-link">
+                  {r.paperTag} ↗
+                </a>
+              </div>
+              <h3 class="m400-upgrade-title">
+                {splitInlineCode(r.name).map((seg) =>
+                  seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                )}
+              </h3>
+              <p class="m400-upgrade-summary">
+                {splitInlineCode(r.summary).map((seg) =>
+                  seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                )}
+              </p>
+              <div class="m400-detail-grid">
+                <div class="m400-detail-box">
+                  <div class="m400-detail-lbl">How we’ll implement it</div>
+                  <p>
+                    {splitInlineCode(r.howWeImplement).map((seg) =>
+                      seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                    )}
+                  </p>
+                </div>
+                <div class="m400-detail-box">
+                  <div class="m400-detail-lbl">What Stages 5–7 test</div>
+                  <p>
+                    {splitInlineCode(r.bakeOffTest).map((seg) =>
+                      seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                    )}
+                  </p>
+                </div>
+                <div class="m400-detail-box">
+                  <div class="m400-detail-lbl">Why 400M needs it</div>
+                  <p>
+                    {splitInlineCode(r.why400mNeedsIt).map((seg) =>
+                      seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                    )}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- SECTION 5: 6-ARM BAKE-OFF MATRIX -->
     <section id="bakeoff-matrix" class="m400-section" aria-labelledby="m400-matrix-h">
       <div class="m400-sec-head">
-        <div class="m400-kicker">Part II · Experimental Design</div>
+        <div class="m400-kicker">Part V · Experimental Design</div>
         <h2 id="m400-matrix-h" class="m400-h2">Proposed 6-Arm Pre-Flight Bake-Off Matrix</h2>
         <p class="m400-sec-sub">
-          Just like Ned Kelly 100M’s 5-arm bake-off, every arm changes one architectural axis at a time on the exact
-          same commercial-clean token stream before we combine the winners into Arm 5 and lock Charter v1.
+          Once Phase 0 locks the shared <code>DataDecide</code> + <code>Olmix</code> + <code>olmOCR 2</code> +{' '}
+          <code>FineMath/Edu</code> corpus stream, every architecture arm changes one axis at a time on identical
+          tokens before we combine the winners into Arm 5 and lock Charter v1.
         </p>
       </div>
 
@@ -217,10 +456,10 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
       </div>
     </section>
 
-    <!-- SECTION 3: PROMOTION GATES -->
+    <!-- SECTION 6: PROMOTION GATES -->
     <section id="promotion-gates" class="m400-section" aria-labelledby="m400-gates-h">
       <div class="m400-sec-head">
-        <div class="m400-kicker">Part III · Charter Discipline</div>
+        <div class="m400-kicker">Part VI · Charter Discipline</div>
         <h2 id="m400-gates-h" class="m400-h2">Non-Negotiable Promotion Gates</h2>
       </div>
       <div class="m400-gates-card">
@@ -235,8 +474,12 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
     <footer class="m400-footer">
       <p>
         <strong>Status:</strong> Drydock blueprint only — no GPU spend committed until Ned Kelly 100M completes Charter
-        v10 Stages 3–7. Review Ned Kelly’s baseline on <a href="/factory/models/ned-kelly">Spec &amp; Bake-Off</a> or
-        read the <a href="/factory/models/ned-kelly/giants?tab=songlin-yang">Songlin Yang Giant Profile</a>.
+        v10 Stages 3–7. Review Ned Kelly’s baseline on <a href="/factory/models/ned-kelly">Spec &amp; Bake-Off</a>, or
+        read all four Giant Profiles:{' '}
+        <a href="/factory/models/ned-kelly/giants?tab=songlin-yang">Songlin Yang</a>,{' '}
+        <a href="/factory/models/ned-kelly/giants?tab=luca-soldaini">Luca Soldaini</a>,{' '}
+        <a href="/factory/models/ned-kelly/giants?tab=loubna-ben-allal">Loubna Ben Allal</a>, and{' '}
+        <a href="/factory/models/ned-kelly/giants?tab=nathan-lambert">Nathan Lambert</a>.
       </p>
     </footer>
   </main>
@@ -455,6 +698,7 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
     max-width: 860px;
     margin: 0;
   }
+  .m400-lede code,
   .m400-sec-sub code,
   .m400-code {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -464,6 +708,35 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
     padding: 1px 5px;
     border: 1px solid rgba(201, 162, 74, 0.2);
     text-transform: none;
+  }
+  .m400-inline-link {
+    color: #f0cf82;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .m400-upgrade-card.is-data {
+    border-color: rgba(124, 196, 127, 0.28);
+  }
+  .m400-upgrade-prio.is-data {
+    border-color: rgba(201, 162, 74, 0.4);
+    background: rgba(201, 162, 74, 0.1);
+    color: #f0cf82;
+  }
+  .m400-upgrade-card.is-smol {
+    border-color: rgba(130, 177, 232, 0.3);
+  }
+  .m400-upgrade-prio.is-smol {
+    border-color: rgba(130, 177, 232, 0.42);
+    background: rgba(130, 177, 232, 0.1);
+    color: #a9ccf2;
+  }
+  .m400-upgrade-card.is-rlvr {
+    border-color: rgba(217, 134, 108, 0.32);
+  }
+  .m400-upgrade-prio.is-rlvr {
+    border-color: rgba(217, 134, 108, 0.44);
+    background: rgba(217, 134, 108, 0.1);
+    color: #f0b19c;
   }
 
   .m400-upgrade-list {

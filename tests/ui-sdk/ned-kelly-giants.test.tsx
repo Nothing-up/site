@@ -82,5 +82,39 @@ describe('NedKellyGiants ("Standing on the Shoulders of Giants")', () => {
     expect(jumpButtons.length).toBe(2);
     fireEvent.click(jumpButtons[0]);
     expect(songlinTab.getAttribute('aria-selected')).toBe('true');
+
+    // Switch to Luca Soldaini Giant Profile subtab
+    const lucaTab = screen.getByRole('tab', { name: /Giant Profile: Luca Soldaini/i });
+    fireEvent.click(lucaTab);
+    expect(lucaTab.getAttribute('aria-selected')).toBe('true');
+    expect(screen.getByRole('heading', { name: 'Luca Soldaini' })).toBeTruthy();
+    expect(screen.getByText(/DataDecide: How to Predict Best Pretraining Data with Small Experiments/i)).toBeTruthy();
+    expect(screen.getByText(/Olmix: A Framework for Data Mixing Throughout LM Development/i)).toBeTruthy();
+
+    // Return to Ledger and jump into Luca Soldaini profile from the OLMo 3 & Dolci giant card
+    fireEvent.click(screen.getByRole('button', { name: /Back to Ledger & 32 Giants/i }));
+    const lucaJump = screen.getByRole('button', { name: /Read Giant Profile: Luca Soldaini/i });
+    fireEvent.click(lucaJump);
+    expect(lucaTab.getAttribute('aria-selected')).toBe('true');
+
+    // Switch to Loubna Ben Allal Giant Profile subtab
+    const loubnaTab = screen.getByRole('tab', { name: /Giant Profile: Loubna Ben Allal/i });
+    fireEvent.click(loubnaTab);
+    expect(loubnaTab.getAttribute('aria-selected')).toBe('true');
+    expect(screen.getByRole('heading', { name: 'Loubna Ben Allal' })).toBeTruthy();
+    expect(screen.getByText(/SmolLM2: When Smol Goes Big/i)).toBeTruthy();
+
+    // Switch to Nathan Lambert Giant Profile subtab
+    const nathanTab = screen.getByRole('tab', { name: /Giant Profile: Nathan Lambert/i });
+    fireEvent.click(nathanTab);
+    expect(nathanTab.getAttribute('aria-selected')).toBe('true');
+    expect(screen.getByRole('heading', { name: 'Nathan Lambert' })).toBeTruthy();
+    expect(screen.getByText(/Tülu 3: Pushing Frontiers in Open Language Model Post-Training/i)).toBeTruthy();
+
+    // Return to Ledger and verify jump buttons for both Loubna Ben Allal and Nathan Lambert
+    fireEvent.click(screen.getByRole('button', { name: /Back to Ledger & 32 Giants/i }));
+    expect(screen.getByRole('button', { name: /Read Giant Profile: Loubna Ben Allal/i })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: /Read Giant Profile: Nathan Lambert/i }));
+    expect(nathanTab.getAttribute('aria-selected')).toBe('true');
   });
 });
