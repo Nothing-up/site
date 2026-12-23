@@ -289,8 +289,8 @@ describe('GDN f16-scale runtime & WGSL shader', () => {
     const cpu32 = new NothingUpGDNCPU(b32.manifest as unknown as GDNBundleManifest, b32.buffer);
     const cpu16 = new NothingUpGDNF16CPU(b16.manifest, b16.buffer);
 
-    let l32 = new Float32Array(0);
-    let l16 = new Float32Array(0);
+    let l32: Float32Array = new Float32Array(0);
+    let l16: Float32Array = new Float32Array(0);
     for (const tok of [1, 5, 11]) {
       l32 = cpu32.step(tok);
       l16 = cpu16.step(tok);
