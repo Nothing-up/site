@@ -72,6 +72,3 @@
 #museumreader .readwhere { overflow: hidden; }
 #museumreader .readwhere button { justify-content: space-between; }
 #museumreader .readwhere button > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-/* the full page has to lie over the site's header: the page body is a layer of its own (its view-transition name makes
-   it one), so the pane's own z-index cannot lift it past the header; lift the body while the pane is open */
-#pagebody:has(#museumreader .readingpane.expanded) { position: relative; z-index: 30; }

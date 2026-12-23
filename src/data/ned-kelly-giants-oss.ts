@@ -1,5 +1,5 @@
 // Open-source papers, ML kernels, post-training methods, benchmarks, and runtime/web tools
-// powering Ned Kelly 100M (Charter v8). Every entry links directly to the upstream paper or repository.
+// behind the finished Ned Kelly 100M (Charter v12). Every entry links to the original paper or repository.
 
 export type GiantCategory =
   | 'architecture'
@@ -22,12 +22,12 @@ export interface GiantEntry {
 }
 
 export const GIANT_CATEGORIES: { id: 'all' | GiantCategory; label: string }[] = [
-  { id: 'all', label: 'All giants' },
-  { id: 'architecture', label: 'Architecture & Papers' },
-  { id: 'kernels', label: 'Training Kernels & ML' },
-  { id: 'post-training', label: 'Post-Training & RL' },
-  { id: 'benchmarks', label: 'Open Datasets & Benchmarks' },
-  { id: 'runtime', label: 'Runtime, Web & Infra' },
+  { id: 'all', label: 'Everything' },
+  { id: 'architecture', label: 'Model design' },
+  { id: 'kernels', label: 'Training software' },
+  { id: 'post-training', label: 'Instruction training' },
+  { id: 'benchmarks', label: 'Data and tests' },
+  { id: 'runtime', label: 'Running it' },
 ];
 
 export const GIANTS: GiantEntry[] = [
@@ -40,15 +40,15 @@ export const GIANTS: GiantEntry[] = [
     year: '2024',
     licence: 'arXiv · MIT (fla-core)',
     url: 'https://arxiv.org/abs/2412.06464',
-    stages: ['Stage 1', 'Stage 2', 'Stage 3', 'Stage 4', 'Stage 5', 'Stage 6', 'Stage 7'],
+    stages: ['Stage 1', 'Stage 3', 'Stage 4', 'Stage 5', 'Stage 6', 'Stage 7'],
     whatItIs:
-      'A linear-time recurrent sequence layer that marries Mamba2-style adaptive gating with the Delta Rule for targeted associative memory updates.',
+      'A layer that keeps a fixed-size running summary of the text and updates it as it reads, instead of looking back over every word.',
     howNedUsesIt:
-      'Forms 20 of Ned Kelly 100M’s 25 layers (4:1 ratio), keeping recurrent state fixed-size in RAM so long tool menus stream in O(N) time instead of blowing up KV memory.',
+      'It makes up 20 of Ned’s 25 layers, so long lists of tools take far less memory.',
   },
   {
     id: 'neg-eigval-rnn',
-    name: 'Negative Eigenvalues in Linear RNNs',
+    name: 'Negative eigenvalues in linear RNNs',
     category: 'architecture',
     authorsOrOrg: 'Riccardo Grazzi, Julien Siems, Jörg Franke, Arber Zela, Frank Hutter, Massimiliano Pontil',
     year: '2024',
@@ -56,9 +56,9 @@ export const GIANTS: GiantEntry[] = [
     url: 'https://arxiv.org/abs/2411.12537',
     stages: ['Stage 1', 'Stage 3', 'Stage 4', 'Stage 5', 'Stage 6', 'Stage 7'],
     whatItIs:
-      'Proves that allowing negative eigenvalues in linear RNN transition matrices unlocks parity, state-tracking, and exact erase/overwrite updates.',
+      'Shows that a small change to these running-summary layers lets them flip and overwrite what they have stored.',
     howNedUsesIt:
-      'Enabled across all 20 Gated DeltaNet layers (`allow_neg_eigval=true`) so Ned tracks JSON nesting depth, multi-turn tool state, and key-value overwrites cleanly.',
+      'It is switched on in all 20 running-summary layers, to help Ned keep track of brackets, tool results and changed values.',
   },
   {
     id: 'nope',
@@ -70,41 +70,41 @@ export const GIANTS: GiantEntry[] = [
     url: 'https://arxiv.org/abs/2305.19466',
     stages: ['Stage 1', 'Stage 3', 'Stage 4'],
     whatItIs:
-      'Demonstrates that causal attention learns implicit positional structure without explicit RoPE/ALiBi tables, improving length generalization beyond training context.',
+      'Shows that a model can learn word order without being given position numbers, and can then cope better with longer text.',
     howNedUsesIt:
-      'Used on Ned’s 5 full-attention GQA lookout layers so extending context from 2,048 → 4,096 → 8,192 tokens requires zero RoPE frequency surgery.',
+      'Ned’s 5 full-attention layers use no position numbers, so we could go from 2K to 4K to 8K of text without changing the design.',
   },
   {
     id: 'qwen-gated-attn',
-    name: 'Gated Attention (Softplus + QK-Norm + Value Residual)',
+    name: 'Gated Attention',
     category: 'architecture',
     authorsOrOrg: 'Qwen Team (NeurIPS 2025 Oral)',
     year: '2025',
     licence: 'arXiv Research',
     url: 'https://arxiv.org/abs/2505.06708',
-    stages: ['Stage 1', 'Stage 2', 'Stage 3', 'Stage 4', 'Stage 5', 'Stage 6', 'Stage 7'],
+    stages: ['Stage 1', 'Stage 3', 'Stage 4', 'Stage 5', 'Stage 6', 'Stage 7'],
     whatItIs:
-      'Adds a head-wise non-linear gate to SDPA outputs alongside QK-Norm, eliminating attention-sink spikes and stabilizing deep attention layers.',
+      'Adds a gate to attention layers that keeps extreme values under control.',
     howNedUsesIt:
-      'Every one of Ned’s 5 GQA lookout towers runs `attn_gate="softplus"`, `qk_norm=true`, and value residuals—keeping activation spikes calm for 4-bit quantization.',
+      'All 5 full-attention layers use it. Calmer values are easier to store in 4 bits.',
   },
   {
     id: 'minicpm-wsd',
-    name: 'Warmup-Stable-Decay (WSD) Learning Rate Schedule',
+    name: 'MiniCPM’s learning-rate schedule',
     category: 'architecture',
     authorsOrOrg: 'Shengding Hu, Yuge Tu, Xu Han et al. (OpenBMB / Tsinghua — MiniCPM)',
     year: '2024',
     licence: 'arXiv · Apache-2.0',
     url: 'https://arxiv.org/abs/2404.06395',
-    stages: ['Stage 1', 'Stage 2', 'Stage 3', 'Stage 4'],
+    stages: ['Stage 1', 'Stage 3', 'Stage 4'],
     whatItIs:
-      'Replaces fixed-horizon cosine decay with a long stable/sloped plateau followed by a short, crisp linear cooldown that can branch off at any checkpoint.',
+      'A plan for how fast a model learns: warm up, hold steady for a long time, then cool down at the end.',
     howNedUsesIt:
-      'Powers Ned’s entire 65B pretraining glide (`0.98→0.50` in Stage 1, `0.50→0.35` in Stage 3, `0.35→0.05→0.0` in Stage 4) and enables cheap 2B validation probes.',
+      'It set the pace for all 65.0B tokens of general reading, from Stage 1 to the cooldown in Stage 4.',
   },
   {
     id: 'chinchilla-overtrain',
-    name: 'Chinchilla & Data-Constrained Scaling Laws',
+    name: 'Chinchilla and Data-Constrained Scaling',
     category: 'architecture',
     authorsOrOrg: 'Jordan Hoffmann et al. (DeepMind, 2022) & Niklas Muennighoff et al. (NeurIPS 2023)',
     year: '2022–2023',
@@ -112,27 +112,27 @@ export const GIANTS: GiantEntry[] = [
     url: 'https://arxiv.org/abs/2305.16264',
     stages: ['Stage 1', 'Stage 3', 'Stage 4'],
     whatItIs:
-      'Quantifies compute-optimal parameter/token trade-offs and proves that repeating high-quality data up to ~4 epochs yields near-fresh scaling returns.',
+      'Two studies of how much text a model of a given size should read, and how often good text can be repeated.',
     howNedUsesIt:
-      'Guides our deliberate 650 tokens-per-parameter (>30× Chinchilla) over-training budget so a 103M pocket model punches three weight classes above its size.',
+      'They helped us choose about 650 tokens for each of Ned’s weights, more than 30 times what Chinchilla suggests. We wanted the best small model, not the cheapest training run.',
   },
   {
     id: 'palm-zloss',
-    name: 'PaLM Z-Loss & Precision Scaling Laws',
+    name: 'PaLM’s z-loss and Precision Scaling Laws',
     category: 'architecture',
     authorsOrOrg: 'Aakanksha Chowdhery et al. (Google, 2022) & Tanishq Kumar et al. (Harvard / Stanford, 2024)',
     year: '2022–2024',
     licence: 'arXiv Research',
     url: 'https://arxiv.org/abs/2411.04330',
-    stages: ['Stage 1', 'Stage 2', 'Stage 3', 'Stage 4', 'Stage 5', 'Stage 6', 'Stage 7'],
+    stages: ['Stage 1', 'Stage 3', 'Stage 4', 'Stage 5', 'Stage 6', 'Stage 7'],
     whatItIs:
-      'Z-loss penalizes drifting softmax log-normalizers; Precision Scaling Laws show why over-trained small models degrade under FP8 compared to full BF16.',
+      'PaLM’s z-loss stops a model’s scores drifting while it trains. The second paper shows that heavily trained small models lose more when numbers are stored too roughly.',
     howNedUsesIt:
-      'Enforced across every Charter v8 stage (`fp8=false`, `precision="bf16"`, `z_loss=1e-4`), keeping 65B training curves rock-steady with zero NaN loss spikes.',
+      'We used z-loss during training, and trained at 16-bit precision instead of 8-bit.',
   },
   {
     id: 'muon-optimizer',
-    name: 'Muon Optimizer (Tested in Bake-Off Arm 4)',
+    name: 'Muon',
     category: 'architecture',
     authorsOrOrg: 'Keller Jordan et al.',
     year: '2024',
@@ -140,9 +140,9 @@ export const GIANTS: GiantEntry[] = [
     url: 'https://kellerjordan.github.io/posts/muon/',
     stages: ['Bake-Off'],
     whatItIs:
-      'Newton-Schulz orthogonalized momentum optimizer for 2D hidden-layer weight matrices.',
+      'A newer way to update a model’s weights as it learns.',
     howNedUsesIt:
-      'Fully implemented in Nothing Up’s engine and raced head-to-head against AdamW in Bake-Off Arm 4 vs Arm 5—giving us clean empirical proof before locking AdamW+EMA for 100M.',
+      'We built it into our engine and raced it against AdamW, the usual method, in the bake-off. AdamW trained Ned.',
   },
 
   // ---- Training Kernels & ML Systems ----
@@ -154,11 +154,11 @@ export const GIANTS: GiantEntry[] = [
     year: '2016–2026',
     licence: 'BSD-3-Clause',
     url: 'https://github.com/pytorch/pytorch',
-    stages: ['Stage 1', 'Stage 2', 'Stage 3', 'Stage 4', 'Stage 5', 'Stage 6', 'Stage 7'],
+    stages: ['Stage 1', 'Stage 3', 'Stage 4', 'Stage 5', 'Stage 6', 'Stage 7'],
     whatItIs:
-      'The open-source tensor engine, autograd system, DDP distributed runtime, and `torch.compile` stack underlying modern ML research.',
+      'The open software most AI models are built and trained with.',
     howNedUsesIt:
-      'Runs every CUDA RTX 5090 training stage (`train_torch.py`), DDP synchronization, async CPU-pinned EMA checkpointing, and MPS local evaluation.',
+      'It ran every stage of Ned’s training.',
   },
   {
     id: 'fla-core',
@@ -168,11 +168,11 @@ export const GIANTS: GiantEntry[] = [
     year: '2024–2026',
     licence: 'MIT',
     url: 'https://github.com/fla-org/flash-linear-attention',
-    stages: ['Stage 1', 'Stage 2', 'Stage 3', 'Stage 4', 'Stage 5', 'Stage 6', 'Stage 7'],
+    stages: ['Stage 1', 'Stage 3', 'Stage 4', 'Stage 5', 'Stage 6', 'Stage 7'],
     whatItIs:
-      'Hardware-efficient Triton/CUDA chunked kernels for linear attention and Gated DeltaNet with `cu_seqlens` document-boundary masking.',
+      'Fast graphics-card code for running-summary layers like Gated DeltaNet.',
     howNedUsesIt:
-      'Delivers ~400k tok/s throughput on 4× RTX 5090s and enforces hard recurrent-state resets (`doc_mask=true`) between every packed document so lessons never bleed together.',
+      'It made those 20 layers quick enough to train, and cleared Ned’s memory between documents so they didn’t run together.',
   },
   {
     id: 'liger-kernel',
@@ -182,15 +182,15 @@ export const GIANTS: GiantEntry[] = [
     year: '2024–2026',
     licence: 'BSD-2-Clause',
     url: 'https://github.com/linkedin/Liger-Kernel',
-    stages: ['Stage 1', 'Stage 2', 'Stage 3', 'Stage 4', 'Stage 5'],
+    stages: ['Stage 1', 'Stage 3', 'Stage 4', 'Stage 5'],
     whatItIs:
-      'Fused Triton kernels for RMSNorm, SwiGLU, and Fused Linear Cross-Entropy that avoid materializing full `[B, T, V]` fp32 logit tensors in VRAM.',
+      'Graphics-card code that joins several training steps together to save memory.',
     howNedUsesIt:
-      'Cuts peak GPU memory dramatically during 4K and 8K context stages so 2× RTX 5090s train 8,192-token batches comfortably without OOM.',
+      'It cut the memory needed in the 4K and 8K stages, so longer documents fitted on the cards.',
   },
   {
     id: 'torchao',
-    name: 'TorchAO (INT4-g64 QAT)',
+    name: 'TorchAO',
     category: 'kernels',
     authorsOrOrg: 'PyTorch Architecture Optimization Team',
     year: '2024–2026',
@@ -198,9 +198,9 @@ export const GIANTS: GiantEntry[] = [
     url: 'https://github.com/pytorch/ao',
     stages: ['Stage 4', 'Stage 5', 'Stage 6', 'Stage 7'],
     whatItIs:
-      'Native PyTorch quantization-aware training and low-bit kernel library supporting group-64 INT4 fake-quantization during backprop.',
+      'PyTorch’s toolkit for making models smaller, including practising in 4-bit form during training.',
     howNedUsesIt:
-      'Powers Stage 4’s final-1B INT4-g64 QAT and stays active through SFT, SimPO, and RLVR so Ned’s 97 MB browser bundle matches BF16 accuracy.',
+      'From the last 1.0B tokens of Stage 4 to the end, Ned trained with its linear layers rounded to 4 bits in groups of 64. The word table stayed at 16 bits.',
   },
   {
     id: 'mlx',
@@ -210,11 +210,11 @@ export const GIANTS: GiantEntry[] = [
     year: '2023–2026',
     licence: 'MIT',
     url: 'https://github.com/ml-explore/mlx',
-    stages: ['Local Factory ($0)', 'Eval & Prototyping'],
+    stages: ['Trying things on a laptop'],
     whatItIs:
-      'Unified-memory array framework built specifically for Apple Silicon Macs.',
+      'Apple’s open software for running and training models on a Mac.',
     howNedUsesIt:
-      'Powers Nothing Up’s `$0` local Mac training and inference backend (`train_mlx.py`), letting any contributor prototype hulls and score checkpoints on a laptop.',
+      'It lets anyone try small designs and score saved models on a laptop with our engine.',
   },
   {
     id: 'hf-ecosystem',
@@ -224,11 +224,11 @@ export const GIANTS: GiantEntry[] = [
     year: '2019–2026',
     licence: 'Apache-2.0',
     url: 'https://github.com/huggingface/safetensors',
-    stages: ['Stage 1', 'Stage 2', 'Stage 3', 'Stage 4', 'Stage 5', 'Stage 6', 'Stage 7'],
+    stages: ['Stage 1', 'Stage 3', 'Stage 4', 'Stage 5', 'Stage 6', 'Stage 7'],
     whatItIs:
-      'Rust-accelerated BPE tokenizers, memory-mapped zero-pickle weight serialization, and open model/dataset distribution.',
+      'Open tools for splitting text into tokens, storing weights safely and sharing models.',
     howNedUsesIt:
-      'Trains and serves Ned’s 32,768-piece Byte-BPE vocabulary, guarantees pickle-free checkpoints (`ema.safetensors`), and exports standard Hugging Face bundles.',
+      'They built Ned’s vocabulary of 32,768 pieces and store its weights in a format that can’t run hidden code.',
   },
   {
     id: 'pyarrow-numpy',
@@ -238,17 +238,17 @@ export const GIANTS: GiantEntry[] = [
     year: '2006–2026',
     licence: 'Apache-2.0 / BSD-3-Clause',
     url: 'https://github.com/apache/arrow',
-    stages: ['Stage 1', 'Stage 2', 'Stage 3', 'Stage 4', 'Stage 5'],
+    stages: ['Stage 1', 'Stage 3', 'Stage 4', 'Stage 5'],
     whatItIs:
-      'Columnar Parquet I/O and fast numerical arrays for large-scale data pipelines.',
+      'Standard open tools for handling very large tables of data and numbers.',
     howNedUsesIt:
-      'Streams, filters, decontaminates, and packs tens of billions of tokens into deterministic `uint16` megashards with SHA-256 provenance manifests.',
+      'They read, filtered and packed the training text, with a fingerprint (SHA-256) for each pack.',
   },
 
   // ---- Post-Training, Alignment & RL ----
   {
     id: 'gemma3-qat',
-    name: 'Gemma 3 Quantization-Aware Training Recipe',
+    name: 'Gemma 3’s 4-bit training recipe',
     category: 'post-training',
     authorsOrOrg: 'Gemma Team, Google DeepMind',
     year: '2025',
@@ -256,13 +256,13 @@ export const GIANTS: GiantEntry[] = [
     url: 'https://arxiv.org/abs/2503.19786',
     stages: ['Stage 4', 'Stage 5', 'Stage 6', 'Stage 7'],
     whatItIs:
-      'Showed that running a brief QAT phase at the end of training—and keeping quantization awareness through post-training—eliminates most INT4 perplexity degradation.',
+      'Google’s report showing that a short spell of 4-bit practice near the end of training keeps most of a model’s quality.',
     howNedUsesIt:
-      'Directly inspired our final-1B INT4-g64 QAT activation in Stage 4 (including the 16.8M-parameter tied embedding table) carried all the way to release.',
+      'Ned practised in 4-bit form from the end of Stage 4 to the finish. Squeezing the word table too cost 7 points on the HumanEval coding test, so we left it at 16 bits.',
   },
   {
     id: 'hammer-masking',
-    name: 'Hammer: Function-Name Masking for On-Device Tool Calling',
+    name: 'Hammer (hiding tool names)',
     category: 'post-training',
     authorsOrOrg: 'Qiqiang Lin et al. (OPPO / CUHK)',
     year: '2024',
@@ -270,13 +270,13 @@ export const GIANTS: GiantEntry[] = [
     url: 'https://arxiv.org/abs/2410.04587',
     stages: ['Stage 5'],
     whatItIs:
-      'Replaces familiar function and parameter names with opaque random identifiers during SFT while keeping schema descriptions intact.',
+      'Hides the names of tools in training examples, so a model has to read each tool’s description instead of guessing from its name.',
     howNedUsesIt:
-      'Applied to 20.1% of Stage 5 SFT (30% of our Top-100 MCP slice) so Ned reads tool manuals on every turn instead of memorizing `get_weather`.',
+      'About 30% of our 25,000 examples on popular MCP servers were written this way. Stage 5 used 19,748 examples from that set.',
   },
   {
     id: 'olmo3-dolci',
-    name: 'OLMo 3 & Dolci Open Post-Training Pipeline',
+    name: 'OLMo 3, Dolma 3 and Dolci',
     category: 'post-training',
     authorsOrOrg: 'Allen Institute for AI (Ai2)',
     year: '2025',
@@ -284,9 +284,9 @@ export const GIANTS: GiantEntry[] = [
     url: 'https://arxiv.org/abs/2512.13961',
     stages: ['Stage 1', 'Stage 3', 'Stage 5', 'Stage 6'],
     whatItIs:
-      'Fully open end-to-end pretraining (Dolma 3) and staged SFT → preference → RLVR post-training blueprint with open decontamination and data recipes.',
+      'A fully open recipe for a language model, with its data (Dolma 3), its instruction training (Dolci) and its code all published.',
     howNedUsesIt:
-      'Provided both core open pretraining wings (Dolma 3 Mix, Longmino, CraneCode, CraneMath, Nemotron QA) and the SFT → SimPO → RLVR staging order.',
+      'About a third of Ned’s general reading came from Dolma 3. We also followed its order: worked examples, then answer pairs, then marked practice.',
   },
   {
     id: 'simpo',
@@ -298,9 +298,9 @@ export const GIANTS: GiantEntry[] = [
     url: 'https://arxiv.org/abs/2405.14734',
     stages: ['Stage 6'],
     whatItIs:
-      'Reference-free preference optimization using average log-probability per token as the implicit reward plus a target margin, avoiding verbosity bias and halving VRAM.',
+      'A simple way to teach a model from pairs of answers, one better than the other. It needs no second model and doesn’t reward long answers.',
     howNedUsesIt:
-      'Runs Stage 6 across 20k–30k contrast pairs on a single RTX 5090, sharpening clean abstention, schema purity, and concise `<think>` budgets.',
+      'It ran Stage 6, on 36,000 pairs covering tools, safety, code, maths and strict forms.',
   },
   {
     id: 'grpo-dr-grpo',
@@ -312,13 +312,13 @@ export const GIANTS: GiantEntry[] = [
     url: 'https://arxiv.org/abs/2503.20783',
     stages: ['Stage 7'],
     whatItIs:
-      'Critic-free group-relative policy optimization (GRPO), plus Dr. GRPO’s fix removing the token-length normalization bias that caused confused models to ramble.',
+      'GRPO has a model try the same task many times and learn from its better tries. Dr. GRPO fixes a flaw that rewarded rambling.',
     howNedUsesIt:
-      'Drives Stage 7’s 16-rollout verifiable multi-turn drills without a separate value network, keeping median `<think>` traces short and decisive.',
+      'Stage 7 used Dr. GRPO, with 16 tries at each task.',
   },
   {
     id: 'dapo',
-    name: 'DAPO (Clip-Higher & Zero-Variance Filtering)',
+    name: 'DAPO',
     category: 'post-training',
     authorsOrOrg: 'Qiying Yu et al. (ByteDance Seed & Tsinghua, 2025)',
     year: '2025',
@@ -326,23 +326,23 @@ export const GIANTS: GiantEntry[] = [
     url: 'https://arxiv.org/abs/2503.14476',
     stages: ['Stage 7'],
     whatItIs:
-      'Open-source RLVR stabilization techniques: asymmetric PPO clipping (`0.20 / 0.28`) to prevent entropy collapse and dynamic filtering of zero-variance prompt groups.',
+      'Two fixes that keep this kind of practice stable: a looser limit on improvements, and skipping tasks where every try scored the same.',
     howNedUsesIt:
-      'Stabilizes Stage 7’s multi-turn RLVR across 8 deterministic reward verifiers (MCP schema, JS/Python exec, IFBench, structured extract, policy tools, restraint, math).',
+      'Stage 7 used both.',
   },
   {
     id: 'constrained-decoding',
-    name: 'Grammar-Constrained Structured Generation (Outlines)',
+    name: 'Outlines (keeping to a set format)',
     category: 'post-training',
     authorsOrOrg: 'Brandon T. Willard & Rémi Louf (2023)',
     year: '2023',
     licence: 'arXiv · Apache-2.0',
     url: 'https://arxiv.org/abs/2307.09702',
-    stages: ['Stage 7', 'Browser & Local Serving'],
+    stages: ['Stage 7', 'In the browser'],
     whatItIs:
-      'Finite-state logit masking that guarantees generated tokens conform strictly to a declared grammar or JSON Schema.',
+      'A way to stop a model writing anything that breaks a set format.',
     howNedUsesIt:
-      'Leaves `<think>` and `<answer>` prose free while clamping `<tool_call>` logits (<0.5 ms/tok) in both Python and WebGPU so broken JSON is mechanically impossible.',
+      'While Ned writes a tool call, our code blocks words that would break its format. The rest of the answer is left free.',
   },
 
   // ---- Open Datasets & Evaluation Benchmarks ----
@@ -354,11 +354,11 @@ export const GIANTS: GiantEntry[] = [
     year: '2024–2026',
     licence: 'Apache-2.0',
     url: 'https://github.com/ShishirPatil/gorilla',
-    stages: ['Decontamination', 'Eval & Ten-Lantern Gate'],
+    stages: ['Testing'],
     whatItIs:
-      'The industry-standard Berkeley Function Calling Leaderboard covering AST single-turn calls, live schemas, irrelevance detection, and stateful multi-turn chains.',
+      'A widely used test of whether a model can make the right tool call.',
     howNedUsesIt:
-      'Strictly excluded via 13-gram decontamination from every training pack and wired directly into our Ten-Lantern Release Gate and public leaderboard.',
+      'It is one of our main tests. We removed its questions from Ned’s training data.',
   },
   {
     id: 'when2call',
@@ -368,11 +368,11 @@ export const GIANTS: GiantEntry[] = [
     year: '2025',
     licence: 'CC-BY-4.0',
     url: 'https://arxiv.org/abs/2504.18851',
-    stages: ['Decontamination', 'Eval & Leaderboard'],
+    stages: ['Testing'],
     whatItIs:
-      '3,652-item benchmark grading whether a model knows when to call a tool, ask for missing parameters, answer directly, or abstain.',
+      'A test of whether a model knows when to use a tool, ask for more detail, or say it can’t help.',
     howNedUsesIt:
-      'Primary restraint exam on our leaderboard (where Stage 1 Ned Kelly 100M already posts 45.6% full / 48.0% pilot vs LFM2.5-350M’s 29.9%) and strictly decontaminated.',
+      'It is our main test of restraint. The finished model scored 52% on 100 of its questions, down from a best of 63%. We removed its questions from the training data.',
   },
   {
     id: 'open-data-stewards',
@@ -382,11 +382,11 @@ export const GIANTS: GiantEntry[] = [
     year: '2023–2026',
     licence: 'ODC-By 1.0 / Apache-2.0 / CC BY-SA / Public Domain',
     url: 'https://huggingface.co/HuggingFaceTB',
-    stages: ['Stage 1', 'Stage 2', 'Stage 3', 'Stage 4', 'Stage 5'],
+    stages: ['Stage 1', 'Stage 3', 'Stage 4', 'Stage 5'],
     whatItIs:
-      'Openly licensed, commercially clean web, textbook, Wikipedia, StackExchange, public-domain book, and educational math/code corpora.',
+      'Large open collections of web pages, textbooks, Wikipedia, question-and-answer sites, old books and code.',
     howNedUsesIt:
-      'Form the audited backbone of Stages 1–4—every single item verified commercial-clean with full SPDX attribution in the table above.',
+      'They supplied much of the text Ned read in Stages 1, 3 and 4, and some of its later examples. Each licence is in the table above.',
   },
   {
     id: 'eval-suite-giants',
@@ -396,11 +396,11 @@ export const GIANTS: GiantEntry[] = [
     year: '2020–2026',
     licence: 'Apache-2.0 / MIT / CC-BY-4.0',
     url: 'https://github.com/Nothing-up/engine/tree/main/src/nothingup/eval',
-    stages: ['Decontamination', 'Eval & Leaderboard'],
+    stages: ['Testing'],
     whatItIs:
-      'Open-source deterministic evaluation suites spanning instruction following, long-context recall, code execution, grammar, science, safety, and multi-turn agent benchmarks.',
+      'Open tests of following instructions, reading long text, writing code, grammar and using tools over several turns.',
     howNedUsesIt:
-      'All 37+ industry benchmarks run through one unified, receipt-signed docking harness (`nothingup.eval.benchmarks.dock`) so Ned Kelly and 60+ outside models are graded identically.',
+      'Our own open code marks them all. The Testing tab shows how the finished model did.',
   },
 
   // ---- Runtime, Web & Sovereign Infrastructure ----
@@ -412,25 +412,25 @@ export const GIANTS: GiantEntry[] = [
     year: '2024–2026',
     licence: 'MIT',
     url: 'https://modelcontextprotocol.io/',
-    stages: ['Stage 1', 'Stage 3', 'Stage 5', 'Stage 6', 'Stage 7', 'Live Chat'],
+    stages: ['Stage 1', 'Stage 3', 'Stage 5', 'Stage 6', 'Stage 7', 'In the browser'],
     whatItIs:
-      'Open JSON-RPC protocol standardizing how models discover schemas, call tools, read resources, and interoperate safely with external software.',
+      'A common way for a model to find and use outside tools, such as a calendar or a database.',
     howNedUsesIt:
-      'Ned Kelly’s native tongue—from 34 official MCP repos in Stage 1 and 100 real-world servers in Stage 4 to live 8-round parallel tool calling in the browser chat drawer.',
+      'Ned was built around it. It read the official manuals in its general reading, then practised with MCP tools in Stages 5, 6 and 7.',
   },
   {
     id: 'webgpu-wllama',
-    name: 'WebGPU & wllama (`llama.cpp` WASM)',
+    name: 'WebGPU and wllama',
     category: 'runtime',
     authorsOrOrg: 'W3C GPU for the Web Group, Georgi Gerganov (`llama.cpp`) & ngxson (`wllama`)',
     year: '2023–2026',
     licence: 'W3C / MIT',
     url: 'https://github.com/ngxson/wllama',
-    stages: ['Browser Runtime'],
+    stages: ['In the browser'],
     whatItIs:
-      'Browser-native GPU compute shaders (WebGPU) and WebAssembly GGUF inference allowing real models to run completely offline inside a single tab.',
+      'WebGPU lets a web page use your graphics card. wllama runs small models inside a browser tab.',
     howNedUsesIt:
-      'Our custom WebGPU Gated DeltaNet + NoPE Q4 engine runs Ned Kelly inside a dedicated Web Worker with `CacheStorage`, while `wllama` powers optional offline page translation.',
+      'Our own WebGPU code runs Ned in the browser. wllama runs the site’s optional page translation.',
   },
   {
     id: 'postgres-sqlalchemy',
@@ -440,11 +440,11 @@ export const GIANTS: GiantEntry[] = [
     year: '1996–2026',
     licence: 'PostgreSQL / MIT / LGPL-3.0',
     url: 'https://www.postgresql.org/',
-    stages: ['Stage 1', 'Stage 2', 'Stage 3', 'Stage 4', 'Stage 5', 'Stage 6', 'Stage 7'],
+    stages: ['Stage 1', 'Stage 3', 'Stage 4', 'Stage 5', 'Stage 6', 'Stage 7'],
     whatItIs:
-      'The world’s most reliable open-source relational database paired with Python’s typed ORM, schema migration engine, and modern Postgres driver.',
+      'A dependable open database, with the Python tools we use to work with it.',
     howNedUsesIt:
-      'Enforces Charter v8 stages, hard spend caps, signed evaluation receipts, and every single `library.corpus_build_audit` provenance row displayed on this page.',
+      'It holds our training plans, test results and the record of where the general reading came from.',
   },
   {
     id: 'fastapi-python-tools',
@@ -454,11 +454,11 @@ export const GIANTS: GiantEntry[] = [
     year: '2018–2026',
     licence: 'MIT / Apache-2.0',
     url: 'https://fastapi.tiangolo.com/',
-    stages: ['Factory API & Engine'],
+    stages: ['The engine'],
     whatItIs:
-      'High-speed typed Python API framework, schema validation, async HTTP, and Rust-powered packaging and linting.',
+      'Open Python tools for building web services, checking data and tidying code.',
     howNedUsesIt:
-      'Powers `nothingup-engine`’s Factory API, strict OpenAPI contract generation, local loopback desktop daemon, and sub-second CI verification.',
+      'They run the engine behind the Factory.',
   },
   {
     id: 'astro-react-tauri',
@@ -468,24 +468,24 @@ export const GIANTS: GiantEntry[] = [
     year: '2015–2026',
     licence: 'MIT / Apache-2.0',
     url: 'https://astro.build/',
-    stages: ['Web Site & Factory Desktop/TUI'],
+    stages: ['The site and apps'],
     whatItIs:
-      'Islands-architecture web framework, interactive UI components, charting, Rust-backed cross-platform desktop shells, and terminal UIs.',
+      'Open tools for building websites, desktop apps and terminal apps.',
     howNedUsesIt:
-      'Delivers `nothingup.org`’s static-first pages, interactive Factory workbenches, macOS/Windows/Linux desktop app (`apps/desktop`), and terminal console (`apps/tui`).',
+      'They built this site, and the Factory’s desktop and terminal apps.',
   },
   {
     id: 'nvidia-openshell',
-    name: 'NVIDIA OpenShell Sandbox Posture',
+    name: 'NVIDIA OpenShell',
     category: 'runtime',
     authorsOrOrg: 'NVIDIA Open-Source Security Tooling',
     year: '2025–2026',
     licence: 'Apache-2.0',
     url: 'https://nothingup.org/factory/inference',
-    stages: ['Local Inference & Deployment'],
+    stages: ['Running it yourself'],
     whatItIs:
-      'Declarative air-gapped / least-privilege policy sandboxing for running local agentic models safely alongside host tools.',
+      'A way to limit what an AI agent can touch on a computer.',
     howNedUsesIt:
-      'Generated automatically by `/factory/inference` (`render_openshell_policy_yaml`) so anyone deploying Ned Kelly locally gets least-privilege tool isolation out of the box.',
+      'Our Inference page writes a policy file for it, so people can run local models with fewer permissions.',
   },
 ];

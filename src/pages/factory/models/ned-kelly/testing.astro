@@ -1,593 +1,190 @@
 ---
-// Ned Kelly 100M's testing & methodology page (/factory/models/ned-kelly/testing):
-// Plain-English explanation of what each benchmark tests, how we score Ned Kelly and outside models on the same
-// harness, live leaderboard comparisons from /api/fleet/leaderboard, scale/data context, and honest caveats.
+// Ned Kelly 100M's Testing tab (/factory/models/ned-kelly/testing), rebuilt 23 December 2026 on the finished Charter v12
+// model. Every Ned score is read from the Checkpoints record through data/ned-kelly-testing.ts; the island below adds the
+// live leaderboard, so no place on it is typed in by hand.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import Layout from '../../../../layouts/Layout.astro';
 import FactoryModes from '../../../../components/FactoryModes.astro';
 import ModelSubTabs from '../../../../components/ModelSubTabs.astro';
 import NedKellyTesting from '../../../../components/islands/NedKellyTesting';
+import { CHARTER_VERSION, FINAL } from '../../../../data/ned-kelly-spec';
+import { EVAL_DIR, evalFile, FALLS, GAINS, GROUPS, RIVAL_NAME, RIVAL_READ_AT, score, TALLY, TESTS } from '../../../../data/ned-kelly-testing';
+import '../../../../styles/ned-kelly-checkpoints.css';
+import '../../../../styles/ned-kelly-spec.css';
+import '../../../../styles/ned-kelly-testing.css';
+
+const entry = JSON.parse(readFileSync(join(process.cwd(), 'public/models/100m/entry.json'), 'utf8')) as { run: { step: string } };
+const browserStep = Number(entry.run.step.replace(/\D/g, ''));
+const step = FINAL.step.toLocaleString('en-AU');
+const read = (key: string) => {
+  const t = TESTS.find((x) => x.key === key);
+  if (!t) throw new Error(`no test called ${key}`);
+  return { ned: score(key, t.final), best: score(key, t.best.value), rival: score(key, t.rival) };
+};
+const w2c = read('when2call');
+const bfcl = read('bfcl');
+const moves = [
+  { title: 'What fell', from: 'Best', rows: FALLS.map((t) => ({ t, from: t.best.value, note: `best at ${t.best.tokens}` })), cls: 'nkc-drop' },
+  { title: 'What rose', from: 'Before', rows: GAINS.map((t) => ({ t, from: t.before, note: 'before instruction training' })), cls: 'nkc-gain' },
+];
+const code = [
+  ['Every evaluator', EVAL_DIR],
+  ['The list of tests', evalFile('benchmarks/registry.py')],
+  ['When2Call', evalFile('benchmarks/when2call.py')],
+  ['BFCL', evalFile('benchmarks/bfcl.py')],
+  ['Coding tests', evalFile('benchmarks/coding_suite.py')],
+  ['Safety tests', evalFile('benchmarks/aa_safety.py')],
+  ['Knowledge and reasoning tests', evalFile('benchmarks/industry_suite.py')],
+  ['The leak check', evalFile('heldout_leak.py')],
+];
 ---
 
 <Layout
   carved
-  title="Testing & Methodology — Ned Kelly 100M — Models — The Factory — Nothing Up"
-  description="How Nothing Up tests Ned Kelly 100M across all 37 industry standards on the exact same harness as 50+ outside models: Charter v10 Stage 3 4K boosted mid-train sweep (d4d37ec6@22048 EMA at 51.56B — 14W–4T–19L vs LFM2.5-350M-Instruct, When2Call 63% #1, BFCL 37.5%, HumanEval+ 11%)."
+  title="Testing — Ned Kelly 100M — Models — The Factory — Nothing Up"
+  description={`How the finished Ned Kelly 100M scored on ${TESTS.length} tests, next to ${RIVAL_NAME}, a model more than three times larger. Includes the scores that fell during training, how the tests are marked, and what they can't tell you.`}
 >
   <FactoryModes current="models" />
   <ModelSubTabs current="testing" />
-  <main id="main-content" class="e100-page">
-    <NedKellyTesting client:load />
+  <main id="main-content" class="nkc-page">
+    <div class="nkc-wrap">
+      <header class="nkc-hero">
+        <div class="nkc-eyebrow">Ned Kelly 100M · Testing · Charter v{CHARTER_VERSION} · Training finished</div>
+        <h1 class="nkc-h1">How Ned was tested, and how it did</h1>
+        <p class="nkc-lede">
+          We gave the finished model {TESTS.length} tests that other labs use, marked by our own open code. This page shows
+          every score, including the ones that fell during training. The main rival is Liquid AI’s {RIVAL_NAME}, a finished
+          model more than three times larger, scored on the same test bench.
+        </p>
+        <div class="nkc-kpis">
+          <div class="nkc-kpi"><div class="nkc-kpi-val">{TALLY.ahead} of {TALLY.compared}</div><div class="nkc-kpi-lbl">Tests where Ned leads the rival</div><div class="nkc-kpi-sub">Behind on {TALLY.behind}, level on {TALLY.level}</div></div>
+          <div class="nkc-kpi"><div class="nkc-kpi-val">{w2c.ned}</div><div class="nkc-kpi-lbl">Knowing when to use a tool</div><div class="nkc-kpi-sub">When2Call. The rival got {w2c.rival}. Ned’s best was {w2c.best}</div></div>
+          <div class="nkc-kpi"><div class="nkc-kpi-val">{bfcl.ned}</div><div class="nkc-kpi-lbl">Making one exact tool call</div><div class="nkc-kpi-sub">BFCL. The rival got {bfcl.rival}. Ned’s best was {bfcl.best}</div></div>
+          <div class="nkc-kpi"><div class="nkc-kpi-val">Step {step}</div><div class="nkc-kpi-lbl">The save we scored</div><div class="nkc-kpi-sub">The last one, after {FINAL.tokens_b.toFixed(1)}B tokens of training</div></div>
+        </div>
+      </header>
+
+      <section class="nkc-section" aria-labelledby="scores">
+        <div class="nkc-sec-head">
+          <span class="nkc-kicker">01 · Every score</span>
+          <h2 id="scores">The finished model, test by test</h2>
+          <p>
+            Higher is better on every test. “Best in training” is the highest score at any of the 15 checkpoints we kept. It’s
+            marked in orange where the finished model is at least five points lower. Green means Ned is ahead of the rival.
+          </p>
+        </div>
+        <div class="nkc-diff-table-wrap">
+          <table class="nkc-diff-table nks-stack nkl-table">
+            <thead><tr><th scope="col">Test</th><th scope="col" class="num">Ned, finished</th><th scope="col" class="num">Best in training</th><th scope="col" class="num">{RIVAL_NAME}</th></tr></thead>
+            {GROUPS.map((g) => (
+              <tbody>
+                <tr class="nkl-group"><th scope="rowgroup" colspan="4">{g.title}</th></tr>
+                {TESTS.filter((t) => t.group === g.key).map((t) => (
+                  <tr>
+                    <th scope="row">{t.about}<small>{t.name}</small></th>
+                    <td class="num" data-label="Ned, finished"><b class:list={[{ ahead: t.rival != null && t.final > t.rival + 0.0005 }]}>{score(t.key, t.final)}</b><small>{t.n.toLocaleString('en-AU')} questions</small></td>
+                    <td class="num" data-label="Best in training"><span class:list={[{ 'nkc-drop': t.fell }]}>{score(t.key, t.best.value)}</span><small>{t.best.value - t.final < 0.0005 ? 'the finished model' : `at ${t.best.tokens}`}</small></td>
+                    <td class="num" data-label={RIVAL_NAME}>{score(t.key, t.rival)}<small>{t.rival == null ? 'not tested' : t.rivalN == null ? 'count not recorded' : `${t.rivalN.toLocaleString('en-AU')} questions`}</small></td>
+                  </tr>
+                ))}
+              </tbody>
+            ))}
+          </table>
+        </div>
+        <p class="nks-note">
+          Rival scores were read from our leaderboard on {RIVAL_READ_AT}. ARC-AGI, a set of visual puzzles, isn’t listed
+          because the finished model hasn’t taken it.
+          {browserStep !== FINAL.step && ` The browser version runs an earlier save, step ${browserStep.toLocaleString('en-AU')}, so it may score a little differently.`}
+        </p>
+      </section>
+
+      <section class="nkc-section" aria-labelledby="moves">
+        <div class="nkc-sec-head">
+          <span class="nkc-kicker">02 · The trade</span>
+          <h2 id="moves">What training gave, and what it took</h2>
+          <p>
+            Ned read general text first, then trained on worked examples and marked practice. That second part made it better at
+            strict forms, safety, code and maths, and cost it some long reading. Tool calling peaked earlier, at 51.6B tokens,
+            and had already slipped before the worked examples began. These are the tests that moved by ten points or more.
+          </p>
+        </div>
+        <div class="nkl-moves">
+          {moves.map((m) => (
+            <div class="nkc-diff-table-wrap">
+              <table class="nkc-diff-table nks-scoretable">
+                <caption>{m.title}</caption>
+                <thead><tr><th scope="col">Test</th><th scope="col" class="num">{m.from}</th><th scope="col" class="num">Finished</th></tr></thead>
+                <tbody>
+                  {m.rows.map(({ t, from, note }) => (
+                    <tr>
+                      <th scope="row">{t.name}<small>{t.about}, {note}</small></th>
+                      <td class="num">{score(t.key, from)}</td>
+                      <td class={`num ${m.cls}`}>{score(t.key, t.final)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ))}
+        </div>
+        <p class="nks-note">
+          The two tables start from different places. “Best” is the highest of 15 readings, so luck makes it look a little high.
+          “Before” is the save at 65.0B tokens, where instruction training began.
+        </p>
+      </section>
+
+      <section class="nkc-section" aria-labelledby="ladder">
+        <div class="nkc-sec-head">
+          <span class="nkc-kicker">03 · Against everyone</span>
+          <h2 id="ladder">Where Ned places on the live leaderboard</h2>
+          <p>Pick a test to see Ned next to every outside model we’ve scored on it.</p>
+        </div>
+        <NedKellyTesting client:load />
+      </section>
+
+      <section class="nkc-section" aria-labelledby="method">
+        <div class="nkc-sec-head">
+          <span class="nkc-kicker">04 · Method</span>
+          <h2 id="method">How the tests are run</h2>
+        </div>
+        <dl class="nks-facts">
+          <div><dt>We run every model ourselves</dt><dd>No score is copied from another lab’s announcement. Ned and the outside models go through the same evaluators.</dd></div>
+          <div><dt>One save, fixed in advance</dt><dd>Every Ned score here is from step {step}, the end of the last stage. We didn’t pick the best save for each test.</dd></div>
+          <div><dt>Test questions kept out of training</dt><dd>Before the last three stages we searched their training data for questions from 38 test sets. That removed 3,465 examples, and a second search found none left.</dd></div>
+          <div><dt>Safety answers marked by a model</dt><dd>Another model, Qwen3-4B, judges the safety answers. It can make mistakes, and each of the five tests has only about 30 questions.</dd></div>
+        </dl>
+      </section>
+
+      <section class="nkc-section" aria-labelledby="limits">
+        <div class="nkc-sec-head">
+          <span class="nkc-kicker">05 · Limits</span>
+          <h2 id="limits">What these scores can’t tell you</h2>
+        </div>
+        <dl class="nks-facts">
+          <div><dt>Most tests are samples</dt><dd>Ned usually answered 30 to 100 questions. On 100 questions, chance alone can move a score by about ten points either way.</dd></div>
+          <div><dt>The When2Call lead needs a full run</dt><dd>Ned answered 100 questions and the rival 3,647, so the two aren’t a fair match yet. Another way of marking the same answers gives Ned 44%, and shows it reaching for a tool in 74% of the cases where it shouldn’t.</dd></div>
+          <div><dt>BFCL has a high floor</dt><dd>A model that never calls a tool still gets 16.7%, which is what the rival scored. Ned’s {bfcl.ned} is only a little above that.</dd></div>
+          <div><dt>It’s weak at facts and exact rules</dt><dd>Ned scored {read('simpleqa').ned} on recalling facts and {read('ifeval').ned} on obeying written rules, where the rival got {read('ifeval').rival}. Give it a tool to look things up.</dd></div>
+        </dl>
+      </section>
+
+      <section class="nkc-section" aria-labelledby="code">
+        <div class="nkc-sec-head">
+          <span class="nkc-kicker">06 · Check it</span>
+          <h2 id="code">Read the code that marks the tests</h2>
+          <p>The evaluators are open source.</p>
+        </div>
+        <ul class="nkl-code">
+          {code.map(([label, href]) => <li><a href={href} target="_blank" rel="noreferrer">{label} ↗</a></li>)}
+        </ul>
+        <div class="nks-doors">
+          <a class="nkc-btn-link primary" href="/leaderboard">Open the leaderboard</a>
+          <a class="nkc-btn-link" href="/factory/models/ned-kelly/checkpoints">See every checkpoint</a>
+          <a class="nkc-btn-link" href="/factory/models/ned-kelly/giants">What Ned learned from</a>
+          <a class="nkc-btn-link" href="/factory/models/ned-kelly">Spec and bake-off</a>
+        </div>
+      </section>
+    </div>
   </main>
 </Layout>
-
-<style is:global>
-  .e100-page {
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 32px 20px 88px;
-    color: #e8dcc4;
-    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  }
-  .e100-hero {
-    margin-bottom: 34px;
-    border-bottom: 1px solid rgba(201, 162, 74, 0.22);
-    padding-bottom: 26px;
-  }
-  .e100-eyebrow {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #c9a24a;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-  .nkt-h1 {
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: clamp(28px, 4vw, 40px);
-    line-height: 1.15;
-    font-weight: 600;
-    color: #fff8ec;
-    margin: 0 0 14px;
-  }
-  .nkt-lede {
-    font-size: 16px;
-    line-height: 1.65;
-    color: #cfc1a5;
-    max-width: 820px;
-    margin: 0 0 24px;
-  }
-  .nkt-lede a {
-    color: #e0bd6d;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  .nkt-kpis {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 12px;
-  }
-  .nkt-kpi {
-    background: rgba(255, 248, 236, 0.03);
-    border: 1px solid rgba(201, 162, 74, 0.24);
-    padding: 16px 18px;
-  }
-  .nkt-kpi-val {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 26px;
-    font-weight: 700;
-    color: #e5c372;
-    line-height: 1.15;
-    margin-bottom: 4px;
-  }
-  .nkt-kpi-lbl {
-    font-size: 13px;
-    font-weight: 600;
-    color: #fff8ec;
-    margin-bottom: 4px;
-  }
-  .nkt-kpi-sub {
-    font-size: 12px;
-    color: #a8987b;
-    line-height: 1.4;
-  }
-  .nkt-section {
-    margin-bottom: 44px;
-  }
-  .nkt-sec-head {
-    margin-bottom: 18px;
-  }
-  .nkt-kicker {
-    display: block;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 10.5px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: #c9a24a;
-    margin-bottom: 6px;
-  }
-  .nkt-sec-head h2 {
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: 24px;
-    font-weight: 600;
-    color: #fff8ec;
-    margin: 0 0 8px;
-  }
-  .nkt-sec-head p {
-    font-size: 14.5px;
-    line-height: 1.6;
-    color: #bfb196;
-    max-width: 820px;
-    margin: 0;
-  }
-  .nkt-sec-head code,
-  .nkt-card code,
-  .nkt-caveat code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.88em;
-    color: #e5c372;
-    background: rgba(201, 162, 74, 0.1);
-    padding: 1px 5px;
-  }
-  .nkt-table-wrap {
-    overflow-x: auto;
-    border: 1px solid rgba(201, 162, 74, 0.22);
-    background: rgba(16, 14, 11, 0.72);
-  }
-  .nkt-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13.5px;
-  }
-  .nkt-table th {
-    text-align: left;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: #c9a24a;
-    padding: 11px 12px;
-    border-bottom: 1px solid rgba(201, 162, 74, 0.25);
-    background: rgba(201, 162, 74, 0.06);
-    white-space: nowrap;
-  }
-  .nkt-table td {
-    padding: 11px 12px;
-    border-bottom: 1px solid rgba(201, 162, 74, 0.12);
-    vertical-align: top;
-    color: #e3d6bc;
-  }
-  .nkt-table tr:last-child td {
-    border-bottom: none;
-  }
-  .nkt-td-title {
-    font-weight: 600;
-    color: #fff8ec;
-  }
-  .nkt-td-sub {
-    font-size: 12px;
-    color: #9e8e72;
-    margin-top: 2px;
-  }
-  .nkt-num {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    white-space: nowrap;
-  }
-  .nkt-col-hi {
-    background: rgba(201, 162, 74, 0.09);
-    color: #fff8ec !important;
-    font-weight: 600;
-  }
-  .nkt-row-hi td {
-    background: rgba(201, 162, 74, 0.11);
-    color: #fff8ec;
-  }
-  .nkt-muted {
-    color: #9b8c71 !important;
-  }
-  .nkt-target {
-    color: #9dd4a5 !important;
-  }
-  .nkt-footnote {
-    margin-top: 10px;
-    font-size: 12.5px;
-    color: #9e8e72;
-  }
-  .nkt-bench-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 14px;
-  }
-  .nkt-pill {
-    cursor: pointer;
-    padding: 7px 14px;
-    font-size: 13px;
-    font-weight: 600;
-    border: 1px solid rgba(201, 162, 74, 0.28);
-    background: rgba(255, 248, 236, 0.03);
-    color: #c6b79a;
-    transition: all 0.15s ease;
-  }
-  .nkt-pill:hover {
-    color: #fff8ec;
-    border-color: rgba(201, 162, 74, 0.6);
-  }
-  .nkt-pill.active {
-    color: #100e0b;
-    background: #c9a24a;
-    border-color: #c9a24a;
-  }
-  .nkt-bench-card {
-    border: 1px solid rgba(201, 162, 74, 0.25);
-    background: rgba(16, 14, 11, 0.78);
-    padding: 22px;
-  }
-  .nkt-bench-top {
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    flex-wrap: wrap;
-    margin-bottom: 16px;
-  }
-  .nkt-bench-top > div:first-child {
-    flex: 1 1 520px;
-  }
-  .nkt-bench-kicker {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #c9a24a;
-    margin-bottom: 6px;
-  }
-  .nkt-bench-title {
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: 21px;
-    color: #fff8ec;
-    margin: 0 0 8px;
-  }
-  .nkt-bench-what {
-    font-size: 14.5px;
-    line-height: 1.6;
-    color: #d6c8ad;
-    margin: 0 0 10px;
-  }
-  .nkt-bench-spec {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 11.5px;
-    color: #9e8e72;
-  }
-  .nkt-bench-badge-col {
-    display: flex;
-    gap: 10px;
-    align-items: flex-start;
-  }
-  .nkt-rank-box {
-    border: 1px solid rgba(201, 162, 74, 0.35);
-    background: rgba(201, 162, 74, 0.08);
-    padding: 12px 16px;
-    text-align: center;
-    min-width: 118px;
-  }
-  .nkt-rank-val {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 20px;
-    font-weight: 700;
-    color: #f0cf82;
-  }
-  .nkt-rank-lbl {
-    font-size: 11px;
-    color: #baa98a;
-    margin-top: 3px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-  }
-  .nkt-bench-note {
-    background: rgba(201, 162, 74, 0.08);
-    border-left: 3px solid #c9a24a;
-    padding: 11px 14px;
-    font-size: 13.5px;
-    line-height: 1.55;
-    color: #e6d8be;
-    margin-bottom: 18px;
-  }
-  .nkt-ladder-controls {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 12px;
-  }
-  .nkt-filter-group {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-  .nkt-fbtn {
-    cursor: pointer;
-    padding: 5px 11px;
-    font-size: 12px;
-    border: 1px solid rgba(201, 162, 74, 0.25);
-    background: transparent;
-    color: #b7a78b;
-  }
-  .nkt-fbtn.active {
-    color: #fff8ec;
-    border-color: #c9a24a;
-    background: rgba(201, 162, 74, 0.16);
-  }
-  .nkt-live-tag {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 11px;
-    color: #9e8e72;
-  }
-  .nkt-ladder {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    max-height: 440px;
-    overflow-y: auto;
-    padding-right: 4px;
-  }
-  .nkt-lrow {
-    display: grid;
-    grid-template-columns: 42px minmax(190px, 270px) 1fr 72px;
-    align-items: center;
-    gap: 10px;
-    padding: 7px 10px;
-    border: 1px solid rgba(201, 162, 74, 0.1);
-    background: rgba(255, 248, 236, 0.02);
-  }
-  .nkt-lrow.is-ned {
-    border-color: #c9a24a;
-    background: rgba(201, 162, 74, 0.15);
-  }
-  .nkt-lrank {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 12px;
-    color: #a8987b;
-  }
-  .nkt-lrow.is-ned .nkt-lrank {
-    color: #f0cf82;
-    font-weight: 700;
-  }
-  .nkt-lmodel {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-  }
-  .nkt-lname {
-    font-size: 13px;
-    font-weight: 600;
-    color: #fff8ec;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .nkt-lmeta {
-    font-size: 11px;
-    color: #9d8d71;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .nkt-lbar-wrap {
-    height: 10px;
-    background: rgba(255, 248, 236, 0.06);
-    overflow: hidden;
-  }
-  .nkt-lbar {
-    height: 100%;
-    background: rgba(186, 168, 134, 0.45);
-  }
-  .nkt-lrow.is-ned .nkt-lbar {
-    background: #c9a24a;
-  }
-  .nkt-lval {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 12.5px;
-    text-align: right;
-    color: #e8dcc4;
-  }
-  .nkt-lrow.is-ned .nkt-lval {
-    color: #fff8ec;
-    font-weight: 700;
-  }
-  .nkt-grid-2 {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 14px;
-  }
-  .nkt-card {
-    border: 1px solid rgba(201, 162, 74, 0.22);
-    background: rgba(16, 14, 11, 0.72);
-    padding: 18px 20px;
-  }
-  .nkt-card h3 {
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: 17px;
-    color: #fff8ec;
-    margin: 0 0 8px;
-  }
-  .nkt-card p {
-    font-size: 13.5px;
-    line-height: 1.6;
-    color: #cbbe9f;
-    margin: 0;
-  }
-  .nkt-caveats {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .nkt-caveat {
-    border: 1px solid rgba(201, 162, 74, 0.24);
-    border-left: 3px solid #b57b45;
-    background: rgba(181, 123, 69, 0.06);
-    padding: 14px 18px;
-  }
-  .nkt-caveat-tag {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 11.5px;
-    font-weight: 600;
-    color: #e2a76f;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-bottom: 6px;
-  }
-  .nkt-caveat p {
-    font-size: 13.5px;
-    line-height: 1.6;
-    color: #d7c9ae;
-    margin: 0;
-  }
-  .nkt-footer-band {
-    border-top: 1px solid rgba(201, 162, 74, 0.22);
-    padding-top: 28px;
-  }
-  .nkt-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-  .nkt-link-btn {
-    display: inline-flex;
-    align-items: center;
-    padding: 10px 16px;
-    font-size: 13.5px;
-    font-weight: 600;
-    text-decoration: none;
-    border: 1px solid rgba(201, 162, 74, 0.35);
-    color: #e8dcc4;
-    background: rgba(255, 248, 236, 0.03);
-    transition: all 0.15s ease;
-  }
-  .nkt-link-btn:hover {
-    border-color: #c9a24a;
-    background: rgba(201, 162, 74, 0.12);
-    color: #fff8ec;
-  }
-  .nkt-link-btn.primary {
-    background: #c9a24a;
-    color: #100e0b;
-    border-color: #c9a24a;
-  }
-  .nkt-link-btn.primary:hover {
-    background: #dcb760;
-    color: #100e0b;
-  }
-  .nkt-matrix-scroll {
-    max-height: 520px;
-    overflow-y: auto;
-  }
-  .nkt-matrix-table thead th {
-    position: sticky;
-    top: 0;
-    z-index: 2;
-    background: #17140f;
-  }
-  .nkt-click-row {
-    cursor: pointer;
-    transition: background 0.12s ease;
-  }
-  .nkt-click-row:hover td {
-    background: rgba(201, 162, 74, 0.08);
-  }
-  .nkt-click-row.is-selected td {
-    background: rgba(201, 162, 74, 0.16);
-  }
-  .nkt-pub-tag {
-    display: inline-block;
-    margin-left: 6px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 10px;
-    font-weight: 500;
-    color: #b7a78b;
-    border: 1px solid rgba(201, 162, 74, 0.22);
-    padding: 1px 5px;
-    vertical-align: middle;
-  }
-  .nkt-ned-cell {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .nkt-score-strong {
-    color: #f0cf82;
-    font-weight: 700;
-  }
-  .nkt-rank-pill {
-    display: inline-block;
-    width: fit-content;
-    font-size: 10.5px;
-    color: #100e0b;
-    background: #c9a24a;
-    padding: 1px 6px;
-    font-weight: 700;
-  }
-  .nkt-queued-pill {
-    display: inline-block;
-    font-size: 11px;
-    color: #9e8e72;
-    border: 1px dashed rgba(201, 162, 74, 0.28);
-    padding: 2px 7px;
-  }
-  .nkt-gh-link {
-    color: #e0bd6d;
-    text-decoration: none;
-    border-bottom: 1px solid rgba(201, 162, 74, 0.35);
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 12px;
-  }
-  .nkt-gh-link:hover {
-    color: #fff8ec;
-    border-bottom-color: #c9a24a;
-  }
-  .nkt-gh-box {
-    margin-top: 18px;
-    border: 1px solid rgba(201, 162, 74, 0.28);
-    background: rgba(201, 162, 74, 0.05);
-    padding: 18px 20px;
-  }
-  .nkt-gh-box-head p {
-    margin: 4px 0 14px;
-    font-size: 13.5px;
-    color: #d6c8ad;
-  }
-  .nkt-gh-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 8px;
-  }
-  .nkt-gh-chip {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 12px;
-    border: 1px solid rgba(201, 162, 74, 0.22);
-    background: rgba(16, 14, 11, 0.72);
-    color: #e5d7bd;
-    text-decoration: none;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 11.5px;
-    transition: all 0.14s ease;
-  }
-  .nkt-gh-chip:hover {
-    border-color: #c9a24a;
-    background: rgba(201, 162, 74, 0.14);
-    color: #fff8ec;
-  }
-  @media (max-width: 680px) {
-    .nkt-lrow {
-      grid-template-columns: 34px 1fr 64px;
-    }
-    .nkt-lbar-wrap {
-      display: none;
-    }
-  }
-</style>

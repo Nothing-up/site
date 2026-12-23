@@ -119,6 +119,9 @@ main .readbar a.inline-flex:hover { color: var(--accent); }
   overscroll-behavior: contain;
 }
 .readingpane.expanded:focus:not(:focus-visible) { outline: none; }
+/* the full page has to lie over the site's header: the page body is a layer of its own (its view-transition name makes
+   it one), so the pane's own z-index cannot lift it past the header; lift the body while any reader pane is open */
+#pagebody:has(.readingpane.expanded) { position: relative; z-index: 30; }
 
 /* ---- every pane's: the part or page picker in the bar, the wait, and the turn of the page (27 November: moved
    from first-cards.css, where only the book's own reader had them, so a Library book wears them too) ---- */
