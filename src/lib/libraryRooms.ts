@@ -75,6 +75,27 @@ export interface RoomBook {
 export interface BooksPayload {
   total: number; offset: number; limit: number; sort: string; order: 'asc' | 'desc'; books: RoomBook[]; facets: Facets;
 }
+/** a row from GET /api/library/search */
+export interface SearchBook {
+  id: string;
+  title: string;
+  author: string;
+  source: string;
+  source_name: string;
+  licence: string;
+  licence_group: LicenceGroup;
+  read: boolean;
+  wing: { key: string; name: string };
+  room: { key: string; name: string };
+}
+export interface SearchPayload {
+  q: string;
+  total: number;
+  total_capped: boolean;
+  offset: number;
+  limit: number;
+  books: SearchBook[];
+}
 
 export const LICENCE_ORDER: LicenceGroup[] = ['free', 'credit', 'noncommercial', 'unrecorded'];
 export const LICENCE_NOTE: Record<LicenceGroup, string> = {

@@ -1,7 +1,7 @@
 // The Library's front page, wing page and tabs after the 23 December audit: the server's HTML carries the wings, a failed
 // read keeps the page and can be asked again, and the search opens a room.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { renderToString } from 'react-dom/server';
 import LibraryHome from '@/components/islands/LibraryHome';
 import LibraryWingRooms from '@/components/islands/LibraryWingRooms';
@@ -60,17 +60,162 @@ describe('the footer', () => {
 });
 
 describe('search from the front page', () => {
-  it('sends the words to the chosen room, and offers no empty room', () => {
-    vi.stubGlobal('fetch', vi.fn(async () => answer(copy.tree)));
+  it('queries /api/library/search across every wing and clears results cleanly', async () => {
+    const fetch = vi.fn(async (url: RequestInfo | URL) => {
+      const s = String(url);
+      if (s.includes('/api/library/tree')) return answer(copy.tree);
+      if (s.includes('/api/library/search')) {
+        return answer({
+          q: 'dickens',
+          total: 2,
+          total_capped: false,
+          offset: 0,
+          limit: 50,
+          books: [
+            {
+              id: 'pg-1400',
+              title: 'Great Expectations',
+              author: 'Charles Dickens',
+              source: 'gutenberg',
+              source_name: 'Project Gutenberg',
+              licence: 'Public domain',
+              licence_group: 'free',
+              read: true,
+              wing: { key: 'english', name: 'English' },
+              room: { key: 'literature', name: 'Literature' },
+            },
+            {
+              id: 'cat-99',
+              title: 'Dickens Notes',
+              author: '',
+              source: 'notes',
+              source_name: 'Library Notes',
+              licence: 'Unrecorded',
+              licence_group: 'unrecorded',
+              read: false,
+              wing: { key: 'knowledge', name: 'Knowledge' },
+              room: { key: 'history', name: 'History' },
+            },
+          ],
+        });
+      }
+      return answer({ detail: 'Not Found' }, 404);
+    });
+    vi.stubGlobal('fetch', fetch);
+    history.replaceState(null, '', '/library');
     render(<LibraryHome initial={copy} />);
     const form = screen.getByRole('search', { name: 'Search the Library' });
-    expect(form.getAttribute('action')).toBe('/library/english/literature');
-    expect(screen.getByLabelText('Title or author').getAttribute('name')).toBe('q');
-    const pick = screen.getByLabelText('In this room') as HTMLSelectElement;
-    fireEvent.change(pick, { target: { value: 'knowledge/history' } });
-    expect(form.getAttribute('action')).toBe('/library/knowledge/history');
-    const stocked = copy.tree.wings.flatMap((w) => w.rooms).filter((r) => r.documents).length;
-    expect(pick.options).toHaveLength(stocked);
+    expect(form.getAttribute('action')).toBe('/library');
+    expect(screen.queryByLabelText('In this room')).toBeNull();
+    const input = screen.getByLabelText('Title or author') as HTMLInputElement;
+    expect(input.getAttribute('name')).toBe('q');
+    expect(input.getAttribute('placeholder')).toBe('Title or author across every wing');
+
+    fireEvent.change(input, { target: { value: 'dickens' } });
+    fireEvent.submit(form);
+
+    const results = await screen.findByRole('region', { name: 'Search results' });
+    await waitFor(() => expect(within(results).getByText('2 books')).toBeTruthy());
+    const searchCall = fetch.mock.calls.find(([u]) => String(u).includes('/api/library/search'));
+    expect(String(searchCall?.[0])).toBe('/api/library/search?q=dickens&limit=50&offset=0');
+
+    const table = within(results).getByRole('table');
+    expect(within(table).getByRole('link', { name: 'Great Expectations' }).getAttribute('href'))
+      .toBe('/library/english/literature?book=pg-1400');
+    expect(within(table).getByRole('link', { name: 'Read Great Expectations' }).getAttribute('href'))
+      .toBe('/library/english/literature?book=pg-1400');
+    expect(within(table).getByRole('link', { name: 'English · Literature' }).getAttribute('href'))
+      .toBe('/library/english/literature');
+    expect(within(table).getByRole('link', { name: 'Project Gutenberg' }).getAttribute('href'))
+      .toBe('/library/sources/gutenberg');
+    expect(within(table).getByRole('link', { name: 'Dickens Notes' }).getAttribute('href'))
+      .toBe('/library/knowledge/history?q=Dickens%20Notes');
+    expect(within(table).getByText('not recorded')).toBeTruthy();
+    expect(within(table).getByText('not readable')).toBeTruthy();
+    expect(location.search).toBe('?q=dickens');
+
+    // Wing cards remain visible below the results
+    expect(screen.getByRole('link', { name: 'English' })).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
+    expect(screen.queryByRole('region', { name: 'Search results' })).toBeNull();
+    expect(input.value).toBe('');
+    expect(location.search).toBe('');
+  });
+
+  it('shows a plus sign and narrowing hint when total_capped is true', async () => {
+    const fetch = vi.fn(async (url: RequestInfo | URL) => {
+      if (String(url).includes('/api/library/tree')) return answer(copy.tree);
+      return answer({
+        q: 'the',
+        total: 1000,
+        total_capped: true,
+        offset: 0,
+        limit: 50,
+        books: [
+          {
+            id: 'pg-1',
+            title: 'The Example',
+            author: 'Anon',
+            source: 'gutenberg',
+            source_name: 'Project Gutenberg',
+            licence: 'Public domain',
+            licence_group: 'free',
+            read: true,
+            wing: { key: 'english', name: 'English' },
+            room: { key: 'literature', name: 'Literature' },
+          },
+        ],
+      });
+    });
+    vi.stubGlobal('fetch', fetch);
+    history.replaceState(null, '', '/library');
+    render(<LibraryHome initial={copy} />);
+    fireEvent.change(screen.getByLabelText('Title or author'), { target: { value: 'the' } });
+    fireEvent.submit(screen.getByRole('search', { name: 'Search the Library' }));
+
+    const results = await screen.findByRole('region', { name: 'Search results' });
+    await waitFor(() => expect(within(results).getByText('1,000+ books')).toBeTruthy());
+    expect(within(results).getByText(/add another word to narrow it down/i)).toBeTruthy();
+    expect(within(results).getByText('1–1 of 1,000+')).toBeTruthy();
+  });
+
+  it('displays 400 and 503 detail messages directly from the API', async () => {
+    const detail400 = 'Search must contain at least one letter or digit.';
+    const detail503 = 'Search took too long and was stopped. Try a more specific phrase.';
+    const fetch = vi.fn(async (url: RequestInfo | URL) => {
+      const s = String(url);
+      if (s.includes('/api/library/tree')) return answer(copy.tree);
+      if (s.includes('q=%3F%3F%3F')) return answer({ detail: detail400 }, 400);
+      return answer({ detail: detail503 }, 503);
+    });
+    vi.stubGlobal('fetch', fetch);
+    history.replaceState(null, '', '/library');
+    render(<LibraryHome initial={copy} />);
+    const input = screen.getByLabelText('Title or author');
+    const form = screen.getByRole('search', { name: 'Search the Library' });
+
+    fireEvent.change(input, { target: { value: '???' } });
+    fireEvent.submit(form);
+    const alert400 = await screen.findByRole('alert');
+    expect(alert400.textContent).toContain(detail400);
+    expect(within(alert400).queryByRole('button', { name: 'Retry' })).toBeNull();
+
+    fireEvent.change(input, { target: { value: 'broad' } });
+    fireEvent.submit(form);
+    await waitFor(() => {
+      const alert503 = screen.getByRole('alert');
+      expect(alert503.textContent).toContain(detail503);
+      expect(within(alert503).getByRole('button', { name: 'Retry' })).toBeTruthy();
+    });
+  });
+
+  it('renders cleanly on the server without window access and reads ?q= safely', () => {
+    const html = renderToString(<LibraryHome initial={copy} />);
+    expect(html).toContain('action="/library"');
+    expect(html).toContain('placeholder="Title or author across every wing"');
+    expect(html).not.toContain('In this room');
+    expect(html).not.toContain('lr-find-results');
   });
 });
 

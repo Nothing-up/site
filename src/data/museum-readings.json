@@ -33,5 +33,40 @@
     "author": "L. Frank Baum",
     "kind": "companion",
     "about": "This is the book the film was made from, not the film's script."
+  },
+  "magellan-elcano-circumnavigation": {
+    "id": "pg74723",
+    "title": "The First Voyage Round the World, by Magellan",
+    "author": "Antonio Pigafetta",
+    "kind": "companion",
+    "about": "Pigafetta sailed with Magellan and survived the voyage; this is Lord Stanley of Alderley's 1874 Hakluyt Society edition of his narrative and related accounts."
+  },
+  "newton-papers": {
+    "id": "pg33504",
+    "title": "Opticks",
+    "author": "Isaac Newton",
+    "kind": "companion",
+    "about": "This is Newton's published treatise on light and colour (the fourth edition of 1730), not his working manuscripts."
+  },
+  "irish-folklore-commission": {
+    "id": "pg60782",
+    "title": "Beside the Fire: A Collection of Irish Gaelic Folk Stories",
+    "author": "Douglas Hyde",
+    "kind": "companion",
+    "about": "An earlier collection of Irish oral tales gathered in the 1890s, before the Irish Folklore Commission began its work in 1935."
+  },
+  "silver-men": {
+    "id": "pg41807",
+    "title": "The Panama Canal",
+    "author": "Frederic J. Haskin",
+    "kind": "companion",
+    "about": "A 1913 contemporary account of building the canal, written from the American engineering perspective rather than the West Indian workers' own records."
+  },
+  "wittgenstein-nachlass": {
+    "id": "pg5740",
+    "title": "Tractatus Logico-Philosophicus",
+    "author": "Ludwig Wittgenstein",
+    "kind": "companion",
+    "about": "This is the one philosophical book Wittgenstein published in his lifetime (C. K. Ogden's 1922 English translation with Bertrand Russell's introduction), not the unpublished notebooks of the Nachlass."
   }
 }
