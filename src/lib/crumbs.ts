@@ -851,16 +851,18 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
     }
     if (b === 'bouts') {
       const BOUTS: [string, string, string][] = [
-        ['liquid-ai', 'Bout #1 · Liquid AI LFM2.5-350M', 'Main Event · 4W–1L'],
-        ['meta-mobilellm', 'Bout #2 · Meta MobileLLM-R1', 'Co-Main · 4W–1L (360M)'],
-        ['google-gemma', 'Bout #3 · Google Gemma-3-270M', 'Co-Main · 2W–1L'],
+        ['liquid-ai', 'Bout #1 · Liquid AI LFM2.5-350M', 'Main Event · 1W–2T–2L'],
+        ['meta-mobilellm', 'Bout #2 · Meta MobileLLM-R1', 'Co-Main · 4W–1L (360M & 140M)'],
+        ['google-gemma', 'Bout #3 · Google Gemma-3-270M', 'Flagship · 2W–3L (Tool) / 5W–0L (Inst)'],
         ['alibaba-mnn', 'Bout #4 · Alibaba MNN-Pocket-0.3B', 'Featured · 5W–0L'],
-        ['tii-falcon', 'Bout #5 · TII Falcon-H1-Tiny-90M', 'Featured · 2W–3L'],
-        ['huggingface-smollm2', 'Bout #6 · SmolLM2-135M', 'Featured · 5W–0L'],
+        ['tii-falcon', 'Bout #5 · TII Falcon-H1-Tiny-90M', 'Featured · 4W–1L (Tool)'],
+        ['huggingface-smollm2', 'Bout #6 · SmolLM2-135M', 'Featured · 4W–1T–0L'],
         ['ibm-granite', 'Bout #7 · IBM Granite-4.0-350M', 'Title Eliminator · 1W–4L'],
+        ['multiverse-littlelamb', 'Bout #8 · Multiverse LittleLamb', 'Featured · 3W–2L'],
+        ['allenai-olmicro', 'Bout #9 · AllenAI Olmicro-275M', 'Featured · 4W–1L (Base)'],
       ];
       const fightCardMenu: MenuItem[] = [
-        { label: 'All 7 Bouts · Fight Card', href: '/leaderboard#fight-card', group: 'Harbour Bouts' },
+        { label: `All ${BOUTS.length} Bouts · Fight Card`, href: '/leaderboard#fight-card', group: 'Harbour Bouts' },
         ...BOUTS.map(([slug, label, note]) => ({ label, href: `/leaderboard/bouts/${slug}`, note })),
       ];
       out.push({ label: 'Fight Card', href: '/leaderboard#fight-card', menu: fightCardMenu });

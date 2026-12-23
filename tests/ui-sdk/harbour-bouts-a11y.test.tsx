@@ -70,8 +70,9 @@ describe('HarbourBouts WAI-ARIA tabs and image sizing', () => {
   });
 });
 
-describe('BoutChronicle sports journalism pages (all 7 bouts)', () => {
+describe('BoutChronicle sports journalism pages (all 9 bouts)', () => {
   it('provides a complete chronicle with odds, dual fighter dossiers, and 5 blow-by-blow rounds for every bout', () => {
+    expect(HARBOUR_BOUTS).toHaveLength(9);
     expect(Object.keys(BOUT_CHRONICLES)).toHaveLength(HARBOUR_BOUTS.length);
     for (const bout of HARBOUR_BOUTS) {
       const c = getBoutChronicle(bout.slug);
@@ -85,7 +86,7 @@ describe('BoutChronicle sports journalism pages (all 7 bouts)', () => {
     }
   });
 
-  it('renders every bout page with headline, odds section, fighter dossiers, 5 rounds, and 7-bout nav', () => {
+  it('renders every bout page with headline, odds section, fighter dossiers, 5 rounds, and 9-bout nav', () => {
     for (const bout of HARBOUR_BOUTS) {
       const { container } = render(<BoutChronicle slug={bout.slug} />);
       const c = getBoutChronicle(bout.slug);

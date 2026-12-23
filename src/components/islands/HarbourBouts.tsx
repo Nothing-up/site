@@ -153,7 +153,7 @@ function HarbourBoutsInner({
         </dl>
       </header>
 
-      {/* Professional Career Fight Ledger (accessible 7-tab selector) */}
+      {/* Professional Career Fight Ledger (accessible tab selector) */}
       <div className="hb-ledger-wrap">
         <div className="hb-ledger-head" aria-hidden="true">
           <span>Bout</span>
@@ -211,10 +211,10 @@ function HarbourBoutsInner({
         </div>
       </div>
 
-      {/* Direct Links to All 7 Full Sports-Journalism Fight Chronicles */}
+      {/* Direct Links to All Full Sports-Journalism Fight Chronicles */}
       <nav className="hb-chronicles-strip" aria-label="Full ringside fight chronicles">
         <div className="hb-chronicles-head">
-          <span className="hb-kicker">Ringside Features · All 7 Individual Fight Pages</span>
+          <span className="hb-kicker">Ringside Features · All {HARBOUR_BOUTS.length} Individual Fight Pages</span>
           <span className="hb-chronicles-note">History, pre-fight odds, scouting traits &amp; blow-by-blow reports</span>
         </div>
         <div className="hb-chronicles-links">

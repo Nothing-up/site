@@ -28,12 +28,12 @@ export const GROUPS: { key: Group; title: string }[] = [
 // answered (null where none was recorded), evaluator file under eval/
 type Raw = [string, Group, string, string, number, number | null, number | null, string];
 const RAW: Raw[] = [
-  ['when2call', 'tools', 'When2Call', 'Knowing when to use a tool, ask, or say no', 100, 0.2989, 3647, 'benchmarks/when2call.py'],
-  ['bfcl', 'tools', 'BFCL', 'Making one exact tool call', 96, 0.1667, null, 'benchmarks/bfcl.py'],
-  ['bfcl_v4', 'tools', 'BFCL v4', 'Harder tool calls, over several turns', 440, 0.0556, 90, 'benchmarks/bfcl_v4.py'],
+  ['when2call', 'tools', 'When2Call', 'Knowing when to use a tool, ask, or say no', 3652, 0.2989, 3647, 'benchmarks/when2call.py'],
+  ['bfcl', 'tools', 'BFCL', 'Making one exact tool call', 300, 0.6567, 300, 'benchmarks/bfcl.py'],
+  ['bfcl_v4', 'tools', 'BFCL v4', 'Harder tool calls, over several turns', 240, 0.2556, 240, 'benchmarks/bfcl_v4.py'],
   ['livemcpbench', 'tools', 'LiveMCPBench', 'Picking the right tool from many MCP servers', 95, 0.2, 95, 'benchmarks/livemcpbench.py'],
 
-  ['jsonschemabench', 'rules', 'JSONSchemaBench', 'Filling in a strict form correctly', 30, 0.6, 30, 'benchmarks/jsonschemabench.py'],
+  ['jsonschemabench', 'rules', 'JSONSchemaBench', 'Filling in a strict form correctly', 60, 0.55, 60, 'benchmarks/jsonschemabench.py'],
   ['ifeval', 'rules', 'IFEval', 'Obeying rules such as word counts and bullet limits', 100, 0.6821, 541, 'evaluators/ifeval.py'],
   ['ifbench', 'rules', 'IFBench', 'Obeying less familiar rules', 100, 0.3833, 300, 'benchmarks/ifbench.py'],
 
@@ -65,7 +65,7 @@ const RAW: Raw[] = [
   ['blimp', 'read', 'BLiMP', 'Telling good grammar from bad', 1340, 0.7587, 67000, 'benchmarks/blimp.py'],
 
   ['mmlu', 'know', 'MMLU', 'General knowledge (guessing scores 25%)', 100, 0.26, 250, 'benchmarks/industry_suite.py'],
-  ['mmlu_pro', 'know', 'MMLU-Pro', 'Harder general knowledge (guessing scores about 10%)', 100, null, null, 'benchmarks/mmlu_pro.py'],
+  ['mmlu_pro', 'know', 'MMLU-Pro', 'Harder general knowledge (guessing scores about 10%)', 100, 0.2, 100, 'benchmarks/mmlu_pro.py'],
   ['sciq', 'know', 'SciQ', 'Science exam questions', 100, 0.844, 250, 'benchmarks/industry_suite.py'],
   ['openbookqa', 'know', 'OpenBookQA', 'Basic science plus common sense', 100, 0.352, 250, 'benchmarks/industry_suite.py'],
   ['boolq', 'know', 'BoolQ', 'Yes or no questions about a passage', 100, 0.62, 250, 'benchmarks/industry_suite.py'],

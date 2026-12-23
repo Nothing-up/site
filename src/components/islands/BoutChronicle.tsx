@@ -140,7 +140,7 @@ function BoutChronicleInner({
       {/* Top Fight-Bill Ticker */}
       <div className="bc-topbar">
         <a className="bc-back" href="/leaderboard#fight-card">
-          ← Back to Fight Card (All 7 Bouts)
+          ← Back to Fight Card (All {HARBOUR_BOUTS.length} Bouts)
         </a>
         <div className="bc-topbar-meta">
           <span>
@@ -679,8 +679,8 @@ function BoutChronicleInner({
         </div>
       </section>
 
-      {/* BOTTOM 7-BOUT FIGHT BILL NAVIGATOR */}
-      <nav className="bc-card-nav" aria-label="Navigate all 7 Harbour Bouts">
+      {/* BOTTOM FIGHT BILL NAVIGATOR */}
+      <nav className="bc-card-nav" aria-label={`Navigate all ${HARBOUR_BOUTS.length} Harbour Bouts`}>
         <div className="bc-prev-next">
           <a className="bc-nav-link" href={`/leaderboard/bouts/${prevBout.slug}`}>
             ← Bout #{prevBout.boutNumber}: {prevBout.opponentName}
