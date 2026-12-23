@@ -1,8 +1,9 @@
 ---
-// Ned Kelly 100M (/factory/models/ned-kelly): the Spec & Bake-Off tab, rebuilt 23 December 2026 on the finished Charter
-// v12 model and the Checkpoints tab's look. Scores come from data/ned-kelly-spec.ts (the Checkpoints record) and the
-// download size from the bundle itself, so neither can go stale here. The long article written during training, and the
-// full lab notebook, are at ned-kelly/field-manual.
+// Ned Kelly 100M (/factory/models/ned-kelly): the Spec & Bake-Off tab.
+// Leads with the shipped Charter v12 model (scores and 25-layer design), then walks chronologically through the
+// bake-off and every Postgres charter version (v1 -> v13). Scores come from data/ned-kelly-spec.ts (the Checkpoints
+// record) and the download size from the bundle itself, so neither can go stale. The v10 article and full lab notebook
+// live at ned-kelly/field-manual.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import Layout from '../../../layouts/Layout.astro';
@@ -10,7 +11,20 @@ import FactoryModes from '../../../components/FactoryModes.astro';
 import ModelSubTabs from '../../../components/ModelSubTabs.astro';
 import NedKellyLiveStatus from '../../../components/flagship/NedKellyLiveStatus';
 import manifest from '../../../data/flagship-claims.json';
-import { CHARTER_VERSION, FINAL, GLOSSARY, GOOD_AT, HULLS, LONG_READING, pct, STAGES, WEAK_AT } from '../../../data/ned-kelly-spec';
+import {
+  CHARTER_HISTORY,
+  CHARTER_VERSION,
+  FINAL,
+  GLOSSARY,
+  GOOD_AT,
+  HULLS,
+  LONG_READING,
+  LR_DUEL,
+  pct,
+  RECIPE_ARMS,
+  STAGES,
+  WEAK_AT,
+} from '../../../data/ned-kelly-spec';
 import '../../../styles/ned-kelly-checkpoints.css';
 import '../../../styles/ned-kelly-spec.css';
 
@@ -23,11 +37,12 @@ const scoreTables = [
   { title: 'Where Ned does well', rows: GOOD_AT },
   { title: 'Where Ned struggles', rows: WEAK_AT },
 ];
+const latestCharter = CHARTER_HISTORY[CHARTER_HISTORY.length - 1]?.version ?? CHARTER_VERSION;
 ---
 <Layout
   carved
   title="Spec & Bake-Off — Ned Kelly 100M — Models — The Factory — Nothing Up"
-  description={`The finished Ned Kelly 100M: a 103-million-parameter model that calls tools and runs in a browser (${mb} MB). What it is good and bad at, how it is built, how it was trained on 65 billion tokens, and the bake-off that chose the design.`}
+  description={`Ned Kelly 100M (${mb} MB in your browser): what the shipped Charter v${CHARTER_VERSION} model does well and badly, the bake-off that chose the design, and every charter version from v1 to v${latestCharter}.`}
   image="/field-notes/ned-kelly-100m/01-hero-pocket-operator.webp"
   ogType="article"
 >
@@ -36,29 +51,40 @@ const scoreTables = [
   <main id="main-content" class="nkc-page">
     <div class="nkc-wrap">
       <header class="nkc-hero">
-        <div class="nkc-eyebrow">Ned Kelly 100M · Spec &amp; Bake-Off · Charter v{CHARTER_VERSION} · Training finished</div>
+        <div class="nkc-eyebrow">
+          Ned Kelly 100M · Spec &amp; Bake-Off · Charter v{CHARTER_VERSION} shipped · v{latestCharter} in progress
+        </div>
         <h1 class="nkc-h1">A small model that uses tools, in your browser</h1>
         <p class="nkc-lede">
           Ned Kelly has 103 million parameters, which is tiny. It can’t hold much knowledge, so it was trained to use tools
-          instead: read a tool’s instructions, call it correctly, and leave it alone when it doesn’t fit. This page covers
-          what the finished model does well and badly, how it’s built, and why we chose this design.
+          instead: read a tool’s instructions, call it correctly, and leave it alone when it doesn’t fit. Below is the
+          shipped model first, then the bake-off and every charter version from v1 to v{latestCharter} — what we learnt at
+          each step and what changed next.
         </p>
         <div class="nkc-kpis">
           <div class="nkc-kpi"><div class="nkc-kpi-val">103.1M</div><div class="nkc-kpi-lbl">Parameters</div><div class="nkc-kpi-sub"><span data-claim="layers" data-value="25">25 layers</span></div></div>
           <div class="nkc-kpi"><div class="nkc-kpi-val">{FINAL.tokens_b.toFixed(1)}B</div><div class="nkc-kpi-lbl">Tokens of training</div><div class="nkc-kpi-sub">All from sources cleared for commercial use</div></div>
           <div class="nkc-kpi"><div class="nkc-kpi-val">{mb} MB</div><div class="nkc-kpi-lbl">Browser download</div><div class="nkc-kpi-sub">Downloaded once, then kept in your browser</div></div>
-          <div class="nkc-kpi"><div class="nkc-kpi-val">{FINAL.context.toLocaleString('en-AU')}</div><div class="nkc-kpi-lbl">Tokens of context</div><div class="nkc-kpi-sub">The browser version uses {entry.facts.context.toLocaleString('en-AU')}</div></div>
+          <div class="nkc-kpi"><div class="nkc-kpi-val">{CHARTER_HISTORY.length}</div><div class="nkc-kpi-lbl">Charter versions</div><div class="nkc-kpi-sub">v1 through v{latestCharter} in Postgres</div></div>
         </div>
+        <nav class="nks-jumps" aria-label="Jump to section">
+          <a href="#scores">01 · Shipped model</a>
+          <a href="#bake-off">02 · Bake-off</a>
+          <a href="#charters">03 · Charters v1–v{latestCharter}</a>
+          <a href="#training">04 · Final 7 stages</a>
+          <a href="#release">05 · Release checks</a>
+        </nav>
       </header>
 
-      <section class="nkc-section" aria-labelledby="scores">
+      <section class="nkc-section" id="scores" aria-labelledby="scores-h">
         <div class="nkc-sec-head">
-          <span class="nkc-kicker">01 · Results</span>
-          <h2 id="scores">What it’s good at, and what it isn’t</h2>
+          <span class="nkc-kicker">01 · Shipped model (Charter v{CHARTER_VERSION})</span>
+          <h2 id="scores-h">What it’s good at, what it isn’t, and how it’s built</h2>
           <p>
-            Scores for the final checkpoint, step {FINAL.step.toLocaleString('en-AU')}. The rival is Liquid AI’s LFM2.5-350M, a finished model
-            more than three times larger, scored on the same test bench. Higher is better. Several tests have only 30 to 100
-            questions, so a gap of a few points could be chance.
+            Scores for the final Charter v{CHARTER_VERSION} checkpoint, step {FINAL.step.toLocaleString('en-AU')}. Ned is built to beat the
+            sub-400M field on tool calling; see the <a href="/leaderboard">leaderboard</a> for head-to-head standings and the
+            {' '}<a href="/factory/models/ned-kelly/testing">Testing tab</a> for the full bench. Higher is better. Several tests have only
+            30 to 100 questions, so a gap of a few points could be chance.
           </p>
         </div>
         <div class="nks-scores">
@@ -66,13 +92,12 @@ const scoreTables = [
             <div class="nkc-diff-table-wrap">
               <table class="nkc-diff-table nks-scoretable">
                 <caption>{t.title}</caption>
-                <thead><tr><th scope="col">Test</th><th scope="col" class="num">Ned</th><th scope="col" class="num">LFM2.5</th></tr></thead>
+                <thead><tr><th scope="col">Test</th><th scope="col" class="num">Score</th></tr></thead>
                 <tbody>
                   {t.rows.map((r) => (
                     <tr>
                       <th scope="row">{r.about}<small>{r.name}{r.peak ? ` · was ${pct(r.peak.value)} at ${r.peak.label}` : ''}</small></th>
                       <td class="num"><b>{pct(r.final)}</b></td>
-                      <td class="num">{r.rival == null ? <span class="nks-none">—</span> : pct(r.rival)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -91,37 +116,205 @@ const scoreTables = [
             step {FINAL.step.toLocaleString('en-AU')} scored here, so it may behave a little differently.
           </p>
         )}
-      </section>
 
-      <section class="nkc-section" aria-labelledby="design">
-        <div class="nkc-sec-head">
-          <span class="nkc-kicker">02 · Design</span>
-          <h2 id="design">Twenty layers that summarise, five that look back</h2>
-          <p>
+        <div class="nks-design-block">
+          <h3 class="nks-subh">Twenty layers that summarise, five that look back</h3>
+          <p class="nks-subp">
             A standard model re-reads the whole conversation for every word it writes, and its memory grows with the chat.
             Most of Ned’s layers keep a small running summary instead. Every fifth layer looks back at the full text, so
-            it can still copy an exact ID or number.
+            it can still copy an exact ID or number across an 8,192-token window (the browser build uses {entry.facts.context.toLocaleString('en-AU')}).
           </p>
+          <div class="nks-hull" role="img" aria-label="25 layers in five groups. Each group has four running-summary layers, then one full-attention layer.">
+            {layers.map((full, i) => <span class:list={['nks-layer', { full }]}>{i + 1}</span>)}
+          </div>
+          <ul class="nks-key">
+            <li><i class="nks-dot"></i>Running summary (Gated DeltaNet), 20 layers</li>
+            <li><i class="nks-dot full"></i>Full attention (NoPE GQA), 5 layers</li>
+          </ul>
+          <dl class="nks-facts">
+            <div><dt>Memory for an 8K chat</dt><dd>42.7 MB, against 200 MB for a standard design</dd></div>
+            <div><dt>Vocabulary</dt><dd>32,768 pieces, with single pieces for marks such as <code>&lt;tool_call&gt;</code></dd></div>
+            <div><dt>Compression</dt><dd>4-bit layers. The word table stays at 16-bit, because squeezing it broke coding (Charter v11 → v12)</dd></div>
+            <div><dt>In the browser</dt><dd>Runs on your graphics card. Tool calls are held to the tool’s own rules, so the format stays valid</dd></div>
+          </dl>
         </div>
-        <div class="nks-hull" role="img" aria-label="25 layers in five groups. Each group has four running-summary layers, then one full-attention layer.">
-          {layers.map((full, i) => <span class:list={['nks-layer', { full }]}>{i + 1}</span>)}
-        </div>
-        <ul class="nks-key">
-          <li><i class="nks-dot"></i>Running summary (Gated DeltaNet), 20 layers</li>
-          <li><i class="nks-dot full"></i>Full attention (NoPE GQA), 5 layers</li>
-        </ul>
-        <dl class="nks-facts">
-          <div><dt>Memory for an 8K chat</dt><dd>42.7 MB, against 200 MB for a standard design</dd></div>
-          <div><dt>Vocabulary</dt><dd>32,768 pieces, with single pieces for marks such as <code>&lt;tool_call&gt;</code></dd></div>
-          <div><dt>Compression</dt><dd>4-bit layers. The word table stays at 16-bit, because squeezing it cost 7 points on a coding test</dd></div>
-          <div><dt>In the browser</dt><dd>Runs on your graphics card. Tool calls are held to the tool’s own rules, so the format stays valid</dd></div>
-        </dl>
       </section>
 
-      <section class="nkc-section" aria-labelledby="training">
+      <section class="nkc-section" id="bake-off" aria-labelledby="bake-off-h">
         <div class="nkc-sec-head">
-          <span class="nkc-kicker">03 · Training</span>
-          <h2 id="training">Seven stages, one of them skipped</h2>
+          <span class="nkc-kicker">02 · Bake-off (15–20 Dec 2026)</span>
+          <h2 id="bake-off-h">Three cheap trials before the full run</h2>
+          <p>
+            Before spending compute on 65 billion tokens, we ran three short tests on the same data and seed: hull, recipe,
+            and learning rate. Full curves live in the <a href="/factory/models/ned-kelly/field-manual#bake-off">lab notebook</a>.
+          </p>
+        </div>
+
+        <div class="nks-substep">
+          <div class="nks-substep-head">
+            <span class="nks-step-tag">Part A · Hull</span>
+            <h3>Arms 1–3: why the 4:1 hybrid won (US$8.47 total)</h3>
+          </div>
+          <p class="nks-subp">
+            Each design read 2.00 billion tokens at 2K context, then was tested zero-shot at 4K and 8K. Only Arm 1 held up
+            past its training length while keeping memory small.
+          </p>
+          <div class="nkc-diff-table-wrap">
+            <table class="nkc-diff-table nks-stack">
+              <thead>
+                <tr>
+                  <th scope="col">Design</th>
+                  <th scope="col">Memory, 8K chat</th>
+                  <th scope="col">Exact ID at 4K</th>
+                  <th scope="col">Facts found at 8K</th>
+                  <th scope="col">4-bit loss</th>
+                </tr>
+              </thead>
+              <tbody>
+                {HULLS.map((h) => (
+                  <tr class:list={[{ 'nks-won': h.won }]}>
+                    <th scope="row">{h.name}{h.won ? <em>Chosen</em> : null}<small>{h.layers}</small></th>
+                    <td data-label="Memory, 8K chat">{h.memory}</td>
+                    <td data-label="Exact ID at 4K">{h.id}</td>
+                    <td data-label="Facts found at 8K">{h.facts}</td>
+                    <td data-label="4-bit loss">{h.q4}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="nks-note">
+            <strong>Audit catch:</strong> Arms 1–3 had no warm-up, z-loss, document separation, or real cooldown, and they
+            silently fell back from Muon to AdamW because Muon’s options were missing. Early When2Call and ARC leads also
+            shrank into noise by 2B tokens. We made the trainer refuse to start on missing options and ran Arms 4–5.
+          </p>
+        </div>
+
+        <div class="nks-substep">
+          <div class="nks-substep-head">
+            <span class="nks-step-tag">Part B · Recipe</span>
+            <h3>Arms 4–5: fixing our own bugs, then picking AdamW</h3>
+          </div>
+          <p class="nks-subp">
+            Both arms used Arm 1’s hull with the cleaned recipe for 2.18B tokens, scored on averaged weights across our
+            988-question tool exam (lower BPB is better).
+          </p>
+          <div class="nkc-diff-table-wrap">
+            <table class="nkc-diff-table nks-stack">
+              <thead>
+                <tr>
+                  <th scope="col">Arm</th>
+                  <th scope="col" class="num">Text BPB</th>
+                  <th scope="col" class="num">Tool BPB</th>
+                  <th scope="col" class="num">Right tool</th>
+                  <th scope="col" class="num">When to call</th>
+                </tr>
+              </thead>
+              <tbody>
+                {RECIPE_ARMS.map((r) => (
+                  <tr class:list={[{ 'nks-won': r.won }]}>
+                    <th scope="row">{r.arm}{r.won ? <em>Chosen</em> : null}<small>{r.recipe}</small></th>
+                    <td data-label="Text BPB" class="num">{r.textBpb}</td>
+                    <td data-label="Tool BPB" class="num">{r.toolBpb}</td>
+                    <td data-label="Right tool" class="num">{r.rightTool}</td>
+                    <td data-label="When to call" class="num">{r.whenToCall}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="nks-note">
+            Both cleaned runs cut tool error ~8% and tied, so we kept <code data-claim="optimizer" data-value="adamw">adamw</code> in
+            {' '}<code data-claim="precision" data-value="bf16">bf16</code>. Two extra lessons: Arm 5’s averaged weights before
+            cooldown (0.9794 text bpb) matched its cooled save (0.9784), while squeezing finished weights straight to 4-bit
+            dropped 4K ID recall to 0/6 (making 4-bit QAT mandatory).
+          </p>
+        </div>
+
+        <div class="nks-substep">
+          <div class="nks-substep-head">
+            <span class="nks-step-tag">Part C · Pace</span>
+            <h3>The 28.4B false alarm and the 10B learning-rate test</h3>
+          </div>
+          <p class="nks-subp">
+            An early 75B run seemed to stall at 28.4B tokens. Averaging nearby saves fixed it (0.9046 → 0.8790 text bpb;
+            tool choice 64% → 77%), while also showing flattening returns past ~40B. On the clean Arm 5 run at 10.0B tokens,
+            we tested full rate against half rate for 1B tokens each.
+          </p>
+          <div class="nkc-diff-table-wrap">
+            <table class="nkc-diff-table nks-stack">
+              <thead>
+                <tr>
+                  <th scope="col">Probe</th>
+                  <th scope="col" class="num">Text BPB</th>
+                  <th scope="col" class="num">Tool BPB</th>
+                  <th scope="col" class="num">Right tool</th>
+                  <th scope="col" class="num">When to call</th>
+                </tr>
+              </thead>
+              <tbody>
+                {LR_DUEL.map((r) => (
+                  <tr class:list={[{ 'nks-won': r.won }]}>
+                    <th scope="row">{r.arm}{r.won ? <em>Winner (−0.0060 text)</em> : null}<small>{r.rate}</small></th>
+                    <td data-label="Text BPB" class="num">{r.textBpb}</td>
+                    <td data-label="Tool BPB" class="num">{r.toolBpb}</td>
+                    <td data-label="Right tool" class="num">{r.rightTool}</td>
+                    <td data-label="When to call" class="num">{r.whenToCall}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="nks-note">
+            Half rate won unseen text by 0.0060 bpb, inside our <code>slope</code> band. We capped Stage 1 at 40B tokens
+            and eased the rate down smoothly (0.98 → 0.50).
+          </p>
+        </div>
+      </section>
+
+      <section class="nkc-section" id="charters" aria-labelledby="charters-h">
+        <div class="nkc-sec-head">
+          <span class="nkc-kicker">03 · Charters v1 → v{latestCharter}</span>
+          <h2 id="charters-h">Every charter version: what changed and what we learnt</h2>
+          <p>
+            Every model’s architecture, data hashes, and settings are locked in a numbered Postgres charter. If a live run
+            disagrees with its charter, the trainer stops and forces a new version. Below is every version for Ned Kelly
+            100M in order (there is no v2: v3 branched straight from v1).
+          </p>
+        </div>
+
+        <ol class="nks-timeline">
+          {CHARTER_HISTORY.map((c) => (
+            <li class:list={['nks-charter', `is-${c.status}`, { 'is-compact': c.compact }]} id={`charter-v${c.version}`}>
+              <header class="nks-charter-head">
+                <div class="nks-charter-id">
+                  <span class="nks-ver-badge">v{c.version}</span>
+                  <span class:list={['nks-status-pill', `is-${c.status}`]}>{c.statusLabel}</span>
+                  <span class="nks-charter-meta">
+                    {c.date}{c.parent != null ? ` · from v${c.parent}` : ''}
+                  </span>
+                </div>
+                <h3>{c.title}</h3>
+              </header>
+              <div class="nks-charter-grid">
+                <div class="nks-beat">
+                  <span class="nks-beat-lbl">What changed</span>
+                  <p>{c.changed}</p>
+                </div>
+                <div class="nks-beat is-learnt">
+                  <span class="nks-beat-lbl">{c.status === 'current' ? 'Where it stands' : 'What we learnt'}</span>
+                  <p>{c.learnt}</p>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="nkc-section" id="training" aria-labelledby="training-h">
+        <div class="nkc-sec-head">
+          <span class="nkc-kicker">04 · Final Charter v{CHARTER_VERSION} pipeline</span>
+          <h2 id="training-h">Seven stages, one of them skipped</h2>
           <p>
             Stages 1 to 4 taught Ned to read. Stages 5 to 7 taught it to be useful. Every source and licence is listed on
             {' '}<a href="/factory/models/ned-kelly/giants">Shoulders of giants</a>.
@@ -129,50 +322,18 @@ const scoreTables = [
         </div>
         <div class="nkc-diff-table-wrap">
           <table class="nkc-diff-table nks-stack">
-            <thead><tr><th scope="col">Stage</th><th scope="col">Amount</th><th scope="col">Context</th><th scope="col">What changed</th></tr></thead>
+            <thead><tr><th scope="col">Stage</th><th scope="col">Amount</th><th scope="col">Context</th><th scope="col">What moved</th></tr></thead>
             <tbody>
               {STAGES.map((s) => (
                 <tr class:list={[{ 'nks-skipped': s.skipped }]}>
                   <th scope="row">{s.n}. {s.name}<small>{s.what}</small></th>
                   <td data-label="Amount">{s.amount}</td>
                   <td data-label="Context">{s.context}</td>
-                  <td data-label="What changed">{s.result}</td>
+                  <td data-label="What moved">{s.result}</td>
                 </tr>
               ))}
             </tbody>
           </table>
-        </div>
-      </section>
-
-      <section class="nkc-section" id="bake-off" aria-labelledby="bake-off-h">
-        <div class="nkc-sec-head">
-          <span class="nkc-kicker">04 · Bake-off</span>
-          <h2 id="bake-off-h">Why this design won</h2>
-          <p>
-            Before the full run, we gave each option a short practice run on the same 2 billion tokens, in the same order.
-            The first three runs compared designs and cost US$8.47 in total.
-          </p>
-        </div>
-        <div class="nkc-diff-table-wrap">
-          <table class="nkc-diff-table nks-stack">
-            <thead><tr><th scope="col">Design</th><th scope="col">Memory, 8K chat</th><th scope="col">Exact ID copied at 4K</th><th scope="col">Facts found at 8K</th></tr></thead>
-            <tbody>
-              {HULLS.map((h) => (
-                <tr class:list={[{ 'nks-won': h.won }]}>
-                  <th scope="row">{h.name}{h.won ? <em>Chosen</em> : null}<small>{h.layers}</small></th>
-                  <td data-label="Memory, 8K chat">{h.memory}</td>
-                  <td data-label="Exact ID copied at 4K">{h.id}</td>
-                  <td data-label="Facts found at 8K">{h.facts}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p class="nks-note">All three were trained on 2K text only, so 4K and 8K tested how well each design stretched.</p>
-        <div class="nks-decisions">
-          <div><h3>Then the recipe</h3><p>Two more runs fixed our training setup, mainly by keeping unrelated documents apart. Tool errors fell about 8%. The two optimisers tied, so we took the simpler one, AdamW.</p></div>
-          <div><h3>Then the pace</h3><p>At 10 billion tokens we compared full and half learning rate. Half was slightly ahead on new text, within our margin for a tie, so the rate was eased down gradually.</p></div>
-          <div><h3>And a false alarm</h3><p>An early full run seemed to stall. The saves were just wobbling, and averaging them fixed it. We cut Stage 1 from 75 to 40 billion tokens and started again.</p></div>
         </div>
       </section>
 
@@ -181,8 +342,9 @@ const scoreTables = [
           <span class="nkc-kicker">05 · Release checks</span>
           <h2 id="release-h">Ten checks we set ourselves</h2>
           <p>
-            We set these pass marks before training finished, and the bar is high. All ten checks are measured on the finished
-            Charter v12 model and read live from Postgres (<code>/api/flagship/claims</code>).
+            We set these pass marks before training finished, and the bar is high. All ten are measured on Charter
+            v{CHARTER_VERSION} and read live from Postgres (<code>/api/flagship/claims</code>). Ned passes five and misses
+            five, which is why <a href="#charter-v13">Charter v{latestCharter}</a> is running now.
           </p>
         </div>
         <NedKellyLiveStatus client:load initial={manifest} bundleMb={mb} />
@@ -195,7 +357,7 @@ const scoreTables = [
           <h2 id="more">Look closer</h2>
         </div>
         <details class="nks-fold">
-          <summary>Eight terms in plain English</summary>
+          <summary>Nine terms in plain English</summary>
           <dl class="nks-fold-body nks-glossary">
             {GLOSSARY.map((g) => <div><dt>{g.term}</dt><dd>{g.meaning}</dd></div>)}
           </dl>
@@ -203,14 +365,15 @@ const scoreTables = [
         <details class="nks-fold">
           <summary>Exact version details</summary>
           <dl class="nks-fold-body nks-glossary">
-            <div><dt>Final checkpoint</dt><dd><code>{FINAL.run_id.slice(0, 12)}</code>, step {FINAL.step.toLocaleString('en-AU')}</dd></div>
+            <div><dt>Final shipped checkpoint</dt><dd>Charter v{CHARTER_VERSION} · <code>{FINAL.run_id.slice(0, 12)}</code>, step {FINAL.step.toLocaleString('en-AU')}</dd></div>
             <div><dt>SHA-256</dt><dd><code>{FINAL.sha256}</code></dd></div>
             <div><dt>In the browser</dt><dd>Step {browserStep.toLocaleString('en-AU')}, {mb} MB</dd></div>
           </dl>
         </details>
         <div class="nks-doors">
           <a class="nkc-btn-link primary" href="/settings/mcp/test">Try Ned with real tools →</a>
-          <a class="nkc-btn-link" href="/factory/models/ned-kelly/field-manual#bake-off">Full lab notebook and corrections →</a>
+          <a class="nkc-btn-link" href="/factory/models/ned-kelly/checkpoints">Checkpoints visual journey →</a>
+          <a class="nkc-btn-link" href="/factory/models/ned-kelly/field-manual#bake-off">Full lab notebook →</a>
           <a class="nkc-btn-link" href="/factory/models/ned-kelly/field-manual">The long read, with references →</a>
           <a class="nkc-btn-link" href="/factory/scratch#screen">Run your own bake-off →</a>
         </div>

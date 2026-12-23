@@ -3,14 +3,16 @@
 // the coming ones first (sourced, with their status: confirmed, announced or expected), then the held ones by year and
 // month, newest first. A held meeting opens its card on the grouping's Meetings tab (#year); a pandemic-year meeting
 // carries the mark. Filterable by the same four kinds as the Overview. The data: forum-apec-week.json (APEC),
-// forum-meetings.json (every other grouping) and calendar-upcoming.json (what is to come).
-import { useMemo, useState } from 'react';
+// forum-meetings.json (every other grouping) and calendar-upcoming.json (what is to come). An event whose last day has
+// gone leaves Coming by itself: it reads "held" once its data says so, and "date passed" until then.
+import { useMemo, useState, useSyncExternalStore } from 'react';
 import GROUPINGS from '@/data/groupings.json';
 import APEC from '@/data/forum-apec-week.json';
 import MEETINGS from '@/data/forum-meetings.json';
 import UPCOMING from '@/data/calendar-upcoming.json';
 import CONFERENCES from '@/data/ai-conferences.json';
 import type { GroupingKind } from '@/lib/reach';
+import { isPast, todayISO, whenLabel } from '@/lib/calendarDates';
 import '@/styles/apec-week.css';
 import { Tip } from '@/components/ui/tooltip';
 
@@ -18,7 +20,7 @@ type CalendarKind = GroupingKind | 'conference' | 'all';
 
 type Ev = {
   grouping: string; year: number; month: number; day: number; when: string; title: string; place: string;
-  href: string; held: boolean; pandemic?: boolean; status?: string; note?: string; src?: string[];
+  href: string; held: boolean; end?: string; undated?: boolean; pandemic?: boolean; status?: string; note?: string; src?: string[];
   external?: boolean; groupLabel?: string; groupHref?: string; country?: string;
 };
 const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
@@ -67,13 +69,12 @@ function heldEvents(): Ev[] {
 }
 
 function upcomingEvents(): Ev[] {
-  const U = UPCOMING as { events: { grouping: string; title: string; start: string; end?: string; place?: string; status?: string; note?: string; src?: string[] }[] };
+  const U = UPCOMING as { events: { grouping: string; title: string; start: string; end?: string; place?: string; held?: boolean; status?: string; note?: string; src?: string[] }[] };
   return U.events.map((e) => {
     const [y, mo, d] = e.start.split('-').map(Number);
-    const when = d ? `${d} ${MONTH_LABEL[mo - 1]} ${y}` : mo ? `${MONTH_LABEL[mo - 1]} ${y}` : String(y);
     return {
-      grouping: e.grouping, year: y, month: mo || 12, day: d || 31, when, title: e.title, place: e.place || '',
-      href: `/countries/forum/${e.grouping}`, held: false, status: e.status, note: e.note, src: e.src,
+      grouping: e.grouping, year: y, month: mo || 12, day: d || 31, when: whenLabel(e.start, e.end), title: e.title, place: e.place || '',
+      undated: !mo, href: `/countries/forum/${e.grouping}`, held: !!e.held, end: e.end || e.start, status: e.status, note: e.note, src: e.src,
     };
   });
 }
@@ -97,6 +98,8 @@ function conferenceEvents(): Ev[] {
       place: e.place,
       href: e.href,
       held: e.held,
+      undated: !mo,
+      end: e.end || e.start,
       status: e.status,
       note: e.note,
       external: true,
@@ -107,20 +110,33 @@ function conferenceEvents(): Ev[] {
   });
 }
 
+/** Held or to be held in Australia, whoever runs it. */
+const inAustralia = (e: Ev) => e.country === 'au' || /\bAustralia\b/.test(e.place);
+
+/** Events already in order, under their month; those with only a year sit under "2027, no month yet". */
+function groupByMonth(events: Ev[]): [string, Ev[]][] {
+  const out: [string, Ev[]][] = [];
+  for (const e of events) {
+    const label = e.undated ? `${e.year}, no month yet` : `${MONTH_LABEL[e.month - 1]} ${e.year}`;
+    const last = out[out.length - 1];
+    if (last && last[0] === label) last[1].push(e); else out.push([label, [e]]);
+  }
+  return out;
+}
+// today is the reader's, so the built page (which cannot know it) moves nothing until it is running in the browser
+const noSubscribe = () => () => {};
+
 export default function ReachCalendar() {
   const [kind, setKind] = useState<CalendarKind>('all');
   const all = useMemo(() => [...heldEvents(), ...upcomingEvents(), ...conferenceEvents()], []);
-  const shown = all.filter((e) => kind === 'all' || kindOf(e.grouping) === kind);
-  const sortKey = (e: Ev) => e.year * 10000 + e.month * 100 + e.day;
-  const coming = shown.filter((e) => !e.held).sort((a, b) => sortKey(a) - sortKey(b));
-  const held = shown.filter((e) => e.held).sort((a, b) => sortKey(b) - sortKey(a));
-  // the held events by year and month, newest first
-  const byMonth: [string, Ev[]][] = [];
-  for (const e of held) {
-    const label = `${MONTH_LABEL[e.month - 1]} ${e.year}`;
-    const last = byMonth[byMonth.length - 1];
-    if (last && last[0] === label) last[1].push(e); else byMonth.push([label, [e]]);
-  }
+  const [australia, setAustralia] = useState(false);
+  const ofKind = (e: Ev, k: CalendarKind) => k === 'all' || kindOf(e.grouping) === k;
+  const shown = all.filter((e) => ofKind(e, kind) && (!australia || inAustralia(e)));
+  const today = useSyncExternalStore(noSubscribe, () => todayISO(), () => '');
+  const over = (e: Ev) => e.held || (!!e.end && isPast(e.end, today));
+  const sortKey = (e: Ev) => e.year * 10000 + (e.undated ? 13 : e.month) * 100 + e.day;
+  const coming = shown.filter((e) => !over(e)).sort((a, b) => sortKey(a) - sortKey(b));
+  const held = shown.filter(over).sort((a, b) => sortKey(b) - sortKey(a));
   const usources = (UPCOMING as { sources: { key: string; label: string; href: string }[] }).sources;
   const row = (e: Ev) => (
     <li key={`${e.grouping}-${e.year}-${e.title}-${e.month}`} className={`rcrow${e.pandemic ? ' pandemic' : ''}`}>
@@ -141,7 +157,7 @@ export default function ReachCalendar() {
         {e.title}{e.place && !e.title.includes(e.place.split(',')[0]) ? <span> · {e.place}</span> : null}{e.external ? ' ↗' : ''}
       </a>
       <span className="rcstatus">
-        {e.held ? (e.pandemic ? 'held in the pandemic' : 'held') : e.status || 'expected'}
+        {e.held ? (e.pandemic ? 'held in the pandemic' : 'held') : over(e) ? 'date passed' : e.status || 'expected'}
         {e.src?.length ? (
           <sup className="aw-cite">{e.src.map((k, i) => {
             const s = usources.find((x) => x.key === k);
@@ -152,29 +168,33 @@ export default function ReachCalendar() {
       {e.note ? <span className="rcnote">{e.note}</span> : null}
     </li>
   );
+  const months = (events: Ev[]) => groupByMonth(events).map(([label, evs]) => (
+    <div key={label} className="rcmonth">
+      <h3 className="rcmonthhead">{label}</h3>
+      <ol className="rclist">{evs.map(row)}</ol>
+    </div>
+  ));
   return (
     <div className="rcal">
       <div className="reachkinds" role="group" aria-label="the kinds of grouping">
         {KINDS.map((k) => (
           <button key={k.key} type="button" className={`reachkind${kind === k.key ? ' on' : ''}`} aria-pressed={kind === k.key} onClick={() => setKind(k.key)}>
-            <b>{k.label}</b><span>{all.filter((e) => k.key === 'all' || kindOf(e.grouping) === k.key).length}</span>
+            <b>{k.label}</b><span>{all.filter((e) => ofKind(e, k.key) && (!australia || inAustralia(e))).length}</span>
           </button>
         ))}
       </div>
+      <div className="reachkinds" role="group" aria-label="where it is held">
+        <button type="button" className={`reachkind${australia ? ' on' : ''}`} aria-pressed={australia} onClick={() => setAustralia(!australia)}>
+          <b>In Australia</b><span>{all.filter((e) => ofKind(e, kind) && inAustralia(e)).length}</span>
+        </button>
+      </div>
       <section className="rcblock bay pad" aria-labelledby="rc-coming">
         <h2 id="rc-coming" className="smallcaps rchead">Coming</h2>
-        {coming.length ? <ol className="rclist">{coming.map(row)}</ol> : (
-          <p className="rcempty">The coming meetings are being sourced; each joins here with its date, place and status.</p>
-        )}
+        {coming.length ? months(coming) : <p className="rcempty">Nothing coming matches these filters yet.</p>}
       </section>
       <section className="rcblock bay pad" aria-labelledby="rc-held">
         <h2 id="rc-held" className="smallcaps rchead">Held</h2>
-        {byMonth.map(([label, evs]) => (
-          <div key={label} className="rcmonth">
-            <span className="rcmonthhead">{label}</span>
-            <ol className="rclist">{evs.map(row)}</ol>
-          </div>
-        ))}
+        {held.length ? months(held) : <p className="rcempty">Nothing held matches these filters.</p>}
       </section>
     </div>
   );

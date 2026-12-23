@@ -18,6 +18,7 @@ import ApiStatus from '../components/islands/ApiStatus';
 import LanguagePicker from '../components/islands/LanguagePicker';
 import { crumbsFor, pageTitleFor } from '../lib/crumbs';
 import { FOOTER_PLACES } from '../lib/nav';
+import { DISCORD_URL } from '../lib/links';
 import garamondWoff2 from '@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-normal.woff2?url';
 import { PUBLIC_EDITION } from '../lib/edition';
 
@@ -170,7 +171,7 @@ const breadcrumbLd = PUBLIC_EDITION && site && trail.length >= 2
           </a>
           <a
             class="sitefooter-iconlink"
-            href="https://discord.gg/4MZcUSU7HA"
+            href={DISCORD_URL}
             target="_blank"
             rel="noopener noreferrer"
           >

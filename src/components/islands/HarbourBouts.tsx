@@ -37,7 +37,7 @@ function HarbourBoutsInner({
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   const board = useMemo(() => leaderboardView(api.data), [api.data]);
-  const { variantsByModel, benchByKey } = useMemo(() => indexLeaderboardVariants(board), [board]);
+  const { variantsByModel, benchByKey, nedLiveScores } = useMemo(() => indexLeaderboardVariants(board), [board]);
 
   const boutStats = useMemo(() => {
     const out = new Map<string, LiveBoutStats>();
@@ -47,11 +47,12 @@ function HarbourBoutsInner({
         b.slug,
         computeLiveBoutStats(b, models, variantsByModel, benchByKey, {
           chosenVariantKey: selectedVariants[b.slug] ?? null,
+          nedLiveScores,
         }),
       );
     }
     return out;
-  }, [board, variantsByModel, benchByKey, selectedVariants]);
+  }, [board, variantsByModel, benchByKey, selectedVariants, nedLiveScores]);
 
   const careerRecord = useMemo(() => {
     let w = 0;
@@ -75,10 +76,11 @@ function HarbourBoutsInner({
       return computeLiveBoutStats(bout, board.models, variantsByModel, benchByKey, {
         useSecondary: true,
         chosenVariantKey: selectedVariants[`${bout.slug}:secondary`] ?? null,
+        nedLiveScores,
       });
     }
     return boutStats.get(bout.slug)!;
-  }, [bout, metaSecondary, board, variantsByModel, benchByKey, boutStats, selectedVariants]);
+  }, [bout, metaSecondary, board, variantsByModel, benchByKey, boutStats, selectedVariants, nedLiveScores]);
 
   const selectBout = (slug: string, opts?: { focus?: boolean }) => {
     setActiveSlug(slug);

@@ -1,5 +1,16 @@
 /* The Spec & Bake-Off tab (/factory/models/ned-kelly): what it needs beyond the Checkpoints tab's own nkc- styles */
 .nkc-wrap a:not(.nkc-btn-link), .nks-dated a { color: #f0cf82; }
+
+/* Hero jump pills */
+.nks-jumps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.nks-jumps a {
+  display: inline-flex; align-items: center; padding: 5px 11px;
+  border: 1px solid rgba(201, 162, 74, 0.28); background: rgba(255, 248, 236, 0.03);
+  color: #e2d5ba; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px;
+  text-decoration: none; transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.nks-jumps a:hover { border-color: #c9a24a; background: rgba(201, 162, 74, 0.12); color: #fff8ec; }
+
 .nks-scores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
 .nks-scoretable caption { padding: 11px 12px; color: #fff8ec; font-size: 15px; font-weight: 600; text-align: left; }
 .nkc-page .nkc-diff-table tbody th { padding: 9px 12px; background: none; border-bottom: 1px solid rgba(201, 162, 74, 0.1); color: #fff8ec; font-family: inherit; font-size: 13.5px; font-weight: 600; letter-spacing: 0; text-transform: none; vertical-align: top; }
@@ -13,6 +24,21 @@
 .nks-skipped th, .nks-skipped td { opacity: 0.72; }
 .nks-note { max-width: 840px; margin: 14px 0 0; color: #cfc1a5; font-size: 14px; line-height: 1.58; }
 .nks-note strong { color: #fff8ec; }
+
+/* Sub-headings inside sections (Design block + Bake-off parts) */
+.nks-design-block { margin-top: 28px; padding-top: 22px; border-top: 1px solid rgba(201, 162, 74, 0.18); }
+.nks-subh { margin: 0 0 6px; color: #fff8ec; font-size: 18px; font-weight: 600; }
+.nks-subp { max-width: 840px; margin: 0 0 14px; color: #cfc1a5; font-size: 14px; line-height: 1.58; }
+.nks-substep { margin-top: 24px; }
+.nks-substep:first-of-type { margin-top: 8px; }
+.nks-substep-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+.nks-substep-head h3 { margin: 0; color: #fff8ec; font-size: 16.5px; font-weight: 600; }
+.nks-step-tag {
+  padding: 2px 8px; border: 1px solid rgba(201, 162, 74, 0.4); background: rgba(201, 162, 74, 0.1);
+  color: #f0cf82; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase;
+}
+
+/* 25-layer hull strip */
 .nks-hull { display: grid; grid-template-columns: repeat(25, minmax(0, 1fr)); gap: 4px; }
 .nks-layer { display: grid; place-items: center; height: 44px; background: rgba(110, 160, 170, 0.2); border: 1px solid rgba(130, 180, 190, 0.4); color: #cfe0e2; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
 .nks-layer.full { background: #c9a24a; border-color: #c9a24a; color: #100e0b; font-weight: 700; }
@@ -24,9 +50,60 @@
 .nks-facts > div, .nks-decisions > div { padding: 14px 16px; background: rgba(255, 248, 236, 0.03); border: 1px solid rgba(201, 162, 74, 0.24); }
 .nks-facts dt, .nks-decisions h3 { margin: 0 0 5px; color: #fff8ec; font-family: inherit; font-size: 14px; font-weight: 600; }
 .nks-facts dd, .nks-decisions p { margin: 0; color: #cfc1a5; font-size: 13.5px; line-height: 1.55; }
+
+/* Charter v1 -> v13 chronological timeline */
+.nks-timeline {
+  position: relative; display: grid; gap: 14px;
+  margin: 0; padding: 0 0 0 18px; list-style: none;
+  border-left: 2px solid rgba(201, 162, 74, 0.28);
+}
+.nks-charter {
+  position: relative; padding: 16px 18px;
+  background: rgba(255, 248, 236, 0.025);
+  border: 1px solid rgba(201, 162, 74, 0.22);
+}
+.nks-charter::before {
+  content: ''; position: absolute; left: -24px; top: 22px;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #1a1611; border: 2px solid rgba(201, 162, 74, 0.65);
+}
+.nks-charter.is-compact { padding: 13px 16px; background: rgba(255, 248, 236, 0.015); border-color: rgba(201, 162, 74, 0.15); }
+.nks-charter.is-shipped { background: rgba(201, 162, 74, 0.08); border-color: rgba(201, 162, 74, 0.68); }
+.nks-charter.is-shipped::before { background: #c9a24a; border-color: #f0cf82; }
+.nks-charter.is-current { background: rgba(110, 160, 170, 0.08); border-color: rgba(130, 180, 190, 0.55); }
+.nks-charter.is-current::before { background: #7cb4be; border-color: #cfe0e2; }
+
+.nks-charter-head { margin-bottom: 12px; }
+.nks-charter-id { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 5px; }
+.nks-ver-badge {
+  display: inline-block; padding: 2px 8px;
+  background: rgba(201, 162, 74, 0.16); border: 1px solid rgba(201, 162, 74, 0.45);
+  color: #f0cf82; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 700;
+}
+.nks-charter.is-shipped .nks-ver-badge { background: #c9a24a; border-color: #c9a24a; color: #100e0b; }
+.nks-charter.is-current .nks-ver-badge { background: rgba(110, 160, 170, 0.3); border-color: rgba(130, 180, 190, 0.7); color: #e2f2f5; }
+.nks-status-pill {
+  padding: 2px 7px; border: 1px solid rgba(255, 248, 236, 0.16);
+  color: #b7a78b; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; letter-spacing: 0.04em; text-transform: uppercase;
+}
+.nks-status-pill.is-shipped { border-color: rgba(201, 162, 74, 0.6); color: #f0cf82; background: rgba(201, 162, 74, 0.12); }
+.nks-status-pill.is-current { border-color: rgba(130, 180, 190, 0.6); color: #cfe0e2; background: rgba(110, 160, 170, 0.18); }
+.nks-charter-meta { color: #a8987b; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; }
+.nks-charter-head h3 { margin: 0; color: #fff8ec; font-size: 16px; font-weight: 600; line-height: 1.35; }
+
+.nks-charter-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 12px 20px; }
+.nks-beat { padding-top: 8px; border-top: 1px solid rgba(201, 162, 74, 0.14); }
+.nks-beat-lbl {
+  display: block; margin-bottom: 4px;
+  color: #b7a78b; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px;
+  font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.nks-beat.is-learnt .nks-beat-lbl { color: #f0cf82; }
+.nks-beat p { margin: 0; color: #cfc1a5; font-size: 13.5px; line-height: 1.55; }
+
 .nks-gate-sum { margin: 0 0 10px; color: #cfc1a5; font-size: 14px; }
 .nks-gate-sum strong { color: #fff8ec; }
-.nks-fold { margin-top: 10px; border: 1px solid rgba(201, 162, 74, 0.24); }
+.nks-fold { margin-top: 12px; border: 1px solid rgba(201, 162, 74, 0.24); }
 .nks-fold summary { padding: 12px 16px; color: #fff8ec; font-size: 14px; font-weight: 600; cursor: pointer; }
 .nks-fold summary:hover { background: rgba(201, 162, 74, 0.08); }
 .nks-fold-body { margin: 0; padding: 4px 16px 16px; }
@@ -39,10 +116,16 @@
 .nks-doors { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .nks-doors .nkc-btn-link { min-height: 40px; }
 .nks-dated { margin-bottom: 18px; }
+
+@media (max-width: 900px) {
+  .nks-charter-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+}
 @media (max-width: 820px) { .nks-scores { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 680px) {
   .nks-hull { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .nks-layer { height: 34px; }
+  .nks-timeline { padding-left: 14px; }
+  .nks-charter::before { left: -20px; }
   /* a wide table reads as one block a row, so nothing scrolls sideways */
   .nks-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .nks-stack tbody, .nks-stack tr, .nks-stack tbody th, .nks-stack td { display: block; }

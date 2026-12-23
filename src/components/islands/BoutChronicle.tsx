@@ -55,15 +55,16 @@ function BoutChronicleInner({
   const [scoreFilter, setScoreFilter] = useState<ScorecardFilter>('all');
 
   const board = useMemo(() => leaderboardView(api.data), [api.data]);
-  const { variantsByModel, benchByKey } = useMemo(() => indexLeaderboardVariants(board), [board]);
+  const { variantsByModel, benchByKey, nedLiveScores } = useMemo(() => indexLeaderboardVariants(board), [board]);
 
   const stats = useMemo(
     () =>
       computeLiveBoutStats(bout, board?.models ?? [], variantsByModel, benchByKey, {
         useSecondary: metaSecondary,
         chosenVariantKey,
+        nedLiveScores,
       }),
-    [bout, board, variantsByModel, benchByKey, metaSecondary, chosenVariantKey],
+    [bout, board, variantsByModel, benchByKey, metaSecondary, chosenVariantKey, nedLiveScores],
   );
 
   // Map each Queensberry round key ('when2call', 'bfcl', 'bfcl-v4', 'livemcpbench', 'jsonschemabench')
@@ -611,6 +612,7 @@ function BoutChronicleInner({
                 <tr>
                   <th>Benchmark</th>
                   <th>Division</th>
+                  <th>Sample (n)</th>
                   <th>Ned Kelly 100M</th>
                   <th>{activeOppLabel}</th>
                   <th>Margin / Call</th>
@@ -624,6 +626,7 @@ function BoutChronicleInner({
                       {row.isQueensberry ? <span className="bc-qb-tag">Queensberry</span> : null}
                     </td>
                     <td>{row.roundLabel}</td>
+                    <td className="num">{row.category}</td>
                     <td className="num">{row.ned}</td>
                     <td className="num">{row.opp}</td>
                     <td className={`verdict-${row.verdict}`}>{row.delta}</td>

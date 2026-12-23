@@ -111,15 +111,7 @@
   gap: 8px;
 }
 
-/* ---- 3. Section Headers & Form ---- */
-.uni-sec-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 10px 16px;
-}
-
+/* ---- 3. Section Headers & Apply on Discord ---- */
 .uni-sec-title {
   display: flex;
   align-items: center;
@@ -146,22 +138,18 @@
   margin-top: 14px;
 }
 
-.uni-form {
+.uni-apply {
   display: grid;
   gap: 14px;
-  margin-top: 14px;
+  margin-top: 12px;
 }
 
-.uni-form-row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+.uni-apply .uni-sec-sub {
+  margin: 0;
 }
 
-.uni-form-row-3 {
-  display: grid;
-  grid-template-columns: 2fr 2fr 1fr;
-  gap: 12px;
+.uni-campus-pick {
+  max-width: 460px;
 }
 
 .uni-field {
@@ -175,8 +163,7 @@
   color: var(--cream-2, var(--text));
 }
 
-.uni-input,
-.uni-textarea {
+.uni-input {
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
@@ -189,8 +176,7 @@
   font-size: 0.88rem;
 }
 
-.uni-input:focus-visible,
-.uni-textarea:focus-visible {
+.uni-input:focus-visible {
   outline: 1px solid var(--brass-glow, var(--accent));
   border-color: var(--brass, var(--accent));
 }
@@ -273,6 +259,15 @@
   max-height: 400px;
 }
 
+/* the Discord message: wraps on a phone, one click selects it all where the clipboard is blocked */
+.uni-message {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  white-space: pre-wrap;
+  user-select: all;
+}
+
 .uni-cli-foot {
   padding: 10px 14px;
   border-top: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
@@ -341,8 +336,6 @@
 
 @media (max-width: 720px) {
   .uni-trust-bar,
-  .uni-form-row,
-  .uni-form-row-3,
   .uni-hpc-grid {
     grid-template-columns: 1fr;
   }

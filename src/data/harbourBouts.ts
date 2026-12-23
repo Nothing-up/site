@@ -11,8 +11,10 @@ export interface BoutPunch {
   category: string;
   ned: string;
   nedPct: number;
+  nedN?: number | null;
   opp: string;
   oppPct: number;
+  oppN?: number | null;
   verdict: 'win' | 'tie' | 'loss';
   delta: string;
 }

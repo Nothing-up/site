@@ -2,23 +2,23 @@
 // Simplified, high-contrast onboarding page for Australian campuses:
 //   1. Engraved title, lead, single primary CTA & 3-stat guarantee strip
 //   2. Three lean track cards (Cohort 1 Student Founders · 45-Min Course Lab · Research & HPC)
-//   3. Streamlined Application & Workshop Booking Form (moved up + preset AU university picker)
+//   3. Apply on Discord: one copyable message template per track (+ preset AU university picker). No form: every
+//      application and workshop request comes in through Discord, and the page collects nothing.
 //   4. Progressive-disclosure National Supercomputer Batch Studio (Gadi PBS / Setonix Slurm)
 //   5. Compact expandable directory of 13 Australian University Startup Hubs & AI Institutes
 
-import { useEffect, useMemo, useState, type FormEvent } from 'react';
-import { ApiError, api } from '@/lib/api';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
-  BookOpen,
-  CheckCircle2,
+  Check,
   ChevronDown,
   ChevronUp,
+  Copy,
   ExternalLink,
   FlaskConical,
   GraduationCap,
+  MessageCircle,
   Rocket,
-  Sparkles,
 } from 'lucide-react';
 import {
   AU_UNIVERSITIES,
@@ -27,6 +27,7 @@ import {
 } from '@nothingup/games/masaq-risk/sim/coalition';
 import '@/styles/first-cards.css';
 import '@/styles/universities.css';
+import { DISCORD_URL } from '@/lib/links';
 import { btnCls, cardCls, pillCls } from '@/lib/ui';
 import { sectionProps } from '@/lib/useApi';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
@@ -35,33 +36,78 @@ import { Select } from '@/components/ui/select';
 
 type IntakeKind = 'founder_team' | 'workshop' | 'startup_hub' | 'research_corpus';
 
-const INTAKE_LABELS: Record<IntakeKind, { tab: string; subtitle: string; placeholder: string }> = {
+// `title` and `asks` make the Discord message; the campus lines go between them (messageFor)
+const INTAKE_LABELS: Record<IntakeKind, { tab: string; subtitle: string; title: string; asks: readonly string[] }> = {
   founder_team: {
     tab: 'Cohort 1 Team',
     subtitle: 'For 1–10 person student or researcher teams building a sovereign 70M, 500M, or 1B model (A$500/mo · 0% equity).',
-    placeholder: 'e.g. Sovereign clinical triage 500M model for rural GP clinics',
+    title: 'Cohort 1 team application',
+    asks: [
+      'What we want to build:',
+      'Model size (70M, 500M or 1B):',
+      'Team size:',
+      'Data we plan to train on:',
+    ],
   },
   workshop: {
     tab: 'Course Workshop',
     subtitle: 'Book a free 45-minute zero-install AI pretraining lab on browser WebGPU & Mac MLX — no cloud keys required.',
-    placeholder: 'e.g. COMP3308 Intro to AI · Week 5 (180 students)',
+    title: 'Course workshop request',
+    asks: [
+      'Course code and name:',
+      'Preferred week:',
+      'Number of students:',
+      'Lab machines (Macs, PCs or students’ laptops):',
+    ],
   },
   startup_hub: {
     tab: 'Startup Hub',
     subtitle: 'Nominate student ventures from your campus accelerator or pre-accelerator for Cohort 1 sovereign GPU credits.',
-    placeholder: 'e.g. Winter 2027 Pre-Accelerator Cohort (12 teams)',
+    title: 'Startup hub nomination',
+    asks: [
+      'Program and intake:',
+      'Number of teams:',
+      'What the teams are building:',
+    ],
   },
   research_corpus: {
     tab: 'Research / HPC',
     subtitle: 'Honours/PhD ablations, NCI Gadi / Pawsey Setonix runs, or consented Australian & First Nations archival corpora.',
-    placeholder: 'e.g. Trove / LDaCA open legal corpus or Setonix MI250X ablation',
+    title: 'Research / HPC project',
+    asks: [
+      'Project summary:',
+      'Compute (NCI Gadi, Pawsey Setonix or other):',
+      'Allocation (NCMAS, partner share, Adapter or none yet):',
+      'Corpus and consent or licence:',
+    ],
   },
 };
+
+/** The message a visitor copies into Discord: Discord's own bold for the title, then one line an answer. */
+function messageFor(kind: IntakeKind, uni?: AuUniversitySpec): string {
+  const { title, asks } = INTAKE_LABELS[kind];
+  return [
+    `**${title}**`,
+    uni ? `University: ${uni.name}, ${uni.state}` : 'University and state:',
+    uni ? `Hub, school or lab: ${uni.hubName}` : 'Hub, school or lab:',
+    ...asks,
+  ].join('\n');
+}
+
+/** Scrolls the page's own pane (`.pagebody`) to a section. scrollIntoView would also move the document behind it, which
+ *  takes the header off the screen. */
+function scrollToSection(id: string): void {
+  const el = document.getElementById(id);
+  const pane = el?.closest('.pagebody');
+  if (!el || !pane) return;
+  const top = pane.scrollTop + el.getBoundingClientRect().top - pane.getBoundingClientRect().top - 12;
+  pane.scrollTo({ top, behavior: 'smooth' });
+}
 
 const STATES = ['ALL', 'NSW', 'VIC', 'ACT', 'QLD', 'SA', 'WA', 'TAS', 'NT'] as const;
 
 function UniversitiesPage() {
-  // Progressive-disclosure tools (collapsed by default so founders & lecturers reach the form immediately)
+  // Progressive-disclosure tools (collapsed by default so founders & lecturers reach the Discord section immediately)
   const [showHpcStudio, setShowHpcStudio] = useState(false);
   const [showCampuses, setShowCampuses] = useState(false);
   const [stateFilter, setStateFilter] = useState<string>('ALL');
@@ -71,20 +117,14 @@ function UniversitiesPage() {
     [stateFilter],
   );
 
-  // Intake form -> POST /api/universities/intake
+  // Apply on Discord: the track and campus fill the message template
   const [kind, setKind] = useState<IntakeKind>('founder_team');
   const [presetUniId, setPresetUniId] = useState<string>('');
-  const [institution, setInstitution] = useState('');
-  const [hubOrFaculty, setHubOrFaculty] = useState('');
-  const [uniState, setUniState] = useState('NSW');
-  const [contactName, setContactName] = useState('');
-  const [contactEmail, setContactEmail] = useState('');
-  const [courseOrProject, setCourseOrProject] = useState('');
-  const [cohortSize, setCohortSize] = useState<string>('3');
-  const [notes, setNotes] = useState('');
-  const [submitting, setSubmitting] = useState(false);
-  const [submittedId, setSubmittedId] = useState<number | null>(null);
-  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle');
+  const message = useMemo(() => messageFor(kind, AU_UNIVERSITIES.find((u) => u.id === presetUniId)), [kind, presetUniId]);
+
+  // a changed template has not been copied yet
+  useEffect(() => setCopyState('idle'), [message]);
 
   useEffect(() => {
     try {
@@ -96,72 +136,30 @@ function UniversitiesPage() {
     }
   }, []);
 
-  const jumpToForm = (nextKind?: IntakeKind) => {
-    if (nextKind) {
-      setKind(nextKind);
-      setSubmittedId(null);
-    }
-    document.getElementById('university-intake-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const jumpToApply = (nextKind?: IntakeKind) => {
+    if (nextKind) setKind(nextKind);
+    scrollToSection('apply-on-discord');
   };
 
-  const applyUniversityPreset = (uniId: string) => {
-    setPresetUniId(uniId);
-    const found = AU_UNIVERSITIES.find((u) => u.id === uniId);
-    if (found) {
-      setInstitution(found.name);
-      setHubOrFaculty(found.hubName);
-      setUniState(found.state);
-    }
-  };
-
-  const selectUniversity = (uni: AuUniversitySpec, nextKind: IntakeKind = kind) => {
+  const selectUniversity = (uni: AuUniversitySpec) => {
     setPresetUniId(uni.id);
-    setKind(nextKind);
-    setInstitution(uni.name);
-    setHubOrFaculty(uni.hubName);
-    setUniState(uni.state);
-    setSubmittedId(null);
-    document.getElementById('university-intake-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    jumpToApply();
+  };
+
+  const copyMessage = async () => {
+    try {
+      await navigator.clipboard.writeText(message);
+      setCopyState('copied');
+    } catch {
+      setCopyState('failed'); // no clipboard here (blocked, or not https): the text can still be selected
+    }
   };
 
   const openHpcStudio = () => {
     setShowHpcStudio(true);
     window.setTimeout(() => {
-      document.getElementById('hpc-batch-studio')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      scrollToSection('hpc-batch-studio');
     }, 40);
-  };
-
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-    setSubmitError(null);
-    setSubmitting(true);
-    try {
-      const data = await api.post<{ id?: number }>('/api/universities/intake', {
-        kind,
-        institution: institution.trim(),
-        hub_or_faculty: hubOrFaculty.trim(),
-        state: uniState.trim(),
-        contact_name: contactName.trim(),
-        contact_email: contactEmail.trim(),
-        course_or_project: courseOrProject.trim(),
-        cohort_size: cohortSize.trim() ? Number(cohortSize) : null,
-        notes: notes.trim(),
-      });
-      setSubmittedId(data.id ?? 1);
-    } catch (err) {
-      const detail =
-        err instanceof ApiError && err.data && typeof err.data === 'object' && 'detail' in err.data && typeof (err.data as { detail?: unknown }).detail === 'string'
-          ? (err.data as { detail: string }).detail
-          : '';
-      const message = detail || (err instanceof Error ? err.message : '');
-      setSubmitError(
-        message
-          ? `${message} — if viewing a static preview, you can also raise an intake note on our public repository.`
-          : 'Could not reach /api/universities/intake.',
-      );
-    } finally {
-      setSubmitting(false);
-    }
   };
 
   const secProps = sectionProps('universities');
@@ -182,7 +180,7 @@ function UniversitiesPage() {
         </p>
 
         <div className="uni-hero-actions">
-          <button type="button" className={btnCls('default', 'h-9 px-4')} onClick={() => jumpToForm('founder_team')}>
+          <button type="button" className={btnCls('default', 'h-9 px-4')} onClick={() => jumpToApply('founder_team')}>
             Apply or Book a Lab <ArrowRight size={15} aria-hidden="true" />
           </button>
           <a href="/factory" className={btnCls('outline', 'h-9 px-3.5')} style={{ textDecoration: 'none' }}>
@@ -236,7 +234,7 @@ function UniversitiesPage() {
             </ul>
           </div>
           <div className="uni-track-foot">
-            <button type="button" className={btnCls('outline', 'h-8 px-3.5')} onClick={() => jumpToForm('founder_team')}>
+            <button type="button" className={btnCls('outline', 'h-8 px-3.5')} onClick={() => jumpToApply('founder_team')}>
               Apply for Cohort 1 →
             </button>
           </div>
@@ -266,7 +264,7 @@ function UniversitiesPage() {
             </ul>
           </div>
           <div className="uni-track-foot">
-            <button type="button" className={btnCls('outline', 'h-8 px-3.5')} onClick={() => jumpToForm('workshop')}>
+            <button type="button" className={btnCls('outline', 'h-8 px-3.5')} onClick={() => jumpToApply('workshop')}>
               Book a workshop →
             </button>
           </div>
@@ -300,199 +298,87 @@ function UniversitiesPage() {
             <button type="button" className={btnCls('outline', 'h-8 px-3')} onClick={openHpcStudio}>
               Open HPC Studio ↓
             </button>
-            <button type="button" className={btnCls('ghost', 'h-8 px-2.5')} onClick={() => jumpToForm('research_corpus')}>
+            <button type="button" className={btnCls('ghost', 'h-8 px-2.5')} onClick={() => jumpToApply('research_corpus')}>
               Propose project
             </button>
           </div>
         </article>
       </section>
 
-      {/* 3. Streamlined Application & Workshop Booking Form (Moved UP directly below tracks!) */}
-      <section id="university-intake-form" className={cardCls(false, 'panel')}>
-        <div className="uni-sec-head">
-          <div>
-            <h2 className="uni-sec-title">
-              <BookOpen size={16} aria-hidden="true" /> Apply or Book a Campus Workshop
-            </h2>
-            <p className="uni-sec-sub">{INTAKE_LABELS[kind].subtitle}</p>
-          </div>
-        </div>
+      {/* 3. Apply on Discord (directly below the tracks) */}
+      <section id="apply-on-discord" className={cardCls(false, 'panel')}>
+        <h2 className="uni-sec-title">
+          <MessageCircle size={16} aria-hidden="true" /> Apply or Book a Lab on Discord
+        </h2>
+        <p className="uni-sec-sub">
+          Pick your track, copy the message, then post it in our Discord with your answers. We reply there.
+        </p>
 
         <div className="uni-tabs" role="tablist" aria-label="Application type">
           {(Object.keys(INTAKE_LABELS) as IntakeKind[]).map((k) => (
             <button
               key={k}
+              id={`uni-tab-${k}`}
               type="button"
               role="tab"
               aria-selected={kind === k}
+              aria-controls="uni-apply-panel"
+              tabIndex={kind === k ? 0 : -1}
               className={btnCls(kind === k ? 'default' : 'outline', 'h-8 px-3')}
-              onClick={() => {
-                setKind(k);
-                setSubmittedId(null);
-              }}
+              onClick={() => setKind(k)}
             >
               {INTAKE_LABELS[k].tab}
             </button>
           ))}
         </div>
 
-        {submittedId !== null ? (
-          <div
-            style={{
-              marginTop: 14,
-              padding: 16,
-              borderRadius: 8,
-              border: '1px solid var(--good)',
-              background: 'color-mix(in srgb, var(--bg) 75%, var(--panel))',
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--good)', fontWeight: 700 }}>
-              <CheckCircle2 size={18} aria-hidden="true" />
-              <span>University submission #{submittedId} received.</span>
-            </div>
-            <p className="s" style={{ marginTop: 6, marginBottom: 0 }}>
-              We recorded your request for <b>{institution}</b> and will reply to <b>{contactEmail}</b> with Cohort 1
-              onboarding credentials or workshop sheets. Meanwhile, you can preflight any 70M–1B spec on{' '}
-              <a href="/factory">The Factory</a>.
-            </p>
+        <div id="uni-apply-panel" role="tabpanel" aria-labelledby={`uni-tab-${kind}`} className="uni-apply">
+          <p className="uni-sec-sub">{INTAKE_LABELS[kind].subtitle}</p>
+
+          <label className="uni-field uni-campus-pick">
+            <span className="uni-field-label">Your campus (optional, fills in the message)</span>
+            <Select value={presetUniId} onChange={(e) => setPresetUniId(e.target.value)} className="uni-input">
+              <option value="">Not listed, or I’ll type it</option>
+              {AU_UNIVERSITIES.map((u) => (
+                <option key={u.id} value={u.id}>
+                  {u.name} ({u.state})
+                </option>
+              ))}
+            </Select>
+          </label>
+
+          <pre className="uni-pre uni-message">{message}</pre>
+
+          <p className="uni-sec-sub">
+            Other members can read what you post, so leave out email addresses, phone numbers and anything confidential.
+          </p>
+
+          <div className="uni-hero-actions">
+            <button type="button" className={btnCls('outline', 'h-9 px-4')} onClick={() => void copyMessage()}>
+              {copyState === 'copied' ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
+              {copyState === 'copied' ? 'Copied' : 'Copy message'}
+            </button>
+            <a
+              href={DISCORD_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={btnCls('default', 'h-9 px-4')}
+              style={{ textDecoration: 'none' }}
+            >
+              Join us on Discord <ExternalLink size={14} aria-hidden="true" />
+            </a>
+            <a href="/partners/compute" className={btnCls('ghost', 'h-9 px-3')} style={{ textDecoration: 'none' }}>
+              Australian Compute Partners →
+            </a>
           </div>
-        ) : (
-          <form onSubmit={handleSubmit} className="uni-form">
-            <div className="uni-form-row">
-              <label className="uni-field">
-                <span className="uni-field-label">Quick-fill Australian University</span>
-                <Select
-                  value={presetUniId}
-                  onChange={(e) => applyUniversityPreset(e.target.value)}
-                  className="uni-input"
-                >
-                  <option value="">Choose a campus (or type below)…</option>
-                  {AU_UNIVERSITIES.map((u) => (
-                    <option key={u.id} value={u.id}>
-                      {u.name} ({u.state})
-                    </option>
-                  ))}
-                </Select>
-              </label>
-              <label className="uni-field">
-                <span className="uni-field-label">University / Institution *</span>
-                <input
-                  type="text"
-                  required
-                  className="uni-input"
-                  placeholder="e.g. UNSW Sydney, UniMelb, ANU, UWA"
-                  value={institution}
-                  onChange={(e) => {
-                    setPresetUniId('');
-                    setInstitution(e.target.value);
-                  }}
-                />
-              </label>
-            </div>
-
-            <div className="uni-form-row-3">
-              <label className="uni-field">
-                <span className="uni-field-label">Your Name *</span>
-                <input
-                  type="text"
-                  required
-                  className="uni-input"
-                  placeholder="Founder / Lecturer / Researcher name"
-                  value={contactName}
-                  onChange={(e) => setContactName(e.target.value)}
-                />
-              </label>
-              <label className="uni-field">
-                <span className="uni-field-label">University Email (.edu.au preferred) *</span>
-                <input
-                  type="email"
-                  required
-                  className="uni-input"
-                  placeholder="you@university.edu.au"
-                  value={contactEmail}
-                  onChange={(e) => setContactEmail(e.target.value)}
-                />
-              </label>
-              <label className="uni-field">
-                <span className="uni-field-label">State</span>
-                <Select value={uniState} onChange={(e) => setUniState(e.target.value)} className="uni-input">
-                  {STATES.filter((s) => s !== 'ALL').map((st) => (
-                    <option key={st} value={st}>
-                      {st}
-                    </option>
-                  ))}
-                </Select>
-              </label>
-            </div>
-
-            <div className="uni-form-row-3">
-              <label className="uni-field">
-                <span className="uni-field-label">
-                  {kind === 'workshop'
-                    ? 'Course Code & Preferred Week'
-                    : kind === 'founder_team'
-                      ? 'Startup Domain & Model Size'
-                      : 'Program / Research Project'}
-                </span>
-                <input
-                  type="text"
-                  className="uni-input"
-                  placeholder={INTAKE_LABELS[kind].placeholder}
-                  value={courseOrProject}
-                  onChange={(e) => setCourseOrProject(e.target.value)}
-                />
-              </label>
-              <label className="uni-field">
-                <span className="uni-field-label">Hub, School, or Lab</span>
-                <input
-                  type="text"
-                  className="uni-input"
-                  placeholder="e.g. UNSW Founders, School of Computing"
-                  value={hubOrFaculty}
-                  onChange={(e) => setHubOrFaculty(e.target.value)}
-                />
-              </label>
-              <label className="uni-field">
-                <span className="uni-field-label">{kind === 'workshop' ? 'Students' : 'Team Size'}</span>
-                <input
-                  type="number"
-                  min={1}
-                  max={10000}
-                  className="uni-input"
-                  value={cohortSize}
-                  onChange={(e) => setCohortSize(e.target.value)}
-                />
-              </label>
-            </div>
-
-            <label className="uni-field">
-              <span className="uni-field-label">Notes (optional)</span>
-              <textarea
-                rows={2}
-                className="uni-textarea"
-                placeholder="Data residency needs, Mac lab availability, or NCMAS / Gadi / Setonix plans."
-                value={notes}
-                onChange={(e) => setNotes(e.target.value)}
-              />
-            </label>
-
-            {submitError ? (
-              <div className="s" style={{ color: 'var(--bad)' }}>
-                {submitError}
-              </div>
-            ) : null}
-
-            <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
-              <button type="submit" className={btnCls('default', 'h-9 px-4')} disabled={submitting}>
-                <Sparkles size={15} aria-hidden="true" />
-                {submitting ? 'Submitting…' : 'Submit University Request'}
-              </button>
-              <a href="/partners/compute" className={btnCls('outline', 'h-9 px-3.5')} style={{ textDecoration: 'none' }}>
-                Australian Compute Partners →
-              </a>
-            </div>
-          </form>
-        )}
+          <p className="uni-sec-sub" role="status">
+            {copyState === 'copied'
+              ? 'Message copied. Paste it into Discord and add your answers.'
+              : copyState === 'failed'
+                ? 'Your browser blocked copying. Select the message above and copy it yourself.'
+                : ''}
+          </p>
+        </div>
       </section>
 
       {/* 4. Progressive-Disclosure National Supercomputer Batch Studio */}
@@ -549,7 +435,7 @@ function UniversitiesPage() {
                     <button
                       type="button"
                       className={btnCls('outline', 'h-7 px-2.5')}
-                      onClick={() => selectUniversity(uni, 'founder_team')}
+                      onClick={() => selectUniversity(uni)}
                     >
                       Select campus
                     </button>

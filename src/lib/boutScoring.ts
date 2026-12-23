@@ -124,10 +124,30 @@ export function toBoutBarPct(key: string, val: number): number {
   return Math.min(100, Math.max(2, val * 100));
 }
 
+export function fmtSampleLabel(
+  nedN: number | null | undefined,
+  oppN: number | null | undefined,
+  fallback: string,
+): string {
+  const nA = typeof nedN === 'number' && Number.isFinite(nedN) && nedN > 0 ? Math.round(nedN) : null;
+  const nB = typeof oppN === 'number' && Number.isFinite(oppN) && oppN > 0 ? Math.round(oppN) : null;
+  if (nA != null && nB != null) {
+    if (nA === nB) return `n=${nA.toLocaleString()} each`;
+    if (nA >= 3000 && nB >= 3000 && Math.abs(nA - nB) <= 15) {
+      return `n=${nA.toLocaleString()} / ${nB.toLocaleString()} (full)`;
+    }
+    return `Ned n=${nA.toLocaleString()} · Opp n=${nB.toLocaleString()}`;
+  }
+  if (nA != null) return `Ned n=${nA.toLocaleString()}`;
+  if (nB != null) return `Opp n=${nB.toLocaleString()}`;
+  return fallback;
+}
+
 export function buildCompuBoxRound(
   def: { key: string; label: string; benchKeys: string[] },
   oppMap: Map<string, FleetLeaderboardEntry>,
   benchByKey: Map<string, FleetBenchmark>,
+  nedLiveMap?: Map<string, FleetLeaderboardEntry>,
 ): CompuBoxRound | null {
   const punches: BoutPunch[] = [];
   let wins = 0;
@@ -135,12 +155,17 @@ export function buildCompuBoxRound(
   let losses = 0;
 
   for (const bk of def.benchKeys) {
-    const ned = NED_FINAL_SCORES[bk];
+    const nedStatic = NED_FINAL_SCORES[bk];
+    const nedLive = nedLiveMap?.get(bk);
     const oppEntry = oppMap.get(bk);
-    if (!ned || !oppEntry) continue;
+    if ((!nedStatic && !nedLive) || !oppEntry) continue;
     const benchMeta = benchByKey.get(bk);
+    const nedVal = nedLive ? nedLive.value : nedStatic!.value;
+    const nedName = nedStatic?.name ?? benchMeta?.name ?? bk;
+    const nedN = nedLive?.n ?? nedStatic?.n ?? null;
+    const oppN = oppEntry.n ?? null;
     const lowerBetter = benchMeta?.better === 'lower';
-    const diffRaw = lowerBetter ? oppEntry.value - ned.value : ned.value - oppEntry.value;
+    const diffRaw = lowerBetter ? oppEntry.value - nedVal : nedVal - oppEntry.value;
     const pts = diffRaw * (bk === 'aa-omniscience' ? 1 : 100);
     const eps = bk === 'aa-omniscience' ? 0.005 : 0.05;
 
@@ -162,12 +187,14 @@ export function buildCompuBoxRound(
 
     punches.push({
       benchKey: bk,
-      benchmark: ned.name,
-      category: oppEntry.n != null ? `n=${oppEntry.n}` : (benchMeta?.category.replace(/_/g, ' ') ?? 'test'),
-      ned: fmtBoutMetric(bk, ned.value),
-      nedPct: toBoutBarPct(bk, ned.value),
+      benchmark: nedName,
+      category: fmtSampleLabel(nedN, oppN, benchMeta?.category.replace(/_/g, ' ') ?? 'test'),
+      ned: fmtBoutMetric(bk, nedVal),
+      nedPct: toBoutBarPct(bk, nedVal),
+      nedN,
       opp: fmtBoutMetric(bk, oppEntry.value),
       oppPct: toBoutBarPct(bk, oppEntry.value),
+      oppN,
       verdict,
       delta,
     });
@@ -202,22 +229,35 @@ export function findBestModelMatch(models: FleetModel[], patterns: string[]): Fl
   return null;
 }
 
+export const NED_FLAGSHIP_VARIANT_KEY = 'nothing-up/ned-kelly-100m@c12:rlvr';
+
 /**
  * Group opponent readings per single variant_key so a multi-variant family
  * (e.g. Falcon-H1-Tiny-90M or Gemma-3-270M) is ALWAYS fought one real published model at a time.
+ * Also indexes Ned Kelly's live flagship variant (`nothing-up/ned-kelly-100m@c12:rlvr`) so live
+ * board scores and exact `n` counts stay 100% synced for BOTH corners.
  */
 export function indexLeaderboardVariants(board: FleetLeaderboardResponse | null): {
   variantsByModel: Map<string, OpponentVariant[]>;
   benchByKey: Map<string, FleetBenchmark>;
+  nedLiveScores: Map<string, FleetLeaderboardEntry>;
 } {
   const byModel = new Map<string, Map<string, OpponentVariant>>();
   const bMap = new Map<string, FleetBenchmark>();
+  const nedLiveScores = new Map<string, FleetLeaderboardEntry>();
   const qSet = new Set(QUEENSBERRY_BENCH_KEYS);
-  if (!board) return { variantsByModel: new Map<string, OpponentVariant[]>(), benchByKey: bMap };
+  if (!board) {
+    return { variantsByModel: new Map<string, OpponentVariant[]>(), benchByKey: bMap, nedLiveScores };
+  }
 
   for (const b of board.benchmarks) bMap.set(b.key, b);
   for (const s of board.scores) {
-    if (s.kind === 'ship') continue;
+    if (s.kind === 'ship') {
+      if (s.variant_key === NED_FLAGSHIP_VARIANT_KEY) {
+        nedLiveScores.set(s.benchmark_key, s);
+      }
+      continue;
+    }
     let vMap = byModel.get(s.model_key);
     if (!vMap) {
       vMap = new Map();
@@ -245,7 +285,7 @@ export function indexLeaderboardVariants(board: FleetLeaderboardResponse | null)
   for (const [mk, vMap] of byModel.entries()) {
     out.set(mk, [...vMap.values()]);
   }
-  return { variantsByModel: out, benchByKey: bMap };
+  return { variantsByModel: out, benchByKey: bMap, nedLiveScores };
 }
 
 export function computeLiveBoutStats(
@@ -253,7 +293,11 @@ export function computeLiveBoutStats(
   models: FleetModel[],
   variantsByModel: Map<string, OpponentVariant[]>,
   benchByKey: Map<string, FleetBenchmark>,
-  opts?: { useSecondary?: boolean; chosenVariantKey?: string | null },
+  opts?: {
+    useSecondary?: boolean;
+    chosenVariantKey?: string | null;
+    nedLiveScores?: Map<string, FleetLeaderboardEntry>;
+  },
 ): LiveBoutStats {
   const primary = findBestModelMatch(models, bout.matchPatterns);
   const secondary = bout.secondaryMatchPatterns ? findBestModelMatch(models, bout.secondaryMatchPatterns) : null;
@@ -285,9 +329,14 @@ export function computeLiveBoutStats(
 
   if (!activeVariant || activeVariant.scores.size === 0) return emptyFallback();
 
-  const queensberryRound = buildCompuBoxRound(QUEENSBERRY_ROUND_DEF, activeVariant.scores, benchByKey);
+  const queensberryRound = buildCompuBoxRound(
+    QUEENSBERRY_ROUND_DEF,
+    activeVariant.scores,
+    benchByKey,
+    opts?.nedLiveScores,
+  );
   const undercardRounds = UNDERCARD_ROUND_DEFS.map((d) =>
-    buildCompuBoxRound(d, activeVariant.scores, benchByKey),
+    buildCompuBoxRound(d, activeVariant.scores, benchByKey, opts?.nedLiveScores),
   ).filter((r): r is CompuBoxRound => r !== null);
 
   const undercardSummary = undercardRounds.reduce(

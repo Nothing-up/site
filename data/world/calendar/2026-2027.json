@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-15",
+  "checked": "2026-12-23",
   "events": [
     {
       "grouping": "apec",
@@ -61,24 +61,27 @@
       "end": "2026-11-27",
       "place": "Brussels, Belgium",
       "status": "confirmed",
-      "note": "Provisional agenda: the next Multiannual Financial Framework (2028–2034) and Ukraine financing for 2027.",
+      "note": "Leaders ended without a deal on the next Multiannual Financial Framework (2028–2034).",
       "src": [
         "up-eu-cm826",
         "up-eu-eunews"
-      ]
+      ],
+      "held": true
     },
     {
       "grouping": "eu",
       "title": "European Council",
-      "start": "2026-12-17",
-      "end": "2026-12-18",
+      "start": "2026-12-16",
+      "end": "2026-12-16",
       "place": "Brussels, Belgium",
       "status": "confirmed",
-      "note": "Leaders' Agenda lists the MFF and enlargement; General Affairs Council prepares conclusions on 15 December.",
+      "note": "Conclusions on Ukraine, Moldova and enlargement; first planned for 17–18 December.",
       "src": [
+        "up-eu-euco2026",
         "up-eu-agenda2026",
         "up-eu-st10983"
-      ]
+      ],
+      "held": true
     },
     {
       "grouping": "eu",
@@ -186,12 +189,14 @@
       "end": "2026-12-04",
       "place": "Montevideo, Uruguay",
       "status": "confirmed",
-      "note": "Closes Uruguay's presidency; Argentina takes over. First Mercosur–EU interim agreement council and business forum; talks with Canada, UAE, Viet Nam, Japan.",
+      "note": "Closed Uruguay's presidency; Argentina took over for the first half of 2027.",
       "src": [
+        "up-merc-dec",
         "up-merc-mp",
         "up-merc-litoral",
         "up-merc-gubuy"
-      ]
+      ],
+      "held": true
     },
     {
       "grouping": "mercosur",
@@ -208,12 +213,13 @@
     {
       "grouping": "gcc",
       "title": "47th Session of the GCC Supreme Council",
-      "start": "2026",
-      "end": "2026",
-      "place": "Saudi Arabia",
+      "start": "2026-12",
+      "end": "2026-12",
+      "place": "Riyadh, Saudi Arabia",
       "status": "expected",
-      "note": "Saudi Arabia hosts and presides; date and city not announced. Riyadh's GCC–EU summit was postponed in October over Houthi threats.",
+      "note": "Reported as due in Riyadh in the week of 8 December; no official final statement found yet.",
       "src": [
+        "up-gcc-hos",
         "up-gcc-sg",
         "up-gcc-arabnews",
         "up-gcc-qna"
@@ -226,10 +232,12 @@
       "end": "2026-11-27",
       "place": "Hà Nội, Viet Nam",
       "status": "confirmed",
-      "note": "Week of meetings under Viet Nam's chair, with CPTPP–EU and CPTPP–ASEAN ministerial dialogues and a business forum.",
+      "note": "Opened accession talks with the United Arab Emirates, Indonesia and the Philippines, and agreed an interim support office in Japan.",
       "src": [
-        "up-cptpp-vns"
-      ]
+        "up-cptpp-vns",
+        "up-cptpp-uk"
+      ],
+      "held": true
     },
     {
       "grouping": "rcep",
@@ -292,6 +300,43 @@
       "src": [
         "up-nato-yahoo",
         "up-nato-pravda"
+      ]
+    },
+    {
+      "grouping": "cptpp",
+      "title": "12th CPTPP Commission Meeting",
+      "start": "2027",
+      "end": "2027",
+      "place": "",
+      "status": "expected",
+      "note": "Peru chairs the Commission in 2027; date and host city not announced. Ministers want the upgrade talks substantially concluded by mid-2027.",
+      "src": [
+        "up-cptpp-uk"
+      ]
+    },
+    {
+      "grouping": "commonwealth",
+      "title": "Commonwealth Foreign Affairs Ministers' Meeting",
+      "start": "2027-06",
+      "end": "2027-06",
+      "place": "Malta",
+      "status": "announced",
+      "note": "The first held outside London or New York; exact dates not announced.",
+      "src": [
+        "up-cfamm-tvm"
+      ]
+    },
+    {
+      "grouping": "quad",
+      "title": "Quad Business Leaders' Forum",
+      "start": "2027",
+      "end": "2027",
+      "place": "Mumbai, India",
+      "status": "announced",
+      "note": "The first, set for early 2027 by the leaders in Manila. No 2027 leaders' summit has been announced.",
+      "src": [
+        "up-quad-pm",
+        "up-quad-bs"
       ]
     }
   ]

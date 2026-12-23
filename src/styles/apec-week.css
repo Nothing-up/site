@@ -446,7 +446,8 @@
 .rchead { display: block; margin: 0 0 8px; font-size: var(--fs-lg); }
 .rcmonth { padding-top: 10px; margin-top: 8px; background: var(--incised); }
 .rcmonth:first-of-type { background: none; margin-top: 0; padding-top: 0; }
-.rcmonthhead { display: block; color: var(--brass-hi); font-size: var(--fs-xs); letter-spacing: .16em; text-transform: uppercase; margin-bottom: 4px; }
+.rcmonthhead { display: block; margin: 0; color: var(--brass-hi); font-family: inherit; font-size: var(--fs-xs); font-weight: inherit; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 4px; }
+.rcal .reachkinds + .reachkinds { margin-top: 4px; }
 .rclist { margin: 0; padding: 0; list-style: none; }
 .rcrow { display: grid; grid-template-columns: 150px 170px minmax(0, 1fr) auto; gap: 4px 14px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
 .rcrow:last-child { border-bottom: 0; }
