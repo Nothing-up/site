@@ -465,7 +465,7 @@ export const GIANT_PROFILES: GiantProfile[] = [
     kicker: 'Giant Profile · Post-Training, RLVR & Alignment Science',
     name: 'Nathan Lambert',
     headline: 'The Researcher Who Formalized RLVR — and Opened Up Modern Post-Training for Small Models',
-    roleLine: 'Post-Training Lead, Allen Institute for AI (Ai2) · Founder of Interconnects & Author of the RLHF Book',
+    roleLine: 'Founder of Interconnects & The ATOM Project · Author of the RLHF Book · Former Post-Training Lead, Allen Institute for AI (Ai2)',
     background:
       'PhD in EECS, UC Berkeley · Former Research Scientist, Hugging Face (TRL / Zephyr) · First author of Tülu 3 & core lead on OLMo 3 / Dolci post-training',
     summary:
