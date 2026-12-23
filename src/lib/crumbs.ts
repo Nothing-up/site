@@ -73,11 +73,10 @@ const COUNTRIES_MENU: MenuItem[] = [
 
 const FACTORY_MENU: MenuItem[] = [
   { label: 'Models', href: '/factory', note: 'what the Factory has built: Ned Kelly 100M (Charter v10)', group: 'The Factory' },
-  { label: 'Train from scratch', href: '/factory/scratch', note: 'sovereign pretrain; screen hulls and mixes first' },
-  { label: 'Run locally', href: '/factory/local', note: 'Mac (MLX), Windows (CUDA), and thorp tui ($0)' },
+  { label: 'From scratch', href: '/factory/scratch', note: 'sovereign pretrain; screen hulls and mixes first' },
   { label: 'Fine-tune', href: '/factory/finetune', note: 'Nothing Up bases + open Hugging Face models' },
-  { label: 'Inference', href: '/factory/inference', note: 'NVIDIA OpenShell sandboxed inference packages' },
   { label: 'Pipelines', href: '/factory/pipelines', note: 'licence-audited data & shard builder' },
+  { label: 'Run locally', href: '/factory/local', note: 'Mac (MLX), Windows (CUDA), and nothingup-tui ($0)' },
 ];
 
 const PRESS_MENU: MenuItem[] = [
