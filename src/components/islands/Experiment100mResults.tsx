@@ -209,7 +209,7 @@ const GLOSSARY = [
   {
     term: '4-bit quantization',
     meaning:
-      'Compressing each weight from 16 bits down to 4 bits so the finished 100M model shrinks to about 97 MB and runs privately on a laptop or phone.',
+      'Compressing each weight from 16 bits down to 4 bits so the finished 100M model shrinks to about 68 MB and runs privately on a laptop or phone.',
   },
 ];
 
@@ -497,7 +497,7 @@ function Experiment100mResultsView({ DATA, embedded = false }: { DATA: Experimen
         <div className="e100-proto-grid">
           <div className="e100-proto-pill">
             <span className="k">Model size</span>
-            <span className="v">103M parameters (about 97 MB to download)</span>
+            <span className="v">103M parameters (about 68 MB to download)</span>
           </div>
           <div className="e100-proto-pill">
             <span className="k">First 3-way race cost</span>
