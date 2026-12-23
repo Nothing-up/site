@@ -12,8 +12,9 @@ import { withErrorBoundary } from '@/components/IslandErrorBoundary';
 import { TabNav } from '@/components/TabNav';
 import { Tip } from '@/components/ui/tooltip';
 import { libraryTabs } from '@/lib/libraryTabs';
+import { LibraryTrouble, withRetry } from './LibraryTrouble';
 import {
-  LICENCE_NOTE, bookMeta, bookcaseKind, num, readRecent, roomHref, roomMix, words, writerLabel,
+  LICENCE_NOTE, bookMeta, bookcaseKind, num, readRecent, roomHref, roomMix, saysShe, SHE_NOTE, words, writerLabel,
   type BooksPayload, type Facet, type Facets, type LicenceGroup, type RecentBook, type RoomBook, type RoomPayload, type Tree, type TreeBookcase,
 } from '@/lib/libraryRooms';
 import '@/styles/library-rooms.css';
@@ -101,7 +102,7 @@ function FacetGroup({ title, facets, chosen, onToggle, notes, hideEmpty }: {
 }
 
 /** the one-line reason the works are worth opening, shown above the Start here list */
-const START_NOTE = 'The documents a person can read first: standards, documentation and almanacs. The traces and datasets are under All items.';
+const START_NOTE = 'The documents a person can read first: standards, documentation and almanacs. The traces and datasets are under All books.';
 
 /** the six a reader should meet first, in this order; the rest follow by title. Only used for a short works list. */
 const START = [
@@ -117,8 +118,8 @@ const startRank = (b: RoomBook): number => {
   return i < 0 ? START.length : i;
 };
 
-function LibraryRoom({ wingKey, roomKey, wingName, roomName, roomAbout }: {
-  wingKey: string; roomKey: string; wingName?: string; roomName?: string; roomAbout?: string;
+function LibraryRoom({ wingKey, roomKey, wingName, roomName, roomAbout, onRetry }: {
+  wingKey: string; roomKey: string; wingName?: string; roomName?: string; roomAbout?: string; onRetry: () => void;
 }) {
   const tree = useApi<Tree>('/api/library/tree', 600_000);
   const room = useApi<RoomPayload>(`/api/library/room?wing=${encodeURIComponent(wingKey)}&room=${encodeURIComponent(roomKey)}`, 600_000);
@@ -327,7 +328,7 @@ function LibraryRoom({ wingKey, roomKey, wingName, roomName, roomAbout }: {
   ), [books, curated]);
 
   if (room.error && !r) {
-    return <section className="lr"><a className="record-back" href={`/library/${wingKey}`}>← {wingName || w?.name || wingKey}</a><div className="lull wreck" role="alert"><b>The room could not be read</b><span>{room.error}</span></div></section>;
+    return <section className="lr"><a className="record-back" href={`/library/${wingKey}`}>← {wingName || w?.name || wingKey}</a><LibraryTrouble what="The room" error={room.error} onRetry={onRetry} /></section>;
   }
 
   const row = (b: RoomBook) => (
@@ -352,9 +353,10 @@ function LibraryRoom({ wingKey, roomKey, wingName, roomName, roomAbout }: {
         <div className="lr-kicker smallcaps">The Library · a room of {wingName || r?.wing.name || w2?.name || wingKey}</div>
         <h1 id="lr-h" className="inscribed">{roomName || r?.room.name || roomKey}</h1>
         <p className="lr-line">{roomAbout || r?.room.about || ''}</p>
-        {/* a work may sit in two shelves of the room, so the shelves' counts add up past the room: the room's
-            distinct count is the facets', and it is the works' count too while the room has no record shelf */}
-        {r ? <p className="lr-hold">{num(mix.records === 0 ? r.facets.documents : mix.works)} works · {num(r.facets.documents)} items · {r.sources.length} {r.sources.length === 1 ? 'source' : 'sources'}</p> : null}
+        {saysShe(roomName || r?.room.name, roomAbout || r?.room.about) ? <p className="lr-line lr-explain">{SHE_NOTE}</p> : null}
+        {/* a book may sit on two shelves of the room, so the shelves' counts add up past the room: the room's
+            distinct count is the facets' */}
+        {r ? <p className="lr-hold">{num(r.facets.documents)} {r.facets.documents === 1 ? 'book' : 'books'} · {r.sources.length} {r.sources.length === 1 ? 'source' : 'sources'}</p> : null}
       </header>
       {w2 ? (
         <>
@@ -380,7 +382,7 @@ function LibraryRoom({ wingKey, roomKey, wingName, roomName, roomAbout }: {
             Readable works <span className="lr-n">{num(mix.works)}</span>
           </button>
           <button type="button" role="tab" aria-selected={f.view === 'all'} onClick={() => chooseMode('all')}>
-            All items <span className="lr-n">{num(mix.all)}</span>
+            All books <span className="lr-n">{num(r.facets.documents)}</span>
           </button>
         </div>
       ) : null}
@@ -424,7 +426,7 @@ function LibraryRoom({ wingKey, roomKey, wingName, roomName, roomAbout }: {
                 {total == null ? 'Reading…' : (
                   <>
                     {curated ? <span className="lr-startlabel">Start here · </span> : null}
-                    {`${num(total)} ${view === 'works' && total !== 1 ? 'works' : view === 'works' ? 'work' : 'items'}`}
+                    {`${num(total)} ${view === 'works' && total !== 1 ? 'works' : view === 'works' ? 'work' : total === 1 ? 'book' : 'books'}`}
                   </>
                 )}
               </b>
@@ -467,7 +469,7 @@ function LibraryRoom({ wingKey, roomKey, wingName, roomName, roomAbout }: {
           </div>
 
           {view === 'works' && !active ? <p className="lr-start"><b>Start here.</b> {START_NOTE}</p> : null}
-          {error ? <div className="lull wreck" role="alert"><b>The books could not be read</b><span>{error}</span></div> : null}
+          {error ? <LibraryTrouble what="The list of books" error={error} onRetry={() => void load(f, offset)} /> : null}
 
           <div className="lr-tablewrap">
             <table className="lr-table">
@@ -560,11 +562,11 @@ function LibraryRoom({ wingKey, roomKey, wingName, roomName, roomAbout }: {
         <div className="lr-sheet-body">{filterFields}</div>
         <div className="lr-sheet-foot">
           <button type="button" className="lr-clear" onClick={clearAll}>Clear all</button>
-          <button type="button" className="lr-apply" onClick={() => setSheet(false)}>Show {total == null ? 'items' : `${num(total)} ${view === 'works' ? 'works' : 'items'}`}</button>
+          <button type="button" className="lr-apply" onClick={() => setSheet(false)}>Show {total == null ? 'books' : `${num(total)} ${view === 'works' ? 'works' : 'books'}`}</button>
         </div>
       </dialog>
     </section>
   );
 }
 
-export default withErrorBoundary(LibraryRoom, 'LibraryRoom');
+export default withErrorBoundary(withRetry(LibraryRoom), 'LibraryRoom');

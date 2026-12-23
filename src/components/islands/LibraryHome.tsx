@@ -2,13 +2,16 @@
 // within those wings"): the wings, each with its plate, its rooms, what it holds and the licences it holds it under, in
 // words and numbers (23 December). Nothing here is about what a ship reads.
 // The wing page (LibraryWingRooms) is the same cards one level down: a wing's five rooms and their bookcases.
+import { useState } from 'react';
 import { useApi } from '@/lib/useApi';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
 import { TabNav } from '@/components/TabNav';
 import { libraryTabs } from '@/lib/libraryTabs';
 import {
-  emptyPlaces, holdings, LICENCE_ORDER, licenceShares, num, roomHref, WING_ART, wordCount, words, type LicenceGroup, type Tree, type TreeWing,
+  BOOK_NOTE, emptyPlaces, holdings, LICENCE_ORDER, licenceShares, num, roomHref, saysShe, SHE_NOTE, WING_ART, wordCount, words,
+  type LicenceGroup, type Tree, type TreeCopy, type TreeWing,
 } from '@/lib/libraryRooms';
+import { LibraryTrouble, withRetry } from './LibraryTrouble';
 import { artSrc } from '@/scripts/views/helpers';
 import '@/styles/library-rooms.css';
 
@@ -19,14 +22,6 @@ export function LicenceBar({ mix, labels }: { mix: Record<LicenceGroup, number>;
     <div className="lr-licbar" role="img" aria-label={LICENCE_ORDER.map((k) => `${labels[k]} ${Math.round((100 * (mix[k] || 0)) / total)}%`).join(', ')}>
       {LICENCE_ORDER.map((k) => (mix[k] ? <span key={k} className={`lr-lic lr-lic-${k}`} style={{ flexGrow: mix[k] }} title={`${labels[k]}: ${num(mix[k])}`} /> : null))}
     </div>
-  );
-}
-
-export function LicenceLegend({ labels }: { labels: Record<LicenceGroup, string> }) {
-  return (
-    <p className="lr-legend lp-sub">
-      {LICENCE_ORDER.map((k) => <span key={k}><i className={`lr-lic lr-lic-${k}`} /> {labels[k]}</span>)}
-    </p>
   );
 }
 
@@ -98,9 +93,51 @@ function WingCard({ wing: w, labels, eager }: { wing: TreeWing; labels: Record<L
   );
 }
 
-function LibraryHome() {
+/** Search from the front page (finding 7). It asks one room, chosen here, and opens that room with the answer: the API
+    answers for a room in a second or two, but took 9 to 28 seconds for a whole wing on 23 December, so there is no
+    "every room" choice. A plain form, so it works before the page's script has loaded. */
+function LibrarySearch({ wings }: { wings: TreeWing[] }) {
+  const stocked = wings.map((w) => ({ ...w, rooms: w.rooms.filter((r) => r.documents) })).filter((w) => w.rooms.length);
+  const first = stocked.find((w) => w.key === 'english')?.rooms.find((r) => r.key === 'literature') ? 'english/literature' : `${stocked[0]?.key}/${stocked[0]?.rooms[0]?.key}`;
+  const [room, setRoom] = useState(first);
+  if (!stocked.length) return null;
+  return (
+    <form className="lr-find" role="search" aria-label="Search the Library" method="get" action={`/library/${room}`}>
+      <label className="lr-find-q">
+        <span>Title or author</span>
+        <input type="search" name="q" required placeholder="Dickens" autoComplete="off" />
+      </label>
+      <label className="lr-find-room">
+        <span>In this room</span>
+        <select value={room} onChange={(e) => setRoom(e.target.value)}>
+          {stocked.map((w) => (
+            <optgroup key={w.key} label={w.name}>
+              {w.rooms.map((r) => <option key={r.key} value={`${w.key}/${r.key}`}>{r.name}</option>)}
+            </optgroup>
+          ))}
+        </select>
+      </label>
+      <button type="submit" className="lr-find-go">Search</button>
+    </form>
+  );
+}
+
+/** how much is held and how much of it has a place; only what is true today is said, so a nought is left out */
+function HoldingsLine({ tree: t }: { tree: Tree }) {
+  const { documents, placed_documents: placed, awaiting_documents: waiting } = t.library;
+  const unplaced = t.unsorted?.length ? <a href="#unsorted">not in a room</a> : 'waiting to be sorted into one';
+  return (
+    <>
+      {placed >= documents ? `${num(documents)} books are held, every one of them in a bookcase.` : `${num(documents)} books are held; ${num(placed)} are in a bookcase.`}
+      {waiting > 0 ? <> {num(waiting)} {waiting === 1 ? 'is' : 'are'} {unplaced}.</> : null}
+    </>
+  );
+}
+
+function LibraryHome({ initial, onRetry }: { initial?: TreeCopy; onRetry: () => void }) {
   const api = useApi<Tree>('/api/library/tree', 600_000);
-  const t = api.data;
+  // the build's copy is what the server drew, so it is also the first thing the browser draws; the live answer replaces it
+  const t = api.data ?? initial?.tree ?? null;
   const unsorted = t?.unsorted ?? [];
   return (
     <section className="lr" aria-labelledby="lr-h">
@@ -109,18 +146,19 @@ function LibraryHome() {
         <p className="lr-line">
           {t ? `${t.wings.length} wings, ${t.wings.reduce((n, w) => n + w.rooms.length, 0)} rooms. ` : ''}Open a wing for its rooms, a room for its books.
         </p>
+        <p className="lr-line lr-explain">{BOOK_NOTE}{t && saysShe(...t.wings.flatMap((w) => [w.about, ...w.rooms.map((r) => r.name)])) ? ` ${SHE_NOTE}` : ''}</p>
       </header>
       <TabNav id="librarynav" ariaLabel="Library sections" items={libraryTabs('wings')} />
-      {api.error ? <div className="lull wreck" role="alert"><b>The Library could not be read</b><span>{api.error}</span></div> : null}
+      {api.error ? <LibraryTrouble what="The Library" error={api.error} asOf={api.data ? undefined : initial?.as_of} onRetry={onRetry} /> : null}
       {!t && !api.error ? <div className="lull"><b>Opening the Library</b><span className="seam" role="status" aria-label="Loading the Library" /></div> : null}
       {t ? (
         <>
+          <LibrarySearch wings={t.wings} />
           <ol className="lr-wings">
             {t.wings.map((w, i) => <WingCard key={w.key} wing={w} labels={t.licence_labels} eager={i < 2} />)}
           </ol>
           <p className="lp-sub lr-foot">
-            {num(t.library.documents)} documents are held; {num(t.library.placed_documents)} are in a bookcase.{' '}
-            {num(t.library.awaiting_documents)} are {unsorted.length ? <a href="#unsorted">not in a room</a> : 'waiting to be sorted into one'}. A book can sit in more than one room, and a short
+            <HoldingsLine tree={t} /> A book can sit in more than one room, and a short
             decision counts as one book just as a novel does, so shares by books and by words can differ a lot.
             {' '}<a href="/library/sources">Browse by publisher</a>
           </p>
@@ -149,4 +187,4 @@ function LibraryHome() {
   );
 }
 
-export default withErrorBoundary(LibraryHome, 'LibraryHome');
+export default withErrorBoundary(withRetry(LibraryHome), 'LibraryHome');

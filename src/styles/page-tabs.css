@@ -1,0 +1,21 @@
+/* A row of tabs whose every tab opens a page (TabNav.tsx, `page`): the Library's sections. On a phone each is a 44px
+   target, the five fit a 375px screen, and on a narrower one the row slides, with a shade at whichever edge hides more
+   (23 December 2026, the Library audit's finding 10). */
+@media (max-width: 1000px) {
+  .pagetabs > a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+@media (max-width: 640px) {
+  .pagetabs {
+    max-width: 100%; min-width: 0; flex-wrap: nowrap; justify-content: space-between; gap: 0; padding-block: 0;
+    overflow-x: auto; scrollbar-width: none;
+    /* the two covers move with the row and hide the shades at its ends */
+    background:
+      linear-gradient(to right, var(--bg) 40%, transparent) left / 36px 100% no-repeat local,
+      linear-gradient(to left, var(--bg) 40%, transparent) right / 36px 100% no-repeat local,
+      linear-gradient(to right, var(--brass-dim), transparent) left / 14px 100% no-repeat scroll,
+      linear-gradient(to left, var(--brass-dim), transparent) right / 14px 100% no-repeat scroll,
+      var(--bg);
+  }
+  .pagetabs::-webkit-scrollbar { display: none; }
+  .pagetabs > a { flex: 0 0 auto; padding-inline: 5px; font-size: 13px; letter-spacing: 0; text-transform: none; white-space: nowrap; }
+}

@@ -3,6 +3,23 @@
 /library/images/  /library  301
 /library/lab  /library  301
 /library/lab/  /library  301
+# The older wings pages read an API document the live server does not have (/api/wings/library, 404 on 23 December 2026), so
+# they showed only an error. Their wings are the Library's own now. 302 with ! (over the built page), so taking these lines
+# out brings the pages back once the document does.
+/library/wings  /library  302!
+/library/wings/  /library  302!
+/library/wings/english  /library/english  302!
+/library/wings/english/  /library/english  302!
+/library/wings/knowledge  /library/knowledge  302!
+/library/wings/knowledge/  /library/knowledge  302!
+/library/wings/skills  /library/skills  302!
+/library/wings/skills/  /library/skills  302!
+/library/wings/conversation  /library/conversation  302!
+/library/wings/conversation/  /library/conversation  302!
+/library/wings/character  /library/character  302!
+/library/wings/character/  /library/character  302!
+/library/wings/irish  /library/irish  302!
+/library/wings/irish/  /library/irish  302!
 
 # Retired /muse route: consent & harness memory now live under unified Settings -> Privacy & Memory.
 /muse  /settings/privacy  301

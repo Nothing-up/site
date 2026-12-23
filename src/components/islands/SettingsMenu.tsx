@@ -23,6 +23,9 @@ function SettingsMenu({ atSettings = false }: { atSettings?: boolean }) {
   const login = useLogin();
   const { orgs, activeOrg, isPartner, setWorkspace } = useActiveWorkspace(login);
   const [open, setOpen] = useState(false);
+  // the server cannot know the reader's address, so the first draw is the plain page on both sides and the way back is added after
+  const [signIn, setSignIn] = useState('/login');
+  useEffect(() => setSignIn(loginHref()), []);
   const [loggedOutMsg, setLoggedOutMsg] = useState<string | null>(null);
 
   useEffect(() => {
@@ -48,7 +51,8 @@ function SettingsMenu({ atSettings = false }: { atSettings?: boolean }) {
       <>
         <a
           className="headersignin"
-          href={loginHref()}
+          href={signIn}
+          onClick={(e) => { e.currentTarget.href = loginHref(); }}
           title="Sign in to The Factory or your Compute Partner Portal"
         >
           Sign in

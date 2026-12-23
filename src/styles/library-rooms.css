@@ -25,7 +25,7 @@
 .lr-open { margin-top: auto; align-self: flex-start; color: var(--accent); font-weight: var(--fw-semi); text-decoration: none; }
 .lr-open:hover { color: var(--brass-pale); }
 
-/* a licence mix as one thin bar; the legend names the four colours once */
+/* a licence mix as one thin bar; the table under it names the colours */
 .lr-licbar { display: flex; height: 7px; border-radius: 4px; overflow: hidden; background: var(--wood-5); gap: 1px; }
 .lr-lic { display: inline-block; min-width: 2px; }
 .lr-lic-free { background: var(--good, #7fb069); }
@@ -33,8 +33,6 @@
 /* told apart by pattern as well as colour: the brass of "with credit" and the old accent were one colour to the eye */
 .lr-lic-noncommercial { background: repeating-linear-gradient(135deg, var(--copper, #d98b6a) 0 3px, var(--rust-1, #8a1f11) 3px 5px); }
 .lr-lic-unrecorded { background: var(--wood-3, #1c1813); box-shadow: inset 0 0 0 1px var(--ash, #948974); }
-.lr-legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0 0; }
-.lr-legend i { width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
 
 /* a wing's card on the front page (23 December 2026): the plate, then the words, then the licence mix in full. Nothing is
    written over the picture. The name's link is stretched over the plate, so the picture opens the wing. */
@@ -63,6 +61,19 @@
 .lr-roomempty a { border-style: dashed; color: var(--sand-dim); }
 .lr-roomempty a span { white-space: pre; }
 .lr-notyet { margin: 0 0 12px; color: var(--sand-dim); font-size: var(--fs-xs); }
+
+.lr-explain { color: var(--sand-dim); font-size: var(--fs-sm); }
+.lr-trouble .lr-more { min-height: 44px; }
+.lr-trouble-why { color: var(--sand-dim); }
+
+/* the front page's search: words, a room, and go */
+.lr-find { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto; gap: 10px 12px; align-items: end; max-width: 760px; margin: 18px 0 4px; }
+.lr-find label { display: grid; gap: 4px; min-width: 0; color: var(--sand-dim); font-size: var(--fs-sm); }
+.lr-find input, .lr-find select { width: 100%; min-width: 0; height: 44px; padding: 0 11px; border: 1px solid var(--wood-8); border-radius: 7px; background: var(--wood-3, transparent); color: var(--vellum); font: inherit; font-size: 16px; }
+.lr-find-go { height: 44px; padding: 0 20px; border: 1px solid var(--accent); border-radius: var(--r-pill); background: none; color: var(--accent); font: inherit; font-weight: var(--fw-semi); cursor: pointer; }
+.lr-find-go:hover { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.lr-find :is(input, select, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 640px) { .lr-find { grid-template-columns: minmax(0, 1fr); } }
 
 /* the wing and room switchers */
 .lr-nav { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0 0 14px; }
@@ -253,11 +264,9 @@
 }
 
 /* the page frame's main is a grid: its auto track took the room's min-content (the tab row) and made the room 670px
-   wide inside a 390px page. One minmax(0,1fr) track, and the tab row scrolls itself instead of widening the page. */
+   wide inside a 390px page. One minmax(0,1fr) track, and the tab row scrolls itself (page-tabs.css). */
 main:has(.lr) { grid-template-columns: minmax(0, 1fr); }
 main > astro-island { min-width: 0; display: block; }
-.lr #librarynav { max-width: 100%; min-width: 0; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
-.lr #librarynav::-webkit-scrollbar { display: none; }
 
 /* the label utility is not global (books-modal.css carries it for the shelves); the room needs it for its own
    screen-reader labels and for the mobile search field. */

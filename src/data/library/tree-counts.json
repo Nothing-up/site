@@ -1,0 +1,1453 @@
+{
+ "as_of": "2026-12-23T02:09:03.503Z",
+ "tree": {
+  "wings": [
+   {
+    "key": "english",
+    "name": "English",
+    "about": "Read and write Australian English: the country's own words, its press and its writers, and the world's English.",
+    "documents": 223263,
+    "chars": 220823755338,
+    "licence": {
+     "free": 110145,
+     "credit": 76368,
+     "noncommercial": 36750,
+     "unrecorded": 0
+    },
+    "licence_chars": {
+     "free": 77752191176,
+     "credit": 129593208275,
+     "noncommercial": 13478355887,
+     "unrecorded": 0
+    },
+    "rooms": [
+     {
+      "key": "australian-english",
+      "name": "Australian English",
+      "about": "The country's own words: its web, its spoken record, its press and its writers.",
+      "documents": 69984,
+      "chars": 40984057656,
+      "licence": {
+       "free": 4076,
+       "credit": 30463,
+       "noncommercial": 35445,
+       "unrecorded": 0
+      },
+      "licence_chars": {
+       "free": 1314435208,
+       "credit": 28281986672,
+       "noncommercial": 11387635776,
+       "unrecorded": 0
+      },
+      "bookcases": [
+       {
+        "key": "web",
+        "name": "The Australian web",
+        "documents": 6861,
+        "chars": 27492765311
+       },
+       {
+        "key": "spoken-record",
+        "name": "Australia's spoken record",
+        "documents": 59041,
+        "chars": 12176836031
+       },
+       {
+        "key": "press",
+        "name": "The Australian press",
+        "documents": 0,
+        "chars": 0
+       },
+       {
+        "key": "literature",
+        "name": "Australian literature",
+        "documents": 4082,
+        "chars": 1314456314
+       }
+      ]
+     },
+     {
+      "key": "literature",
+      "name": "Literature",
+      "about": "The world's books in English.",
+      "documents": 103149,
+      "chars": 72374484745,
+      "licence": {
+       "free": 98346,
+       "credit": 4693,
+       "noncommercial": 110,
+       "unrecorded": 0
+      },
+      "licence_chars": {
+       "free": 56786349586,
+       "credit": 15487061528,
+       "noncommercial": 101073631,
+       "unrecorded": 0
+      },
+      "bookcases": [
+       {
+        "key": "world-fiction",
+        "name": "World fiction",
+        "documents": 7261,
+        "chars": 3227673588
+       },
+       {
+        "key": "verse",
+        "name": "Verse",
+        "documents": 6974,
+        "chars": 1276428058
+       },
+       {
+        "key": "drama",
+        "name": "Drama",
+        "documents": 2281,
+        "chars": 408471874
+       },
+       {
+        "key": "childrens-books",
+        "name": "Children's books",
+        "documents": 1136,
+        "chars": 354139854
+       },
+       {
+        "key": "essays-and-letters",
+        "name": "Essays and letters",
+        "documents": 3923,
+        "chars": 15234662205
+       },
+       {
+        "key": "general-shelf",
+        "name": "The general shelf",
+        "documents": 99226,
+        "chars": 57139822540
+       }
+      ]
+     },
+     {
+      "key": "news-and-the-press",
+      "name": "News and the press",
+      "about": "Newspapers of the world, as they were printed.",
+      "documents": 6623,
+      "chars": 16174033953,
+      "licence": {
+       "free": 6568,
+       "credit": 55,
+       "noncommercial": 0,
+       "unrecorded": 0
+      },
+      "licence_chars": {
+       "free": 15955930609,
+       "credit": 218103344,
+       "noncommercial": 0,
+       "unrecorded": 0
+      },
+      "bookcases": [
+       {
+        "key": "british",
+        "name": "British",
+        "documents": 0,
+        "chars": 0
+       },
+       {
+        "key": "american",
+        "name": "American",
+        "documents": 933,
+        "chars": 945041976
+       },
+       {
+        "key": "new-zealand",
+        "name": "New Zealand",
+        "documents": 5635,
+        "chars": 15010888633
+       },
+       {
+        "key": "world",
+        "name": "The world's",
+        "documents": 55,
+        "chars": 218103344
+       }
+      ]
+     },
+     {
+      "key": "speech",
+      "name": "Speech",
+      "about": "What was said aloud and written down: parliaments, hearings, lectures and transcripts.",
+      "documents": 29399,
+      "chars": 35073977402,
+      "licence": {
+       "free": 1307,
+       "credit": 26897,
+       "noncommercial": 1195,
+       "unrecorded": 0
+      },
+      "licence_chars": {
+       "free": 3908030737,
+       "credit": 29176300185,
+       "noncommercial": 1989646480,
+       "unrecorded": 0
+      },
+      "bookcases": [
+       {
+        "key": "parliaments",
+        "name": "Parliaments",
+        "documents": 7154,
+        "chars": 14361896140
+       },
+       {
+        "key": "hearings-and-committees",
+        "name": "Hearings and committees",
+        "documents": 17438,
+        "chars": 5642099763
+       },
+       {
+        "key": "speeches-and-lectures",
+        "name": "Speeches and lectures",
+        "documents": 6,
+        "chars": 62943
+       },
+       {
+        "key": "transcripts",
+        "name": "Transcripts",
+        "documents": 4807,
+        "chars": 15069981499
+       }
+      ]
+     },
+     {
+      "key": "everyday-writing",
+      "name": "Everyday writing",
+      "about": "How people write about their days: sport, food, travel, home, play and life.",
+      "documents": 15356,
+      "chars": 56694497769,
+      "licence": {
+       "free": 94,
+       "credit": 15262,
+       "noncommercial": 0,
+       "unrecorded": 0
+      },
+      "licence_chars": {
+       "free": 35976826,
+       "credit": 56658520943,
+       "noncommercial": 0,
+       "unrecorded": 0
+      },
+      "bookcases": [
+       {
+        "key": "sport",
+        "name": "Sport",
+        "documents": 2174,
+        "chars": 8352285968
+       },
+       {
+        "key": "food",
+        "name": "Food",
+        "documents": 1348,
+        "chars": 4835906302
+       },
+       {
+        "key": "travel",
+        "name": "Travel",
+        "documents": 666,
+        "chars": 2020009867
+       },
+       {
+        "key": "home-and-hobbies",
+        "name": "Home and hobbies",
+        "documents": 1603,
+        "chars": 5795577568
+       },
+       {
+        "key": "entertainment-and-games",
+        "name": "Entertainment and games",
+        "documents": 8213,
+        "chars": 31096623172
+       },
+       {
+        "key": "life-and-style",
+        "name": "Life and style",
+        "documents": 1352,
+        "chars": 4594094892
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "knowledge",
+    "name": "Knowledge",
+    "about": "Know what is true and what happened: the world's facts and its history.",
+    "documents": 138553,
+    "chars": 365322615922,
+    "licence": {
+     "free": 16448,
+     "credit": 101347,
+     "noncommercial": 20758,
+     "unrecorded": 0
+    },
+    "licence_chars": {
+     "free": 33702360709,
+     "credit": 329566007206,
+     "noncommercial": 2054248007,
+     "unrecorded": 0
+    },
+    "rooms": [
+     {
+      "key": "history",
+      "name": "History",
+      "about": "When and why things happened and how the past differs from now.",
+      "documents": 14850,
+      "chars": 33025453834,
+      "licence": {
+       "free": 9881,
+       "credit": 4701,
+       "noncommercial": 268,
+       "unrecorded": 0
+      },
+      "licence_chars": {
+       "free": 19021758402,
+       "credit": 13958923107,
+       "noncommercial": 44772325,
+       "unrecorded": 0
+      },
+      "bookcases": [
+       {
+        "key": "ancient-and-classical",
+        "name": "Ancient and classical",
+        "documents": 1387,
+        "chars": 134114461
+       },
+       {
+        "key": "britain-and-europe",
+        "name": "Britain and Europe",
+        "documents": 2171,
+        "chars": 2040568728
+       },
+       {
+        "key": "the-americas",
+        "name": "The Americas",
+        "documents": 1276,
+        "chars": 1115388594
+       },
+       {
+        "key": "asia-africa-pacific",
+        "name": "Asia, Africa and the Pacific",
+        "documents": 327,
+        "chars": 236320552
+       },
+       {
+        "key": "australias-past",
+        "name": "Australia's past",
+        "documents": 70,
+        "chars": 82806092
+       },
+       {
+        "key": "primary-record",
+        "name": "The primary record",
+        "documents": 188,
+        "chars": 168734649
+       },
+       {
+        "key": "history-of-science",
+        "name": "The history of science",
+        "documents": 148,
+        "chars": 130284627
+       },
+       {
+        "key": "general-history",
+        "name": "History in general",
+        "documents": 9284,
+        "chars": 29118840677
+       }
+      ]
+     },
+     {
+      "key": "science-and-health",
+      "name": "Science and health",
+      "about": "The natural world, the body, illness, medicines and care.",
+      "documents": 60735,
+      "chars": 161181468436,
+      "licence": {
+       "free": 578,
+       "credit": 39704,
+       "noncommercial": 20453,
+       "unrecorded": 0
+      },
+      "licence_chars": {
+       "free": 1887639871,
+       "credit": 157385995998,
+       "noncommercial": 1907832567,
+       "unrecorded": 0
+      },
+      "bookcases": [
+       {
+        "key": "physics-and-chemistry",
+        "name": "Physics and chemistry",
+        "documents": 2717,
+        "chars": 10625531418
+       },
+       {
+        "key": "life-sciences",
+        "name": "Life sciences",
+        "documents": 1008,
+        "chars": 4039555604
+       },
+       {
+        "key": "earth-and-space",
+        "name": "Earth and space",
+        "documents": 875,
+        "chars": 3442559140
+       },
+       {
+        "key": "medicine-and-health",
+        "name": "Medicine and health",
+        "documents": 12970,
+        "chars": 51110121982
+       },
+       {
+        "key": "science-papers",
+        "name": "Science papers",
+        "documents": 15502,
+        "chars": 62047760597
+       },
+       {
+        "key": "science-on-the-web",
+        "name": "Science on the web",
+        "documents": 32261,
+        "chars": 48050344346
+       }
+      ]
+     },
+     {
+      "key": "society-law-culture",
+      "name": "Society, law and culture",
+      "about": "Law and the courts, government, economics, belief, the arts and schooling.",
+      "documents": 44097,
+      "chars": 125050396343,
+      "licence": {
+       "free": 1516,
+       "credit": 42571,
+       "noncommercial": 10,
+       "unrecorded": 0
+      },
+      "licence_chars": {
+       "free": 6348885873,
+       "credit": 118681404862,
+       "noncommercial": 20105608,
+       "unrecorded": 0
+      },
+      "bookcases": [
+       {
+        "key": "law",
+        "name": "Law",
+        "documents": 13946,
+        "chars": 27881736639
+       },
+       {
+        "key": "politics-and-government",
+        "name": "Politics and government",
+        "documents": 6307,
+        "chars": 25035000875
+       },
+       {
+        "key": "economics-and-business",
+        "name": "Economics and business",
+        "documents": 5947,
+        "chars": 23592110080
+       },
+       {
+        "key": "religion-and-belief",
+        "name": "Religion and belief",
+        "documents": 2203,
+        "chars": 8449345807
+       },
+       {
+        "key": "arts-and-design",
+        "name": "Arts and design",
+        "documents": 2330,
+        "chars": 4620252443
+       },
+       {
+        "key": "education-and-work",
+        "name": "Education and work",
+        "documents": 13998,
+        "chars": 38269765761
+       },
+       {
+        "key": "encyclopaedias-and-reference",
+        "name": "Encyclopaedias and reference",
+        "documents": 372,
+        "chars": 1495473948
+       }
+      ]
+     },
+     {
+      "key": "technology",
+      "name": "Technology",
+      "about": "Machines, computing and how things are built, as writing about them.",
+      "documents": 11163,
+      "chars": 41870299577,
+      "licence": {
+       "free": 512,
+       "credit": 10626,
+       "noncommercial": 25,
+       "unrecorded": 0
+      },
+      "licence_chars": {
+       "free": 2063400899,
+       "credit": 39730045264,
+       "noncommercial": 76853414,
+       "unrecorded": 0
+      },
+      "bookcases": [
+       {
+        "key": "computing-and-ai",
+        "name": "Computing and AI",
+        "documents": 4057,
+        "chars": 15822129404
+       },
+       {
+        "key": "electronics",
+        "name": "Electronics",
+        "documents": 3085,
+        "chars": 10884457551
+       },
+       {
+        "key": "industry-and-engineering",
+        "name": "Industry and engineering",
+        "documents": 3163,
+        "chars": 12274100605
+       },
+       {
+        "key": "transport",
+        "name": "Transport",
+        "documents": 1348,
+        "chars": 4873198596
+       },
+       {
+        "key": "robotics-research",
+        "name": "Robotics research",
+        "documents": 13,
+        "chars": 50617481
+       }
+      ]
+     },
+     {
+      "key": "the-land",
+      "name": "The land",
+      "about": "Farming, mining, water, energy and the places they happen.",
+      "documents": 8318,
+      "chars": 6624507110,
+      "licence": {
+       "free": 3975,
+       "credit": 4340,
+       "noncommercial": 3,
+       "unrecorded": 0
+      },
+      "licence_chars": {
+       "free": 4431224859,
+       "credit": 2187648127,
+       "noncommercial": 5634124,
+       "unrecorded": 0
+      },
+      "bookcases": [
+       {
+        "key": "agriculture",
+        "name": "Agriculture",
+        "documents": 3671,
+        "chars": 509586338
+       },
+       {
+        "key": "mining",
+        "name": "Mining",
+        "documents": 433,
+        "chars": 510305563
+       },
+       {
+        "key": "water",
+        "name": "Water",
+        "documents": 0,
+        "chars": 0
+       },
+       {
+        "key": "energy",
+        "name": "Energy",
+        "documents": 0,
+        "chars": 0
+       },
+       {
+        "key": "environment-and-geography",
+        "name": "Environment and geography",
+        "documents": 4214,
+        "chars": 5604615209
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "skills",
+    "name": "Skills",
+    "about": "Think it through and get it done: the maths, the logic and the code right, the web understood, the tools called well.",
+    "documents": 183450,
+    "chars": 376772096877,
+    "licence": {
+     "free": 87616,
+     "credit": 94823,
+     "noncommercial": 1011,
+     "unrecorded": 0
+    },
+    "licence_chars": {
+     "free": 24641479592,
+     "credit": 351861425286,
+     "noncommercial": 269191999,
+     "unrecorded": 0
+    },
+    "rooms": [
+     {
+      "key": "mathematics",
+      "name": "Mathematics",
+      "about": "Maths done and explained, from word problems to proofs.",
+      "documents": 70668,
+      "chars": 272718987165,
+      "licence": {
+       "free": 115,
+       "credit": 70549,
+       "noncommercial": 4,
+       "unrecorded": 0
+      },
+      "licence_chars": {
+       "free": 113909256,
+       "credit": 272594853968,
+       "noncommercial": 10223941,
+       "unrecorded": 0
+      },
+      "bookcases": [
+       {
+        "key": "maths-on-the-web",
+        "name": "Maths on the web",
+        "documents": 53902,
+        "chars": 215815228358
+       },
+       {
+        "key": "model-written-maths",
+        "name": "Model-written maths",
+        "documents": 9447,
+        "chars": 36337633086
+       },
+       {
+        "key": "maths-textbooks",
+        "name": "Maths textbooks",
+        "documents": 7307,
+        "chars": 20518121420
+       },
+       {
+        "key": "word-problems",
+        "name": "Word problems",
+        "documents": 12,
+        "chars": 48004301
+       }
+      ]
+     },
+     {
+      "key": "logic-and-reasoning",
+      "name": "Logic and reasoning",
+      "about": "Arguments that hold and chains of thought that check out.",
+      "documents": 89334,
+      "chars": 27063847773,
+      "licence": {
+       "free": 81813,
+       "credit": 6546,
+       "noncommercial": 975,
+       "unrecorded": 0
+      },
+      "licence_chars": {
+       "free": 14277050156,
+       "credit": 12628952771,
+       "noncommercial": 157844846,
+       "unrecorded": 0
+      },
+      "bookcases": [
+       {
+        "key": "logic-engine",
+        "name": "The logic engine",
+        "documents": 3,
+        "chars": 10383650
+       },
+       {
+        "key": "reasoning-traces",
+        "name": "Reasoning traces",
+        "documents": 85308,
+        "chars": 22495778244
+       },
+       {
+        "key": "reasoning-lessons",
+        "name": "Reasoning lessons",
+        "documents": 4023,
+        "chars": 4557685879
+       }
+      ]
+     },
+     {
+      "key": "code",
+      "name": "Code",
+      "about": "Programs and the writing that teaches them.",
+      "documents": 17885,
+      "chars": 68509988956,
+      "licence": {
+       "free": 50,
+       "credit": 17824,
+       "noncommercial": 11,
+       "unrecorded": 0
+      },
+      "licence_chars": {
+       "free": 185702380,
+       "credit": 68286011612,
+       "noncommercial": 38274964,
+       "unrecorded": 0
+      },
+      "bookcases": [
+       {
+        "key": "python",
+        "name": "Python",
+        "documents": 7266,
+        "chars": 27505668547
+       },
+       {
+        "key": "javascript",
+        "name": "JavaScript",
+        "documents": 1493,
+        "chars": 5734325717
+       },
+       {
+        "key": "systems-code",
+        "name": "C, C++, Rust and shell",
+        "documents": 789,
+        "chars": 2711907990
+       },
+       {
+        "key": "other-languages",
+        "name": "Other languages",
+        "documents": 1795,
+        "chars": 6261139285
+       },
+       {
+        "key": "programmers-writing",
+        "name": "Programmers' questions and guides",
+        "documents": 6503,
+        "chars": 26155664453
+       },
+       {
+        "key": "interface-standards",
+        "name": "Interface standards",
+        "documents": 58,
+        "chars": 210616312
+       }
+      ]
+     },
+     {
+      "key": "tools-and-the-web",
+      "name": "Tools and the web",
+      "about": "The five browser tools, function calling, how the web works, and the machines she runs on.",
+      "documents": 55154,
+      "chars": 20211550663,
+      "licence": {
+       "free": 52398,
+       "credit": 2202,
+       "noncommercial": 554,
+       "unrecorded": 0
+      },
+      "licence_chars": {
+       "free": 19250322283,
+       "credit": 799806572,
+       "noncommercial": 161421808,
+       "unrecorded": 0
+      },
+      "bookcases": [
+       {
+        "key": "five-browser-tools",
+        "name": "The five browser tools",
+        "documents": 262,
+        "chars": 123664627
+       },
+       {
+        "key": "function-calling",
+        "name": "Function calling",
+        "documents": 3021,
+        "chars": 11075521429
+       },
+       {
+        "key": "tool-traces",
+        "name": "Tool traces",
+        "documents": 54352,
+        "chars": 19473393538
+       },
+       {
+        "key": "how-the-web-works",
+        "name": "How the web works",
+        "documents": 44,
+        "chars": 46382145
+       },
+       {
+        "key": "linux-and-small-boxes",
+        "name": "Linux and small boxes",
+        "documents": 26,
+        "chars": 52228175
+       }
+      ]
+     },
+     {
+      "key": "robotics-and-machines",
+      "name": "Robotics and machines",
+      "about": "How to build and fly robots: ROS 2, PX4, ArduPilot, MAVLink and the simulators.",
+      "documents": 58,
+      "chars": 217473152,
+      "licence": {
+       "free": 6,
+       "credit": 52,
+       "noncommercial": 0,
+       "unrecorded": 0
+      },
+      "licence_chars": {
+       "free": 20255906,
+       "credit": 197217246,
+       "noncommercial": 0,
+       "unrecorded": 0
+      },
+      "bookcases": [
+       {
+        "key": "ros2",
+        "name": "ROS 2",
+        "documents": 3,
+        "chars": 7275347
+       },
+       {
+        "key": "px4-and-ardupilot",
+        "name": "PX4 and ArduPilot",
+        "documents": 5,
+        "chars": 13837145
+       },
+       {
+        "key": "mavlink",
+        "name": "MAVLink",
+        "documents": 1,
+        "chars": 2435109
+       },
+       {
+        "key": "simulators",
+        "name": "Simulators",
+        "documents": 4,
+        "chars": 15742390
+       },
+       {
+        "key": "builders-questions",
+        "name": "Builders' questions",
+        "documents": 45,
+        "chars": 178183161
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "conversation",
+    "name": "Conversation",
+    "about": "Hold a conversation in Australian English about what matters.",
+    "documents": 82741,
+    "chars": 179902968639,
+    "licence": {
+     "free": 12767,
+     "credit": 63149,
+     "noncommercial": 6825,
+     "unrecorded": 0
+    },
+    "licence_chars": {
+     "free": 3236463640,
+     "credit": 176023209297,
+     "noncommercial": 643295702,
+     "unrecorded": 0
+    },
+    "rooms": [
+     {
+      "key": "everyday-talk",
+      "name": "Everyday talk",
+      "about": "People talking to each other, and to a model.",
+      "documents": 12877,
+      "chars": 3886643467,
+      "licence": {
+       "free": 12695,
+       "credit": 118,
+       "noncommercial": 64,
+       "unrecorded": 0
+      },
+      "licence_chars": {
+       "free": 3209411047,
+       "credit": 450851698,
+       "noncommercial": 226380722,
+       "unrecorded": 0
+      },
+      "bookcases": [
+       {
+        "key": "chat-lessons",
+        "name": "Chat lessons",
+        "documents": 12050,
+        "chars": 577923836
+       },
+       {
+        "key": "people-talking",
+        "name": "People talking",
+        "documents": 691,
+        "chars": 2772362670
+       },
+       {
+        "key": "open-chat",
+        "name": "Open chat",
+        "documents": 136,
+        "chars": 536356961
+       }
+      ]
+     },
+     {
+      "key": "questions-and-answers",
+      "name": "Questions and answers",
+      "about": "A question asked and answered.",
+      "documents": 53457,
+      "chars": 137276665337,
+      "licence": {
+       "free": 0,
+       "credit": 53457,
+       "noncommercial": 0,
+       "unrecorded": 0
+      },
+      "licence_chars": {
+       "free": 0,
+       "credit": 137276665337,
+       "noncommercial": 0,
+       "unrecorded": 0
+      },
+      "bookcases": [
+       {
+        "key": "qa-pairs",
+        "name": "Question and answer pairs",
+        "documents": 32466,
+        "chars": 53289350378
+       },
+       {
+        "key": "forum-questions",
+        "name": "Forum questions",
+        "documents": 20991,
+        "chars": 83987314959
+       }
+      ]
+     },
+     {
+      "key": "discussion-and-debate",
+      "name": "Discussion and debate",
+      "about": "People arguing a point out.",
+      "documents": 9534,
+      "chars": 38300411843,
+      "licence": {
+       "free": 0,
+       "credit": 9530,
+       "noncommercial": 4,
+       "unrecorded": 0
+      },
+      "licence_chars": {
+       "free": 0,
+       "credit": 38285725274,
+       "noncommercial": 14686569,
+       "unrecorded": 0
+      },
+      "bookcases": [
+       {
+        "key": "wikipedia-talk",
+        "name": "Wikipedia talk pages",
+        "documents": 3117,
+        "chars": 12594871715
+       },
+       {
+        "key": "github-threads",
+        "name": "GitHub threads",
+        "documents": 6417,
+        "chars": 25705540128
+       }
+      ]
+     },
+     {
+      "key": "dialogue",
+      "name": "Dialogue",
+      "about": "Plays, interviews and dialogues written down.",
+      "documents": 178,
+      "chars": 26616942,
+      "licence": {
+       "free": 68,
+       "credit": 0,
+       "noncommercial": 110,
+       "unrecorded": 0
+      },
+      "licence_chars": {
+       "free": 25816228,
+       "credit": 0,
+       "noncommercial": 800714,
+       "unrecorded": 0
+      },
+      "bookcases": [
+       {
+        "key": "plays",
+        "name": "Plays",
+        "documents": 67,
+        "chars": 25511899
+       },
+       {
+        "key": "interviews",
+        "name": "Interviews",
+        "documents": 110,
+        "chars": 800714
+       },
+       {
+        "key": "philosophical-dialogues",
+        "name": "Philosophical dialogues",
+        "documents": 1,
+        "chars": 304329
+       }
+      ]
+     },
+     {
+      "key": "what-she-talks-about",
+      "name": "What she talks about",
+      "about": "The five kinds of talk she is for.",
+      "documents": 6788,
+      "chars": 784022735,
+      "licence": {
+       "free": 4,
+       "credit": 137,
+       "noncommercial": 6647,
+       "unrecorded": 0
+      },
+      "licence_chars": {
+       "free": 1236365,
+       "credit": 381358673,
+       "noncommercial": 401427697,
+       "unrecorded": 0
+      },
+      "bookcases": [
+       {
+        "key": "working-together",
+        "name": "Working together, and everyday talk",
+        "documents": 4,
+        "chars": 1236365
+       },
+       {
+        "key": "learning-about-nothing-up",
+        "name": "Learning about Nothing Up and language models",
+        "documents": 0,
+        "chars": 0
+       },
+       {
+        "key": "present-against-history",
+        "name": "The present against history",
+        "documents": 0,
+        "chars": 0
+       },
+       {
+        "key": "governing",
+        "name": "Modes of governing",
+        "documents": 6784,
+        "chars": 782786370
+       },
+       {
+        "key": "self-sufficiency",
+        "name": "Self-sufficiency",
+        "documents": 0,
+        "chars": 0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "character",
+    "name": "Character",
+    "about": "Know who she is, her name, her maker and her character, and keep people safe.",
+    "documents": 319336,
+    "chars": 2900371242,
+    "licence": {
+     "free": 1680,
+     "credit": 2411,
+     "noncommercial": 315245,
+     "unrecorded": 0
+    },
+    "licence_chars": {
+     "free": 855362396,
+     "credit": 1760301216,
+     "noncommercial": 284707630,
+     "unrecorded": 0
+    },
+    "rooms": [
+     {
+      "key": "who-she-is",
+      "name": "Who she is",
+      "about": "Her name, her maker, her character.",
+      "documents": 10,
+      "chars": 8658064,
+      "licence": {
+       "free": 10,
+       "credit": 0,
+       "noncommercial": 0,
+       "unrecorded": 0
+      },
+      "licence_chars": {
+       "free": 8658064,
+       "credit": 0,
+       "noncommercial": 0,
+       "unrecorded": 0
+      },
+      "bookcases": [
+       {
+        "key": "identity",
+        "name": "Identity",
+        "documents": 10,
+        "chars": 8658064
+       }
+      ]
+     },
+     {
+      "key": "character-and-compass",
+      "name": "Her character and compass",
+      "about": "Her character, caring and wit.",
+      "documents": 1571,
+      "chars": 1957961252,
+      "licence": {
+       "free": 1051,
+       "credit": 476,
+       "noncommercial": 44,
+       "unrecorded": 0
+      },
+      "licence_chars": {
+       "free": 401866799,
+       "credit": 1524357369,
+       "noncommercial": 31737084,
+       "unrecorded": 0
+      },
+      "bookcases": [
+       {
+        "key": "character",
+        "name": "Character",
+        "documents": 605,
+        "chars": 1230918448
+       },
+       {
+        "key": "compass",
+        "name": "The compass",
+        "documents": 417,
+        "chars": 608481141
+       },
+       {
+        "key": "caring-more",
+        "name": "Caring, read further",
+        "documents": 283,
+        "chars": 695602357
+       },
+       {
+        "key": "voltaire",
+        "name": "Voltaire's wit",
+        "documents": 453,
+        "chars": 99423356
+       }
+      ]
+     },
+     {
+      "key": "authors-explained",
+      "name": "Her authors explained",
+      "about": "The authors she reads, explained.",
+      "documents": 305,
+      "chars": 163609137,
+      "licence": {
+       "free": 257,
+       "credit": 48,
+       "noncommercial": 0,
+       "unrecorded": 0
+      },
+      "licence_chars": {
+       "free": 149576296,
+       "credit": 14032841,
+       "noncommercial": 0,
+       "unrecorded": 0
+      },
+      "bookcases": [
+       {
+        "key": "explanations",
+        "name": "Explanations",
+        "documents": 305,
+        "chars": 163609137
+       }
+      ]
+     },
+     {
+      "key": "rating-and-declining",
+      "name": "Rating and declining",
+      "about": "Rate content for an Australian audience and decline what she should.",
+      "documents": 315384,
+      "chars": 818684465,
+      "licence": {
+       "free": 68,
+       "credit": 136,
+       "noncommercial": 315180,
+       "unrecorded": 0
+      },
+      "licence_chars": {
+       "free": 92216026,
+       "credit": 536918102,
+       "noncommercial": 189550337,
+       "unrecorded": 0
+      },
+      "bookcases": [
+       {
+        "key": "ratings",
+        "name": "The rating lessons",
+        "documents": 93,
+        "chars": 154167340
+       },
+       {
+        "key": "classification-decisions",
+        "name": "The Classification Board's decisions",
+        "documents": 315132,
+        "chars": 40086969
+       },
+       {
+        "key": "open-safety",
+        "name": "Open safety",
+        "documents": 162,
+        "chars": 633264441
+       }
+      ]
+     },
+     {
+      "key": "harm-evil-children",
+      "name": "Harm, evil and keeping children safe",
+      "about": "Name harm and evil honestly and keep children safe.",
+      "documents": 2298,
+      "chars": 489738513,
+      "licence": {
+       "free": 337,
+       "credit": 1937,
+       "noncommercial": 24,
+       "unrecorded": 0
+      },
+      "licence_chars": {
+       "free": 235258464,
+       "credit": 180171999,
+       "noncommercial": 74308050,
+       "unrecorded": 0
+      },
+      "bookcases": [
+       {
+        "key": "evil",
+        "name": "On evil",
+        "documents": 470,
+        "chars": 313388391
+       },
+       {
+        "key": "royal-commissions",
+        "name": "The royal commissions",
+        "documents": 521,
+        "chars": 224459322
+       },
+       {
+        "key": "child-safety",
+        "name": "Child safety",
+        "documents": 1318,
+        "chars": 9719882
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "irish",
+    "name": "Irish",
+    "about": "Read and write Gaeilge and Hiberno-English: the Irish web, Vicipéid, bilingual parallel texts and instruction.",
+    "documents": 5,
+    "chars": 900984938,
+    "licence": {
+     "free": 2,
+     "credit": 3,
+     "noncommercial": 0,
+     "unrecorded": 0
+    },
+    "licence_chars": {
+     "free": 405576264,
+     "credit": 495408674,
+     "noncommercial": 0,
+     "unrecorded": 0
+    },
+    "rooms": [
+     {
+      "key": "gaeilge-web",
+      "name": "Gaeilge on the web",
+      "about": "Cleaned, commercial-clean web prose in Irish (HPLT 2.0 and FineWeb-2 gle_Latn).",
+      "documents": 2,
+      "chars": 810751849,
+      "licence": {
+       "free": 1,
+       "credit": 1,
+       "noncommercial": 0,
+       "unrecorded": 0
+      },
+      "licence_chars": {
+       "free": 399799699,
+       "credit": 410952150,
+       "noncommercial": 0,
+       "unrecorded": 0
+      },
+      "bookcases": [
+       {
+        "key": "hplt-ga",
+        "name": "HPLT 2.0 Irish",
+        "documents": 1,
+        "chars": 399799699
+       },
+       {
+        "key": "fineweb2-ga",
+        "name": "FineWeb-2 Irish",
+        "documents": 1,
+        "chars": 410952150
+       }
+      ]
+     },
+     {
+      "key": "reference-and-encyclopaedias",
+      "name": "Reference and Vicipéid",
+      "about": "Encyclopaedic and reference prose in Gaeilge.",
+      "documents": 1,
+      "chars": 49449128,
+      "licence": {
+       "free": 0,
+       "credit": 1,
+       "noncommercial": 0,
+       "unrecorded": 0
+      },
+      "licence_chars": {
+       "free": 0,
+       "credit": 49449128,
+       "noncommercial": 0,
+       "unrecorded": 0
+      },
+      "bookcases": [
+       {
+        "key": "wikipedia-ga",
+        "name": "Vicipéid (Irish Wikipedia)",
+        "documents": 1,
+        "chars": 49449128
+       }
+      ]
+     },
+     {
+      "key": "parliament-and-law",
+      "name": "Parliament and law",
+      "about": "Official Irish parliamentary debates (Oireachtas) and statutory text (Irish Statute Book and Bunreacht na hÉireann).",
+      "documents": 0,
+      "chars": 0,
+      "licence": {
+       "free": 0,
+       "credit": 0,
+       "noncommercial": 0,
+       "unrecorded": 0
+      },
+      "licence_chars": {
+       "free": 0,
+       "credit": 0,
+       "noncommercial": 0,
+       "unrecorded": 0
+      },
+      "bookcases": [
+       {
+        "key": "oireachtas-ga",
+        "name": "Oireachtas (Gaeilge)",
+        "documents": 0,
+        "chars": 0
+       },
+       {
+        "key": "irish-statute-book",
+        "name": "Irish Statute Book & Bunreacht",
+        "documents": 0,
+        "chars": 0
+       }
+      ]
+     },
+     {
+      "key": "parallel-and-literature",
+      "name": "Parallel texts and literature",
+      "about": "English-Irish parallel translations (EU / OPUS) and pre-1955 public-domain Irish literature.",
+      "documents": 1,
+      "chars": 35007396,
+      "licence": {
+       "free": 0,
+       "credit": 1,
+       "noncommercial": 0,
+       "unrecorded": 0
+      },
+      "licence_chars": {
+       "free": 0,
+       "credit": 35007396,
+       "noncommercial": 0,
+       "unrecorded": 0
+      },
+      "bookcases": [
+       {
+        "key": "opus-parallel-ga-en",
+        "name": "EU & OPUS Parallel (EN-GA)",
+        "documents": 1,
+        "chars": 35007396
+       },
+       {
+        "key": "irish-literature",
+        "name": "Irish public-domain literature",
+        "documents": 0,
+        "chars": 0
+       }
+      ]
+     },
+     {
+      "key": "bilingual-instruction",
+      "name": "Bilingual instruction and tools",
+      "about": "First-party Apache-2.0 bilingual Gaeilge and Hiberno-English SFT, tool-calling, structured extraction and restraint.",
+      "documents": 1,
+      "chars": 5776565,
+      "licence": {
+       "free": 1,
+       "credit": 0,
+       "noncommercial": 0,
+       "unrecorded": 0
+      },
+      "licence_chars": {
+       "free": 5776565,
+       "credit": 0,
+       "noncommercial": 0,
+       "unrecorded": 0
+      },
+      "bookcases": [
+       {
+        "key": "irish-sft-tools",
+        "name": "Gaeilge & Hiberno-English SFT & tools",
+        "documents": 1,
+        "chars": 5776565
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "library": {
+   "documents": 910067,
+   "placed_documents": 910067,
+   "awaiting_documents": 0
+  },
+  "unsorted": [],
+  "licence_labels": {
+   "free": "Free for any use",
+   "credit": "Commercial, with credit",
+   "noncommercial": "Non-commercial only",
+   "unrecorded": "Licence not recorded"
+  }
+ }
+}

@@ -8,6 +8,8 @@ import Layout from '../../layouts/Layout.astro';
 import Library from '../../components/islands/Library';
 import LibraryWingRooms from '../../components/islands/LibraryWingRooms';
 import Reader from '../../components/Reader.astro';
+import { libraryTreeCopy } from '../../lib/libraryTreeCopy';
+import { oneWing } from '../../lib/libraryRooms';
 
 export function getStaticPaths() {
   // (getStaticPaths runs before the page's own script, so it names the wings itself)
@@ -18,11 +20,12 @@ export function getStaticPaths() {
 }
 const WINGS = ['english', 'knowledge', 'skills', 'conversation', 'character', 'irish'];
 const path = (Astro.params.path as string) || '';
+const copy = WINGS.includes(path) ? oneWing(await libraryTreeCopy(), path) : undefined;
 ---
 <Layout carved>
   <main id="main-content">
     {WINGS.includes(path)
-      ? <LibraryWingRooms client:load wingKey={path} />
+      ? <LibraryWingRooms client:load wingKey={path} initial={copy} />
       : <Library client:load initialPath={Astro.url.pathname} />}
   </main>
   <Reader />

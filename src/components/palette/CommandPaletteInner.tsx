@@ -246,8 +246,7 @@ export const DESTINATIONS: Dest[] = [
   { group: 'The ships', label: 'Invention · 100m', href: '/ships/100m' },
   { group: 'The ships', label: 'The trader · 350m', href: '/ships/350m', note: 'the largest class' },
 
-  { group: 'The Library', label: 'The Library', href: '/library', note: 'five wings, every book our ships read, and the rights behind it', keywords: 'library books corpus wings shelves licences' },
-  { group: 'The Library', label: 'Library · Wings', href: '/library/wings', note: 'the five curated wings and their rooms', keywords: 'library wings rooms shelves' },
+  { group: 'The Library', label: 'The Library', href: '/library', note: 'the wings, their rooms and books, and the rights behind each', keywords: 'library books corpus wings rooms shelves licences' },
   { group: 'The Library', label: 'Library · Sources', href: '/library/sources', note: 'the collections and who published each', keywords: 'library sources publishers datasets corpus' },
   { group: 'The Library', label: 'Library · Held out', href: '/library/held-out', note: 'the held-out books used to score bits per byte', keywords: 'library held out bpb evaluation' },
   { group: 'The Library', label: 'Post-training data', href: '/post-training', note: 'curated post-training datasets and recipes', keywords: 'post-training sft instruct datasets library' },

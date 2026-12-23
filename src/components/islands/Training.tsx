@@ -1312,12 +1312,12 @@ function Training({
               <h3>Train from scratch or fine-tune</h3>
               <p>
                 Use Screen First bake-offs to pick hulls and mixes, fine-tune checkpoints locally or hosted, and source
-                licence-audited corpora from the five Library wings (25 rooms).
+                licence-audited corpora from the Library’s wings.
               </p>
               <div className="buildinglinks">
                 <a className={btnCls('outline')} href="/factory/scratch">Train from scratch →</a>
                 <a className={btnCls('outline')} href="/factory/finetune">Fine-tune →</a>
-                <a className={btnCls('outline')} href="/library/wings">Library wings →</a>
+                <a className={btnCls('outline')} href="/library">Library wings →</a>
               </div>
             </article>
 

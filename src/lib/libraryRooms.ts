@@ -8,7 +8,10 @@ export type Land = string; // australia, britain-ireland, north-america, commonw
 export interface TreeBookcase { key: string; name: string; documents: number; chars: number; staging?: boolean }
 export interface TreeRoom {
   key: string; name: string; about: string; documents: number; chars: number;
-  licence: Record<LicenceGroup, number>; bookcases: TreeBookcase[];
+  licence: Record<LicenceGroup, number>;
+  /** the same mix by characters of text; an older copy of the tree may lack it */
+  licence_chars?: Record<LicenceGroup, number>;
+  bookcases: TreeBookcase[];
 }
 export interface TreeWing {
   key: string; name: string; about: string; documents: number; chars: number;
@@ -24,6 +27,31 @@ export interface Tree {
   unsorted?: { key: string; name: string; reason: string; documents: number; chars: number }[];
   licence_labels: Record<LicenceGroup, string>;
 }
+/** the tree as a build saw it, and when (lib/libraryTreeCopy.ts) */
+export interface TreeCopy { as_of: string; tree: Tree }
+
+/** the tree with only what the pages draw. Throws on an answer that is not a tree, so a bad read is never published. */
+export function slimTree(t: Tree): Tree {
+  if (!Array.isArray(t?.wings) || !t.wings.length || !t.library || !t.licence_labels) throw new Error('not a library tree');
+  return {
+    wings: t.wings.map((w) => ({
+      key: w.key, name: w.name, about: w.about, documents: w.documents, chars: w.chars, licence: w.licence, licence_chars: w.licence_chars,
+      rooms: w.rooms.map((r) => ({
+        key: r.key, name: r.name, about: r.about, documents: r.documents, chars: r.chars, licence: r.licence, licence_chars: r.licence_chars,
+        bookcases: r.bookcases.map((b) => ({ key: b.key, name: b.name, documents: b.documents, chars: b.chars })),
+      })),
+    })),
+    library: { documents: t.library.documents, placed_documents: t.library.placed_documents, awaiting_documents: t.library.awaiting_documents },
+    unsorted: t.unsorted,
+    licence_labels: t.licence_labels,
+  };
+}
+
+/** a copy cut to one wing's page: that wing whole, and the others by name for the switcher */
+export const oneWing = (copy: TreeCopy, key: string): TreeCopy => ({
+  ...copy,
+  tree: { ...copy.tree, unsorted: [], wings: copy.tree.wings.map((w) => (w.key === key ? w : { ...w, rooms: [] })) },
+});
 
 export interface Facet { value: string; label: string; documents: number; chars: number; on: boolean }
 export interface Facets {
@@ -97,6 +125,12 @@ export const emptyPlaces = (w: Pick<TreeWing, 'rooms'>): string[] =>
   });
 export const holdings = (documents: number, chars: number): string =>
   documents ? `${num(documents)} ${documents === 1 ? 'book' : 'books'} · ${words(chars)}` : 'nothing placed here yet';
+
+/** said once on the front page, because a novel and a one-paragraph decision both count as one */
+export const BOOK_NOTE = 'A book here is any one item we hold: a novel, a lesson, a short decision or a packed volume of web pages.';
+/** who "she" is, for a page whose descriptions say it (Character and Conversation do) */
+export const SHE_NOTE = '“She” is the language model that learns from these books. We call our models ships.';
+export const saysShe = (...text: (string | undefined)[]): boolean => text.some((x) => /\b(she|her)\b/i.test(x || ''));
 
 /** the room's own address */
 export const roomHref = (wing: string, room: string, qs = ''): string => `/library/${wing}/${room}${qs}`;

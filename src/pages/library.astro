@@ -3,9 +3,12 @@
 // working lists and the languages moved to /library/lab, the page this one used to be.
 import Layout from '../layouts/Layout.astro';
 import LibraryHome from '../components/islands/LibraryHome';
+import { libraryTreeCopy } from '../lib/libraryTreeCopy';
+
+const copy = await libraryTreeCopy();
 ---
 <Layout carved title="The Library — Nothing Up">
   <main id="main-content">
-    <LibraryHome client:load />
+    <LibraryHome client:load initial={copy} />
   </main>
 </Layout>

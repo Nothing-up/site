@@ -145,6 +145,6 @@ describe('Training island', () => {
     expect(container.textContent).not.toMatch(/\b70m\b|\b0\.5B\b/i);
 
     rerender(<Training act="building" lessonIndex={TEST_INDEX} initialLesson={INITIAL_LESSON} />);
-    expect(container.querySelector('a[href="/library/wings"]')).toBeTruthy();
+    expect(container.querySelector('a[href="/library"]')).toBeTruthy();
   });
 });

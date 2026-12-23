@@ -46,7 +46,6 @@ describe('CommandPalette destinations', () => {
       '/press/insights',
       '/factory',
       '/library',
-      '/library/wings',
       '/library/sources',
       '/library/held-out',
       '/library/discoveries',
