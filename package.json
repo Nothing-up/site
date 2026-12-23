@@ -6,10 +6,11 @@
   "scripts": {
     "postinstall": "node scripts/sync-book.mjs",
     "sync:book": "node scripts/sync-book.mjs",
+    "sync:library": "node scripts/sync-library-doc.mjs",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "pnpm run api-check && tsc --noEmit && pnpm run test:public && pnpm run test:ui",
+    "check": "pnpm run api-check && node scripts/sync-library-doc.mjs --check && tsc --noEmit && pnpm run test:public && pnpm run test:ui",
     "test:public": "node --import ./scripts/ts-node-modules-loader.mjs --test 'tests/public/*.test.ts'",
     "test:ui": "vitest run",
     "prebuild": "node scripts/check-flagship-claims.mjs && node scripts/check-flagship-claims.mjs src/data/flagship-claims-v10.json src/data/field-notes/ned-kelly-100m-spec.html",

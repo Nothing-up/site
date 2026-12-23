@@ -2,7 +2,7 @@
 // One room of a Library wing at its own address (11 December, Justin: "in the UI we need to be able to navigate to
 // rooms"): /library/wings/knowledge/history. The island is the wing's own (LibraryWing.tsx) cut to the room's
 // collections; it reads /api/wings/library, so the page and the register cannot disagree. The static build lists the
-// rooms from ships/library/library-v1.json, the document the API serves, so a room added there gets its page.
+// rooms from the engine's src/nothingup/corpus/library-v1.json, copied here by `pnpm sync:library`, the document the API serves, so a room added there gets its page.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import Layout from '../../../../layouts/Layout.astro';
