@@ -848,6 +848,27 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
       }
       return out;
     }
+    if (b === 'bouts') {
+      const BOUTS: [string, string, string][] = [
+        ['liquid-ai', 'Bout #1 · Liquid AI LFM2.5-350M', 'Main Event · 4W–1L'],
+        ['meta-mobilellm', 'Bout #2 · Meta MobileLLM-R1', 'Co-Main · 4W–1L (360M)'],
+        ['google-gemma', 'Bout #3 · Google Gemma-3-270M', 'Co-Main · 2W–1L'],
+        ['alibaba-mnn', 'Bout #4 · Alibaba MNN-Pocket-0.3B', 'Featured · 5W–0L'],
+        ['tii-falcon', 'Bout #5 · TII Falcon-H1-Tiny-90M', 'Featured · 2W–3L'],
+        ['huggingface-smollm2', 'Bout #6 · SmolLM2-135M', 'Featured · 5W–0L'],
+        ['ibm-granite', 'Bout #7 · IBM Granite-4.0-350M', 'Title Eliminator · 1W–4L'],
+      ];
+      const fightCardMenu: MenuItem[] = [
+        { label: 'All 7 Bouts · Fight Card', href: '/leaderboard#fight-card', group: 'Harbour Bouts' },
+        ...BOUTS.map(([slug, label, note]) => ({ label, href: `/leaderboard/bouts/${slug}`, note })),
+      ];
+      out.push({ label: 'Fight Card', href: '/leaderboard#fight-card', menu: fightCardMenu });
+      if (c) {
+        const match = BOUTS.find(([slug]) => slug === c);
+        add(match ? match[1] : labelOf(c), `/leaderboard/bouts/${c}`);
+      }
+      return out;
+    }
     tail(1, '/leaderboard');
     return out;
   }

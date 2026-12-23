@@ -2,277 +2,21 @@ import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import {
   HARBOUR_BOUTS,
   NED_CORNER,
-  NED_FINAL_SCORES,
-  type BoutPunch,
-  type BoutResult,
   type HarbourBout,
 } from '@/data/harbourBouts';
-import { QUEENSBERRY_BENCH_KEYS } from '@/components/islands/FleetLeaderboard';
+import {
+  boutResultTone,
+  computeLiveBoutStats,
+  indexLeaderboardVariants,
+  type LiveBoutStats,
+} from '@/lib/boutScoring';
 import {
   leaderboardView,
-  type FleetBenchmark,
-  type FleetLeaderboardEntry,
   type FleetLeaderboardResponse,
-  type FleetModel,
 } from '@/lib/fleetBoard';
 import { useApi } from '@/lib/useApi';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
 import '@/styles/harbour-bouts.css';
-
-interface CompuBoxRound {
-  key: string;
-  label: string;
-  punches: BoutPunch[];
-  wins: number;
-  ties: number;
-  losses: number;
-}
-
-interface OpponentVariant {
-  variantKey: string;
-  label: string;
-  scores: Map<string, FleetLeaderboardEntry>;
-  mcpCount: number;
-}
-
-interface LiveBoutStats {
-  matchedModel: FleetModel | null;
-  secondaryModel: FleetModel | null;
-  variants: OpponentVariant[];
-  activeVariant: OpponentVariant | null;
-  result: BoutResult;
-  wins: number;
-  ties: number;
-  losses: number;
-  sharedCount: number;
-  scorecard: string;
-  queensberryRound: CompuBoxRound | null;
-  undercardRounds: CompuBoxRound[];
-  undercardSummary: { wins: number; ties: number; losses: number; total: number };
-  isLive: boolean;
-}
-
-const QUEENSBERRY_ROUND_DEF = {
-  key: 'queensberry-mcp',
-  label: 'Queensberry Rules · MCP Tool Calling (Official)',
-  benchKeys: [...QUEENSBERRY_BENCH_KEYS],
-};
-
-const UNDERCARD_ROUND_DEFS: { key: string; label: string; benchKeys: string[] }[] = [
-  {
-    key: 'code',
-    label: 'Undercard · Executable Code',
-    benchKeys: ['mbpp-plus', 'humaneval', 'humaneval-plus', 'multipl-e-js', 'cruxeval-o', 'livecodebench'],
-  },
-  {
-    key: 'maths',
-    label: 'Undercard · Maths & Reasoning',
-    benchKeys: ['lm-eval-gsm8k', 'math500', 'bbh', 'arc-ai2-easy', 'arc-ai2-challenge', 'gpqa-diamond'],
-  },
-  {
-    key: 'safety',
-    label: 'Undercard · Safety',
-    benchKeys: ['aa-safety-index', 'aa-fortress', 'aa-iris-safety', 'aa-safety-adversarial', 'aa-cyberseceval', 'aa-or-bench'],
-  },
-  {
-    key: 'language',
-    label: 'Undercard · Trivia, Prose & Instructions',
-    benchKeys: [
-      'ifeval', 'ifbench', 'ruler', 'ruler-4k', 'ruler-8k', 'lambada', 'blimp',
-      'lm-eval-boolq', 'piqa', 'winogrande', 'lm-eval-mmlu', 'mmlu-pro', 'sciq',
-      'openbookqa', 'commonsenseqa', 'lm-eval-hellaswag', 'truthfulqa-mc2', 'simpleqa', 'aa-omniscience',
-    ],
-  },
-];
-
-function variantLabelOf(e: Pick<FleetLeaderboardEntry, 'variant_key' | 'base' | 'tuning'>): string {
-  const parts = [e.base, e.tuning].filter(Boolean);
-  if (parts.length) return parts.join(' · ');
-  const tail = e.variant_key.split('@')[1] || e.variant_key;
-  return tail || 'base';
-}
-
-function buildRound(
-  def: { key: string; label: string; benchKeys: string[] },
-  oppMap: Map<string, FleetLeaderboardEntry>,
-  benchByKey: Map<string, FleetBenchmark>,
-): CompuBoxRound | null {
-  const punches: BoutPunch[] = [];
-  let wins = 0;
-  let ties = 0;
-  let losses = 0;
-
-  for (const bk of def.benchKeys) {
-    const ned = NED_FINAL_SCORES[bk];
-    const oppEntry = oppMap.get(bk);
-    if (!ned || !oppEntry) continue;
-    const benchMeta = benchByKey.get(bk);
-    const lowerBetter = benchMeta?.better === 'lower';
-    const diffRaw = lowerBetter ? oppEntry.value - ned.value : ned.value - oppEntry.value;
-    const pts = diffRaw * (bk === 'aa-omniscience' ? 1 : 100);
-    const eps = bk === 'aa-omniscience' ? 0.005 : 0.05;
-
-    let verdict: 'win' | 'tie' | 'loss';
-    let delta: string;
-    if (Math.abs(pts) < eps) {
-      verdict = 'tie';
-      delta = 'DRAW';
-      ties += 1;
-    } else if (pts > 0) {
-      verdict = 'win';
-      delta = bk === 'aa-omniscience' ? `NED +${pts.toFixed(2)}` : `NED +${pts.toFixed(1)}`;
-      wins += 1;
-    } else {
-      verdict = 'loss';
-      delta = bk === 'aa-omniscience' ? `OPP +${Math.abs(pts).toFixed(2)}` : `OPP +${Math.abs(pts).toFixed(1)}`;
-      losses += 1;
-    }
-
-    punches.push({
-      benchmark: ned.name,
-      category: oppEntry.n != null ? `n=${oppEntry.n}` : (benchMeta?.category.replace(/_/g, ' ') ?? 'test'),
-      ned: fmtMetric(bk, ned.value),
-      nedPct: toBarPct(bk, ned.value),
-      opp: fmtMetric(bk, oppEntry.value),
-      oppPct: toBarPct(bk, oppEntry.value),
-      verdict,
-      delta,
-    });
-  }
-
-  if (punches.length === 0) return null;
-  return { key: def.key, label: def.label, punches, wins, ties, losses };
-}
-
-function pickDefaultVariant(variants: OpponentVariant[], preferred: string[]): OpponentVariant | null {
-  if (!variants.length) return null;
-  const withMcp = variants.filter((v) => v.mcpCount > 0);
-  const pool = withMcp.length ? withMcp : variants;
-  for (const pref of preferred) {
-    const p = pref.toLowerCase();
-    const hit = pool.find((v) => `${v.variantKey} ${v.label}`.toLowerCase().includes(p));
-    if (hit) return hit;
-  }
-  return [...pool].sort((a, b) => b.mcpCount - a.mcpCount || b.scores.size - a.scores.size)[0];
-}
-
-function findBestMatch(models: FleetModel[], patterns: string[]): FleetModel | null {
-  for (const pat of patterns) {
-    const p = pat.toLowerCase();
-    const hit = models.find((m) => {
-      if (m.kind === 'ship') return false;
-      const hay = `${m.model_key} ${m.name}`.toLowerCase();
-      return hay.includes(p);
-    });
-    if (hit) return hit;
-  }
-  return null;
-}
-
-function fmtMetric(key: string, val: number): string {
-  if (key === 'aa-omniscience') {
-    return val.toFixed(2).replace('-', '−');
-  }
-  return `${(val * 100).toFixed(1)}%`;
-}
-
-function toBarPct(key: string, val: number): number {
-  if (key === 'aa-omniscience') {
-    return Math.min(100, Math.max(2, (val + 1) * 50));
-  }
-  return Math.min(100, Math.max(2, val * 100));
-}
-
-function computeLiveBoutStats(
-  bout: HarbourBout,
-  models: FleetModel[],
-  variantsByModel: Map<string, OpponentVariant[]>,
-  benchByKey: Map<string, FleetBenchmark>,
-  opts?: { useSecondary?: boolean; chosenVariantKey?: string | null },
-): LiveBoutStats {
-  const primary = findBestMatch(models, bout.matchPatterns);
-  const secondary = bout.secondaryMatchPatterns ? findBestMatch(models, bout.secondaryMatchPatterns) : null;
-  const target = opts?.useSecondary && secondary ? secondary : primary;
-
-  const emptyFallback = (): LiveBoutStats => ({
-    matchedModel: primary,
-    secondaryModel: secondary,
-    variants: [],
-    activeVariant: null,
-    result: bout.fallbackResult,
-    wins: 0,
-    ties: 0,
-    losses: 0,
-    sharedCount: 0,
-    scorecard: bout.fallbackScorecard,
-    queensberryRound: null,
-    undercardRounds: [],
-    undercardSummary: { wins: 0, ties: 0, losses: 0, total: 0 },
-    isLive: false,
-  });
-
-  if (!target) return emptyFallback();
-
-  const variants = variantsByModel.get(target.model_key) ?? [];
-  const activeVariant =
-    (opts?.chosenVariantKey ? variants.find((v) => v.variantKey === opts.chosenVariantKey) : null) ??
-    pickDefaultVariant(variants, bout.preferredVariants);
-
-  if (!activeVariant || activeVariant.scores.size === 0) return emptyFallback();
-
-  // Official Queensberry Rules decision: strictly the 5 MCP tool-calling checks against ONE single variant
-  const queensberryRound = buildRound(QUEENSBERRY_ROUND_DEF, activeVariant.scores, benchByKey);
-  const undercardRounds = UNDERCARD_ROUND_DEFS.map((d) => buildRound(d, activeVariant.scores, benchByKey)).filter(
-    (r): r is CompuBoxRound => r !== null,
-  );
-  const undercardSummary = undercardRounds.reduce(
-    (acc, r) => ({
-      wins: acc.wins + r.wins,
-      ties: acc.ties + r.ties,
-      losses: acc.losses + r.losses,
-      total: acc.total + r.punches.length,
-    }),
-    { wins: 0, ties: 0, losses: 0, total: 0 },
-  );
-
-  if (!queensberryRound || queensberryRound.punches.length === 0) {
-    return {
-      ...emptyFallback(),
-      variants,
-      activeVariant,
-      undercardRounds,
-      undercardSummary,
-    };
-  }
-
-  const { wins, ties, losses } = queensberryRound;
-  const sharedCount = wins + ties + losses;
-  const result: BoutResult = wins > losses ? 'WIN' : losses > wins ? 'LOSS' : 'DRAW';
-
-  return {
-    matchedModel: primary,
-    secondaryModel: secondary,
-    variants,
-    activeVariant,
-    result,
-    wins,
-    ties,
-    losses,
-    sharedCount,
-    scorecard: `${wins}W – ${ties}T – ${losses}L`,
-    queensberryRound,
-    undercardRounds,
-    undercardSummary,
-    isLive: true,
-  };
-}
-
-function resultTone(r: BoutResult): string {
-  if (r === 'WIN') return 'win';
-  if (r === 'LOSS') return 'loss';
-  if (r === 'DRAW') return 'draw';
-  return 'pending';
-}
 
 function HarbourBoutsInner({
   initialSlug,
@@ -293,45 +37,7 @@ function HarbourBoutsInner({
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   const board = useMemo(() => leaderboardView(api.data), [api.data]);
-
-  // Group opponent readings per single variant_key so a multi-variant family (e.g. Falcon-H1-Tiny-90M or Gemma-3-270M)
-  // is ALWAYS fought one real published model at a time — never as a synthetic max across 3–4 separate models.
-  const { variantsByModel, benchByKey } = useMemo(() => {
-    const byModel = new Map<string, Map<string, OpponentVariant>>();
-    const bMap = new Map<string, FleetBenchmark>();
-    const qSet = new Set(QUEENSBERRY_BENCH_KEYS);
-    if (!board) return { variantsByModel: new Map<string, OpponentVariant[]>(), benchByKey: bMap };
-    for (const b of board.benchmarks) bMap.set(b.key, b);
-    for (const s of board.scores) {
-      if (s.kind === 'ship') continue;
-      let vMap = byModel.get(s.model_key);
-      if (!vMap) {
-        vMap = new Map();
-        byModel.set(s.model_key, vMap);
-      }
-      const vk = s.variant_key || `${s.model_key}@${variantLabelOf(s)}`;
-      let entry = vMap.get(vk);
-      if (!entry) {
-        entry = { variantKey: vk, label: variantLabelOf(s), scores: new Map(), mcpCount: 0 };
-        vMap.set(vk, entry);
-      }
-      const cur = entry.scores.get(s.benchmark_key);
-      if (!cur) {
-        entry.scores.set(s.benchmark_key, s);
-        if (qSet.has(s.benchmark_key)) entry.mcpCount += 1;
-      } else {
-        const lower = bMap.get(s.benchmark_key)?.better === 'lower';
-        if ((lower && s.value < cur.value) || (!lower && s.value > cur.value)) {
-          entry.scores.set(s.benchmark_key, s);
-        }
-      }
-    }
-    const out = new Map<string, OpponentVariant[]>();
-    for (const [mk, vMap] of byModel.entries()) {
-      out.set(mk, [...vMap.values()]);
-    }
-    return { variantsByModel: out, benchByKey: bMap };
-  }, [board]);
+  const { variantsByModel, benchByKey } = useMemo(() => indexLeaderboardVariants(board), [board]);
 
   const boutStats = useMemo(() => {
     const out = new Map<string, LiveBoutStats>();
@@ -413,7 +119,8 @@ function HarbourBoutsInner({
             <p className="hb-sub">
               Official bouts are decided strictly under <strong>Queensberry Rules</strong> — head-to-head across the 5
               MCP tool-calling checks (When2Call, BFCL ST, BFCL v4, LiveMCPBench, JSONSchemaBench) against one real
-              opponent variant at a time. General trivia, coding, and safety are logged in the non-title undercard.
+              opponent variant at a time. Select any bout below for a quick preview, or open its full ringside
+              chronicle for fighter histories, pre-fight odds, scouting traits, and round-by-round blow-by-blow reports.
             </p>
           </div>
           <div className="hb-record-box" aria-label="Official Queensberry MCP marquee record">
@@ -483,7 +190,7 @@ function HarbourBoutsInner({
                   <span className="hb-ledger-num">#{b.boutNumber}</span>
                 </div>
                 <div>
-                  <span className={`hb-result-pill ${resultTone(st.result)}`}>
+                  <span className={`hb-result-pill ${boutResultTone(st.result)}`}>
                     {st.result === 'PENDING' ? 'LIVE' : st.result}
                   </span>
                 </div>
@@ -502,7 +209,33 @@ function HarbourBoutsInner({
         </div>
       </div>
 
-      {/* Active Bout Full Report */}
+      {/* Direct Links to All 7 Full Sports-Journalism Fight Chronicles */}
+      <nav className="hb-chronicles-strip" aria-label="Full ringside fight chronicles">
+        <div className="hb-chronicles-head">
+          <span className="hb-kicker">Ringside Features · All 7 Individual Fight Pages</span>
+          <span className="hb-chronicles-note">History, pre-fight odds, scouting traits &amp; blow-by-blow reports</span>
+        </div>
+        <div className="hb-chronicles-links">
+          {HARBOUR_BOUTS.map((b) => {
+            const st = boutStats.get(b.slug)!;
+            return (
+              <a
+                key={b.slug}
+                href={`/leaderboard/bouts/${b.slug}`}
+                className={`hb-chronicle-link${b.slug === bout.slug ? ' is-active' : ''}`}
+              >
+                <span className="hb-chronicle-num">#{b.boutNumber}</span>
+                <span className="hb-chronicle-opp">{b.opponentName}</span>
+                <span className={`hb-result-pill ${boutResultTone(st.result)}`}>
+                  {st.result}
+                </span>
+              </a>
+            );
+          })}
+        </div>
+      </nav>
+
+      {/* Active Bout Preview & Live Scorecard */}
       <article
         className="hb-stage"
         id="hb-bout-panel"
@@ -523,10 +256,10 @@ function HarbourBoutsInner({
               <p className="hb-stage-sub">{bout.subtitle}</p>
             </div>
             <div className="hb-stage-actions">
-              <a className="hb-btn" href={`/leaderboard/bouts/${bout.slug}`}>
-                Full Fight Report →
+              <a className="hb-btn primary" href={`/leaderboard/bouts/${bout.slug}`}>
+                Read Full Fight Story →
               </a>
-              <a className="hb-btn primary" href="/factory/models/ned-kelly/testing">
+              <a className="hb-btn" href="/factory/models/ned-kelly/testing">
                 All 42 Receipts
               </a>
             </div>
@@ -784,15 +517,15 @@ function HarbourBoutsInner({
 
           <div className="hb-cta-bar">
             <div>
-              <strong>Charter v12 is finished and open for inspection.</strong> Compare every test score on the live
-              Leaderboard or inspect all 42 checkpoint receipts.
+              <strong>Want the full ringside story?</strong> Dive into fighter histories, pre-fight odds, scouting
+              dossiers, and the 5-round blow-by-blow account.
             </div>
             <div className="hb-stage-actions">
+              <a className="hb-btn primary" href={`/leaderboard/bouts/${bout.slug}`}>
+                Read Full Fight Story →
+              </a>
               <a className="hb-btn" href="/factory/models/ned-kelly/checkpoints">
                 Checkpoints Tab
-              </a>
-              <a className="hb-btn primary" href="/partners/compute">
-                Partner With Compute →
               </a>
             </div>
           </div>

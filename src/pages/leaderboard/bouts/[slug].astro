@@ -1,7 +1,8 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
-import HarbourBouts from '../../../components/islands/HarbourBouts';
+import BoutChronicle from '../../../components/islands/BoutChronicle';
 import { HARBOUR_BOUTS } from '../../../data/harbourBouts';
+import { getBoutChronicle } from '../../../data/boutJournalism';
 
 export function getStaticPaths() {
   return HARBOUR_BOUTS.map((bout) => ({
@@ -11,12 +12,16 @@ export function getStaticPaths() {
 }
 
 const { bout } = Astro.props;
+const chronicle = getBoutChronicle(bout.slug);
 ---
-<Layout carved title={`${bout.title} — Harbour Bouts | Nothing Up`} description={bout.subtitle}>
+<Layout
+  carved
+  title={`${chronicle.headline} — Harbour Bouts | Nothing Up`}
+  description={chronicle.dek}
+  image={bout.heroImage}
+  ogType="article"
+>
   <main id="main-content">
-    <p style="margin: 14px 0 0; font-size: var(--fs-xs);">
-      <a href="/leaderboard#fight-card" style="color: var(--brass); text-decoration: none;">← Back to Fight Card</a>
-    </p>
-    <HarbourBouts client:load initialSlug={bout.slug} />
+    <BoutChronicle client:load slug={bout.slug} />
   </main>
 </Layout>

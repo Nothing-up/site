@@ -1,0 +1,340 @@
+// Shared Queensberry Rules (MCP Tool Calling) & Undercard live scoring logic
+// used by both the Fight Card tab (HarbourBouts.tsx) and individual bout stories (BoutChronicle.tsx).
+import {
+  NED_FINAL_SCORES,
+  type BoutPunch,
+  type BoutResult,
+  type HarbourBout,
+} from '@/data/harbourBouts';
+import { QUEENSBERRY_BENCH_KEYS } from '@/components/islands/FleetLeaderboard';
+import type {
+  FleetBenchmark,
+  FleetLeaderboardEntry,
+  FleetLeaderboardResponse,
+  FleetModel,
+} from '@/lib/fleetBoard';
+
+export interface CompuBoxRound {
+  key: string;
+  label: string;
+  punches: BoutPunch[];
+  wins: number;
+  ties: number;
+  losses: number;
+}
+
+export interface OpponentVariant {
+  variantKey: string;
+  label: string;
+  scores: Map<string, FleetLeaderboardEntry>;
+  mcpCount: number;
+}
+
+export interface LiveBoutStats {
+  matchedModel: FleetModel | null;
+  secondaryModel: FleetModel | null;
+  variants: OpponentVariant[];
+  activeVariant: OpponentVariant | null;
+  result: BoutResult;
+  wins: number;
+  ties: number;
+  losses: number;
+  sharedCount: number;
+  scorecard: string;
+  queensberryRound: CompuBoxRound | null;
+  undercardRounds: CompuBoxRound[];
+  undercardSummary: { wins: number; ties: number; losses: number; total: number };
+  isLive: boolean;
+}
+
+export const QUEENSBERRY_ROUND_DEF = {
+  key: 'queensberry-mcp',
+  label: 'Queensberry Rules · MCP Tool Calling (Official)',
+  benchKeys: [...QUEENSBERRY_BENCH_KEYS],
+};
+
+export const UNDERCARD_ROUND_DEFS: { key: string; label: string; benchKeys: string[] }[] = [
+  {
+    key: 'code',
+    label: 'Undercard · Executable Code',
+    benchKeys: ['mbpp-plus', 'humaneval', 'humaneval-plus', 'multipl-e-js', 'cruxeval-o', 'livecodebench'],
+  },
+  {
+    key: 'maths',
+    label: 'Undercard · Maths & Reasoning',
+    benchKeys: ['lm-eval-gsm8k', 'math500', 'bbh', 'arc-ai2-easy', 'arc-ai2-challenge', 'gpqa-diamond'],
+  },
+  {
+    key: 'safety',
+    label: 'Undercard · Safety',
+    benchKeys: [
+      'aa-safety-index',
+      'aa-fortress',
+      'aa-iris-safety',
+      'aa-safety-adversarial',
+      'aa-cyberseceval',
+      'aa-or-bench',
+    ],
+  },
+  {
+    key: 'language',
+    label: 'Undercard · Trivia, Prose & Instructions',
+    benchKeys: [
+      'ifeval',
+      'ifbench',
+      'ruler',
+      'ruler-4k',
+      'ruler-8k',
+      'lambada',
+      'blimp',
+      'lm-eval-boolq',
+      'piqa',
+      'winogrande',
+      'lm-eval-mmlu',
+      'mmlu-pro',
+      'sciq',
+      'openbookqa',
+      'commonsenseqa',
+      'lm-eval-hellaswag',
+      'truthfulqa-mc2',
+      'simpleqa',
+      'aa-omniscience',
+    ],
+  },
+];
+
+export function variantLabelOf(e: Pick<FleetLeaderboardEntry, 'variant_key' | 'base' | 'tuning'>): string {
+  const parts = [e.base, e.tuning].filter(Boolean);
+  if (parts.length) return parts.join(' · ');
+  const tail = e.variant_key.split('@')[1] || e.variant_key;
+  return tail || 'base';
+}
+
+export function fmtBoutMetric(key: string, val: number): string {
+  if (key === 'aa-omniscience') {
+    return val.toFixed(2).replace('-', '−');
+  }
+  return `${(val * 100).toFixed(1)}%`;
+}
+
+export function toBoutBarPct(key: string, val: number): number {
+  if (key === 'aa-omniscience') {
+    return Math.min(100, Math.max(2, (val + 1) * 50));
+  }
+  return Math.min(100, Math.max(2, val * 100));
+}
+
+export function buildCompuBoxRound(
+  def: { key: string; label: string; benchKeys: string[] },
+  oppMap: Map<string, FleetLeaderboardEntry>,
+  benchByKey: Map<string, FleetBenchmark>,
+): CompuBoxRound | null {
+  const punches: BoutPunch[] = [];
+  let wins = 0;
+  let ties = 0;
+  let losses = 0;
+
+  for (const bk of def.benchKeys) {
+    const ned = NED_FINAL_SCORES[bk];
+    const oppEntry = oppMap.get(bk);
+    if (!ned || !oppEntry) continue;
+    const benchMeta = benchByKey.get(bk);
+    const lowerBetter = benchMeta?.better === 'lower';
+    const diffRaw = lowerBetter ? oppEntry.value - ned.value : ned.value - oppEntry.value;
+    const pts = diffRaw * (bk === 'aa-omniscience' ? 1 : 100);
+    const eps = bk === 'aa-omniscience' ? 0.005 : 0.05;
+
+    let verdict: 'win' | 'tie' | 'loss';
+    let delta: string;
+    if (Math.abs(pts) < eps) {
+      verdict = 'tie';
+      delta = 'DRAW';
+      ties += 1;
+    } else if (pts > 0) {
+      verdict = 'win';
+      delta = bk === 'aa-omniscience' ? `NED +${pts.toFixed(2)}` : `NED +${pts.toFixed(1)}`;
+      wins += 1;
+    } else {
+      verdict = 'loss';
+      delta = bk === 'aa-omniscience' ? `OPP +${Math.abs(pts).toFixed(2)}` : `OPP +${Math.abs(pts).toFixed(1)}`;
+      losses += 1;
+    }
+
+    punches.push({
+      benchKey: bk,
+      benchmark: ned.name,
+      category: oppEntry.n != null ? `n=${oppEntry.n}` : (benchMeta?.category.replace(/_/g, ' ') ?? 'test'),
+      ned: fmtBoutMetric(bk, ned.value),
+      nedPct: toBoutBarPct(bk, ned.value),
+      opp: fmtBoutMetric(bk, oppEntry.value),
+      oppPct: toBoutBarPct(bk, oppEntry.value),
+      verdict,
+      delta,
+    });
+  }
+
+  if (punches.length === 0) return null;
+  return { key: def.key, label: def.label, punches, wins, ties, losses };
+}
+
+export function pickDefaultVariant(variants: OpponentVariant[], preferred: string[]): OpponentVariant | null {
+  if (!variants.length) return null;
+  const withMcp = variants.filter((v) => v.mcpCount > 0);
+  const pool = withMcp.length ? withMcp : variants;
+  for (const pref of preferred) {
+    const p = pref.toLowerCase();
+    const hit = pool.find((v) => `${v.variantKey} ${v.label}`.toLowerCase().includes(p));
+    if (hit) return hit;
+  }
+  return [...pool].sort((a, b) => b.mcpCount - a.mcpCount || b.scores.size - a.scores.size)[0];
+}
+
+export function findBestModelMatch(models: FleetModel[], patterns: string[]): FleetModel | null {
+  for (const pat of patterns) {
+    const p = pat.toLowerCase();
+    const hit = models.find((m) => {
+      if (m.kind === 'ship') return false;
+      const hay = `${m.model_key} ${m.name}`.toLowerCase();
+      return hay.includes(p);
+    });
+    if (hit) return hit;
+  }
+  return null;
+}
+
+/**
+ * Group opponent readings per single variant_key so a multi-variant family
+ * (e.g. Falcon-H1-Tiny-90M or Gemma-3-270M) is ALWAYS fought one real published model at a time.
+ */
+export function indexLeaderboardVariants(board: FleetLeaderboardResponse | null): {
+  variantsByModel: Map<string, OpponentVariant[]>;
+  benchByKey: Map<string, FleetBenchmark>;
+} {
+  const byModel = new Map<string, Map<string, OpponentVariant>>();
+  const bMap = new Map<string, FleetBenchmark>();
+  const qSet = new Set(QUEENSBERRY_BENCH_KEYS);
+  if (!board) return { variantsByModel: new Map<string, OpponentVariant[]>(), benchByKey: bMap };
+
+  for (const b of board.benchmarks) bMap.set(b.key, b);
+  for (const s of board.scores) {
+    if (s.kind === 'ship') continue;
+    let vMap = byModel.get(s.model_key);
+    if (!vMap) {
+      vMap = new Map();
+      byModel.set(s.model_key, vMap);
+    }
+    const vk = s.variant_key || `${s.model_key}@${variantLabelOf(s)}`;
+    let entry = vMap.get(vk);
+    if (!entry) {
+      entry = { variantKey: vk, label: variantLabelOf(s), scores: new Map(), mcpCount: 0 };
+      vMap.set(vk, entry);
+    }
+    const cur = entry.scores.get(s.benchmark_key);
+    if (!cur) {
+      entry.scores.set(s.benchmark_key, s);
+      if (qSet.has(s.benchmark_key)) entry.mcpCount += 1;
+    } else {
+      const lower = bMap.get(s.benchmark_key)?.better === 'lower';
+      if ((lower && s.value < cur.value) || (!lower && s.value > cur.value)) {
+        entry.scores.set(s.benchmark_key, s);
+      }
+    }
+  }
+
+  const out = new Map<string, OpponentVariant[]>();
+  for (const [mk, vMap] of byModel.entries()) {
+    out.set(mk, [...vMap.values()]);
+  }
+  return { variantsByModel: out, benchByKey: bMap };
+}
+
+export function computeLiveBoutStats(
+  bout: HarbourBout,
+  models: FleetModel[],
+  variantsByModel: Map<string, OpponentVariant[]>,
+  benchByKey: Map<string, FleetBenchmark>,
+  opts?: { useSecondary?: boolean; chosenVariantKey?: string | null },
+): LiveBoutStats {
+  const primary = findBestModelMatch(models, bout.matchPatterns);
+  const secondary = bout.secondaryMatchPatterns ? findBestModelMatch(models, bout.secondaryMatchPatterns) : null;
+  const target = opts?.useSecondary && secondary ? secondary : primary;
+
+  const emptyFallback = (): LiveBoutStats => ({
+    matchedModel: primary,
+    secondaryModel: secondary,
+    variants: [],
+    activeVariant: null,
+    result: bout.fallbackResult,
+    wins: 0,
+    ties: 0,
+    losses: 0,
+    sharedCount: bout.punches.length,
+    scorecard: bout.fallbackScorecard,
+    queensberryRound: null,
+    undercardRounds: [],
+    undercardSummary: { wins: 0, ties: 0, losses: 0, total: 0 },
+    isLive: false,
+  });
+
+  if (!target) return emptyFallback();
+
+  const variants = variantsByModel.get(target.model_key) ?? [];
+  const activeVariant =
+    (opts?.chosenVariantKey ? variants.find((v) => v.variantKey === opts.chosenVariantKey) : null) ??
+    pickDefaultVariant(variants, bout.preferredVariants);
+
+  if (!activeVariant || activeVariant.scores.size === 0) return emptyFallback();
+
+  const queensberryRound = buildCompuBoxRound(QUEENSBERRY_ROUND_DEF, activeVariant.scores, benchByKey);
+  const undercardRounds = UNDERCARD_ROUND_DEFS.map((d) =>
+    buildCompuBoxRound(d, activeVariant.scores, benchByKey),
+  ).filter((r): r is CompuBoxRound => r !== null);
+
+  const undercardSummary = undercardRounds.reduce(
+    (acc, r) => ({
+      wins: acc.wins + r.wins,
+      ties: acc.ties + r.ties,
+      losses: acc.losses + r.losses,
+      total: acc.total + r.punches.length,
+    }),
+    { wins: 0, ties: 0, losses: 0, total: 0 },
+  );
+
+  if (!queensberryRound || queensberryRound.punches.length === 0) {
+    return {
+      ...emptyFallback(),
+      variants,
+      activeVariant,
+      undercardRounds,
+      undercardSummary,
+    };
+  }
+
+  const { wins, ties, losses } = queensberryRound;
+  const sharedCount = wins + ties + losses;
+  const result: BoutResult = wins > losses ? 'WIN' : losses > wins ? 'LOSS' : 'DRAW';
+
+  return {
+    matchedModel: primary,
+    secondaryModel: secondary,
+    variants,
+    activeVariant,
+    result,
+    wins,
+    ties,
+    losses,
+    sharedCount,
+    scorecard: `${wins}W – ${ties}T – ${losses}L`,
+    queensberryRound,
+    undercardRounds,
+    undercardSummary,
+    isLive: true,
+  };
+}
+
+export function boutResultTone(r: BoutResult): string {
+  if (r === 'WIN') return 'win';
+  if (r === 'LOSS') return 'loss';
+  if (r === 'DRAW') return 'draw';
+  return 'pending';
+}

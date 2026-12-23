@@ -285,6 +285,76 @@
   line-height: 1.4;
 }
 
+/* Direct Links Strip to All 7 Full Ringside Fight Chronicles */
+.hb-chronicles-strip {
+  border: 1px solid var(--line);
+  border-radius: var(--r-carve);
+  padding: 13px 16px;
+  background: color-mix(in srgb, var(--wood-black) 64%, var(--panel));
+  display: grid;
+  gap: 10px;
+}
+
+.hb-chronicles-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+.hb-chronicles-note {
+  font-size: var(--fs-2xs);
+  color: var(--sand);
+}
+
+.hb-chronicles-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 8px;
+}
+
+.hb-chronicle-link {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-carve);
+  background: color-mix(in srgb, var(--wood-2) 78%, transparent);
+  color: var(--vellum);
+  text-decoration: none;
+  font-size: var(--fs-xs);
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.hb-chronicle-link:hover {
+  border-color: var(--brass);
+  background: color-mix(in srgb, var(--brass) 12%, var(--wood-2));
+  color: var(--parchment);
+}
+
+.hb-chronicle-link.is-active {
+  border-color: color-mix(in srgb, var(--brass) 75%, transparent);
+  background: color-mix(in srgb, var(--brass) 16%, var(--wood-2));
+  color: var(--parchment);
+}
+
+.hb-chronicle-num {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  color: var(--brass);
+  flex: none;
+}
+
+.hb-chronicle-opp {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* Active Bout Full Report */
 .hb-stage {
   border: 1px solid color-mix(in srgb, var(--brass) 55%, var(--line));
