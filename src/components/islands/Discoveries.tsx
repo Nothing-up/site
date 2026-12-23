@@ -405,7 +405,8 @@ function Discoveries() {
 
   // the Tests tab: the four quantum chains, the two item decks, and the chaining method
   const [testsTab, setTestsTab] = useState<TestTab>('quantum');
-  const disc = useApi<DiscData>('/api/discoveries', 30000);
+  // the landing doors and the field's two axes are drawn from static data, so they never ask for the fleet's payload
+  const disc = useApi<DiscData>(ready && view !== 'landing' && view !== 'map' ? '/api/discoveries' : null, 30000);
   const ladder = useApi<LadderData>('/api/ladder', 300000);
   const onStars = ready && view === 'index' && sub === 'stars';
   const onCards = ready && view === 'index' && sub === 'stars';
