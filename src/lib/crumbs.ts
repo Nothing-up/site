@@ -65,6 +65,7 @@ const COUNTRIES_MENU: MenuItem[] = [
   { label: 'All countries', href: '/countries/directory', note: 'country directory and world map' },
   { label: 'All labs', href: '/countries/labs', note: 'filterable AI lab directory' },
   { label: 'Alliances', href: '/countries/alliances', note: 'forums, unions, trade agreements and pacts' },
+  { label: 'Calendar', href: '/countries/calendar', note: 'summits and meetings, past and to come' },
   { label: 'Open source', href: '/open-source', note: 'independent, cross-border open-source collectives' },
   { label: 'Compute market', href: '/market', note: 'language-model market, chips and models', group: 'Market & compute' },
   { label: 'Compute partners', href: '/partners/compute', note: 'Australian sovereign data centres & Cohort 1 GPU pool' },

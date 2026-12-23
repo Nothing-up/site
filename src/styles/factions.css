@@ -711,3 +711,21 @@
 @media (max-width: 640px) {
   .mflinename { min-width: 100%; }
 }
+
+/* the Labs tab's filters stay in reach down a list of 88; on a phone they are one line, the purposes swiping sideways */
+.labfilterbar { position: sticky; top: 0; z-index: 3; padding: 8px 0; background: var(--bg); border-bottom: 1px solid var(--line); }
+.labfilterchips { display: flex; flex-wrap: wrap; gap: 6px 8px; min-width: 0; }
+.labfiltercount { margin: 8px 0; color: var(--muted); font-size: var(--fs-sm); }
+@media (max-width: 720px) {
+  .labfilterbar { flex-wrap: nowrap; }
+  .labfilterbar .k { display: none; }
+  .labfilterchips { flex: 1; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .labfilterchips::-webkit-scrollbar { display: none; }
+  .labfilterchips > * { flex: none; }
+  .labfilterbar .reachcountryselect { flex: none; width: 132px; }
+}
+/* above 640px the page's own tabs are pinned too (global.css .pintabs), so the filters pin beneath them */
+@media (min-width: 641px) {
+  .labfilterbar { top: calc(var(--pin-top, 0px) + 40px); }
+  .labsdirwrap { scroll-margin-top: calc(var(--pin-top, 0px) + 40px); }
+}

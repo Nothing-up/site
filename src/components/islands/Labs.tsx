@@ -133,6 +133,7 @@ function Labs() {
   // the Labs view's filters: one country and one purpose at a time, each a button
   const [country, setCountry] = useState('');
   const [purpose, setPurpose] = useState('');
+  const labsDir = useRef<HTMLElement>(null);
   const [kind, setKind] = useState('');
   // the landing's filter (21 November): which kind of grouping the hand holds, kept in the address's fragment
   const [reachKind, setReachKindState] = useState<GroupingKind>('forum');
@@ -153,6 +154,13 @@ function Labs() {
     const h = location.hash.slice(1);
     if (KINDS.some((k) => k.hash === h)) location.replace(`/countries/alliances#${h}`);
   }, [path]);  // eslint-disable-line react-hooks/exhaustive-deps
+  // the Labs tab's filters stay pinned, so a filter changed far down the list starts the shorter list from its top
+  useEffect(() => {
+    const el = labsDir.current;
+    const top = el?.closest('.pagebody')?.getBoundingClientRect().top ?? 0;
+    if (el && el.getBoundingClientRect().top < top) el.scrollIntoView({ block: 'start' });
+  }, [purpose, country]);
+
   const setReachKind = (k: GroupingKind): void => {
     setReachKindState(k);
     setActiveBlocKey('');
@@ -597,13 +605,15 @@ function Labs() {
                   </div>
                 </section>
               ) : labsTab ? (
-                <section className="labsdirwrap" aria-label="All AI labs">
-                  <div className="labfilters" role="group" aria-label="filter the labs">
+                <section className="labsdirwrap" aria-label="All AI labs" ref={labsDir}>
+                  <div className="labfilters labfilterbar" role="group" aria-label="filter the labs">
                     <span className="k">purpose</span>
-                    <button type="button" className={chip(!purpose)} onClick={() => setPurpose('')}>All</button>
-                    {PURPOSES.map((p) => (
-                      <button key={p.key} type="button" className={chip(purpose === p.key)} onClick={() => setPurpose(purpose === p.key ? '' : p.key)}>{p.label}</button>
-                    ))}
+                    <div className="labfilterchips">
+                      <button type="button" className={chip(!purpose)} aria-pressed={!purpose} onClick={() => setPurpose('')}>All</button>
+                      {PURPOSES.map((p) => (
+                        <button key={p.key} type="button" className={chip(purpose === p.key)} aria-pressed={purpose === p.key} onClick={() => setPurpose(purpose === p.key ? '' : p.key)}>{p.label}</button>
+                      ))}
+                    </div>
                     <span className="k">country</span>
                     <Select
                       className="reachcountryselect"
@@ -616,8 +626,8 @@ function Labs() {
                         <option key={g.country} value={g.country}>{g.name} ({g.labs.length})</option>
                       ))}
                     </Select>
-                    <span className="s">{shown.length} of {viewHouses.length} labs</span>
                   </div>
+                  <p className="labfiltercount" role="status">{shown.length} of {viewHouses.length} labs</p>
                   {shown.length
                     ? <div className="labgrid">{shown.map(labCard)}</div>
                     : <div className={emptyCls()}>no lab matches this purpose and country.</div>}
