@@ -7252,7 +7252,9 @@
           "theme": "B.E.L.A.U.: Building Economies: Life. Action. Unity.",
           "mode": "in person",
           "why": "",
+          "art": "meet-pif-2026",
           "pandemic": false,
+          "place": "The limestone islets of Palau: steep, jungle-capped and undercut at the waterline, scattered over a still lagoon, with a tall gabled meeting house, a bai, on a stone platform and an outrigger canoe at its landing.",
           "documents": [
             {
               "name": "Fifty-Fifth Pacific Islands Forum communiqué",
@@ -7320,7 +7322,9 @@
           "theme": "Iumi Tugeda: Act Now for an Integrated Blue Pacific Continent",
           "mode": "in person",
           "why": "",
+          "art": "meet-pif-2025",
           "pandemic": false,
+          "place": "The north coast of Guadalcanal around 1568: leaf houses and plank canoes on a palm shore, grassy foothills under dark cloud-covered mountains, and the two ships of Álvaro de Mendaña's Spanish expedition at anchor offshore.",
           "documents": [
             {
               "name": "Fifty-Fourth Pacific Islands Forum communiqué",
@@ -7373,7 +7377,9 @@
           "theme": "Transformative and Resilient Pasifiki: Build Better Now",
           "mode": "in person",
           "why": "",
+          "art": "meet-pif-2024",
           "pandemic": false,
+          "place": "The low coral shore of Tongatapu: thatched houses with rounded ends under palms and broad old trees, a double-hulled voyaging canoe with a deck moored in the lagoon, and the line of the reef beyond.",
           "documents": [
             {
               "name": "Fifty-Third Pacific Islands Forum communiqué",
@@ -7421,7 +7427,9 @@
           "theme": "",
           "mode": "in person",
           "why": "",
+          "art": "meet-pif-2023",
           "pandemic": false,
+          "place": "Rarotonga: steep green volcanic needles and ridges behind a narrow shore of coconut palms, thatched houses among the trees, a double-hulled canoe drawn up on the sand and surf breaking on the reef around the lagoon.",
           "documents": [
             {
               "name": "Fifty-Second Pacific Islands Forum communiqué",
@@ -7468,7 +7476,9 @@
           "theme": "",
           "mode": "in person",
           "why": "The leaders' first meeting face to face since 2019.",
+          "art": "meet-pif-2022",
           "pandemic": true,
+          "place": "Suva's harbour in Fiji before any town stood there: a low forested peninsula inside the reef, mangroves along a muddy shore, and across the bay a line of dark peaks with one blunt column of rock standing up from them; nobody in sight.",
           "documents": [
             {
               "name": "Fifty-First Pacific Islands Forum communiqué",
@@ -7547,7 +7557,9 @@
           "theme": "Securing the Blue Pacific: Collective Responsibility, Resilient Futures",
           "mode": "in person",
           "why": "",
+          "art": "meet-spdmm-2026",
           "pandemic": false,
+          "place": "The mouth of the Nadi River in western Fiji: mangroves and flat grassland opening to a calm bay, a village of steep-thatched houses on raised ground, a rocky range behind and an outrigger canoe in the stream.",
           "documents": [
             {
               "name": "Joint press release",
@@ -7609,7 +7621,9 @@
           "theme": "An integrated South Pacific",
           "mode": "in person",
           "why": "",
+          "art": "meet-spdmm-2025",
           "pandemic": false,
+          "place": "The bay of Valparaíso, beside today's Viña del Mar, in December 1578: a few low storehouses and a chapel under steep bare hills and dunes, and Drake's ship lying at anchor.",
           "documents": [],
           "lines": [
             {
@@ -7651,7 +7665,9 @@
           "theme": "Collectively looking to the future: our region in 2050",
           "mode": "in person",
           "why": "",
+          "art": "meet-spdmm-2024",
           "pandemic": false,
+          "place": "The Waitematā Harbour: a volcanic cone cut into terraces, with palisades and low thatched houses at its foot, the dark cone of Rangitoto across the water, and a carved waka hauled up on the sand under pōhutukawa.",
           "documents": [],
           "lines": [
             {
@@ -7693,7 +7709,9 @@
           "theme": "",
           "mode": "in person",
           "why": "The eighth meeting, on its tenth anniversary, and the first held on French territory.",
+          "art": "meet-spdmm-2023",
           "pandemic": false,
+          "place": "A sheltered bay in the south of New Caledonia: tall pines on rocky points, dry hills behind, two steep conical thatched houses with carved spires at the water, and an outrigger canoe on the beach.",
           "documents": [
             {
               "name": "Joint communiqué (in the New Zealand release)",
@@ -7740,7 +7758,9 @@
           "theme": "",
           "mode": "in person",
           "why": "",
+          "art": "meet-spdmm-2022",
           "pandemic": true,
+          "place": "The coral coast of Tongatapu: flat terraces of limestone with the swell bursting up through holes in the rock, wind-bent palms and pandanus, and open ocean to the horizon; nobody in sight.",
           "documents": [
             {
               "name": "Joint communiqué",

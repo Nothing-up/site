@@ -73,3 +73,13 @@ test('every well-known lab has its plate', () => {
   assert.equal(KNOWN_LABS.length, 8);
   for (const l of KNOWN_LABS) assert.ok(existsSync(new URL(`../../public/art/lab-${l.key}.webp`, import.meta.url)), l.key);
 });
+
+test('every grouping has its plate, and so does every meeting that names one', () => {
+  const plate = (name: string) => assert.ok(existsSync(new URL(`../../public/art/${name}.webp`, import.meta.url)), name);
+  for (const a of groupings.alliances as { key: string }[]) plate(`masaq-group-${a.key}`);
+  const { forums } = JSON.parse(readFileSync(new URL('../../src/data/forum-meetings.json', import.meta.url), 'utf8')) as { forums: Record<string, { meetings: { year: number; art?: string }[] }> };
+  for (const [k, f] of Object.entries(forums)) for (const m of f.meetings) {
+    if (m.art) plate(m.art);
+    else assert.ok(!['pif', 'spdmm'].includes(k), `${k} ${m.year}`);
+  }
+});
