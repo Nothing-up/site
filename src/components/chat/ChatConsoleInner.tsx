@@ -54,6 +54,7 @@ import { useDrawerPanes } from './hooks/useDrawerPanes';
 import { useCabinetArchive } from './hooks/useCabinetArchive';
 import { FLAGSHIP_MODEL_NAME, useFlagshipConnection } from './hooks/useFlagshipConnection';
 import { useChatTurnRunner } from './hooks/useChatTurnRunner';
+import { scrollMotion } from '@/lib/pageScroll';
 import '@/styles/chat-console.css';
 
 export { SAMPLING_DEFAULTS, type Sampling } from '@/lib/chatConsoleModel';
@@ -180,7 +181,7 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
   const toEnd = (smooth = false): void => {
     setNewBelow(false);
     try {
-      scroller.scrollToEnd({ behavior: smooth ? 'smooth' : 'instant' });
+      scroller.scrollToEnd({ behavior: smooth ? scrollMotion() : 'instant' });
     } catch { /* jsdom has no Element.scrollTo */ }
   };
 
@@ -570,7 +571,8 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
     <div
       ref={rootRef}
       className={`console${open ? ' open' : ''}${opening ? ' opening' : ''}${resizing ? ' resizing' : ''}${openCols > 1 ? ` cols-${openCols}` : ''}`}
-      aria-label="chat console"
+      role="complementary"
+      aria-label="Chat"
       style={{ '--consoleh': panelH ? `${Math.round(panelH)}px` : undefined, '--consolefs': `${answerFs}px` } as CSSProperties}
     >
       {!open ? (
@@ -594,6 +596,9 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
           role="separator"
           aria-orientation="horizontal"
           aria-label="resize the console"
+          aria-valuemin={220}
+          aria-valuenow={Math.round(panelH || 520)}
+          aria-valuetext={panelH ? `${Math.round(panelH)} pixels tall` : 'default height'}
           tabIndex={0}
           title="drag to resize this console · double-click to reset"
           onPointerDown={onResizeDown}

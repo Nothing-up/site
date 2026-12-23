@@ -212,7 +212,8 @@
 /* Visual Journey Rail + Inspector Split */
 .nkc-journey-layout {
   display: grid;
-  grid-template-columns: minmax(300px, 410px) 1fr;
+  /* minmax(0, …): a bare 1fr grows to its longest unbroken line, and the page's pane clips what runs past it */
+  grid-template-columns: minmax(300px, 410px) minmax(0, 1fr);
   gap: 18px;
   align-items: start;
 }
@@ -702,7 +703,7 @@
 
 @media (max-width: 920px) {
   .nkc-journey-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .nkc-inspector {
     position: static;

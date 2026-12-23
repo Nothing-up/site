@@ -27,6 +27,7 @@ import {
 } from '@/lib/mcp';
 import { btnCls, cardCls, checkCls, confirmDialog, fieldCls, pillCls, selectCls, tableCls } from '@/lib/ui';
 import { goMcp, hostOf, useMcpServers } from './useMcp';
+import { scrollMotion } from '@/lib/pageScroll';
 
 const serverHref = (url: string): string => `/settings/mcp/server?url=${encodeURIComponent(url)}`;
 
@@ -193,7 +194,7 @@ function AddServer({ pick }: { pick: { url: string; n: number } | null }) {
   useEffect(() => {
     if (!pick) return;
     setDraft(pick.url);
-    box.current?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    box.current?.scrollIntoView({ block: 'center', behavior: scrollMotion() });
     void check(pick.url);
   }, [pick]);
 

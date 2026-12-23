@@ -485,8 +485,8 @@ export default function DrakeWorldMap({ countries }: Props) {
           onPointerUp={onPointerUp}
           onPointerCancel={onPointerUp}
           onMouseLeave={() => setHover(null)}
-          role="img"
-          aria-label="Interactive Age of Sail world map of Masaq' Reach nations"
+          role="group"
+          aria-label="World map of AI labs by country"
         >
           <defs>
             <radialGradient id="drake-sea" cx="50%" cy="46%" r="68%">
@@ -656,7 +656,8 @@ export default function DrakeWorldMap({ countries }: Props) {
                     strokeWidth={(isSelected ? 1.5 : 0.85) / Math.sqrt(zoom)}
                     tabIndex={0}
                     role="button"
-                    aria-label={`${info.name} (${info.labsCount} labs)`}
+                    aria-pressed={isSelected}
+                    aria-label={`${info.name} (${info.labsCount} ${info.labsCount === 1 ? 'lab' : 'labs'})`}
                     onMouseMove={(e) => updateTooltip(info, e.clientX, e.clientY)}
                     onMouseEnter={(e) => updateTooltip(info, e.clientX, e.clientY)}
                     onMouseLeave={() => setHover(null)}
@@ -711,8 +712,7 @@ export default function DrakeWorldMap({ countries }: Props) {
                       key={`tok-${c.country}`}
                       transform={`translate(${tx}, ${ty}) scale(${scale})`}
                       className={`drake-token drake-token-${mode}${isSel ? ' selected' : ''}`}
-                      role="button"
-                      tabIndex={-1}
+                      aria-hidden="true"
                       onMouseMove={(e) => updateTooltip(c, e.clientX, e.clientY)}
                       onMouseEnter={(e) => updateTooltip(c, e.clientX, e.clientY)}
                       onMouseLeave={() => setHover(null)}
@@ -766,7 +766,8 @@ export default function DrakeWorldMap({ countries }: Props) {
                     className={`drake-beacon${isSelected ? ' selected' : ''}`}
                     role="button"
                     tabIndex={0}
-                    aria-label={`${info.name} (${info.labsCount} labs)`}
+                    aria-pressed={isSelected}
+                    aria-label={`${info.name} (${info.labsCount} ${info.labsCount === 1 ? 'lab' : 'labs'})`}
                     onMouseMove={(e) => updateTooltip(info, e.clientX, e.clientY)}
                     onMouseEnter={(e) => updateTooltip(info, e.clientX, e.clientY)}
                     onMouseLeave={() => setHover(null)}

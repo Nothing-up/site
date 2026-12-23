@@ -155,6 +155,7 @@ export default function AustraliaMarket({ onOpenAuModels }: { onOpenAuModels: ()
           <div className="mk-filter-group">
             <button
               type="button"
+              aria-pressed={ownership === 'sovereign'}
               className={btnCls(ownership === 'sovereign' ? 'default' : 'outline', 'h-7 px-2.5')}
               onClick={() => setOwnership('sovereign')}
             >
@@ -162,6 +163,7 @@ export default function AustraliaMarket({ onOpenAuModels }: { onOpenAuModels: ()
             </button>
             <button
               type="button"
+              aria-pressed={ownership === 'foreign'}
               className={btnCls(ownership === 'foreign' ? 'default' : 'outline', 'h-7 px-2.5')}
               onClick={() => setOwnership('foreign')}
             >
@@ -169,6 +171,7 @@ export default function AustraliaMarket({ onOpenAuModels }: { onOpenAuModels: ()
             </button>
             <button
               type="button"
+              aria-pressed={ownership === 'all'}
               className={btnCls(ownership === 'all' ? 'default' : 'outline', 'h-7 px-2.5')}
               onClick={() => setOwnership('all')}
             >
@@ -176,11 +179,12 @@ export default function AustraliaMarket({ onOpenAuModels }: { onOpenAuModels: ()
             </button>
           </div>
 
-          <div className="mk-filter-group" aria-label="Filter by state">
+          <div className="mk-filter-group" role="group" aria-label="Filter by state">
             {STATES.map((st) => (
               <button
                 key={st}
                 type="button"
+                aria-pressed={stateFilter === st}
                 className={btnCls(stateFilter === st ? 'default' : 'outline', 'h-7 px-2')}
                 onClick={() => setStateFilter(st)}
               >
@@ -223,25 +227,19 @@ export default function AustraliaMarket({ onOpenAuModels }: { onOpenAuModels: ()
                       <tr
                         className={open ? 'mk-row mk-row-open' : 'mk-row'}
                         onClick={() => setExpandedId(open ? null : dc.id)}
-                        tabIndex={0}
-                        aria-expanded={open}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter' || e.key === ' ') {
-                            e.preventDefault();
-                            setExpandedId(open ? null : dc.id);
-                          }
-                        }}
                       >
                         <td data-label="Campus">
-                          <div className="mk-dc-name">
+                          {/* the row takes a click anywhere; this button is the same act for the keyboard and a screen reader
+                              (its click bubbles to the row, so it has no handler of its own) */}
+                          <button type="button" className="mk-dc-name" aria-expanded={open} aria-controls={open ? `mk-detail-${dc.id}` : undefined}>
                             <span className="mk-chev" aria-hidden="true">
                               {open ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
                             </span>
-                            <div>
+                            <span>
                               <b>{dc.name}</b>
                               <span className="mk-dc-sub">{formatLocation(dc.suburb, dc.state)}</span>
-                            </div>
-                          </div>
+                            </span>
+                          </button>
                         </td>
                         <td data-label="Ownership">
                           <span className={pillCls(own.tone)}>{own.label}</span>
@@ -264,7 +262,7 @@ export default function AustraliaMarket({ onOpenAuModels }: { onOpenAuModels: ()
                         </td>
                       </tr>
                       {open ? (
-                        <tr className="mk-detail-row">
+                        <tr className="mk-detail-row" id={`mk-detail-${dc.id}`}>
                           <td colSpan={5}>
                             <div className="mk-detail-grid">
                               <div>

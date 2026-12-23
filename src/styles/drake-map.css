@@ -70,7 +70,6 @@
 .drakemapmode:hover,
 .drakemapmode:focus-visible {
   color: var(--text);
-  outline: none;
 }
 
 .drakemapmode.on {
@@ -120,7 +119,6 @@
 .drakemappreset:focus-visible {
   border-color: var(--accent);
   color: var(--text);
-  outline: none;
 }
 
 .drakemapzoom {
@@ -150,7 +148,6 @@
 .drakemapzoom button:focus-visible {
   background: color-mix(in srgb, var(--brass) 18%, transparent);
   color: var(--accent);
-  outline: none;
 }
 
 .drakemapzoom button:disabled {

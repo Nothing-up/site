@@ -35,6 +35,7 @@ import { btnCls, cardCls, pillCls } from '@/lib/ui';
 import { sectionProps } from '@/lib/useApi';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
 import { Select } from '@/components/ui/select';
+import { scrollMotion } from '@/lib/pageScroll';
 
 type IntegrationTab = 'mode_b' | 'mode_a' | 'ssh';
 
@@ -156,14 +157,14 @@ function ComputePartners() {
 
   const jumpToForm = (mode?: string) => {
     if (mode) setAvailability(mode);
-    document.getElementById('partner-intake-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById('partner-intake-form')?.scrollIntoView({ behavior: scrollMotion(), block: 'start' });
   };
 
   const openTechSetup = (tab?: IntegrationTab) => {
     if (tab) setIntegrationTab(tab);
     setShowTechSetup(true);
     window.setTimeout(() => {
-      document.getElementById('integration-architecture')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById('integration-architecture')?.scrollIntoView({ behavior: scrollMotion(), block: 'start' });
     }, 30);
   };
 

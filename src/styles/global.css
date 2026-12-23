@@ -19,3 +19,40 @@
 .sitefooter a.sitefooter-iconlink:focus-visible .sitefooter-icon {
   opacity: 1;
 }
+
+/* ---- reading and reaching (23 December, the accessibility audit) ---- */
+
+/* A link inside a sentence is underlined, so it is not told from the words round it by colour alone. Only a bare link
+   in a paragraph (or a university track's list): a link with a class has a look of its own, and :where() lets any page rule still win. */
+:where(main) :is(p, .uni-track-list) :where(a[href]:not([class])) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+}
+:where(main) :is(p, .uni-track-list) :where(a[href]:not([class])):hover { text-decoration-color: currentColor; }
+
+/* the Factory bench's small captions, from the package's dim brass (2.8:1) to a readable sand */
+.bench-facts .bench-fact span { color: var(--sand-dim); }
+
+/* Every control is at least 24px tall under a mouse, and roomier under a finger. */
+.sitefooter a { display: inline-flex; align-items: center; min-height: 24px; }
+.fleetlb-pill, .qchip, .drakemapmode, .drakemappreset, .tc-btn, .booktoc-expandall, .nkc-metrics-toggle,
+.countrytilelink, .consolechip { min-height: 24px; }
+:is(a.nkg-lic-badge, .nkg-link, .cp-quiet-link, .mk-link-primary, .mk-link-muted, .lr-open) {
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.coursemapext { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; min-height: 24px; }
+/* the tick boxes keep their size; the area that takes the click is larger than the box */
+.fleetlb-pick::before { content: ''; position: absolute; inset: -6px; }
+@media (pointer: coarse) {
+  .sitefooter { gap: 2px 20px; }
+  .sitefooter a { min-height: 40px; }
+  .fleetlb-pill, .qchip, .drakemapmode, .drakemappreset, .tc-btn, .booktoc-expandall, .nkc-metrics-toggle,
+  .countrytilelink { min-height: 36px; }
+  .fleetlb-pick::before { inset: -12px; }
+}
+
+/* focus is lent to these for the keyboard (lib/pageKeys.ts): they are places, not controls, so they draw no ring */
+.pagebody:focus, main:focus { outline: none; }
+@media (prefers-reduced-motion: reduce) { .pagebody { scroll-behavior: auto; } }

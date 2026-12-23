@@ -59,7 +59,7 @@ function ChatConsoleShell() {
   }
 
   return (
-    <div className="console" aria-label="chat console">
+    <div className="console" role="complementary" aria-label="Chat">
       <button
         type="button"
         className="consolepill"

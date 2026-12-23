@@ -7,6 +7,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import giantsManifest from '../../data/ned-kelly-giants.json';
 import { GIANT_CATEGORIES, GIANTS, type GiantCategory } from '../../data/ned-kelly-giants-oss';
 import { GIANT_PROFILES, type GiantProfile } from '../../data/ned-kelly-giant-profiles';
+import { scrollMotion } from '@/lib/pageScroll';
 
 interface BuildReceipt {
   id: string;
@@ -223,7 +224,7 @@ export default function NedKellyGiants() {
       window.history.replaceState(null, '', url.toString());
     }
     if (scrollToBar) {
-      subTabBarRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      subTabBarRef.current?.scrollIntoView({ behavior: scrollMotion(), block: 'start' });
     }
   }
 

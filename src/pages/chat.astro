@@ -7,7 +7,7 @@ import Layout from '../layouts/Layout.astro';
 <Layout>
   <main id="main-content">
     <section class="panel">
-      <h2>The chat has moved to the console</h2>
+      <h1 class="pagetitle">The chat has moved to the console</h1>
       <p>The console at the bottom of every page is the chat now. This address is kept only so old links still work.</p>
       <p><a href="/">back to the home</a> · <kbd>⌘J</kbd> opens the console on any page</p>
       <p class="note" id="chatmoved">opening the console…</p>
@@ -23,8 +23,8 @@ import Layout from '../layouts/Layout.astro';
       let tries = 0;
       const note = document.getElementById('chatmoved');
       const open = () => {
-        // the bar is in the DOM before React has attached its listener, so ask again until the console opens
-        if (!document.querySelector('.consolebar')) {
+        // the console is in the DOM before React has attached its listener, so ask again until the console opens
+        if (!document.querySelector('.console')) {
           if (tries++ < 80) setTimeout(open, 150);
           return;
         }

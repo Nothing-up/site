@@ -91,7 +91,7 @@
   cursor: pointer;
   transition: border-color var(--t-field) var(--ease-field), color var(--t-field) var(--ease-field);
 }
-.handstep:hover, .handstep:focus-visible { outline: none; border-color: var(--brass); color: var(--brass-glow); }
+.handstep:hover, .handstep:focus-visible { border-color: var(--brass); color: var(--brass-glow); }
 .handstep:disabled { opacity: .35; cursor: default; }
 .handstep svg { width: 20px; height: 20px; }
 .handcount {
@@ -147,7 +147,7 @@
 }
 .reachkind b { font-family: var(--display); font-size: var(--fs-lg); font-weight: var(--fw-medium); color: var(--text); }
 .reachkind span { font-size: var(--fs-sm); }
-.reachkind:hover, .reachkind:focus-visible { outline: none; border-color: var(--brass-dim); color: var(--text); }
+.reachkind:hover, .reachkind:focus-visible { border-color: var(--brass-dim); color: var(--text); }
 .reachkind.on { border-color: var(--brass); box-shadow: inset 0 -2px var(--brass); }
 .reachkind.on b { color: var(--brass-pale); }
 .reachkindabout { margin: 4px 0 0; max-width: 68ch; text-align: left; color: var(--muted); font-family: var(--display); font-size: var(--fs-base); font-style: italic; }

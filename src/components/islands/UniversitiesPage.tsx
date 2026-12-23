@@ -33,6 +33,7 @@ import { sectionProps } from '@/lib/useApi';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
 import HpcBatchStudio from './HpcBatchStudio';
 import { Select } from '@/components/ui/select';
+import { scrollMotion } from '@/lib/pageScroll';
 
 type IntakeKind = 'founder_team' | 'workshop' | 'startup_hub' | 'research_corpus';
 
@@ -101,7 +102,7 @@ function scrollToSection(id: string): void {
   const pane = el?.closest('.pagebody');
   if (!el || !pane) return;
   const top = pane.scrollTop + el.getBoundingClientRect().top - pane.getBoundingClientRect().top - 12;
-  pane.scrollTo({ top, behavior: 'smooth' });
+  pane.scrollTo({ top, behavior: scrollMotion() });
 }
 
 const STATES = ['ALL', 'NSW', 'VIC', 'ACT', 'QLD', 'SA', 'WA', 'TAS', 'NT'] as const;
@@ -413,6 +414,7 @@ function UniversitiesPage() {
                 <button
                   key={st}
                   type="button"
+                  aria-pressed={stateFilter === st}
                   className={btnCls(stateFilter === st ? 'default' : 'outline', 'h-7 px-2.5')}
                   onClick={() => setStateFilter(st)}
                 >

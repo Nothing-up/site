@@ -175,7 +175,7 @@
 .hb-ledger-row:hover,
 .hb-ledger-row:focus-visible {
   background: color-mix(in srgb, var(--brass) 8%, transparent);
-  outline: none;
+  outline-offset: -2px;
 }
 
 .hb-ledger-row.is-active {

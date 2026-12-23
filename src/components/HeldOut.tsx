@@ -9,6 +9,7 @@ import '@/styles/cardledger.css';
 import { cardCls, emptyCls, fieldCls, pillCls } from '@/lib/ui';
 import { useApi } from '@/lib/useApi';
 import { artSrc } from '@/scripts/views/helpers';
+import { scrollMotion } from '@/lib/pageScroll';
 import { drawnPlate } from './islands/SourceCards';
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from '@ui-sdk/react/collapsible';
 
@@ -171,7 +172,7 @@ function SetView({ s, against, open }: { s: HeldSet; against: HeldSet | null; op
     : `/api/heldout_items?key=${encodeURIComponent(s.key)}&q=${encodeURIComponent(q)}&kind=${encodeURIComponent(kind)}&offset=${offset}&limit=${PAGE}`;
   const { data, error } = useApi<ItemsData>(url, 600000);
   useEffect(() => setOffset(0), [q, kind]);
-  useEffect(() => { document.getElementById('heldset')?.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, []);
+  useEffect(() => { document.getElementById('heldset')?.scrollIntoView({ block: 'start', behavior: scrollMotion() }); }, []);
   const kinds = Object.entries(s.kinds);
   const specs = showSpecs ? s.specs : s.specs.slice(0, 6);
 

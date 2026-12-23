@@ -182,7 +182,7 @@ main .readbar a.inline-flex:hover { color: var(--accent); }
 .readingpane.parchment {
   --eink-paper: #ddc79a;
   --eink-ink: #43301a;
-  --eink-soft: #70573a;
+  --eink-soft: #5a4326; /* 4.9:1 or better on the sheet and the bar */
   --eink-rule: #a98d5c;
   --eink-raise: #d4ba88;
   --eink-mark: #c3a468;

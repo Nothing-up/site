@@ -12,6 +12,7 @@ import { useApi } from '@/lib/useApi';
 import { BANDS, bandOfParamsM, type SizeBand } from '@/scripts/views/bands';
 import ApiNote from '@/components/ApiNote';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
+import { scrollMotion } from '@/lib/pageScroll';
 import { COMPARE_MAX, CompareTray, LeaderboardCompare } from './LeaderboardCompare';
 
 export type { FleetBenchmark, FleetLeaderboardEntry, FleetLeaderboardResponse, FleetModel };
@@ -502,7 +503,7 @@ function FleetLeaderboardInner({
   const openModel = (modelKey: string) => {
     setSelectedModel(modelKey);
     requestAnimationFrame(() => {
-      document.getElementById('fleetlb-detail')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById('fleetlb-detail')?.scrollIntoView({ behavior: scrollMotion(), block: 'start' });
     });
   };
 
@@ -1175,7 +1176,7 @@ function FleetLeaderboardInner({
                   onClick={() => {
                     setSelectedBench(b.key);
                     requestAnimationFrame(() => {
-                      document.getElementById('fleetlb-bench-detail')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                      document.getElementById('fleetlb-bench-detail')?.scrollIntoView({ behavior: scrollMotion(), block: 'start' });
                     });
                   }}
                 >

@@ -90,6 +90,7 @@ export default function ModelMarket({ initialScope = 'au' }: { initialScope?: 'a
         <div className="mk-filter-group" role="group" aria-label="Filter models by region">
           <button
             type="button"
+            aria-pressed={scope === 'au'}
             className={btnCls(scope === 'au' ? 'default' : 'outline', 'h-7 px-2.5')}
             onClick={() => setScope('au')}
           >
@@ -97,6 +98,7 @@ export default function ModelMarket({ initialScope = 'au' }: { initialScope?: 'a
           </button>
           <button
             type="button"
+            aria-pressed={scope === 'all'}
             className={btnCls(scope === 'all' ? 'default' : 'outline', 'h-7 px-2.5')}
             onClick={() => setScope('all')}
           >
@@ -173,6 +175,7 @@ export default function ModelMarket({ initialScope = 'au' }: { initialScope?: 'a
           <span className="k">Vertical</span>
           <button
             type="button"
+            aria-pressed={!vertical}
             className={btnCls(!vertical ? 'default' : 'outline', 'h-7 px-2.5')}
             onClick={() => setVertical('')}
           >
@@ -182,6 +185,7 @@ export default function ModelMarket({ initialScope = 'au' }: { initialScope?: 'a
             <button
               key={v.key}
               type="button"
+              aria-pressed={vertical === v.key}
               className={btnCls(vertical === v.key ? 'default' : 'outline', 'h-7 px-2.5')}
               onClick={() => setVertical(vertical === v.key ? '' : v.key)}
             >
@@ -194,6 +198,7 @@ export default function ModelMarket({ initialScope = 'au' }: { initialScope?: 'a
           <span className="k">Function</span>
           <button
             type="button"
+            aria-pressed={!fn}
             className={btnCls(!fn ? 'default' : 'outline', 'h-7 px-2.5')}
             onClick={() => setFn('')}
           >
@@ -203,6 +208,7 @@ export default function ModelMarket({ initialScope = 'au' }: { initialScope?: 'a
             <button
               key={f.key}
               type="button"
+              aria-pressed={fn === f.key}
               className={btnCls(fn === f.key ? 'default' : 'outline', 'h-7 px-2.5')}
               onClick={() => setFn(fn === f.key ? '' : f.key)}
             >

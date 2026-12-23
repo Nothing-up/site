@@ -51,7 +51,6 @@ body:has(#compute-partners) .console:not(.open) .consolepill {
 .cp-quiet-link:focus-visible {
   color: var(--brass-pale, var(--accent));
   border-color: var(--brass, var(--accent));
-  outline: none;
 }
 
 .cp-quiet-btn {

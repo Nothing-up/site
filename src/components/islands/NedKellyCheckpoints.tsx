@@ -888,7 +888,7 @@ nothingup charter publish-checkpoint \\
                   {copied ? 'Copied ✓' : 'Copy snippet'}
                 </button>
               </div>
-              <pre className="nkc-code">
+              <pre className="nkc-code" role="region" aria-label="Resume snippet" tabIndex={0}>
                 <code>{resumeSnippets[resumeTab]}</code>
               </pre>
               <div className="nkc-resume-foot">
@@ -997,7 +997,7 @@ nothingup charter publish-checkpoint \\
             </label>
           </div>
 
-          <div className="nkc-diff-table-wrap">
+          <div className="nkc-diff-table-wrap" role="region" aria-label="Checkpoint comparison" tabIndex={0}>
             <table className="nkc-diff-table">
               <thead>
                 <tr>

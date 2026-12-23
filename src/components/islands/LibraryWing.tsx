@@ -26,6 +26,7 @@ import {
 // the wings' own styles (28 November: the page lost them when Wings by question, which imported them, left it)
 import '@/styles/wings.css';
 import { Tip } from '@/components/ui/tooltip';
+import { scrollMotion } from '@/lib/pageScroll';
 
 interface Selection {
   lists: string[]; passes: number; status: string; books?: number | null; tokens?: number | null;
@@ -349,7 +350,7 @@ function LibraryWing({ wingKey, roomKey }: { wingKey: string; roomKey?: string }
   // a link into a collection (#australian-web, from the key or from elsewhere) opens it and brings it into view
   const openAt = (key: string, scroll: boolean) => {
     setOpen((o) => (o.has(key) ? o : new Set(o).add(key)));
-    if (scroll) requestAnimationFrame(() => document.getElementById(key)?.scrollIntoView({ block: 'start', behavior: 'smooth' }));
+    if (scroll) requestAnimationFrame(() => document.getElementById(key)?.scrollIntoView({ block: 'start', behavior: scrollMotion() }));
   };
   const ready = !!api.data;
   useEffect(() => {

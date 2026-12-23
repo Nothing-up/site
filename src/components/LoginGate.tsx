@@ -39,8 +39,11 @@ export function LoginForm({
   what,
   inviteToken,
   onSignedIn,
+  headingLevel: Heading = 'h2',
 }: {
   what: string;
+  /** `h1` where the form is the whole page (/login); an `h2` where it stands inside one. */
+  headingLevel?: 'h1' | 'h2';
   inviteToken?: string;
   onSignedIn?: (state: LoginState, via: 'email' | 'passkey') => void;
 }) {
@@ -205,7 +208,7 @@ export function LoginForm({
         </div>
       ) : null}
 
-      <b style={{ fontSize: 'var(--fs-lg)' }}>{heading}</b>
+      <Heading style={{ margin: 0, fontSize: 'var(--fs-lg)', fontWeight: 'var(--fw-bold)', lineHeight: 'inherit' }}>{heading}</Heading>
       <span style={muted}>{subtitle}</span>
 
       {step === 'local-setup' ? (
@@ -363,7 +366,7 @@ export function LoginForm({
               }}
             >
               Operating a data centre?{' '}
-              <a href="/partners/compute" style={{ color: 'var(--accent)' }}>
+              <a href="/partners/compute" style={{ color: 'var(--accent)', textDecoration: 'underline', textUnderlineOffset: 2 }}>
                 Partner with us →
               </a>
             </div>

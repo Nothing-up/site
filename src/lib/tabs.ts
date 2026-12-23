@@ -10,6 +10,7 @@
  *    must bring the new panel's start up under the row instead of leaving the scroll where it was.
  */
 
+import { scrollMotion } from './pageScroll';
 import { tabCls, tabsCls } from './ui';
 
 const TABS = '[role="tab"]:not([disabled]):not([hidden])';
@@ -178,7 +179,7 @@ export function initTabPanels(row: HTMLElement | null): void {
     e.preventDefault();
     select(tabs[panels.indexOf(pane as HTMLElement)]);
     history.replaceState(null, '', '#' + id);
-    requestAnimationFrame(() => el.scrollIntoView({ block: 'start', behavior: 'smooth' }));
+    requestAnimationFrame(() => el.scrollIntoView({ block: 'start', behavior: scrollMotion() }));
   });
 
   const fromAddress = (): void => {

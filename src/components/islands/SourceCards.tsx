@@ -11,6 +11,7 @@ import { PUBLIC_EDITION } from '@/lib/edition';
 import { artSrc } from '@/scripts/views/helpers';
 import ShareBar from './ShareBar';
 import { Tip } from '@/components/ui/tooltip';
+import { scrollMotion } from '@/lib/pageScroll';
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from '@ui-sdk/react/collapsible';
 
 export interface SourceRow {
@@ -407,7 +408,7 @@ export function PublisherCards({ rows, counts }: { rows: SourceRow[]; counts: Ma
                       setStatusTab('gathered');
                       setOpen(p.slug);
                       history.replaceState(null, '', `#publisher-${p.slug}`);
-                      requestAnimationFrame(() => document.getElementById(`publisher-${p.slug}`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }));
+                      requestAnimationFrame(() => document.getElementById(`publisher-${p.slug}`)?.scrollIntoView({ block: 'center', behavior: scrollMotion() }));
                     }}
                   >
                     {total && p.words / total >= 0.08 ? <span>{pct(p.words)}</span> : null}
@@ -427,7 +428,7 @@ export function PublisherCards({ rows, counts }: { rows: SourceRow[]; counts: Ma
                       setStatusTab('gathered');
                       setOpen(p.slug);
                       history.replaceState(null, '', `#publisher-${p.slug}`);
-                      requestAnimationFrame(() => document.getElementById(`publisher-${p.slug}`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }));
+                      requestAnimationFrame(() => document.getElementById(`publisher-${p.slug}`)?.scrollIntoView({ block: 'center', behavior: scrollMotion() }));
                     }}
                   >
                     <i className={`pubc${i}`} aria-hidden="true" />

@@ -28,6 +28,7 @@ import LibraryLanguage, { languageOf, type BrowseShape } from './LibraryLanguage
 import { sourceCounts, type LibraryDigestCounts } from '@/lib/libraryStats';
 import { Select } from '@/components/ui/select';
 import { Tip } from '@/components/ui/tooltip';
+import { scrollMotion } from '@/lib/pageScroll';
 
 /** Open a book in the reader. The import is deferred: `lib/reader.ts` wires the reader's DOM at
  *  module load, which would touch `document` during Astro's server render. */
@@ -613,7 +614,7 @@ function Shelves({ data, error }: { data: LibraryData | null; error: string | nu
       const m = /^#lists-([\w-]+)$/.exec(location.hash);
       if (!m) return;
       fold(m[1], true);
-      requestAnimationFrame(() => document.getElementById(`lists-${m[1]}`)?.scrollIntoView({ block: 'start', behavior: 'smooth' }));
+      requestAnimationFrame(() => document.getElementById(`lists-${m[1]}`)?.scrollIntoView({ block: 'start', behavior: scrollMotion() }));
     };
     go();
     addEventListener('hashchange', go);

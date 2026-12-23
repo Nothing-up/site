@@ -199,7 +199,10 @@ const breadcrumbLd = PUBLIC_EDITION && site && trail.length >= 2
     <!-- the keyboard of every tab row on every page (lib/tabs.ts): arrows, Home and End; installed once -->
     <script>
       import { installTabKeys } from '../lib/tabs';
+      import { installPageKeys } from '../lib/pageKeys';
       installTabKeys();
+      // Space, Page Down and the arrows scroll the page's own pane, and the skip link moves focus (lib/pageKeys.ts)
+      installPageKeys();
       // iOS Safari shows a control's :active (the press, global.css "The snap") only where a touch listener is
       document.addEventListener('touchstart', () => {}, { passive: true });
     </script>

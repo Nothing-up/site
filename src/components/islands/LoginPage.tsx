@@ -147,6 +147,7 @@ function LoginPage() {
   if (!login.logged_in) {
     return (
       <LoginForm
+        headingLevel="h1"
         what="The Factory, hosted inference, or your Compute Partner Portal"
         inviteToken={inviteToken || undefined}
         onSignedIn={handleSignedIn}
@@ -159,7 +160,7 @@ function LoginPage() {
   return (
     <div style={{ maxWidth: 460, margin: '48px auto', display: 'grid', gap: 16, fontSize: 'var(--fs-base)' }}>
       <section className="bay pad" style={{ display: 'grid', gap: 10 }}>
-        <b style={{ fontSize: 'var(--fs-lg)' }}>Signed in</b>
+        <h1 style={{ margin: 0, fontSize: 'var(--fs-lg)', fontWeight: 'var(--fw-bold)', lineHeight: 'inherit' }}>Signed in</h1>
         <span>
           Account: <b>{login.username || login.email}</b>
           {login.email && login.username && login.email !== login.username ? (

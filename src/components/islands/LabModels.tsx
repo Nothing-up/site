@@ -14,6 +14,7 @@ import { big, safeHref } from '@/lib/format';
 import { btnCls, cardCls, emptyCls, fieldCls, pillCls, toggleCls } from '@/lib/ui';
 import { PUBLIC_EDITION } from '@/lib/edition';
 import { Tip } from '@/components/ui/tooltip';
+import { scrollMotion } from '@/lib/pageScroll';
 
 interface DownloadState {
   state: string;
@@ -378,7 +379,7 @@ export default function LabModels({ lab, ships = [] }: { lab: string; ships?: { 
       const d = await api.get<TestsData>(`/api/lab_model_tests?model=${encodeURIComponent(m.model)}`);
       setTests(d);
       setChosen(new Set(d.tests.filter((t) => supported(t) && !t.scored).map((t) => t.key)));
-      window.setTimeout(() => document.getElementById('labtests')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+      window.setTimeout(() => document.getElementById('labtests')?.scrollIntoView({ behavior: scrollMotion(), block: 'start' }), 50);
     } catch (e) {
       setError(String((e as Error)?.message ?? e));
     }

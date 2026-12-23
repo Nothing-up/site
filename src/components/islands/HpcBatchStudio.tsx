@@ -362,6 +362,7 @@ export default function HpcBatchStudio({ open = true, onToggle }: HpcBatchStudio
           <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
             <button
               type="button"
+              aria-pressed={target === 'gadi'}
               className={btnCls(target === 'gadi' ? 'default' : 'outline', 'h-8 px-3')}
               onClick={() => switchTarget('gadi')}
             >
@@ -369,6 +370,7 @@ export default function HpcBatchStudio({ open = true, onToggle }: HpcBatchStudio
             </button>
             <button
               type="button"
+              aria-pressed={target === 'setonix'}
               className={btnCls(target === 'setonix' ? 'default' : 'outline', 'h-8 px-3')}
               onClick={() => switchTarget('setonix')}
             >
@@ -463,6 +465,7 @@ export default function HpcBatchStudio({ open = true, onToggle }: HpcBatchStudio
               <div className="uni-code-tabs">
                 <button
                   type="button"
+                  aria-pressed={activeTab === 'job'}
                   className={btnCls(activeTab === 'job' ? 'default' : 'outline', 'h-7 px-2.5')}
                   onClick={() => setActiveTab('job')}
                 >
@@ -470,6 +473,7 @@ export default function HpcBatchStudio({ open = true, onToggle }: HpcBatchStudio
                 </button>
                 <button
                   type="button"
+                  aria-pressed={activeTab === 'stage'}
                   className={btnCls(activeTab === 'stage' ? 'default' : 'outline', 'h-7 px-2.5')}
                   onClick={() => setActiveTab('stage')}
                 >

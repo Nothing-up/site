@@ -500,7 +500,6 @@
 .fleetlb-check input[type="checkbox"]:hover,
 .fleetlb-check input[type="checkbox"]:focus-visible {
   border-color: var(--brass);
-  outline: none;
 }
 
 .fleetlb-pick:checked,

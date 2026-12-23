@@ -9,6 +9,11 @@ export const pagePane = (): HTMLElement | null => document.querySelector<HTMLEle
 /** The pane's scroll position, in the same units `window.scrollY` would have given. */
 export const pageScrollTop = (): number => pagePane()?.scrollTop ?? window.scrollY;
 
+/** How an animated scroll moves: smooth, or at once for a person who has asked their system for less motion. A script's
+ *  own `behavior: 'smooth'` ignores that setting (and the stylesheet's), so scripts ask here instead. */
+export const scrollMotion = (): 'smooth' | 'instant' =>
+  typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+
 /** Go back to the top of the page: `behavior` is the browser's own (smooth or instant). */
 export const scrollPageToTop = (behavior: ScrollBehavior = 'auto'): void => {
   const pane = pagePane();
