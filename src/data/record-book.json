@@ -3,14 +3,14 @@
     "name": "Nothing Up",
     "title": "The MCP Tool-Calling Record",
     "tagline": "One record: the smallest model that passes our MCP tool-calling standard. Ned Kelly 100M, our flagship, is being trained to take it.",
-    "about": "Ned Kelly 100M has 103,093,157 parameters and is built to call MCP tools. Charter v12 training is finished; final release-gate checks for the record are pending measurement.",
+    "about": "Ned Kelly 100M has 103,093,157 parameters and is built to call MCP tools. Its current flagship passes BFCL v4 Irrelevance (85% vs 80% bar); full-set measurement across all four record checks is ongoing.",
     "sizes": [
       {
         "size": "100m",
         "ship": "Ned Kelly",
         "status": "sailing",
         "params": 103093157,
-        "role": "Ned Kelly 100M: the flagship, built to call MCP tools. Charter v12 training is finished; final record checks are pending measurement."
+        "role": "Ned Kelly 100M: the flagship, built to call MCP tools (9W–0D–0L Queensberry MCP record; BFCL v4 Irrelevance passed at 85%)."
       }
     ]
   },
@@ -21,9 +21,9 @@
       "tab": "MCP tool calling",
       "title": "The world's smallest model that passes the MCP tool-calling standard",
       "one_line": "It picks the right tool from a long list, fills in the arguments exactly, keeps going over several turns, and makes no call when no tool fits.",
-      "holder": "Open. Ned Kelly 100M (103.1M parameters) has finished Charter v12 training; final record checks have not been read yet.",
+      "holder": "Open. Ned Kelly 100M (103.1M parameters) clears BFCL v4 Irrelevance at 85% (≥ 80% bar), while full-set passes across all four checks remain open.",
       "status": "attempt",
-      "status_note": "Charter v12 training on Ned Kelly 100M is finished, and the four record checks are pending full-set measurement. The smaller models in the field have not been read on all four either, so nobody holds this record.",
+      "status_note": "Ned Kelly 100M clears BFCL v4 Irrelevance (85%), with BFCL v4 Live (15%) and Multi-Turn (0%) still below the full record bar and 20-Tool Schema Needle pending re-measurement. No smaller model has passed all four checks either, so nobody holds this record yet.",
       "why": "Small models that call tools already exist, from 26 million parameters up. Calling one tool is not the same as working an MCP server, which offers many tools at once and expects exact arguments, several turns and some restraint. This record is for the smallest model that does all of it.",
       "bar": {
         "model": "The MCP tool-calling standard",
@@ -123,7 +123,7 @@
   "holder": {
     "ship": "Ned Kelly",
     "size": "100M",
-    "run": "charter-v12-final",
+    "run": "ned-kelly-100m-flagship",
     "params": 103093157,
     "embedding": null
   }

@@ -77,6 +77,9 @@ describe('BoutChronicle sports journalism pages (all 9 bouts)', () => {
       expect(text).not.toContain('`');
       expect(text).not.toMatch(/\*[A-Za-z0-9][^*\n]*\*/);
 
+      // Verify zero internal training codenames in rendered bout pages
+      expect(text).not.toMatch(/Charter\s*v12|Operation\s*7[–-]0|Op\s*7[–-]0|c20:op70-soup|0\.32\s*[×x]\s*S6|soup_s6_32_s8s800_68|stage7-rlvr-v6|audit pending/i);
+
       // Verify scorecard filter buttons work interactively
       const nedWinsBtn = screen.getByRole('button', { name: /Ned Wins/i });
       fireEvent.click(nedWinsBtn);
@@ -86,7 +89,17 @@ describe('BoutChronicle sports journalism pages (all 9 bouts)', () => {
     }
   });
 
-  it('keeps every round clockCall aligned with its Operation 7–0 punch verdict across all 9 bouts', () => {
+  it('contains zero internal training codenames across all bout data, chronicles, and rendered HarbourBouts', () => {
+    const forbidden = /Charter\s*v12|Operation\s*7[–-]0|Op\s*7[–-]0|c20:op70-soup|0\.32\s*[×x]\s*S6|soup_s6_32_s8s800_68|stage7-rlvr-v6|SFT Bridge v10|KL-DPO v9|RLVR v8|RLVR v6|SimPO v7|SFT v8|audit pending|WiSE-FT soup/i;
+
+    expect(JSON.stringify(BOUT_CHRONICLES)).not.toMatch(forbidden);
+    expect(JSON.stringify(HARBOUR_BOUTS)).not.toMatch(forbidden);
+
+    const { container } = render(<HarbourBouts />);
+    expect(container.textContent ?? '').not.toMatch(forbidden);
+  });
+
+  it('keeps every round clockCall aligned with its certified punch verdict across all 9 bouts', () => {
     const oppNames = /Liquid|Meta|Google|Mountain View|Alibaba|Falcon|Abu Dhabi|SmolLM2|IBM|Granite|LittleLamb|San Sebastián|Olmicro/i;
     for (const bout of HARBOUR_BOUTS) {
       const c = getBoutChronicle(bout.slug);
@@ -138,7 +151,7 @@ describe('BoutChronicle sports journalism pages (all 9 bouts)', () => {
     expect(allBoutsText).not.toContain('48.25%');
   });
 
-  it('aligns every bout headline, dek, and verdict with its certified Operation 7–0 scorecard and crowns', () => {
+  it('aligns every bout headline, dek, and verdict with its certified scorecard and crowns', () => {
     const threeTwoSlugs = ['liquid-ai', 'google-gemma', 'tii-falcon', 'ibm-granite', 'multiverse-littlelamb'];
     const fiveZeroSlugs = ['meta-mobilellm', 'alibaba-mnn', 'huggingface-smollm2', 'allenai-olmicro'];
 

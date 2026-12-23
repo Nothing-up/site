@@ -737,10 +737,10 @@ function FleetLeaderboardInner({
           </span>
           <span className="fleetlb-stat-lbl">
             {queensberryOnly
-              ? 'Operation 7–0 · Queensberry checks read'
+              ? 'Queensberry checks read'
               : flagship?.benchmarks_scored
-                ? 'Operation 7–0 / Charter v12 · tests read'
-                : 'Operation 7–0 · flagship'}
+                ? 'Tests read'
+                : 'Flagship · ready'}
           </span>
         </div>
       </div>
@@ -1103,7 +1103,7 @@ function FleetLeaderboardInner({
                             {isFlagship(m)
                               ? (nedActiveVariant
                                 ? `${variantTag(nedActiveVariant)}`
-                                : 'Operation 7–0 · flagship')
+                                : 'Flagship · ready')
                               : `${m.org} · ${variantCount} ${variantCount === 1 ? 'variant' : 'variants'}`}
                             <span className="fleetlb-mobile-meta">
                               {' '}· {readInView}/{visibleBenches.length}{wins > 0 ? ` · ${wins}× #1` : ''}

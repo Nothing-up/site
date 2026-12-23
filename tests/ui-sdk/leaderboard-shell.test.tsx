@@ -4,6 +4,8 @@ import LeaderboardShell, { LEADERBOARD_ALIASES, LEADERBOARD_TABS } from '@/compo
 import HarbourBouts from '@/components/islands/HarbourBouts';
 import BoutChronicle from '@/components/islands/BoutChronicle';
 import FleetLeaderboard, { flagshipVariantPriority } from '@/components/islands/FleetLeaderboard';
+import LeaderboardGoals from '@/components/islands/LeaderboardGoals';
+import flagshipManifest from '@/data/flagship-claims.json';
 import { HARBOUR_BOUTS } from '@/data/harbourBouts';
 import { tabFromHash } from '@/lib/tabs';
 import type { FlagshipLivePayload } from '@/components/flagship/NedKellyLiveStatus';
@@ -149,7 +151,7 @@ describe('LeaderboardShell 4-tab routing (Fight Card, Sub-400M, Sub-1B, Ten Goal
     await waitFor(() => {
       expect(screen.getByText(/Queensberry MCP Record/i)).toBeTruthy();
     });
-    expect(screen.getAllByText(/Operation 7–0 Flagship/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Official Sub-400M Flagship/i).length).toBeGreaterThan(0);
     // Official Queensberry MCP scorecard computed for LFM2.5-350M (Ned wins When2Call + BFCL = 2W-0T-0L)
     expect(screen.getAllByText(/2W.*0T.*0L/).length).toBeGreaterThan(0);
 
@@ -162,7 +164,7 @@ describe('LeaderboardShell 4-tab routing (Fight Card, Sub-400M, Sub-1B, Ten Goal
     expect(screen.queryByText('Qwen3-1.7B')).toBeNull();
     expect(screen.queryByText('Unscored Tool Model')).toBeNull();
     expect(screen.getByText(/Hide unscored in suite \(1\)/)).toBeTruthy();
-    expect(screen.getByText(/Operation 7–0 · Queensberry checks read/i)).toBeTruthy();
+    expect(screen.getByText('Queensberry checks read')).toBeTruthy();
 
     // Unchecking reveals unscored-in-suite Sub-400M model
     fireEvent.click(screen.getByRole('checkbox', { name: /Hide unscored in suite/i }));
@@ -195,7 +197,7 @@ describe('LeaderboardShell 4-tab routing (Fight Card, Sub-400M, Sub-1B, Ten Goal
       expect(screen.getByText('Ten checks we set ourselves')).toBeTruthy();
     });
     expect(screen.getByText('96.8 MB · missed')).toBeTruthy();
-    expect(screen.getByText(/FP16 instead of 4-bit/i)).toBeTruthy();
+    expect(screen.getByText(/Mixed-group WebGPU Q4/i)).toBeTruthy();
     expect(screen.getAllByText('MCP Record')).toHaveLength(4);
     expect(screen.getByText('The MCP Tool-Calling Record')).toBeTruthy();
     expect(screen.getByText('When the record counts, and who it is open to')).toBeTruthy();
@@ -448,6 +450,45 @@ describe('FleetLeaderboard Operation 7–0 variant priority', () => {
     fireEvent.click(screen.getByRole('button', { name: /All \(2\)/i }));
     await waitFor(() => {
       expect(screen.getByText('35.0%')).toBeTruthy();
+    });
+  });
+
+  it('renders canonical Ned Kelly 100M flagship goals and refuses downgrade from older live API versions', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () =>
+        new Response(
+          JSON.stringify({
+            available: true,
+            launch_id: 'old-v12',
+            version: 12,
+            claims: [],
+            lanterns: [{ key: 'bfcl_irrelevance', label: 'BFCL v4 Irrelevance', op: '>=', target: 0.8, value: 0.1, passed: false }],
+          }),
+          { status: 200, headers: { 'content-type': 'application/json' } },
+        ),
+      ),
+    );
+
+    render(
+      <LeaderboardGoals
+        initialClaims={flagshipManifest as FlagshipLivePayload}
+        bundleMb={64.8}
+        bfclV4Score={0.111111}
+      />,
+    );
+
+    expect(screen.getByText('Release checks · Ned Kelly 100M')).toBeTruthy();
+    expect(screen.getByText(/5 of 10 passed/)).toBeTruthy();
+    expect(screen.getByText('85% · passed')).toBeTruthy();
+    expect(screen.getByText('29 tokens · passed')).toBeTruthy();
+    expect(screen.getByText('64.8 MB · passed')).toBeTruthy();
+    expect(screen.getByText('0.000059 · passed')).toBeTruthy();
+    expect(screen.getByText('Not measured')).toBeTruthy();
+
+    // Even after the stale v12 fetch resolves, the verified v20 snapshot stays intact
+    await waitFor(() => {
+      expect(screen.getByText('85% · passed')).toBeTruthy();
     });
   });
 });

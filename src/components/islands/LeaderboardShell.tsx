@@ -59,10 +59,10 @@ function LeaderboardShellInner({ initialClaims, bundleMb, bfclV4Score }: Leaderb
   return (
     <div className="lbs-shell">
       <header className="lbs-header">
-        <div className="lbs-eyebrow">Nothing Up · Ned Kelly 100M · Operation 7–0</div>
+        <div className="lbs-eyebrow">Nothing Up · Ned Kelly 100M</div>
         <h1 className="lbs-title">Leaderboard</h1>
         <p className="lbs-sub">
-          The 5-round Queensberry Rules for sub-400M MCP tool calling, Ned Kelly’s 9-bout Operation 7–0 fight card,
+          The 5-round Queensberry Rules for sub-400M MCP tool calling, Ned Kelly 100M’s 9-bout fight card,
           live Sub-400M and Sub-1B benchmark matrices, and the ten release checks we set ourselves.
         </p>
       </header>

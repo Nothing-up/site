@@ -14,7 +14,11 @@ const RECORD_CHECK_KEYS = new Set([
 ]);
 
 const CHECK_NOTES: Record<string, string> = {
-  webgpu_q4_mb: 'Tied word embeddings are kept in FP16 instead of 4-bit — saving 7 points on HumanEval.',
+  bfcl_irrelevance: '85% irrelevance restraint clears the 80% MCP Record bar.',
+  think_median_tokens: '29-token median thinking budget with 0% reasoning loop rate.',
+  webgpu_q4_mb: 'Mixed-group WebGPU Q4 (g8 promoted layers + g32 base, f16 scales) fits cleanly under 70 MB.',
+  hf_parity_max_abs_diff: 'Exported Hugging Face weights match the trained checkpoint within 0.000059 max logit drift.',
+  schema_needle_recall: 'Pending dedicated 20-tool schema-needle receipt run on the latest Ned Kelly 100M weights.',
 };
 
 const fmtPct = (v: number): string => `${(100 * v).toFixed(1).replace(/\.0$/, '')}%`;
@@ -40,11 +44,12 @@ function LeaderboardGoalsInner({
   return (
     <section className="lbg-section" id="goals-section" aria-labelledby="lbg-heading">
       <div className="lbg-head">
-        <div className="lbg-eyebrow">Release checks · Charter v12</div>
+        <div className="lbg-eyebrow">Release checks · Ned Kelly 100M</div>
         <h2 className="lbg-title" id="lbg-heading">Ten checks we set ourselves</h2>
         <p className="lbg-intro">
-          We set these pass marks before training finished, and the bar is high. All ten checks are measured on the
-          finished Charter v12 model (BFCL v4 overall {fmtPct(bfclV4Score)}) and read live from Postgres.
+          We set these pass marks before training finished, and the bar is high. All ten checks are measured on Ned
+          Kelly 100M (103.1M params · BFCL v4 overall {fmtPct(bfclV4Score)} · 9W–0D–0L Queensberry MCP record) and
+          synced from verified receipts and Postgres.
         </p>
       </div>
 

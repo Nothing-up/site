@@ -257,11 +257,11 @@ function BoutChronicleInner({
               ? `${stats.undercardSummary.wins}–${stats.undercardSummary.ties}–${stats.undercardSummary.losses}`
               : chronicle.undercardTallyLabel.split(' ')[0]}
           </div>
-          <div className="bc-tile-lbl">Undercard (Charter v12 Baseline)</div>
+          <div className="bc-tile-lbl">Non-Title Undercard</div>
           <div className="bc-tile-sub">
             {stats.undercardSummary.total > 0
-              ? `${stats.undercardSummary.total} non-MCP checks · Op 7–0 audit pending`
-              : '42-bench baseline · Op 7–0 audit pending'}
+              ? `${stats.undercardSummary.total} non-MCP checks`
+              : 'Code, maths, safety & trivia'}
           </div>
         </div>
         <div className="bc-tile">
@@ -606,16 +606,12 @@ function BoutChronicleInner({
       <section className="bay bc-undercard-section" aria-labelledby="bc-sec-undercard">
         <div className="bc-sec-head">
           <span className="bc-sec-num">
-            Section IV · After the Bell · Charter v12 42-Bench Baseline ({chronicle.undercardTallyLabel})
+            Section IV · After the Bell · {chronicle.undercardTallyLabel}
           </span>
           <h2 className="bc-sec-title" id="bc-sec-undercard">
             The Non-Title Undercard: Code, Maths, Safety &amp; World Knowledge
           </h2>
         </div>
-
-        <p className="bc-undercard-baseline-note">
-          <strong>Baseline Notice:</strong> Non-MCP undercard totals come from the audited <strong>Charter v12 42-bench baseline</strong> while Operation 7–0’s full 42-bench sweep is pending (note: Operation 7–0 has already certified <strong>RULER 8K at 80.0%</strong>, up from Charter v12’s 70.0%).
-        </p>
 
         <p className="hb-lede">{inline(chronicle.undercardIntro)}</p>
 
@@ -712,7 +708,7 @@ function BoutChronicleInner({
 
         <div className="hb-cta-bar">
           <div>
-            <strong>Inspect the raw receipts.</strong> Every Operation 7–0 flagship checkpoint, evaluator script, and live
+            <strong>Inspect the raw receipts.</strong> Every Ned Kelly 100M checkpoint, evaluator script, and live
             leaderboard score is open for independent audit.
           </div>
           <div className="hb-stage-actions">

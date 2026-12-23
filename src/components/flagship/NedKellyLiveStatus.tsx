@@ -74,6 +74,7 @@ export function formatCheck(key: string, val: number | string | null | undefined
   if (FRACTIONS.has(key)) return `${(val * 100).toFixed(1).replace(/\.0$/, '')}%`;
   if (key === 'webgpu_q4_mb') return `${val.toFixed(1).replace(/\.0$/, '')} MB`;
   if (key === 'think_median_tokens') return `${val} tokens`;
+  if (key === 'hf_parity_max_abs_diff' && val > 0 && val < 0.001) return val.toFixed(6).replace(/0+$/, '');
   return String(val);
 }
 
@@ -110,6 +111,10 @@ export default function NedKellyLiveStatus({
         if (!res.ok) return;
         const json = (await res.json()) as FlagshipLivePayload;
         if (!json || json.available === false) return;
+        // Never downgrade a newer verified build snapshot to an older live API charter version.
+        if (typeof initial.version === 'number' && typeof json.version === 'number' && json.version < initial.version) {
+          return;
+        }
         setData(json);
       })
       .catch(() => {

@@ -9,24 +9,28 @@ import { join } from 'node:path';
 import Layout from '../../layouts/Layout.astro';
 import LeaderboardShell from '../../components/islands/LeaderboardShell';
 import manifest from '../../data/flagship-claims.json';
-import { FINAL } from '../../data/ned-kelly-spec';
+import { OP70_QUEENSBERRY_FALLBACK } from '../../data/harbourBouts';
 
 const bundle = JSON.parse(readFileSync(join(process.cwd(), 'public/models/100m/manifest.json'), 'utf8')) as {
   total_bytes: number;
 };
 const mb = Math.round(bundle.total_bytes / 1e5) / 10;
+const bfclV4Score =
+  typeof manifest.scores?.['bfcl-v4/overall'] === 'number'
+    ? manifest.scores['bfcl-v4/overall']
+    : OP70_QUEENSBERRY_FALLBACK.bfcl_v4;
 ---
 <Layout
   carved
   title="Leaderboard & Queensberry Fight Card — Ned Kelly 100M | Nothing Up"
-  description="Queensberry Rules MCP tool-calling charter, all 9 Sub-400M head-to-head fight bouts for Ned Kelly 100M (Operation 7–0), live Sub-400M and Sub-1B benchmark matrices, and the ten release checks."
+  description="Queensberry Rules MCP tool-calling charter, all 9 Sub-400M head-to-head fight bouts for Ned Kelly 100M, live Sub-400M and Sub-1B benchmark matrices, and the ten release checks."
 >
   <main id="main-content">
     <LeaderboardShell
       client:load
       initialClaims={manifest}
       bundleMb={mb}
-      bfclV4Score={FINAL.benchmarks.bfcl_v4 ?? 0.0722}
+      bfclV4Score={bfclV4Score}
     />
   </main>
 </Layout>
