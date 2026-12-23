@@ -2,19 +2,19 @@
  "kind": "thorp",
  "talks": true,
  "lab": "Nothing Up",
- "ship_key": "run:100m@c12-s6-flagship-c12-s6-simpo-v7-fp16emb-s42",
+ "ship_key": "run:100m@c12-s7-flagship-c12-s7-rlvr-v6-all10-fp16emb-s42",
  "name": "Ned Kelly 100M · in your browser",
  "params": 103100000,
  "available": true,
  "bundle": "/models/100m/",
- "bundleMb": 78,
+ "bundleMb": 97,
  "run": {
-  "run": "100m@c12-s6-flagship-c12-s6-simpo-v7-fp16emb-s42",
-  "run_id": "b464f0c0782530c03525d09cc4aeae2031c990fc",
-  "step": "step-840"
+  "run": "100m@c12-s7-flagship-c12-s7-rlvr-v6-all10-fp16emb-s42",
+  "run_id": "c300aab138409b8d7fe0042e81e58904891b998a",
+  "step": "step-1228"
  },
  "runs": [
-  "100m@c12-s6-flagship-c12-s6-simpo-v7-fp16emb-s42"
+  "100m@c12-s7-flagship-c12-s7-rlvr-v6-all10-fp16emb-s42"
  ],
  "facts": {
   "preset": "100m",
@@ -46,11 +46,11 @@
    "<tools>",
    "</tools>"
   ],
-  "train_tokens": 65025000000,
-  "total_steps": 840,
+  "train_tokens": 65065000000,
+  "total_steps": 1228,
   "tuning": "instruct",
-  "train_on": "Charter v12 Stage 6 Early Preview (64.8B base+midtrain+8K cooldown + FP16-emb INT4-g64 QAT + SFT v8 + Balanced Polish v8 + SimPO v7 @ step-840; Stage 7 Dr.GRPO RLVR v6 All-10 running now)",
-  "step": "step-840 (65B Charter v12 Stage 6 SimPO v7 Early Preview)",
+  "train_on": "Charter v12 Flagship (64.8B base+midtrain+8K cooldown + FP16-emb INT4-g64 QAT + SFT v8 + Balanced Polish v8 + SimPO v7 + Dr.GRPO RLVR v6 All-10 @ step-1228; sealed passport 8afd5229820d, 16.77M docs, 0 provenance holes)",
+  "step": "step-1228 (65B Charter v12 Stage 7 RLVR Flagship)",
   "gdn": "nothingup-gdn-q4-v1",
   "thinking": {
    "mode": "toggle",

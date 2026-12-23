@@ -11,7 +11,7 @@ import {
 } from '@nothingup/factory-ui/lib/runtime/gdn/gdn_runtime';
 import { ByteBpe, type ByteBpeJson } from './bytebpe';
 
-export const FLAGSHIP_CACHE_NAME = 'nothingup-flagship-v4';
+export const FLAGSHIP_CACHE_NAME = 'nothingup-flagship-v5';
 
 export interface FlagshipStepOptions {
   skipLogits?: boolean;
@@ -90,7 +90,7 @@ async function readWithProgress(
   });
 }
 
-/** Fetch a bundle asset through Browser CacheStorage (`nothingup-flagship-v4`), falling back cleanly when unavailable. */
+/** Fetch a bundle asset through Browser CacheStorage (`nothingup-flagship-v5`), falling back cleanly when unavailable. */
 export async function cachedFetch(
   url: string,
   onProgress?: (progress: FlagshipLoadProgress) => void,
