@@ -50,10 +50,10 @@ it('renders the flagship turn and holds the bundle’s card', () => {
   const facts = entry.facts as Record<string, unknown>
   expect(entry.name).toBe('Ned Kelly 100M · in your browser')
   expect(entry.bundle).toBe('/models/100m/')
-  expect(entry.bundleMb).toBe(68)
+  expect(entry.bundleMb).toBe(65)
   expect(facts.gdn).toBe('nothingup-gdn-q4-v1')
   expect(facts.context).toBe(4096)
-  expect((entry.run as { step: string }).step).toBe('step-1625')
+  expect((entry.run as { step: string }).step).toBe('soup-s6_32-s8_68')
   const b = bundle()
   expect(manifestUsesF16Scales(b.manifest)).toBe(true)
   expect(b.manifest.model.hidden_size).toBe(512)

@@ -58,15 +58,15 @@ export interface HarbourBout {
 
 export const NED_CORNER = {
   name: 'Ned Kelly 100M',
-  checkpoint: 'Charter v12 Final (stage7-rlvr-v6 · step 1,625)',
+  checkpoint: 'Operation 7–0 Flagship (WiSE-FT soup · 0.32 S6 + 0.68 S8-800)',
   params: '103.1M',
   division: 'Sub-400M / Mobile',
   reach: '8,192 ctx',
   stance: '4:1 Hybrid (20 DeltaNet + 5 NoPE)',
-  browserWeight: '67.7 MB WebGPU Q4 (96.8 MB full QAT)',
-  tokens: '65.2B tokens · SFT + SimPO + RLVR',
-  budget: '~$300 rented RTX 5090',
-  tuning: 'SFT v8 + SimPO v7 + Dr. GRPO RLVR v6',
+  browserWeight: '64.8 MB WebGPU Q4 (f16-scale mixed-group)',
+  tokens: '65.2B tokens · SFT v10 + KL-DPO v9 + RLVR v8 + WiSE-FT',
+  budget: '~$302 rented RTX 5090',
+  tuning: 'SFT Bridge v10 + KL-DPO v9 + Dr. GRPO RLVR v8 + WiSE-FT',
   corner: 'Gold Coast, QLD · Nothing Up',
 };
 

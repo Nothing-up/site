@@ -229,12 +229,12 @@ export function findBestModelMatch(models: FleetModel[], patterns: string[]): Fl
   return null;
 }
 
-export const NED_FLAGSHIP_VARIANT_KEY = 'nothing-up/ned-kelly-100m@c12:rlvr';
+export const NED_FLAGSHIP_VARIANT_KEY = 'nothing-up/ned-kelly-100m@c20:op70-soup';
 
 /**
  * Group opponent readings per single variant_key so a multi-variant family
  * (e.g. Falcon-H1-Tiny-90M or Gemma-3-270M) is ALWAYS fought one real published model at a time.
- * Also indexes Ned Kelly's live flagship variant (`nothing-up/ned-kelly-100m@c12:rlvr`) so live
+ * Also indexes Ned Kelly's live flagship variant (`nothing-up/ned-kelly-100m@c20:op70-soup`) so live
  * board scores and exact `n` counts stay 100% synced for BOTH corners.
  */
 export function indexLeaderboardVariants(board: FleetLeaderboardResponse | null): {

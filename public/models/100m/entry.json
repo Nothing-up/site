@@ -2,19 +2,22 @@
  "kind": "thorp",
  "talks": true,
  "lab": "Nothing Up",
- "ship_key": "run:100m@c12-s7-flagship-c12-s7-rlvr-v6-all10-fp16emb-s42",
+ "ship_key": "run:100m@c20-op70-champion-soup-s6_32-s8_68",
  "name": "Ned Kelly 100M · in your browser",
  "params": 103100000,
  "available": true,
  "bundle": "/models/100m/",
- "bundleMb": 68,
+ "bundleMb": 65,
  "run": {
-  "run": "100m@c12-s7-flagship-c12-s7-rlvr-v6-all10-fp16emb-s42",
-  "run_id": "c300aab138409b8d7fe0042e81e58904891b998a",
-  "step": "step-1625"
+  "run": "100m@c20-op70-champion-soup-s6_32-s8_68",
+  "run_id": "e6e751ca63aa3c4400be1699a78c3a9d6068dc7f",
+  "step": "soup-s6_32-s8_68"
  },
  "runs": [
-  "100m@c12-s7-flagship-c12-s7-rlvr-v6-all10-fp16emb-s42"
+  "100m@c20-op70-champion-soup-s6_32-s8_68",
+  "100m@c15-s6-base-s42",
+  "100m@c15-s7-base-s42",
+  "100m@c20-s8-base-s42"
  ],
  "facts": {
   "preset": "100m",
@@ -46,11 +49,11 @@
    "<tools>",
    "</tools>"
   ],
-  "train_tokens": 65065000000,
-  "total_steps": 1625,
+  "train_tokens": 65082000000,
+  "total_steps": 800,
   "tuning": "instruct",
-  "train_on": "Charter v12 Flagship (64.8B base+midtrain+8K cooldown + FP16-emb INT4-g64 QAT + SFT v8 + Balanced Polish v8 + SimPO v7 + Dr.GRPO RLVR v6 All-10 @ step-1625; sealed passport 8afd5229820d, 16.77M docs, 0 provenance holes)",
-  "step": "step-1625 (65B Charter v12 Stage 7 RLVR Flagship, 67.7 MB f16-scale Q4)",
+  "train_on": "Operation 7-0 Flagship (Charter v15/v20 WiSE-FT soup: 0.32 × Stage 6 SFT Bridge v10 step-266 + 0.68 × Stage 8 Dr.GRPO RLVR v8 Op 7-0 step-800; 7-0 Queensberry Rules Sub-400M clean sweep, DecontaminatorV10 clean, SHA-256 32e81ee7ae42)",
+  "step": "soup-s6_32-s8_68 (Operation 7-0 Flagship, 64.8 MB f16-scale Q4)",
   "gdn": "nothingup-gdn-q4-v1",
   "thinking": {
    "mode": "toggle",

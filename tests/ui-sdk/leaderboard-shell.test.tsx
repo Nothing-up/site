@@ -172,7 +172,7 @@ describe('LeaderboardShell 4-tab routing (Sub-400M, Sub-1B, Fight Card, Ten Goal
     await waitFor(() => {
       expect(screen.getByText(/Queensberry MCP Record/i)).toBeTruthy();
     });
-    expect(screen.getByText(/stage7-rlvr-v6 · step 1,625/i)).toBeTruthy();
+    expect(screen.getByText(/Operation 7–0 Flagship/i)).toBeTruthy();
     // Official Queensberry MCP scorecard computed for LFM2.5-350M (Ned wins When2Call + BFCL = 2W-0T-0L)
     expect(screen.getAllByText(/2W – 0T – 0L/).length).toBeGreaterThan(0);
 
