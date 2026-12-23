@@ -61,6 +61,7 @@
 .lr-lictable .lr-lic { width: 12px; height: 12px; margin-right: 9px; border-radius: 2px; vertical-align: -1px; }
 .lr-licnone th, .lr-licnone td b { color: var(--sand-dim); font-weight: var(--fw-regular); }
 .lr-roomempty a { border-style: dashed; color: var(--sand-dim); }
+.lr-roomempty a span { white-space: pre; }
 .lr-notyet { margin: 0 0 12px; color: var(--sand-dim); font-size: var(--fs-xs); }
 
 /* the wing and room switchers */

@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { bookcaseKind, licenceShares, roomMix, WING_ART, writerLabel } from '../../src/lib/libraryRooms.ts';
+import { bookcaseKind, emptyPlaces, licenceShares, roomMix, WING_ART, wordCount, writerLabel } from '../../src/lib/libraryRooms.ts';
 
 test('a room knows which shelves are reading and which are records', () => {
   assert.equal(bookcaseKind('how-the-web-works'), 'work');
@@ -49,4 +49,22 @@ test('a licence mix names every group, and a small holding is not rounded away',
   assert.equal(licenceShares({ free: 1, credit: 99999, noncommercial: 0, unrecorded: 0 }, labels)[0].share, '<0.1%');
   assert.equal(licenceShares({ free: 1, credit: 99999, noncommercial: 0, unrecorded: 0 }, labels)[1].share, '>99.9%');
   assert.equal(licenceShares({ free: 3, credit: 0, noncommercial: 0, unrecorded: 0 }, labels)[0].share, '100%');
+});
+
+test('a wing says which rooms and shelves are bare', () => {
+  const shelf = (name: string, documents: number) => ({ key: name, name, documents, chars: 0 });
+  const licence = { free: 0, credit: 0, noncommercial: 0, unrecorded: 0 };
+  const room = (name: string, bookcases: ReturnType<typeof shelf>[]) => ({
+    key: name, name, about: '', chars: 0, licence, bookcases, documents: bookcases.reduce((n, b) => n + b.documents, 0),
+  });
+  assert.deepEqual(emptyPlaces({ rooms: [
+    room('Parliament and law', [shelf('Oireachtas', 0), shelf('Statutes', 0)]),
+    room('Parallel texts', [shelf('EU', 1), shelf('Literature', 0), shelf('Plays', 0)]),
+    room('The web', [shelf('HPLT', 1)]),
+  ] }), ['Parliament and law', 'Literature, Plays (Parallel texts)']);
+});
+
+test('a word count under a Words heading drops the unit and says nought', () => {
+  assert.equal(wordCount(284707630), '49.9M');
+  assert.equal(wordCount(0), '0');
 });

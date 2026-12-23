@@ -88,9 +88,13 @@ export const words = (chars?: number | null): string => {
 };
 /** the same count without the unit, for a column headed Words; nought is said, not left blank */
 export const wordCount = (chars: number): string => words(chars).replace(' words', '') || '0';
-/** what a wing names but does not hold yet: whole rooms by name, and bare shelves with the room they stand in */
+/** what a wing names but does not hold yet: whole rooms by name, and bare shelves grouped by the room they stand in */
 export const emptyPlaces = (w: Pick<TreeWing, 'rooms'>): string[] =>
-  w.rooms.flatMap((r) => (r.documents ? r.bookcases.filter((b) => !b.documents).map((b) => `${b.name} (${r.name})`) : [r.name]));
+  w.rooms.flatMap((r) => {
+    if (!r.documents) return [r.name];
+    const bare = r.bookcases.filter((b) => !b.documents).map((b) => b.name);
+    return bare.length ? [`${bare.join(', ')} (${r.name})`] : [];
+  });
 export const holdings = (documents: number, chars: number): string =>
   documents ? `${num(documents)} ${documents === 1 ? 'book' : 'books'} · ${words(chars)}` : 'nothing placed here yet';
 

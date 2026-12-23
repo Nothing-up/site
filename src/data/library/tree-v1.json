@@ -634,7 +634,7 @@
     {
       "key": "irish",
       "name": "Irish",
-      "about": "Read and write Gaeilge and Hiberno-English: the Irish web, Vicip\u00e9id, the Oireachtas and statute book, bilingual parallel corpora, literature and instruction.",
+      "about": "Read and write Gaeilge and Hiberno-English: the Irish web, Vicip\u00e9id, bilingual parallel texts and instruction.",
       "rooms": [
         {
           "key": "gaeilge-web",
