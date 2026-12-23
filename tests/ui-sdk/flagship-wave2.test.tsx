@@ -56,7 +56,7 @@ function makeCharTokenizer() {
   }
 }
 
-function makeScriptedBundle(roundOutputs: string[]) {
+function makeScriptedBundle(roundOutputs: string[], opts?: { withSnapshots?: boolean }) {
   const tok = makeCharTokenizer()
   const vocabSize = 2048
   const scriptedIds = roundOutputs.map((s) => tok.encode(`${s}<end>`))
@@ -68,6 +68,8 @@ function makeScriptedBundle(roundOutputs: string[]) {
   let resets = 0
   let steps = 0
   let skippedLogitSteps = 0
+  let snapshotsTaken = 0
+  let restores = 0
 
   const runtime = {
     backend: 'cpu' as const,
@@ -78,7 +80,32 @@ function makeScriptedBundle(roundOutputs: string[]) {
       roundIdx = 0
       emitPos = 0
     },
-    step: (tokenId: number, opts?: { skipLogits?: boolean }) => {
+    ...(opts?.withSnapshots
+      ? {
+          snapshot: () => {
+            snapshotsTaken += 1
+            return {
+              backend: 'cpu' as const,
+              seqPos: history.length,
+              layers: [],
+              _history: history.slice(),
+              _emitting: emitting,
+              _roundIdx: roundIdx,
+              _emitPos: emitPos,
+              destroy: () => {},
+            }
+          },
+          restore: (snap: unknown) => {
+            restores += 1
+            const s = snap as { _history: number[]; _emitting: boolean; _roundIdx: number; _emitPos: number }
+            history = s._history.slice()
+            emitting = s._emitting
+            roundIdx = s._roundIdx
+            emitPos = s._emitPos
+          },
+        }
+      : {}),
+    step: (tokenId: number, stepOpts?: { skipLogits?: boolean }) => {
       steps += 1
       history.push(tokenId)
       const isAnsEnd =
@@ -89,7 +116,7 @@ function makeScriptedBundle(roundOutputs: string[]) {
         emitting = true
         emitPos = 0
       }
-      if (opts?.skipLogits) {
+      if (stepOpts?.skipLogits) {
         skippedLogitSteps += 1
         return new Float32Array(0)
       }
@@ -118,7 +145,7 @@ function makeScriptedBundle(roundOutputs: string[]) {
   return {
     bundle,
     tok,
-    stats: () => ({ resets, steps, skippedLogitSteps }),
+    stats: () => ({ resets, steps, skippedLogitSteps, snapshotsTaken, restores }),
   }
 }
 
@@ -166,6 +193,62 @@ describe('Wave-2 flagship browser upgrades', () => {
     })
     expect(second.meta?.prefill_reused_tokens).toBe(0)
     expect(stats().resets).toBe(2)
+  })
+
+  it('reuses turn snapshot across <think>+tool rounds and static <tools>+<system> snapshot across new turns', async () => {
+    const tools = [
+      {
+        name: 'browser.time',
+        description: 'Return current local date and time.',
+        parameters: { type: 'object', properties: {}, required: [] },
+      },
+    ]
+    const system = 'You are Ned Kelly 100M.'
+    const { bundle, tok, stats } = makeScriptedBundle(
+      [
+        '<think>Let me check the clock.</think><tool_call>{"name":"browser.time","arguments":{}}</tool_call>',
+        '<think>Got the time.</think>It is 8:05 am.',
+      ],
+      { withSnapshots: true },
+    )
+
+    // Turn 1: thinking is ON, so live tail diverges after <answer> when Round 1 strips <think>.
+    // Turn snapshot must still hit and skip re-prefilling the entire Round 0 prompt!
+    const first = await askFlagship(bundle, {
+      turns: [{ role: 'user', content: 'What time is it?' }],
+      tokens: 128,
+      sampling: { temperature: 0, repetition_penalty: 1 },
+      thinking: true,
+      system,
+      tools,
+      executeTool: async () => ({ result: { text: '8:05 am' } }),
+    })
+
+    expect(first.answer).toBe('It is 8:05 am.')
+    expect(first.reasoning).toContain('Let me check the clock.')
+    expect(first.meta?.prefill_reused_tokens).toBeGreaterThan(0)
+    expect(stats().resets).toBe(1)
+    expect(stats().restores).toBe(1)
+
+    // Turn 2: completely different question, same <tools> + <system>.
+    // Static snapshot must hit so <tools> + <system> is restored instead of reset + re-prefilled!
+    const expectedStaticPrefix = `<tools>\n${JSON.stringify(tools)}\n</tools>\n<system>${system}</system>\n`
+    const expectedStaticLen = tok.encode(expectedStaticPrefix).length
+
+    const second = await askFlagship(bundle, {
+      turns: [{ role: 'user', content: 'Brand new question' }],
+      tokens: 64,
+      sampling: { temperature: 0, repetition_penalty: 1 },
+      thinking: true,
+      system,
+      tools,
+      executeTool: async () => ({ result: { text: '8:06 am' } }),
+    })
+
+    expect(second.meta?.prefill_reused_tokens).toBeGreaterThanOrEqual(expectedStaticLen)
+    // Still only the single initial reset from Turn 1 Round 0!
+    expect(stats().resets).toBe(1)
+    expect(stats().restores).toBeGreaterThanOrEqual(2)
   })
 
   it('caches ok responses in CacheStorage and falls back gracefully when unavailable', async () => {

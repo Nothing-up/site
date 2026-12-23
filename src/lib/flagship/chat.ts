@@ -34,6 +34,7 @@ export interface FlagshipReply extends Reply {
 import type { ToolCall } from '@/components/ToolCard';
 import type { ByteBpe } from './bytebpe';
 import type { FlagshipBundle, FlagshipRuntime, FlagshipStepOptions } from './bundle';
+import type { GDNStateSnapshot } from './gdnF16Runtime';
 import { ToolCallGrammarMask } from './grammar';
 
 export interface FlagshipToolDef {
@@ -119,6 +120,25 @@ interface PromptMessage {
   role: 'system' | 'user' | 'assistant' | 'tool';
   content: string;
   calls?: ToolRecord[];
+}
+
+/** Render the reusable static prefix (`<tools>...</tools>\n<system>...</system>\n`) before conversation turns. */
+export function renderStaticPrefix(messages: PromptMessage[], tools?: FlagshipToolDef[]): string {
+  const parts: string[] = [];
+  if (tools && tools.length) {
+    const listed = tools.map((t) => ({
+      name: t.name,
+      description: t.description || '',
+      parameters: t.parameters || { type: 'object', properties: {} },
+    }));
+    parts.push(`<tools>\n${JSON.stringify(listed)}\n</tools>\n`);
+  }
+  for (const m of messages) {
+    if (m.role !== 'system') break;
+    const content = String(m.content ?? '').trim();
+    if (content) parts.push(`<system>${content}</system>\n`);
+  }
+  return parts.join('');
 }
 
 /** serve_flagship.py `render`, byte for byte apart from compact JSON (what the corpus writes). */
@@ -342,20 +362,83 @@ export function longestCommonPrefix(a: readonly number[], b: readonly number[]):
   return i;
 }
 
-/** Tracks the exact token IDs currently loaded into a bundle's hybrid KV + GDN state. */
+export interface PrefixSnapshot {
+  ids: number[];
+  lastLogits: Float32Array | null;
+  state: GDNStateSnapshot;
+}
+
+export type PrefixReuseMatch =
+  | { kind: 'none'; reuse: 0 }
+  | { kind: 'live'; reuse: number; lastLogits: Float32Array }
+  | { kind: 'snapshot'; reuse: number; lastLogits: Float32Array | null; snapshot: PrefixSnapshot };
+
+/**
+ * Tracks the exact token IDs currently loaded into a bundle's hybrid KV + GDN state, plus up to two
+ * restorable state snapshots:
+ *   - `staticSnap`: the `<tools> + <system>` prefix (reused across turns, edits, and new chats)
+ *   - `turnSnap`: the full pre-answer prompt before generation (reused across tool rounds even when
+ *     `<think>...</think>` is stripped from the assistant turn)
+ */
 export class PrefixCache {
   cachedIds: number[] = [];
   lastLogits: Float32Array | null = null;
+  private staticSnap: PrefixSnapshot | null = null;
+  private turnSnap: PrefixSnapshot | null = null;
 
-  clear(): void {
+  clearLive(): void {
     this.cachedIds = [];
     this.lastLogits = null;
   }
 
+  clear(): void {
+    this.clearLive();
+    this.staticSnap?.state.destroy();
+    this.staticSnap = null;
+    this.turnSnap?.state.destroy();
+    this.turnSnap = null;
+  }
+
+  bestReuse(nextPromptIds: readonly number[], allowSnapshots = true): PrefixReuseMatch {
+    let best: PrefixReuseMatch = { kind: 'none', reuse: 0 };
+    if (this.lastLogits && this.cachedIds.length > 0) {
+      const lcp = longestCommonPrefix(this.cachedIds, nextPromptIds);
+      if (lcp > 0 && lcp === this.cachedIds.length) {
+        best = { kind: 'live', reuse: lcp, lastLogits: this.lastLogits };
+      }
+    }
+    if (!allowSnapshots) return best;
+    for (const snap of [this.turnSnap, this.staticSnap]) {
+      if (!snap || snap.ids.length <= best.reuse) continue;
+      const lcp = longestCommonPrefix(snap.ids, nextPromptIds);
+      if (lcp !== snap.ids.length) continue;
+      // A snapshot without cached logits (taken mid-prefill with skipLogits) must leave >= 1 token to step.
+      if (!snap.lastLogits && lcp >= nextPromptIds.length) continue;
+      best = { kind: 'snapshot', reuse: lcp, lastLogits: snap.lastLogits, snapshot: snap };
+    }
+    return best;
+  }
+
   reusablePrefix(nextPromptIds: readonly number[]): number {
-    if (!this.lastLogits || this.cachedIds.length === 0) return 0;
-    const lcp = longestCommonPrefix(this.cachedIds, nextPromptIds);
-    return lcp > 0 && lcp === this.cachedIds.length ? lcp : 0;
+    return this.bestReuse(nextPromptIds).reuse;
+  }
+
+  hasStaticSnapshotFor(ids: readonly number[]): boolean {
+    return Boolean(
+      this.staticSnap &&
+        this.staticSnap.ids.length === ids.length &&
+        longestCommonPrefix(this.staticSnap.ids, ids) === ids.length,
+    );
+  }
+
+  saveStaticSnapshot(ids: readonly number[], state: GDNStateSnapshot): void {
+    this.staticSnap?.state.destroy();
+    this.staticSnap = { ids: ids.slice(), lastLogits: null, state };
+  }
+
+  saveTurnSnapshot(ids: readonly number[], logits: Float32Array, state: GDNStateSnapshot): void {
+    this.turnSnap?.state.destroy();
+    this.turnSnap = { ids: ids.slice(), lastLogits: new Float32Array(logits), state };
   }
 
   recordPrefill(promptIds: readonly number[], logits: Float32Array): void {
@@ -387,11 +470,21 @@ export function resetPrefixCache(bundle: FlagshipBundle): void {
 
 function getRuntime(bundle: FlagshipBundle): FlagshipRuntime {
   if (bundle.runtime) return bundle.runtime;
+  const cpu = bundle.cpu as FlagshipBundle['cpu'] & {
+    snapshot?: () => GDNStateSnapshot;
+    restore?: (snap: GDNStateSnapshot) => void;
+  };
   return {
     backend: bundle.backend ?? 'cpu',
-    reset: () => bundle.cpu.reset(),
+    reset: () => cpu.reset(),
     step: (tokenId: number, stepOpts?: FlagshipStepOptions) =>
-      (bundle.cpu.step as (t: number, o?: FlagshipStepOptions) => Float32Array)(tokenId, stepOpts),
+      (cpu.step as (t: number, o?: FlagshipStepOptions) => Float32Array)(tokenId, stepOpts),
+    ...(typeof cpu.snapshot === 'function' && typeof cpu.restore === 'function'
+      ? {
+          snapshot: () => cpu.snapshot!(),
+          restore: (snap: GDNStateSnapshot) => cpu.restore!(snap),
+        }
+      : {}),
   };
 }
 
@@ -529,25 +622,61 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
     const room = Math.min(Math.max(16, Math.round(opts.tokens)), ctx - pids.length);
     if (room <= 0) break;
 
-    // Incremental KV + GDN prefix cache: skip reset() when cachedIds is an exact prefix of pids.
+    // Incremental KV + GDN prefix cache: reuse live state or restore the longest matching snapshot.
+    const canSnap = usePrefixCache && typeof runtime.snapshot === 'function' && typeof runtime.restore === 'function';
+    const staticPrefixStr = canSnap ? renderStaticPrefix(msgs, roundTools) : '';
+    const rawStaticIds = staticPrefixStr ? tok.encode(staticPrefixStr) : [];
+    const staticBoundary =
+      rawStaticIds.length > 0 &&
+      rawStaticIds.length < pids.length &&
+      longestCommonPrefix(rawStaticIds, pids) === rawStaticIds.length
+        ? rawStaticIds.length
+        : 0;
+
     let logits: Float32Array = new Float32Array(cfg.vocab_size);
-    const reuse = usePrefixCache ? prefixCache.reusablePrefix(pids) : 0;
-    if (reuse > 0 && prefixCache.lastLogits) {
+    const match = usePrefixCache ? prefixCache.bestReuse(pids, canSnap) : { kind: 'none' as const, reuse: 0 };
+    const reuse = match.reuse;
+    if (match.kind === 'live') {
       prefillReusedTokens += reuse;
-      logits = new Float32Array(prefixCache.lastLogits);
-      if (opts.onPrefill && reuse === pids.length) opts.onPrefill(pids.length, pids.length);
+      logits = new Float32Array(match.lastLogits);
+      if (opts.onPrefill) opts.onPrefill(reuse, pids.length);
+    } else if (match.kind === 'snapshot') {
+      runtime.restore!(match.snapshot.state);
+      prefillReusedTokens += reuse;
+      if (match.lastLogits) logits = new Float32Array(match.lastLogits);
+      if (opts.onPrefill) opts.onPrefill(reuse, pids.length);
     } else {
       runtime.reset();
-      prefixCache.clear();
+      prefixCache.clearLive();
+    }
+
+    const needStaticSnap =
+      canSnap &&
+      staticBoundary > 0 &&
+      reuse < staticBoundary &&
+      !prefixCache.hasStaticSnapshotFor(pids.slice(0, staticBoundary));
+
+    if (usePrefixCache && reuse < pids.length) {
+      // Clear live tracking before stepping so an abort mid-prefill cannot leave stale live state.
+      prefixCache.clearLive();
     }
     for (let i = reuse; i < pids.length; i++) {
       const isLast = i === pids.length - 1;
       logits = await runtime.step(pids[i]!, isLast ? undefined : { skipLogits: true });
+      if (needStaticSnap && i === staticBoundary - 1) {
+        prefixCache.saveStaticSnapshot(pids.slice(0, staticBoundary), runtime.snapshot!());
+      }
       if (opts.onPrefill && (i % 16 === 0 || isLast)) opts.onPrefill(i + 1, pids.length);
       if ((i & 15) === 15) await tick();
       check();
     }
-    if (usePrefixCache) prefixCache.recordPrefill(pids, logits);
+    if (usePrefixCache) {
+      prefixCache.recordPrefill(pids, logits);
+      // Snapshot pre-answer state so Round 2+ (after <think> is stripped) reuses the full prompt.
+      if (canSnap && (match.kind !== 'snapshot' || reuse < pids.length)) {
+        prefixCache.saveTurnSnapshot(pids, logits, runtime.snapshot!());
+      }
+    }
 
     const reader = new Reader(tok);
     const grammar = useConstrainedTools && roundTools?.length ? new ToolCallGrammarMask(tok, roundTools) : null;

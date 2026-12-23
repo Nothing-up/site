@@ -14,6 +14,7 @@ import {
   createNothingUpGDNF16Runtime,
   manifestUsesF16Scales,
   type GDNBundleManifestExt,
+  type GDNStateSnapshot,
 } from './gdnF16Runtime';
 import { ByteBpe, type ByteBpeJson } from './bytebpe';
 
@@ -29,6 +30,8 @@ export interface FlagshipRuntime {
   reset(): void;
   step(tokenId: number, opts?: FlagshipStepOptions): Float32Array | Promise<Float32Array>;
   prefill?: (tokens: number[]) => Float32Array | Promise<Float32Array>;
+  snapshot?: () => GDNStateSnapshot;
+  restore?: (snap: GDNStateSnapshot) => void;
   destroy?: () => void;
 }
 
@@ -174,20 +177,27 @@ export function loadFlagshipOnce(bundle = '/models/100m/', opts?: LoadFlagshipOp
         } else {
           rt.destroy();
         }
-      } catch {
-        // Keep CPU fallback transparently
+      } catch (err) {
+        console.warn('[flagship] WebGPU runtime creation failed; falling back to CPU:', err);
       }
     }
+    const cpuFallback: FlagshipRuntime = {
+      backend: 'cpu',
+      reset: () => cpu.reset(),
+      step: (tokenId: number, stepOpts?: FlagshipStepOptions) =>
+        (cpu.step as (t: number, o?: FlagshipStepOptions) => Float32Array)(tokenId, stepOpts),
+      ...(cpu instanceof NothingUpGDNF16CPU
+        ? {
+            snapshot: () => cpu.snapshot(),
+            restore: (snap: GDNStateSnapshot) => cpu.restore(snap),
+          }
+        : {}),
+    };
     const fb: FlagshipBundle = {
       manifest,
       tok: new ByteBpe(tokJson),
       cpu,
-      runtime: runtime ?? {
-        backend: 'cpu',
-        reset: () => cpu.reset(),
-        step: (tokenId: number, stepOpts?: FlagshipStepOptions) =>
-          (cpu.step as (t: number, o?: FlagshipStepOptions) => Float32Array)(tokenId, stepOpts),
-      },
+      runtime: runtime ?? cpuFallback,
       backend,
     };
     loaded.set(base, fb);

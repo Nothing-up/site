@@ -1,11 +1,13 @@
 /**
  * Tests for f16-scale and mixed per-tensor group_size Q4_0 decoding in `src/lib/flagship/gdnF16Runtime.ts`.
  */
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { NothingUpGDNCPU, type GDNBundleManifest } from '@nothingup/factory-ui/lib/runtime/gdn/gdn_runtime';
 import {
   GDN_KERNELS_F16,
   NothingUpGDNF16CPU,
+  NothingUpGDNF16WebGPU,
+  createNothingUpGDNF16Runtime,
   f16ToF32,
   manifestUsesF16Scales,
   matvecQ4_0Any,
@@ -323,5 +325,164 @@ describe('GDN f16-scale runtime & WGSL shader', () => {
     const words = new Uint32Array(padded.buffer);
     expect(words[0]).toBe(0x3c00);
     expect(words[1]).toBe(0);
+  });
+
+  it('keeps WGSL workgroup storage well under WebGPU 16 KiB limit and avoids non-uniform barrier returns', () => {
+    // No 8192-float workgroup score array that blew past WebGPU's 16 KiB default / 32 KiB Metal limit
+    expect(GDN_KERNELS_F16).not.toContain('array<f32, 8192>');
+
+    // Total workgroup storage declared across the entire module stays well below 16,384 bytes
+    let totalWorkgroupBytes = 0;
+    for (const m of GDN_KERNELS_F16.matchAll(/var<workgroup>\s+\w+\s*:\s*(?:array<f32,\s*(\d+)>|f32)\s*;/g)) {
+      totalWorkgroupBytes += m[1] ? Number(m[1]) * 4 : 4;
+    }
+    expect(totalWorkgroupBytes).toBeGreaterThan(0);
+    expect(totalWorkgroupBytes).toBeLessThan(8192);
+
+    // No non-uniform lid.x (`d >= ...`) early return before workgroupBarrier()
+    expect(GDN_KERNELS_F16).not.toMatch(/if\s*\([^)]*\bd\s*>=\s*[^)]*\)\s*\{\s*return\s*;\s*\}/);
+
+    // No WGSL reserved keywords used as variable names (e.g. `let active = ...`)
+    expect(GDN_KERNELS_F16).not.toMatch(/\b(?:let|var)\s+active\b/);
+  });
+
+  it('snapshots and restores NothingUpGDNF16CPU state bit-identically across divergent branches', () => {
+    const b16 = buildMiniBundle({ scaleDtype: 'f16' });
+    const cpu = new NothingUpGDNF16CPU(b16.manifest, b16.buffer);
+    const ref = new NothingUpGDNF16CPU(b16.manifest, b16.buffer);
+
+    for (const t of [1, 5, 11]) cpu.step(t, { skipLogits: true });
+    const snap = cpu.snapshot();
+    expect(snap.seqPos).toBe(3);
+
+    // Diverge onto a throwaway branch (simulating <think> tokens)
+    for (const t of [3, 9, 2, 14]) cpu.step(t);
+
+    // Restore snapshot and continue on branch A: [7, 13]
+    cpu.restore(snap);
+    cpu.step(7, { skipLogits: true });
+    const logitsA = cpu.step(13);
+
+    for (const t of [1, 5, 11, 7]) ref.step(t, { skipLogits: true });
+    const refA = ref.step(13);
+    expect(Array.from(logitsA)).toEqual(Array.from(refA));
+
+    // Restore the SAME snapshot again for branch B: [4, 6] (must not have been mutated)
+    cpu.restore(snap);
+    cpu.step(4, { skipLogits: true });
+    const logitsB = cpu.step(6);
+
+    ref.reset();
+    for (const t of [1, 5, 11, 4]) ref.step(t, { skipLogits: true });
+    const refB = ref.step(6);
+    expect(Array.from(logitsB)).toEqual(Array.from(refB));
+  });
+
+  it('snapshots/restores WebGPU state buffers and logs a warning on WebGPU fallback', async () => {
+    const b16 = buildMiniBundle({ scaleDtype: 'f16' });
+    const createdBuffers: Array<{ destroyed: boolean; size: number }> = [];
+    const copies: Array<{ size: number }> = [];
+    let submitCount = 0;
+
+    const mockDevice = {
+      queue: {
+        writeBuffer: () => {},
+        submit: () => {
+          submitCount += 1;
+        },
+      },
+      createBuffer: (desc: { size: number; usage: number }) => {
+        const backing = new ArrayBuffer(desc.size);
+        const rec = { destroyed: false, size: desc.size };
+        createdBuffers.push(rec);
+        return {
+          mapAsync: async () => {},
+          getMappedRange: () => backing,
+          unmap: () => {},
+          destroy: () => {
+            rec.destroyed = true;
+          },
+        };
+      },
+      createShaderModule: () => ({ getCompilationInfo: async () => ({ messages: [] }) }),
+      createComputePipelineAsync: async () => ({ getBindGroupLayout: () => ({}) }),
+      createCommandEncoder: () => ({
+        beginComputePass: () => ({
+          setPipeline: () => {},
+          setBindGroup: () => {},
+          dispatchWorkgroups: () => {},
+          end: () => {},
+        }),
+        copyBufferToBuffer: (_s: unknown, _so: number, _d: unknown, _do: number, size: number) => {
+          copies.push({ size });
+        },
+        finish: () => ({}),
+      }),
+      createBindGroup: () => ({}),
+      destroy: () => {},
+    };
+
+    const prevNav = (globalThis as { navigator?: unknown }).navigator;
+    Object.defineProperty(globalThis, 'navigator', {
+      configurable: true,
+      value: {
+        gpu: {
+          requestAdapter: async () => ({
+            requestDevice: async () => mockDevice,
+          }),
+        },
+      },
+    });
+    try {
+      const rt = await createNothingUpGDNF16Runtime(b16.manifest, b16.buffer, { preferWebGPU: true });
+      expect(rt.backend).toBe('webgpu');
+      expect(rt).toBeInstanceOf(NothingUpGDNF16WebGPU);
+      const gpuRt = rt as NothingUpGDNF16WebGPU;
+      await gpuRt.step(1, { skipLogits: true });
+      await gpuRt.step(2, { skipLogits: true });
+
+      const copiesBeforeSnap = copies.length;
+      const snap = gpuRt.snapshot();
+      expect(snap.seqPos).toBe(2);
+      // 1 DeltaNet layer (convBuf + deltaState) + 1 Attention layer (kCache + vCache) = 4 GPU copies
+      expect(snap.stateBuffers.length).toBe(2);
+      expect(snap.kvBuffers.length).toBe(2);
+      expect(copies.length - copiesBeforeSnap).toBe(4);
+
+      const copiesBeforeRestore = copies.length;
+      gpuRt.restore(snap);
+      expect(copies.length - copiesBeforeRestore).toBe(4);
+      expect(submitCount).toBeGreaterThanOrEqual(4);
+
+      gpuRt.destroy();
+      expect(snap.destroyed).toBe(true);
+      expect(createdBuffers.every((b) => b.destroyed)).toBe(true);
+    } finally {
+      Object.defineProperty(globalThis, 'navigator', { configurable: true, value: prevNav });
+    }
+
+    // Verify fallback emits a console.warn when WebGPU init fails
+    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    Object.defineProperty(globalThis, 'navigator', {
+      configurable: true,
+      value: {
+        gpu: {
+          requestAdapter: async () => {
+            throw new Error('simulated WebGPU failure');
+          },
+        },
+      },
+    });
+    try {
+      const rt = await createNothingUpGDNF16Runtime(b16.manifest, b16.buffer, { preferWebGPU: true });
+      expect(rt.backend).toBe('cpu');
+      expect(typeof rt.snapshot).toBe('function');
+      expect(typeof rt.restore).toBe('function');
+      expect(warnSpy).toHaveBeenCalledTimes(1);
+      expect(String(warnSpy.mock.calls[0]?.[0])).toContain('falling back to CPU');
+    } finally {
+      warnSpy.mockRestore();
+      Object.defineProperty(globalThis, 'navigator', { configurable: true, value: prevNav });
+    }
   });
 });
