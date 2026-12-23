@@ -548,7 +548,6 @@ function LibraryRoom({ wingKey, roomKey, wingName, roomName, roomAbout }: {
 
           <p className="lp-sub lr-foot">
             Read opens the book in the reader. Kindle copies are EPUBs: email one to your Kindle's address, or open it in Amazon's Send to Kindle app.
-            {' '}<a href={`/library/wings/${wingKey}/${roomKey}`}>What the ships read of this room</a>
           </p>
         </div>
       </div>

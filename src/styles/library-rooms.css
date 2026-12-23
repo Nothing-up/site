@@ -12,7 +12,7 @@
 .lr-foot { margin-top: 22px; max-width: 90ch; }
 
 /* the five wings, and a wing's five rooms, as cards */
-.lr-wings, .lr-roomcards { list-style: none; margin: 18px 0 8px; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+.lr-wings, .lr-roomcards { list-style: none; margin: 18px 0 8px; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); }
 .lr-wing, .lr-room { display: flex; flex-direction: column; }
 .lr-wing-name, .lr-room-name { margin: 0; font-family: var(--display); font-weight: var(--fw-medium); font-size: var(--fs-xl); }
 .lr-wing-name a, .lr-room-name a { color: inherit; text-decoration: none; }
@@ -30,10 +30,38 @@
 .lr-lic { display: inline-block; min-width: 2px; }
 .lr-lic-free { background: var(--good, #7fb069); }
 .lr-lic-credit { background: var(--brass, #c9a15a); }
-.lr-lic-noncommercial { background: var(--accent, #b0764a); }
-.lr-lic-unrecorded { background: var(--wood-8, #5a4a3a); }
+/* told apart by pattern as well as colour: the brass of "with credit" and the old accent were one colour to the eye */
+.lr-lic-noncommercial { background: repeating-linear-gradient(135deg, var(--copper, #d98b6a) 0 3px, var(--rust-1, #8a1f11) 3px 5px); }
+.lr-lic-unrecorded { background: var(--wood-3, #1c1813); box-shadow: inset 0 0 0 1px var(--ash, #948974); }
 .lr-legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0 0; }
 .lr-legend i { width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+
+/* a wing's card on the front page (23 December 2026): the plate, then the words, then the licence mix in full. Nothing is
+   written over the picture. The name's link is stretched over the plate, so the picture opens the wing. */
+.lr-wing-body { display: flex; flex: 1; flex-direction: column; padding: 16px 20px 20px; }
+.lr-plate { overflow: hidden; aspect-ratio: 16 / 9; border-bottom: 1px solid var(--brass-dim); background: var(--wood-1); }
+.lr-plate[hidden] { display: none; }
+.lr-plate img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.lr-wing:has(.lr-plate:not([hidden])) .lr-wing-name a::after { content: ""; position: absolute; inset: 0 0 auto; aspect-ratio: 16 / 9; }
+.lr-wing .lr-wing-name { font-size: var(--fs-2xl); }
+.lr-wing-name a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.lr-licences { margin: 14px 0 4px; padding: 12px 0 0; border-top: 1px solid var(--wood-8); }
+.lr-licences-h { margin: 0 0 8px; color: var(--vellum); font-size: var(--fs-sm); font-weight: var(--fw-semi); }
+.lr-licbars { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 5px 10px; align-items: center; color: var(--sand-dim); font-size: var(--fs-xs); }
+.lr-licbars .lr-licbar { height: 10px; }
+.lr-lictable { width: 100%; margin: 8px 0 0; border-collapse: collapse; color: var(--vellum); font-size: var(--fs-sm); line-height: 1.3; }
+.lr-lictable th, .lr-lictable td { padding: 5px 0; border: 0; font-weight: var(--fw-regular); text-align: right; vertical-align: top; }
+.lr-lictable td, .lr-lictable thead th { padding-left: 10px; white-space: nowrap; }
+.lr-lictable th:first-child { padding-left: 0; text-align: left; white-space: normal; }
+.lr-lictable thead th { padding-block: 0 2px; color: var(--sand-dim); font-size: var(--fs-xs); }
+.lr-lictable td { font-variant-numeric: tabular-nums; }
+.lr-lictable td b { display: block; font-weight: var(--fw-semi); }
+.lr-lictable td span { color: var(--sand-dim); font-size: var(--fs-xs); }
+.lr-lictable .lr-lic { width: 12px; height: 12px; margin-right: 9px; border-radius: 2px; vertical-align: -1px; }
+.lr-licnone th, .lr-licnone td b { color: var(--sand-dim); font-weight: var(--fw-regular); }
+.lr-roomempty a { border-style: dashed; color: var(--sand-dim); }
+.lr-notyet { margin: 0 0 12px; color: var(--sand-dim); font-size: var(--fs-xs); }
 
 /* the wing and room switchers */
 .lr-nav { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0 0 14px; }
@@ -272,3 +300,8 @@ main > astro-island { min-width: 0; display: block; }
    than the window. The mobile sheet scrolls as a whole, so it is not capped there. */
 .lr-facet-scroll { max-height: 250px; overflow-y: auto; padding-right: 4px; scrollbar-width: thin; }
 @media (max-width: 1000px) { .lr-facet-scroll { max-height: none; overflow: visible; padding-right: 0; } }
+/* 23 December: and the wing cards' own links, which that pass missed */
+@media (max-width: 1000px) {
+  .lr-wing-body { padding-inline: 16px; }
+  .lr-rooms a, .lr-cases a, .lr-open { display: inline-flex; align-items: center; min-height: 44px; }
+}

@@ -26,6 +26,7 @@ const LICENCES: { key: string; name: string; short: string; title: string }[] = 
   { key: 'commercial_clean', name: 'free for any use', short: 'Free for any use', title: 'public domain, CC0 or a licence with no conditions a commercial base must keep' },
   { key: 'commercial_attributed', name: 'commercial, with credit', short: 'Commercial + credit', title: 'a commercial base may use it, crediting the source (CC BY, Apache, MIT and the like)' },
   { key: 'non_commercial', name: 'non-commercial only', short: 'Non-commercial', title: 'read by the lab, never by a base that is sold' },
+  { key: 'per_book', name: 'set book by book', short: 'Set book by book', title: 'a mixed collection: every book in it carries its own licence, shown beside the book in the Library' },
   { key: 'unprovenanced', name: 'licence not recorded', short: 'Licence unrecorded', title: 'the catalogue holds no licence for it yet' },
 ];
 const LICENCE_BY_KEY = new Map(LICENCES.map((l) => [l.key, l]));
@@ -39,7 +40,12 @@ const WRITTEN: { key: string; name: string; short: string; title: string; of: (k
 const WRITTEN_BY_KEY = new Map(WRITTEN.map((w) => [w.key, w]));
 
 const originKeyOf = (origin?: string): string => WRITTEN.find((w) => w.of(origin))?.key || 'external';
-const licenceKeyOf = (posture?: string): string => (posture && LICENCE_BY_KEY.has(posture) ? posture : 'unprovenanced');
+/** A source's licence group. The register files a collection of mixed licences as `unprovenanced` because it has no one
+ *  licence, though each book in it has its own; its licence text then opens "per book:", and it is not unrecorded. */
+export const licenceKeyOf = (s: Pick<SourceRow, 'licence_posture' | 'licence'>): string => {
+  if (s.licence_posture && s.licence_posture !== 'unprovenanced' && LICENCE_BY_KEY.has(s.licence_posture)) return s.licence_posture;
+  return s.licence?.startsWith('per book:') ? 'per_book' : 'unprovenanced';
+};
 
 /** The publisher and source plates that are drawn (astro.config.mjs ART_PLATES). */
 const DRAWN: string[] = (import.meta.env.ART_PLATES as unknown as string[] | undefined) || [];
@@ -154,7 +160,7 @@ export function groupPublishers(rows: SourceRow[], counts: Map<string, Count>): 
     if (c?.books) p.gathered += 1;
     else if (s.status === 'gated') p.gated += 1;
     else p.waiting += 1;
-    const lk = licenceKeyOf(s.licence_posture);
+    const lk = licenceKeyOf(s);
     if (!p.licences.includes(lk)) p.licences.push(lk);
     const ok = originKeyOf(s.origin_kind);
     if (!p.origins.includes(ok)) p.origins.push(ok);
@@ -216,7 +222,7 @@ function PublisherSourceTable({
           <tbody>
             {ordered.map((s) => {
               const c = counts.get(s.key);
-              const lk = LICENCE_BY_KEY.get(licenceKeyOf(s.licence_posture));
+              const lk = LICENCE_BY_KEY.get(licenceKeyOf(s));
               const ok = WRITTEN_BY_KEY.get(originKeyOf(s.origin_kind));
               const state = sourceState(s, c?.books || 0);
               return (
@@ -229,7 +235,7 @@ function PublisherSourceTable({
                     {s.holds ? <div className="pubdrawer-holds">{s.holds}</div> : null}
                   </td>
                   <td>
-                    <span className={`pubbadge lic-${licenceKeyOf(s.licence_posture)}`} title={s.licence || lk?.title}>
+                    <span className={`pubbadge lic-${licenceKeyOf(s)}`} title={s.licence || lk?.title}>
                       {lk?.short || 'Unrecorded'}
                     </span>
                   </td>
@@ -272,7 +278,7 @@ export function PublisherCards({ rows, counts }: { rows: SourceRow[]; counts: Ma
   const byLicence = useMemo(
     () => LICENCES.map((l) => ({
       key: l.key, name: l.name, title: l.title,
-      value: rows.filter((r) => licenceKeyOf(r.licence_posture) === l.key).reduce((a, r) => a + (counts.get(r.key)?.words || 0), 0),
+      value: rows.filter((r) => licenceKeyOf(r) === l.key).reduce((a, r) => a + (counts.get(r.key)?.words || 0), 0),
     })),
     [rows, counts],
   );
@@ -339,14 +345,14 @@ export function PublisherCards({ rows, counts }: { rows: SourceRow[]; counts: Ma
   // Filter publishers by search, licence posture, and writer/origin
   const matched = useMemo(() => {
     return pubs.filter((p) => {
-      if (licenceFilter && !p.rows.some((r) => licenceKeyOf(r.licence_posture) === licenceFilter)) return false;
+      if (licenceFilter && !p.rows.some((r) => licenceKeyOf(r) === licenceFilter)) return false;
       if (writerFilter && !p.rows.some((r) => originKeyOf(r.origin_kind) === writerFilter)) return false;
       if (!needle) return true;
       return [
         p.name, p.slug,
         ...p.rows.flatMap((r) => [
           r.name, r.key, r.holds, r.licence,
-          LICENCE_BY_KEY.get(licenceKeyOf(r.licence_posture))?.name || '',
+          LICENCE_BY_KEY.get(licenceKeyOf(r))?.name || '',
           WRITTEN_BY_KEY.get(originKeyOf(r.origin_kind))?.name || '',
         ]),
       ].some((x) => (x || '').toLowerCase().includes(needle));
@@ -827,7 +833,7 @@ export function SourcePage({
 
   const c = counts.get(s.key);
   const state = countsLoading ? 'loading…' : sourceState(s, c?.books || 0);
-  const lk = LICENCE_BY_KEY.get(licenceKeyOf(s.licence_posture));
+  const lk = LICENCE_BY_KEY.get(licenceKeyOf(s));
   const ok = WRITTEN_BY_KEY.get(originKeyOf(s.origin_kind));
   const kin = rows.filter((x) => x.key !== s.key && publisherSlug(x) === publisherSlug(s));
   const hasPlate = !!drawnPlate(`source-${s.key}`);
@@ -850,7 +856,7 @@ export function SourcePage({
           : '—',
     ],
     ['State', <span className={`srcstate ${c?.books ? 'on' : ''}`}>{state}</span>],
-    ['Licence posture', <span className={`pubbadge lic-${licenceKeyOf(s.licence_posture)}`}>{lk?.short || 'Unrecorded'}</span>],
+    ['Licence posture', <span className={`pubbadge lic-${licenceKeyOf(s)}`}>{lk?.short || 'Unrecorded'}</span>],
     ['Origin', <span className={`pubbadge orig-${originKeyOf(s.origin_kind)}`}>{ok?.short || 'Published'}</span>],
     ['Publisher', s.publisher_href ? <a href={s.publisher_href}>{publisherBase(s)} ↗</a> : publisherBase(s) || '—'],
   ];

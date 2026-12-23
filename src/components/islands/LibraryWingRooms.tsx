@@ -50,7 +50,6 @@ function LibraryWingRooms({ wingKey }: { wingKey: string }) {
             ))}
           </ol>
           <LicenceLegend labels={t.licence_labels} />
-          <p className="lp-sub lr-foot"><a href={`/library/wings/${w.key}`}>What the ships read of {w.name}</a></p>
         </>
       ) : null}
     </section>

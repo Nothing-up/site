@@ -12,7 +12,10 @@ export interface TreeRoom {
 }
 export interface TreeWing {
   key: string; name: string; about: string; documents: number; chars: number;
-  licence: Record<LicenceGroup, number>; rooms: TreeRoom[];
+  licence: Record<LicenceGroup, number>;
+  /** the same mix by characters of text; an older copy of the tree may lack it */
+  licence_chars?: Record<LicenceGroup, number>;
+  rooms: TreeRoom[];
 }
 export interface Tree {
   wings: TreeWing[];
@@ -54,12 +57,40 @@ export const LICENCE_NOTE: Record<LicenceGroup, string> = {
 };
 
 export const num = (n: number): string => n.toLocaleString('en-AU');
+
+export interface LicenceShare { key: LicenceGroup; label: string; count: number; share: string }
+/** a licence mix as counts and shares, every group named even at nought, so "none unrecorded" is said and not implied */
+export function licenceShares(mix: Record<LicenceGroup, number>, labels: Record<LicenceGroup, string>): LicenceShare[] {
+  const total = LICENCE_ORDER.reduce((n, k) => n + (mix[k] || 0), 0);
+  return LICENCE_ORDER.map((key) => {
+    const count = mix[key] || 0;
+    const pct = total ? (100 * count) / total : 0;
+    // one decimal place; a real holding never rounds away to 0%, nor a mixed wing up to 100%
+    const share = !count ? '0%' : count === total ? '100%' : pct < 0.1 ? '<0.1%' : pct > 99.9 ? '>99.9%' : `${pct.toFixed(1)}%`;
+    return { key, label: labels[key], count, share };
+  });
+}
+
+/** each wing's plate in public/art (scripts/generate-library-wing-art.py drew four; two are older); a wing not listed shows no picture */
+export const WING_ART: Record<string, { art: string; width: number; height: number; alt: string }> = {
+  english: { art: 'wing-australian', width: 1024, height: 576, alt: 'Two people in broad-brimmed hats read by lamplight in a bush hut lined with books, its door open to a river at night.' },
+  knowledge: { art: 'library-wing-knowledge', width: 1024, height: 576, alt: 'A round library under an open dome: a reader on a ladder, a brass orrery, a globe and a lit case of shells and plants.' },
+  skills: { art: 'library-wing-skills', width: 1024, height: 576, alt: 'A shipwright at a workbench with dividers, a chalk figure, an abacus and a clockwork hand; a ship’s ribs stand outside.' },
+  conversation: { art: 'library-wing-conversation', width: 1024, height: 576, alt: 'Two people talking over tea by lantern light on a verandah, a sailing ship moored in the harbour behind them.' },
+  character: { art: 'library-wing-character', width: 1024, height: 576, alt: 'A woman at a ship’s cabin table, pen in hand over an open book, a lantern beside her and the moon on the sea outside.' },
+  irish: { art: 'library-wing-irish', width: 1024, height: 576, alt: 'A page of interlaced knotwork on a scribe’s desk, with quills and pigments, and a stone tower on a sea cliff beyond the arch.' },
+};
 /** a count of characters as words, the way the book list says it (about 5.7 characters a word) */
 export const words = (chars?: number | null): string => {
   if (!chars) return '';
   const w = chars / 5.7;
   return w >= 1e9 ? `${(w / 1e9).toFixed(1)}B words` : w >= 1e6 ? `${(w / 1e6).toFixed(1)}M words` : w >= 1e3 ? `${Math.round(w / 1e3)}k words` : `${Math.round(w)} words`;
 };
+/** the same count without the unit, for a column headed Words; nought is said, not left blank */
+export const wordCount = (chars: number): string => words(chars).replace(' words', '') || '0';
+/** what a wing names but does not hold yet: whole rooms by name, and bare shelves with the room they stand in */
+export const emptyPlaces = (w: Pick<TreeWing, 'rooms'>): string[] =>
+  w.rooms.flatMap((r) => (r.documents ? r.bookcases.filter((b) => !b.documents).map((b) => `${b.name} (${r.name})`) : [r.name]));
 export const holdings = (documents: number, chars: number): string =>
   documents ? `${num(documents)} ${documents === 1 ? 'book' : 'books'} · ${words(chars)}` : 'nothing placed here yet';
 
