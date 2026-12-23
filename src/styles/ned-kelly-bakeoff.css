@@ -60,8 +60,8 @@
 }
 .e100-proto-pill .k {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 9.5px;
-  letter-spacing: 0.14em;
+  font-size: 11px;
+  letter-spacing: 0.095em;
   text-transform: uppercase;
   color: #8b7a5e;
 }
@@ -82,8 +82,8 @@
 }
 .e100-verdict-kicker {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 10px;
-  letter-spacing: 0.2em;
+  font-size: 11px;
+  letter-spacing: 0.17em;
   text-transform: uppercase;
   color: #c9a24a;
   margin-bottom: 6px;
@@ -144,8 +144,8 @@
 }
 .e100-winner-tag {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 10px;
-  letter-spacing: 0.14em;
+  font-size: 11px;
+  letter-spacing: 0.11em;
   padding: 2px 8px;
   color: #0b0a09;
   background: #c9a24a;
@@ -153,8 +153,8 @@
 }
 .e100-status-tag {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 10px;
-  letter-spacing: 0.12em;
+  font-size: 11px;
+  letter-spacing: 0.09em;
   padding: 2px 7px;
   border: 1px solid rgba(201, 162, 74, 0.25);
   color: #a8977a;
@@ -174,9 +174,9 @@
 }
 .e100-arm-specs dt {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 9.5px;
+  font-size: 11px;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.055em;
   color: #8b7a5e;
 }
 .e100-arm-specs dd {
@@ -316,7 +316,7 @@
   transition: width 0.25s ease;
 }
 .e100-bar-pending {
-  font-size: 9.5px;
+  font-size: 11px;
   color: #8b7a5e;
   line-height: 11px;
   padding-left: 6px;
@@ -456,8 +456,8 @@
 }
 .e100-step-kicker {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 10.5px;
-  letter-spacing: 0.16em;
+  font-size: 11px;
+  letter-spacing: 0.145em;
   text-transform: uppercase;
   color: #c9a24a;
   margin-bottom: 6px;
@@ -556,7 +556,8 @@
 }
 .e100-root code {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.9em;
+  font-size: max(11px, 0.9em);
+  overflow-wrap: anywhere;
   color: #f4ead6;
 }
 @media (max-width: 780px) {

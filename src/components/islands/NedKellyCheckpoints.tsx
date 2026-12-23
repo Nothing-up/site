@@ -3,6 +3,7 @@
 // milestones, with Hugging Face Git branch resume snippets (embargoed until ~6 Jan 2027) and a checkpoint diff tool.
 
 import React, { useEffect, useMemo, useState } from 'react';
+import { useDrawnWidth } from '../../lib/useDrawnWidth';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
 import checkpointsManifest from '../../data/ned-kelly-checkpoints.json';
 
@@ -275,7 +276,7 @@ function TrajectoryChart({
     [checkpoints, cfg],
   );
 
-  const W = 860;
+  const [card, W] = useDrawnWidth<HTMLDivElement>(860);
   const H = 260;
   const padL = 52;
   const padR = 32;
@@ -289,6 +290,18 @@ function TrajectoryChart({
     return padT + ((cfg.yMax - clamped) / (cfg.yMax - cfg.yMin)) * (H - padT - padB);
   };
 
+  // Axis labels that would run into each other are left out: the chosen checkpoint always keeps its own, then the last,
+  // then whichever fit from the left.
+  const labelled = new Set<number>();
+  const half = (idx: number) => Math.max(plotted[idx]!.short_label.length, `${plotted[idx]!.tokens_b}B`.length) * 3.4 + 5;
+  const order = [plotted.findIndex((cp) => cp.id === selectedId), plotted.length - 1, ...plotted.keys()];
+  for (const idx of order) {
+    if (idx < 0 || labelled.has(idx)) continue;
+    if ([...labelled].every((o) => Math.abs(xPos(o) - xPos(idx)) >= half(o) + half(idx))) labelled.add(idx);
+  }
+  // the first and last labels stay inside the drawing
+  const labelX = (idx: number) => Math.min(W - half(idx) + 5, Math.max(half(idx) - 5, xPos(idx)));
+
   const ticks = [0, 0.25, 0.5, 0.75, 1].map((t) => cfg.yMin + t * (cfg.yMax - cfg.yMin));
 
   return (
@@ -297,6 +310,7 @@ function TrajectoryChart({
         <div className="nkc-chart-title">{cfg.title}</div>
         <div className="nkc-chart-note">{cfg.note}</div>
       </div>
+      <div ref={card}>
       <svg viewBox={`0 0 ${W} ${H}`} className="nkc-svg" role="img" aria-label={cfg.title}>
         {/* Horizontal grid lines */}
         {ticks.map((tick) => (
@@ -314,7 +328,7 @@ function TrajectoryChart({
               y={yPos(tick) + 4}
               textAnchor="end"
               fill="#8b7a5e"
-              fontSize="10"
+              fontSize="11"
               fontFamily="ui-monospace, monospace"
             >
               {cfg.yFormat(tick)}
@@ -336,27 +350,31 @@ function TrajectoryChart({
                 stroke={isSel ? 'rgba(201,162,74,0.55)' : 'rgba(201,162,74,0.08)'}
                 strokeWidth={isSel ? 1.5 : 1}
               />
-              <text
-                x={x}
-                y={H - 22}
-                textAnchor="middle"
-                fill={isSel ? '#fff8ec' : '#a8987b'}
-                fontSize="10"
-                fontWeight={isSel ? 700 : 500}
-                fontFamily="ui-monospace, monospace"
-              >
-                {cp.short_label}
-              </text>
-              <text
-                x={x}
-                y={H - 8}
-                textAnchor="middle"
-                fill="#7c6d54"
-                fontSize="9"
-                fontFamily="ui-monospace, monospace"
-              >
-                {cp.tokens_b}B
-              </text>
+              {labelled.has(idx) && (
+                <>
+                  <text
+                    x={labelX(idx)}
+                    y={H - 22}
+                    textAnchor="middle"
+                    fill={isSel ? '#fff8ec' : '#a8987b'}
+                    fontSize="11"
+                    fontWeight={isSel ? 700 : 500}
+                    fontFamily="ui-monospace, monospace"
+                  >
+                    {cp.short_label}
+                  </text>
+                  <text
+                    x={labelX(idx)}
+                    y={H - 8}
+                    textAnchor="middle"
+                    fill="#9e8e72"
+                    fontSize="11"
+                    fontFamily="ui-monospace, monospace"
+                  >
+                    {cp.tokens_b}B
+                  </text>
+                </>
+              )}
             </g>
           );
         })}
@@ -390,6 +408,7 @@ function TrajectoryChart({
           );
         })}
       </svg>
+      </div>
 
       <div className="nkc-chart-legend">
         {cfg.series.map((s) => (

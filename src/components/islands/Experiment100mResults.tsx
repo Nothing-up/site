@@ -1,4 +1,5 @@
 import React from 'react';
+import { useDrawnWidth } from '../../lib/useDrawnWidth';
 import { useApi } from '@/lib/useApi';
 
 type DomainScore = { nll: number; ppl: number; bpb: number };
@@ -253,7 +254,7 @@ function DataTable({ table, hideTitle = false }: { table: FollowupTable; hideTit
     <div className="e100-table-block">
       {!hideTitle && <h3 className="e100-subhead">{table.title}</h3>}
       {table.note && <p className="e100-since-note">{table.note}</p>}
-      <div className="e100-table-wrap">
+      <div className="e100-table-wrap" role="region" aria-label={table.title} tabIndex={0}>
         <table className="e100-table">
           <thead>
             <tr>
@@ -385,7 +386,7 @@ function ScalingChart({ arms }: { arms: ArmRecord[] }) {
     { key: '15.2k_final', label: '15.2k' },
   ];
 
-  const W = 520;
+  const [box, W] = useDrawnWidth<HTMLDivElement>(520);
   const H = 210;
   const padL = 44;
   const padR = 16;
@@ -402,6 +403,7 @@ function ScalingChart({ arms }: { arms: ArmRecord[] }) {
       <div className="e100-chart-title">
         Measured training loss across the 2B-token race (steps 1k → 15.2k · lower is better)
       </div>
+      <div ref={box}>
       <svg viewBox={`0 0 ${W} ${H}`} className="e100-svg" role="img" aria-label="Measured training loss across 3 arms">
         {[2.45, 2.65, 2.85, 3.05, 3.25].map((tick) => (
           <g key={tick}>
@@ -411,7 +413,7 @@ function ScalingChart({ arms }: { arms: ArmRecord[] }) {
               y={yPos(tick) + 4}
               textAnchor="end"
               fill="#8b7a5e"
-              fontSize="10"
+              fontSize="11"
               fontFamily="ui-monospace, monospace"
             >
               {tick.toFixed(2)}
@@ -425,7 +427,7 @@ function ScalingChart({ arms }: { arms: ArmRecord[] }) {
             y={H - 10}
             textAnchor="middle"
             fill="#8b7a5e"
-            fontSize="10"
+            fontSize="11"
             fontFamily="ui-monospace, monospace"
           >
             {m.label}
@@ -449,6 +451,7 @@ function ScalingChart({ arms }: { arms: ArmRecord[] }) {
           );
         })}
       </svg>
+      </div>
       <div className="e100-legend">
         {arms.map((arm) => (
           <span key={arm.key} className="e100-legend-item">
@@ -781,7 +784,7 @@ function Experiment100mResultsView({ DATA, embedded = false }: { DATA: Experimen
             ))}
             <h3 className="e100-subhead">Unseen held-out perplexity by domain (Arms 1–3, step 15,259)</h3>
             <p className="e100-since-note">Lower is better. Zero overlap with the training pack.</p>
-            <div className="e100-table-wrap">
+            <div className="e100-table-wrap" role="region" aria-label="Unseen held-out perplexity by domain" tabIndex={0}>
               <table className="e100-table">
                 <thead>
                   <tr>
@@ -840,7 +843,7 @@ function Experiment100mResultsView({ DATA, embedded = false }: { DATA: Experimen
           <summary>Long-context recall, base benchmarks & Apple Silicon / 4-bit measurements</summary>
           <div className="e100-drawer-body">
             <h3 className="e100-subhead">Long-context & exact ID recall (Arms 1–3, trained at 2,048 tokens)</h3>
-            <div className="e100-table-wrap">
+            <div className="e100-table-wrap" role="region" aria-label="Long-context and exact ID recall" tabIndex={0}>
               <table className="e100-table">
                 <thead>
                   <tr>
@@ -891,7 +894,7 @@ function Experiment100mResultsView({ DATA, embedded = false }: { DATA: Experimen
             <p className="e100-since-note">
               When2Call and ARC-Easy gaps here are within noise; shown for completeness.
             </p>
-            <div className="e100-table-wrap">
+            <div className="e100-table-wrap" role="region" aria-label="Early base-model benchmarks" tabIndex={0}>
               <table className="e100-table">
                 <thead>
                   <tr>
@@ -933,7 +936,7 @@ function Experiment100mResultsView({ DATA, embedded = false }: { DATA: Experimen
             </div>
 
             <h3 className="e100-subhead">Apple Silicon speed, chat memory & 4-bit compression (Arms 1–3)</h3>
-            <div className="e100-table-wrap">
+            <div className="e100-table-wrap" role="region" aria-label="Apple Silicon speed, chat memory and 4-bit compression" tabIndex={0}>
               <table className="e100-table">
                 <thead>
                   <tr>

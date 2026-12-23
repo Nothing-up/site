@@ -143,7 +143,8 @@
 }
 .fn code {
       font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.82em;
+      font-size: max(11px, 0.82em);
+      overflow-wrap: anywhere;
       background: var(--paper);
       border: 1px solid var(--rule);
       padding: 1px 6px;
@@ -645,7 +646,7 @@
 }
 /* the plain-English table is wider than a phone: let it scroll inside its card rather than be cut off */
 @media (max-width: 720px) {
-.fn table.spec-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.fn .spec-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 }
 
 /* A dated correction to the post (18 December 2026): kept beside the sentence it corrects. */
