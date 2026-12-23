@@ -1,2 +1,21 @@
 /* Shared base design tokens and styles — canonical source lives in @nothingup/web-core. */
 @import '@nothingup/web-core/global.css';
+
+.sitefooter a.sitefooter-iconlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sitefooter-icon {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  opacity: 0.88;
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.sitefooter a.sitefooter-iconlink:hover .sitefooter-icon,
+.sitefooter a.sitefooter-iconlink:focus-visible .sitefooter-icon {
+  opacity: 1;
+}

@@ -328,7 +328,8 @@ describe('Chat console UX & simplicity', () => {
     expect(prefill).toEqual([[5, 10]]);
   });
 
-  it('shows calm Ned Kelly 100M welcome state with 4 starters, quick pills, and no connect or try clutter', async () => {
+  it('shows calm Ned Kelly 100M welcome state with capability starters, default MCP seeding, inline Tools tray, and /tools command', async () => {
+    localStorage.clear();
     vi.stubGlobal(
       'fetch',
       vi.fn(async (input: RequestInfo | URL) => {
@@ -351,12 +352,28 @@ describe('Chat console UX & simplicity', () => {
     await waitFor(() => {
       expect(screen.getByRole('button', { name: 'Summarise this page' })).toBeTruthy();
     });
-    expect(screen.getByRole('button', { name: 'What tools do you have?' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Calculate 37 × 41 + 1901 with JS' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Introduce yourself in one sentence' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: /Tools · 3/ })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'What time is it right now?' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Check live Bitcoin & Ethereum USD prices' })).toBeTruthy();
+
+    const toolsBtn = screen.getByRole('button', { name: /Tools · 3/ });
+    expect(toolsBtn).toBeTruthy();
     expect(await screen.findByRole('button', { name: 'Thinking: On' })).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'try' })).toBeNull();
     expect(screen.queryByText(/Connect local or cloud/i)).toBeNull();
+
+    // Clicking Tools opens the inline Tools & MCP inspector tray with built-in tools & open presets
+    fireEvent.click(toolsBtn);
+    expect(screen.getByRole('dialog', { name: 'Active tools and MCP servers' })).toBeTruthy();
+    expect(screen.getByText('browser.read_page')).toBeTruthy();
+    expect(screen.getByText('Context7 Docs')).toBeTruthy();
+    expect(screen.getByText('CoinGecko')).toBeTruthy();
+
+    // Clicking /tools renders an instant deterministic Console tool inventory without invoking the model
+    fireEvent.click(screen.getByRole('button', { name: '/tools' }));
+    await waitFor(() => {
+      expect(screen.getAllByText(/Built-in Browser Tools \(3\)/).length).toBeGreaterThanOrEqual(1);
+    });
+    expect(screen.getAllByText(/Connected MCP Servers \(4 enabled\)/).length).toBeGreaterThanOrEqual(1);
   });
 });

@@ -98,7 +98,7 @@ export interface FlagshipAskOptions {
 /** serve_flagship.py's STOP: the marks that end a reply (never emitted, never fed back). */
 const STOP_MARKS = ['</answer>', '<end>', '<question>', '<eos>', '<bos>', '<tool_response>', '<tools>'];
 export const MAX_TOOL_ROUNDS = 8;
-const DEFAULT_SAMPLING: FlagshipSampling = { temperature: 0.7, top_p: 0.9, min_p: 0.05, repetition_penalty: 1.1 };
+const DEFAULT_SAMPLING: FlagshipSampling = { temperature: 0.4, top_p: 0.9, min_p: 0.05, repetition_penalty: 1.15 };
 
 /** Truncate oversized `<tool_response>` payloads so huge outputs never evict the user's question. */
 export function truncateToolResponse(raw: string, maxChars: number): string {
@@ -201,6 +201,16 @@ const stripAnswerTags = (s: string): string => s.replace(/<\/?answer>/g, '');
  * - the same n-gram of length 2..8 repeated >= 4 consecutive times.
  */
 export function hasDegenerateRepetition(generated: readonly number[]): boolean {
+  return degenerateRepetitionSpan(generated) > 0;
+}
+
+/**
+ * Returns the number of trailing degenerate repeated tokens when `generated` ends in:
+ * - the same single token repeated >= 6 consecutive times (returns 5, keeping 1 copy), OR
+ * - the same n-gram of length 2..8 repeated >= 4 consecutive times (returns `n * 3`, keeping 1 copy).
+ * Returns 0 when no degenerate repetition is detected.
+ */
+export function degenerateRepetitionSpan(generated: readonly number[]): number {
   const len = generated.length;
   if (len >= 6) {
     const last = generated[len - 1];
@@ -211,7 +221,7 @@ export function hasDegenerateRepetition(generated: readonly number[]): boolean {
         break;
       }
     }
-    if (same) return true;
+    if (same) return 5;
   }
   for (let n = 2; n <= 8; n++) {
     if (len < n * 4) continue;
@@ -226,9 +236,9 @@ export function hasDegenerateRepetition(generated: readonly number[]): boolean {
         }
       }
     }
-    if (repeated) return true;
+    if (repeated) return n * 3;
   }
-  return false;
+  return 0;
 }
 
 /** serve_flagship.py `Reader`: the drawn tokens into text, reasoning and tool calls. */
@@ -492,10 +502,11 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
   const toolCallsOut: ToolCall[] = [];
   let promptTokens = 0;
   let prefillReusedTokens = 0;
-  let finish: 'stop' | 'length' | 'tool_calls' = 'stop';
+  let finish: 'stop' | 'length' | 'tool_calls' | 'repeated' = 'stop';
   let lastPrompt = '';
   let drawn = 0;
   let reachedLength = false;
+  let repeatedBreak = false;
 
   for (let round = 0; round <= maxRounds; round++) {
     check();
@@ -510,7 +521,9 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
       prompt = renderPrompt(msgs, roundTools);
       pids = tok.encode(prompt);
     }
-    if (pids.length >= ctx - 8) throw new Error('this conversation is longer than the 100M’s 2,048-token context');
+    if (pids.length >= ctx - 8) {
+      throw new Error(`this conversation is longer than Ned Kelly 100M’s ${ctx.toLocaleString()}-token context`);
+    }
     lastPrompt = prompt;
     promptTokens = pids.length;
     const room = Math.min(Math.max(16, Math.round(opts.tokens)), ctx - pids.length);
@@ -571,8 +584,17 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
       }
       seen.push(next);
       generated.push(next);
-      if (hasDegenerateRepetition(generated)) {
+      const repSpan = degenerateRepetitionSpan(generated);
+      if (repSpan > 0) {
         roundStopped = true;
+        repeatedBreak = true;
+        // `next` has not been fed to `reader` yet, so `roundText` currently holds `repSpan - 1`
+        // already-emitted duplicate tokens at its tail; trim them cleanly.
+        const emittedDup = generated.slice(generated.length - repSpan, generated.length - 1);
+        const dupTail = stripAnswerTags(tok.decode(emittedDup));
+        if (dupTail && roundText.endsWith(dupTail)) {
+          roundText = roundText.slice(0, roundText.length - dupTail.length).trimEnd();
+        }
         break;
       }
       n += 1;
@@ -667,7 +689,7 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
       finish = 'tool_calls';
       continue;
     }
-    finish = reachedLength && !roundStopped ? 'length' : reader.calls.length ? 'tool_calls' : 'stop';
+    finish = repeatedBreak ? 'repeated' : reachedLength && !roundStopped ? 'length' : reader.calls.length ? 'tool_calls' : 'stop';
     break;
   }
 
@@ -702,7 +724,13 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
     seconds,
     tok_s: seconds > 0 ? roundTo(answerTokens / seconds, 1) : undefined,
     backend: bundle.backend ?? runtime.backend ?? 'cpu',
-    finish: finish === 'tool_calls' && opts.executeTool ? finish : finish === 'length' ? 'length' : 'stop',
+    finish: finish === 'tool_calls' && opts.executeTool
+      ? finish
+      : finish === 'repeated'
+        ? 'repeated'
+        : finish === 'length'
+          ? 'length'
+          : 'stop',
     rendered: lastPrompt,
   };
   return { answer, reasoning, step: opts.step ?? undefined, meta };

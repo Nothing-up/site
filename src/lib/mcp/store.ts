@@ -51,7 +51,8 @@ export const PREFS_DEFAULT: McpPrefs = {
   siteAgents: true, siteChanges: 'ask', richResults: true,
 };
 
-const SERVERS = 'thorp.chat.mcp.v1';
+export const MCP_SERVERS_STORAGE_KEY = 'thorp.chat.mcp.v1';
+const SERVERS = MCP_SERVERS_STORAGE_KEY;
 const AUTH = 'thorp.mcp.auth.v1';
 const PREFS = 'thorp.mcp.prefs.v1';
 export const MCP_EVENT = 'thorp:mcp';

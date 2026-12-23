@@ -71,6 +71,10 @@ export interface TemplatePrompt { default: string | null; takes: boolean; why: s
 // these; clear the box to read the template's own default instead.
 export const HOUSE_PROMPT =
   'You are a careful assistant. Answer the question directly, in plain English. If you are not sure, say so rather than guess.';
+export const NED_KELLY_SYSTEM_PROMPT =
+  'You are Ned Kelly 100M, a compact local Australian AI built by Nothing Up. Answer concisely in modern Australian English. Only call tools declared in <tools>; if no tool fits or you do not know a fact, say so plainly in one sentence instead of guessing.';
+export const NED_KELLY_WIRE_TEMPLATE =
+  '<tools>\n[...active browser & MCP tool schemas...]\n</tools>\n<system>{system}</system>\n<question>{question}</question>\n<answer><think>...</think><tool_call>{"name":"...","arguments":{}}</tool_call></answer><end>';
 export const PRESETS: Record<string, { text: string; why: string }> = {
   'smollm2-360m-instruct': {
     text: HOUSE_PROMPT,
@@ -80,17 +84,22 @@ export const PRESETS: Record<string, { text: string; why: string }> = {
     text: HOUSE_PROMPT,
     why: 'the house standard for the 0.8B; “clear” reads its template alone',
   },
+  'ned-kelly-100m': {
+    text: NED_KELLY_SYSTEM_PROMPT,
+    why: 'compact identity, tool-grounding and abstention guard for Ned Kelly 100M (~48 tokens)',
+  },
 };
 /** The preset a model starts on: its own named one, else the house standard (27 tokens in every tokeniser). */
-export const presetOf = (key: string): { text: string; why: string } =>
-  PRESETS[key] || { text: HOUSE_PROMPT, why: 'the house standard, 27 tokens' };
+export const presetOf = (key: string): { text: string; why: string } => {
+  if (/100m|ned.?kelly|flagship/i.test(key)) return PRESETS['ned-kelly-100m']!;
+  return PRESETS[key] || { text: HOUSE_PROMPT, why: 'the house standard, 27 tokens' };
+};
 
 // The sampler's four numbers (15 November, Justin: "add all those settings with healthy defaults in the chat
-// settings"): what a foreign ship's own weights are drawn with. A bare temperature is why Qwen3.5 0.8B answered
-// an essay question with "I mean" 300 times — nothing drew the tail in (top-p), dropped it (min-p) or penalised
-// the repetition. These defaults are the healthy ones; the console keeps the visitor's under one slot.
+// settings"): tuned for 100M stability — moderate temperature (0.40) and firmer repeat penalty (1.15) curb
+// hallucinations and loops without flattening voice. Visitors can still adjust or reset under Settings › Advanced.
 export interface Sampling { temperature: number; top_p: number; min_p: number; repetition_penalty: number }
-export const SAMPLING_DEFAULTS: Sampling = { temperature: 0.7, top_p: 0.9, min_p: 0.05, repetition_penalty: 1.1 };
+export const SAMPLING_DEFAULTS: Sampling = { temperature: 0.4, top_p: 0.9, min_p: 0.05, repetition_penalty: 1.15 };
 export const SAMPLING_SLOT = 'thorp.chat.sampling.v1';
 export const KNOBS: { key: keyof Sampling; label: string; min: number; max: number; step: number; why: string }[] = [
   { key: 'temperature', label: 'temperature', min: 0, max: 2, step: 0.05, why: 'how far from the likeliest next word it may wander: 0 is always the likeliest, 2 is nearly a random walk' },

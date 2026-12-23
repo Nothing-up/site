@@ -1091,3 +1091,323 @@
   .console .consolemsgacts,
   .console .consolesetadv > summary::before { transition: none; }
 }
+
+/* ---- 7. Welcome capability badges, slash commands & inline Tools/MCP tray - */
+
+.console .consolewelcome-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.console .consolewelcome-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--r-carve);
+  border: 1px solid color-mix(in srgb, var(--wood-edge) 95%, transparent);
+  background: color-mix(in srgb, var(--wood-2) 70%, transparent);
+  color: var(--sand);
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.console .consolewelcome-badge.is-preview {
+  border-color: color-mix(in srgb, var(--brass) 35%, transparent);
+  color: var(--brass-hi);
+  background: color-mix(in srgb, var(--brass) 7%, transparent);
+}
+
+.console .consolecomposer {
+  position: relative;
+}
+
+.console .consolechip.is-open {
+  border-color: var(--brass);
+  color: var(--brass-glow);
+  background: color-mix(in srgb, var(--brass) 13%, transparent);
+}
+
+.console .consolechip-caret {
+  font-size: 0.85em;
+  opacity: 0.8;
+}
+
+.console .consolechip-help {
+  margin-inline-start: auto;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-family: var(--mono);
+}
+
+.console .consoleslashmenu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 16px 4px;
+  padding: 5px;
+  border: 1px solid color-mix(in srgb, var(--brass) 35%, transparent);
+  border-radius: var(--r-carve);
+  background: color-mix(in srgb, var(--wood-2) 96%, var(--wood-black));
+  box-shadow: 0 -8px 24px color-mix(in srgb, var(--black) 48%, transparent);
+}
+
+.console .consoleslashitem {
+  appearance: none;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  width: 100%;
+  text-align: start;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: var(--r-carve);
+  background: transparent;
+  color: var(--parchment);
+  font-size: var(--fs-xs);
+  cursor: pointer;
+  transition: background var(--t-field) var(--ease-field);
+}
+
+.console .consoleslashitem:hover,
+.console .consoleslashitem:focus-visible {
+  background: color-mix(in srgb, var(--brass) 12%, transparent);
+}
+
+.console .consoleslashitem code {
+  color: var(--brass-hi);
+  font-family: var(--mono);
+  font-weight: var(--fw-semi);
+  min-width: 6.5ch;
+}
+
+.console .consoleslashitem span {
+  color: var(--sand);
+}
+
+.console .consoletoolstray {
+  margin: 0 16px 6px;
+  border: 1px solid color-mix(in srgb, var(--brass) 40%, transparent);
+  border-radius: var(--r-carve);
+  background: color-mix(in srgb, var(--wood-2) 96%, var(--wood-black));
+  box-shadow: 0 -14px 36px color-mix(in srgb, var(--black) 58%, transparent);
+  display: flex;
+  flex-direction: column;
+  max-height: min(46vh, 380px);
+  overflow: hidden;
+}
+
+.console .consoletoolstray-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--wood-edge);
+  background: var(--wood-black);
+}
+
+.console .consoletoolstray-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.console .consoletoolstray-title b {
+  color: var(--brass-hi);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.console .consoletoolstray-sub {
+  color: var(--sand-2);
+  font-size: var(--fs-2xs);
+}
+
+.console .consoletoolstray-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.console .consoletoolstray-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.console .consoletoolstray-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.console .consoletoolstray-sechead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--brass);
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.console .consoletoolstray-sechead-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: var(--fw-regular);
+}
+
+.console .consoletoolstray-count {
+  color: var(--sand-2);
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: var(--fw-regular);
+}
+
+.console .consoletoolstray-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 7px;
+}
+
+.console .consoletoolcard {
+  padding: 8px 9px;
+  border: 1px solid var(--wood-edge);
+  border-radius: var(--r-carve);
+  background: var(--wood-black);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.console .consoletoolcard-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.console .consoletoolcard-top code {
+  color: var(--cream-4);
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
+}
+
+.console .consoletoolcard-try {
+  appearance: none;
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--brass) 35%, transparent);
+  border-radius: var(--r-carve);
+  color: var(--brass-hi);
+  font-size: var(--fs-2xs);
+  padding: 1px 6px;
+  cursor: pointer;
+}
+
+.console .consoletoolcard-try:hover:not(:disabled),
+.console .consoletoolcard-try:focus-visible:not(:disabled) {
+  border-color: var(--brass);
+  background: color-mix(in srgb, var(--brass) 10%, transparent);
+}
+
+.console .consoletoolcard-try:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.console .consoletoolcard-desc {
+  margin: 0;
+  color: var(--sand-dim);
+  font-size: var(--fs-2xs);
+  line-height: 1.4;
+}
+
+.console .consoletoolstray-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.console .consolemcprow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 9px;
+  border: 1px solid var(--wood-edge);
+  border-radius: var(--r-carve);
+  background: color-mix(in srgb, var(--wood-black) 82%, transparent);
+}
+
+.console .consolemcprow.is-on {
+  border-color: color-mix(in srgb, var(--brass) 30%, var(--wood-edge));
+}
+
+.console .consolemcprow-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.console .consolemcprow-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: var(--fs-xs);
+  color: var(--parchment);
+}
+
+.console .consolemcprow-title code {
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
+  color: var(--sand-2);
+}
+
+.console .consolemcprow-tag {
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0 5px;
+  border-radius: var(--r-carve);
+  border: 1px solid color-mix(in srgb, var(--brass) 30%, transparent);
+  color: var(--brass-hi);
+}
+
+.console .consolemcprow-status {
+  font-size: var(--fs-2xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--sand-2);
+}
+
+.console .consolemcprow-status.is-ok { color: var(--green-5); }
+.console .consolemcprow-status.is-warn { color: var(--copper); }
+
+.console .consolemcprow-desc {
+  color: var(--sand-dim);
+  font-size: var(--fs-2xs);
+  line-height: 1.35;
+}
+
+@media (max-width: 640px) {
+  .console .consoletoolstray,
+  .console .consoleslashmenu {
+    margin-inline: 10px;
+  }
+}

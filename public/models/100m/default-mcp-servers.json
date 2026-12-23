@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "description": "Canonical default open no-login MCP server pack for Ned Kelly 100M (shared across nothingup.org and the Hugging Face Space).",
+  "topK": 8,
+  "defaultEnabled": [
+    "context7",
+    "deepwiki",
+    "coingecko",
+    "huggingface"
+  ],
+  "servers": [
+    {
+      "name": "context7",
+      "title": "Context7 Docs",
+      "url": "https://mcp.context7.com/mcp",
+      "category": "docs",
+      "defaultEnabled": true,
+      "policy": "reads",
+      "description": "Up-to-date library and framework documentation with runnable code examples."
+    },
+    {
+      "name": "deepwiki",
+      "title": "DeepWiki",
+      "url": "https://mcp.deepwiki.com/mcp",
+      "category": "code",
+      "defaultEnabled": true,
+      "policy": "reads",
+      "description": "Structured architecture Q&A over public GitHub repositories."
+    },
+    {
+      "name": "coingecko",
+      "title": "CoinGecko",
+      "url": "https://mcp.api.coingecko.com/mcp",
+      "category": "market",
+      "defaultEnabled": true,
+      "policy": "reads",
+      "description": "Live cryptocurrency prices, market caps, and historical market data."
+    },
+    {
+      "name": "huggingface",
+      "title": "Hugging Face",
+      "url": "https://huggingface.co/mcp",
+      "category": "models",
+      "defaultEnabled": true,
+      "policy": "reads",
+      "description": "Search open models, datasets, Spaces, and research papers on the Hub."
+    },
+    {
+      "name": "cloudflare",
+      "title": "Cloudflare Docs",
+      "url": "https://docs.mcp.cloudflare.com/mcp",
+      "category": "docs",
+      "defaultEnabled": false,
+      "policy": "reads",
+      "description": "Workers, R2, D1, Pages, and networking documentation search."
+    },
+    {
+      "name": "mslearn",
+      "title": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/api/mcp",
+      "category": "docs",
+      "defaultEnabled": false,
+      "policy": "reads",
+      "description": "Official Azure, .NET, TypeScript, and Windows technical documentation."
+    },
+    {
+      "name": "astro",
+      "title": "Astro Docs",
+      "url": "https://mcp.docs.astro.build/mcp",
+      "category": "docs",
+      "defaultEnabled": false,
+      "policy": "reads",
+      "description": "Official Astro framework docs, routing guides, and integration references."
+    },
+    {
+      "name": "firecrawl",
+      "title": "Firecrawl",
+      "url": "https://mcp.firecrawl.dev/v2/mcp",
+      "category": "web",
+      "defaultEnabled": false,
+      "policy": "reads",
+      "description": "Open web search and markdown extraction endpoints."
+    }
+  ]
+}

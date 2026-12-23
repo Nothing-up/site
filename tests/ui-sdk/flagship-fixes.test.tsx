@@ -191,10 +191,10 @@ describe('Workstream C: token budget, repetition breaker, tag stripping, and bac
       sampling: { temperature: 0, repetition_penalty: 1 },
     });
 
-    // Stopped at the 6th repeated token instead of burning 200 tokens
+    // Stopped at the 6th repeated token instead of burning 200 tokens, and trimmed the repeated tail
     expect(getDecodeSteps()).toBeLessThan(10);
-    expect(reply.answer!.length).toBeLessThan(10);
-    expect(reply.meta?.finish).toBe('stop');
+    expect(reply.answer).toBe('x');
+    expect(reply.meta?.finish).toBe('repeated');
     expect(reply.meta?.backend).toBe('cpu');
   });
 
@@ -207,8 +207,8 @@ describe('Workstream C: token budget, repetition breaker, tag stripping, and bac
     });
 
     expect(getDecodeSteps()).toBeLessThan(35);
-    expect(reply.answer!.length).toBeLessThan(35);
-    expect(reply.meta?.finish).toBe('stop');
+    expect(reply.answer).toBe('flight');
+    expect(reply.meta?.finish).toBe('repeated');
   });
 
   it('strips leaked <answer> and </answer> markers in Reader', () => {

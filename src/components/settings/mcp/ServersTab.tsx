@@ -2,8 +2,28 @@
 // them in the MCP Registry, sharing for training, and how tools are offered to a model.
 import { useEffect, useRef, useState } from 'react';
 import {
-  addMcpServer, authOf, cleanUrl, loadMcpServers, mcpStatus, nameOf, permOf, removeMcpServer, savePrefs, searchRegistry,
-  setAuth, setMcpEnabled, signIn, loadRuns, type McpServer, type McpStatus, type Policy, type RegistryEntry,
+  DEFAULT_PUBLIC_MCP_SERVERS,
+  OPEN_PUBLIC_MCP_SERVERS,
+  addMcpServer,
+  authOf,
+  cleanUrl,
+  ensureDefaultMcpServers,
+  installOpenPublicServers,
+  loadMcpServers,
+  mcpStatus,
+  nameOf,
+  permOf,
+  removeMcpServer,
+  savePrefs,
+  searchRegistry,
+  setAuth,
+  setMcpEnabled,
+  signIn,
+  loadRuns,
+  type McpServer,
+  type McpStatus,
+  type Policy,
+  type RegistryEntry,
 } from '@/lib/mcp';
 import { btnCls, cardCls, checkCls, confirmDialog, fieldCls, pillCls, selectCls, tableCls } from '@/lib/ui';
 import { goMcp, hostOf, useMcpServers } from './useMcp';
@@ -36,12 +56,30 @@ function SignInCell({ s, st, onDone }: { s: McpServer; st?: McpStatus; onDone: (
 }
 
 function YourServers() {
+  useEffect(() => { ensureDefaultMcpServers(); }, []);
   const { servers, status, recheck } = useMcpServers();
+  const missingPresets = OPEN_PUBLIC_MCP_SERVERS.filter((p) => !servers.some((s) => s.url === p.url)).length;
   if (!servers.length) {
     return (
       <section className={cardCls(false, 'panel')}>
         <h2>Your servers</h2>
-        <p className="s">None yet. Add one below by its address, or find one in the registry.</p>
+        <p className="s">None yet. Add one below by its address, install the open no-login defaults, or find one in the registry.</p>
+        <div className="mt" style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <button
+            type="button"
+            className={btnCls('default')}
+            onClick={() => {
+              for (const p of DEFAULT_PUBLIC_MCP_SERVERS) {
+                try { addMcpServer(p.url, { name: p.name, policy: 'reads' }); } catch { /* exists */ }
+              }
+            }}
+          >
+            Restore {DEFAULT_PUBLIC_MCP_SERVERS.length} default MCP servers
+          </button>
+          <button type="button" className={btnCls()} onClick={() => installOpenPublicServers()}>
+            Install all {OPEN_PUBLIC_MCP_SERVERS.length} open presets
+          </button>
+        </div>
       </section>
     );
   }
@@ -56,6 +94,16 @@ function YourServers() {
           {servers.length} server{servers.length === 1 ? '' : 's'} · {on.length} on · {on.reduce((a, s) => a + offered(s), 0)} tools offered
           {needSignIn ? ` · ${needSignIn} need${needSignIn === 1 ? 's' : ''} sign-in` : ''}
         </span>
+        {missingPresets > 0 ? (
+          <button
+            type="button"
+            className={btnCls()}
+            style={{ marginInlineStart: 'auto' }}
+            onClick={() => installOpenPublicServers()}
+          >
+            + Add {missingPresets} more open preset{missingPresets === 1 ? '' : 's'}
+          </button>
+        ) : null}
       </h2>
       <div style={{ overflowX: 'auto' }}>
         <table className={tableCls.table} style={{ minWidth: 860 }}>

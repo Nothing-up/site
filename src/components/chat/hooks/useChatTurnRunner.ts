@@ -8,7 +8,18 @@ import {
 } from '@/lib/providers';
 import { applyArrangement, pageCards, resetArrangement, type Arrangement } from '@/lib/pageCards';
 import { isPageTool, PAGE_TIERS, PAGE_TOOLS, runPageTool } from '@/lib/consoleAgent';
-import { MCP_EVENT, loadMcpServers, mcpExecutor, mcpStatus, permOf, tiersOf, toolsFor, type McpServer, type McpStatus } from '@/lib/mcp';
+import {
+  MCP_EVENT,
+  ensureDefaultMcpServers,
+  loadMcpServers,
+  mcpExecutor,
+  mcpStatus,
+  permOf,
+  tiersOf,
+  toolsFor,
+  type McpServer,
+  type McpStatus,
+} from '@/lib/mcp';
 import {
   NEEDS_LOGIN,
   activePageSnapshot,
@@ -99,13 +110,27 @@ export function useChatTurnRunner(opts: UseChatTurnRunnerOptions) {
   // Active MCP tool count for the quiet composer `Tools · N` pill.
   const [mcpServers, setMcpServers] = useState<McpServer[]>([]);
   const [mcpStatuses, setMcpStatuses] = useState<Record<string, McpStatus>>({});
+  const [activeBackend, setActiveBackend] = useState<'webgpu' | 'cpu' | null>(null);
+  const refreshMcp = (refresh = false): void => {
+    const list = loadMcpServers();
+    setMcpServers(list);
+    for (const s of list) {
+      if (!s.enabled && !refresh) continue;
+      if (refresh) {
+        setMcpStatuses((st) => ({ ...st, [s.url]: { state: 'loading', tools: st[s.url]?.tools ?? [] } }));
+      }
+      void mcpStatus(s, refresh).then((r) => setMcpStatuses((st) => ({ ...st, [s.url]: r }))).catch(() => {});
+    }
+  };
   useEffect(() => {
     if (!open) return;
+    ensureDefaultMcpServers();
     const read = (): void => {
       const list = loadMcpServers();
       setMcpServers(list);
       for (const s of list) {
         if (!s.enabled) continue;
+        setMcpStatuses((st) => (st[s.url] ? st : { ...st, [s.url]: { state: 'loading', tools: [] } }));
         void mcpStatus(s).then((r) => setMcpStatuses((st) => ({ ...st, [s.url]: r }))).catch(() => {});
       }
     };
@@ -326,6 +351,11 @@ export function useChatTurnRunner(opts: UseChatTurnRunnerOptions) {
           const runMcp = mcpExecutor(mcpTools);
           const kit = browserToolkit({ page, now: Date.now(), cards: cardsHere });
           const defs = useTools ? [...kit.tools, ...toolDefsFromSchemas(mcpTools.map((t) => t.schema))] : [];
+          const baseSys = promptable ? system.trim() : '';
+          const toolHint = defs.length
+            ? `Active tools (${defs.length}): ${defs.map((t) => t.name).join(', ')}.`
+            : 'No tools are enabled for this turn.';
+          const flagshipSystem = [baseSys, toolHint].filter(Boolean).join('\n');
           let clearedProgress = false;
           const clearProgressOnce = () => {
             if (!clearedProgress) {
@@ -339,6 +369,7 @@ export function useChatTurnRunner(opts: UseChatTurnRunnerOptions) {
             sampling: { temperature: sampling.temperature, top_p: sampling.top_p, min_p: sampling.min_p, repetition_penalty: sampling.repetition_penalty },
             thinking: thinkingToggle ? think : null,
             thinkTokens: thinkCapNow,
+            system: flagshipSystem || undefined,
             tools: defs,
             tiers: mcp ? tiersOf(mcp) : undefined,
             executeTool: async (name, args) => {
@@ -459,6 +490,9 @@ export function useChatTurnRunner(opts: UseChatTurnRunnerOptions) {
       if (d.error) setErr(String(d.error));
       else {
         setLastReply(d);
+        if (d.meta?.backend === 'webgpu' || d.meta?.backend === 'cpu') {
+          setActiveBackend(d.meta.backend);
+        }
         for (const tc of (d.meta?.tool_calls || []) as ToolCall[]) {
           if (tc.name === 'browser.game' && tc.result?.game) setActiveGame(tc.result.game as DrakeGameConfig);
         }
@@ -521,6 +555,11 @@ export function useChatTurnRunner(opts: UseChatTurnRunnerOptions) {
     pendingGateRef,
     stopper,
     totalToolCount,
+    activeMcpToolCount,
+    mcpServers,
+    mcpStatuses,
+    refreshMcp,
+    activeBackend,
     send,
     sendRef,
     stop,

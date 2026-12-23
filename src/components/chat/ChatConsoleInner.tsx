@@ -10,6 +10,14 @@ import type { DrakeGameConfig } from '@/lib/drakeEngine';
 import { Tip } from '@/components/ui/tooltip';
 import { ChatCabinetSidebar } from './ChatCabinetSidebar';
 import { ChatSettingsDrawer } from './ChatSettingsDrawer';
+import { ToolsInspectorPopover } from './ToolsInspectorPopover';
+import {
+  buildHelpMarkdown,
+  buildToolsReportMarkdown,
+  formatThreadMarkdown,
+  matchingSlashCommands,
+  parseSlashCommand,
+} from '@/lib/chatCommands';
 import RichText from '@/lib/richtext';
 import { PUBLIC_EDITION } from '@/lib/providers';
 import {
@@ -23,6 +31,7 @@ import { useShortcut, useShortcutHint } from '@ui-sdk/react/shortcuts';
 import { Menu, MenuContent, MenuItem, MenuTrigger } from '@ui-sdk/react/menu';
 import { createScrollAreaController, ScrollArea, ScrollAreaContent, ScrollAreaScrollToEnd, ScrollAreaViewport } from '@ui-sdk/react/scroll-area';
 import {
+  NED_KELLY_WIRE_TEMPLATE,
   NEEDS_LOGIN,
   NONE,
   anyOpen,
@@ -51,11 +60,10 @@ export { SAMPLING_DEFAULTS, type Sampling } from '@/lib/chatConsoleModel';
 
 const DrakeGameTheatre = lazy(() => import('../DrakeGameFrame').then((m) => ({ default: m.DrakeGameTheatre })));
 
-const STARTER_PROMPTS = [
+const BASE_STARTER_PROMPTS = [
   'Summarise this page',
-  'What tools do you have?',
   'Calculate 37 × 41 + 1901 with JS',
-  'Introduce yourself in one sentence',
+  'What time is it right now?',
 ] as const;
 
 export interface ChatConsoleInnerProps { initialOpen?: boolean; initialEvents?: Event[] }
@@ -122,6 +130,7 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
   useEffect(() => { threadRef.current = threadId; }, [threadId]);
   const wantThread = useRef('');
   const [menuOpen, setMenuOpen] = useState(false);
+  const [toolsTrayOpen, setToolsTrayOpen] = useState(false);
   const [saveMsg, setSaveMsg] = useState('');
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => { setHydrated(true); }, []);
@@ -170,7 +179,9 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
   const [newBelow, setNewBelow] = useState(false);
   const toEnd = (smooth = false): void => {
     setNewBelow(false);
-    scroller.scrollToEnd({ behavior: smooth ? 'smooth' : 'instant' });
+    try {
+      scroller.scrollToEnd({ behavior: smooth ? 'smooth' : 'instant' });
+    } catch { /* jsdom has no Element.scrollTo */ }
   };
 
   const resetTranscriptRef = useRef<() => void>(() => {});
@@ -185,12 +196,14 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
   const thinkCapNow = thinkCap > 0 ? Math.max(1, Math.min(thinkCap, Math.floor(tokens / 2))) : 0;
 
   const systemKey = chosen ? convoKeyOf(chosen) : '';
+  const isFlagshipBrowser = Boolean((chosen?.facts as { gdn?: string } | null | undefined)?.gdn) || PUBLIC_EDITION;
   const promptable =
     !!chosen &&
-    chosen.kind === 'foreign' &&
-    (chosen.via ? true : chosen.facts?.chat_template === false ? false : (tpl?.takes ?? true));
+    (isFlagshipBrowser || Boolean(chosen.via)
+      ? true
+      : chosen.kind === 'foreign' && (chosen.facts?.chat_template === false ? false : (tpl?.takes ?? true)));
   const savedSystem = systemKey && systemKey in systems ? systems[systemKey] : undefined;
-  const preset = chosen && chosen.kind === 'foreign' && !chosen.via ? presetOf(String(chosen.model || '')) : null;
+  const preset = chosen && !chosen.via ? presetOf(String(chosen.model || chosen.ship_key || chosen.name || '')) : null;
   const system = savedSystem !== undefined ? savedSystem : promptable && preset ? preset.text : '';
   const systemSource = savedSystem === undefined ? 'preset' : savedSystem === '' ? 'cleared' : 'yours';
   const setSystem = (text: string): void => {
@@ -265,8 +278,53 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
   const {
     busy, busyRef, err, live, loadProgress, liveSince, liveElapsedSec, liveTokS,
     progressPct, progressLabel, lastReq, lastReply, trustActing, setTrustActing,
-    pendingGate, pendingGateRef, stopper, totalToolCount, send, sendRef, stop, clearTurnState,
+    pendingGate, pendingGateRef, stopper, totalToolCount, activeMcpToolCount,
+    mcpServers, mcpStatuses, refreshMcp, activeBackend, send, sendRef, stop, clearTurnState,
   } = runner;
+
+  const enabledMcpNames = new Set(mcpServers.filter((s) => s.enabled).map((s) => s.name));
+  const starterPrompts: string[] = [
+    ...BASE_STARTER_PROMPTS,
+    enabledMcpNames.has('coingecko')
+      ? 'Check live Bitcoin & Ethereum USD prices'
+      : enabledMcpNames.has('deepwiki')
+        ? 'How does withastro/astro implement server islands?'
+        : 'Introduce yourself in one sentence',
+  ];
+
+  const slashMatches = matchingSlashCommands(input);
+
+  const handleSubmit = (raw?: string, cut?: number): void => {
+    const q = (raw ?? input).trim();
+    if (!q || busy) return;
+    const cmd = parseSlashCommand(q);
+    if (cmd) {
+      if (raw === undefined) setInput('');
+      setEditing(null);
+      if (cmd.kind === 'mcp') {
+        setToolsTrayOpen(true);
+        return;
+      }
+      if (cmd.kind === 'new') {
+        startNewChat();
+        return;
+      }
+      const report = cmd.kind === 'tools'
+        ? buildToolsReportMarkdown({ toolsOn: toolsOk && useTools, mcpServers, mcpStatuses })
+        : buildHelpMarkdown();
+      const next: Say[] = [
+        ...said.current,
+        { role: 'you', text: q },
+        { role: 'thorp', text: report, model: 'Console' },
+      ];
+      said.current = next;
+      setSays(next);
+      persist(next);
+      toEnd();
+      return;
+    }
+    void send(raw, cut);
+  };
 
   const startNewChat = (): void => {
     said.current = [];
@@ -385,6 +443,7 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
   const jHint = useShortcutHint('mod+j');
   const J = jHint.text || '⌘J';
   useShortcut(open ? 'escape' : null, () => {
+    if (toolsTrayOpen) { setToolsTrayOpen(false); return; }
     if (pendingGateRef.current) { pendingGateRef.current.resolve(false); return; }
     if (stopper.current) { stop(); return; }
     closeAll();
@@ -463,10 +522,16 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
   const onComposerKey = (e: React.KeyboardEvent<HTMLTextAreaElement>): void => {
     if (e.nativeEvent.isComposing) return;
     const el = e.currentTarget;
-    if (e.key === 'Escape' && (busy || editing != null)) {
+    if (e.key === 'Tab' && slashMatches.length > 0) {
+      e.preventDefault();
+      setInput(slashMatches[0]!.command);
+      return;
+    }
+    if (e.key === 'Escape' && (toolsTrayOpen || busy || editing != null)) {
       e.preventDefault();
       e.stopPropagation();
-      if (busy) stop();
+      if (toolsTrayOpen) setToolsTrayOpen(false);
+      else if (busy) stop();
       else cancelEdit();
     } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
       const mine = said.current.filter((x) => x.role === 'you').map((x) => x.text);
@@ -601,7 +666,11 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
               <span className="consoleidentity" title={dotWhy}>
                 <i className={`cdot ${dot}`} aria-hidden="true" />
                 <span className="consoleidentity-name">{FLAGSHIP_MODEL_NAME}</span>
-                {usingLocalServer ? <span className="consoleidentity-tag">local</span> : null}
+                {usingLocalServer
+                  ? <span className="consoleidentity-tag">local</span>
+                  : activeBackend
+                    ? <span className="consoleidentity-tag">{activeBackend === 'webgpu' ? 'WebGPU' : 'CPU'}</span>
+                    : null}
                 {step ? <span className="consoleidentity-tag">step {step}</span> : null}
               </span>
               <span className="consoleheadgap" aria-hidden="true" />
@@ -642,6 +711,23 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
                   >
                     <span className="consolemenuname">{hereThread?.saved ? 'Unstar chat' : 'Star chat'}</span>
                   </MenuItem>
+                  {says.length > 0 ? (
+                    <MenuItem
+                      value="export-md"
+                      className="consolemenuitem"
+                      onSelect={() => {
+                        const md = formatThreadMarkdown(says, hereTitle);
+                        if (navigator.clipboard?.writeText) {
+                          void navigator.clipboard.writeText(md).then(
+                            () => setSaveMsg('Copied Markdown'),
+                            () => setSaveMsg('Could not copy'),
+                          );
+                        }
+                      }}
+                    >
+                      <span className="consolemenuname">Copy chat as Markdown</span>
+                    </MenuItem>
+                  ) : null}
                   {says.length > 2 ? (
                     <MenuItem value="fold" className="consolemenuitem" onSelect={foldAll}>
                       <span className="consolemenuname">{folded.size ? 'Open all turns' : 'Fold all turns'}</span>
@@ -733,20 +819,36 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
                           <circle cx="16" cy="16" r="2" fill="var(--wood-black)" />
                         </svg>
                         <h2 className="consolewelcome-title">{FLAGSHIP_MODEL_NAME}</h2>
+                        <div className="consolewelcome-badges" aria-label="Model capabilities">
+                          <span className="consolewelcome-badge">
+                            {usingLocalServer ? 'Local server' : activeBackend === 'webgpu' ? 'WebGPU' : activeBackend === 'cpu' ? 'CPU' : 'In-browser Q4'}
+                          </span>
+                          {contextWindow ? (
+                            <span className="consolewelcome-badge">{Math.round(contextWindow / 1000)}K ctx</span>
+                          ) : null}
+                          {toolsOk && useTools ? (
+                            <span className="consolewelcome-badge">
+                              {totalToolCount} tool{totalToolCount === 1 ? '' : 's'} · {mcpServers.filter((s) => s.enabled).length} MCP
+                            </span>
+                          ) : null}
+                          <span className="consolewelcome-badge is-preview" title="Charter v12 Stage 6 SimPO v7 Early Preview; Stage 7 Dr.GRPO RLVR is currently training">
+                            Stage 6 Preview
+                          </span>
+                        </div>
                         <p className="consolewelcome-copy">
                           {usingLocalServer
-                            ? 'Running locally on your machine — it can read this page, run short scripts, and call active MCP tools.'
-                            : 'Runs privately in your browser — it can read this page, run short scripts, and call active MCP tools.'}
+                            ? 'Running locally on your machine — reads this page, runs sandboxed JS, and calls active MCP servers.'
+                            : 'Runs privately in your browser (~74 MB cached locally) — reads this page, runs sandboxed JS, and calls active MCP servers.'}
                         </p>
                         {modelsErr && !chosen ? <p className="consolewarn">Could not load model card: {modelsErr}</p> : null}
                         <div className="consolewelcome-chips">
-                          {STARTER_PROMPTS.map((prompt) => (
+                          {starterPrompts.map((prompt) => (
                             <button
                               key={prompt}
                               type="button"
                               className="consolewelcome-chip"
                               disabled={busy || !chosen}
-                              onClick={() => void send(prompt)}
+                              onClick={() => handleSubmit(prompt)}
                             >
                               {prompt}
                             </button>
@@ -879,7 +981,33 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
             ) : null}
 
             <div className="consolecomposer">
-              <form className="consoleinput" onSubmit={(e) => { e.preventDefault(); void send(undefined, editing ?? undefined); }}>
+              <ToolsInspectorPopover
+                open={toolsTrayOpen}
+                onClose={() => setToolsTrayOpen(false)}
+                toolsOk={toolsOk}
+                useTools={useTools}
+                setUseTools={setUseTools}
+                mcpServers={mcpServers}
+                mcpStatuses={mcpStatuses}
+                onRefreshMcp={refreshMcp}
+                onTryPrompt={(p) => handleSubmit(p)}
+              />
+              {slashMatches.length > 0 ? (
+                <div className="consoleslashmenu" role="listbox" aria-label="Console commands">
+                  {slashMatches.map((item) => (
+                    <button
+                      key={item.command}
+                      type="button"
+                      className="consoleslashitem"
+                      onClick={() => handleSubmit(item.command)}
+                    >
+                      <code>{item.command}</code>
+                      <span>{item.description}</span>
+                    </button>
+                  ))}
+                </div>
+              ) : null}
+              <form className="consoleinput" onSubmit={(e) => { e.preventDefault(); handleSubmit(undefined, editing ?? undefined); }}>
                 <Textarea
                   ref={field}
                   rows={1}
@@ -888,9 +1016,9 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
                   value={input}
                   onValueChange={(v) => { setInput(v); recall.current = null; }}
                   onKeyDown={onComposerKey}
-                  placeholder={chosen ? `Ask ${FLAGSHIP_MODEL_NAME}…` : 'Loading Ned Kelly 100M…'}
+                  placeholder={chosen ? `Ask ${FLAGSHIP_MODEL_NAME}… or type /tools` : 'Loading Ned Kelly 100M…'}
                   aria-label="your question"
-                  title="Enter sends · Shift+Enter for a new line · ↑ recalls your last question · Esc stops"
+                  title="Enter sends · Shift+Enter for a new line · /tools inspects tools · ↑ recalls last question · Esc stops"
                   disabled={!chosen}
                 />
                 {busy ? (
@@ -915,14 +1043,28 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
                 ) : null}
                 <button
                   type="button"
-                  className={`consolechip${toolsOk && useTools ? ' on' : ''}`}
-                  aria-pressed={toolsOk && useTools}
+                  data-tools-trigger=""
+                  className={`consolechip${toolsOk && useTools ? ' on' : ''}${toolsTrayOpen ? ' is-open' : ''}`}
+                  aria-expanded={toolsTrayOpen}
                   disabled={!toolsOk}
-                  onClick={() => setUseTools((v) => !v)}
-                  title={toolsOk ? 'Toggle page tools and active MCP tools' : 'Tools are unavailable'}
+                  onClick={() => setToolsTrayOpen((v) => !v)}
+                  title={toolsOk ? 'Inspect active browser tools and toggle MCP servers' : 'Tools are unavailable'}
                 >
                   {toolsOk && useTools ? `Tools · ${totalToolCount}` : 'Tools: Off'}
+                  <span aria-hidden="true" className="consolechip-caret">{toolsTrayOpen ? '▴' : '▾'}</span>
                 </button>
+                {toolsOk && useTools && mcpServers.some((s) => s.enabled) ? (
+                  <button
+                    type="button"
+                    data-tools-trigger=""
+                    className="consolechip"
+                    onClick={() => setToolsTrayOpen((v) => !v)}
+                    title="Toggle open MCP servers"
+                  >
+                    MCP · {mcpServers.filter((s) => s.enabled).length}
+                    {activeMcpToolCount > 0 ? ` (${activeMcpToolCount})` : ''}
+                  </button>
+                ) : null}
                 {toolsOk ? (
                   <a
                     href="/settings/mcp"
@@ -930,6 +1072,12 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
                     title="Manage MCP servers in Settings"
                   >Manage MCP ↗</a>
                 ) : null}
+                <button
+                  type="button"
+                  className="consolechip-link consolechip-help"
+                  onClick={() => handleSubmit('/tools')}
+                  title="Show active tools and commands (/tools)"
+                >/tools</button>
               </div>
             </div>
           </section>
@@ -976,7 +1124,11 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
             setDebug={setDebug}
             promptRaw={promptRaw}
             setPromptRaw={setPromptRaw}
-            tpl={tpl}
+            tpl={tpl ?? (isFlagshipBrowser ? {
+              default: NED_KELLY_WIRE_TEMPLATE,
+              takes: true,
+              why: 'Ned Kelly 100M reads <tools>, <system>, and <question> turns natively',
+            } : null)}
             last={last}
             promptable={promptable}
             system={system}
