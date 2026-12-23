@@ -7,11 +7,11 @@
  "params": 103100000,
  "available": true,
  "bundle": "/models/100m/",
- "bundleMb": 97,
+ "bundleMb": 68,
  "run": {
   "run": "100m@c12-s7-flagship-c12-s7-rlvr-v6-all10-fp16emb-s42",
   "run_id": "c300aab138409b8d7fe0042e81e58904891b998a",
-  "step": "step-1228"
+  "step": "step-1625"
  },
  "runs": [
   "100m@c12-s7-flagship-c12-s7-rlvr-v6-all10-fp16emb-s42"
@@ -47,10 +47,10 @@
    "</tools>"
   ],
   "train_tokens": 65065000000,
-  "total_steps": 1228,
+  "total_steps": 1625,
   "tuning": "instruct",
-  "train_on": "Charter v12 Flagship (64.8B base+midtrain+8K cooldown + FP16-emb INT4-g64 QAT + SFT v8 + Balanced Polish v8 + SimPO v7 + Dr.GRPO RLVR v6 All-10 @ step-1228; sealed passport 8afd5229820d, 16.77M docs, 0 provenance holes)",
-  "step": "step-1228 (65B Charter v12 Stage 7 RLVR Flagship)",
+  "train_on": "Charter v12 Flagship (64.8B base+midtrain+8K cooldown + FP16-emb INT4-g64 QAT + SFT v8 + Balanced Polish v8 + SimPO v7 + Dr.GRPO RLVR v6 All-10 @ step-1625; sealed passport 8afd5229820d, 16.77M docs, 0 provenance holes)",
+  "step": "step-1625 (65B Charter v12 Stage 7 RLVR Flagship, 67.7 MB f16-scale Q4)",
   "gdn": "nothingup-gdn-q4-v1",
   "thinking": {
    "mode": "toggle",

@@ -1,7 +1,7 @@
 /**
  * The 100M flagship's in-browser Q4 bundle, loaded once a page: manifest.json + weights.bin (export_webgpu_q4)
- * and the tokenizer.json the engine's tokeniser_bpe.py uses. One fetch of ~97 MB cached in Browser CacheStorage
- * (`nothingup-flagship-v1`) so repeat visits load offline instantaneously, with automatic WebGPU runtime selection.
+ * and the tokenizer.json the engine's tokeniser_bpe.py uses. One fetch of ~68 MB cached in Browser CacheStorage
+ * (`nothingup-flagship-v6`) so repeat visits load offline instantaneously, with automatic WebGPU runtime selection.
  */
 
 import {
@@ -9,9 +9,15 @@ import {
   createNothingUpGDNRuntime,
   type GDNBundleManifest,
 } from '@nothingup/factory-ui/lib/runtime/gdn/gdn_runtime';
+import {
+  NothingUpGDNF16CPU,
+  createNothingUpGDNF16Runtime,
+  manifestUsesF16Scales,
+  type GDNBundleManifestExt,
+} from './gdnF16Runtime';
 import { ByteBpe, type ByteBpeJson } from './bytebpe';
 
-export const FLAGSHIP_CACHE_NAME = 'nothingup-flagship-v5';
+export const FLAGSHIP_CACHE_NAME = 'nothingup-flagship-v6';
 
 export interface FlagshipStepOptions {
   skipLogits?: boolean;
@@ -27,9 +33,9 @@ export interface FlagshipRuntime {
 }
 
 export interface FlagshipBundle {
-  manifest: GDNBundleManifest;
+  manifest: GDNBundleManifestExt;
   tok: ByteBpe;
-  cpu: NothingUpGDNCPU;
+  cpu: NothingUpGDNCPU | NothingUpGDNF16CPU;
   runtime?: FlagshipRuntime;
   backend?: 'webgpu' | 'cpu';
 }
@@ -90,7 +96,7 @@ async function readWithProgress(
   });
 }
 
-/** Fetch a bundle asset through Browser CacheStorage (`nothingup-flagship-v5`), falling back cleanly when unavailable. */
+/** Fetch a bundle asset through Browser CacheStorage (`nothingup-flagship-v6`), falling back cleanly when unavailable. */
 export async function cachedFetch(
   url: string,
   onProgress?: (progress: FlagshipLoadProgress) => void,
@@ -146,17 +152,22 @@ export function loadFlagshipOnce(bundle = '/models/100m/', opts?: LoadFlagshipOp
   };
 
   p = Promise.all([
-    cachedFetch(`${base}manifest.json`).then((r) => r.json() as Promise<GDNBundleManifest>),
+    cachedFetch(`${base}manifest.json`).then((r) => r.json() as Promise<GDNBundleManifestExt>),
     cachedFetch(`${base}tokenizer.json`).then((r) => r.json() as Promise<ByteBpeJson>),
     cachedFetch(`${base}weights.bin`, emitProgress).then((r) => r.arrayBuffer()),
   ]).then(async ([manifest, tokJson, buffer]) => {
     emitProgress({ phase: 'init', loaded: 0, total: 1 });
-    const cpu = new NothingUpGDNCPU(manifest, buffer);
+    const useF16 = manifestUsesF16Scales(manifest);
+    const cpu: NothingUpGDNCPU | NothingUpGDNF16CPU = useF16
+      ? new NothingUpGDNF16CPU(manifest, buffer)
+      : new NothingUpGDNCPU(manifest as GDNBundleManifest, buffer);
     let runtime: FlagshipRuntime | undefined;
     let backend: 'webgpu' | 'cpu' = 'cpu';
     if (opts?.preferWebGPU ?? true) {
       try {
-        const rt = await createNothingUpGDNRuntime(manifest, buffer, { preferWebGPU: true });
+        const rt = useF16
+          ? await createNothingUpGDNF16Runtime(manifest, buffer, { preferWebGPU: true })
+          : await createNothingUpGDNRuntime(manifest as GDNBundleManifest, buffer, { preferWebGPU: true });
         if (rt.backend === 'webgpu') {
           runtime = rt as unknown as FlagshipRuntime;
           backend = 'webgpu';
