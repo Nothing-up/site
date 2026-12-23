@@ -1,5 +1,5 @@
 ---
-// Every discoveries sub-route under /library/discoveries: tabs, doors, field map, chips, tricks, chains, traits, personas.
+// Every discoveries sub-route under /library/discoveries: tabs, doors, field map, chips, tricks, traits, personas.
 import Layout from '../../../layouts/Layout.astro';
 import Discoveries from '../../../components/islands/Discoveries';
 import Reader from '../../../components/Reader.astro';
@@ -8,7 +8,7 @@ import { FIELD_MAP_PATHS } from '../../../lib/fieldMap';
 import { CHIP_PATHS } from '../../../lib/chipResearch';
 
 export function getStaticPaths() {
-  return [...DISCOVERY_PATHS, ...FIELD_MAP_PATHS, ...CHIP_PATHS, 'jobs', 'personas'].map((path) => ({ params: { path } }));
+  return [...DISCOVERY_PATHS, ...FIELD_MAP_PATHS, ...CHIP_PATHS].map((path) => ({ params: { path } }));
 }
 ---
 <Layout carved>

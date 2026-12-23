@@ -211,7 +211,7 @@ export const WALLS: Wall[] = [
     wall: 'Attention’s memory',
     finding: 'A window’s cost is in holding the attention map. Computing it in tiles that fit the chip’s fast memory (IO-aware attention) is several times faster and exact.',
     numbers: 'Our own step-time law agrees: layers x heads, not parameters, set the M6’s step.',
-    src: { label: 'The field: IO-aware attention (Dao et al.), under architecture', href: '/sleeper-service/discoveries/object-of-study/architecture' },
+    src: { label: 'The field: IO-aware attention (Dao et al.), under architecture', href: '/library/discoveries/object-of-study/architecture' },
   },
   {
     wall: 'Precision support',

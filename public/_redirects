@@ -51,6 +51,25 @@
 /new-here/warfare  /book  301
 /new-here/warfare/  /book  301
 
+# Discoveries pages retired with their data, and older names for the ones that stay (src/lib/discoveryPaths.ts RETIRED).
+/library/discoveries/overview  /library/discoveries  301
+/library/discoveries/overview/  /library/discoveries  301
+/library/discoveries/jobs  /library/discoveries  301
+/library/discoveries/jobs/  /library/discoveries  301
+/library/discoveries/registry  /library/discoveries/skills  301
+/library/discoveries/registry/  /library/discoveries/skills  301
+/library/discoveries/quantum  /library/discoveries/skills  301
+/library/discoveries/quantum/  /library/discoveries/skills  301
+/library/discoveries/two-facts  /library/discoveries/tests?test=chaining  301
+/library/discoveries/two-facts/  /library/discoveries/tests?test=chaining  301
+/library/discoveries/quantum-tests  /library/discoveries/tests?test=chaining  301
+/library/discoveries/quantum-tests/  /library/discoveries/tests?test=chaining  301
+/library/discoveries/cards  /library/discoveries/stars?tab=cards  301
+/library/discoveries/cards/  /library/discoveries/stars?tab=cards  301
+/library/discoveries/mathematics  /library/discoveries/maths  301
+/library/discoveries/mathematics/  /library/discoveries/maths  301
+/library/discoveries/chains/*  /library/discoveries/skills  301
+
 # Discoveries and Museum moved into the Library (keep discoveries rules before /sleeper-service/*).
 /discoveries  /library/discoveries  301
 /discoveries/  /library/discoveries  301

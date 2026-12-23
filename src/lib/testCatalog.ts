@@ -50,8 +50,8 @@ const NO = 'No reading of this test is held for any model we track: Artificial A
 /** The back of a coding test we have just added (9 December): registered, and being read on every model we track. */
 const SCORING = 'Being read on every model we track, ships and outside models alike: the board fills as each model\'s score lands. Items found in our ships\' own code shelves are left out for every model.';
 
-const TESTS_PAGE = '/sleeper-service/discoveries/tests';
-const STARS_PAGE = '/sleeper-service/discoveries/stars';
+const TESTS_PAGE = '/library/discoveries/tests?test=chaining';
+const STARS_PAGE = '/library/discoveries/stars';
 
 export const TEST_CATALOG: CatalogCategory[] = [
   {
@@ -62,7 +62,7 @@ export const TEST_CATALOG: CatalogCategory[] = [
         key: 'logic-deck', source: 'ours', board: 'logic-deck', art: '/art/test-chaining.webp',
         name: 'The logic deck', tag: '40 items, five relations',
         about: 'Forty items across five relations — order, cause, membership, proportion and counterfactual — written with invented words and counterfactual premises, so what the model knows cannot answer them. Each is asked with both premises and with one.',
-        link: { href: TESTS_PAGE, label: 'Discoveries, Tests: the logic items' },
+        link: { href: TESTS_PAGE, label: 'Discoveries: chaining two facts' },
         pros: ['Invented words and false premises, so recall cannot help: a pass is reasoning from what is stated.', 'Asked with both premises and with one, which is what gives the chaining gain: the proof a pass is chaining and not knowing.', 'Five different relations, so one trick cannot carry it.', 'Cheap enough to run on every checkpoint.'],
         cons: ['Forty items: one item is 2.5 points, so small differences are noise.', 'Written by us and not reviewed by anyone else, and no outside model published a score on it.', 'It was built to the shape of our own method, so there is a risk it measures what we taught.', 'No board of outside models exists below 1B that clears the noise.'],
       },
@@ -70,7 +70,7 @@ export const TEST_CATALOG: CatalogCategory[] = [
         key: 'cause-deck', source: 'ours', board: 'cause-deck', art: '/art/test-chaining.webp',
         name: 'The cause deck', tag: '96 cause items',
         about: 'Ninety-six items on cause and effect in the same invented-word style. The leaderboard holds the logic deck\'s chaining gain on its cause items — eight of them — so the board here is that reading; the full deck has no per-model board yet.',
-        link: { href: TESTS_PAGE, label: 'Discoveries, Tests: the cause items' },
+        link: { href: TESTS_PAGE, label: 'Discoveries: chaining two facts' },
         pros: ['Cause and effect is a different job from membership or order, so it can fail where those pass.', 'Ninety-six items is a deck large enough to read once it is run on every model.'],
         cons: ['The board is not the deck: the leaderboard\'s reading is eight items, so a strong value counts and a small one is noise.', 'Ours, unreviewed, and with no published comparison.', 'Cause items may lean on world knowledge more than the order or membership ones do.'],
       },
@@ -78,7 +78,7 @@ export const TEST_CATALOG: CatalogCategory[] = [
         key: 'chaining', source: 'ours', board: 'chaining', art: '/art/test-chaining.webp',
         name: 'Chaining two facts', tag: 'the four chaining tests',
         about: 'Nature\'s breeder, the mill test, the between test and the pigeonhole test, 96 pairs in all: two premises, one conclusion neither gives alone, like the fix two bearings make on a chart. Each gives a lift and the share of pairs right.',
-        link: { href: `${TESTS_PAGE}?test=chaining`, label: 'Discoveries, Tests: chaining two facts' },
+        link: { href: TESTS_PAGE, label: 'Discoveries: chaining two facts' },
         pros: ['Isolates exactly what Nothing Up is built for: combining two stated facts into a third.', 'A lift with its noise (0.03) and a chaining gain (0.05) stated, so a pass can be told from luck.', 'Four different tests, so a model must do it more than one way (a tick needs lift 0.1 and two in three right).', 'Our ships and outside models are read the same way on one board.'],
         cons: ['Ours and not peer reviewed; the competitor ladder is the only outside check.', 'Under 1B nothing chains yet, so below the small class the board is empty and the extra small page reads the steps to it instead.', 'Ninety-six pairs is a modest sample for a class with few models.', 'Not comparable with any published reasoning score.'],
       },

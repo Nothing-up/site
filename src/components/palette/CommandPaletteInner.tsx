@@ -26,7 +26,7 @@ import { RECORD_PAGES, recordHref } from '@/lib/records';
 import { PACK } from '@/lib/pressPack';
 import { AXES, DISCOVERIES, KINDS, OBJECTS, OURS, slugOf } from '@/lib/fieldMap';
 import { TRICKS, WAYPOINTS } from '@/lib/fieldTricks';
-import { CHAIN_KEYS, SLEEPER_DISCOVERIES as DB } from '@/lib/discoveryPaths';
+import { SLEEPER_DISCOVERIES as DB } from '@/lib/discoveryPaths';
 import { PUBLIC_EDITION, hiddenHere } from '@/lib/edition';
 import { go as goPage } from '@/lib/go';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
@@ -115,7 +115,7 @@ function extraHouses(reach: {
 
 // Everything in Ends of Invention's discoveries, searchable (13 November, Justin: "cmd k needs to be able to search all the
 // discoveries"): the two axes and their categories, our own sections, the field's discoveries (each opens its card
-// on its kind-of-claim page), every trick and the explorer's four chains. Built from the map's own data, so a new
+// on its kind-of-claim page), and every trick. Built from the map's own data, so a new
 // discovery or trick is found without an edit here.
 const kindName = (k: string): string => (KINDS.find((c) => c.key === k) || { name: k }).name;
 const objectName = (k: string): string => (OBJECTS.find((c) => c.key === k) || { name: k }).name;
@@ -132,10 +132,6 @@ const DISCOVERY_DESTS: Dest[] = [
   ...OURS.map((o) => ({
     group: 'Discoveries', label: o.title, href: o.href, note: `from our fleet · ${kindName(o.kind)} · ${objectName(o.object)}`, keywords: o.about,
   })),
-  ...CHAIN_KEYS.map((k) => {
-    const t = TRICKS.find((x) => x.key === k);
-    return { group: 'Discoveries', label: `${t ? t.name : k}: the climb`, href: `${DB}/chains/${k}`, note: 'one of the explorer’s four discovery chains, rung by rung', keywords: `chain ${k}` };
-  }),
   ...DISCOVERIES.map((d) => ({
     group: 'Field discoveries', label: d.title, href: `${DB}/kind-of-claim/${kindSlug(d.kind)}#${d.key}`,
     note: `${d.source} · ${kindName(d.kind)} · ${objectName(d.object)}`, keywords: d.finding, key: d.key, searchOnly: true,

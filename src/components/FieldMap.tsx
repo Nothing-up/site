@@ -15,15 +15,6 @@ import { byWaypoint, tricksIn } from '@/lib/fieldTricks';
 import { CHARTER_ROWS, bearingOf } from '@/lib/charterResearch';
 import { CHIP_TABS } from '@/lib/chipResearch';
 
-const CHARTER_GROUP_SLUG: Record<string, string> = {
-  fleet: 'fleet', ship: 'ship', tokeniser: 'tokeniser', reads: 'reads',
-  scaffold: 'scaffold', training: 'training', leg: 'return-leg', bar: 'bar',
-};
-const charterParamHref = (key: string): string => {
-  const slug = CHARTER_GROUP_SLUG[String(key).split('.')[0]] || '';
-  return `/expeditions/charter/${slug}#param-${encodeURIComponent(String(key).replace(/[^a-z0-9-]/gi, '-'))}`;
-};
-
 const axisHref = (a: MapAxis): string => `${DB}/${a.slug}`;
 const otherAxis = (a: MapAxis): MapAxis => AXES.find((x) => x.key !== a.key) as MapAxis;
 // each axis's plate (backend/thorp/dash/art/generate_art.py: discoveries-kind-of-claim, discoveries-object-of-study)
@@ -140,7 +131,7 @@ export function FieldMapView({ slug, cat }: { slug: string; cat: string | null }
                     <em>
                       {d.source} · <a href={`${axisHref(other)}/${otherCat ? slugOf(otherCat) : otherKey}`}>{otherCat?.name || otherKey}</a>
                       {d.thorp ? <> · in Nothing Up: <a href={d.thorp.href}>{d.thorp.label}</a></> : null}
-                      {bears ? <> · bears on the charter: {bears.rows.map((k, i) => <Fragment key={k}>{i ? ', ' : null}<a href={charterParamHref(k)}>{CHARTER_ROWS[k] || k}</a></Fragment>)}</> : null}
+                      {bears ? <> · bears on the charter: {bears.rows.map((k, i) => <Fragment key={k}>{i ? ', ' : null}{CHARTER_ROWS[k] || k}</Fragment>)}</> : null}
                     </em>
                   </div>
                 );

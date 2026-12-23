@@ -16,7 +16,7 @@
 // decisive claims were opened a second time and checked (DECISIONS.md lists which, and which rest on an abstract
 // or on a reader's word alone); a figure that could not be confirmed is left out of the entry rather than hedged.
 
-import { SLEEPER_DISCOVERIES as DB, QWEN4B_PAGE } from './discoveryPaths';
+import { SLEEPER_DISCOVERIES as DB } from './discoveryPaths';
 
 export interface MapCategory { key: string; name: string; question: string; about: string; image?: string }
 export interface MapAxis { key: string; slug: string; n: number; name: string; question: string; about: string; categories: MapCategory[] }
@@ -142,7 +142,7 @@ export const DISCOVERIES: FieldDiscovery[] = [
   { key: 'sparse-autoencoders', title: 'Sparse dictionary features', finding: 'Sparse autoencoders split a model’s activations into many interpretable features, from single tokens to abstract concepts. It is a bit like being handed a dictionary for a language you had been assured was gibberish.', source: 'Bricken et al. 2023; Templeton et al. 2024', kind: 'representation', object: 'internals' },
   { key: 'linear-representations', title: 'Concepts are directions', finding: 'Many high-level concepts turn out to be linear directions in the hidden state, which a probe can read and an edit can change. Even something as slippery as a change of language becomes, to a rough approximation, a line you can point along.', source: 'Park et al. 2023', kind: 'representation', object: 'internals' },
   { key: 'truth-direction', title: 'A direction for truth', finding: 'True and false statements separate along a direction that generalises across topics. It is a compass needle for truth, with the usual caveat that a compass points to its own magnetic north, which is the model’s idea of the truth rather than the truth.', source: 'Marks & Tegmark 2023', kind: 'representation', object: 'internals' },
-  { key: 'persona-vectors', title: 'Persona vectors', finding: 'Character traits such as sycophancy or malice are directions that can be read, monitored and steered. Proteus could take any shape he liked, and it seems the models have a dial for each.', source: 'Chen et al. 2025', kind: 'representation', object: 'internals', thorp: { href: `${QWEN4B_PAGE}#personas`, label: "Qwen3 4B's persona vectors" } },
+  { key: 'persona-vectors', title: 'Persona vectors', finding: 'Character traits such as sycophancy or malice are directions that can be read, monitored and steered. Proteus could take any shape he liked, and it seems the models have a dial for each.', source: 'Chen et al. 2025', kind: 'representation', object: 'internals', thorp: { href: `${DB}/personas`, label: "Qwen3 4B's persona vectors" } },
   { key: 'world-models', title: 'Emergent world models', finding: 'A model trained only on Othello moves, never shown a board, holds a linearly readable map of the board. It was given a list of moves and, with no instructions to do so, drew itself a picture.', source: 'Li et al. 2022; Nanda et al. 2023', kind: 'representation', object: 'internals' },
   { key: 'lenses', title: 'Reading the middle layers', finding: 'Decode each layer’s hidden state with the output head, or with a learned translator, and you can watch the prediction forming layer by layer, like a photograph coming up in a developing tray.', source: 'nostalgebraist 2020; Belrose et al. 2023', kind: 'measurement', object: 'internals' },
   // internals: the reading pass
@@ -179,8 +179,7 @@ export const DISCOVERIES: FieldDiscovery[] = [
 export interface OurWork { key: string; title: string; about: string; href: string; kind: string; object: string; image?: string; sub?: string }
 
 export const OURS: OurWork[] = [
-  { key: 'jobs', sub: 'overview', title: 'The jobs, and where the fleet finds them', about: 'The four questions the chaining tests ask, the sieve of where each job sits by depth, and the sixteen jobs with the layer each size of ship finds them on.', href: `${DB}/jobs`, kind: 'mechanism', object: 'internals' },
-  { key: 'stars', sub: 'stars', title: 'Our stars', about: 'Every star our ships measure, lit size by size; the ten points and our 300k against Qwen3 4B; the bridge layer by layer; and the sixteen cards.', href: `${DB}/stars`, kind: 'mechanism', object: 'internals' },
+  { key: 'stars', sub: 'stars', title: 'Our stars', about: 'Every star our ships measure, lit size by size; our 300k against Qwen3 4B; and the sixteen cards.', href: `${DB}/stars`, kind: 'mechanism', object: 'internals' },
   { key: 'head-kinds', title: 'Head kinds', about: "Every kind of attention head research has named, with its state in our fleet; the census's clusters beyond the sixteen cards; and the Qwen 4B mapping still to be sorted.", href: `${DB}/head-kinds`, kind: 'mechanism', object: 'internals' },
   { key: 'traits', title: 'Traits', about: "Whether a ship's hidden state tells fiction, verse, first person or a language family apart, on books it has never read.", href: `${DB}/traits`, kind: 'representation', object: 'internals' },
   { key: 'personas', title: 'Persona vectors', about: "Six character traits read as directions in a model's hidden state, by contrasting system prompts: how strong each direction is, how far a plain prompt leans along it, and which traits share a direction. Read on Qwen3 4B so far.", href: `${DB}/personas`, kind: 'representation', object: 'internals' },
@@ -189,14 +188,13 @@ export const OURS: OurWork[] = [
   { key: 'maths', title: 'Maths', about: 'Algebra, calculus, competition problems and the proofs that hold them together.', href: `${DB}/maths`, kind: 'behaviour', object: 'knowledge', image: '/art/fall-maths.svg' },
   { key: 'reasoning', title: 'Reasoning', about: 'Deduction, word problems and planning: the step from knowing a fact to using it.', href: `${DB}/reasoning`, kind: 'behaviour', object: 'knowledge', image: '/art/fall-reasoning.svg' },
   { key: 'philosophy', title: 'Philosophy', about: "The explorer's tests (the Origin, energy, Mendeleev's gaps, the eternal return) and the quanta beyond them.", href: `${DB}/philosophy`, kind: 'behaviour', object: 'knowledge', image: '/art/fall-philosophy.svg' },
-  { key: 'tests', sub: 'quantum-tests', title: 'The tests', about: 'The four quantum chains climbed rung by rung, the 40 logic items and the 96 cause items that ask whether a pass is chaining or knowledge.', href: `${DB}/tests`, kind: 'measurement', object: 'evaluation' },
-  { key: 'chaining', title: 'Chaining two facts', about: 'The claim (a model a tenth the size chains two facts as well as a 2-4B one), the method it is judged by, and where the fleet stands.', href: `${DB}/tests?test=chaining`, kind: 'measurement', object: 'knowledge' },
+  { key: 'chaining', sub: 'chaining', title: 'Chaining two facts', about: 'The claim (a model a tenth the size chains two facts as well as a 2-4B one) and the method it is judged by.', href: `${DB}/tests?test=chaining`, kind: 'measurement', object: 'knowledge' },
 ];
 
 /** Our work in one category of an axis. */
 export const oursIn = (axis: MapAxis, cat: string): OurWork[] => OURS.filter((o) => (axis.key === 'kind' ? o.kind : o.object) === cat);
 
-/** One of our sections by the Discoveries island's sub-page name (the jobs, the stars, the skills, the tests). */
+/** One of our sections by the Discoveries island's sub-page name (the stars, the skills, chaining two facts). */
 export const ourSection = (sub: string): OurWork | null => OURS.find((o) => o.sub === sub) || null;
 
 /** A category's address segment: its name, so the crumb built from the address reads as the page does. */

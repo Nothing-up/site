@@ -226,7 +226,7 @@ export function CompetitorChainingSummary({ d }: { d: CompetitorPayload }) {
                   </a>
                 </td>
                 <td>
-                  <a href={`/sleeper-service/discoveries/chains/${d.chains[i].key}`}>{d.chains[i].name}</a>
+                  <a href="/library/discoveries/skills">{d.chains[i].name}</a>
                 </td>
                 <td className={x.performed ? 'good' : ''}>{x.lift != null ? signed(x.lift) : '–'}</td>
                 <td>{x.score != null ? `${Math.round(100 * x.score)}%` : '–'}</td>
@@ -473,7 +473,7 @@ export function CompetitorRungsTable({ d }: { d: CompetitorPayload }) {
           {d.chains.map((c) => (
             <tr key={c.key}>
               <td>
-                <a href={`/sleeper-service/discoveries/chains/${c.key}`}>
+                <a href="/library/discoveries/skills">
                   <b>{c.name}</b>
                 </a>
               </td>
