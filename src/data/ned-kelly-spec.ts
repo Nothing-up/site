@@ -15,7 +15,7 @@ const at = (id: string): Checkpoint => {
   if (!c) throw new Error(`ned-kelly-checkpoints.json has no checkpoint ${id}`);
   return c;
 };
-export const FINAL = at('stage7-rlvr-v6');
+export const FINAL = at('op70-champion-soup');
 
 export const pct = (v: number | null | undefined): string => (v == null ? '—' : `${(100 * v).toFixed(1).replace(/\.0$/, '')}%`);
 const read = (id: string, key: string): string => pct(at(id).benchmarks[key]);
@@ -47,8 +47,8 @@ const toRow = (r: (typeof ROWS)[number]): ScoreRow => {
 export const GOOD_AT: ScoreRow[] = ROWS.filter((r) => r.group === 'good').map(toRow);
 export const WEAK_AT: ScoreRow[] = ROWS.filter((r) => r.group === 'weak').map(toRow);
 
-/** Long reading was at its best before the instruction stages, and the finished model gave some of it back. */
-export const LONG_READING = { best: read('stage4-65b-qat', 'ruler_8k'), final: read('stage7-rlvr-v6', 'ruler_8k') };
+/** Long reading was at its best before the instruction stages, and Operation 7–0 recovered 8K recall back to 80%. */
+export const LONG_READING = { best: read('stage4-65b-qat', 'ruler_8k'), final: read('op70-champion-soup', 'ruler_8k') };
 
 export interface StageFact { n: string; name: string; what: string; amount: string; context: string; result: string; skipped?: boolean }
 export const STAGES: StageFact[] = [
@@ -65,6 +65,8 @@ export const STAGES: StageFact[] = [
     result: `When2Call: ${read('stage5b-polish-v8', 'when2call')} → ${read('stage6-simpo-v7', 'when2call')}, but FORTRESS fell to ${read('stage6-simpo-v7', 'aa_fortress')}` },
   { n: '7', name: 'Marked practice', what: 'Reinforcement learning (RLVR v6), marked by 10 automatic checkers', amount: '26,000 tasks', context: ctx('stage7-rlvr-v6'),
     result: `JSONSchemaBench: ${read('stage6-simpo-v7', 'jsonschemabench')} → ${read('stage7-rlvr-v6', 'jsonschemabench')}; FORTRESS back to ${read('stage7-rlvr-v6', 'aa_fortress')}` },
+  { n: '8', name: 'Operation 7–0 · WiSE-FT Flagship', what: 'SFT Bridge v10 + KL-DPO v9 + Dr.GRPO RLVR v8 + WiSE-FT soup (0.32×S6 + 0.68×S8-800)', amount: '36k SFT + 30k DPO + 34k RLVR', context: ctx('op70-champion-soup'),
+    result: `JSONSchemaBench → ${read('op70-champion-soup', 'jsonschemabench')}; LiveMCPBench → ${read('op70-champion-soup', 'livemcpbench')}; 8K recall → ${read('op70-champion-soup', 'ruler_8k')}; 9–0 Queensberry sweep` },
 ];
 
 export interface HullRow { name: string; layers: string; memory: string; id: string; facts: string; q4: string; won?: boolean }

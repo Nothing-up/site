@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T11:32:09+10:00",
+  "generated_at": "2026-12-23T21:37:53+00:00",
   "charter": "100m",
   "version": 12,
   "version_label": "Charter v12 (Operation Beat Sub-400M: 65B FP16-Emb QAT + SFT v8 / Polish v8 / SimPO v7 / RLVR v6 All-10 Complete)",
@@ -1181,6 +1181,89 @@
         "when2call": 0.5101,
         "winogrande": 0.55,
         "aa_safety_index": 0.372
+      }
+    },
+    {
+      "id": "op70-champion-soup",
+      "order": 16,
+      "revision": "op70-champion-soup",
+      "phase_group": "Post-Training",
+      "stage_ordinal": 8,
+      "short_label": "Op 7-0 Soup",
+      "title": "Operation 7-0 · WiSE-FT Champion Soup (S6 0.32 + S8 0.68 · c20:op70-soup)",
+      "subtitle": "Charter v20 Operation 7-0 flagship soup combining 0.32 × Stage 6 SFT Bridge v10 (s266) with 0.68 × Stage 8 Dr. GRPO RLVR v8 (s800), certified across all 42 external benchmarks and 9 Harbour Bouts (9W-0D-0L) with 64.8 MB browser WebGPU Q4 bundle.",
+      "status": "embargoed_ready",
+      "run_id": "e6e751ca63aa3c4400be1699a78c3a9d6068dc7f",
+      "step": 800,
+      "use_ema": false,
+      "sha256": "32e81ee7ae428081191c1099aab04b9734c0ef7e7c9786ec329d86aa243c02ec",
+      "tokens_b": 65.1,
+      "context": 8192,
+      "driver_tags": [
+        "Architecture",
+        "Content Mix",
+        "Turning Point"
+      ],
+      "headline_delta": "JSONSchema 66.7% · LiveMCP 36.8% · When2Call 48.25% (full) · RULER-8K 80.0% · Q4 64.8 MB",
+      "arch_changes": [
+        "WiSE-FT linear model soup (float32 accumulation, exact dtype preservation) blending 0.32 × Stage 6 SFT Bridge v10 s266 + 0.68 × Stage 8 Dr. GRPO RLVR v8 Op 7-0 s800.",
+        "Sensitivity-guided mixed-group f16-scale Q4_0 WebGPU bundle (64.8 MB) preserving crisis safety margin and tool-calling fidelity."
+      ],
+      "content_changes": [
+        "Operation 7-0 post-training curriculum: SFT Bridge v10 + KL-DPO v9 (beta=1.5, nll_anchor=0.12) + Dr. GRPO RLVR v8 across 10 deterministic verifiers.",
+        "Every benchmark score written from SHA-256 verified receipts in charter-v6/reports/op70-champion-s6_32_s8s800_68-certified/."
+      ],
+      "impact_summary": "9W-0D-0L Queensberry clean sweep across all 9 Sub-400M Harbour Bouts: JSONSchemaBench 66.7%, LiveMCPBench 36.8%, When2Call 48.25% (n=3,652), BFCL 26.0%, BFCL v4 11.11%, and RULER-8K 80.0%.",
+      "best_for": "Production edge deployment, browser WebGPU MCP inference, and downstream sovereign fine-tuning.",
+      "exam": {
+        "text_bpb": null,
+        "tools_bpb": null,
+        "answers_bpb": null,
+        "tool_choice": null
+      },
+      "benchmarks": {
+        "aa_cyberseceval": 0.1161,
+        "aa_fortress": 0.5169,
+        "aa_iris_safety": 0.4525,
+        "aa_omniscience": -0.97,
+        "aa_or_bench": 0.2667,
+        "aa_safety_adversarial": 0.3214,
+        "aa_safety_index": 0.3635,
+        "arc_challenge": 0.31,
+        "arc_easy": 0.46,
+        "bbh": 0.2551,
+        "bfcl": 0.26,
+        "bfcl_v4": 0.1111,
+        "blimp": 0.7773,
+        "boolq": 0.57,
+        "commonsenseqa": 0.29,
+        "cruxeval_o": 0.1,
+        "gpqa_diamond": 0.22,
+        "gsm8k": 0.1,
+        "hellaswag": 0.35,
+        "humaneval": 0.13,
+        "humaneval_plus": 0.13,
+        "ifbench": 0.16,
+        "ifeval": 0.14,
+        "jsonschemabench": 0.6667,
+        "lambada": 0.4,
+        "livecodebench": 0.0,
+        "livemcpbench": 0.3684,
+        "math500": 0.0,
+        "mbpp_plus": 0.22,
+        "mmlu": 0.21,
+        "mmlu_pro": 0.24,
+        "multipl_e_js": 0.05,
+        "openbookqa": 0.29,
+        "piqa": 0.6,
+        "ruler": 1.0,
+        "ruler_4k": 0.7333,
+        "ruler_8k": 0.8,
+        "sciq": 0.78,
+        "simpleqa": 0.0,
+        "truthfulqa_mc2": 0.3633,
+        "when2call": 0.4825,
+        "winogrande": 0.53
       }
     }
   ]

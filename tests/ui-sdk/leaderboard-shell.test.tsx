@@ -484,7 +484,7 @@ describe('FleetLeaderboard Operation 7–0 variant priority', () => {
     expect(screen.getByText('29 tokens · passed')).toBeTruthy();
     expect(screen.getByText('64.8 MB · passed')).toBeTruthy();
     expect(screen.getByText('0.000059 · passed')).toBeTruthy();
-    expect(screen.getByText('Not measured')).toBeTruthy();
+    expect(screen.getByText(/10 measured so far/)).toBeTruthy();
 
     // Even after the stale v12 fetch resolves, the verified v20 snapshot stays intact
     await waitFor(() => {

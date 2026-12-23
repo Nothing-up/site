@@ -10,17 +10,18 @@ describe('NedKellyCheckpoints ("Checkpoints Visual Journey")', () => {
     expect(screen.getByRole('note', { name: /Press embargo notice/i })).toBeTruthy();
     expect(screen.getByText(/6 January 2027/i)).toBeTruthy();
     expect(manifest.version).toBe(12);
-    expect(manifest.checkpoints.length).toBe(15);
+    expect(manifest.checkpoints.length).toBe(16);
 
     // Ensure old paused unmasked run & bake-off arms are excluded from Checkpoints UI
     const ids = manifest.checkpoints.map((c) => c.id);
+    expect(ids).toContain('op70-champion-soup');
     expect(ids).not.toContain('bakeoff-arm1-2b');
     expect(ids).not.toContain('bakeoff-arm5-2b');
     expect(ids).not.toContain('stage1-unmasked-28b');
 
     // Every completed checkpoint is scored across the full board
     const completed = manifest.checkpoints.filter((c) => c.status === 'embargoed_ready');
-    expect(completed.length).toBe(15);
+    expect(completed.length).toBe(16);
     for (const cp of completed) {
       expect(cp.exam).toBeTruthy();
       expect(Object.keys(cp.benchmarks).length).toBeGreaterThanOrEqual(38);

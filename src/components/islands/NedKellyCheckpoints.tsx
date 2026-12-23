@@ -946,20 +946,20 @@ nothingup charter publish-checkpoint \\
               className="nkc-preset-btn"
               onClick={() => {
                 setCompareFromId('stage4-65b-qat');
-                setCompareToId('stage7-rlvr-v6');
+                setCompareToId('op70-champion-soup');
               }}
             >
-              65.0B QAT Base → Final Stage 7 RLVR
+              65.0B QAT Base → Operation 7–0 Flagship
             </button>
             <button
               type="button"
               className="nkc-preset-btn"
               onClick={() => {
-                setCompareFromId('stage6-simpo-v7');
-                setCompareToId('stage7-rlvr-v6');
+                setCompareFromId('stage7-rlvr-v6');
+                setCompareToId('op70-champion-soup');
               }}
             >
-              Stage 6 SimPO → Stage 7 RLVR
+              Charter v12 RLVR → Operation 7–0 Flagship
             </button>
             <button
               type="button"

@@ -23,7 +23,7 @@
       "one_line": "It picks the right tool from a long list, fills in the arguments exactly, keeps going over several turns, and makes no call when no tool fits.",
       "holder": "Open. Ned Kelly 100M (103.1M parameters) clears BFCL v4 Irrelevance at 85% (≥ 80% bar), while full-set passes across all four checks remain open.",
       "status": "attempt",
-      "status_note": "Ned Kelly 100M clears BFCL v4 Irrelevance (85%), with BFCL v4 Live (15%) and Multi-Turn (0%) still below the full record bar and 20-Tool Schema Needle pending re-measurement. No smaller model has passed all four checks either, so nobody holds this record yet.",
+      "status_note": "Ned Kelly 100M clears BFCL v4 Irrelevance (85%), with 20-Tool Schema Needle at 80% (bar 90%), BFCL v4 Live (15%), and Multi-Turn (0%) still below the full record bar. No smaller model has passed all four checks either, so nobody holds this record yet.",
       "why": "Small models that call tools already exist, from 26 million parameters up. Calling one tool is not the same as working an MCP server, which offers many tools at once and expects exact arguments, several turns and some restraint. This record is for the smallest model that does all of it.",
       "bar": {
         "model": "The MCP tool-calling standard",
