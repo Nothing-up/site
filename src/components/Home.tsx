@@ -131,7 +131,7 @@ export default function Home() {
   return (
     <div className="homewrap">
       <div className="homeintro">
-        <h1 className="homelead">Open language models whose corpus, training, and readings anyone can check.</h1>
+        <h1 className="homelead">A community-owned factory to build world-class AI models.</h1>
         <div className="homeroster-strip" role="tablist" aria-label="Visitor roles">
           {HOME_ROLES.map((role, index) => {
             const active = role.id === activeRole.id;
