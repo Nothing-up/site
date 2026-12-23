@@ -1,5 +1,5 @@
 // National Australian Supercomputer Batch Studio (NCI Gadi & Pawsey Setonix).
-// Generates ready-to-submit PBS Pro (`voyage.pbs` for air-gapped NCI Gadi NVIDIA A100/V100/H100) and Slurm
+// Generates ready-to-submit PBS Pro (`voyage.pbs` for air-gapped NCI Gadi NVIDIA A100/V100/H200) and Slurm
 // (`voyage.slurm` for Pawsey Setonix HPE Cray EX AMD Instinct MI250X ROCm + Slingshot-11) batch & data-mover scripts,
 // calling `POST /api/factory/hpc/script` when live with a deterministic client-side fallback for static builds.
 
@@ -10,7 +10,7 @@ import { btnCls, cardCls, pillCls } from '@/lib/ui';
 import { Select } from '@/components/ui/select';
 
 type HpcTargetId = 'gadi' | 'setonix';
-type ModelClassKey = '70m' | '500m' | '1b' | '3b';
+type ModelClassKey = '100m' | '500m' | '1b' | '3b';
 
 interface HpcScriptPack {
   target: HpcTargetId;
@@ -37,14 +37,25 @@ interface HpcScriptPack {
   cli_fold_cmd: string;
 }
 
-const QUEUES_BY_TARGET: Record<
-  HpcTargetId,
-  readonly { id: string; label: string; gpuModel: string; perNode: number; suRate: number; unit: string }[]
-> = {
+interface HpcQueue {
+  id: string;
+  label: string;
+  gpuModel: string;
+  perNode: number;
+  suRate: number;
+  unit: string;
+  cpus: number;
+  /** [up to this many devices, longest walltime in hours]; the last entry is the largest job offered */
+  tiers: readonly (readonly [number, number])[];
+}
+
+// The engine's figures (viable/s1_operations/hpc.py), for when it cannot be reached. Gadi's are NCI's "Queue Limits";
+// suRate is the queue's charge per CPU-hour times its CPUs per GPU.
+const QUEUES_BY_TARGET: Record<HpcTargetId, readonly HpcQueue[]> = {
   gadi: [
-    { id: 'dgxa100', label: 'dgxa100 · 8× A100 80GB', gpuModel: 'NVIDIA A100 80GB', perNode: 8, suRate: 45, unit: 'GPU' },
-    { id: 'gpuvolta', label: 'gpuvolta · 4× V100 32GB', gpuModel: 'NVIDIA V100 32GB', perNode: 4, suRate: 36, unit: 'GPU' },
-    { id: 'gpuhopper', label: 'gpuhopper · 4× H100 80GB', gpuModel: 'NVIDIA H100 80GB', perNode: 4, suRate: 72, unit: 'GPU' },
+    { id: 'dgxa100', label: 'dgxa100 · 8× A100 80GB', gpuModel: 'NVIDIA A100 80GB', perNode: 8, suRate: 72, unit: 'GPU', cpus: 16, tiers: [[8, 48], [16, 5]] },
+    { id: 'gpuvolta', label: 'gpuvolta · 4× V100 32GB', gpuModel: 'NVIDIA V100 32GB', perNode: 4, suRate: 36, unit: 'GPU', cpus: 12, tiers: [[8, 48], [16, 24], [64, 5]] },
+    { id: 'gpuhopper', label: 'gpuhopper · 4× H200 141GB', gpuModel: 'NVIDIA H200 141GB', perNode: 4, suRate: 90, unit: 'GPU', cpus: 12, tiers: [[8, 48], [16, 24], [60, 5]] },
   ],
   setonix: [
     {
@@ -54,6 +65,8 @@ const QUEUES_BY_TARGET: Record<
       perNode: 8,
       suRate: 64,
       unit: 'GCD',
+      cpus: 8,
+      tiers: [[64, 24]],
     },
     {
       id: 'gpu-dev',
@@ -62,11 +75,17 @@ const QUEUES_BY_TARGET: Record<
       perNode: 8,
       suRate: 64,
       unit: 'GCD',
+      cpus: 8,
+      tiers: [[64, 2]],
     },
   ],
 };
 
-function buildFallbackPack(
+/** The longest walltime a queue gives a job of this many devices. */
+const maxHours = (q: HpcQueue, devices: number): number => (q.tiers.find(([most]) => devices <= most) ?? q.tiers[q.tiers.length - 1])[1];
+const maxDevices = (q: HpcQueue): number => q.tiers[q.tiers.length - 1][0];
+
+export function buildFallbackPack(
   target: HpcTargetId,
   modelClass: ModelClassKey,
   projectRaw: string,
@@ -77,13 +96,12 @@ function buildFallbackPack(
   const queues = QUEUES_BY_TARGET[target];
   const q = queues.find((x) => x.id === queueRaw) ?? queues[0];
   const proj = (projectRaw.trim() || (target === 'gadi' ? 'iu98' : 'pawsey1001')).replace(/[^A-Za-z0-9_-]/g, '');
-  let devs = Math.max(1, Math.round(devicesRaw || 2));
+  let devs = Math.min(maxDevices(q), Math.max(1, Math.round(devicesRaw || 2)));
   if (target === 'setonix' && devs > 1 && devs % 2 !== 0) devs += 1;
   const nodes = devs > q.perNode ? Math.ceil(devs / q.perNode) : 1;
   const devsPerNode = nodes > 1 ? q.perNode : devs;
   const totalDevs = nodes * devsPerNode;
-  const maxH = q.id === 'gpu-dev' ? 2 : 24;
-  const hours = Math.max(0.5, Math.min(maxH, Number(hoursRaw) || 4));
+  const hours = Math.max(0.5, Math.min(maxHours(q, totalDevs), Number(hoursRaw) || 4));
   const totalSec = Math.round(hours * 3600);
   const hh = String(Math.floor(totalSec / 3600)).padStart(2, '0');
   const mm = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
@@ -93,8 +111,9 @@ function buildFallbackPack(
   const runName = `${modelClass}@sovereign-hpc`;
 
   if (target === 'gadi') {
-    const ncpus = totalDevs * 12;
-    const memGb = totalDevs * (q.id === 'gpuvolta' ? 95 : 62);
+    const ncpus = totalDevs * q.cpus;
+    const memGb = totalDevs * (q.id === 'gpuvolta' ? 95 : q.id === 'gpuhopper' ? 120 : 62);
+    const venv = '/root/thorp/.venv/bin';
     const workRoot = `/scratch/${proj}/$USER/nothingup`;
     const runDir = `${workRoot}/runs/${fakeRid}`;
     const jobScript = [
@@ -117,11 +136,16 @@ function buildFallbackPack(
       `export WORK_ROOT="${workRoot}"`,
       `export RUN_DIR="${runDir}"`,
       'export NOTHINGUP_BACKEND=torch NOTHINGUP_SHIP_LOG=1 NOTHINGUP_LEDGER="$RUN_DIR/ship.sqlite"',
+      'export PYTHONPATH="$RUN_DIR/src"',
       'export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 WANDB_MODE=offline',
       'cd "$RUN_DIR"',
+      ...(nodes > 1 ? ['module load openmpi', 'MASTER_ADDR=$(head -n 1 "$PBS_NODEFILE")', 'mpirun --map-by ppr:1:node \\'] : []),
       `singularity exec --nv --bind "/scratch/${proj},/g/data/${proj},$PBS_JOBFS:/tmp" \\`,
       `  "$WORK_ROOT/containers/thorp-box.sif" \\`,
-      `  torchrun --standalone --nnodes=${nodes} --nproc_per_node=${devsPerNode} -m nothingup train "$RUN_DIR/spec.json"`,
+      nodes > 1
+        ? `  ${venv}/torchrun --nnodes=${nodes} --nproc_per_node=${devsPerNode} --rdzv_backend=c10d --rdzv_endpoint="$MASTER_ADDR:29500" --rdzv_id=${modelClass} \\`
+        : `  ${venv}/torchrun --standalone --nnodes=1 --nproc_per_node=${devsPerNode} \\`,
+      '  -m nothingup.cli train "$RUN_DIR/spec.json"',
     ].join('\n');
     const stageScript = [
       '#!/bin/bash',
@@ -129,7 +153,12 @@ function buildFallbackPack(
       'set -euo pipefail',
       'module load singularity',
       `mkdir -p "${workRoot}/containers" "${runDir}"`,
-      `singularity pull "${workRoot}/containers/thorp-box.sif" docker://ghcr.io/demitonapp/thorp-box:latest`,
+      `singularity pull "${workRoot}/containers/thorp-box.sif" docker://ghcr.io/nothing-up/nothingup-cuda:cu128`,
+      '# Stop before a job is queued and charged if this account cannot run the image’s Python',
+      `singularity exec "${workRoot}/containers/thorp-box.sif" ${venv}/python --version`,
+      '# spec.json and code.tar.zst come from the bundle command below',
+      `zstd -dc ./code.tar.zst | tar -xf - -C "${runDir}"`,
+      `cp -f ./spec.json ./voyage.pbs "${runDir}/"`,
     ].join('\n');
     return {
       target,
@@ -152,7 +181,7 @@ function buildFallbackPack(
       job_script: jobScript,
       stage_filename: 'stage_data_mover.sh',
       stage_script: stageScript,
-      cli_bundle_cmd: `nothingup hpc bundle ${modelClass} --target gadi --project ${proj} --queue ${q.id} --devices ${totalDevs} --hours ${hours} --out ./hpc-gadi-${modelClass}`,
+      cli_bundle_cmd: `nothingup hpc bundle ${modelClass} --target gadi --project ${proj} --queue ${q.id} --devices ${totalDevs} --hours ${hours} --include-code --out ./hpc-gadi-${modelClass}`,
       cli_fold_cmd: `nothingup hpc fold ./home-gadi-${modelClass}`,
     };
   }
@@ -186,7 +215,7 @@ function buildFallbackPack(
     'export MASTER_ADDR=$(scontrol show hostnames "$SLURM_JOB_NODELIST" | head -n 1) MASTER_PORT=29500',
     `srun -N ${nodes} -n ${totalDevs} --ntasks-per-node=${devsPerNode} --cpus-per-task=8 --gpus-per-task=1 --gpu-bind=closest \\`,
     `  singularity exec --rocm --bind "/scratch/${baseProj}:/scratch/${baseProj},/tmp:/tmp" \\`,
-    `  "${workRoot}/containers/thorp-rocm.sif" python3 -m nothingup train "$RUN_DIR/spec.json"`,
+    `  "${workRoot}/containers/thorp-rocm.sif" python3 -m nothingup.cli train "$RUN_DIR/spec.json"`,
   ].join('\n');
   const stageScript = [
     '#!/bin/bash',
@@ -217,7 +246,7 @@ function buildFallbackPack(
     job_script: jobScript,
     stage_filename: 'stage_data_mover.sh',
     stage_script: stageScript,
-    cli_bundle_cmd: `nothingup hpc bundle ${modelClass} --target setonix --project ${proj} --queue ${q.id} --devices ${totalDevs} --hours ${hours} --out ./hpc-setonix-${modelClass}`,
+    cli_bundle_cmd: `nothingup hpc bundle ${modelClass} --target setonix --project ${proj} --queue ${q.id} --devices ${totalDevs} --hours ${hours} --include-code --out ./hpc-setonix-${modelClass}`,
     cli_fold_cmd: `nothingup hpc fold ./home-setonix-${modelClass}`,
   };
 }
@@ -275,6 +304,8 @@ export default function HpcBatchStudio({ open = true, onToggle }: HpcBatchStudio
       window.clearTimeout(timer);
     };
   }, [open, target, modelClass, project, queue, devices, hours]);
+
+  const activeQueue = QUEUES_BY_TARGET[target].find((q) => q.id === queue) ?? QUEUES_BY_TARGET[target][0];
 
   const pack = useMemo(() => {
     if (livePack && livePack.target === target) return livePack;
@@ -358,7 +389,15 @@ export default function HpcBatchStudio({ open = true, onToggle }: HpcBatchStudio
             </label>
             <label className="uni-field">
               <span className="uni-field-label">{target === 'gadi' ? 'PBS Queue' : 'Slurm Partition'}</span>
-              <Select value={queue} onChange={(e) => setQueue(e.target.value)} className="uni-input">
+              <Select
+                value={queue}
+                onChange={(e) => {
+                  const next = QUEUES_BY_TARGET[target].find((q) => q.id === e.target.value);
+                  setQueue(e.target.value);
+                  if (next) setDevices((d) => Math.min(maxDevices(next), d));
+                }}
+                className="uni-input"
+              >
                 {QUEUES_BY_TARGET[target].map((q) => (
                   <option key={q.id} value={q.id}>
                     {q.label}
@@ -373,7 +412,7 @@ export default function HpcBatchStudio({ open = true, onToggle }: HpcBatchStudio
                 onChange={(e) => {
                   const cls = e.target.value as ModelClassKey;
                   setModelClass(cls);
-                  setDevices(cls === '70m' ? 2 : cls === '500m' ? 4 : cls === '1b' ? 8 : 16);
+                  setDevices(cls === '100m' ? 2 : cls === '500m' ? 4 : cls === '1b' ? 8 : 16);
                 }}
                 className="uni-input"
               >
@@ -388,11 +427,11 @@ export default function HpcBatchStudio({ open = true, onToggle }: HpcBatchStudio
               <input
                 type="number"
                 min={1}
-                max={64}
+                max={maxDevices(activeQueue)}
                 step={target === 'setonix' ? 2 : 1}
                 className="uni-input"
                 value={devices}
-                onChange={(e) => setDevices(Math.max(1, Number(e.target.value) || 1))}
+                onChange={(e) => setDevices(Math.min(maxDevices(activeQueue), Math.max(1, Number(e.target.value) || 1)))}
               />
             </label>
             <label className="uni-field">
@@ -400,7 +439,7 @@ export default function HpcBatchStudio({ open = true, onToggle }: HpcBatchStudio
               <input
                 type="number"
                 min={0.5}
-                max={queue === 'gpu-dev' ? 2 : 48}
+                max={maxHours(activeQueue, devices)}
                 step={0.5}
                 className="uni-input"
                 value={hours}

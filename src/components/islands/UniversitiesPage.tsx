@@ -290,7 +290,8 @@ function UniversitiesPage() {
                 <a href="/leaderboard">Leaderboard</a>
               </li>
               <li>
-                <b>Sovereign corpora:</b> partnerships with LDaCA, AIATSIS, PARADISEC &amp; Trove
+                <b>Australian corpora:</b> propose a project on collections such as Trove, LDaCA, PARADISEC or AIATSIS, with
+                consent and licences recorded
               </li>
             </ul>
           </div>
@@ -390,7 +391,8 @@ function UniversitiesPage() {
           <div>
             <h2 className="uni-sec-title">Australian University Startup Hubs &amp; AI Institutes</h2>
             <p className="uni-sec-sub">
-              {AU_UNIVERSITIES.length} partner campuses tracked across every Australian state and territory.
+              {AU_UNIVERSITIES.length} campus hubs across every Australian state and territory. A listing here isn&apos;t a
+              partnership.
             </p>
           </div>
           <button
