@@ -431,8 +431,8 @@ function NedKellyCheckpointsInner() {
   const [copied, setCopied] = useState(false);
   const [showAllMetrics, setShowAllMetrics] = useState(false);
 
-  // Compare any two checkpoints (defaults to Stage 1 40B Final vs latest scored milestone)
-  const [compareFromId, setCompareFromId] = useState<string>('stage1-40b');
+  // Compare any two checkpoints (defaults to Stage 4b 65B QAT Base vs latest scored milestone)
+  const [compareFromId, setCompareFromId] = useState<string>('stage4-65b-qat');
   const [compareToId, setCompareToId] = useState<string>(latestScoredId);
 
   useEffect(() => {
@@ -926,21 +926,31 @@ nothingup charter publish-checkpoint \\
               type="button"
               className="nkc-preset-btn"
               onClick={() => {
-                setCompareFromId('stage1-40b');
-                setCompareToId('stage4a-64b-bf16');
+                setCompareFromId('stage4-65b-qat');
+                setCompareToId('stage7-rlvr-v6');
               }}
             >
-              40B S1 → 63.8B S4a BF16
+              65.0B QAT Base → Final Stage 7 RLVR
             </button>
             <button
               type="button"
               className="nkc-preset-btn"
               onClick={() => {
-                setCompareFromId('stage3-57b-final');
-                setCompareToId('stage4-65b-qat');
+                setCompareFromId('stage6-simpo-v7');
+                setCompareToId('stage7-rlvr-v6');
               }}
             >
-              56.8B S3 (4K) → 65.0B S4b (8K QAT)
+              Stage 6 SimPO → Stage 7 RLVR
+            </button>
+            <button
+              type="button"
+              className="nkc-preset-btn"
+              onClick={() => {
+                setCompareFromId('stage1-40b');
+                setCompareToId('stage4a-64b-bf16');
+              }}
+            >
+              40B S1 → 63.8B S4a BF16
             </button>
             <button
               type="button"
