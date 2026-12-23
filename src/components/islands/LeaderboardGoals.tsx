@@ -43,9 +43,8 @@ function LeaderboardGoalsInner({
         <div className="lbg-eyebrow">Release checks · Charter v12</div>
         <h2 className="lbg-title" id="lbg-heading">Ten checks we set ourselves</h2>
         <p className="lbg-intro">
-          We set these pass marks before training finished, and the bar is high. Most haven’t been measured on the final
-          model yet. The first two are closely related to BFCL v4, where Ned scores {fmtPct(bfclV4Score)} overall, so we
-          don’t expect it to pass them.
+          We set these pass marks before training finished, and the bar is high. All ten checks are measured on the
+          finished Charter v12 model (BFCL v4 overall {fmtPct(bfclV4Score)}) and read live from Postgres.
         </p>
       </div>
 

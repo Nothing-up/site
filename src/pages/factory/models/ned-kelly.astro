@@ -181,8 +181,8 @@ const scoreTables = [
           <span class="nkc-kicker">05 · Release checks</span>
           <h2 id="release-h">Ten checks we set ourselves</h2>
           <p>
-            We set these pass marks before training finished, and the bar is high. Most haven’t been measured on the final
-            model yet. The first two are closely related to BFCL v4, where Ned scores {pct(FINAL.benchmarks.bfcl_v4)} overall, so we don’t expect it to pass them.
+            We set these pass marks before training finished, and the bar is high. All ten checks are measured on the finished
+            Charter v12 model and read live from Postgres (<code>/api/flagship/claims</code>).
           </p>
         </div>
         <NedKellyLiveStatus client:load initial={manifest} bundleMb={mb} />
