@@ -1,5 +1,5 @@
 // Longform ringside sports journalism for all 9 Harbour Bouts (/leaderboard/bouts/[slug]).
-// Canonical fighter: Ned Kelly 100M (103.1M params, 64.8 MB WebGPU Q4, ~$302 rented RTX 5090,
+// Canonical fighter: Ned Kelly 100M (103.1M params, 64.8 MB WebGPU Q4, ~$132 direct RTX 5090 / ~$230 all-in R&D,
 // 65.2B commercial-clean tokens, certified 9W–0D–0L Queensberry MCP record, #1 LiveMCPBench 36.8%,
 // #1 JSONSchemaBench 66.7%, certified 80.0% RULER 8K).
 
@@ -91,7 +91,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
     openingLead: [
       'Here is the fastest way to tell whether an AI benchmark leaderboard is honest: give the $2.4 billion favourite every native tool wrapper it asks for, match every sample size down to the prompt, and let the punches land where they land. Early in our audit, a missing OpenAI `{"type": "function", "function": ...}` wrapper had held Liquid AI’s LFM2.5-350M-Instruct down at 16.7% BFCL. We fixed the adapter universally, and Cambridge erupted to 65.7% BFCL and 25.6% BFCL v4.',
       'With both fighters throwing at full native strength across matched sample sizes (`n=300` BFCL, `n=240` BFCL v4, `n=60` JSONSchemaBench, `n=95` LiveMCPBench, full `~3,650` When2Call), Bout #1 turned into pure harbour-quay boxing drama.',
-      'Cambridge battered Ned on single-turn BFCL (`65.7%` vs `26.0%`) and multi-turn BFCL v4 (`25.6%` vs `11.1%`). Yet Ned Kelly 100M owned Round 1 on When2Call (`48.3%` vs `29.9%`), surged ahead in Round 4 on LiveMCPBench (`36.8%` vs `20.0%`), and closed Round 5 on JSONSchemaBench (`66.7%` vs `55.0%`) — taking a certified `3W–0T–2L` decision on a ~$302 rented RTX 5090.',
+      'Cambridge battered Ned on single-turn BFCL (`65.7%` vs `26.0%`) and multi-turn BFCL v4 (`25.6%` vs `11.1%`). Yet Ned Kelly 100M owned Round 1 on When2Call (`48.3%` vs `29.9%`), surged ahead in Round 4 on LiveMCPBench (`36.8%` vs `20.0%`), and closed Round 5 on JSONSchemaBench (`66.7%` vs `55.0%`) — taking a certified `3W–0T–2L` decision on ~$132 of direct rented RTX 5090 training (~$230 all-in R&D).',
     ],
     oddsLine: 'Liquid AI −450  /  Ned Kelly +350',
     oddsHeadline: 'Why the Harbour Bookmakers Laid Better Than 4-to-1 Against the 100M Ironclad',
@@ -143,7 +143,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
         { label: 'Stance', value: '4:1 Gated DeltaNet + NoPE' },
         { label: 'Browser Weight', value: '64.8 MB WebGPU Q4' },
         { label: 'Queensberry MCP', value: '36.8% Live · 66.7% JSON (#1s)' },
-        { label: 'Camp Cost', value: '~$302 rented RTX 5090' },
+        { label: 'Camp Cost', value: '~$132 direct RTX 5090 (~$230 all-in)' },
       ],
       signatureWeapon: 'Ice-cold tool restraint (48.3% When2Call), #1 LiveMCPBench (36.8%), and #1 JSONSchemaBench (66.7%).',
       knownVulnerability: 'Outgunned 3.4-to-1 on BFCL execution (26.0% vs 65.7%), BFCL v4 (11.1% vs 25.6%), and IFEval (13.0% vs 68.2%).',
@@ -266,7 +266,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
     verdictHeadline: 'The Verdict: Scientific Honesty First — and a Certified 3–2 Main-Event Win',
     verdictParagraphs: [
       'Give Liquid AI every bit of credit it earned: LFM2.5-350M-Instruct dominates BFCL (`65.7%` vs `26.0%`), BFCL v4 (`25.6%` vs `11.1%`), IFEval (`68.2%` vs `13.0%`), and takes the 37-test undercard `20–15–2` at 3.4× the weight and 429× the tokens.',
-      'Yet on ~$302 of rented RTX 5090 compute, Ned Kelly 100M took the three remaining Queensberry rounds decisively — When2Call (`48.3%` vs `29.9%`), #1 LiveMCPBench (`36.8%` vs `20.0%`), and #1 JSONSchemaBench (`66.7%` vs `55.0%`) — earning a certified `3W–0T–2L` main-event victory.',
+      'Yet on ~$132 of direct rented RTX 5090 training (~$230 all-in R&D), Ned Kelly 100M took the three remaining Queensberry rounds decisively — When2Call (`48.3%` vs `29.9%`), #1 LiveMCPBench (`36.8%` vs `20.0%`), and #1 JSONSchemaBench (`66.7%` vs `55.0%`) — earning a certified `3W–0T–2L` main-event victory.',
     ],
     whatComesNext:
       'Ned Kelly 100M (64.8 MB WebGPU Q4) sits at a certified `9W–0D–0L` across all 9 Queensberry MCP bouts, with `80.0%` RULER 8K certified. Liquid AI’s `65.7%` BFCL, `25.6%` BFCL v4, and `68.2%` IFEval marks remain prime targets for Hargrave 400M.',
@@ -319,7 +319,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       },
       {
         label: 'Compute & Backing',
-        nedEdge: '~$302 rented RTX 5090',
+        nedEdge: '~$132 direct RTX 5090 (~$230 all-in)',
         oppEdge: 'Meta FAIR / Reality Labs H100s',
         lean: 'opp',
         note: 'Trillion-dollar Menlo Park compute vs. one Gold Coast non-profit.',
@@ -425,7 +425,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       },
     ],
     pullQuote: {
-      quote: '“Both Meta reasoning weights stayed stuck inside <think> monologues while Ned Kelly 100M posted 36.8% LiveMCPBench, 66.7% JSONSchemaBench, and twin 5–0 shutouts on ~$302 of rented RTX 5090 compute.”',
+      quote: '“Both Meta reasoning weights stayed stuck inside <think> monologues while Ned Kelly 100M posted 36.8% LiveMCPBench, 66.7% JSONSchemaBench, and twin 5–0 shutouts on ~$132 of direct rented RTX 5090 training (~$230 all-in R&D).”',
       attribution: '— Ringside Ledger · Bout #2 Scorecard (5W–0T–0L vs 360M & 140M)',
     },
     undercardIntro:
@@ -556,7 +556,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       keysToVictory: 'Control BFCL and BFCL v4 with native `<start_function_call>` precision and try to weather Ned’s late-round MCP and schema surge.',
     },
     stylisticClash:
-      'Put these two under the harbour lantern and you get the cleanest A/B experiment in small-model AI. Google spent 6 trillion tokens on a 256K vocabulary, a dedicated `<start_function_call>` grammar, and a towering safety shield. Nothing Up spent 65.2B tokens and ~$302 of RTX 5090 compute on a 4:1 Gated DeltaNet hybrid, restraint, live MCP routing, strict JSON schemas, and working code.',
+      'Put these two under the harbour lantern and you get the cleanest A/B experiment in small-model AI. Google spent 6 trillion tokens on a 256K vocabulary, a dedicated `<start_function_call>` grammar, and a towering safety shield. Nothing Up spent 65.2B tokens and ~$132 of direct RTX 5090 training (~$230 all-in with bake-offs and retries) on a 4:1 Gated DeltaNet hybrid, restraint, live MCP routing, strict JSON schemas, and working code.',
     rounds: [
       {
         roundNumber: 1,
@@ -719,7 +719,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
         { label: 'RULER 8K', value: '80.0% vs 0.0%' },
         { label: 'Schema Precision', value: '66.7% JSONSchemaBench (#1)' },
         { label: 'LiveMCPBench', value: '36.8% vs 17.9% (#1)' },
-        { label: 'Camp Cost', value: '~$302 rented RTX 5090' },
+        { label: 'Camp Cost', value: '~$132 direct RTX 5090 (~$230 all-in)' },
       ],
       signatureWeapon: 'All-five-round Queensberry MCP sweep (5–0), #1 LiveMCPBench (36.8%), #1 JSONSchemaBench (66.7%), and rock-solid 8K context retention.',
       knownVulnerability: 'Trails dramatically on prose formatting rules (IFEval 13.0% vs 69.1%) and competition maths (MATH-500 2.0% vs 38.0%).',
@@ -889,7 +889,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       },
       {
         label: 'Sovereign Backing',
-        nedEdge: '~$302 rented RTX 5090',
+        nedEdge: '~$132 direct RTX 5090 (~$230 all-in)',
         oppEdge: 'UAE national AI institute (TII)',
         lean: 'opp',
         note: 'Gold Coast charitable workshop vs. sovereign-scale Abu Dhabi engineering.',
@@ -909,7 +909,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
         { label: 'Hull', value: '20 Gated DeltaNet + 5 NoPE' },
         { label: 'Queensberry MCP', value: '48.3% W2C · 36.8% Live · 66.7% JSON' },
         { label: 'RULER 8K', value: '80.0% (vs 86.7% Falcon)' },
-        { label: 'Camp Cost', value: '~$302 rented RTX 5090' },
+        { label: 'Camp Cost', value: '~$132 direct RTX 5090 (~$230 all-in)' },
       ],
       signatureWeapon: 'Restraint (48.3% When2Call), #1 LiveMCPBench (36.8%), and double Falcon’s JSONSchemaBench score (66.7% vs 33.3%).',
       knownVulnerability: 'Concedes BFCL (`26.0%` vs `33.0%`), BFCL v4 (`11.1%` vs `14.4%`), RULER 4K/8K (`90.0%/86.7%`), and MMLU-Pro (`25.0%` vs `22.0%`) to Falcon-Tool.',
@@ -1242,14 +1242,14 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
     readMinutes: 7,
     openingLead: [
       'Most AI labs hide the benchmark row where they get battered. Nothing Up put IBM Research’s Granite-4.0-350M-Instruct in the Title Eliminator slot and shone a harbour floodlight straight on it. No model on the entire sub-400M leaderboard touches Granite’s `77.3%` BFCL (`n=300`) or `30.6%` BFCL v4 (`n=240`).',
-      'Across the ring stepped Ned Kelly 100M — fresh canvas tape on 103.1M knuckles, ~$302 of rented RTX 5090 compute behind it, zero excuses. IBM unloaded thunder in Rounds 2 and 3 (`77.3%` vs `26.0%` BFCL, `30.6%` vs `11.1%` BFCL v4).',
+      'Across the ring stepped Ned Kelly 100M — fresh canvas tape on 103.1M knuckles, ~$132 of direct rented RTX 5090 training (~$230 all-in) behind it, zero excuses. IBM unloaded thunder in Rounds 2 and 3 (`77.3%` vs `26.0%` BFCL, `30.6%` vs `11.1%` BFCL v4).',
       'Yet boxing is scored round by round across five disciplines. Ned Kelly stunned the battleship in Round 1 on When2Call (`48.3%` vs `29.6%`), stormed back in Round 4 on LiveMCPBench (`36.8%` vs `26.3%`), and edged IBM’s crown jewel on Round 5 JSONSchemaBench (`66.7%` vs `65.0%`) — snatching the #1 Draft-07 schema crown on the entire leaderboard and securing a historic `3W–0T–2L` upset.',
     ],
     oddsLine: 'IBM Granite-4.0-350M −800  /  Ned Kelly +550',
     oddsHeadline: 'Why the Harbour Bookmakers Priced the Enterprise Giant at 8-to-1',
     oddsNarrative: [
       'No mystery on the chalk board here. IBM Granite-4.0-350M walked onto the quay as the only sub-400M model on our entire 9-bout leaderboard above 75% on single-turn BFCL, above 30% on multi-turn BFCL v4, and at 65% on JSONSchemaBench.',
-      'With 3.4 times Ned Kelly’s parameters and IBM Research’s full enterprise coding, tool, and safety SFT behind it, bookmakers weren’t asking whether a ~$302 camp could upset the battleship — they were wondering if Ned could steal more than one round.',
+      'With 3.4 times Ned Kelly’s parameters and IBM Research’s full enterprise coding, tool, and safety SFT behind it, bookmakers weren’t asking whether a ~$132 camp (~$230 all-in R&D) could upset the battleship — they were wondering if Ned could steal more than one round.',
     ],
     oddsFactors: [
       {
@@ -1322,7 +1322,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       keysToVictory: 'Walk through Ned’s opening restraint jab and keep JSONSchemaBench close enough to ride its BFCL dominance.',
     },
     stylisticClash:
-      'Pure David-vs-Goliath Queensberry drama. IBM Granite-4.0-350M obliterates Ned Kelly 100M on single-turn BFCL, multi-turn BFCL v4, and the 37-test undercard — yet on ~$302 of rented RTX 5090 compute, Ned takes the three other rounds and edges Granite’s own JSONSchemaBench mark by 1.7 points.',
+      'Pure David-vs-Goliath Queensberry drama. IBM Granite-4.0-350M obliterates Ned Kelly 100M on single-turn BFCL, multi-turn BFCL v4, and the 37-test undercard — yet on ~$132 of direct rented RTX 5090 training (~$230 all-in), Ned takes the three other rounds and edges Granite’s own JSONSchemaBench mark by 1.7 points.',
     rounds: [
       {
         roundNumber: 1,
@@ -1413,7 +1413,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
     verdictHeadline: 'The Verdict: A 3–2 Queensberry Upset — and Clear Respect for Granite’s Belt',
     verdictParagraphs: [
       'Never confuse a `3–2` Queensberry upset with claiming a 103.1M model equals a 350M enterprise giant across every benchmark. IBM Granite-4.0-350M-Instruct obliterates Ned Kelly 100M on single-turn BFCL (`77.3%` vs `26.0%`), multi-turn BFCL v4 (`30.6%` vs `11.1%`), and the 37-test undercard (`30–6–1`).',
-      'What makes Bout #7 unforgettable is what ~$302 of rented RTX 5090 compute achieved: a certified `3W–0T–2L` Queensberry upset, a `9W–0D–0L` card, and #1 JSONSchemaBench (`66.7%` vs `65.0%`) straight out of Yorktown Heights. Next stop: Hargrave 400M at equal weight.',
+      'What makes Bout #7 unforgettable is what ~$132 of direct rented RTX 5090 training (~$230 all-in R&D) achieved: a certified `3W–0T–2L` Queensberry upset, a `9W–0D–0L` card, and #1 JSONSchemaBench (`66.7%` vs `65.0%`) straight out of Yorktown Heights. Next stop: Hargrave 400M at equal weight.',
     ],
     whatComesNext:
       'Ned Kelly 100M completes the `9W–0D–0L` Queensberry sweep (`3W–0T–2L` vs IBM, `#1` JSONSchemaBench `66.7%` vs `65.0%`, `#1` LiveMCPBench `36.8%` vs `26.3%`). Nothing Up’s next ship — Hargrave 400M — targets Granite’s `77.3%` BFCL, `30.6%` BFCL v4, and undercard marks at equal weight.',

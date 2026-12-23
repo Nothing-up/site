@@ -21,6 +21,7 @@ export interface FlagshipLantern {
 
 export interface FlagshipCostSummary {
   total_usd_spent?: number;
+  all_in_program_usd?: number;
   total_spend_cap_usd?: number;
   total_tokens?: number;
   total_usd_per_b_tokens?: number | null;
@@ -129,6 +130,7 @@ export default function NedKellyLiveStatus({
   const passed = checks.filter((l) => l.passed === true).length;
   const measured = checks.filter((l) => l.value != null).length;
   const spent = data.cost_summary?.total_usd_spent;
+  const allInSpent = data.cost_summary?.all_in_program_usd;
 
   const smallestByKey = new Map<string, { name: string; params_m: number; value: number }>();
   if (recordCheckKeys && standardReadings?.length && models?.length) {
@@ -157,7 +159,13 @@ export default function NedKellyLiveStatus({
     <>
       <p className="nks-gate-sum">
         <strong>{passed} of {checks.length} passed</strong> · {measured} measured so far
-        {typeof spent === 'number' && Number.isFinite(spent) ? <> · ${spent.toFixed(2)} spent on training</> : null}
+        {typeof spent === 'number' && Number.isFinite(spent) ? (
+          typeof allInSpent === 'number' && Number.isFinite(allInSpent) ? (
+            <> · ${spent.toFixed(2)} direct training (${allInSpent.toFixed(2)} all-in R&amp;D)</>
+          ) : (
+            <> · ${spent.toFixed(2)} spent on training</>
+          )
+        ) : null}
       </p>
       <div className="nkc-diff-table-wrap" role="region" aria-label="The ten release checks" tabIndex={0}>
         <table className="nkc-diff-table nks-stack">

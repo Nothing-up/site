@@ -169,7 +169,7 @@
      "Real MCP servers over Streamable HTTP, including ones that need a sign-in, with per-tool Off / Ask / Run permissions.",
      "Automatic checks on every call: does the tool exist, do the arguments fit its schema.",
      "Mark a run right or wrong, write the right move, and export it in the model's own training format.",
-     "Paired with a 1-click 3-arm 100M MCP Pre-Flight bake-off preset (~$6.60 est., $15 hard cap) under Screen first in /factory/scratch."
+     "Paired with a 1-click 3-arm 100M MCP Pre-Flight bake-off preset (~$9 est., $20 hard cap) under Screen first in /factory/scratch."
     ],
     "specs": [
      {

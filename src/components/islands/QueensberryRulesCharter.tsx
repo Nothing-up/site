@@ -115,7 +115,7 @@ export default function QueensberryRulesCharter({ nedLiveScores, board }: Queens
           <p>
             Under 400M parameters, memorizing encyclopaedic trivia trades away the capacity an on-device agent needs.
             <strong> Ned Kelly 100M</strong> (<code>103.1M</code> params, <code>64.8 MB</code> WebGPU Q4,{' '}
-            <code>~$302</code> training run) is built to be an accurate, disciplined browser MCP tool caller — so
+            <code>~$132</code> direct training run, <code>~$230</code> all-in R&amp;D) is built to be an accurate, disciplined browser MCP tool caller — so
             official Sub-400M bouts are decided strictly across{' '}
             <strong>five MCP tool-calling &amp; strict JSON schema rounds</strong>, while all 37 non-MCP benchmarks
             remain openly visible on the Non-Title Undercard.

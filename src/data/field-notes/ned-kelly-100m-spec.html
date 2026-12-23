@@ -38,9 +38,9 @@
       <div class="stat-sub">Stage 4 EMA handoff → SFT v7 (309k + 92k polish) · SimPO v6 (30k) · Dr. GRPO v5 All-9 (20k).</div>
     </div>
     <div class="stat-card terracotta">
-      <div class="stat-value">~$125 Spot</div>
-      <div class="stat-label">Hard-Capped Fleet</div>
-      <div class="stat-sub">4× RTX 5090 pretrain/mid/cool + 1×–2× post-train under $335 ex-opt ($415 total) caps.</div>
+      <div class="stat-value">~$132 Direct</div>
+      <div class="stat-label">Verified Vast.ai Ledger</div>
+      <div class="stat-sub">$131.68 direct RTX 5090 lineage (~$230 all-in incl. bake-offs, screens &amp; retries) under $335 ex-opt ($415 total) caps.</div>
     </div>
   </section>
 
@@ -64,14 +64,14 @@
     <!-- CHAPTER 1 -->
     <h2>
       <span class="chapter-num">Chapter I · Three Cheap Proofs Before Leaving Port</span>
-      The $8.47 Hull Trial, the Humbling Audit, and the Learning-Rate Duel
+      The $9.06 Hull Trial, the Humbling Audit, and the Learning-Rate Duel
     </h2>
 
     <p>
       The fastest way to burn a research grant is to fall in love with an architecture on a whiteboard, rent a fleet of GPUs for a month, and discover on the second Tuesday that the resulting model forgets its own prompt after two paragraphs. Before committing Ned Kelly to a 65-billion-token crossing, we ran three cheap, controlled trials—every live curve, raw table, and run ID sits directly below in <a href="#bake-off">Part II: the 100M Bake-Off Lab Notebook</a>, and every saved milestone can be traced on the <a href="/factory/models/ned-kelly/checkpoints">Checkpoints visual journey</a>.
     </p>
 
-    <h3>1. The Hull ($8.47, Arms 1–3)</h3>
+    <h3>1. The Hull ($9.06 finishing runs · $18.26 incl. spot retries, Arms 1–3)</h3>
     <p>
       We built three competing 100-million-parameter hulls, fed each the exact same <strong>2.00 billion tokens</strong> in the exact same order (seed 42, the same 32,768-piece Byte-BPE dictionary, identical NVIDIA RTX 5090 cards), and subjected all three to ten exams:
     </p>
@@ -158,7 +158,7 @@
 
   <section class="diagram-card" aria-label="Three-arm pre-flight bake-off results">
     <div class="diagram-header">
-      <h4>The $8.47 Hull Trial: Why Arm 1 Won Outright</h4>
+      <h4>The $9.06 Hull Trial ($18.26 incl. spot retries): Why Arm 1 Won Outright</h4>
       <span>2.00B Identical Tokens Per Arm · Seed 42 · Audited &amp; Followed by Arms 4–5 + LR Duel</span>
     </div>
 
@@ -441,7 +441,7 @@
     </table>
     </div>
     <p style="font-size: 0.76rem; color: var(--muted); margin: 12px 0 0;">
-      Hard Postgres caps total <strong>$415</strong> across all seven rows (<strong>$335</strong> excluding skipped Stage 2); Stage 1 finished 40.0B for roughly <strong>~$60 spot</strong>, keeping the full Charter v10 voyage on track for roughly <strong>~$115–$125 USD</strong>. Every stage runs with <code>doc_mask: true</code>, <code>fp8: false</code>, <code>bf16</code>, <code>z_loss: 1e-4</code>, and 15-minute checkpoints. Walk every saved checkpoint on the <a href="/factory/models/ned-kelly/checkpoints">Checkpoints visual journey →</a>.
+      Hard Postgres caps total <strong>$415</strong> across all seven rows (<strong>$335</strong> excluding skipped Stage 2); Stage 1 finished 40.0B for <strong>$74.23</strong> direct spot ($17.13 for 0→10B + $57.10 for 10→40B), and the full 65B lineage + post-training finished for <strong>$131.68</strong> direct (<strong>~$230 all-in</strong> including bake-offs, screens, and spot retries). Every stage runs with <code>doc_mask: true</code>, <code>fp8: false</code>, <code>bf16</code>, <code>z_loss: 1e-4</code>, and 15-minute checkpoints. Walk every saved checkpoint on the <a href="/factory/models/ned-kelly/checkpoints">Checkpoints visual journey →</a>.
     </p>
   </section>
 
@@ -530,11 +530,11 @@
     <!-- CHAPTER 5 -->
     <h2>
       <span class="chapter-num">Chapter V · The Ledger, the Watchdog &amp; the Ten Lanterns</span>
-      A Sovereign Micro-Operator for ~$120—And a Harbour Arch That Refuses Vibes
+      A Sovereign Micro-Operator for ~$132 Direct (~$230 All-In)—And a Harbour Arch That Refuses Vibes
     </h2>
 
     <p>
-      When the public hears “65 billion tokens,” “four-bit quantisation-aware training,” and “verifiable multi-turn reinforcement learning,” they picture a balance sheet with six zeroes and a press release quoting a senator. In practice, a compact hybrid streaming at roughly <strong>400,000 tokens per second</strong> across a right-sized NVIDIA RTX 5090 ladder—four cards for pretraining, boosted mid-training, and cooldown, two for RLVR, and a single card for SFT and SimPO—finished Stage 1’s 40B tokens for roughly <strong>~$60 spot</strong> and keeps the entire Charter v10 voyage on track for roughly <strong>~$115–$125 USD</strong>, hard-capped in Postgres at <strong>$415</strong> across all seven stages ($335 without the skipped Stage 2 probe). That is less than a return economy ticket between Melbourne and Brisbane, and less than an average startup spends on logo workshops.
+      When the public hears “65 billion tokens,” “four-bit quantisation-aware training,” and “verifiable multi-turn reinforcement learning,” they picture a balance sheet with six zeroes and a press release quoting a senator. In practice, a compact hybrid streaming at roughly <strong>400,000 tokens per second</strong> across a right-sized NVIDIA RTX 5090 ladder—four cards for pretraining, boosted mid-training, and cooldown, two for RLVR, and a single card for SFT and SimPO—finished Stage 1’s 40B tokens for <strong>$74.23</strong> direct spot ($17.13 for 0→10B + $57.10 for 10→40B) and completed the full 65B lineage plus post-training for <strong>$131.68</strong> direct (<strong>~$230 all-in</strong> including every bake-off, screen, and spot retry), hard-capped in Postgres at <strong>$415</strong> across all seven stages ($335 without the skipped Stage 2 probe). That is less than a return economy ticket between Melbourne and Brisbane, and less than an average startup spends on logo workshops.
     </p>
 
     <p>

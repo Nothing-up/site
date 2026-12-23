@@ -344,7 +344,13 @@
     "when2call/acc": 0.4824753559693319,
     "winogrande/accuracy": 0.53
   },
-  "cost_summary": null,
+  "cost_summary": {
+    "total_usd_spent": 131.68,
+    "all_in_program_usd": 229.84,
+    "total_spend_cap_usd": 335.0,
+    "total_tokens": 65000000000,
+    "total_usd_per_b_tokens": 2.0258
+  },
   "lanterns": [
     {
       "key": "bfcl_live",

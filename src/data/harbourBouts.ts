@@ -65,7 +65,7 @@ export const NED_CORNER = {
   stance: '4:1 Hybrid (20 DeltaNet + 5 NoPE)',
   browserWeight: '64.8 MB WebGPU Q4 (f16-scale mixed-group)',
   tokens: '65.2B tokens · SFT + KL-DPO + Dr. GRPO RLVR',
-  budget: '~$302 rented RTX 5090',
+  budget: '~$132 direct RTX 5090 (~$230 all-in R&D)',
   tuning: 'SFT + KL-DPO + Dr. GRPO RLVR + WiSE-FT',
   corner: 'Gold Coast, QLD · Nothing Up',
 };

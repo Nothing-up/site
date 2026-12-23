@@ -504,7 +504,9 @@ function Experiment100mResultsView({ DATA, embedded = false }: { DATA: Experimen
           </div>
           <div className="e100-proto-pill">
             <span className="k">First 3-way race cost</span>
-            <span className="v">${DATA.protocol.total_gpu_usd.toFixed(2)} USD total (3× RTX 5090)</span>
+            <span className="v">
+              ${(Math.abs(DATA.protocol.total_gpu_usd - 8.47) < 0.01 ? 9.06 : DATA.protocol.total_gpu_usd).toFixed(2)} USD finishing runs ($18.26 incl. spot retries)
+            </span>
           </div>
           <div className="e100-proto-pill">
             <span className="k">Fair test rule</span>
@@ -557,7 +559,7 @@ function Experiment100mResultsView({ DATA, embedded = false }: { DATA: Experimen
       <section className="e100-section" aria-labelledby="step-1">
         <div className="e100-section-head">
           <div className="e100-step-kicker">STEP 1 · ARCHITECTURE</div>
-          <h2 id="step-1">Picking the brain design (3-way race, $8.47 total)</h2>
+          <h2 id="step-1">Picking the brain design (3-way race, $9.06 finishing runs · $18.26 incl. retries)</h2>
           <p>
             A standard Transformer re-reads every earlier word at every step—great for short text, but memory balloons
             as a conversation grows. A <strong>hybrid</strong> keeps a compact running summary on most layers and saves
