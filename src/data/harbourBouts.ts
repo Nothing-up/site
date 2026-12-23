@@ -45,7 +45,7 @@ export interface HarbourBout {
   fallbackResult: BoutResult;
   /** Verified fallback Queensberry (MCP) scorecard summary when the live leaderboard API is unavailable. */
   fallbackScorecard: string;
-  /** Short, honest 1-line Queensberry Rules (MCP) fight ledger summary for the finished Charter v12 model. */
+  /** Short, honest 1-line Queensberry Rules (MCP) fight ledger summary for the Operation 7–0 flagship model. */
   summary: string;
   heroImage: string;
   heroAlt: string;
@@ -164,13 +164,13 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
     preferredVariants: ['instruct', 'tool-calling', 'base'],
     fallbackResult: 'WIN',
     fallbackScorecard: '3W – 0T – 2L',
-    summary: `Operation 7–0 Queensberry decision (3W–0T–2L): Ned takes When2Call (48.25% vs 29.9%), LiveMCPBench (36.8% vs 20.0%), and JSONSchemaBench (66.7% vs 55.0%), while Liquid’s 354M tools claim BFCL (65.7%) & BFCL v4 (25.6%).`,
+    summary: `Operation 7–0 Queensberry decision (3W–0T–2L): Ned takes When2Call (48.3% vs 29.9%), LiveMCPBench (36.8% vs 20.0%), and JSONSchemaBench (66.7% vs 55.0%), while Liquid’s 354M tools claim BFCL (65.7%) & BFCL v4 (25.6%).`,
     heroImage: '/bouts/bout-liquid.webp',
     heroAlt: 'Harbour quay prize ring: compact iron-armoured Ned Kelly facing a towering liquid-silver MIT automaton under one brass oil lantern.',
     secondaryImages: [
       {
         src: '/bouts/bout-liquid-uppercut.webp',
-        caption: `Operation 7–0 Queensberry Parity (3W–0T–2L): Ned wins When2Call (48.25% vs 29.9%), LiveMCPBench (36.8% vs 20.0%), and JSONSchemaBench (66.7% vs 55.0%), while LFM2.5-350M takes BFCL (65.7% vs 26.0%) and BFCL v4 (25.6% vs 11.1%).`,
+        caption: `Operation 7–0 Queensberry Parity (3W–0T–2L): Ned wins When2Call (48.3% vs 29.9%), LiveMCPBench (36.8% vs 20.0%), and JSONSchemaBench (66.7% vs 55.0%), while LFM2.5-350M takes BFCL (65.7% vs 26.0%) and BFCL v4 (25.6% vs 11.1%).`,
       },
       {
         src: '/bouts/bout-liquid-ledger.webp',
@@ -181,7 +181,7 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
     roundsNarrative: [
       {
         heading: 'Operation 7–0 Queensberry Decision · 3W – 0T – 2L Comeback Over Cambridge',
-        body: `Scored on matched sample sizes with Liquid’s native OpenAI tool wrappers fully enabled: Ned takes When2Call (48.25% vs 29.9%, full ~3,650), LiveMCPBench (36.8% vs 20.0%, n=95), and JSONSchemaBench (66.7% vs 55.0%, n=60), while LFM2.5-350M’s 3.4× heavier model takes BFCL (65.7% vs 26.0%, n=300) and BFCL v4 (25.6% vs 11.1%, n=240).`,
+        body: `Scored on matched sample sizes with Liquid’s native OpenAI tool wrappers fully enabled: Ned takes When2Call (48.3% vs 29.9%, full ~3,650), LiveMCPBench (36.8% vs 20.0%, n=95), and JSONSchemaBench (66.7% vs 55.0%, n=60), while LFM2.5-350M’s 3.4× heavier model takes BFCL (65.7% vs 26.0%, n=300) and BFCL v4 (25.6% vs 11.1%, n=240).`,
       },
       {
         heading: 'Non-Title Undercard · Charter v12 Baseline (15W – 2T – 20L · Op 7–0 Audit Pending)',
@@ -215,14 +215,14 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
     preferredVariants: ['reasoning', 'instruct', 'base'],
     fallbackResult: 'WIN',
     fallbackScorecard: '5W – 0T – 0L',
-    summary: `Operation 7–0 Queensberry shutout (5W–0T–0L vs both 360M & 140M): Ned sweeps When2Call (48.25% vs 28.4%), BFCL (26.0% vs 16.7%), BFCL v4 (11.1% vs 5.6%), LiveMCPBench (36.8% vs 24.2%), and JSONSchemaBench (66.7% vs 18.3%).`,
+    summary: `Operation 7–0 Queensberry shutout (5W–0T–0L vs both 360M & 140M): Ned sweeps When2Call (48.3% vs 28.4%), BFCL (26.0% vs 16.7%), BFCL v4 (11.1% vs 5.6%), LiveMCPBench (36.8% vs 24.2%), and JSONSchemaBench (66.7% vs 18.3%).`,
     heroImage: '/bouts/bout-meta.webp',
     heroAlt: 'Wet timber harbour prize ring: compact iron-armoured Ned Kelly standing low against twin towering blue-steel and smoked-glass clockwork golems.',
     lede: `Meta’s MobileLLM-R1 family was built specifically for compact on-device reasoning at 360M and 140M parameters. Under matched-n Queensberry MCP rules — even after handing both models native OpenAI tool wrappers — Operation 7–0 (c20:op70-soup) pitches a clean 5W–0T–0L shutout against both Menlo Park weights, flipping LiveMCPBench from a 20.0%–24.2% loss into a 36.8%–24.2% blowout.`,
     roundsNarrative: [
       {
         heading: 'Operation 7–0 Queensberry Shutout · 5W – 0T – 0L vs. Both 360M and 140M',
-        body: `Against MobileLLM-R1-360M, Ned Kelly sweeps When2Call (48.25% vs 28.4%), BFCL (26.0% vs 16.7%, n=300 — raw transcripts confirm Meta’s reasoning model monologues inside <think> rather than emitting structured calls), BFCL v4 (11.1% vs 5.6%, n=240), LiveMCPBench (36.8% vs 24.2%, n=95), and JSONSchemaBench (66.7% vs 18.3%, n=60). Against the 140M twin, Ned likewise pitches a 5W–0T–0L shutout.`,
+        body: `Against MobileLLM-R1-360M, Ned Kelly sweeps When2Call (48.3% vs 28.4%), BFCL (26.0% vs 16.7%, n=300 — raw transcripts confirm Meta’s reasoning model monologues inside <think> rather than emitting structured calls), BFCL v4 (11.1% vs 5.6%, n=240), LiveMCPBench (36.8% vs 24.2%, n=95), and JSONSchemaBench (66.7% vs 18.3%, n=60). Against the 140M twin, Ned likewise pitches a 5W–0T–0L shutout.`,
       },
       {
         heading: 'Non-Title Undercard · Charter v12 Baseline (22W – 2T – 13L · Op 7–0 Audit Pending)',
@@ -255,14 +255,14 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
     preferredVariants: ['tool-calling', 'tool', 'instruct', 'base'],
     fallbackResult: 'WIN',
     fallbackScorecard: '3W – 0T – 2L',
-    summary: `Operation 7–0 comeback vs. FunctionGemma-270M (3W–0T–2L): Ned takes When2Call (48.25% vs 43.4%), flips LiveMCPBench (36.8% vs 25.3%), and crushes JSONSchemaBench (66.7% vs 13.3%), while Google claims BFCL (49.0%) & BFCL v4 (16.9%).`,
+    summary: `Operation 7–0 comeback vs. FunctionGemma-270M (3W–0T–2L): Ned takes When2Call (48.3% vs 43.4%), flips LiveMCPBench (36.8% vs 25.3%), and crushes JSONSchemaBench (66.7% vs 13.3%), while Google claims BFCL (49.0%) & BFCL v4 (16.9%).`,
     heroImage: '/bouts/bout-google.webp',
     heroAlt: 'Harbour prize ring: compact iron-armoured Ned Kelly squaring up against a towering cathedral brass and stained-glass automaton stepping off an immense galleon.',
     lede: `Google DeepMind trained Gemma-3-270M on roughly 6 trillion tokens — nearly 92× Ned Kelly’s 65.2B diet — and released FunctionGemma (@tool-calling) with a dedicated <start_function_call> grammar. Under Operation 7–0 (c20:op70-soup), Ned Kelly reverses Charter v12’s 2–3 defeat into a certified 3W–0T–2L win: holding When2Call (+4.8), flipping LiveMCPBench (+11.6), and blasting JSONSchemaBench by +53.3 points (66.7% vs 13.3%).`,
     roundsNarrative: [
       {
         heading: 'Operation 7–0 Queensberry Decision · 3W – 0T – 2L Over FunctionGemma (5–0 vs. Instruct)',
-        body: `With FunctionGemma’s native <start_function_call> parser and [1, 50, 106] stop tokens live, Google retains BFCL (49.0% vs 26.0%, n=300) and BFCL v4 (16.9% vs 11.1%, n=240). Yet Operation 7–0 takes all three other rounds: When2Call (48.25% vs 43.4%, full ~3,650), LiveMCPBench (36.8% vs 25.3%, n=95), and a towering +53.3-point Round 5 knockout on JSONSchemaBench (66.7% vs 13.3%, n=60). Against @instruct and @base, Ned sweeps 5–0.`,
+        body: `With FunctionGemma’s native <start_function_call> parser and [1, 50, 106] stop tokens live, Google retains BFCL (49.0% vs 26.0%, n=300) and BFCL v4 (16.9% vs 11.1%, n=240). Yet Operation 7–0 takes all three other rounds: When2Call (48.3% vs 43.4%, full ~3,650), LiveMCPBench (36.8% vs 25.3%, n=95), and a towering +53.3-point Round 5 knockout on JSONSchemaBench (66.7% vs 13.3%, n=60). Against @instruct and @base, Ned sweeps 5–0.`,
       },
       {
         heading: 'Non-Title Undercard · Charter v12 Baseline (16W – 5T – 16L · Op 7–0 Audit Pending)',
@@ -302,7 +302,7 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
     roundsNarrative: [
       {
         heading: 'Operation 7–0 Queensberry Shutout · 5W – 0T – 0L Across Every MCP Check',
-        body: `Operation 7–0 sweeps When2Call (48.25% vs 41.2%, full ~3,650), BFCL single-turn (26.0% vs 16.3%, n=300), BFCL v4 (11.1% vs 6.7%, n=240), LiveMCPBench (36.8% vs 17.9%, n=95), and lands a +43.3-point Round 5 exclamation mark on JSONSchemaBench (66.7% vs 23.3%, n=60).`,
+        body: `Operation 7–0 sweeps When2Call (48.3% vs 41.2%, full ~3,650), BFCL single-turn (26.0% vs 16.3%, n=300), BFCL v4 (11.1% vs 6.7%, n=240), LiveMCPBench (36.8% vs 17.9%, n=95), and lands a +43.3-point Round 5 exclamation mark on JSONSchemaBench (66.7% vs 23.3%, n=60).`,
       },
       {
         heading: 'Non-Title Undercard · Charter v12 Baseline (19W – 3T – 15L · Op 7–0 Audit Pending)',
@@ -335,14 +335,14 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
     preferredVariants: ['tool-calling', 'tool', 'instruct', 'reasoning', 'base'],
     fallbackResult: 'WIN',
     fallbackScorecard: '3W – 0T – 2L',
-    summary: `Operation 7–0 same-weight-class decision vs. Falcon-H1-Tiny-90M (3W–0T–2L): Ned takes When2Call (48.25% vs 45.4%), LiveMCPBench (36.8% vs 27.4%), and JSONSchemaBench (66.7% vs 33.3%); Falcon’s tool specialist wins BFCL (33.0%) and BFCL v4 (14.4%).`,
+    summary: `Operation 7–0 same-weight-class decision vs. Falcon-H1-Tiny-90M (3W–0T–2L): Ned takes When2Call (48.3% vs 45.4%), LiveMCPBench (36.8% vs 27.4%), and JSONSchemaBench (66.7% vs 33.3%); Falcon’s tool specialist wins BFCL (33.0%) and BFCL v4 (14.4%).`,
     heroImage: '/bouts/bout-tii.webp',
     heroAlt: 'Stone harbour quay prize ring: dented black-iron Ned Kelly facing a gilded-bronze winged desert-falcon knight stepping off a royal treasure galley.',
-    lede: `Same weight class, opposite financial universes — and the purest technical fight on the card. Abu Dhabi’s state-funded Technology Innovation Institute built four separate 90M hybrid specialists (Base, Instruct, Reasoning, Tool-Calling). Under Operation 7–0 (c20:op70-soup), Ned Kelly takes the certified Queensberry ledger 3W–0T–2L — flipping LiveMCPBench from 20.0%–27.4% to 36.8%–27.4%, holding When2Call (48.25% vs 45.4%), and doubling JSONSchemaBench (66.7% vs 33.3%) while conceding BFCL (26.0% vs 33.0%) and BFCL v4 (11.1% vs 14.4%).`,
+    lede: `Same weight class, opposite financial universes — and the purest technical fight on the card. Abu Dhabi’s state-funded Technology Innovation Institute built four separate 90M hybrid specialists (Base, Instruct, Reasoning, Tool-Calling). Under Operation 7–0 (c20:op70-soup), Ned Kelly takes the certified Queensberry ledger 3W–0T–2L — flipping LiveMCPBench from 20.0%–27.4% to 36.8%–27.4%, holding When2Call (48.3% vs 45.4%), and doubling JSONSchemaBench (66.7% vs 33.3%) while conceding BFCL (26.0% vs 33.0%) and BFCL v4 (11.1% vs 14.4%).`,
     roundsNarrative: [
       {
         heading: 'Operation 7–0 Queensberry Decision · 3W – 0T – 2L Over Falcon-Tool',
-        body: `On the certified Operation 7–0 Queensberry ledger, Ned wins When2Call (48.25% vs 45.4%, n=3,652 each), LiveMCPBench (36.8% vs 27.4%, n=95), and crushes JSONSchemaBench (66.7% vs 33.3%, n=60), while Falcon-H1-Tiny-90M@tool-calling takes single-turn BFCL (33.0% vs 26.0%, n=300) and BFCL v4 (14.4% vs 11.1%, n=240).`,
+        body: `On the certified Operation 7–0 Queensberry ledger, Ned wins When2Call (48.3% vs 45.4%, n=3,652 each), LiveMCPBench (36.8% vs 27.4%, n=95), and crushes JSONSchemaBench (66.7% vs 33.3%, n=60), while Falcon-H1-Tiny-90M@tool-calling takes single-turn BFCL (33.0% vs 26.0%, n=300) and BFCL v4 (14.4% vs 11.1%, n=240).`,
       },
       {
         heading: 'Non-Title Undercard · Charter v12 Baseline (21W – 3T – 13L · Op 7–0 Audit Pending)',
@@ -375,14 +375,14 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
     preferredVariants: ['instruct', 'base'],
     fallbackResult: 'WIN',
     fallbackScorecard: '5W – 0T – 0L',
-    summary: `Operation 7–0 Queensberry shutout (5W–0T–0L) against the open-source mentor: Ned sweeps When2Call (48.25% vs 42.4%), BFCL (26.0% vs 16.3%), BFCL v4 (11.1% vs 8.1%), LiveMCPBench (36.8% vs 20.0%), and JSONSchemaBench (66.7% vs 26.7%).`,
+    summary: `Operation 7–0 Queensberry shutout (5W–0T–0L) against the open-source mentor: Ned sweeps When2Call (48.3% vs 42.4%), BFCL (26.0% vs 16.3%), BFCL v4 (11.1% vs 8.1%), LiveMCPBench (36.8% vs 20.0%), and JSONSchemaBench (66.7% vs 26.7%).`,
     heroImage: '/bouts/bout-huggingface.webp',
     heroAlt: 'Moonlit southern quay prize ring: iron-armoured Ned Kelly touching taped gloves in mutual respect with a weathered fellow shipwright boxer.',
     lede: `SmolLM2-135M-Instruct is the open-source standard everyone measures sub-200M models against — built by Loubna Ben Allal’s HuggingFaceTB team, whose own open corpora supply nearly 19% of Ned Kelly’s pretraining diet. Under Operation 7–0 (c20:op70-soup), Ned Kelly turns Charter v12’s 4–1–0 win into a clean 5W–0T–0L shutout, jumping ahead by +16.8 points on LiveMCPBench and +40.0 points on JSONSchemaBench.`,
     roundsNarrative: [
       {
         heading: 'Operation 7–0 Queensberry Shutout · 5W – 0T – 0L Over the Open Standard',
-        body: `With matched-n parity and a silent-tool-drop guard ensuring SmolLM2 sees tool schemas cleanly, Operation 7–0 sweeps all five rounds: When2Call (48.25% vs 42.4%, full 3,652 each), BFCL (26.0% vs 16.3%, n=300), BFCL v4 (11.1% vs 8.1%, n=240), LiveMCPBench (36.8% vs 20.0%, n=95), and JSONSchemaBench (66.7% vs 26.7%, n=60).`,
+        body: `With matched-n parity and a silent-tool-drop guard ensuring SmolLM2 sees tool schemas cleanly, Operation 7–0 sweeps all five rounds: When2Call (48.3% vs 42.4%, full 3,652 each), BFCL (26.0% vs 16.3%, n=300), BFCL v4 (11.1% vs 8.1%, n=240), LiveMCPBench (36.8% vs 20.0%, n=95), and JSONSchemaBench (66.7% vs 26.7%, n=60).`,
       },
       {
         heading: 'Non-Title Undercard · Charter v12 Baseline (19W – 3T – 15L · Op 7–0 Audit Pending)',
@@ -415,14 +415,14 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
     preferredVariants: ['instruct', 'base'],
     fallbackResult: 'WIN',
     fallbackScorecard: '3W – 0T – 2L',
-    summary: `Operation 7–0 upset (3W–0T–2L): Ned takes When2Call (48.25% vs 29.6%), LiveMCPBench (36.8% vs 26.3%), and steals #1 JSONSchemaBench (66.7% vs 65.0%), while IBM still dominates BFCL (77.3%) & BFCL v4 (30.6%).`,
+    summary: `Operation 7–0 upset (3W–0T–2L): Ned takes When2Call (48.3% vs 29.6%), LiveMCPBench (36.8% vs 26.3%), and steals #1 JSONSchemaBench (66.7% vs 65.0%), while IBM still dominates BFCL (77.3%) & BFCL v4 (30.6%).`,
     heroImage: '/bouts/bout-ibm.webp',
     heroAlt: 'Misty age-of-sail harbour at night: iron-armoured Ned Kelly wrapping fresh canvas tape beside a glowing dockside forge as a colossal granite-and-slate ironclad battleship looms out of the fog.',
-    lede: `No cherry-picking. IBM’s Granite-4.0-350M-Instruct still crushes the field on BFCL single-turn (77.3%) and multi-turn BFCL v4 (30.6%). Yet under Operation 7–0 (c20:op70-soup), Ned Kelly 100M turns Charter v12’s honest 1–4 loss into a historic 3W–0T–2L Queensberry upset — winning When2Call (+18.7), flipping LiveMCPBench (+10.5), and knocking off IBM’s crown jewel JSONSchemaBench (66.7% vs 65.0%) to take #1 on the entire leaderboard.`,
+    lede: `No cherry-picking. IBM’s Granite-4.0-350M-Instruct still crushes the field on BFCL single-turn (77.3%) and multi-turn BFCL v4 (30.6%). Yet under Operation 7–0 (c20:op70-soup), Ned Kelly 100M turns Charter v12’s honest 1–4 loss into a historic 3W–0T–2L Queensberry upset — winning When2Call (+18.6), flipping LiveMCPBench (+10.5), and knocking off IBM’s crown jewel JSONSchemaBench (66.7% vs 65.0%) to take #1 on the entire leaderboard.`,
     roundsNarrative: [
       {
         heading: 'Operation 7–0 Queensberry Upset · 3W – 0T – 2L Over the 350M Champion',
-        body: `Ned Kelly takes Round 1 on When2Call (48.25% vs 29.6%, full ~3,650), concedes IBM’s massive enterprise BFCL single-turn (26.0% vs 77.3%, n=300) and BFCL v4 (11.1% vs 30.6%, n=240) rounds, then storms back in Rounds 4 & 5: winning LiveMCPBench (36.8% vs 26.3%, n=95) and edging Granite-4.0-350M on JSONSchemaBench (66.7% vs 65.0%, n=60).`,
+        body: `Ned Kelly takes Round 1 on When2Call (48.3% vs 29.6%, full ~3,650), concedes IBM’s massive enterprise BFCL single-turn (26.0% vs 77.3%, n=300) and BFCL v4 (11.1% vs 30.6%, n=240) rounds, then storms back in Rounds 4 & 5: winning LiveMCPBench (36.8% vs 26.3%, n=95) and edging Granite-4.0-350M on JSONSchemaBench (66.7% vs 65.0%, n=60).`,
       },
       {
         heading: 'Non-Title Undercard · Charter v12 Baseline (6W – 1T – 30L · Op 7–0 Audit Pending)',
@@ -455,14 +455,14 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
     preferredVariants: ['instruct', 'tool-calling', 'base'],
     fallbackResult: 'WIN',
     fallbackScorecard: '3W – 0T – 2L',
-    summary: `Operation 7–0 split decision (3W–0T–2L): Ned takes When2Call (48.25% vs 46.2%), steals #1 LiveMCPBench (36.8% vs 28.4%), and crushes JSONSchemaBench (66.7% vs 30.0%); LittleLamb counters on BFCL (33.7%) & BFCL v4 (22.8%).`,
+    summary: `Operation 7–0 split decision (3W–0T–2L): Ned takes When2Call (48.3% vs 46.2%), steals #1 LiveMCPBench (36.8% vs 28.4%), and crushes JSONSchemaBench (66.7% vs 30.0%); LittleLamb counters on BFCL (33.7%) & BFCL v4 (22.8%).`,
     heroImage: '/bouts/bout-multiverse.webp',
     heroAlt: 'Harbour quay prize ring: compact iron-armoured Ned Kelly squaring up against a towering porcelain-and-brass quantum-lattice clockwork ram from San Sebastián.',
     lede: `San Sebastián’s Multiverse Computing compressed a Qwen3 flagship down to 300 million parameters using quantum-inspired tensor networks. Under Operation 7–0 (c20:op70-soup), Ned Kelly takes a certified 3W–0T–2L decision in a radically reshaped rematch — conceding BFCL (26.0% vs 33.7%) and BFCL v4 (11.1% vs 22.8%), yet flipping LittleLamb’s prized LiveMCPBench crown (36.8% vs 28.4%) and unleashing a +36.7-point Round 5 JSONSchemaBench blowout (66.7% vs 30.0%).`,
     roundsNarrative: [
       {
         heading: 'Operation 7–0 Queensberry Decision · 3W – 0T – 2L Reshaped Classic',
-        body: `With Qwen3’s enable_thinking=False fix live, Operation 7–0 edges When2Call (48.25% vs 46.2%, n=3,652 each), drops BFCL (26.0% vs 33.7%, n=300) and BFCL v4 (11.1% vs 22.8%, n=240), then captures both Rounds 4 & 5: dethroning LittleLamb on LiveMCPBench (36.8% vs 28.4%, n=95) and routing JSONSchemaBench (66.7% vs 30.0%, n=60).`,
+        body: `With Qwen3’s enable_thinking=False fix live, Operation 7–0 edges When2Call (48.3% vs 46.2%, n=3,652 each), drops BFCL (26.0% vs 33.7%, n=300) and BFCL v4 (11.1% vs 22.8%, n=240), then captures both Rounds 4 & 5: dethroning LittleLamb on LiveMCPBench (36.8% vs 28.4%, n=95) and routing JSONSchemaBench (66.7% vs 30.0%, n=60).`,
       },
       {
         heading: 'Non-Title Undercard · Charter v12 Baseline (14W – 2T – 21L · Op 7–0 Audit Pending)',
@@ -502,7 +502,7 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
     roundsNarrative: [
       {
         heading: 'Operation 7–0 Queensberry Shutout · 5W – 0T – 0L vs. Raw Hybrid Base',
-        body: `Because Olmicro-275M is a base pre-trained model without chat/tool alignment, Operation 7–0 sweeps all five rounds cleanly: When2Call (48.25% vs 33.1%, full ~3,650), BFCL (26.0% vs 16.7%), BFCL v4 (11.1% vs 5.6%), LiveMCPBench (36.8% vs 21.1%, n=95), and JSONSchemaBench (66.7% vs 0.0%, n=60).`,
+        body: `Because Olmicro-275M is a base pre-trained model without chat/tool alignment, Operation 7–0 sweeps all five rounds cleanly: When2Call (48.3% vs 33.1%, full ~3,650), BFCL (26.0% vs 16.7%), BFCL v4 (11.1% vs 5.6%), LiveMCPBench (36.8% vs 21.1%, n=95), and JSONSchemaBench (66.7% vs 0.0%, n=60).`,
       },
       {
         heading: 'Non-Title Undercard · Charter v12 Baseline (16W – 3T – 18L · Op 7–0 Audit Pending)',

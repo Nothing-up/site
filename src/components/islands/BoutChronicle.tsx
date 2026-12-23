@@ -10,7 +10,9 @@ import {
   boutResultTone,
   computeLiveBoutStats,
   indexLeaderboardVariants,
+  pickDefaultVariant,
 } from '@/lib/boutScoring';
+import { inline } from '@/lib/inline';
 import { leaderboardView, type FleetLeaderboardResponse } from '@/lib/fleetBoard';
 import { useApi } from '@/lib/useApi';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
@@ -135,6 +137,31 @@ function BoutChronicleInner({
   const activeOppLabel = stats.activeVariant ? `${baseOppName} (${stats.activeVariant.label})` : baseOppName;
   const tone = boutResultTone(stats.result);
 
+  const defaultVariant = useMemo(
+    () => pickDefaultVariant(stats.variants, bout.preferredVariants),
+    [stats.variants, bout.preferredVariants],
+  );
+  const isNonDefaultVariant =
+    metaSecondary ||
+    Boolean(
+      chosenVariantKey &&
+        defaultVariant &&
+        chosenVariantKey !== defaultVariant.variantKey,
+    );
+  const isMeta140 = Boolean(metaSecondary && bout.secondaryMatchPatterns && bout.slug === 'meta-mobilellm');
+  const displayOppWeight = isMeta140 ? '140M' : bout.opponentParams.split(' ')[0];
+  const displayOppParams = isMeta140 ? '140M (1.4× heavier)' : bout.opponentParams;
+
+  const billResults = useMemo(() => {
+    const models = board?.models ?? [];
+    return new Map(
+      HARBOUR_BOUTS.map((b) => [
+        b.slug,
+        computeLiveBoutStats(b, models, variantsByModel, benchByKey, { nedLiveScores }).result,
+      ]),
+    );
+  }, [board, variantsByModel, benchByKey, nedLiveScores]);
+
   return (
     <article className="bc-page" aria-labelledby="bc-article-headline">
       {/* Top Fight-Bill Ticker */}
@@ -177,7 +204,7 @@ function BoutChronicleInner({
             <div className="bc-corner-bill ned">
               <div className="bc-corner-name">{NED_CORNER.name}</div>
               <div className="bc-corner-sub">
-                {NED_CORNER.params} · ~$300 RTX 5090 · 65.2B Tokens
+                {NED_CORNER.params} · {NED_CORNER.budget} · 65.2B Tokens
               </div>
             </div>
             <div className="bc-vs" aria-hidden="true">
@@ -199,7 +226,7 @@ function BoutChronicleInner({
         <h1 className="bc-headline" id="bc-article-headline">
           {chronicle.headline}
         </h1>
-        <p className="bc-dek">{chronicle.dek}</p>
+        <p className="bc-dek">{inline(chronicle.dek)}</p>
         <div className="bc-byline">
           <span>
             By <strong>{chronicle.byline}</strong> · {chronicle.publishedDate} · {chronicle.readMinutes} min read
@@ -220,7 +247,7 @@ function BoutChronicleInner({
           </div>
         </div>
         <div className="bc-tile">
-          <div className="bc-tile-val">{bout.opponentParams.split(' ')[0]}</div>
+          <div className="bc-tile-val">{displayOppWeight}</div>
           <div className="bc-tile-lbl">Opponent Weight</div>
           <div className="bc-tile-sub">vs. Ned’s {NED_CORNER.params}</div>
         </div>
@@ -230,11 +257,11 @@ function BoutChronicleInner({
               ? `${stats.undercardSummary.wins}–${stats.undercardSummary.ties}–${stats.undercardSummary.losses}`
               : chronicle.undercardTallyLabel.split(' ')[0]}
           </div>
-          <div className="bc-tile-lbl">Non-Title Undercard</div>
+          <div className="bc-tile-lbl">Undercard (Charter v12 Baseline)</div>
           <div className="bc-tile-sub">
             {stats.undercardSummary.total > 0
-              ? `${stats.undercardSummary.total} non-MCP checks`
-              : 'Code, maths, safety & trivia'}
+              ? `${stats.undercardSummary.total} non-MCP checks · Op 7–0 audit pending`
+              : '42-bench baseline · Op 7–0 audit pending'}
           </div>
         </div>
         <div className="bc-tile">
@@ -249,7 +276,7 @@ function BoutChronicleInner({
         {chronicle.openingLead.map((para, idx) => (
           <p key={idx} className={idx === 0 ? 'bc-lead' : undefined}>
             {idx === 0 ? <span className="bc-dateline">{chronicle.dateline} —</span> : null}
-            {para}
+            {inline(para)}
           </p>
         ))}
       </section>
@@ -273,7 +300,7 @@ function BoutChronicleInner({
 
         <div className="bc-prose" style={{ margin: 0, maxWidth: 'none' }}>
           {chronicle.oddsNarrative.map((p, idx) => (
-            <p key={idx}>{p}</p>
+            <p key={idx}>{inline(p)}</p>
           ))}
         </div>
 
@@ -296,7 +323,7 @@ function BoutChronicleInner({
                   {f.oppEdge}
                 </div>
               </div>
-              <p className="bc-odds-note">{f.note}</p>
+              <p className="bc-odds-note">{inline(f.note)}</p>
             </div>
           ))}
         </div>
@@ -325,7 +352,7 @@ function BoutChronicleInner({
               <span className="bc-dossier-arch">{d.archetype}</span>
               <div className="bc-dossier-history">
                 {d.campHistory.map((p, i) => (
-                  <p key={i}>{p}</p>
+                  <p key={i}>{inline(p)}</p>
                 ))}
               </div>
               <dl className="bc-traits">
@@ -339,15 +366,15 @@ function BoutChronicleInner({
               <div className="bc-scout-list">
                 <div>
                   <strong>Signature Weapon:</strong>
-                  {d.signatureWeapon}
+                  {inline(d.signatureWeapon)}
                 </div>
                 <div>
                   <strong>Known Vulnerability:</strong>
-                  {d.knownVulnerability}
+                  {inline(d.knownVulnerability)}
                 </div>
                 <div>
                   <strong>Keys to Victory:</strong>
-                  {d.keysToVictory}
+                  {inline(d.keysToVictory)}
                 </div>
               </div>
             </div>
@@ -356,7 +383,7 @@ function BoutChronicleInner({
 
         <div className="bc-clash">
           <div className="bc-clash-label">Ringside Scouting · The Stylistic Clash</div>
-          <p>{chronicle.stylisticClash}</p>
+          <p>{inline(chronicle.stylisticClash)}</p>
         </div>
       </section>
 
@@ -425,7 +452,7 @@ function BoutChronicleInner({
             <tr>
               <td className="ned">{NED_CORNER.params}</td>
               <td className="mid">Fighting Weight</td>
-              <td className="opp">{bout.opponentParams}</td>
+              <td className="opp">{displayOppParams}</td>
             </tr>
             <tr>
               <td className="ned">{NED_CORNER.stance}</td>
@@ -469,10 +496,27 @@ function BoutChronicleInner({
           </h2>
         </div>
 
+        {isNonDefaultVariant ? (
+          <div className="bc-variant-notice" role="status">
+            <strong>Alternate Variant Selected:</strong> The live scorecard, round calls, and CompuBox bars below
+            reflect <strong>{activeOppLabel}</strong> ({stats.result}, {stats.scorecard}), while the editorial
+            narrative covers the marquee matchup.
+          </div>
+        ) : null}
+
         <div className="bc-rounds-list">
           {chronicle.rounds.map((r) => {
             const punch = punchByBenchKey.get(r.benchKey);
             const roundState = punch ? punch.verdict : 'pending';
+            const clockCallLabel = (() => {
+              if (!punch) return r.clockCall;
+              if (isNonDefaultVariant) {
+                if (punch.verdict === 'win') return `Ned Round · ${punch.delta}`;
+                if (punch.verdict === 'tie') return `Draw · ${punch.delta}`;
+                return `Opponent Round · ${punch.delta}`;
+              }
+              return `${r.clockCall} · ${punch.delta}`;
+            })();
             return (
               <div className={`bc-round-card is-${roundState}`} key={r.benchKey}>
                 <div className="bc-round-head">
@@ -484,13 +528,13 @@ function BoutChronicleInner({
                     <h3 className="bc-round-title">{r.roundTitle}</h3>
                   </div>
                   <span className={`bc-clock-call ${roundState}`}>
-                    {punch ? `${r.clockCall} · ${punch.delta}` : r.clockCall}
+                    {clockCallLabel}
                   </span>
                 </div>
 
                 <div className="bc-round-prose">
                   {r.narrative.map((para, idx) => (
-                    <p key={idx}>{para}</p>
+                    <p key={idx}>{inline(para)}</p>
                   ))}
                 </div>
 
@@ -535,7 +579,7 @@ function BoutChronicleInner({
 
         {/* Ringside Pull Quote */}
         <blockquote className="bc-quote">
-          <p>{chronicle.pullQuote.quote}</p>
+          <p>{inline(chronicle.pullQuote.quote)}</p>
           <cite>{chronicle.pullQuote.attribution}</cite>
         </blockquote>
 
@@ -551,7 +595,7 @@ function BoutChronicleInner({
               decoding="async"
             />
             <figcaption>
-              <span>{chronicle.midPlate.caption}</span>
+              <span>{inline(chronicle.midPlate.caption)}</span>
               <span className="bc-plate-tag">{chronicle.midPlate.plateTag}</span>
             </figcaption>
           </figure>
@@ -561,19 +605,25 @@ function BoutChronicleInner({
       {/* SECTION IV: THE NON-TITLE UNDERCARD & FILTERABLE FULL SCORECARD */}
       <section className="bay bc-undercard-section" aria-labelledby="bc-sec-undercard">
         <div className="bc-sec-head">
-          <span className="bc-sec-num">Section IV · After the Bell · {chronicle.undercardTallyLabel}</span>
+          <span className="bc-sec-num">
+            Section IV · After the Bell · Charter v12 42-Bench Baseline ({chronicle.undercardTallyLabel})
+          </span>
           <h2 className="bc-sec-title" id="bc-sec-undercard">
             The Non-Title Undercard: Code, Maths, Safety &amp; World Knowledge
           </h2>
         </div>
 
-        <p className="hb-lede">{chronicle.undercardIntro}</p>
+        <p className="bc-undercard-baseline-note">
+          <strong>Baseline Notice:</strong> Non-MCP undercard totals come from the audited <strong>Charter v12 42-bench baseline</strong> while Operation 7–0’s full 42-bench sweep is pending (note: Operation 7–0 has already certified <strong>RULER 8K at 80.0%</strong>, up from Charter v12’s 70.0%).
+        </p>
+
+        <p className="hb-lede">{inline(chronicle.undercardIntro)}</p>
 
         <div className="bc-undercard-highlights">
           {chronicle.undercardHighlights.map((h) => (
             <div className={`bc-uc-card ${h.verdict}`} key={h.title}>
               <h4>{h.title}</h4>
-              <p>{h.summary}</p>
+              <p>{inline(h.summary)}</p>
             </div>
           ))}
         </div>
@@ -648,16 +698,16 @@ function BoutChronicleInner({
         </div>
 
         {chronicle.verdictParagraphs.map((p, idx) => (
-          <p key={idx}>{p}</p>
+          <p key={idx}>{inline(p)}</p>
         ))}
 
         <div className="hb-honest">
-          <strong>Honest Corner Report:</strong> {bout.honestCorner}
+          <strong>Honest Corner Report:</strong> {inline(bout.honestCorner)}
         </div>
 
         <div className="bc-next-box">
           <strong>What Comes Next:</strong>
-          {chronicle.whatComesNext}
+          {inline(chronicle.whatComesNext)}
         </div>
 
         <div className="hb-cta-bar">
@@ -696,6 +746,7 @@ function BoutChronicleInner({
         <div className="bc-bill-pills">
           {HARBOUR_BOUTS.map((b) => {
             const current = b.slug === bout.slug;
+            const liveResult = billResults.get(b.slug) ?? b.fallbackResult;
             return (
               <a
                 key={b.slug}
@@ -707,8 +758,8 @@ function BoutChronicleInner({
                   <span className="bc-bill-pill-num">#{b.boutNumber}</span>
                   {b.opponentName}
                 </span>
-                <span className={`hb-result-pill ${boutResultTone(b.fallbackResult)}`}>
-                  {b.fallbackResult}
+                <span className={`hb-result-pill ${boutResultTone(liveResult)}`}>
+                  {liveResult}
                 </span>
               </a>
             );

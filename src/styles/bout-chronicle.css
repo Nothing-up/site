@@ -10,6 +10,36 @@
   gap: 28px;
 }
 
+/* Inline code tokens rendered via inline() inside dark-brass journalism copy */
+.bc-page :is(.bc-dek, .bc-prose, .bc-odds-note, .bc-dossier, .bc-clash, .bc-round-prose, .bc-quote, .bc-plate figcaption, .bc-undercard-section, .bc-verdict, .hb-honest, .bc-next-box) code {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 0.88em;
+  color: var(--brass-hi);
+  background: color-mix(in srgb, var(--wood-black) 78%, var(--panel));
+  border: 1px solid color-mix(in srgb, var(--brass) 32%, var(--line));
+  border-radius: 3px;
+  padding: 1px 5px;
+  word-break: break-word;
+}
+
+.bc-variant-notice,
+.bc-undercard-baseline-note {
+  margin: 0;
+  padding: 11px 14px;
+  border: 1px solid color-mix(in srgb, var(--brass) 45%, var(--line));
+  border-left: 3px solid var(--brass);
+  border-radius: var(--r-carve);
+  background: color-mix(in srgb, var(--brass) 8%, var(--wood-black));
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+  color: var(--vellum);
+}
+
+.bc-variant-notice strong,
+.bc-undercard-baseline-note strong {
+  color: var(--brass-hi);
+}
+
 /* Top Fight-Bill Ticker */
 .bc-topbar {
   display: flex;

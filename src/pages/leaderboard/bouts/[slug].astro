@@ -13,11 +13,15 @@ export function getStaticPaths() {
 
 const { bout } = Astro.props;
 const chronicle = getBoutChronicle(bout.slug);
+const metaDescription = chronicle.dek
+  .replace(/\*\*([^*]+)\*\*/g, '$1')
+  .replace(/\*([^*\s][^*]*)\*/g, '$1')
+  .replace(/`([^`]+)`/g, '$1');
 ---
 <Layout
   carved
   title={`${chronicle.headline} — Harbour Bouts | Nothing Up`}
-  description={chronicle.dek}
+  description={metaDescription}
   image={bout.heroImage}
   ogType="article"
 >
