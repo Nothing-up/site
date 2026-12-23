@@ -76,3 +76,9 @@ test('a retired address is not a page, and is sent to one, in the app and by the
   assert.equal(newHome('/shipyard/charting'), BASE);
   for (const p of pages) assert.equal(newHome(p), null, `${p} is already home`);
 });
+
+test('the 300k against Qwen3 4B chart leaves out the three points whose readings are unconfirmed', () => {
+  const shown = data.deviation.map((c) => c.name);
+  assert.equal(shown.length, 13);
+  for (const k of ['Number-spotter', 'Premise-marker', 'Order-word']) assert.ok(!shown.includes(k), k);
+});

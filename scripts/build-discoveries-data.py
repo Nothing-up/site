@@ -26,6 +26,8 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parent.parent / "src" / "data" / "discoveries.json"
 # a ship of legend in the wording of a logic puzzle ("all the ships are fast; the Argo is a ship"), not one of ours
 ALLOWED = {"Argo"}
+# left out of the 300k against Qwen3 4B chart: our readings came out about fifty times the 4B's and are unconfirmed
+DOUBTED = {"number_spotter", "premise_marker", "order_word"}
 SIZE = re.compile(r"^(\d+)([km])$")
 
 
@@ -158,7 +160,7 @@ def main() -> None:
         # the models a chain was graded on include voyages of ours, so only their number is kept
         "chain_rungs": {**keep(chains, "rungs", "chains", "grades", "reference"), "graded_on": len(chains["graded_on"])},
         "cards": saved["card_deck"]["cards"],
-        "deviation": saved["stars_deviation"]["cards"],
+        "deviation": [c for c in saved["stars_deviation"]["cards"] if c["card"] not in DOUBTED],
         "census": {
             **keep(census, "found", "model", "n_heads"),
             "clusters": [{**keep(c, "size", "top"), "heads": (c.get("heads") or [])[:6]} for c in census["clusters"][:12]],
