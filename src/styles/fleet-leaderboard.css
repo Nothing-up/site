@@ -13,6 +13,26 @@
   gap: 6px;
 }
 
+.fleetlb-queensberry {
+  padding: 11px 15px;
+  border: 1px solid color-mix(in srgb, var(--brass) 45%, var(--line));
+  border-left: 3px solid var(--brass);
+  border-radius: var(--r-carve);
+  background: color-mix(in srgb, var(--brass) 8%, var(--wood-2));
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+  color: var(--vellum);
+}
+
+.fleetlb-queensberry strong {
+  color: var(--parchment);
+}
+
+.fleetlb-queensberry b {
+  color: var(--brass-hi);
+  font-weight: var(--fw-semi);
+}
+
 .fleetlb-stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));

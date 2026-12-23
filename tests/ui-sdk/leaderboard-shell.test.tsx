@@ -170,10 +170,10 @@ describe('LeaderboardShell 4-tab routing (Sub-400M, Sub-1B, Fight Card, Ten Goal
     // Switch to Fight Card
     fireEvent.click(screen.getByRole('tab', { name: 'Fight Card' }));
     await waitFor(() => {
-      expect(screen.getByText(/Official Marquee Record/i)).toBeTruthy();
+      expect(screen.getByText(/Queensberry MCP Record/i)).toBeTruthy();
     });
     expect(screen.getByText(/stage7-rlvr-v6 · step 1,625/i)).toBeTruthy();
-    // Live scorecard computed for LFM2.5-350M (Ned wins When2Call + BFCL = 2W-0T-0L)
+    // Official Queensberry MCP scorecard computed for LFM2.5-350M (Ned wins When2Call + BFCL = 2W-0T-0L)
     expect(screen.getAllByText(/2W – 0T – 0L/).length).toBeGreaterThan(0);
 
     // Switch to Ten Goals
@@ -190,6 +190,77 @@ describe('LeaderboardShell 4-tab routing (Sub-400M, Sub-1B, Fight Card, Ten Goal
     // Exactly one /api/fleet/leaderboard request across all four tabs
     const boardCalls = fetchMock.mock.calls.filter(([u]) => String(u).includes('/api/fleet/leaderboard'));
     expect(boardCalls).toHaveLength(1);
+  });
+
+  it('enforces Queensberry Rules (MCP only) by default on Sub-400M and allows toggling Open Card', async () => {
+    stubFetch();
+    render(<LeaderboardShell initialClaims={CLAIMS} bundleMb={96.8} bfclV4Score={0.0722} />);
+
+    await waitFor(() => {
+      expect(screen.getByText(/Queensberry Rules \(Sub-400M Division\)/i)).toBeTruthy();
+    });
+    expect(screen.getByRole('button', { name: /Queensberry · MCP Only/i }).getAttribute('aria-pressed')).toBe('true');
+    expect(screen.queryByRole('button', { name: /Instruction Following/i })).toBeNull();
+
+    // Opening the full card reveals all suite pills
+    fireEvent.click(screen.getByRole('button', { name: /Open Card · All Suites/i }));
+    expect(screen.getByRole('button', { name: /Instruction Following/i })).toBeTruthy();
+  });
+
+  it('scores Fight Card bouts 1-vs-1 against a single opponent variant and keeps trivia in the non-title undercard', async () => {
+    const multiVariantBoard = {
+      ...MOCK_BOARD,
+      models: [
+        ...MOCK_BOARD.models,
+        {
+          model_key: 'outside/falcon-h1-tiny-90m', kind: 'outside', name: 'Falcon-H1-Tiny-90M', org: 'TII',
+          params_m: 90, variants: [{ base: 'tool-calling', tuning: '' }, { base: 'base', tuning: '' }],
+          benchmarks_scored: 2, industry_scored: 2,
+        },
+      ],
+      scores: [
+        ...MOCK_BOARD.scores,
+        // Liquid wins IFEval (non-MCP undercard), yet official Queensberry verdict stays WIN for Ned
+        {
+          benchmark_key: 'ifeval', model_key: 'outside/lfm2.5-350m-instruct', kind: 'outside',
+          variant_key: 'lfm@inst', model_name: 'LFM2.5-350M-Instruct', org: 'Liquid AI',
+          params_m: 354, base: 'instruct', tuning: '', clean: '', value: 0.6821, rank: 1, n: 541,
+        },
+        // Falcon tool-calling variant vs base variant kept separate
+        {
+          benchmark_key: 'when2call', model_key: 'outside/falcon-h1-tiny-90m', kind: 'outside',
+          variant_key: 'falcon@tool-calling', model_name: 'Falcon-H1-Tiny-90M', org: 'TII',
+          params_m: 90, base: 'tool-calling', tuning: '', clean: '', value: 0.425, rank: 2, n: 200,
+        },
+        {
+          benchmark_key: 'when2call', model_key: 'outside/falcon-h1-tiny-90m', kind: 'outside',
+          variant_key: 'falcon@base', model_name: 'Falcon-H1-Tiny-90M', org: 'TII',
+          params_m: 90, base: 'base', tuning: '', clean: '', value: 0.1, rank: 4, n: 200,
+        },
+      ],
+    };
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (input: RequestInfo | URL) => {
+        if (String(input).includes('/api/fleet/leaderboard')) {
+          return new Response(JSON.stringify(multiVariantBoard), { status: 200, headers: { 'content-type': 'application/json' } });
+        }
+        return new Response(JSON.stringify({}), { status: 200, headers: { 'content-type': 'application/json' } });
+      }),
+    );
+
+    render(<HarbourBouts />);
+    await waitFor(() => {
+      expect(screen.getByText(/Non-Title Undercard · Outside Queensberry Rules/i)).toBeTruthy();
+    });
+    // Bout 1 (Liquid AI): official Queensberry verdict is WIN (2W-0T-0L) despite IFEval undercard loss
+    expect(screen.getAllByText(/2W – 0T – 0L/).length).toBeGreaterThan(0);
+
+    // Click Bout 5 (TII Falcon): single-variant switcher renders both real variants without merging
+    fireEvent.click(screen.getByRole('tab', { name: /TII Falcon-H1-Tiny-90M/i }));
+    expect(screen.getByText(/Single Variant \(1 vs 1\)/i)).toBeTruthy();
+    expect(screen.getByRole('button', { name: /tool-calling \(1 MCP\)/i }).getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByRole('button', { name: /base \(1 MCP\)/i }).getAttribute('aria-pressed')).toBe('false');
   });
 
   it('opens on Sub-1B when URL has ?compare=... even if hash is #goals', async () => {

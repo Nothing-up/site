@@ -31,8 +31,18 @@ type SuiteFilter =
 export type SizeFilter = 'all' | 'sub-400m' | 'sub-1b' | '400m-1b' | SizeBand;
 export type LeaderboardCohort = 'sub-400m' | 'sub-1b';
 
+/** Queensberry Rules (Sub-400M Division): the 5 MCP tool-calling & strict-schema benchmarks that decide the division. */
+export const QUEENSBERRY_BENCH_KEYS: readonly string[] = [
+  'when2call',
+  'bfcl',
+  'bfcl-v4',
+  'livemcpbench',
+  'jsonschemabench',
+];
+const QUEENSBERRY_SET = new Set(QUEENSBERRY_BENCH_KEYS);
+
 const SUITE_FILTERS: { key: SuiteFilter; label: string }[] = [
-  { key: 'tools', label: 'Tool Calling' },
+  { key: 'tools', label: 'MCP & Tool Calling' },
   { key: 'all', label: 'All' },
   { key: 'industry', label: 'Industry Standards' },
   { key: 'reasoning', label: 'Reasoning & Maths' },
@@ -101,8 +111,8 @@ function matchesSuite(b: FleetBenchmark, suite: SuiteFilter): boolean {
     case 'knowledge':
       return b.category === 'knowledge' || b.category === 'restraint';
     case 'tools':
-      // When2Call is filed under restraint, and holding back is one of the record's four checks
-      return b.category === 'tool_calling' || b.key === 'when2call';
+      // Queensberry Rules MCP set: tool calling + When2Call (restraint) + JSONSchemaBench (strict tool argument schemas)
+      return b.category === 'tool_calling' || QUEENSBERRY_SET.has(b.key);
     case 'instruction':
       return b.category === 'instruction_following';
     case 'safety':
@@ -150,6 +160,9 @@ function shortBenchTitle(b: FleetBenchmark): string {
     'math500': 'MATH-500',
     'bfcl': 'BFCL ST',
     'bfcl-v4': 'BFCL v4',
+    'livemcpbench': 'LiveMCP',
+    'jsonschemabench': 'JSONSchema',
+    'when2call': 'When2Call',
     'ifeval': 'IFEval',
     'ifbench': 'IFBench',
     'aa-omniscience': 'Omni Idx',
@@ -280,10 +293,11 @@ function FleetLeaderboardInner({
   const api = externalApi ?? internalApi;
   const [view, setView] = useState<ViewMode>('matrix');
   const [suite, setSuite] = useState<SuiteFilter>('tools');
+  const [openCard, setOpenCard] = useState<boolean>(false);
   const [size, setSize] = useState<SizeFilter>(cohort ?? 'all');
   const [query, setQuery] = useState('');
   const [scoredOnly, setScoredOnly] = useState(true);
-  const [sortCol, setSortCol] = useState<string>('bfcl-v4'); // 'wins' | 'scored' | 'params' | benchmark.key; a test out of view sorts as 'wins'
+  const [sortCol, setSortCol] = useState<string>(cohort === 'sub-400m' ? 'wins' : 'bfcl-v4'); // 'wins' | 'scored' | 'params' | benchmark.key; a test out of view sorts as 'wins'
   const [sortAsc, setSortAsc] = useState<boolean>(false);
   const [selectedBench, setSelectedBench] = useState<string>('bfcl-v4');
   const [selectedModel, setSelectedModel] = useState<string | null>(null);
@@ -323,10 +337,25 @@ function FleetLeaderboardInner({
 
   const data = useMemo(() => leaderboardView(api.data), [api.data]);
 
+  const queensberryOnly = cohort === 'sub-400m' && !openCard;
+  const activeSuite: SuiteFilter = queensberryOnly ? 'tools' : suite;
+
   const visibleBenches = useMemo(() => {
     if (!data) return [];
-    return withCodingTogether(data.benchmarks).filter((b) => matchesSuite(b, suite));
-  }, [data, suite]);
+    const list = withCodingTogether(data.benchmarks).filter((b) => matchesSuite(b, activeSuite));
+    if (activeSuite === 'tools') {
+      // Keep the 5 Queensberry MCP benchmarks in canonical order first
+      list.sort((a, b) => {
+        const ia = QUEENSBERRY_BENCH_KEYS.indexOf(a.key);
+        const ib = QUEENSBERRY_BENCH_KEYS.indexOf(b.key);
+        if (ia >= 0 && ib >= 0) return ia - ib;
+        if (ia >= 0) return -1;
+        if (ib >= 0) return 1;
+        return 0;
+      });
+    }
+    return list;
+  }, [data, activeSuite]);
 
   // Best reading per (model_key, benchmark_key) across a model's variants.
   // For Ned Kelly 100M, prefer the finished Charter v12 variant (`stage7` / `rlvr` / `final` / `main`) when present.
@@ -561,10 +590,18 @@ function FleetLeaderboardInner({
   const sizeAllModels = data.models.filter((m) => matchesSize(m.params_m, size));
   const sizeModelKeys = new Set(sizeAllModels.map((m) => m.model_key));
   const sizeOutsideCount = sizeAllModels.filter((m) => !isFlagship(m)).length;
-  const sizeReadingsCount = data.scores.filter((s) => sizeModelKeys.has(s.model_key)).length;
+  const visibleBenchKeys = new Set(visibleBenches.map((b) => b.key));
+  const sizeReadingsCount = data.scores.filter(
+    (s) => sizeModelKeys.has(s.model_key) && (!queensberryOnly || visibleBenchKeys.has(s.benchmark_key)),
+  ).length;
+  const flagshipInView = flagship
+    ? visibleBenches.filter((b) => bestByModelBench.get(flagship.model_key)?.has(b.key)).length
+    : 0;
   const headingTitle =
     cohort === 'sub-400m'
-      ? 'Sub-400M models'
+      ? queensberryOnly
+        ? 'Sub-400M · Queensberry Rules'
+        : 'Sub-400M · Open Card'
       : cohort === 'sub-1b'
         ? size === '400m-1b'
           ? '400M – 1B models'
@@ -574,10 +611,12 @@ function FleetLeaderboardInner({
         : 'Every model we test';
   const headingSub =
     cohort === 'sub-400m'
-      ? `${sizeAllModels.length} models at 400M parameters or under on ${data.summary.total_benchmarks} tests, tool calling first`
+      ? queensberryOnly
+        ? `${sizeAllModels.length} models ≤ 400M judged strictly on ${visibleBenches.length} MCP tool-calling checks`
+        : `${sizeAllModels.length} models ≤ 400M across all ${data.summary.total_benchmarks} tests`
       : cohort === 'sub-1b' && size !== 'all'
-        ? `${sizeAllModels.length} models ${size === '400m-1b' ? 'between 400M and 1B' : 'up to 1B'} parameters on ${data.summary.total_benchmarks} tests, tool calling first`
-        : `${data.summary.total_models} models on ${data.summary.total_benchmarks} tests, tool calling first`;
+        ? `${sizeAllModels.length} models ${size === '400m-1b' ? 'between 400M and 1B' : 'up to 1B'} parameters on ${data.summary.total_benchmarks} tests, MCP tool calling first`
+        : `${data.summary.total_models} models on ${data.summary.total_benchmarks} tests, MCP tool calling first`;
   const statModelsTitle =
     cohort === 'sub-400m'
       ? 'Sub-400M Models'
@@ -631,12 +670,24 @@ function FleetLeaderboardInner({
         </p>
       </div>
 
+      {cohort === 'sub-400m' ? (
+        <div className="fleetlb-queensberry" role="note">
+          <strong>Queensberry Rules (Sub-400M Division):</strong> Under 400M parameters, memorizing world-knowledge
+          trivia is irrelevant to being the world’s best MCP tool caller. This division scores strictly on{' '}
+          <b>MCP tool calling &amp; strict JSON schemas</b> (When2Call, BFCL ST, BFCL v4, LiveMCPBench,
+          JSONSchemaBench) — general trivia, prose, and other suites stay on the Sub-1B tab or under{' '}
+          <em>Open Card</em> below.
+        </div>
+      ) : null}
+
       <div className="fleetlb-stats">
         <div className="bay fine fleetlb-stat">
-          <span className="smallcaps">Benchmarks</span>
-          <span className="fleetlb-stat-val">{data.summary.total_benchmarks}</span>
+          <span className="smallcaps">{queensberryOnly ? 'Queensberry Checks' : 'Benchmarks'}</span>
+          <span className="fleetlb-stat-val">{queensberryOnly ? visibleBenches.length : data.summary.total_benchmarks}</span>
           <span className="fleetlb-stat-lbl">
-            {data.summary.industry_benchmarks} industry standards · {data.summary.house_benchmarks} house suites
+            {queensberryOnly
+              ? 'MCP tool calling & strict JSON schemas only'
+              : `${data.summary.industry_benchmarks} industry standards · ${data.summary.house_benchmarks} house suites`}
           </span>
         </div>
         <div className="bay fine fleetlb-stat">
@@ -645,16 +696,26 @@ function FleetLeaderboardInner({
           <span className="fleetlb-stat-lbl">{statModelsSub}</span>
         </div>
         <div className="bay fine fleetlb-stat">
-          <span className="smallcaps">Primary Readings</span>
+          <span className="smallcaps">{queensberryOnly ? 'MCP Readings' : 'Primary Readings'}</span>
           <span className="fleetlb-stat-val">{(cohort ? sizeReadingsCount : data.summary.total_scores).toLocaleString()}</span>
-          <span className="fleetlb-stat-lbl">across each model's base and tuned variants</span>
+          <span className="fleetlb-stat-lbl">
+            {queensberryOnly ? 'across Sub-400M base and tuned variants' : "across each model's base and tuned variants"}
+          </span>
         </div>
         <div className="bay fine fleetlb-stat">
           <span className="smallcaps">Ned Kelly 100M</span>
           <span className="fleetlb-stat-val">
-            {flagship?.benchmarks_scored ?? 0} / {data.summary.total_benchmarks}
+            {queensberryOnly
+              ? `${flagshipInView} / ${visibleBenches.length}`
+              : `${flagship?.benchmarks_scored ?? 0} / ${data.summary.total_benchmarks}`}
           </span>
-          <span className="fleetlb-stat-lbl">{flagship?.benchmarks_scored ? 'Charter v12 · tests read' : 'Charter v12 · finished'}</span>
+          <span className="fleetlb-stat-lbl">
+            {queensberryOnly
+              ? 'Charter v12 · Queensberry checks read'
+              : flagship?.benchmarks_scored
+                ? 'Charter v12 · tests read'
+                : 'Charter v12 · finished'}
+          </span>
         </div>
       </div>
 
@@ -769,25 +830,54 @@ function FleetLeaderboardInner({
           </div>
         )}
 
-        <div className="fleetlb-bar">
-          <div className="fleetlb-bar-group" role="group" aria-label="Benchmark suite">
-            <span className="fleetlb-bar-label">Suite</span>
-            {SUITE_FILTERS.map((sf) => (
+        {cohort === 'sub-400m' ? (
+          <div className="fleetlb-bar">
+            <div className="fleetlb-bar-group" role="group" aria-label="Sub-400M scoring rules">
+              <span className="fleetlb-bar-label">Rules</span>
               <button
-                key={sf.key}
                 type="button"
                 className="fleetlb-pill"
-                aria-pressed={suite === sf.key}
-                onClick={() => setSuite(sf.key)}
+                aria-pressed={!openCard}
+                onClick={() => {
+                  setOpenCard(false);
+                  setSuite('tools');
+                }}
               >
-                {sf.label} ({data.benchmarks.filter((b) => matchesSuite(b, sf.key)).length})
+                Queensberry · MCP Only ({data.benchmarks.filter((b) => matchesSuite(b, 'tools')).length})
               </button>
-            ))}
+              <button
+                type="button"
+                className="fleetlb-pill"
+                aria-pressed={openCard}
+                onClick={() => setOpenCard(true)}
+              >
+                Open Card · All Suites ({data.summary.total_benchmarks})
+              </button>
+            </div>
           </div>
-        </div>
+        ) : null}
+
+        {!queensberryOnly ? (
+          <div className="fleetlb-bar">
+            <div className="fleetlb-bar-group" role="group" aria-label="Benchmark suite">
+              <span className="fleetlb-bar-label">Suite</span>
+              {SUITE_FILTERS.map((sf) => (
+                <button
+                  key={sf.key}
+                  type="button"
+                  className="fleetlb-pill"
+                  aria-pressed={activeSuite === sf.key}
+                  onClick={() => setSuite(sf.key)}
+                >
+                  {sf.label} ({data.benchmarks.filter((b) => matchesSuite(b, sf.key)).length})
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : null}
       </div>
 
-      {suite === 'tools' && mixedRuns(data, 'bfcl') ? (
+      {activeSuite === 'tools' && mixedRuns(data, 'bfcl') ? (
         <p className="fleetlb-basis" role="note">
           <b>BFCL single-turn mixes two sets of runs.</b> Scores with a figure under them used that many questions; the
           rest are older runs on a different number. Compare scores within a set, not across, until every model is run

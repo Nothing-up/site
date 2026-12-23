@@ -7,6 +7,7 @@ import {
   type BoutResult,
   type HarbourBout,
 } from '@/data/harbourBouts';
+import { QUEENSBERRY_BENCH_KEYS } from '@/components/islands/FleetLeaderboard';
 import {
   leaderboardView,
   type FleetBenchmark,
@@ -21,50 +22,61 @@ import '@/styles/harbour-bouts.css';
 interface CompuBoxRound {
   key: string;
   label: string;
-  keys: Set<string>;
   punches: BoutPunch[];
   wins: number;
   ties: number;
   losses: number;
 }
 
+interface OpponentVariant {
+  variantKey: string;
+  label: string;
+  scores: Map<string, FleetLeaderboardEntry>;
+  mcpCount: number;
+}
+
 interface LiveBoutStats {
   matchedModel: FleetModel | null;
   secondaryModel: FleetModel | null;
+  variants: OpponentVariant[];
+  activeVariant: OpponentVariant | null;
   result: BoutResult;
   wins: number;
   ties: number;
   losses: number;
   sharedCount: number;
   scorecard: string;
-  rounds: CompuBoxRound[];
+  queensberryRound: CompuBoxRound | null;
+  undercardRounds: CompuBoxRound[];
+  undercardSummary: { wins: number; ties: number; losses: number; total: number };
   isLive: boolean;
 }
 
-const ROUND_DEFS: { key: string; label: string; benchKeys: string[] }[] = [
-  {
-    key: 'tools',
-    label: 'Round 1 · Tool Calling & Restraint',
-    benchKeys: ['when2call', 'bfcl', 'bfcl-v4', 'livemcpbench'],
-  },
+const QUEENSBERRY_ROUND_DEF = {
+  key: 'queensberry-mcp',
+  label: 'Queensberry Rules · MCP Tool Calling (Official)',
+  benchKeys: [...QUEENSBERRY_BENCH_KEYS],
+};
+
+const UNDERCARD_ROUND_DEFS: { key: string; label: string; benchKeys: string[] }[] = [
   {
     key: 'code',
-    label: 'Round 2 · Code & JSON Schemas',
-    benchKeys: ['jsonschemabench', 'mbpp-plus', 'humaneval', 'humaneval-plus', 'multipl-e-js', 'cruxeval-o', 'livecodebench'],
+    label: 'Undercard · Executable Code',
+    benchKeys: ['mbpp-plus', 'humaneval', 'humaneval-plus', 'multipl-e-js', 'cruxeval-o', 'livecodebench'],
   },
   {
     key: 'maths',
-    label: 'Round 3 · Maths & Reasoning',
+    label: 'Undercard · Maths & Reasoning',
     benchKeys: ['lm-eval-gsm8k', 'math500', 'bbh', 'arc-ai2-easy', 'arc-ai2-challenge', 'gpqa-diamond'],
   },
   {
     key: 'safety',
-    label: 'Round 4 · Safety',
+    label: 'Undercard · Safety',
     benchKeys: ['aa-safety-index', 'aa-fortress', 'aa-iris-safety', 'aa-safety-adversarial', 'aa-cyberseceval', 'aa-or-bench'],
   },
   {
     key: 'language',
-    label: 'Round 5 · Instruction Following & Language',
+    label: 'Undercard · Trivia, Prose & Instructions',
     benchKeys: [
       'ifeval', 'ifbench', 'ruler', 'ruler-4k', 'ruler-8k', 'lambada', 'blimp',
       'lm-eval-boolq', 'piqa', 'winogrande', 'lm-eval-mmlu', 'mmlu-pro', 'sciq',
@@ -72,6 +84,77 @@ const ROUND_DEFS: { key: string; label: string; benchKeys: string[] }[] = [
     ],
   },
 ];
+
+function variantLabelOf(e: Pick<FleetLeaderboardEntry, 'variant_key' | 'base' | 'tuning'>): string {
+  const parts = [e.base, e.tuning].filter(Boolean);
+  if (parts.length) return parts.join(' · ');
+  const tail = e.variant_key.split('@')[1] || e.variant_key;
+  return tail || 'base';
+}
+
+function buildRound(
+  def: { key: string; label: string; benchKeys: string[] },
+  oppMap: Map<string, FleetLeaderboardEntry>,
+  benchByKey: Map<string, FleetBenchmark>,
+): CompuBoxRound | null {
+  const punches: BoutPunch[] = [];
+  let wins = 0;
+  let ties = 0;
+  let losses = 0;
+
+  for (const bk of def.benchKeys) {
+    const ned = NED_FINAL_SCORES[bk];
+    const oppEntry = oppMap.get(bk);
+    if (!ned || !oppEntry) continue;
+    const benchMeta = benchByKey.get(bk);
+    const lowerBetter = benchMeta?.better === 'lower';
+    const diffRaw = lowerBetter ? oppEntry.value - ned.value : ned.value - oppEntry.value;
+    const pts = diffRaw * (bk === 'aa-omniscience' ? 1 : 100);
+    const eps = bk === 'aa-omniscience' ? 0.005 : 0.05;
+
+    let verdict: 'win' | 'tie' | 'loss';
+    let delta: string;
+    if (Math.abs(pts) < eps) {
+      verdict = 'tie';
+      delta = 'DRAW';
+      ties += 1;
+    } else if (pts > 0) {
+      verdict = 'win';
+      delta = bk === 'aa-omniscience' ? `NED +${pts.toFixed(2)}` : `NED +${pts.toFixed(1)}`;
+      wins += 1;
+    } else {
+      verdict = 'loss';
+      delta = bk === 'aa-omniscience' ? `OPP +${Math.abs(pts).toFixed(2)}` : `OPP +${Math.abs(pts).toFixed(1)}`;
+      losses += 1;
+    }
+
+    punches.push({
+      benchmark: ned.name,
+      category: oppEntry.n != null ? `n=${oppEntry.n}` : (benchMeta?.category.replace(/_/g, ' ') ?? 'test'),
+      ned: fmtMetric(bk, ned.value),
+      nedPct: toBarPct(bk, ned.value),
+      opp: fmtMetric(bk, oppEntry.value),
+      oppPct: toBarPct(bk, oppEntry.value),
+      verdict,
+      delta,
+    });
+  }
+
+  if (punches.length === 0) return null;
+  return { key: def.key, label: def.label, punches, wins, ties, losses };
+}
+
+function pickDefaultVariant(variants: OpponentVariant[], preferred: string[]): OpponentVariant | null {
+  if (!variants.length) return null;
+  const withMcp = variants.filter((v) => v.mcpCount > 0);
+  const pool = withMcp.length ? withMcp : variants;
+  for (const pref of preferred) {
+    const p = pref.toLowerCase();
+    const hit = pool.find((v) => `${v.variantKey} ${v.label}`.toLowerCase().includes(p));
+    if (hit) return hit;
+  }
+  return [...pool].sort((a, b) => b.mcpCount - a.mcpCount || b.scores.size - a.scores.size)[0];
+}
 
 function findBestMatch(models: FleetModel[], patterns: string[]): FleetModel | null {
   for (const pat of patterns) {
@@ -103,140 +186,83 @@ function toBarPct(key: string, val: number): number {
 function computeLiveBoutStats(
   bout: HarbourBout,
   models: FleetModel[],
-  bestByModelBench: Map<string, Map<string, FleetLeaderboardEntry>>,
+  variantsByModel: Map<string, OpponentVariant[]>,
   benchByKey: Map<string, FleetBenchmark>,
-  useSecondary = false,
+  opts?: { useSecondary?: boolean; chosenVariantKey?: string | null },
 ): LiveBoutStats {
   const primary = findBestMatch(models, bout.matchPatterns);
   const secondary = bout.secondaryMatchPatterns ? findBestMatch(models, bout.secondaryMatchPatterns) : null;
-  const target = useSecondary && secondary ? secondary : primary;
+  const target = opts?.useSecondary && secondary ? secondary : primary;
 
-  if (!target) {
+  const emptyFallback = (): LiveBoutStats => ({
+    matchedModel: primary,
+    secondaryModel: secondary,
+    variants: [],
+    activeVariant: null,
+    result: bout.fallbackResult,
+    wins: 0,
+    ties: 0,
+    losses: 0,
+    sharedCount: 0,
+    scorecard: bout.fallbackScorecard,
+    queensberryRound: null,
+    undercardRounds: [],
+    undercardSummary: { wins: 0, ties: 0, losses: 0, total: 0 },
+    isLive: false,
+  });
+
+  if (!target) return emptyFallback();
+
+  const variants = variantsByModel.get(target.model_key) ?? [];
+  const activeVariant =
+    (opts?.chosenVariantKey ? variants.find((v) => v.variantKey === opts.chosenVariantKey) : null) ??
+    pickDefaultVariant(variants, bout.preferredVariants);
+
+  if (!activeVariant || activeVariant.scores.size === 0) return emptyFallback();
+
+  // Official Queensberry Rules decision: strictly the 5 MCP tool-calling checks against ONE single variant
+  const queensberryRound = buildRound(QUEENSBERRY_ROUND_DEF, activeVariant.scores, benchByKey);
+  const undercardRounds = UNDERCARD_ROUND_DEFS.map((d) => buildRound(d, activeVariant.scores, benchByKey)).filter(
+    (r): r is CompuBoxRound => r !== null,
+  );
+  const undercardSummary = undercardRounds.reduce(
+    (acc, r) => ({
+      wins: acc.wins + r.wins,
+      ties: acc.ties + r.ties,
+      losses: acc.losses + r.losses,
+      total: acc.total + r.punches.length,
+    }),
+    { wins: 0, ties: 0, losses: 0, total: 0 },
+  );
+
+  if (!queensberryRound || queensberryRound.punches.length === 0) {
     return {
-      matchedModel: primary,
-      secondaryModel: secondary,
-      result: bout.fallbackResult,
-      wins: 0,
-      ties: 0,
-      losses: 0,
-      sharedCount: 0,
-      scorecard: bout.fallbackScorecard,
-      rounds: [],
-      isLive: false,
+      ...emptyFallback(),
+      variants,
+      activeVariant,
+      undercardRounds,
+      undercardSummary,
     };
   }
 
-  const oppMap = bestByModelBench.get(target.model_key);
-  if (!oppMap || oppMap.size === 0) {
-    return {
-      matchedModel: primary,
-      secondaryModel: secondary,
-      result: bout.fallbackResult,
-      wins: 0,
-      ties: 0,
-      losses: 0,
-      sharedCount: 0,
-      scorecard: bout.fallbackScorecard,
-      rounds: [],
-      isLive: false,
-    };
-  }
-
-  let wins = 0;
-  let ties = 0;
-  let losses = 0;
-
-  const assignedKeys = new Set<string>();
-  const rounds: CompuBoxRound[] = [];
-
-  for (const rDef of ROUND_DEFS) {
-    const roundPunches: BoutPunch[] = [];
-    let rw = 0;
-    let rt = 0;
-    let rl = 0;
-
-    for (const bk of rDef.benchKeys) {
-      const ned = NED_FINAL_SCORES[bk];
-      const oppEntry = oppMap.get(bk);
-      if (!ned || !oppEntry) continue;
-      assignedKeys.add(bk);
-      const benchMeta = benchByKey.get(bk);
-      const lowerBetter = benchMeta?.better === 'lower';
-      const diffRaw = lowerBetter ? oppEntry.value - ned.value : ned.value - oppEntry.value;
-      const pts = diffRaw * (bk === 'aa-omniscience' ? 1 : 100);
-      const eps = bk === 'aa-omniscience' ? 0.005 : 0.05;
-
-      let verdict: 'win' | 'tie' | 'loss';
-      let delta: string;
-      if (Math.abs(pts) < eps) {
-        verdict = 'tie';
-        delta = 'DRAW';
-        ties += 1;
-        rt += 1;
-      } else if (pts > 0) {
-        verdict = 'win';
-        delta = bk === 'aa-omniscience' ? `NED +${pts.toFixed(2)}` : `NED +${pts.toFixed(1)}`;
-        wins += 1;
-        rw += 1;
-      } else {
-        verdict = 'loss';
-        delta = bk === 'aa-omniscience' ? `OPP +${Math.abs(pts).toFixed(2)}` : `OPP +${Math.abs(pts).toFixed(1)}`;
-        losses += 1;
-        rl += 1;
-      }
-
-      roundPunches.push({
-        benchmark: ned.name,
-        category: oppEntry.n != null ? `n=${oppEntry.n}` : (benchMeta?.category.replace(/_/g, ' ') ?? 'test'),
-        ned: fmtMetric(bk, ned.value),
-        nedPct: toBarPct(bk, ned.value),
-        opp: fmtMetric(bk, oppEntry.value),
-        oppPct: toBarPct(bk, oppEntry.value),
-        verdict,
-        delta,
-      });
-    }
-
-    if (roundPunches.length > 0) {
-      rounds.push({
-        key: rDef.key,
-        label: rDef.label,
-        keys: new Set(rDef.benchKeys),
-        punches: roundPunches,
-        wins: rw,
-        ties: rt,
-        losses: rl,
-      });
-    }
-  }
-
+  const { wins, ties, losses } = queensberryRound;
   const sharedCount = wins + ties + losses;
-  if (sharedCount === 0) {
-    return {
-      matchedModel: primary,
-      secondaryModel: secondary,
-      result: bout.fallbackResult,
-      wins: 0,
-      ties: 0,
-      losses: 0,
-      sharedCount: 0,
-      scorecard: bout.fallbackScorecard,
-      rounds: [],
-      isLive: false,
-    };
-  }
-
   const result: BoutResult = wins > losses ? 'WIN' : losses > wins ? 'LOSS' : 'DRAW';
+
   return {
     matchedModel: primary,
     secondaryModel: secondary,
+    variants,
+    activeVariant,
     result,
     wins,
     ties,
     losses,
     sharedCount,
     scorecard: `${wins}W – ${ties}T – ${losses}L`,
-    rounds,
+    queensberryRound,
+    undercardRounds,
+    undercardSummary,
     isLive: true,
   };
 }
@@ -263,38 +289,63 @@ function HarbourBoutsInner({
     : 0;
   const [activeSlug, setActiveSlug] = useState<string>(HARBOUR_BOUTS[initialIndex].slug);
   const [metaSecondary, setMetaSecondary] = useState(false);
+  const [selectedVariants, setSelectedVariants] = useState<Record<string, string>>({});
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   const board = useMemo(() => leaderboardView(api.data), [api.data]);
 
-  const { bestByModelBench, benchByKey } = useMemo(() => {
-    const map = new Map<string, Map<string, FleetLeaderboardEntry>>();
+  // Group opponent readings per single variant_key so a multi-variant family (e.g. Falcon-H1-Tiny-90M or Gemma-3-270M)
+  // is ALWAYS fought one real published model at a time — never as a synthetic max across 3–4 separate models.
+  const { variantsByModel, benchByKey } = useMemo(() => {
+    const byModel = new Map<string, Map<string, OpponentVariant>>();
     const bMap = new Map<string, FleetBenchmark>();
-    if (!board) return { bestByModelBench: map, benchByKey: bMap };
+    const qSet = new Set(QUEENSBERRY_BENCH_KEYS);
+    if (!board) return { variantsByModel: new Map<string, OpponentVariant[]>(), benchByKey: bMap };
     for (const b of board.benchmarks) bMap.set(b.key, b);
     for (const s of board.scores) {
-      let inner = map.get(s.model_key);
-      if (!inner) {
-        inner = new Map();
-        map.set(s.model_key, inner);
+      if (s.kind === 'ship') continue;
+      let vMap = byModel.get(s.model_key);
+      if (!vMap) {
+        vMap = new Map();
+        byModel.set(s.model_key, vMap);
       }
-      const cur = inner.get(s.benchmark_key);
-      const lower = bMap.get(s.benchmark_key)?.better === 'lower';
-      if (!cur || (lower ? s.value < cur.value : s.value > cur.value)) {
-        inner.set(s.benchmark_key, s);
+      const vk = s.variant_key || `${s.model_key}@${variantLabelOf(s)}`;
+      let entry = vMap.get(vk);
+      if (!entry) {
+        entry = { variantKey: vk, label: variantLabelOf(s), scores: new Map(), mcpCount: 0 };
+        vMap.set(vk, entry);
+      }
+      const cur = entry.scores.get(s.benchmark_key);
+      if (!cur) {
+        entry.scores.set(s.benchmark_key, s);
+        if (qSet.has(s.benchmark_key)) entry.mcpCount += 1;
+      } else {
+        const lower = bMap.get(s.benchmark_key)?.better === 'lower';
+        if ((lower && s.value < cur.value) || (!lower && s.value > cur.value)) {
+          entry.scores.set(s.benchmark_key, s);
+        }
       }
     }
-    return { bestByModelBench: map, benchByKey: bMap };
+    const out = new Map<string, OpponentVariant[]>();
+    for (const [mk, vMap] of byModel.entries()) {
+      out.set(mk, [...vMap.values()]);
+    }
+    return { variantsByModel: out, benchByKey: bMap };
   }, [board]);
 
   const boutStats = useMemo(() => {
     const out = new Map<string, LiveBoutStats>();
     const models = board?.models ?? [];
     for (const b of HARBOUR_BOUTS) {
-      out.set(b.slug, computeLiveBoutStats(b, models, bestByModelBench, benchByKey, false));
+      out.set(
+        b.slug,
+        computeLiveBoutStats(b, models, variantsByModel, benchByKey, {
+          chosenVariantKey: selectedVariants[b.slug] ?? null,
+        }),
+      );
     }
     return out;
-  }, [board, bestByModelBench, benchByKey]);
+  }, [board, variantsByModel, benchByKey, selectedVariants]);
 
   const careerRecord = useMemo(() => {
     let w = 0;
@@ -315,10 +366,13 @@ function HarbourBoutsInner({
   const bout: HarbourBout = HARBOUR_BOUTS.find((b) => b.slug === activeSlug) ?? HARBOUR_BOUTS[0];
   const activeStats = useMemo(() => {
     if (bout.secondaryMatchPatterns && metaSecondary && board) {
-      return computeLiveBoutStats(bout, board.models, bestByModelBench, benchByKey, true);
+      return computeLiveBoutStats(bout, board.models, variantsByModel, benchByKey, {
+        useSecondary: true,
+        chosenVariantKey: selectedVariants[`${bout.slug}:secondary`] ?? null,
+      });
     }
     return boutStats.get(bout.slug)!;
-  }, [bout, metaSecondary, board, bestByModelBench, benchByKey, boutStats]);
+  }, [bout, metaSecondary, board, variantsByModel, benchByKey, boutStats, selectedVariants]);
 
   const selectBout = (slug: string, opts?: { focus?: boolean }) => {
     setActiveSlug(slug);
@@ -338,27 +392,32 @@ function HarbourBoutsInner({
     selectBout(HARBOUR_BOUTS[nextIdx].slug, { focus: true });
   };
 
-  const activeOppLabel =
+  const baseOppName =
     bout.secondaryMatchPatterns && metaSecondary && activeStats.secondaryModel
       ? activeStats.secondaryModel.name
       : activeStats.matchedModel?.name ?? bout.opponentModelId;
+  const activeOppLabel = activeStats.activeVariant
+    ? `${baseOppName} (${activeStats.activeVariant.label})`
+    : baseOppName;
+
+  const activeVariantStorageKey = bout.secondaryMatchPatterns && metaSecondary ? `${bout.slug}:secondary` : bout.slug;
 
   return (
-    <section className="hb-section" id="harbour-bouts" aria-label="Ned Kelly 100M Fight Card — Charter v12 Career Record">
+    <section className="hb-section" id="harbour-bouts" aria-label="Ned Kelly 100M Fight Card — Queensberry Rules MCP Record">
       {/* Fighter Profile & Vitals Banner */}
       <header className="bay hb-profile">
         <div className="hb-profile-top">
           <div>
-            <div className="hb-kicker">Fighter Profile · {NED_CORNER.checkpoint}</div>
+            <div className="hb-kicker">Queensberry Rules · {NED_CORNER.checkpoint}</div>
             <h2 className="hb-title">{NED_CORNER.name} vs. The Sub-400M Division</h2>
             <p className="hb-sub">
-              Career fight record for the finished Charter v12 model (65.2B tokens + SFT v8 + SimPO v7 + Dr. GRPO RLVR v6).
-              Every bout compares Ned’s final checkpoint scores directly against live leaderboard opponent readings — wins,
-              ties, and losses alike.
+              Official bouts are decided strictly under <strong>Queensberry Rules</strong> — head-to-head across the 5
+              MCP tool-calling checks (When2Call, BFCL ST, BFCL v4, LiveMCPBench, JSONSchemaBench) against one real
+              opponent variant at a time. General trivia, coding, and safety are logged in the non-title undercard.
             </p>
           </div>
-          <div className="hb-record-box" aria-label="Official marquee career record">
-            <div className="hb-record-box-label">Official Marquee Record</div>
+          <div className="hb-record-box" aria-label="Official Queensberry MCP marquee record">
+            <div className="hb-record-box-label">Queensberry MCP Record</div>
             <div className="hb-record-box-digits">
               <span className="hb-rec-w">{careerRecord.w}W</span>
               <span className="hb-rec-sep">–</span>
@@ -368,7 +427,7 @@ function HarbourBoutsInner({
             </div>
             <div className="hb-record-box-sub">
               {careerRecord.liveCount > 0
-                ? `${careerRecord.liveCount} of ${careerRecord.total} scored live from board`
+                ? `${careerRecord.liveCount} of ${careerRecord.total} scored live (MCP only)`
                 : 'Showing verified baseline · awaiting live board'}
             </div>
           </div>
@@ -434,7 +493,7 @@ function HarbourBoutsInner({
                 </div>
                 <div className="hb-ledger-score">
                   <strong>{st.scorecard}</strong>
-                  <span>{st.isLive ? `${st.sharedCount} shared tests (live)` : 'verified fallback'}</span>
+                  <span>{st.isLive ? `${st.sharedCount} MCP checks (Queensberry)` : 'verified MCP baseline'}</span>
                 </div>
                 <div className="hb-ledger-summary">{b.summary}</div>
               </button>
@@ -478,7 +537,8 @@ function HarbourBoutsInner({
           <p className="hb-lede">{bout.lede}</p>
 
           {bout.secondaryMatchPatterns && activeStats.secondaryModel ? (
-            <div className="hb-opp-switch" role="group" aria-label="Choose MobileLLM-R1 variant">
+            <div className="hb-opp-switch" role="group" aria-label="Choose MobileLLM-R1 weight">
+              <span className="hb-switch-label">Opponent Weight</span>
               <button
                 type="button"
                 className="fleetlb-pill"
@@ -498,12 +558,37 @@ function HarbourBoutsInner({
             </div>
           ) : null}
 
+          {activeStats.variants.length > 1 ? (
+            <div className="hb-opp-switch" role="group" aria-label="Choose single opponent variant">
+              <span className="hb-switch-label">Single Variant (1 vs 1)</span>
+              {activeStats.variants.map((v) => {
+                const isSel = activeStats.activeVariant?.variantKey === v.variantKey;
+                return (
+                  <button
+                    key={v.variantKey}
+                    type="button"
+                    className="fleetlb-pill"
+                    aria-pressed={isSel}
+                    onClick={() =>
+                      setSelectedVariants((prev) => ({
+                        ...prev,
+                        [activeVariantStorageKey]: v.variantKey,
+                      }))
+                    }
+                  >
+                    {v.label} ({v.mcpCount} MCP)
+                  </button>
+                );
+              })}
+            </div>
+          ) : null}
+
           <div className="hb-grid">
             {/* Tale of the Tape */}
             <div className="hb-panel">
               <div className="hb-panel-title">
                 Official Tale of the Tape
-                <span>{activeStats.isLive ? 'Live board match' : 'Verified static'}</span>
+                <span>{activeStats.isLive ? 'Single-variant live match' : 'Verified static'}</span>
               </div>
               <table className="hb-tape">
                 <tbody>
@@ -541,56 +626,57 @@ function HarbourBoutsInner({
                     <td className="ned">
                       <strong>{activeStats.scorecard}</strong>
                     </td>
-                    <td className="mid">Shared Tests</td>
+                    <td className="mid">Queensberry MCP</td>
                     <td className="opp">
-                      {activeStats.isLive ? `${activeStats.sharedCount} benchmarks matched` : bout.fallbackScorecard}
+                      {activeStats.isLive ? `${activeStats.sharedCount} MCP checks matched` : bout.fallbackScorecard}
                     </td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
-            {/* Live Round-by-Round CompuBox Scorecard */}
+            {/* Live Queensberry Rules CompuBox Scorecard */}
             <div className="hb-panel">
               <div className="hb-panel-title">
-                CompuBox · Round-by-Round Scorecard
+                Queensberry Scorecard · MCP Tool Calling
                 <span>{activeStats.isLive ? `stage7-rlvr-v6 vs ${activeOppLabel}` : 'Verified fallback'}</span>
               </div>
 
-              {activeStats.isLive && activeStats.rounds.length > 0 ? (
+              {activeStats.isLive && activeStats.queensberryRound ? (
                 <div className="hb-rounds-compubox">
-                  {activeStats.rounds.map((round) => (
-                    <div className="hb-compubox-round" key={round.key}>
-                      <div className="hb-compubox-round-head">
-                        <strong>{round.label}</strong>
-                        <span>{round.wins}W–{round.ties}T–{round.losses}L</span>
-                      </div>
-                      {round.punches.map((p) => (
-                        <div className="hb-punch" key={`${round.key}-${p.benchmark}`}>
-                          <div className="hb-punch-top">
-                            <span className="hb-punch-name">
-                              {p.benchmark} <span style={{ opacity: 0.65 }}>· {p.category}</span>
-                            </span>
-                            <span className={`hb-punch-delta ${p.verdict}`}>{p.delta}</span>
-                          </div>
-                          <div className="hb-bar-row">
-                            <span>NED 100M</span>
-                            <div className="hb-bar-track">
-                              <div className="hb-bar-fill ned" style={{ width: `${p.nedPct}%` }} />
-                            </div>
-                            <span className="hb-bar-val">{p.ned}</span>
-                          </div>
-                          <div className="hb-bar-row">
-                            <span>OPPONENT</span>
-                            <div className="hb-bar-track">
-                              <div className="hb-bar-fill opp" style={{ width: `${p.oppPct}%` }} />
-                            </div>
-                            <span className="hb-bar-val">{p.opp}</span>
-                          </div>
-                        </div>
-                      ))}
+                  <div className="hb-compubox-round">
+                    <div className="hb-compubox-round-head">
+                      <strong>{activeStats.queensberryRound.label}</strong>
+                      <span>
+                        {activeStats.queensberryRound.wins}W–{activeStats.queensberryRound.ties}T–
+                        {activeStats.queensberryRound.losses}L
+                      </span>
                     </div>
-                  ))}
+                    {activeStats.queensberryRound.punches.map((p) => (
+                      <div className="hb-punch" key={`qb-${p.benchmark}`}>
+                        <div className="hb-punch-top">
+                          <span className="hb-punch-name">
+                            {p.benchmark} <span style={{ opacity: 0.65 }}>· {p.category}</span>
+                          </span>
+                          <span className={`hb-punch-delta ${p.verdict}`}>{p.delta}</span>
+                        </div>
+                        <div className="hb-bar-row">
+                          <span>NED 100M</span>
+                          <div className="hb-bar-track">
+                            <div className="hb-bar-fill ned" style={{ width: `${p.nedPct}%` }} />
+                          </div>
+                          <span className="hb-bar-val">{p.ned}</span>
+                        </div>
+                        <div className="hb-bar-row">
+                          <span>OPPONENT</span>
+                          <div className="hb-bar-track">
+                            <div className="hb-bar-fill opp" style={{ width: `${p.oppPct}%` }} />
+                          </div>
+                          <span className="hb-bar-val">{p.opp}</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               ) : bout.punches.length > 0 ? (
                 <div className="hb-rounds-compubox">
@@ -621,10 +707,54 @@ function HarbourBoutsInner({
                 </div>
               ) : (
                 <p className="hb-source-note">
-                  Connecting to <code>/api/fleet/leaderboard</code> to pull every shared benchmark reading for{' '}
+                  Connecting to <code>/api/fleet/leaderboard</code> to pull every Queensberry MCP benchmark reading for{' '}
                   {bout.opponentName} against finished Charter v12 (<code>stage7-rlvr-v6</code>).
                 </p>
               )}
+
+              {activeStats.undercardRounds.length > 0 ? (
+                <details className="hb-undercard">
+                  <summary>
+                    Non-Title Undercard · Outside Queensberry Rules ({activeStats.undercardSummary.wins}W–
+                    {activeStats.undercardSummary.ties}T–{activeStats.undercardSummary.losses}L across{' '}
+                    {activeStats.undercardSummary.total} non-MCP tests)
+                  </summary>
+                  <div className="hb-rounds-compubox hb-undercard-body">
+                    {activeStats.undercardRounds.map((round) => (
+                      <div className="hb-compubox-round" key={round.key}>
+                        <div className="hb-compubox-round-head">
+                          <strong>{round.label}</strong>
+                          <span>{round.wins}W–{round.ties}T–{round.losses}L</span>
+                        </div>
+                        {round.punches.map((p) => (
+                          <div className="hb-punch" key={`${round.key}-${p.benchmark}`}>
+                            <div className="hb-punch-top">
+                              <span className="hb-punch-name">
+                                {p.benchmark} <span style={{ opacity: 0.65 }}>· {p.category}</span>
+                              </span>
+                              <span className={`hb-punch-delta ${p.verdict}`}>{p.delta}</span>
+                            </div>
+                            <div className="hb-bar-row">
+                              <span>NED 100M</span>
+                              <div className="hb-bar-track">
+                                <div className="hb-bar-fill ned" style={{ width: `${p.nedPct}%` }} />
+                              </div>
+                              <span className="hb-bar-val">{p.ned}</span>
+                            </div>
+                            <div className="hb-bar-row">
+                              <span>OPPONENT</span>
+                              <div className="hb-bar-track">
+                                <div className="hb-bar-fill opp" style={{ width: `${p.oppPct}%` }} />
+                              </div>
+                              <span className="hb-bar-val">{p.opp}</span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                </details>
+              ) : null}
             </div>
           </div>
 

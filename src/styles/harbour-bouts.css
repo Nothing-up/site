@@ -401,6 +401,45 @@
   color: var(--sand);
 }
 
+.hb-opp-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.hb-switch-label {
+  font-family: var(--display);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.1em;
+  font-size: var(--fs-xs);
+  color: var(--brass);
+  margin-inline-end: 4px;
+}
+
+.hb-undercard {
+  margin-top: 8px;
+  border-top: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+  padding-top: 10px;
+}
+
+.hb-undercard summary {
+  cursor: pointer;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  color: var(--sand);
+  user-select: none;
+}
+
+.hb-undercard summary:hover {
+  color: var(--parchment);
+}
+
+.hb-undercard-body {
+  margin-top: 12px;
+}
+
 /* Tape + CompuBox 2-Column Grid */
 .hb-grid {
   display: grid;

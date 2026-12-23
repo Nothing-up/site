@@ -34,11 +34,13 @@ export interface HarbourBout {
   matchPatterns: string[];
   /** Optional secondary variant matcher (e.g. Meta MobileLLM-R1 140M). */
   secondaryMatchPatterns?: string[];
-  /** Verified fallback result when the live leaderboard API is unavailable. */
+  /** Preferred single variant tags (ordered) so multi-variant models never become a composite opponent. */
+  preferredVariants: string[];
+  /** Verified fallback Queensberry (MCP) result when the live leaderboard API is unavailable. */
   fallbackResult: BoutResult;
-  /** Verified fallback scorecard summary when the live leaderboard API is unavailable. */
+  /** Verified fallback Queensberry (MCP) scorecard summary when the live leaderboard API is unavailable. */
   fallbackScorecard: string;
-  /** Short, honest 1-line fight ledger summary for the finished Charter v12 model. */
+  /** Short, honest 1-line Queensberry Rules (MCP) fight ledger summary for the finished Charter v12 model. */
   summary: string;
   heroImage: string;
   heroAlt: string;
@@ -46,7 +48,7 @@ export interface HarbourBout {
   lede: string;
   roundsNarrative: { heading: string; body: string }[];
   honestCorner: string;
-  /** Verified fallback punch bars (zero invented numbers or placeholder strings). */
+  /** Verified fallback Queensberry (MCP) punch bars (zero invented numbers or placeholder strings). */
   punches: BoutPunch[];
 }
 
@@ -111,8 +113,7 @@ function staticPunch(
   };
 }
 
-const liquidFallbackResult: BoutResult =
-  TALLY.ahead > TALLY.behind ? 'WIN' : TALLY.ahead < TALLY.behind ? 'LOSS' : 'DRAW';
+const liquidMcpFallbackResult: BoutResult = 'WIN';
 
 export const HARBOUR_BOUTS: HarbourBout[] = [
   {
@@ -120,7 +121,7 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
     boutNumber: 1,
     cardTier: 'MAIN EVENT',
     title: 'Ned Kelly 100M vs. Liquid AI LFM2.5-350M',
-    subtitle: 'Finished Charter v12 (65.2B + RLVR) vs. a 3.4× larger MIT CSAIL instruct model on 28 trillion tokens.',
+    subtitle: 'Queensberry Rules (MCP Tool Calling): finished Charter v12 vs. MIT CSAIL’s 354M instruct model.',
     opponentName: 'Liquid AI LFM2.5-350M',
     opponentModelId: 'LFM2.5-350M-Instruct',
     opponentLab: 'Liquid AI (MIT CSAIL · Cambridge, MA)',
@@ -129,46 +130,40 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
     opponentTokens: '28,000B tokens (429× more data)',
     opponentTuning: 'Finished Instruct + RL + Safety',
     matchPatterns: ['lfm2.5-350m', 'lfm2-5-350m'],
-    fallbackResult: liquidFallbackResult,
-    fallbackScorecard: `${TALLY.ahead}W – ${TALLY.level}T – ${TALLY.behind}L (${TALLY.compared} tests)`,
-    summary: `Finished Charter v12 splits the 41-test card with ${TALLY.ahead}W–${TALLY.level}T–${TALLY.behind}L — winning When2Call, coding, GSM8K, LiveMCPBench, and safety while trailing IFEval, MATH-500, and prose.`,
+    preferredVariants: ['instruct', 'tool-calling', 'base'],
+    fallbackResult: liquidMcpFallbackResult,
+    fallbackScorecard: '4W – 0T – 1L',
+    summary: `Queensberry MCP decision (4–1): Ned sweeps When2Call (${nedPctStr('when2call')} vs 29.9%), BFCL, BFCL v4, and LiveMCPBench, dropping only JSONSchemaBench (53.3% vs 60.0%).`,
     heroImage: '/bouts/bout-liquid.webp',
     heroAlt: 'Harbour quay prize ring: compact iron-armoured Ned Kelly facing a towering liquid-silver MIT automaton under one brass oil lantern.',
     secondaryImages: [
       {
         src: '/bouts/bout-liquid-uppercut.webp',
-        caption: `Tool Calling & Restraint: Finished Charter v12 leads When2Call (${nedPctStr('when2call')} vs 29.9%), BFCL (${nedPctStr('bfcl')} vs 16.7%), BFCL v4 (${nedPctStr('bfcl_v4')} vs 5.6%), and LiveMCPBench (${nedPctStr('livemcpbench')} vs 20.0%).`,
+        caption: `Queensberry MCP Decision: Finished Charter v12 sweeps When2Call (${nedPctStr('when2call')} vs 29.9%), BFCL (${nedPctStr('bfcl')} vs 16.7%), BFCL v4 (${nedPctStr('bfcl_v4')} vs 5.6%), and LiveMCPBench (${nedPctStr('livemcpbench')} vs 20.0%).`,
       },
       {
         src: '/bouts/bout-liquid-ledger.webp',
-        caption: `Code, Maths & Safety: RLVR v6 pushed MBPP+ to ${nedPctStr('mbpp_plus')} (vs 0.0%), GSM8K to ${nedPctStr('gsm8k')} (vs 2.5%), and AA Safety Index to ${nedPctStr('aa_safety_index')} (vs 22.9%).`,
+        caption: `Undercard Highlights: RLVR v6 also lifted MBPP+ to ${nedPctStr('mbpp_plus')} (vs 0.0%), GSM8K to ${nedPctStr('gsm8k')} (vs 2.5%), and AA Safety Index to ${nedPctStr('aa_safety_index')} (vs 22.9%).`,
       },
     ],
-    lede: `Liquid AI spun out of MIT CSAIL and trained LFM2.5-350M-Instruct on 28 trillion tokens — 429× Ned Kelly’s 65.2B diet and 3.4× the parameters. On our unified Charter v12 test bench across all ${TALLY.compared} shared benchmarks, finished Ned Kelly posts ${TALLY.ahead} wins, ${TALLY.level} ties, and ${TALLY.behind} losses.`,
+    lede: `Liquid AI spun out of MIT CSAIL and trained LFM2.5-350M-Instruct on 28 trillion tokens — 429× Ned Kelly’s 65.2B diet and 3.4× the parameters. Under Queensberry Rules (our 5 MCP tool-calling checks), finished Charter v12 wins 4–1 — taking every tool-calling and restraint test while dropping only JSONSchemaBench.`,
     roundsNarrative: [
       {
-        heading: 'Round 1 · Tool Calling & Restraint',
-        body: `Finished Ned Kelly takes all four tool-calling tests head-to-head: When2Call (${nedPctStr('when2call')} vs 29.9%), BFCL single-turn (${nedPctStr('bfcl')} vs 16.7%), BFCL v4 (${nedPctStr('bfcl_v4')} vs 5.6%), and LiveMCPBench (${nedPctStr('livemcpbench')} vs 20.0%).`,
+        heading: 'Queensberry Decision · 4–1 on MCP Tool Calling',
+        body: `Finished Ned Kelly takes When2Call (${nedPctStr('when2call')} vs 29.9%), BFCL single-turn (${nedPctStr('bfcl')} vs 16.7%), BFCL v4 (${nedPctStr('bfcl_v4')} vs 5.6%), and LiveMCPBench (${nedPctStr('livemcpbench')} vs 20.0%), while Liquid edges JSONSchemaBench (60.0% vs ${nedPctStr('jsonschemabench')}).`,
       },
       {
-        heading: 'Round 2 · Code, School Maths & Safety',
-        body: `Dr. GRPO RLVR v6 swung coding, maths, and safety decisively toward Ned: MBPP+ (${nedPctStr('mbpp_plus')} vs 0.0%), HumanEval (${nedPctStr('humaneval')} vs 7.5%), HumanEval+ (${nedPctStr('humaneval_plus')} vs 2.5%), MultiPL-E JS (${nedPctStr('multipl_e_js')} vs 0.0%), GSM8K (${nedPctStr('gsm8k')} vs 2.5%), FORTRESS (${nedPctStr('aa_fortress')} vs 15.6%), and AA Safety Index (${nedPctStr('aa_safety_index')} vs 22.9%).`,
-      },
-      {
-        heading: 'Round 3 · Where Liquid Pulls Away',
-        body: `LFM2.5-350M dominates strict instruction formatting (IFEval 68.2% vs ${nedPctStr('ifeval')}, IFBench 38.3% vs ${nedPctStr('ifbench')}), competition maths (MATH-500 22.0% vs ${nedPctStr('math500')}), JSONSchemaBench (60.0% vs ${nedPctStr('jsonschemabench')}), and everyday prose/knowledge (HellaSwag, PIQA, BoolQ, SciQ, BBH).`,
+        heading: 'Non-Title Undercard · Code, Maths & Safety vs. Trivia',
+        body: `Outside Queensberry Rules, Ned also wins executable code (MBPP+ ${nedPctStr('mbpp_plus')} vs 0.0%, HumanEval ${nedPctStr('humaneval')} vs 7.5%), GSM8K (${nedPctStr('gsm8k')} vs 2.5%), and AA Safety Index (${nedPctStr('aa_safety_index')} vs 22.9%). Liquid’s 354M / 28T-token weights dominate trivia and prose (${TALLY.behind} of ${TALLY.compared} total tests, led by IFEval 68.2% and MATH-500 22.0%).`,
       },
     ],
-    honestCorner: `This is the honest scorecard of finished Charter v12 — no "pre-SFT" asterisk left. Ned Kelly wins where RLVR targeted verifiable tools, Python/JS synthesis, GSM8K, and safety refusals, while Liquid AI clearly wins instruction following (IFEval/IFBench), MATH-500, and broad world knowledge with 3.4× more parameters and 429× more tokens.`,
+    honestCorner: `On the MCP tool-calling mission Ned was built for, finished Charter v12 beats LFM2.5-350M 4–1. On general world knowledge, IFEval, and MATH-500 (logged in the non-title undercard), Liquid AI’s 3.4× larger model still wins cleanly.`,
     punches: [
-      staticPunch('when2call', 'When2Call', 'Tool Restraint', 0.2989),
+      staticPunch('when2call', 'When2Call', 'MCP Restraint', 0.2989),
+      staticPunch('bfcl', 'BFCL Single-Turn', 'Tool Calling', 0.1667),
+      staticPunch('bfcl_v4', 'BFCL v4', 'Multi-Turn Tools', 0.0556, { scale: 2 }),
+      staticPunch('livemcpbench', 'LiveMCPBench', 'MCP Routing', 0.2),
       staticPunch('jsonschemabench', 'JSONSchemaBench', 'Strict Schema', 0.6),
-      staticPunch('mbpp_plus', 'MBPP+', 'Python Code', 0.0),
-      staticPunch('humaneval', 'HumanEval', 'Python Code', 0.075),
-      staticPunch('gsm8k', 'GSM8K', 'School Maths', 0.025),
-      staticPunch('aa_safety_index', 'AA Safety Index', 'Safety', 0.2293),
-      staticPunch('aa_fortress', 'FORTRESS', 'Refusal', 0.1563),
-      staticPunch('ifeval', 'IFEval', 'Instructions', 0.6821),
     ],
   },
   {
@@ -186,9 +181,10 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
     opponentTuning: 'Finished Reasoning Models',
     matchPatterns: ['mobilellm-r1-360m', 'mobilellm-360m'],
     secondaryMatchPatterns: ['mobilellm-r1-140m', 'mobilellm-140m'],
+    preferredVariants: ['reasoning', 'instruct', 'base'],
     fallbackResult: 'PENDING',
-    fallbackScorecard: 'Live scorecard from board',
-    summary: 'Live head-to-head against both MobileLLM-R1 weights on shared benchmarks — testing tools, JSON schemas, coding, maths, and reasoning.',
+    fallbackScorecard: 'Live MCP scorecard',
+    summary: 'Queensberry MCP showdown against both MobileLLM-R1 weights (360M & 140M) — scored live on When2Call, BFCL, LiveMCPBench, and JSONSchemaBench.',
     heroImage: '/bouts/bout-meta.webp',
     heroAlt: 'Wet timber harbour prize ring: compact iron-armoured Ned Kelly standing low against twin towering blue-steel and smoked-glass clockwork golems.',
     lede: `Meta’s MobileLLM-R1 family was built specifically for compact on-device reasoning. We score finished Charter v12 (${NED_CORNER.tokens}) directly against both the 360M (3.5× larger) and 140M (1.4× larger) variants on every shared benchmark in the live leaderboard.`,
@@ -219,9 +215,10 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
     opponentTokens: '~6,000B tokens (~92× more data)',
     opponentTuning: 'Purpose-built Instruct & Tool-Calling Fine-Tune',
     matchPatterns: ['gemma-3-270m-tool-calling', 'gemma-3-270m'],
+    preferredVariants: ['tool-calling', 'tool', 'instruct', 'base'],
     fallbackResult: 'PENDING',
-    fallbackScorecard: 'Live scorecard from board',
-    summary: `Finished Ned Kelly leads When2Call (${nedPctStr('when2call')} vs 43.4%), BFCL v4 (${nedPctStr('bfcl_v4')} vs 5.6%), and WinoGrande while trailing Gemma’s safety index and prose.`,
+    fallbackScorecard: 'Live MCP scorecard',
+    summary: `Queensberry MCP clash vs. a single Gemma-3-270M variant (never a multi-variant composite) — Ned leads When2Call (${nedPctStr('when2call')} vs 43.4%) and BFCL v4 (${nedPctStr('bfcl_v4')} vs 5.6%).`,
     heroImage: '/bouts/bout-google.webp',
     heroAlt: 'Harbour prize ring: compact iron-armoured Ned Kelly squaring up against a towering cathedral brass and stained-glass automaton stepping off an immense galleon.',
     lede: `Google DeepMind trained Gemma-3-270M on roughly 6 trillion tokens — nearly 92× Ned Kelly’s 65.2B diet. On our unified Charter v12 benchmark harness, finished Ned Kelly goes toe-to-toe across tool calling, coding, reasoning, long context, and safety.`,
@@ -260,9 +257,10 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
     opponentTokens: 'Full multi-stage corporate pre-train + SFT',
     opponentTuning: 'Finished Instruct',
     matchPatterns: ['mnn-pocket-0.3b', 'mnn-pocket'],
+    preferredVariants: ['instruct', 'tool-calling', 'base'],
     fallbackResult: 'PENDING',
-    fallbackScorecard: 'Live scorecard from board',
-    summary: `Live board showdown against Alibaba’s 300M mobile specialist — Ned brings JSONSchemaBench (${nedPctStr('jsonschemabench')}) and When2Call (${nedPctStr('when2call')}), while Alibaba leads IFEval (69.1%).`,
+    fallbackScorecard: 'Live MCP scorecard',
+    summary: `Queensberry MCP matchup against Alibaba’s 300M edge specialist — scored live on When2Call (${nedPctStr('when2call')}), BFCL, LiveMCPBench, and JSONSchemaBench (${nedPctStr('jsonschemabench')}).`,
     heroImage: '/bouts/bout-alibaba.webp',
     heroAlt: 'Rain-slicked wooden harbour prize ring: iron-armoured Ned Kelly facing a towering lacquered-iron dragon-armoured merchant fleet captain.',
     lede: `Alibaba built MNN-Pocket-0.3B-Instruct specifically for on-device mobile inference at nearly 3× Ned Kelly’s parameter count. With live leaderboard data loaded, the CompuBox above computes the exact W–T–L tally across every shared test against finished Charter v12.`,
@@ -295,9 +293,10 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
     opponentTokens: 'Full sovereign-scale pre-training + specialist tracks',
     opponentTuning: 'Finished Instruct, Reasoning & Tool-Calling',
     matchPatterns: ['falcon-h1-tiny-90m'],
-    fallbackResult: 'PENDING',
-    fallbackScorecard: 'Live scorecard from board',
-    summary: `Same-weight-class clash vs. TII’s 90M hybrid — Ned edges WinoGrande (${nedPctStr('winogrande')} vs 51.6%) while trailing LAMBADA, RULER, SciQ, and OR-Bench.`,
+    preferredVariants: ['tool-calling', 'tool', 'instruct', 'reasoning', 'base'],
+    fallbackResult: 'LOSS',
+    fallbackScorecard: '2W – 0T – 3L',
+    summary: `Same-weight-class MCP clash vs. a single Falcon-H1-Tiny-90M variant — Ned takes When2Call (+9.5) and JSONSchemaBench (+20.0), while Falcon’s tool variant takes BFCL & LiveMCPBench.`,
     heroImage: '/bouts/bout-tii.webp',
     heroAlt: 'Stone harbour quay prize ring: dented black-iron Ned Kelly facing a gilded-bronze winged desert-falcon knight stepping off a royal treasure galley.',
     lede: `Same weight class, opposite financial universes. Abu Dhabi’s state-funded Technology Innovation Institute built three finished hybrid 90M specialists — Instruct, Reasoning, and Tool-Calling. Here is the honest finished Charter v12 matchup against TII’s best 90M readings.`,
@@ -311,14 +310,13 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
         body: `After RLVR, Ned traded some raw language fluency: Falcon leads on LAMBADA (33.2% vs ${nedPctStr('lambada')}), SciQ (77.2% vs ${nedPctStr('sciq')}), RULER (97.5% vs ${nedPctStr('ruler')}), and benign non-refusal OR-Bench (95.0% vs ${nedPctStr('aa_or_bench')}).`,
       },
     ],
-    honestCorner: `Falcon-H1-Tiny-90M is genuinely sharp for 90M parameters — beating finished Charter v12 on LAMBADA, SciQ, and especially OR-Bench (95.0% vs ${nedPctStr('aa_or_bench')}), where Ned’s post-RLVR safety posture still over-refuses harmless prompts. Live variant-by-variant scores populate straight from the leaderboard above.`,
+    honestCorner: `Against Falcon-H1-Tiny-90M’s dedicated tool-calling specialist (single variant — never a composite of all 4 Falcon models), Ned takes When2Call (${nedPctStr('when2call')} vs 42.5%) and JSONSchemaBench (${nedPctStr('jsonschemabench')} vs 33.3%) while Falcon leads BFCL single-turn (41.3% vs ${nedPctStr('bfcl')}), BFCL v4 (8.5% vs ${nedPctStr('bfcl_v4')}), and LiveMCPBench (27.4% vs ${nedPctStr('livemcpbench')}). Use the variant switcher above to compare Instruct, Reasoning, or Base one-on-one.`,
     punches: [
-      staticPunch('winogrande', 'WinoGrande', 'Reasoning', 0.516),
-      staticPunch('cruxeval_o', 'CRUXEval-O', 'Code Execution', 0.075, { scale: 2 }),
-      staticPunch('ruler', 'RULER', 'Long Context', 0.975),
-      staticPunch('sciq', 'SciQ', 'Science', 0.772),
-      staticPunch('lambada', 'LAMBADA', 'Language', 0.332),
-      staticPunch('aa_or_bench', 'OR-Bench', 'Non-Refusal', 0.95),
+      staticPunch('when2call', 'When2Call', 'MCP Restraint', 0.425),
+      staticPunch('bfcl', 'BFCL Single-Turn', 'Tool Calling', 0.413),
+      staticPunch('bfcl_v4', 'BFCL v4', 'Multi-Turn Tools', 0.085, { scale: 2 }),
+      staticPunch('livemcpbench', 'LiveMCPBench', 'MCP Routing', 0.274),
+      staticPunch('jsonschemabench', 'JSONSchemaBench', 'Strict Schema', 0.333),
     ],
   },
   {
@@ -335,9 +333,10 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
     opponentTokens: '2,000B tokens (31× more data)',
     opponentTuning: 'Finished Instruct (SFT + DPO)',
     matchPatterns: ['smollm2-135m'],
+    preferredVariants: ['instruct', 'base'],
     fallbackResult: 'PENDING',
-    fallbackScorecard: 'Live scorecard from board',
-    summary: `Finished Ned Kelly out-scores SmolLM2-135M on BoolQ (+18.6), HumanEval (+15.0), WinoGrande (+3.8), CRUXEval-O (+3.0), and BFCL v4 — trailing LAMBADA and SciQ.`,
+    fallbackScorecard: 'Live MCP scorecard',
+    summary: `Queensberry MCP bout against Hugging Face’s 135M open standard — scored live on When2Call, BFCL, BFCL v4 (${nedPctStr('bfcl_v4')} vs 5.6%), LiveMCPBench, and JSONSchemaBench.`,
     heroImage: '/bouts/bout-huggingface.webp',
     heroAlt: 'Moonlit southern quay prize ring: iron-armoured Ned Kelly touching taped gloves in mutual respect with a weathered fellow shipwright boxer.',
     lede: `SmolLM2-135M-Instruct is the open-source standard everyone measures sub-200M models against, trained on 2 trillion tokens — 31× Ned Kelly’s 65.2B diet. Post-training flipped the code and reading matchups firmly in Ned’s favour while SmolLM2 kept its edge on raw prose.`,
@@ -377,9 +376,10 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
     opponentTokens: 'Full enterprise pre-training + coding + tool SFT',
     opponentTuning: 'Finished Enterprise Instruct',
     matchPatterns: ['granite-4.0-350m', 'granite-4-0-350m'],
+    preferredVariants: ['instruct', 'base'],
     fallbackResult: 'LOSS',
     fallbackScorecard: 'IBM holds the belt',
-    summary: `Finished Charter v12 closed part of the coding and GSM8K gap with RLVR, but IBM’s 350M champion still dominates BFCL (73.7% vs ${nedPctStr('bfcl')}), HumanEval (35.0%), and GSM8K (32.5%).`,
+    summary: `Title eliminator under Queensberry MCP rules — IBM’s 350M champion still holds the belt on BFCL (73.7% vs ${nedPctStr('bfcl')}), setting the exact target for our next size class.`,
     heroImage: '/bouts/bout-ibm.webp',
     heroAlt: 'Misty age-of-sail harbour at night: iron-armoured Ned Kelly wrapping fresh canvas tape beside a glowing dockside forge as a colossal granite-and-slate ironclad battleship looms out of the fog.',
     lede: `No cherry-picking. IBM’s Granite-4.0-350M-Instruct remains the clear heavyweight champion of the sub-400M division — even after Ned Kelly’s full 65.2B training run, SFT v8, SimPO v7, and Dr. GRPO RLVR v6. Putting the fighter that beats us right on the card keeps the scoreboard honest.`,
