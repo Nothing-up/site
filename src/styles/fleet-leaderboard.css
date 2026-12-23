@@ -14,6 +14,11 @@
 }
 
 .fleetlb-queensberry {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 18px;
   padding: 11px 15px;
   border: 1px solid color-mix(in srgb, var(--brass) 45%, var(--line));
   border-left: 3px solid var(--brass);
@@ -22,6 +27,36 @@
   font-size: var(--fs-sm);
   line-height: 1.55;
   color: var(--vellum);
+}
+
+.fleetlb-queensberry-body {
+  flex: 1 1 320px;
+}
+
+.fleetlb-qb-link {
+  appearance: none;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border: 1px solid var(--brass);
+  border-radius: var(--r-carve);
+  background: color-mix(in srgb, var(--wood-black) 70%, transparent);
+  color: var(--brass-hi);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.fleetlb-qb-link:hover,
+.fleetlb-qb-link:focus-visible {
+  background: var(--brass);
+  color: #0b0d10;
 }
 
 .fleetlb-queensberry strong {

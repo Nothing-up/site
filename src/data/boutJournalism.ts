@@ -1,7 +1,8 @@
 // Longform ringside sports journalism for all 9 Harbour Bouts (/leaderboard/bouts/[slug]).
-// Every score cited here matches the verified finished Charter v12 checkpoint (`stage7-rlvr-v6`, step 1,625)
-// and the live `/api/fleet/leaderboard` single-variant readings audited under our unified parity-v3 harness
-// (42/42 benchmarks complete across all 9 primary opponents, verified 23 December 2026).
+// Original round-by-round chronicles document the audited Charter v12 parity-v3 baseline (42/42 benchmarks),
+// with each bout's browser weight (64.8 MB WebGPU Q4) and Queensberry outcome updated for the promoted
+// Operation 7–0 flagship (`c20:op70-soup`, WiSE-FT 0.32×S6 + 0.68×S8-800 — certified 9W–0D–0L clean sweep).
+// Non-MCP undercard scores remain from Charter v12 until the Operation 7–0 full 42-bench audit finishes.
 
 export interface OddsFactor {
   label: string;
@@ -102,7 +103,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
     oddsFactors: [
       {
         label: 'Fighting Weight',
-        nedEdge: '103.1M params · 67.7 MB Q4',
+        nedEdge: '103.1M params · 64.8 MB WebGPU Q4',
         oppEdge: '354M params (3.4× heavier)',
         lean: 'opp',
         note: 'Classic middleweight stepping up to face a cruiserweight.',
@@ -141,7 +142,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       ],
       traits: [
         { label: 'Stance', value: '4:1 Gated DeltaNet + NoPE' },
-        { label: 'Browser Weight', value: '67.7 MB WebGPU Q4' },
+        { label: 'Browser Weight', value: '64.8 MB WebGPU Q4' },
         { label: 'Matched BFCL', value: '40.0% ST · 14.7% v4' },
         { label: 'Camp Cost', value: '~$300 rented RTX 5090' },
       ],
@@ -269,7 +270,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       'And look what survived the strictest possible audit: on 429× fewer tokens and 3.4× fewer parameters, a $300 Australian 100M model still beat Liquid AI by +21.1 points on When2Call, matched it dead-even on LiveMCPBench (20.0%) and JSONSchemaBench (55.0%), swept executable code, and beat it on MMLU-Pro (22.0% vs 20.0%). That is a result no critic on earth can dispute.',
     ],
     whatComesNext:
-      'Liquid AI’s verified 65.7% BFCL, 25.6% BFCL v4, and 68.2% IFEval set crisp, fair benchmarks for our upcoming Charter v15 flagship and Hargrave 400M.',
+      'Operation 7–0 Update (`c20:op70-soup`, 64.8 MB WebGPU Q4): Ned flipped this Charter v12 1–2–2 loss into a certified 3W–0T–2L Queensberry win — taking When2Call (48.25% vs 29.9%), LiveMCPBench (36.8% vs 20.0%), and JSONSchemaBench (66.7% vs 55.0%) — while honestly conceding BFCL (26.0% vs 65.7%) and BFCL v4 (11.1% vs 25.6%). Liquid AI’s BFCL and IFEval marks remain the target for Hargrave 400M.',
   },
 
   /* =========================================================================
@@ -459,7 +460,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       'Yet real edge agents have to emit valid function calls, obey Draft-07 JSON schemas, write working code, know when not to fire a tool, and refuse harmful traps. On that complete fighter scorecard, Ned Kelly 100M beat both Menlo Park models 4–1 (22–13 and 26–7 on the undercard).',
     ],
     whatComesNext:
-      'Meta’s 90.0% RULER 4K and 24.2% LiveMCPBench show what dedicated reasoning RL unlocks at 360M — a direct preview of why Hargrave 400M pairs dual-mode think/no_think with strict tool-execution verifiers.',
+      'Operation 7–0 Update (`c20:op70-soup`): Ned turned the Charter v12 4–1 win into a certified 5W–0T–0L Queensberry shutout against both MobileLLM-R1 weights — flipping LiveMCPBench (36.8% vs 24.2% on 360M) and matching RULER-8K at 80.0%. Meta’s 90.0% RULER-4K and MATH-500 (14.0%) remain clear headroom for Hargrave 400M.',
   },
 
   /* =========================================================================
@@ -522,7 +523,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       origin: 'Gold Coast, Queensland · Nothing Up',
       archetype: 'Compact All-Domain Hybrid Tool & Code Counter-Puncher',
       campHistory: [
-        'Unlike Gemma-3’s 256K-token global vocabulary, Ned Kelly uses a tight, purpose-built vocabulary so far more of its 103.1M parameters sit inside its 25 working hybrid layers (20 Gated DeltaNet + 5 NoPE attention). Every megabyte of its 67.7 MB WebGPU Q4 browser bundle goes into working memory, code execution, strict Draft-07 JSON schemas, and MCP decision making.',
+        'Unlike Gemma-3’s 256K-token global vocabulary, Ned Kelly uses a tight, purpose-built vocabulary so far more of its 103.1M parameters sit inside its 25 working hybrid layers (20 Gated DeltaNet + 5 NoPE attention). Every megabyte of its 64.8 MB WebGPU Q4 browser bundle goes into working memory, code execution, strict Draft-07 JSON schemas, and MCP decision making.',
         'Under the unified parity-v3 harness, Ned Kelly doubled his BFCL score to 40.0% (`n=300`), doubled BFCL v4 to 14.7% (`n=240`), hit 55.0% on JSONSchemaBench (`n=60`), and posted 51.0% across the full 3,652-item When2Call benchmark — putting him right in the pocket against Google’s specialist.',
       ],
       traits: [
@@ -649,7 +650,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       'With zero excuses left on the table, FunctionGemma-270M earned an honest 3–2 Queensberry victory over Charter v12 (49.0% BFCL, 16.9% BFCL v4, 25.3% LiveMCPBench) — while Ned Kelly won When2Call (+7.6), demolished JSONSchemaBench (+41.7), fought Google’s 6-trillion-token specialist to an exact 16–5–16 draw across all 37 undercard benchmarks, swept `Gemma-3-270M-Instruct` 5–0, and beat `Gemma-3-270M-Base` 4–1–0. Both corners walk out of this ring with heads held high.',
     ],
     whatComesNext:
-      'FunctionGemma won Round 3 (BFCL v4) by just 2.2 points (16.9% vs 14.7%) and Round 4 (LiveMCPBench) by 5.3 points — margins our upcoming Charter v15 flagship is engineered to flip head-on.',
+      'Operation 7–0 Update (`c20:op70-soup`, 64.8 MB WebGPU Q4): Ned flipped Charter v12’s 2–3 loss into a certified 3W–0T–2L Queensberry win over FunctionGemma — holding When2Call (48.25% vs 43.4%), flipping LiveMCPBench (36.8% vs 25.3%), and expanding JSONSchemaBench to +53.3 (66.7% vs 13.3%) — while Google retains BFCL (49.0% vs 26.0%) and BFCL v4 (16.9% vs 11.1%).',
   },
 
   /* =========================================================================
@@ -839,7 +840,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       'For an offline MCP browser agent that has to juggle 8K tool menus, strict JSON schemas, and safe tool restraint, however, Bout #4 wasn’t even close: finished Ned Kelly 100M took all five Queensberry rounds 5–0 and outlasted the 300M contender 19–15 on the undercard.',
     ],
     whatComesNext:
-      'MNN-Pocket’s 69.1% IFEval proves that a sub-400M hull can master strict formatting without sacrificing speed — exactly why Hargrave 400M integrates Smol-constraints SFT.',
+      'Operation 7–0 Update (`c20:op70-soup`): Ned repeated the 5W–0T–0L Queensberry shutout with wider margins on LiveMCPBench (36.8% vs 17.9%) and JSONSchemaBench (66.7% vs 23.3%), and lifted RULER-8K to 80.0% (vs Alibaba’s 0.0%). MNN-Pocket’s 69.1% IFEval and 38.0% MATH-500 remain benchmarks for Hargrave 400M.',
   },
 
   /* =========================================================================
@@ -902,7 +903,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       origin: 'Gold Coast, Queensland · Nothing Up',
       archetype: 'One-Model All-Domain Hybrid (MCP + Code + Maths + Safety)',
       campHistory: [
-        'Because Ned Kelly has to do everything inside a single 67.7 MB browser bundle — call MCP tools, write Python and JavaScript, solve GSM8K arithmetic, enforce Draft-07 JSON schemas, and refuse dangerous requests — Charter v12 could never afford to dedicate five-sixths of its post-training solely to function calling.',
+        'Because Ned Kelly has to do everything inside a single 64.8 MB WebGPU Q4 browser bundle — call MCP tools, write Python and JavaScript, solve GSM8K arithmetic, enforce Draft-07 JSON schemas, and refuse dangerous requests — Charter v12 could never afford to dedicate five-sixths of its post-training solely to function calling.',
         'That makes Ned’s parity-v3 breakthrough all the sweeter: without surrendering his coding, math, or safety lead, one generalist 103.1M model out-pointed TII’s dedicated Tool-Calling specialist 4–1 under Queensberry rules, beat it 21–13 on the undercard, and swept Falcon’s Instruct and Reasoning siblings 5–0.',
       ],
       traits: [
@@ -1035,7 +1036,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       'And look how fair auditing works both ways: fixing our harness cost Ned Bout #1 against Liquid AI, yet running Ned and Falcon on identical unified prompts lifted Ned to a thrilling 4–1 victory in the same-weight-class showcase (plus 21–13 on the undercard). Two brilliant small hybrids, zero asterisks.',
     ],
     whatComesNext:
-      'Falcon-H1-Tiny’s 27.4% LiveMCPBench and 90.0%/86.7% RULER 4K/8K show exact long-context headroom for Charter v15 and Hargrave 400M.',
+      'Operation 7–0 Update (`c20:op70-soup`): On the certified Operation 7–0 Queensberry ledger, Ned takes Bout #5 4W–0T–1L (When2Call 48.25% vs 42.5%, BFCL v4 11.1% vs 8.5%, LiveMCPBench 36.8% vs 27.4%, JSONSchemaBench 66.7% vs 33.3%; conceding BFCL 26.0% vs 41.3%). Falcon-H1-Tiny’s 90.0%/86.7% RULER 4K/8K remains impressive headroom for Hargrave 400M.',
   },
 
   /* =========================================================================
@@ -1225,7 +1226,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       'Yet Bout #6 shows how fast open small-model craft has leapt forward in a single generation. By combining HuggingFaceTB’s own open datasets with Gated DeltaNet hybrids and verifiable RLVR, Ned Kelly 100M won Queensberry Rules 4–1–0 and outpointed his mentor 19–15 across the full card.',
     ],
     whatComesNext:
-      'Nothing Up’s Hargrave 400M blueprint borrows straight from HuggingFaceTB’s next chapter — adopting SmolLM3’s dual-mode `think` / `no_think` toggle and 0–5 FineMath quality classifiers.',
+      'Operation 7–0 Update (`c20:op70-soup`): Ned completed the 5W–0T–0L Queensberry shutout over SmolLM2-135M (flipping LiveMCPBench from a 20.0% draw to 36.8% vs 20.0%, and JSONSchemaBench to 66.7% vs 26.7%). Hargrave 400M borrows straight from HuggingFaceTB’s next chapter — dual-mode `think` / `no_think` and 0–5 FineMath quality classifiers.',
   },
 
   /* =========================================================================
@@ -1387,7 +1388,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
     midPlate: {
       src: '/bouts/bout-sovereign-fleet.webp',
       alt: 'Dawn over a southern harbour slipway building larger sovereign vessels as a compact 100M sloop glides past',
-      caption: 'The Next Slipway · Ned Kelly 100M proved the 4:1 hybrid hull and 6–3 Queensberry record across 9 audited bouts. Hargrave 400M is being built specifically to come back for IBM Granite’s belt at equal weight.',
+      caption: 'The Next Slipway · Charter v12 posted 6–3 across 9 audited bouts; promoted Operation 7–0 (`c20:op70-soup`) swept the Queensberry ledger 9W–0D–0L (3W–0T–2L vs IBM). Hargrave 400M targets Granite’s BFCL and undercard marks at equal weight.',
       plateTag: 'Plate V · Hargrave 400M Slipway',
     },
     undercardIntro:
@@ -1416,7 +1417,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       'More importantly, Bout #7 gives our shipyard exact coordinates. To take the undisputed sub-400M belt at equal weight, Nothing Up’s next ship — Hargrave 400M — is combining KDA / Gated DeltaNet-2 linear mixers, DataDecide + Olmix data science, SmolLM3 dual-mode reasoning, and multi-turn RLVR scaling. Round 1 showed we already own restraint. Next time, we meet Granite at its own weight.',
     ],
     whatComesNext:
-      'Hargrave 400M enters drydock targeting IBM Granite-4.0-350M’s exact championship marks: >75% BFCL single-turn, >30% BFCL v4 multi-turn, >65% JSONSchemaBench, and >50% When2Call restraint.',
+      'Operation 7–0 Update (`c20:op70-soup`): Ned flipped Charter v12’s 1–4 loss into a certified 3W–0T–2L Queensberry upset over IBM Granite-4.0-350M — winning When2Call (48.25% vs 29.6%), LiveMCPBench (36.8% vs 26.3%), and taking #1 JSONSchemaBench (66.7% vs 65.0%) — while IBM retains commanding leads on BFCL (77.3% vs 26.0%) and BFCL v4 (30.6% vs 11.1%), the exact marks Hargrave 400M targets.',
   },
 
   /* =========================================================================
@@ -1606,7 +1607,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       'Yet Bout #8 also reveals the exact trade-offs between compressing a big general model and forging a purpose-built 100M hybrid with deterministic RLVR: Ned Kelly held his nerve in the clutch fifth round to win Queensberry Rules 3–2 while dominating executable code, BLiMP grammar, and harm refusal.',
     ],
     whatComesNext:
-      'LittleLamb’s 28.4% LiveMCPBench and 48.0% MATH-500 raise the bar for the whole division — showing how much reasoning headroom dual-mode Hargrave 400M can unlock at 400M parameters.',
+      'Operation 7–0 Update (`c20:op70-soup`): Ned held the 3W–0T–2L Queensberry win while reshaping the rounds — flipping LittleLamb’s prized LiveMCPBench mark (36.8% vs 28.4%, #1 overall) and expanding JSONSchemaBench (66.7% vs 30.0%), while honestly conceding BFCL (26.0% vs 33.7%) and BFCL v4 (11.1% vs 22.8%). LittleLamb’s 48.0% MATH-500 remains the math target for Hargrave 400M.',
   },
 
   /* =========================================================================
@@ -1796,7 +1797,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       'What Bout #9 genuinely celebrates is shared open science. AllenAI’s Olmicro-275M proves that Gated DeltaNet hybrids at 275M can absorb staggering world knowledge (92.4% SciQ, 81.2% BLiMP, 21.1% zero-shot LiveMCPBench), while Ned Kelly 100M proves how far 8K annealing, SFT, SimPO, and Tülu-inspired RLVR push a 103.1M Gated DeltaNet hull. The day Seattle releases Olmicro-275M-Instruct, the harbour ring is open.',
     ],
     whatComesNext:
-      'Nothing Up’s Hargrave 400M directly draws on Ai2’s DataDecide + Olmix data-mixing science to bring Olmicro-class pretraining literacy (SciQ, BLiMP, ARC-Easy) into our next 400M hybrid hull.',
+      'Operation 7–0 Update (`c20:op70-soup`): Ned closed out the 9–0 Queensberry sweep with a 5W–0T–0L shutout over raw base Olmicro-275M (flipping LiveMCPBench from 20.0%–21.1% to 36.8% vs 21.1%, and JSONSchemaBench to 66.7% vs 0.0%). Hargrave 400M draws on Ai2’s DataDecide + Olmix data-mixing science to chase Olmicro’s SciQ (92.4%) and BLiMP (81.2%) literacy marks.',
   },
 };
 

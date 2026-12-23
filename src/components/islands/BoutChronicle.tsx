@@ -662,7 +662,7 @@ function BoutChronicleInner({
 
         <div className="hb-cta-bar">
           <div>
-            <strong>Inspect the raw receipts.</strong> Every Charter v12 checkpoint, evaluator script, and live
+            <strong>Inspect the raw receipts.</strong> Every Operation 7–0 flagship checkpoint, evaluator script, and live
             leaderboard score is open for independent audit.
           </div>
           <div className="hb-stage-actions">

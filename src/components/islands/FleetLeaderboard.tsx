@@ -278,17 +278,30 @@ export function SingleBenchmarkBoard({
   );
 }
 
-function isFinalCharterVariant(e: Pick<FleetLeaderboardEntry, 'variant_key' | 'base' | 'tuning'>): boolean {
+const NED_OP70_VARIANT_KEY = 'nothing-up/ned-kelly-100m@c20:op70-soup';
+
+/**
+ * Ranked variant priority for Ned Kelly 100M:
+ *   2 = Current Operation 7–0 flagship (`c20:op70-soup` / `op70` / `c20`)
+ *   1 = Finished Charter v12 (`stage7` / `rlvr` / `final` / `main` / `v12`)
+ *   0 = Older/other variants
+ */
+export function flagshipVariantPriority(e: Pick<FleetLeaderboardEntry, 'variant_key' | 'base' | 'tuning'>): number {
+  if (e.variant_key === NED_OP70_VARIANT_KEY) return 2;
   const hay = `${e.variant_key} ${e.base} ${e.tuning}`.toLowerCase();
-  return /\b(stage7|rlvr|final|main|v12)\b/.test(hay);
+  if (/\b(op70|c20)\b/.test(hay)) return 2;
+  if (/\b(stage7|rlvr|final|main|v12)\b/.test(hay)) return 1;
+  return 0;
 }
 
 function FleetLeaderboardInner({
   api: externalApi,
   cohort,
+  onOpenFightCard,
 }: {
   api?: ReturnType<typeof useApi<FleetLeaderboardResponse>>;
   cohort?: LeaderboardCohort;
+  onOpenFightCard?: () => void;
 }) {
   const internalApi = useApi<FleetLeaderboardResponse>(externalApi ? null : '/api/fleet/leaderboard', 45000);
   const api = externalApi ?? internalApi;
@@ -359,7 +372,8 @@ function FleetLeaderboardInner({
   }, [data, activeSuite]);
 
   // Best reading per (model_key, benchmark_key) across a model's variants.
-  // For Ned Kelly 100M, prefer the finished Charter v12 variant (`stage7` / `rlvr` / `final` / `main`) when present.
+  // For Ned Kelly 100M, prefer Operation 7–0 (`c20:op70-soup`) over Charter v12 (`stage7`/`rlvr`/`v12`) so the
+  // five Queensberry MCP rounds always reflect the live flagship while Charter v12 backs non-MCP checks until swept.
   const bestByModelBench = useMemo(() => {
     const map = new Map<string, Map<string, FleetLeaderboardEntry>>();
     if (!data) return map;
@@ -374,11 +388,11 @@ function FleetLeaderboardInner({
       if (!cur) {
         inner.set(s.benchmark_key, s);
       } else if (isFlagship(s)) {
-        const sFinal = isFinalCharterVariant(s);
-        const curFinal = isFinalCharterVariant(cur);
-        if (sFinal && !curFinal) {
+        const sPrio = flagshipVariantPriority(s);
+        const curPrio = flagshipVariantPriority(cur);
+        if (sPrio > curPrio) {
           inner.set(s.benchmark_key, s);
-        } else if (sFinal === curFinal) {
+        } else if (sPrio === curPrio) {
           const lower = benchDir.get(s.benchmark_key) === 'lower';
           if ((lower && s.value < cur.value) || (!lower && s.value > cur.value)) {
             inner.set(s.benchmark_key, s);
@@ -673,11 +687,22 @@ function FleetLeaderboardInner({
 
       {cohort === 'sub-400m' ? (
         <div className="fleetlb-queensberry" role="note">
-          <strong>Queensberry Rules (Sub-400M Division):</strong> Under 400M parameters, memorizing world-knowledge
-          trivia is irrelevant to being the world’s best MCP tool caller. This division scores strictly on{' '}
-          <b>MCP tool calling &amp; strict JSON schemas</b> (When2Call, BFCL ST, BFCL v4, LiveMCPBench,
-          JSONSchemaBench) — general trivia, prose, and other suites stay on the Sub-1B tab or under{' '}
-          <em>Open Card</em> below.
+          <div className="fleetlb-queensberry-body">
+            <strong>Queensberry Rules (Sub-400M Division):</strong> Under 400M parameters, memorizing world-knowledge
+            trivia is irrelevant to being the world’s best MCP tool caller. This division scores strictly on{' '}
+            <b>MCP tool calling &amp; strict JSON schemas</b> (When2Call, BFCL ST, BFCL v4, LiveMCPBench,
+            JSONSchemaBench) — general trivia, prose, and other suites stay on the Sub-1B tab or under{' '}
+            <em>Open Card</em> below.
+          </div>
+          {onOpenFightCard ? (
+            <button type="button" className="fleetlb-qb-link" onClick={onOpenFightCard}>
+              Read full Queensberry Rules &amp; 9 Fight Bouts →
+            </button>
+          ) : (
+            <a className="fleetlb-qb-link" href="#fight-card">
+              Read full Queensberry Rules &amp; 9 Fight Bouts →
+            </a>
+          )}
         </div>
       ) : null}
 
@@ -712,10 +737,10 @@ function FleetLeaderboardInner({
           </span>
           <span className="fleetlb-stat-lbl">
             {queensberryOnly
-              ? 'Charter v12 · Queensberry checks read'
+              ? 'Operation 7–0 · Queensberry checks read'
               : flagship?.benchmarks_scored
-                ? 'Charter v12 · tests read'
-                : 'Charter v12 · finished'}
+                ? 'Operation 7–0 / Charter v12 · tests read'
+                : 'Operation 7–0 · flagship'}
           </span>
         </div>
       </div>
@@ -1078,7 +1103,7 @@ function FleetLeaderboardInner({
                             {isFlagship(m)
                               ? (nedActiveVariant
                                 ? `${variantTag(nedActiveVariant)}`
-                                : 'Charter v12 · finished')
+                                : 'Operation 7–0 · flagship')
                               : `${m.org} · ${variantCount} ${variantCount === 1 ? 'variant' : 'variants'}`}
                             <span className="fleetlb-mobile-meta">
                               {' '}· {readInView}/{visibleBenches.length}{wins > 0 ? ` · ${wins}× #1` : ''}

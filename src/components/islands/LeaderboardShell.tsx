@@ -11,7 +11,7 @@ import HarbourBouts from './HarbourBouts';
 import LeaderboardGoals from './LeaderboardGoals';
 import '@/styles/leaderboard-goals.css';
 
-export const LEADERBOARD_TABS = ['sub-400m', 'sub-1b', 'fight-card', 'goals'] as const;
+export const LEADERBOARD_TABS = ['fight-card', 'sub-400m', 'sub-1b', 'goals'] as const;
 export type LeaderboardTab = (typeof LEADERBOARD_TABS)[number];
 
 export const LEADERBOARD_ALIASES: Record<string, LeaderboardTab> = {
@@ -22,6 +22,7 @@ export const LEADERBOARD_ALIASES: Record<string, LeaderboardTab> = {
   sub1b: 'sub-1b',
   'harbour-bouts': 'fight-card',
   bouts: 'fight-card',
+  queensberry: 'fight-card',
   record: 'goals',
   checks: 'goals',
   'ten-goals': 'goals',
@@ -34,7 +35,7 @@ export interface LeaderboardShellProps {
 }
 
 function LeaderboardShellInner({ initialClaims, bundleMb, bfclV4Score }: LeaderboardShellProps) {
-  const [tab, setTab] = useAddressTab(LEADERBOARD_TABS, 'sub-400m', {
+  const [tab, setTab] = useAddressTab(LEADERBOARD_TABS, 'fight-card', {
     aliases: LEADERBOARD_ALIASES,
   });
 
@@ -58,11 +59,11 @@ function LeaderboardShellInner({ initialClaims, bundleMb, bfclV4Score }: Leaderb
   return (
     <div className="lbs-shell">
       <header className="lbs-header">
-        <div className="lbs-eyebrow">Nothing Up · Ned Kelly 100M</div>
+        <div className="lbs-eyebrow">Nothing Up · Ned Kelly 100M · Operation 7–0</div>
         <h1 className="lbs-title">Leaderboard</h1>
         <p className="lbs-sub">
-          Sub-400M and sub-1B model leaderboards, Ned Kelly’s finished Charter v12 career fight card, and the ten
-          release checks we set ourselves.
+          The 5-round Queensberry Rules for sub-400M MCP tool calling, Ned Kelly’s 9-bout Operation 7–0 fight card,
+          live Sub-400M and Sub-1B benchmark matrices, and the ten release checks we set ourselves.
         </p>
       </header>
 
@@ -73,8 +74,16 @@ function LeaderboardShellInner({ initialClaims, bundleMb, bfclV4Score }: Leaderb
         ariaLabel="Leaderboard sections"
         items={[
           {
+            key: 'fight-card',
+            label: 'Fight Card · 9 Bouts',
+            href: '#fight-card',
+            active: tab === 'fight-card',
+            onClick: () => setTab('fight-card'),
+            data: { id: 'lb-tab-fight-card', 'aria-controls': 'lb-panel-fight-card' },
+          },
+          {
             key: 'sub-400m',
-            label: 'Sub-400M',
+            label: 'Sub-400M Matrix',
             href: '#sub-400m',
             active: tab === 'sub-400m',
             onClick: () => setTab('sub-400m'),
@@ -82,19 +91,11 @@ function LeaderboardShellInner({ initialClaims, bundleMb, bfclV4Score }: Leaderb
           },
           {
             key: 'sub-1b',
-            label: 'Sub-1B',
+            label: 'Sub-1B Matrix',
             href: '#sub-1b',
             active: tab === 'sub-1b',
             onClick: () => setTab('sub-1b'),
             data: { id: 'lb-tab-sub-1b', 'aria-controls': 'lb-panel-sub-1b' },
-          },
-          {
-            key: 'fight-card',
-            label: 'Fight Card',
-            href: '#fight-card',
-            active: tab === 'fight-card',
-            onClick: () => setTab('fight-card'),
-            data: { id: 'lb-tab-fight-card', 'aria-controls': 'lb-panel-fight-card' },
           },
           {
             key: 'goals',
@@ -108,13 +109,30 @@ function LeaderboardShellInner({ initialClaims, bundleMb, bfclV4Score }: Leaderb
       />
 
       <div
+        id="lb-panel-fight-card"
+        className="lbs-panel"
+        role="tabpanel"
+        aria-labelledby="lb-tab-fight-card"
+        hidden={tab !== 'fight-card'}
+      >
+        {tab === 'fight-card' ? <HarbourBouts api={fleetApi} /> : null}
+      </div>
+
+      <div
         id="lb-panel-sub-400m"
         className="lbs-panel"
         role="tabpanel"
         aria-labelledby="lb-tab-sub-400m"
         hidden={tab !== 'sub-400m'}
       >
-        {tab === 'sub-400m' ? <FleetLeaderboard key="sub-400m" api={fleetApi} cohort="sub-400m" /> : null}
+        {tab === 'sub-400m' ? (
+          <FleetLeaderboard
+            key="sub-400m"
+            api={fleetApi}
+            cohort="sub-400m"
+            onOpenFightCard={() => setTab('fight-card')}
+          />
+        ) : null}
       </div>
 
       <div
@@ -125,16 +143,6 @@ function LeaderboardShellInner({ initialClaims, bundleMb, bfclV4Score }: Leaderb
         hidden={tab !== 'sub-1b'}
       >
         {tab === 'sub-1b' ? <FleetLeaderboard key="sub-1b" api={fleetApi} cohort="sub-1b" /> : null}
-      </div>
-
-      <div
-        id="lb-panel-fight-card"
-        className="lbs-panel"
-        role="tabpanel"
-        aria-labelledby="lb-tab-fight-card"
-        hidden={tab !== 'fight-card'}
-      >
-        {tab === 'fight-card' ? <HarbourBouts api={fleetApi} /> : null}
       </div>
 
       <div

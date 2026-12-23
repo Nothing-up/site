@@ -1,7 +1,8 @@
-import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { useMemo, useState } from 'react';
 import {
   HARBOUR_BOUTS,
   NED_CORNER,
+  type BoutPunch,
   type HarbourBout,
 } from '@/data/harbourBouts';
 import {
@@ -16,25 +17,59 @@ import {
 } from '@/lib/fleetBoard';
 import { useApi } from '@/lib/useApi';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
+import QueensberryRulesCharter from './QueensberryRulesCharter';
 import '@/styles/harbour-bouts.css';
 
+type BoutFilter = 'all' | 'shutouts' | 'decisions';
+type BoutView = 'grid' | 'ledger';
+
+const ROUND_PIPS: readonly { benchKey: string; short: string; label: string }[] = [
+  { benchKey: 'when2call', short: 'W2C', label: 'When2Call' },
+  { benchKey: 'bfcl', short: 'BFCL', label: 'BFCL Single-Turn' },
+  { benchKey: 'bfcl-v4', short: 'v4', label: 'BFCL v4' },
+  { benchKey: 'livemcpbench', short: 'MCP', label: 'LiveMCPBench' },
+  { benchKey: 'jsonschemabench', short: 'JSON', label: 'JSONSchemaBench' },
+];
+
+function isShutout(st: LiveBoutStats, bout: HarbourBout): boolean {
+  if (st.isLive) return st.wins === 5 && st.losses === 0 && st.ties === 0;
+  return bout.fallbackScorecard.replace(/\s+/g, '') === '5W–0T–0L';
+}
+
+function isDecision32(st: LiveBoutStats, bout: HarbourBout): boolean {
+  if (st.isLive) return st.wins === 3 && st.losses === 2 && st.ties === 0;
+  return bout.fallbackScorecard.replace(/\s+/g, '') === '3W–0T–2L';
+}
+
+function weightParts(params: string): { size: string; badge: string | null } {
+  const m = params.match(/^([^(]+?)\s*\(([^)]+)\)\s*$/);
+  if (m) return { size: m[1].trim(), badge: m[2].trim() };
+  return { size: params, badge: null };
+}
+
+function compactScorecard(scorecard: string): string {
+  return scorecard.replace(/\s*–\s*/g, '–');
+}
+
+function findRoundPunch(
+  benchKey: string,
+  st: LiveBoutStats,
+  bout: HarbourBout,
+): BoutPunch | undefined {
+  const pool = st.isLive && st.queensberryRound ? st.queensberryRound.punches : bout.punches;
+  return pool.find((p) => p.benchKey === benchKey);
+}
+
 function HarbourBoutsInner({
-  initialSlug,
   api: externalApi,
 }: {
-  initialSlug?: string;
   api?: ReturnType<typeof useApi<FleetLeaderboardResponse>>;
 }) {
   const internalApi = useApi<FleetLeaderboardResponse>(externalApi ? null : '/api/fleet/leaderboard', 45000);
   const api = externalApi ?? internalApi;
 
-  const initialIndex = initialSlug
-    ? Math.max(0, HARBOUR_BOUTS.findIndex((b) => b.slug === initialSlug))
-    : 0;
-  const [activeSlug, setActiveSlug] = useState<string>(HARBOUR_BOUTS[initialIndex].slug);
-  const [metaSecondary, setMetaSecondary] = useState(false);
-  const [selectedVariants, setSelectedVariants] = useState<Record<string, string>>({});
-  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const [filter, setFilter] = useState<BoutFilter>('all');
+  const [view, setView] = useState<BoutView>('grid');
 
   const board = useMemo(() => leaderboardView(api.data), [api.data]);
   const { variantsByModel, benchByKey, nedLiveScores } = useMemo(() => indexLeaderboardVariants(board), [board]);
@@ -46,18 +81,19 @@ function HarbourBoutsInner({
       out.set(
         b.slug,
         computeLiveBoutStats(b, models, variantsByModel, benchByKey, {
-          chosenVariantKey: selectedVariants[b.slug] ?? null,
           nedLiveScores,
         }),
       );
     }
     return out;
-  }, [board, variantsByModel, benchByKey, selectedVariants, nedLiveScores]);
+  }, [board, variantsByModel, benchByKey, nedLiveScores]);
 
   const careerRecord = useMemo(() => {
     let w = 0;
     let l = 0;
     let d = 0;
+    let shutouts = 0;
+    let decisions32 = 0;
     let liveCount = 0;
     for (const b of HARBOUR_BOUTS) {
       const st = boutStats.get(b.slug);
@@ -66,49 +102,26 @@ function HarbourBoutsInner({
       if (st.result === 'WIN') w += 1;
       else if (st.result === 'LOSS') l += 1;
       else if (st.result === 'DRAW') d += 1;
+      if (isShutout(st, b)) shutouts += 1;
+      if (isDecision32(st, b)) decisions32 += 1;
     }
-    return { w, l, d, liveCount, total: HARBOUR_BOUTS.length };
+    return { w, l, d, shutouts, decisions32, liveCount, total: HARBOUR_BOUTS.length };
   }, [boutStats]);
 
-  const bout: HarbourBout = HARBOUR_BOUTS.find((b) => b.slug === activeSlug) ?? HARBOUR_BOUTS[0];
-  const activeStats = useMemo(() => {
-    if (bout.secondaryMatchPatterns && metaSecondary && board) {
-      return computeLiveBoutStats(bout, board.models, variantsByModel, benchByKey, {
-        useSecondary: true,
-        chosenVariantKey: selectedVariants[`${bout.slug}:secondary`] ?? null,
-        nedLiveScores,
-      });
+  const visibleBouts = useMemo(() => {
+    if (filter === 'shutouts') {
+      return HARBOUR_BOUTS.filter((b) => isShutout(boutStats.get(b.slug)!, b));
     }
-    return boutStats.get(bout.slug)!;
-  }, [bout, metaSecondary, board, variantsByModel, benchByKey, boutStats, selectedVariants, nedLiveScores]);
+    if (filter === 'decisions') {
+      return HARBOUR_BOUTS.filter((b) => isDecision32(boutStats.get(b.slug)!, b));
+    }
+    return HARBOUR_BOUTS;
+  }, [filter, boutStats]);
 
-  const selectBout = (slug: string, opts?: { focus?: boolean }) => {
-    setActiveSlug(slug);
-    setMetaSecondary(false);
-    if (opts?.focus) tabRefs.current[slug]?.focus();
-  };
-
-  const onTabKeyDown = (e: KeyboardEvent<HTMLButtonElement>, index: number) => {
-    const count = HARBOUR_BOUTS.length;
-    let nextIdx: number | null = null;
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextIdx = (index + 1) % count;
-    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') nextIdx = (index - 1 + count) % count;
-    else if (e.key === 'Home') nextIdx = 0;
-    else if (e.key === 'End') nextIdx = count - 1;
-    if (nextIdx === null) return;
-    e.preventDefault();
-    selectBout(HARBOUR_BOUTS[nextIdx].slug, { focus: true });
-  };
-
-  const baseOppName =
-    bout.secondaryMatchPatterns && metaSecondary && activeStats.secondaryModel
-      ? activeStats.secondaryModel.name
-      : activeStats.matchedModel?.name ?? bout.opponentModelId;
-  const activeOppLabel = activeStats.activeVariant
-    ? `${baseOppName} (${activeStats.activeVariant.label})`
-    : baseOppName;
-
-  const activeVariantStorageKey = bout.secondaryMatchPatterns && metaSecondary ? `${bout.slug}:secondary` : bout.slug;
+  const summaryParts = [`${careerRecord.total} bouts`];
+  if (careerRecord.shutouts > 0) summaryParts.push(`${careerRecord.shutouts} shutouts (5–0)`);
+  if (careerRecord.decisions32 > 0) summaryParts.push(`${careerRecord.decisions32} decisions (3–2)`);
+  const summaryLine = summaryParts.join(' · ');
 
   return (
     <section className="hb-section" id="harbour-bouts" aria-label="Ned Kelly 100M Fight Card — Queensberry Rules MCP Record">
@@ -121,8 +134,8 @@ function HarbourBoutsInner({
             <p className="hb-sub">
               Official bouts are decided strictly under <strong>Queensberry Rules</strong> — head-to-head across the 5
               MCP tool-calling checks (When2Call, BFCL ST, BFCL v4, LiveMCPBench, JSONSchemaBench) against one real
-              opponent variant at a time. Select any bout below for a quick preview, or open its full ringside
-              chronicle for fighter histories, pre-fight odds, scouting traits, and round-by-round blow-by-blow reports.
+              opponent variant at a time. Select any bout below to read its full ringside chronicle — fighter histories,
+              pre-fight odds, live CompuBox scorecards, non-title undercard, and round-by-round reports.
             </p>
           </div>
           <div className="hb-record-box" aria-label="Official Queensberry MCP marquee record">
@@ -153,386 +166,206 @@ function HarbourBoutsInner({
         </dl>
       </header>
 
-      {/* Professional Career Fight Ledger (accessible tab selector) */}
-      <div className="hb-ledger-wrap">
-        <div className="hb-ledger-head" aria-hidden="true">
-          <span>Bout</span>
-          <span>Result</span>
-          <span>Opponent</span>
-          <span>Scorecard</span>
-          <span>How the Fight Went</span>
+      {/* Dedicated Queensberry Rules Charter */}
+      <QueensberryRulesCharter nedLiveScores={nedLiveScores} board={board} />
+
+      {/* 9-Bout Showcase Toolbar */}
+      <div className="hb-showcase-head">
+        <div>
+          <div className="hb-kicker">Sub-400M Division · Matched-n Parity</div>
+          <h3 className="hb-showcase-title">The 9-Bout Fight Card</h3>
+          <p className="hb-showcase-sub">{summaryLine}</p>
         </div>
-        <div className="hb-ledger" role="tablist" aria-label="Select a Harbour Bout">
-          {HARBOUR_BOUTS.map((b, index) => {
-            const active = b.slug === bout.slug;
+
+        <div className="hb-showcase-controls">
+          <div className="hb-pill-group" role="group" aria-label="Filter bouts by result">
+            <button
+              type="button"
+              className="fleetlb-pill"
+              aria-pressed={filter === 'all'}
+              onClick={() => setFilter('all')}
+            >
+              All {careerRecord.total} Bouts
+            </button>
+            <button
+              type="button"
+              className="fleetlb-pill"
+              aria-pressed={filter === 'shutouts'}
+              onClick={() => setFilter('shutouts')}
+            >
+              5–0 Shutouts ({careerRecord.shutouts})
+            </button>
+            <button
+              type="button"
+              className="fleetlb-pill"
+              aria-pressed={filter === 'decisions'}
+              onClick={() => setFilter('decisions')}
+            >
+              3–2 Decisions ({careerRecord.decisions32})
+            </button>
+          </div>
+
+          <div className="hb-pill-group" role="group" aria-label="Fight card layout">
+            <button
+              type="button"
+              className="fleetlb-pill"
+              aria-pressed={view === 'grid'}
+              onClick={() => setView('grid')}
+            >
+              Poster Grid
+            </button>
+            <button
+              type="button"
+              className="fleetlb-pill"
+              aria-pressed={view === 'ledger'}
+              onClick={() => setView('ledger')}
+            >
+              BoxRec Ledger
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Empty filter guard */}
+      {visibleBouts.length === 0 ? (
+        <div className="hb-empty-filter">
+          No bouts match this filter on the current live readings.{' '}
+          <button type="button" className="fleetlb-pill" onClick={() => setFilter('all')}>
+            Show all {careerRecord.total} bouts
+          </button>
+        </div>
+      ) : view === 'grid' ? (
+        /* 3×3 Fight Poster Grid — each card opens the full ringside story */
+        <div className="hb-poster-grid" role="list" aria-label="All 9 Harbour Bouts">
+          {visibleBouts.map((b, index) => {
             const st = boutStats.get(b.slug)!;
+            const wp = weightParts(b.opponentParams);
+            const resultLabel = st.result === 'PENDING' ? 'LIVE' : st.result;
+            const scoreLabel = compactScorecard(st.scorecard);
+            const footerMeta = st.isLive && st.activeVariant
+              ? `${st.activeVariant.label} · ${st.sharedCount} MCP`
+              : '5 Queensberry rounds';
             return (
-              <button
+              <a
                 key={b.slug}
-                ref={(el) => { tabRefs.current[b.slug] = el; }}
-                type="button"
-                role="tab"
-                id={`hb-tab-${b.slug}`}
-                aria-selected={active}
-                aria-controls="hb-bout-panel"
-                tabIndex={active ? 0 : -1}
-                className={`hb-ledger-row${active ? ' is-active' : ''}`}
-                onClick={() => selectBout(b.slug)}
-                onKeyDown={(e) => onTabKeyDown(e, index)}
+                role="listitem"
+                href={`/leaderboard/bouts/${b.slug}`}
+                className="hb-poster-card"
               >
-                <div className="hb-ledger-bout">
+                <div className="hb-poster-art">
                   <img
-                    className="hb-ledger-thumb"
                     src={b.heroImage}
                     alt={b.heroAlt}
                     width={1920}
                     height={1072}
+                    loading={index < 3 ? 'eager' : 'lazy'}
                     decoding="async"
                   />
-                  <span className="hb-ledger-num">#{b.boutNumber}</span>
-                </div>
-                <div>
-                  <span className={`hb-result-pill ${boutResultTone(st.result)}`}>
-                    {st.result === 'PENDING' ? 'LIVE' : st.result}
-                  </span>
-                </div>
-                <div className="hb-ledger-opp">
-                  <strong>{b.opponentName}</strong>
-                  <span>{b.opponentParams} · {b.opponentLab.split('(')[0].trim()}</span>
-                </div>
-                <div className="hb-ledger-score">
-                  <strong>{st.scorecard}</strong>
-                  <span>{st.isLive ? `${st.sharedCount} MCP checks (Queensberry)` : 'verified MCP baseline'}</span>
-                </div>
-                <div className="hb-ledger-summary">{b.summary}</div>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Direct Links to All Full Sports-Journalism Fight Chronicles */}
-      <nav className="hb-chronicles-strip" aria-label="Full ringside fight chronicles">
-        <div className="hb-chronicles-head">
-          <span className="hb-kicker">Ringside Features · All {HARBOUR_BOUTS.length} Individual Fight Pages</span>
-          <span className="hb-chronicles-note">History, pre-fight odds, scouting traits &amp; blow-by-blow reports</span>
-        </div>
-        <div className="hb-chronicles-links">
-          {HARBOUR_BOUTS.map((b) => {
-            const st = boutStats.get(b.slug)!;
-            return (
-              <a
-                key={b.slug}
-                href={`/leaderboard/bouts/${b.slug}`}
-                className={`hb-chronicle-link${b.slug === bout.slug ? ' is-active' : ''}`}
-              >
-                <span className="hb-chronicle-num">#{b.boutNumber}</span>
-                <span className="hb-chronicle-opp">{b.opponentName}</span>
-                <span className={`hb-result-pill ${boutResultTone(st.result)}`}>
-                  {st.result}
-                </span>
-              </a>
-            );
-          })}
-        </div>
-      </nav>
-
-      {/* Active Bout Preview & Live Scorecard */}
-      <article
-        className="hb-stage"
-        id="hb-bout-panel"
-        role="tabpanel"
-        aria-labelledby={`hb-tab-${bout.slug}`}
-        tabIndex={0}
-        aria-live="polite"
-      >
-        <div className="hb-stage-hero">
-          <img src={bout.heroImage} alt={bout.heroAlt} width={1920} height={1072} decoding="async" />
-          <div className="hb-stage-vignette" />
-          <div className="hb-stage-overlay">
-            <div>
-              <div className="hb-kicker">
-                Bout {bout.boutNumber} · {bout.cardTier} · {activeStats.result} ({activeStats.scorecard})
-              </div>
-              <h3 className="hb-stage-title">{bout.title}</h3>
-              <p className="hb-stage-sub">{bout.subtitle}</p>
-            </div>
-            <div className="hb-stage-actions">
-              <a className="hb-btn primary" href={`/leaderboard/bouts/${bout.slug}`}>
-                Read Full Fight Story →
-              </a>
-              <a className="hb-btn" href="/factory/models/ned-kelly/testing">
-                All 42 Receipts
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div className="hb-stage-body">
-          <p className="hb-lede">{bout.lede}</p>
-
-          {bout.secondaryMatchPatterns && activeStats.secondaryModel ? (
-            <div className="hb-opp-switch" role="group" aria-label="Choose MobileLLM-R1 weight">
-              <span className="hb-switch-label">Opponent Weight</span>
-              <button
-                type="button"
-                className="fleetlb-pill"
-                aria-pressed={!metaSecondary}
-                onClick={() => setMetaSecondary(false)}
-              >
-                vs. {activeStats.matchedModel?.name ?? 'MobileLLM-R1-360M'}
-              </button>
-              <button
-                type="button"
-                className="fleetlb-pill"
-                aria-pressed={metaSecondary}
-                onClick={() => setMetaSecondary(true)}
-              >
-                vs. {activeStats.secondaryModel.name}
-              </button>
-            </div>
-          ) : null}
-
-          {activeStats.variants.length > 1 ? (
-            <div className="hb-opp-switch" role="group" aria-label="Choose single opponent variant">
-              <span className="hb-switch-label">Single Variant (1 vs 1)</span>
-              {activeStats.variants.map((v) => {
-                const isSel = activeStats.activeVariant?.variantKey === v.variantKey;
-                return (
-                  <button
-                    key={v.variantKey}
-                    type="button"
-                    className="fleetlb-pill"
-                    aria-pressed={isSel}
-                    onClick={() =>
-                      setSelectedVariants((prev) => ({
-                        ...prev,
-                        [activeVariantStorageKey]: v.variantKey,
-                      }))
-                    }
-                  >
-                    {v.label} ({v.mcpCount} MCP)
-                  </button>
-                );
-              })}
-            </div>
-          ) : null}
-
-          <div className="hb-grid">
-            {/* Tale of the Tape */}
-            <div className="hb-panel">
-              <div className="hb-panel-title">
-                Official Tale of the Tape
-                <span>{activeStats.isLive ? 'Single-variant live match' : 'Verified static'}</span>
-              </div>
-              <table className="hb-tape">
-                <tbody>
-                  <tr>
-                    <td className="ned">{NED_CORNER.name}</td>
-                    <td className="mid">Fighter</td>
-                    <td className="opp">{activeOppLabel}</td>
-                  </tr>
-                  <tr>
-                    <td className="ned">{NED_CORNER.params}</td>
-                    <td className="mid">Weight</td>
-                    <td className="opp">{bout.opponentParams}</td>
-                  </tr>
-                  <tr>
-                    <td className="ned">{NED_CORNER.reach}</td>
-                    <td className="mid">Reach</td>
-                    <td className="opp">See leaderboard</td>
-                  </tr>
-                  <tr>
-                    <td className="ned">{NED_CORNER.tokens}</td>
-                    <td className="mid">Training</td>
-                    <td className="opp">{bout.opponentTokens}</td>
-                  </tr>
-                  <tr>
-                    <td className="ned">{NED_CORNER.tuning}</td>
-                    <td className="mid">Tuning</td>
-                    <td className="opp">{bout.opponentTuning}</td>
-                  </tr>
-                  <tr>
-                    <td className="ned">{NED_CORNER.budget}</td>
-                    <td className="mid">Camp</td>
-                    <td className="opp">{bout.opponentBudget}</td>
-                  </tr>
-                  <tr>
-                    <td className="ned">
-                      <strong>{activeStats.scorecard}</strong>
-                    </td>
-                    <td className="mid">Queensberry MCP</td>
-                    <td className="opp">
-                      {activeStats.isLive ? `${activeStats.sharedCount} MCP checks matched` : bout.fallbackScorecard}
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            {/* Live Queensberry Rules CompuBox Scorecard */}
-            <div className="hb-panel">
-              <div className="hb-panel-title">
-                Queensberry Scorecard · MCP Tool Calling
-                <span>{activeStats.isLive ? `stage7-rlvr-v6 vs ${activeOppLabel}` : 'Verified fallback'}</span>
-              </div>
-
-              {activeStats.isLive && activeStats.queensberryRound ? (
-                <div className="hb-rounds-compubox">
-                  <div className="hb-compubox-round">
-                    <div className="hb-compubox-round-head">
-                      <strong>{activeStats.queensberryRound.label}</strong>
-                      <span>
-                        {activeStats.queensberryRound.wins}W–{activeStats.queensberryRound.ties}T–
-                        {activeStats.queensberryRound.losses}L
-                      </span>
-                    </div>
-                    {activeStats.queensberryRound.punches.map((p) => (
-                      <div className="hb-punch" key={`qb-${p.benchmark}`}>
-                        <div className="hb-punch-top">
-                          <span className="hb-punch-name">
-                            {p.benchmark} <span style={{ opacity: 0.65 }}>· {p.category}</span>
-                          </span>
-                          <span className={`hb-punch-delta ${p.verdict}`}>{p.delta}</span>
-                        </div>
-                        <div className="hb-bar-row">
-                          <span>NED 100M</span>
-                          <div className="hb-bar-track">
-                            <div className="hb-bar-fill ned" style={{ width: `${p.nedPct}%` }} />
-                          </div>
-                          <span className="hb-bar-val">{p.ned}</span>
-                        </div>
-                        <div className="hb-bar-row">
-                          <span>OPPONENT</span>
-                          <div className="hb-bar-track">
-                            <div className="hb-bar-fill opp" style={{ width: `${p.oppPct}%` }} />
-                          </div>
-                          <span className="hb-bar-val">{p.opp}</span>
-                        </div>
-                      </div>
-                    ))}
+                  <div className="hb-poster-scrim" aria-hidden="true" />
+                  <div className="hb-poster-badges">
+                    <span className="hb-poster-tier">#{b.boutNumber} · {b.cardTier}</span>
+                    <span className={`hb-result-pill ${boutResultTone(st.result)}`}>
+                      {resultLabel} · {scoreLabel}
+                    </span>
                   </div>
+                  {b.slug === 'allenai-olmicro' ? (
+                    <span
+                      className="hb-poster-base"
+                      title="Fair-play disclosure: AllenAI published Olmicro-275M as a raw base checkpoint only"
+                    >
+                      @base
+                    </span>
+                  ) : null}
                 </div>
-              ) : bout.punches.length > 0 ? (
-                <div className="hb-rounds-compubox">
-                  {bout.punches.map((p) => (
-                    <div className="hb-punch" key={p.benchmark}>
-                      <div className="hb-punch-top">
-                        <span className="hb-punch-name">
-                          {p.benchmark} <span style={{ opacity: 0.65 }}>· {p.category}</span>
+
+                <div className="hb-poster-body">
+                  <div className="hb-poster-opp">
+                    <strong className="hb-poster-name">{b.opponentName}</strong>
+                    <div className="hb-poster-meta">
+                      <span className="hb-poster-lab">{b.opponentLab.split('(')[0].trim()} · {wp.size}</span>
+                      {wp.badge ? <span className="hb-weight-badge">{wp.badge}</span> : null}
+                    </div>
+                  </div>
+
+                  <div className="hb-round-pips" aria-label={`5-round Queensberry results vs ${b.opponentName}`}>
+                    {ROUND_PIPS.map((rp) => {
+                      const punch = findRoundPunch(rp.benchKey, st, b);
+                      const tone = punch ? punch.verdict : 'pending';
+                      const tip = punch
+                        ? `${rp.label}: Ned ${punch.ned} vs Opp ${punch.opp} (${punch.delta})`
+                        : `${rp.label}: awaiting reading`;
+                      return (
+                        <span
+                          key={rp.benchKey}
+                          className={`hb-pip ${tone}`}
+                          title={tip}
+                        >
+                          {rp.short}
                         </span>
-                        <span className={`hb-punch-delta ${p.verdict}`}>{p.delta}</span>
-                      </div>
-                      <div className="hb-bar-row">
-                        <span>NED 100M</span>
-                        <div className="hb-bar-track">
-                          <div className="hb-bar-fill ned" style={{ width: `${p.nedPct}%` }} />
-                        </div>
-                        <span className="hb-bar-val">{p.ned}</span>
-                      </div>
-                      <div className="hb-bar-row">
-                        <span>OPPONENT</span>
-                        <div className="hb-bar-track">
-                          <div className="hb-bar-fill opp" style={{ width: `${p.oppPct}%` }} />
-                        </div>
-                        <span className="hb-bar-val">{p.opp}</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <p className="hb-source-note">
-                  Connecting to <code>/api/fleet/leaderboard</code> to pull every Queensberry MCP benchmark reading for{' '}
-                  {bout.opponentName} against finished Charter v12 (<code>stage7-rlvr-v6</code>).
-                </p>
-              )}
-
-              {activeStats.undercardRounds.length > 0 ? (
-                <details className="hb-undercard">
-                  <summary>
-                    Non-Title Undercard · Outside Queensberry Rules ({activeStats.undercardSummary.wins}W–
-                    {activeStats.undercardSummary.ties}T–{activeStats.undercardSummary.losses}L across{' '}
-                    {activeStats.undercardSummary.total} non-MCP tests)
-                  </summary>
-                  <div className="hb-rounds-compubox hb-undercard-body">
-                    {activeStats.undercardRounds.map((round) => (
-                      <div className="hb-compubox-round" key={round.key}>
-                        <div className="hb-compubox-round-head">
-                          <strong>{round.label}</strong>
-                          <span>{round.wins}W–{round.ties}T–{round.losses}L</span>
-                        </div>
-                        {round.punches.map((p) => (
-                          <div className="hb-punch" key={`${round.key}-${p.benchmark}`}>
-                            <div className="hb-punch-top">
-                              <span className="hb-punch-name">
-                                {p.benchmark} <span style={{ opacity: 0.65 }}>· {p.category}</span>
-                              </span>
-                              <span className={`hb-punch-delta ${p.verdict}`}>{p.delta}</span>
-                            </div>
-                            <div className="hb-bar-row">
-                              <span>NED 100M</span>
-                              <div className="hb-bar-track">
-                                <div className="hb-bar-fill ned" style={{ width: `${p.nedPct}%` }} />
-                              </div>
-                              <span className="hb-bar-val">{p.ned}</span>
-                            </div>
-                            <div className="hb-bar-row">
-                              <span>OPPONENT</span>
-                              <div className="hb-bar-track">
-                                <div className="hb-bar-fill opp" style={{ width: `${p.oppPct}%` }} />
-                              </div>
-                              <span className="hb-bar-val">{p.opp}</span>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
-                </details>
-              ) : null}
-            </div>
-          </div>
+                </div>
 
-          <div className="hb-rounds">
-            {bout.roundsNarrative.map((r) => (
-              <div className="hb-round-box" key={r.heading}>
-                <h4>{r.heading}</h4>
-                <p>{r.body}</p>
-              </div>
-            ))}
-          </div>
-
-          {bout.secondaryImages && bout.secondaryImages.length > 0 && (
-            <div className="hb-secondary-plates">
-              {bout.secondaryImages.map((img) => (
-                <figure key={img.src}>
-                  <img src={img.src} alt={img.caption} width={1920} height={1072} loading="lazy" decoding="async" />
-                  <figcaption>{img.caption}</figcaption>
-                </figure>
-              ))}
-            </div>
-          )}
-
-          <div className="hb-honest">
-            <strong>Honest Corner Report:</strong> {bout.honestCorner}
-          </div>
-
-          <div className="hb-cta-bar">
-            <div>
-              <strong>Want the full ringside story?</strong> Dive into fighter histories, pre-fight odds, scouting
-              dossiers, and the 5-round blow-by-blow account.
-            </div>
-            <div className="hb-stage-actions">
-              <a className="hb-btn primary" href={`/leaderboard/bouts/${bout.slug}`}>
-                Read Full Fight Story →
+                <div className="hb-poster-footer">
+                  <span className="hb-poster-variant">{footerMeta}</span>
+                  <span className="hb-poster-story">Read Full Fight Story →</span>
+                </div>
               </a>
-              <a className="hb-btn" href="/factory/models/ned-kelly/checkpoints">
-                Checkpoints Tab
-              </a>
-            </div>
+            );
+          })}
+        </div>
+      ) : (
+        /* BoxRec Ledger View — each row opens the full ringside story */
+        <div className="hb-ledger-wrap">
+          <div className="hb-ledger-head" aria-hidden="true">
+            <span>Bout</span>
+            <span>Result</span>
+            <span>Opponent</span>
+            <span>Scorecard</span>
+            <span>How the Fight Went</span>
+          </div>
+          <div className="hb-ledger" role="list" aria-label="All 9 Harbour Bouts">
+            {visibleBouts.map((b) => {
+              const st = boutStats.get(b.slug)!;
+              return (
+                <a
+                  key={b.slug}
+                  role="listitem"
+                  href={`/leaderboard/bouts/${b.slug}`}
+                  className="hb-ledger-row"
+                >
+                  <div className="hb-ledger-bout">
+                    <img
+                      className="hb-ledger-thumb"
+                      src={b.heroImage}
+                      alt={b.heroAlt}
+                      width={1920}
+                      height={1072}
+                      decoding="async"
+                    />
+                    <span className="hb-ledger-num">#{b.boutNumber}</span>
+                  </div>
+                  <div>
+                    <span className={`hb-result-pill ${boutResultTone(st.result)}`}>
+                      {st.result === 'PENDING' ? 'LIVE' : st.result}
+                    </span>
+                  </div>
+                  <div className="hb-ledger-opp">
+                    <strong>{b.opponentName}</strong>
+                    <span>{b.opponentParams} · {b.opponentLab.split('(')[0].trim()}</span>
+                  </div>
+                  <div className="hb-ledger-score">
+                    <strong>{st.scorecard}</strong>
+                    <span>{st.isLive ? `${st.sharedCount} MCP checks (Queensberry)` : 'verified MCP baseline'}</span>
+                  </div>
+                  <div className="hb-ledger-summary">{b.summary}</div>
+                </a>
+              );
+            })}
           </div>
         </div>
-      </article>
+      )}
     </section>
   );
 }

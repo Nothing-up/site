@@ -12,49 +12,16 @@ afterEach(() => {
   cleanup();
 });
 
-describe('HarbourBouts WAI-ARIA tabs and image sizing', () => {
-  it('links tabs and tabpanel with roving tabIndex and supports ArrowRight/ArrowLeft/Home/End', () => {
-    render(<HarbourBouts />);
+describe('HarbourBouts fight card links and image sizing', () => {
+  it('renders all 9 bouts as direct links to their full fight stories without an inline preview scorecard', () => {
+    const { container } = render(<HarbourBouts />);
 
-    const tabs = screen.getAllByRole('tab');
-    expect(tabs).toHaveLength(HARBOUR_BOUTS.length);
-
-    const panel = screen.getByRole('tabpanel');
-    expect(panel.id).toBe('hb-bout-panel');
-    expect(panel.getAttribute('aria-labelledby')).toBe(`hb-tab-${HARBOUR_BOUTS[0].slug}`);
-
-    expect(tabs[0].getAttribute('aria-selected')).toBe('true');
-    expect(tabs[0].getAttribute('aria-controls')).toBe('hb-bout-panel');
-    expect(tabs[0].tabIndex).toBe(0);
-    expect(tabs[1].tabIndex).toBe(-1);
-
-    // ArrowRight moves to second bout and focuses it
-    fireEvent.keyDown(tabs[0], { key: 'ArrowRight' });
-    expect(tabs[1].getAttribute('aria-selected')).toBe('true');
-    expect(tabs[1].tabIndex).toBe(0);
-    expect(tabs[0].tabIndex).toBe(-1);
-    expect(document.activeElement).toBe(tabs[1]);
-    expect(panel.getAttribute('aria-labelledby')).toBe(`hb-tab-${HARBOUR_BOUTS[1].slug}`);
-
-    // End jumps to last bout
-    fireEvent.keyDown(tabs[1], { key: 'End' });
-    const last = tabs.length - 1;
-    expect(tabs[last].getAttribute('aria-selected')).toBe('true');
-    expect(document.activeElement).toBe(tabs[last]);
-
-    // ArrowRight wraps back to first bout
-    fireEvent.keyDown(tabs[last], { key: 'ArrowRight' });
-    expect(tabs[0].getAttribute('aria-selected')).toBe('true');
-    expect(document.activeElement).toBe(tabs[0]);
-
-    // ArrowLeft wraps to last bout
-    fireEvent.keyDown(tabs[0], { key: 'ArrowLeft' });
-    expect(tabs[last].getAttribute('aria-selected')).toBe('true');
-
-    // Home jumps back to first bout
-    fireEvent.keyDown(tabs[last], { key: 'Home' });
-    expect(tabs[0].getAttribute('aria-selected')).toBe('true');
-    expect(document.activeElement).toBe(tabs[0]);
+    expect(container.querySelector('#hb-bout-panel')).toBeNull();
+    const cards = [...container.querySelectorAll('a.hb-poster-card')];
+    expect(cards).toHaveLength(HARBOUR_BOUTS.length);
+    for (let i = 0; i < HARBOUR_BOUTS.length; i += 1) {
+      expect(cards[i].getAttribute('href')).toBe(`/leaderboard/bouts/${HARBOUR_BOUTS[i].slug}`);
+    }
   });
 
   it('uses optimized .webp assets with explicit width, height, and decoding="async"', () => {
