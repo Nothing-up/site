@@ -1100,7 +1100,7 @@ export default function NedKellyGiants() {
             github.com/Nothing-up
           </a>
           . Browse every book and source licence in <a href="/library">The Library</a>, inspect the{' '}
-          <a href="/factory/models/ned-kelly#bake-off">Charter v10 spec &amp; 5-arm bake-off</a>, walk the{' '}
+          <a href="/factory/models/ned-kelly#bake-off">finished spec and the bake-off</a>, walk the{' '}
           <a href="/factory/models/ned-kelly/checkpoints">Checkpoints visual journey</a>, or check live scores on{' '}
           <a href="/factory/models/ned-kelly/testing">Testing &amp; Methodology</a>.
         </p>

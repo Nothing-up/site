@@ -5,7 +5,9 @@
 // Until a launch row exists the file is empty, and the check says so rather than pretending.
 import fs from 'node:fs'
 
-const [manifestFile = 'src/data/flagship-claims.json', pageFile = 'src/data/field-notes/ned-kelly-100m-spec.html'] =
+// The build runs it twice: the Spec & Bake-Off tab against the current record, and the long read against the Charter v10
+// record it was written from (flagship-claims-v10.json).
+const [manifestFile = 'src/data/flagship-claims.json', pageFile = 'src/pages/factory/models/ned-kelly.astro'] =
   process.argv.slice(2)
 
 const problems = []

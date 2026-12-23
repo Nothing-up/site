@@ -51,26 +51,41 @@ export const DEFAULT_TEN_LANTERNS: readonly FlagshipLantern[] = [
   { key: 'top100_mcp', label: 'Top-100 Real MCP', op: '>=', target: 0.75, value: null, passed: null },
 ];
 
-export interface NedKellyLiveStatusProps {
-  initial: FlagshipLivePayload;
-  endpoint?: string;
-}
+/** Each check in plain words. The API's own label is kept beneath it, so the two can be matched. */
+const PLAIN: Record<string, string> = {
+  bfcl_live: 'Turns a real request into one correct tool call',
+  bfcl_multiturn: 'Finishes a task that takes several tool calls',
+  bfcl_irrelevance: 'Makes no call when no tool fits',
+  js_assisted_math: 'Uses a tool for sums instead of guessing',
+  think_median_tokens: 'Thinks briefly before answering',
+  think_loop_rate: 'Does not get stuck repeating itself',
+  webgpu_q4_mb: 'Small enough to download into a browser',
+  hf_parity_max_abs_diff: 'The published copy matches the trained one',
+  schema_needle_recall: 'Picks the right tool out of twenty',
+  top100_mcp: 'Works with 100 real tool servers',
+};
 
-function formatReading(val: number | string | null): string {
-  if (val === null || val === undefined) return '—';
-  if (typeof val === 'number') {
-    if (Number.isInteger(val)) return String(val);
-    return Math.abs(val) < 0.01 ? val.toExponential(1) : val.toFixed(2);
-  }
+const FRACTIONS = new Set(['bfcl_live', 'bfcl_multiturn', 'bfcl_irrelevance', 'js_assisted_math', 'think_loop_rate', 'schema_needle_recall', 'top100_mcp']);
+
+export function formatCheck(key: string, val: number | string | null | undefined): string {
+  if (val === null || val === undefined) return 'Not measured';
+  if (typeof val !== 'number') return String(val);
+  if (FRACTIONS.has(key)) return `${(val * 100).toFixed(1).replace(/\.0$/, '')}%`;
+  if (key === 'webgpu_q4_mb') return `${val.toFixed(1).replace(/\.0$/, '')} MB`;
+  if (key === 'think_median_tokens') return `${val} tokens`;
   return String(val);
 }
 
-export default function NedKellyLiveStatus({
-  initial,
-  endpoint = '/api/flagship/claims',
-}: NedKellyLiveStatusProps) {
+export interface NedKellyLiveStatusProps {
+  initial: FlagshipLivePayload;
+  /** the browser download's real size, used until the gate records its own reading */
+  bundleMb?: number;
+  endpoint?: string;
+}
+
+/** The ten release checks and the settings the trainer confirmed, drawn from the page's snapshot, then from the API. */
+export default function NedKellyLiveStatus({ initial, bundleMb, endpoint = '/api/flagship/claims' }: NedKellyLiveStatusProps) {
   const [data, setData] = useState<FlagshipLivePayload>(initial);
-  const [live, setLive] = useState(false);
 
   useEffect(() => {
     const ctl = new AbortController();
@@ -80,114 +95,58 @@ export default function NedKellyLiveStatus({
         const json = (await res.json()) as FlagshipLivePayload;
         if (!json || json.available === false) return;
         setData(json);
-        setLive(true);
       })
       .catch(() => {
-        // Silent graceful fallback to SSR snapshot when offline or 503
+        // offline or 503: the snapshot stays
       });
     return () => ctl.abort();
   }, [endpoint]);
 
-  const charterBadge = data.version ? `Charter v${data.version}` : 'Charter v10';
-  const statusLabel = data.launch_id
-    ? `${data.charter ?? charterBadge}${data.stage != null && !(data.charter ?? '').toLowerCase().includes('stage') ? ` · Stage ${data.stage}` : ''}`
-    : 'Stage 1 done (40.0B) · Stage 3 sailing (51.56B+)';
+  const checks = (data.lanterns?.length ? data.lanterns : DEFAULT_TEN_LANTERNS).map((l) =>
+    l.key === 'webgpu_q4_mb' && l.value == null && bundleMb ? { ...l, value: bundleMb, passed: bundleMb <= l.target } : l,
+  );
+  const passed = checks.filter((l) => l.passed === true).length;
+  const measured = checks.filter((l) => l.value != null).length;
   const spent = data.cost_summary?.total_usd_spent;
-  const cap = data.cost_summary?.total_spend_cap_usd;
-  const lanterns = data.lanterns && data.lanterns.length > 0 ? data.lanterns : DEFAULT_TEN_LANTERNS;
-  const passedCount = lanterns.filter((l) => l.passed === true).length;
 
   return (
     <>
-      <section className="nk-status" aria-label="Where Ned Kelly is now" data-live={live ? 'true' : 'false'}>
-        <div className="nk-name">
-          <span className="nk-kicker">The flagship{live ? ' · live' : ''}</span>
-          <strong>Ned Kelly 100M</strong>
-          <span>103,093,157 parameters · built to call MCP tools</span>
-        </div>
-        <dl className="nk-facts">
-          <div>
-            <dt>Status</dt>
-            <dd>
-              {statusLabel} <small>({charterBadge} · Stage 4 EMA + SFT v7 / SimPO v6 / RLVR v5 All-9)</small>
-            </dd>
-          </div>
-          <div>
-            <dt>Progress</dt>
-            <dd>
-              {data.launch_id
-                ? `Stage 3 @22048 EMA · 51.56B+ / 65B (${data.state ?? 'verified'})`
-                : '51.56B+ of 65B tokens'}{' '}
-              <small>(22 Dec)</small>
-            </dd>
-          </div>
-          {typeof spent === 'number' && Number.isFinite(spent) ? (
-            <div>
-              <dt>Spend</dt>
-              <dd>
-                ${spent.toFixed(2)}
-                {typeof cap === 'number' && cap > 0 ? <small> of ${cap.toFixed(0)} cap</small> : null}
-              </dd>
-            </div>
-          ) : null}
-          <div>
-            <dt>Release</dt>
-            <dd>
-              {passedCount}/{lanterns.length} lanterns · <small>HF embargo ~6 Jan</small>
-            </dd>
-          </div>
-        </dl>
-        <nav className="nk-links" aria-label="Ned Kelly elsewhere">
-          <a href="#bake-off">Jump to bake-off</a>
-          <a href="/factory/models/ned-kelly/checkpoints">Checkpoints</a>
-          <a href="/factory/models/ned-kelly/testing">Stage 3 scores</a>
-          <a href="/factory/models/ned-kelly/giants">Shoulders of giants</a>
-          <a href="/settings/mcp/test">Test bench</a>
-          <a href="/leaderboard">Records</a>
-        </nav>
-      </section>
-
-      <section className="nk-lanterns" aria-label="Ten-Lantern Release Gate">
-        <div className="nk-lanterns-head">
-          <span className="nk-kicker">Ten-Lantern Release Gate</span>
-          <span className="nk-lanterns-summary">
-            {passedCount} of {lanterns.length} checks green
-          </span>
-        </div>
-        <div className="nk-lantern-grid">
-          {lanterns.map((l, idx) => {
-            const cls = l.passed === true ? 'is-pass' : l.passed === false ? 'is-fail' : 'is-pending';
-            return (
-              <div key={l.key} className={`nk-lantern ${cls}`}>
-                <span className="nk-lantern-label">
-                  {idx + 1}. {l.label}
-                </span>
-                <span className="nk-lantern-val">
-                  {formatReading(l.value)} <small>({l.op} {l.target})</small>
-                </span>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {data.launch_id && data.claims && data.claims.length > 0 ? (
-        <section className="nk-claims" aria-label="Technical claims and their evidence">
-          <h2>Claims and their evidence</h2>
-          <p className="nk-claims-lede">
-            Read from launch row <code>{data.launch_id.slice(0, 12)}</code> · {data.charter} ·{' '}
-            <strong>{data.state}</strong>
-          </p>
-          <ul>
-            {data.claims.map((claim) => (
-              <li key={claim.key}>
-                <span className={`nk-claim-state is-${claim.state}`}>{claim.state}</span>
-                <strong>{claim.label}:</strong> {claim.value}
-                <code>{claim.receipt_source ?? claim.source}</code>
-              </li>
+      <p className="nks-gate-sum">
+        <strong>{passed} of {checks.length} passed</strong> · {measured} measured so far
+        {typeof spent === 'number' && Number.isFinite(spent) ? <> · ${spent.toFixed(2)} spent on training</> : null}
+      </p>
+      <div className="nkc-diff-table-wrap" role="region" aria-label="The ten release checks" tabIndex={0}>
+        <table className="nkc-diff-table nks-stack">
+          <thead>
+            <tr><th scope="col">Check</th><th scope="col">Pass mark</th><th scope="col">Result</th></tr>
+          </thead>
+          <tbody>
+            {checks.map((l) => (
+              <tr key={l.key}>
+                <th scope="row">{PLAIN[l.key] ?? l.label}<small>{l.label}</small></th>
+                <td data-label="Pass mark">{l.op === '>=' ? 'at least' : 'at most'} {formatCheck(l.key, l.target)}</td>
+                <td data-label="Result" className={l.passed === true ? 'nkc-gain' : l.passed === false ? 'nkc-drop' : 'nks-none'}>
+                  {formatCheck(l.key, l.value)}{l.passed === true ? ' · passed' : l.passed === false ? ' · missed' : ''}
+                </td>
+              </tr>
             ))}
-          </ul>
-        </section>
+          </tbody>
+        </table>
+      </div>
+      {data.claims?.length ? (
+        <details className="nks-fold">
+          <summary>Settings the trainer confirmed on the final run</summary>
+          <div className="nks-fold-body">
+            <ul className="nks-claims">
+              {data.claims.map((c) => (
+                <li key={c.key}>
+                  <strong>{c.label}:</strong> {c.value}
+                  <span>{c.state === 'verified' ? 'confirmed' : 'set, not confirmed'}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </details>
       ) : null}
     </>
   );

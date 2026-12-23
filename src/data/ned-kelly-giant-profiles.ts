@@ -181,7 +181,7 @@ export const GIANT_PROFILES: GiantProfile[] = [
       },
       {
         title: 'Offline Browser-Native Serving',
-        spec: '~65 MB INT4-g64 QAT · WebGPU Web Worker',
+        spec: '97 MB INT4-g64 QAT · WebGPU Web Worker',
         detail:
           'Because Gated DeltaNet’s recurrent state stays fixed-size regardless of conversation length, our custom WebGPU Q4 engine runs Ned Kelly completely offline inside a single browser tab.',
       },

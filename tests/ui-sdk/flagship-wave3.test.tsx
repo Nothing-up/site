@@ -250,8 +250,9 @@ describe('Wave-3: NedKellyLiveStatus hydration & Ten-Lantern dashboard', () => {
       expect(screen.getByText(/\$38\.25/)).toBeTruthy();
     });
     expect(screen.getByText(/adamw\+muon/)).toBeTruthy();
-    expect(screen.getByText(/2 of 2 checks green/)).toBeTruthy();
+    expect(screen.getByText(/2 of 2 passed/)).toBeTruthy();
     expect(screen.getByText(/Top-100 Real MCP/)).toBeTruthy();
+    expect(screen.getByText(/^78% · passed$/)).toBeTruthy();
   });
 
   it('falls back silently to SSR snapshot when /api/flagship/claims returns 503 or fails', async () => {
@@ -263,8 +264,16 @@ describe('Wave-3: NedKellyLiveStatus hydration & Ten-Lantern dashboard', () => {
     await act(async () => {
       render(<NedKellyLiveStatus initial={ssrFallback} />);
     });
-    expect(screen.getByText(/Ned Kelly 100M/)).toBeTruthy();
-    expect(screen.getByText(/Stage 1 done \(40\.0B\) · Stage 3 sailing/)).toBeTruthy();
-    expect(screen.getByText(/0 of 10 checks green/)).toBeTruthy();
+    expect(screen.getByText(/0 of 10 passed/)).toBeTruthy();
+    expect(screen.getAllByText('Not measured')).toHaveLength(10);
+  });
+
+  it('shows the real download size against its limit when the gate has no reading of its own', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('{}', { status: 503 })));
+    await act(async () => {
+      render(<NedKellyLiveStatus initial={ssrFallback} bundleMb={96.8} />);
+    });
+    expect(screen.getByText('96.8 MB · missed')).toBeTruthy();
+    expect(screen.getAllByText('Not measured')).toHaveLength(9);
   });
 });

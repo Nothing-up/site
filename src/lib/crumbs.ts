@@ -74,7 +74,7 @@ const COUNTRIES_MENU: MenuItem[] = [
 ];
 
 const FACTORY_MENU: MenuItem[] = [
-  { label: 'Models', href: '/factory', note: 'what the Factory has built: Ned Kelly 100M (Charter v10)', group: 'The Factory' },
+  { label: 'Models', href: '/factory', note: 'what the Factory has built: Ned Kelly 100M', group: 'The Factory' },
   { label: 'From scratch', href: '/factory/scratch', note: 'sovereign pretrain; screen hulls and mixes first' },
   { label: 'Fine-tune', href: '/factory/finetune', note: 'Nothing Up bases + open Hugging Face models' },
   { label: 'Pipelines', href: '/factory/pipelines', note: 'licence-audited data & shard builder' },
@@ -381,6 +381,7 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
         else if (d === 'bake-off') add('Spec & Bake-Off', '/factory/models/ned-kelly#bake-off');
         else if (d === 'testing') add('Testing', '/factory/models/ned-kelly/testing');
         else if (d === 'giants') add('Shoulders of giants', '/factory/models/ned-kelly/giants');
+        else if (d === 'field-manual') add('The long read', '/factory/models/ned-kelly/field-manual');
       } else if (c === 'hargrave') {
         add('Hargrave 400M', '/factory/models/hargrave');
       }

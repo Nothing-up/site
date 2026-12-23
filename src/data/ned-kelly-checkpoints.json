@@ -813,8 +813,8 @@
       "content_changes": [
         "Final 1.00B tokens of Stage 4's 8,192-context boosted cooldown mix (65.0B cumulative tokens, >30× Chinchilla) under linear LR decay to 0.0."
       ],
-      "impact_summary": "Our finished 65.0B QAT-hardened base model (~60 MB at 4-bit): set all-time Ned Kelly records on RULER 8K (90.0%, +26.7 pts over fair-8K LFM2.5), Iris Safety (46.7%, beating post-trained Granite-4.0-350M's 41.3% and 4.2× LFM2.5 as a pure base), FORTRESS-AA (38.6%), WinoGrande (60.0%), and PIQA (64.0%), while carrying only the expected ~0.016 text BPB (0.8647) linear-layer INT4 adaptation tax and near-zero tool BPB shift (0.2527).",
-      "best_for": "The #1 starting point for 4-bit edge / browser WebGPU deployment (~60 MB) and Charter v11 post-training.",
+      "impact_summary": "Our finished 65.0B QAT-hardened base model (97 MB at 4-bit): set all-time Ned Kelly records on RULER 8K (90.0%, +26.7 pts over fair-8K LFM2.5), Iris Safety (46.7%, beating post-trained Granite-4.0-350M's 41.3% and 4.2× LFM2.5 as a pure base), FORTRESS-AA (38.6%), WinoGrande (60.0%), and PIQA (64.0%), while carrying only the expected ~0.016 text BPB (0.8647) linear-layer INT4 adaptation tax and near-zero tool BPB shift (0.2527).",
+      "best_for": "The #1 starting point for 4-bit edge / browser WebGPU deployment (97 MB) and Charter v11 post-training.",
       "exam": {
         "text_bpb": 0.8647,
         "tools_bpb": 0.2527,
@@ -1131,7 +1131,7 @@
         "26,000 verifiable prompts (`rlvr_100m_pack_v6_all10.jsonl`, 0 echo hits, 38-split decon_v7): multi-turn & stateful MCP tools, restraint, cyber/prefill/benign safety calibration, executable Python & JS, strict Draft-07 JSON Schema, boxed math, and verifiable IF constraints."
       ],
       "impact_summary": "The finished Ned Kelly 100M release (`main` branch on Hugging Face once the press embargo lifts around 6 Jan 2027): RLVR delivered simultaneous breakthroughs on JSONSchemaBench (+16.7 pts → 53.3%), GSM8K (+6.0 pts → 15.0%, 6× LFM2.5-350M), HumanEval (15.0%), HumanEval+ (14.0%), MBPP+ (21.0% vs LFM2.5's 0%), MultiPL-E JS (6.0%, 2× S6), LiveMCPBench (22.1%, beating LFM2.5), MMLU-Pro (22.0%, beating Granite-H-350M), and AA Safety Index (37.2%, +14.3 pts over LFM2.5, with FORTRESS at 59.9%), while lifting 988-exam call-or-not accuracy +5.0 pts to 58.4%.",
-      "best_for": "Production edge deployment, ~60 MB browser WebGPU MCP inference, and downstream sovereign fine-tuning.",
+      "best_for": "Production edge deployment, 97 MB browser WebGPU MCP inference, and downstream sovereign fine-tuning.",
       "exam": {
         "text_bpb": 0.8818,
         "tools_bpb": 0.2562,

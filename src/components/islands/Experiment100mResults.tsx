@@ -209,7 +209,7 @@ const GLOSSARY = [
   {
     term: '4-bit quantization',
     meaning:
-      'Compressing each weight from 16 bits down to 4 bits so the finished 100M model shrinks to ~60 MB and runs privately on a laptop or phone.',
+      'Compressing each weight from 16 bits down to 4 bits so the finished 100M model shrinks to about 97 MB and runs privately on a laptop or phone.',
   },
 ];
 
@@ -478,7 +478,7 @@ function Experiment100mResultsView({ DATA, embedded = false }: { DATA: Experimen
       {/* Hero */}
       <header className="e100-hero">
         <div className="e100-eyebrow">
-          <span>{embedded ? 'PART II · PRE-FLIGHT BAKE-OFF LAB NOTEBOOK' : 'THE FACTORY · NED KELLY 100M · OPEN LAB NOTEBOOK'}</span>
+          <span>{embedded ? 'BAKE-OFF LAB NOTEBOOK' : 'THE FACTORY · NED KELLY 100M · OPEN LAB NOTEBOOK'}</span>
           <span className="e100-sep">·</span>
           <span>UPDATED {followup?.updated ?? DATA.date}</span>
         </div>
@@ -497,7 +497,7 @@ function Experiment100mResultsView({ DATA, embedded = false }: { DATA: Experimen
         <div className="e100-proto-grid">
           <div className="e100-proto-pill">
             <span className="k">Model size</span>
-            <span className="v">100M parameters (~60 MB at 4-bit)</span>
+            <span className="v">103M parameters (about 97 MB to download)</span>
           </div>
           <div className="e100-proto-pill">
             <span className="k">First 3-way race cost</span>
@@ -509,7 +509,7 @@ function Experiment100mResultsView({ DATA, embedded = false }: { DATA: Experimen
           </div>
           <div className="e100-proto-pill">
             <span className="k">Where it led</span>
-            <span className="v">Charter v10 · 51.56B+ / 65B sailing</span>
+            <span className="v">The finished 65B-token model</span>
           </div>
         </div>
       </header>
@@ -536,20 +536,17 @@ function Experiment100mResultsView({ DATA, embedded = false }: { DATA: Experimen
             simpler one.
           </li>
           <li>
-            <strong>3. Learning speed → Stage 1 completed (40.0B) → Stage 3 sailing (51.56B+):</strong> At 10B tokens
-            we raced full speed against half speed. Half speed had a modest edge (2.9% less error on tools, 0.7% on
-            text—within our 1% single-run tie rule on text). Ned Kelly sailed from her clean{' '}
-            <strong>10B averaged checkpoint</strong> on a downward slope (<code>0.000784 → 0.00040</code>) to finish{' '}
-            <strong>40.0B Stage 1 tokens</strong> (<code>d4243f9f@114441</code>) and is now past{' '}
-            <strong>51.56B tokens</strong> in <strong>Charter v10 Stage 3</strong> (<code>d4d37ec6@22048</code> EMA:
-            When2Call <strong>63.0% #1</strong>, BFCL <strong>37.5%</strong>, HumanEval+ <strong>11.0%</strong>).
+            <strong>3. Learning speed (eased down gradually):</strong> At 10B tokens we raced full speed against half speed.
+            Half speed had a modest edge (2.9% less error on tools, 0.7% on text, which is within our 1% single-run tie
+            rule). Training resumed from the <strong>10B averaged checkpoint</strong> on a downward slope
+            (<code>0.000784 → 0.00040</code>) and finished Stage 1 at <strong>40.0B tokens</strong>.
           </li>
         </ul>
 
         <div className="e100-callout">
           <strong>Important note for newcomers:</strong> Every score on this page is a <em>Stage 1 base model</em>—it
-          has only learned to read and predict text and tool patterns. It is not a finished chat assistant yet;
-          reliable tool calling is taught in Stages 2–4 (long-context, instruction tuning, and practice drills).
+          has only learned to read and predict text and tool patterns. The finished model’s scores are on the{' '}
+          <a href="/factory/models/ned-kelly" className="e100-inline-link">Spec &amp; Bake-Off tab</a>.
         </div>
       </section>
 
@@ -718,10 +715,7 @@ function Experiment100mResultsView({ DATA, embedded = false }: { DATA: Experimen
               <strong>What we decided (and what happened next):</strong> Half speed edged out full speed on tool
               questions (2.9% less error) and by 0.7% on unseen text (inside our 1% tie rule). That told us full speed
               wasn’t broken, just noisy. Ned Kelly resumed from her clean <strong>10B averaged checkpoint</strong> on a
-              smooth downward slope (<code>0.000784 → 0.00040</code>), completed Stage 1, and handed that calm averaged
-              checkpoint directly into <strong>Charter v10 Stage 3</strong> (17B 4K boosted mid-training,{' '}
-              <code>d4d37ec6</code> — past <strong>51.56B / 65B</strong> tokens at <code>@22048</code> EMA with{' '}
-              <strong>63.0% When2Call #1</strong>, <strong>37.5% BFCL</strong>, and <strong>11.0% HumanEval+</strong>).
+              smooth downward slope (<code>0.000784 → 0.00040</code>), and completed Stage 1. That averaged checkpoint then went into the longer-reading stage.
             </div>
           )}
         </section>
@@ -1031,18 +1025,17 @@ function Experiment100mResultsView({ DATA, embedded = false }: { DATA: Experimen
 
       {/* Next Actions */}
       <footer className="e100-prov">
-        <h3>Walk the checkpoint journey, inspect Stage 3 scores, or run your own test</h3>
+        <h3>Keep exploring</h3>
         <p className="e100-since-note">
-          Everything we learned here powers Charter v10 (Operation Beat Granite: Stage 3 4K boosted mid-train at 51.56B+,
-          followed by 8K QAT cooldown EMA, SFT v7 + Polish, SimPO v6, and Dr. GRPO RLVR v5 All-9)—and you can inspect
-          every checkpoint’s impact or run the exact same kind of capped practice race for your own model in The Factory.
+          These results shaped the finished model. You can follow every checkpoint, or run the same kind of small
+          practice race for your own model in the Factory.
         </p>
         <div className="e100-actions">
           <a href="/factory/models/ned-kelly/checkpoints" className="e100-btn primary">
             Explore the Checkpoints visual journey →
           </a>
           <a href="/factory/models/ned-kelly/testing" className="e100-btn">
-            See Stage 3 @22048 scores →
+            How we test →
           </a>
           <a href="/factory/models/ned-kelly/giants" className="e100-btn">
             Standing on the shoulders of giants →

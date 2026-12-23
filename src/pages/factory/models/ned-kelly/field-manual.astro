@@ -1,0 +1,37 @@
+---
+// Ned Kelly 100M's long read (/factory/models/ned-kelly/field-manual): the article written during training (Charter v10)
+// and the full bake-off lab notebook, moved here from the Spec & Bake-Off tab on 23 December 2026. The article is kept as
+// it was written; the finished facts are on the tab.
+import Layout from '../../../../layouts/Layout.astro';
+import FactoryModes from '../../../../components/FactoryModes.astro';
+import ModelSubTabs from '../../../../components/ModelSubTabs.astro';
+import Experiment100mResults from '../../../../components/islands/Experiment100mResults';
+import post from '../../../../data/field-notes/ned-kelly-100m-spec.html?raw';
+import '../../../../styles/field-notes.css';
+import '../../../../styles/ned-kelly-bakeoff.css';
+import '../../../../styles/ned-kelly-checkpoints.css';
+import '../../../../styles/ned-kelly-spec.css';
+---
+<Layout
+  carved
+  title="The long read — Ned Kelly 100M — Models — The Factory — Nothing Up"
+  description="The full story of Ned Kelly 100M’s design, written while the model was still training, with the complete bake-off lab notebook, corrections and references."
+  image="/field-notes/ned-kelly-100m/01-hero-pocket-operator.webp"
+  ogType="article"
+>
+  <FactoryModes current="models" />
+  <ModelSubTabs current="spec" />
+  <main id="main-content" class="nkc-page nks-manual">
+    <aside class="nks-dated" aria-label="About this article">
+      <p>
+        <strong>Written during training, on 22 December 2026.</strong> The plans and scores in this article are from before Ned was
+        finished, and some changed. For the final model, see <a href="/factory/models/ned-kelly">Spec &amp; Bake-Off</a>.
+        You can also <a href="#bake-off">skip to the lab notebook</a>.
+      </p>
+    </aside>
+    <div class="fn"><Fragment set:html={post} /></div>
+    <section id="bake-off" class="nk-bakeoff-wrap" aria-label="Bake-off lab notebook">
+      <Experiment100mResults client:load embedded />
+    </section>
+  </main>
+</Layout>

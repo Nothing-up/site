@@ -62,7 +62,7 @@ export function useFlagshipConnection(open: boolean) {
         })
         .then((m) => {
           if (!alive) return;
-          setModels([{ ...m, inPage: true, bundle: FLAGSHIP_BUNDLE_URL, bundleMb: m.bundleMb ?? 65 } as Model]);
+          setModels([{ ...m, inPage: true, bundle: FLAGSHIP_BUNDLE_URL, bundleMb: m.bundleMb ?? 97 } as Model]);
         })
         .catch((e) => {
           if (alive) {

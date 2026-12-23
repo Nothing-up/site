@@ -1,167 +1,220 @@
 ---
-// Ned Kelly 100M (/factory/models/ned-kelly), updated 22 December 2026 (Charter v10): consolidated Spec & Bake-Off tab.
-// Top half: live Charter v10 status strip, Ten-Lantern Release Gate, and the spec post ("A Small Boat for a Very Big
-// Ocean" — Operation Beat Granite: Stage 4 EMA handoff + SFT v7 (+ Polish) / SimPO v6 / Dr. GRPO RLVR v5 All-9).
-// Bottom half (#bake-off): the live Postgres-backed 5-arm bake-off lab notebook, EMA discovery, and 10B LR duel.
+// Ned Kelly 100M (/factory/models/ned-kelly): the Spec & Bake-Off tab, rebuilt 23 December 2026 on the finished Charter
+// v12 model and the Checkpoints tab's look. Scores come from data/ned-kelly-spec.ts (the Checkpoints record) and the
+// download size from the bundle itself, so neither can go stale here. The long article written during training, and the
+// full lab notebook, are at ned-kelly/field-manual.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import Layout from '../../../layouts/Layout.astro';
 import FactoryModes from '../../../components/FactoryModes.astro';
 import ModelSubTabs from '../../../components/ModelSubTabs.astro';
 import NedKellyLiveStatus from '../../../components/flagship/NedKellyLiveStatus';
-import Experiment100mResults from '../../../components/islands/Experiment100mResults';
-import post from '../../../data/field-notes/ned-kelly-100m-spec.html?raw';
 import manifest from '../../../data/flagship-claims.json';
-import '../../../styles/field-notes.css';
-import '../../../styles/ned-kelly-bakeoff.css';
+import { CHARTER_VERSION, FINAL, GLOSSARY, GOOD_AT, HULLS, LONG_READING, pct, STAGES, WEAK_AT } from '../../../data/ned-kelly-spec';
+import '../../../styles/ned-kelly-checkpoints.css';
+import '../../../styles/ned-kelly-spec.css';
 
-// Written from Postgres by `nothingup charter claims`; hydrated live from `/api/flagship/claims`.
-type Claim = { key: string; label: string; value: string; source: string; state: string; receipt_source?: string };
-type StageRow = { ordinal: number; name?: string; status?: string };
-const claimManifest = manifest as {
-  launch_id: string | null;
-  charter?: string;
-  version?: number;
-  stage?: number;
-  state?: string;
-  claims: Claim[];
-  stages?: StageRow[];
-  scores?: Record<string, number | string | null>;
-};
+const bundle = (name: string) => JSON.parse(readFileSync(join(process.cwd(), 'public/models/100m', name), 'utf8'));
+const entry = bundle('entry.json') as { run: { step: string }; facts: { context: number } };
+const mb = Math.round((bundle('manifest.json') as { total_bytes: number }).total_bytes / 1e5) / 10;
+const browserStep = Number(entry.run.step.replace(/\D/g, ''));
+const layers = Array.from({ length: 25 }, (_, i) => (i + 1) % 5 === 0);
+const scoreTables = [
+  { title: 'Where Ned does well', rows: GOOD_AT },
+  { title: 'Where Ned struggles', rows: WEAK_AT },
+];
 ---
 <Layout
   carved
   title="Spec & Bake-Off — Ned Kelly 100M — Models — The Factory — Nothing Up"
-  description="Charter v10 spec and 5-arm pre-flight bake-off notebook for Ned Kelly 100M: a 103.1M-parameter 4:1 Gated DeltaNet + NoPE MCP tool caller (Stage 3 @22048 EMA at 51.56B / 65B tokens, SFT v7 / SimPO v6 / Dr. GRPO RLVR v5 All-9 queued)."
+  description={`The finished Ned Kelly 100M: a 103-million-parameter model that calls tools and runs in a browser (${mb} MB). What it is good and bad at, how it is built, how it was trained on 65 billion tokens, and the bake-off that chose the design.`}
   image="/field-notes/ned-kelly-100m/01-hero-pocket-operator.webp"
   ogType="article"
 >
   <FactoryModes current="models" />
   <ModelSubTabs current="spec" />
-  <main id="main-content" class="nk-page">
-    <NedKellyLiveStatus client:load initial={claimManifest} />
-    <div class="fn"><Fragment set:html={post} /></div>
-    <section id="bake-off" class="nk-bakeoff-wrap" aria-label="Pre-flight 5-arm bake-off lab notebook">
-      <Experiment100mResults client:load embedded />
-    </section>
+  <main id="main-content" class="nkc-page">
+    <div class="nkc-wrap">
+      <header class="nkc-hero">
+        <div class="nkc-eyebrow">Ned Kelly 100M · Spec &amp; Bake-Off · Charter v{CHARTER_VERSION} · Training finished</div>
+        <h1 class="nkc-h1">A small model that uses tools, in your browser</h1>
+        <p class="nkc-lede">
+          Ned Kelly has 103 million parameters, which is tiny. It can’t hold much knowledge, so it was trained to use tools
+          instead: read a tool’s instructions, call it correctly, and leave it alone when it doesn’t fit. This page covers
+          what the finished model does well and badly, how it’s built, and why we chose this design.
+        </p>
+        <div class="nkc-kpis">
+          <div class="nkc-kpi"><div class="nkc-kpi-val">103.1M</div><div class="nkc-kpi-lbl">Parameters</div><div class="nkc-kpi-sub"><span data-claim="layers" data-value="25">25 layers</span></div></div>
+          <div class="nkc-kpi"><div class="nkc-kpi-val">{FINAL.tokens_b.toFixed(1)}B</div><div class="nkc-kpi-lbl">Tokens of training</div><div class="nkc-kpi-sub">All from sources cleared for commercial use</div></div>
+          <div class="nkc-kpi"><div class="nkc-kpi-val">{mb} MB</div><div class="nkc-kpi-lbl">Browser download</div><div class="nkc-kpi-sub">Downloaded once, then kept in your browser</div></div>
+          <div class="nkc-kpi"><div class="nkc-kpi-val">{FINAL.context.toLocaleString('en-AU')}</div><div class="nkc-kpi-lbl">Tokens of context</div><div class="nkc-kpi-sub">The browser version uses {entry.facts.context.toLocaleString('en-AU')}</div></div>
+        </div>
+      </header>
+
+      <section class="nkc-section" aria-labelledby="scores">
+        <div class="nkc-sec-head">
+          <span class="nkc-kicker">01 · Results</span>
+          <h2 id="scores">What it’s good at, and what it isn’t</h2>
+          <p>
+            Scores for the final checkpoint, step {FINAL.step.toLocaleString('en-AU')}. The rival is Liquid AI’s LFM2.5-350M, a finished model
+            more than three times larger, scored on the same test bench. Higher is better. Several tests have only 30 to 100
+            questions, so a gap of a few points could be chance.
+          </p>
+        </div>
+        <div class="nks-scores">
+          {scoreTables.map((t) => (
+            <div class="nkc-diff-table-wrap">
+              <table class="nkc-diff-table nks-scoretable">
+                <caption>{t.title}</caption>
+                <thead><tr><th scope="col">Test</th><th scope="col" class="num">Ned</th><th scope="col" class="num">LFM2.5</th></tr></thead>
+                <tbody>
+                  {t.rows.map((r) => (
+                    <tr>
+                      <th scope="row">{r.about}<small>{r.name}{r.peak ? ` · was ${pct(r.peak.value)} at ${r.peak.label}` : ''}</small></th>
+                      <td class="num"><b>{pct(r.final)}</b></td>
+                      <td class="num">{r.rival == null ? <span class="nks-none">—</span> : pct(r.rival)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ))}
+        </div>
+        <p class="nks-note">
+          <strong>The later training stages were a trade.</strong> They improved coding, maths, strict forms and safety, but some
+          tool-calling scores fell from their mid-training best. Finding facts in long text also slipped, from
+          {' '}{LONG_READING.best} to {LONG_READING.final}. The <a href="/factory/models/ned-kelly/checkpoints">Checkpoints tab</a> shows every step.
+        </p>
+        {browserStep !== FINAL.step && (
+          <p class="nks-note">
+            <strong>The browser runs an earlier save.</strong> It uses step {browserStep.toLocaleString('en-AU')} of the last stage, not the
+            step {FINAL.step.toLocaleString('en-AU')} scored here, so it may behave a little differently.
+          </p>
+        )}
+      </section>
+
+      <section class="nkc-section" aria-labelledby="design">
+        <div class="nkc-sec-head">
+          <span class="nkc-kicker">02 · Design</span>
+          <h2 id="design">Twenty layers that summarise, five that look back</h2>
+          <p>
+            A standard model re-reads the whole conversation for every word it writes, and its memory grows with the chat.
+            Most of Ned’s layers keep a small running summary instead. Every fifth layer looks back at the full text, so
+            it can still copy an exact ID or number.
+          </p>
+        </div>
+        <div class="nks-hull" role="img" aria-label="25 layers in five groups. Each group has four running-summary layers, then one full-attention layer.">
+          {layers.map((full, i) => <span class:list={['nks-layer', { full }]}>{i + 1}</span>)}
+        </div>
+        <ul class="nks-key">
+          <li><i class="nks-dot"></i>Running summary (Gated DeltaNet), 20 layers</li>
+          <li><i class="nks-dot full"></i>Full attention (NoPE GQA), 5 layers</li>
+        </ul>
+        <dl class="nks-facts">
+          <div><dt>Memory for an 8K chat</dt><dd>42.7 MB, against 200 MB for a standard design</dd></div>
+          <div><dt>Vocabulary</dt><dd>32,768 pieces, with single pieces for marks such as <code>&lt;tool_call&gt;</code></dd></div>
+          <div><dt>Compression</dt><dd>4-bit layers. The word table stays at 16-bit, because squeezing it cost 7 points on a coding test</dd></div>
+          <div><dt>In the browser</dt><dd>Runs on your graphics card. Tool calls are held to the tool’s own rules, so the format stays valid</dd></div>
+        </dl>
+      </section>
+
+      <section class="nkc-section" aria-labelledby="training">
+        <div class="nkc-sec-head">
+          <span class="nkc-kicker">03 · Training</span>
+          <h2 id="training">Seven stages, one of them skipped</h2>
+          <p>
+            Stages 1 to 4 taught Ned to read. Stages 5 to 7 taught it to be useful. Every source and licence is listed on
+            {' '}<a href="/factory/models/ned-kelly/giants">Shoulders of giants</a>.
+          </p>
+        </div>
+        <div class="nkc-diff-table-wrap">
+          <table class="nkc-diff-table nks-stack">
+            <thead><tr><th scope="col">Stage</th><th scope="col">Amount</th><th scope="col">Context</th><th scope="col">What changed</th></tr></thead>
+            <tbody>
+              {STAGES.map((s) => (
+                <tr class:list={[{ 'nks-skipped': s.skipped }]}>
+                  <th scope="row">{s.n}. {s.name}<small>{s.what}</small></th>
+                  <td data-label="Amount">{s.amount}</td>
+                  <td data-label="Context">{s.context}</td>
+                  <td data-label="What changed">{s.result}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="nkc-section" id="bake-off" aria-labelledby="bake-off-h">
+        <div class="nkc-sec-head">
+          <span class="nkc-kicker">04 · Bake-off</span>
+          <h2 id="bake-off-h">Why this design won</h2>
+          <p>
+            Before the full run, we gave each option a short practice run on the same 2 billion tokens, in the same order.
+            The first three runs compared designs and cost US$8.47 in total.
+          </p>
+        </div>
+        <div class="nkc-diff-table-wrap">
+          <table class="nkc-diff-table nks-stack">
+            <thead><tr><th scope="col">Design</th><th scope="col">Memory, 8K chat</th><th scope="col">Exact ID copied at 4K</th><th scope="col">Facts found at 8K</th></tr></thead>
+            <tbody>
+              {HULLS.map((h) => (
+                <tr class:list={[{ 'nks-won': h.won }]}>
+                  <th scope="row">{h.name}{h.won ? <em>Chosen</em> : null}<small>{h.layers}</small></th>
+                  <td data-label="Memory, 8K chat">{h.memory}</td>
+                  <td data-label="Exact ID copied at 4K">{h.id}</td>
+                  <td data-label="Facts found at 8K">{h.facts}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="nks-note">All three were trained on 2K text only, so 4K and 8K tested how well each design stretched.</p>
+        <div class="nks-decisions">
+          <div><h3>Then the recipe</h3><p>Two more runs fixed our training setup, mainly by keeping unrelated documents apart. Tool errors fell about 8%. The two optimisers tied, so we took the simpler one, AdamW.</p></div>
+          <div><h3>Then the pace</h3><p>At 10 billion tokens we compared full and half learning rate. Half was slightly ahead on new text, within our margin for a tie, so the rate was eased down gradually.</p></div>
+          <div><h3>And a false alarm</h3><p>An early full run seemed to stall. The saves were just wobbling, and averaging them fixed it. We cut Stage 1 from 75 to 40 billion tokens and started again.</p></div>
+        </div>
+      </section>
+
+      <section class="nkc-section" id="release" aria-labelledby="release-h">
+        <div class="nkc-sec-head">
+          <span class="nkc-kicker">05 · Release checks</span>
+          <h2 id="release-h">Ten checks we set ourselves</h2>
+          <p>
+            We set these pass marks before training finished, and the bar is high. Most haven’t been measured on the final
+            model yet. The first two are closely related to BFCL v4, where Ned scores {pct(FINAL.benchmarks.bfcl_v4)} overall, so we don’t expect it to pass them.
+          </p>
+        </div>
+        <NedKellyLiveStatus client:load initial={manifest} bundleMb={mb} />
+        <p class="nks-note">The browser version is available now. The full weights are due on Hugging Face around 6 January 2027.</p>
+      </section>
+
+      <section class="nkc-section" aria-labelledby="more">
+        <div class="nkc-sec-head">
+          <span class="nkc-kicker">06 · More detail</span>
+          <h2 id="more">Look closer</h2>
+        </div>
+        <details class="nks-fold">
+          <summary>Eight terms in plain English</summary>
+          <dl class="nks-fold-body nks-glossary">
+            {GLOSSARY.map((g) => <div><dt>{g.term}</dt><dd>{g.meaning}</dd></div>)}
+          </dl>
+        </details>
+        <details class="nks-fold">
+          <summary>Exact version details</summary>
+          <dl class="nks-fold-body nks-glossary">
+            <div><dt>Final checkpoint</dt><dd><code>{FINAL.run_id.slice(0, 12)}</code>, step {FINAL.step.toLocaleString('en-AU')}</dd></div>
+            <div><dt>SHA-256</dt><dd><code>{FINAL.sha256}</code></dd></div>
+            <div><dt>In the browser</dt><dd>Step {browserStep.toLocaleString('en-AU')}, {mb} MB</dd></div>
+          </dl>
+        </details>
+        <div class="nks-doors">
+          <a class="nkc-btn-link primary" href="/settings/mcp/test">Try Ned with real tools →</a>
+          <a class="nkc-btn-link" href="/factory/models/ned-kelly/field-manual#bake-off">Full lab notebook and corrections →</a>
+          <a class="nkc-btn-link" href="/factory/models/ned-kelly/field-manual">The long read, with references →</a>
+          <a class="nkc-btn-link" href="/factory/scratch#screen">Run your own bake-off →</a>
+        </div>
+      </section>
+    </div>
   </main>
 </Layout>
-
-<style is:global>
-  .nk-page { padding-bottom: 48px; }
-  .nk-status {
-    max-width: 1060px;
-    margin: 22px auto 0;
-    padding: 14px 18px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 14px 28px;
-    border: 1px solid rgba(201, 162, 74, 0.28);
-    background: rgba(11, 10, 9, 0.6);
-    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    color: #d9ccb2;
-  }
-  .nk-name { display: flex; flex-direction: column; gap: 2px; }
-  .nk-name strong { font-size: 17px; color: #fff8ec; letter-spacing: 0.01em; }
-  .nk-name span { font-size: 12px; color: #a8977a; }
-  .nk-kicker {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 9.5px !important;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: #c9a24a !important;
-  }
-  .nk-facts { display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 0; }
-  .nk-facts dt { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #8b7a5e; }
-  .nk-facts dd { margin: 2px 0 0; font-size: 13.5px; color: #efe4cc; }
-  .nk-facts small { color: #8b7a5e; }
-  .nk-links { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
-  .nk-links a {
-    font-size: 11.5px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    text-decoration: none;
-    color: #e8dcc4;
-    padding: 5px 11px;
-    border: 1px solid rgba(201, 162, 74, 0.35);
-  }
-  .nk-links a:hover { border-color: #c9a24a; color: #fff8ec; }
-  .nk-page .fn {
-    max-width: 1060px;
-    margin: 18px auto 0;
-    padding: 8px 0 40px;
-    border-radius: 6px;
-  }
-  .nk-claims {
-    max-width: 1060px;
-    margin: 12px auto 0;
-    padding: 18px;
-    border: 1px solid rgba(201, 162, 74, 0.28);
-    color: #d9ccb2;
-    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  }
-  .nk-claims h2 { margin: 0 0 6px; font-size: 18px; color: #fff8ec; }
-  .nk-claims-lede { margin: 0 0 12px; font-size: 12px; color: #a8977a; }
-  .nk-claims ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
-  .nk-claims li { font-size: 13px; }
-  .nk-claims code { margin-left: 8px; font-size: 11px; color: #a8977a; }
-  .nk-claim-state {
-    display: inline-block;
-    min-width: 68px;
-    margin-right: 8px;
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #c9a24a;
-  }
-  .nk-claim-state.is-verified { color: #7cc47f; }
-  .nk-claim-state.is-running { color: #e4b65b; }
-  .nk-live-scores {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px 20px;
-    margin: 14px 0 0;
-    padding-top: 12px;
-    border-top: 1px solid rgba(201, 162, 74, 0.2);
-  }
-  .nk-live-scores dt { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: #8b7a5e; }
-  .nk-live-scores dd { margin: 2px 0 0; font-size: 13px; color: #efe4cc; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-  .nk-lanterns {
-    max-width: 1060px;
-    margin: 10px auto 0;
-    padding: 12px 18px;
-    border: 1px solid rgba(201, 162, 74, 0.22);
-    background: rgba(11, 10, 9, 0.45);
-    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    color: #d9ccb2;
-  }
-  .nk-lanterns-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 8px;
-    gap: 12px;
-  }
-  .nk-lanterns-summary { font-size: 11.5px; color: #a8977a; }
-  .nk-lantern-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
-    gap: 6px 10px;
-  }
-  .nk-lantern {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    padding: 6px 9px;
-    border: 1px solid rgba(201, 162, 74, 0.16);
-    font-size: 11.5px;
-  }
-  .nk-lantern.is-pass { border-color: rgba(124, 196, 127, 0.55); }
-  .nk-lantern.is-fail { border-color: rgba(224, 108, 108, 0.55); }
-  .nk-lantern-label { color: #a8977a; font-size: 10.5px; }
-  .nk-lantern-val { color: #efe4cc; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-  .nk-lantern-val small { color: #8b7a5e; }
-  @media (max-width: 780px) {
-    .nk-status, .nk-lanterns, .nk-page .fn, .nk-claims { margin-left: 10px; margin-right: 10px; }
-    .nk-links { margin-left: 0; }
-  }
-</style>

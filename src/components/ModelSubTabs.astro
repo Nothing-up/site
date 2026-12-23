@@ -1,5 +1,5 @@
 ---
-// Ned Kelly 100M's 4 sub-tabs: consolidated Spec & Bake-Off (Charter v10), Checkpoints visual journey, Testing & methodology, and Shoulders of Giants.
+// Ned Kelly 100M's 4 sub-tabs: Spec & Bake-Off, Checkpoints visual journey, Testing & methodology, and Shoulders of Giants.
 interface Props {
   current: 'spec' | 'checkpoints' | 'testing' | 'giants';
 }
@@ -11,7 +11,7 @@ const tabs = [
     id: 'spec' as const,
     label: 'Spec & Bake-Off',
     href: '/factory/models/ned-kelly',
-    meta: 'Charter v10 · 5-arm proof',
+    meta: 'The finished model',
   },
   {
     id: 'checkpoints' as const,
@@ -23,13 +23,13 @@ const tabs = [
     id: 'testing' as const,
     label: 'Testing',
     href: '/factory/models/ned-kelly/testing',
-    meta: '37/37 · Stage 3 @22048',
+    meta: 'How we test',
   },
   {
     id: 'giants' as const,
     label: 'Shoulders of giants',
     href: '/factory/models/ned-kelly/giants',
-    meta: 'Charter v10, library & OSS',
+    meta: 'Data, papers & tools',
   },
 ];
 ---

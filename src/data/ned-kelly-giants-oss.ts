@@ -200,7 +200,7 @@ export const GIANTS: GiantEntry[] = [
     whatItIs:
       'Native PyTorch quantization-aware training and low-bit kernel library supporting group-64 INT4 fake-quantization during backprop.',
     howNedUsesIt:
-      'Powers Stage 4’s final-1B INT4-g64 QAT and stays active through SFT, SimPO, and RLVR so Ned’s ~65 MB browser bundle matches BF16 accuracy.',
+      'Powers Stage 4’s final-1B INT4-g64 QAT and stays active through SFT, SimPO, and RLVR so Ned’s 97 MB browser bundle matches BF16 accuracy.',
   },
   {
     id: 'mlx',

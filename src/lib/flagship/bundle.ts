@@ -1,6 +1,6 @@
 /**
  * The 100M flagship's in-browser Q4 bundle, loaded once a page: manifest.json + weights.bin (export_webgpu_q4)
- * and the tokenizer.json the engine's tokeniser_bpe.py uses. One fetch of ~65 MB cached in Browser CacheStorage
+ * and the tokenizer.json the engine's tokeniser_bpe.py uses. One fetch of ~97 MB cached in Browser CacheStorage
  * (`nothingup-flagship-v1`) so repeat visits load offline instantaneously, with automatic WebGPU runtime selection.
  */
 

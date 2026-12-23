@@ -1367,7 +1367,7 @@ function NedKellyTestingInner() {
               <code>61.0%</code>, BoolQ <code>57.0%</code>, HellaSwag <code>31.0%</code>, OpenBookQA{' '}
               <code>28.0%</code>, Omniscience Accuracy <code>0.0%</code>) naturally trails 350M–3.8B models trained on
               trillions of tokens. Ned is intentionally engineered to call live MCP tools cleanly rather than memorise
-              trivia inside a 65 MB brain.
+              trivia inside a 97 MB brain.
             </p>
           </div>
         </div>

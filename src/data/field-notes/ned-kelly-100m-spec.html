@@ -267,12 +267,12 @@
     </blockquote>
 
     <p>
-      On a 100-million-parameter boat, every sloppy or stolen page shoves a useful one overboard. Every token in Ned Kelly’s diet comes from <a href="/library">The Nothing Up Library</a>—organised across five public <a href="/library/wings">Library Wings</a>—governed by four plain refusals:
+      On a 100-million-parameter boat, every sloppy or stolen page shoves a useful one overboard. Every token in Ned Kelly’s diet comes from <a href="/library">The Nothing Up Library</a>—organised across five public <a href="/library">Library Wings</a>—governed by four plain refusals:
     </p>
 
     <ul>
       <li><strong>No encumbered licences.</strong> Every source carries verified, permissive, commercial-safe rights: Apache-2.0, MIT, CC-BY-4.0, CC0-1.0, ODC-BY, or open public domain. Non-commercial and no-derivatives collections (even tempting benchmarks such as Salesforce’s APIGen-MT-5k or restricted Hansard) were declined at the door. All <strong>34 official <a href="https://github.com/modelcontextprotocol" target="_blank" rel="noopener"><code>modelcontextprotocol/*</code></a> repositories</strong> were cloned and licence-checked straight from upstream.</li>
-      <li><strong>No parroting past four epochs.</strong> <a href="https://arxiv.org/abs/2305.16264" target="_blank" rel="noopener"><em>Scaling Data-Constrained Language Models</em></a> (Muennighoff et al., NeurIPS 2023) quantified what any student learns the week before exams: reading a sound text three times sharpens judgement; reading it twenty times produces a parrot. We expanded our clean MCP collection inside the <a href="/library/wings/skills">Skills Wing</a> to <strong>1.545 million documents and 2.911 billion exact tokens</strong> across twelve verified sources so that no bucket ever approaches four passes.</li>
+      <li><strong>No parroting past four epochs.</strong> <a href="https://arxiv.org/abs/2305.16264" target="_blank" rel="noopener"><em>Scaling Data-Constrained Language Models</em></a> (Muennighoff et al., NeurIPS 2023) quantified what any student learns the week before exams: reading a sound text three times sharpens judgement; reading it twenty times produces a parrot. We expanded our clean MCP collection inside the <a href="/library/skills">Skills Wing</a> to <strong>1.545 million documents and 2.911 billion exact tokens</strong> across twelve verified sources so that no bucket ever approaches four passes.</li>
       <li><strong>No leaked exam questions.</strong> Half the marvels of modern AI leaderboards vanish the moment someone checks whether the final exam fell into the study pile. Following <a href="https://arxiv.org/abs/2512.13961" target="_blank" rel="noopener">OLMo 3</a>, our 13-gram overlap and normalised-question scanner audited all <strong>1,544,906 MCP pretraining documents</strong>—plus every Stage 4 v2 pack—against all <strong>6,205 official test items</strong> in NVIDIA’s <a href="https://arxiv.org/abs/2504.18851" target="_blank" rel="noopener">When2Call</a> (NAACL 2025) and UC Berkeley’s <a href="https://gorilla.cs.berkeley.edu/leaderboard.html" target="_blank" rel="noopener">BFCL v4</a>, as well as our held-out 100-server <strong>Top-100 Real MCP</strong> suite. It quarantined <strong>293 contaminated pretraining documents</strong> (<code>0.019%</code>) and confirmed <strong>zero overlap</strong> across SFT v2, SimPO v2, and RLVR v2.</li>
       <li><strong>No silent short-context amnesia—and no surprise 4-bit shock.</strong> Auditing the Stage 2 and Stage 3 megashards proved that short replay had not been baked in, so Charter v10 streams live boosted mixes—<strong>55% Stage 2 + 30% <code>anneal-booster-4k-v1</code> + 15% Stage 1 2k replay</strong> at 4k, and <strong>50% Stage 3 + 35% <code>anneal-booster-4k-v1</code> + 15% Stage 1 2k replay</strong> at 8k—so crisp short-turn fluency never erodes while high-density STEM/code/math reasoning ramps up. Then, for the <strong>final 1 billion tokens of Stage 4</strong>—and kept continuously on through all post-training, handing Stage 4’s calm <strong>EMA weights</strong> directly into SFT v7—we adopt <a href="https://arxiv.org/abs/2503.19786" target="_blank" rel="noopener">Gemma 3’s Quantization-Aware Training (QAT)</a>, attaching simulated <code>INT4-g64</code> rounding to every linear layer <strong>and to the 16.8-million-parameter tied embedding and output head</strong> (<code>embeddings: true</code>). That table is a sixth of the whole model and prints every UUID character and JSON brace. Practising in 4-bit winter mittens means release compression costs almost nothing.</li>
     </ul>
@@ -280,25 +280,25 @@
     <!-- LIBRARY & WINGS EXPLORER -->
     <div class="aside-box gold">
       <div class="aside-title">Walk the Stacks Yourself · The Nothing Up Library &amp; Wings</div>
-      Every dataset, licence string, and SHA-256 manifest is open to public inspection in <a href="/library"><strong>The Nothing Up Library</strong></a> and its <a href="/library/wings"><strong>Five Wings Floorplan</strong></a>:
+      Every dataset, licence string, and SHA-256 manifest is open to public inspection in <a href="/library"><strong>The Nothing Up Library</strong></a> and its <a href="/library"><strong>Five Wings Floorplan</strong></a>:
       <div class="wings-grid">
-        <a class="wing-card" href="/library/wings/english">
+        <a class="wing-card" href="/library/english">
           <strong>English Wing →</strong>
           <span>Clean prose, Australian web &amp; legal texts, curated educational English.</span>
         </a>
-        <a class="wing-card" href="/library/wings/knowledge">
+        <a class="wing-card" href="/library/knowledge">
           <strong>Knowledge Wing →</strong>
           <span>Encyclopaedic reference, open textbooks, science, and long-context retrieval.</span>
         </a>
-        <a class="wing-card" href="/library/wings/skills">
+        <a class="wing-card" href="/library/skills">
           <strong>Skills Wing →</strong>
           <span>Permissive code, mathematics, OpenAPI specs, and all 12 clean MCP v2 collections.</span>
         </a>
-        <a class="wing-card" href="/library/wings/conversation">
+        <a class="wing-card" href="/library/conversation">
           <strong>Conversation Wing →</strong>
           <span>Multi-turn dialogues, instruction following, and uncluttered phrasing.</span>
         </a>
-        <a class="wing-card" href="/library/wings/character">
+        <a class="wing-card" href="/library/character">
           <strong>Character Wing →</strong>
           <span>Australian Classification Board safety, restraint, honesty, and dry Australian voice.</span>
         </a>
@@ -772,5 +772,5 @@
   </section>
 
   <footer>
-    <strong>Nothing Up · Canonical Charter Record:</strong> <code>100m · Charter v10</code> (updated 22 Dec 2026 · Operation Beat Granite: Stage 4 EMA handoff + SFT v7 (+ Precision Polish) / SimPO v6 / Dr. GRPO RLVR v5 All-9 · enforced in Postgres via <code>fleet.charter_stages</code> and <code>fleet.create_launch_row</code>, validated against <code>nothingup.kernel.spec.RunSpec</code>, live trainer receipts, and <code>nothingup charter release</code>). Jump to the <a href="#bake-off">live 5-arm Bake-Off below ↓</a>, walk the <a href="/factory/models/ned-kelly/checkpoints">Checkpoints visual journey</a>, or browse <a href="/library">The Library</a> (<a href="/library/wings">All 5 Wings</a>) and <a href="https://github.com/Nothing-up" target="_blank" rel="noopener">github.com/Nothing-up</a>.
+    <strong>Nothing Up · Canonical Charter Record:</strong> <code>100m · Charter v10</code> (updated 22 Dec 2026 · Operation Beat Granite: Stage 4 EMA handoff + SFT v7 (+ Precision Polish) / SimPO v6 / Dr. GRPO RLVR v5 All-9 · enforced in Postgres via <code>fleet.charter_stages</code> and <code>fleet.create_launch_row</code>, validated against <code>nothingup.kernel.spec.RunSpec</code>, live trainer receipts, and <code>nothingup charter release</code>). Jump to the <a href="#bake-off">live 5-arm Bake-Off below ↓</a>, walk the <a href="/factory/models/ned-kelly/checkpoints">Checkpoints visual journey</a>, or browse <a href="/library">The Library</a> (<a href="/library">All 5 Wings</a>) and <a href="https://github.com/Nothing-up" target="_blank" rel="noopener">github.com/Nothing-up</a>.
   </footer>
