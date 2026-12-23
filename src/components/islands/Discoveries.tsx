@@ -485,7 +485,7 @@ function Discoveries() {
           {starsTab === 'cards' ? (
           <>
           <section className={cardCls(false, 'panel')}>
-            <h2>The sixteen cards, card by card <span className="note">each card: its suit, its mark (what counts as lit), whether teaching it keeps (keeper, decayer, or never tested), and the best reading any Nothing Up ship has reached against Qwen3 4B's own</span></h2>
+            <h2>The sixteen cards, card by card <span className="note">each card: its suit, its mark (what counts as lit), whether teaching it keeps (keeper, decayer, or never tested), and the best reading any Nothing Up ship has reached against Qwen3 4B's own. Three of the sixteen are not shown, because our readings on them are unconfirmed</span></h2>
             <div className="scroll"><table id="discCards" className="selbooks"><thead><tr><th>card</th><th>suit</th><th>mark</th><th>keeps</th><th>best Nothing Up</th><th>Qwen 4B</th></tr></thead><tbody dangerouslySetInnerHTML={{ __html: d ? cardDeckHtml(d) : '<tr><td colspan="6" class="s">reading the deck…</td></tr>' }} /></table></div>
           </section>
           <p className="note">The behavioural clusters of Qwen3 4B's census, the cards beyond these sixteen, are under <a href={`${MB}/cards`}>Head kinds</a>.</p>
