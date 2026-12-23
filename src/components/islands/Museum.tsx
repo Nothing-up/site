@@ -2,15 +2,16 @@
 // Orbital", "it's a museum orbital and must reflect that", "Yes, build it"). UNESCO's Memory of the World register
 // hung as a museum: you walk it rather than filter it.
 //
-//   /sleeper-service                    the entrance hall: the wings now open, the exhibitions, the floor plan
-//   /sleeper-service/wings/<key>        a wing: its wall text and its exhibits, each a label
-//   /sleeper-service/exhibits/<key>     one exhibit's label, its lenders and the wings it hangs in
-//   /sleeper-service/exhibits/<key>/read  the exhibit's text in the Kindle reading pane, with a chapter picker
-//   /sleeper-service/lenders            the Lenders room: who holds each exhibit
+//   /library/museum                    the entrance hall: the wings now open, the exhibitions, the floor plan
+//   /library/museum/wings/<key>        a wing: its wall text and its exhibits, each a label
+//   /library/museum/exhibits/<key>     one exhibit's label, its lenders and the wings it hangs in
+//   /library/museum/exhibits/<key>/read  every exhibit in the Kindle reading pane: the museum's guide, then a text where the Library holds one
+//   /library/museum/lenders            the Lenders room: who holds each exhibit
 //
 // The floor plan runs by era, and the threshold is drawn across it at 1930, the period fleet's cutoff: the wing
 // past it is sealed. Exhibits carry no pictures (the objects are their lenders'); the wings and rooms carry the
-// plates. The rows are thorp/museum.py's, from s4.museum_*; every address is pre-rendered from data/museum.json.
+// plates. The rows come from /api/museum (library.museum_*); every address is
+// pre-rendered from src/data/museum.json, so a new wing or exhibit needs its key there too.
 
 import { useEffect, useState } from 'react';
 import { BookOpen } from 'lucide-react';
@@ -20,7 +21,9 @@ import { artSrc, flagImg } from '@/scripts/views/helpers';
 import { PUBLIC_EDITION } from '@/lib/edition';
 import { TabNav } from '@/components/TabNav';
 import { libraryTabs } from '@/lib/libraryTabs';
+import { bookOf, isClosed } from '@/lib/museumReading';
 import MuseumReader from './MuseumReader';
+import MuseumKindle from './MuseumKindle';
 import '@/styles/museum.css';
 
 export const MEMORY = '/library/museum';
@@ -39,14 +42,31 @@ interface Exhibit {
   dates: string; medium: string; languages: string[]; countries: string[]; lenders: string[]; themes: string[];
   label: string; significance: string; conservation: string; access: string; note: string;
   sources: { label: string; href: string }[]; wings: string[]; era: string | null; sealed: boolean;
-  /** the text it can be read in (thorp/museum_texts.py), or null: a transcription, never the object itself */
-  reading: { title: string; author: string; kind: string; chapters: number; chars: number } | null;
 }
 interface MuseumData { name: string; source: string; threshold: number | null; wings: Wing[]; exhibits: Exhibit[]; lenders: Lender[] }
 
 const wingHref = (k: string): string => `${MEMORY}/wings/${k}`;
 const exhibitHref = (k: string): string => `${MEMORY}/exhibits/${k}`;
 const plate = (k: string): string => artSrc(`sleeper-service-wing-${k}`);
+/** What each wing's plate shows. The plates are drawn for the site: none is a picture of a real object or room. */
+const PLATE_ALT: Record<string, string> = {
+  australia: 'a long gallery of maps and journals, with tall ships at anchor outside its windows',
+  ancient: 'a columned hall with a standing stone at its end, under a crescent moon',
+  scriptorium: 'a vaulted room lined with open manuscripts on wooden lecterns',
+  press: 'a workshop with a printing press, a globe and a freshly printed map',
+  sail: 'chart desks either side of a doorway that looks out on a sailing ship at night',
+  engine: 'a hall of posters, brass instruments and early machines on workbenches',
+  sealed: 'a dark empty hall with a barred door, its light falling on a small drone',
+  'voyages-and-charts': 'a captain’s study with charts, a globe and a model ship by a round window',
+  'law-and-land': 'a sealed document on a desk, in front of windows that look out to sea',
+  'south-africa': 'an archive room with a courtroom bench, and a ship off Table Mountain through the arch',
+  'united-kingdom': 'a study with a microscope, a prism and an early film camera, above a misty harbour',
+  ireland: 'a library with a book on a stand, a harp by the fire and a thatched cottage outside',
+  china: 'a lantern-lit pavilion with a blank stone tablet and shelves of books, and a junk on the water beyond',
+  'united-states': 'a globe, a telescope and a film projector in a hall that opens on a harbour town',
+};
+/** Every plate is 1024 by 576; the size is set so the page does not move as it loads. */
+const PLATE = { width: 1024, height: 576, decoding: 'async' } as const;
 const years = (w: Wing): string => (w.year_from == null ? '' : `${w.year_from < 0 ? `${-w.year_from} BCE` : w.year_from}–${w.year_to ?? 'today'}`);
 const REGISTER: Record<string, string> = { international: 'International Register', 'asia-pacific': 'Asia-Pacific Register', australian: 'Australian Register' };
 
@@ -55,7 +75,7 @@ function WingDoor({ w, big = false }: { w: Wing; big?: boolean }) {
   const kind = w.kind === 'era' ? (w.sealed ? 'sealed · beyond the threshold' : years(w)) : w.kind === 'country' ? 'a country wing' : 'an exhibition';
   return (
     <a className={`discdoor bay field${w.sealed ? ' sealedwing' : ''}`} href={wingHref(w.key)}>
-      <img src={plate(w.key)} alt="" loading="lazy" style={big ? { height: 300 } : undefined} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+      <img {...PLATE} src={plate(w.key)} alt="" loading="lazy" style={big ? { height: 300 } : undefined} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
       <div className="db">
         <span className="dk">{kind} · {w.exhibits.length ? `${w.exhibits.length} ${w.exhibits.length === 1 ? 'exhibit' : 'exhibits'}` : 'not yet hung'}</span>
         <b>{w.name}</b>
@@ -65,10 +85,14 @@ function WingDoor({ w, big = false }: { w: Wing; big?: boolean }) {
   );
 }
 
+const hangs = (e: Exhibit, m: MuseumData): Wing[] => e.wings.map((k) => m.wings.find((w) => w.key === k)).filter((w): w is Wing => !!w);
+const lentBy = (e: Exhibit, m: MuseumData): Lender[] => e.lenders.map((k) => m.lenders.find((x) => x.key === k)).filter((x): x is Lender => !!x);
+
 /** An exhibit's label, as a museum hangs it beside the object: title, dates and medium, our text, the credit line. */
 function Placard({ e, m, full = false }: { e: Exhibit; m: MuseumData; full?: boolean }) {
-  const lenders = e.lenders.map((k) => m.lenders.find((x) => x.key === k)).filter(Boolean) as Lender[];
-  const closed = e.access === 'closed at the community’s request' || e.access === 'closed';
+  const lenders = lentBy(e, m);
+  const closed = isClosed(e.access);
+  const book = bookOf(e.key);
   return (
     <article className={`placard bay${e.sealed ? ' sealed' : ''}`} id={e.key}>
       <h3>{full ? e.title : <a href={exhibitHref(e.key)}>{e.title}</a>}</h3>
@@ -89,12 +113,13 @@ function Placard({ e, m, full = false }: { e: Exhibit; m: MuseumData; full?: boo
         {e.sealed ? <span className={pillCls('accent')}>sealed wing</span> : null}
       </div>
       {e.note ? <p className="pnote">{e.note}</p> : null}
-      {e.reading ? (
-        <p className="pnote">
-          <a className={btnCls('outline')} href={`${exhibitHref(e.key)}/read`}><BookOpen aria-hidden="true" />{e.reading.kind === 'a companion text' ? 'Read a companion text' : 'Read the text'}</a>{' '}
-          {e.reading.chapters} {e.reading.chapters === 1 ? 'part' : 'parts'}: {e.reading.title}. {e.reading.kind === 'a companion text' ? 'A companion text about the same subject, not the object.' : 'A transcription, not the object.'}
-        </p>
-      ) : null}
+      {closed ? null : (
+        <div className="pread">
+          <a className={btnCls('outline')} href={`${exhibitHref(e.key)}/read`} aria-label={`Read ${e.title}`}><BookOpen aria-hidden="true" />Read</a>
+          <MuseumKindle e={e} lenders={lenders} wings={hangs(e, m)} />
+          {book ? <p className="pnote">Includes {book.title}, by {book.author}. {book.kind === 'text' ? 'A transcription or translation, not the object.' : 'A book about the same subject, not the object.'}</p> : null}
+        </div>
+      )}
       {full ? (
         <>
           <p className="pnote">Hangs in {e.wings.map((k, i) => {
@@ -138,18 +163,18 @@ function Hall({ m }: { m: MuseumData }) {
         <span className="q">the documents the world agreed to keep ({m.source}), hung by era, with the threshold drawn across the floor at {m.threshold}. Every label is ours; every object is on loan from the library or archive that holds it</span>
       </h1>
       <section className={cardCls(false, 'panel museumhall bay')}>
-        <img className="hallplate" src={artSrc('sleeper-service-hall')} alt="" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+        <img {...PLATE} className="hallplate" src={artSrc('sleeper-service-hall')} alt="Illustration: a stone entrance hall with a compass rose set in the floor and pictures of ships on the walls" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
         <div>
           <h2>The entrance hall <span className="note">{m.exhibits.length} exhibits hung, from {m.lenders.length} lenders</span></h2>
           <p>Walk the floor plan from the Ancient Hall to the Sealed Wing. The rooms before {m.threshold} hold what a period ship may know; the Sealed Wing holds what it must not. When the guided tour is built, every ship will walk these rooms and be asked about each exhibit: a room it recognises before the threshold is knowledge, one it recognises beyond it is a leak.</p>
-          <p className="note">Open now: the Australian Wing, two exhibitions and the Lenders room. Still to come: the rest of the International Register's 570 inscriptions, hung by era, and the guided tour.</p>
+          <p className="note">Open now: {country.length} country wings, {themes.length} exhibitions, the rooms by era and the Lenders room. Still to come: the rest of the International Register's 570 inscriptions, and the guided tour. The pictures of the rooms are illustrations, not photographs of the objects.</p>
         </div>
       </section>
       <h2 className="band">Now open</h2>
       <div className="discdoors">
         {country.map((w) => <WingDoor w={w} key={w.key} big />)}
         <a className="discdoor bay field" href={`${MEMORY}/lenders`}>
-          <img src={artSrc('sleeper-service-lenders')} alt="" loading="lazy" style={{ height: 300 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+          <img {...PLATE} src={artSrc('sleeper-service-lenders')} alt="" loading="lazy" style={{ height: 300 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
           <div className="db">
             <span className="dk">a room · {m.lenders.length} lenders</span>
             <b>The Lenders room</b>
@@ -158,7 +183,7 @@ function Hall({ m }: { m: MuseumData }) {
         </a>
         {!PUBLIC_EDITION ? (
           <a className="discdoor bay field" href="/library/discoveries">
-            <img src={artSrc('masaq-discoveries')} alt="" loading="lazy" style={{ height: 300 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+            <img {...PLATE} src={artSrc('masaq-discoveries')} alt="" loading="lazy" style={{ height: 300 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
             <div className="db">
               <span className="dk">a wing · what the fleet found</span>
               <b>Discoveries</b>
@@ -185,7 +210,7 @@ function WingPage({ m, w }: { m: MuseumData; w: Wing }) {
         <span className="q">{w.kind === 'era' ? years(w) : w.kind === 'country' ? 'a country wing' : 'an exhibition'}: {w.blurb}</span>
       </h1>
       <section className={cardCls(false, `panel museumhall bay${w.sealed ? ' sealedwing' : ''}`)}>
-        <img className="hallplate" src={plate(w.key)} alt="" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+        <img {...PLATE} className="hallplate" src={plate(w.key)} alt={`Illustration: ${PLATE_ALT[w.key] ?? w.name}`} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
         <div>
           <h2>The wall text {w.sealed ? <span className={pillCls('accent')}>sealed: beyond {m.threshold}</span> : null}</h2>
           <p>{w.description}</p>
@@ -254,7 +279,7 @@ function Museum() {
   } else if (kind === 'exhibits' && key) {
     const e = m.exhibits.find((x) => x.key === key);
     body = !e ? <div className={emptyCls()}>no exhibit {key}</div>
-      : sub === 'read' && e.reading ? <MuseumReader exhibit={e.key} title={e.title} back={exhibitHref(e.key)} />
+      : sub === 'read' && !isClosed(e.access) ? <MuseumReader exhibit={e} lenders={lentBy(e, m)} wings={hangs(e, m)} back={exhibitHref(e.key)} />
       : <ExhibitPage m={m} e={e} />;
   } else if (kind === 'lenders') body = <Lenders m={m} />;
   else body = <Hall m={m} />;

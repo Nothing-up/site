@@ -3,13 +3,28 @@
 // this is two honest steps: the visitor downloads the file, then their own mail app opens addressed to their
 // Kindle and they attach it. Amazon's own Send to Kindle page is offered beside it for anyone who would rather
 // drop the file there. The Kindle address stays in this browser, and only if the visitor asks for that.
+//
+// 23 December: the file is the book unless another is given (`file`): a museum exhibit made into an epub in the page.
 
 import { useEffect, useState } from 'react';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { btnCls, checkCls, fieldCls } from '@/lib/ui';
+import '@/styles/first-cards.css';
 import { BOOK, SEND_TO_KINDLE, kindleAddress, megabytes, rememberKindle } from '@/lib/firstCards';
 
-export default function KindleDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
+export interface KindleFile {
+  title: string; href: string; downloadName: string; bytes: number;
+  /** what is in it, said under the title */
+  what?: string;
+  /** something the visitor should know before they send it */
+  warning?: string;
+}
+const THE_BOOK: KindleFile = { title: `${BOOK.title} (${BOOK.version})`, href: BOOK.file, downloadName: BOOK.downloadName, bytes: BOOK.bytes };
+/** "4.5 MB", or "8 KB" for a file too small to round to a tenth of a megabyte. */
+const size = (bytes: number): string => (bytes < 100_000 ? `${Math.max(1, Math.round(bytes / 1000))} KB` : megabytes(bytes));
+
+export default function KindleDialog({ open, onOpenChange, file }: { open: boolean; onOpenChange: (open: boolean) => void; file?: KindleFile }) {
+  const f = file ?? THE_BOOK;
   const [address, setAddress] = useState('');
   const [keep, setKeep] = useState(false);
   const [downloaded, setDownloaded] = useState(false);
@@ -23,7 +38,7 @@ export default function KindleDialog({ open, onOpenChange }: { open: boolean; on
   }, [open]);
 
   const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address.trim());
-  const mailto = `mailto:${encodeURIComponent(address.trim())}?subject=${encodeURIComponent(`${BOOK.title} (${BOOK.version})`)}`;
+  const mailto = `mailto:${encodeURIComponent(address.trim())}?subject=${encodeURIComponent(f.title)}`;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -31,15 +46,17 @@ export default function KindleDialog({ open, onOpenChange }: { open: boolean; on
         <DialogHeader>
           <DialogTitle>Send it to your Kindle</DialogTitle>
           <DialogDescription>
-            A web page cannot attach a file to an email, so this takes two steps. The book goes from your own email to your own Kindle; this site sends nothing and keeps nothing.
+            A web page cannot attach a file to an email, so this takes two steps. {file ? 'The file' : 'The book'} goes from your own email to your own Kindle; this site sends nothing and keeps nothing.
           </DialogDescription>
         </DialogHeader>
+        {file ? <p className="kindlenote"><b>{f.title}</b>{f.what ? `: ${f.what}` : ''}</p> : null}
+        {f.warning ? <p className="kindlenote" role="status">{f.warning}</p> : null}
 
         <ol className="kindlesteps">
           <li>
-            <b>Download the book.</b>
-            <a className={btnCls(downloaded ? 'outline' : 'default', 'mt-1')} href={BOOK.file} download={BOOK.downloadName} onClick={() => setDownloaded(true)}>
-              {downloaded ? 'Downloaded' : `Download the epub (${megabytes(BOOK.bytes)})`}
+            <b>Download {file ? 'the file' : 'the book'}.</b>
+            <a className={btnCls(downloaded ? 'outline' : 'default', 'mt-1')} href={f.href} download={f.downloadName} onClick={() => setDownloaded(true)}>
+              {downloaded ? 'Downloaded' : `Download the epub (${size(f.bytes)})`}
             </a>
           </li>
           <li>

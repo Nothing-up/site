@@ -270,7 +270,7 @@ export const DESTINATIONS: Dest[] = [
     group: 'Countries & Labs', label: name, href: `/countries/${cc}/labs`, note: 'its labs, research and models', keywords: `${cc} country labs research models`, key: cc, searchOnly: true,
   })),
 
-  { group: 'The Library', label: 'The Museum', href: '/library/museum', note: 'UNESCO Memory of the World exhibits, nine wings and the Lenders room', keywords: 'museum sleeper service hall exhibits archive library' },
+  { group: 'The Library', label: 'The Museum', href: '/library/museum', note: 'UNESCO Memory of the World exhibits, fourteen wings and the Lenders room', keywords: 'museum sleeper service hall exhibits archive library' },
   { group: 'The Library', label: 'The Lenders room', href: '/library/museum/lenders', note: 'the national and state archives that lent to the museum', keywords: 'lenders archives nla slq slnsw museum sleeper service library' },
   ...MUSEUM_WINGS.map(([key, name]) => ({
     group: 'The Library',

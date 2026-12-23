@@ -1,0 +1,37 @@
+{
+  "endeavour-journal": {
+    "id": "pg8106",
+    "title": "Captain Cook's Journal During His First Voyage Round the World",
+    "author": "James Cook, edited by W. J. L. Wharton",
+    "kind": "text",
+    "about": "This is Wharton's printed edition of 1893, which calls itself a literal transcription of the original manuscripts."
+  },
+  "dentrecasteaux-archives": {
+    "id": "pg4222",
+    "title": "Laperouse",
+    "author": "Ernest Scott",
+    "kind": "companion",
+    "about": "This is a life of the navigator whom d'Entrecasteaux's expedition was sent to find, not a paper from the archives."
+  },
+  "convict-records": {
+    "id": "pg3534",
+    "title": "A Complete Account of the Settlement at Port Jackson",
+    "author": "Watkin Tench",
+    "kind": "companion",
+    "about": "This is not one of the convict records. It is a first-hand account by an author who sailed with the first fleet and lived at Port Jackson from 1788 to 1791."
+  },
+  "darwin-documentary-heritage": {
+    "id": "pg2010",
+    "title": "The Autobiography of Charles Darwin",
+    "author": "Charles Darwin, edited by Francis Darwin",
+    "kind": "companion",
+    "about": "This is Darwin's own sketch of his life, begun in 1876, in the version his son printed in The Life and Letters of Charles Darwin."
+  },
+  "wizard-of-oz-1939": {
+    "id": "pg55",
+    "title": "The Wonderful Wizard of Oz",
+    "author": "L. Frank Baum",
+    "kind": "companion",
+    "about": "This is the book the film was made from, not the film's script."
+  }
+}

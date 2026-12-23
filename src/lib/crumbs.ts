@@ -529,7 +529,7 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
     if (b === 'wings' && c) add(MUSEUM.wings[c as keyof typeof MUSEUM.wings] || labelOf(c), `/library/museum/wings/${c}`);
     else if (b === 'exhibits' && c) {
       add(MUSEUM.exhibits[c as keyof typeof MUSEUM.exhibits] || labelOf(c), `/library/museum/exhibits/${c}`);
-      if (d === 'read') add('The text', `/library/museum/exhibits/${c}/read`);
+      if (d === 'read') add('Read', `/library/museum/exhibits/${c}/read`);
     } else if (b === 'lenders') add('The Lenders room', '/library/museum/lenders');
     return out;
   }
@@ -603,7 +603,7 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
       if (c === 'wings' && d) add(MUSEUM.wings[d as keyof typeof MUSEUM.wings] || labelOf(d), `/library/museum/wings/${d}`);
       else if (c === 'exhibits' && d) {
         add(MUSEUM.exhibits[d as keyof typeof MUSEUM.exhibits] || labelOf(d), `/library/museum/exhibits/${d}`);
-        if (parts[4] === 'read') add('The text', `/library/museum/exhibits/${d}/read`);
+        if (parts[4] === 'read') add('Read', `/library/museum/exhibits/${d}/read`);
       } else if (c === 'lenders') add('The Lenders room', '/library/museum/lenders');
       return out;
     }

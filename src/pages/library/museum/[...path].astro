@@ -1,5 +1,5 @@
 ---
-// Museum sub-routes under /library/museum: every wing, every exhibit, text readings, and the Lenders room.
+// Museum sub-routes under /library/museum: every wing, every exhibit, every exhibit's reading, and the Lenders room.
 import Layout from '../../../layouts/Layout.astro';
 import Museum from '../../../components/islands/Museum';
 import museum from '../../../data/museum.json';
@@ -8,7 +8,7 @@ export function getStaticPaths() {
   const paths = ['lenders', 'wings',
     ...Object.keys(museum.wings).map((k) => `wings/${k}`),
     ...Object.keys(museum.exhibits).map((k) => `exhibits/${k}`),
-    ...Object.keys((museum as { readings?: Record<string, string> }).readings ?? {}).map((k) => `exhibits/${k}/read`)];
+    ...Object.keys(museum.exhibits).map((k) => `exhibits/${k}/read`)];
   return paths.map((path) => ({ params: { path } }));
 }
 ---

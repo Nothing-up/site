@@ -4,7 +4,7 @@
 /* Sleeper Service, the museum Orbital (components/islands/Museum.tsx): wall text beside a plate, exhibit labels as a
    museum hangs them, and the floor plan with the threshold drawn across it */
 .museumhall { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px; align-items: start; }
-.museumhall .hallplate { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-md); }
+.museumhall .hallplate { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-md); }
 .museumhall p { font-size: var(--fs-sm); line-height: 1.55; margin: 6px 0 0; }
 @media (max-width: 760px) { .museumhall { grid-template-columns: 1fr; } }
 .placards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; margin: 14px 0 18px; }
@@ -62,3 +62,16 @@
 .lenders p.note { color: var(--muted); font-style: italic; }
 .lenders { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
 .lenders .flag { height: 14px; vertical-align: -2px; }
+
+/* read it here or send it to a Kindle (23 December) */
+.pread { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 4px; }
+.pread .pnote { flex-basis: 100%; margin: 0; }
+/* the reader keeps to the page's width on a phone: a long chapter title shortens in the picker, it does not widen the pane */
+#museumreader { grid-template-columns: minmax(0, 1fr); }
+#museumreader .readingpane:not(.expanded) { width: 100%; box-sizing: border-box; }
+#museumreader .readwhere { overflow: hidden; }
+#museumreader .readwhere button { justify-content: space-between; }
+#museumreader .readwhere button > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* the full page has to lie over the site's header: the page body is a layer of its own (its view-transition name makes
+   it one), so the pane's own z-index cannot lift it past the header; lift the body while the pane is open */
+#pagebody:has(#museumreader .readingpane.expanded) { position: relative; z-index: 30; }
