@@ -1,0 +1,42 @@
+/* The landing of /countries (components/labs/CountriesExplore.tsx) */
+.cexplore { display: flex; flex-direction: column; gap: 40px; margin-top: 22px; }
+.cxhead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 12px; }
+.cexplore .cxhead h2 { margin: 0; font-family: var(--display); font-size: var(--fs-xl); font-weight: var(--fw-medium); color: var(--text); text-transform: none; letter-spacing: 0; }
+.cxhead a { padding: 4px 0; color: var(--accent); font-size: var(--fs-sm); text-decoration: none; }
+.cxhead a:hover, .cxhead a:focus-visible { text-decoration: underline; }
+.cxabout { margin: -6px 0 12px; max-width: 68ch; color: var(--muted); font-size: var(--fs-sm); }
+.cxknown, .cxfurther { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.cxknown { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cxfurther { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cxknown li, .cxfurther li { display: flex; min-width: 0; margin: 0; }
+.cxlab { display: flex; flex: 1; flex-direction: column; min-width: 0; overflow: hidden; background: var(--raise); border-radius: var(--r-sm); color: var(--text); text-decoration: none; }
+.cxlabart { display: block; width: 100%; height: 104px; object-fit: cover; object-position: 50% 40%; }
+.cxlabbody { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 11px 13px 13px; }
+.cxlabbody b { font-family: var(--display); font-size: var(--fs-xl); font-weight: var(--fw-medium); line-height: 1.15; }
+.cxlabby { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: var(--fs-xs); }
+.cxlabby .flag { width: 18px; height: 12px; flex: none; }
+.cxlabline { font-size: var(--fs-sm); line-height: 1.4; }
+.cxlab:hover b, .cxlab:focus-visible b, .cxdoor:hover b, .cxdoor:focus-visible b { color: var(--accent); }
+.cxmap { margin-bottom: 14px; }
+.cxmapwait { min-height: 560px; }
+.cxdoor { display: flex; flex: 1; flex-direction: column; gap: 5px; padding: 13px 14px; background: var(--raise); border-radius: var(--r-sm); color: var(--text); text-decoration: none; }
+.cxdoor b { font-family: var(--display); font-size: var(--fs-lg); font-weight: var(--fw-medium); }
+.cxdoor span { color: var(--muted); font-size: var(--fs-sm); line-height: 1.4; }
+.cxkinds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; margin: 0; }
+.cxkinds dt { margin-bottom: 8px; font-size: var(--fs-sm); }
+.cxkinds dt a { color: var(--text); font-family: var(--display); font-size: var(--fs-lg); text-decoration: none; }
+.cxkinds dt a:hover, .cxkinds dt a:focus-visible { color: var(--accent); }
+.cxkinds dt span { color: var(--muted); font-size: var(--fs-xs); }
+.cxkinds dd { display: flex; flex-wrap: wrap; gap: 7px; margin: 0; }
+.cxkinds .labchip { padding: 5px 11px; }
+@media (max-width: 1000px) {
+  .cxknown, .cxfurther { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .cexplore { gap: 32px; }
+  .cxknown, .cxfurther, .cxkinds { grid-template-columns: minmax(0, 1fr); }
+  .cxlab { flex-direction: row; }
+  .cxlabart { width: 96px; height: auto; min-height: 92px; }
+  .cxlabbody { flex: 1; }
+  .cxmapwait { min-height: 360px; }
+}

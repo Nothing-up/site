@@ -61,9 +61,10 @@ const DEMITON_MENU: MenuItem[] = [
 
 // Plain-English top-level switcher for Countries, Open source, Market, and Sleeper Service
 const COUNTRIES_MENU: MenuItem[] = [
-  { label: 'Countries & Labs', href: '/countries', note: 'economic blocs, countries and labs', group: 'Global AI' },
+  { label: 'Countries & Labs', href: '/countries', note: 'who is building AI, and where', group: 'Global AI' },
   { label: 'All countries', href: '/countries/directory', note: 'country directory and world map' },
   { label: 'All labs', href: '/countries/labs', note: 'filterable AI lab directory' },
+  { label: 'Alliances', href: '/countries/alliances', note: 'forums, unions, trade agreements and pacts' },
   { label: 'Open source', href: '/open-source', note: 'independent, cross-border open-source collectives' },
   { label: 'Compute market', href: '/market', note: 'language-model market, chips and models', group: 'Market & compute' },
   { label: 'Compute partners', href: '/partners/compute', note: 'Australian sovereign data centres & Cohort 1 GPU pool' },
@@ -432,6 +433,10 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
     }
     if (x === 'labs') {
       out.push(COUNTRIES, { label: 'Labs', href: '/countries/labs' });
+      return out;
+    }
+    if (x === 'alliances') {
+      out.push(COUNTRIES, { label: 'Alliances', href: '/countries/alliances' });
       return out;
     }
     if (x === 'calendar') {

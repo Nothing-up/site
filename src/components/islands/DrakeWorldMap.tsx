@@ -42,8 +42,8 @@ type MapMode = 'labs' | 'armies' | 'treasury' | 'openness';
 
 const MODES: { key: MapMode; label: string; hint: string }[] = [
   { key: 'labs', label: 'AI Labs', hint: 'AI labs & research institutions' },
-  { key: 'armies', label: 'Armies (GW)', hint: 'datacentre compute power' },
-  { key: 'treasury', label: 'Treasury ($)', hint: 'disclosed lab capital' },
+  { key: 'armies', label: 'Data centres (GW)', hint: 'datacentre compute power' },
+  { key: 'treasury', label: 'Funding ($)', hint: 'disclosed lab capital' },
   { key: 'openness', label: 'Openness', hint: 'open vs closed weights' },
 ];
 

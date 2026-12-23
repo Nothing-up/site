@@ -12,6 +12,7 @@ import { useApi, useRoute } from '@/lib/useApi';
 import { cardCls, crumbCls, emptyCls } from '@/lib/ui';
 import { TabNav } from '../TabNav';
 import { useReach, type GroupingKind } from '@/lib/reach';
+import { memberCount } from '@/lib/countriesExplore';
 import '@/styles/forum.css';
 import { ApecLatest, ApecMeetings } from './ApecWeek';
 import ForumMeetings, { ForumLatest, hasMeetings } from './ForumMeetings';
@@ -184,7 +185,7 @@ function ForumPage() {
     return (
       <div className="section active" id="forum">
         <h1>
-          <a className={crumbCls('back')} href="/countries">← Countries</a>{' '}
+          <a className={crumbCls('back')} href="/countries/alliances">← Alliances</a>{' '}
           Forums &amp; blocs{' '}
           <span className="q">economic groupings, one page each: overview and AI trade — chips, models, data centres and energy</span>
         </h1>
@@ -196,7 +197,7 @@ function ForumPage() {
               <div className="forumideabody">
                 <h2>{g.name}</h2>
                 <p>{g.about}</p>
-                <span className="s">{g.key === 'unaligned' ? 'Israel and Open source' : `${g.members.length} countries`} · open →</span>
+                <span className="s">{g.key === 'unaligned' ? 'Open source, and countries in no bloc' : memberCount(g.key, g.members.length)} · open →</span>
               </div>
             </a></Tip>
           ))}
@@ -260,7 +261,7 @@ function ForumPage() {
   return (
     <div className="section active" id="forum">
       <h1>
-        <a className={crumbCls('back')} href="/countries">← Countries</a>{' '}
+        <a className={crumbCls('back')} href="/countries/alliances">← Alliances</a>{' '}
         {current?.name}{' '}
         <span className="q">{current?.full}</span>
       </h1>

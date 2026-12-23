@@ -3,7 +3,8 @@
 // another sub tab with cards representing the size"; 16 November, "this page should just be the country
 // factions and then the research and models should be accessible through the factions page or else by cmd k").
 // One island, the Reach's views under /masaq:
-//   /orbitals/masaq        the economic groupings: one flip card each, biggest first, the members on the back
+//   /countries             Explore: labs people know, the map, the ways further in (labs/CountriesExplore.tsx)
+//   /countries/alliances   the economic groupings: one flip card each, biggest first, the members on the back
 //                          as doors to the country's own page, which carries its Labs, Research and Models tabs.
 //   (the Information Network was this island's second tab until 21 November; it is its own place at
 //   /orbitals/network now, and the Reach has no tab row of its own)
@@ -54,6 +55,8 @@ const ReachCalendar = lazy(() => import('./ReachCalendar'));
 const DrakeWorldMap = lazy(() => import('./DrakeWorldMap'));
 import type { components } from '@/types/publicApi';
 import { go as goPage } from '@/lib/go';
+import CountriesExplore from '../labs/CountriesExplore';
+import { byLabCount, COUNTRY_ALIASES, DUPLICATE_HOUSES, LAB_ALIASES, memberCount, searchRows, TOPICS } from '@/lib/countriesExplore';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
 import { Modal, ModalClose } from '@/components/ui/modal';
 
@@ -110,10 +113,11 @@ function Labs() {
     || (isAlias && sub[0] === 'ships');
   const researchView = (isCountrySpace || isAlias) && sub[0] === 'research';
   const embeddingsView = isCountrySpace && ((sub[0] === 'models' && sub[1] === 'embeddings') || sub[0] === 'embeddings');
-  const RESERVED = ['models', 'labs', 'directory', 'countries', 'factions', 'hub', 'embeddings', 'research', 'discoveries', 'vendors', 'calendar', 'forum'];
+  const RESERVED = ['models', 'labs', 'directory', 'countries', 'factions', 'hub', 'embeddings', 'research', 'discoveries', 'vendors', 'calendar', 'forum', 'alliances'];
   const calendarView = isCountrySpace && sub[0] === 'calendar' && sub.length === 1;
   const factionsTab = isCountrySpace && (sub[0] === 'directory' || sub[0] === 'factions' || sub[0] === 'countries') && sub.length === 1;
   const labsTab = isCountrySpace && sub[0] === 'labs' && sub.length === 1;
+  const alliancesTab = isCountrySpace && sub[0] === 'alliances' && sub.length === 1;
   const hubView = (inHub && hubSub.length === 0) || (isCountrySpace && sub[0] === 'hub' && sub.length === 1);
   const CVIEWS = ['labs', 'icons', 'research', 'models', 'legal', 'vendors'];
   const cc = isCountrySpace && sub[0] && !RESERVED.includes(sub[0]) && /^[a-z]{2}$/.test(sub[0]) ? sub[0] : '';
@@ -143,6 +147,12 @@ function Labs() {
     window.addEventListener('hashchange', read);
     return () => window.removeEventListener('hashchange', read);
   }, []);
+  // the hand of cards was the landing until 23 December: an old /countries#unions opens its tab
+  useEffect(() => {
+    if (!isCountrySpace || sub.length) return;
+    const h = location.hash.slice(1);
+    if (KINDS.some((k) => k.hash === h)) location.replace(`/countries/alliances#${h}`);
+  }, [path]);  // eslint-disable-line react-hooks/exhaustive-deps
   const setReachKind = (k: GroupingKind): void => {
     setReachKindState(k);
     setActiveBlocKey('');
@@ -227,7 +237,7 @@ function Labs() {
   const MARKET = R.faction_market;
 
   const houses = [...(data?.houses || [])].map((h) => (MARKET.funding[h.key] ? { ...h, funding: MARKET.funding[h.key] } : h));
-  for (const h of extraHouses(R.faction_registry.factions, MARKET)) if (!houses.some((x) => x.key === h.key)) houses.push(h);
+  for (const h of extraHouses(R.faction_registry.factions, MARKET)) if (!DUPLICATE_HOUSES.has(h.key) && !houses.some((x) => x.key === h.key)) houses.push(h);
   // The Hub is its own orbital (16 November): its houses do not appear as a faction card here.
   const viewHouses = houses.filter((h) => h.country !== 'hub' && (researchView ? h.category === 'research' : h.category === 'lab'));
   const shown = viewHouses.filter(
@@ -254,7 +264,7 @@ function Labs() {
       (h.category === 'research' ? g.research : g.labs).push(h);
       g.rank = Math.min(g.rank, h.category === 'research' ? 5000 + h.rank : h.rank);
     }
-    return [...m.values()].sort((a, b) => a.rank - b.rank);
+    return [...m.values()].sort(byLabCount);
   })();
   // every faction's card shows: the "interested in" picker that filtered them was removed (21 November, Justin:
   // "this page remove the \"interested in\" section")
@@ -286,7 +296,7 @@ function Labs() {
   ]; // every grouping keeps its card, its plate and its page, whether or not one of the Reach's factions is in it
   const kindSections = groupingSections.filter((s) => s.kind === reachKind);
   const kindInfo = KINDS.find((k) => k.key === reachKind) || KINDS[0];
-  const blocsTab = labsLanding && !factionsTab && !labsTab && !calendarView;
+  const exploreTab = labsLanding && !factionsTab && !labsTab && !calendarView && !alliancesTab;
   const defaultBlocKey = reachKind === 'forum' && kindSections.some((s) => s.key === 'apec')
     ? 'apec'
     : kindSections[0]?.key || '';
@@ -298,16 +308,16 @@ function Labs() {
   // Quick-jump filter across countries, labs, and blocs on the landing view
   const qNorm = jumpQuery.trim().toLowerCase();
   const allLabs = houses.filter((h) => h.country !== 'hub' && h.category === 'lab').sort((a, b) => a.rank - b.rank);
-  const jumpCountries = qNorm
-    ? groups.filter((g) => g.name.toLowerCase().includes(qNorm) || g.country.toLowerCase() === qNorm || (COUNTRY_SHORT[g.country] || '').toLowerCase().includes(qNorm))
-    : [];
-  const jumpLabs = qNorm
-    ? allLabs.filter((h) => h.name.toLowerCase().includes(qNorm) || h.short.toLowerCase().includes(qNorm) || h.country_name.toLowerCase().includes(qNorm) || h.focus.toLowerCase().includes(qNorm) || h.flagship.some((f) => f.toLowerCase().includes(qNorm)))
-    : [];
-  const jumpBlocs = qNorm
-    ? groupingSections.filter((s) => s.name.toLowerCase().includes(qNorm) || s.full.toLowerCase().includes(qNorm) || s.key.toLowerCase().includes(qNorm))
-    : [];
-  const hasJumpMatches = jumpCountries.length > 0 || jumpLabs.length > 0 || jumpBlocs.length > 0;
+  const jumpCountries = searchRows(groups, qNorm, (g) => [g.country, g.name, COUNTRY_SHORT[g.country], ...(COUNTRY_ALIASES[g.country] || [])]);
+  // every house answers the search, the open-source groups and research institutions too, the labs first
+  const jumpLabs = searchRows(
+    [...allLabs, ...houses.filter((h) => h.country === 'hub' || h.category !== 'lab').sort((a, b) => a.rank - b.rank)],
+    qNorm,
+    (h) => [h.short, h.name, h.focus, ...h.flagship, ...(LAB_ALIASES[h.key] || [])],
+  );
+  const jumpBlocs = searchRows(groupingSections, qNorm, (g) => [g.name, g.full, g.key]);
+  const jumpTopics = searchRows(TOPICS, qNorm, (t) => [t.label, ...t.words]);
+  const hasJumpMatches = jumpCountries.length > 0 || jumpLabs.length > 0 || jumpBlocs.length > 0 || jumpTopics.length > 0;
   const groupingKeys = new Set(GROUPINGS.alliances.map((a) => a.key));
   // the ladder keys EleutherAI's models `eleuther`; its house is `eleutherai`
   const labCountry: Record<string, string> = { ...Object.fromEntries(houses.map((h) => [h.key, h.country])), eleuther: houses.find((h) => h.key === 'eleutherai')?.country || '' };
@@ -336,6 +346,37 @@ function Labs() {
   const panelGroup = panel ? groups.find((g) => g.country === panel.country) || null : null;
   const panelHouses = panelGroup ? [...panelGroup.labs, ...panelGroup.research] : [];
 
+  const worldMap = (
+    <Suspense fallback={<div className="cxmapwait" aria-hidden="true" />}><DrakeWorldMap
+      countries={groups.map((g) => {
+        const sorted = [...g.labs].sort((a, b) => a.rank - b.rank);
+        const facet = R.country_ai.countries[g.country];
+        const lean = leanOf(g.country);
+        const fundingB = [...g.labs, ...g.research].reduce(
+          (acc, h) => acc + parseFundingBillions(h.funding?.rounds),
+          0,
+        );
+        return {
+          country: g.country,
+          name: g.name,
+          labsCount: g.labs.length,
+          researchCount: g.research.length,
+          topLabs: sorted.slice(0, 3).map((h) => h.short),
+          labs: sorted.map((h) => ({
+            key: h.key,
+            short: h.short,
+            href: houseHref(h),
+            external: h.external,
+          })),
+          dcGw: facet?.dc_gw ?? 0,
+          fundingB,
+          openness: lean?.openness ?? '',
+          chips: facet?.chips ?? '',
+        };
+      })}
+    /></Suspense>
+  );
+
   return (
     <div {...sectionProps('labs')}>
       <SectionNav />
@@ -361,10 +402,12 @@ function Labs() {
                   : calendarView
                     ? 'Global bloc summits and major AI conferences by date: upcoming first, then past'
                     : factionsTab
-                      ? 'Every tracked country, biggest first — explore the world chart or jump straight into any lab'
+                      ? 'Every country we follow, most labs first. Pick one on the map or from the list'
                       : labsTab
-                        ? 'Every tracked AI lab, filterable by purpose or country — one click straight to its page'
-                        : 'Economic groupings as a hand of cards, with the selected bloc’s countries and labs open below — or jump straight to any country or lab'}
+                        ? 'Every AI lab we follow. Narrow the list by purpose or country'
+                        : alliancesTab
+                          ? 'The forums, unions, trade agreements and alliances countries belong to, and the labs inside each'
+                          : 'Who is building AI, and where. Start with a name you know, or pick a country'}
         </span>
         </>)}
       </h1>
@@ -444,8 +487,8 @@ function Labs() {
                     value={jumpQuery}
                     onChange={(e) => setJumpQuery(e.target.value)}
                     onKeyDown={(e) => { if (e.key === 'Escape') setJumpQuery(''); }}
-                    placeholder="Jump to a country, lab, or bloc (e.g. France, Mistral, DeepSeek, EU)…"
-                    aria-label="Jump to a country, lab, or bloc"
+                    placeholder="Search a country, lab or product: France, ChatGPT, DeepSeek…"
+                    aria-label="Search countries, labs and products"
                   />
                   {jumpQuery ? (
                     <button type="button" className="reachjumpclear" onClick={() => { setJumpQuery(''); jumpInput.current?.focus(); }} aria-label="Clear search">
@@ -456,7 +499,7 @@ function Labs() {
                 {qNorm ? (
                   <div className="reachjumpresults bay fine" role="region" aria-label="Quick-jump results">
                     {!hasJumpMatches ? (
-                      <p className="reachjumpempty">No country, lab, or bloc matches “{jumpQuery.trim()}”.</p>
+                      <p className="reachjumpempty">Nothing matches “{jumpQuery.trim()}”. Try a country, a lab, or a product such as ChatGPT.</p>
                     ) : (
                       <>
                         {jumpCountries.length ? (
@@ -471,7 +514,7 @@ function Labs() {
                         ) : null}
                         {jumpLabs.length ? (
                           <div className="reachjumpgroup">
-                            <div className="reachjumplabel">Labs · {jumpLabs.length}</div>
+                            <div className="reachjumplabel">Labs and groups · {jumpLabs.length}</div>
                             <div className="reachjumplablist">
                               {jumpLabs.slice(0, 12).map((h) => (
                                 <a
@@ -482,8 +525,20 @@ function Labs() {
                                 >
                                   <img className="flag" src={`/flags/${encodeURIComponent(h.country)}.svg`} alt="" loading="lazy" />
                                   <b>{h.short}</b>
-                                  <span className="reachjumpmeta">{COUNTRY_SHORT[h.country] || h.country_name}{h.focus ? ` · ${h.focus}` : ''}</span>
+                                  <span className="reachjumpmeta">{h.country === 'hub' ? 'Open source' : COUNTRY_SHORT[h.country] || h.country_name}{h.focus ? ` · ${h.focus}` : ''}</span>
                                   <span className="reachjumparrow">{h.external ? '↗' : '→'}</span>
+                                </a>
+                              ))}
+                            </div>
+                          </div>
+                        ) : null}
+                        {jumpTopics.length ? (
+                          <div className="reachjumpgroup">
+                            <div className="reachjumplabel">Topics · {jumpTopics.length}</div>
+                            <div className="reachjumplablist">
+                              {jumpTopics.map((t) => (
+                                <a key={t.href} className="reachjumplab" href={t.href}>
+                                  <b>{t.label}</b><span className="reachjumpmeta">{t.note}</span><span className="reachjumparrow">→</span>
                                 </a>
                               ))}
                             </div>
@@ -491,7 +546,7 @@ function Labs() {
                         ) : null}
                         {jumpBlocs.length ? (
                           <div className="reachjumpgroup">
-                            <div className="reachjumplabel">Blocs · {jumpBlocs.length}</div>
+                            <div className="reachjumplabel">Alliances and forums · {jumpBlocs.length}</div>
                             <div className="reachjumpblocs">
                               {jumpBlocs.map((s) => (
                                 <a key={s.key} className="labchip" href={`/countries/forum/${encodeURIComponent(s.key)}`}>
@@ -512,43 +567,17 @@ function Labs() {
                 id="reachnav"
                 ariaLabel="Countries and Labs views"
                 items={[
-                  { key: 'blocs', label: 'Blocs', href: '/countries', active: blocsTab },
+                  { key: 'explore', label: 'Explore', href: '/countries', active: exploreTab },
                   { key: 'countries', label: `Countries · ${groups.length}`, href: '/countries/directory', active: factionsTab },
                   { key: 'labs', label: `Labs · ${allLabs.length}`, href: '/countries/labs', active: labsTab },
+                  { key: 'alliances', label: 'Alliances', href: '/countries/alliances', active: alliancesTab },
                   { key: 'calendar', label: 'Calendar', href: '/countries/calendar', active: calendarView },
                 ]}
               />
 
               {calendarView ? <Suspense fallback={<div className="lull"><i className="rose" aria-hidden="true" /><b>Opening the calendar</b></div>}><ReachCalendar /></Suspense> : factionsTab ? (
                 <section className="countrydirwrap" aria-label="All countries">
-                  <Suspense fallback={null}><DrakeWorldMap
-                    countries={groups.map((g) => {
-                      const sorted = [...g.labs].sort((a, b) => a.rank - b.rank);
-                      const facet = R.country_ai.countries[g.country];
-                      const lean = leanOf(g.country);
-                      const fundingB = [...g.labs, ...g.research].reduce(
-                        (acc, h) => acc + parseFundingBillions(h.funding?.rounds),
-                        0,
-                      );
-                      return {
-                        country: g.country,
-                        name: g.name,
-                        labsCount: g.labs.length,
-                        researchCount: g.research.length,
-                        topLabs: sorted.slice(0, 3).map((h) => h.short),
-                        labs: sorted.map((h) => ({
-                          key: h.key,
-                          short: h.short,
-                          href: houseHref(h),
-                          external: h.external,
-                        })),
-                        dcGw: facet?.dc_gw ?? 0,
-                        fundingB,
-                        openness: lean?.openness ?? '',
-                        chips: facet?.chips ?? '',
-                      };
-                    })}
-                  /></Suspense>
+                  {worldMap}
                   <div className="countrydir">
                     {groups.map((g) => (
                       <CountryTile key={g.country} g={g} openReading={openReading} maxLabs={4} />
@@ -572,7 +601,7 @@ function Labs() {
                   <div className="labfilters" role="group" aria-label="filter the labs">
                     <span className="k">purpose</span>
                     <button type="button" className={chip(!purpose)} onClick={() => setPurpose('')}>All</button>
-                    {PURPOSES.filter((p) => p.key !== 'research').map((p) => (
+                    {PURPOSES.map((p) => (
                       <button key={p.key} type="button" className={chip(purpose === p.key)} onClick={() => setPurpose(purpose === p.key ? '' : p.key)}>{p.label}</button>
                     ))}
                     <span className="k">country</span>
@@ -593,6 +622,8 @@ function Labs() {
                     ? <div className="labgrid">{shown.map(labCard)}</div>
                     : <div className={emptyCls()}>no lab matches this purpose and country.</div>}
                 </section>
+              ) : exploreTab ? (
+                <CountriesExplore labs={allLabs} groups={groups} sections={groupingSections} map={worldMap} openReading={openReading} />
               ) : (<>
               {/* the forums as a hand of cards, APEC dealt to the front, with the selected bloc's countries & labs open below */}
               <div className="reachkinds" role="group" aria-label="the kinds of grouping">
@@ -627,12 +658,12 @@ function Labs() {
                     <div>
                       <h2 className="blocshelftitle">
                         {currentBloc.name}{' '}
-                        <span className="blocshelfcount">· {plural(currentBloc.factions.length, 'country', 'countries')}</span>
+                        <span className="blocshelfcount">· {memberCount(currentBloc.key, currentBloc.factions.length)}</span>
                       </h2>
                       {currentBloc.about ? <p className="blocshelfabout">{currentBloc.about}</p> : null}
                     </div>
                     <a className="blocshelflink" href={`/countries/forum/${encodeURIComponent(currentBloc.key)}`}>
-                      Open {theName(currentBloc.name)} forum →
+                      Open {theName(currentBloc.name)} page →
                     </a>
                   </div>
                   {currentBloc.factions.length ? (
@@ -669,7 +700,7 @@ function Labs() {
                 </div>
               )}
               </>)}
-              <p className="note labnote">The AI market — money flow, chip trade, and the open-and-closed catalogue — is at <a href="/market">Compute &amp; AI Market →</a></p>
+              {exploreTab ? null : <p className="note labnote">The AI market — money flow, chip trade, and the open-and-closed catalogue — is at <a href="/market">Compute &amp; AI Market →</a></p>}
             </>
           ) : hubView ? (
             <>

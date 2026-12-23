@@ -7,6 +7,7 @@ import { cardCls, pillCls } from '@/lib/ui';
 import { Tip } from '@/components/ui/tooltip';
 import type { GroupingKind, MarketHouse, RegistryEntry } from '@/lib/reach';
 import { go as goPage } from '@/lib/go';
+import { memberCount } from '@/lib/countriesExplore';
 
 export interface ContactReading { name: string; admired: string; concern: string }
 
@@ -231,11 +232,11 @@ export function labCard(h: House) {
       <div className="lababout">{h.blurb}</div>
       <div className="labfoot">
         <span>{[h.kind, h.hq, h.founded ? `since ${h.founded}` : ''].filter(Boolean).join(' · ')}</span>
-        <span className={pillCls(read ? 'accent' : '')}>{read ? plural(h.readings, 'reading', 'readings') : 'not yet read'}</span>
+        {read ? <span className={pillCls('accent')}>{plural(h.readings, 'test result', 'test results')}</span> : null}
       </div>
       <div className="labfoot">
-        <span>{read ? `${plural(h.models_read, 'model', 'models')} in the Reach` : 'no ship in the Reach yet'}</span>
-        <span>{h.external ? 'its site ↗' : 'its page →'}</span>
+        <span>{read ? `${plural(h.models_read, 'model', 'models')} tested by us` : ''}</span>
+        <span>{h.external ? 'visit its website ↗' : 'open its page →'}</span>
       </div>
     </a>
   );
@@ -279,7 +280,7 @@ export const KINDS: { key: GroupingKind; hash: string; label: string; about: str
   { key: 'forum', hash: 'forums', label: 'Forums', about: 'summits where leaders meet and agree statements, with no binding treaty and little or no secretariat' },
   { key: 'union', hash: 'unions', label: 'Unions and regional blocs', about: 'founded by treaty, with standing institutions and rules their members must follow' },
   { key: 'trade', hash: 'trade', label: 'Trade agreements', about: 'treaties on tariffs, trade and the digital economy, with no leaders’ summit of their own' },
-  { key: 'alliance', hash: 'alliances', label: 'Alliances', about: 'security and intelligence pacts' },
+  { key: 'alliance', hash: 'alliances', label: 'Security alliances', about: 'security and intelligence pacts' },
 ];
 export const kindOfHash = (h: string): GroupingKind => (KINDS.find((k) => k.hash === h)?.key || 'forum');
 
@@ -358,7 +359,7 @@ export function GroupingCard({ s, openReading, hubCount = 0 }: { s: GroupingSect
               ) : null}
             </div>
             <h2 title={`${s.full}. ${s.about}`}>{s.name}</h2>
-            <span className="acount">{s.key === 'unaligned' ? `Open source${hubCount ? ` · ${plural(hubCount, 'org', 'orgs')}` : ''}${s.factions.length ? ` · ${plural(s.factions.length, 'country', 'countries')}` : ''}` : plural(s.factions.length, 'country', 'countries')} · open the forum</span>
+            <span className="acount">{s.key === 'unaligned' ? `Open source${hubCount ? ` · ${plural(hubCount, 'org', 'orgs')}` : ''}${s.factions.length ? ` · ${plural(s.factions.length, 'country', 'countries')}` : ''}` : memberCount(s.key, s.factions.length)} · open</span>
           </div>
         </div>
         <div className="cardface back" id={backId} inert={!flipped} onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
@@ -398,7 +399,7 @@ export function GroupingCard({ s, openReading, hubCount = 0 }: { s: GroupingSect
                   </div>
                 ))}
               </div>
-              <a className="aforum" href={forumHref}>Open {theName(s.name)} forum →</a>
+              <a className="aforum" href={forumHref}>Open {theName(s.name)} page →</a>
             </div>
           ) : null}
         </div>
@@ -422,7 +423,7 @@ export function CountryTile({ g, openReading, maxLabs = 4 }: { g: FactionGroup; 
           <span className="countrytilename">{g.name}</span>
           <span className="countrytilecount">
             {plural(g.labs.length, 'lab', 'labs')}
-            {g.research.length ? ` · ${g.research.length} res` : ''}
+            {g.research.length ? ` · ${g.research.length} research` : ''}
           </span>
         </a>
         <Tip label={`Open country dossier for ${g.name}`}><button
