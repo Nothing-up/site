@@ -11,11 +11,15 @@ import HarbourBouts from './HarbourBouts';
 import LeaderboardGoals from './LeaderboardGoals';
 import '@/styles/leaderboard-goals.css';
 
-export const LEADERBOARD_TABS = ['leaderboard', 'fight-card', 'goals'] as const;
+export const LEADERBOARD_TABS = ['sub-400m', 'sub-1b', 'fight-card', 'goals'] as const;
 export type LeaderboardTab = (typeof LEADERBOARD_TABS)[number];
 
 export const LEADERBOARD_ALIASES: Record<string, LeaderboardTab> = {
-  benchmarks: 'leaderboard',
+  leaderboard: 'sub-400m',
+  benchmarks: 'sub-400m',
+  sub400: 'sub-400m',
+  'sub-400': 'sub-400m',
+  sub1b: 'sub-1b',
   'harbour-bouts': 'fight-card',
   bouts: 'fight-card',
   record: 'goals',
@@ -30,19 +34,22 @@ export interface LeaderboardShellProps {
 }
 
 function LeaderboardShellInner({ initialClaims, bundleMb, bfclV4Score }: LeaderboardShellProps) {
-  const [tab, setTab] = useAddressTab(LEADERBOARD_TABS, 'leaderboard', {
+  const [tab, setTab] = useAddressTab(LEADERBOARD_TABS, 'sub-400m', {
     aliases: LEADERBOARD_ALIASES,
   });
 
-  // Single shared fetches for all three tabs (zero duplicate API requests).
+  // Single shared fetches for all tabs (zero duplicate API requests).
   const fleetApi = useApi<FleetLeaderboardResponse>('/api/fleet/leaderboard', 45000);
   const recordsApi = useApi<RecordBook>('/api/records', 120000);
 
-  // If the URL carries ?compare=..., ensure the Leaderboard tab opens on initial load.
+  // If the URL carries ?compare=..., ensure a leaderboard tab opens on initial load.
   useEffect(() => {
     if (typeof window === 'undefined') return;
     if (new URLSearchParams(window.location.search).has('compare')) {
-      setTab('leaderboard');
+      const hash = window.location.hash.replace(/^#/, '');
+      if (hash !== 'sub-400m' && hash !== 'sub-1b') {
+        setTab('sub-1b');
+      }
     }
     // Run only once on mount so users can still switch tabs freely afterwards.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -54,8 +61,8 @@ function LeaderboardShellInner({ initialClaims, bundleMb, bfclV4Score }: Leaderb
         <div className="lbs-eyebrow">Nothing Up · Ned Kelly 100M</div>
         <h1 className="lbs-title">Leaderboard</h1>
         <p className="lbs-sub">
-          Every model we test side by side, Ned Kelly’s finished Charter v12 career fight card, and the ten release
-          checks we set ourselves.
+          Sub-400M and sub-1B model leaderboards, Ned Kelly’s finished Charter v12 career fight card, and the ten
+          release checks we set ourselves.
         </p>
       </header>
 
@@ -66,12 +73,20 @@ function LeaderboardShellInner({ initialClaims, bundleMb, bfclV4Score }: Leaderb
         ariaLabel="Leaderboard sections"
         items={[
           {
-            key: 'leaderboard',
-            label: 'Leaderboard',
-            href: '#leaderboard',
-            active: tab === 'leaderboard',
-            onClick: () => setTab('leaderboard'),
-            data: { id: 'lb-tab-leaderboard', 'aria-controls': 'lb-panel-leaderboard' },
+            key: 'sub-400m',
+            label: 'Sub-400M',
+            href: '#sub-400m',
+            active: tab === 'sub-400m',
+            onClick: () => setTab('sub-400m'),
+            data: { id: 'lb-tab-sub-400m', 'aria-controls': 'lb-panel-sub-400m' },
+          },
+          {
+            key: 'sub-1b',
+            label: 'Sub-1B',
+            href: '#sub-1b',
+            active: tab === 'sub-1b',
+            onClick: () => setTab('sub-1b'),
+            data: { id: 'lb-tab-sub-1b', 'aria-controls': 'lb-panel-sub-1b' },
           },
           {
             key: 'fight-card',
@@ -93,13 +108,23 @@ function LeaderboardShellInner({ initialClaims, bundleMb, bfclV4Score }: Leaderb
       />
 
       <div
-        id="lb-panel-leaderboard"
+        id="lb-panel-sub-400m"
         className="lbs-panel"
         role="tabpanel"
-        aria-labelledby="lb-tab-leaderboard"
-        hidden={tab !== 'leaderboard'}
+        aria-labelledby="lb-tab-sub-400m"
+        hidden={tab !== 'sub-400m'}
       >
-        {tab === 'leaderboard' ? <FleetLeaderboard api={fleetApi} /> : null}
+        {tab === 'sub-400m' ? <FleetLeaderboard key="sub-400m" api={fleetApi} cohort="sub-400m" /> : null}
+      </div>
+
+      <div
+        id="lb-panel-sub-1b"
+        className="lbs-panel"
+        role="tabpanel"
+        aria-labelledby="lb-tab-sub-1b"
+        hidden={tab !== 'sub-1b'}
+      >
+        {tab === 'sub-1b' ? <FleetLeaderboard key="sub-1b" api={fleetApi} cohort="sub-1b" /> : null}
       </div>
 
       <div

@@ -28,7 +28,8 @@ type SuiteFilter =
   | 'coding_ctx'
   | 'language'
   | 'house';
-export type SizeFilter = 'all' | SizeBand;
+export type SizeFilter = 'all' | 'sub-400m' | 'sub-1b' | '400m-1b' | SizeBand;
+export type LeaderboardCohort = 'sub-400m' | 'sub-1b';
 
 const SUITE_FILTERS: { key: SuiteFilter; label: string }[] = [
   { key: 'tools', label: 'Tool Calling' },
@@ -118,6 +119,9 @@ function matchesSuite(b: FleetBenchmark, suite: SuiteFilter): boolean {
 export function matchesSize(paramsM: number | null | undefined, size: SizeFilter): boolean {
   if (size === 'all') return true;
   if (paramsM == null || !Number.isFinite(paramsM)) return false;
+  if (size === 'sub-400m') return paramsM <= 400;
+  if (size === 'sub-1b') return paramsM <= 1000;
+  if (size === '400m-1b') return paramsM > 400 && paramsM <= 1000;
   return bandOfParamsM(paramsM) === size;
 }
 
@@ -265,12 +269,18 @@ function isFinalCharterVariant(e: Pick<FleetLeaderboardEntry, 'variant_key' | 'b
   return /\b(stage7|rlvr|final|main|v12)\b/.test(hay);
 }
 
-function FleetLeaderboardInner({ api: externalApi }: { api?: ReturnType<typeof useApi<FleetLeaderboardResponse>> }) {
+function FleetLeaderboardInner({
+  api: externalApi,
+  cohort,
+}: {
+  api?: ReturnType<typeof useApi<FleetLeaderboardResponse>>;
+  cohort?: LeaderboardCohort;
+}) {
   const internalApi = useApi<FleetLeaderboardResponse>(externalApi ? null : '/api/fleet/leaderboard', 45000);
   const api = externalApi ?? internalApi;
   const [view, setView] = useState<ViewMode>('matrix');
   const [suite, setSuite] = useState<SuiteFilter>('tools');
-  const [size, setSize] = useState<SizeFilter>('all');
+  const [size, setSize] = useState<SizeFilter>(cohort ?? 'all');
   const [query, setQuery] = useState('');
   const [scoredOnly, setScoredOnly] = useState(true);
   const [sortCol, setSortCol] = useState<string>('bfcl-v4'); // 'wins' | 'scored' | 'params' | benchmark.key; a test out of view sorts as 'wins'
@@ -548,6 +558,42 @@ function FleetLeaderboardInner({ api: externalApi }: { api?: ReturnType<typeof u
 
   const activeBench = data.benchmarks.find((b) => b.key === selectedBench) || visibleBenches[0] || data.benchmarks[0];
   const flagship = data.models.find(isFlagship);
+  const sizeAllModels = data.models.filter((m) => matchesSize(m.params_m, size));
+  const sizeModelKeys = new Set(sizeAllModels.map((m) => m.model_key));
+  const sizeOutsideCount = sizeAllModels.filter((m) => !isFlagship(m)).length;
+  const sizeReadingsCount = data.scores.filter((s) => sizeModelKeys.has(s.model_key)).length;
+  const headingTitle =
+    cohort === 'sub-400m'
+      ? 'Sub-400M models'
+      : cohort === 'sub-1b'
+        ? size === '400m-1b'
+          ? '400M – 1B models'
+          : size === 'all'
+            ? 'Every model we test'
+            : 'Sub-1B models'
+        : 'Every model we test';
+  const headingSub =
+    cohort === 'sub-400m'
+      ? `${sizeAllModels.length} models at 400M parameters or under on ${data.summary.total_benchmarks} tests, tool calling first`
+      : cohort === 'sub-1b' && size !== 'all'
+        ? `${sizeAllModels.length} models ${size === '400m-1b' ? 'between 400M and 1B' : 'up to 1B'} parameters on ${data.summary.total_benchmarks} tests, tool calling first`
+        : `${data.summary.total_models} models on ${data.summary.total_benchmarks} tests, tool calling first`;
+  const statModelsTitle =
+    cohort === 'sub-400m'
+      ? 'Sub-400M Models'
+      : cohort === 'sub-1b' && size === 'sub-1b'
+        ? 'Sub-1B Models'
+        : cohort === 'sub-1b' && size === '400m-1b'
+          ? '400M – 1B Models'
+          : 'Tracked Models';
+  const statModelsSub =
+    cohort === 'sub-400m'
+      ? `Ned Kelly 100M and ${sizeOutsideCount} outside models ≤ 400M (${data.summary.total_models} tracked overall)`
+      : cohort === 'sub-1b' && size === 'sub-1b'
+        ? `Ned Kelly 100M and ${sizeOutsideCount} outside models ≤ 1B (${data.summary.total_models} tracked overall)`
+        : cohort === 'sub-1b' && size === '400m-1b'
+          ? `${sizeOutsideCount} outside models between 400M and 1B (${data.summary.total_models} tracked overall)`
+          : `Ned Kelly 100M and ${data.summary.outside_models} outside models (${data.summary.sub_300m_models} at 300M or under)`;
   const inspectedModel = selectedModel ? data.models.find((m) => m.model_key === selectedModel) || null : null;
   const pickedModels = picked.map((k) => data.models.find((m) => m.model_key === k)).filter((m): m is FleetModel => !!m);
   // a shared link whose models aren't all tracked any more falls back to the matrix
@@ -574,9 +620,9 @@ function FleetLeaderboardInner({ api: externalApi }: { api?: ReturnType<typeof u
 
       <div className="fleetlb-header">
         <h2 className="band" id="fleetlb-heading">
-          Every model we test{' '}
+          {headingTitle}{' '}
           <span className="q">
-            {data.summary.total_models} models on {data.summary.total_benchmarks} tests, tool calling first
+            {headingSub}
           </span>
         </h2>
         <p className="fleetlb-basis">
@@ -594,15 +640,13 @@ function FleetLeaderboardInner({ api: externalApi }: { api?: ReturnType<typeof u
           </span>
         </div>
         <div className="bay fine fleetlb-stat">
-          <span className="smallcaps">Tracked Models</span>
-          <span className="fleetlb-stat-val">{data.summary.total_models}</span>
-          <span className="fleetlb-stat-lbl">
-            Ned Kelly 100M and {data.summary.outside_models} outside models ({data.summary.sub_300m_models} at 300M or under)
-          </span>
+          <span className="smallcaps">{statModelsTitle}</span>
+          <span className="fleetlb-stat-val">{cohort ? sizeAllModels.length : data.summary.total_models}</span>
+          <span className="fleetlb-stat-lbl">{statModelsSub}</span>
         </div>
         <div className="bay fine fleetlb-stat">
           <span className="smallcaps">Primary Readings</span>
-          <span className="fleetlb-stat-val">{data.summary.total_scores.toLocaleString()}</span>
+          <span className="fleetlb-stat-val">{(cohort ? sizeReadingsCount : data.summary.total_scores).toLocaleString()}</span>
           <span className="fleetlb-stat-lbl">across each model's base and tuned variants</span>
         </div>
         <div className="bay fine fleetlb-stat">
@@ -683,22 +727,47 @@ function FleetLeaderboardInner({ api: externalApi }: { api?: ReturnType<typeof u
           </div>
         </div>
 
-        <div className="fleetlb-bar">
-          <div className="fleetlb-bar-group" role="group" aria-label="Model size band">
-            <span className="fleetlb-bar-label">Size</span>
-            {SIZE_FILTERS.map((sf) => (
-              <button
-                key={sf.key}
-                type="button"
-                className="fleetlb-pill"
-                aria-pressed={size === sf.key}
-                onClick={() => setSize(sf.key)}
-              >
-                {sf.label}
-              </button>
-            ))}
+        {cohort === 'sub-400m' ? null : cohort === 'sub-1b' ? (
+          <div className="fleetlb-bar">
+            <div className="fleetlb-bar-group" role="group" aria-label="Model size range">
+              <span className="fleetlb-bar-label">Range</span>
+              {(
+                [
+                  { key: 'sub-1b' as SizeFilter, label: 'All Sub-1B (≤ 1B)' },
+                  { key: '400m-1b' as SizeFilter, label: '400M – 1B only' },
+                  { key: 'all' as SizeFilter, label: `Include > 1B (All ${data.summary.total_models})` },
+                ] as const
+              ).map((sf) => (
+                <button
+                  key={sf.key}
+                  type="button"
+                  className="fleetlb-pill"
+                  aria-pressed={size === sf.key}
+                  onClick={() => setSize(sf.key)}
+                >
+                  {sf.label}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
+        ) : (
+          <div className="fleetlb-bar">
+            <div className="fleetlb-bar-group" role="group" aria-label="Model size band">
+              <span className="fleetlb-bar-label">Size</span>
+              {SIZE_FILTERS.map((sf) => (
+                <button
+                  key={sf.key}
+                  type="button"
+                  className="fleetlb-pill"
+                  aria-pressed={size === sf.key}
+                  onClick={() => setSize(sf.key)}
+                >
+                  {sf.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
 
         <div className="fleetlb-bar">
           <div className="fleetlb-bar-group" role="group" aria-label="Benchmark suite">

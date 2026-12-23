@@ -57,6 +57,14 @@ const MOCK_BOARD = {
       model_key: 'outside/unscored-in-tools', kind: 'outside', name: 'Unscored Tool Model', org: 'Other',
       params_m: 200, variants: [], benchmarks_scored: 1, industry_scored: 1,
     },
+    {
+      model_key: 'outside/granite-4.0-1b', kind: 'outside', name: 'Granite-4.0-1B', org: 'IBM',
+      params_m: 1000, variants: [{ base: 'instruct', tuning: '' }], benchmarks_scored: 2, industry_scored: 2,
+    },
+    {
+      model_key: 'outside/qwen3-1.7b', kind: 'outside', name: 'Qwen3-1.7B', org: 'Qwen',
+      params_m: 1700, variants: [{ base: 'instruct', tuning: '' }], benchmarks_scored: 2, industry_scored: 2,
+    },
   ],
   scores: [
     {
@@ -78,6 +86,16 @@ const MOCK_BOARD = {
       benchmark_key: 'ifeval', model_key: 'outside/unscored-in-tools', kind: 'outside',
       variant_key: 'u@base', model_name: 'Unscored Tool Model', org: 'Other',
       params_m: 200, base: 'base', tuning: '', clean: '', value: 0.5, rank: 1, n: 100,
+    },
+    {
+      benchmark_key: 'when2call', model_key: 'outside/granite-4.0-1b', kind: 'outside',
+      variant_key: 'g1b@inst', model_name: 'Granite-4.0-1B', org: 'IBM',
+      params_m: 1000, base: 'instruct', tuning: '', clean: '', value: 0.332, rank: 2, n: 3650,
+    },
+    {
+      benchmark_key: 'when2call', model_key: 'outside/qwen3-1.7b', kind: 'outside',
+      variant_key: 'q17@inst', model_name: 'Qwen3-1.7B', org: 'Qwen',
+      params_m: 1700, base: 'instruct', tuning: '', clean: '', value: 0.302, rank: 3, n: 3650,
     },
   ],
 };
@@ -103,9 +121,11 @@ afterEach(() => {
   window.history.replaceState(null, '', '/leaderboard');
 });
 
-describe('LeaderboardShell 3-tab routing and data sharing', () => {
+describe('LeaderboardShell 4-tab routing (Sub-400M, Sub-1B, Fight Card, Ten Goals) and data sharing', () => {
   it('resolves legacy hash aliases cleanly', () => {
-    expect(tabFromHash('#benchmarks', LEADERBOARD_TABS, { aliases: LEADERBOARD_ALIASES })).toBe('leaderboard');
+    expect(tabFromHash('#leaderboard', LEADERBOARD_TABS, { aliases: LEADERBOARD_ALIASES })).toBe('sub-400m');
+    expect(tabFromHash('#benchmarks', LEADERBOARD_TABS, { aliases: LEADERBOARD_ALIASES })).toBe('sub-400m');
+    expect(tabFromHash('#sub-1b', LEADERBOARD_TABS, { aliases: LEADERBOARD_ALIASES })).toBe('sub-1b');
     expect(tabFromHash('#harbour-bouts', LEADERBOARD_TABS, { aliases: LEADERBOARD_ALIASES })).toBe('fight-card');
     expect(tabFromHash('#bouts', LEADERBOARD_TABS, { aliases: LEADERBOARD_ALIASES })).toBe('fight-card');
     expect(tabFromHash('#record', LEADERBOARD_TABS, { aliases: LEADERBOARD_ALIASES })).toBe('goals');
@@ -113,20 +133,39 @@ describe('LeaderboardShell 3-tab routing and data sharing', () => {
     expect(tabFromHash('#ten-goals', LEADERBOARD_TABS, { aliases: LEADERBOARD_ALIASES })).toBe('goals');
   });
 
-  it('switches between Leaderboard, Fight Card, and Ten Goals and fetches leaderboard only once', async () => {
+  it('splits Sub-400M and Sub-1B cohorts, switches across all 4 tabs, and fetches leaderboard only once', async () => {
     const fetchMock = stubFetch();
     render(<LeaderboardShell initialClaims={CLAIMS} bundleMb={96.8} bfclV4Score={0.0722} />);
 
-    // Default tab: Leaderboard — unscored-in-tools model hidden by default, Ned kept
+    // Default tab: Sub-400M — shows ≤ 400M scored models, excludes 1B & 1.7B, hides unscored-in-tools by default
     await waitFor(() => {
       expect(screen.getByText('LFM2.5-350M-Instruct')).toBeTruthy();
     });
+    expect(screen.queryByText('Granite-4.0-1B')).toBeNull();
+    expect(screen.queryByText('Qwen3-1.7B')).toBeNull();
     expect(screen.queryByText('Unscored Tool Model')).toBeNull();
     expect(screen.getByText(/Hide unscored in suite \(1\)/)).toBeTruthy();
 
-    // Unchecking reveals unscored-in-suite model
+    // Unchecking reveals unscored-in-suite Sub-400M model
     fireEvent.click(screen.getByRole('checkbox', { name: /Hide unscored in suite/i }));
     expect(screen.getByText('Unscored Tool Model')).toBeTruthy();
+
+    // Switch to Sub-1B — shows ≤ 1B models (Ned, LFM2.5, Granite-4.0-1B) and excludes 1.7B by default
+    fireEvent.click(screen.getByRole('tab', { name: 'Sub-1B' }));
+    await waitFor(() => {
+      expect(screen.getByText('Granite-4.0-1B')).toBeTruthy();
+    });
+    expect(screen.getByText('LFM2.5-350M-Instruct')).toBeTruthy();
+    expect(screen.queryByText('Qwen3-1.7B')).toBeNull();
+
+    // Range filter inside Sub-1B: 400M – 1B only excludes ≤ 400M
+    fireEvent.click(screen.getByRole('button', { name: '400M – 1B only' }));
+    expect(screen.getByText('Granite-4.0-1B')).toBeTruthy();
+    expect(screen.queryByText('LFM2.5-350M-Instruct')).toBeNull();
+
+    // Include > 1B brings Qwen3-1.7B into view
+    fireEvent.click(screen.getByRole('button', { name: /Include > 1B/i }));
+    expect(screen.getByText('Qwen3-1.7B')).toBeTruthy();
 
     // Switch to Fight Card
     fireEvent.click(screen.getByRole('tab', { name: 'Fight Card' }));
@@ -148,17 +187,17 @@ describe('LeaderboardShell 3-tab routing and data sharing', () => {
     expect(screen.getByText('The MCP Tool-Calling Record')).toBeTruthy();
     expect(screen.getByText('When the record counts, and who it is open to')).toBeTruthy();
 
-    // Exactly one /api/fleet/leaderboard request across all three tabs
+    // Exactly one /api/fleet/leaderboard request across all four tabs
     const boardCalls = fetchMock.mock.calls.filter(([u]) => String(u).includes('/api/fleet/leaderboard'));
     expect(boardCalls).toHaveLength(1);
   });
 
-  it('opens on Leaderboard when URL has ?compare=... even if hash is #goals', async () => {
+  it('opens on Sub-1B when URL has ?compare=... even if hash is #goals', async () => {
     stubFetch();
     window.history.replaceState(null, '', '/leaderboard?compare=a,b#goals');
     render(<LeaderboardShell initialClaims={CLAIMS} bundleMb={96.8} bfclV4Score={0.0722} />);
     await waitFor(() => {
-      expect(screen.getByRole('tab', { name: 'Leaderboard' }).getAttribute('aria-selected')).toBe('true');
+      expect(screen.getByRole('tab', { name: 'Sub-1B' }).getAttribute('aria-selected')).toBe('true');
     });
   });
 });
