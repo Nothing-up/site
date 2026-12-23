@@ -5,29 +5,27 @@ const models = [
     name: 'Ned Kelly 100M',
     href: '/factory/models/ned-kelly',
     image: '/field-notes/ned-kelly-100m/01-hero-pocket-operator.webp',
-    status: 'Charter v10 · Stage 3 @22048 EMA sailing · 51.56B+ / 65B',
+    status: 'Shipped · 103M parameters · ~60 MB in browser',
     blurb:
-      'The flagship: a 103.1M-parameter 4:1 Gated DeltaNet + NoPE MCP tool caller trained on 65B commercial-clean tokens (~60–65 MB at 4-bit). Stage 3 @22048 EMA (51.56B): 14W–4T–19L vs LFM2.5-350M-Instruct, When2Call 63.0% (#1), BFCL 37.5%, HumanEval+ 11.0% (4.4× LFM), FORTRESS 40.0% (#4).',
+      'Our first model built end-to-end in the Factory. Runs locally in a browser tab at ~60 MB and calls real MCP tools — trained on 65B audited tokens with every checkpoint, run, and benchmark published.',
     links: [
       { label: 'Spec & Bake-Off', href: '/factory/models/ned-kelly' },
       { label: 'Checkpoints', href: '/factory/models/ned-kelly/checkpoints' },
-      { label: 'Stage 3 Testing', href: '/factory/models/ned-kelly/testing' },
-      { label: 'Shoulders of giants', href: '/factory/models/ned-kelly/giants' },
+      { label: 'Testing', href: '/factory/models/ned-kelly/testing' },
+      { label: 'Credits', href: '/factory/models/ned-kelly/giants' },
     ],
   },
   {
     name: 'Hargrave 400M',
     href: '/factory/models/hargrave',
     image: '/art/charter-ship.webp',
-    status: 'Pre-Bake-Off Blueprint · 4 Research Tracks · 15 Upgrades · 16K–32K Target',
+    status: 'Up next · ~400M parameters · In design',
     blurb:
-      'Named after Australian aviation pioneer Lawrence Hargrave, who refused to patent his box-kite blueprints so the world could fly — our next ship in drydock: a ~400M-parameter hybrid MCP agent (~240–260 MB at INT4-g64 QAT) integrating four open-science tracks: Songlin Yang (5 architecture arms), Luca Soldaini (DataDecide, Olmix, olmOCR 2, OLMo 3 cooldown), Loubna Ben Allal (SmolLM3 think/no_think, 0–5 classifiers, Smol-constraints), and Nathan Lambert (Tülu 3 RLVR scaling, Dolci staging, RewardBench calibration).',
+      'Our next local model: ~250 MB with a 16K–32K context window. Before committing compute to a full run, we’re testing 15 open architecture, data, and RL ideas in a 6-arm bake-off so only what measurably helps ships.',
     links: [
-      { label: 'Track A: Songlin Yang (5)', href: '/factory/models/hargrave#five-upgrades' },
-      { label: 'Track B: Luca Soldaini (4)', href: '/factory/models/hargrave#data-upgrades' },
-      { label: 'Track C: Loubna Ben Allal (3)', href: '/factory/models/hargrave#smol-upgrades' },
-      { label: 'Track D: Nathan Lambert (3)', href: '/factory/models/hargrave#rlvr-upgrades' },
-      { label: '6-Arm Matrix', href: '/factory/models/hargrave#bakeoff-matrix' },
+      { label: 'Blueprint', href: '/factory/models/hargrave#five-upgrades' },
+      { label: '6-Arm Bake-Off', href: '/factory/models/hargrave#bakeoff-matrix' },
+      { label: 'Release Gates', href: '/factory/models/hargrave#promotion-gates' },
     ],
   },
 ];
@@ -35,7 +33,7 @@ const models = [
 
 <main id="main-content" class="fm-page">
   <h1>Models</h1>
-  <p class="fm-lede">What the Factory has built: how each model was designed, trained, audited, and tested.</p>
+  <p class="fm-lede">Proof the Factory works — every model built here, with its recipe, checkpoints, and test results.</p>
   <div class="fm-grid">
     {models.map((m) => (
       <article class="fm-card">

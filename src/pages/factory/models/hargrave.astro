@@ -30,7 +30,7 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
 <Layout
   carved
   title="Hargrave 400M (Pre-Bake-Off) — Models — The Factory — Nothing Up"
-  description="Pre-bake-off blueprint for Hargrave 400M — Nothing Up's next sovereign model, named after Australian aviation pioneer Lawrence Hargrave — across four open-science tracks: Songlin Yang (5 architecture upgrades), Luca Soldaini (4 data/mixing upgrades), Loubna Ben Allal (3 small-model craft upgrades), and Nathan Lambert (3 RLVR/post-training upgrades)."
+  description="Pre-bake-off blueprint for Hargrave 400M: a ~250 MB local model with a 16K–32K context window, racing 15 open architecture, data, and RL upgrades in a 6-arm bake-off."
   image="/art/charter-ship.webp"
 >
   <FactoryModes current="models" />
@@ -77,21 +77,13 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
       </div>
       <div class="m400-hero-grid">
         <div>
-          <h1 class="m400-h1">Hargrave 400M — The Next Bake-Off</h1>
+          <h1 class="m400-h1">Hargrave 400M</h1>
           <p class="m400-lede">
-            While <a href="/factory/models/ned-kelly">Ned Kelly 100M</a> finishes Charter v10, our next ship is{' '}
-            <strong>Hargrave 400M</strong> — a <strong>~400M-parameter hybrid MCP agent</strong> (~240–260 MB at
-            INT4-g64 QAT, targeting 16K–32K context and 150B–250B+ commercial-clean tokens). Named after Australian
-            aviation pioneer <strong>Lawrence Hargrave</strong>, who refused to patent his cellular box-kite blueprints
-            and published every measurement openly to the Royal Society of NSW, our pre-flight blueprint pairs four
-            open-science tracks: <a href="/factory/models/ned-kelly/giants?tab=songlin-yang">Songlin Yang</a>’s 5
-            architecture upgrades (hull &amp; kernels),{' '}
-            <a href="/factory/models/ned-kelly/giants?tab=luca-soldaini">Luca Soldaini</a>’s 4 data-mixing upgrades (
-            <code>DataDecide</code>, <code>Olmix</code>, <code>olmOCR 2</code>),{' '}
-            <a href="/factory/models/ned-kelly/giants?tab=loubna-ben-allal">Loubna Ben Allal</a>’s 3 small-model craft
-            upgrades (<code>SmolLM3</code> dual-mode <code>think</code>/<code>no_think</code> &amp; 0–5 classifiers),
-            and <a href="/factory/models/ned-kelly/giants?tab=nathan-lambert">Nathan Lambert</a>’s 3 post-training
-            upgrades (<code>Tülu 3</code> multi-verifier <code>RLVR</code> &amp; <code>RewardBench</code> calibration).
+            Our next model after <a href="/factory/models/ned-kelly">Ned Kelly 100M</a>: ~400M parameters (~250 MB at
+            4-bit) with a 16K–32K context window, trained on 150B–250B audited tokens. Before spending compute on a full
+            run, we’re testing 15 open ideas across architecture, data mixing, small-model craft, and RL in a controlled
+            6-arm bake-off — keeping only what beats the baseline on real benchmarks. Named after Australian aviation
+            pioneer <strong>Lawrence Hargrave</strong>, who published every blueprint openly rather than patenting it.
           </p>
           <blockquote class="m400-epigraph">
             “Patent fees are so much wasted money. The flying machine of the future will not be born fully fledged… Like
