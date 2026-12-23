@@ -338,6 +338,30 @@
         "up-quad-pm",
         "up-quad-bs"
       ]
+    },
+    {
+      "grouping": "pif",
+      "title": "56th Pacific Islands Forum Leaders' Meeting",
+      "start": "2027",
+      "end": "2027",
+      "place": "New Zealand",
+      "status": "announced",
+      "note": "Leaders are due to consider a Pacific AI Governance Framework. Dates and city not announced.",
+      "src": [
+        "up-pif-26c"
+      ]
+    },
+    {
+      "grouping": "spdmm",
+      "title": "12th South Pacific Defence Ministers' Meeting",
+      "start": "2027",
+      "end": "2027",
+      "place": "Australia",
+      "status": "announced",
+      "note": "Australia takes over as host from Fiji. Dates and city not announced.",
+      "src": [
+        "up-spdmm-26"
+      ]
     }
   ],
   "sources": [
@@ -565,6 +589,16 @@
       "key": "up-quad-bs",
       "label": "Business Standard: Quad leaders back Mumbai business forum (17 Nov 2026)",
       "href": "https://www.business-standard.com/world-news/quad-leaders-back-85-mn-ai-push-mumbai-business-forum-at-manila-summit-126111701366_1.html"
+    },
+    {
+      "key": "up-pif-26c",
+      "label": "Pacific Islands Forum Secretariat: Fifty-Fifth Pacific Islands Forum communiqué, Koror (3 September 2026)",
+      "href": "https://forumsec.org/sites/default/files/2026-09/55th%20Pacific%20Islands%20Forum%20Leaders_Communique_0.pdf"
+    },
+    {
+      "key": "up-spdmm-26",
+      "label": "French Ministry of Armed Forces: Joint Press Release, South Pacific Defence Ministers' Meeting (30 September 2026)",
+      "href": "https://www.defense.gouv.fr/en/news/joint-press-release-south-pacific-defence-ministers-meeting"
     }
   ],
   "unconfirmed": [
@@ -584,6 +618,8 @@
     "usmca: date of the 2027 annual joint review not set; USTR hearing date not yet published.",
     "efta: date and venue of the 2027 EFTA Ministerial meeting.",
     "eea: exact date of the spring 2027 EEA Council.",
-    "eu: informal European Council meetings and Euro Summits in 2027 not found; venues of the 2027 formal meetings are not stated in the dates notes."
+    "eu: informal European Council meetings and Euro Summits in 2027 not found; venues of the 2027 formal meetings are not stated in the dates notes.",
+    "pif: dates and city of the 56th Forum in New Zealand; the 2026 communiqué (up-pif-26c) names only the host and the year.",
+    "spdmm: dates and city of the 2027 meeting in Australia; the 2026 joint press release (up-spdmm-26) names only the host and the year."
   ]
 }

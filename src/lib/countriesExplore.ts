@@ -11,13 +11,20 @@ export const MEMBER_ADDITIONS: Record<string, string[]> = {
 
 /** The full membership of the groupings we track only part of, so a card can say "25 of 27". BRICS is left out: its
  *  own count depends on whether Saudi Arabia, invited but not confirmed, is included. */
-export const GROUPING_TOTAL: Record<string, number> = { eu: 27, commonwealth: 56, 'african-union': 55, asean: 11 };
+export const GROUPING_TOTAL: Record<string, number> = { eu: 27, commonwealth: 56, 'african-union': 55, asean: 11, pif: 18, spdmm: 7 };
 
 export function withMemberAdditions<T extends { key: string; members: string[] }>(alliances: T[]): T[] {
   return alliances.map((a) => {
     const add = (MEMBER_ADDITIONS[a.key] || []).filter((cc) => !a.members.includes(cc));
     return add.length ? { ...a, members: [...a.members, ...add] } : a;
   });
+}
+
+/** The stored groupings, then any in src/data/groupings.json the database has not been given yet: their pages are built
+ *  from that file, so without this they would open on "no forum is called …". A stored row always wins. */
+export function withMissingGroupings<T extends { key: string }>(stored: T[], local: T[]): T[] {
+  const have = new Set(stored.map((a) => a.key));
+  return [...stored, ...local.filter((a) => !have.has(a.key))];
 }
 
 /** "25 of 27 countries" where we track part of a grouping, "7 countries" where we track all of it. */

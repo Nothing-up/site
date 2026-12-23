@@ -7209,6 +7209,572 @@
           ]
         }
       ]
+    },
+    "pif": {
+      "read": "23 December 2026",
+      "sources": [
+        {
+          "key": "pif-26c",
+          "label": "Pacific Islands Forum Secretariat: Fifty-Fifth Pacific Islands Forum communiqué, Koror (3 September 2026)",
+          "href": "https://forumsec.org/sites/default/files/2026-09/55th%20Pacific%20Islands%20Forum%20Leaders_Communique_0.pdf"
+        },
+        {
+          "key": "pif-25c",
+          "label": "Pacific Islands Forum Secretariat: Fifty-Fourth Pacific Islands Forum communiqué, Honiara (12 September 2025)",
+          "href": "https://forumsec.org/sites/default/files/2025-09/54th%20Pacific%20Islands%20Forum%20Leaders%20Communique_final.pdf"
+        },
+        {
+          "key": "pif-24c",
+          "label": "Pacific Islands Forum Secretariat: Fifty-Third Pacific Islands Forum communiqué, Tonga (30 August 2024)",
+          "href": "https://forumsec.org/sites/default/files/2024-08/53rd%20Pacific%20Islands%20Forum%20Communique_FINAL.pdf"
+        },
+        {
+          "key": "pif-23c",
+          "label": "Pacific Islands Forum Secretariat: Fifty-Second Pacific Islands Forum communiqué, Rarotonga (9 November 2023)",
+          "href": "https://forumsec.org/sites/default/files/2024-03/52nd%20Pacific%20Islands%20Forum%20Communique%2020231109.pdf"
+        },
+        {
+          "key": "pif-22c",
+          "label": "Pacific Islands Forum Secretariat: Fifty-First Pacific Islands Forum communiqué, Suva (14 July 2022)",
+          "href": "https://forumsec.org/sites/default/files/2024-03/2022-Forum-Communique-Suva-Fiji-11-12%20July.pdf"
+        },
+        {
+          "key": "pif-tl",
+          "label": "Pacific Islands Forum Secretariat: Timeline of Major Forum Events",
+          "href": "https://forumsec.org/timeline-major-forum-events"
+        }
+      ],
+      "meetings": [
+        {
+          "year": 2026,
+          "kicker": "31 August – 3 September 2026 · Koror, Palau",
+          "title": "Koror",
+          "theme": "B.E.L.A.U.: Building Economies: Life. Action. Unity.",
+          "mode": "in person",
+          "why": "",
+          "pandemic": false,
+          "documents": [
+            {
+              "name": "Fifty-Fifth Pacific Islands Forum communiqué",
+              "href": "https://forumsec.org/sites/default/files/2026-09/55th%20Pacific%20Islands%20Forum%20Leaders_Communique_0.pdf"
+            }
+          ],
+          "lines": [
+            {
+              "text": "Leaders endorsed the Pacific Digital and Artificial Intelligence Technology Principles, which the communiqué calls the Pacific's first collective regional position on AI.",
+              "src": [
+                "pif-26c"
+              ]
+            },
+            {
+              "text": "They said AI must stay human-centred and in line with Pacific values, with digital sovereignty, languages and traditional knowledge protected; a Pacific AI Governance Framework is due for consideration in 2027.",
+              "src": [
+                "pif-26c"
+              ]
+            },
+            {
+              "text": "All members are now connected to undersea telecommunications cables, for the first time.",
+              "src": [
+                "pif-26c"
+              ]
+            },
+            {
+              "text": "Leaders registered concern at a recent intercontinental ballistic missile test that overflew members without adequate notice, and asked for at least 24 hours' warning; Naoero (Nauru) disassociated itself from that paragraph.",
+              "src": [
+                "pif-26c"
+              ]
+            },
+            {
+              "text": "They endorsed a Regional Peace and Security Action Plan for 2026–2030, and agreed in principle to Waqa Moana, a mechanism against transnational crime and drug trafficking.",
+              "src": [
+                "pif-26c"
+              ]
+            },
+            {
+              "text": "The Pacific Resilience Facility agreement entered into force on 6 May 2026; its first target is US$500 million.",
+              "src": [
+                "pif-26c"
+              ]
+            },
+            {
+              "text": "Thirteen members came at the level of head of state or government; Fiji, New Caledonia, Samoa and Vanuatu sent ministers and Kiribati a senior official.",
+              "src": [
+                "pif-26c"
+              ]
+            },
+            {
+              "text": "New Zealand hosts the 56th Forum in 2027, then Naoero in 2028, the Marshall Islands in 2029, Vanuatu in 2030 and French Polynesia in 2031.",
+              "src": [
+                "pif-26c"
+              ]
+            }
+          ],
+          "unconfirmed": [
+            "The communiqué does not name the country that carried out the missile test."
+          ]
+        },
+        {
+          "year": 2025,
+          "kicker": "8–12 September 2025 · Honiara, Solomon Islands",
+          "title": "Honiara",
+          "theme": "Iumi Tugeda: Act Now for an Integrated Blue Pacific Continent",
+          "mode": "in person",
+          "why": "",
+          "pandemic": false,
+          "documents": [
+            {
+              "name": "Fifty-Fourth Pacific Islands Forum communiqué",
+              "href": "https://forumsec.org/sites/default/files/2025-09/54th%20Pacific%20Islands%20Forum%20Leaders%20Communique_final.pdf"
+            }
+          ],
+          "lines": [
+            {
+              "text": "Leaders called for a regional approach to digital transformation, most notably on undersea cables, data storage and cloud, and endorsed a Digital Transformation Action Plan and its governance framework.",
+              "src": [
+                "pif-25c"
+              ]
+            },
+            {
+              "text": "They asked for regional action on social media's harm to young people and the wider population.",
+              "src": [
+                "pif-25c"
+              ]
+            },
+            {
+              "text": "They endorsed the Blue Pacific Ocean of Peace Declaration, a concept brought by Fiji.",
+              "src": [
+                "pif-25c"
+              ]
+            },
+            {
+              "text": "They adopted a Policy on Partnerships to sort the Forum's dialogue partners and observers, keeping the 1992 decision on development partners.",
+              "src": [
+                "pif-25c"
+              ]
+            },
+            {
+              "text": "They backed Australia's bid to host the COP31 climate conference as a Pacific COP.",
+              "src": [
+                "pif-25c"
+              ]
+            },
+            {
+              "text": "Leaders chose New Zealand as host for 2027.",
+              "src": [
+                "pif-25c"
+              ]
+            }
+          ]
+        },
+        {
+          "year": 2024,
+          "kicker": "26–30 August 2024 · Nuku'alofa, Tonga",
+          "title": "Nuku'alofa",
+          "theme": "Transformative and Resilient Pasifiki: Build Better Now",
+          "mode": "in person",
+          "why": "",
+          "pandemic": false,
+          "documents": [
+            {
+              "name": "Fifty-Third Pacific Islands Forum communiqué",
+              "href": "https://forumsec.org/sites/default/files/2024-08/53rd%20Pacific%20Islands%20Forum%20Communique_FINAL.pdf"
+            }
+          ],
+          "lines": [
+            {
+              "text": "Leaders brought the Pacific ICT ministers' dialogue into the Forum's own structure, and noted the Lagatoi Declaration's ICT and digital action plan for 2024–2030.",
+              "src": [
+                "pif-24c"
+              ]
+            },
+            {
+              "text": "They endorsed the Pacific Policing Initiative, with a training centre in Brisbane, while noting that members still had to consult at home on how to take part.",
+              "src": [
+                "pif-24c"
+              ]
+            },
+            {
+              "text": "Guam and American Samoa became associate members.",
+              "src": [
+                "pif-24c",
+                "pif-tl"
+              ]
+            },
+            {
+              "text": "On New Caledonia, leaders repeated their call for order and stability and agreed to send a high-level mission.",
+              "src": [
+                "pif-24c"
+              ]
+            },
+            {
+              "text": "They endorsed the second phase of a review of the region's organisations.",
+              "src": [
+                "pif-24c"
+              ]
+            }
+          ]
+        },
+        {
+          "year": 2023,
+          "kicker": "6–10 November 2023 · Rarotonga, Cook Islands",
+          "title": "Rarotonga",
+          "theme": "",
+          "mode": "in person",
+          "why": "",
+          "pandemic": false,
+          "documents": [
+            {
+              "name": "Fifty-Second Pacific Islands Forum communiqué",
+              "href": "https://forumsec.org/sites/default/files/2024-03/52nd%20Pacific%20Islands%20Forum%20Communique%2020231109.pdf"
+            }
+          ],
+          "lines": [
+            {
+              "text": "Leaders noted the growing weight of digital transformation and urged a cautious approach to new technologies, AI included.",
+              "src": [
+                "pif-23c"
+              ]
+            },
+            {
+              "text": "They noted the Lagatoi Declaration on Digital Transformation, led by Papua New Guinea, and partners' commitments to bring every country a primary submarine cable.",
+              "src": [
+                "pif-23c"
+              ]
+            },
+            {
+              "text": "They endorsed a Pacific Regional Framework on Climate Mobility and a declaration to set up the Pacific Resilience Facility.",
+              "src": [
+                "pif-23c"
+              ]
+            },
+            {
+              "text": "They confirmed Baron Waqa as the next Secretary General, a choice made at a special retreat that February.",
+              "src": [
+                "pif-23c"
+              ]
+            },
+            {
+              "text": "Leaders held their retreat in Aitutaki on 9 November.",
+              "src": [
+                "pif-23c"
+              ]
+            }
+          ]
+        },
+        {
+          "year": 2022,
+          "kicker": "11–14 July 2022 · Suva, Fiji",
+          "title": "Suva",
+          "theme": "",
+          "mode": "in person",
+          "why": "The leaders' first meeting face to face since 2019.",
+          "pandemic": true,
+          "documents": [
+            {
+              "name": "Fifty-First Pacific Islands Forum communiqué",
+              "href": "https://forumsec.org/sites/default/files/2024-03/2022-Forum-Communique-Suva-Fiji-11-12%20July.pdf"
+            }
+          ],
+          "lines": [
+            {
+              "text": "Leaders endorsed the 2050 Strategy for the Blue Pacific Continent, the region's long-term plan.",
+              "src": [
+                "pif-22c",
+                "pif-tl"
+              ]
+            },
+            {
+              "text": "They declared that the Pacific faces a climate emergency.",
+              "src": [
+                "pif-22c"
+              ]
+            },
+            {
+              "text": "They endorsed the Suva Agreement on reforming the Forum, and left it open for Kiribati to sign.",
+              "src": [
+                "pif-22c"
+              ]
+            },
+            {
+              "text": "Kiribati did not attend; leaders committed to keep talking to restore the unity of the Forum family.",
+              "src": [
+                "pif-22c"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "spdmm": {
+      "read": "23 December 2026",
+      "sources": [
+        {
+          "key": "spdmm-26",
+          "label": "French Ministry of Armed Forces: Joint Press Release, South Pacific Defence Ministers' Meeting (30 September 2026)",
+          "href": "https://www.defense.gouv.fr/en/news/joint-press-release-south-pacific-defence-ministers-meeting"
+        },
+        {
+          "key": "spdmm-25nz",
+          "label": "New Zealand Ministry of Defence: Report on Overseas Travel, Hon Chris Penk, October 2025 (released January 2026)",
+          "href": "https://www.defence.govt.nz/assets/publications/Ministerial-Overseas-Travel-SPDMM-25.pdf"
+        },
+        {
+          "key": "spdmm-24nz",
+          "label": "New Zealand Ministry of Defence: SPDMM 2025 briefing pack, with the formal message on SPDMM 2024 (released 18 December 2025)",
+          "href": "https://www.defence.govt.nz/assets/publications/South-Pacific-Defence-Ministers-briefing-pack.pdf"
+        },
+        {
+          "key": "spdmm-23nz",
+          "label": "New Zealand Ministry of Defence: Ministerial overseas travel, with the SPDMM 2023 joint communiqué (released March 2024)",
+          "href": "https://www.defence.govt.nz/assets/publications/ministerial-overseas-travel-for-SPDMM.pdf"
+        },
+        {
+          "key": "spdmm-23fr",
+          "label": "French Ministry of Armed Forces: SPDMM 2023, working together against hybrid threats in the South Pacific (6 December 2023)",
+          "href": "https://www.defense.gouv.fr/en/news/spdmm-2023-working-together-against-hybrid-threats-south-pacific"
+        },
+        {
+          "key": "spdmm-22au",
+          "label": "Australian Department of Defence: Joint Communique, South Pacific Defence Ministers' Meeting (25 October 2022)",
+          "href": "https://www.defence.gov.au/news-events/releases/2022-10-25/joint-communique-south-pacific-defence-ministers-meeting"
+        }
+      ],
+      "meetings": [
+        {
+          "year": 2026,
+          "kicker": "22–24 September 2026 · Nadi, Fiji",
+          "title": "Nadi",
+          "theme": "Securing the Blue Pacific: Collective Responsibility, Resilient Futures",
+          "mode": "in person",
+          "why": "",
+          "pandemic": false,
+          "documents": [
+            {
+              "name": "Joint press release",
+              "href": "https://www.defense.gouv.fr/en/news/joint-press-release-south-pacific-defence-ministers-meeting"
+            }
+          ],
+          "lines": [
+            {
+              "text": "Ministers asked their working group to explore how defence organisations could cooperate better on emerging technology, cyber security and artificial intelligence.",
+              "src": [
+                "spdmm-26"
+              ]
+            },
+            {
+              "text": "They expressed grave concern over a recent ballistic missile test into Pacific waters without appropriate notice, the second in two years.",
+              "src": [
+                "spdmm-26"
+              ]
+            },
+            {
+              "text": "The Pacific Response Group's headquarters moved to New Zealand on 1 July 2026; its mandate will grow in phases, disaster relief first and stabilisation later.",
+              "src": [
+                "spdmm-26"
+              ]
+            },
+            {
+              "text": "Formal negotiations will begin on a Status of Forces Agreement among the members.",
+              "src": [
+                "spdmm-26"
+              ]
+            },
+            {
+              "text": "They launched the Defence Training Hub-Pacific, an online platform to coordinate courses.",
+              "src": [
+                "spdmm-26"
+              ]
+            },
+            {
+              "text": "The Pacific Islands Forum's Secretary General now has a standing invitation.",
+              "src": [
+                "spdmm-26"
+              ]
+            },
+            {
+              "text": "Australia will host the meeting in 2027.",
+              "src": [
+                "spdmm-26"
+              ]
+            }
+          ],
+          "unconfirmed": [
+            "The release does not name the country that carried out the missile test."
+          ]
+        },
+        {
+          "year": 2025,
+          "kicker": "22–24 October 2025 · Viña del Mar, Chile",
+          "title": "Viña del Mar",
+          "theme": "An integrated South Pacific",
+          "mode": "in person",
+          "why": "",
+          "pandemic": false,
+          "documents": [],
+          "lines": [
+            {
+              "text": "Ministers endorsed a framework for sharing official and unclassified information among members, observers and third parties.",
+              "src": [
+                "spdmm-25nz"
+              ]
+            },
+            {
+              "text": "They agreed that New Zealand would host the Pacific Response Group's headquarters from 1 July 2026, and that the group would explore taking on stabilisation work.",
+              "src": [
+                "spdmm-25nz"
+              ]
+            },
+            {
+              "text": "Members were to begin consultations on a Status of Forces Agreement.",
+              "src": [
+                "spdmm-25nz"
+              ]
+            },
+            {
+              "text": "Chile proposed to explore an exercise on Rapa Nui.",
+              "src": [
+                "spdmm-25nz"
+              ]
+            },
+            {
+              "text": "It was the tenth meeting; Fiji was named host for 2026.",
+              "src": [
+                "spdmm-25nz"
+              ]
+            }
+          ]
+        },
+        {
+          "year": 2024,
+          "kicker": "1–3 October 2024 · Auckland, New Zealand",
+          "title": "Auckland",
+          "theme": "Collectively looking to the future: our region in 2050",
+          "mode": "in person",
+          "why": "",
+          "pandemic": false,
+          "documents": [],
+          "lines": [
+            {
+              "text": "Ministers endorsed the concept for the Pacific Response Group, led by Australia, with an advance team based in Brisbane for the 2024–25 high-risk weather season.",
+              "src": [
+                "spdmm-24nz"
+              ]
+            },
+            {
+              "text": "They named climate change, maritime security and strategic competition as the region's biggest challenges.",
+              "src": [
+                "spdmm-24nz"
+              ]
+            },
+            {
+              "text": "The secretariat, run by Australia, was asked to develop a regional Status of Forces Agreement.",
+              "src": [
+                "spdmm-24nz"
+              ]
+            },
+            {
+              "text": "The Pacific Islands Forum's Secretary General attended for the first time, as a special guest.",
+              "src": [
+                "spdmm-24nz"
+              ]
+            },
+            {
+              "text": "New Zealand companies showed defence technology, robotics and maritime intelligence among it, to open the discussion on emerging technologies.",
+              "src": [
+                "spdmm-24nz"
+              ]
+            }
+          ]
+        },
+        {
+          "year": 2023,
+          "kicker": "4–6 December 2023 · Nouméa, New Caledonia, France",
+          "title": "Nouméa",
+          "theme": "",
+          "mode": "in person",
+          "why": "The eighth meeting, on its tenth anniversary, and the first held on French territory.",
+          "pandemic": false,
+          "documents": [
+            {
+              "name": "Joint communiqué (in the New Zealand release)",
+              "href": "https://www.defence.govt.nz/assets/publications/ministerial-overseas-travel-for-SPDMM.pdf"
+            }
+          ],
+          "lines": [
+            {
+              "text": "Members backed the Pacific Response Group, proposed by Australia, and asked their chiefs of defence to develop it for 2024.",
+              "src": [
+                "spdmm-23nz"
+              ]
+            },
+            {
+              "text": "They endorsed a declaration on shiprider cooperation, to act together against illegal fishing and transnational crime.",
+              "src": [
+                "spdmm-23nz"
+              ]
+            },
+            {
+              "text": "They endorsed a guide to working together on disaster relief.",
+              "src": [
+                "spdmm-23nz"
+              ]
+            },
+            {
+              "text": "Cyber threats were listed among the region's challenges, and members called for wider sharing of research on technology and innovation.",
+              "src": [
+                "spdmm-23nz"
+              ]
+            },
+            {
+              "text": "The debates were held as three round tables: analysing, anticipating and operating together.",
+              "src": [
+                "spdmm-23fr"
+              ]
+            }
+          ]
+        },
+        {
+          "year": 2022,
+          "kicker": "18–19 October 2022 · Nuku'alofa, Tonga",
+          "title": "Nuku'alofa",
+          "theme": "",
+          "mode": "in person",
+          "why": "",
+          "pandemic": true,
+          "documents": [
+            {
+              "name": "Joint communiqué",
+              "href": "https://www.defence.gov.au/news-events/releases/2022-10-25/joint-communique-south-pacific-defence-ministers-meeting"
+            }
+          ],
+          "lines": [
+            {
+              "text": "Delegates called for collective action on shared security challenges, with climate change as the single greatest threat to the Pacific.",
+              "src": [
+                "spdmm-22au"
+              ]
+            },
+            {
+              "text": "They endorsed in principle a set of regional procedures for disaster relief.",
+              "src": [
+                "spdmm-22au"
+              ]
+            },
+            {
+              "text": "They agreed to refresh the Povai Endeavour framework for joint exercises, and to improve information-sharing.",
+              "src": [
+                "spdmm-22au"
+              ]
+            },
+            {
+              "text": "France was named host for 2023, in New Caledonia.",
+              "src": [
+                "spdmm-22au"
+              ]
+            }
+          ]
+        }
+      ]
     }
   }
 }

@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import {
-  byLabCount, COUNTRY_ALIASES, KNOWN_LABS, LAB_ALIASES, matchScore, memberCount, searchRows, TOPICS, withMemberAdditions,
+  byLabCount, COUNTRY_ALIASES, KNOWN_LABS, LAB_ALIASES, matchScore, memberCount, searchRows, TOPICS, withMemberAdditions, withMissingGroupings,
 } from '../../src/lib/countriesExplore.ts';
 
 const groupings = JSON.parse(readFileSync(new URL('../../src/data/groupings.json', import.meta.url), 'utf8'));
@@ -22,6 +22,30 @@ test('a part-tracked grouping says so', () => {
   assert.equal(memberCount('eu', 25), '25 of 27 countries');
   assert.equal(memberCount('g7', 7), '7 countries');
   assert.equal(memberCount('brics', 8), '8 countries');
+  assert.equal(memberCount('pif', 3), '3 of 18 countries');
+  assert.equal(memberCount('spdmm', 5), '5 of 7 countries');
+});
+
+test('a grouping the database lacks comes from the file, and a stored one is kept as it is', () => {
+  const stored = [{ key: 'g7', name: 'stored' }];
+  const local = [{ key: 'g7', name: 'local' }, { key: 'pif', name: 'local' }];
+  assert.deepEqual(withMissingGroupings(stored, local), [stored[0], local[1]]);
+  assert.deepEqual(withMissingGroupings(local, local), local);
+});
+
+test('every grouping with a meeting has a page, and every line of its meetings names a source it lists', () => {
+  const read = (f: string) => JSON.parse(readFileSync(new URL(`../../src/data/${f}`, import.meta.url), 'utf8'));
+  const keys = new Set((groupings.alliances as { key: string }[]).map((a) => a.key));
+  const forums = read('forum-meetings.json').forums as Record<string, { sources: { key: string }[]; meetings: { year: number; lines: { src: string[] }[] }[] }>;
+  for (const e of read('calendar-upcoming.json').events as { grouping: string }[]) assert.ok(keys.has(e.grouping), e.grouping);
+  for (const k of Object.keys(forums)) assert.ok(keys.has(k), k);
+  for (const k of ['pif', 'spdmm']) {
+    const listed = new Set(forums[k].sources.map((s) => s.key));
+    for (const m of forums[k].meetings) for (const l of m.lines) {
+      assert.ok(l.src.length, `${k} ${m.year}`);
+      for (const s of l.src) assert.ok(listed.has(s), `${k} ${m.year}: ${s}`);
+    }
+  }
 });
 
 test('countries run by lab count, then rank', () => {

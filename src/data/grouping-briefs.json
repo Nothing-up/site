@@ -887,6 +887,119 @@
         "quad-wilm",
         "quad-manila"
       ]
+    },
+    "pif": {
+      "key": "pif",
+      "read": "23 December 2026",
+      "founded": {
+        "text": "1971, as the South Pacific Forum, by Australia, the Cook Islands, Fiji, Nauru, New Zealand, Tonga and Western Samoa; renamed the Pacific Islands Forum in 1999.",
+        "src": [
+          "pif-b-tl"
+        ]
+      },
+      "lines": [
+        {
+          "text": "Its 18 members are Australia, the Cook Islands, the Federated States of Micronesia, Fiji, French Polynesia, Kiribati, the Marshall Islands, Naoero (Nauru), New Caledonia, New Zealand, Niue, Palau, Papua New Guinea, Samoa, Solomon Islands, Tonga, Tuvalu and Vanuatu.",
+          "src": [
+            "pif-b-about"
+          ]
+        },
+        {
+          "text": "Tokelau, Wallis and Futuna, Guam and American Samoa are associate members.",
+          "src": [
+            "pif-b-about"
+          ]
+        },
+        {
+          "text": "Its leaders meet once a year, decide by consensus and set the outcome down in a communiqué.",
+          "src": [
+            "pif-b-about"
+          ]
+        },
+        {
+          "text": "In 2026 leaders endorsed the Pacific Digital and Artificial Intelligence Technology Principles, their first common position on AI; a Pacific AI Governance Framework is to come before them in 2027.",
+          "src": [
+            "pif-b-26c"
+          ]
+        },
+        {
+          "text": "The 2050 Strategy for the Blue Pacific Continent, endorsed in 2022, is the long-term plan its work is measured against.",
+          "src": [
+            "pif-b-tl",
+            "pif-b-26c"
+          ]
+        },
+        {
+          "text": "It names climate change as the single greatest threat to Pacific peoples, and is raising US$500 million for its own Pacific Resilience Facility.",
+          "src": [
+            "pif-b-26c"
+          ]
+        }
+      ],
+      "latest": {
+        "kicker": "31 August – 3 September 2026 · Koror, Palau",
+        "title": "Koror",
+        "lines": [
+          {
+            "text": "The 55th Forum endorsed the AI principles and a security action plan for 2026–2030, and confirmed New Zealand as host for 2027.",
+            "src": [
+              "pif-b-26c"
+            ]
+          }
+        ]
+      }
+    },
+    "spdmm": {
+      "key": "spdmm",
+      "read": "23 December 2026",
+      "founded": {
+        "text": "2013, on an Australian initiative.",
+        "src": [
+          "spdmm-b-what"
+        ]
+      },
+      "lines": [
+        {
+          "text": "Its seven members are the South Pacific states with armed forces: Australia, Chile, Fiji, France, New Zealand, Papua New Guinea and Tonga. Japan, the United Kingdom and the United States observe.",
+          "src": [
+            "spdmm-b-what",
+            "spdmm-b-26"
+          ]
+        },
+        {
+          "text": "In 2026 ministers asked officials to explore closer defence cooperation on emerging technology, cyber security and artificial intelligence.",
+          "src": [
+            "spdmm-b-26"
+          ]
+        },
+        {
+          "text": "Its Pacific Response Group, proposed by Australia in 2023 and endorsed in 2024, helps countries after disasters; its headquarters moved to New Zealand in July 2026.",
+          "src": [
+            "spdmm-b-23nz",
+            "spdmm-b-24nz",
+            "spdmm-b-26"
+          ]
+        },
+        {
+          "text": "The Povai Endeavour framework coordinates the members' joint exercises.",
+          "src": [
+            "spdmm-b-what",
+            "spdmm-b-26"
+          ]
+        }
+      ],
+      "latest": {
+        "kicker": "22–24 September 2026 · Nadi, Fiji",
+        "title": "Nadi",
+        "lines": [
+          {
+            "text": "The 11th meeting voiced grave concern over a missile test in the Pacific, opened talks on a Status of Forces Agreement and named Australia as host for 2027.",
+            "src": [
+              "spdmm-b-26"
+            ]
+          }
+        ]
+      }
     }
   },
   "sources": [
@@ -1439,6 +1552,41 @@
       "key": "five-eyes-rnz-cnn",
       "label": "RNZ (from CNN): UK suspends some intelligence sharing with US over boat strike concerns (12 November 2025)",
       "href": "https://www.rnz.co.nz/news/world/578569/uk-suspends-some-intelligence-sharing-with-us-over-boat-strike-concerns-in-major-break"
+    },
+    {
+      "key": "pif-b-tl",
+      "label": "Pacific Islands Forum Secretariat: Timeline of Major Forum Events",
+      "href": "https://forumsec.org/timeline-major-forum-events"
+    },
+    {
+      "key": "pif-b-about",
+      "label": "Pacific Islands Forum Secretariat: The Pacific Islands Forum",
+      "href": "https://forumsec.org/pacific-islands-forum"
+    },
+    {
+      "key": "pif-b-26c",
+      "label": "Pacific Islands Forum Secretariat: Fifty-Fifth Pacific Islands Forum communiqué, Koror (3 September 2026)",
+      "href": "https://forumsec.org/sites/default/files/2026-09/55th%20Pacific%20Islands%20Forum%20Leaders_Communique_0.pdf"
+    },
+    {
+      "key": "spdmm-b-what",
+      "label": "French Ministry of Armed Forces: What is SPDMM? (1 December 2023)",
+      "href": "https://www.defense.gouv.fr/en/news/what-spdmm"
+    },
+    {
+      "key": "spdmm-b-26",
+      "label": "French Ministry of Armed Forces: Joint Press Release, South Pacific Defence Ministers' Meeting (30 September 2026)",
+      "href": "https://www.defense.gouv.fr/en/news/joint-press-release-south-pacific-defence-ministers-meeting"
+    },
+    {
+      "key": "spdmm-b-23nz",
+      "label": "New Zealand Ministry of Defence: Ministerial overseas travel, with the SPDMM 2023 joint communiqué (released March 2024)",
+      "href": "https://www.defence.govt.nz/assets/publications/ministerial-overseas-travel-for-SPDMM.pdf"
+    },
+    {
+      "key": "spdmm-b-24nz",
+      "label": "New Zealand Ministry of Defence: SPDMM 2025 briefing pack, with the formal message on SPDMM 2024 (released 18 December 2025)",
+      "href": "https://www.defence.govt.nz/assets/publications/South-Pacific-Defence-Ministers-briefing-pack.pdf"
     }
   ]
 }

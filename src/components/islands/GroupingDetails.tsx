@@ -10,7 +10,7 @@ import { Tip } from '@/components/ui/tooltip';
 type Source = { key: string; label: string; href: string };
 type Line = { text: string; src: string[] };
 type Member = { cc: string; name: string; since?: string | number; src?: string[] };
-type Detail = { key: string; sections: { title: string; lines: Line[] }[]; members: Member[] };
+type Detail = { key: string; read?: string; sections: { title: string; lines: Line[] }[]; members: Member[] };
 const DATA = DETAILS as { details: Record<string, Detail>; sources: Source[] };
 export const hasDetails = (key: string): boolean => !!DATA.details[key];
 
@@ -52,7 +52,7 @@ export default function GroupingDetails({ grouping, flag }: { grouping: string; 
         </section>
       ) : null}
       <footer className="aw-sources aw-sourcesalone">
-        <span className="aw-sourceshead">The sources, read 21 November 2026</span>
+        <span className="aw-sourceshead">The sources, read {d.read || '21 November 2026'}</span>
         <ol>{sources.map((s) => <li key={s.key} id={`gd-src-${s.key}`}><a href={s.href} target="_blank" rel="noreferrer">{s.label}</a></li>)}</ol>
       </footer>
     </div>

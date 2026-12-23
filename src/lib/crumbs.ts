@@ -212,6 +212,7 @@ const BAND: Record<string, string> = {
 const FORUMS: Record<string, string> = {
   apec: 'APEC', g7: 'The G7', brics: 'BRICS', commonwealth: 'The Commonwealth', eu: 'The European Union',
   asean: 'ASEAN', 'african-union': 'The African Union', mercosur: 'Mercosur', gcc: 'GCC', unaligned: 'The Ungrouped',
+  pif: 'Pacific Islands Forum', spdmm: 'SPDMM',
 };
 const COUNTRY: Record<string, string> = { us: 'US', cn: 'China', fr: 'France', ca: 'Canada', ae: 'UAE', gb: 'UK', au: 'Australia', za: 'South Africa', br: 'Brazil', sg: 'Singapore', nz: 'New Zealand', de: 'Germany', in: 'India', jp: 'Japan', kr: 'South Korea', il: 'Israel', sa: 'Saudi Arabia', ru: 'Russia', tw: 'Taiwan', nl: 'Netherlands', es: 'Spain' };
 // the tab each house stands under, from labs.json (written from s4.labs by thorp.dash.lab_keys):

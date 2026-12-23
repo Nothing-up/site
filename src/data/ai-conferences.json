@@ -1,5 +1,5 @@
 {
-  "_about": "Major global AI research, policy, and industry conferences (2026–2027): dates, host city, host country code, status, and official site.",
+  "_about": "Major global AI research, policy, and industry conferences (2026–2027): dates, host city, host country code, status, official site and where the dates were read. \"industry\": true marks a trade or vendor event, listed under Industry events.",
   "events": [
     {
       "key": "cvpr-2026",
@@ -14,7 +14,13 @@
       "held": true,
       "status": "held",
       "href": "https://cvpr.thecvf.com",
-      "note": "IEEE/CVF Conference on Computer Vision and Pattern Recognition in Denver."
+      "note": "IEEE/CVF Conference on Computer Vision and Pattern Recognition in Denver.",
+      "src": [
+        {
+          "label": "CVPR 2026: meeting dates, checked 23 Dec 2026",
+          "href": "https://cvpr.thecvf.com/Conferences/2026/Dates"
+        }
+      ]
     },
     {
       "key": "acl-2026",
@@ -29,7 +35,13 @@
       "held": true,
       "status": "held",
       "href": "https://2026.aclweb.org",
-      "note": "64th Annual Meeting of the Association for Computational Linguistics in San Diego."
+      "note": "64th Annual Meeting of the Association for Computational Linguistics in San Diego.",
+      "src": [
+        {
+          "label": "ACL 2026: organiser's page, checked 23 Dec 2026",
+          "href": "https://2026.aclweb.org"
+        }
+      ]
     },
     {
       "key": "icml-2026",
@@ -44,7 +56,13 @@
       "held": true,
       "status": "held",
       "href": "https://icml.cc",
-      "note": "43rd International Conference on Machine Learning at COEX Convention Center, Seoul."
+      "note": "43rd International Conference on Machine Learning at COEX Convention Center, Seoul.",
+      "src": [
+        {
+          "label": "ICML 2026: conference site, checked 23 Dec 2026",
+          "href": "https://icml.cc/Conferences/2026"
+        }
+      ]
     },
     {
       "key": "ai-for-good-2026",
@@ -59,7 +77,13 @@
       "held": true,
       "status": "held",
       "href": "https://aiforgood.itu.int",
-      "note": "ITU-convened UN summit at Palexpo on global AI standards, safety, and public-interest deployment."
+      "note": "ITU-convened UN summit at Palexpo on global AI standards, safety, and public-interest deployment.",
+      "src": [
+        {
+          "label": "ITU: AI for Good Global Summit 2026, checked 23 Dec 2026",
+          "href": "https://aiforgood.itu.int/summit26/"
+        }
+      ]
     },
     {
       "key": "waic-2026",
@@ -74,7 +98,17 @@
       "held": true,
       "status": "held",
       "href": "https://www.worldaic.com.cn",
-      "note": "World Artificial Intelligence Conference in Shanghai — major showcase of Chinese open-weight models and robotics."
+      "note": "World Artificial Intelligence Conference in Shanghai — major showcase of Chinese open-weight models and robotics.",
+      "src": [
+        {
+          "label": "Shanghai government: WAIC 2026, what to expect (24 Jun 2026), checked 23 Dec 2026",
+          "href": "https://english.shanghai.gov.cn/en-Events/20260624/9cc202d708504b56ba32f70fbd61ef79.html"
+        },
+        {
+          "label": "Shanghai government: WAIC ends in Shanghai (21 Jul 2026), checked 23 Dec 2026",
+          "href": "https://english.shanghai.gov.cn/en-WAICHighlights/20260721/d5c40809f9854af4a40405896bf83856.html"
+        }
+      ]
     },
     {
       "key": "ijcai-2026",
@@ -89,7 +123,13 @@
       "held": true,
       "status": "held",
       "href": "https://ijcai.org",
-      "note": "35th International Joint Conference on Artificial Intelligence at Congress Centrum Bremen."
+      "note": "35th International Joint Conference on Artificial Intelligence at Congress Centrum Bremen.",
+      "src": [
+        {
+          "label": "IJCAI-ECAI 2026: conference site, checked 23 Dec 2026",
+          "href": "https://2026.ijcai.org/"
+        }
+      ]
     },
     {
       "key": "colm-2026",
@@ -103,8 +143,14 @@
       "track": "Research",
       "held": true,
       "status": "held",
-      "href": "https://colmweb.org",
-      "note": "3rd Conference on Language Modeling — dedicated specifically to foundation-model science, scaling, and alignment."
+      "href": "https://colm.cc/",
+      "note": "3rd Conference on Language Modeling — dedicated specifically to foundation-model science, scaling, and alignment.",
+      "src": [
+        {
+          "label": "Google Research: Google at COLM 2026, checked 23 Dec 2026",
+          "href": "https://research.google/conferences-and-events/google-at-colm-2026/"
+        }
+      ]
     },
     {
       "key": "emnlp-2026",
@@ -119,7 +165,13 @@
       "held": true,
       "status": "held",
       "href": "https://2026.emnlp.org",
-      "note": "Conference on Empirical Methods in Natural Language Processing at Hungexpo, Budapest."
+      "note": "Conference on Empirical Methods in Natural Language Processing at Hungexpo, Budapest.",
+      "src": [
+        {
+          "label": "EMNLP 2026: organiser's page, checked 23 Dec 2026",
+          "href": "https://2026.emnlp.org"
+        }
+      ]
     },
     {
       "key": "neurips-2026",
@@ -134,7 +186,13 @@
       "held": true,
       "status": "held",
       "href": "https://neurips.cc",
-      "note": "30th Conference on Neural Information Processing Systems at ICC Sydney — the flagship global machine-learning gathering, with official satellites in Atlanta and Paris."
+      "note": "40th Conference on Neural Information Processing Systems at ICC Sydney — the flagship global machine-learning gathering, with official satellites in Atlanta and Paris.",
+      "src": [
+        {
+          "label": "NeurIPS 2026: conference site, checked 23 Dec 2026",
+          "href": "https://neurips.cc/Conferences/2026"
+        }
+      ]
     },
     {
       "key": "ieee-ssci-2027",
@@ -149,7 +207,13 @@
       "held": false,
       "status": "confirmed",
       "href": "https://attend.ieee.org/ssci-2027/",
-      "note": "IEEE Symposium Series on Computational Intelligence: applied symposia from health and finance to trustworthy AI."
+      "note": "IEEE Symposium Series on Computational Intelligence: applied symposia from health and finance to trustworthy AI.",
+      "src": [
+        {
+          "label": "IEEE Computational Intelligence Society notice, via SIPTA News (13 Aug 2026), checked 23 Dec 2026",
+          "href": "https://lists.sipta.org/hyperkitty/list/news@lists.sipta.org/thread/E67OYLAK7WQQ6JZFTXLHFFL4MWFQ63M3/"
+        }
+      ]
     },
     {
       "key": "aaai-2027",
@@ -164,7 +228,13 @@
       "held": false,
       "status": "confirmed",
       "href": "https://aaai.org",
-      "note": "41st AAAI Conference on Artificial Intelligence at Palais des congrès de Montréal."
+      "note": "41st AAAI Conference on Artificial Intelligence at Palais des congrès de Montréal.",
+      "src": [
+        {
+          "label": "AAAI-27: conference site, checked 23 Dec 2026",
+          "href": "https://aaai.org/conference/aaai/aaai-27/"
+        }
+      ]
     },
     {
       "key": "cdaio-sydney-2027",
@@ -179,7 +249,39 @@
       "held": false,
       "status": "confirmed",
       "href": "https://cdaio-sydney.coriniumintelligence.com/",
-      "note": "Chief data and AI officers at Royal Randwick Racecourse, with Data & AI Architecture Sydney (2 March) and Enterprise AI Sydney (3 March)."
+      "note": "Chief data and AI officers at Royal Randwick Racecourse, with Data & AI Architecture Sydney (2 March) and Enterprise AI Sydney (3 March).",
+      "src": [
+        {
+          "label": "CDAIO Sydney 2027: organiser's page, checked 23 Dec 2026",
+          "href": "https://cdaio-sydney.coriniumintelligence.com/"
+        }
+      ],
+      "industry": true
+    },
+    {
+      "key": "eacl-2027",
+      "series": "EACL",
+      "title": "EACL 2027",
+      "start": "2027-03-09",
+      "end": "2027-03-14",
+      "when": "9–14 March 2027",
+      "place": "Athens, Greece",
+      "country": "gr",
+      "track": "Research",
+      "held": false,
+      "status": "confirmed",
+      "href": "https://2027.eacl.org/",
+      "note": "20th Conference of the European Chapter of the Association for Computational Linguistics; hybrid.",
+      "src": [
+        {
+          "label": "EACL 2027: conference site, checked 23 Dec 2026",
+          "href": "https://2027.eacl.org/"
+        },
+        {
+          "label": "Association for Computational Linguistics: joint call for workshops 2027, checked 23 Dec 2026",
+          "href": "https://www.aclweb.org/portal/content/joint-call-workshops-proposals-2027"
+        }
+      ]
     },
     {
       "key": "ai-at-work-summit-2027",
@@ -194,7 +296,14 @@
       "held": false,
       "status": "confirmed",
       "href": "https://aiw.aventedge.com/",
-      "note": "AI in HR, learning and the workplace, at ICC Sydney."
+      "note": "AI in HR, learning and the workplace, at ICC Sydney.",
+      "src": [
+        {
+          "label": "AI @ Work Summit 2027: organiser's page, checked 23 Dec 2026",
+          "href": "https://aiw.aventedge.com/"
+        }
+      ],
+      "industry": true
     },
     {
       "key": "ai-in-fsi-sydney-2027",
@@ -209,7 +318,14 @@
       "held": false,
       "status": "confirmed",
       "href": "https://www.clutchevents.co/events/sydney-ai-in-fsi-summit-2027",
-      "note": "AI in banking, superannuation and insurance; second edition."
+      "note": "AI in banking, superannuation and insurance; second edition.",
+      "src": [
+        {
+          "label": "Sydney AI in FSI Summit 2027: organiser's page, checked 23 Dec 2026",
+          "href": "https://www.clutchevents.co/events/sydney-ai-in-fsi-summit-2027"
+        }
+      ],
+      "industry": true
     },
     {
       "key": "gtc-2027",
@@ -224,7 +340,13 @@
       "held": false,
       "status": "confirmed",
       "href": "https://www.nvidia.com/gtc/",
-      "note": "Global AI hardware, silicon roadmap, and datacentre-scale systems conference at San Jose McEnery Convention Center."
+      "note": "Global AI hardware, silicon roadmap, and datacentre-scale systems conference at San Jose McEnery Convention Center.",
+      "src": [
+        {
+          "label": "NVIDIA GTC 2027: organiser's page, checked 23 Dec 2026",
+          "href": "https://www.nvidia.com/gtc/"
+        }
+      ]
     },
     {
       "key": "gaicc-governance-summit-2027",
@@ -239,7 +361,14 @@
       "held": false,
       "status": "confirmed",
       "href": "https://aigovsummit.gaicc.org/",
-      "note": "AI standards, procurement and regulation, at Sofitel Melbourne On Collins."
+      "note": "AI standards, procurement and regulation, at Sofitel Melbourne On Collins.",
+      "src": [
+        {
+          "label": "GAICC AI Governance Summit 2027: organiser's page, checked 23 Dec 2026",
+          "href": "https://aigovsummit.gaicc.org/"
+        }
+      ],
+      "industry": true
     },
     {
       "key": "enterprise-ai-global-melbourne-2027",
@@ -254,7 +383,14 @@
       "held": false,
       "status": "confirmed",
       "href": "https://www.enterpriseaiglobal.com/melbourne/overview",
-      "note": "AI engineering and strategy in production, at Melbourne Convention and Exhibition Centre; invitation only."
+      "note": "AI engineering and strategy in production, at Melbourne Convention and Exhibition Centre; invitation only.",
+      "src": [
+        {
+          "label": "Enterprise AI Global Melbourne 2027: organiser's page, checked 23 Dec 2026",
+          "href": "https://www.enterpriseaiglobal.com/melbourne/overview"
+        }
+      ],
+      "industry": true
     },
     {
       "key": "paic-2027",
@@ -269,7 +405,13 @@
       "held": false,
       "status": "announced",
       "href": "https://www.perthaiconference.com.au/",
-      "note": "At Perth Convention and Exhibition Centre, organised by the Perth AI Group."
+      "note": "At Perth Convention and Exhibition Centre, organised by the Perth AI Group.",
+      "src": [
+        {
+          "label": "ConferenceInc: Perth AI Conference 2027 (listing), checked 23 Dec 2026",
+          "href": "https://conferenceinc.net/event/perth-ai-conference-paic-2027/"
+        }
+      ]
     },
     {
       "key": "cdaio-brisbane-2027",
@@ -284,7 +426,14 @@
       "held": false,
       "status": "confirmed",
       "href": "https://cdaio-brisbane.coriniumintelligence.com/",
-      "note": "Data and AI leaders on trusted data foundations and adoption."
+      "note": "Data and AI leaders on trusted data foundations and adoption.",
+      "src": [
+        {
+          "label": "CDAIO Brisbane 2027: organiser's page, checked 23 Dec 2026",
+          "href": "https://cdaio-brisbane.coriniumintelligence.com/"
+        }
+      ],
+      "industry": true
     },
     {
       "key": "robosoft-2027",
@@ -299,7 +448,13 @@
       "held": false,
       "status": "confirmed",
       "href": "https://robosoft27.com/",
-      "note": "10th IEEE International Conference on Soft Robotics, at Brisbane Convention and Exhibition Centre."
+      "note": "10th IEEE International Conference on Soft Robotics, at Brisbane Convention and Exhibition Centre.",
+      "src": [
+        {
+          "label": "IEEE RoboSoft 2027: organiser's page, checked 23 Dec 2026",
+          "href": "https://robosoft27.com/"
+        }
+      ]
     },
     {
       "key": "brisbane-enterprise-ai-2027",
@@ -314,7 +469,14 @@
       "held": false,
       "status": "confirmed",
       "href": "https://www.clutchevents.co/events/brisbane-enterprise-ai-summit-2027",
-      "note": "First edition: moving AI from pilot to production."
+      "note": "First edition: moving AI from pilot to production.",
+      "src": [
+        {
+          "label": "Brisbane Enterprise AI Summit 2027: organiser's page, checked 23 Dec 2026",
+          "href": "https://www.clutchevents.co/events/brisbane-enterprise-ai-summit-2027"
+        }
+      ],
+      "industry": true
     },
     {
       "key": "tli-ai-cyber-roadshow-2027",
@@ -329,7 +491,14 @@
       "held": false,
       "status": "confirmed",
       "href": "https://www.theleadershipinstitute.com.au/leading-ai-innovation-and-cyber-security-roadshow",
-      "note": "Melbourne 20–21 April, Brisbane 22–23 April, Perth 27–28 April, Canberra 3–4 May (public sector edition), Sydney 5–6 May."
+      "note": "Melbourne 20–21 April, Brisbane 22–23 April, Perth 27–28 April, Canberra 3–4 May (public sector edition), Sydney 5–6 May.",
+      "src": [
+        {
+          "label": "Leading AI Innovation & Cybersecurity Roadshow 2027: organiser's page, checked 23 Dec 2026",
+          "href": "https://www.theleadershipinstitute.com.au/leading-ai-innovation-and-cyber-security-roadshow"
+        }
+      ],
+      "industry": true
     },
     {
       "key": "iclr-2027",
@@ -344,7 +513,13 @@
       "held": false,
       "status": "confirmed",
       "href": "https://iclr.cc",
-      "note": "15th International Conference on Learning Representations at Moscone Center — open peer review and deep-learning foundations."
+      "note": "15th International Conference on Learning Representations at Moscone Center — open peer review and deep-learning foundations.",
+      "src": [
+        {
+          "label": "ICLR 2027: organiser's page, checked 23 Dec 2026",
+          "href": "https://iclr.cc"
+        }
+      ]
     },
     {
       "key": "ai-data-security-melbourne-2027",
@@ -359,7 +534,35 @@
       "held": false,
       "status": "confirmed",
       "href": "https://www.clutchevents.co/events/melbourne-ai-data-security-world-2027",
-      "note": "Securing AI and the data under it, at Melbourne Convention and Exhibition Centre; invitation only."
+      "note": "Securing AI and the data under it, at Melbourne Convention and Exhibition Centre; invitation only.",
+      "src": [
+        {
+          "label": "AI + Data Security World Melbourne 2027: organiser's page, checked 23 Dec 2026",
+          "href": "https://www.clutchevents.co/events/melbourne-ai-data-security-world-2027"
+        }
+      ],
+      "industry": true
+    },
+    {
+      "key": "coling-2027",
+      "series": "COLING",
+      "title": "COLING 2027",
+      "start": "2027-05-09",
+      "end": "2027-05-14",
+      "when": "9–14 May 2027",
+      "place": "Macau, China",
+      "country": "cn",
+      "track": "Research",
+      "held": false,
+      "status": "confirmed",
+      "href": "https://2027.coling-iccl.org/",
+      "note": "32nd International Conference on Computational Linguistics; hybrid.",
+      "src": [
+        {
+          "label": "Association for Computational Linguistics: joint call for workshops 2027, checked 23 Dec 2026",
+          "href": "https://www.aclweb.org/portal/content/joint-call-workshops-proposals-2027"
+        }
+      ]
     },
     {
       "key": "open-summit-ai-melbourne-2027",
@@ -374,7 +577,14 @@
       "held": false,
       "status": "confirmed",
       "href": "https://opensummit.ai/melbourne",
-      "note": "An afternoon of working AI operators at Melbourne Town Hall."
+      "note": "An afternoon of working AI operators at Melbourne Town Hall.",
+      "src": [
+        {
+          "label": "Open Summit AI Melbourne 2027: organiser's page, checked 23 Dec 2026",
+          "href": "https://opensummit.ai/melbourne"
+        }
+      ],
+      "industry": true
     },
     {
       "key": "future-data-analytics-ai-2027",
@@ -389,7 +599,39 @@
       "held": false,
       "status": "confirmed",
       "href": "https://ibrc.com.au/future-of-data-analytics-2027/",
-      "note": "Trusted data, analytics and agentic AI, at Sydney Central Hotel."
+      "note": "Trusted data, analytics and agentic AI, at Sydney Central Hotel.",
+      "src": [
+        {
+          "label": "Future of Data, Analytics & AI Summit 2027: organiser's page, checked 23 Dec 2026",
+          "href": "https://ibrc.com.au/future-of-data-analytics-2027/"
+        }
+      ],
+      "industry": true
+    },
+    {
+      "key": "naacl-2027",
+      "series": "NAACL",
+      "title": "NAACL 2027",
+      "start": "2027-06-01",
+      "end": "2027-06-05",
+      "when": "1–5 June 2027",
+      "place": "San Francisco, California, United States",
+      "country": "us",
+      "track": "Research",
+      "held": false,
+      "status": "confirmed",
+      "href": "https://2027.naacl.org/",
+      "note": "Annual conference of the ACL's Nations of the Americas chapter; hybrid.",
+      "src": [
+        {
+          "label": "NAACL 2027: conference site, checked 23 Dec 2026",
+          "href": "https://2027.naacl.org/"
+        },
+        {
+          "label": "Association for Computational Linguistics: joint call for workshops 2027, checked 23 Dec 2026",
+          "href": "https://www.aclweb.org/portal/content/joint-call-workshops-proposals-2027"
+        }
+      ]
     },
     {
       "key": "ai-engineer-melbourne-2027",
@@ -404,7 +646,13 @@
       "held": false,
       "status": "confirmed",
       "href": "https://webdirections.org/ai-engineer-melbourne/",
-      "note": "For people building AI systems, at Federation Square; the centre of AI Week Melbourne, 4–11 June."
+      "note": "For people building AI systems, at Federation Square; the centre of AI Week Melbourne, 4–11 June.",
+      "src": [
+        {
+          "label": "AI Engineer Melbourne 2027: organiser's page, checked 23 Dec 2026",
+          "href": "https://webdirections.org/ai-engineer-melbourne/"
+        }
+      ]
     },
     {
       "key": "ai-leaders-nsw-2027",
@@ -419,7 +667,14 @@
       "held": false,
       "status": "confirmed",
       "href": "https://forefrontevents.co/event/ai-leaders-summit-nsw-2027",
-      "note": "Enterprise AI and governance, at The Fullerton Hotel Sydney."
+      "note": "Enterprise AI and governance, at The Fullerton Hotel Sydney.",
+      "src": [
+        {
+          "label": "AI Leaders Summit NSW 2027: organiser's page, checked 23 Dec 2026",
+          "href": "https://forefrontevents.co/event/ai-leaders-summit-nsw-2027"
+        }
+      ],
+      "industry": true
     },
     {
       "key": "agntsummit-sydney-2027",
@@ -434,7 +689,13 @@
       "held": false,
       "status": "confirmed",
       "href": "https://events.linuxfoundation.org/agntsummit-sydney/",
-      "note": "The Linux Foundation's agentic AI summit, formerly MCP Dev Summit."
+      "note": "The Linux Foundation's agentic AI summit, formerly MCP Dev Summit.",
+      "src": [
+        {
+          "label": "AGNTSummit Sydney 2027: organiser's page, checked 23 Dec 2026",
+          "href": "https://events.linuxfoundation.org/agntsummit-sydney/"
+        }
+      ]
     },
     {
       "key": "cvpr-2027",
@@ -449,7 +710,13 @@
       "held": false,
       "status": "confirmed",
       "href": "https://cvpr.thecvf.com",
-      "note": "IEEE/CVF Conference on Computer Vision and Pattern Recognition — multimodal vision, video, and embodied AI."
+      "note": "IEEE/CVF Conference on Computer Vision and Pattern Recognition — multimodal vision, video, and embodied AI.",
+      "src": [
+        {
+          "label": "CVPR 2027: meeting dates, checked 23 Dec 2026",
+          "href": "https://cvpr.thecvf.com/Conferences/2027/Dates"
+        }
+      ]
     },
     {
       "key": "geneva-ai-2027",
@@ -464,7 +731,13 @@
       "held": false,
       "status": "confirmed",
       "href": "https://genevaaisummit.swiss/",
-      "note": "Global AI governance and safety summit hosted at Palexpo in Geneva."
+      "note": "Global AI governance and safety summit hosted at Palexpo in Geneva.",
+      "src": [
+        {
+          "label": "Geneva AI Summit 2027: organiser's page, checked 23 Dec 2026",
+          "href": "https://genevaaisummit.swiss/"
+        }
+      ]
     },
     {
       "key": "ai-for-good-2027",
@@ -479,7 +752,13 @@
       "held": false,
       "status": "confirmed",
       "href": "https://2027summit.aiforgood.itu.int/",
-      "note": "ITU's UN summit at Palexpo, in its tenth year; back to back with the Geneva AI Summit, with the official opening on 23 June."
+      "note": "ITU's UN summit at Palexpo, in its tenth year; back to back with the Geneva AI Summit, with the official opening on 23 June.",
+      "src": [
+        {
+          "label": "AI for Good Global Summit 2027: organiser's page, checked 23 Dec 2026",
+          "href": "https://2027summit.aiforgood.itu.int/"
+        }
+      ]
     },
     {
       "key": "ai-safety-forum-2027",
@@ -494,7 +773,13 @@
       "held": false,
       "status": "confirmed",
       "href": "https://www.aisafetyforum.au/",
-      "note": "Researchers, policymakers and practitioners on Australia's role in AI safety and governance, at the University of Sydney."
+      "note": "Researchers, policymakers and practitioners on Australia's role in AI safety and governance, at the University of Sydney.",
+      "src": [
+        {
+          "label": "AI Safety Forum 2027: organiser's page, checked 23 Dec 2026",
+          "href": "https://www.aisafetyforum.au/"
+        }
+      ]
     },
     {
       "key": "aied-2027",
@@ -509,7 +794,13 @@
       "held": false,
       "status": "confirmed",
       "href": "https://www.aied-conference.org/2027/",
-      "note": "28th International Conference on Artificial Intelligence in Education, at Adelaide Convention Centre."
+      "note": "28th International Conference on Artificial Intelligence in Education, at Adelaide Convention Centre.",
+      "src": [
+        {
+          "label": "AIED 2027: organiser's page, checked 23 Dec 2026",
+          "href": "https://www.aied-conference.org/2027/"
+        }
+      ]
     },
     {
       "key": "waic-2027",
@@ -524,7 +815,13 @@
       "held": false,
       "status": "expected",
       "href": "https://www.worldaic.com.cn",
-      "note": "China's flagship annual AI conference and global governance forum in Shanghai."
+      "note": "China's flagship annual AI conference and global governance forum. No 2027 dates announced; it usually meets in July.",
+      "src": [
+        {
+          "label": "Shanghai government: WAIC ends in Shanghai, the July 2026 edition (21 Jul 2026), checked 23 Dec 2026",
+          "href": "https://english.shanghai.gov.cn/en-WAICHighlights/20260721/d5c40809f9854af4a40405896bf83856.html"
+        }
+      ]
     },
     {
       "key": "icml-2027",
@@ -539,7 +836,13 @@
       "held": false,
       "status": "confirmed",
       "href": "https://icml.cc",
-      "note": "44th International Conference on Machine Learning at Riocentro — first ICML in South America."
+      "note": "44th International Conference on Machine Learning at Riocentro — first ICML in South America.",
+      "src": [
+        {
+          "label": "ICML 2027: organiser's page, checked 23 Dec 2026",
+          "href": "https://icml.cc"
+        }
+      ]
     },
     {
       "key": "ijcai-2027",
@@ -554,7 +857,13 @@
       "held": false,
       "status": "confirmed",
       "href": "https://ijcai.org",
-      "note": "36th International Joint Conference on Artificial Intelligence in Kyoto, followed by a satellite event in Hengqin."
+      "note": "36th International Joint Conference on Artificial Intelligence in Kyoto, followed by a satellite event in Hengqin.",
+      "src": [
+        {
+          "label": "IJCAI 2027: conference site, checked 23 Dec 2026",
+          "href": "https://2027.ijcai.org/"
+        }
+      ]
     },
     {
       "key": "enterprise-ai-global-sydney-2027",
@@ -569,7 +878,14 @@
       "held": false,
       "status": "confirmed",
       "href": "https://www.clutchevents.co/events/sydney-enterprise-ai-global-2027",
-      "note": "AI engineering and strategy in production, at ICC Sydney; invitation only."
+      "note": "AI engineering and strategy in production, at ICC Sydney; invitation only.",
+      "src": [
+        {
+          "label": "Enterprise AI Global Sydney 2027: organiser's page, checked 23 Dec 2026",
+          "href": "https://www.clutchevents.co/events/sydney-enterprise-ai-global-2027"
+        }
+      ],
+      "industry": true
     },
     {
       "key": "ai-in-government-wa-2027",
@@ -584,7 +900,14 @@
       "held": false,
       "status": "confirmed",
       "href": "https://www.clutchevents.co/events/perth-ai-in-government-summit-2027",
-      "note": "State agencies on using AI in public services."
+      "note": "State agencies on using AI in public services.",
+      "src": [
+        {
+          "label": "Western Australia AI in Government Summit 2027: organiser's page, checked 23 Dec 2026",
+          "href": "https://www.clutchevents.co/events/perth-ai-in-government-summit-2027"
+        }
+      ],
+      "industry": true
     },
     {
       "key": "ai-in-government-qld-2027",
@@ -599,7 +922,14 @@
       "held": false,
       "status": "confirmed",
       "href": "https://www.clutchevents.co/events/queensland-ai-in-government-summit-2027",
-      "note": "State agencies on using AI in public services."
+      "note": "State agencies on using AI in public services.",
+      "src": [
+        {
+          "label": "Queensland AI in Government Summit 2027: organiser's page, checked 23 Dec 2026",
+          "href": "https://www.clutchevents.co/events/queensland-ai-in-government-summit-2027"
+        }
+      ],
+      "industry": true
     },
     {
       "key": "acl-2027",
@@ -614,7 +944,13 @@
       "held": false,
       "status": "confirmed",
       "href": "https://2027.aclweb.org/",
-      "note": "65th Annual Meeting of the Association for Computational Linguistics — flagship venue for language models and NLP."
+      "note": "65th Annual Meeting of the Association for Computational Linguistics — flagship venue for language models and NLP.",
+      "src": [
+        {
+          "label": "ACL 2027: organiser's page, checked 23 Dec 2026",
+          "href": "https://2027.aclweb.org/"
+        }
+      ]
     },
     {
       "key": "cdaio-melbourne-2027",
@@ -629,7 +965,14 @@
       "held": false,
       "status": "confirmed",
       "href": "https://cdaio-melbourne.coriniumintelligence.com/",
-      "note": "Chief data and AI officers, with Data & AI Architecture Melbourne (17 August) and Enterprise AI Melbourne (18 August)."
+      "note": "Chief data and AI officers, with Data & AI Architecture Melbourne (17 August) and Enterprise AI Melbourne (18 August).",
+      "src": [
+        {
+          "label": "CDAIO Melbourne 2027: organiser's page, checked 23 Dec 2026",
+          "href": "https://cdaio-melbourne.coriniumintelligence.com/"
+        }
+      ],
+      "industry": true
     },
     {
       "key": "ai-summit-au-2027",
@@ -644,7 +987,13 @@
       "held": false,
       "status": "confirmed",
       "href": "https://australia.theaisummit.com/",
-      "note": "Second Australian edition of the enterprise AI conference and expo, at Melbourne Convention and Exhibition Centre with Data Centre World."
+      "note": "Second Australian edition of the enterprise AI conference and expo, at Melbourne Convention and Exhibition Centre with Data Centre World.",
+      "src": [
+        {
+          "label": "The AI Summit Australia 2027: organiser's page, checked 23 Dec 2026",
+          "href": "https://australia.theaisummit.com/"
+        }
+      ]
     },
     {
       "key": "ai-in-government-nsw-2027",
@@ -659,7 +1008,14 @@
       "held": false,
       "status": "confirmed",
       "href": "https://www.clutchevents.co/events/sydney-ai-in-government-summit-2027",
-      "note": "State agencies on using AI in public services."
+      "note": "State agencies on using AI in public services.",
+      "src": [
+        {
+          "label": "New South Wales AI in Government Summit 2027: organiser's page, checked 23 Dec 2026",
+          "href": "https://www.clutchevents.co/events/sydney-ai-in-government-summit-2027"
+        }
+      ],
+      "industry": true
     },
     {
       "key": "ai-in-fsi-melbourne-2027",
@@ -674,7 +1030,14 @@
       "held": false,
       "status": "confirmed",
       "href": "https://www.clutchevents.co/events/melbourne-ai-in-fsi-summit-2027",
-      "note": "AI in banking, superannuation and insurance; second edition."
+      "note": "AI in banking, superannuation and insurance; second edition.",
+      "src": [
+        {
+          "label": "Melbourne AI in FSI Summit 2027: organiser's page, checked 23 Dec 2026",
+          "href": "https://www.clutchevents.co/events/melbourne-ai-in-fsi-summit-2027"
+        }
+      ],
+      "industry": true
     },
     {
       "key": "ai-in-government-act-2027",
@@ -689,7 +1052,14 @@
       "held": false,
       "status": "confirmed",
       "href": "https://www.clutchevents.co/events/canberra-ai-in-government-summit-2027",
-      "note": "Government agencies on using AI in public services."
+      "note": "Government agencies on using AI in public services.",
+      "src": [
+        {
+          "label": "ACT AI in Government Summit 2027: organiser's page, checked 23 Dec 2026",
+          "href": "https://www.clutchevents.co/events/canberra-ai-in-government-summit-2027"
+        }
+      ],
+      "industry": true
     },
     {
       "key": "wsai-2027",
@@ -704,7 +1074,13 @@
       "held": false,
       "status": "confirmed",
       "href": "https://worldsummit.ai",
-      "note": "Europe's flagship global AI ecosystem summit in Amsterdam bringing together labs, regulators, and startups."
+      "note": "Europe's flagship global AI ecosystem summit in Amsterdam bringing together labs, regulators, and startups.",
+      "src": [
+        {
+          "label": "World Summit AI 2027: organiser's page, checked 23 Dec 2026",
+          "href": "https://worldsummit.ai"
+        }
+      ]
     },
     {
       "key": "cdaio-perth-2027",
@@ -719,7 +1095,14 @@
       "held": false,
       "status": "confirmed",
       "href": "https://cdaio-perth.coriniumintelligence.com/",
-      "note": "Data and AI leaders in Western Australia."
+      "note": "Data and AI leaders in Western Australia.",
+      "src": [
+        {
+          "label": "CDAIO Perth 2027: organiser's page, checked 23 Dec 2026",
+          "href": "https://cdaio-perth.coriniumintelligence.com/"
+        }
+      ],
+      "industry": true
     },
     {
       "key": "ai-data-security-sydney-2027",
@@ -734,7 +1117,14 @@
       "held": false,
       "status": "confirmed",
       "href": "https://www.clutchevents.co/events/sydney-ai-data-security-world-2027",
-      "note": "Securing AI and the data under it, at ICC Sydney; invitation only."
+      "note": "Securing AI and the data under it, at ICC Sydney; invitation only.",
+      "src": [
+        {
+          "label": "AI + Data Security World Sydney 2027: organiser's page, checked 23 Dec 2026",
+          "href": "https://www.clutchevents.co/events/sydney-ai-data-security-world-2027"
+        }
+      ],
+      "industry": true
     },
     {
       "key": "ai-leaders-vic-2027",
@@ -749,7 +1139,14 @@
       "held": false,
       "status": "confirmed",
       "href": "https://forefrontevents.co/event/ai-leaders-summit-vic-2027",
-      "note": "Enterprise AI and governance; venue to be announced."
+      "note": "Enterprise AI and governance; venue to be announced.",
+      "src": [
+        {
+          "label": "AI Leaders Summit VIC 2027: organiser's page, checked 23 Dec 2026",
+          "href": "https://forefrontevents.co/event/ai-leaders-summit-vic-2027"
+        }
+      ],
+      "industry": true
     },
     {
       "key": "icdm-2027",
@@ -764,7 +1161,17 @@
       "held": false,
       "status": "confirmed",
       "href": "https://icdm2027-website.onrender.com/",
-      "note": "27th IEEE International Conference on Data Mining, at Brisbane Convention and Exhibition Centre; papers due 6 June."
+      "note": "27th IEEE International Conference on Data Mining, at Brisbane Convention and Exhibition Centre; papers due 6 June.",
+      "src": [
+        {
+          "label": "ICDM 2027: conference site, checked 23 Dec 2026",
+          "href": "https://icdm2027-website.onrender.com/"
+        },
+        {
+          "label": "ICMS Australasia: ICDM 2027, which gives 15–17 November, checked 23 Dec 2026",
+          "href": "https://www.icmsaust.com.au/calendar-of-events/2027/ieee-international-conference-on-data-mining-2027"
+        }
+      ]
     },
     {
       "key": "emnlp-2027",
@@ -779,7 +1186,13 @@
       "held": false,
       "status": "expected",
       "href": "https://www.aclweb.org/portal/content/joint-call-workshops-proposals-2027",
-      "note": "Conference on Empirical Methods in Natural Language Processing; the ACL's workshop call gives early November, tentatively."
+      "note": "Conference on Empirical Methods in Natural Language Processing; the ACL's workshop call gives early November, tentatively.",
+      "src": [
+        {
+          "label": "Association for Computational Linguistics: joint call for workshops 2027, checked 23 Dec 2026",
+          "href": "https://www.aclweb.org/portal/content/joint-call-workshops-proposals-2027"
+        }
+      ]
     },
     {
       "key": "neurips-2027",
@@ -794,7 +1207,13 @@
       "held": false,
       "status": "expected",
       "href": "https://neurips.cc",
-      "note": "31st Conference on Neural Information Processing Systems; European host city to be announced."
+      "note": "41st Conference on Neural Information Processing Systems; European host city to be announced.",
+      "src": [
+        {
+          "label": "NeurIPS: future meetings (2027, Europe), checked 23 Dec 2026",
+          "href": "https://neurips.cc/Conferences/FutureMeetings"
+        }
+      ]
     },
     {
       "key": "ajcai-2027",
@@ -809,7 +1228,13 @@
       "held": false,
       "status": "announced",
       "href": "https://ajcai27.org/",
-      "note": "Australasian Joint Conference on Artificial Intelligence, 40 years after the first in Sydney; dates and venue to be announced."
+      "note": "Australasian Joint Conference on Artificial Intelligence, 40 years after the first in Sydney; dates and venue to be announced.",
+      "src": [
+        {
+          "label": "AJCAI 2027: organiser's page, checked 23 Dec 2026",
+          "href": "https://ajcai27.org/"
+        }
+      ]
     },
     {
       "key": "ausdm-2027",
@@ -824,7 +1249,13 @@
       "held": false,
       "status": "announced",
       "href": "https://ausdm.org/",
-      "note": "Australasian Data Science and Machine Learning Conference; dates to be announced."
+      "note": "Australasian Data Science and Machine Learning Conference; dates to be announced.",
+      "src": [
+        {
+          "label": "AusDM 2027: organiser's page, checked 23 Dec 2026",
+          "href": "https://ausdm.org/"
+        }
+      ]
     }
   ]
 }

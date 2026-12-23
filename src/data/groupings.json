@@ -370,6 +370,32 @@
    ],
    "about": "The Quad is an informal partnership of Australia, India, Japan and the United States, with no treaty, secretariat or binding defence commitment. Its leaders and foreign ministers work on maritime security, critical technology, health, disaster relief and infrastructure for the Indo-Pacific.",
    "kind": "alliance"
+  },
+  {
+   "key": "pif",
+   "name": "Pacific Islands Forum",
+   "full": "the Pacific Islands Forum (PIF)",
+   "members": [
+    "au",
+    "nz",
+    "pg"
+   ],
+   "about": "The Pacific's own leaders' forum: eighteen countries and territories, from Palau to French Polynesia, with Australia and New Zealand at the same table. Founded in 1971 and served by a secretariat in Suva, it works by consensus through a yearly leaders' meeting, on climate, security, fisheries, transport and, since 2026, a shared position on AI.",
+   "kind": "union"
+  },
+  {
+   "key": "spdmm",
+   "name": "SPDMM",
+   "full": "South Pacific Defence Ministers' Meeting",
+   "members": [
+    "au",
+    "cl",
+    "fr",
+    "nz",
+    "pg"
+   ],
+   "about": "The South Pacific Defence Ministers' Meeting brings together the seven South Pacific states with armed forces: Australia, Chile, Fiji, France, New Zealand, Papua New Guinea and Tonga. It has met since 2013 on disaster relief, maritime security, joint exercises and training, with Japan, the United Kingdom and the United States as observers.",
+   "kind": "alliance"
   }
  ],
  "kinds": [

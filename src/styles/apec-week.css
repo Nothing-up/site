@@ -460,6 +460,13 @@
 .rcstatus { color: var(--muted); font-size: var(--fs-xs); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
 .rcrow.pandemic .rcstatus { color: var(--brass-hi); border: 1px dashed var(--brass-dim); border-radius: var(--r-carve); padding: 1px 6px; }
 .rcnote { grid-column: 3 / -1; color: var(--muted); font-family: var(--display); font-size: var(--fs-sm); font-style: italic; }
+.rcrow.minor .rctitle { color: var(--muted); font-size: var(--fs-base); }
+.rcrow.minor .rctitle:hover { color: var(--brass-pale); }
+.rcrow.minor .rcgroup { color: var(--muted); font-size: var(--fs-sm); }
+.rcal .aw-cite { font-size: var(--fs-sm); }
+.rcal .aw-cite a { display: inline-block; padding: 8px 3px; line-height: 1; }
+.rcics { margin: 0 0 8px; padding: 4px 0; border: 0; background: none; color: var(--brass-hi); font: inherit; font-size: var(--fs-sm); text-align: start; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.rcics:hover, .rcics:focus-visible { color: var(--brass-glow); }
 .rcempty { margin: 0; color: var(--muted); font-family: var(--display); font-style: italic; }
 @media (max-width: 760px) {
   .rcrow { grid-template-columns: 1fr auto; }

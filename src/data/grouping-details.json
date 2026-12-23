@@ -2032,6 +2032,162 @@
         "Whether the Data Governance Act decision has entered into force after Iceland and Liechtenstein completed their procedures.",
         "Article numbers for incorporation (Article 102) and constitutional requirements (Article 103) are named on EEA-Lex but not on the basic-features page."
       ]
+    },
+    "spdmm": {
+      "key": "spdmm",
+      "read": "23 December 2026",
+      "sections": [
+        {
+          "title": "The commitment",
+          "lines": [
+            {
+              "text": "It is a yearly meeting of defence ministers, not a mutual-defence pact: members set regional priorities for their armed forces and coordinate how they work together.",
+              "src": [
+                "spdmm-d-pack",
+                "spdmm-d-what"
+              ]
+            },
+            {
+              "text": "Created in 2013 on an Australian initiative, it held its eighth meeting in Nouméa in 2023, its tenth in Viña del Mar in 2025 and its eleventh in Nadi in 2026.",
+              "src": [
+                "spdmm-d-what",
+                "spdmm-d-25nz",
+                "spdmm-d-26"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Forces and exercises",
+          "lines": [
+            {
+              "text": "The Pacific Response Group is a small, quickly deployable military team for severe weather and natural disasters, sent at the request of the affected state.",
+              "src": [
+                "spdmm-d-pack"
+              ]
+            },
+            {
+              "text": "Its headquarters moved to New Zealand on 1 July 2026, and Fiji has offered to host it from July 2028.",
+              "src": [
+                "spdmm-d-26"
+              ]
+            },
+            {
+              "text": "The Povai Endeavour framework sets the calendar of joint exercises, among them Croix du Sud and Longreach.",
+              "src": [
+                "spdmm-d-what",
+                "spdmm-d-23nz"
+              ]
+            },
+            {
+              "text": "Formal negotiations on a Status of Forces Agreement were ordered in September 2026.",
+              "src": [
+                "spdmm-d-26"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Technology and AI",
+          "lines": [
+            {
+              "text": "In 2026 ministers recognised the growing challenges of emerging technology, cyber security and artificial intelligence, and asked officials how defence organisations could cooperate better on them.",
+              "src": [
+                "spdmm-d-26"
+              ]
+            },
+            {
+              "text": "A framework for sharing official and unclassified information was endorsed in 2025.",
+              "src": [
+                "spdmm-d-25nz"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Membership",
+          "lines": [
+            {
+              "text": "Its seven members are the South Pacific states with armed forces; Japan, the United Kingdom and the United States are observers.",
+              "src": [
+                "spdmm-d-what"
+              ]
+            },
+            {
+              "text": "The Pacific Islands Forum's Secretary General first attended in 2024, and has had a standing invitation since 2026.",
+              "src": [
+                "spdmm-d-pack",
+                "spdmm-d-26"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Open questions",
+          "lines": [
+            {
+              "text": "Whether the Pacific Response Group should take on stabilisation as well as disaster relief: ministers agreed to go in phases, after regional consultation and with a legal framework.",
+              "src": [
+                "spdmm-d-26"
+              ]
+            }
+          ]
+        }
+      ],
+      "members": [
+        {
+          "cc": "au",
+          "name": "Australia",
+          "src": [
+            "spdmm-d-what"
+          ]
+        },
+        {
+          "cc": "cl",
+          "name": "Chile",
+          "src": [
+            "spdmm-d-what"
+          ]
+        },
+        {
+          "cc": "fj",
+          "name": "Fiji",
+          "src": [
+            "spdmm-d-what"
+          ]
+        },
+        {
+          "cc": "fr",
+          "name": "France",
+          "src": [
+            "spdmm-d-what"
+          ]
+        },
+        {
+          "cc": "nz",
+          "name": "New Zealand",
+          "src": [
+            "spdmm-d-what"
+          ]
+        },
+        {
+          "cc": "pg",
+          "name": "Papua New Guinea",
+          "src": [
+            "spdmm-d-what"
+          ]
+        },
+        {
+          "cc": "to",
+          "name": "Tonga",
+          "src": [
+            "spdmm-d-what"
+          ]
+        }
+      ],
+      "unconfirmed": [
+        "The year each member joined: the sources opened give 2013 for the meeting itself, not a year for each member."
+      ]
     }
   },
   "sources": [
@@ -2504,6 +2660,31 @@
       "key": "eea-d-norway",
       "label": "Reuters via BusinessDay: Norway coalition government collapses over EU energy policy (30 January 2025)",
       "href": "https://www.businessday.co.za/bd/world/europe/2025-01-30-norway-coalition-government-collapses-over-eu-energy-policy/"
+    },
+    {
+      "key": "spdmm-d-what",
+      "label": "French Ministry of Armed Forces: What is SPDMM? (1 December 2023)",
+      "href": "https://www.defense.gouv.fr/en/news/what-spdmm"
+    },
+    {
+      "key": "spdmm-d-26",
+      "label": "French Ministry of Armed Forces: Joint Press Release, South Pacific Defence Ministers' Meeting (30 September 2026)",
+      "href": "https://www.defense.gouv.fr/en/news/joint-press-release-south-pacific-defence-ministers-meeting"
+    },
+    {
+      "key": "spdmm-d-25nz",
+      "label": "New Zealand Ministry of Defence: Report on Overseas Travel, Hon Chris Penk, October 2025 (released January 2026)",
+      "href": "https://www.defence.govt.nz/assets/publications/Ministerial-Overseas-Travel-SPDMM-25.pdf"
+    },
+    {
+      "key": "spdmm-d-pack",
+      "label": "New Zealand Ministry of Defence: SPDMM 2025 briefing pack, with the formal message on SPDMM 2024 (released 18 December 2025)",
+      "href": "https://www.defence.govt.nz/assets/publications/South-Pacific-Defence-Ministers-briefing-pack.pdf"
+    },
+    {
+      "key": "spdmm-d-23nz",
+      "label": "New Zealand Ministry of Defence: Ministerial overseas travel, with the SPDMM 2023 joint communiqué (released March 2024)",
+      "href": "https://www.defence.govt.nz/assets/publications/ministerial-overseas-travel-for-SPDMM.pdf"
     }
   ]
 }

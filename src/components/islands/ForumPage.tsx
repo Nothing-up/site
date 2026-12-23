@@ -12,7 +12,7 @@ import { useApi, useRoute } from '@/lib/useApi';
 import { cardCls, crumbCls, emptyCls } from '@/lib/ui';
 import { TabNav } from '../TabNav';
 import { useReach, type GroupingKind } from '@/lib/reach';
-import { memberCount } from '@/lib/countriesExplore';
+import { GROUPING_TOTAL, memberCount } from '@/lib/countriesExplore';
 import '@/styles/forum.css';
 import { ApecLatest, ApecMeetings } from './ApecWeek';
 import ForumMeetings, { ForumLatest, hasMeetings } from './ForumMeetings';
@@ -285,8 +285,8 @@ function ForumPage() {
           <img className="forumheroart" src={artSrc(`masaq-group-${key}`)} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} />
         </div>
         <div className="forumherobody bay pad">
-          <span className="forumkicker smallcaps">{key === 'unaligned' ? 'The ungrouped' : `${members.length} factions`}</span>
-          <p className="forumoverview">{t.overview}</p>
+          <span className="forumkicker smallcaps">{key === 'unaligned' ? 'The ungrouped' : GROUPING_TOTAL[key] ? memberCount(key, members.length) : `${members.length} factions`}</span>
+          <p className="forumoverview">{t.overview || current?.about}</p>
           <div className="forumflags" role="group" aria-label="the forum's factions">
             {members.map((cc) => (HAS_PAGE.has(cc) ? (
               <Tip key={cc} label={`${nameOf(cc)}'s AI labs`}><a className="forumflag" href={`/countries/${encodeURIComponent(cc)}/labs`}>

@@ -338,6 +338,30 @@
         "up-quad-pm",
         "up-quad-bs"
       ]
+    },
+    {
+      "grouping": "pif",
+      "title": "56th Pacific Islands Forum Leaders' Meeting",
+      "start": "2027",
+      "end": "2027",
+      "place": "New Zealand",
+      "status": "announced",
+      "note": "Leaders are due to consider a Pacific AI Governance Framework. Dates and city not announced.",
+      "src": [
+        "up-pif-26c"
+      ]
+    },
+    {
+      "grouping": "spdmm",
+      "title": "12th South Pacific Defence Ministers' Meeting",
+      "start": "2027",
+      "end": "2027",
+      "place": "Australia",
+      "status": "announced",
+      "note": "Australia takes over as host from Fiji. Dates and city not announced.",
+      "src": [
+        "up-spdmm-26"
+      ]
     }
   ]
 }

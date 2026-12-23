@@ -11,16 +11,20 @@ import APEC from '@/data/forum-apec-week.json';
 import MEETINGS from '@/data/forum-meetings.json';
 import UPCOMING from '@/data/calendar-upcoming.json';
 import CONFERENCES from '@/data/ai-conferences.json';
+import LABS from '@/data/labs.json';
+import REGISTRY from '@/data/faction-registry.json';
 import type { GroupingKind } from '@/lib/reach';
 import { isPast, todayISO, whenLabel } from '@/lib/calendarDates';
+import { isDay, toIcs } from '@/lib/calendarIcs';
 import '@/styles/apec-week.css';
 import { Tip } from '@/components/ui/tooltip';
 
-type CalendarKind = GroupingKind | 'conference' | 'all';
+type CalendarKind = GroupingKind | 'conference' | 'industry' | 'all';
+type Source = { label: string; href: string };
 
 type Ev = {
   grouping: string; year: number; month: number; day: number; when: string; title: string; place: string;
-  href: string; held: boolean; end?: string; undated?: boolean; pandemic?: boolean; status?: string; note?: string; src?: string[];
+  href: string; held: boolean; end?: string; undated?: boolean; pandemic?: boolean; status?: string; note?: string; src?: Source[]; start?: string;
   external?: boolean; groupLabel?: string; groupHref?: string; country?: string;
 };
 const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
@@ -28,6 +32,7 @@ const MONTH_LABEL = ['January', 'February', 'March', 'April', 'May', 'June', 'Ju
 const KINDS: { key: CalendarKind; label: string }[] = [
   { key: 'all', label: 'Everything' },
   { key: 'conference', label: 'AI conferences' },
+  { key: 'industry', label: 'Industry events' },
   { key: 'forum', label: 'Forums' },
   { key: 'union', label: 'Unions and regional blocs' },
   { key: 'trade', label: 'Trade agreements' },
@@ -35,7 +40,13 @@ const KINDS: { key: CalendarKind; label: string }[] = [
 ];
 const G = (GROUPINGS as { alliances: { key: string; name: string; kind?: GroupingKind }[] }).alliances;
 const nameOf = (k: string) => G.find((g) => g.key === k)?.name || k;
-const kindOf = (k: string): GroupingKind | 'conference' => (k === 'conference' ? 'conference' : (G.find((g) => g.key === k)?.kind || 'forum'));
+const kindOf = (k: string): Exclude<CalendarKind, 'all'> => (k === 'conference' || k === 'industry' ? k : (G.find((g) => g.key === k)?.kind || 'forum'));
+
+// the countries with a page here, as src/pages/countries/[...path].astro builds them
+const COUNTRY_PAGES = new Set([
+  ...(LABS.houses as string[][]).map(([country]) => country),
+  ...(REGISTRY.factions as { country: string }[]).map((f) => f.country),
+]);
 
 /** The first day of a meeting from its kicker ("15–17 June 2025 · …", "31 October – 1 November 2025 · …"). */
 function firstDay(kicker: string, year: number): { month: number; day: number } {
@@ -69,12 +80,13 @@ function heldEvents(): Ev[] {
 }
 
 function upcomingEvents(): Ev[] {
-  const U = UPCOMING as { events: { grouping: string; title: string; start: string; end?: string; place?: string; held?: boolean; status?: string; note?: string; src?: string[] }[] };
+  const U = UPCOMING as { events: { grouping: string; title: string; start: string; end?: string; place?: string; held?: boolean; status?: string; note?: string; src?: string[] }[]; sources: ({ key: string } & Source)[] };
+  const sourceOf = (k: string) => U.sources.filter((x) => x.key === k);
   return U.events.map((e) => {
     const [y, mo, d] = e.start.split('-').map(Number);
     return {
       grouping: e.grouping, year: y, month: mo || 12, day: d || 31, when: whenLabel(e.start, e.end), title: e.title, place: e.place || '',
-      undated: !mo, href: `/countries/forum/${e.grouping}`, held: !!e.held, end: e.end || e.start, status: e.status, note: e.note, src: e.src,
+      undated: !mo, href: `/countries/forum/${e.grouping}`, held: !!e.held, start: e.start, end: e.end || e.start, status: e.status, note: e.note, src: e.src?.flatMap(sourceOf),
     };
   });
 }
@@ -84,12 +96,13 @@ function conferenceEvents(): Ev[] {
     events: {
       key: string; series: string; title: string; start: string; end?: string; when: string;
       place: string; country?: string; track?: string; held: boolean; status?: string; href: string; note?: string;
+      industry?: boolean; src?: Source[];
     }[];
   };
   return C.events.map((e) => {
     const [y, mo, d] = e.start.split('-').map(Number);
     return {
-      grouping: 'conference',
+      grouping: e.industry ? 'industry' : 'conference',
       year: y,
       month: mo || 12,
       day: d || 31,
@@ -99,13 +112,15 @@ function conferenceEvents(): Ev[] {
       href: e.href,
       held: e.held,
       undated: !mo,
+      start: e.start,
       end: e.end || e.start,
       status: e.status,
       note: e.note,
+      src: e.src,
       external: true,
       country: e.country || undefined,
       groupLabel: e.track ? `AI · ${e.track}` : 'AI Conference',
-      groupHref: e.country ? `/countries/${encodeURIComponent(e.country)}/labs` : e.href,
+      groupHref: e.country && COUNTRY_PAGES.has(e.country) ? `/countries/${encodeURIComponent(e.country)}/labs` : e.href,
     };
   });
 }
@@ -137,14 +152,13 @@ export default function ReachCalendar() {
   const sortKey = (e: Ev) => e.year * 10000 + (e.undated ? 13 : e.month) * 100 + e.day;
   const coming = shown.filter((e) => !over(e)).sort((a, b) => sortKey(a) - sortKey(b));
   const held = shown.filter(over).sort((a, b) => sortKey(b) - sortKey(a));
-  const usources = (UPCOMING as { sources: { key: string; label: string; href: string }[] }).sources;
   const row = (e: Ev) => (
-    <li key={`${e.grouping}-${e.year}-${e.title}-${e.month}`} className={`rcrow${e.pandemic ? ' pandemic' : ''}`}>
+    <li key={`${e.grouping}-${e.year}-${e.title}-${e.month}`} className={`rcrow${e.pandemic ? ' pandemic' : ''}${e.grouping === 'industry' ? ' minor' : ''}`}>
       <span className="rcdate">{e.when}</span>
       <a
         className="rcgroup"
         href={e.groupHref || `/countries/forum/${e.grouping}`}
-        {...(e.external && !e.country ? { target: '_blank', rel: 'noreferrer' } : {})}
+        {...(e.external && e.groupHref === e.href ? { target: '_blank', rel: 'noreferrer' } : {})}
       >
         {e.country ? <img className="flag" src={`/flags/${encodeURIComponent(e.country)}.svg`} alt="" loading="lazy" style={{ width: 15, height: 10, marginInlineEnd: 5, verticalAlign: '-1px' }} /> : null}
         {e.groupLabel || nameOf(e.grouping)}
@@ -159,15 +173,28 @@ export default function ReachCalendar() {
       <span className="rcstatus">
         {e.held ? (e.pandemic ? 'held in the pandemic' : 'held') : over(e) ? 'date passed' : e.status || 'expected'}
         {e.src?.length ? (
-          <sup className="aw-cite">{e.src.map((k, i) => {
-            const s = usources.find((x) => x.key === k);
-            return s ? <Tip key={k} label={s.label}><a href={s.href} target="_blank" rel="noreferrer">{i ? ',' : ''}{i + 1}</a></Tip> : null;
-          })}</sup>
+          <sup className="aw-cite">{e.src.map((s, i) => (
+            <Tip key={s.href} label={s.label}><a href={s.href} target="_blank" rel="noreferrer">{i ? ',' : ''}{i + 1}</a></Tip>
+          ))}</sup>
         ) : null}
       </span>
-      {e.note ? <span className="rcnote">{e.note}</span> : null}
+      {e.note && (e.grouping !== 'industry' || kind === 'industry') ? <span className="rcnote">{e.note}</span> : null}
     </li>
   );
+  const dated = coming.filter((e) => isDay(e.start) && isDay(e.end));
+  const download = () => {
+    const file = toIcs(dated.map((e) => ({
+      uid: `${`${e.grouping} ${e.title} ${e.year}-${e.month}`.toLowerCase().replace(/[^a-z0-9]+/g, '-')}@nothingup.org`,
+      title: e.title, start: e.start!, end: e.end!, place: e.place, note: e.note,
+      url: new URL(e.href, window.location.origin).href, confirmed: e.status === 'confirmed',
+    })));
+    const href = URL.createObjectURL(new Blob([file], { type: 'text/calendar;charset=utf-8' }));
+    const a = document.createElement('a');
+    a.href = href;
+    a.download = 'nothing-up-calendar.ics';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(href), 1000);
+  };
   const months = (events: Ev[]) => groupByMonth(events).map(([label, evs]) => (
     <div key={label} className="rcmonth">
       <h3 className="rcmonthhead">{label}</h3>
@@ -190,6 +217,11 @@ export default function ReachCalendar() {
       </div>
       <section className="rcblock bay pad" aria-labelledby="rc-coming">
         <h2 id="rc-coming" className="smallcaps rchead">Coming</h2>
+        {dated.length ? (
+          <button type="button" className="rcics" onClick={download}>
+            Add {dated.length === 1 ? 'the 1 event' : `the ${dated.length} events`} with set dates to your calendar (.ics)
+          </button>
+        ) : null}
         {coming.length ? months(coming) : <p className="rcempty">Nothing coming matches these filters yet.</p>}
       </section>
       <section className="rcblock bay pad" aria-labelledby="rc-held">
