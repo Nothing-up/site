@@ -423,6 +423,85 @@
   box-shadow: inset -14px 0 14px -14px color-mix(in srgb, var(--brass) 35%, transparent);
 }
 
+.fleetlb-detail table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.fleetlb-detail table th,
+.fleetlb-detail table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+  text-align: left;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.fleetlb-detail table thead th {
+  color: var(--sand);
+  font-weight: var(--fw-medium);
+  border-bottom: 1px solid var(--brass-dim);
+  background: color-mix(in srgb, var(--wood-2) 85%, transparent);
+}
+
+.fleetlb-detail table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.fleetlb-detail table tbody tr:hover td {
+  background: color-mix(in srgb, var(--brass) 7%, transparent);
+}
+
+.fleetlb-mobile-meta {
+  display: none;
+}
+
+/* Custom dark-brass checkboxes replacing stark white native inputs */
+.fleetlb-pick,
+.fleetlb-check input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  position: relative;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--wood-black);
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.fleetlb-pick:hover,
+.fleetlb-pick:focus-visible,
+.fleetlb-check input[type="checkbox"]:hover,
+.fleetlb-check input[type="checkbox"]:focus-visible {
+  border-color: var(--brass);
+  outline: none;
+}
+
+.fleetlb-pick:checked,
+.fleetlb-check input[type="checkbox"]:checked {
+  background: var(--brass);
+  border-color: var(--brass);
+}
+
+.fleetlb-pick:checked::after,
+.fleetlb-check input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 4px;
+  height: 8px;
+  border: solid #0b0d10;
+  border-width: 0 2px 2px 0;
+  transform: rotate(42deg);
+}
+
 @media (max-width: 720px) {
   .fleetlb-search {
     margin-inline-start: 0;
@@ -435,10 +514,23 @@
 }
 
 @media (max-width: 640px) {
+  .fleetlb {
+    padding-bottom: 64px;
+  }
+  .fleetlb-matrix thead th:nth-child(2),
+  .fleetlb-matrix tbody td:nth-child(2),
+  .fleetlb-matrix thead th:nth-child(3),
+  .fleetlb-matrix tbody td:nth-child(3) {
+    display: none;
+  }
+  .fleetlb-mobile-meta {
+    display: inline;
+    color: var(--brass);
+  }
   .fleetlb-matrix thead th:first-child,
   .fleetlb-matrix tbody td:first-child {
-    min-width: 158px;
-    max-width: 180px;
+    min-width: 138px;
+    max-width: 152px;
   }
   .fleetlb-matrix th,
   .fleetlb-matrix td {
@@ -457,14 +549,6 @@
 
 /* Compare (10 December): a tick on each model row, the picks in a tray along the bottom, and the picked models side by
    side with the tests down the side */
-.fleetlb-pick {
-  flex: none;
-  width: 14px;
-  height: 14px;
-  margin: 0;
-  accent-color: var(--brass);
-  cursor: pointer;
-}
 .fleetlb-pick:disabled {
   cursor: not-allowed;
   opacity: 0.4;

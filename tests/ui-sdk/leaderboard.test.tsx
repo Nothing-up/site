@@ -71,6 +71,11 @@ describe('the record', () => {
     }
     const fresh = { ...BUNDLED_BOOK, records: [{ ...BUNDLED_BOOK.records[0], holder: 'new' }] };
     expect(currentBook(fresh).records[0].holder).toBe('new');
+    const stalePretrain = {
+      ...BUNDLED_BOOK,
+      records: [{ ...BUNDLED_BOOK.records[0], status: 'attempt' as const, status_note: 'Ned Kelly 100M is in pre-training.' }],
+    };
+    expect(currentBook(stalePretrain)).toBe(BUNDLED_BOOK);
     expect(BUNDLED_BOOK.holder?.params).toBe(NED_KELLY_PARAMS);
     expect(JSON.stringify(BUNDLED_BOOK)).not.toMatch(/\b7m\b|400k|Fred Emery/i);
   });

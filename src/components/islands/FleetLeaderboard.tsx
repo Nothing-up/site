@@ -260,19 +260,26 @@ export function SingleBenchmarkBoard({
   );
 }
 
-function FleetLeaderboardInner() {
-  const api = useApi<FleetLeaderboardResponse>('/api/fleet/leaderboard', 45000);
+function isFinalCharterVariant(e: Pick<FleetLeaderboardEntry, 'variant_key' | 'base' | 'tuning'>): boolean {
+  const hay = `${e.variant_key} ${e.base} ${e.tuning}`.toLowerCase();
+  return /\b(stage7|rlvr|final|main|v12)\b/.test(hay);
+}
+
+function FleetLeaderboardInner({ api: externalApi }: { api?: ReturnType<typeof useApi<FleetLeaderboardResponse>> }) {
+  const internalApi = useApi<FleetLeaderboardResponse>(externalApi ? null : '/api/fleet/leaderboard', 45000);
+  const api = externalApi ?? internalApi;
   const [view, setView] = useState<ViewMode>('matrix');
   const [suite, setSuite] = useState<SuiteFilter>('tools');
   const [size, setSize] = useState<SizeFilter>('all');
   const [query, setQuery] = useState('');
-  const [scoredOnly, setScoredOnly] = useState(false);
+  const [scoredOnly, setScoredOnly] = useState(true);
   const [sortCol, setSortCol] = useState<string>('bfcl-v4'); // 'wins' | 'scored' | 'params' | benchmark.key; a test out of view sorts as 'wins'
   const [sortAsc, setSortAsc] = useState<boolean>(false);
   const [selectedBench, setSelectedBench] = useState<string>('bfcl-v4');
   const [selectedModel, setSelectedModel] = useState<string | null>(null);
   // the models picked to compare, kept in the address (?compare=a,b) so a comparison can be shared
   const [picked, setPicked] = useState<string[]>([]);
+  const [picksReady, setPicksReady] = useState(false);
 
   useEffect(() => {
     const keys = (new URLSearchParams(window.location.search).get('compare') || '').split(',').map((k) => k.trim()).filter(Boolean);
@@ -280,14 +287,16 @@ function FleetLeaderboardInner() {
       setPicked(keys.slice(0, COMPARE_MAX));
       if (keys.length >= 2) setView('compare');
     }
+    setPicksReady(true);
   }, []);
 
   useEffect(() => {
+    if (!picksReady) return;
     const url = new URL(window.location.href);
     if (picked.length) url.searchParams.set('compare', picked.join(','));
     else url.searchParams.delete('compare');
     if (url.href !== window.location.href) window.history.replaceState(window.history.state, '', url);
-  }, [picked]);
+  }, [picked, picksReady]);
 
   const togglePick = (key: string) =>
     setPicked((prev) => (prev.includes(key) ? prev.filter((k) => k !== key) : prev.length >= COMPARE_MAX ? prev : [...prev, key]));
@@ -309,7 +318,8 @@ function FleetLeaderboardInner() {
     return withCodingTogether(data.benchmarks).filter((b) => matchesSuite(b, suite));
   }, [data, suite]);
 
-  // Best reading per (model_key, benchmark_key) across a model's variants
+  // Best reading per (model_key, benchmark_key) across a model's variants.
+  // For Ned Kelly 100M, prefer the finished Charter v12 variant (`stage7` / `rlvr` / `final` / `main`) when present.
   const bestByModelBench = useMemo(() => {
     const map = new Map<string, Map<string, FleetLeaderboardEntry>>();
     if (!data) return map;
@@ -323,6 +333,17 @@ function FleetLeaderboardInner() {
       const cur = inner.get(s.benchmark_key);
       if (!cur) {
         inner.set(s.benchmark_key, s);
+      } else if (isFlagship(s)) {
+        const sFinal = isFinalCharterVariant(s);
+        const curFinal = isFinalCharterVariant(cur);
+        if (sFinal && !curFinal) {
+          inner.set(s.benchmark_key, s);
+        } else if (sFinal === curFinal) {
+          const lower = benchDir.get(s.benchmark_key) === 'lower';
+          if ((lower && s.value < cur.value) || (!lower && s.value > cur.value)) {
+            inner.set(s.benchmark_key, s);
+          }
+        }
       } else {
         const lower = benchDir.get(s.benchmark_key) === 'lower';
         if ((lower && s.value < cur.value) || (!lower && s.value > cur.value)) {
@@ -333,15 +354,33 @@ function FleetLeaderboardInner() {
     return map;
   }, [data]);
 
+  const hasScoreInVisibleSuite = (m: FleetModel): boolean => {
+    const mScores = bestByModelBench.get(m.model_key);
+    if (!mScores) return false;
+    return visibleBenches.some((b) => mScores.has(b.key));
+  };
+
+  // Count models in the active size filter that have zero scores in the currently visible suite (excluding Ned Kelly, always kept).
+  const unscoredInSuite = useMemo(() => {
+    if (!data) return 0;
+    return data.models.filter((m) => {
+      if (!matchesSize(m.params_m, size)) return false;
+      if (isFlagship(m)) return false;
+      const mScores = bestByModelBench.get(m.model_key);
+      if (!mScores) return true;
+      return !visibleBenches.some((b) => mScores.has(b.key));
+    }).length;
+  }, [data, size, visibleBenches, bestByModelBench]);
+
   // Models in the active size & scored cohort (excluding text search so #1 standings never inflate when searching)
   const cohortModels = useMemo(() => {
     if (!data) return [];
     return data.models.filter((m) => {
       if (!matchesSize(m.params_m, size)) return false;
-      if (scoredOnly && m.benchmarks_scored === 0) return false;
+      if (scoredOnly && !isFlagship(m) && !hasScoreInVisibleSuite(m)) return false;
       return true;
     });
-  }, [data, size, scoredOnly]);
+  }, [data, size, scoredOnly, visibleBenches, bestByModelBench]);
 
   const filteredModels = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -571,7 +610,7 @@ function FleetLeaderboardInner() {
           <span className="fleetlb-stat-val">
             {flagship?.benchmarks_scored ?? 0} / {data.summary.total_benchmarks}
           </span>
-          <span className="fleetlb-stat-lbl">{flagship?.benchmarks_scored ? 'tests read' : 'tests read: she is in pre-training'}</span>
+          <span className="fleetlb-stat-lbl">{flagship?.benchmarks_scored ? 'Charter v12 · tests read' : 'Charter v12 · finished'}</span>
         </div>
       </div>
 
@@ -631,7 +670,7 @@ function FleetLeaderboardInner() {
                 checked={scoredOnly}
                 onChange={(e) => setScoredOnly(e.target.checked)}
               />
-              Scored models only
+              Hide unscored in suite ({unscoredInSuite})
             </label>
             <input
               type="search"
@@ -852,6 +891,9 @@ function FleetLeaderboardInner() {
                   const wins = winsByModel.get(m.model_key) || 0;
                   const readInView = visibleBenches.reduce((acc, bn) => acc + (mScores?.has(bn.key) ? 1 : 0), 0);
                   const variantCount = m.variants.length || 1;
+                  const nedActiveVariant = isFlagship(m) && mScores
+                    ? [...mScores.values()][0]
+                    : null;
                   return (
                     <tr
                       key={m.model_key}
@@ -873,9 +915,14 @@ function FleetLeaderboardInner() {
                             </span>
                           </div>
                           <div className="fleetlb-model-sub">
-                            {isFlagship(m) && readInView === 0
-                              ? 'in pre-training, not read yet'
+                            {isFlagship(m)
+                              ? (nedActiveVariant
+                                ? `${variantTag(nedActiveVariant)}`
+                                : 'Charter v12 · finished')
                               : `${m.org} · ${variantCount} ${variantCount === 1 ? 'variant' : 'variants'}`}
+                            <span className="fleetlb-mobile-meta">
+                              {' '}· {readInView}/{visibleBenches.length}{wins > 0 ? ` · ${wins}× #1` : ''}
+                            </span>
                           </div>
                         </div>
                       </td>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { checkStanding, short, type StandardCheck, type StandardReading } from '@/lib/records';
 
 export interface FlagshipClaim {
   key: string;
@@ -81,10 +82,25 @@ export interface NedKellyLiveStatusProps {
   /** the browser download's real size, used until the gate records its own reading */
   bundleMb?: number;
   endpoint?: string;
+  /** Optional set of check keys that are also part of the MCP Tool-Calling Record. */
+  recordCheckKeys?: ReadonlySet<string>;
+  /** Optional standard readings + model directory for displaying "Smallest over bar". */
+  standardReadings?: StandardReading[];
+  models?: { model_key: string; name: string; params_m?: number | null }[];
+  /** Optional concise explanatory notes keyed by lantern key (e.g. webgpu_q4_mb). */
+  notesByKey?: Record<string, string>;
 }
 
 /** The ten release checks and the settings the trainer confirmed, drawn from the page's snapshot, then from the API. */
-export default function NedKellyLiveStatus({ initial, bundleMb, endpoint = '/api/flagship/claims' }: NedKellyLiveStatusProps) {
+export default function NedKellyLiveStatus({
+  initial,
+  bundleMb,
+  endpoint = '/api/flagship/claims',
+  recordCheckKeys,
+  standardReadings,
+  models,
+  notesByKey,
+}: NedKellyLiveStatusProps) {
   const [data, setData] = useState<FlagshipLivePayload>(initial);
 
   useEffect(() => {
@@ -109,6 +125,29 @@ export default function NedKellyLiveStatus({ initial, bundleMb, endpoint = '/api
   const measured = checks.filter((l) => l.value != null).length;
   const spent = data.cost_summary?.total_usd_spent;
 
+  const smallestByKey = new Map<string, { name: string; params_m: number; value: number }>();
+  if (recordCheckKeys && standardReadings?.length && models?.length) {
+    for (const l of checks) {
+      if (!recordCheckKeys.has(l.key)) continue;
+      const stub: StandardCheck = {
+        key: l.key,
+        name: l.label,
+        about: '',
+        target: l.target,
+        benchmark_key: '',
+        metric: '',
+      };
+      const standing = checkStanding(stub, standardReadings, models);
+      if (standing.smallest) {
+        smallestByKey.set(l.key, {
+          name: standing.smallest.name,
+          params_m: standing.smallest.params_m,
+          value: standing.smallest.reading.value,
+        });
+      }
+    }
+  }
+
   return (
     <>
       <p className="nks-gate-sum">
@@ -121,15 +160,34 @@ export default function NedKellyLiveStatus({ initial, bundleMb, endpoint = '/api
             <tr><th scope="col">Check</th><th scope="col">Pass mark</th><th scope="col">Result</th></tr>
           </thead>
           <tbody>
-            {checks.map((l) => (
-              <tr key={l.key}>
-                <th scope="row">{PLAIN[l.key] ?? l.label}<small>{l.label}</small></th>
-                <td data-label="Pass mark">{l.op === '>=' ? 'at least' : 'at most'} {formatCheck(l.key, l.target)}</td>
-                <td data-label="Result" className={l.passed === true ? 'nkc-gain' : l.passed === false ? 'nkc-drop' : 'nks-none'}>
-                  {formatCheck(l.key, l.value)}{l.passed === true ? ' · passed' : l.passed === false ? ' · missed' : ''}
-                </td>
-              </tr>
-            ))}
+            {checks.map((l) => {
+              const isRecord = recordCheckKeys?.has(l.key) ?? false;
+              const note = notesByKey?.[l.key];
+              const smallest = smallestByKey.get(l.key);
+              return (
+                <tr key={l.key}>
+                  <th scope="row">
+                    <span className="nks-check-head">
+                      <span>{PLAIN[l.key] ?? l.label}</span>
+                      {isRecord ? <span className="nks-rec-badge">MCP Record</span> : null}
+                    </span>
+                    <small>{l.label}</small>
+                    {smallest ? (
+                      <small className="nks-smallest-note">
+                        Smallest over bar: {smallest.name} ({short(smallest.params_m * 1e6)}) at {formatCheck(l.key, smallest.value)}
+                      </small>
+                    ) : null}
+                  </th>
+                  <td data-label="Pass mark">{l.op === '>=' ? 'at least' : 'at most'} {formatCheck(l.key, l.target)}</td>
+                  <td data-label="Result" className={l.passed === true ? 'nkc-gain' : l.passed === false ? 'nkc-drop' : 'nks-none'}>
+                    <span>
+                      {formatCheck(l.key, l.value)}{l.passed === true ? ' · passed' : l.passed === false ? ' · missed' : ''}
+                    </span>
+                    {note ? <small className="nks-check-note">{note}</small> : null}
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>

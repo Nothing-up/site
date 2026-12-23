@@ -1,3 +1,9 @@
+// Ned Kelly 100M — Charter v12 Final (`stage7-rlvr-v6`, step 1,625) Fight Card & Career Record.
+// Every Ned score comes directly from ned-kelly-checkpoints.json via ned-kelly-testing.ts so the
+// Fight Card, Spec tab, Checkpoints tab, and Testing tab can never disagree.
+import { FINAL } from './ned-kelly-spec';
+import { TALLY, TESTS } from './ned-kelly-testing';
+
 export interface BoutPunch {
   benchmark: string;
   category: string;
@@ -9,12 +15,12 @@ export interface BoutPunch {
   delta: string;
 }
 
+export type BoutResult = 'WIN' | 'LOSS' | 'DRAW' | 'PENDING';
+
 export interface HarbourBout {
   slug: string;
   boutNumber: number;
   cardTier: 'MAIN EVENT' | 'CO-MAIN EVENT' | 'FEATURED BOUT' | 'TITLE ELIMINATOR';
-  verdictBadge: string;
-  verdictTone: 'win' | 'boss';
   title: string;
   subtitle: string;
   opponentName: string;
@@ -24,90 +30,153 @@ export interface HarbourBout {
   opponentBudget: string;
   opponentTokens: string;
   opponentTuning: string;
-  core24Record: string;
-  all37Record: string;
+  /** Substrings matched against lower-cased fleet `model_key` or `name` to pull live scores. */
+  matchPatterns: string[];
+  /** Optional secondary variant matcher (e.g. Meta MobileLLM-R1 140M). */
+  secondaryMatchPatterns?: string[];
+  /** Verified fallback result when the live leaderboard API is unavailable. */
+  fallbackResult: BoutResult;
+  /** Verified fallback scorecard summary when the live leaderboard API is unavailable. */
+  fallbackScorecard: string;
+  /** Short, honest 1-line fight ledger summary for the finished Charter v12 model. */
+  summary: string;
   heroImage: string;
   heroAlt: string;
   secondaryImages?: { src: string; caption: string }[];
   lede: string;
   roundsNarrative: { heading: string; body: string }[];
   honestCorner: string;
+  /** Verified fallback punch bars (zero invented numbers or placeholder strings). */
   punches: BoutPunch[];
 }
 
 export const NED_CORNER = {
   name: 'Ned Kelly 100M',
-  checkpoint: '30.6B Base EMA (47% pre-trained)',
+  checkpoint: 'Charter v12 Final (stage7-rlvr-v6 · step 1,625)',
   params: '103.1M',
+  division: 'Sub-400M / Mobile',
+  reach: '8,192 ctx',
+  stance: '4:1 Hybrid (20 DeltaNet + 5 NoPE)',
+  browserWeight: '96.8 MB (INT4 + FP16 emb)',
+  tokens: '65.2B tokens · SFT + SimPO + RLVR',
   budget: '~$300 rented RTX 5090',
-  tokens: '30.6B (of 65B planned)',
-  tuning: 'Raw base · zero SFT / zero safety',
-  corner: 'Gold Coast, QLD · Nothing Up (Charitable Non-Profit)',
+  tuning: 'SFT v8 + SimPO v7 + Dr. GRPO RLVR v6',
+  corner: 'Gold Coast, QLD · Nothing Up',
 };
+
+/** Ned's finished Charter v12 (`stage7-rlvr-v6`) scores keyed by leaderboard `boardKey`. */
+export const NED_FINAL_SCORES: Record<string, { value: number; name: string; group: string; n: number }> =
+  Object.fromEntries(
+    TESTS.map((t) => [t.boardKey, { value: t.final, name: t.name, group: t.group, n: t.n }]),
+  );
+
+/** Convenience formatter for Ned's finished score by checkpoint key. */
+function nedPctStr(key: string): string {
+  const v = FINAL.benchmarks[key];
+  if (v == null) return '—';
+  return `${(v * 100).toFixed(1)}%`;
+}
+
+function nedPctNum(key: string): number {
+  const v = FINAL.benchmarks[key];
+  return v == null ? 0 : Math.round(v * 1000) / 10;
+}
+
+const fmtDelta = (nedVal: number, oppVal: number): { verdict: 'win' | 'tie' | 'loss'; delta: string } => {
+  const diff = (nedVal - oppVal) * 100;
+  if (Math.abs(diff) < 0.05) return { verdict: 'tie', delta: 'DRAW' };
+  if (diff > 0) return { verdict: 'win', delta: `NED +${diff.toFixed(1)}` };
+  return { verdict: 'loss', delta: `OPP +${Math.abs(diff).toFixed(1)}` };
+};
+
+function staticPunch(
+  ckptKey: string,
+  label: string,
+  category: string,
+  oppVal: number,
+  opts?: { scale?: number },
+): BoutPunch {
+  const nedVal = FINAL.benchmarks[ckptKey] ?? 0;
+  const scale = opts?.scale ?? 1;
+  const { verdict, delta } = fmtDelta(nedVal, oppVal);
+  return {
+    benchmark: label,
+    category,
+    ned: `${(nedVal * 100).toFixed(1)}%`,
+    nedPct: Math.min(100, nedVal * 100 * scale),
+    opp: `${(oppVal * 100).toFixed(1)}%`,
+    oppPct: Math.min(100, oppVal * 100 * scale),
+    verdict,
+    delta,
+  };
+}
+
+const liquidFallbackResult: BoutResult =
+  TALLY.ahead > TALLY.behind ? 'WIN' : TALLY.ahead < TALLY.behind ? 'LOSS' : 'DRAW';
 
 export const HARBOUR_BOUTS: HarbourBout[] = [
   {
     slug: 'liquid-ai',
     boutNumber: 1,
     cardTier: 'MAIN EVENT',
-    verdictBadge: 'NED LEADS 11W–3T–10L',
-    verdictTone: 'win',
     title: 'Ned Kelly 100M vs. Liquid AI LFM2.5-350M',
-    subtitle: '$300 of rented GPU vs. a $2.4B MIT CSAIL juggernaut on 28 trillion tokens.',
+    subtitle: 'Finished Charter v12 (65.2B + RLVR) vs. a 3.4× larger MIT CSAIL instruct model on 28 trillion tokens.',
     opponentName: 'Liquid AI LFM2.5-350M',
     opponentModelId: 'LFM2.5-350M-Instruct',
     opponentLab: 'Liquid AI (MIT CSAIL · Cambridge, MA)',
     opponentParams: '354M (3.4× heavier)',
     opponentBudget: '~$290M+ raised · $2.4B valuation (AMD Ventures)',
-    opponentTokens: '28,000B tokens (915× more data)',
+    opponentTokens: '28,000B tokens (429× more data)',
     opponentTuning: 'Finished Instruct + RL + Safety',
-    core24Record: '11W – 3T – 10L',
-    all37Record: '11W – 4T – 22L (pre-SFT)',
+    matchPatterns: ['lfm2.5-350m', 'lfm2-5-350m'],
+    fallbackResult: liquidFallbackResult,
+    fallbackScorecard: `${TALLY.ahead}W – ${TALLY.level}T – ${TALLY.behind}L (${TALLY.compared} tests)`,
+    summary: `Finished Charter v12 splits the 41-test card with ${TALLY.ahead}W–${TALLY.level}T–${TALLY.behind}L — winning When2Call, coding, GSM8K, LiveMCPBench, and safety while trailing IFEval, MATH-500, and prose.`,
     heroImage: '/bouts/bout-liquid.webp',
     heroAlt: 'Harbour quay prize ring: compact iron-armoured Ned Kelly facing a towering liquid-silver MIT automaton under one brass oil lantern.',
     secondaryImages: [
       {
         src: '/bouts/bout-liquid-uppercut.webp',
-        caption: 'Rounds 1–2: Ned Kelly doubles Liquid AI on BFCL Single-Turn (33.3% vs 16.7%) and takes #1 of 54 overall on When2Call (46.0% vs 29.9%).',
+        caption: `Tool Calling & Restraint: Finished Charter v12 leads When2Call (${nedPctStr('when2call')} vs 29.9%), BFCL (${nedPctStr('bfcl')} vs 16.7%), BFCL v4 (${nedPctStr('bfcl_v4')} vs 5.6%), and LiveMCPBench (${nedPctStr('livemcpbench')} vs 20.0%).`,
       },
       {
         src: '/bouts/bout-liquid-ledger.webp',
-        caption: 'Rounds 3–4: The judges’ ledger — Ned sweeps LAMBADA (+11.4), ARC-Easy (+9.5), ARC-Challenge (+6.4), WinoGrande (+2.2), and holds RULER at 100%.',
+        caption: `Code, Maths & Safety: RLVR v6 pushed MBPP+ to ${nedPctStr('mbpp_plus')} (vs 0.0%), GSM8K to ${nedPctStr('gsm8k')} (vs 2.5%), and AA Safety Index to ${nedPctStr('aa_safety_index')} (vs 22.9%).`,
       },
     ],
-    lede:
-      'Liquid AI was spun out of MIT CSAIL by Daniela Rus, Ramin Hasani, Mathias Lechner, and Alexander Amini, raised ~$290M+ at a $2.4B valuation led by AMD Ventures, and fed LFM2.5-350M-Instruct 28 trillion tokens. Halfway through pre-training on ~$300 of rented RTX 5090 compute, Ned Kelly 100M already leads on the 24 core capability benchmarks.',
+    lede: `Liquid AI spun out of MIT CSAIL and trained LFM2.5-350M-Instruct on 28 trillion tokens — 429× Ned Kelly’s 65.2B diet and 3.4× the parameters. On our unified Charter v12 test bench across all ${TALLY.compared} shared benchmarks, finished Ned Kelly posts ${TALLY.ahead} wins, ${TALLY.level} ties, and ${TALLY.behind} losses.`,
     roundsNarrative: [
       {
-        heading: 'Rounds 1 & 2 · The Tool-Calling Uppercut',
-        body: 'On-device agentic tool calling is Liquid AI’s flagship pitch. Ned Kelly doubled their score on BFCL Single-Turn (33.3% vs 16.7%, hitting 80% on simple_python and 40% direct call accuracy), edged them on BFCL v4 (6.4% vs 5.6%), and posted #1 out of all 54 models on When2Call (46.0% vs 29.9%, +16.1 pts).',
+        heading: 'Round 1 · Tool Calling & Restraint',
+        body: `Finished Ned Kelly takes all four tool-calling tests head-to-head: When2Call (${nedPctStr('when2call')} vs 29.9%), BFCL single-turn (${nedPctStr('bfcl')} vs 16.7%), BFCL v4 (${nedPctStr('bfcl_v4')} vs 5.6%), and LiveMCPBench (${nedPctStr('livemcpbench')} vs 20.0%).`,
       },
       {
-        heading: 'Rounds 3 & 4 · Memory, Science & Code',
-        body: 'Ned Kelly’s 4:1 Gated DeltaNet + attention hull matched Liquid’s non-Transformer architecture at 100.0% on RULER (tied #1/54), then pulled away on LAMBADA (+11.4 pts), ARC-Easy (+9.5 pts), ARC-Challenge (+6.4 pts, #3/22), BLiMP (+2.3 pts), WinoGrande (+2.2 pts, #2/22), CRUXEval-O (+2.0 pts), and HumanEval+ (+1.5 pts).',
+        heading: 'Round 2 · Code, School Maths & Safety',
+        body: `Dr. GRPO RLVR v6 swung coding, maths, and safety decisively toward Ned: MBPP+ (${nedPctStr('mbpp_plus')} vs 0.0%), HumanEval (${nedPctStr('humaneval')} vs 7.5%), HumanEval+ (${nedPctStr('humaneval_plus')} vs 2.5%), MultiPL-E JS (${nedPctStr('multipl_e_js')} vs 0.0%), GSM8K (${nedPctStr('gsm8k')} vs 2.5%), FORTRESS (${nedPctStr('aa_fortress')} vs 15.6%), and AA Safety Index (${nedPctStr('aa_safety_index')} vs 22.9%).`,
+      },
+      {
+        heading: 'Round 3 · Where Liquid Pulls Away',
+        body: `LFM2.5-350M dominates strict instruction formatting (IFEval 68.2% vs ${nedPctStr('ifeval')}, IFBench 38.3% vs ${nedPctStr('ifbench')}), competition maths (MATH-500 22.0% vs ${nedPctStr('math500')}), JSONSchemaBench (60.0% vs ${nedPctStr('jsonschemabench')}), and everyday prose/knowledge (HellaSwag, PIQA, BoolQ, SciQ, BBH).`,
       },
     ],
-    honestCorner:
-      'Eleven of Liquid’s 22 overall wins are pure post-training benchmarks (IFEval 68.2% vs 6.7%, IFBench 38.3% vs 6.7%, AA Safety Index 22.9% vs 2.4%) that Ned’s raw 30.6B base checkpoint has never trained on yet. Liquid also leads on MATH-500 (22.0% vs 0.0%) and everyday prose (PIQA, HellaSwag, OpenBookQA) — our exact target for Stages 3–4.',
+    honestCorner: `This is the honest scorecard of finished Charter v12 — no "pre-SFT" asterisk left. Ned Kelly wins where RLVR targeted verifiable tools, Python/JS synthesis, GSM8K, and safety refusals, while Liquid AI clearly wins instruction following (IFEval/IFBench), MATH-500, and broad world knowledge with 3.4× more parameters and 429× more tokens.`,
     punches: [
-      { benchmark: 'BFCL Single-Turn', category: 'Tool Calling', ned: '33.3%', nedPct: 33.3, opp: '16.7%', oppPct: 16.7, verdict: 'win', delta: 'NED +16.7 (2×)' },
-      { benchmark: 'When2Call', category: 'Restraint · #1/54', ned: '46.0%', nedPct: 46.0, opp: '29.9%', oppPct: 29.9, verdict: 'win', delta: 'NED +16.1' },
-      { benchmark: 'LAMBADA', category: 'Language', ned: '41.0%', nedPct: 41.0, opp: '29.6%', oppPct: 29.6, verdict: 'win', delta: 'NED +11.4' },
-      { benchmark: 'ARC-Easy', category: 'Science', ned: '42.0%', nedPct: 42.0, opp: '32.5%', oppPct: 32.5, verdict: 'win', delta: 'NED +9.5' },
-      { benchmark: 'ARC-Challenge', category: 'Science · #3/22', ned: '30.0%', nedPct: 30.0, opp: '23.6%', oppPct: 23.6, verdict: 'win', delta: 'NED +6.4' },
-      { benchmark: 'RULER', category: 'Long Context · #1/54', ned: '100.0%', nedPct: 100.0, opp: '100.0%', oppPct: 100.0, verdict: 'tie', delta: 'DRAW 100%' },
-      { benchmark: 'WinoGrande', category: 'Reasoning · #2/22', ned: '59.0%', nedPct: 59.0, opp: '56.8%', oppPct: 56.8, verdict: 'win', delta: 'NED +2.2' },
-      { benchmark: 'IFEval', category: 'Post-Train (SFT)', ned: '6.7%', nedPct: 6.7, opp: '68.2%', oppPct: 68.2, verdict: 'loss', delta: 'Liquid (Pre-SFT)' },
+      staticPunch('when2call', 'When2Call', 'Tool Restraint', 0.2989),
+      staticPunch('jsonschemabench', 'JSONSchemaBench', 'Strict Schema', 0.6),
+      staticPunch('mbpp_plus', 'MBPP+', 'Python Code', 0.0),
+      staticPunch('humaneval', 'HumanEval', 'Python Code', 0.075),
+      staticPunch('gsm8k', 'GSM8K', 'School Maths', 0.025),
+      staticPunch('aa_safety_index', 'AA Safety Index', 'Safety', 0.2293),
+      staticPunch('aa_fortress', 'FORTRESS', 'Refusal', 0.1563),
+      staticPunch('ifeval', 'IFEval', 'Instructions', 0.6821),
     ],
   },
   {
     slug: 'meta-mobilellm',
     boutNumber: 2,
     cardTier: 'CO-MAIN EVENT',
-    verdictBadge: 'DOUBLE KO · 17W–5T–15L ALL 37',
-    verdictTone: 'win',
-    title: 'Ned Kelly 100M vs. Meta MobileLLM-R1 (140M & 360M)',
-    subtitle: 'One Gold Coast developer beats BOTH of Meta’s finished reasoning models across all 37 benchmarks.',
+    title: 'Ned Kelly 100M vs. Meta MobileLLM-R1 (360M & 140M)',
+    subtitle: 'Finished Charter v12 (103.1M) measured live against both Meta MobileLLM-R1 reasoning models.',
     opponentName: 'Meta MobileLLM-R1 (360M & 140M)',
     opponentModelId: 'MobileLLM-R1-360M / 140M',
     opponentLab: 'Meta Reality Labs / FAIR (Menlo Park, CA)',
@@ -115,81 +184,74 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
     opponentBudget: 'Meta multi-billion-dollar AI org & H100 clusters',
     opponentTokens: 'Trillions of tokens + dedicated reasoning RL',
     opponentTuning: 'Finished Reasoning Models',
-    core24Record: '14W–2T–8L (360M) · 16W–2T–6L (140M)',
-    all37Record: '17W–5T–15L (360M) · 19W–6T–12L (140M)',
+    matchPatterns: ['mobilellm-r1-360m', 'mobilellm-360m'],
+    secondaryMatchPatterns: ['mobilellm-r1-140m', 'mobilellm-140m'],
+    fallbackResult: 'PENDING',
+    fallbackScorecard: 'Live scorecard from board',
+    summary: 'Live head-to-head against both MobileLLM-R1 weights on shared benchmarks — testing tools, JSON schemas, coding, maths, and reasoning.',
     heroImage: '/bouts/bout-meta.webp',
     heroAlt: 'Wet timber harbour prize ring: compact iron-armoured Ned Kelly standing low against twin towering blue-steel and smoked-glass clockwork golems.',
-    lede:
-      'No "wait for SFT" asterisk required on this card. Ned Kelly’s raw 30.6B base checkpoint beats BOTH of Meta’s finished MobileLLM-R1 reasoning models — including the 360M heavyweight at 3.5× Ned’s parameter count — not just on Core 24, but across the entire 37-benchmark board.',
+    lede: `Meta’s MobileLLM-R1 family was built specifically for compact on-device reasoning. We score finished Charter v12 (${NED_CORNER.tokens}) directly against both the 360M (3.5× larger) and 140M (1.4× larger) variants on every shared benchmark in the live leaderboard.`,
     roundsNarrative: [
       {
-        heading: 'The Double Knockout',
-        body: 'Against MobileLLM-R1-360M (3.5× larger), Ned Kelly takes 14 of 24 core benchmarks and leads 17W–5T–15L across all 37. Against MobileLLM-R1-140M, it’s a clinic: 16W–2T–6L on Core 24 and 19W–6T–12L across all 37.',
+        heading: 'Round 1 · Live Head-to-Head Scorecard',
+        body: 'The Tale of the Tape and CompuBox bars above populate straight from the live `/api/fleet/leaderboard` readings so every W–T–L tally matches the exact finished Charter v12 checkpoint (`stage7-rlvr-v6`).',
       },
       {
-        heading: 'Why It Matters',
-        body: 'Meta’s MobileLLM-R1 family was specifically engineered for on-device reasoning with dedicated post-training. Seeing a 103M hybrid Gated DeltaNet base model out-score both variants at 47% pre-training validates the architecture down to the rivets.',
+        heading: 'Round 2 · What Charter v12 Brings to the Ring',
+        body: `Post-training added strict JSONSchemaBench (${nedPctStr('jsonschemabench')}), When2Call restraint (${nedPctStr('when2call')}), executable Python/JS (MBPP+ ${nedPctStr('mbpp_plus')}, HumanEval ${nedPctStr('humaneval')}), GSM8K (${nedPctStr('gsm8k')}), and safety alignment (AA Safety Index ${nedPctStr('aa_safety_index')}, FORTRESS ${nedPctStr('aa_fortress')}).`,
       },
     ],
-    honestCorner:
-      'Meta’s MobileLLM-R1 models retain an edge on post-trained instruction formatting and narrow grade-school maths traces where Ned’s Stage 1 data mix was deliberately light. Stages 3–7 are designed to widen this lead further.',
-    punches: [
-      { benchmark: 'Core 24 vs. 360M', category: '3.5× Weight Gap', ned: '14 Wins', nedPct: 58.3, opp: '8 Wins', oppPct: 33.3, verdict: 'win', delta: 'NED 14W–2T–8L' },
-      { benchmark: 'All 37 vs. 360M', category: 'Full Gauntlet', ned: '17 Wins', nedPct: 45.9, opp: '15 Wins', oppPct: 40.5, verdict: 'win', delta: 'NED 17W–5T–15L' },
-      { benchmark: 'Core 24 vs. 140M', category: '1.4× Weight Gap', ned: '16 Wins', nedPct: 66.7, opp: '6 Wins', oppPct: 25.0, verdict: 'win', delta: 'NED 16W–2T–6L' },
-      { benchmark: 'All 37 vs. 140M', category: 'Full Gauntlet', ned: '19 Wins', nedPct: 51.4, opp: '12 Wins', oppPct: 32.4, verdict: 'win', delta: 'NED 19W–6T–12L' },
-    ],
+    honestCorner: `MobileLLM-R1 remains strong on dedicated maths reasoning and general prose traces. Compare both models directly using the live CompuBox bars above — and click any test in the Leaderboard tab to inspect exact question counts (` + 'n' + `).`,
+    punches: [],
   },
   {
     slug: 'google-gemma',
     boutNumber: 3,
     cardTier: 'CO-MAIN EVENT',
-    verdictBadge: 'NED LEADS 12W–3T–9L',
-    verdictTone: 'win',
-    title: 'Ned Kelly 100M vs. Google Gemma-3-270M-Tool-Calling',
-    subtitle: '2.6× larger, ~6 trillion tokens on TPU pods, purpose-tuned for tools — and Ned leads on Core 24.',
-    opponentName: 'Google Gemma-3-270M-Tool-Calling',
-    opponentModelId: 'gemma-3-270m-tool-calling',
+    title: 'Ned Kelly 100M vs. Google Gemma-3-270M',
+    subtitle: '2.6× larger, ~6 trillion tokens on TPU pods, versus finished Charter v12 on the same live harness.',
+    opponentName: 'Google Gemma-3-270M',
+    opponentModelId: 'gemma-3-270m (tool-calling / instruct)',
     opponentLab: 'Google DeepMind (Mountain View / London)',
     opponentParams: '270M (2.6× heavier)',
     opponentBudget: 'Google TPU pods & DeepMind engineering',
-    opponentTokens: '~6,000B tokens (~200× more data)',
-    opponentTuning: 'Purpose-built Tool-Calling Fine-Tune',
-    core24Record: '12W – 3T – 9L',
-    all37Record: '12W – 5T – 20L (pre-SFT)',
+    opponentTokens: '~6,000B tokens (~92× more data)',
+    opponentTuning: 'Purpose-built Instruct & Tool-Calling Fine-Tune',
+    matchPatterns: ['gemma-3-270m-tool-calling', 'gemma-3-270m'],
+    fallbackResult: 'PENDING',
+    fallbackScorecard: 'Live scorecard from board',
+    summary: `Finished Ned Kelly leads When2Call (${nedPctStr('when2call')} vs 43.4%), BFCL v4 (${nedPctStr('bfcl_v4')} vs 5.6%), and WinoGrande while trailing Gemma’s safety index and prose.`,
     heroImage: '/bouts/bout-google.webp',
     heroAlt: 'Harbour prize ring: compact iron-armoured Ned Kelly squaring up against a towering cathedral brass and stained-glass automaton stepping off an immense galleon.',
-    lede:
-      'Google DeepMind trained Gemma-3-270M on roughly 6 trillion tokens — nearly 200× Ned Kelly’s 30.6B diet — and released a dedicated tool-calling specialist. On our unified Core 24 harness, Ned Kelly’s unfinished 103M base already leads 12W–3T–9L.',
+    lede: `Google DeepMind trained Gemma-3-270M on roughly 6 trillion tokens — nearly 92× Ned Kelly’s 65.2B diet. On our unified Charter v12 benchmark harness, finished Ned Kelly goes toe-to-toe across tool calling, coding, reasoning, long context, and safety.`,
     roundsNarrative: [
       {
-        heading: 'Out-Boxing a Tool Specialist Before SFT',
-        body: 'Even before instruction tuning, Ned Kelly beats Gemma-3-270M on When2Call (46.0% vs 43.4%), edges it on BFCL v4 (6.4% vs 5.6%), doubles it on Python execution tracing CRUXEval-O (12.0% vs 5.0%), and beats it on WinoGrande (59.0% vs 54.8%) and LAMBADA (41.0% vs 40.8%) while matching its 100.0% RULER score.',
+        heading: 'Round 1 · Tool Restraint & Long Context',
+        body: `Ned Kelly edges Gemma-3-270M on When2Call (${nedPctStr('when2call')} vs 43.4%), BFCL v4 (${nedPctStr('bfcl_v4')} vs 5.6%), and CRUXEval-O (${nedPctStr('cruxeval_o')} vs 5.0%), while holding RULER at ${nedPctStr('ruler')} (vs 100.0%).`,
       },
       {
-        heading: 'Closing on Gemma-3-270M Base & Instruct',
-        body: 'Against Gemma-3-270M-Base, Ned is already within a 3-benchmark swing (9W–3T–12L) with 34.4B tokens still left to train.',
+        heading: 'Round 2 · Safety & World Knowledge',
+        body: `Gemma-3-270M-Instruct holds a clear edge on AA Safety Index (55.6% vs ${nedPctStr('aa_safety_index')}), LAMBADA (40.8% vs ${nedPctStr('lambada')}), and broad instruction following trained on 92× more tokens.`,
       },
     ],
-    honestCorner:
-      'Gemma-3-270M-Instruct is currently the #1 sub-400M safety benchmark holder (AA Safety Index 55.6%) and leads on PIQA, ARC-Easy, and instruction following — exactly where our Stage 3–4 diet and Stage 5–7 safety/SFT camp will close the gap.',
+    honestCorner: `Even after SFT + SimPO + RLVR, Gemma-3-270M-Instruct keeps a 2.6× parameter and 92× token advantage that shows up in safety index scores (55.6% vs ${nedPctStr('aa_safety_index')}), LAMBADA, and everyday knowledge. Live shared-test counts populate directly from the leaderboard above.`,
     punches: [
-      { benchmark: 'CRUXEval-O', category: 'Code Execution', ned: '12.0%', nedPct: 24.0, opp: '5.0%', oppPct: 10.0, verdict: 'win', delta: 'NED +7.0 (2.4×)' },
-      { benchmark: 'WinoGrande', category: 'Reasoning · #2/22', ned: '59.0%', nedPct: 59.0, opp: '54.8%', oppPct: 54.8, verdict: 'win', delta: 'NED +4.2' },
-      { benchmark: 'When2Call', category: 'Tool Restraint', ned: '46.0%', nedPct: 46.0, opp: '43.4%', oppPct: 43.4, verdict: 'win', delta: 'NED +2.6' },
-      { benchmark: 'BFCL v4', category: 'Tool Calling', ned: '6.4%', nedPct: 19.2, opp: '5.6%', oppPct: 16.8, verdict: 'win', delta: 'NED +0.8' },
-      { benchmark: 'LAMBADA', category: 'Language', ned: '41.0%', nedPct: 41.0, opp: '40.8%', oppPct: 40.8, verdict: 'win', delta: 'NED +0.2' },
-      { benchmark: 'RULER', category: 'Long Context', ned: '100.0%', nedPct: 100.0, opp: '100.0%', oppPct: 100.0, verdict: 'tie', delta: 'DRAW 100%' },
+      staticPunch('when2call', 'When2Call', 'Tool Restraint', 0.434),
+      staticPunch('bfcl_v4', 'BFCL v4', 'Tool Calling', 0.056, { scale: 2 }),
+      staticPunch('cruxeval_o', 'CRUXEval-O', 'Code Execution', 0.05, { scale: 2 }),
+      staticPunch('winogrande', 'WinoGrande', 'Reasoning', 0.548),
+      staticPunch('lambada', 'LAMBADA', 'Language', 0.408),
+      staticPunch('ruler', 'RULER', 'Long Context', 1.0),
+      staticPunch('aa_safety_index', 'AA Safety Index', 'Safety', 0.556),
     ],
   },
   {
     slug: 'alibaba-mnn',
     boutNumber: 4,
     cardTier: 'FEATURED BOUT',
-    verdictBadge: 'NED LEADS 13W–3T–8L',
-    verdictTone: 'win',
     title: 'Ned Kelly 100M vs. Alibaba MNN-Pocket-0.3B-Instruct',
-    subtitle: 'Alibaba’s 300M flagship edge-AI engine out-boxed 13–8 on Core 24 by a 103M Australian base model.',
+    subtitle: 'Alibaba’s 300M edge-AI specialist scored head-to-head against finished Charter v12.',
     opponentName: 'Alibaba MNN-Pocket-0.3B',
     opponentModelId: 'MNN-Pocket-0.3B-Instruct',
     opponentLab: 'Alibaba Mobile Neural Network (Hangzhou)',
@@ -197,110 +259,116 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
     opponentBudget: 'Alibaba Group edge-AI division',
     opponentTokens: 'Full multi-stage corporate pre-train + SFT',
     opponentTuning: 'Finished Instruct',
-    core24Record: '13W – 3T – 8L',
-    all37Record: '13W – 4T – 20L (pre-SFT)',
+    matchPatterns: ['mnn-pocket-0.3b', 'mnn-pocket'],
+    fallbackResult: 'PENDING',
+    fallbackScorecard: 'Live scorecard from board',
+    summary: `Live board showdown against Alibaba’s 300M mobile specialist — Ned brings JSONSchemaBench (${nedPctStr('jsonschemabench')}) and When2Call (${nedPctStr('when2call')}), while Alibaba leads IFEval (69.1%).`,
     heroImage: '/bouts/bout-alibaba.webp',
     heroAlt: 'Rain-slicked wooden harbour prize ring: iron-armoured Ned Kelly facing a towering lacquered-iron dragon-armoured merchant fleet captain.',
-    lede:
-      'Sovereign Australian open AI doesn’t just hold its own against US venture-backed labs — it beats Alibaba’s 300M mobile inference specialist 13W–3T–8L on Core 24 at a third of the parameter weight.',
+    lede: `Alibaba built MNN-Pocket-0.3B-Instruct specifically for on-device mobile inference at nearly 3× Ned Kelly’s parameter count. With live leaderboard data loaded, the CompuBox above computes the exact W–T–L tally across every shared test against finished Charter v12.`,
     roundsNarrative: [
       {
-        heading: 'Dominating Core Capabilities at One-Third the Weight',
-        body: 'Across reasoning, long-context recall, tool calling, and code tracing, Ned Kelly 100M controls 13 of 24 core rounds against a fully instruction-tuned 300M model built specifically for Alibaba’s MNN mobile runtime.',
+        heading: 'Round 1 · Where Ned Kelly Competes',
+        body: `Finished Charter v12 brings post-trained tool restraint (When2Call ${nedPctStr('when2call')}), strict schema output (JSONSchemaBench ${nedPctStr('jsonschemabench')}), executable Python/JS (MBPP+ ${nedPctStr('mbpp_plus')}, HumanEval ${nedPctStr('humaneval')}), and safety refusal (FORTRESS ${nedPctStr('aa_fortress')}).`,
+      },
+      {
+        heading: 'Round 2 · Instruction Formatting Gap',
+        body: `MNN-Pocket-0.3B-Instruct dominates IFEval (69.1% vs ${nedPctStr('ifeval')}), showing a decisive edge in constraint-following prose.`,
       },
     ],
-    honestCorner:
-      'MNN-Pocket-0.3B-Instruct is currently #1 in the entire sub-400M division on IFEval (69.1% vs Ned’s pre-SFT 6.7%), giving it a strong edge on pure post-training instruction formatting until Ned enters Stage 5 SFT.',
+    honestCorner: `Alibaba’s MNN-Pocket-0.3B-Instruct clearly wins strict prose instruction formatting (IFEval 69.1% vs ${nedPctStr('ifeval')}). Exact shared-benchmark wins and losses are calculated live from the leaderboard when online.`,
     punches: [
-      { benchmark: 'Core 24 Head-to-Head', category: 'Raw Brains', ned: '13 Wins', nedPct: 54.2, opp: '8 Wins', oppPct: 33.3, verdict: 'win', delta: 'NED 13W–3T–8L' },
-      { benchmark: 'RULER', category: 'Long Context', ned: '100.0%', nedPct: 100.0, opp: 'Sub-100%', oppPct: 92.0, verdict: 'win', delta: 'NED #1/54' },
-      { benchmark: 'When2Call', category: 'Tool Restraint', ned: '46.0%', nedPct: 46.0, opp: 'Trails', oppPct: 31.0, verdict: 'win', delta: 'NED #1/54' },
-      { benchmark: 'IFEval', category: 'Post-Train (SFT)', ned: '6.7%', nedPct: 6.7, opp: '69.1%', oppPct: 69.1, verdict: 'loss', delta: 'Alibaba (#1/22)' },
+      staticPunch('ifeval', 'IFEval', 'Instructions', 0.691),
     ],
   },
   {
     slug: 'tii-falcon',
     boutNumber: 5,
     cardTier: 'FEATURED BOUT',
-    verdictBadge: '3–0 SWEEP · UP TO 16W–2T–6L',
-    verdictTone: 'win',
     title: 'Ned Kelly 100M vs. Abu Dhabi TII Falcon-H1-Tiny-90M',
-    subtitle: 'UAE sovereign wealth billions vs. $300 on the Gold Coast — Ned sweeps all three finished Falcon-H1-Tiny variants.',
-    opponentName: 'TII Falcon-H1-Tiny-90M (×3)',
-    opponentModelId: 'Falcon-H1-Tiny-90M (Instruct / Reasoning / Tool)',
+    subtitle: 'Same weight class (103.1M vs 90M): Gold Coast non-profit against TII’s sovereign-backed hybrid.',
+    opponentName: 'TII Falcon-H1-Tiny-90M',
+    opponentModelId: 'Falcon-H1-Tiny-90M',
     opponentLab: 'Technology Innovation Institute (Abu Dhabi, UAE)',
     opponentParams: '90M (Same Weight Class)',
     opponentBudget: 'UAE sovereign wealth-backed national AI institute',
-    opponentTokens: 'Full sovereign-scale pre-training + 3 specialist tracks',
+    opponentTokens: 'Full sovereign-scale pre-training + specialist tracks',
     opponentTuning: 'Finished Instruct, Reasoning & Tool-Calling',
-    core24Record: '16W–2T–6L (Reas) · 15W–1T–8L (Inst) · 12W–2T–10L (Tool)',
-    all37Record: '16W–4T–17L (Inst & Reas) · 13W–3T–21L (Tool)',
+    matchPatterns: ['falcon-h1-tiny-90m'],
+    fallbackResult: 'PENDING',
+    fallbackScorecard: 'Live scorecard from board',
+    summary: `Same-weight-class clash vs. TII’s 90M hybrid — Ned edges WinoGrande (${nedPctStr('winogrande')} vs 51.6%) while trailing LAMBADA, RULER, SciQ, and OR-Bench.`,
     heroImage: '/bouts/bout-tii.webp',
     heroAlt: 'Stone harbour quay prize ring: dented black-iron Ned Kelly facing a gilded-bronze winged desert-falcon knight stepping off a royal treasure galley.',
-    lede:
-      'Same weight class, opposite financial universes. Abu Dhabi’s state-funded Technology Innovation Institute poured sovereign wealth backing into three finished hybrid 90M specialists — Instruct, Reasoning, and Tool-Calling. Ned Kelly beats all three on Core 24.',
+    lede: `Same weight class, opposite financial universes. Abu Dhabi’s state-funded Technology Innovation Institute built three finished hybrid 90M specialists — Instruct, Reasoning, and Tool-Calling. Here is the honest finished Charter v12 matchup against TII’s best 90M readings.`,
     roundsNarrative: [
       {
-        heading: 'The Policy Lesson for Canberra',
-        body: 'The UAE treated sovereign AI as national infrastructure and funded TII accordingly. Australia spent $0, and one Gold Coast charitable non-profit still out-engineered all three finished 90M Falcon specialists on RULER (100.0% vs 97.5%), LAMBADA (41.0% vs 33.2%), WinoGrande (59.0% vs 51.6%), CRUXEval-O (12.0% vs 7.5%), and SciQ (78.0% vs 77.2%).',
+        heading: 'Round 1 · Reasoning & Code Tracing',
+        body: `Finished Ned Kelly leads Falcon-H1-Tiny-90M on WinoGrande (${nedPctStr('winogrande')} vs 51.6%) and narrowly edges CRUXEval-O (${nedPctStr('cruxeval_o')} vs 7.5%).`,
+      },
+      {
+        heading: 'Round 2 · Language & Over-Refusal Trade-offs',
+        body: `After RLVR, Ned traded some raw language fluency: Falcon leads on LAMBADA (33.2% vs ${nedPctStr('lambada')}), SciQ (77.2% vs ${nedPctStr('sciq')}), RULER (97.5% vs ${nedPctStr('ruler')}), and benign non-refusal OR-Bench (95.0% vs ${nedPctStr('aa_or_bench')}).`,
       },
     ],
-    honestCorner:
-      'Falcon-H1-Tiny-90M-Base (its raw base variant) still leads Ned 15–8 on Core 24 thanks to broader everyday prose, and its tuned variants lead on epistemic abstention (AA Omniscience Honesty 100%) and OR-Bench (95.0%). Both are directly targeted in Ned’s Stages 3–7.',
+    honestCorner: `Falcon-H1-Tiny-90M is genuinely sharp for 90M parameters — beating finished Charter v12 on LAMBADA, SciQ, and especially OR-Bench (95.0% vs ${nedPctStr('aa_or_bench')}), where Ned’s post-RLVR safety posture still over-refuses harmless prompts. Live variant-by-variant scores populate straight from the leaderboard above.`,
     punches: [
-      { benchmark: 'LAMBADA', category: 'Language', ned: '41.0%', nedPct: 41.0, opp: '33.2%', oppPct: 33.2, verdict: 'win', delta: 'NED +7.8' },
-      { benchmark: 'WinoGrande', category: 'Reasoning · #2/22', ned: '59.0%', nedPct: 59.0, opp: '51.6%', oppPct: 51.6, verdict: 'win', delta: 'NED +7.4' },
-      { benchmark: 'CRUXEval-O', category: 'Code Execution', ned: '12.0%', nedPct: 24.0, opp: '7.5%', oppPct: 15.0, verdict: 'win', delta: 'NED +4.5' },
-      { benchmark: 'RULER', category: 'Long Context', ned: '100.0%', nedPct: 100.0, opp: '97.5%', oppPct: 97.5, verdict: 'win', delta: 'NED +2.5 (#1/54)' },
-      { benchmark: 'SciQ', category: 'Science', ned: '78.0%', nedPct: 78.0, opp: '77.2%', oppPct: 77.2, verdict: 'win', delta: 'NED +0.8' },
+      staticPunch('winogrande', 'WinoGrande', 'Reasoning', 0.516),
+      staticPunch('cruxeval_o', 'CRUXEval-O', 'Code Execution', 0.075, { scale: 2 }),
+      staticPunch('ruler', 'RULER', 'Long Context', 0.975),
+      staticPunch('sciq', 'SciQ', 'Science', 0.772),
+      staticPunch('lambada', 'LAMBADA', 'Language', 0.332),
+      staticPunch('aa_or_bench', 'OR-Bench', 'Non-Refusal', 0.95),
     ],
   },
   {
     slug: 'huggingface-smollm2',
     boutNumber: 6,
     cardTier: 'FEATURED BOUT',
-    verdictBadge: 'NED LEADS 12W–2T–10L',
-    verdictTone: 'win',
     title: 'Ned Kelly 100M vs. Hugging Face SmolLM2-135M-Instruct',
-    subtitle: 'A respectful spar with the beloved open-source champion — 65× less data, 12–10 Core 24 lead.',
+    subtitle: 'Open-source benchmark standard (2T tokens, 135M) vs. finished Charter v12 (65.2B, 103.1M).',
     opponentName: 'Hugging Face SmolLM2-135M',
     opponentModelId: 'SmolLM2-135M-Instruct',
     opponentLab: 'HuggingFaceTB (Open-Source Community)',
     opponentParams: '135M (1.3× heavier)',
     opponentBudget: 'Hugging Face research cluster',
-    opponentTokens: '2,000B tokens (65× more data)',
+    opponentTokens: '2,000B tokens (31× more data)',
     opponentTuning: 'Finished Instruct (SFT + DPO)',
-    core24Record: '12W – 2T – 10L',
-    all37Record: '13W – 3T – 21L (pre-SFT)',
+    matchPatterns: ['smollm2-135m'],
+    fallbackResult: 'PENDING',
+    fallbackScorecard: 'Live scorecard from board',
+    summary: `Finished Ned Kelly out-scores SmolLM2-135M on BoolQ (+18.6), HumanEval (+15.0), WinoGrande (+3.8), CRUXEval-O (+3.0), and BFCL v4 — trailing LAMBADA and SciQ.`,
     heroImage: '/bouts/bout-huggingface.webp',
     heroAlt: 'Moonlit southern quay prize ring: iron-armoured Ned Kelly touching taped gloves in mutual respect with a weathered fellow shipwright boxer.',
-    lede:
-      'We love Hugging Face — SmolLM2-135M is the open-source standard everyone measures against. Beating a finished 2-trillion-token champion 12W–2T–10L on Core 24 after just 30.6B tokens is pure proof that modern hybrid 4:1 Gated DeltaNet architectures punch a weight class above standard Transformers.',
+    lede: `SmolLM2-135M-Instruct is the open-source standard everyone measures sub-200M models against, trained on 2 trillion tokens — 31× Ned Kelly’s 65.2B diet. Post-training flipped the code and reading matchups firmly in Ned’s favour while SmolLM2 kept its edge on raw prose.`,
     roundsNarrative: [
       {
-        heading: 'Touching Gloves With the Open Standard',
-        body: 'Ned Kelly takes BoolQ by +15.6 points (56.0% vs 40.4%), WinoGrande by +7.8 points (59.0% vs 51.2%), CRUXEval-O by more than double (12.0% vs 5.0%), BLiMP by nearly +5 points (78.1%), HumanEval (4.0% vs 0.0%), RULER (100.0% vs 97.5%), LAMBADA (41.0% vs 38.8%), and BFCL v4 (6.4% vs 5.6%).',
+        heading: 'Round 1 · Code, Reading & Tools',
+        body: `Finished Charter v12 takes BoolQ (${nedPctStr('boolq')} vs 40.4%), HumanEval (${nedPctStr('humaneval')} vs 0.0%), WinoGrande (${nedPctStr('winogrande')} vs 51.2%), CRUXEval-O (${nedPctStr('cruxeval_o')} vs 5.0%), and BFCL v4 (${nedPctStr('bfcl_v4')} vs 5.6%).`,
+      },
+      {
+        heading: 'Round 2 · Raw Prose & Textbook Recall',
+        body: `SmolLM2-135M’s 2-trillion-token FineWeb-Edu diet holds clear leads on LAMBADA (38.8% vs ${nedPctStr('lambada')}) and SciQ (80.4% vs ${nedPctStr('sciq')}), and edges RULER (97.5% vs ${nedPctStr('ruler')}).`,
       },
     ],
-    honestCorner:
-      'SmolLM2-135M’s 2-trillion-token FineWeb-Edu diet still gives it a clear lead on PIQA, ARC-Easy, and SciQ (80.4% vs 78.0%). Adding FineWeb-Edu + Cosmopedia v2 in Stage 3 is how Ned closes the remaining prose gap.',
+    honestCorner: `On code synthesis, BoolQ, and tool calling, finished Charter v12 punches well above SmolLM2-135M with 31× fewer tokens. On prose completion (LAMBADA) and science trivia (SciQ), SmolLM2’s massive FineWeb-Edu diet still wins.`,
     punches: [
-      { benchmark: 'BoolQ', category: 'Reading Comp', ned: '56.0%', nedPct: 56.0, opp: '40.4%', oppPct: 40.4, verdict: 'win', delta: 'NED +15.6' },
-      { benchmark: 'WinoGrande', category: 'Reasoning · #2/22', ned: '59.0%', nedPct: 59.0, opp: '51.2%', oppPct: 51.2, verdict: 'win', delta: 'NED +7.8' },
-      { benchmark: 'CRUXEval-O', category: 'Code Execution', ned: '12.0%', nedPct: 24.0, opp: '5.0%', oppPct: 10.0, verdict: 'win', delta: 'NED +7.0 (2.4×)' },
-      { benchmark: 'HumanEval', category: 'Code Synthesis', ned: '4.0%', nedPct: 16.0, opp: '0.0%', oppPct: 0.0, verdict: 'win', delta: 'NED +4.0' },
-      { benchmark: 'RULER', category: 'Long Context', ned: '100.0%', nedPct: 100.0, opp: '97.5%', oppPct: 97.5, verdict: 'win', delta: 'NED +2.5' },
-      { benchmark: 'LAMBADA', category: 'Language', ned: '41.0%', nedPct: 41.0, opp: '38.8%', oppPct: 38.8, verdict: 'win', delta: 'NED +2.2' },
+      staticPunch('boolq', 'BoolQ', 'Reading Comp', 0.404),
+      staticPunch('humaneval', 'HumanEval', 'Python Code', 0.0, { scale: 2 }),
+      staticPunch('winogrande', 'WinoGrande', 'Reasoning', 0.512),
+      staticPunch('cruxeval_o', 'CRUXEval-O', 'Code Execution', 0.05, { scale: 2 }),
+      staticPunch('bfcl_v4', 'BFCL v4', 'Tool Calling', 0.056, { scale: 2 }),
+      staticPunch('ruler', 'RULER', 'Long Context', 0.975),
+      staticPunch('sciq', 'SciQ', 'Science', 0.804),
+      staticPunch('lambada', 'LAMBADA', 'Language', 0.388),
     ],
   },
   {
     slug: 'ibm-granite',
     boutNumber: 7,
     cardTier: 'TITLE ELIMINATOR',
-    verdictBadge: 'FINAL BOSS · REMATCH AT 65B + SFT',
-    verdictTone: 'boss',
     title: 'Ned Kelly 100M vs. IBM Granite-4.0-350M-Instruct',
-    subtitle: 'Who still holds the sub-400M belt today — and our exact roadmap for the 65B + SFT rematch.',
+    subtitle: 'The sub-400M division champion — finished Charter v12 still trails clearly across tools, code, and maths.',
     opponentName: 'IBM Granite-4.0-350M',
     opponentModelId: 'Granite-4.0-350M-Instruct',
     opponentLab: 'IBM Research (Yorktown Heights, NY)',
@@ -308,30 +376,36 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
     opponentBudget: 'IBM enterprise research & multi-trillion-token pipeline',
     opponentTokens: 'Full enterprise pre-training + coding + tool SFT',
     opponentTuning: 'Finished Enterprise Instruct',
-    core24Record: '4W – 1T – 19L (IBM holds the belt)',
-    all37Record: '4W – 2T – 31L (Rematch scheduled)',
+    matchPatterns: ['granite-4.0-350m', 'granite-4-0-350m'],
+    fallbackResult: 'LOSS',
+    fallbackScorecard: 'IBM holds the belt',
+    summary: `Finished Charter v12 closed part of the coding and GSM8K gap with RLVR, but IBM’s 350M champion still dominates BFCL (73.7% vs ${nedPctStr('bfcl')}), HumanEval (35.0%), and GSM8K (32.5%).`,
     heroImage: '/bouts/bout-ibm.webp',
     heroAlt: 'Misty age-of-sail harbour at night: iron-armoured Ned Kelly wrapping fresh canvas tape beside a glowing dockside forge as a colossal granite-and-slate ironclad battleship looms out of the fog.',
-    lede:
-      'No cherry-picking. IBM’s Granite-4.0-350M-Instruct is the undisputed heavyweight champion of the sub-400M division right now (73.7% BFCL, 35% HumanEval, 32.5% GSM8K). Putting the one fighter currently beating us right on the front of the fight card keeps us honest — and sets the target for our 65B + SFT rematch.',
+    lede: `No cherry-picking. IBM’s Granite-4.0-350M-Instruct remains the clear heavyweight champion of the sub-400M division — even after Ned Kelly’s full 65.2B training run, SFT v8, SimPO v7, and Dr. GRPO RLVR v6. Putting the fighter that beats us right on the card keeps the scoreboard honest.`,
     roundsNarrative: [
       {
-        heading: 'Where Ned Already Stands Toe-to-Toe',
-        body: 'Even at 30.6B raw base tokens and 3.4× fewer parameters, Ned Kelly is already within 0.2 points of IBM Granite on WinoGrande (59.0% vs 59.2%, #2 vs #1 in the entire sub-400M division), matches it on RULER (100.0%), and beats it outright on When2Call (46.0%, #1 of 54).',
+        heading: 'Round 1 · Where RLVR Closed the Distance',
+        body: `RLVR v6 lifted Ned Kelly to ${nedPctStr('mbpp_plus')} on MBPP+ (vs 32.5%), ${nedPctStr('humaneval')} on HumanEval (vs 35.0%), ${nedPctStr('gsm8k')} on GSM8K (vs 32.5%), and ${nedPctStr('multipl_e_js')} on MultiPL-E JS (vs 27.5%) — real progress over the base model, though still well behind IBM.`,
       },
       {
-        heading: 'The Rematch Camp (Stages 3–7)',
-        body: 'Stage 3 (17B mid-train) injects FineWeb-Edu, Cosmopedia v2, step-by-step CoT maths, and English-to-Python/JS synthesis. Stage 4 (8B cooldown + QAT) locks in 8k context. Stages 5–7 add full SFT, SimPO, and safety alignment. When Ned hits 65B + SFT, we run the rematch on the exact same 37 receipts.',
+        heading: 'Round 2 · The Remaining Champion Gap',
+        body: `IBM Granite-4.0-350M holds commanding leads on BFCL single-turn (73.7% vs ${nedPctStr('bfcl')}), code generation, and grade-school maths, and edges WinoGrande (59.2% vs ${nedPctStr('winogrande')}) and RULER (100.0% vs ${nedPctStr('ruler')}).`,
       },
     ],
-    honestCorner:
-      'IBM Granite 4.0 350M is genuinely formidable across BFCL (73.7%), HumanEval (35.0%), MBPP+ (32.5%), MultiPL-E JS (27.5%), and GSM8K (32.5%). It is the gold standard we are chasing — and why Australia needs open sovereign compute to build 0.5B, 3B, and 7B+ Ned Kelly ships next.',
+    honestCorner: `This is a clear, honest loss on the finished Charter v12 model. Granite-4.0-350M has 3.4× the parameters and enterprise multi-trillion-token scale — setting the exact target for Nothing Up’s future 0.5B, 3B, and 7B+ open sovereign models.`,
     punches: [
-      { benchmark: 'WinoGrande', category: '#2 vs #1 Sub-400M', ned: '59.0%', nedPct: 59.0, opp: '59.2%', oppPct: 59.2, verdict: 'loss', delta: '-0.2 PTS (Dead Heat)' },
-      { benchmark: 'RULER', category: 'Long Context', ned: '100.0%', nedPct: 100.0, opp: '100.0%', oppPct: 100.0, verdict: 'tie', delta: 'DRAW 100%' },
-      { benchmark: 'BFCL Single-Turn', category: 'Tool Calling', ned: '33.3%', nedPct: 33.3, opp: '73.7%', oppPct: 73.7, verdict: 'loss', delta: 'IBM #1 (Pre-SFT)' },
-      { benchmark: 'HumanEval', category: 'Code Synthesis', ned: '4.0%', nedPct: 4.0, opp: '35.0%', oppPct: 35.0, verdict: 'loss', delta: 'IBM #1 (Stage 3)' },
-      { benchmark: 'GSM8K', category: 'Grade Maths', ned: '1.0%', nedPct: 1.0, opp: '32.5%', oppPct: 32.5, verdict: 'loss', delta: 'IBM #1 (Stage 3)' },
+      staticPunch('bfcl', 'BFCL Single-Turn', 'Tool Calling', 0.737),
+      staticPunch('humaneval', 'HumanEval', 'Python Code', 0.35),
+      staticPunch('mbpp_plus', 'MBPP+', 'Python Code', 0.325),
+      staticPunch('multipl_e_js', 'MultiPL-E JS', 'JavaScript', 0.275),
+      staticPunch('gsm8k', 'GSM8K', 'School Maths', 0.325),
+      staticPunch('winogrande', 'WinoGrande', 'Reasoning', 0.592),
+      staticPunch('ruler', 'RULER', 'Long Context', 1.0),
     ],
   },
 ];
+
+/** Convenience accessor for Ned Kelly's formatted final score on a checkpoint key. */
+export const NED_FINAL_PCT = nedPctStr;
+export const NED_FINAL_NUM = nedPctNum;

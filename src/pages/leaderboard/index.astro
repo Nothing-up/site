@@ -1,16 +1,27 @@
 ---
-// The leaderboard (18 December 2026): our one record, MCP tool calling, with the four checks a model has to pass to take
-// it, then every model we test. Ned Kelly 100M is the only model of ours here; retired ship classes
-// came off it, with their records. The size bands and categories of test are pages of their own beside this one.
+// /leaderboard — coordinated 3-tab shell:
+//   #leaderboard  Every model we test (live matrix, benchmarks, models, compare)
+//   #fight-card   Ned Kelly 100M finished Charter v12 career fight card vs. sub-400M rivals
+//   #goals        Ten release checks we set ourselves + the MCP Tool-Calling Record
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import Layout from '../../layouts/Layout.astro';
-import Records from '../../components/islands/Records';
-import HarbourBouts from '../../components/islands/HarbourBouts';
-import FleetLeaderboard from '../../components/islands/FleetLeaderboard';
+import LeaderboardShell from '../../components/islands/LeaderboardShell';
+import manifest from '../../data/flagship-claims.json';
+import { FINAL } from '../../data/ned-kelly-spec';
+
+const bundle = JSON.parse(readFileSync(join(process.cwd(), 'public/models/100m/manifest.json'), 'utf8')) as {
+  total_bytes: number;
+};
+const mb = Math.round(bundle.total_bytes / 1e5) / 10;
 ---
 <Layout carved>
   <main id="main-content">
-    <Records client:load />
-    <HarbourBouts client:visible />
-    <FleetLeaderboard client:visible />
+    <LeaderboardShell
+      client:load
+      initialClaims={manifest}
+      bundleMb={mb}
+      bfclV4Score={FINAL.benchmarks.bfcl_v4 ?? 0.0722}
+    />
   </main>
 </Layout>
