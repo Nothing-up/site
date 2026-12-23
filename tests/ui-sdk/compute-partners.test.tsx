@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import ComputePartners from '@/components/islands/ComputePartners';
+import { DISCORD_URL } from '@/lib/links';
 import { mainTabFor } from '@/lib/nav';
 
 describe('ComputePartners simplified UX', () => {
@@ -59,7 +60,7 @@ describe('ComputePartners simplified UX', () => {
     );
   });
 
-  it('provides a clickable mailto:justin@nothingup.org link when submission fails', async () => {
+  it('links to Discord, not an email address, when submission fails', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
       new Response(JSON.stringify({ error: 'API temporarily unavailable' }), {
         status: 503,
@@ -74,7 +75,7 @@ describe('ComputePartners simplified UX', () => {
     fireEvent.click(screen.getByRole('button', { name: /Submit Partnership Proposal/i }));
 
     const alert = await screen.findByRole('alert');
-    const mailLink = alert.querySelector('a[href^="mailto:justin@nothingup.org"]');
-    expect(mailLink).toBeTruthy();
+    expect(alert.querySelector(`a[href="${DISCORD_URL}"]`)).toBeTruthy();
+    expect(alert.querySelector('a[href^="mailto:"]')).toBeNull();
   });
 });

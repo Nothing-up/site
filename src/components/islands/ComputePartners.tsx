@@ -31,6 +31,7 @@ import {
 } from '@nothingup/games/masaq-risk/sim/auDatacentres';
 import '@/styles/first-cards.css';
 import '@/styles/compute-partners.css';
+import { DISCORD_URL } from '@/lib/links';
 import { btnCls, cardCls, pillCls } from '@/lib/ui';
 import { sectionProps } from '@/lib/useApi';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
@@ -655,11 +656,11 @@ fi
 
             {submitError ? (
               <div className="cp-form-error" role="alert">
-                {submitError} — you can also email{' '}
-                <a href="mailto:justin@nothingup.org?subject=Compute%20Partnership%20Proposal">
-                  justin@nothingup.org
-                </a>{' '}
-                directly.
+                {submitError} — you can also reach us{' '}
+                <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer">
+                  on Discord
+                </a>
+                .
               </div>
             ) : null}
 
