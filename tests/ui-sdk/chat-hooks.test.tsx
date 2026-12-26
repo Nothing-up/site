@@ -139,12 +139,36 @@ describe('useDrawerPanes focus & persistence', () => {
     vi.restoreAllMocks();
   });
 
-  it('enforces responsive pane exclusivity at <= 760px and opens chat companion on desktop', () => {
+  it('enforces responsive pane exclusivity at <= 760px, returns to chat when toggling off, and opens chat companion on desktop', () => {
     expect(nextPanesOnToggle({ past: false, chat: true, set: false }, 'past', 600)).toEqual({
       past: true,
       chat: false,
       set: false,
     });
+    // Toggling off an open mobile sub-pane returns cleanly to Chat instead of closing the drawer.
+    expect(nextPanesOnToggle({ past: true, chat: false, set: false }, 'past', 390)).toEqual({
+      past: false,
+      chat: true,
+      set: false,
+    });
+    expect(nextPanesOnToggle({ past: false, chat: false, set: true }, 'set', 390)).toEqual({
+      past: false,
+      chat: true,
+      set: false,
+    });
+    // Switching directly from History to Settings on mobile stays strictly single-pane.
+    expect(nextPanesOnToggle({ past: true, chat: false, set: false }, 'set', 390)).toEqual({
+      past: false,
+      chat: false,
+      set: true,
+    });
+    // Toggling chat off on mobile closes the drawer.
+    expect(nextPanesOnToggle({ past: false, chat: true, set: false }, 'chat', 390)).toEqual({
+      past: false,
+      chat: false,
+      set: false,
+    });
+    // Desktop companion behavior remains intact.
     expect(nextPanesOnToggle({ past: false, chat: false, set: false }, 'set', 1200)).toEqual({
       past: false,
       chat: true,
@@ -155,6 +179,27 @@ describe('useDrawerPanes focus & persistence', () => {
       chat: true,
       set: true,
     });
+  });
+
+  it('backToChat / showChatOnly resets mobile sub-panes cleanly to chat-only', () => {
+    const { result } = renderHook(() => useDrawerPanes({ initialOpen: true }));
+    act(() => {
+      result.current.setPanes({ past: true, chat: false, set: false });
+    });
+    expect(result.current.panes).toEqual({ past: true, chat: false, set: false });
+
+    act(() => {
+      result.current.backToChat();
+    });
+    expect(result.current.panes).toEqual({ past: false, chat: true, set: false });
+
+    act(() => {
+      result.current.setPanes({ past: false, chat: false, set: true });
+    });
+    act(() => {
+      result.current.showChatOnly();
+    });
+    expect(result.current.panes).toEqual({ past: false, chat: true, set: false });
   });
 
   it('persists open panes & pinned state and restores last focused element in closeAll()', () => {

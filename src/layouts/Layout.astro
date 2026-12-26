@@ -49,7 +49,7 @@ const pageTitle = title || pageTitleFor(Astro.url.pathname);
 // site's origin (astro.config.mjs `site`, SITE_URL), so they are written only where it is known.
 const SITE_LINE = 'Ned Kelly 100M: a 64.8 MB open-source AI trained for $132 on a rented GPU that runs offline in your browser and went 9–0 on MCP tool-calling — plus the open 100M–7B Factory.';
 const PLACE_LINES: [string, string][] = [
-  ['/try', 'Try Ned Kelly 100M live in your browser: a 64.8 MB offline WebGPU MCP agent trained for $132, with 8 no-login MCP servers and a community Red-Team Challenge.'],
+  ['/try', 'Open Ned Kelly 100M in the Full-Theatre Chat Terminal: a 64.8 MB offline WebGPU MCP agent trained for $132, with 4 zero-login LLM research MCP servers and offline js.eval.'],
   ['/leaderboard', 'Ned Kelly 100M’s certified 9–0 Queensberry MCP tool-calling record across 9 Sub-400M bouts (#1 LiveMCPBench, #1 JSONSchemaBench), plus live Sub-400M and Sub-1B matrices.'],
   ['/press', 'The Nothing Up Press Pack: Ned Kelly 100M (64.8 MB offline WebGPU, $132 direct / $230 all-in, 9–0 MCP record), the open 100M–7B Factory, the Charter, and Sovereign Australia.'],
   ['/factory', 'The Nothing Up Factory: build, fine-tune, and sandbox sovereign models from 100M to 7B on Mac (MLX), PC (CUDA), or SSH TUI — Apache-2.0 tools with signed Model Passports.'],
@@ -96,7 +96,7 @@ const breadcrumbLd = PUBLIC_EDITION && site && trail.length >= 2
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
     {canonical ? <link rel="canonical" href={canonical} /> : null}

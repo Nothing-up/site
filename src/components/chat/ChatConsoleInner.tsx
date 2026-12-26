@@ -53,7 +53,7 @@ import {
   type Say,
 } from '@/lib/chatConsoleModel';
 import { Turns, PromptView, type TurnActs } from './ChatTurns';
-import { useDrawerPanes } from './hooks/useDrawerPanes';
+import { MOBILE_BREAKPOINT_PX, useDrawerPanes } from './hooks/useDrawerPanes';
 import { useCabinetArchive } from './hooks/useCabinetArchive';
 import { FLAGSHIP_MODEL_NAME, useFlagshipConnection } from './hooks/useFlagshipConnection';
 import { useChatTurnRunner } from './hooks/useChatTurnRunner';
@@ -116,8 +116,8 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
   const drawer = useDrawerPanes({ initialOpen, onOpenOperator });
   const {
     panes, setPanes, open, shown, opening, openCols,
-    rootRef, panelRef, pinned, togglePinned, togglePane, toggleOpen, closeAll,
-    panelH, setPanel, resizing, answerFs, setAnswerFs,
+    rootRef, panelRef, pinned, togglePinned, togglePane, backToChat, toggleOpen, closeAll,
+    vvHeight, panelH, setPanel, resizing, answerFs, setAnswerFs,
     onResizeDown, onResizeMove, onResizeUp, resetPanel,
   } = drawer;
 
@@ -291,7 +291,7 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
     busy, busyRef, err, live, loadProgress, liveSince, liveElapsedSec, liveTokS,
     progressPct, progressLabel, lastReq, lastReply, trustActing, setTrustActing,
     pendingGate, pendingGateRef, stopper, totalToolCount, activeMcpToolCount,
-    mcpServers, mcpStatuses, refreshMcp, activeBackend, warmup, isOffline, send, sendRef, stop, clearTurnState,
+    mcpServers, mcpStatuses, refreshMcp, activeBackend, warmup, warmupDeferred, triggerWarmup, isOffline, send, sendRef, stop, clearTurnState,
   } = runner;
 
   const starterPrompts: readonly string[] = STARTER_PROMPTS;
@@ -349,7 +349,8 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
 
   const [pendingPrompt, setPendingPrompt] = useState('');
   const injectPrompt = (prompt: string): void => {
-    setPanes((p) => ({ ...p, chat: true }));
+    const mobile = typeof window !== 'undefined' && window.innerWidth <= MOBILE_BREAKPOINT_PX;
+    setPanes((p) => (mobile ? { past: false, chat: true, set: false } : { ...p, chat: true }));
     setInput(prompt);
     requestAnimationFrame(() => field.current?.focus({ preventScroll: true }));
   };
@@ -364,9 +365,14 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
   useEffect(() => {
     const onChat = (e: Event): void => {
       const d = (e as CustomEvent).detail || {};
-      if (d.settings) setPanes((p) => ({ ...p, set: true }));
+      const mobile = typeof window !== 'undefined' && window.innerWidth <= MOBILE_BREAKPOINT_PX;
+      if (d.theatre) setTheatre(true);
+      if (d.settings) {
+        setPanes((p) => (mobile ? { past: false, chat: false, set: true } : { ...p, chat: true, set: true }));
+      } else {
+        setPanes((p) => (mobile ? { past: false, chat: true, set: false } : (p.chat ? p : { ...p, chat: true })));
+      }
       if (d.ask) setPendingPrompt(String(d.ask));
-      setPanes((p) => (p.chat ? p : { ...p, chat: true }));
     };
     window.addEventListener('thorp:chat', onChat);
     return () => window.removeEventListener('thorp:chat', onChat);
@@ -437,7 +443,8 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
         }
       });
     }
-    setPanes((p) => ({ ...p, chat: true }));
+    const mobile = typeof window !== 'undefined' && window.innerWidth <= MOBILE_BREAKPOINT_PX;
+    setPanes((p) => (mobile ? { past: false, chat: true, set: false } : { ...p, chat: true }));
   };
 
   useEffect(() => {
@@ -633,10 +640,14 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
   return (
     <div
       ref={rootRef}
-      className={`console${open ? ' open' : ''}${opening ? ' opening' : ''}${resizing ? ' resizing' : ''}${theatre ? ' is-theatre' : ''}${xray ? ' has-xray' : ''}${openCols > 1 ? ` cols-${openCols}` : ''}`}
+      className={`console${open ? ' open' : ''}${opening ? ' opening' : ''}${resizing ? ' resizing' : ''}${theatre ? ' is-theatre' : ''}${xray ? ' has-xray' : ''}${says.length > 0 ? ' has-messages' : ''}${openCols > 1 ? ` cols-${openCols}` : ''}`}
       role="complementary"
       aria-label="Chat"
-      style={{ '--consoleh': panelH ? `${Math.round(panelH)}px` : undefined, '--consolefs': `${answerFs}px` } as CSSProperties}
+      style={{
+        '--consoleh': panelH ? `${Math.round(panelH)}px` : undefined,
+        '--consolefs': `${answerFs}px`,
+        '--console-vv-h': vvHeight ? `${Math.round(vvHeight)}px` : undefined,
+      } as CSSProperties}
     >
       {!open ? (
         <button
@@ -711,6 +722,7 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
             folderDraft={cabinet.folderDraft}
             setFolderDraft={cabinet.setFolderDraft}
             busy={busy}
+            onBackToChat={backToChat}
             startNewChat={startNewChat}
             closeAll={closeAll}
             injectPrompt={injectPrompt}
@@ -754,7 +766,7 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
               <Tip label={xray ? 'Hide Glass Box X-Ray (/xray)' : 'Open Glass Box X-Ray (/xray)'}>
                 <button
                   type="button"
-                  className={`consolbtn consoleiconbtn consolehead-xray${xray ? ' on' : ''}`}
+                  className={`consolbtn consoleiconbtn consolehead-xray consolehead-desktop-only${xray ? ' on' : ''}`}
                   aria-pressed={xray}
                   aria-label="Toggle Glass Box X-Ray"
                   onClick={() => setXray((v) => !v)}
@@ -763,7 +775,7 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
               <Tip label={theatre ? 'Exit full-theatre mode' : 'Expand to full-theatre mode'}>
                 <button
                   type="button"
-                  className={`consolbtn consoleiconbtn${theatre ? ' on' : ''}`}
+                  className={`consolbtn consoleiconbtn consolehead-desktop-only${theatre ? ' on' : ''}`}
                   aria-pressed={theatre}
                   aria-label="Toggle full-theatre mode"
                   onClick={() => setTheatre((v) => !v)}
@@ -777,6 +789,21 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
                 >⋯</MenuTrigger>
                 <MenuContent className="consolemenu" side="bottom" align="end" sideOffset={8} collisionPadding={8}>
                   <MenuArrow className="consolemenuarrow" />
+                  <MenuItem
+                    value="xray"
+                    className="consolemenuitem"
+                    onSelect={() => setXray((v) => !v)}
+                  >
+                    <span className="consolemenuname">{xray ? 'Hide Glass Box X-Ray' : 'Glass Box X-Ray'}</span>
+                  </MenuItem>
+                  <MenuItem
+                    value="settings"
+                    className="consolemenuitem"
+                    onSelect={() => togglePane('set')}
+                  >
+                    <span className="consolemenuname">Settings</span>
+                  </MenuItem>
+                  <div className="consolemenu-sep" role="separator" />
                   <MenuItem
                     value="rename"
                     className="consolemenuitem"
@@ -854,7 +881,7 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
               <Tip label={panes.set ? 'Hide settings' : 'Settings'}>
                 <button
                   type="button"
-                  className={`consolbtn consoleiconbtn${panes.set ? ' on' : ''}`}
+                  className={`consolbtn consoleiconbtn consolehead-desktop-only${panes.set ? ' on' : ''}`}
                   aria-pressed={panes.set}
                   aria-label="Model settings"
                   onClick={() => togglePane('set')}
@@ -934,7 +961,17 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
                             ✈ Offline Mode · Ned Kelly still running locally on your GPU
                           </div>
                         ) : null}
-                        {!usingLocalServer && warmup.state !== 'idle' && warmup.state !== 'error' ? (
+                        {!usingLocalServer && warmupDeferred && warmup.state === 'idle' ? (
+                          <div className="consolewarmup is-deferred" role="status">
+                            <button
+                              type="button"
+                              className="consolewelcome-microlink"
+                              onClick={triggerWarmup}
+                            >
+                              Preload 64.8 MB (offline)
+                            </button>
+                          </div>
+                        ) : !usingLocalServer && warmup.state !== 'idle' && warmup.state !== 'error' ? (
                           <div className={`consolewarmup is-${warmup.state}`} role="status" aria-live="polite">
                             {warmup.state === 'downloading' ? (
                               <>
@@ -1132,6 +1169,12 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
               {xray ? (
                 <aside className="consolexray" aria-label="Glass Box X-Ray inspector">
                   <div className="consolexray-head">
+                    <button
+                      type="button"
+                      className="consolbtn consolebackbtn consolexray-back"
+                      onClick={() => setXray(false)}
+                      aria-label="Back to chat"
+                    >← Chat</button>
                     <b>⚡ Glass Box X-Ray</b>
                     <button
                       type="button"
@@ -1265,6 +1308,7 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
                   mcpStatuses={mcpStatuses}
                   onRefreshMcp={refreshMcp}
                   onTryPrompt={(p) => handleSubmit(p)}
+                  onRunToolsCommand={() => handleSubmit('/tools')}
                 >
                   <PopoverTrigger
                     data-tools-trigger=""
@@ -1289,13 +1333,13 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
                 {toolsOk ? (
                   <a
                     href="/settings/mcp"
-                    className="consolechip-link"
+                    className="consolechip-link consolechip-desktop-only"
                     title="Manage MCP servers in Settings"
                   >Manage MCP ↗</a>
                 ) : null}
                 <button
                   type="button"
-                  className="consolechip-link consolechip-help"
+                  className="consolechip-link consolechip-help consolechip-desktop-only"
                   onClick={() => handleSubmit('/tools')}
                   title="Show active tools and commands (/tools)"
                 >/tools</button>
@@ -1307,6 +1351,7 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
             shown={shown}
             panes={panes}
             closeAll={closeAll}
+            onBackToChat={backToChat}
             setView={setView}
             showSetView={showSetView}
             conn={conn}

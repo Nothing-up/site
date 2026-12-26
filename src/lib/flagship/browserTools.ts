@@ -2,7 +2,7 @@
  * The small browser toolkit the in-page 100M is offered (it was trained to read MCP/OpenAI-style schemas):
  *
  *   js.eval       CSP-safe offline JavaScript interpreter (lib/tiny/safeJsEval.ts): exact arithmetic, dates, JSON parsing
- *   browser.time  the device clock, read in Brisbane (lib/tiny/library.ts renderTime)
+ *   browser.time  the device clock, read in Brisbane (lib/flagship/time.ts renderTime)
  *
  * `browser.js` remains accepted as a full alias in `kit.has()` and `kit.run()` for backward compatibility.
  * `browser.read_page` was removed from the default toolkit after live WebGPU audits showed its first-position
@@ -10,10 +10,35 @@
  * for backward compatibility with existing callers.
  */
 
-import { OUT_CHARS, TIME_MS, type JsRunner, type PageCards } from '@/lib/tiny/sandbox';
 import { safeJsEval } from '@/lib/tiny/safeJsEval';
-import { renderTime } from '@/lib/tiny/library';
+import { renderTime } from './time';
 import type { FlagshipToolDef } from './chat';
+
+export const TIME_MS = 200;
+export const OUT_CHARS = 1000;
+
+export interface PageCards {
+  cards: { id: string; title: string }[];
+  hidden: string[];
+}
+
+export interface JsJob {
+  id?: number;
+  code: string;
+  now: number | null;
+  seed: number;
+  time_ms: number;
+  out_chars: number;
+  page: PageCards | null;
+}
+
+export interface JsResult {
+  ok: boolean;
+  text: string;
+  page?: { order: string[]; hidden: string[]; highlight: string | null; changed: boolean };
+}
+
+export type JsRunner = (job: JsJob) => Promise<JsResult>;
 
 export interface BrowserPage {
   title: string;

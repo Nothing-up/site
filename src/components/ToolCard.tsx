@@ -1,27 +1,22 @@
 /**
- * World-class Tool Cards for the Chat Console (25 November 2026).
+ * Modular Tool Cards for the Chat Console.
  *
- * Replaces raw JSON dumps with purpose-built maritime instruments for every tool in the 5-namespace
- * ontology (internet, browser, memory, system, comms):
- *   - Plain-English `toolSay()` for all 21+ tools (never showing dotted wire names in the headline)
- *   - Live `RunningToolCard` for `tool_start` streaming events with elapsed timer
- *   - Inline `ApprovalGateCard` for `acting` tier tools (Approve / Approve session / Deny)
- *   - Bespoke visual cards: SupplementPanel + DockedSupplement, Liberty Machine S1-S5 grid,
- *     Queue & ETA table, Leaderboard bar meters, Web Search citation list, Browser Drone filmstrip,
- *     Memory parchment chip with 1-click Undo/Restore, JS terminal, Library passages, Clock dial, Comms log
- *   - Quiet cryptographic seal strip (`call_id`, sha256, latency) + 1-click "Flag miss for corpus"
- *   - Live `ToolHealthPanel` aggregated from `/api/tools/health`
+ * Public Ned Kelly receipt cards (`NothingUpCards`, `ArxivCard`, `JsEvalCard`, `browser.time`)
+ * render synchronously with zero Suspense flash. Private operator & game renderers live in
+ * `PrivateToolCards.tsx` and are lazily loaded only when a private/game tool call is rendered,
+ * keeping `DrakeGameFrame` and operator UI completely out of the public `ChatConsoleInner` bundle.
  */
 
-import { loadPrefs } from '@/lib/mcp/store';
 import { lazy, Suspense, useEffect, useState } from 'react';
-// Drake's World is drawn only when a tool answers with it, so they load then (2 December, the UI
-// audit's second round: the game's engine and plays rode with the console onto every page of the site).
-const DrakeGameCard = lazy(() => import('./DrakeGameFrame').then((m) => ({ default: m.DrakeGameCard })));
+import { loadPrefs } from '@/lib/mcp/store';
 import type { DrakeGameConfig } from '@/lib/drakeEngine';
 import { safeHref } from '@/lib/format';
-import { resetArrangement } from '@/lib/pageCards';
+import { NothingUpCompareBody, NothingUpFlagshipBody, NothingUpSearchBody } from './chat/cards/NothingUpCards';
+import { ArxivPaperBody } from './chat/cards/ArxivCard';
+import { JsEvalBody } from './chat/cards/JsEvalCard';
 import '@/styles/tool-cards.css';
+
+const PrivateToolCards = lazy(() => import('./chat/cards/PrivateToolCards'));
 
 export interface Receipt {
   call_id?: string;
@@ -322,617 +317,25 @@ export function DockedSupplement({ p, onClose }: { p: Supplement; onClose: () =>
   );
 }
 
-// ---- Purpose-built domain renderers ------------------------------------------------------------------
-
-function parsePct(s: unknown): number | null {
-  const m = String(s || '').match(/(\d+(?:\.\d+)?)\s*%/);
-  return m ? Math.max(0, Math.min(100, Number(m[1]))) : null;
-}
-
-function LeaderboardBody({ res, onAsk }: { res: Record<string, unknown>; onAsk?: (q: string) => void }) {
-  const rows: { label: string; raw: string; pct: number | null }[] = [];
-  if (res.arc_easy) rows.push({ label: 'ARC-Easy', raw: String(res.arc_easy), pct: parsePct(res.arc_easy) });
-  if (res.arc_challenge) rows.push({ label: 'ARC-Challenge', raw: String(res.arc_challenge), pct: parsePct(res.arc_challenge) });
-  if (res.ifeval_prompt_strict) rows.push({ label: 'IFEval strict', raw: String(res.ifeval_prompt_strict), pct: parsePct(res.ifeval_prompt_strict) });
-  const closest = Array.isArray(res.closest) ? (res.closest as string[]) : [];
-  return (
-    <>
-      {res.model ? <div className="tc-stats-row"><span className="tc-stat"><span>Model</span><b>{String(res.model)}</b></span></div> : null}
-      {rows.length ? (
-        <div className="tc-bars">
-          {rows.map((r) => (
-            <div key={r.label} className="tc-bar-row">
-              <span className="tc-bar-label">{r.label}</span>
-              <div className="tc-bar-track"><div className="tc-bar-fill" style={{ width: `${r.pct ?? 0}%` }} /></div>
-              <span className="tc-bar-val">{r.raw}</span>
-            </div>
-          ))}
-        </div>
-      ) : null}
-      {closest.length ? (
-        <div className="tc-closest">
-          <span>Closest on the board:</span>
-          {closest.map((name) => (
-            <button key={name} type="button" className="tc-chip" onClick={() => onAsk?.(`What is ${name}'s leaderboard score?`)}>{name}</button>
-          ))}
-        </div>
-      ) : null}
-    </>
-  );
-}
-
-function SystemBody({ name, res }: { name: string; res: Record<string, unknown> }) {
-  const summary = typeof res.summary === 'string' ? res.summary : '';
-  const attn = Array.isArray(res.attention) ? (res.attention as string[]) : [];
-  const systems = res.systems && typeof res.systems === 'object' ? (res.systems as Record<string, { summary?: string; attention?: string[] }>) : null;
-  const next = Array.isArray(res.next) ? (res.next as Record<string, unknown>[]) : [];
-  const eta = res.eta && typeof res.eta === 'object' ? (res.eta as Record<string, unknown>) : null;
-  const budget = res.budget && typeof res.budget === 'object' ? (res.budget as Record<string, unknown>) : null;
-  const charter = res.charter && typeof res.charter === 'object' ? (res.charter as Record<string, unknown>) : null;
-  const toolHealth = res.tool_health && typeof res.tool_health === 'object' ? (res.tool_health as Record<string, unknown>) : null;
-
-  return (
-    <>
-      {summary ? <p className="tc-summary">{summary}</p> : null}
-      {systems ? (
-        <div className="tc-sys-grid">
-          {Object.entries(systems).map(([k, v]) => {
-            const hasAttn = Array.isArray(v?.attention) && v.attention.length > 0;
-            return (
-              <div key={k} className={`tc-sys-tile${hasAttn ? ' attn' : ''}`}>
-                <div className="tc-sys-tile-head">
-                  <span className={`tc-pip${hasAttn ? ' warn' : ''}`} />
-                  <span>{k}</span>
-                </div>
-                <p>{String(v?.summary || '—')}</p>
-              </div>
-            );
-          })}
-        </div>
-      ) : null}
-      {budget && Object.keys(budget).length ? (
-        <div className="tc-stats-row">
-          {budget.week_spent ? <span className="tc-stat"><span>Spent</span><b>{String(budget.week_spent)} / {String(budget.week_budget || '—')}</b></span> : null}
-          {budget.week_left ? <span className="tc-stat"><span>Left</span><b>{String(budget.week_left)}</b></span> : null}
-          {budget.this_cycle_may_commit ? <span className="tc-stat"><span>Cycle cap</span><b>{String(budget.this_cycle_may_commit)}</b></span> : null}
-          {budget.purser ? <span className="tc-stat"><span>Purser</span><b>{String(budget.purser)}</b></span> : null}
-        </div>
-      ) : null}
-      {charter && Object.keys(charter).length ? (
-        <div className="tc-stats-row">
-          <span className="tc-stat"><span>Signed</span><b>{String(charter.signed ?? 0)} / {String(charter.params ?? 0)}</b></span>
-          <span className="tc-stat"><span>Ready</span><b>{String(charter.ready ?? 0)}</b></span>
-          <span className="tc-stat"><span>Waiting</span><b>{String(charter.waiting ?? 0)}</b></span>
-        </div>
-      ) : null}
-      {eta && !eta.error ? (
-        <div className="tc-stats-row">
-          <span className="tc-stat"><span>Queue ETA</span><b>{String(eta.finishes || '—')} ({String(eta.hours_left ?? 0)}h)</b></span>
-          {eta.note ? <span className="tc-stat"><span>Timing</span><b>{String(eta.note)}</b></span> : null}
-        </div>
-      ) : null}
-      {next.length ? (
-        <table className="tc-queue">
-          <thead>
-            <tr><th>#</th><th>Voyage / Job</th><th>Lane</th><th>Starts</th><th>Goal</th></tr>
-          </thead>
-          <tbody>
-            {next.slice(0, 6).map((row, idx) => (
-              <tr key={idx}>
-                <td className="num">{String(row.position ?? idx + 1)}</td>
-                <td><b>{String(row.name || '—')}</b></td>
-                <td>{String(row.lane || '—')}</td>
-                <td className="num">{String(row.starts_in || '—')}</td>
-                <td>{clip(row.goal || '—', 58)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      ) : null}
-      {toolHealth ? (
-        <div className="tc-stats-row">
-          <span className="tc-stat"><span>Tool calls</span><b>{String(toolHealth.calls ?? 0)}</b></span>
-          <span className="tc-stat"><span>Success</span><b>{toolHealth.ok_rate != null ? `${Math.round(Number(toolHealth.ok_rate) * 100)}%` : '—'}</b></span>
-          <span className="tc-stat"><span>Median</span><b>{toolHealth.median_ms != null ? `${toolHealth.median_ms} ms` : '—'}</b></span>
-        </div>
-      ) : null}
-      {attn.length ? (
-        <ul className="tc-attn-list">
-          {attn.slice(0, 5).map((a, i) => <li key={i}>{a}</li>)}
-        </ul>
-      ) : null}
-      {name === 'system.operations.expedition' && Array.isArray(res.phases) ? (
-        <div className="tc-stats-row">
-          {(res.phases as { phase?: string; state?: string }[]).map((p, i) => (
-            <span key={i} className="tc-stat">
-              <span>{p.phase}</span>
-              <b>{p.state}</b>
-            </span>
-          ))}
-        </div>
-      ) : null}
-    </>
-  );
-}
-
-function SearchBody({ res }: { res: Record<string, unknown> }) {
-  const items = Array.isArray(res.items) ? (res.items as Record<string, unknown>[]) : [];
-  return (
-    <div className="tc-hits">
-      {items.slice(0, 6).map((it, i) => {
-        const url = String(it.url || '');
-        let host = String(it.source || '');
-        if (!host && url) {
-          try { host = new URL(url).hostname.replace(/^www\./, ''); } catch { /* ignore */ }
-        }
-        return (
-          <div key={i} className="tc-hit">
-            <div className="tc-hit-head">
-              {url ? <a href={safeHref(url)} target="_blank" rel="noopener noreferrer">{String(it.title || url)}</a> : <b>{String(it.title || 'Result')}</b>}
-              <span className="tc-hit-meta">{[host, it.published ? String(it.published).slice(0, 10) : ''].filter(Boolean).join(' · ')}</span>
-            </div>
-            {it.snippet ? <p>{clip(it.snippet, 190)}</p> : null}
-          </div>
-        );
-      })}
-      {!items.length ? <p className="tc-summary">No web hits returned for this query.</p> : null}
-    </div>
-  );
-}
-
-function MemoryBody({ name, res }: { name: string; res: Record<string, unknown> }) {
-  const [undone, setUndone] = useState<'none' | 'busy' | 'done' | 'err'>('none');
-  const [undoMsg, setUndoMsg] = useState('');
-  const stored = (res.memory || res.stored || (res.id ? res : null)) as { id?: number; kind?: string; text?: string; about?: string } | null;
-  const forgot = (res.forgot || null) as { id?: number; kind?: string; text?: string } | null;
-  const matches = Array.isArray(res.matches) ? (res.matches as { id?: number; kind?: string; text?: string; about?: string }[]) : [];
-
-  const runUndo = async (id: number, action: 'forget' | 'restore') => {
-    setUndone('busy');
-    try {
-      const r = await fetch('/api/memory/undo', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ id, action }),
-      });
-      const d = await r.json();
-      if (!r.ok || d.error) {
-        setUndone('err');
-        setUndoMsg(String(d.error || `HTTP ${r.status}`));
-      } else {
-        setUndone('done');
-        setUndoMsg(action === 'forget' ? 'Forgotten' : 'Restored');
-      }
-    } catch (e) {
-      setUndone('err');
-      setUndoMsg(String((e as Error)?.message || e));
-    }
-  };
-
-  if (name === 'memory.write' && stored?.text) {
-    return (
-      <div className="tc-mem-card">
-        <div>
-          <div className="tc-mem-kind">{stored.kind || 'preference'}{res.duplicate ? ' · already remembered' : ''}</div>
-          <div className="tc-mem-text">“{stored.text}”</div>
-        </div>
-        {stored.id != null ? (
-          <button type="button" className="tc-btn" disabled={undone === 'busy' || undone === 'done'} onClick={() => void runUndo(stored.id!, 'forget')}>
-            {undone === 'done' ? undoMsg : undone === 'busy' ? '…' : 'Undo'}
-          </button>
-        ) : null}
-      </div>
-    );
-  }
-  if (name === 'memory.forget' && forgot?.text) {
-    return (
-      <div className="tc-mem-card">
-        <div>
-          <div className="tc-mem-kind">retired · {forgot.kind || 'memory'}</div>
-          <div className="tc-mem-text" style={{ textDecoration: undone === 'done' ? 'none' : 'line-through', opacity: undone === 'done' ? 1 : 0.72 }}>“{forgot.text}”</div>
-        </div>
-        {forgot.id != null ? (
-          <button type="button" className="tc-btn" disabled={undone === 'busy' || undone === 'done'} onClick={() => void runUndo(forgot.id!, 'restore')}>
-            {undone === 'done' ? undoMsg : undone === 'busy' ? '…' : 'Restore'}
-          </button>
-        ) : null}
-      </div>
-    );
-  }
-  if (matches.length) {
-    return (
-      <div className="tc-passages">
-        {matches.map((m, i) => (
-          <div key={m.id ?? i} className="tc-passage">
-            <b>{m.kind || 'memory'}{m.about ? ` · ${m.about}` : ''}</b>
-            <span>{m.text}</span>
-          </div>
-        ))}
-      </div>
-    );
-  }
-  return <p className="tc-summary">{undoMsg || 'No matching memories found.'}</p>;
-}
-
-function DroneBody({ res }: { res: Record<string, unknown> }) {
-  const steps = Array.isArray(res.steps) ? (res.steps as { n?: number; action?: string; thought?: string; ok?: boolean }[]) : [];
-  const shots = Array.isArray(res.screenshots) ? (res.screenshots as string[]) : [];
-  return (
-    <>
-      {res.answer || res.summary ? <p className="tc-summary">{String(res.answer || res.summary)}</p> : null}
-      <div className="tc-stats-row">
-        {res.id ? <span className="tc-stat"><span>Run</span><b>{String(res.id)}</b></span> : null}
-        {res.state || res.status ? <span className="tc-stat"><span>State</span><b>{String(res.state || res.status)}</b></span> : null}
-        {res.pilot ? <span className="tc-stat"><span>Pilot</span><b>{String(res.pilot)}</b></span> : null}
-      </div>
-      {steps.length ? (
-        <div className="tc-steps">
-          {steps.slice(-5).map((s, i) => (
-            <div key={i} className="tc-step">
-              <span className="tc-step-n">#{s.n ?? i + 1}</span>
-              <span><b>{s.action || 'step'}</b>{s.thought ? ` — ${clip(s.thought, 90)}` : ''}</span>
-            </div>
-          ))}
-        </div>
-      ) : null}
-      {shots.length ? (
-        <div className="tc-shots">
-          {shots.slice(-4).map((src, i) => <img key={i} src={src} alt={`Browser drone step ${i + 1}`} loading="lazy" />)}
-        </div>
-      ) : null}
-    </>
-  );
-}
-
-// ---- Purpose-built Charter Receipt Card renderers (Nothing Up, arXiv, JS) ---------------------------
-
-const fmtPct = (v: unknown): string => {
-  if (typeof v !== 'number' || !Number.isFinite(v)) return '—';
-  const pct = v <= 1 && v >= 0 ? v * 100 : v;
-  return `${pct.toFixed(1)}%`;
-};
-
-function NothingUpCompareBody({ res }: { res: Record<string, unknown> }) {
-  const data = parseToolPayload(res);
-  const rawA = (data.a || {}) as { name?: string; params_m?: number };
-  const rawB = (data.b || {}) as { name?: string; params_m?: number };
-  // Keep Ned Kelly 100M consistently in the primary brass slot (A) so WIN badge and green +pp deltas align.
-  const swap = /\bned\s*kelly\b/i.test(rawB.name || '') && !/\bned\s*kelly\b/i.test(rawA.name || '');
-  const ma = swap ? rawB : rawA;
-  const mb = swap ? rawA : rawB;
-  const bout = (data.bout || null) as { winner?: string; scorecard?: string; result?: string; url?: string } | null;
-  const rawRows = Array.isArray(data.benchmarks)
-    ? (data.benchmarks as { bench?: string; a?: number; b?: number; delta_pp?: number; n?: number | string }[])
-    : [];
-  const rows = swap
-    ? rawRows.map((r) => ({
-        ...r,
-        a: r.b,
-        b: r.a,
-        delta_pp: typeof r.delta_pp === 'number' ? Math.round(-r.delta_pp * 10) / 10 : undefined,
-      }))
-    : rawRows;
-  const winClass = bout?.result?.toUpperCase() === 'WIN' ? 'is-win' : bout?.result?.toUpperCase() === 'LOSS' ? 'is-loss' : 'is-draw';
-  const verdictPrefix = bout?.winner
-    ? `${bout.winner.replace(/\s+100M$/i, '')} ${bout.result || 'WIN'}`
-    : bout?.result
-      ? `${/\bned\s*kelly\b/i.test(ma.name || '') ? 'Ned Kelly ' : ''}${bout.result}`
-      : '';
-
-  return (
-    <div className="tc-bout">
-      <div className="tc-bout-head">
-        <div className="tc-bout-fighters">
-          <div className="tc-bout-fighter is-a">
-            <span className="tc-bout-dot is-a" aria-hidden="true" />
-            <b>{ma.name || 'Model A'}</b>
-            {ma.params_m != null ? <span className="tc-bout-params">{ma.params_m}M</span> : null}
-          </div>
-          <span className="tc-bout-vs">vs</span>
-          <div className="tc-bout-fighter is-b">
-            <span className="tc-bout-dot is-b" aria-hidden="true" />
-            <b>{mb.name || 'Model B'}</b>
-            {mb.params_m != null ? <span className="tc-bout-params">{mb.params_m}M</span> : null}
-          </div>
-        </div>
-        {bout?.scorecard ? (
-          <span className={`tc-bout-verdict ${winClass}`}>
-            {verdictPrefix ? `${verdictPrefix} · ` : ''}{bout.scorecard}
-          </span>
-        ) : null}
-      </div>
-      {rows.length ? (
-        <div className="tc-bout-rows">
-          {rows.map((r, idx) => {
-            const aVal = typeof r.a === 'number' ? r.a : 0;
-            const bVal = typeof r.b === 'number' ? r.b : 0;
-            const barA = Math.max(0, Math.min(100, aVal));
-            const barB = Math.max(0, Math.min(100, bVal));
-            const delta = typeof r.delta_pp === 'number' ? r.delta_pp : Math.round((aVal - bVal) * 10) / 10;
-            const deltaLabel = `${delta > 0 ? '+' : ''}${delta.toFixed(1)} pp`;
-            return (
-              <div key={r.bench || idx} className="tc-bout-row">
-                <div className="tc-bout-label">
-                  <span>{r.bench || `Bench ${idx + 1}`}</span>
-                  {r.n != null ? <span className="tc-bout-n">n={String(r.n)}</span> : null}
-                </div>
-                <div className="tc-bout-bars">
-                  <div className="tc-bout-track" title={`${ma.name || 'A'}: ${aVal.toFixed(1)}%`}>
-                    <div className="tc-bout-fill is-a" style={{ width: `${barA}%` }} />
-                  </div>
-                  <div className="tc-bout-track" title={`${mb.name || 'B'}: ${bVal.toFixed(1)}%`}>
-                    <div className="tc-bout-fill is-b" style={{ width: `${barB}%` }} />
-                  </div>
-                </div>
-                <div className="tc-bout-vals">
-                  <span className="is-a">{aVal.toFixed(1)}%</span>
-                  <span className="tc-bout-sep">vs</span>
-                  <span className="is-b">{bVal.toFixed(1)}%</span>
-                </div>
-                <span className={`tc-bout-delta${delta > 0 ? ' is-pos' : delta < 0 ? ' is-neg' : ''}`}>
-                  {deltaLabel}
-                </span>
-              </div>
-            );
-          })}
-        </div>
-      ) : (
-        <p className="tc-summary">No shared benchmarks returned for this pair.</p>
-      )}
-      {bout?.url ? (
-        <div className="tc-bout-foot">
-          <a href={safeHref(bout.url)} target="_blank" rel="noopener noreferrer" className="tc-link-ext">
-            Read Harbour Bout scorecard ↗
-          </a>
-        </div>
-      ) : null}
-    </div>
-  );
-}
-
-function NothingUpSearchBody({ res, onAsk }: { res: Record<string, unknown>; onAsk?: (q: string) => void }) {
-  const data = parseToolPayload(res);
-  const models = Array.isArray(data.models)
-    ? (data.models as { name?: string; lab?: string; params_m?: number; scores?: Record<string, number>; url?: string }[])
-    : [];
-  if (!models.length) return <p className="tc-summary">No matching models found on the leaderboard.</p>;
-  return (
-    <div className="tc-search-wrap">
-      <table className="tc-search-table">
-        <thead>
-          <tr>
-            <th>Model</th>
-            <th className="tc-search-lab">Lab</th>
-            <th className="num">Params</th>
-            <th className="num">LiveMCP</th>
-            <th className="num">When2Call</th>
-            <th />
-          </tr>
-        </thead>
-        <tbody>
-          {models.map((m, i) => {
-            const name = m.name || 'Model';
-            const isNed = /ned\s*kelly/i.test(name);
-            const scores = m.scores || {};
-            return (
-              <tr key={m.name || i}>
-                <td className="tc-search-name">
-                  {m.url ? (
-                    <a href={safeHref(m.url)} target="_blank" rel="noopener noreferrer" className="tc-search-link">
-                      <b>{name}</b>
-                    </a>
-                  ) : (
-                    <b>{name}</b>
-                  )}
-                </td>
-                <td className="tc-search-lab">{m.lab || '—'}</td>
-                <td className="num">{m.params_m != null ? `${m.params_m}M` : '—'}</td>
-                <td className="num">{fmtPct(scores.livemcpbench)}</td>
-                <td className="num">{fmtPct(scores.when2call)}</td>
-                <td className="tc-search-act">
-                  {!isNed && onAsk ? (
-                    <button
-                      type="button"
-                      className="tc-chip tc-chip-cta"
-                      title={`Compare Ned Kelly 100M against ${name} on the leaderboard`}
-                      onClick={() => onAsk(`Compare Ned Kelly 100M against ${name} on the leaderboard`)}
-                    >
-                      Compare ⚔
-                    </button>
-                  ) : isNed ? (
-                    <span className="tc-bout-verdict is-win">flagship</span>
-                  ) : null}
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-function NothingUpFlagshipBody({ res }: { res: Record<string, unknown> }) {
-  const data = parseToolPayload(res);
-  const tiles: { label: string; value: string }[] = [];
-  if (data.params_m != null) tiles.push({ label: 'Params', value: `${data.params_m}M` });
-  else if (typeof data.params === 'number') tiles.push({ label: 'Params', value: `${(data.params / 1e6).toFixed(1)}M` });
-  if (data.webgpu_q4_mb != null) tiles.push({ label: 'WebGPU Q4', value: `${data.webgpu_q4_mb} MB` });
-  if (data.direct_gpu_usd != null) tiles.push({ label: 'GPU cost', value: `$${Number(data.direct_gpu_usd).toFixed(2)}` });
-  if (data.all_in_program_usd != null) tiles.push({ label: 'All-in cost', value: `$${Number(data.all_in_program_usd).toFixed(2)}` });
-  if (data.usd_per_b_tokens != null) tiles.push({ label: 'Cost / 1B tok', value: `$${Number(data.usd_per_b_tokens).toFixed(2)}` });
-  if (data.layers != null) tiles.push({ label: 'Layers', value: `${data.layers} (${data.deltanet_layers ?? 20} GDN + ${data.full_attn_layers ?? 5} NoPE)` });
-  if (data.family) tiles.push({ label: 'Architecture', value: String(data.family) });
-  if (data.context != null) tiles.push({ label: 'Context', value: Number(data.context).toLocaleString() });
-  if (data.tokens_b != null) tiles.push({ label: 'Pre-train', value: `${data.tokens_b}B tok` });
-  if (data.export) tiles.push({ label: 'Bundle', value: String(data.export) });
-  if (data.charter) tiles.push({ label: 'Charter', value: String(data.charter) });
-  if (data.queensberry_record) tiles.push({ label: 'Bouts', value: String(data.queensberry_record) });
-  else if (data.record) tiles.push({ label: 'Bouts', value: String(data.record) });
-  if (data.hf_parity_max_abs_diff != null) tiles.push({ label: 'HF parity Δ', value: String(data.hf_parity_max_abs_diff) });
-  if (data.optimizer) tiles.push({ label: 'Optimizer', value: String(data.optimizer) });
-  if (data.precision) tiles.push({ label: 'Precision', value: String(data.precision) });
-  if (data.hardware) tiles.push({ label: 'Hardware', value: String(data.hardware) });
-  if (data.license) tiles.push({ label: 'License', value: String(data.license) });
-  else if (!data.direct_gpu_usd && !data.layers && !Array.isArray(data.bouts)) {
-    tiles.push({ label: 'License', value: 'Apache-2.0' });
-  }
-  const bouts = Array.isArray(data.bouts)
-    ? (data.bouts as { n?: number; opp?: string; score?: string; slug?: string }[])
-    : [];
-  const scoresObj = data.scores && typeof data.scores === 'object'
-    ? (data.scores as Record<string, { score?: number; n?: number; note?: string }>)
-    : null;
-  const href = typeof data.url === 'string' && data.url ? safeHref(data.url) : '/factory/models/ned-kelly';
-
-  return (
-    <div className="tc-spec">
-      {tiles.length ? (
-        <div className="tc-spec-grid">
-          {tiles.map((t) => (
-            <div key={t.label} className="tc-spec-tile">
-              <span className="tc-spec-label">{t.label}</span>
-              <b className="tc-spec-val">{t.value}</b>
-            </div>
-          ))}
-        </div>
-      ) : null}
-      {bouts.length ? (
-        <div className="tc-spec-bouts">
-          {bouts.map((b, i) => (
-            <a
-              key={b.slug || i}
-              href={b.slug ? `/leaderboard/bouts/${b.slug}` : '/leaderboard'}
-              className="tc-spec-bout"
-            >
-              <span className="tc-spec-bout-n">#{b.n ?? i + 1}</span>
-              <span className="tc-spec-bout-opp">{b.opp || 'Opponent'}</span>
-              <b className="tc-spec-bout-score">{b.score || 'WIN'}</b>
-            </a>
-          ))}
-        </div>
-      ) : null}
-      {scoresObj ? (
-        <div className="tc-spec-grid">
-          {Object.entries(scoresObj).slice(0, 8).map(([k, v]) => (
-            <div key={k} className="tc-spec-tile">
-              <span className="tc-spec-label">{k}{v?.n != null ? ` (n=${v.n})` : ''}</span>
-              <b className="tc-spec-val">{v?.score != null ? fmtPct(v.score) : '—'}</b>
-            </div>
-          ))}
-        </div>
-      ) : null}
-      {data.note ? <p className="tc-summary">{String(data.note)}</p> : null}
-      <div className="tc-spec-foot">
-        <a href={href} className="tc-link-ext">Open Ned Kelly 100M model card ↗</a>
-      </div>
-    </div>
-  );
-}
-
-interface ArxivPaperItem {
-  id?: string;
-  title?: string;
-  authors?: string[] | string;
-  published?: string;
-  categories?: string[];
-  abstract?: string;
-  summary?: string;
-  url?: string;
-  pdf_url?: string;
-  ar5iv_url?: string;
-}
-
-function ArxivPaperCard({ p, isSearch, onAsk }: { p: ArxivPaperItem; isSearch: boolean; onAsk?: (q: string) => void }) {
-  const id = String(p.id || '').replace(/^arxiv:/i, '');
-  const authors = Array.isArray(p.authors) ? p.authors.join(', ') : String(p.authors || '');
-  const cats = Array.isArray(p.categories) ? p.categories : [];
-  const text = String(p.abstract || p.summary || '');
-  const absUrl = p.url || (id ? `https://arxiv.org/abs/${id}` : '');
-  const pdfUrl = p.pdf_url || (id ? `https://arxiv.org/pdf/${id}` : '');
-  const ar5ivUrl = p.ar5iv_url || (id ? `https://ar5iv.labs.arxiv.org/html/${id}` : '');
-
-  return (
-    <div className="tc-arxiv-card">
-      <div className="tc-arxiv-head">
-        <div className="tc-arxiv-title">
-          {absUrl ? (
-            <a href={safeHref(absUrl)} target="_blank" rel="noopener noreferrer">{p.title || id || 'arXiv paper'}</a>
-          ) : (
-            <b>{p.title || id || 'arXiv paper'}</b>
-          )}
-        </div>
-        {p.published ? <span className="tc-arxiv-date">{String(p.published).slice(0, 10)}</span> : null}
-      </div>
-      {authors ? <div className="tc-arxiv-authors">{authors}</div> : null}
-      {cats.length ? (
-        <div className="tc-arxiv-cats">
-          {cats.slice(0, 5).map((cat) => (
-            <span key={cat} className="tc-arxiv-cat">{cat}</span>
-          ))}
-          {id ? <span className="tc-arxiv-id">arXiv:{id}</span> : null}
-        </div>
-      ) : null}
-      {text ? <p className="tc-arxiv-abstract">{text}</p> : null}
-      <div className="tc-arxiv-links">
-        {absUrl ? <a href={safeHref(absUrl)} target="_blank" rel="noopener noreferrer" className="tc-arxiv-link">arXiv ↗</a> : null}
-        {pdfUrl ? <a href={safeHref(pdfUrl)} target="_blank" rel="noopener noreferrer" className="tc-arxiv-link">PDF ↗</a> : null}
-        {ar5ivUrl ? <a href={safeHref(ar5ivUrl)} target="_blank" rel="noopener noreferrer" className="tc-arxiv-link">ar5iv ↗</a> : null}
-        {isSearch && id && onAsk ? (
-          <button
-            type="button"
-            className="tc-chip tc-chip-cta"
-            onClick={() => onAsk(`Get the abstract for arXiv:${id}`)}
-          >
-            Full abstract
-          </button>
-        ) : null}
-      </div>
-    </div>
-  );
-}
-
-function ArxivPaperBody({ name, res, onAsk }: { name: string; res: Record<string, unknown>; onAsk?: (q: string) => void }) {
-  const data = parseToolPayload(res);
-  const papers = Array.isArray(data.papers) ? (data.papers as ArxivPaperItem[]) : null;
-  if (papers) {
-    if (!papers.length) return <p className="tc-summary">No matching papers returned from arXiv.</p>;
-    return (
-      <div className="tc-arxiv-list">
-        {papers.map((p, i) => (
-          <ArxivPaperCard key={p.id || i} p={p} isSearch={name === 'arxiv.search_papers'} onAsk={onAsk} />
-        ))}
-      </div>
-    );
-  }
-  if (data.title || data.id || data.abstract || data.summary) {
-    return (
-      <div className="tc-arxiv-list">
-        <ArxivPaperCard p={data as ArxivPaperItem} isSearch={false} onAsk={onAsk} />
-      </div>
-    );
-  }
-  return <p className="tc-summary">{typeof res.output === 'string' ? clip(res.output, 320) : 'No paper metadata returned.'}</p>;
-}
-
-function JsEvalBody({ args, res, bad }: { args: Record<string, unknown>; res: Record<string, unknown>; bad: boolean }) {
-  const code = String(args?.code || res.code || '');
-  const out = String(bad ? res.error : res.result ?? res.output ?? res.text ?? '(no output)');
-  return (
-    <div className="tc-js">
-      <div className="tc-js-top">
-        <span className="tc-js-badge">offline sandbox</span>
-      </div>
-      {code ? <pre className="tc-js-code">{code}</pre> : null}
-      <div className={`tc-js-out${bad ? ' is-bad' : ''}`}>
-        <span className="tc-js-arrow" aria-hidden="true">→</span>
-        <pre>{out}</pre>
-      </div>
-    </div>
-  );
-}
-
 // ---- Main ToolCard component -------------------------------------------------------------------------
+
+const PRIVATE_TOOL_NAMES = new Set([
+  'internet.search',
+  'system.intelligence.board',
+  'browser.browse',
+  'browser.status',
+  'browser.dom.read',
+  'browser.dom.write',
+  'browser.lookup',
+  'browser.read_page',
+]);
+
+function isPrivateCard(name: string, ns: string, bad: boolean, game?: DrakeGameConfig): boolean {
+  if (game) return true;
+  if (name === 'system.intelligence.board' || name === 'browser.browse' || name === 'browser.status') return true;
+  if (bad) return false;
+  return PRIVATE_TOOL_NAMES.has(name) || ns === 'system' || ns === 'memory' || ns === 'comms';
+}
 
 export function ToolCard({
   c,
@@ -955,7 +358,6 @@ export function ToolCard({
   const res = c.result || {};
   const bad = 'error' in res;
   const ns = namespaceOf(c.name);
-  // Settings › MCP › This site & rich results: with rich results off, a panel or a game comes as its text
   const rich = loadPrefs().richResults;
   const supplement = rich ? ((res.panel || undefined) as Supplement | undefined) : undefined;
   const game = rich ? ((res.game || undefined) as DrakeGameConfig | undefined) : undefined;
@@ -1000,7 +402,6 @@ export function ToolCard({
                           ? res.text
                           : '';
 
-  // Auto-open rich visual cards so the user sees the instrument immediately
   const autoOpen = Boolean(
     supplement ||
       game ||
@@ -1044,86 +445,35 @@ export function ToolCard({
 
   const renderDomainBody = () => {
     if (supplement) return <SupplementPanel p={supplement} onPin={onPinSupplement ? () => onPinSupplement(supplement) : undefined} />;
-    if (game) return <Suspense fallback={<p className="note">opening the game…</p>}><DrakeGameCard game={game} onOpen={onOpenGame} /></Suspense>;
-    if (c.name === 'nothingup.compare_models' && !bad) return <NothingUpCompareBody res={res} />;
-    if (c.name === 'nothingup.search_models' && !bad) return <NothingUpSearchBody res={res} onAsk={onAsk} />;
-    if (c.name === 'nothingup.flagship_info' && !bad) return <NothingUpFlagshipBody res={res} />;
-    if ((c.name === 'arxiv.search_papers' || c.name === 'arxiv.get_paper') && !bad) return <ArxivPaperBody name={c.name} res={res} onAsk={onAsk} />;
-    if (c.name === 'js.eval' || c.name === 'browser.js') return <JsEvalBody args={c.arguments} res={res} bad={bad} />;
-    if (c.name === 'internet.search' && !bad) return <SearchBody res={res} />;
-    if (c.name === 'system.intelligence.board') return <LeaderboardBody res={res} onAsk={onAsk} />;
-    if (ns === 'system' && !bad) return <SystemBody name={c.name} res={res} />;
-    if (ns === 'memory' && !bad) return <MemoryBody name={c.name} res={res} />;
-    if (c.name === 'browser.browse' || c.name === 'browser.status') return <DroneBody res={res} />;
-    if (c.name === 'browser.dom.read' && !bad) {
-      const cards = Array.isArray(res.cards) ? (res.cards as { id: string; title?: string; hidden?: boolean; highlighted?: boolean }[]) : [];
-      return (
-        <div className="tc-stats-row">
-          {cards.length ? cards.map((card, i) => (
-            <span key={card.id} className="tc-stat">
-              <span>#{i + 1} · {card.id}{card.hidden ? ' (hidden)' : card.highlighted ? ' ★' : ''}</span>
-              <b>{card.title || card.id}</b>
-            </span>
-          )) : <p className="tc-summary">{String(res.summary || 'No movable cards on this page.')}</p>}
-        </div>
-      );
-    }
-    if (c.name === 'browser.dom.write' && !bad) {
-      const arr = (res.arrangement || {}) as { order?: string[]; hidden?: string[]; highlight?: string | null };
-      const order = Array.isArray(arr.order) ? arr.order : [];
-      const hidden = Array.isArray(arr.hidden) ? arr.hidden : [];
-      return (
-        <div className="tc-mem-row">
-          <div className="tc-mem-chip">
-            <span className="tc-mem-kind">dom</span>
-            <span className="tc-mem-text">
-              {order.length ? order.join(' → ') : String(res.summary || 'Updated page cards')}
-              {hidden.length ? ` · hidden: ${hidden.join(', ')}` : ''}
-              {arr.highlight ? ` · ★ ${arr.highlight}` : ''}
-            </span>
-          </div>
-          {!res.reset ? (
-            <button type="button" className="tc-btn" onClick={() => resetArrangement()}>
-              Reset layout
-            </button>
-          ) : null}
-        </div>
-      );
-    }
-    if (c.name === 'browser.time' && !bad) {
-      return (
-        <div className="tc-clock">
-          <span>◷</span>
-          <b>{String(res.weekday ? `${res.weekday}, ` : '')}{String(res.local || res.text || '')}</b>
-        </div>
-      );
-    }
-    if (c.name === 'browser.lookup' && !bad) {
-      const hits = Array.isArray(res.hits) ? (res.hits as { title?: string; text?: string }[]) : [];
-      if (hits.length) {
+    if (!game) {
+      if (c.name === 'nothingup.compare_models' && !bad) return <NothingUpCompareBody res={res} />;
+      if (c.name === 'nothingup.search_models' && !bad) return <NothingUpSearchBody res={res} onAsk={onAsk} />;
+      if (c.name === 'nothingup.flagship_info' && !bad) return <NothingUpFlagshipBody res={res} />;
+      if ((c.name === 'arxiv.search_papers' || c.name === 'arxiv.get_paper') && !bad) return <ArxivPaperBody name={c.name} res={res} onAsk={onAsk} />;
+      if (c.name === 'js.eval' || c.name === 'browser.js') return <JsEvalBody args={c.arguments} res={res} bad={bad} />;
+      if (c.name === 'browser.time' && !bad) {
         return (
-          <div className="tc-passages">
-            {hits.map((h, i) => (
-              <div key={i} className="tc-passage">
-                <b>[{i + 1}] {h.title}</b>
-                <span>{h.text}</span>
-              </div>
-            ))}
+          <div className="tc-clock">
+            <span>◷</span>
+            <b>{String(res.weekday ? `${res.weekday}, ` : '')}{String(res.local || res.text || '')}</b>
           </div>
         );
       }
-      return <p className="tc-summary">{String(res.summary || res.text || 'No passages found.')}</p>;
     }
-    if (c.name === 'browser.read_page' && !bad) {
+    if (isPrivateCard(c.name, ns, bad, game)) {
       return (
-        <div className="tc-passage">
-          <b>{String(res.title || 'Current page')}{res.find ? ` · “${String(res.find)}”` : ''}</b>
-          <span>{clip(res.text || res.summary || '', 420)}</span>
-        </div>
+        <Suspense fallback={head ? <p className="tc-summary">{head}</p> : <p className="note">loading…</p>}>
+          <PrivateToolCards
+            name={c.name}
+            ns={ns}
+            res={res}
+            bad={bad}
+            game={game}
+            onOpenGame={onOpenGame}
+            onAsk={onAsk}
+          />
+        </Suspense>
       );
-    }
-    if (ns === 'comms' && !bad) {
-      return <p className="tc-summary">{String(res.reply || res.summary || res.text || 'Call updated.')}</p>;
     }
     if (bad) {
       const closest = Array.isArray(res.closest) ? (res.closest as string[]) : [];

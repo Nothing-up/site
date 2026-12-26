@@ -1,16 +1,126 @@
 ---
-// /try — Public live playground for Ned Kelly 100M (64.8 MB offline WebGPU Q4) + Community Red-Team Challenge.
+// /try — Opens Ned Kelly 100M in the Full-Theatre Chat Terminal (single chat surface across the site).
 import Layout from '../layouts/Layout.astro';
-import TryNedKelly from '../components/islands/TryNedKelly';
+import LaunchCaptureBar from '../components/LaunchCaptureBar';
 ---
 
 <Layout
   carved
   title="Try Ned Kelly 100M Live in Your Browser — Nothing Up"
-  description="Test Ned Kelly 100M (64.8 MB offline WebGPU Q4, trained for $132, 9–0 Queensberry MCP record) directly in your browser against 4 default zero-login LLM research MCP servers and offline js.eval — zero backend LLM calls."
+  description="Open Ned Kelly 100M in the Full-Theatre Chat Terminal: a 64.8 MB offline WebGPU Q4 model trained for $132, with 4 zero-login LLM research MCP servers and offline js.eval."
   image="/bouts/bout-liquid.webp"
 >
-  <main id="main-content">
-    <TryNedKelly client:load />
+  <main id="main-content" style="max-width: 780px; width: 100%; margin: 28px auto; padding: 0 16px 40px; display: grid; gap: 18px;">
+    <section class="bay" style="padding: 24px 22px; display: grid; gap: 14px;">
+      <p style="margin: 0; font-size: var(--fs-xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--brass-pale, var(--accent));">
+        Ned Kelly 100M · 64.8 MB Offline WebGPU · 9–0 Queensberry MCP
+      </p>
+      <h1 class="pagetitle" style="margin: 0;">Try Ned Kelly 100M in the Chat Terminal</h1>
+      <p style="margin: 0; color: var(--vellum, var(--text)); line-height: 1.55;">
+        Test Ned Kelly 100M directly in the Full-Theatre Chat Terminal with 4 zero-login LLM research MCP servers
+        and offline <code>js.eval</code> — zero backend LLM calls. Press <kbd>⌘J</kbd> on any page to reopen it.
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+        <button type="button" class="launch-btn primary" id="open-terminal-btn">
+          Open Ned Kelly 100M Terminal
+        </button>
+        <a class="launch-btn" href="/leaderboard">
+          9–0 Fight Card &amp; Receipts
+        </a>
+        <a class="launch-btn" href="/settings/mcp/test">
+          MCP Test Bench
+        </a>
+      </div>
+      <p class="note" id="terminal-status" style="margin: 0; color: var(--sand); font-size: var(--fs-sm);">
+        Opening the Full-Theatre Chat Terminal…
+      </p>
+    </section>
+
+    <LaunchCaptureBar client:idle source="try" />
   </main>
+
+  <style>
+    .launch-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 16px;
+      border: 1px solid var(--brass-dim);
+      border-radius: var(--r-carve);
+      background: transparent;
+      color: var(--brass-hi);
+      font-family: var(--display);
+      font-size: var(--fs-md);
+      font-variant-caps: all-small-caps;
+      letter-spacing: 0.12em;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .launch-btn:hover,
+    .launch-btn:focus-visible {
+      border-color: var(--brass);
+      background: color-mix(in srgb, var(--brass) 10%, transparent);
+    }
+    .launch-btn.primary {
+      background: var(--brass);
+      border-color: var(--brass-pale);
+      color: var(--wood-black);
+      font-weight: var(--fw-semi);
+    }
+    .launch-btn.primary:hover,
+    .launch-btn.primary:focus-visible {
+      background: var(--brass-pale);
+    }
+  </style>
+
+  <script is:inline>
+    (() => {
+      const getDetail = () => {
+        const q = new URLSearchParams(location.search);
+        const model = q.get('model') || '';
+        const ship = q.get('ship') || '';
+        const want = model || (ship ? `ship:${ship}` : '');
+        const ask = q.get('ask') || '';
+        const detail = { theatre: true };
+        if (want) detail.model = want;
+        if (ask) detail.ask = ask;
+        return detail;
+      };
+      const triggerOpen = () => {
+        const btn = document.getElementById('open-terminal-btn');
+        const note = document.getElementById('terminal-status');
+        if (!btn) return;
+        const dispatch = () => {
+          window.dispatchEvent(new CustomEvent('thorp:chat', { detail: getDetail() }));
+        };
+        if (!btn.dataset.bound) {
+          btn.dataset.bound = '1';
+          btn.addEventListener('click', dispatch);
+        }
+        let tries = 0;
+        const attempt = () => {
+          if (!document.getElementById('open-terminal-btn')) return;
+          if (document.querySelector('.console')) {
+            dispatch();
+            if (document.querySelector('.console.open')) {
+              if (note) note.textContent = 'The Full-Theatre Chat Terminal is open.';
+              return;
+            }
+          }
+          if (tries++ < 80) {
+            setTimeout(attempt, 150);
+          } else if (note) {
+            note.textContent = 'Select "Open Ned Kelly 100M Terminal" above to launch.';
+          }
+        };
+        attempt();
+      };
+      triggerOpen();
+      if (!window.__thorpTryLauncher) {
+        window.__thorpTryLauncher = true;
+        document.addEventListener('astro:page-load', triggerOpen);
+      }
+    })();
+  </script>
 </Layout>

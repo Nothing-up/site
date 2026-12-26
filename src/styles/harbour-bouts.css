@@ -3,8 +3,13 @@
 
 .hb-section {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
   margin: 18px 0 40px;
+}
+
+.hb-section > * {
+  min-width: 0;
 }
 
 /* Fighter Profile & Vitals Banner (Top of Tab 2) */
@@ -1292,5 +1297,15 @@
     left: 14px;
     right: 14px;
     bottom: 12px;
+  }
+}
+
+@media (pointer: coarse) {
+  .hb-btn {
+    min-height: 40px;
+    justify-content: center;
+  }
+  .hb-ledger-row {
+    min-height: 44px;
   }
 }

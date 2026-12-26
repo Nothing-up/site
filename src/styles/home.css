@@ -59,7 +59,8 @@
   color: var(--cream-2, var(--vellum));
 }
 .home-hero-actions {
-  flex: none;
+  flex: 0 1 auto;
+  max-width: 100%;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -80,6 +81,7 @@
   font-weight: var(--fw-medium);
   text-decoration: none;
   white-space: nowrap;
+  cursor: pointer;
   transition: background-color var(--t-field) var(--ease-field), border-color var(--t-field) var(--ease-field);
 }
 .home-hero-btn:hover,
@@ -342,6 +344,24 @@ main:has(.homeview) { padding-bottom: 0; }
   .roletab { padding: 7px 6px; font-size: var(--fs-xs); line-height: 1.22; text-align: center; white-space: normal; }
   .home, .homewrap > .home { grid-template-columns: 1fr; height: auto; min-height: 0; gap: 14px; }
   .homeplate { flex: none; aspect-ratio: 2 / 1; }
+}
+
+@media (max-width: 520px) {
+  .home-hero-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .home-hero-btn {
+    width: 100%;
+    min-height: 44px;
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+@media (pointer: coarse) {
+  .roletab { min-height: 40px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

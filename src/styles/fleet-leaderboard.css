@@ -4,8 +4,13 @@
 
 .fleetlb {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   margin: 22px 0 36px;
+}
+
+.fleetlb > * {
+  min-width: 0;
 }
 
 .fleetlb-header {
@@ -30,7 +35,8 @@
 }
 
 .fleetlb-queensberry-body {
-  flex: 1 1 320px;
+  flex: 1 1 240px;
+  min-width: 0;
 }
 
 .fleetlb-qb-link {
@@ -598,6 +604,27 @@
   .fleetlb-input {
     width: 100%;
     flex: none;
+  }
+  .fleetlb-qb-link {
+    flex: 1 1 100%;
+    max-width: 100%;
+    min-width: 0;
+    white-space: normal;
+    text-align: center;
+    justify-content: center;
+  }
+}
+
+@media (pointer: coarse) {
+  .fleetlb-pill {
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .fleetlb-qb-link {
+    min-height: 40px;
+    justify-content: center;
   }
 }
 

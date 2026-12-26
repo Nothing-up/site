@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type Dispatch, type MutableRefObject, type SetStateAction } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type Dispatch, type MutableRefObject, type SetStateAction } from 'react';
 import type { RunningTool, Supplement, ToolCall } from '../../ToolCard';
 import type { DrakeGameConfig } from '@/lib/drakeEngine';
 import { desktopAuthHeaders, publicUrl } from '@/lib/api';
@@ -6,6 +6,7 @@ import {
   PUBLIC_EDITION, chatStream,
   type ToolSchema,
 } from '@/lib/providers';
+import { FLAGSHIP_CACHE_NAME, resolveFlagshipAssetUrls } from '@/lib/flagship/bundle';
 import { applyArrangement, pageCards, resetArrangement, type Arrangement } from '@/lib/pageCards';
 import { isPageTool, PAGE_TIERS, PAGE_TOOLS, runPageTool } from '@/lib/consoleAgent';
 import {
@@ -176,10 +177,17 @@ export function useChatTurnRunner(opts: UseChatTurnRunnerOptions) {
   const [mcpStatuses, setMcpStatuses] = useState<Record<string, McpStatus>>({});
   const [activeBackend, setActiveBackend] = useState<'webgpu' | 'cpu' | null>(null);
   const [warmup, setWarmup] = useState<WarmupState>({ state: 'idle', pct: null });
+  const [warmupDeferred, setWarmupDeferred] = useState(false);
   const warmedBundleRef = useRef('');
+  const warmupAliveRef = useRef(true);
   const [isOffline, setIsOffline] = useState<boolean>(() =>
     typeof navigator !== 'undefined' ? navigator.onLine === false : false,
   );
+
+  useEffect(() => {
+    warmupAliveRef.current = true;
+    return () => { warmupAliveRef.current = false; };
+  }, []);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -193,22 +201,17 @@ export function useChatTurnRunner(opts: UseChatTurnRunnerOptions) {
     };
   }, []);
 
-  // Background WebGPU pre-warming: kick off bundle download & shader compilation once when the drawer opens.
-  useEffect(() => {
-    if (!open || !chosen || chosen.via) return;
-    const isFlagship = PUBLIC_EDITION || Boolean((chosen.facts as { gdn?: string } | null | undefined)?.gdn);
-    if (!isFlagship) return;
+  const startWarmup = useCallback((bundleUrl: string): void => {
     if (typeof Worker === 'undefined') return;
-    const bundle = String(chosen.bundle || FLAGSHIP_BUNDLE_URL);
-    const key = bundle.endsWith('/') ? bundle : `${bundle}/`;
+    const key = bundleUrl.endsWith('/') ? bundleUrl : `${bundleUrl}/`;
     if (warmedBundleRef.current === key) return;
     warmedBundleRef.current = key;
-    let alive = true;
+    setWarmupDeferred(false);
     setWarmup({ state: 'downloading', pct: null });
     void getFlagshipClient(key)
       .then((client) => client.load({
         onProgress: (p) => {
-          if (!alive) return;
+          if (!warmupAliveRef.current) return;
           if (p.phase === 'download') {
             const pct = p.total > 0 ? Math.max(2, Math.min(100, Math.round((100 * p.loaded) / p.total))) : null;
             setWarmup({
@@ -223,18 +226,72 @@ export function useChatTurnRunner(opts: UseChatTurnRunnerOptions) {
         },
       }))
       .then((res) => {
-        if (!alive) return;
+        if (!warmupAliveRef.current) return;
         const be = res?.backend === 'webgpu' || res?.backend === 'cpu' ? res.backend : undefined;
         if (be) setActiveBackend(be);
         setWarmup({ state: 'ready', pct: 100, backend: be });
       })
       .catch((e) => {
-        if (!alive) return;
+        if (!warmupAliveRef.current) return;
         warmedBundleRef.current = '';
         setWarmup({ state: 'error', pct: null, error: String((e as Error)?.message || e) });
       });
-    return () => { alive = false; };
-  }, [open, chosen]);
+  }, []);
+
+  const triggerWarmup = useCallback((): void => {
+    if (!chosen || chosen.via) return;
+    const bundle = String(chosen.bundle || FLAGSHIP_BUNDLE_URL);
+    startWarmup(bundle);
+  }, [chosen, startWarmup]);
+
+  // Background WebGPU pre-warming: automatic on desktop, deferred on saveData / coarse mobile unless already cached.
+  useEffect(() => {
+    if (!open || !chosen || chosen.via) return;
+    const isFlagship = PUBLIC_EDITION || Boolean((chosen.facts as { gdn?: string } | null | undefined)?.gdn);
+    if (!isFlagship) return;
+    if (typeof Worker === 'undefined') return;
+    const bundle = String(chosen.bundle || FLAGSHIP_BUNDLE_URL);
+    const key = bundle.endsWith('/') ? bundle : `${bundle}/`;
+    if (warmedBundleRef.current === key) return;
+
+    const saveData = typeof navigator !== 'undefined'
+      && (navigator as { connection?: { saveData?: boolean } }).connection?.saveData === true;
+    const coarseMobile = typeof window !== 'undefined'
+      && typeof window.matchMedia === 'function'
+      && window.matchMedia('(max-width: 760px) and (pointer: coarse)').matches;
+
+    if (!saveData && !coarseMobile) {
+      startWarmup(key);
+      return;
+    }
+
+    let cancelled = false;
+    void (async () => {
+      let cached = false;
+      try {
+        if (typeof caches !== 'undefined') {
+          const cache = await caches.open(FLAGSHIP_CACHE_NAME);
+          const urls = resolveFlagshipAssetUrls(key, 'weights.bin');
+          for (const url of urls) {
+            if (await cache.match(url)) {
+              cached = true;
+              break;
+            }
+          }
+        }
+      } catch {
+        cached = false;
+      }
+      if (cancelled || !warmupAliveRef.current) return;
+      if (cached) {
+        startWarmup(key);
+      } else {
+        setWarmupDeferred(true);
+        setWarmup({ state: 'idle', pct: null });
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [open, chosen, startWarmup]);
   const refreshMcp = (refresh = false): void => {
     const list = loadMcpServers();
     setMcpServers(list);
@@ -717,6 +774,8 @@ export function useChatTurnRunner(opts: UseChatTurnRunnerOptions) {
     refreshMcp,
     activeBackend,
     warmup,
+    warmupDeferred,
+    triggerWarmup,
     isOffline,
     send,
     sendRef,

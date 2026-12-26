@@ -12,6 +12,7 @@ import {
 } from '@/lib/conversations';
 import { ago, lastLine, type Panes } from '@/lib/chatConsoleModel';
 import { PUBLIC_EDITION } from '@/lib/providers';
+import { MOBILE_BREAKPOINT_PX } from './hooks/useDrawerPanes';
 
 const MemoryCabinet = lazy(() => import('../CabinetPanels').then((m) => ({ default: m.MemoryCabinet })));
 const ToolsCabinet = lazy(() => import('../CabinetPanels').then((m) => ({ default: m.ToolsCabinet })));
@@ -58,6 +59,7 @@ export interface ChatCabinetSidebarProps {
   folderDraft: string;
   setFolderDraft: Dispatch<SetStateAction<string>>;
   busy: boolean;
+  onBackToChat?: () => void;
   startNewChat: () => void;
   closeAll: () => void;
   injectPrompt: (prompt: string) => void;
@@ -101,6 +103,7 @@ export function ChatCabinetSidebar({
   folderDraft,
   setFolderDraft,
   busy,
+  onBackToChat,
   startNewChat,
   closeAll,
   injectPrompt,
@@ -109,9 +112,25 @@ export function ChatCabinetSidebar({
   deleteWithUndo,
 }: ChatCabinetSidebarProps) {
   const effectiveView: CabinetView = PUBLIC_EDITION ? 'chats' : cabView;
+  const goToChat = (): void => {
+    if (onBackToChat) {
+      onBackToChat();
+      return;
+    }
+    const mobile = typeof window !== 'undefined' && window.innerWidth <= MOBILE_BREAKPOINT_PX;
+    setPanes((p) => (mobile ? { past: false, chat: true, set: false } : { ...p, chat: true }));
+  };
   return (
     <section id="consolepast" className={`consolecol consolepast${shown.past ? ' on' : ''}`} aria-label={PUBLIC_EDITION ? 'history' : 'cabinet'} inert={!panes.past}>
       <div className="consolecolhead">
+        {!panes.chat ? (
+          <button
+            type="button"
+            className="consolbtn consolebackbtn"
+            aria-label="Back to chat"
+            onClick={goToChat}
+          >← Chat</button>
+        ) : null}
         <b>{PUBLIC_EDITION ? 'History' : 'Cabinet'}</b>
         {effectiveView === 'chats' ? (
           <>
@@ -119,9 +138,19 @@ export function ChatCabinetSidebar({
             <Tip label="make a folder to file chats in"><button type="button" className="consolbtn" onClick={() => setNewFolder((v) => (v === null ? '' : null))} aria-pressed={newFolder !== null}>+ Folder</button></Tip>
           </>
         ) : null}
-        <button type="button" className="consolbtn" onClick={() => { startNewChat(); setPanes((p) => ({ ...p, chat: true })); }} disabled={busy} title="start a new conversation">+ New</button>
+        <button
+          type="button"
+          className="consolbtn"
+          onClick={() => {
+            startNewChat();
+            const mobile = typeof window !== 'undefined' && window.innerWidth <= MOBILE_BREAKPOINT_PX;
+            setPanes((p) => (mobile ? { past: false, chat: true, set: false } : { ...p, chat: true }));
+          }}
+          disabled={busy}
+          title="start a new conversation"
+        >+ New</button>
         {!panes.chat ? (
-          <Tip label="minimise console (Esc)"><button type="button" className="consolbtn consolemin" onClick={closeAll} aria-label="minimise console">▾</button></Tip>
+          <Tip label="Close chat (Esc)"><button type="button" className="consolbtn consolemin" onClick={closeAll} aria-label="Close chat">×</button></Tip>
         ) : null}
       </div>
       {!PUBLIC_EDITION ? (

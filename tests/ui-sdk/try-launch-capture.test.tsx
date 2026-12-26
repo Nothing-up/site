@@ -1,35 +1,11 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import TryNedKelly from '@/components/islands/TryNedKelly';
 import LaunchCaptureBar from '@/components/LaunchCaptureBar';
 import Home from '@/components/Home';
 
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
-});
-
-describe('TryNedKelly playground (/try)', () => {
-  it('renders instant 0 MB verified traces across all 4 showcase challenges and the Red-Team Challenge', () => {
-    render(<TryNedKelly />);
-
-    expect(screen.getByRole('heading', { level: 1, name: /Try a \$132 open-source AI/i })).toBeTruthy();
-    expect(screen.getByText(/INSTANT VERIFIED TRACE \(0 MB\)/i)).toBeTruthy();
-
-    // Switch to Clean Abstention showcase and verify zero-tool refusal preview appears immediately
-    const abstainTab = screen.getByRole('tab', { name: /Clean Abstention/i });
-    fireEvent.click(abstainTab);
-    expect(abstainTab.getAttribute('aria-selected')).toBe('true');
-    expect(screen.getByText(/Zero tools called · Clean abstention/i)).toBeTruthy();
-
-    // Red-Team Challenge section links to the MCP Test Bench & GitHub issue
-    expect(screen.getByRole('link', { name: /Open Full MCP Test Bench/i }).getAttribute('href')).toBe(
-      '/settings/mcp/test',
-    );
-    expect(screen.getByRole('link', { name: /Submit a Red-Team Trace/i }).getAttribute('href')).toContain(
-      'github.com/Nothing-up/engine/issues/new',
-    );
-  });
 });
 
 describe('LaunchCaptureBar & Home launch hero', () => {
@@ -65,9 +41,23 @@ describe('LaunchCaptureBar & Home launch hero', () => {
     );
   });
 
-  it('surfaces the Ned Kelly 100M hero CTA links above the fold on Home', () => {
-    render(<Home />);
-    expect(screen.getByRole('link', { name: /Try Ned Kelly Live/i }).getAttribute('href')).toBe('/try');
-    expect(screen.getByRole('link', { name: /9–0 Fight Card & Receipts/i }).getAttribute('href')).toBe('/leaderboard');
+  it('surfaces the Ned Kelly 100M hero CTA links above the fold and opens the Full-Theatre Chat Terminal', () => {
+    const received: CustomEventInit[] = [];
+    const onChat = (e: Event) => {
+      received.push({ detail: (e as CustomEvent).detail });
+    };
+    window.addEventListener('thorp:chat', onChat);
+    try {
+      render(<Home />);
+      const tryLink = screen.getByRole('link', { name: /Try Ned Kelly Live/i });
+      expect(tryLink.getAttribute('href')).toBe('/chat');
+      expect(screen.getByRole('link', { name: /9–0 Fight Card & Receipts/i }).getAttribute('href')).toBe('/leaderboard');
+
+      fireEvent.click(tryLink);
+      expect(received).toHaveLength(1);
+      expect(received[0].detail).toEqual({ theatre: true });
+    } finally {
+      window.removeEventListener('thorp:chat', onChat);
+    }
   });
 });

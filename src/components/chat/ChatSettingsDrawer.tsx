@@ -19,6 +19,7 @@ export interface ChatSettingsDrawerProps {
   shown: Panes;
   panes: Panes;
   closeAll: () => void;
+  onBackToChat?: () => void;
   setView: 'settings' | 'prompt';
   showSetView: (v: 'settings' | 'prompt') => void;
   conn: Connection | null | undefined;
@@ -71,6 +72,7 @@ export function ChatSettingsDrawer({
   shown,
   panes,
   closeAll,
+  onBackToChat,
   setView,
   showSetView,
   conn,
@@ -121,9 +123,18 @@ export function ChatSettingsDrawer({
   return (
     <section id="consoleset" className={`consolecol consoleset${shown.set ? ' on' : ''}`} aria-label="settings" inert={!panes.set}>
       <div className="consolecolhead">
-        <b>Settings</b>
         {!panes.chat ? (
-          <Tip label="minimise console (Esc)"><button type="button" className="consolbtn consolemin" onClick={closeAll} aria-label="minimise console">▾</button></Tip>
+          <button
+            type="button"
+            className="consolbtn consolebackbtn"
+            aria-label="Back to chat"
+            onClick={() => onBackToChat?.()}
+          >← Chat</button>
+        ) : null}
+        <b>Settings</b>
+        <span className="consoleheadgap" aria-hidden="true" />
+        {!panes.chat ? (
+          <Tip label="Close chat (Esc)"><button type="button" className="consolbtn consolemin" onClick={closeAll} aria-label="Close chat">×</button></Tip>
         ) : null}
       </div>
       <TabNav

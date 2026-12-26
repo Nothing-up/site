@@ -583,4 +583,177 @@ describe('Chat console UX & simplicity', () => {
     fireEvent.click(screen.getByRole('button', { name: 'share receipt' }));
     expect(shareReceipt).toHaveBeenCalledWith(1);
   });
+
+  it('renders mobile ← Chat back buttons in History and Settings and fixes History + New stacking', () => {
+    const prevWidth = window.innerWidth;
+    Object.defineProperty(window, 'innerWidth', { configurable: true, value: 390 });
+    try {
+      const onBackFromHistory = vi.fn();
+      const setPanes = vi.fn();
+      const { unmount } = render(
+        <ChatCabinetSidebar
+          shown={{ past: true, chat: false, set: false }}
+          panes={{ past: true, chat: false, set: false }}
+          setPanes={setPanes}
+          onBackToChat={onBackFromHistory}
+          cabView="chats"
+          setCabView={vi.fn()}
+          cabCounts={{ memories: 0, tools: 3 }}
+          setCabCounts={vi.fn()}
+          threads={[]}
+          threadId=""
+          listed={new Set()}
+          folders={[]}
+          pastQuery=""
+          setPastQuery={vi.fn()}
+          pastQ=""
+          pastGroups={[]}
+          pastMsg=""
+          newFolder={null}
+          setNewFolder={vi.fn()}
+          deletedUndo={null}
+          undoDelete={vi.fn()}
+          shut={[]}
+          toggleShut={vi.fn()}
+          dropOn={null}
+          setDropOn={vi.fn()}
+          dragId={createRef<string>() as never}
+          renaming={null}
+          setRenaming={vi.fn()}
+          renamingThread={null}
+          setRenamingThread={vi.fn()}
+          folding=""
+          setFolding={vi.fn()}
+          folderDraft=""
+          setFolderDraft={vi.fn()}
+          busy={false}
+          startNewChat={vi.fn()}
+          closeAll={vi.fn()}
+          injectPrompt={vi.fn()}
+          openThread={vi.fn()}
+          fileInto={vi.fn()}
+          deleteWithUndo={vi.fn()}
+        />,
+      );
+
+      fireEvent.click(screen.getByRole('button', { name: 'Back to chat' }));
+      expect(onBackFromHistory).toHaveBeenCalledTimes(1);
+
+      fireEvent.click(screen.getByRole('button', { name: '+ New' }));
+      expect(setPanes).toHaveBeenCalledTimes(1);
+      const updater = setPanes.mock.calls[0]![0] as (p: { past: boolean; chat: boolean; set: boolean }) => unknown;
+      expect(updater({ past: true, chat: false, set: false })).toEqual({ past: false, chat: true, set: false });
+      unmount();
+
+      const onBackFromSettings = vi.fn();
+      const onCloseSettings = vi.fn();
+      render(
+        <ChatSettingsDrawer
+          shown={{ past: false, chat: false, set: true }}
+          panes={{ past: false, chat: false, set: true }}
+          closeAll={onCloseSettings}
+          onBackToChat={onBackFromSettings}
+          setView="settings"
+          showSetView={vi.fn()}
+          conn={undefined}
+          chosen={mockModel}
+          health={null}
+          step=""
+          setStep={vi.fn()}
+          thinking={{ why: 'Reasoning mode' }}
+          thinkingToggle
+          thinkingAuto={false}
+          think
+          setThink={vi.fn()}
+          thinkOn
+          reasoningEffort="medium"
+          setReasoningEffort={vi.fn()}
+          thinkCap={1024}
+          setThinkCap={vi.fn()}
+          thinkCapNow={102}
+          tokens={205}
+          browserTokens={205}
+          contextWindow={2048}
+          budgetShare={0.1}
+          setBudgetShare={vi.fn()}
+          toolsInfo={{ why: 'Page tools & MCP' }}
+          toolsOk
+          useTools
+          setUseTools={vi.fn()}
+          trustActing={false}
+          setTrustActing={vi.fn()}
+          sampling={SAMPLING_DEFAULTS}
+          setSample={vi.fn()}
+          resetSampling={vi.fn()}
+          answerFs={15.5}
+          setAnswerFs={vi.fn()}
+          debug={false}
+          setDebug={vi.fn()}
+          promptRaw={false}
+          setPromptRaw={vi.fn()}
+          tpl={null}
+          last={undefined}
+          promptable={false}
+          system=""
+          setSystem={vi.fn()}
+          useStandard={vi.fn()}
+          systemSource="preset"
+          preset={null}
+        />,
+      );
+
+      fireEvent.click(screen.getByRole('button', { name: 'Back to chat' }));
+      expect(onBackFromSettings).toHaveBeenCalledTimes(1);
+      fireEvent.click(screen.getByRole('button', { name: 'Close chat' }));
+      expect(onCloseSettings).toHaveBeenCalledTimes(1);
+    } finally {
+      Object.defineProperty(window, 'innerWidth', { configurable: true, value: prevWidth });
+    }
+  });
+
+  it('supports thorp:chat { theatre: true } and exposes Glass Box X-Ray & Settings inside More menu', async () => {
+    localStorage.clear();
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.includes('entry.json')) {
+          return new Response(JSON.stringify(mockModel), {
+            status: 200,
+            headers: { 'content-type': 'application/json' },
+          });
+        }
+        return new Response(JSON.stringify({ models: [mockModel] }), {
+          status: 200,
+          headers: { 'content-type': 'application/json' },
+        });
+      }),
+    );
+
+    const { container } = render(<ChatConsole initialOpen={false} />);
+    window.dispatchEvent(new CustomEvent('thorp:chat', { detail: { theatre: true } }));
+
+    await waitFor(() => {
+      expect(container.querySelector('.console.open.is-theatre')).toBeTruthy();
+    });
+
+    // Open More (⋯) menu and launch Glass Box X-Ray from there.
+    fireEvent.click(screen.getByRole('button', { name: 'More chat actions' }));
+    const xrayItem = await screen.findByRole('menuitem', { name: 'Glass Box X-Ray' });
+    expect(screen.getByRole('menuitem', { name: 'Settings' })).toBeTruthy();
+    fireEvent.click(xrayItem);
+
+    await waitFor(() => {
+      expect(screen.getByRole('complementary', { name: 'Glass Box X-Ray inspector' })).toBeTruthy();
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Back to chat' }));
+    expect(screen.queryByRole('complementary', { name: 'Glass Box X-Ray inspector' })).toBeNull();
+
+    // Open More (⋯) menu again and open Settings.
+    fireEvent.click(screen.getByRole('button', { name: 'More chat actions' }));
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'Settings' }));
+    await waitFor(() => {
+      expect(container.querySelector('#consoleset.on')).toBeTruthy();
+    });
+  });
 });

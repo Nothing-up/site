@@ -296,7 +296,15 @@ function BoutChronicleInner({
             <Share2 size={13} aria-hidden="true" />
             <span>LinkedIn</span>
           </a>
-          <a className="bc-share-btn" href="/try">
+          <a
+            className="bc-share-btn"
+            href="/chat"
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+              e.preventDefault();
+              window.dispatchEvent(new CustomEvent('thorp:chat', { detail: { theatre: true } }));
+            }}
+          >
             <Play size={13} aria-hidden="true" />
             <span>Try Ned Kelly Live →</span>
           </a>
@@ -778,7 +786,15 @@ function BoutChronicleInner({
             leaderboard score is open for independent audit.
           </div>
           <div className="hb-stage-actions">
-            <a className="hb-btn primary" href="/try">
+            <a
+              className="hb-btn primary"
+              href="/chat"
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
+                window.dispatchEvent(new CustomEvent('thorp:chat', { detail: { theatre: true } }));
+              }}
+            >
               Try Ned Kelly Live →
             </a>
             <a className="hb-btn" href="/factory/models/ned-kelly/testing">

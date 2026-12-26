@@ -10,13 +10,25 @@ export const MOBILE_BREAKPOINT_PX = 760;
 export function nextPanesOnToggle(p: Panes, k: keyof Panes, viewportWidth?: number): Panes {
   const next = !p[k];
   const width = viewportWidth ?? (typeof window !== 'undefined' ? window.innerWidth : 1024);
-  if (next && width <= MOBILE_BREAKPOINT_PX) {
-    return { past: k === 'past', chat: k === 'chat', set: k === 'set' };
+  if (width <= MOBILE_BREAKPOINT_PX) {
+    if (k !== 'chat') {
+      return next
+        ? { past: k === 'past', chat: false, set: k === 'set' }
+        : { past: false, chat: true, set: false };
+    }
+    return next ? { past: false, chat: true, set: false } : { ...p, chat: false };
   }
   if (next && !anyOpen(p) && k !== 'chat') {
     return { ...NONE, chat: true, [k]: true };
   }
   return { ...p, [k]: next };
+}
+
+function clampMobilePanes(p: Panes): Panes {
+  if (p.chat) return { past: false, chat: true, set: false };
+  if (p.past) return { past: true, chat: false, set: false };
+  if (p.set) return { past: false, chat: false, set: true };
+  return { past: false, chat: true, set: false };
 }
 
 export interface UseDrawerPanesOptions {
@@ -31,6 +43,48 @@ export function useDrawerPanes({ initialOpen = false, onOpenOperator }: UseDrawe
   const rootRef = useRef<HTMLDivElement | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
   const dragRef = useRef<{ y: number; h: number } | null>(null);
+
+  const [isMobileViewport, setIsMobileViewport] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    if (typeof window.matchMedia === 'function') {
+      return window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT_PX}px)`).matches;
+    }
+    return window.innerWidth <= MOBILE_BREAKPOINT_PX;
+  });
+  const [vvHeight, setVvHeight] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const mq = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT_PX}px)`);
+    const sync = (): void => setIsMobileViewport(mq.matches);
+    sync();
+    mq.addEventListener?.('change', sync);
+    return () => mq.removeEventListener?.('change', sync);
+  }, []);
+
+  // Track iOS/mobile visualViewport height while open so the composer stays cleanly above the soft keyboard.
+  useEffect(() => {
+    if (!open || !isMobileViewport || typeof window === 'undefined') {
+      setVvHeight(null);
+      return;
+    }
+    const vv = window.visualViewport;
+    if (!vv) {
+      setVvHeight(null);
+      return;
+    }
+    const update = (): void => {
+      const h = vv.height;
+      setVvHeight(Number.isFinite(h) && h > 0 ? h : null);
+    };
+    update();
+    vv.addEventListener('resize', update);
+    vv.addEventListener('scroll', update);
+    return () => {
+      vv.removeEventListener('resize', update);
+      vv.removeEventListener('scroll', update);
+    };
+  }, [open, isMobileViewport]);
 
   useEffect(() => {
     try {
@@ -79,8 +133,16 @@ export function useDrawerPanes({ initialOpen = false, onOpenOperator }: UseDrawe
     setPanes((p) => nextPanesOnToggle(p, k));
   }, []);
 
+  const backToChat = useCallback((): void => {
+    setPanes({ past: false, chat: true, set: false });
+  }, []);
+
   const toggleOpen = useCallback((): void => {
-    setPanes((p) => (anyOpen(p) ? NONE : lastPanes.current));
+    setPanes((p) => {
+      if (anyOpen(p)) return NONE;
+      const mobile = typeof window !== 'undefined' && window.innerWidth <= MOBILE_BREAKPOINT_PX;
+      return mobile ? clampMobilePanes(lastPanes.current) : lastPanes.current;
+    });
   }, []);
 
   const closeAll = useCallback((): void => {
@@ -112,9 +174,9 @@ export function useDrawerPanes({ initialOpen = false, onOpenOperator }: UseDrawe
     return () => document.removeEventListener('pointerdown', onDown);
   }, [open, pinned, closeAll]);
 
-  // Contain wheel scrolling inside the open drawer.
+  // Contain wheel scrolling inside the open drawer on desktop (mobile relies on overscroll-behavior: contain).
   useEffect(() => {
-    if (!open) return;
+    if (!open || isMobileViewport) return;
     const root = rootRef.current;
     if (!root) return;
     const canScrollAxis = (el: HTMLElement, delta: number, vert: boolean): boolean => {
@@ -140,7 +202,7 @@ export function useDrawerPanes({ initialOpen = false, onOpenOperator }: UseDrawe
     };
     root.addEventListener('wheel', onWheel, { passive: false });
     return () => root.removeEventListener('wheel', onWheel);
-  }, [open]);
+  }, [open, isMobileViewport]);
 
   // Resizable panel height & answer font size persisted in localStorage.
   const [panelH, setPanelH] = useState(0);
@@ -202,8 +264,12 @@ export function useDrawerPanes({ initialOpen = false, onOpenOperator }: UseDrawe
     pinned,
     togglePinned,
     togglePane,
+    backToChat,
+    showChatOnly: backToChat,
     toggleOpen,
     closeAll,
+    isMobileViewport,
+    vvHeight,
     panelH,
     setPanel,
     resizing,

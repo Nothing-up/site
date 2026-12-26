@@ -6,22 +6,6 @@ import type { Thread } from '@/lib/conversations';
 import { pageCards, type Arrangement, type PageCard } from '@/lib/pageCards';
 import type { RunningTool, ToolCall } from '@/components/ToolCard';
 
-// the 7m in the page (22 November): one load a page, shared by every ask; the model's code is loaded only when asked
-// each in-page model by its bundle (e.g. /models/100m/)
-export const tinyModels = new Map<string, import('@/lib/tiny/model').TinyModel>();
-export const tinyLoading = new Map<string, Promise<import('@/lib/tiny/model').TinyModel>>();
-export function loadTinyOnce(bundle = '/models/7m/'): Promise<import('@/lib/tiny/model').TinyModel> {
-  const have = tinyModels.get(bundle);
-  if (have) return Promise.resolve(have);
-  let p = tinyLoading.get(bundle);
-  if (!p) {
-    p = import('@/lib/tiny/model').then((m) => m.loadTiny(bundle)).then((m) => { tinyModels.set(bundle, m); return m; });
-    p.catch(() => tinyLoading.delete(bundle));
-    tinyLoading.set(bundle, p);
-  }
-  return p;
-}
-
 // The console is three sections you open like an accordion (13 November, Justin: "sections you can click, so
 // for the chat to expand, you click the middle section, and then if you want past chats etc left section and
 // if you want settings right section … pop 2/3 or 1/3 or all 3"). Each third of the bar opens its own column

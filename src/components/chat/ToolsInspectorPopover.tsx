@@ -50,6 +50,7 @@ export interface ToolsInspectorPopoverProps {
   mcpStatuses: Record<string, McpStatus>;
   onRefreshMcp: (refresh?: boolean) => void;
   onTryPrompt: (prompt: string) => void;
+  onRunToolsCommand?: () => void;
   children?: ReactNode;
 }
 
@@ -63,6 +64,7 @@ export function ToolsInspectorPopover({
   mcpStatuses,
   onRefreshMcp,
   onTryPrompt,
+  onRunToolsCommand,
   children,
 }: ToolsInspectorPopoverProps) {
   const [customUrl, setCustomUrl] = useState('');
@@ -333,6 +335,19 @@ export function ToolsInspectorPopover({
           {customErr ? <p className="consolemcpadd-err" role="alert">{customErr}</p> : null}
         </div>
       </div>
+      {onRunToolsCommand ? (
+        <div className="consoletoolstray-foot">
+          <button
+            type="button"
+            className="consolechip-link consolechip-help"
+            onClick={() => {
+              onClose();
+              onRunToolsCommand();
+            }}
+          >/tools report</button>
+          <a href="/settings/mcp" className="consolechip-link">Manage MCP ↗</a>
+        </div>
+      ) : null}
       </PopoverContent>
     </Popover>
   );

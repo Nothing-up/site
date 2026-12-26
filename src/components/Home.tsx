@@ -150,10 +150,18 @@ export default function Home() {
           </p>
         </div>
         <div className="home-hero-actions">
-          <NavLink className="home-hero-btn primary" href="/try">
+          <a
+            className="home-hero-btn primary"
+            href="/chat"
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+              e.preventDefault();
+              window.dispatchEvent(new CustomEvent('thorp:chat', { detail: { theatre: true } }));
+            }}
+          >
             <Play size={14} aria-hidden="true" />
             <span>Try Ned Kelly Live</span>
-          </NavLink>
+          </a>
           <NavLink className="home-hero-btn" href="/leaderboard">
             <Trophy size={14} aria-hidden="true" />
             <span>9–0 Fight Card &amp; Receipts</span>

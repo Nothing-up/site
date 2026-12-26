@@ -373,7 +373,7 @@ const latestCharter = CHARTER_HISTORY[CHARTER_HISTORY.length - 1]?.version ?? CH
           </dl>
         </details>
         <div class="nks-doors">
-          <a class="nkc-btn-link primary" href="/try">Try Ned Kelly live in your browser →</a>
+          <a class="nkc-btn-link primary" href="/chat" data-open-terminal>Try Ned Kelly live in your browser →</a>
           <a class="nkc-btn-link" href="/settings/mcp/test">Open MCP Test Bench &amp; JSONL exporter →</a>
           <a class="nkc-btn-link" href="/factory/models/ned-kelly/checkpoints">Checkpoints visual journey →</a>
           <a class="nkc-btn-link" href="/factory/models/ned-kelly/field-manual#bake-off">Full lab notebook →</a>
@@ -383,4 +383,17 @@ const latestCharter = CHARTER_HISTORY[CHARTER_HISTORY.length - 1]?.version ?? CH
       </section>
     </div>
   </main>
+  <script is:inline>
+    (() => {
+      if (window.__thorpOpenTerminalBound) return;
+      window.__thorpOpenTerminalBound = true;
+      document.addEventListener('click', (e) => {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const link = e.target instanceof Element ? e.target.closest('a[data-open-terminal]') : null;
+        if (!link) return;
+        e.preventDefault();
+        window.dispatchEvent(new CustomEvent('thorp:chat', { detail: { theatre: true } }));
+      });
+    })();
+  </script>
 </Layout>
