@@ -85,8 +85,8 @@ export const PRESETS: Record<string, { text: string; why: string }> = {
     why: 'the house standard for the 0.8B; “clear” reads its template alone',
   },
   'ned-kelly-100m': {
-    text: NED_KELLY_SYSTEM_PROMPT,
-    why: 'compact identity, tool-grounding and abstention guard for Ned Kelly 100M (~48 tokens)',
+    text: '',
+    why: 'native Charter v20 format (no <system> wrapper; trained on <tools>/<question>/<answer> directly)',
   },
 };
 /** The preset a model starts on: its own named one, else the house standard (27 tokens in every tokeniser). */
@@ -99,8 +99,8 @@ export const presetOf = (key: string): { text: string; why: string } => {
 // settings"): tuned for 100M stability — moderate temperature (0.40) and firmer repeat penalty (1.15) curb
 // hallucinations and loops without flattening voice. Visitors can still adjust or reset under Settings › Advanced.
 export interface Sampling { temperature: number; top_p: number; min_p: number; repetition_penalty: number }
-export const SAMPLING_DEFAULTS: Sampling = { temperature: 0.4, top_p: 0.9, min_p: 0.05, repetition_penalty: 1.15 };
-export const SAMPLING_SLOT = 'thorp.chat.sampling.v1';
+export const SAMPLING_DEFAULTS: Sampling = { temperature: 0.0, top_p: 1.0, min_p: 0.0, repetition_penalty: 1.08 };
+export const SAMPLING_SLOT = 'thorp.chat.sampling.v2';
 export const KNOBS: { key: keyof Sampling; label: string; min: number; max: number; step: number; why: string }[] = [
   { key: 'temperature', label: 'temperature', min: 0, max: 2, step: 0.05, why: 'how far from the likeliest next word it may wander: 0 is always the likeliest, 2 is nearly a random walk' },
   { key: 'top_p', label: 'top-p', min: 0.05, max: 1, step: 0.05, why: 'the share of the probability mass kept before drawing: 0.9 drops the unlikely nine tenths, 1 keeps everything' },
@@ -143,7 +143,28 @@ export type Model = ChatModelRow & {
     tools?: { format: string | null; why?: string } | null;
   }) | null;
 };
-export interface Meta { prompt_tokens?: number; answer_tokens?: number; reasoning_tokens?: number; cached_tokens?: number; cache_pct?: number; dropped_turns?: number; finish?: string; seconds?: number; tok_s?: number; backend?: 'webgpu' | 'cpu'; settings?: { max_tokens?: number; [key: string]: unknown }; think_capped?: boolean; tool_calls?: ToolCall[]; memory_injected?: boolean; arranged?: Arrangement | null; kept?: { id?: number }[]; rendered?: string }
+export interface Meta {
+  prompt_tokens?: number;
+  answer_tokens?: number;
+  reasoning_tokens?: number;
+  cached_tokens?: number;
+  cache_pct?: number;
+  prefill_reused_tokens?: number;
+  dropped_turns?: number;
+  finish?: string;
+  seconds?: number;
+  tok_s?: number;
+  backend?: 'webgpu' | 'cpu';
+  provenance?: 'tool' | 'local_tool' | 'abstained' | 'weights_only';
+  grammar_locked?: boolean;
+  settings?: { max_tokens?: number; [key: string]: unknown };
+  think_capped?: boolean;
+  tool_calls?: ToolCall[];
+  memory_injected?: boolean;
+  arranged?: Arrangement | null;
+  kept?: { id?: number }[];
+  rendered?: string;
+}
 export interface Say { role: 'you' | 'thorp'; text: string; model?: string; meta?: Meta; thinking?: string }
 export interface Reply { answer?: string; reasoning?: string; error?: string; step?: string; meta?: Meta }
 // the answer while it is being written: reasoning, answer, completed tool calls, and live running tools

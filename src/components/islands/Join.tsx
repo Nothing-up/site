@@ -18,6 +18,7 @@ import { FACTIONS, MISSION, REPO, joinHref, paperHref, setSide, side, startupHub
 export const FACTION_ICON = { investor: Coins, researcher: FlaskConical, startup: Rocket, gpu: Cpu, corpus: Library } as const;
 
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
+import LaunchCaptureBar from '@/components/LaunchCaptureBar';
 
 function Join() {
   const [mine, setMine] = useState<FactionKey | null>(null);
@@ -28,6 +29,9 @@ function Join() {
     <div {...sectionProps('join')}>
       <h1>Join <span className="q">five sides to take, and two ways to start today</span></h1>
       <p className="joinlead">{MISSION}</p>
+      <div style={{ marginBottom: 18 }}>
+        <LaunchCaptureBar compact source="join" />
+      </div>
 
       <div className="factions">
         {FACTIONS.map((f) => {

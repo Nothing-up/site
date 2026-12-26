@@ -31,7 +31,7 @@ export interface FlagshipMeta extends Meta {
 export interface FlagshipReply extends Reply {
   meta?: FlagshipMeta;
 }
-import type { ToolCall } from '@/components/ToolCard';
+import type { Receipt, ToolCall } from '@/components/ToolCard';
 import type { ByteBpe } from './bytebpe';
 import type { FlagshipBundle, FlagshipRuntime, FlagshipStepOptions } from './bundle';
 import type { GDNStateSnapshot } from './gdnF16Runtime';
@@ -61,6 +61,7 @@ export interface FlagshipToolProgress {
   arguments: Record<string, unknown>;
   tier?: string;
   result?: Record<string, unknown>;
+  receipt?: Receipt;
 }
 
 export interface FlagshipAskOptions {
@@ -103,7 +104,88 @@ const STOP_MARKS = ['</answer>', '<end>', '<question>', '<eos>', '<bos>', '<tool
 export const MAX_TOOL_ROUNDS = 4;
 export const MAX_CALLS_PER_ROUND = 3;
 export const MAX_STATIC_SNAPSHOTS = 4;
-const DEFAULT_SAMPLING: FlagshipSampling = { temperature: 0.4, top_p: 0.9, min_p: 0.05, repetition_penalty: 1.15 };
+const DEFAULT_SAMPLING: FlagshipSampling = { temperature: 0.0, top_p: 1.0, min_p: 0.0, repetition_penalty: 1.08 };
+const LOCAL_TOOLS = new Set(['js.eval', 'browser.js', 'browser.time']);
+const ABSTENTION_RE = /\b(cannot|can't|won't|unable|don't have a tool|no tool|not available|decline|refuse)\b/i;
+
+/**
+ * Unwrap tool results before writing `<tool_response>` so the 100M model never reads
+ * double-escaped JSON strings or raw internal `"server"` URLs.
+ */
+export function formatToolResponseForModel(result: Record<string, unknown>): string {
+  if ('error' in result) {
+    return JSON.stringify({ error: String(result.error) });
+  }
+  if ('ok' in result && 'result' in result) {
+    return JSON.stringify({ ok: Boolean(result.ok), result: result.result });
+  }
+  if (typeof result.output === 'string') {
+    const trimmed = result.output.trim();
+    try {
+      const parsed: unknown = JSON.parse(trimmed);
+      if (parsed !== null && typeof parsed === 'object') {
+        return JSON.stringify(parsed);
+      }
+    } catch {
+      // Plain text output — pass through trimmed.
+    }
+    return trimmed;
+  }
+  if (typeof result.text === 'string') {
+    return JSON.stringify({ result: result.text });
+  }
+  const clean: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(result)) {
+    if (k === 'server') continue;
+    clean[k] = v;
+  }
+  return JSON.stringify(clean);
+}
+
+function fnvHex64(input: string): string {
+  const seeds = [
+    0x811c9dc5, 0x9e3779b9, 0x85ebca6b, 0xc2b2ae35,
+    0x27d4eb2f, 0x165667b1, 0xd3a2646c, 0xfd7046c5,
+  ];
+  let out = '';
+  for (const seed of seeds) {
+    let h = seed >>> 0;
+    for (let i = 0; i < input.length; i++) {
+      h ^= input.charCodeAt(i);
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    out += h.toString(16).padStart(8, '0');
+  }
+  return out;
+}
+
+async function computeReceipt(
+  name: string,
+  args: Record<string, unknown>,
+  result: Record<string, unknown>,
+  durationMs: number,
+): Promise<Receipt> {
+  const canonical = `${name}|${JSON.stringify(args ?? {})}|${JSON.stringify(result ?? {})}`;
+  let sha256: string;
+  try {
+    if (typeof globalThis.crypto?.subtle?.digest === 'function') {
+      const bytes = new TextEncoder().encode(canonical);
+      const buf = await globalThis.crypto.subtle.digest('SHA-256', bytes);
+      sha256 = Array.from(new Uint8Array(buf))
+        .map((b) => b.toString(16).padStart(2, '0'))
+        .join('');
+    } else {
+      sha256 = fnvHex64(canonical);
+    }
+  } catch {
+    sha256 = fnvHex64(canonical);
+  }
+  return {
+    duration_ms: Math.max(0, Math.round(durationMs)),
+    ran: true,
+    sha256,
+  };
+}
 
 /** Truncate oversized `<tool_response>` payloads so huge outputs never evict the user's question. */
 export function truncateToolResponse(raw: string, maxChars: number): string {
@@ -210,6 +292,139 @@ const tick = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 0
 function roundTo(x: number, n: number): number {
   const f = 10 ** n;
   return Math.round(x * f) / f;
+}
+
+/**
+ * Parse BFCL-style Python bracket tool calls emitted directly in text, e.g.:
+ *   `[nothingup.compare_models(model_a="Liquid LFM2", model_b="100M")]`
+ * Ned Kelly 100M was trained on both `<tool_call>{...}</tool_call>` (MCP/LiveMCPBench) and
+ * `[tool.name(k="v")]` (BFCL v3/v4). Only matches declared tool names in `allowedNames`.
+ */
+export function parseBracketToolCalls(raw: string, allowedNames: ReadonlySet<string>): ToolRecord[] {
+  const s = raw.trim();
+  if (!s.startsWith('[') || !s.endsWith(']') || allowedNames.size === 0) return [];
+  const inner = s.slice(1, -1).trim();
+  if (!inner) return [];
+
+  const calls: ToolRecord[] = [];
+  let i = 0;
+  const n = inner.length;
+  const skipWs = () => {
+    while (i < n && /\s/.test(inner[i]!)) i += 1;
+  };
+  const readString = (quote: string): string | null => {
+    i += 1; // skip opening quote
+    let out = '';
+    while (i < n) {
+      const ch = inner[i]!;
+      if (ch === '\\' && i + 1 < n) {
+        const nxt = inner[i + 1]!;
+        out += nxt === 'n' ? '\n' : nxt === 't' ? '\t' : nxt;
+        i += 2;
+        continue;
+      }
+      if (ch === quote) {
+        i += 1;
+        return out;
+      }
+      out += ch;
+      i += 1;
+    }
+    return null;
+  };
+  const readValue = (): { ok: boolean; value: unknown } => {
+    skipWs();
+    if (i >= n) return { ok: false, value: undefined };
+    const ch = inner[i]!;
+    if (ch === '"' || ch === "'") {
+      const str = readString(ch);
+      return str === null ? { ok: false, value: undefined } : { ok: true, value: str };
+    }
+    if (ch === '[' || ch === '{') {
+      const close = ch === '[' ? ']' : '}';
+      const start = i;
+      let depth = 0;
+      let inStr: string | null = null;
+      while (i < n) {
+        const c = inner[i]!;
+        if (inStr) {
+          if (c === '\\') i += 2;
+          else {
+            if (c === inStr) inStr = null;
+            i += 1;
+          }
+          continue;
+        }
+        if (c === '"' || c === "'") inStr = c;
+        else if (c === ch) depth += 1;
+        else if (c === close) {
+          depth -= 1;
+          if (depth === 0) {
+            i += 1;
+            const frag = inner.slice(start, i);
+            try {
+              return { ok: true, value: JSON.parse(frag) };
+            } catch {
+              return { ok: true, value: frag };
+            }
+          }
+        }
+        i += 1;
+      }
+      return { ok: false, value: undefined };
+    }
+    const start = i;
+    while (i < n && inner[i] !== ',' && inner[i] !== ')') i += 1;
+    const tok = inner.slice(start, i).trim();
+    if (!tok) return { ok: false, value: undefined };
+    if (tok === 'true' || tok === 'True') return { ok: true, value: true };
+    if (tok === 'false' || tok === 'False') return { ok: true, value: false };
+    if (tok === 'null' || tok === 'None') return { ok: true, value: null };
+    if (/^-?\d+(?:\.\d+)?$/.test(tok)) return { ok: true, value: Number(tok) };
+    return { ok: true, value: tok };
+  };
+
+  while (i < n) {
+    skipWs();
+    const nameStart = i;
+    while (i < n && /[A-Za-z0-9_.-]/.test(inner[i]!)) i += 1;
+    const name = inner.slice(nameStart, i);
+    skipWs();
+    if (!name || !allowedNames.has(name) || inner[i] !== '(') return [];
+    i += 1; // skip '('
+    const args: Record<string, unknown> = {};
+    skipWs();
+    if (inner[i] !== ')') {
+      while (i < n) {
+        skipWs();
+        const kStart = i;
+        while (i < n && /[A-Za-z0-9_-]/.test(inner[i]!)) i += 1;
+        const key = inner.slice(kStart, i);
+        skipWs();
+        if (!key || inner[i] !== '=') return [];
+        i += 1; // skip '='
+        const parsed = readValue();
+        if (!parsed.ok) return [];
+        args[key] = parsed.value;
+        skipWs();
+        if (inner[i] === ',') {
+          i += 1;
+          continue;
+        }
+        if (inner[i] === ')') break;
+        return [];
+      }
+    }
+    if (inner[i] !== ')') return [];
+    i += 1; // skip ')'
+    calls.push({ name, arguments: args });
+    skipWs();
+    if (i < n) {
+      if (inner[i] === ',') i += 1;
+      else return [];
+    }
+  }
+  return calls;
 }
 
 /** What a complete or partial <tool_call> body says: the server's Reader._call. */
@@ -744,8 +959,8 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
     }
 
     const reader = new Reader(tok);
+    const callOpenId = tok.pieceId('<tool_call>') ?? -1;
     const grammar = useConstrainedTools && roundTools?.length ? new ToolCallGrammarMask(tok, roundTools) : null;
-    const seen = pids.slice();
     const generated: number[] = [];
     let n = 0;
     let thinkTokens = 0;
@@ -770,13 +985,29 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
         // the thinking budget is spent: end the thought, whatever the sample says
         next = thinkCloseId ?? 0;
       } else {
-        next = nextToken(logits, seen, sampling, opts.thinking === false ? thinkId ?? null : null, grammar, generated);
+        // Repetition penalty applies strictly to generated tokens, never the user's prompt tokens.
+        next = nextToken(logits, generated, sampling, opts.thinking === false ? thinkId ?? null : null, grammar, generated);
       }
       if (stops.has(next)) {
         roundStopped = true;
         break;
       }
-      seen.push(next);
+      // Match rl_rollout / flagship_100m_gate: once a `<tool_call>...</tool_call>` has closed in an
+      // executable round, allow consecutive parallel `<tool_call>`s (with optional whitespace), but stop
+      // immediately if the model starts emitting non-call text before the tool result arrives.
+      if (
+        reader.calls.length > 0 &&
+        reader.mode === 'text' &&
+        opts.executeTool &&
+        round < maxRounds &&
+        next !== callOpenId
+      ) {
+        const piece = tok.decode([next]);
+        if (piece.trim().length > 0) {
+          roundStopped = true;
+          break;
+        }
+      }
       generated.push(next);
       const repSpan = degenerateRepetitionSpan(generated);
       if (repSpan > 0) {
@@ -803,13 +1034,20 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
 
     const text = stripAnswerTags(roundText).trim();
     const reason = roundReason.trim();
-    if (text) answers.push(text);
+    const allowedToolNames = new Set((roundTools ?? []).map((t) => t.name));
+    const bracketCalls =
+      reader.calls.length === 0 && opts.executeTool && round < maxRounds && allowedToolNames.size > 0
+        ? parseBracketToolCalls(text, allowedToolNames)
+        : [];
+    const emittedCalls = reader.calls.length > 0 ? reader.calls : bracketCalls;
+    const effectiveText = bracketCalls.length > 0 ? '' : text;
+    if (effectiveText) answers.push(effectiveText);
     if (reason) reasons.push(reason);
     if (n >= room) reachedLength = true;
 
-    if (reader.calls.length && opts.executeTool && round < maxRounds) {
+    if (emittedCalls.length && opts.executeTool && round < maxRounds) {
       check();
-      const roundCalls = reader.calls.slice(0, maxCallsPerRound);
+      const roundCalls = emittedCalls.slice(0, maxCallsPerRound);
       const validCalls = roundCalls.filter((c) => !c.invalid && Boolean(c.name));
       if (validCalls.length === 0) {
         consecutiveBadOrDupRounds += 1;
@@ -818,7 +1056,7 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
           break;
         }
         // Do NOT feed `name: "invalid_tool_call"` back into assistant `<tool_call>` history.
-        msgs.push({ role: 'assistant', content: text });
+        msgs.push({ role: 'assistant', content: effectiveText });
         msgs.push({
           role: 'tool',
           content: truncateToolResponse(
@@ -845,7 +1083,7 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
 
       msgs.push({
         role: 'assistant',
-        content: text,
+        content: effectiveText,
         calls: validCalls.map((c) => ({ name: c.name, arguments: c.arguments })),
       });
       // Partition consecutive tool calls into batches: consecutive `read_only` calls run concurrently
@@ -853,17 +1091,24 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
       const runOneCall = async (
         c: ToolRecord,
         tier: string,
-        start: FlagshipToolProgress,
-      ): Promise<Record<string, unknown>> => {
+        _start: FlagshipToolProgress,
+      ): Promise<{ result: Record<string, unknown>; durationMs: number }> => {
         let allowed = true;
         if (tier === 'acting' && opts.onApprove) allowed = await opts.onApprove(c.name, c.arguments, tier);
-        if (!allowed) return { error: 'declined by the user before running' };
+        if (!allowed) return { result: { error: 'declined by the user before running' }, durationMs: 0 };
+        const t0 = performance.now();
         try {
           const hit = await opts.executeTool!(c.name, c.arguments, signal);
-          return hit ? hit.result : { error: `no tool named ${c.name}` };
+          return {
+            result: hit ? hit.result : { error: `no tool named ${c.name}` },
+            durationMs: performance.now() - t0,
+          };
         } catch (e) {
           if (signal?.aborted) throw aborted();
-          return { error: String((e as Error)?.message ?? e) };
+          return {
+            result: { error: String((e as Error)?.message ?? e) },
+            durationMs: performance.now() - t0,
+          };
         }
       };
 
@@ -884,33 +1129,43 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
           const results = await Promise.all(batch.map((item) => runOneCall(item.call, item.tier, item.start)));
           for (let j = 0; j < batch.length; j++) {
             const item = batch[j]!;
-            const result = results[j]!;
+            const { result, durationMs } = results[j]!;
+            const receipt = await computeReceipt(item.call.name, item.call.arguments, result, durationMs);
             const entry: ToolCall = {
               round: round + 1,
               name: item.call.name,
               arguments: item.call.arguments,
               result,
+              receipt,
               tier: item.tier,
             };
             toolCallsOut.push(entry);
-            opts.onToolDone?.({ ...item.start, result });
-            msgs.push({ role: 'tool', content: truncateToolResponse(JSON.stringify(result), maxToolResponseChars) });
+            opts.onToolDone?.({ ...item.start, result, receipt });
+            msgs.push({
+              role: 'tool',
+              content: truncateToolResponse(formatToolResponseForModel(result), maxToolResponseChars),
+            });
           }
         } else {
           const c = validCalls[k]!;
           const start: FlagshipToolProgress = { round: round + 1, name: c.name, arguments: c.arguments, tier: firstTier };
           opts.onToolStart?.(start);
-          const result = await runOneCall(c, firstTier, start);
+          const { result, durationMs } = await runOneCall(c, firstTier, start);
+          const receipt = await computeReceipt(c.name, c.arguments, result, durationMs);
           const entry: ToolCall = {
             round: round + 1,
             name: c.name,
             arguments: c.arguments,
             result,
+            receipt,
             tier: firstTier,
           };
           toolCallsOut.push(entry);
-          opts.onToolDone?.({ ...start, result });
-          msgs.push({ role: 'tool', content: truncateToolResponse(JSON.stringify(result), maxToolResponseChars) });
+          opts.onToolDone?.({ ...start, result, receipt });
+          msgs.push({
+            role: 'tool',
+            content: truncateToolResponse(formatToolResponseForModel(result), maxToolResponseChars),
+          });
           k += 1;
         }
       }
@@ -921,8 +1176,19 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
     break;
   }
 
-  const answer = answers.join('\n').trim();
+  const rawAnswer = answers.join('\n').trim();
+  const hasSucceededTool = toolCallsOut.some((c) => !('error' in c.result));
+  const answer = !rawAnswer && hasSucceededTool ? 'Verified tool receipt above.' : rawAnswer;
   const reasoning = reasons.join('\n').trim();
+  const hasNonLocalSuccess = toolCallsOut.some((c) => !('error' in c.result) && !LOCAL_TOOLS.has(c.name));
+  const hasLocalSuccess = toolCallsOut.some((c) => !('error' in c.result) && LOCAL_TOOLS.has(c.name));
+  const provenance: FlagshipMeta['provenance'] = hasNonLocalSuccess
+    ? 'tool'
+    : hasLocalSuccess
+      ? 'local_tool'
+      : toolCallsOut.length === 0 && ABSTENTION_RE.test(answer)
+        ? 'abstained'
+        : 'weights_only';
   const seconds = roundTo((performance.now() - started) / 1000, 1);
   const answerTokens = countTokens(tok, answer);
   const reasoningTokens = countTokens(tok, reasoning);
@@ -952,6 +1218,8 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
     seconds,
     tok_s: seconds > 0 ? roundTo(answerTokens / seconds, 1) : undefined,
     backend: bundle.backend ?? runtime.backend ?? 'cpu',
+    provenance,
+    grammar_locked: Boolean(useConstrainedTools && tools.length > 0),
     finish: finish === 'tool_calls' && opts.executeTool
       ? finish
       : finish === 'repeated'

@@ -284,7 +284,10 @@ function ApiKeysTab() {
 
   const copySecret = () => {
     if (!createdSecret) return;
-    void navigator.clipboard?.writeText(createdSecret.key).then(() => setCopied(true));
+    void navigator.clipboard?.writeText(createdSecret.key).then(() => {
+      setCopied(true);
+      void import('@/lib/toast').then(({ notify }) => notify.success('API key copied'));
+    });
   };
 
   return (
@@ -298,6 +301,7 @@ function ApiKeysTab() {
         {createdSecret ? (
           <div
             role="status"
+            data-agent-secret=""
             style={{
               marginTop: 12,
               padding: 12,

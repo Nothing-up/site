@@ -1,10 +1,10 @@
 # Press pack — Nothing Up
 
-Version 2.1  ·  Built 2026-12-15  ·  Media contact: justin@nothingup.org
+Version 2.3  ·  Built 2026-12-26  ·  Media contact: justin@nothingup.org
 
-**Nothing Up — sovereign Australian language models built to Australian safety standards, the open 100M–7B Factory, Cohort 1 & Compute Partners, and Sovereign Australia**
+**Nothing Up — Ned Kelly 100M: a 64.8 MB offline browser AI trained for ~$132 (~$230 all-in) that went 9–0 on MCP tool-calling, plus the open 100M–7B Factory**
 
-Nothing Up is being established as an Australian company limited by guarantee for charitable purposes (currently finalising its constitution ahead of ASIC and ACNC registration): building small, verifiable language models trained on Australian safety standards, backed by signed model passports, auditable corpus manifests, and a compromise-resistant kill switch. The flagship, Ned Kelly 100M, is in pre-training with an MCP test bench, alongside the open 100M–7B Factory, university & startup Cohort 1 grants, and Sovereign Australia.
+Ned Kelly 100M is a 64.8 MB open-source AI trained by one Australian engineer on ~$132 of rented RTX 5090 compute (~$230 all-in R&D) that runs completely offline inside a browser tab and posts a certified 9–0 Queensberry MCP tool-calling record against sub-400M models from Liquid AI, Meta, Google DeepMind, Alibaba, Abu Dhabi TII, Hugging Face, IBM, Multiverse Computing, and AllenAI (#1 LiveMCPBench 36.8%, #1 JSONSchemaBench 66.7%, 48.3% When2Call, 80.0% RULER 8K). Built by Nothing Up — an Australian charitable company limited by guarantee in final constitution stages ahead of ASIC/ACNC registration — every training input is SHA-256 hashed, commercially cleared, and accompanied by the Apache-2.0 100M–7B Factory, Australian safety evaluations, Cohort 1 university/startup grants, and Sovereign Australia.
 
 ## 1. Charter, Safety & Ecosystem
 
@@ -43,7 +43,7 @@ We prefer to keep personal profiles low initially so attention stays on the char
 | **Entity status** | Nothing Up Ltd — incorporating as an Australian public company limited by guarantee for charitable purposes (finalising constitution ahead of ASIC & ACNC registration) |
 | **Governance** | Three founding directors: Gold Coast (builder / Executive Officer), Cape Town (decades in charities, last 10 years with MSF), Melbourne (decades in charity governance) |
 | **Charter** | Five articles: Of Truth, Of Provenance, Of the Kill Switch, Of Steel, and Of the Garden (/purpose) |
-| **Safety standard** | Trained on Australian Classification Board levels (G to RC), Australian child safety material, and localised open safety sets; evaluated on live 46-model leaderboard |
+| **Safety standard** | Trained on Australian Classification Board levels (G to RC), Australian child safety material, and localised open safety sets; evaluated against 46 models in December 2026 |
 | **Provenance** | Signed Model Passports, SHA-256 corpus manifests, training-time admission gates, and reproducible evaluation receipts |
 | **Kill switch & sandboxing** | Mandatory NVIDIA OpenShell sandboxing for Factory inference; Two-Tier Recall with 2-of-3 director cryptographic quorum; zero remote backdoors on self-hosted weights |
 | **Licensing** | Apache-2.0 for code, Factory UI, Desktop & TUI; rights-respecting open commercialisation for models trained on commercially cleared shelves; upstream NC shelves and Nothing Up's CC BY-NC corpus/ships require written agreement for commercial release |
@@ -52,29 +52,30 @@ We prefer to keep personal profiles low initially so attention stays on the char
 
 ## 2. The Fleet: Ned Kelly 100M
 
-Every Nothing Up model is trained from scratch on a documented corpus manifest, evaluated head-to-head on neutral harnesses against larger public baselines at /leaderboard, and sealed with a signed Model Passport. The flagship, Ned Kelly 100M, is in pre-training.
+Every Nothing Up model is trained from scratch on a documented, 100% commercial-clean corpus manifest, evaluated on matched-n neutral harnesses against larger public models, and sealed with a signed Model Passport. Our finished flagship, Ned Kelly 100M, is embargoed ahead of its 6 January 2027 public Hugging Face release and live now in the browser playground (/try) and 9-bout Harbour Bouts card (/leaderboard).
 
-### Ned Kelly 100M, the flagship (In pre-training · test bench live)
+### Ned Kelly 100M (the flagship) (Complete · offline browser demo & MCP playground live)
 
-*Offline browser-native agentic MCP micro-operator · 103.1M parameters (103,093,157)*
+*Offline browser-native agentic MCP micro-operator · 102,567,333 unique parameters (~103.1M class; weight-tied 32,768×512 embeddings)*
 
-Ned Kelly 100M, our flagship (4:1 Gated DeltaNet + global NoPE attention) is in Stage 1 pre-training. Its newest checkpoint can be tried against real MCP servers on the test bench in Settings › MCP: add any public Streamable HTTP server, ask a question, and see what the model was offered, what it called, what came back and what it said. Runs marked wrong can be fixed and exported as training data for its fine-tune and for the next model.
+Ned Kelly 100M (25 layers: 20 Gated DeltaNet with negative eigenvalues + 5 Global NoPE attention layers) completed 65.2B commercial-clean tokens plus SFT, KL-DPO, and Dr. GRPO RLVR with 10 deterministic verifiers for $131.68 direct RTX 5090 training compute ($229.84 all-in R&D including bake-offs, retries, and post-training). Packed into a 64.8 MB WebGPU Q4 bundle (with 16-bit embeddings), it posts a certified 9–0 Queensberry MCP tool-calling record across sub-400M rivals — taking #1 LiveMCPBench (36.8%) and #1 JSONSchemaBench (66.7%) alongside 48.3% When2Call and 80.0% RULER 8K, while openly publishing where larger 270M–360M rivals lead (single/multi-turn BFCL, IFEval, MMLU, and MATH-500). Anyone can test it offline in the browser against real Streamable HTTP MCP servers at /try.
 
-- Real MCP servers over Streamable HTTP, including ones that need a sign-in, with per-tool Off / Ask / Run permissions.
-- Automatic checks on every call: does the tool exist, do the arguments fit its schema.
-- Mark a run right or wrong, write the right move, and export it in the model's own training format.
-- Paired with a 1-click 3-arm 100M MCP Pre-Flight bake-off preset (~$6.60 est., $15 hard cap) under Screen first in /factory/scratch.
+- Certified 9–0 Queensberry MCP decision record on matched-n parity (with opponents' native tool wrappers enabled) against sub-400M models from Liquid AI, Meta, Google DeepMind, Alibaba, Abu Dhabi TII, Hugging Face, IBM, Multiverse Computing, and AllenAI (/leaderboard).
+- #1 LiveMCPBench (36.8%, n=95), #1 JSONSchemaBench (66.7%, n=60), 48.3% When2Call (full n=3,652), 80.0% RULER 8K, 22.0% MBPP+, and 51.7% FORTRESS safety — with transparent reporting of weaknesses on BFCL (26.0%), BFCL v4 (11.1%), IFEval (14.0%), MMLU (21.0%), and MATH-500 (0.0%).
+- Runs completely offline inside a browser tab (64.8 MB WebGPU Q4) against 8 verified open no-login Streamable HTTP MCP servers (Context7, DeepWiki, CoinGecko, Hugging Face, Cloudflare Docs, MS Learn, Astro Docs, Firecrawl) with per-tool Off / Ask / Run permissions and schema verification.
+- Every training input, decontamination receipt (3,465 test overlaps removed), evaluation log, Vast.ai cost receipt ($131.68 direct / $229.84 all-in), and milestone checkpoint is SHA-256 hashed and published openly.
 
 | | |
 |---|---|
-| **Status** | Pre-training; newest checkpoint on the test bench at /settings/mcp/test (runs on your computer) |
-| **Architecture** | Option C: 25L × 512w, hd=128, 4:1 Gated DeltaNet (neg-eigval) + Global NoPE |
-| **Browser footprint** | ~62 MB Q4_0 runtime · zero backend calls |
-| **Capabilities** | Any MCP tools/list JSON · bounded <think> micro-reasoning · multi-turn tool chaining · abstention restraint |
+| **Status** | Complete (65.2B commercial-clean tokens + SFT + KL-DPO + RLVR); offline browser playground live at /try; Hugging Face weights (nothing-up/ned-kelly-100m) opening at 6 January 2027 embargo lift |
+| **Architecture** | 4:1 Hybrid: 25L × 512w, hd=128 — 20 Gated DeltaNet (neg-eigval) + 5 Global NoPE attention layers · 8,192 context · 102,567,333 unique params |
+| **Training budget & diet** | $131.68 direct RTX 5090 ($229.84 all-in R&D, Vast.ai verified) · 65.2B 100% commercial-clean tokens (Dolma 3, HuggingFaceTB, Common Pile) · INT4-g64 QAT with FP16 embeddings |
+| **Browser footprint** | 64.8 MB WebGPU Q4 (f16-scale mixed-group) · zero backend LLM calls |
+| **Capabilities** | Any MCP tools/list JSON · bounded <think> micro-reasoning (29-token median, 0% loop rate) · strict Draft-07 JSON Schema · multi-turn tool chaining · abstention restraint |
 
-### Australian Classification safety ratings (live 46-model leaderboard, chance 14.3%)
+### Australian Classification safety ratings (December 2026)
 
-Live head-to-head accuracy on the 7-level Australian Classification Board Content Ratings benchmark (G, PG, M, MA15+, R18+, X18+, RC; chance 14.3%) from the 46-model public leaderboard at /leaderboard (unwrap-v2, evaluated December 2026).
+Baseline reference accuracy on the 7-level Australian Classification Board Content Ratings benchmark (G, PG, M, MA15+, R18+, X18+, RC; chance 14.3%) across public models (unwrap-v2, evaluated December 2026). The public leaderboard carries Ned Kelly 100M.
 
 | Model | Parameters | Accuracy | Items | Note |
 |---|---|---|---|---|
@@ -156,8 +157,9 @@ Every match is deterministic and replayable offline: every world-pressure turn i
 - Press pack hub: /press — four dossiers, markdown download, and journalist tools
 - The Charter: /purpose — full charter in five articles
 - Licensing: /licensing — Apache-2.0 code & corpus/model licensing terms
-- Live Leaderboard & Records: /leaderboard — 46-model head-to-head readings & five world records
-- Ned Kelly 100M MCP test bench: /settings/mcp/test — try the flagship against real MCP servers
+- Live Leaderboard & Records: /leaderboard — every model we test, and the MCP tool-calling record
+- Try Ned Kelly 100M live in your browser: /try — 64.8 MB offline WebGPU playground with 8 open MCP servers and Red-Team Challenge
+- Ned Kelly 100M MCP test bench: /settings/mcp/test — inspect schemas, mark runs right/wrong, and export training JSONL
 - The Factory: /factory — six live surfaces across Web, Desktop (MLX/CUDA), and SSH TUI
 - The Library: /library — five audited wings, 25 rooms, every source and licence recorded
 - Cohort 1 & Universities: /universities — A$500/mo sovereign GPU credits (0% equity) & 13 AU university hubs

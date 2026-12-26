@@ -81,7 +81,28 @@ describe('Default MCP server manifest & auto-seeding (site + HF Space parity)', 
     expect(byName.get('huggingface')?.enabled).toBe(true);
     expect(byName.get('context7')?.enabled).toBe(false);
 
-    // Custom user servers are preserved untouched during v1->v2 migration
+    // Legacy 8-server built-in pack (cloudflare/mslearn/astro/firecrawl enabled from pre-v2)
+    // is cleanly trimmed back to the 4 LLM Research defaults on v3 migration
+    localStorage.removeItem(MCP_DEFAULTS_SEEDED_KEY);
+    saveMcpServers([
+      { url: 'https://mcp.deepwiki.com/mcp', name: 'deepwiki', enabled: true, policy: 'reads', perms: {} },
+      { url: 'https://huggingface.co/mcp', name: 'huggingface', enabled: true, policy: 'reads', perms: {} },
+      { url: 'https://nothingup.org/api/mcp/nothingup', name: 'nothingup', enabled: true, policy: 'reads', perms: {} },
+      { url: 'https://nothingup.org/api/mcp/arxiv', name: 'arxiv', enabled: true, policy: 'reads', perms: {} },
+      { url: 'https://docs.mcp.cloudflare.com/mcp', name: 'cloudflare', enabled: true, policy: 'reads', perms: {} },
+      { url: 'https://learn.microsoft.com/api/mcp', name: 'mslearn', enabled: true, policy: 'reads', perms: {} },
+      { url: 'https://mcp.docs.astro.build/mcp', name: 'astro', enabled: true, policy: 'reads', perms: {} },
+      { url: 'https://mcp.firecrawl.dev/v2/mcp', name: 'firecrawl', enabled: true, policy: 'reads', perms: {} },
+    ]);
+    const migrated8 = ensureDefaultMcpServers();
+    expect(migrated8.servers.filter((s) => s.enabled).map((s) => s.name).sort()).toEqual([
+      'arxiv',
+      'deepwiki',
+      'huggingface',
+      'nothingup',
+    ]);
+
+    // Custom user servers are preserved untouched during migration
     localStorage.removeItem(MCP_DEFAULTS_SEEDED_KEY);
     saveMcpServers([
       { url: 'https://mcp.context7.com/mcp', name: 'context7', enabled: true, policy: 'reads', perms: {} },
@@ -108,12 +129,13 @@ describe('Chat console slash commands & Markdown transcript export', () => {
   it('parses and filters slash commands cleanly', () => {
     expect(parseSlashCommand('/tools')).toEqual({ kind: 'tools' });
     expect(parseSlashCommand('  /MCP ')).toEqual({ kind: 'mcp' });
+    expect(parseSlashCommand('/xray')).toEqual({ kind: 'xray' });
     expect(parseSlashCommand('/clear')).toEqual({ kind: 'new' });
     expect(parseSlashCommand('/new')).toEqual({ kind: 'new' });
     expect(parseSlashCommand('/help')).toEqual({ kind: 'help' });
     expect(parseSlashCommand('hello world')).toBeNull();
 
-    expect(matchingSlashCommands('/')).toHaveLength(4);
+    expect(matchingSlashCommands('/')).toHaveLength(5);
     expect(matchingSlashCommands('/t').map((c) => c.command)).toEqual(['/tools']);
     expect(matchingSlashCommands('/cl').map((c) => c.command)).toEqual(['/new']);
     expect(matchingSlashCommands('/tools extra')).toEqual([]);
@@ -145,7 +167,8 @@ describe('Chat console slash commands & Markdown transcript export', () => {
       },
     });
     expect(md).not.toContain('browser.read_page');
-    expect(md).toContain('browser.js');
+    expect(md).toContain('js.eval');
+    expect(md).toContain('browser.time');
     expect(md).toContain('nothingup.search_models');
     expect(md).toContain('120ms');
 

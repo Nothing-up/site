@@ -96,7 +96,7 @@ describe('Unified auth flow (email 6-digit code + passkey)', () => {
     const codeInput = await screen.findByLabelText(/6-digit verification code/i);
     expect((screen.getByLabelText(/Display name \/ handle/i) as HTMLInputElement).value).toBe('alex');
 
-    fireEvent.change(codeInput, { target: { value: '482910' } });
+    fireEvent.input(codeInput, { target: { value: '482910' } });
     fireEvent.click(screen.getByRole('button', { name: /Verify & sign in/i }));
 
     await waitFor(() => expect(onSignedIn).toHaveBeenCalledTimes(1));
@@ -142,8 +142,8 @@ describe('Unified auth flow (email 6-digit code + passkey)', () => {
     const accountBtn = await screen.findByRole('button', { name: /Account menu \(ResetData\)/i });
     fireEvent.click(accountBtn);
 
-    expect(await screen.findByRole('link', { name: /Partner Portal/i })).toBeTruthy();
-    expect(screen.getByRole('button', { name: /Personal · The Factory/i })).toBeTruthy();
-    expect(screen.getByRole('button', { name: /ResetData · ops/i })).toBeTruthy();
+    expect(await screen.findByRole('menuitem', { name: /Partner Portal/i })).toBeTruthy();
+    expect(screen.getByRole('menuitemradio', { name: /Personal · The Factory/i })).toBeTruthy();
+    expect(screen.getByRole('menuitemradio', { name: /ResetData · ops/i })).toBeTruthy();
   });
 });

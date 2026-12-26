@@ -3,6 +3,7 @@ import {
   fileThreads, listFolders, listThreads, removeThread, restoreThread, subscribe, type Thread,
 } from '@/lib/conversations';
 import { lastLine } from '@/lib/chatConsoleModel';
+import { notify } from '@/lib/toast';
 import type { CabinetCounts, CabinetView } from '../ChatCabinetSidebar';
 
 export const FOLDERS_SHUT_KEY = 'thorp.chat.foldershut';
@@ -145,11 +146,19 @@ export function useCabinetArchive({ activeThreadId, onActiveThreadDeleted }: Use
     dispatch({ type: 'set_counts', updater });
   }, []);
 
+  const undoDeleteRef = useRef<() => void>(() => {});
+
   const deleteWithUndo = useCallback((t: Thread): void => {
     if (undoTimerRef.current) window.clearTimeout(undoTimerRef.current);
     dispatch({ type: 'delete_start', thread: t });
     if (t.id === activeThreadId) onActiveThreadDeleted();
     removeThread(t.id);
+    const label = t.title || lastLine(t) || 'chat';
+    notify(`Deleted “${label}”`, {
+      id: `undo-${t.id}`,
+      duration: 6000,
+      action: { label: 'Undo', onAction: () => undoDeleteRef.current() },
+    });
     undoTimerRef.current = window.setTimeout(() => {
       dispatch({ type: 'delete_clear' });
       undoTimerRef.current = 0;
@@ -166,9 +175,11 @@ export function useCabinetArchive({ activeThreadId, onActiveThreadDeleted }: Use
       window.clearTimeout(undoTimerRef.current);
       undoTimerRef.current = 0;
     }
+    notify.dismiss(`undo-${restored.id}`);
     dispatch({ type: 'delete_clear' });
     restoreThread(restored);
   }, []);
+  undoDeleteRef.current = undoDelete;
 
   const fileInto = useCallback((id: string, folder: string): void => {
     fileThreads([id], folder);

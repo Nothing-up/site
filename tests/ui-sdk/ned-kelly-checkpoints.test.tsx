@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import NedKellyCheckpoints from '../../src/components/islands/NedKellyCheckpoints';
 import manifest from '../../src/data/ned-kelly-checkpoints.json';
 
@@ -55,7 +55,7 @@ describe('NedKellyCheckpoints ("Checkpoints Visual Journey")', () => {
     expect(screen.queryByRole('option', { name: /Stage 1 · 10\.0B Clean Foundation/i })).toBeNull();
   });
 
-  it('switches trajectory chart lenses and compares any two checkpoints', () => {
+  it('switches trajectory chart lenses and compares any two checkpoints', async () => {
     render(<NedKellyCheckpoints />);
 
     fireEvent.click(screen.getByRole('tab', { name: /Coding & Math Surge/i }));
@@ -64,9 +64,13 @@ describe('NedKellyCheckpoints ("Checkpoints Visual Journey")', () => {
     fireEvent.click(screen.getByRole('tab', { name: /Long-Context 4K \/ 8K/i }));
     expect(screen.getByText(/Multi-key needle \+ variable-tracking recall/i)).toBeTruthy();
 
-    // Compare Stage 1 40B -> Stage 3 Final 56.8B (RULER 4K +53.3 pts, HumanEval+ +10.0 pts)
-    fireEvent.change(screen.getByLabelText('Compare from checkpoint'), { target: { value: 'stage1-40b' } });
-    fireEvent.change(screen.getByLabelText('Compare to checkpoint'), { target: { value: 'stage3-57b-final' } });
+    // Compare Stage 1 40B -> Stage 3 Final 56.8B (RULER 4K +53.3 pts, HumanEval+ +10.0 pts) via ui-sdk Select
+    fireEvent.click(screen.getByLabelText('Compare from checkpoint'));
+    const fromList = document.querySelector('[data-slot="select-content"][data-open] [data-slot="select-list"]') as HTMLElement;
+    fireEvent.click(await within(fromList).findByRole('option', { name: /40B/i }));
+    fireEvent.click(screen.getByLabelText('Compare to checkpoint'));
+    const toList = document.querySelector('[data-slot="select-content"][data-open] [data-slot="select-list"]') as HTMLElement;
+    fireEvent.click(await within(toList).findByRole('option', { name: /56\.8B/i }));
     expect(screen.getAllByText(/\+53\.3 pts/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/\+10\.0 pts/i).length).toBeGreaterThanOrEqual(1);
   });

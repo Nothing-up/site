@@ -32,9 +32,18 @@ import {
 } from '@/lib/chatConsoleModel';
 import { FLAGSHIP_BUNDLE_URL, FLAGSHIP_MODEL_NAME } from './useFlagshipConnection';
 
-export const BUILTIN_BROWSER_TOOL_COUNT = 2; // browser.js, browser.time
+export const BUILTIN_BROWSER_TOOL_COUNT = 2; // js.eval, browser.time
 
 export type LoadProgress = { phase: 'download' | 'init' | 'prefill'; loaded: number; total: number };
+
+export interface WarmupState {
+  state: 'idle' | 'downloading' | 'compiling' | 'ready' | 'error';
+  pct: number | null;
+  loadedMb?: string;
+  totalMb?: string;
+  backend?: 'webgpu' | 'cpu';
+  error?: string;
+}
 
 const fmtMb = (bytes: number): string => (bytes / (1024 * 1024)).toFixed(1);
 
@@ -111,6 +120,66 @@ export function useChatTurnRunner(opts: UseChatTurnRunnerOptions) {
   const [mcpServers, setMcpServers] = useState<McpServer[]>([]);
   const [mcpStatuses, setMcpStatuses] = useState<Record<string, McpStatus>>({});
   const [activeBackend, setActiveBackend] = useState<'webgpu' | 'cpu' | null>(null);
+  const [warmup, setWarmup] = useState<WarmupState>({ state: 'idle', pct: null });
+  const warmedBundleRef = useRef('');
+  const [isOffline, setIsOffline] = useState<boolean>(() =>
+    typeof navigator !== 'undefined' ? navigator.onLine === false : false,
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const onOnline = (): void => setIsOffline(false);
+    const onOffline = (): void => setIsOffline(true);
+    window.addEventListener('online', onOnline);
+    window.addEventListener('offline', onOffline);
+    return () => {
+      window.removeEventListener('online', onOnline);
+      window.removeEventListener('offline', onOffline);
+    };
+  }, []);
+
+  // Background WebGPU pre-warming: kick off bundle download & shader compilation once when the drawer opens.
+  useEffect(() => {
+    if (!open || !chosen || chosen.via) return;
+    const isFlagship = PUBLIC_EDITION || Boolean((chosen.facts as { gdn?: string } | null | undefined)?.gdn);
+    if (!isFlagship) return;
+    if (typeof Worker === 'undefined') return;
+    const bundle = String(chosen.bundle || FLAGSHIP_BUNDLE_URL);
+    const key = bundle.endsWith('/') ? bundle : `${bundle}/`;
+    if (warmedBundleRef.current === key) return;
+    warmedBundleRef.current = key;
+    let alive = true;
+    setWarmup({ state: 'downloading', pct: null });
+    void getFlagshipClient(key)
+      .then((client) => client.load({
+        onProgress: (p) => {
+          if (!alive) return;
+          if (p.phase === 'download') {
+            const pct = p.total > 0 ? Math.max(2, Math.min(100, Math.round((100 * p.loaded) / p.total))) : null;
+            setWarmup({
+              state: 'downloading',
+              pct,
+              loadedMb: fmtMb(p.loaded),
+              totalMb: p.total > 0 ? fmtMb(p.total) : undefined,
+            });
+          } else if (p.phase === 'init') {
+            setWarmup({ state: 'compiling', pct: null });
+          }
+        },
+      }))
+      .then((res) => {
+        if (!alive) return;
+        const be = res?.backend === 'webgpu' || res?.backend === 'cpu' ? res.backend : undefined;
+        if (be) setActiveBackend(be);
+        setWarmup({ state: 'ready', pct: 100, backend: be });
+      })
+      .catch((e) => {
+        if (!alive) return;
+        warmedBundleRef.current = '';
+        setWarmup({ state: 'error', pct: null, error: String((e as Error)?.message || e) });
+      });
+    return () => { alive = false; };
+  }, [open, chosen]);
   const refreshMcp = (refresh = false): void => {
     const list = loadMcpServers();
     setMcpServers(list);
@@ -194,9 +263,11 @@ export function useChatTurnRunner(opts: UseChatTurnRunnerOptions) {
             ...(thinkingToggle ? { thinking: think ? 'on' : 'off' } : {}), ...(toolsOk ? { tools: useTools ? 'on' : 'off' } : {}),
             ...(cardsHere.length ? { page_cards: cardsHere } : {}) };
       const via = chosen.via;
+      const isFlagshipInBrowser = !via && (PUBLIC_EDITION || Boolean((chosen.facts as { gdn?: string } | null | undefined)?.gdn));
       const turns = [
         ...history.map((h) => {
-          const tcPrefix = h.tool_calls?.length
+          // Never echo synthetic [Tools used: ...] strings into Ned Kelly 100M multi-turn history.
+          const tcPrefix = !isFlagshipInBrowser && h.tool_calls?.length
             ? `[Tools used: ${h.tool_calls.map((t) => (t.summary ? `${t.name} → ${t.summary}` : t.name)).join('; ')}]\n`
             : '';
           return { role: h.role as 'user' | 'assistant', content: tcPrefix + h.text };
@@ -342,18 +413,22 @@ export function useChatTurnRunner(opts: UseChatTurnRunnerOptions) {
           const bundle = String(chosen.bundle || FLAGSHIP_BUNDLE_URL);
           const main = (document.querySelector('main') as HTMLElement | null) || document.body;
           const page = { title: document.title, text: (main.innerText || '').slice(0, 20000), url: location.href };
-          const [client, { browserToolkit, toolDefsFromSchemas }] = await Promise.all([
+          const [client, { browserToolkit, isDirectNoToolPrompt, selectBrowserTools, toolDefsFromSchemas }] = await Promise.all([
             getFlagshipClient(bundle),
             import('@/lib/flagship/browserTools'),
           ]);
-          const mcp = toolsOk && useTools ? await toolsFor(q).catch(() => null) : null;
+          const directNoTool = isDirectNoToolPrompt(q);
+          const mcp = toolsOk && useTools && !directNoTool ? await toolsFor(q).catch(() => null) : null;
           const mcpTools = mcp?.tools ?? [];
           const runMcp = mcpExecutor(mcpTools);
           const kit = browserToolkit({ page, now: Date.now(), cards: cardsHere });
-          const defs = useTools ? [...kit.tools, ...toolDefsFromSchemas(mcpTools.map((t) => t.schema))] : [];
+          const selectedKitTools = useTools ? selectBrowserTools(q, kit.tools) : [];
+          // Put domain MCP tools ahead of optional browser tools; omit browser tools unless intent matches.
+          const defs = useTools && !directNoTool
+            ? [...toolDefsFromSchemas(mcpTools.map((t) => t.schema)), ...selectedKitTools]
+            : [];
           const baseSys = promptable ? system.trim() : '';
-          const toolHint = defs.length ? '' : 'No tools are enabled for this turn.';
-          const flagshipSystem = [baseSys, toolHint].filter(Boolean).join('\n');
+          const flagshipSystem = baseSys || undefined;
           let clearedProgress = false;
           const clearProgressOnce = () => {
             if (!clearedProgress) {
@@ -371,7 +446,16 @@ export function useChatTurnRunner(opts: UseChatTurnRunnerOptions) {
             tools: defs,
             tiers: mcp ? tiersOf(mcp) : undefined,
             executeTool: async (name, args) => {
-              if (kit.has(name)) return { result: { text: await kit.run(name, args) } };
+              if (kit.has(name)) {
+                const out = await kit.run(name, args);
+                if (out.startsWith('Error:')) return { result: { error: out.replace(/^Error:\s*/, '') } };
+                if (name === 'js.eval' || name === 'browser.js') {
+                  const num = Number(out);
+                  const val = out !== '' && Number.isFinite(num) && String(num) === out.trim() ? num : out;
+                  return { result: { ok: true, result: val, text: out } };
+                }
+                return { result: { text: out } };
+              }
               const hit = await runMcp(name, args, ctl.signal);
               if (hit) return hit;
               return { result: { error: `no tool named ${name}` } };
@@ -558,6 +642,8 @@ export function useChatTurnRunner(opts: UseChatTurnRunnerOptions) {
     mcpStatuses,
     refreshMcp,
     activeBackend,
+    warmup,
+    isOffline,
     send,
     sendRef,
     stop,

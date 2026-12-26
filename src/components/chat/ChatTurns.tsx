@@ -6,6 +6,20 @@ import type { DrakeGameConfig } from '@/lib/drakeEngine';
 import RichText from '@/lib/richtext';
 import { num, type Meta, type Say } from '@/lib/chatConsoleModel';
 
+const LOCAL_TOOL_NAMES = new Set(['js.eval', 'browser.js', 'browser.time']);
+
+function resolveProvenance(s: Say): 'tool' | 'local_tool' | 'abstained' | 'weights_only' | null {
+  if (s.role !== 'thorp' || s.model === 'Console') return null;
+  if (s.meta?.provenance) return s.meta.provenance;
+  const tcs = s.meta?.tool_calls;
+  if (tcs && tcs.length > 0) {
+    const allLocal = tcs.every((tc) => LOCAL_TOOL_NAMES.has(tc.name) || tc.name.startsWith('browser.'));
+    return allLocal ? 'local_tool' : 'tool';
+  }
+  if (s.meta) return 'weights_only';
+  return null;
+}
+
 /** The machine's own numbers, progressively disclosed under a calm single-line summary. */
 export function SayMeta({
   meta,
@@ -36,8 +50,12 @@ export function SayMeta({
           <span className="think">{meta.reasoning_tokens.toLocaleString()} thought{meta.think_capped ? ', capped' : ''}</span>
         ) : null}
         <span>{num(meta.prompt_tokens)} → {num(meta.answer_tokens)} tokens</span>
+        {(meta.prefill_reused_tokens ?? 0) > 0 ? (
+          <span className="ok" title="Tokens reused from PrefixCache">{num(meta.prefill_reused_tokens)} reused</span>
+        ) : null}
         {share != null ? <span>{share < 1 && used > 0 ? '<1' : share}% of {Math.round(context! / 1000)}k window</span> : null}
         {meta.cache_pct != null ? <span className={meta.cached_tokens ? 'ok' : 'dim'}>{meta.cache_pct}% cached</span> : null}
+        {meta.grammar_locked ? <span className="ok" title="Constrained grammar locked valid JSON tool call">grammar locked</span> : null}
         {meta.dropped_turns ? <span className="warn">{meta.dropped_turns} turns left out</span> : null}
         {meta.seconds != null ? <span>{meta.seconds}s</span> : null}
         {meta.tok_s != null ? <span>{meta.tok_s} tok/s</span> : null}
@@ -59,6 +77,7 @@ export function SayMeta({
 export interface TurnActs {
   toggleFold: (i: number) => void;
   copySay: (i: number, text: string) => void;
+  shareReceipt?: (i: number) => void;
   startEdit: (i: number) => void;
   retry: (i: number) => void;
   continueTurn: (i: number) => void;
@@ -66,8 +85,8 @@ export interface TurnActs {
   openGame: (g: DrakeGameConfig) => void;
   ask: (q: string) => void;
 }
-export const Turns = memo(function Turns({ says, folded, copied, busy, tokens, modelName, context, canEdit, debug = false, act }: {
-  says: Say[]; folded: Set<number>; copied: number | null; busy: boolean; tokens: number; modelName?: string; canEdit: boolean;
+export const Turns = memo(function Turns({ says, folded, copied, receiptCopied = null, busy, tokens, modelName, context, canEdit, debug = false, act }: {
+  says: Say[]; folded: Set<number>; copied: number | null; receiptCopied?: number | null; busy: boolean; tokens: number; modelName?: string; canEdit: boolean;
   context: number | null; debug?: boolean; act: { current: TurnActs };
 }) {
   return (
@@ -75,6 +94,8 @@ export const Turns = memo(function Turns({ says, folded, copied, busy, tokens, m
       {says.map((s, i) => {
         const shut = folded.has(i);
         const isLast = i === says.length - 1;
+        const prevQuestion = says[i - 1]?.role === 'you' ? says[i - 1].text : '';
+        const provenance = resolveProvenance(s);
         return (
         <article key={i} className={`consolemsg ${s.role === 'you' ? 'is-you' : 'is-model'}${shut ? ' folded' : ''}${isLast ? ' is-last' : ''}`}>
           <div className="consolemsghead" onClick={() => act.current.toggleFold(i)}>
@@ -104,7 +125,7 @@ export const Turns = memo(function Turns({ says, folded, copied, busy, tokens, m
                 <ToolCard
                   key={j}
                   c={c}
-                  question={says[i - 1]?.role === 'you' ? says[i - 1].text : ''}
+                  question={prevQuestion}
                   modelName={s.model || modelName}
                   onPinSupplement={(p) => act.current.pinSupplement(p)}
                   onOpenGame={(g) => act.current.openGame(g)}
@@ -119,6 +140,27 @@ export const Turns = memo(function Turns({ says, folded, copied, busy, tokens, m
           {s.role === 'thorp' && s.meta?.answer_tokens === 0 && s.meta?.finish === 'length' ? (
             <p className="consolewarn">The whole {s.meta.settings?.max_tokens ?? tokens}-token budget went to thinking, so no answer was written: raise the budget or turn thinking off.</p>
           ) : null}
+          {provenance === 'tool' ? (
+            <div className="consoleprovenance is-tool">✓ Verified by live MCP receipt</div>
+          ) : provenance === 'local_tool' ? (
+            <div className="consoleprovenance is-local">✓ Verified offline on your device</div>
+          ) : provenance === 'abstained' ? (
+            <div className="consoleprovenance is-abstained">✓ Abstained cleanly · 0 tools invoked</div>
+          ) : provenance === 'weights_only' ? (
+            <div className="consoleprovenance is-weights">
+              <span>⚠ 103M weights only · unverified</span>
+              {prevQuestion ? (
+                <button
+                  type="button"
+                  className="consoleprovenance-cta"
+                  disabled={busy}
+                  onClick={() => act.current.ask(`Search arXiv for ${prevQuestion}`)}
+                >
+                  Check on arXiv ↗
+                </button>
+              ) : null}
+            </div>
+          ) : null}
           {s.meta ? <SayMeta meta={s.meta} context={context} budget={tokens} debug={debug} /> : null}
           <div className="consolemsgacts">
             {s.role === 'thorp' && s.meta?.finish === 'length' ? (
@@ -131,6 +173,15 @@ export const Turns = memo(function Turns({ says, folded, copied, busy, tokens, m
               >Continue</button>
             ) : null}
             {s.text ? <button type="button" onClick={() => act.current.copySay(i, s.text)}>{copied === i ? 'copied' : 'copy'}</button> : null}
+            {s.role === 'thorp' && s.model !== 'Console' && act.current.shareReceipt && (s.text || s.meta?.tool_calls?.length) ? (
+              <button
+                type="button"
+                onClick={() => act.current.shareReceipt?.(i)}
+                title="Copy a Markdown verified receipt for this turn"
+              >
+                {receiptCopied === i ? 'receipt copied' : 'share receipt'}
+              </button>
+            ) : null}
             {s.role === 'you'
               ? (canEdit ? <button type="button" onClick={() => act.current.startEdit(i)} disabled={busy} title="put this question back in the box: sending replaces it and everything after it">edit</button> : null)
               : <button type="button" onClick={() => act.current.retry(i)} disabled={busy} title="ask its question again: this answer and everything after it are replaced">retry</button>}

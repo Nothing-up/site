@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { askFlagship, MAX_TOOL_ROUNDS, truncateToolResponse } from '@/lib/flagship/chat'
-import { compactInputSchema, listTools, selectTopTools, type McpTool } from '@/lib/mcp/tools'
+import { compactInputSchema, listTools, mcpExecutor, selectTopTools, type McpTool } from '@/lib/mcp/tools'
 import { setAuth } from '@/lib/mcp/store'
 import type { FlagshipBundle } from '@/lib/flagship/bundle'
 
@@ -326,7 +326,7 @@ describe('Top-100 MCP browser runtime upgrades', () => {
     expect(String(qProp.description).length).toBeLessThanOrEqual(72)
   })
 
-  it('filters out hf_whoami on unauthenticated huggingface MCP connections', async () => {
+  it('filters out hf_whoami and hf_fs on unauthenticated huggingface MCP connections', async () => {
     const hfUrl = 'https://huggingface.co/mcp'
     setAuth(hfUrl, null)
     vi.stubGlobal(
@@ -347,6 +347,7 @@ describe('Top-100 MCP browser runtime upgrades', () => {
               result: {
                 tools: [
                   { name: 'hf_whoami', description: 'Return current user', inputSchema: { type: 'object', properties: {} } },
+                  { name: 'hf_fs', description: 'Hub filesystem', inputSchema: { type: 'object', properties: {} } },
                   { name: 'hub_repo_details', description: 'Get repo details', inputSchema: { type: 'object', properties: {} } },
                 ],
               },
@@ -363,9 +364,81 @@ describe('Top-100 MCP browser runtime upgrades', () => {
 
       setAuth(hfUrl, { kind: 'token', token: 'hf_test_token' })
       const authedTools = await listTools({ name: 'huggingface', url: hfUrl }, true)
-      expect(authedTools.map((t) => t.tool)).toEqual(['hf_whoami', 'hub_repo_details'])
+      expect(authedTools.map((t) => t.tool)).toEqual(['hf_whoami', 'hf_fs', 'hub_repo_details'])
     } finally {
       setAuth(hfUrl, null)
+      vi.restoreAllMocks()
+    }
+  })
+
+  it('routes domain intents to coherent multi-tool server groups and strips harmless extra keys on read-only calls', async () => {
+    const tools: McpTool[] = [
+      makeTool('nothingup', 'search_models', 'Search leaderboard models.'),
+      makeTool('nothingup', 'compare_models', 'Compare two models head to head.'),
+      makeTool('nothingup', 'flagship_info', 'Get Ned Kelly specs, cost, architecture, or bouts.'),
+      makeTool('arxiv', 'search_papers', 'Search arXiv papers.'),
+      makeTool('arxiv', 'get_paper', 'Fetch an arXiv paper by ID.'),
+    ]
+
+    // Empirical WebGPU finding: never narrow to 1 tool alone (triggers 1-tool When2Call clarification reflex);
+    // return coherent multi-tool server groups instead.
+    expect(selectTopTools('Fetch arXiv 2412.06464', tools, 4).map((t) => t.schema.function.name)).toEqual([
+      'arxiv.search_papers',
+      'arxiv.get_paper',
+    ])
+    expect(selectTopTools('Compare Ned Kelly vs Qwen3-0.6B', tools, 4).map((t) => t.schema.function.name)).toEqual([
+      'nothingup.compare_models',
+      'nothingup.search_models',
+      'nothingup.flagship_info',
+      'arxiv.search_papers',
+    ])
+    expect(selectTopTools('What are Ned Kelly specs and training cost?', tools, 4).map((t) => t.schema.function.name)).toContain(
+      'nothingup.flagship_info',
+    )
+    expect(selectTopTools('Search leaderboard for models under 400M', tools, 4).map((t) => t.schema.function.name)).toContain(
+      'nothingup.search_models',
+    )
+    expect(selectTopTools('Search arXiv papers on Gated DeltaNet', tools, 4).map((t) => t.schema.function.name)).toEqual([
+      'arxiv.search_papers',
+      'arxiv.get_paper',
+    ])
+
+    // Read-only mcpExecutor strips extra unknown keys instead of rejecting with `no field ...`.
+    let calledArgs: Record<string, unknown> | null = null
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (_url: RequestInfo | URL, init?: RequestInit) => {
+        const body = JSON.parse(String(init?.body || '{}')) as {
+          id?: number
+          method?: string
+          params?: { arguments?: Record<string, unknown> }
+        }
+        if (body.method === 'initialize') {
+          return new Response(
+            JSON.stringify({ jsonrpc: '2.0', id: body.id, result: { serverInfo: { name: 'nu' }, capabilities: {} } }),
+            { status: 200, headers: { 'content-type': 'application/json' } },
+          )
+        }
+        if (body.method === 'tools/call') {
+          calledArgs = body.params?.arguments ?? null
+          return new Response(
+            JSON.stringify({
+              jsonrpc: '2.0',
+              id: body.id,
+              result: { content: [{ type: 'text', text: '{"ok":true}' }] },
+            }),
+            { status: 200, headers: { 'content-type': 'application/json' } },
+          )
+        }
+        return new Response('', { status: 200 })
+      }),
+    )
+    try {
+      const exec = mcpExecutor([tools[0]!])
+      const res = await exec('nothingup.search_models', { query: 'ned', additional: 'ignored', updated: true })
+      expect(calledArgs).toEqual({ query: 'ned' })
+      expect(res?.result.output).toBe('{"ok":true}')
+    } finally {
       vi.restoreAllMocks()
     }
   })

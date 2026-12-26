@@ -8,6 +8,7 @@ import giantsManifest from '../../data/ned-kelly-giants.json';
 import { GIANT_CATEGORIES, GIANTS, type GiantCategory } from '../../data/ned-kelly-giants-oss';
 import { GIANT_PROFILES, type GiantProfile } from '../../data/ned-kelly-giant-profiles';
 import { scrollMotion } from '@/lib/pageScroll';
+import { Select } from '@/components/ui/select';
 
 interface BuildReceipt {
   id: string;
@@ -821,7 +822,7 @@ export default function NedKellyGiants() {
 
                     <label className="nkg-select-wrap">
                       <span className="nkg-ctrl-lbl">Licence</span>
-                      <select
+                      <Select
                         className="nkc-select"
                         value={licenceFilter}
                         onChange={(e) => setLicenceFilter(e.target.value)}
@@ -833,12 +834,12 @@ export default function NedKellyGiants() {
                             {label}
                           </option>
                         ))}
-                      </select>
+                      </Select>
                     </label>
 
                     <label className="nkg-select-wrap">
                       <span className="nkg-ctrl-lbl">Wing</span>
-                      <select
+                      <Select
                         className="nkc-select"
                         value={wingFilter}
                         onChange={(e) => setWingFilter(e.target.value)}
@@ -850,7 +851,7 @@ export default function NedKellyGiants() {
                             {w}
                           </option>
                         ))}
-                      </select>
+                      </Select>
                     </label>
 
                     <div className="nkg-export-group">

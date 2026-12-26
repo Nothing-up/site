@@ -5,6 +5,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDrawnWidth } from '../../lib/useDrawnWidth';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
+import { Select } from '@/components/ui/select';
 import checkpointsManifest from '../../data/ned-kelly-checkpoints.json';
 
 type PhaseGroup = 'All' | 'Pretraining' | 'Mid-Training' | 'Cooldown + QAT' | 'Post-Training';
@@ -985,7 +986,7 @@ nothingup charter publish-checkpoint \\
           <div className="nkc-compare-bar">
             <label className="nkc-select-lbl">
               <span>From</span>
-              <select
+              <Select
                 className="nkc-select"
                 value={compareFromId}
                 onChange={(e) => setCompareFromId(e.target.value)}
@@ -996,12 +997,12 @@ nothingup charter publish-checkpoint \\
                     #{c.order} {c.short_label} ({c.tokens_b}B)
                   </option>
                 ))}
-              </select>
+              </Select>
             </label>
             <span style={{ color: '#c9a24a', fontWeight: 700 }}>→</span>
             <label className="nkc-select-lbl">
               <span>To</span>
-              <select
+              <Select
                 className="nkc-select"
                 value={compareToId}
                 onChange={(e) => setCompareToId(e.target.value)}
@@ -1012,7 +1013,7 @@ nothingup charter publish-checkpoint \\
                     #{c.order} {c.short_label} ({c.tokens_b}B)
                   </option>
                 ))}
-              </select>
+              </Select>
             </label>
           </div>
 

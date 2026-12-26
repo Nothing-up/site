@@ -6,7 +6,13 @@ import Layout from '../layouts/Layout.astro';
 import Home from '../components/Home';
 ---
 
-<Layout carved title="Nothing Up" footerPlaces={false}>
+<Layout
+  carved
+  title="Nothing Up — Ned Kelly 100M (64.8 MB Offline Browser AI) & Open 100M–7B Factory"
+  description="A 64.8 MB open-source AI trained for $132 on a rented GPU that runs offline in your browser and went 9–0 on MCP tool-calling against Liquid AI, Meta, Google, and IBM — plus the open 100M–7B Factory."
+  image="/bouts/bout-liquid.webp"
+  footerPlaces={false}
+>
   <main id="main-content">
     <Home client:load />
   </main>

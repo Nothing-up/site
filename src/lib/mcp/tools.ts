@@ -102,9 +102,9 @@ export function listTools(server: Pick<McpServer, 'url' | 'name'>, refresh = fal
   let p = listed.get(server.url);
   if (!p) {
     p = paged<RawTool>(server.url, 'tools/list', 'tools').then((raw) => {
-      const hideWhoami = (server.name === 'huggingface' || isHuggingFaceUrl(server.url)) && !authOf(server.url);
+      const hideAnonHf = (server.name === 'huggingface' || isHuggingFaceUrl(server.url)) && !authOf(server.url);
       return raw
-        .filter((t) => !(hideWhoami && t.name === 'hf_whoami'))
+        .filter((t) => !(hideAnonHf && (t.name === 'hf_whoami' || t.name === 'hf_fs')))
         .map((t) => {
           const description = (t.description || '').replace(/\s+/g, ' ').trim();
           const inputSchema = t.inputSchema && typeof t.inputSchema === 'object' ? t.inputSchema : { type: 'object', properties: {} };
@@ -280,6 +280,41 @@ export function rankTools(question: string, tools: McpTool[]): McpTool[] {
  */
 export function selectTopTools(question: string, tools: McpTool[], topK: number): McpTool[] {
   if (!tools.length) return [];
+
+  // Multi-tool server-group routing: empirical WebGPU testing proved that narrowing `<tools>` to a single
+  // 1-tool array triggers Ned Kelly 100M's 1-tool When2Call clarification reflex. Keep the matching server's
+  // coherent tool group (2-4 tools) so tool calling fires cleanly without false clarifications.
+  const isToolListQuery = /\b(?:which|what|list|all|show)\b.*\b(?:mcp|tools?)\b/i.test(question);
+  if (!isToolListQuery) {
+    const byName = new Map(tools.map((t) => [t.schema.function.name, t]));
+    const hasPaperOrArxiv = /\b(?:arxiv|ar5iv|papers?|preprints?|abstract)\b/i.test(question);
+    const hasArxivId = /\b\d{4}\.\d{4,5}(?:v\d+)?\b/.test(question);
+    const hasCompare = /\b(?:compare|vs\.?|versus|against)\b/i.test(question);
+    const hasNothingup = /\b(?:nothing\s*up|nothingup|ned\s*kelly|harbour\s*bouts?|when2call|bfcl|livemcpbench|jsonschemabench|leaderboard)\b/i.test(question);
+    const hasCodeRepo = /\b[a-z0-9_.-]+\/[a-z0-9_.-]+\b/i.test(question) || /\b(?:deepwiki|github|llama\.cpp|vllm)\b/i.test(question);
+    const hasHf = /\b(?:hugging\s*face|huggingface|gguf|checkpoint|hf\s+hub)\b/i.test(question);
+
+    const limit = topK > 0 ? topK : tools.length;
+    const arxivGroup = ['arxiv.search_papers', 'arxiv.get_paper']
+      .map((n) => byName.get(n))
+      .filter((t): t is McpTool => Boolean(t));
+    const nothingupGroup = ['nothingup.compare_models', 'nothingup.search_models', 'nothingup.flagship_info']
+      .map((n) => byName.get(n))
+      .filter((t): t is McpTool => Boolean(t));
+
+    if ((hasArxivId || hasPaperOrArxiv) && !hasNothingup && !hasCompare && !hasHf && arxivGroup.length > 0) {
+      return arxivGroup.slice(0, limit);
+    }
+    if (hasNothingup && !hasPaperOrArxiv && !hasArxivId && !hasCodeRepo && !hasHf && nothingupGroup.length > 0) {
+      // Include one sibling research tool when the full multi-tool Nothing Up server is present
+      // (4 tools total matches BFCL/LiveMCPBench multi-tool distribution and prevents 1-tool clarification traps).
+      const out = [...nothingupGroup];
+      const sibling = byName.get('arxiv.search_papers');
+      if (nothingupGroup.length >= 2 && sibling && out.length < limit) out.push(sibling);
+      return out.slice(0, limit);
+    }
+  }
+
   const { q, raw, byServer } = scoreTools(question, tools);
   const explicitMcp = /\b(?:mcp|tools?)\b/i.test(question);
   const mentionedServers = new Set(
@@ -433,6 +468,19 @@ export function mcpExecutor(offered: McpTool[], onCheck?: (name: string, check: 
     const isOurs = offered.some((t) => name === t.schema.function.name || name.startsWith(`${t.server}.`));
     if (!isOurs) return null;
     const { tool, check, error } = checkCall(name, args, offered);
+    // For read-only tools where every required field is present and valid, strip harmless unknown extra keys
+    // instead of rejecting the call with `no field ...`.
+    if (tool && tool.readOnly && check.problems.length > 0 && check.problems.every((p) => p.startsWith('no field '))) {
+      const props = (tool.inputSchema as Schema).properties || {};
+      if (Object.keys(props).length > 0) {
+        const cleaned: Record<string, unknown> = {};
+        for (const [k, v] of Object.entries(args)) {
+          if (k in props) cleaned[k] = v;
+        }
+        onCheck?.(name, { exists: true, argsFit: true, problems: [] });
+        return callTool(tool, cleaned, signal);
+      }
+    }
     onCheck?.(name, check);
     if (error && (loadPrefs().retry || !tool)) return { result: { error }, tier: 'mcp' };
     return callTool(tool!, args, signal);

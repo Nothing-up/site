@@ -6,10 +6,11 @@
 // hide or highlight the visible plates.
 
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Play, Trophy } from 'lucide-react';
 import { useShortcut } from '@ui-sdk/react/shortcuts';
 import '@/styles/home.css';
 import { NavLink } from '@/components/ui/nav-link';
+import LaunchCaptureBar from '@/components/LaunchCaptureBar';
 import { artSrc } from '@/scripts/views/helpers';
 import {
   DEFAULT_ROLE,
@@ -130,8 +131,38 @@ export default function Home() {
 
   return (
     <div className="homewrap">
+      <section className="home-hero bay" aria-label="Ned Kelly 100M flagship launch">
+        <div className="home-hero-copy">
+          <div className="home-hero-kicker">
+            <span>Ned Kelly 100M</span>
+            <span aria-hidden="true">·</span>
+            <span>64.8 MB Offline WebGPU</span>
+            <span aria-hidden="true">·</span>
+            <span>9–0 Queensberry MCP</span>
+          </div>
+          <h1 className="home-hero-title">
+            A 64.8 MB open-source AI trained for $132 that runs offline in your browser.
+          </h1>
+          <p className="home-hero-sub">
+            Built by one Australian engineer on a rented RTX 5090 ($131.68 direct · $229.84 all-in). Undefeated
+            9–0 on matched-n MCP tool-calling against Liquid AI, Meta, Google, and IBM — backed by SHA-256 receipts
+            and an Apache-2.0 100M–7B Factory.
+          </p>
+        </div>
+        <div className="home-hero-actions">
+          <NavLink className="home-hero-btn primary" href="/try">
+            <Play size={14} aria-hidden="true" />
+            <span>Try Ned Kelly Live</span>
+          </NavLink>
+          <NavLink className="home-hero-btn" href="/leaderboard">
+            <Trophy size={14} aria-hidden="true" />
+            <span>9–0 Fight Card &amp; Receipts</span>
+          </NavLink>
+        </div>
+      </section>
+
       <div className="homeintro">
-        <h1 className="homelead">A community-owned factory to build world-class AI models.</h1>
+        <p className="homelead">A community-owned factory to build world-class AI models.</p>
         <div className="homeroster-strip" role="tablist" aria-label="Visitor roles">
           {HOME_ROLES.map((role, index) => {
             const active = role.id === activeRole.id;
@@ -197,6 +228,8 @@ export default function Home() {
           </div>
         </aside>
       ) : null}
+
+      <LaunchCaptureBar compact source="home" />
     </div>
   );
 }

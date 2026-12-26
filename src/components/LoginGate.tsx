@@ -4,7 +4,8 @@
 //   2. Passkey 1-click sign-in (WebAuthn)
 //   No passwords, no Microsoft/Google/GitHub OAuth dependencies.
 
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useId, useState, type ReactNode } from 'react';
+import { OTPInput, OTPInputGroup, OTPInputSeparator, OTPInputSlot } from '@ui-sdk/react/otp-input';
 import {
   PasskeySignInButton,
   authInputStyle as inputStyle,
@@ -48,6 +49,7 @@ export function LoginForm({
   onSignedIn?: (state: LoginState, via: 'email' | 'passkey') => void;
 }) {
   const login = useLogin();
+  const codeId = useId();
   const [step, setStep] = useState<Step>('email');
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
@@ -236,22 +238,64 @@ export function LoginForm({
           </button>
         </form>
       ) : step === 'code' ? (
-        <form onSubmit={submitCode} style={{ display: 'grid', gap: 12 }}>
-          <label style={{ display: 'grid', gap: 4 }}>
-            <span style={{ ...muted, fontSize: 'var(--fs-sm)' }}>6-digit verification code</span>
-            <input
-              type="text"
-              inputMode="numeric"
-              autoComplete="one-time-code"
+        <form onSubmit={submitCode} data-agent-secret="" style={{ display: 'grid', gap: 12 }}>
+          <div style={{ display: 'grid', gap: 6 }}>
+            <label htmlFor={codeId} style={{ ...muted, fontSize: 'var(--fs-sm)' }}>6-digit verification code</label>
+            <OTPInput
+              id={codeId}
+              maxLength={6}
+              pattern="digits"
               autoFocus
               required
-              maxLength={6}
-              placeholder="123456"
               value={code}
-              onChange={(e) => setCode(e.target.value.replace(/[^0-9]/g, '').slice(0, 6))}
-              style={{ ...inputStyle, letterSpacing: '0.28em', fontSize: 'var(--fs-lg)', textAlign: 'center' }}
-            />
-          </label>
+              onValueChange={(v) => setCode(v)}
+              style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}
+            >
+              <OTPInputGroup style={{ display: 'flex', gap: 6 }}>
+                {[0, 1, 2].map((idx) => (
+                  <OTPInputSlot
+                    key={idx}
+                    index={idx}
+                    style={{
+                      width: 40,
+                      height: 46,
+                      display: 'grid',
+                      placeItems: 'center',
+                      borderRadius: 'var(--r-carve, 4px)',
+                      border: '1px solid var(--brass-dim, var(--line))',
+                      background: 'var(--bg)',
+                      color: 'var(--text)',
+                      fontFamily: 'var(--mono)',
+                      fontSize: 'var(--fs-lg)',
+                      fontWeight: 600,
+                    }}
+                  />
+                ))}
+              </OTPInputGroup>
+              <OTPInputSeparator style={{ color: 'var(--muted)' }}>–</OTPInputSeparator>
+              <OTPInputGroup style={{ display: 'flex', gap: 6 }}>
+                {[3, 4, 5].map((idx) => (
+                  <OTPInputSlot
+                    key={idx}
+                    index={idx}
+                    style={{
+                      width: 40,
+                      height: 46,
+                      display: 'grid',
+                      placeItems: 'center',
+                      borderRadius: 'var(--r-carve, 4px)',
+                      border: '1px solid var(--brass-dim, var(--line))',
+                      background: 'var(--bg)',
+                      color: 'var(--text)',
+                      fontFamily: 'var(--mono)',
+                      fontSize: 'var(--fs-lg)',
+                      fontWeight: 600,
+                    }}
+                  />
+                ))}
+              </OTPInputGroup>
+            </OTPInput>
+          </div>
 
           {isNew ? (
             <label style={{ display: 'grid', gap: 4 }}>

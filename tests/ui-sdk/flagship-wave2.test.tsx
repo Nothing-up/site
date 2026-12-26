@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { cachedFetch, FLAGSHIP_CACHE_NAME, type FlagshipBundle } from '@/lib/flagship/bundle'
 import {
   askFlagship,
+  formatToolResponseForModel,
   longestCommonPrefix,
   MAX_CALLS_PER_ROUND,
   MAX_STATIC_SNAPSHOTS,
@@ -549,5 +550,178 @@ describe('Wave-2 flagship browser upgrades', () => {
       'ro.c',
     ])
     expect(reply.meta?.tool_calls?.[3]?.result).toEqual({ error: 'declined by the user before running' })
+  })
+
+  it('uses full-vocab header fallback and blocks rogue argument keys inside arguments object', () => {
+    const tok = makeCharTokenizer()
+    const mask = new ToolCallGrammarMask(tok, [
+      {
+        name: 'nothingup.flagship_info',
+        parameters: {
+          type: 'object',
+          properties: { topic: { type: 'string' } },
+          required: ['topic'],
+        },
+      },
+    ])
+
+    // Fill 100 rogue tokens with high logits (pushing valid 'n' outside top-64) to trigger full-vocab fallback.
+    const openSeq = tok.encode('<tool_call>{"name":"')
+    const nId = tok.encode('n')[0]!
+    const rogueLogits = new Float32Array(2048).fill(-100)
+    for (let i = 0; i < 80; i++) {
+      const ch = tok.encode('z')[0]! + (i % 50)
+      if (ch !== nId && ch < 2048) rogueLogits[ch] = 50 + i
+    }
+    rogueLogits[nId] = -5
+    expect(mask.apply(openSeq, rogueLogits)).toBe(true)
+    expect(rogueLogits[nId]).toBe(-5)
+    let finiteCount = 0
+    for (let i = 0; i < rogueLogits.length; i++) if (Number.isFinite(rogueLogits[i]!)) finiteCount += 1
+    expect(finiteCount).toBe(1)
+
+    // Argument-key masking on flagship_info: allow 't' (for 'topic'), block 'a', 'u', 'c'.
+    const keySeq = tok.encode('<tool_call>{"name":"nothingup.flagship_info","arguments":{"')
+    const keyLogits = new Float32Array(2048).fill(-10)
+    const tId = tok.encode('t')[0]!
+    const aId = tok.encode('a')[0]!
+    const uId = tok.encode('u')[0]!
+    const cId = tok.encode('c')[0]!
+    keyLogits[tId] = 1
+    keyLogits[aId] = 10
+    keyLogits[uId] = 9
+    keyLogits[cId] = 8
+    expect(mask.apply(keySeq, keyLogits)).toBe(true)
+    expect(keyLogits[tId]).toBe(1)
+    expect(keyLogits[aId]).toBe(-Infinity)
+    expect(keyLogits[uId]).toBe(-Infinity)
+    expect(keyLogits[cId]).toBe(-Infinity)
+
+    // Inside argument value string, key masking MUST be inactive so free text passes untouched.
+    const valSeq = tok.encode('<tool_call>{"name":"nothingup.flagship_info","arguments":{"topic":"')
+    const valLogits = new Float32Array(2048).fill(3)
+    expect(mask.apply(valSeq, valLogits)).toBe(true)
+    expect(valLogits[aId]).toBe(3)
+    expect(valLogits[uId]).toBe(3)
+  })
+
+  it('unwraps tool responses cleanly, writes receipts, sets provenance, and never penalizes prompt tokens', async () => {
+    expect(
+      formatToolResponseForModel({ output: '{"models":["ned"],"count":1}', server: 'https://nothingup.org/mcp' }),
+    ).toBe('{"models":["ned"],"count":1}')
+    expect(formatToolResponseForModel({ output: '  plain ok  ', server: 'https://x' })).toBe('plain ok')
+    expect(formatToolResponseForModel({ text: '10:00 am' })).toBe('{"result":"10:00 am"}')
+    expect(formatToolResponseForModel({ error: 'boom', server: 'https://x' })).toBe('{"error":"boom"}')
+    expect(formatToolResponseForModel({ hits: [1], server: 'https://x' })).toBe('{"hits":[1]}')
+
+    // Succeeded remote tool with empty final text -> fallback text, provenance='tool', receipt present, grammar_locked=true.
+    const { bundle: toolBundle } = makeScriptedBundle([
+      '<tool_call>{"name":"nothingup.flagship_info","arguments":{"topic":"specs"}}</tool_call>',
+      '',
+    ])
+    const toolReply = await askFlagship(toolBundle, {
+      turns: [{ role: 'user', content: 'Ned Kelly specs' }],
+      tokens: 128,
+      sampling: { temperature: 0, repetition_penalty: 1 },
+      tools: [
+        {
+          name: 'nothingup.flagship_info',
+          description: 'Specs',
+          parameters: { type: 'object', properties: { topic: { type: 'string' } }, required: ['topic'] },
+        },
+      ],
+      executeTool: async () => ({
+        result: { output: '{"params_m":103.1}', server: 'https://nothingup.org/api/mcp' },
+      }),
+    })
+    expect(toolReply.meta?.tool_calls).toHaveLength(1)
+    expect(toolReply.answer).toBe('Verified tool receipt above.')
+    expect(toolReply.meta?.provenance).toBe('tool')
+    expect(toolReply.meta?.grammar_locked).toBe(true)
+    expect(toolReply.meta?.rendered).not.toContain('nothingup.org/api/mcp')
+    expect(toolReply.meta?.rendered).not.toContain('\\"params_m\\"')
+    expect(toolReply.meta?.tool_calls?.[0]?.receipt?.ran).toBe(true)
+    expect(toolReply.meta?.tool_calls?.[0]?.receipt?.duration_ms).toBeGreaterThanOrEqual(0)
+    expect(toolReply.meta?.tool_calls?.[0]?.receipt?.sha256).toMatch(/^[0-9a-f]{64}$/)
+
+    // Local tool -> provenance='local_tool'.
+    const { bundle: localBundle } = makeScriptedBundle([
+      '<tool_call>{"name":"js.eval","arguments":{"code":"2+2"}}</tool_call>',
+      '4',
+    ])
+    const localReply = await askFlagship(localBundle, {
+      turns: [{ role: 'user', content: '2+2' }],
+      tokens: 128,
+      sampling: { temperature: 0, repetition_penalty: 1 },
+      tools: [
+        {
+          name: 'js.eval',
+          description: 'Eval',
+          parameters: { type: 'object', properties: { code: { type: 'string' } }, required: ['code'] },
+        },
+      ],
+      executeTool: async () => ({ result: { text: '4' } }),
+    })
+    expect(localReply.meta?.provenance).toBe('local_tool')
+
+    // Abstention -> provenance='abstained'.
+    const { bundle: abstainBundle } = makeScriptedBundle(["I don't have a tool to send emails."])
+    const abstainReply = await askFlagship(abstainBundle, {
+      turns: [{ role: 'user', content: 'Send an email' }],
+      tokens: 64,
+      sampling: { temperature: 0, repetition_penalty: 1 },
+    })
+    expect(abstainReply.meta?.provenance).toBe('abstained')
+
+    // Weights only -> provenance='weights_only'.
+    const { bundle: plainBundle } = makeScriptedBundle(['Paris is the capital of France.'])
+    const plainReply = await askFlagship(plainBundle, {
+      turns: [{ role: 'user', content: 'Capital of France?' }],
+      tokens: 64,
+      sampling: { temperature: 0, repetition_penalty: 1 },
+    })
+    expect(plainReply.meta?.provenance).toBe('weights_only')
+
+    // Repetition penalty MUST NOT penalize prompt tokens.
+    const tok = makeCharTokenizer()
+    const zId = tok.encode('Z')[0]!
+    const qId = tok.encode('Q')[0]!
+    const endId = tok.pieceId('<end>')!
+    const ansTail = tok.encode('<answer>')
+    let seenTail: number[] = []
+    let emittedOnce = false
+    const repBundle = {
+      manifest: { model: { max_position_embeddings: 256, vocab_size: 2048 } },
+      tok,
+      cpu: {
+        reset: () => {
+          seenTail = []
+          emittedOnce = false
+        },
+        step: (t: number) => {
+          seenTail.push(t)
+          const logits = new Float32Array(2048).fill(-100)
+          const ready =
+            seenTail.length >= ansTail.length &&
+            ansTail.every((x, i) => seenTail[seenTail.length - ansTail.length + i] === x)
+          if (ready && !emittedOnce) {
+            emittedOnce = true
+            // 'Z' is in the prompt! If prompt tokens were penalized by 2.0, Z (10/2=5) would lose to Q (8).
+            logits[zId] = 10
+            logits[qId] = 8
+            return logits
+          }
+          logits[endId] = 100
+          return logits
+        },
+      },
+      backend: 'cpu',
+    } as unknown as FlagshipBundle
+    const repReply = await askFlagship(repBundle, {
+      turns: [{ role: 'user', content: 'ZZZZZZ' }],
+      tokens: 8,
+      sampling: { temperature: 0, repetition_penalty: 2.0 },
+    })
+    expect(repReply.answer).toBe('Z')
   })
 })

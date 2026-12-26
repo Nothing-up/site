@@ -259,7 +259,7 @@ export function ChatSettingsDrawer({
                 ))}
               </div>
               <span className="consolesetline">
-                <Button className="consolbtn" onClick={resetSampling} title="the healthy four for Ned Kelly 100M: temperature 0.40, top-p 0.90, min-p 0.05, repeat 1.15" aria-label="reset sampling to the defaults">defaults</Button>
+                <Button className="consolbtn" onClick={resetSampling} title="the healthy four for Ned Kelly 100M: temperature 0.00, top-p 1.00, min-p 0.00, repeat 1.08" aria-label="reset sampling to the defaults">defaults</Button>
                 <span className="consolesetwhy">less temperature or more repeat reduces loops</span>
               </span>
             </div>

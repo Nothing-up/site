@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Check, Copy, Play, Share2 } from 'lucide-react';
 import {
   HARBOUR_BOUTS,
   NED_CORNER,
@@ -16,6 +17,7 @@ import { inline } from '@/lib/inline';
 import { leaderboardView, type FleetLeaderboardResponse } from '@/lib/fleetBoard';
 import { useApi } from '@/lib/useApi';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
+import LaunchCaptureBar from '@/components/LaunchCaptureBar';
 import '@/styles/harbour-bouts.css';
 import '@/styles/bout-chronicle.css';
 
@@ -55,6 +57,7 @@ function BoutChronicleInner({
   const [metaSecondary, setMetaSecondary] = useState(false);
   const [chosenVariantKey, setChosenVariantKey] = useState<string | null>(null);
   const [scoreFilter, setScoreFilter] = useState<ScorecardFilter>('all');
+  const [copiedCard, setCopiedCard] = useState(false);
 
   const board = useMemo(() => leaderboardView(api.data), [api.data]);
   const { variantsByModel, benchByKey, nedLiveScores } = useMemo(() => indexLeaderboardVariants(board), [board]);
@@ -234,6 +237,69 @@ function BoutChronicleInner({
           <span>
             Checkpoint: <strong>{NED_CORNER.checkpoint}</strong>
           </span>
+        </div>
+
+        {/* 1-Click Share & Copy Scorecard Strip */}
+        <div className="bc-share-strip" role="group" aria-label="Share this bout scorecard">
+          <button
+            type="button"
+            className="bc-share-btn primary"
+            onClick={() => {
+              const url = `https://nothingup.org/leaderboard/bouts/${bout.slug}`;
+              const lines = [
+                `Harbour Bout #${bout.boutNumber}: Ned Kelly 100M (${stats.scorecard} ${stats.result}) vs ${bout.opponentName}`,
+                `64.8 MB offline WebGPU Q4 · $131.68 direct RTX 5090 ($229.84 all-in)`,
+                ...allScorecardRows
+                  .filter((r) => r.isQueensberry)
+                  .map((p) => `- ${p.benchmark}: Ned ${p.ned} vs ${p.opp} (${p.delta})`),
+                `Receipts & live browser demo: ${url}`,
+              ].join('\n');
+              void navigator.clipboard?.writeText(lines).then(() => {
+                setCopiedCard(true);
+                setTimeout(() => setCopiedCard(false), 2200);
+              });
+            }}
+          >
+            {copiedCard ? <Check size={13} aria-hidden="true" /> : <Copy size={13} aria-hidden="true" />}
+            <span>{copiedCard ? 'Scorecard Copied' : 'Copy Scorecard'}</span>
+          </button>
+          <a
+            className="bc-share-btn"
+            href={`https://x.com/intent/tweet?text=${encodeURIComponent(
+              `Ned Kelly 100M (64.8 MB offline WebGPU, $132 RTX 5090) vs ${bout.opponentName}: ${stats.scorecard} Queensberry MCP ${stats.result}. Every receipt public:`,
+            )}&url=${encodeURIComponent(`https://nothingup.org/leaderboard/bouts/${bout.slug}`)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Share2 size={13} aria-hidden="true" />
+            <span>Share on X</span>
+          </a>
+          <a
+            className="bc-share-btn"
+            href={`https://bsky.app/intent/compose?text=${encodeURIComponent(
+              `Ned Kelly 100M (64.8 MB offline WebGPU, $132 RTX 5090) vs ${bout.opponentName}: ${stats.scorecard} Queensberry MCP ${stats.result}. Full receipts: https://nothingup.org/leaderboard/bouts/${bout.slug}`,
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Share2 size={13} aria-hidden="true" />
+            <span>Bluesky</span>
+          </a>
+          <a
+            className="bc-share-btn"
+            href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(
+              `https://nothingup.org/leaderboard/bouts/${bout.slug}`,
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Share2 size={13} aria-hidden="true" />
+            <span>LinkedIn</span>
+          </a>
+          <a className="bc-share-btn" href="/try">
+            <Play size={13} aria-hidden="true" />
+            <span>Try Ned Kelly Live →</span>
+          </a>
         </div>
       </section>
 
@@ -712,18 +778,23 @@ function BoutChronicleInner({
             leaderboard score is open for independent audit.
           </div>
           <div className="hb-stage-actions">
+            <a className="hb-btn primary" href="/try">
+              Try Ned Kelly Live →
+            </a>
             <a className="hb-btn" href="/factory/models/ned-kelly/testing">
               All 42 Receipts
             </a>
             <a className="hb-btn" href="/factory/models/ned-kelly/checkpoints">
               Checkpoints
             </a>
-            <a className="hb-btn primary" href="/partners/compute">
+            <a className="hb-btn" href="/partners/compute">
               Partner With Compute →
             </a>
           </div>
         </div>
       </section>
+
+      <LaunchCaptureBar compact source={`bout-${bout.slug}`} />
 
       {/* BOTTOM FIGHT BILL NAVIGATOR */}
       <nav className="bc-card-nav" aria-label={`Navigate all ${HARBOUR_BOUTS.length} Harbour Bouts`}>

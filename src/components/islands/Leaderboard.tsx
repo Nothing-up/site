@@ -22,6 +22,7 @@ import { PUBLIC_EDITION } from '@/lib/edition';
 import type { components } from '@/types/publicApi';
 import type { LeaderboardData, SmokingQwenData } from '@/lib/apiTypes';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
+import { Select } from '@/components/ui/select';
 
 interface LeaderboardTableRow {
   name?: string;
@@ -229,10 +230,10 @@ function Leaderboard({ band }: { band?: SizeBand }) {
         <summary><h2>Every ship <span className="note">every ship with chaining readings, its voyages averaged, by chaining lift</span></h2></summary>
         <div className="handtools" data-filters>
           <label className="note" htmlFor="lbclass">size</label>
-          <select className={selectCls('')} id="lbclass" value={want} onChange={(e) => setWant(e.target.value)}>
+          <Select className={selectCls('')} id="lbclass" value={want} onChange={(e) => setWant(e.target.value)}>
             <option value="">every size</option>
             {presets.map((p) => <option key={p} value={p}>{sizeName(p)}{nameOf(p) ? ` · ${nameOf(p)}` : ''}</option>)}
-          </select>
+          </Select>
           <span className="note" id="lbcount">{runs?.count || ''}</span>
         </div>
         <div className="scroll">

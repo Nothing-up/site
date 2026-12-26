@@ -10,7 +10,9 @@ import { api } from '@/lib/api';
 import { useApi } from '@/lib/useApi';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
 import { TabNav } from '@/components/TabNav';
+import { Select } from '@/components/ui/select';
 import { Tip } from '@/components/ui/tooltip';
+import { Drawer, DrawerBackdrop, DrawerClose, DrawerContent, DrawerTitle } from '@ui-sdk/react/drawer';
 import { libraryTabs } from '@/lib/libraryTabs';
 import { LibraryTrouble, withRetry } from './LibraryTrouble';
 import {
@@ -137,7 +139,6 @@ function LibraryRoom({ wingKey, roomKey, wingName, roomName, roomAbout, onRetry 
   const seq = useRef(0);
   const pushNext = useRef(false);
   const resultsRef = useRef<HTMLDivElement>(null);
-  const sheetRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     setF(fromAddress());
@@ -232,13 +233,6 @@ function LibraryRoom({ wingKey, roomKey, wingName, roomName, roomAbout, onRetry 
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
-
-  useEffect(() => {
-    const dialog = sheetRef.current;
-    if (!dialog) return;
-    if (sheet && !dialog.open) dialog.showModal();
-    else if (!sheet && dialog.open) dialog.close();
-  }, [sheet]);
 
   const commit = (change: () => void) => { pushNext.current = true; change(); };
   const toggle = (k: 'licence' | 'by' | 'land' | 'language' | 'source') => (v: string) => commit(() => {
@@ -441,13 +435,13 @@ function LibraryRoom({ wingKey, roomKey, wingName, roomName, roomAbout, onRetry 
               </button>
               <label className="lr-sortpick">
                 <span className="visually-hidden">Sort by</span>
-                <select value={f.sort} onChange={(e) => { const v = e.target.value as SortKey; commit(() => { setOffset(0); setF((x) => ({ ...x, sort: v })); }); }}>
+                <Select value={f.sort} aria-label="Sort by" onChange={(e) => { const v = e.target.value as SortKey; commit(() => { setOffset(0); setF((x) => ({ ...x, sort: v })); }); }}>
                   <option value="title">Title</option>
                   <option value="author">Author</option>
                   {showYear ? <option value="published">Year</option> : null}
                   <option value="source">Source</option>
                   <option value="size">Length</option>
-                </select>
+                </Select>
               </label>
             </div>
             <label className="lr-mobilesearch">
@@ -554,17 +548,20 @@ function LibraryRoom({ wingKey, roomKey, wingName, roomName, roomAbout, onRetry 
         </div>
       </div>
 
-      <dialog ref={sheetRef} className="lr-sheet" aria-label="Filters" onClose={() => setSheet(false)} onCancel={() => setSheet(false)} onClick={(e) => { if (e.target === e.currentTarget) setSheet(false); }}>
-        <div className="lr-sheet-head">
-          <b>Filters</b>
-          <button type="button" className="lr-sheet-close" aria-label="Close filters" onClick={() => setSheet(false)}>×</button>
-        </div>
-        <div className="lr-sheet-body">{filterFields}</div>
-        <div className="lr-sheet-foot">
-          <button type="button" className="lr-clear" onClick={clearAll}>Clear all</button>
-          <button type="button" className="lr-apply" onClick={() => setSheet(false)}>Show {total == null ? 'books' : `${num(total)} ${view === 'works' ? 'works' : 'books'}`}</button>
-        </div>
-      </dialog>
+      <Drawer open={sheet} onOpenChange={setSheet} side="bottom">
+        <DrawerBackdrop className="lr-sheet-backdrop" />
+        <DrawerContent className="lr-sheet" aria-label="Filters">
+          <div className="lr-sheet-head">
+            <DrawerTitle>Filters</DrawerTitle>
+            <DrawerClose className="lr-sheet-close" aria-label="Close filters">×</DrawerClose>
+          </div>
+          <div className="lr-sheet-body">{filterFields}</div>
+          <div className="lr-sheet-foot">
+            <button type="button" className="lr-clear" onClick={clearAll}>Clear all</button>
+            <DrawerClose className="lr-apply">Show {total == null ? 'books' : `${num(total)} ${view === 'works' ? 'works' : 'books'}`}</DrawerClose>
+          </div>
+        </DrawerContent>
+      </Drawer>
     </section>
   );
 }

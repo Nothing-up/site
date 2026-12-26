@@ -11,6 +11,7 @@ import {
   FLAGSHIP_SERVER, chatStream, connKey, loadConnection, localConnection, probeLocal, recentConnections, type Connection,
 } from '@/lib/providers';
 import { btnCls, cardCls, checkCls, confirmDialog, fieldCls, pillCls, selectCls } from '@/lib/ui';
+import { Select } from '@/components/ui/select';
 
 // ---------------------------------------------------------------- models and mock tools
 
@@ -310,9 +311,9 @@ export function TestBench() {
         <h2>Set up</h2>
         <label style={row}>
           <span className="s">Model</span>
-          <select className={selectCls()} value={model} onChange={(e) => setModel(e.target.value)} disabled={!models.length}>
+          <Select className={selectCls()} value={model} onChange={(e) => setModel(e.target.value)} disabled={!models.length} aria-label="Model">
             {models.map((c) => <option key={connKey(c)} value={connKey(c)}>{labelOf(c)}</option>)}
-          </select>
+          </Select>
           {checking ? <span className="s">Looking for the 100M on this computer…</span> : !models.length ? (
             <span className="s">
               No model to test. Start the 100M on this computer with{' '}
@@ -359,10 +360,10 @@ export function TestBench() {
         {cases.length ? (
           <label style={row}>
             <span className="s">Start from a saved case</span>
-            <select className={selectCls()} value="" onChange={(e) => { const c = cases.find((r) => r.id === e.target.value); if (c) setQ(c.question); }}>
+            <Select className={selectCls()} value="" onChange={(e) => { const c = cases.find((r) => r.id === e.target.value); if (c) setQ(c.question); }} aria-label="Start from a saved case">
               <option value="">Your saved cases ({cases.length})</option>
               {cases.map((c) => <option key={c.id} value={c.id}>{c.question.slice(0, 80)}</option>)}
-            </select>
+            </Select>
           </label>
         ) : null}
 
@@ -373,9 +374,9 @@ export function TestBench() {
           </label>
           <label style={row}>
             <span className="s">Thinking</span>
-            <select className={selectCls()} value={thinking ? 'on' : 'off'} onChange={(e) => setThinking(e.target.value === 'on')}>
+            <Select className={selectCls()} value={thinking ? 'on' : 'off'} onChange={(e) => setThinking(e.target.value === 'on')} aria-label="Thinking">
               <option value="on">On</option><option value="off">Off</option>
-            </select>
+            </Select>
           </label>
         </div>
       </aside>

@@ -3,6 +3,7 @@
 import { PAGE_TOOLS } from '@/lib/consoleAgent';
 import { savePrefs } from '@/lib/mcp';
 import { cardCls, checkCls, pillCls, selectCls, tableCls } from '@/lib/ui';
+import { Select } from '@/components/ui/select';
 import { useMcpServers } from './useMcp';
 
 const WHAT: Record<string, string> = {
@@ -48,11 +49,18 @@ export function SiteTab() {
         </div>
         <label className="mt" style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
           <span className="s">When a browser agent wants to change something</span>
-          <select className={selectCls()} value={prefs.siteChanges} disabled={!prefs.siteAgents} onChange={(e) => savePrefs({ siteChanges: e.target.value as 'ask' | 'allow' | 'refuse' })}>
+          <Select
+            className={selectCls()}
+            value={prefs.siteChanges}
+            disabled={!prefs.siteAgents}
+            onChange={(e) => savePrefs({ siteChanges: e.target.value as 'ask' | 'allow' | 'refuse' })}
+            aria-label="When a browser agent wants to change something"
+            data-agent-confirm="Change what browser agents may do on this site"
+          >
             <option value="ask">Ask me each time</option>
             <option value="allow">Allow it</option>
             <option value="refuse">Refuse</option>
-          </select>
+          </Select>
         </label>
         <p className="s mt">
           Controls the site marks as sensitive always ask, whatever this says. Your browser{' '}

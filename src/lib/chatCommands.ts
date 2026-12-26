@@ -14,6 +14,7 @@ export interface SlashCommandDef {
 export const SLASH_COMMANDS: readonly SlashCommandDef[] = [
   { command: '/tools', description: 'List every active browser tool and connected MCP server' },
   { command: '/mcp', description: 'Open the inline Tools & MCP server manager' },
+  { command: '/xray', description: 'Toggle the Glass Box live WebGPU & wire telemetry panel' },
   { command: '/new', aliases: ['/clear'], description: 'Start a fresh conversation' },
   { command: '/help', description: 'Show terminal commands and keyboard shortcuts' },
 ] as const;
@@ -30,6 +31,7 @@ export function matchingSlashCommands(draft: string): SlashCommandDef[] {
 export type ParsedSlashCommand =
   | { kind: 'tools' }
   | { kind: 'mcp' }
+  | { kind: 'xray' }
   | { kind: 'new' }
   | { kind: 'help' };
 
@@ -37,6 +39,7 @@ export function parseSlashCommand(input: string): ParsedSlashCommand | null {
   const cmd = input.trim().toLowerCase();
   if (cmd === '/tools') return { kind: 'tools' };
   if (cmd === '/mcp') return { kind: 'mcp' };
+  if (cmd === '/xray') return { kind: 'xray' };
   if (cmd === '/new' || cmd === '/clear') return { kind: 'new' };
   if (cmd === '/help') return { kind: 'help' };
   return null;
@@ -95,6 +98,7 @@ export function buildHelpMarkdown(): string {
     '### Ned Kelly 100M Console Commands',
     '- `/tools` — inspect every active browser tool and connected MCP server',
     '- `/mcp` — open the inline MCP server toggle tray',
+    '- `/xray` — toggle the Glass Box live WebGPU & wire telemetry panel',
     '- `/new` or `/clear` — start a fresh conversation',
     '- `/help` — show this reference',
     '',
@@ -120,6 +124,44 @@ export function formatThreadMarkdown(says: readonly Say[], title?: string): stri
       out.push('');
     }
     if (s.text) out.push(s.text.trim(), '');
+  }
+  return out.join('\n').trim() + '\n';
+}
+
+const PROVENANCE_LABEL: Record<string, string> = {
+  tool: 'Verified by live MCP receipt',
+  local_tool: 'Verified offline on your device',
+  abstained: 'Abstained cleanly · 0 tools invoked',
+  weights_only: '103M weights only · unverified',
+};
+
+/** Format a single assistant reply as a crisp, shareable Markdown receipt trace. */
+export function formatVerifiedReceiptMarkdown(say: Say, question?: string): string {
+  const out: string[] = ['### Ned Kelly 100M — Verified Receipt', ''];
+  if (question?.trim()) {
+    out.push(`**Question:** ${question.trim()}`, '');
+  }
+  const calls = say.meta?.tool_calls ?? [];
+  if (calls.length > 0) {
+    out.push('**Tool Receipts:**');
+    for (const tc of calls) {
+      const args = JSON.stringify(tc.arguments ?? {});
+      const latency = tc.receipt?.duration_ms != null ? `${tc.receipt.duration_ms}ms` : '—';
+      const sha = tc.receipt?.sha256 ? `\`${tc.receipt.sha256.slice(0, 12)}\`` : '—';
+      out.push(`- \`${tc.name}\`(${args}) · ${latency} · sha256 ${sha}`);
+    }
+    out.push('');
+  }
+  if (say.text?.trim()) {
+    out.push(`**Answer:** ${say.text.trim()}`, '');
+  }
+  const metaParts: string[] = [];
+  if (say.meta?.provenance) metaParts.push(PROVENANCE_LABEL[say.meta.provenance] || say.meta.provenance);
+  if (say.meta?.backend) metaParts.push(say.meta.backend === 'webgpu' ? 'WebGPU' : 'CPU');
+  if (say.meta?.tok_s != null) metaParts.push(`${say.meta.tok_s} tok/s`);
+  if (say.meta?.grammar_locked) metaParts.push('grammar-locked');
+  if (metaParts.length > 0) {
+    out.push(`*${metaParts.join(' · ')}*`);
   }
   return out.join('\n').trim() + '\n';
 }

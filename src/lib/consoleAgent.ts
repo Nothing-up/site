@@ -6,8 +6,10 @@
 // marked data-agent-confirm (auto-approving acting tools, the confirm question's agreeing button) waits for the person,
 // asked through the site's one confirm question (lib/ask.ts). A browser with WebMCP gets the same three tools.
 import { agentTools, createAgent, registerTools } from '@ui-sdk/react/agent';
+import { createHistory } from '@ui-sdk/react/history';
 import type { ToolSchema } from './providers';
 import { ask } from './ask';
+import { notify } from './toast';
 import { MCP_EVENT, loadPrefs } from './mcp/store';
 
 let unregister: (() => void) | null = null;
@@ -16,11 +18,11 @@ function syncBrowserAgents(b: Bridge): void {
   const on = loadPrefs().siteAgents;
   if (on && !unregister) {
     unregister = registerTools(b, {
-      allow: (step) => {
+      allow: (step, { signal }) => {
         const how = loadPrefs().siteChanges;
         if (how === 'refuse') return false;
         if (how === 'allow' || step.confirm) return true;
-        return ask({ title: 'Let a browser agent do this?', body: `${step.action} on ${step.ref}`, ok: 'Allow it', cancel: 'Refuse' });
+        return ask({ title: 'Let a browser agent do this?', body: `${step.action} on ${step.ref}`, ok: 'Allow it', cancel: 'Refuse' }, { signal });
       },
     });
   } else if (!on && unregister) {
@@ -30,7 +32,9 @@ function syncBrowserAgents(b: Bridge): void {
 }
 
 type Bridge = ReturnType<typeof createAgent>;
+type History = ReturnType<typeof createHistory>;
 let bridge: Bridge | null = null;
+let history: History | null = null;
 
 /** The one bridge for this page, created on first use in the browser. */
 export function pageAgent(): Bridge | null {
@@ -39,17 +43,31 @@ export function pageAgent(): Bridge | null {
     bridge = createAgent({
       allow: (step, { signal }) => {
         if (!step.confirm) return true;
-        // a stopped answer (or the bridge's own five-minute wait) takes the question down with it
-        signal.addEventListener('abort', () => ask.controller.close(), { once: true });
-        return ask({ title: 'Let the model do this?', body: step.confirm, ok: 'Allow it', cancel: 'Refuse' });
+        // beta.25+: confirm(..., { signal }) withdraws the question automatically when the turn stops
+        return ask({ title: 'Let the model do this?', body: step.confirm, ok: 'Allow it', cancel: 'Refuse' }, { signal });
       },
     });
+    history = createHistory(bridge);
     // WebMCP: the same three tools for an AI agent in the browser, as Settings › MCP › This site says. A step the page
     // marks for a person is asked by the bridge's own allow above; this one is the setting for everything else.
     syncBrowserAgents(bridge);
     window.addEventListener(MCP_EVENT, () => { if (bridge) syncBrowserAgents(bridge); });
   }
   return bridge;
+}
+
+/** Recorded history of page control changes (people, app, and agents) for reverting agent edits. */
+export function agentHistory(): History | null {
+  pageAgent();
+  return history;
+}
+
+/** Revert changes made by the page agent, leaving subsequent human edits intact. */
+export async function undoAgentChanges(): Promise<boolean> {
+  const h = agentHistory();
+  if (!h) return false;
+  const remaining = await h.undoSource('agent');
+  return remaining.length === 0;
 }
 
 const PREFIX = 'page.';
@@ -76,8 +94,21 @@ export async function runPageTool(name: string, args: unknown, signal?: AbortSig
     if (tool === 'query') return { result: { found: await agent.query(input as Parameters<Bridge['query']>[0]) } };
     if (tool === 'act') {
       // act takes its steps and nothing else; the answer's stop button aborts a step still waiting on the person
+      const before = history ? history.entries().length : 0;
       const steps = (input.steps ?? []) as Parameters<Bridge['act']>[0]['steps'];
       const out = await agent.act({ steps }, { signal });
+      const after = history ? history.entries().length : 0;
+      if (out.ok && after > before) {
+        const count = after - before;
+        notify(`Agent updated ${count} control${count === 1 ? '' : 's'}`, {
+          id: 'agent-page-act',
+          duration: 6000,
+          action: {
+            label: 'Undo',
+            onAction: () => { void undoAgentChanges(); },
+          },
+        });
+      }
       return { result: out as unknown as Record<string, unknown> };
     }
     return { result: { error: `no page tool named ${name}` } };

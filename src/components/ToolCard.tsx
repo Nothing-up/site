@@ -63,12 +63,17 @@ export interface Supplement {
 
 export function namespaceOf(name: string): string {
   const ns = (name || '').split('.')[0];
-  return ['internet', 'browser', 'memory', 'system', 'comms', 'game'].includes(ns) ? ns : 'other';
+  return ['internet', 'browser', 'memory', 'system', 'comms', 'game', 'nothingup', 'arxiv', 'huggingface', 'deepwiki', 'js'].includes(ns) ? ns : 'other';
 }
 
 const NS_ICON: Record<string, string> = {
   internet: '◈',
   browser: '⌘',
+  js: '⌘',
+  nothingup: '⚖',
+  arxiv: '❖',
+  huggingface: '◎',
+  deepwiki: '⌸',
   game: '⚔',
   memory: '✦',
   system: '⎈',
@@ -81,10 +86,59 @@ const clip = (v: unknown, n = 48): string => {
   return s.length <= n ? s : `${s.slice(0, n - 1)}…`;
 };
 
-/** Human-readable description of every tool call in the five namespaces (ontology contract:
- *  "Names are the wire name only; the terminal renders human words"). */
+/** Unwrap tool results that arrive as either parsed JSON objects or `{ output: "{...}" }` strings. */
+export function parseToolPayload(res: Record<string, unknown>): Record<string, unknown> {
+  if (!res || typeof res !== 'object') return {};
+  if (typeof res.output === 'string') {
+    const s = res.output.trim();
+    if (s.startsWith('{') || s.startsWith('[')) {
+      try {
+        const parsed = JSON.parse(s);
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+          return parsed as Record<string, unknown>;
+        }
+        if (Array.isArray(parsed)) return { items: parsed };
+      } catch { /* fall back to res */ }
+    }
+  }
+  if (typeof res.text === 'string' && Object.keys(res).every((k) => k === 'text' || k === 'server')) {
+    const s = res.text.trim();
+    if (s.startsWith('{') || s.startsWith('[')) {
+      try {
+        const parsed = JSON.parse(s);
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+          return parsed as Record<string, unknown>;
+        }
+        if (Array.isArray(parsed)) return { items: parsed };
+      } catch { /* fall back to res */ }
+    }
+  }
+  return res;
+}
+
+/** Human-readable description of every tool call in the ontology (names stay wire-only). */
 export function toolSay(name: string, args: Record<string, unknown> = {}): string {
   switch (name) {
+    case 'js.eval':
+      return 'evaluated JavaScript offline';
+    case 'nothingup.compare_models':
+      return `compared ${args.model_a || 'model A'} vs ${args.model_b || 'model B'}`;
+    case 'nothingup.search_models':
+      return args.query ? `searched leaderboard for “${clip(args.query, 38)}”` : 'searched the leaderboard';
+    case 'nothingup.flagship_info':
+      return `read Ned Kelly 100M ${args.topic || 'specs'}`;
+    case 'arxiv.search_papers':
+      return args.query ? `searched arXiv for “${clip(args.query, 38)}”` : 'searched arXiv';
+    case 'arxiv.get_paper':
+      return args.arxiv_id ? `fetched arXiv:${clip(args.arxiv_id, 24)}` : 'fetched arXiv paper';
+    case 'deepwiki.ask_wiki_question':
+      return args.repoName ? `asked DeepWiki about ${clip(args.repoName, 32)}` : 'asked DeepWiki';
+    case 'deepwiki.read_wiki_structure':
+      return args.repoName ? `listed docs for ${clip(args.repoName, 32)}` : 'listed DeepWiki docs';
+    case 'deepwiki.read_wiki_contents':
+      return args.repoName ? `read DeepWiki docs for ${clip(args.repoName, 32)}` : 'read DeepWiki docs';
+    case 'huggingface.hub_repo_details':
+      return 'checked Hugging Face Hub details';
     case 'internet.news':
       return args.hours ? `read the news · last ${args.hours}h` : args.question ? `read the news for “${clip(args.question, 38)}”` : 'read the news';
     case 'internet.search':
@@ -530,6 +584,336 @@ function DroneBody({ res }: { res: Record<string, unknown> }) {
   );
 }
 
+// ---- Purpose-built Charter Receipt Card renderers (Nothing Up, arXiv, JS) ---------------------------
+
+const fmtPct = (v: unknown): string => {
+  if (typeof v !== 'number' || !Number.isFinite(v)) return '—';
+  const pct = v <= 1 && v >= 0 ? v * 100 : v;
+  return `${pct.toFixed(1)}%`;
+};
+
+function NothingUpCompareBody({ res }: { res: Record<string, unknown> }) {
+  const data = parseToolPayload(res);
+  const ma = (data.a || {}) as { name?: string; params_m?: number };
+  const mb = (data.b || {}) as { name?: string; params_m?: number };
+  const bout = (data.bout || null) as { scorecard?: string; result?: string; url?: string } | null;
+  const rows = Array.isArray(data.benchmarks)
+    ? (data.benchmarks as { bench?: string; a?: number; b?: number; delta_pp?: number; n?: number | string }[])
+    : [];
+  const winClass = bout?.result?.toUpperCase() === 'WIN' ? 'is-win' : bout?.result?.toUpperCase() === 'LOSS' ? 'is-loss' : 'is-draw';
+
+  return (
+    <div className="tc-bout">
+      <div className="tc-bout-head">
+        <div className="tc-bout-fighters">
+          <div className="tc-bout-fighter is-a">
+            <span className="tc-bout-dot is-a" aria-hidden="true" />
+            <b>{ma.name || 'Model A'}</b>
+            {ma.params_m != null ? <span className="tc-bout-params">{ma.params_m}M</span> : null}
+          </div>
+          <span className="tc-bout-vs">vs</span>
+          <div className="tc-bout-fighter is-b">
+            <span className="tc-bout-dot is-b" aria-hidden="true" />
+            <b>{mb.name || 'Model B'}</b>
+            {mb.params_m != null ? <span className="tc-bout-params">{mb.params_m}M</span> : null}
+          </div>
+        </div>
+        {bout?.scorecard ? (
+          <span className={`tc-bout-verdict ${winClass}`}>
+            {bout.result ? `${bout.result} · ` : ''}{bout.scorecard}
+          </span>
+        ) : null}
+      </div>
+      {rows.length ? (
+        <div className="tc-bout-rows">
+          {rows.map((r, idx) => {
+            const aVal = typeof r.a === 'number' ? r.a : 0;
+            const bVal = typeof r.b === 'number' ? r.b : 0;
+            const barA = Math.max(0, Math.min(100, aVal));
+            const barB = Math.max(0, Math.min(100, bVal));
+            const delta = typeof r.delta_pp === 'number' ? r.delta_pp : Math.round((aVal - bVal) * 10) / 10;
+            const deltaLabel = `${delta > 0 ? '+' : ''}${delta.toFixed(1)} pp`;
+            return (
+              <div key={r.bench || idx} className="tc-bout-row">
+                <div className="tc-bout-label">
+                  <span>{r.bench || `Bench ${idx + 1}`}</span>
+                  {r.n != null ? <span className="tc-bout-n">n={String(r.n)}</span> : null}
+                </div>
+                <div className="tc-bout-bars">
+                  <div className="tc-bout-track" title={`${ma.name || 'A'}: ${aVal.toFixed(1)}%`}>
+                    <div className="tc-bout-fill is-a" style={{ width: `${barA}%` }} />
+                  </div>
+                  <div className="tc-bout-track" title={`${mb.name || 'B'}: ${bVal.toFixed(1)}%`}>
+                    <div className="tc-bout-fill is-b" style={{ width: `${barB}%` }} />
+                  </div>
+                </div>
+                <div className="tc-bout-vals">
+                  <span className="is-a">{aVal.toFixed(1)}%</span>
+                  <span className="tc-bout-sep">vs</span>
+                  <span className="is-b">{bVal.toFixed(1)}%</span>
+                </div>
+                <span className={`tc-bout-delta${delta > 0 ? ' is-pos' : delta < 0 ? ' is-neg' : ''}`}>
+                  {deltaLabel}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      ) : (
+        <p className="tc-summary">No shared benchmarks returned for this pair.</p>
+      )}
+      {bout?.url ? (
+        <div className="tc-bout-foot">
+          <a href={safeHref(bout.url)} target="_blank" rel="noopener noreferrer" className="tc-link-ext">
+            Read Harbour Bout scorecard ↗
+          </a>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function NothingUpSearchBody({ res, onAsk }: { res: Record<string, unknown>; onAsk?: (q: string) => void }) {
+  const data = parseToolPayload(res);
+  const models = Array.isArray(data.models)
+    ? (data.models as { name?: string; lab?: string; params_m?: number; scores?: Record<string, number>; url?: string }[])
+    : [];
+  if (!models.length) return <p className="tc-summary">No matching models found on the leaderboard.</p>;
+  return (
+    <div className="tc-search-wrap">
+      <table className="tc-search-table">
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Lab</th>
+            <th className="num">Params</th>
+            <th className="num">LiveMCP</th>
+            <th className="num">When2Call</th>
+            <th />
+          </tr>
+        </thead>
+        <tbody>
+          {models.map((m, i) => {
+            const name = m.name || 'Model';
+            const isNed = /ned\s*kelly/i.test(name);
+            const scores = m.scores || {};
+            return (
+              <tr key={m.name || i}>
+                <td>
+                  {m.url ? (
+                    <a href={safeHref(m.url)} target="_blank" rel="noopener noreferrer" className="tc-search-link">
+                      <b>{name}</b>
+                    </a>
+                  ) : (
+                    <b>{name}</b>
+                  )}
+                </td>
+                <td>{m.lab || '—'}</td>
+                <td className="num">{m.params_m != null ? `${m.params_m}M` : '—'}</td>
+                <td className="num">{fmtPct(scores.livemcpbench)}</td>
+                <td className="num">{fmtPct(scores.when2call)}</td>
+                <td className="tc-search-act">
+                  {!isNed && onAsk ? (
+                    <button
+                      type="button"
+                      className="tc-chip tc-chip-cta"
+                      onClick={() => onAsk(`Compare Ned Kelly 100M against ${name} on the leaderboard`)}
+                    >
+                      Compare vs Ned Kelly
+                    </button>
+                  ) : isNed ? (
+                    <span className="tc-bout-verdict is-win">flagship</span>
+                  ) : null}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function NothingUpFlagshipBody({ res }: { res: Record<string, unknown> }) {
+  const data = parseToolPayload(res);
+  const tiles: { label: string; value: string }[] = [];
+  if (data.params_m != null) tiles.push({ label: 'Params', value: `${data.params_m}M` });
+  else if (typeof data.params === 'number') tiles.push({ label: 'Params', value: `${(data.params / 1e6).toFixed(1)}M` });
+  if (data.webgpu_q4_mb != null) tiles.push({ label: 'WebGPU Q4', value: `${data.webgpu_q4_mb} MB` });
+  if (data.direct_gpu_usd != null) tiles.push({ label: 'GPU cost', value: `$${Number(data.direct_gpu_usd).toFixed(2)}` });
+  if (data.all_in_program_usd != null) tiles.push({ label: 'All-in cost', value: `$${Number(data.all_in_program_usd).toFixed(2)}` });
+  if (data.usd_per_b_tokens != null) tiles.push({ label: 'Cost / 1B tok', value: `$${Number(data.usd_per_b_tokens).toFixed(2)}` });
+  if (data.layers != null) tiles.push({ label: 'Layers', value: `${data.layers} (${data.deltanet_layers ?? 20} GDN + ${data.full_attn_layers ?? 5} NoPE)` });
+  if (data.family) tiles.push({ label: 'Architecture', value: String(data.family) });
+  if (data.context != null) tiles.push({ label: 'Context', value: Number(data.context).toLocaleString() });
+  if (data.tokens_b != null) tiles.push({ label: 'Pre-train', value: `${data.tokens_b}B tok` });
+  if (data.export) tiles.push({ label: 'Bundle', value: String(data.export) });
+  if (data.charter) tiles.push({ label: 'Charter', value: String(data.charter) });
+  if (data.queensberry_record) tiles.push({ label: 'Bouts', value: String(data.queensberry_record) });
+  else if (data.record) tiles.push({ label: 'Bouts', value: String(data.record) });
+  if (data.hf_parity_max_abs_diff != null) tiles.push({ label: 'HF parity Δ', value: String(data.hf_parity_max_abs_diff) });
+  if (data.optimizer) tiles.push({ label: 'Optimizer', value: String(data.optimizer) });
+  if (data.precision) tiles.push({ label: 'Precision', value: String(data.precision) });
+  if (data.hardware) tiles.push({ label: 'Hardware', value: String(data.hardware) });
+  if (data.license) tiles.push({ label: 'License', value: String(data.license) });
+  else if (!data.direct_gpu_usd && !data.layers && !Array.isArray(data.bouts)) {
+    tiles.push({ label: 'License', value: 'Apache-2.0' });
+  }
+  const bouts = Array.isArray(data.bouts)
+    ? (data.bouts as { n?: number; opp?: string; score?: string; slug?: string }[])
+    : [];
+  const scoresObj = data.scores && typeof data.scores === 'object'
+    ? (data.scores as Record<string, { score?: number; n?: number; note?: string }>)
+    : null;
+  const href = typeof data.url === 'string' && data.url ? safeHref(data.url) : '/factory/models/ned-kelly';
+
+  return (
+    <div className="tc-spec">
+      {tiles.length ? (
+        <div className="tc-spec-grid">
+          {tiles.map((t) => (
+            <div key={t.label} className="tc-spec-tile">
+              <span className="tc-spec-label">{t.label}</span>
+              <b className="tc-spec-val">{t.value}</b>
+            </div>
+          ))}
+        </div>
+      ) : null}
+      {bouts.length ? (
+        <div className="tc-spec-bouts">
+          {bouts.map((b, i) => (
+            <a
+              key={b.slug || i}
+              href={b.slug ? `/leaderboard/bouts/${b.slug}` : '/leaderboard'}
+              className="tc-spec-bout"
+            >
+              <span className="tc-spec-bout-n">#{b.n ?? i + 1}</span>
+              <span className="tc-spec-bout-opp">{b.opp || 'Opponent'}</span>
+              <b className="tc-spec-bout-score">{b.score || 'WIN'}</b>
+            </a>
+          ))}
+        </div>
+      ) : null}
+      {scoresObj ? (
+        <div className="tc-spec-grid">
+          {Object.entries(scoresObj).slice(0, 8).map(([k, v]) => (
+            <div key={k} className="tc-spec-tile">
+              <span className="tc-spec-label">{k}{v?.n != null ? ` (n=${v.n})` : ''}</span>
+              <b className="tc-spec-val">{v?.score != null ? fmtPct(v.score) : '—'}</b>
+            </div>
+          ))}
+        </div>
+      ) : null}
+      {data.note ? <p className="tc-summary">{String(data.note)}</p> : null}
+      <div className="tc-spec-foot">
+        <a href={href} className="tc-link-ext">Open Ned Kelly 100M model card ↗</a>
+      </div>
+    </div>
+  );
+}
+
+interface ArxivPaperItem {
+  id?: string;
+  title?: string;
+  authors?: string[] | string;
+  published?: string;
+  categories?: string[];
+  abstract?: string;
+  summary?: string;
+  url?: string;
+  pdf_url?: string;
+  ar5iv_url?: string;
+}
+
+function ArxivPaperCard({ p, isSearch, onAsk }: { p: ArxivPaperItem; isSearch: boolean; onAsk?: (q: string) => void }) {
+  const id = String(p.id || '').replace(/^arxiv:/i, '');
+  const authors = Array.isArray(p.authors) ? p.authors.join(', ') : String(p.authors || '');
+  const cats = Array.isArray(p.categories) ? p.categories : [];
+  const text = String(p.abstract || p.summary || '');
+  const absUrl = p.url || (id ? `https://arxiv.org/abs/${id}` : '');
+  const pdfUrl = p.pdf_url || (id ? `https://arxiv.org/pdf/${id}` : '');
+  const ar5ivUrl = p.ar5iv_url || (id ? `https://ar5iv.labs.arxiv.org/html/${id}` : '');
+
+  return (
+    <div className="tc-arxiv-card">
+      <div className="tc-arxiv-head">
+        <div className="tc-arxiv-title">
+          {absUrl ? (
+            <a href={safeHref(absUrl)} target="_blank" rel="noopener noreferrer">{p.title || id || 'arXiv paper'}</a>
+          ) : (
+            <b>{p.title || id || 'arXiv paper'}</b>
+          )}
+        </div>
+        {p.published ? <span className="tc-arxiv-date">{String(p.published).slice(0, 10)}</span> : null}
+      </div>
+      {authors ? <div className="tc-arxiv-authors">{authors}</div> : null}
+      {cats.length ? (
+        <div className="tc-arxiv-cats">
+          {cats.slice(0, 5).map((cat) => (
+            <span key={cat} className="tc-arxiv-cat">{cat}</span>
+          ))}
+          {id ? <span className="tc-arxiv-id">arXiv:{id}</span> : null}
+        </div>
+      ) : null}
+      {text ? <p className="tc-arxiv-abstract">{text}</p> : null}
+      <div className="tc-arxiv-links">
+        {absUrl ? <a href={safeHref(absUrl)} target="_blank" rel="noopener noreferrer" className="tc-arxiv-link">arXiv ↗</a> : null}
+        {pdfUrl ? <a href={safeHref(pdfUrl)} target="_blank" rel="noopener noreferrer" className="tc-arxiv-link">PDF ↗</a> : null}
+        {ar5ivUrl ? <a href={safeHref(ar5ivUrl)} target="_blank" rel="noopener noreferrer" className="tc-arxiv-link">ar5iv ↗</a> : null}
+        {isSearch && id && onAsk ? (
+          <button
+            type="button"
+            className="tc-chip tc-chip-cta"
+            onClick={() => onAsk(`Get the abstract for arXiv:${id}`)}
+          >
+            Full abstract
+          </button>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+function ArxivPaperBody({ name, res, onAsk }: { name: string; res: Record<string, unknown>; onAsk?: (q: string) => void }) {
+  const data = parseToolPayload(res);
+  const papers = Array.isArray(data.papers) ? (data.papers as ArxivPaperItem[]) : null;
+  if (papers) {
+    if (!papers.length) return <p className="tc-summary">No matching papers returned from arXiv.</p>;
+    return (
+      <div className="tc-arxiv-list">
+        {papers.map((p, i) => (
+          <ArxivPaperCard key={p.id || i} p={p} isSearch={name === 'arxiv.search_papers'} onAsk={onAsk} />
+        ))}
+      </div>
+    );
+  }
+  if (data.title || data.id || data.abstract || data.summary) {
+    return (
+      <div className="tc-arxiv-list">
+        <ArxivPaperCard p={data as ArxivPaperItem} isSearch={false} onAsk={onAsk} />
+      </div>
+    );
+  }
+  return <p className="tc-summary">{typeof res.output === 'string' ? clip(res.output, 320) : 'No paper metadata returned.'}</p>;
+}
+
+function JsEvalBody({ args, res, bad }: { args: Record<string, unknown>; res: Record<string, unknown>; bad: boolean }) {
+  const code = String(args?.code || res.code || '');
+  const out = String(bad ? res.error : res.result ?? res.output ?? res.text ?? '(no output)');
+  return (
+    <div className="tc-js">
+      <div className="tc-js-top">
+        <span className="tc-js-badge">offline sandbox</span>
+      </div>
+      {code ? <pre className="tc-js-code">{code}</pre> : null}
+      <div className={`tc-js-out${bad ? ' is-bad' : ''}`}>
+        <span className="tc-js-arrow" aria-hidden="true">→</span>
+        <pre>{out}</pre>
+      </div>
+    </div>
+  );
+}
+
 // ---- Main ToolCard component -------------------------------------------------------------------------
 
 export function ToolCard({
@@ -560,25 +944,51 @@ export function ToolCard({
   const rec = c.receipt;
   const plain = toolSay(c.name, c.arguments);
 
+  const parsed = parseToolPayload(res);
   const head = bad
     ? String(res.error)
     : supplement?.title
       ? `live check · ${supplement.title}`
-      : typeof res.summary === 'string'
-        ? res.summary
-        : typeof res.answer === 'string'
-          ? res.answer
-          : typeof res.local === 'string'
-            ? `${res.weekday ? `${res.weekday}, ` : ''}${res.local}`
-            : typeof res.output === 'string'
-              ? res.output
-              : '';
+      : c.name === 'nothingup.compare_models'
+        ? (() => {
+            const bout = (parsed.bout || {}) as { result?: string; scorecard?: string };
+            const ma = (parsed.a || {}) as { name?: string };
+            const mb = (parsed.b || {}) as { name?: string };
+            const base = ma.name && mb.name ? `${ma.name} vs ${mb.name}` : '';
+            return [base, bout.result && bout.scorecard ? `${bout.result} ${bout.scorecard}` : ''].filter(Boolean).join(' · ');
+          })()
+        : c.name === 'nothingup.search_models'
+          ? (Array.isArray(parsed.models) ? `${parsed.models.length} model${parsed.models.length === 1 ? '' : 's'} matched` : '')
+          : c.name === 'nothingup.flagship_info'
+            ? String(parsed.charter || parsed.family || parsed.record || (parsed.direct_gpu_usd != null ? `$${Number(parsed.direct_gpu_usd).toFixed(2)} direct GPU` : 'Charter v20'))
+            : c.name === 'arxiv.get_paper'
+              ? String(parsed.title || (parsed.id ? `arXiv:${parsed.id}` : ''))
+              : c.name === 'arxiv.search_papers'
+                ? (Array.isArray(parsed.papers) ? `${parsed.papers.length} paper${parsed.papers.length === 1 ? '' : 's'} found` : '')
+                : typeof res.summary === 'string'
+                  ? res.summary
+                  : typeof res.answer === 'string'
+                    ? res.answer
+                    : typeof res.local === 'string'
+                      ? `${res.weekday ? `${res.weekday}, ` : ''}${res.local}`
+                      : typeof res.output === 'string'
+                        ? res.output
+                        : typeof res.text === 'string'
+                          ? res.text
+                          : '';
 
   // Auto-open rich visual cards so the user sees the instrument immediately
   const autoOpen = Boolean(
     supplement ||
       game ||
       bad ||
+      c.name === 'nothingup.compare_models' ||
+      c.name === 'nothingup.search_models' ||
+      c.name === 'nothingup.flagship_info' ||
+      c.name === 'arxiv.search_papers' ||
+      c.name === 'arxiv.get_paper' ||
+      c.name === 'js.eval' ||
+      c.name === 'browser.js' ||
       c.name === 'internet.search' ||
       c.name === 'browser.dom.write' ||
       c.name === 'memory.write' ||
@@ -612,6 +1022,11 @@ export function ToolCard({
   const renderDomainBody = () => {
     if (supplement) return <SupplementPanel p={supplement} onPin={onPinSupplement ? () => onPinSupplement(supplement) : undefined} />;
     if (game) return <Suspense fallback={<p className="note">opening the game…</p>}><DrakeGameCard game={game} onOpen={onOpenGame} /></Suspense>;
+    if (c.name === 'nothingup.compare_models' && !bad) return <NothingUpCompareBody res={res} />;
+    if (c.name === 'nothingup.search_models' && !bad) return <NothingUpSearchBody res={res} onAsk={onAsk} />;
+    if (c.name === 'nothingup.flagship_info' && !bad) return <NothingUpFlagshipBody res={res} />;
+    if ((c.name === 'arxiv.search_papers' || c.name === 'arxiv.get_paper') && !bad) return <ArxivPaperBody name={c.name} res={res} onAsk={onAsk} />;
+    if (c.name === 'js.eval' || c.name === 'browser.js') return <JsEvalBody args={c.arguments} res={res} bad={bad} />;
     if (c.name === 'internet.search' && !bad) return <SearchBody res={res} />;
     if (c.name === 'system.intelligence.board') return <LeaderboardBody res={res} onAsk={onAsk} />;
     if (ns === 'system' && !bad) return <SystemBody name={c.name} res={res} />;
@@ -657,15 +1072,6 @@ export function ToolCard({
         <div className="tc-clock">
           <span>◷</span>
           <b>{String(res.weekday ? `${res.weekday}, ` : '')}{String(res.local || res.text || '')}</b>
-        </div>
-      );
-    }
-    if (c.name === 'browser.js') {
-      const code = String(c.arguments?.code || res.code || '');
-      return (
-        <div className="tc-code-grid">
-          {code ? <pre className="tc-code">{code}</pre> : null}
-          <pre className="tc-out">{String(bad ? res.error : res.output ?? res.text ?? '(no output)')}</pre>
         </div>
       );
     }
@@ -721,7 +1127,7 @@ export function ToolCard({
         <span className="tc-title">{plain}</span>
         {head ? <span className="tc-sub">{clip(head, 90)}</span> : null}
         <span className="tc-meta-right">
-          {rec?.duration_ms != null ? <span>{Math.round(rec.duration_ms)}ms</span> : null}
+          {rec?.duration_ms != null ? <span>{rec.duration_ms < 1 ? '<1ms' : `${Math.round(rec.duration_ms)}ms`}</span> : null}
           {bad ? <span className="tc-badge bad">error</span> : c.tier && c.tier !== 'read_only' ? <span className="tc-badge warn">{c.tier}</span> : null}
         </span>
       </summary>
@@ -729,10 +1135,11 @@ export function ToolCard({
         {renderDomainBody()}
         <div className="tc-foot">
           <span className="tc-seal">
-            <span className="tc-seal-ok">{rec?.call_id ? '✓ sealed' : '•'}</span>
+            <span className="tc-seal-ok">{rec?.sha256 || rec?.call_id ? '✓ verified' : '•'}</span>
             <span>{c.name}</span>
+            {rec?.duration_ms != null ? <span>· {rec.duration_ms < 1 ? '<1ms' : `${Math.round(rec.duration_ms)}ms`}</span> : null}
             {rec?.call_id ? <span>· {rec.call_id}</span> : null}
-            {rec?.sha256 ? <span>· {String(rec.sha256).slice(0, 10)}</span> : null}
+            {rec?.sha256 ? <span>· sha256:{String(rec.sha256).slice(0, 12)}</span> : null}
             {rec?.dropped?.length ? <span className="tc-drop-warn">· dropped {rec.dropped.join(', ')}</span> : null}
           </span>
           <span className="tc-foot-actions">

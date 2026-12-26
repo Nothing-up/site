@@ -186,12 +186,12 @@ main .langcards a.cardface { color: inherit; text-decoration: none; }
 .pubpill:hover { color: var(--text); border-color: var(--brass-dim); }
 .pubpill.active { color: var(--accent); border-color: var(--brass); background: color-mix(in srgb, var(--brass) 10%, var(--bg)); }
 .pubpill:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.pubsort select {
+.pubsort :is(select, [data-slot="select-trigger"]) {
   min-height: 36px; padding: 0 28px 0 10px;
   background: var(--bg); border: 1px solid var(--line); border-radius: 2px;
   color: var(--text); font: inherit; font-size: var(--fs-sm); cursor: pointer;
 }
-.pubsort select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.pubsort :is(select, [data-slot="select-trigger"]):focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .pubchips { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; padding-top: 8px; border-top: 1px solid var(--line); }
 .pubchip {
   display: inline-flex; align-items: center; gap: 6px;
@@ -245,7 +245,7 @@ main .langcards a.cardface { color: inherit; text-decoration: none; }
 /* Mobile ergonomics & >=44px touch targets */
 @media (max-width: 640px) {
   .pubtoolbar { padding: 10px; }
-  .pubsearch, .pubpill, .pubsort select, .pubgo { min-height: 44px; }
+  .pubsearch, .pubpill, .pubsort :is(select, [data-slot="select-trigger"]), .pubgo { min-height: 44px; }
   .pubcontrols { margin-inline-start: 0; width: 100%; justify-content: space-between; }
   .pubcards { gap: 12px; grid-template-columns: 1fr; }
   .pubcards .langplate { display: none; }

@@ -6,6 +6,7 @@ import {
   type McpPrompt, type McpResource, type McpServer, type Perm, type Policy,
 } from '@/lib/mcp';
 import { btnCls, cardCls, confirmDialog, pillCls, selectCls, tableCls } from '@/lib/ui';
+import { Select } from '@/components/ui/select';
 import { goMcp, hostOf, useMcpServers } from './useMcp';
 
 const PERMS: Perm[] = ['off', 'ask', 'run'];
@@ -111,11 +112,11 @@ export function ServerDetail() {
         </div>
         <label className="mt" style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
           <span className="s">Tools it adds later</span>
-          <select className={selectCls()} value={server.policy} onChange={(e) => updateServer(server.url, { policy: e.target.value as Policy })}>
+          <Select className={selectCls()} value={server.policy} onChange={(e) => updateServer(server.url, { policy: e.target.value as Policy })} aria-label="Tools it adds later">
             <option value="reads">Run if they only read, otherwise ask</option>
             <option value="ask">Ask each time</option>
             <option value="off">Start off</option>
-          </select>
+          </Select>
         </label>
       </section>
 

@@ -2,12 +2,15 @@
 // live MCP server health, 1-click toggles for zero-login LLM research presets, OAuth account
 // connectors (Artificial Analysis, OpenRouter), optional developer docs, and custom user servers.
 
-import { useEffect, useRef } from 'react';
+import { useState, type ReactNode } from 'react';
+import { Popover, PopoverArrow, PopoverClose, PopoverContent } from '@ui-sdk/react/popover';
+import { Switch, SwitchThumb } from '@ui-sdk/react/switch';
 import {
   OPEN_PUBLIC_MCP_SERVERS,
-  installOpenPublicServers,
+  addMcpServer,
   loadPrefs,
   permOf,
+  resetDefaultMcpServers,
   setMcpEnabled,
   togglePublicMcpPreset,
   type McpServer,
@@ -24,10 +27,10 @@ export interface BuiltinToolItem {
 
 export const BUILTIN_BROWSER_TOOLS: readonly BuiltinToolItem[] = [
   {
-    name: 'browser.js',
-    label: 'Browser JS',
-    description: 'Runs deterministic JavaScript in a local sandbox for exact math and parsing.',
-    samplePrompt: 'Calculate KV cache GB for an 8B model (32L, 8 KV heads, hd=128, FP16, 8K ctx) with JS',
+    name: 'js.eval',
+    label: 'Offline JS',
+    description: 'Runs deterministic JavaScript offline (CSP-safe, zero eval) for exact math and parsing.',
+    samplePrompt: 'Compute 37 * 41 + 1901 using js.eval and give the exact final number.',
   },
   {
     name: 'browser.time',
@@ -39,7 +42,7 @@ export const BUILTIN_BROWSER_TOOLS: readonly BuiltinToolItem[] = [
 
 export interface ToolsInspectorPopoverProps {
   open: boolean;
-  onClose: () => void;
+  onOpenChange: (open: boolean) => void;
   toolsOk: boolean;
   useTools: boolean;
   setUseTools: (v: boolean) => void;
@@ -47,11 +50,12 @@ export interface ToolsInspectorPopoverProps {
   mcpStatuses: Record<string, McpStatus>;
   onRefreshMcp: (refresh?: boolean) => void;
   onTryPrompt: (prompt: string) => void;
+  children?: ReactNode;
 }
 
 export function ToolsInspectorPopover({
   open,
-  onClose,
+  onOpenChange,
   toolsOk,
   useTools,
   setUseTools,
@@ -59,33 +63,28 @@ export function ToolsInspectorPopover({
   mcpStatuses,
   onRefreshMcp,
   onTryPrompt,
+  children,
 }: ToolsInspectorPopoverProps) {
-  const ref = useRef<HTMLDivElement | null>(null);
+  const [customUrl, setCustomUrl] = useState('');
+  const [customErr, setCustomErr] = useState('');
+  const onClose = (): void => onOpenChange(false);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent): void => {
-      if (e.key === 'Escape') {
-        e.stopPropagation();
-        onClose();
-      }
-    };
-    const onPointer = (e: MouseEvent): void => {
-      const target = e.target as Node | null;
-      if (target && ref.current && !ref.current.contains(target)) {
-        const el = target instanceof Element ? target.closest('[data-tools-trigger]') : null;
-        if (!el) onClose();
-      }
-    };
-    window.addEventListener('keydown', onKey, true);
-    document.addEventListener('mousedown', onPointer);
-    return () => {
-      window.removeEventListener('keydown', onKey, true);
-      document.removeEventListener('mousedown', onPointer);
-    };
-  }, [open, onClose]);
-
-  if (!open) return null;
+  const handleAddCustom = (e: React.FormEvent): void => {
+    e.preventDefault();
+    const raw = customUrl.trim();
+    if (!raw) {
+      setCustomErr('Enter an https:// MCP server URL.');
+      return;
+    }
+    try {
+      addMcpServer(raw, { policy: 'reads' });
+      setCustomUrl('');
+      setCustomErr('');
+      onRefreshMcp(true);
+    } catch (err) {
+      setCustomErr(String((err as Error)?.message || 'Invalid MCP server URL'));
+    }
+  };
 
   const byUrl = new Map(mcpServers.map((s) => [s.url, s]));
   const presetUrls = new Set(OPEN_PUBLIC_MCP_SERVERS.map((p) => p.url));
@@ -93,7 +92,9 @@ export function ToolsInspectorPopover({
   const researchPresets = OPEN_PUBLIC_MCP_SERVERS.filter((p) => p.defaultEnabled && p.auth !== 'oauth');
   const oauthPresets = OPEN_PUBLIC_MCP_SERVERS.filter((p) => p.auth === 'oauth');
   const docsPresets = OPEN_PUBLIC_MCP_SERVERS.filter((p) => !p.defaultEnabled && p.auth !== 'oauth');
-  const missingZeroLogin = OPEN_PUBLIC_MCP_SERVERS.filter((p) => p.auth !== 'oauth' && !byUrl.has(p.url)).length;
+  const hasDefaultDrift =
+    researchPresets.some((p) => !byUrl.get(p.url)?.enabled) ||
+    docsPresets.some((p) => Boolean(byUrl.get(p.url)?.enabled));
   const topK = loadPrefs().topK;
 
   const offeredCount = (s: McpServer | undefined): number => {
@@ -139,28 +140,32 @@ export function ToolsInspectorPopover({
           </div>
           <span className="consolemcprow-desc">{preset.description}</span>
         </div>
-        <button
-          type="button"
-          className={`consolechip${enabled ? ' on' : ''}`}
-          aria-pressed={enabled}
+        <Switch
+          className="consoleswitchtrack"
           aria-label={`${enabled ? 'Disable' : 'Enable'} ${preset.title}`}
-          onClick={() => {
-            togglePublicMcpPreset(preset, !enabled);
+          checked={enabled}
+          onCheckedChange={(v) => {
+            togglePublicMcpPreset(preset, v);
           }}
         >
-          {enabled ? 'On' : 'Off'}
-        </button>
+          <SwitchThumb className="consoleswitchthumb" />
+        </Switch>
       </div>
     );
   };
 
   return (
-    <div
-      ref={ref}
-      className="consoletoolstray"
-      role="dialog"
-      aria-label="Active tools and MCP servers"
-    >
+    <Popover open={open} onOpenChange={onOpenChange} presentation="auto">
+      {children}
+      <PopoverContent
+        className="consoletoolstray"
+        aria-label="Active tools and MCP servers"
+        side="top"
+        align="start"
+        sideOffset={8}
+        collisionPadding={8}
+      >
+        <PopoverArrow className="consolemenuarrow" />
       <div className="consoletoolstray-head">
         <div className="consoletoolstray-title">
           <b>Tools &amp; MCP</b>
@@ -187,12 +192,10 @@ export function ToolsInspectorPopover({
             title="Refresh MCP tool lists"
             aria-label="Refresh MCP servers"
           >↻</button>
-          <button
-            type="button"
+          <PopoverClose
             className="consolbtn"
-            onClick={onClose}
             aria-label="Close tools tray"
-          >×</button>
+          >×</PopoverClose>
         </div>
       </div>
 
@@ -227,16 +230,16 @@ export function ToolsInspectorPopover({
           <div className="consoletoolstray-sechead">
             <span>LLM Research (Zero Login)</span>
             <span className="consoletoolstray-sechead-right">
-              {missingZeroLogin > 0 ? (
+              {hasDefaultDrift ? (
                 <button
                   type="button"
                   className="consoletoolcard-try"
                   onClick={() => {
-                    installOpenPublicServers();
+                    resetDefaultMcpServers();
                     onRefreshMcp(false);
                   }}
                 >
-                  + Enable all zero-login
+                  Reset to 4 defaults
                 </button>
               ) : null}
               <a href="/settings/mcp" className="consolechip-link">Settings › MCP ↗</a>
@@ -296,21 +299,42 @@ export function ToolsInspectorPopover({
                     </div>
                     <span className="consolemcprow-desc">{s.url}</span>
                   </div>
-                  <button
-                    type="button"
-                    className={`consolechip${s.enabled ? ' on' : ''}`}
-                    aria-pressed={s.enabled}
+                  <Switch
+                    className="consoleswitchtrack"
                     aria-label={`${s.enabled ? 'Disable' : 'Enable'} ${s.name}`}
-                    onClick={() => setMcpEnabled(s.url, !s.enabled)}
+                    checked={s.enabled}
+                    onCheckedChange={(v) => setMcpEnabled(s.url, v)}
                   >
-                    {s.enabled ? 'On' : 'Off'}
-                  </button>
+                    <SwitchThumb className="consoleswitchthumb" />
+                  </Switch>
                 </div>
               );
             })}
           </div>
         </div>
+
+        <div className="consoletoolstray-sec">
+          <div className="consoletoolstray-sechead">
+            <span>Connect Custom MCP Server</span>
+            <span className="consoletoolstray-count">https://</span>
+          </div>
+          <form className="consolemcpadd" onSubmit={handleAddCustom} noValidate>
+            <input
+              type="url"
+              value={customUrl}
+              onChange={(e) => {
+                setCustomUrl(e.target.value);
+                if (customErr) setCustomErr('');
+              }}
+              placeholder="https://your-mcp-server.example/mcp"
+              aria-label="Custom MCP server URL"
+            />
+            <button type="submit" className="consoletoolcard-try">Connect</button>
+          </form>
+          {customErr ? <p className="consolemcpadd-err" role="alert">{customErr}</p> : null}
+        </div>
       </div>
-    </div>
+      </PopoverContent>
+    </Popover>
   );
 }

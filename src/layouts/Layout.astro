@@ -47,9 +47,12 @@ const pageTitle = title || pageTitleFor(Astro.url.pathname);
 // none had a share card, so a link pasted into a chat or a search result showed a bare title. A page's own
 // description wins; otherwise its place's, then the site's. The card image and the canonical address need the
 // site's origin (astro.config.mjs `site`, SITE_URL), so they are written only where it is known.
-const SITE_LINE = 'Truth in a post-AI world: Nothing Up builds small, open language models and shows its working — the books they read, the tests they sit and the records they set.';
+const SITE_LINE = 'Ned Kelly 100M: a 64.8 MB open-source AI trained for $132 on a rented GPU that runs offline in your browser and went 9–0 on MCP tool-calling — plus the open 100M–7B Factory.';
 const PLACE_LINES: [string, string][] = [
-  ['/leaderboard', 'The Nothing Up leaderboard: one record, MCP tool calling, and every model we test, with Ned Kelly 100M in pre-training.'],
+  ['/try', 'Try Ned Kelly 100M live in your browser: a 64.8 MB offline WebGPU MCP agent trained for $132, with 8 no-login MCP servers and a community Red-Team Challenge.'],
+  ['/leaderboard', 'Ned Kelly 100M’s certified 9–0 Queensberry MCP tool-calling record across 9 Sub-400M bouts (#1 LiveMCPBench, #1 JSONSchemaBench), plus live Sub-400M and Sub-1B matrices.'],
+  ['/press', 'The Nothing Up Press Pack: Ned Kelly 100M (64.8 MB offline WebGPU, $132 direct / $230 all-in, 9–0 MCP record), the open 100M–7B Factory, the Charter, and Sovereign Australia.'],
+  ['/factory', 'The Nothing Up Factory: build, fine-tune, and sandbox sovereign models from 100M to 7B on Mac (MLX), PC (CUDA), or SSH TUI — Apache-2.0 tools with signed Model Passports.'],
   ['/library', 'The Library: every book Nothing Up’s models read or are scored on, by language, source and licence.'],
   ['/countries', 'Countries & AI Labs: the world’s AI labs, research houses and models, country by country, each claim sourced.'],
   ['/open-source', 'Open Source: independent, cross-border open-source AI collectives, platforms and standards bodies.'],
@@ -71,8 +74,10 @@ const pageDescription = description
   || SITE_LINE;
 const site = Astro.site;
 const canonical = site ? new URL(Astro.url.pathname, site).href : null;
-const shareImage = site ? new URL(image || '/share-card.jpg', site).href : null;
+const shareImage = site ? new URL(image || '/bouts/bout-liquid.webp', site).href : null;
 const customImage = !!image;
+const plausibleDomain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN || '';
+const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN || '';
 const trail = PUBLIC_EDITION && site ? crumbsFor(Astro.url.pathname) : [];
 const breadcrumbLd = PUBLIC_EDITION && site && trail.length >= 2
   ? JSON.stringify({
@@ -101,13 +106,23 @@ const breadcrumbLd = PUBLIC_EDITION && site && trail.length >= 2
     <meta property="og:description" content={pageDescription} />
     {canonical ? <meta property="og:url" content={canonical} /> : null}
     {shareImage ? <meta property="og:image" content={shareImage} /> : null}
-    {shareImage && !customImage ? <meta property="og:image:width" content="1024" /> : null}
-    {shareImage && !customImage ? <meta property="og:image:height" content="576" /> : null}
+    {shareImage && !customImage ? <meta property="og:image:width" content="1920" /> : null}
+    {shareImage && !customImage ? <meta property="og:image:height" content="1072" /> : null}
     <meta name="twitter:card" content={shareImage ? 'summary_large_image' : 'summary'} />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={pageDescription} />
     {shareImage ? <meta name="twitter:image" content={shareImage} /> : null}
     {breadcrumbLd ? <script type="application/ld+json" set:html={breadcrumbLd} /> : null}
+    {PUBLIC_EDITION && plausibleDomain ? (
+      <script defer data-domain={plausibleDomain} src="https://plausible.io/js/script.js"></script>
+    ) : null}
+    {PUBLIC_EDITION && cfBeaconToken ? (
+      <script
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: cfBeaconToken })}
+      ></script>
+    ) : null}
     <slot name="head" />
     {PUBLIC_EDITION ? null : <meta name="robots" content="noindex, nofollow" />}
     <link rel="preload" href={garamondWoff2} as="font" type="font/woff2" crossorigin />

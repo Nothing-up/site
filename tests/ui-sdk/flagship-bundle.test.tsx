@@ -79,7 +79,11 @@ it('runs the browser toolkit without a worker for JS and the clock', async () =>
     page: { title: 'Nothing Up', text: 'The house page.', url: location.href },
     now: new Date('2026-12-18T10:00:00+10:00').getTime(),
   })
-  expect(kit.tools.map((t) => t.name)).toEqual(['browser.js', 'browser.time'])
+  expect(kit.tools.map((t) => t.name)).toEqual(['js.eval', 'browser.time'])
+  expect(kit.has('js.eval')).toBe(true)
+  expect(kit.has('browser.js')).toBe(true)
+  expect(await kit.run('js.eval', { code: '37 * 41 + 1901' })).toBe('3418')
+  expect(await kit.run('browser.js', { code: 'Math.pow(2, 10)' })).toBe('1024')
   expect(await kit.run('browser.read_page', { path: '/' })).toMatch(/^Error: no tool named/)
   expect(await kit.run('browser.time', {})).toContain('Australia/Brisbane')
   expect(await kit.run('browser.nope', {})).toMatch(/^Error: no tool named/)

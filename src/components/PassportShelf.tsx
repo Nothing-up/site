@@ -2,6 +2,7 @@
 // with a count of what they say at the head. Used on a size's Overview tab and under the leaderboard's Australian record.
 
 import { useMemo, useState } from 'react';
+import { Slider, SliderControl, SliderIndicator, SliderThumb, SliderTrack } from '@ui-sdk/react/slider';
 import { useApi } from '@/lib/useApi';
 import { emptyCls } from '@/lib/ui';
 import { sourceName } from '@/lib/sources';
@@ -71,11 +72,27 @@ export default function PassportShelf({ preset, limit = 6, onlySingle = false, c
               <label className="pp-aufilter">
                 <span className="pp-filterhead smallcaps">How Australian, at least</span>
                 <span className="pp-aurange">
-                  <input
-                    type="range" min={0} max={1000} step={1} value={toPos(minAu)}
-                    onChange={(e) => setMinAu(toPct(Number(e.target.value)))}
-                    aria-valuetext={`${minAu.toFixed(1)}% Australian or more`}
-                  />
+                  <Slider
+                    className="uislider"
+                    aria-label="Minimum Australian corpus share"
+                    min={0}
+                    max={1000}
+                    step={1}
+                    thumbAlignment="edge"
+                    value={toPos(minAu)}
+                    onValueChange={(v) => setMinAu(toPct(Array.isArray(v) ? v[0] : v))}
+                  >
+                    <SliderControl className="uislider-control">
+                      <SliderTrack className="uislider-track">
+                        <SliderIndicator className="uislider-fill" />
+                        <SliderThumb
+                          className="uislider-thumb"
+                          aria-label="Minimum Australian corpus share"
+                          aria-valuetext={`${minAu.toFixed(1)}% Australian or more`}
+                        />
+                      </SliderTrack>
+                    </SliderControl>
+                  </Slider>
                   <span className="pp-auticks" aria-hidden="true">
                     {ps.map((p) => auOf(p)).filter((v): v is number => v != null).map((v, i) => (
                       <i key={i} style={{ left: `${toPos(v) / 10}%` }} className={v >= minAu ? 'in' : ''} />

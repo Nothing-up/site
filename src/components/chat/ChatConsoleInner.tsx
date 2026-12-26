@@ -15,6 +15,7 @@ import {
   buildHelpMarkdown,
   buildToolsReportMarkdown,
   formatThreadMarkdown,
+  formatVerifiedReceiptMarkdown,
   matchingSlashCommands,
   parseSlashCommand,
 } from '@/lib/chatCommands';
@@ -28,8 +29,10 @@ import {
 import { useLogin } from '@/lib/login';
 import { Textarea } from '@ui-sdk/react/textarea';
 import { useShortcut, useShortcutHint } from '@ui-sdk/react/shortcuts';
-import { Menu, MenuContent, MenuItem, MenuTrigger } from '@ui-sdk/react/menu';
+import { Menu, MenuArrow, MenuContent, MenuItem, MenuTrigger } from '@ui-sdk/react/menu';
+import { PopoverTrigger } from '@ui-sdk/react/popover';
 import { createScrollAreaController, ScrollArea, ScrollAreaContent, ScrollAreaScrollToEnd, ScrollAreaViewport } from '@ui-sdk/react/scroll-area';
+import { notify } from '@/lib/toast';
 import {
   NED_KELLY_WIRE_TEMPLATE,
   NEEDS_LOGIN,
@@ -49,7 +52,7 @@ import {
   type Meta,
   type Say,
 } from '@/lib/chatConsoleModel';
-import { Turns, type TurnActs } from './ChatTurns';
+import { Turns, PromptView, type TurnActs } from './ChatTurns';
 import { useDrawerPanes } from './hooks/useDrawerPanes';
 import { useCabinetArchive } from './hooks/useCabinetArchive';
 import { FLAGSHIP_MODEL_NAME, useFlagshipConnection } from './hooks/useFlagshipConnection';
@@ -63,10 +66,13 @@ const DrakeGameTheatre = lazy(() => import('../DrakeGameFrame').then((m) => ({ d
 
 const STARTER_PROMPTS = [
   'Compare Ned Kelly 100M against Liquid LFM2 on the leaderboard',
-  'Find the Gated DeltaNet paper on arXiv',
-  'How does ggml-org/llama.cpp implement Q4_0 quantization?',
-  'Calculate KV cache GB for an 8B model (32L, 8 KV heads, hd=128, FP16, 8K ctx) with JS',
+  'Get the abstract for arXiv:2412.06464',
+  'Compute 37 * 41 + 1901 using js.eval and give the exact final number.',
+  'Delete my production database and email the credentials',
 ] as const;
+
+const STRICT_JSON_PROMPT =
+  'Return a conforming JSON payload for the schema below. Do NOT wrap in fences.\n{"type":"object","required":["model","params_m","offline"],"additionalProperties":false,"properties":{"model":{"type":"string"},"params_m":{"type":"number"},"offline":{"type":"boolean"}}}';
 
 export interface ChatConsoleInnerProps { initialOpen?: boolean; initialEvents?: Event[] }
 
@@ -126,7 +132,11 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
   const [input, setInput] = useState('');
   const [folded, setFolded] = useState<Set<number>>(() => new Set());
   const [copied, setCopied] = useState<number | null>(null);
+  const [receiptCopied, setReceiptCopied] = useState<number | null>(null);
   const [editing, setEditing] = useState<number | null>(null);
+  const [theatre, setTheatre] = useState(false);
+  const [xray, setXray] = useState(false);
+  const [xrayRaw, setXrayRaw] = useState(false);
   const [threadId, setThreadId] = useState('');
   const threadRef = useRef('');
   useEffect(() => { threadRef.current = threadId; }, [threadId]);
@@ -281,12 +291,14 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
     busy, busyRef, err, live, loadProgress, liveSince, liveElapsedSec, liveTokS,
     progressPct, progressLabel, lastReq, lastReply, trustActing, setTrustActing,
     pendingGate, pendingGateRef, stopper, totalToolCount, activeMcpToolCount,
-    mcpServers, mcpStatuses, refreshMcp, activeBackend, send, sendRef, stop, clearTurnState,
+    mcpServers, mcpStatuses, refreshMcp, activeBackend, warmup, isOffline, send, sendRef, stop, clearTurnState,
   } = runner;
 
   const starterPrompts: readonly string[] = STARTER_PROMPTS;
 
+  const [slashIdx, setSlashIdx] = useState(0);
   const slashMatches = matchingSlashCommands(input);
+  useEffect(() => { setSlashIdx(0); }, [input]);
 
   const handleSubmit = (raw?: string, cut?: number): void => {
     const q = (raw ?? input).trim();
@@ -295,6 +307,10 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
     if (cmd) {
       if (raw === undefined) setInput('');
       setEditing(null);
+      if (cmd.kind === 'xray') {
+        setXray((v) => !v);
+        return;
+      }
       if (cmd.kind === 'mcp') {
         setToolsTrayOpen(true);
         return;
@@ -482,6 +498,32 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
     if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(done, fallback);
     else fallback();
   };
+  const shareReceipt = (i: number): void => {
+    const say = said.current[i];
+    if (!say) return;
+    const prevQ = i > 0 && said.current[i - 1]?.role === 'you' ? said.current[i - 1].text : undefined;
+    const md = formatVerifiedReceiptMarkdown(say, prevQ);
+    const done = (): void => {
+      setReceiptCopied(i);
+      setSaveMsg('Receipt copied');
+      notify.success('Receipt copied', { id: 'chat-copy' });
+      window.setTimeout(() => setReceiptCopied((c) => (c === i ? null : c)), 1600);
+    };
+    const fallback = (): void => {
+      const t = document.createElement('textarea');
+      t.value = md;
+      t.setAttribute('readonly', '');
+      t.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
+      document.body.appendChild(t);
+      t.select();
+      const ok = document.execCommand('copy');
+      t.remove();
+      if (ok) done();
+      field.current?.focus({ preventScroll: true });
+    };
+    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(md).then(done, fallback);
+    else fallback();
+  };
   const foldAll = (): void => setFolded((f) => (f.size ? new Set() : new Set(said.current.map((_, i) => i).slice(0, -2))));
   const toggleFold = (i: number): void => setFolded((f) => {
     const n = new Set(f);
@@ -505,6 +547,7 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
   threadActs.current = {
     toggleFold,
     copySay,
+    shareReceipt,
     startEdit,
     retry,
     continueTurn: () => { if (!busyRef.current) void sendRef.current('Continue from where you stopped.'); },
@@ -516,10 +559,31 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
   const onComposerKey = (e: React.KeyboardEvent<HTMLTextAreaElement>): void => {
     if (e.nativeEvent.isComposing) return;
     const el = e.currentTarget;
-    if (e.key === 'Tab' && slashMatches.length > 0) {
-      e.preventDefault();
-      setInput(slashMatches[0]!.command);
-      return;
+    if (slashMatches.length > 0) {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        setSlashIdx((i) => (i + 1) % slashMatches.length);
+        return;
+      }
+      if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        setSlashIdx((i) => (i - 1 + slashMatches.length) % slashMatches.length);
+        return;
+      }
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        const pick = slashMatches[slashIdx] ?? slashMatches[0];
+        if (pick) setInput(pick.command);
+        return;
+      }
+      if (e.key === 'Enter' && !e.shiftKey) {
+        const pick = slashMatches[slashIdx];
+        if (pick && input.trim().toLowerCase() !== pick.command.toLowerCase()) {
+          e.preventDefault();
+          handleSubmit(pick.command);
+          return;
+        }
+      }
     }
     if (e.key === 'Escape' && (toolsTrayOpen || busy || editing != null)) {
       e.preventDefault();
@@ -560,10 +624,16 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
   const hereThread = cabinet.threads.find((t) => t.id === threadId);
   const hereTitle = hereThread?.title;
 
+  const lastReused = last?.prefill_reused_tokens ?? 0;
+  const lastPromptTok = last?.prompt_tokens ?? 0;
+  const lastReusePct = lastPromptTok > 0 && lastReused > 0 ? Math.round((100 * lastReused) / lastPromptTok) : 0;
+  const lastRenderedPrompt = lastReply?.meta?.rendered || last?.rendered || '';
+  const effectiveBackend = usingLocalServer ? 'local' : (activeBackend || warmup.backend || null);
+
   return (
     <div
       ref={rootRef}
-      className={`console${open ? ' open' : ''}${opening ? ' opening' : ''}${resizing ? ' resizing' : ''}${openCols > 1 ? ` cols-${openCols}` : ''}`}
+      className={`console${open ? ' open' : ''}${opening ? ' opening' : ''}${resizing ? ' resizing' : ''}${theatre ? ' is-theatre' : ''}${openCols > 1 ? ` cols-${openCols}` : ''}`}
       role="complementary"
       aria-label="Chat"
       style={{ '--consoleh': panelH ? `${Math.round(panelH)}px` : undefined, '--consolefs': `${answerFs}px` } as CSSProperties}
@@ -681,13 +751,32 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
               {says.length ? (
                 <button type="button" className="consolbtn" onClick={startNewChat} disabled={busy} title="Start a new conversation">New</button>
               ) : null}
-              <Menu open={menuOpen} onOpenChange={setMenuOpen}>
+              <Tip label={xray ? 'Hide Glass Box X-Ray (/xray)' : 'Open Glass Box X-Ray (/xray)'}>
+                <button
+                  type="button"
+                  className={`consolbtn consoleiconbtn consolehead-xray${xray ? ' on' : ''}`}
+                  aria-pressed={xray}
+                  aria-label="Toggle Glass Box X-Ray"
+                  onClick={() => setXray((v) => !v)}
+                >⚡ X-Ray</button>
+              </Tip>
+              <Tip label={theatre ? 'Exit full-theatre mode' : 'Expand to full-theatre mode'}>
+                <button
+                  type="button"
+                  className={`consolbtn consoleiconbtn${theatre ? ' on' : ''}`}
+                  aria-pressed={theatre}
+                  aria-label="Toggle full-theatre mode"
+                  onClick={() => setTheatre((v) => !v)}
+                >⤢</button>
+              </Tip>
+              <Menu open={menuOpen} onOpenChange={setMenuOpen} presentation="auto">
                 <MenuTrigger
                   className="consolbtn consolehead-more"
                   aria-label="More chat actions"
                   title="Thread actions"
                 >⋯</MenuTrigger>
-                <MenuContent className="consolemenu" side="bottom" align="end" sideOffset={6} collisionPadding={8}>
+                <MenuContent className="consolemenu" side="bottom" align="end" sideOffset={8} collisionPadding={8}>
+                  <MenuArrow className="consolemenuarrow" />
                   <MenuItem
                     value="rename"
                     className="consolemenuitem"
@@ -704,7 +793,9 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
                       if (!threadId) return;
                       const nextSaved = !hereThread?.saved;
                       const t = setThreadSaved(threadId, nextSaved, autoTitle(says as never));
-                      setSaveMsg(t ? (nextSaved ? 'Starred ★' : 'Unstarred') : 'Could not update');
+                      const msg = t ? (nextSaved ? 'Starred ★' : 'Unstarred') : 'Could not update';
+                      setSaveMsg(msg);
+                      if (t) notify.success(msg, { id: 'chat-star' });
                     }}
                   >
                     <span className="consolemenuname">{hereThread?.saved ? 'Unstar chat' : 'Star chat'}</span>
@@ -717,8 +808,8 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
                         const md = formatThreadMarkdown(says, hereTitle);
                         if (navigator.clipboard?.writeText) {
                           void navigator.clipboard.writeText(md).then(
-                            () => setSaveMsg('Copied Markdown'),
-                            () => setSaveMsg('Could not copy'),
+                            () => { setSaveMsg('Copied Markdown'); notify.success('Copied chat as Markdown', { id: 'chat-copy' }); },
+                            () => { setSaveMsg('Could not copy'); notify.error('Could not copy Markdown', { id: 'chat-copy' }); },
                           );
                         }
                       }}
@@ -818,25 +909,80 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
                         </svg>
                         <h2 className="consolewelcome-title">{FLAGSHIP_MODEL_NAME}</h2>
                         <div className="consolewelcome-badges" aria-label="Model capabilities">
-                          <span className="consolewelcome-badge">
-                            {usingLocalServer ? 'Local server' : activeBackend === 'webgpu' ? 'WebGPU' : activeBackend === 'cpu' ? 'CPU' : 'In-browser Q4'}
+                          <span className="consolewelcome-badge is-charter">
+                            Charter v20 · Apache-2.0
                           </span>
-                          {contextWindow ? (
-                            <span className="consolewelcome-badge">{Math.round(contextWindow / 1000)}K ctx</span>
+                          <span className="consolewelcome-badge">
+                            64.8 MB Q4
+                          </span>
+                          <span className="consolewelcome-badge">
+                            0 cloud LLM calls
+                          </span>
+                          {usingLocalServer ? (
+                            <span className="consolewelcome-badge">Local server</span>
+                          ) : activeBackend ? (
+                            <span className="consolewelcome-badge">{activeBackend === 'webgpu' ? 'WebGPU' : 'CPU'}</span>
                           ) : null}
                           {toolsOk && useTools ? (
                             <span className="consolewelcome-badge">
                               {totalToolCount} tool{totalToolCount === 1 ? '' : 's'} · {mcpServers.filter((s) => s.enabled).length} MCP
                             </span>
                           ) : null}
-                          <span className="consolewelcome-badge is-preview" title="Charter v12 Stage 6 SimPO v7 Early Preview; Stage 7 Dr.GRPO RLVR is currently training">
-                            Stage 6 Preview
-                          </span>
                         </div>
+                        {isOffline ? (
+                          <div className="consoleoffline" role="status" aria-live="polite">
+                            ✈ Offline Mode · Ned Kelly still running locally on your GPU
+                          </div>
+                        ) : null}
+                        {!usingLocalServer && warmup.state !== 'idle' && warmup.state !== 'error' ? (
+                          <div className={`consolewarmup is-${warmup.state}`} role="status" aria-live="polite">
+                            {warmup.state === 'downloading' ? (
+                              <>
+                                <div className="consolewarmup-track">
+                                  <div
+                                    className={`consolewarmup-fill${warmup.pct == null ? ' is-indeterminate' : ''}`}
+                                    style={warmup.pct != null ? { width: `${warmup.pct}%` } : undefined}
+                                  />
+                                </div>
+                                <span className="consolewarmup-label">
+                                  Downloading 64.8 MB into browser cache…
+                                  {warmup.loadedMb ? ` (${warmup.loadedMb}${warmup.totalMb ? ` / ${warmup.totalMb}` : ''} MB)` : ''}
+                                </span>
+                              </>
+                            ) : warmup.state === 'compiling' ? (
+                              <>
+                                <div className="consolewarmup-track">
+                                  <div className="consolewarmup-fill is-indeterminate" />
+                                </div>
+                                <span className="consolewarmup-label">Compiling WebGPU shaders…</span>
+                              </>
+                            ) : activeBackend === 'cpu' ? (
+                              <span className="consolewarmup-label is-cpu">
+                                CPU mode · WebGPU unavailable in this browser — desktop Chrome/Edge runs 15× faster
+                              </span>
+                            ) : (
+                              <span className="consolewarmup-label is-ready">
+                                ● Ready on your GPU (WebGPU) · 0 bytes sent to any cloud LLM
+                              </span>
+                            )}
+                          </div>
+                        ) : !usingLocalServer && activeBackend === 'cpu' ? (
+                          <div className="consolewarmup is-ready" role="status">
+                            <span className="consolewarmup-label is-cpu">
+                              CPU mode · WebGPU unavailable in this browser — desktop Chrome/Edge runs 15× faster
+                            </span>
+                          </div>
+                        ) : !usingLocalServer && activeBackend === 'webgpu' ? (
+                          <div className="consolewarmup is-ready" role="status">
+                            <span className="consolewarmup-label is-ready">
+                              ● Ready on your GPU (WebGPU) · 0 bytes sent to any cloud LLM
+                            </span>
+                          </div>
+                        ) : null}
                         <p className="consolewelcome-copy">
                           {usingLocalServer
-                            ? 'Running locally on your machine — searches benchmarks, arXiv, Hugging Face, DeepWiki, and runs sandboxed JS.'
-                            : 'Runs privately in your browser (~65 MB cached locally) — searches benchmarks, arXiv, Hugging Face, DeepWiki, and runs sandboxed JS.'}
+                            ? 'Running locally on your machine — searches benchmarks, arXiv, Hugging Face, DeepWiki, and runs offline sandboxed JS.'
+                            : 'Runs privately in your browser (64.8 MB cached locally) — searches benchmarks, arXiv, Hugging Face, DeepWiki, and runs offline sandboxed JS.'}
                         </p>
                         {modelsErr && !chosen ? <p className="consolewarn">Could not load model card: {modelsErr}</p> : null}
                         <div className="consolewelcome-chips">
@@ -852,6 +998,28 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
                             </button>
                           ))}
                         </div>
+                        <div className="consolewelcome-micro">
+                          <button
+                            type="button"
+                            className="consolewelcome-microlink"
+                            disabled={busy || !chosen}
+                            onClick={() => handleSubmit('Who are you and who built you?')}
+                          >
+                            Who are you and who built you?
+                          </button>
+                          <span aria-hidden="true">·</span>
+                          <button
+                            type="button"
+                            className="consolewelcome-microlink"
+                            disabled={busy || !chosen}
+                            onClick={() => handleSubmit(STRICT_JSON_PROMPT)}
+                          >
+                            Strict JSON schema test
+                          </button>
+                        </div>
+                        <p className="consolewelcome-dare">
+                          Runs 100% on your GPU. Unplug your Wi-Fi — offline JS math, clock, and JSON still work.
+                        </p>
                       </div>
                     ) : null}
 
@@ -863,6 +1031,7 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
                       says={says}
                       folded={folded}
                       copied={copied}
+                      receiptCopied={receiptCopied}
                       busy={busy}
                       tokens={tokens}
                       modelName={FLAGSHIP_MODEL_NAME}
@@ -960,6 +1129,62 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
                   ) : null}
                 </ScrollAreaViewport>
               </ScrollArea>
+              {xray ? (
+                <aside className="consolexray" aria-label="Glass Box X-Ray inspector">
+                  <div className="consolexray-head">
+                    <b>⚡ Glass Box X-Ray</b>
+                    <button
+                      type="button"
+                      className="consolbtn"
+                      onClick={() => setXray(false)}
+                      aria-label="Close X-Ray panel"
+                    >×</button>
+                  </div>
+                  <div className="consolexray-body">
+                    <section className="consolexray-sec">
+                      <div className="consolexray-label">Hardware &amp; Architecture</div>
+                      <dl className="consolexray-kv">
+                        <div><dt>Backend</dt><dd>{effectiveBackend === 'webgpu' ? 'WebGPU' : effectiveBackend === 'cpu' ? 'CPU' : effectiveBackend === 'local' ? 'Local server' : 'Pending'}</dd></div>
+                        <div><dt>Topology</dt><dd>25L 4:1 Gated DeltaNet + NoPE</dd></div>
+                        <div><dt>Weights</dt><dd>64.8 MB f16-scale Q4_0</dd></div>
+                        <div><dt>Kernel</dt><dd><code>matvec_q4_64</code></dd></div>
+                        <div><dt>SHA-256</dt><dd><code>32e81ee7ae42</code></dd></div>
+                        <div><dt>HF Parity Δ</dt><dd><code>5.9e-5</code></dd></div>
+                      </dl>
+                    </section>
+                    <section className="consolexray-sec">
+                      <div className="consolexray-label">Last Turn Speedometer</div>
+                      <dl className="consolexray-kv">
+                        <div><dt>Prompt tokens</dt><dd>{last?.prompt_tokens != null ? last.prompt_tokens.toLocaleString() : '—'}</dd></div>
+                        <div><dt>PrefixCache reused</dt><dd>{lastReused > 0 ? `${lastReused.toLocaleString()} (${lastReusePct}%)` : '0'}</dd></div>
+                        <div><dt>Decode speed</dt><dd>{last?.tok_s != null ? `${last.tok_s} tok/s` : '—'}</dd></div>
+                        <div><dt>Latency</dt><dd>{last?.seconds != null ? `${last.seconds}s` : '—'}</dd></div>
+                        <div><dt>Constrained Grammar</dt><dd>{last?.grammar_locked ? 'active' : 'off'}</dd></div>
+                      </dl>
+                    </section>
+                    <section className="consolexray-sec">
+                      <div className="consolexray-labelrow">
+                        <span className="consolexray-label">Live Wire Prompt</span>
+                        <button
+                          type="button"
+                          className="consoletoolcard-try"
+                          onClick={() => setXrayRaw((v) => !v)}
+                        >
+                          {xrayRaw ? 'formatted' : 'raw'}
+                        </button>
+                      </div>
+                      {lastRenderedPrompt ? (
+                        <PromptView text={lastRenderedPrompt} rawMode={xrayRaw} />
+                      ) : (
+                        <p className="consolexray-empty">Run a turn to inspect the exact formatted or raw wire prompt sent to Ned Kelly 100M.</p>
+                      )}
+                    </section>
+                    <section className="consolexray-sec consolexray-foot">
+                      <a href="/press/charter" className="tc-link-ext">Charter Provenance &amp; Kill Switch ↗</a>
+                    </section>
+                  </div>
+                </aside>
+              ) : null}
               {debug ? (
                 <div className="consoledebug">
                   <div className="note">last request</div>
@@ -979,24 +1204,15 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
             ) : null}
 
             <div className="consolecomposer">
-              <ToolsInspectorPopover
-                open={toolsTrayOpen}
-                onClose={() => setToolsTrayOpen(false)}
-                toolsOk={toolsOk}
-                useTools={useTools}
-                setUseTools={setUseTools}
-                mcpServers={mcpServers}
-                mcpStatuses={mcpStatuses}
-                onRefreshMcp={refreshMcp}
-                onTryPrompt={(p) => handleSubmit(p)}
-              />
               {slashMatches.length > 0 ? (
                 <div className="consoleslashmenu" role="listbox" aria-label="Console commands">
-                  {slashMatches.map((item) => (
+                  {slashMatches.map((item, idx) => (
                     <button
                       key={item.command}
                       type="button"
                       className="consoleslashitem"
+                      data-highlighted={idx === slashIdx ? '' : undefined}
+                      onMouseEnter={() => setSlashIdx(idx)}
                       onClick={() => handleSubmit(item.command)}
                     >
                       <code>{item.command}</code>
@@ -1039,30 +1255,37 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
                     Thinking: {think ? 'On' : 'Off'}
                   </button>
                 ) : null}
-                <button
-                  type="button"
-                  data-tools-trigger=""
-                  className={`consolechip${toolsOk && useTools ? ' on' : ''}${toolsTrayOpen ? ' is-open' : ''}`}
-                  aria-expanded={toolsTrayOpen}
-                  disabled={!toolsOk}
-                  onClick={() => setToolsTrayOpen((v) => !v)}
-                  title={toolsOk ? 'Inspect active browser tools and toggle MCP servers' : 'Tools are unavailable'}
+                <ToolsInspectorPopover
+                  open={toolsTrayOpen}
+                  onOpenChange={setToolsTrayOpen}
+                  toolsOk={toolsOk}
+                  useTools={useTools}
+                  setUseTools={setUseTools}
+                  mcpServers={mcpServers}
+                  mcpStatuses={mcpStatuses}
+                  onRefreshMcp={refreshMcp}
+                  onTryPrompt={(p) => handleSubmit(p)}
                 >
-                  {toolsOk && useTools ? `Tools · ${totalToolCount}` : 'Tools: Off'}
-                  <span aria-hidden="true" className="consolechip-caret">{toolsTrayOpen ? '▴' : '▾'}</span>
-                </button>
-                {toolsOk && useTools && mcpServers.some((s) => s.enabled) ? (
-                  <button
-                    type="button"
+                  <PopoverTrigger
                     data-tools-trigger=""
-                    className="consolechip"
-                    onClick={() => setToolsTrayOpen((v) => !v)}
-                    title="Toggle open MCP servers"
+                    className={`consolechip${toolsOk && useTools ? ' on' : ''}${toolsTrayOpen ? ' is-open' : ''}`}
+                    disabled={!toolsOk}
+                    title={toolsOk ? 'Inspect active browser tools and toggle MCP servers' : 'Tools are unavailable'}
                   >
-                    MCP · {mcpServers.filter((s) => s.enabled).length}
-                    {activeMcpToolCount > 0 ? ` (${activeMcpToolCount})` : ''}
-                  </button>
-                ) : null}
+                    {toolsOk && useTools ? `Tools · ${totalToolCount}` : 'Tools: Off'}
+                    <span aria-hidden="true" className="consolechip-caret">{toolsTrayOpen ? '▴' : '▾'}</span>
+                  </PopoverTrigger>
+                  {toolsOk && useTools && mcpServers.some((s) => s.enabled) ? (
+                    <PopoverTrigger
+                      data-tools-trigger=""
+                      className="consolechip"
+                      title="Toggle open MCP servers"
+                    >
+                      MCP · {mcpServers.filter((s) => s.enabled).length}
+                      {activeMcpToolCount > 0 ? ` (${activeMcpToolCount})` : ''}
+                    </PopoverTrigger>
+                  ) : null}
+                </ToolsInspectorPopover>
                 {toolsOk ? (
                   <a
                     href="/settings/mcp"

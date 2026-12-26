@@ -20,6 +20,28 @@ import { ByteBpe, type ByteBpeJson } from './bytebpe';
 
 export const FLAGSHIP_CACHE_NAME = 'nothingup-flagship-v6';
 
+/**
+ * Optional zero-egress CDN base URL for the 64.8 MB `weights.bin` (and manifest/tokenizer),
+ * e.g. `https://huggingface.co/nothing-up/ned-kelly-100m/resolve/main/webgpu-q4/` or Cloudflare R2.
+ * Set `PUBLIC_FLAGSHIP_WEIGHTS_CDN` in Netlify once the embargo lifts so viral traffic never burns
+ * Netlify static bandwidth; falls back automatically to same-origin `/models/100m/` if unset or unreachable.
+ */
+export function resolveFlagshipAssetUrls(
+  base: string,
+  filename: string,
+  cdnOverride?: string,
+): string[] {
+  const normBase = base.endsWith('/') ? base : `${base}/`;
+  const primary = `${normBase}${filename}`;
+  const rawCdn = (cdnOverride ?? import.meta.env.PUBLIC_FLAGSHIP_WEIGHTS_CDN ?? '').trim();
+  if (!rawCdn || normBase !== '/models/100m/') {
+    return [primary];
+  }
+  const normCdn = rawCdn.endsWith('/') ? rawCdn : `${rawCdn}/`;
+  const remote = `${normCdn}${filename}`;
+  return remote === primary ? [primary] : [remote, primary];
+}
+
 export interface FlagshipStepOptions {
   skipLogits?: boolean;
 }
@@ -128,6 +150,37 @@ export async function cachedFetch(
   return onProgress ? readWithProgress(raw, onProgress) : raw;
 }
 
+/** Fetch the first reachable candidate URL (CDN/HF first, then same-origin fallback), cached in CacheStorage. */
+export async function cachedFetchWithFallback(
+  urls: readonly string[],
+  onProgress?: (progress: FlagshipLoadProgress) => void,
+): Promise<Response> {
+  if (!urls.length) throw new Error('100m: no asset URLs provided');
+  if (typeof caches !== 'undefined' && caches && typeof caches.open === 'function') {
+    try {
+      const cache = await caches.open(FLAGSHIP_CACHE_NAME);
+      for (const candidate of urls) {
+        const hit = await cache.match(candidate);
+        if (hit && hit.ok) return hit;
+      }
+    } catch {
+      // ignore CacheStorage read errors and proceed to network
+    }
+  }
+  let lastErr: unknown;
+  for (let i = 0; i < urls.length; i += 1) {
+    try {
+      return await cachedFetch(urls[i]!, onProgress);
+    } catch (err) {
+      lastErr = err;
+      if (i < urls.length - 1) {
+        console.warn(`[flagship] ${urls[i]} unavailable; falling back to ${urls[i + 1]}`, err);
+      }
+    }
+  }
+  throw lastErr instanceof Error ? lastErr : new Error(String(lastErr));
+}
+
 /** Load `/models/100m/` (or any bundle base URL) once; concurrent callers share the one download. */
 export function loadFlagshipOnce(bundle = '/models/100m/', opts?: LoadFlagshipOptions): Promise<FlagshipBundle> {
   const base = bundle.endsWith('/') ? bundle : `${bundle}/`;
@@ -155,9 +208,15 @@ export function loadFlagshipOnce(bundle = '/models/100m/', opts?: LoadFlagshipOp
   };
 
   p = Promise.all([
-    cachedFetch(`${base}manifest.json`).then((r) => r.json() as Promise<GDNBundleManifestExt>),
-    cachedFetch(`${base}tokenizer.json`).then((r) => r.json() as Promise<ByteBpeJson>),
-    cachedFetch(`${base}weights.bin`, emitProgress).then((r) => r.arrayBuffer()),
+    cachedFetchWithFallback(resolveFlagshipAssetUrls(base, 'manifest.json')).then(
+      (r) => r.json() as Promise<GDNBundleManifestExt>,
+    ),
+    cachedFetchWithFallback(resolveFlagshipAssetUrls(base, 'tokenizer.json')).then(
+      (r) => r.json() as Promise<ByteBpeJson>,
+    ),
+    cachedFetchWithFallback(resolveFlagshipAssetUrls(base, 'weights.bin'), emitProgress).then(
+      (r) => r.arrayBuffer(),
+    ),
   ]).then(async ([manifest, tokJson, buffer]) => {
     emitProgress({ phase: 'init', loaded: 0, total: 1 });
     const useF16 = manifestUsesF16Scales(manifest);

@@ -1,16 +1,25 @@
 // Top-right account & settings controls in the header:
 //   - Logged out: visible "Sign in" button beside the settings cog (no hidden "The Muse" link).
-//   - Logged in: compact account / workspace pill opening a popover with workspace switcher
-//     (Personal Factory vs Data Centre Partner orgs), quick links, settings, and Sign out.
+//   - Logged in: compact account / workspace pill opening a ui-sdk Menu (arrow keys, typeahead,
+//     MenuRadioGroup workspace switcher, MenuArrow, mobile sheet via presentation="auto").
+//   - Sign-out confirmation routed through the shared ui-sdk ToastRegion (lib/toast.ts).
 
 import { useEffect, useState } from 'react';
-import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/react/popover';
+import {
+  Menu,
+  MenuArrow,
+  MenuContent,
+  MenuGroupLabel,
+  MenuItem,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuSeparator,
+  MenuTrigger,
+} from '@ui-sdk/react/menu';
 import { isLocal } from '@/lib/edition';
 import { LOGOUT_EVENT, logOut, useActiveWorkspace, useLogin } from '@/lib/login';
+import { notify } from '@/lib/toast';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
-
-const COG =
-  'M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z';
 
 function loginHref(): string {
   if (typeof location === 'undefined') return '/login';
@@ -26,21 +35,14 @@ function SettingsMenu({ atSettings = false }: { atSettings?: boolean }) {
   // the server cannot know the reader's address, so the first draw is the plain page on both sides and the way back is added after
   const [signIn, setSignIn] = useState('/login');
   useEffect(() => setSignIn(loginHref()), []);
-  const [loggedOutMsg, setLoggedOutMsg] = useState<string | null>(null);
 
   useEffect(() => {
-    let timer: ReturnType<typeof setTimeout> | undefined;
     const onLogout = (e: Event) => {
       const user = (e as CustomEvent<{ username?: string | null }>).detail?.username;
-      setLoggedOutMsg(user ? `Signed out (${user})` : 'Signed out');
-      if (timer) clearTimeout(timer);
-      timer = setTimeout(() => setLoggedOutMsg(null), 4000);
+      notify.success(user ? `Signed out (${user})` : 'Signed out', { id: 'auth-logout' });
     };
     window.addEventListener(LOGOUT_EVENT, onLogout);
-    return () => {
-      window.removeEventListener(LOGOUT_EVENT, onLogout);
-      if (timer) clearTimeout(timer);
-    };
+    return () => { window.removeEventListener(LOGOUT_EVENT, onLogout); };
   }, []);
 
   const signedIn = Boolean(login?.logged_in);
@@ -48,141 +50,124 @@ function SettingsMenu({ atSettings = false }: { atSettings?: boolean }) {
 
   if (!signedIn) {
     return (
-      <>
-        <a
-          className="headersignin"
-          href={signIn}
-          onClick={(e) => { e.currentTarget.href = loginHref(); }}
-          title="Sign in to The Factory or your Compute Partner Portal"
-        >
-          Sign in
-        </a>
-        {loggedOutMsg ? <span className="settingsmenutoast" role="status">{loggedOutMsg}</span> : null}
-      </>
+      <a
+        className="headersignin"
+        href={signIn}
+        onClick={(e) => { e.currentTarget.href = loginHref(); }}
+        title="Sign in to The Factory or your Compute Partner Portal"
+      >
+        Sign in
+      </a>
     );
   }
 
+  const workspaceValue = activeOrg ? activeOrg.id : '__personal__';
+
   return (
-    <>
-      <Popover open={open} onOpenChange={(v) => setOpen(v)}>
-        <PopoverTrigger
-          className="cog accountpill"
-          id="settingscog"
-          title={`Account & settings (${pillLabel})`}
-          aria-label={`Account menu (${pillLabel})`}
-          aria-current={atSettings ? 'page' : undefined}
-        >
-          <span className="accountpilltext">
-            <span className="accountdot" aria-hidden="true" />
-            <span>{pillLabel}</span>
-          </span>
-        </PopoverTrigger>
-        <PopoverContent className="settingsmenu" aria-label="Account and settings" side="bottom" align="end" sideOffset={8} collisionPadding={8}>
-          {signedIn && login ? (
-            <>
-              <div className="settingsmenuhead">
-                <b>{login.username || login.email}</b>
-                {login.email && login.username && login.email !== login.username ? (
-                  <span className="settingsmenusub">{login.email}</span>
-                ) : null}
-                {login.role_label ? (
-                  <span className="settingsmenusub">{login.role_label}</span>
-                ) : null}
-              </div>
-
-              {orgs.length > 0 ? (
-                <div className="settingsmenusection" role="group" aria-label="Workspace">
-                  <span className="settingsmenukicker">Workspace</span>
-                  <button
-                    type="button"
-                    className={`settingsmenuws${!activeOrg ? ' active' : ''}`}
-                    onClick={() => {
-                      setWorkspace(null);
-                      setOpen(false);
-                    }}
-                  >
-                    <span>Personal · The Factory</span>
-                    {!activeOrg ? <span aria-hidden="true">✓</span> : null}
-                  </button>
-                  {orgs.map((o) => {
-                    const active = activeOrg?.id === o.id;
-                    return (
-                      <button
-                        key={o.id}
-                        type="button"
-                        className={`settingsmenuws${active ? ' active' : ''}`}
-                        onClick={() => {
-                          setWorkspace(o.id);
-                          setOpen(false);
-                          if (o.kind === 'datacentre' && typeof location !== 'undefined' && location.pathname !== '/partner') {
-                            location.assign('/partner');
-                          }
-                        }}
-                      >
-                        <span>{o.name} · {o.role}</span>
-                        {active ? <span aria-hidden="true">✓</span> : null}
-                      </button>
-                    );
-                  })}
-                </div>
+    <Menu open={open} onOpenChange={(v) => setOpen(v)} presentation="auto">
+      <MenuTrigger
+        className="cog accountpill"
+        id="settingscog"
+        title={`Account & settings (${pillLabel})`}
+        aria-label={`Account menu (${pillLabel})`}
+        aria-current={atSettings ? 'page' : undefined}
+      >
+        <span className="accountpilltext">
+          <span className="accountdot" aria-hidden="true" />
+          <span>{pillLabel}</span>
+        </span>
+      </MenuTrigger>
+      <MenuContent className="settingsmenu" aria-label="Account and settings" side="bottom" align="end" sideOffset={8} collisionPadding={8}>
+        <MenuArrow className="consolemenuarrow" />
+        {login ? (
+          <>
+            <div className="settingsmenuhead">
+              <b>{login.username || login.email}</b>
+              {login.email && login.username && login.email !== login.username ? (
+                <span className="settingsmenusub">{login.email}</span>
               ) : null}
-
-              <div className="settingsmenudivider" />
-
-              <a className="settingsmenuact" href="/factory" onClick={() => setOpen(false)}>
-                The Factory <span className="dirarrow" data-no-translate aria-hidden="true">→</span>
-              </a>
-              {isPartner ? (
-                <a className="settingsmenuact" href="/partner" onClick={() => setOpen(false)}>
-                  Partner Portal <span className="dirarrow" data-no-translate aria-hidden="true">→</span>
-                </a>
+              {login.role_label ? (
+                <span className="settingsmenusub">{login.role_label}</span>
               ) : null}
-              <a className="settingsmenuact" href="/settings" onClick={() => setOpen(false)}>
-                Settings &amp; API keys <span className="dirarrow" data-no-translate aria-hidden="true">→</span>
-              </a>
-              {isLocal ? (
-                <a className="settingsmenuact" href="/admin/settings" onClick={() => setOpen(false)}>
-                  Admin console <span className="dirarrow" data-no-translate aria-hidden="true">→</span>
-                </a>
-              ) : null}
+            </div>
 
-              <div className="settingsmenudivider" />
-
-              <span className="settingsmenulogin">
-                <span>Signed in</span>
-                <button
-                  type="button"
-                  className="settingsmenulogout"
-                  onClick={() => { void logOut(); setOpen(false); }}
+            {orgs.length > 0 ? (
+              <MenuRadioGroup
+                name="workspace"
+                className="settingsmenusection"
+                value={workspaceValue}
+                onValueChange={(val) => {
+                  if (val === '__personal__') {
+                    setWorkspace(null);
+                  } else {
+                    const o = orgs.find((x) => x.id === val);
+                    if (o) {
+                      setWorkspace(o.id);
+                      if (o.kind === 'datacentre' && typeof location !== 'undefined' && location.pathname !== '/partner') {
+                        location.assign('/partner');
+                      }
+                    }
+                  }
+                  setOpen(false);
+                }}
+              >
+                <MenuGroupLabel className="settingsmenukicker">Workspace</MenuGroupLabel>
+                <MenuRadioItem
+                  value="__personal__"
+                  className={`settingsmenuws${!activeOrg ? ' active' : ''}`}
                 >
-                  Sign out
-                </button>
-              </span>
-            </>
-          ) : (
-            <>
-              <a className="settingsmenuact" href={loginHref()} onClick={() => setOpen(false)}>
-                Sign in <span className="dirarrow" data-no-translate aria-hidden="true">→</span>
-              </a>
-              <a className="settingsmenuact" href="/settings" onClick={() => setOpen(false)}>
-                Settings <span className="dirarrow" data-no-translate aria-hidden="true">→</span>
-              </a>
-              <a className="settingsmenuact" href="/partners/compute" onClick={() => setOpen(false)}>
-                Compute Partners <span className="dirarrow" data-no-translate aria-hidden="true">→</span>
-              </a>
-            </>
-          )}
-        </PopoverContent>
-      </Popover>
+                  <span>Personal · The Factory</span>
+                  {!activeOrg ? <span aria-hidden="true">✓</span> : null}
+                </MenuRadioItem>
+                {orgs.map((o) => {
+                  const active = activeOrg?.id === o.id;
+                  return (
+                    <MenuRadioItem
+                      key={o.id}
+                      value={o.id}
+                      className={`settingsmenuws${active ? ' active' : ''}`}
+                    >
+                      <span>{o.name} · {o.role}</span>
+                      {active ? <span aria-hidden="true">✓</span> : null}
+                    </MenuRadioItem>
+                  );
+                })}
+              </MenuRadioGroup>
+            ) : null}
 
-      {loggedOutMsg ? (
-        <div className="logintoast" role="status" aria-live="polite">
-          <span className="logintoastcheck" aria-hidden="true">✓</span>
-          <span>{loggedOutMsg}</span>
-          <button type="button" className="logintoastclose" aria-label="Dismiss" onClick={() => setLoggedOutMsg(null)}>×</button>
-        </div>
-      ) : null}
-    </>
+            <MenuSeparator className="settingsmenudivider" />
+
+            <MenuItem value="factory" render={<a className="settingsmenuact" href="/factory" />} onSelect={() => setOpen(false)}>
+              The Factory <span className="dirarrow" data-no-translate aria-hidden="true">→</span>
+            </MenuItem>
+            {isPartner ? (
+              <MenuItem value="partner" render={<a className="settingsmenuact" href="/partner" />} onSelect={() => setOpen(false)}>
+                Partner Portal <span className="dirarrow" data-no-translate aria-hidden="true">→</span>
+              </MenuItem>
+            ) : null}
+            <MenuItem value="settings" render={<a className="settingsmenuact" href="/settings" />} onSelect={() => setOpen(false)}>
+              Settings &amp; API keys <span className="dirarrow" data-no-translate aria-hidden="true">→</span>
+            </MenuItem>
+            {isLocal ? (
+              <MenuItem value="admin" render={<a className="settingsmenuact" href="/admin/settings" />} onSelect={() => setOpen(false)}>
+                Admin console <span className="dirarrow" data-no-translate aria-hidden="true">→</span>
+              </MenuItem>
+            ) : null}
+
+            <MenuSeparator className="settingsmenudivider" />
+
+            <MenuItem
+              value="sign-out"
+              className="settingsmenulogin"
+              onSelect={() => { void logOut(); setOpen(false); }}
+            >
+              <span>Signed in</span>
+              <span className="settingsmenulogout">Sign out</span>
+            </MenuItem>
+          </>
+        ) : null}
+      </MenuContent>
+    </Menu>
   );
 }
 

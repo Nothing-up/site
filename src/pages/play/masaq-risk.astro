@@ -9,7 +9,12 @@ const game = gameById('masaq-risk')!;
 const others = GAMES.filter((g) => g.id !== 'masaq-risk');
 ---
 
-<Layout carved title="Sovereign Australia — Nothing Up" description={game.blurb}>
+<Layout
+  carved
+  title="Sovereign Australia — Nothing Up"
+  description={game.blurb}
+  image="/art/press-risk-australia.webp"
+>
   <main id="main-content" class="masaqgamepage">
     <h1 class="sr-only">Sovereign Australia</h1>
     <MasaqRiskPage client:only="react" />

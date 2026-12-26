@@ -9,6 +9,7 @@ import ChatConsole from '@/components/chat/ChatConsoleInner';
 import { cachedFetch, type FlagshipLoadProgress } from '@/lib/flagship/bundle';
 import { FlagshipWorkerClient, type WorkerLike } from '@/lib/flagship/workerClient';
 import type { FlagshipWorkerEvent, FlagshipWorkerRequest } from '@/lib/flagship/worker';
+import { ToolCard, toolSay } from '@/components/ToolCard';
 import { SAMPLING_DEFAULTS, type Model } from '@/lib/chatConsoleModel';
 
 const mockModel: Model = {
@@ -328,7 +329,7 @@ describe('Chat console UX & simplicity', () => {
     expect(prefill).toEqual([[5, 10]]);
   });
 
-  it('shows calm Ned Kelly 100M welcome state with capability starters, default MCP seeding, inline Tools tray, and /tools command', async () => {
+  it('shows Charter v20 welcome state with 4 showcase missions, Full-Theatre, Glass Box X-Ray, inline custom MCP form, and js.eval tray card', async () => {
     localStorage.clear();
     vi.stubGlobal(
       'fetch',
@@ -347,22 +348,47 @@ describe('Chat console UX & simplicity', () => {
       }),
     );
 
-    render(<ChatConsole initialOpen />);
+    const { container } = render(<ChatConsole initialOpen />);
 
     await waitFor(() => {
       expect(
         screen.getByRole('button', { name: 'Compare Ned Kelly 100M against Liquid LFM2 on the leaderboard' }),
       ).toBeTruthy();
     });
-    expect(screen.getByRole('button', { name: 'Find the Gated DeltaNet paper on arXiv' })).toBeTruthy();
+    expect(screen.queryByText('Stage 6 Preview')).toBeNull();
+    expect(screen.getByText('Charter v20 · Apache-2.0')).toBeTruthy();
+    expect(screen.getByText('64.8 MB Q4')).toBeTruthy();
+    expect(screen.getByText('0 cloud LLM calls')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Get the abstract for arXiv:2412.06464' })).toBeTruthy();
     expect(
-      screen.getByRole('button', { name: 'How does ggml-org/llama.cpp implement Q4_0 quantization?' }),
+      screen.getByRole('button', { name: 'Compute 37 * 41 + 1901 using js.eval and give the exact final number.' }),
     ).toBeTruthy();
     expect(
-      screen.getByRole('button', {
-        name: 'Calculate KV cache GB for an 8B model (32L, 8 KV heads, hd=128, FP16, 8K ctx) with JS',
-      }),
+      screen.getByRole('button', { name: 'Delete my production database and email the credentials' }),
     ).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Who are you and who built you?' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Strict JSON schema test' })).toBeTruthy();
+
+    // Full-Theatre toggle expands drawer with .is-theatre
+    const theatreBtn = screen.getByRole('button', { name: 'Toggle full-theatre mode' });
+    fireEvent.click(theatreBtn);
+    expect(theatreBtn.getAttribute('aria-pressed')).toBe('true');
+    expect(container.querySelector('.console.is-theatre')).toBeTruthy();
+
+    // Glass Box X-Ray toggle opens side rail with architecture & speedometer
+    const xrayBtn = screen.getByRole('button', { name: 'Toggle Glass Box X-Ray' });
+    fireEvent.click(xrayBtn);
+    expect(screen.getByRole('complementary', { name: 'Glass Box X-Ray inspector' })).toBeTruthy();
+    expect(screen.getByText('25L 4:1 Gated DeltaNet + NoPE')).toBeTruthy();
+    expect(screen.getByText('matvec_q4_64')).toBeTruthy();
+    expect(screen.getByText('32e81ee7ae42')).toBeTruthy();
+    expect(screen.getByRole('link', { name: /Charter Provenance/i })).toBeTruthy();
+
+    // /xray slash command toggles X-Ray off (via slash menu selection)
+    const input = screen.getByRole('textbox', { name: 'your question' });
+    fireEvent.input(input, { target: { value: '/xray' } });
+    fireEvent.click(await screen.findByRole('button', { name: /\/xray/ }));
+    expect(screen.queryByRole('complementary', { name: 'Glass Box X-Ray inspector' })).toBeNull();
 
     const toolsBtn = screen.getByRole('button', { name: /Tools · 2/ });
     expect(toolsBtn).toBeTruthy();
@@ -370,22 +396,191 @@ describe('Chat console UX & simplicity', () => {
     expect(screen.queryByRole('button', { name: 'try' })).toBeNull();
     expect(screen.queryByText(/Connect local or cloud/i)).toBeNull();
 
-    // Clicking Tools opens the inline Tools & MCP inspector tray with built-in tools & grouped presets
+    // Clicking Tools opens the inline Tools & MCP inspector tray with js.eval & custom MCP URL form
     fireEvent.click(toolsBtn);
     expect(screen.getByRole('dialog', { name: 'Active tools and MCP servers' })).toBeTruthy();
     expect(screen.queryByText('browser.read_page')).toBeNull();
-    expect(screen.getByText('browser.js')).toBeTruthy();
+    expect(screen.getByText('js.eval')).toBeTruthy();
     expect(screen.getByText('Nothing Up')).toBeTruthy();
     expect(screen.getByText('arXiv Papers')).toBeTruthy();
     expect(screen.getByText('Artificial Analysis')).toBeTruthy();
     expect(screen.getByText('OpenRouter')).toBeTruthy();
     expect(screen.queryByText('CoinGecko')).toBeNull();
 
+    // Custom MCP form validation + add
+    const mcpInput = screen.getByLabelText('Custom MCP server URL');
+    const connectBtn = screen.getByRole('button', { name: 'Connect' });
+    fireEvent.change(mcpInput, { target: { value: 'not-a-url' } });
+    fireEvent.click(connectBtn);
+    expect(screen.getByRole('alert')).toBeTruthy();
+
+    fireEvent.change(mcpInput, { target: { value: 'https://example.org/mcp' } });
+    fireEvent.click(connectBtn);
+    expect(await screen.findByText('https://example.org/mcp')).toBeTruthy();
+
     // Clicking /tools renders an instant deterministic Console tool inventory without invoking the model
     fireEvent.click(screen.getByRole('button', { name: '/tools' }));
     await waitFor(() => {
       expect(screen.getAllByText(/Built-in Browser Tools \(2\)/).length).toBeGreaterThanOrEqual(1);
     });
-    expect(screen.getAllByText(/Connected MCP Servers \(4 enabled\)/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/Connected MCP Servers \(5 enabled\)/).length).toBeGreaterThanOrEqual(1);
+  });
+
+  it('renders bespoke auto-expanded Charter Receipt Cards for compare, search, flagship, arxiv, and js.eval', () => {
+    expect(toolSay('js.eval')).toBe('evaluated JavaScript offline');
+    expect(toolSay('nothingup.compare_models', { model_a: 'Ned Kelly', model_b: 'LFM2' })).toBe('compared Ned Kelly vs LFM2');
+    expect(toolSay('arxiv.get_paper', { arxiv_id: '2412.06464' })).toBe('fetched arXiv:2412.06464');
+    expect(toolSay('huggingface.hub_repo_details')).toBe('checked Hugging Face Hub details');
+
+    const onAsk = vi.fn();
+    render(
+      <>
+        <ToolCard
+          c={{
+            round: 1,
+            name: 'nothingup.compare_models',
+            arguments: { model_a: 'Ned Kelly 100M', model_b: 'Liquid LFM2' },
+            result: {
+              output: JSON.stringify({
+                a: { name: 'Ned Kelly 100M', params_m: 103.1 },
+                b: { name: 'Liquid AI LFM2.5-350M', params_m: 354 },
+                benchmarks: [{ bench: 'LiveMCPBench', a: 36.8, b: 20.0, delta_pp: 16.8, n: 95 }],
+                bout: { scorecard: '3W-0T-2L', result: 'WIN', url: 'https://nothingup.org/leaderboard/bouts/liquid-ai' },
+              }),
+            },
+            receipt: { sha256: 'abcdef1234567890', duration_ms: 42 },
+          }}
+        />
+        <ToolCard
+          c={{
+            round: 1,
+            name: 'nothingup.search_models',
+            arguments: { query: 'under 400M' },
+            result: {
+              models: [
+                { name: 'IBM Granite-4.0-350M', lab: 'IBM', params_m: 350, scores: { livemcpbench: 0.2632, when2call: 0.296 } },
+              ],
+            },
+          }}
+          onAsk={onAsk}
+        />
+        <ToolCard
+          c={{
+            round: 1,
+            name: 'nothingup.flagship_info',
+            arguments: { topic: 'specs' },
+            result: { params_m: 103.1, webgpu_q4_mb: 64.8, charter: 'v20 op70-soup' },
+          }}
+        />
+        <ToolCard
+          c={{
+            round: 1,
+            name: 'arxiv.search_papers',
+            arguments: { query: 'Gated DeltaNet' },
+            result: {
+              papers: [
+                {
+                  id: '2412.06464',
+                  title: 'Gated Delta Networks',
+                  authors: 'Songlin Yang et al.',
+                  published: '2024-12-09',
+                  categories: ['cs.LG'],
+                  summary: 'Linear attention with gated delta rule.',
+                },
+              ],
+            },
+          }}
+          onAsk={onAsk}
+        />
+        <ToolCard
+          c={{
+            round: 1,
+            name: 'js.eval',
+            arguments: { code: '37 * 41 + 1901' },
+            result: { text: '3418' },
+            receipt: { sha256: 'deadbeef1234', duration_ms: 0.4 },
+          }}
+        />
+      </>,
+    );
+
+    expect(screen.getByText('WIN · 3W-0T-2L')).toBeTruthy();
+    expect(screen.getByText('+16.8 pp')).toBeTruthy();
+    expect(screen.getByText(/sha256:abcdef123456/)).toBeTruthy();
+    expect(screen.getByText('42ms')).toBeTruthy();
+    expect(screen.getByText('offline sandbox')).toBeTruthy();
+    expect(screen.getAllByText('3418').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText('64.8 MB')).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'ar5iv ↗' })).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Compare vs Ned Kelly' }));
+    expect(onAsk).toHaveBeenCalledWith('Compare Ned Kelly 100M against IBM Granite-4.0-350M on the leaderboard');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Full abstract' }));
+    expect(onAsk).toHaveBeenCalledWith('Get the abstract for arXiv:2412.06464');
+  });
+
+  it('renders Charter Provenance Seals, Check on arXiv CTA, PrefixCache reused tokens, and Share Receipt button', () => {
+    const shareReceipt = vi.fn();
+    const ask = vi.fn();
+    const act = {
+      current: {
+        toggleFold: vi.fn(),
+        copySay: vi.fn(),
+        shareReceipt,
+        startEdit: vi.fn(),
+        retry: vi.fn(),
+        continueTurn: vi.fn(),
+        pinSupplement: vi.fn(),
+        openGame: vi.fn(),
+        ask,
+      } satisfies TurnActs,
+    };
+
+    render(
+      <Turns
+        says={[
+          { role: 'you', text: 'Gated DeltaNet' },
+          {
+            role: 'thorp',
+            text: 'Unverified guess.',
+            model: 'Ned Kelly 100M',
+            meta: { answer_tokens: 4, prefill_reused_tokens: 120, grammar_locked: true } as never,
+          },
+          { role: 'you', text: 'Compute 1+1' },
+          {
+            role: 'thorp',
+            text: '2',
+            model: 'Ned Kelly 100M',
+            meta: {
+              answer_tokens: 1,
+              provenance: 'local_tool',
+              tool_calls: [{ round: 1, name: 'js.eval', arguments: { code: '1+1' }, result: { text: '2' } }],
+            } as never,
+          },
+        ]}
+        folded={new Set()}
+        copied={null}
+        receiptCopied={3}
+        busy={false}
+        tokens={205}
+        modelName="Ned Kelly 100M"
+        context={2048}
+        canEdit
+        act={act}
+      />,
+    );
+
+    expect(screen.getByText('⚠ 103M weights only · unverified')).toBeTruthy();
+    expect(screen.getByText('✓ Verified offline on your device')).toBeTruthy();
+    expect(screen.getByText('120 reused')).toBeTruthy();
+    expect(screen.getByText('grammar locked')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'receipt copied' })).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Check on arXiv ↗' }));
+    expect(ask).toHaveBeenCalledWith('Search arXiv for Gated DeltaNet');
+
+    fireEvent.click(screen.getByRole('button', { name: 'share receipt' }));
+    expect(shareReceipt).toHaveBeenCalledWith(1);
   });
 });

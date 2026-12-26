@@ -897,6 +897,12 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
     return out;
   }
 
+  if (a === 'try') {
+    out.push(HOME);
+    add('Try Ned Kelly 100M', '/try');
+    return out;
+  }
+
   if (a === 'bet' || a === 'chat') {
     out.push(HOME);
     add(a === 'bet' ? 'The bet' : 'Chat', `/${a}`);

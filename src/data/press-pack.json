@@ -1,10 +1,10 @@
 {
  "title": "Press pack",
- "version": "2.2",
- "built": "2026-12-24",
+ "version": "2.3",
+ "built": "2026-12-26",
  "contact_email": "justin@nothingup.org",
- "subject": "Nothing Up — Ned Kelly 100M (64.8 MB offline WebGPU flagship trained for ~$302), Australian safety standards, the open 100M–7B Factory, Cohort 1 & Compute Partners, and Sovereign Australia",
- "summary": "Nothing Up is being established as an Australian company limited by guarantee for charitable purposes (currently finalising its constitution ahead of ASIC and ACNC registration): building small, verifiable language models trained on Australian safety standards, backed by signed model passports, auditable corpus manifests, and a compromise-resistant kill switch. Its finished Charter v12 flagship, Ned Kelly 100M (103.1M parameters, 64.8 MB WebGPU Q4, trained on 65.2B commercial-clean tokens for ~$302 on a rented RTX 5090), runs offline in a browser tab and posts a certified 9–0 Queensberry MCP tool-calling record (#1 LiveMCPBench 36.8%, #1 JSONSchemaBench 66.7%, 48.3% When2Call, 80.0% RULER 8K) alongside the open 100M–7B Factory, university & startup Cohort 1 grants, and Sovereign Australia.",
+ "subject": "Nothing Up — Ned Kelly 100M: a 64.8 MB offline browser AI trained for ~$132 (~$230 all-in) that went 9–0 on MCP tool-calling, plus the open 100M–7B Factory",
+ "summary": "Ned Kelly 100M is a 64.8 MB open-source AI trained by one Australian engineer on ~$132 of rented RTX 5090 compute (~$230 all-in R&D) that runs completely offline inside a browser tab and posts a certified 9–0 Queensberry MCP tool-calling record against sub-400M models from Liquid AI, Meta, Google DeepMind, Alibaba, Abu Dhabi TII, Hugging Face, IBM, Multiverse Computing, and AllenAI (#1 LiveMCPBench 36.8%, #1 JSONSchemaBench 66.7%, 48.3% When2Call, 80.0% RULER 8K). Built by Nothing Up — an Australian charitable company limited by guarantee in final constitution stages ahead of ASIC/ACNC registration — every training input is SHA-256 hashed, commercially cleared, and accompanied by the Apache-2.0 100M–7B Factory, Australian safety evaluations, Cohort 1 university/startup grants, and Sovereign Australia.",
  "boilerplate": "Nothing Up is being established as an Australian company limited by guarantee for charitable purposes. It builds small, verifiable language models trained on Australian safety standards, publishes every corpus manifest, receipt and evaluation openly, and ships an Apache-2.0 Factory across Web, Desktop and Terminal so anyone can train, fine-tune and sandbox sovereign models from 100M to 7B parameters.",
  "cards": [
   {
@@ -22,8 +22,8 @@
    "href": "/press/models",
    "kicker": "02 · The Fleet",
    "title": "Ned Kelly 100M",
-   "summary": "Finished Charter v12 flagship (103.1M params, 64.8 MB WebGPU Q4, ~$302 rented RTX 5090): certified 9–0 Queensberry MCP record (#1 LiveMCPBench, #1 JSONSchemaBench) with live browser test bench and 42-test audit.",
-   "tag": "103.1M flagship · 64.8 MB WebGPU · ~$302 build"
+   "summary": "Finished Ned Kelly 100M flagship (102.6M unique / 103.1M class params, 64.8 MB WebGPU Q4, ~$132 direct RTX 5090 / ~$230 all-in R&D): certified 9–0 Queensberry MCP record (#1 LiveMCPBench, #1 JSONSchemaBench) with live browser playground and 42-test audit.",
+   "tag": "64.8 MB WebGPU · ~$132 direct (~$230 all-in) · 9–0 MCP record"
   },
   {
    "key": "factory",
@@ -153,44 +153,44 @@
  },
  "models": {
   "title": "The Fleet: Ned Kelly 100M",
-  "subtitle": "Small, auditable Australian models: the finished Charter v12 flagship Ned Kelly 100M, built on a ~$302 rented RTX 5090 to call MCP tools offline in the browser.",
-  "intro": "Every Nothing Up model is trained from scratch on a documented, 100% commercial-clean corpus manifest, evaluated on matched-n neutral harnesses against larger public models, and sealed with a signed Model Passport. Our finished flagship, Ned Kelly 100M (Charter v12), is embargoed ahead of its January 2027 public Hugging Face release and live on our public leaderboard and Harbour Bouts card.",
+  "subtitle": "Small, auditable Australian models: the finished Ned Kelly 100M flagship, trained on ~$132 of rented RTX 5090 compute (~$230 all-in R&D) to call MCP tools offline in the browser.",
+  "intro": "Every Nothing Up model is trained from scratch on a documented, 100% commercial-clean corpus manifest, evaluated on matched-n neutral harnesses against larger public models, and sealed with a signed Model Passport. Our finished flagship, Ned Kelly 100M, is embargoed ahead of its 6 January 2027 public Hugging Face release and live now in the browser playground (/try) and 9-bout Harbour Bouts card (/leaderboard).",
   "ships": [
    {
     "key": "mcp-100m",
-    "name": "Ned Kelly 100M (the flagship · Charter v12)",
-    "status": "Charter v12 complete · browser demo & test bench live",
+    "name": "Ned Kelly 100M (the flagship)",
+    "status": "Complete · offline browser demo & MCP playground live",
     "role": "Offline browser-native agentic MCP micro-operator",
-    "params": "103.1M parameters (103,093,157)",
-    "href": "/factory/models/ned-kelly",
-    "cta_label": "Inspect Ned Kelly 100M & try the live MCP test bench →",
-    "summary": "Ned Kelly 100M (25 layers: 20 Gated DeltaNet with negative eigenvalues + 5 Global NoPE attention layers) completed all 65.2B commercial-clean tokens plus SFT v8, SimPO v7, and Dr. GRPO RLVR v6 with 10 deterministic verifiers for ~$302 on a rented RTX 5090. Packed into a 64.8 MB WebGPU Q4 bundle (with 16-bit embeddings), it posts a certified 9–0 Queensberry MCP tool-calling record across sub-400M rivals — taking #1 LiveMCPBench (36.8%) and #1 JSONSchemaBench (66.7%) alongside 48.3% When2Call and 80.0% RULER 8K, while openly publishing where larger 270M–360M rivals lead (single/multi-turn BFCL, IFEval, and MATH-500). Anyone can test it offline in the browser against real Streamable HTTP MCP servers at /settings/mcp/test.",
+    "params": "102,567,333 unique parameters (~103.1M class; weight-tied 32,768×512 embeddings)",
+    "href": "/try",
+    "cta_label": "Try Ned Kelly 100M live in your browser →",
+    "summary": "Ned Kelly 100M (25 layers: 20 Gated DeltaNet with negative eigenvalues + 5 Global NoPE attention layers) completed 65.2B commercial-clean tokens plus SFT, KL-DPO, and Dr. GRPO RLVR with 10 deterministic verifiers for $131.68 direct RTX 5090 training compute ($229.84 all-in R&D including bake-offs, retries, and post-training). Packed into a 64.8 MB WebGPU Q4 bundle (with 16-bit embeddings), it posts a certified 9–0 Queensberry MCP tool-calling record across sub-400M rivals — taking #1 LiveMCPBench (36.8%) and #1 JSONSchemaBench (66.7%) alongside 48.3% When2Call and 80.0% RULER 8K, while openly publishing where larger 270M–360M rivals lead (single/multi-turn BFCL, IFEval, MMLU, and MATH-500). Anyone can test it offline in the browser against real Streamable HTTP MCP servers at /try.",
     "highlights": [
-     "Certified 9–0 Queensberry MCP decision record on matched-n parity (with opponents' native tool wrappers enabled) against sub-400M models from Liquid AI, Meta, Google DeepMind, Alibaba, Abu Dhabi TII, Hugging Face, IBM, Multiverse Computing, and AllenAI (/leaderboard/bouts).",
-     "#1 LiveMCPBench (36.8%, n=95), #1 JSONSchemaBench (66.7%, n=60), 48.3% When2Call (full n=3,652), 80.0% RULER 8K, 21.0% MBPP+, and 59.9% FORTRESS safety — with transparent reporting of weaknesses on BFCL (26.0%), BFCL v4 (11.1%), IFEval (13.0%), and MATH-500 (2.0%).",
-     "Runs completely offline inside a browser tab (64.8 MB WebGPU Q4) against real Streamable HTTP MCP servers with per-tool Off / Ask / Run permissions and schema verification.",
-     "Every training input, decontamination receipt (3,465 test overlaps removed), evaluation log, and milestone checkpoint is SHA-256 hashed and published openly."
+     "Certified 9–0 Queensberry MCP decision record on matched-n parity (with opponents' native tool wrappers enabled) against sub-400M models from Liquid AI, Meta, Google DeepMind, Alibaba, Abu Dhabi TII, Hugging Face, IBM, Multiverse Computing, and AllenAI (/leaderboard).",
+     "#1 LiveMCPBench (36.8%, n=95), #1 JSONSchemaBench (66.7%, n=60), 48.3% When2Call (full n=3,652), 80.0% RULER 8K, 22.0% MBPP+, and 51.7% FORTRESS safety — with transparent reporting of weaknesses on BFCL (26.0%), BFCL v4 (11.1%), IFEval (14.0%), MMLU (21.0%), and MATH-500 (0.0%).",
+     "Runs completely offline inside a browser tab (64.8 MB WebGPU Q4) against 8 verified open no-login Streamable HTTP MCP servers (Context7, DeepWiki, CoinGecko, Hugging Face, Cloudflare Docs, MS Learn, Astro Docs, Firecrawl) with per-tool Off / Ask / Run permissions and schema verification.",
+     "Every training input, decontamination receipt (3,465 test overlaps removed), evaluation log, Vast.ai cost receipt ($131.68 direct / $229.84 all-in), and milestone checkpoint is SHA-256 hashed and published openly."
     ],
     "specs": [
      {
       "k": "Status",
-      "v": "Charter v12 complete (65.2B tokens + SFT + SimPO + RLVR); browser demo live at /settings/mcp/test; Hugging Face weights (nothing-up/ned-kelly-100m) opening at January 2027 embargo lift"
+      "v": "Complete (65.2B commercial-clean tokens + SFT + KL-DPO + RLVR); offline browser playground live at /try; Hugging Face weights (nothing-up/ned-kelly-100m) opening at 6 January 2027 embargo lift"
      },
      {
       "k": "Architecture",
-      "v": "4:1 Hybrid: 25L × 512w, hd=128 — 20 Gated DeltaNet (neg-eigval) + 5 Global NoPE attention layers · 8,192 context"
+      "v": "4:1 Hybrid: 25L × 512w, hd=128 — 20 Gated DeltaNet (neg-eigval) + 5 Global NoPE attention layers · 8,192 context · 102,567,333 unique params"
      },
      {
       "k": "Training budget & diet",
-      "v": "~$302 rented RTX 5090 · 65.2B 100% commercial-clean tokens (Dolma 3, HuggingFaceTB, Common Pile) · INT4-g64 QAT with FP16 embeddings"
+      "v": "$131.68 direct RTX 5090 ($229.84 all-in R&D, Vast.ai verified) · 65.2B 100% commercial-clean tokens (Dolma 3, HuggingFaceTB, Common Pile) · INT4-g64 QAT with FP16 embeddings"
      },
      {
       "k": "Browser footprint",
-      "v": "64.8 MB WebGPU Q4 (f16-scale mixed-group) · zero backend calls"
+      "v": "64.8 MB WebGPU Q4 (f16-scale mixed-group) · zero backend LLM calls"
      },
      {
       "k": "Capabilities",
-      "v": "Any MCP tools/list JSON · bounded <think> micro-reasoning · strict Draft-07 JSON Schema · multi-turn tool chaining · abstention restraint"
+      "v": "Any MCP tools/list JSON · bounded <think> micro-reasoning (29-token median, 0% loop rate) · strict Draft-07 JSON Schema · multi-turn tool chaining · abstention restraint"
      }
     ]
    }
@@ -395,9 +395,14 @@
    "note": "every model we test, and the MCP tool-calling record"
   },
   {
+   "label": "Try Ned Kelly 100M live in your browser",
+   "href": "/try",
+   "note": "64.8 MB offline WebGPU playground with 8 open MCP servers and Red-Team Challenge"
+  },
+  {
    "label": "Ned Kelly 100M MCP test bench",
    "href": "/settings/mcp/test",
-   "note": "try the 100M against real MCP servers, and fix its mistakes"
+   "note": "inspect schemas, mark runs right/wrong, and export training JSONL"
   },
   {
    "label": "The Factory",

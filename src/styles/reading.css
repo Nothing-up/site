@@ -321,7 +321,8 @@ main .readbar a.inline-flex:hover { color: var(--accent); }
 .readingtitle { flex: 1 1 auto; font-size: 12px; letter-spacing: .05em; }
 .readtools { gap: 0; flex: none; }
 .readtypewrap { position: relative; flex: none; }
-.readtype { position: absolute; top: calc(100% + 6px); right: 0; z-index: 12; display: flex; align-items: center; gap: 2px; padding: 5px; border: 1px solid var(--eink-rule); border-radius: 9px; background: var(--eink-paper); box-shadow: 0 10px 26px -12px rgba(0, 0, 0, .55); }
+.readtype { z-index: var(--z-popover, 120); display: flex; align-items: center; gap: 2px; padding: 5px; border: 1px solid var(--eink-rule); border-radius: 9px; background: var(--eink-paper); box-shadow: 0 10px 26px -12px rgba(0, 0, 0, .55); transition: opacity 120ms ease, scale 120ms ease; transform-origin: var(--transform-origin); }
+.readtype[data-starting-style], .readtype[data-ending-style] { opacity: 0; scale: .97; }
 .readtype .readtypesize { min-width: 40px; text-align: center; color: var(--eink-soft); font-size: 12px; font-variant-numeric: tabular-nums; }
 .readtype button { min-width: 40px; min-height: 40px; color: var(--eink-ink); }
 .readprogress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: color-mix(in srgb, var(--eink-ink) 12%, transparent); overflow: hidden; }

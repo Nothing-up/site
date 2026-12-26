@@ -26,6 +26,7 @@ import {
   type RegistryEntry,
 } from '@/lib/mcp';
 import { btnCls, cardCls, checkCls, confirmDialog, fieldCls, pillCls, selectCls, tableCls } from '@/lib/ui';
+import { Select } from '@/components/ui/select';
 import { goMcp, hostOf, useMcpServers } from './useMcp';
 import { scrollMotion } from '@/lib/pageScroll';
 
@@ -417,26 +418,26 @@ function HowOffered() {
       <div className="mt" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '14px 24px' }}>
         <label style={row}>
           <span className="s">Tools offered with each question</span>
-          <select className={selectCls()} value={prefs.topK} onChange={(e) => savePrefs({ topK: Number(e.target.value) })}>
+          <Select className={selectCls()} value={prefs.topK} onChange={(e) => savePrefs({ topK: Number(e.target.value) })} aria-label="Tools offered with each question">
             <option value={8}>The 8 most relevant (best for small models)</option>
             <option value={16}>The 16 most relevant</option>
             <option value={0}>All switched-on tools</option>
-          </select>
+          </Select>
           <span className="s">Ned Kelly 100M reads 4,096 tokens; a few dozen tool descriptions would fill most of that.</span>
         </label>
         <label style={row}>
           <span className="s">When a model calls a tool that doesn't exist, or with arguments that don't fit</span>
-          <select className={selectCls()} value={prefs.retry ? 'retry' : 'send'} onChange={(e) => savePrefs({ retry: e.target.value === 'retry' })}>
+          <Select className={selectCls()} value={prefs.retry ? 'retry' : 'send'} onChange={(e) => savePrefs({ retry: e.target.value === 'retry' })} aria-label="Invalid tool call handling">
             <option value="retry">Show it the error and let it try again</option>
             <option value="send">Send the call to the server anyway</option>
-          </select>
+          </Select>
         </label>
         <label style={row}>
           <span className="s">Servers that refuse requests from web pages</span>
-          <select className={selectCls()} value={prefs.proxy} onChange={(e) => savePrefs({ proxy: e.target.value as 'local' | 'none' })}>
+          <Select className={selectCls()} value={prefs.proxy} onChange={(e) => savePrefs({ proxy: e.target.value as 'local' | 'none' })} aria-label="CORS-blocked server handling">
             <option value="local">Go through the proxy on this computer (serve_flagship.py)</option>
             <option value="none">Skip them</option>
-          </select>
+          </Select>
           <span className="s">The proxy only works when this page is opened from this computer.</span>
         </label>
       </div>

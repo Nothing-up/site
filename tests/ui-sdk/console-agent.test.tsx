@@ -4,6 +4,7 @@
 import { useState } from 'react';
 import { render, screen } from '@testing-library/react';
 import { createAgent } from '@ui-sdk/react/agent';
+import { createHistory } from '@ui-sdk/react/history';
 import { expect, test } from 'vitest';
 import { ConsoleCheckbox, ConsoleSelect, ConsoleSlider, ConsoleSwitch } from '../../src/components/ConsoleControls';
 
@@ -63,4 +64,26 @@ test('auto-approving acting tools waits for a person', async () => {
   approve = true;
   expect((await agent.act(trustOn)).ok).toBe(true);
   expect(state().trust).toBe(true);
+});
+
+test('history.undoSource("agent") reverts agent-driven console setting changes cleanly', async () => {
+  render(<Settings />);
+  const history = createHistory(agent);
+  try {
+    expect(state()).toMatchObject({ debug: false, budget: '0.1', temp: 0.7 });
+    const result = await agent.act({
+      steps: [
+        { ref: 'debug', action: 'setChecked', args: [true] },
+        { ref: 'temperature', action: 'setValue', args: [0.2] },
+      ],
+    });
+    expect(result.ok, JSON.stringify(result.error)).toBe(true);
+    expect(state()).toMatchObject({ debug: true, temp: 0.2 });
+
+    const unapplied = await history.undoSource('agent');
+    expect(unapplied).toEqual([]);
+    expect(state()).toMatchObject({ debug: false, temp: 0.7 });
+  } finally {
+    history.destroy();
+  }
 });

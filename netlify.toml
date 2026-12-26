@@ -38,4 +38,24 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://huggingface.co https://*.hf.co https://*.xethub.hf.co https://cdn.jsdelivr.net http://localhost:* http://127.0.0.1:* https://api.anthropic.com https://api.openai.com https://api.groq.com https://generativelanguage.googleapis.com https://openrouter.ai https://mcp.context7.com https://mcp.deepwiki.com https://learn.microsoft.com https://docs.mcp.cloudflare.com https://mcp.firecrawl.dev https://mcp.docs.astro.build https://mcp.artificialanalysis.ai https://mcp.openrouter.ai; worker-src 'self' blob:; frame-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://plausible.io https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://huggingface.co https://*.hf.co https://*.xethub.hf.co https://weights.nothingup.org https://*.r2.dev https://cdn.jsdelivr.net https://plausible.io https://cloudflareinsights.com http://localhost:* http://127.0.0.1:* https://api.anthropic.com https://api.openai.com https://api.groq.com https://generativelanguage.googleapis.com https://openrouter.ai https://mcp.context7.com https://mcp.deepwiki.com https://learn.microsoft.com https://docs.mcp.cloudflare.com https://mcp.firecrawl.dev https://mcp.docs.astro.build https://mcp.artificialanalysis.ai https://mcp.openrouter.ai; worker-src 'self' blob:; frame-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/bouts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/art/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/models/100m/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"

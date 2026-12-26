@@ -11,6 +11,7 @@
 // library fetches from with what it holds, its licence and how much of it is in this language.
 
 import { useEffect, useMemo, useState } from 'react';
+import { Slider, SliderControl, SliderIndicator, SliderThumb, SliderTrack } from '@ui-sdk/react/slider';
 import { big, safeHref } from '@/lib/format';
 import { REGIONS, SOURCE_ORDER, isFetchedSource, regionName, regionOf, sourceInfo, sourceName } from '@/lib/sources';
 import { emptyCls } from '@/lib/ui';
@@ -97,9 +98,6 @@ export default function LibraryLanguage({ br, code, go }: {
   const to = range ? Math.max(lo, Math.min(range[1], hi)) : hi;
   const undatedCount = useMemo(() => mine.filter((b) => b[7] == null).length, [mine]);
   const inRange = useMemo(() => mine.filter((b) => (b[7] == null ? undated : b[7] >= from && b[7] <= to)), [mine, from, to, undated]);
-  const pickFrom = (v: number): void => { setRange([Math.min(v, to), to]); };
-  const pickTo = (v: number): void => { setRange([from, Math.max(v, from)]); };
-  const pct = (v: number): number => (hi > lo ? ((v - lo) / (hi - lo)) * 100 : 0);
 
   // the kinds it holds, the library's own order, each with its count, words and years; the cards are the
   // whole language's, the tables below are what the cards and the dates leave
@@ -252,12 +250,28 @@ export default function LibraryLanguage({ br, code, go }: {
         <>
           <div className="k mt">Dates <span className="s">the writers’ years (published, else birth + 40) — drag either handle to narrow the books; undated books stay in unless you clear the box</span></div>
           <div className="bdates">
-            <div className="bdaterange">
-              <span className="bdtrack" />
-              <span className="bdfill" style={{ left: `${pct(from)}%`, right: `${100 - pct(to)}%` }} />
-              <input type="range" min={lo} max={hi} step={1} value={from} onChange={(e) => pickFrom(+e.target.value)} aria-label="earliest year" />
-              <input type="range" min={lo} max={hi} step={1} value={to} onChange={(e) => pickTo(+e.target.value)} aria-label="latest year" />
-            </div>
+            <Slider
+              className="uislider bdaterange"
+              aria-label="Writers' years"
+              min={lo}
+              max={hi}
+              step={1}
+              thumbAlignment="edge"
+              value={[from, to]}
+              onValueChange={(v) => {
+                if (Array.isArray(v) && v.length >= 2) {
+                  setRange([Math.min(v[0], v[1]), Math.max(v[0], v[1])]);
+                }
+              }}
+            >
+              <SliderControl className="uislider-control">
+                <SliderTrack className="uislider-track">
+                  <SliderIndicator className="uislider-fill" />
+                  <SliderThumb index={0} className="uislider-thumb" aria-label="earliest year" />
+                  <SliderThumb index={1} className="uislider-thumb" aria-label="latest year" />
+                </SliderTrack>
+              </SliderControl>
+            </Slider>
             <div className="bdnum"><b>{from}</b> – <b>{to}</b>{from !== lo || to !== hi ? <span className="s"> of {lo}–{hi}</span> : null}</div>
             <div className="bdopts">
               <span className="s">{shown.length.toLocaleString()} of {mine.length.toLocaleString()} books · {big(shownWords)} words</span>

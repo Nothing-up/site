@@ -11,6 +11,7 @@ import { PUBLIC_EDITION } from '@/lib/edition';
 import { artSrc } from '@/scripts/views/helpers';
 import ShareBar from './ShareBar';
 import { Tip } from '@/components/ui/tooltip';
+import { Select } from '@/components/ui/select';
 import { scrollMotion } from '@/lib/pageScroll';
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from '@ui-sdk/react/collapsible';
 
@@ -502,12 +503,12 @@ export function PublisherCards({ rows, counts }: { rows: SourceRow[]; counts: Ma
           <div className="pubcontrols">
             <label className="pubsort">
               <span className="sr-only">Sort houses</span>
-              <select value={sortBy} onChange={(e) => setSortBy(e.target.value as SortBy)} aria-label="Sort houses">
+              <Select value={sortBy} onChange={(e) => setSortBy(e.target.value as SortBy)} aria-label="Sort houses">
                 <option value="words">Sort: Most words</option>
                 <option value="docs">Sort: Most documents</option>
                 <option value="collections">Sort: Most collections</option>
                 <option value="name">Sort: A–Z</option>
-              </select>
+              </Select>
             </label>
             <div className="pubviewtoggle" role="group" aria-label="View mode">
               <button

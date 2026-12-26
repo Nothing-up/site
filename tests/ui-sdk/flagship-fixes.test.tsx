@@ -1,8 +1,21 @@
+import { readFileSync } from 'node:fs';
 import { render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { browserToolkit } from '@/lib/flagship/browserTools';
-import { askFlagship, hasDegenerateRepetition, Reader } from '@/lib/flagship/chat';
+import { browserToolkit, isDirectNoToolPrompt, selectBrowserTools } from '@/lib/flagship/browserTools';
+import { askFlagship, hasDegenerateRepetition, parseBracketToolCalls, Reader } from '@/lib/flagship/chat';
 import type { FlagshipBundle } from '@/lib/flagship/bundle';
+import { safeJsEval } from '@/lib/tiny/safeJsEval';
+import {
+  NED_KELLY_SYSTEM_PROMPT,
+  PRESETS,
+  SAMPLING_DEFAULTS,
+  SAMPLING_SLOT,
+} from '@/lib/chatConsoleModel';
+import {
+  formatVerifiedReceiptMarkdown,
+  parseSlashCommand,
+  SLASH_COMMANDS,
+} from '@/lib/chatCommands';
 import { SayMeta } from '@/components/chat/ChatTurns';
 
 function makeCharTokenizer() {
@@ -116,17 +129,125 @@ describe('Workstream C: default browser toolkit excludes browser.read_page', () 
     vi.restoreAllMocks();
   });
 
-  it('exposes only browser.js and browser.time with concise schemas and works without page option', async () => {
+  it('exposes js.eval and browser.time (with browser.js alias) and works without page option', async () => {
     const kit = browserToolkit({ now: new Date('2026-12-18T10:00:00+10:00').getTime() });
-    expect(kit.tools.map((t) => t.name)).toEqual(['browser.js', 'browser.time']);
+    expect(kit.tools.map((t) => t.name)).toEqual(['js.eval', 'browser.time']);
     expect(kit.has('browser.read_page')).toBe(false);
+    expect(kit.has('js.eval')).toBe(true);
     expect(kit.has('browser.js')).toBe(true);
     expect(kit.has('browser.time')).toBe(true);
-    expect(kit.tools.find((t) => t.name === 'browser.js')!.parameters.required).toEqual(['code']);
+    expect(kit.tools.find((t) => t.name === 'js.eval')!.parameters.required).toEqual(['code']);
 
     expect(await kit.run('browser.read_page', {})).toMatch(/^Error: no tool named/);
-    expect(await kit.run('browser.js', {})).toBe('Error: missing code');
+    expect(await kit.run('js.eval', {})).toBe('Error: missing code');
+    expect(await kit.run('js.eval', { code: '(18 / 32) * 103.1' })).toBe('57.99375');
+    expect(await kit.run('browser.js', { code: '37 * 41 + 1901' })).toBe('3418');
     expect(await kit.run('browser.time', {})).toContain('Australia/Brisbane');
+  });
+
+  it('uses an explicit runJs mock when provided to browserToolkit', async () => {
+    const runJs = vi.fn(async () => ({ ok: true, text: 'mocked-42' }));
+    const kit = browserToolkit({ runJs });
+    expect(await kit.run('js.eval', { code: '40 + 2' })).toBe('mocked-42');
+    expect(runJs).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('CSP-safe offline JS interpreter (safeJsEval)', () => {
+  it('contains zero eval or new Function calls in source', () => {
+    const raw = readFileSync('src/lib/tiny/safeJsEval.ts', 'utf8');
+    const codeOnly = raw.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
+    expect(codeOnly).not.toMatch(/\beval\s*\(/);
+    expect(codeOnly).not.toMatch(/\bnew\s+Function\b/);
+  });
+
+  it('evaluates arithmetic, loops, destructuring, JSON, strings, templates, arrows, and BigInt', () => {
+    const fixedNow = new Date('2026-12-26T00:00:00.000Z').getTime();
+    expect(safeJsEval('37 * 41 + 1901')).toEqual({ ok: true, text: '3418' });
+    expect(safeJsEval('(18 / 32) * 103.1')).toEqual({ ok: true, text: '57.99375' });
+    expect(safeJsEval('let a=0,b=1; for(let i=0;i<20;i++){[a,b]=[b,a+b]} a')).toEqual({ ok: true, text: '6765' });
+    expect(safeJsEval("'nothingup.org'.split('').reverse().join('')")).toEqual({ ok: true, text: 'gro.pugnihton' });
+    expect(safeJsEval('JSON.parse(\'{"models":["ned","lfm2","qwen3"]}\').models.length')).toEqual({ ok: true, text: '3' });
+    expect(safeJsEval('Math.pow(2, 10)')).toEqual({ ok: true, text: '1024' });
+    expect(safeJsEval('const x = 1_000; const y = 0xff; `${x + y}`')).toEqual({ ok: true, text: '1255' });
+    expect(safeJsEval('10n + 32n')).toEqual({ ok: true, text: '42' });
+    expect(safeJsEval('const a = { b: null }; a?.b?.c ?? "fallback"')).toEqual({ ok: true, text: 'fallback' });
+    expect(safeJsEval('[...[1, 2], 3].map(n => n * 2)')).toEqual({ ok: true, text: '[2,4,6]' });
+    expect(safeJsEval('console.log("hi", 7); 99')).toEqual({ ok: true, text: 'hi 7\n99' });
+    expect(safeJsEval('Date.now()', { now: fixedNow })).toEqual({ ok: true, text: String(fixedNow) });
+    expect(safeJsEval('new Date().toISOString()', { now: fixedNow })).toEqual({
+      ok: true,
+      text: '2026-12-26T00:00:00.000Z',
+    });
+    expect(safeJsEval('let s = 0; for (const n of [10, 20, 30]) { s += n; } s')).toEqual({ ok: true, text: '60' });
+    expect(safeJsEval('try { JSON.parse("{"); } catch (e) { "caught" }')).toEqual({ ok: true, text: 'caught' });
+    expect(safeJsEval('const re = /ned/i; re.test("Ned Kelly")')).toEqual({ ok: true, text: 'true' });
+  });
+
+  it('enforces step budget, output truncation, and blocks prototype escapes', () => {
+    const loop = safeJsEval('while (true) {}', { maxSteps: 2_000 });
+    expect(loop.ok).toBe(false);
+    expect(loop.text).toBe('Error: timed out (step limit exceeded)');
+
+    const cut = safeJsEval('"a".repeat(200)', { outChars: 80 });
+    expect(cut.ok).toBe(true);
+    expect(cut.text.endsWith(' …[cut]')).toBe(true);
+    expect(cut.text.length).toBeLessThanOrEqual(87);
+
+    expect(safeJsEval('({}).constructor').ok).toBe(false);
+    expect(safeJsEval('({}).__proto__').ok).toBe(false);
+    expect(safeJsEval('const o = {}; o["con" + "structor"]').ok).toBe(false);
+    expect(safeJsEval('Function("return 1")()').ok).toBe(false);
+  });
+});
+
+describe('Charter v20 defaults & /xray receipt helpers', () => {
+  it('sets native empty preset, greedy sampling defaults, and v2 storage slot', () => {
+    expect(PRESETS['ned-kelly-100m']?.text).toBe('');
+    expect(NED_KELLY_SYSTEM_PROMPT.length).toBeGreaterThan(20);
+    expect(SAMPLING_DEFAULTS).toEqual({
+      temperature: 0.0,
+      top_p: 1.0,
+      min_p: 0.0,
+      repetition_penalty: 1.08,
+    });
+    expect(SAMPLING_SLOT).toBe('thorp.chat.sampling.v2');
+  });
+
+  it('supports /xray slash command and formatVerifiedReceiptMarkdown', () => {
+    expect(SLASH_COMMANDS.some((c) => c.command === '/xray')).toBe(true);
+    expect(parseSlashCommand('/xray')).toEqual({ kind: 'xray' });
+
+    const md = formatVerifiedReceiptMarkdown(
+      {
+        role: 'thorp',
+        text: '3418',
+        meta: {
+          provenance: 'local_tool',
+          backend: 'webgpu',
+          tok_s: 42.5,
+          grammar_locked: true,
+          tool_calls: [
+            {
+              round: 1,
+              name: 'js.eval',
+              arguments: { code: '37 * 41 + 1901' },
+              result: { text: '3418' },
+              receipt: { duration_ms: 1, ran: true, sha256: 'abcdef0123456789abcdef0123456789' },
+            },
+          ],
+        },
+      },
+      'What is 37 * 41 + 1901?',
+    );
+    expect(md).toContain('**Question:** What is 37 * 41 + 1901?');
+    expect(md).toContain('`js.eval`');
+    expect(md).toContain('1ms');
+    expect(md).toContain('abcdef012345');
+    expect(md).toContain('**Answer:** 3418');
+    expect(md).toContain('Verified offline on your device');
+    expect(md).toContain('WebGPU');
+    expect(md).toContain('42.5 tok/s');
   });
 });
 
@@ -242,5 +363,31 @@ describe('Workstream C: token budget, repetition breaker, tag stripping, and bac
       />,
     );
     expect(screen.getByText('CPU')).toBeTruthy();
+  });
+});
+
+describe('BFCL bracket-call parser and intent-gated browser tools', () => {
+  it('parses BFCL bracket calls matching declared tools and ignores undeclared tools', () => {
+    const allowed = new Set(['nothingup.compare_models', 'arxiv.get_paper']);
+    expect(
+      parseBracketToolCalls('[nothingup.compare_models(model_a="Liquid LFM2", model_b="100M")]', allowed),
+    ).toEqual([
+      { name: 'nothingup.compare_models', arguments: { model_a: 'Liquid LFM2', model_b: '100M' } },
+    ]);
+    expect(parseBracketToolCalls('[unknown.tool(a=1)]', allowed)).toEqual([]);
+    expect(parseBracketToolCalls('Normal text reply', allowed)).toEqual([]);
+  });
+
+  it('intent-gates js.eval and browser.time away from non-math/non-clock queries and direct no-tool prompts', () => {
+    const kit = browserToolkit({ now: Date.now() });
+    expect(isDirectNoToolPrompt('Who are you and who built you?')).toBe(true);
+    expect(isDirectNoToolPrompt('Return a conforming JSON payload for the schema below.')).toBe(true);
+    expect(isDirectNoToolPrompt('Compare Ned Kelly 100M against Liquid LFM2 on the leaderboard')).toBe(false);
+
+    expect(selectBrowserTools('Compare Ned Kelly 100M against Liquid LFM2 on the leaderboard', kit.tools)).toEqual([]);
+    expect(selectBrowserTools('Get the abstract for arXiv:2412.06464', kit.tools)).toEqual([]);
+    expect(selectBrowserTools('Compute 37 * 41 + 1901 using js.eval', kit.tools).map((t) => t.name)).toEqual(['js.eval']);
+    expect(selectBrowserTools('What time is it right now?', kit.tools).map((t) => t.name)).toEqual(['browser.time']);
+    expect(selectBrowserTools('What tools do you have?', kit.tools).map((t) => t.name)).toEqual(['js.eval', 'browser.time']);
   });
 });

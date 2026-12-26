@@ -24,6 +24,8 @@ import { emptyCls, pillCls } from '@/lib/ui';
 import '@/styles/head-wiring.css';
 import { Select } from '@/components/ui/select';
 import { Tip } from '@/components/ui/tooltip';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@ui-sdk/react/tooltip';
+import { Slider, SliderControl, SliderIndicator, SliderThumb, SliderTrack } from '@ui-sdk/react/slider';
 
 interface Member { model: string; label: string; read: boolean }
 interface Family { key: string; name: string; house: string; country: string; blurb: string; members: Member[] }
@@ -82,16 +84,19 @@ const pct = (x: number | null | undefined) => (x == null ? '–' : `${Math.round
 const shown = (w: string) => JSON.stringify(w).slice(1, -1); // a word with its spaces and line breaks visible
 const plain = (w: string) => shown(w).trim() || '↵';
 
-/** A summary tile whose meaning opens beside it on hover, and on keyboard focus. */
-function Tile({ id, label, value, sub, tip, mono }: { id: string; label: string; value: string; sub: string; tip: string; mono?: boolean }) {
-  const tipId = `wf-tip-${id.replace(/[^a-z0-9-]/gi, '-')}`;
+/** A summary tile whose meaning opens beside it on hover, keyboard focus, or tap via ui-sdk Tooltip. */
+function Tile({ label, value, sub, tip, mono }: { id: string; label: string; value: string; sub: string; tip: string; mono?: boolean }) {
   return (
-    <div className="wf-tile" tabIndex={0} aria-describedby={tipId}>
-      <span className="k">{label} <span className="wf-tipmark" aria-hidden="true">?</span></span>
-      <b className={mono ? 'mono' : undefined}>{value}</b>
-      <span className="s">{sub}</span>
-      <span className="wf-tip" role="tooltip" id={tipId}>{tip}</span>
-    </div>
+    <Tooltip toggleable delay={200}>
+      <TooltipTrigger render={<div className="wf-tile" tabIndex={0} />}>
+        <span className="k">{label} <span className="wf-tipmark" aria-hidden="true">?</span></span>
+        <b className={mono ? 'mono' : undefined}>{value}</b>
+        <span className="s">{sub}</span>
+      </TooltipTrigger>
+      <TooltipContent className="uitip" side="top" sideOffset={8} collisionPadding={12}>
+        {tip}
+      </TooltipContent>
+    </Tooltip>
   );
 }
 
@@ -431,7 +436,24 @@ function Playback({ model }: { model: string }) {
             <button type="button" className={pillCls('accent')} onClick={() => { if (at >= total - 1) setAt(0); setPlaying(!playing); }}>{playing ? 'Pause' : at >= total - 1 ? 'Play again' : 'Play'}</button>
             <button type="button" className={pillCls('')} onClick={() => jump(s - 1)} aria-label="Back one word">‹</button>
             <button type="button" className={pillCls('')} onClick={() => jump(s + 1)} aria-label="Forward one word">›</button>
-            <input type="range" min={0} max={Math.max(0, total - 1)} step={1} value={s} onChange={(e) => jump(+e.target.value)} aria-label="Word of the question or the answer" style={{ ['--q' as string]: `${(Q / Math.max(1, total - 1)) * 100}%` }} />
+            <Slider
+              className="uislider"
+              aria-label="Word of the question or the answer"
+              min={0}
+              max={Math.max(0, total - 1)}
+              step={1}
+              thumbAlignment="edge"
+              value={s}
+              onValueChange={(v) => jump(Array.isArray(v) ? v[0] : v)}
+              style={{ flex: '1 1 160px', ['--q' as string]: `${(Q / Math.max(1, total - 1)) * 100}%` }}
+            >
+              <SliderControl className="uislider-control">
+                <SliderTrack className="uislider-track">
+                  <SliderIndicator className="uislider-fill" />
+                  <SliderThumb className="uislider-thumb" aria-label="Word of the question or the answer" />
+                </SliderTrack>
+              </SliderControl>
+            </Slider>
             <span className="s pos">{reading ? `reading ${s + 1} / ${Q}` : `writing ${i + 1} / ${n}`}</span>
             <Select value={speed} onChange={(e) => setSpeed(+e.target.value)} aria-label="Speed">
               {SPEEDS.map(([l, v]) => <option key={l} value={v}>{l}</option>)}

@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { useApi } from '@/lib/useApi';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
+import { Select } from '@/components/ui/select';
 import type { FleetLeaderboardResponse } from '@/lib/fleetBoard';
 import { FINAL } from '@/data/ned-kelly-spec';
 import { evalFile, GROUPS, score, TESTS } from '@/data/ned-kelly-testing';
@@ -50,13 +51,13 @@ function NedKellyTestingInner() {
       <div className="nkc-compare-bar">
         <label className="nkc-select-lbl">
           Test
-          <select className="nkc-select" value={key} onChange={(e) => { setKey(e.target.value); setOpen(false); }}>
+          <Select className="nkc-select" value={key} onChange={(e) => { setKey(e.target.value); setOpen(false); }} aria-label="Test">
             {GROUPS.map((g) => (
               <optgroup key={g.key} label={g.title}>
                 {TESTS.filter((t) => t.group === g.key).map((t) => <option key={t.key} value={t.key}>{t.name}</option>)}
               </optgroup>
             ))}
-          </select>
+          </Select>
         </label>
         <div className="nkl-sizes" role="group" aria-label="Model size">
           <button type="button" className={`nkc-pill ${small ? 'active' : ''}`} aria-pressed={small} onClick={() => { setSmall(true); setOpen(false); }}>

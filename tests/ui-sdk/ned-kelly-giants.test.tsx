@@ -20,7 +20,7 @@ describe('NedKellyGiants ("Standing on the Shoulders of Giants")', () => {
     expect(manifest.stages).toHaveLength(7);
   });
 
-  it('handles skipped Stage 2 cleanly, switches stages, and filters by search and licence', () => {
+  it('handles skipped Stage 2 cleanly, switches stages, and filters by search and licence', async () => {
     render(<NedKellyGiants />);
 
     // Stage 2 was skipped cleanly
@@ -39,10 +39,10 @@ describe('NedKellyGiants ("Standing on the Shoulders of Giants")', () => {
     expect(screen.getByText(/HH-RLHF \(helpful answers\)/i)).toBeTruthy();
     expect(screen.queryByText(/Right and wrong tool calls/i)).toBeNull();
 
-    // Clear search and filter by licence
+    // Clear search and filter by licence (ui-sdk Select)
     fireEvent.click(screen.getByRole('button', { name: /Clear filters/i }));
-    const licenceSelect = screen.getByLabelText('Filter by licence');
-    fireEvent.change(licenceSelect, { target: { value: 'mit' } });
+    fireEvent.click(screen.getByLabelText('Filter by licence'));
+    fireEvent.click(await screen.findByRole('option', { name: /^MIT$/i }));
     expect(screen.getByText(/HH-RLHF \(helpful answers\)/i)).toBeTruthy();
     expect(screen.queryByText(/Right and wrong tool calls/i)).toBeNull();
 

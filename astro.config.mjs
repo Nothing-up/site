@@ -152,7 +152,7 @@ export default defineConfig({
     // one React for every dep (16 November: lucide-react was calling useContext on a null React, because Vite had
     // pre-bundled it against its own copy; the whole island then unmounted and the page would not load)
     resolve: {
-      dedupe: ['react', 'react-dom', '@ui-sdk/react'],
+      dedupe: ['react', 'react-dom', '@ui-sdk/react', '@ui-sdk/core'],
       ...(USE_LOCAL_FACTORY || USE_LOCAL_WEB_CORE
         ? {
             alias: [
@@ -178,7 +178,7 @@ export default defineConfig({
     // pre-bundled at startup, so a newly imported one never re-optimises under an open tab
     // (the browser then asks for the old bundle: "504 Outdated Optimize Dep")
     optimizeDeps: {
-      include: ['react', 'react-dom', 'react-dom/client', 'radix-ui',
+      include: ['react', 'react-dom', 'react-dom/client',
                 'class-variance-authority', 'clsx', 'tailwind-merge', 'lucide-react',
                 // the chart modules are imported on demand (lib/echarts), so without these the first
                 // chart in an open tab re-optimises the deps and the import 504s: a blank chart

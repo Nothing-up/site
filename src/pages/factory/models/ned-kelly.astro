@@ -52,20 +52,21 @@ const latestCharter = CHARTER_HISTORY[CHARTER_HISTORY.length - 1]?.version ?? CH
     <div class="nkc-wrap">
       <header class="nkc-hero">
         <div class="nkc-eyebrow">
-          Ned Kelly 100M · Spec &amp; Bake-Off · Charter v{CHARTER_VERSION} shipped · v{latestCharter} in progress
+          Ned Kelly 100M · Spec &amp; Bake-Off · Shipped flagship · 9–0 Queensberry MCP record
         </div>
         <h1 class="nkc-h1">A small model that uses tools, in your browser</h1>
         <p class="nkc-lede">
-          Ned Kelly has 103 million parameters, which is tiny. It can’t hold much knowledge, so it was trained to use tools
-          instead: read a tool’s instructions, call it correctly, and leave it alone when it doesn’t fit. Below is the
+          Ned Kelly has 102.6 million unique parameters (103.1M class), which is tiny. It can’t hold much knowledge, so it was trained to use tools
+          instead: read a tool’s instructions, call it correctly, and leave it alone when it doesn’t fit. Trained for $131.68 direct RTX 5090 compute
+          ($229.84 all-in R&amp;D), it posts a certified 9–0 Queensberry MCP record across sub-400M rivals. Below is the
           shipped model first, then the bake-off and every charter version from v1 to v{latestCharter} — what we learnt at
           each step and what changed next.
         </p>
         <div class="nkc-kpis">
-          <div class="nkc-kpi"><div class="nkc-kpi-val">103.1M</div><div class="nkc-kpi-lbl">Parameters</div><div class="nkc-kpi-sub"><span data-claim="layers" data-value="25">25 layers</span></div></div>
-          <div class="nkc-kpi"><div class="nkc-kpi-val">{FINAL.tokens_b.toFixed(1)}B</div><div class="nkc-kpi-lbl">Tokens of training</div><div class="nkc-kpi-sub">All from sources cleared for commercial use</div></div>
-          <div class="nkc-kpi"><div class="nkc-kpi-val">{mb} MB</div><div class="nkc-kpi-lbl">Browser download</div><div class="nkc-kpi-sub">Downloaded once, then kept in your browser</div></div>
-          <div class="nkc-kpi"><div class="nkc-kpi-val">{CHARTER_HISTORY.length}</div><div class="nkc-kpi-lbl">Charter versions</div><div class="nkc-kpi-sub">v1 through v{latestCharter} in Postgres</div></div>
+          <div class="nkc-kpi"><div class="nkc-kpi-val">102.6M</div><div class="nkc-kpi-lbl">Unique parameters</div><div class="nkc-kpi-sub"><span data-claim="layers" data-value="25">25 layers</span> · 103.1M class</div></div>
+          <div class="nkc-kpi"><div class="nkc-kpi-val">{FINAL.tokens_b.toFixed(1)}B</div><div class="nkc-kpi-lbl">Tokens of training</div><div class="nkc-kpi-sub">$131.68 direct ($229.84 all-in)</div></div>
+          <div class="nkc-kpi"><div class="nkc-kpi-val">{mb} MB</div><div class="nkc-kpi-lbl">Browser download</div><div class="nkc-kpi-sub">Downloaded once, runs offline</div></div>
+          <div class="nkc-kpi"><div class="nkc-kpi-val">9–0</div><div class="nkc-kpi-lbl">Queensberry MCP</div><div class="nkc-kpi-sub">vs sub-400M field · v1–v{latestCharter}</div></div>
         </div>
         <nav class="nks-jumps" aria-label="Jump to section">
           <a href="#scores">01 · Shipped model</a>
@@ -342,9 +343,10 @@ const latestCharter = CHARTER_HISTORY[CHARTER_HISTORY.length - 1]?.version ?? CH
           <span class="nkc-kicker">05 · Release checks</span>
           <h2 id="release-h">Ten checks we set ourselves</h2>
           <p>
-            We set these pass marks before training finished, and the bar is high. All ten are measured on Charter
-            v{CHARTER_VERSION} and read live from Postgres (<code>/api/flagship/claims</code>). Ned passes five and misses
-            five, which is why <a href="#charter-v13">Charter v{latestCharter}</a> is running now.
+            We set these ten strict pass marks before training finished, and the bar is deliberately high. All ten are
+            measured on the shipped Ned Kelly 100M flagship and read live from Postgres (<code>/api/flagship/claims</code>).
+            Ned passes five (including 64.8 MB WebGPU weight, 0% reasoning loop rate, 29-token median thinking, and 85% BFCL irrelevance)
+            and misses five harder multi-turn and reasoning marks that become the explicit targets for Hargrave 400M.
           </p>
         </div>
         <NedKellyLiveStatus client:load initial={manifest} bundleMb={mb} />
@@ -371,7 +373,8 @@ const latestCharter = CHARTER_HISTORY[CHARTER_HISTORY.length - 1]?.version ?? CH
           </dl>
         </details>
         <div class="nks-doors">
-          <a class="nkc-btn-link primary" href="/settings/mcp/test">Try Ned with real tools →</a>
+          <a class="nkc-btn-link primary" href="/try">Try Ned Kelly live in your browser →</a>
+          <a class="nkc-btn-link" href="/settings/mcp/test">Open MCP Test Bench &amp; JSONL exporter →</a>
           <a class="nkc-btn-link" href="/factory/models/ned-kelly/checkpoints">Checkpoints visual journey →</a>
           <a class="nkc-btn-link" href="/factory/models/ned-kelly/field-manual#bake-off">Full lab notebook →</a>
           <a class="nkc-btn-link" href="/factory/models/ned-kelly/field-manual">The long read, with references →</a>

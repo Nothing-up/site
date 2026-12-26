@@ -129,16 +129,16 @@ export const DEFAULT_PUBLIC_MCP_SERVERS: readonly PublicMcpPreset[] = OPEN_PUBLI
   (s) => s.defaultEnabled,
 );
 
-export const MCP_DEFAULTS_SEEDED_KEY = 'thorp.chat.mcp.defaults.v2';
+export const MCP_DEFAULTS_SEEDED_KEY = 'thorp.chat.mcp.defaults.v3';
 
-const V1_DEFAULT_URLS = new Set([
-  'https://mcp.context7.com/mcp',
-  'https://mcp.deepwiki.com/mcp',
-  'https://mcp.api.coingecko.com/mcp',
-  'https://huggingface.co/mcp',
-]);
 const COINGECKO_URL = 'https://mcp.api.coingecko.com/mcp';
-const CONTEXT7_URL = 'https://mcp.context7.com/mcp';
+const OPTIONAL_DOC_URLS = new Set(
+  OPEN_PUBLIC_MCP_SERVERS.filter((s) => !s.defaultEnabled && s.auth !== 'oauth').map((s) => s.url),
+);
+const BUILTIN_ZERO_LOGIN_URLS = new Set([
+  ...OPEN_PUBLIC_MCP_SERVERS.filter((s) => s.auth !== 'oauth').map((s) => s.url),
+  COINGECKO_URL,
+]);
 
 const ZERO_LOGIN_PUBLIC_URL_SET = new Set(
   OPEN_PUBLIC_MCP_SERVERS.filter((s) => s.auth !== 'oauth').map((s) => s.url),
@@ -170,10 +170,10 @@ export const SHOWCASE_MULTI_MCP_PROMPTS: readonly ShowcasePrompt[] = [
   },
   {
     id: 'deepwiki-js',
-    label: 'DeepWiki + browser.js',
-    servers: ['deepwiki', 'browser.js'],
+    label: 'DeepWiki + js.eval',
+    servers: ['deepwiki', 'js.eval'],
     prompt:
-      'How does ggml-org/llama.cpp implement Q4_0 quantization? Then use browser.js to compute exact bytes per parameter.',
+      'How does ggml-org/llama.cpp implement Q4_0 quantization? Then use js.eval to compute exact bytes per parameter.',
   },
   {
     id: 'hf-nothingup',
@@ -192,18 +192,19 @@ export const SHOWCASE_MULTI_MCP_PROMPTS: readonly ShowcasePrompt[] = [
 ] as const;
 
 /**
- * First-visit default seeding & smooth v1 -> v2 migration for Ned Kelly 100M:
+ * First-visit default seeding & smooth v1/v2 -> v3 migration for Ned Kelly 100M:
  * - On fresh browsers: installs the 4 default zero-login LLM research servers (`nothingup`, `arxiv`, `huggingface`, `deepwiki`).
- * - On existing v1 browsers: removes retired `coingecko`, adds `nothingup` + `arxiv`, and disables `context7`
- *   only when the user still has the untouched v1 default set (custom user servers are never altered).
- * - After v2 is seeded, user removals/disables are always respected.
+ * - On existing v1/v2 browsers: removes retired `coingecko`, adds `nothingup` + `arxiv`, and disables optional
+ *   developer-doc/web presets (`context7`, `cloudflare`, `mslearn`, `astro`, `firecrawl`) when the list contains
+ *   only built-in zero-login presets (custom user servers and OAuth servers are never altered).
+ * - After v3 is seeded, user removals/disables are always respected.
  */
 export function ensureDefaultMcpServers(): { seeded: boolean; servers: McpServer[] } {
   if (typeof localStorage === 'undefined') return { seeded: false, servers: [] };
   try {
     const raw = localStorage.getItem(MCP_SERVERS_STORAGE_KEY);
-    const alreadySeededV2 = localStorage.getItem(MCP_DEFAULTS_SEEDED_KEY) === '1';
-    if (alreadySeededV2) {
+    const alreadySeeded = localStorage.getItem(MCP_DEFAULTS_SEEDED_KEY) === '1';
+    if (alreadySeeded) {
       return { seeded: false, servers: loadMcpServers() };
     }
 
@@ -222,13 +223,13 @@ export function ensureDefaultMcpServers(): { seeded: boolean; servers: McpServer
       return { seeded: true, servers: initial };
     }
 
-    // Migrate v1 list gently without touching custom servers.
+    // Migrate legacy built-in packs cleanly without touching custom or OAuth user servers.
     const existing = loadMcpServers();
-    const untouchedV1 =
-      existing.length > 0 && existing.every((s) => V1_DEFAULT_URLS.has(s.url));
+    const onlyBuiltInZeroLogin =
+      existing.length > 0 && existing.every((s) => BUILTIN_ZERO_LOGIN_URLS.has(s.url));
     const next = existing
       .filter((s) => s.url !== COINGECKO_URL)
-      .map((s) => (untouchedV1 && s.url === CONTEXT7_URL ? { ...s, enabled: false } : s));
+      .map((s) => (onlyBuiltInZeroLogin && OPTIONAL_DOC_URLS.has(s.url) ? { ...s, enabled: false } : s));
     const presentUrls = new Set(next.map((s) => s.url));
     const toEnsure = OPEN_PUBLIC_MCP_SERVERS.filter((p) => p.name === 'nothingup' || p.name === 'arxiv');
     let addedIdx = 0;
@@ -253,6 +254,38 @@ export function ensureDefaultMcpServers(): { seeded: boolean; servers: McpServer
   } catch {
     return { seeded: false, servers: loadMcpServers() };
   }
+}
+
+/**
+ * Reset built-in presets back to the 4 default LLM-research servers (`nothingup`, `arxiv`, `huggingface`, `deepwiki`),
+ * disabling optional doc/web presets while preserving any custom user-added or OAuth servers.
+ */
+export function resetDefaultMcpServers(): McpServer[] {
+  const existing = loadMcpServers();
+  const byUrl = new Map(existing.map((s) => [s.url, s]));
+  const defaultUrls = new Set(DEFAULT_PUBLIC_MCP_SERVERS.map((p) => cleanUrl(p.url)));
+  const now = Date.now();
+  const next: McpServer[] = [];
+
+  for (let i = 0; i < DEFAULT_PUBLIC_MCP_SERVERS.length; i++) {
+    const preset = DEFAULT_PUBLIC_MCP_SERVERS[i]!;
+    const href = cleanUrl(preset.url);
+    const prev = byUrl.get(href);
+    next.push(
+      prev
+        ? { ...prev, name: preset.name, enabled: true }
+        : { url: href, name: preset.name, enabled: true, policy: 'reads', perms: {}, added: now + i },
+    );
+  }
+  for (const s of existing) {
+    if (defaultUrls.has(s.url) || s.url === COINGECKO_URL) continue;
+    next.push(OPTIONAL_DOC_URLS.has(s.url) ? { ...s, enabled: false } : s);
+  }
+  try {
+    if (typeof localStorage !== 'undefined') localStorage.setItem(MCP_DEFAULTS_SEEDED_KEY, '1');
+  } catch { /* blocked */ }
+  saveMcpServers(next);
+  return next;
 }
 
 /**

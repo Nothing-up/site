@@ -59,6 +59,7 @@ export function useReadingSize(): [number, (n: number) => void] {
 
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
 import { useShortcut } from '@ui-sdk/react/shortcuts';
+import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/react/popover';
 
 function ReadingPane({ title, lead, tools, label, busy, notes, fullscreen, parchment, progress, onClose, footer, children }: {
   /** what is being read, at the start of the bar */
@@ -86,7 +87,6 @@ function ReadingPane({ title, lead, tools, label, busy, notes, fullscreen, parch
 }) {
   const [size, setSize] = useReadingSize();
   const [full, setFull] = useState(!!onClose);
-  const [typeOpen, setTypeOpen] = useState(false);
   const leave = () => (onClose ? onClose() : setFull(false));
   const sheet = useRef<HTMLElement>(null);
   const page = useRef<HTMLElement>(null);
@@ -134,20 +134,18 @@ function ReadingPane({ title, lead, tools, label, busy, notes, fullscreen, parch
               <span className="readtoolword">{full ? 'Close' : 'Full page'}</span>
             </button></Tip>
           ) : null}
-          <div className="readtypewrap">
+          <Popover>
             <Tip label="Text size">
-              <button type="button" className={btnCls('ghost')} aria-expanded={typeOpen} aria-label="Text size" onClick={() => setTypeOpen(!typeOpen)}>
+              <PopoverTrigger className={btnCls('ghost')} aria-label="Text size">
                 <span aria-hidden="true">Aa</span>
-              </button>
+              </PopoverTrigger>
             </Tip>
-            {typeOpen ? (
-              <div className="readtype" role="group" aria-label="Text size">
-                <button type="button" className={btnCls('ghost')} onClick={() => setSize(size - 1)} disabled={size <= READING_SIZE.min} aria-label="Smaller text">A&minus;</button>
-                <span className="readtypesize" aria-live="polite">{size}px</span>
-                <button type="button" className={btnCls('ghost')} onClick={() => setSize(size + 1)} disabled={size >= READING_SIZE.max} aria-label="Larger text">A+</button>
-              </div>
-            ) : null}
-          </div>
+            <PopoverContent className="readtype" aria-label="Text size" side="bottom" align="end" sideOffset={6} collisionPadding={8}>
+              <button type="button" className={btnCls('ghost')} onClick={() => setSize(size - 1)} disabled={size <= READING_SIZE.min} aria-label="Smaller text">A&minus;</button>
+              <span className="readtypesize" aria-live="polite">{size}px</span>
+              <button type="button" className={btnCls('ghost')} onClick={() => setSize(size + 1)} disabled={size >= READING_SIZE.max} aria-label="Larger text">A+</button>
+            </PopoverContent>
+          </Popover>
         </span>
         {typeof progress === 'number' ? (
           <span className="readprogress" role="progressbar" aria-label="Reading progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(Math.max(0, Math.min(1, progress)) * 100)}>
