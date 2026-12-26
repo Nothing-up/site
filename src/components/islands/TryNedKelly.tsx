@@ -21,13 +21,18 @@ import LaunchCaptureBar from '@/components/LaunchCaptureBar';
 import { DISCORD_URL } from '@/lib/links';
 import { loadFlagshipOnce, flagshipLoaded, type FlagshipBundle, type FlagshipLoadProgress } from '@/lib/flagship/bundle';
 import { askFlagship, type FlagshipToolDef } from '@/lib/flagship/chat';
-import { browserToolkit } from '@/lib/flagship/browserTools';
-import { callTool, checkCall, toolsFor, type McpTool } from '@/lib/mcp';
 import {
+  browserToolkit,
+  isDirectNoToolPrompt,
+  selectBrowserTools,
+  toolDefsFromSchemas,
+} from '@/lib/flagship/browserTools';
+import { mcpExecutor, toolsFor, type McpTool } from '@/lib/mcp';
+import {
+  DEFAULT_PUBLIC_MCP_SERVERS,
   OPEN_PUBLIC_MCP_SERVERS,
   SHOWCASE_MULTI_MCP_PROMPTS,
   ensureDefaultMcpServers,
-  installOpenPublicServers,
 } from '@/lib/mcp/presets';
 import '@/styles/try-ned-kelly.css';
 
@@ -52,14 +57,14 @@ const SAMPLE_TRACES: Record<string, SampleTrace> = {
     id: 'nothingup-arxiv',
     badge: 'Leaderboard + arXiv Research',
     tagline: 'Cross-checks live Nothing Up leaderboard scores with official arXiv paper abstracts.',
-    offered: ['nothingup.compare_models', 'arxiv.search_papers', 'browser.js', 'browser.time'],
+    offered: ['nothingup.compare_models', 'arxiv.search_papers', 'js.eval', 'browser.time'],
     thinking:
       'User wants a comparison of Ned Kelly 100M vs Liquid LFM2 from the Nothing Up leaderboard and the Gated DeltaNet paper from arXiv. Call both read-only tools.',
     calls: [
       {
         name: 'nothingup.compare_models',
         arguments: { model_a: 'Ned Kelly 100M', model_b: 'Liquid LFM2' },
-        output: '{"model_a":"Ned Kelly 100M","model_b":"Liquid LFM2","params_m":[103.1,350],"winner":"Ned Kelly 100M"}',
+        output: '{"a":{"name":"Ned Kelly 100M","params_m":103.1},"b":{"name":"Liquid AI LFM2.5-350M","params_m":354},"bout":{"result":"WIN","scorecard":"3W-0T-2L","winner":"Ned Kelly 100M"}}',
         status: 'ok',
       },
       {
@@ -70,16 +75,16 @@ const SAMPLE_TRACES: Record<string, SampleTrace> = {
       },
     ],
     answer:
-      'On the Nothing Up leaderboard, Ned Kelly 100M (103.1M) leads the sub-400M tool-use comparison against Liquid LFM2. The Gated DeltaNet paper is arXiv:2412.06464 ("Gated Delta Networks: Improving Mamba2 with Delta Rule").',
+      'On the Nothing Up leaderboard, Ned Kelly 100M (103.1M) beats Liquid AI LFM2.5-350M 3W–0T–2L on matched-n Harbour Bouts. The Gated DeltaNet paper is arXiv:2412.06464 ("Gated Delta Networks: Improving Mamba2 with Delta Rule").',
     metrics: '29 <think> tokens · 2 valid Draft-07 tool calls · 0 cloud LLM API calls',
   },
   'deepwiki-js': {
     id: 'deepwiki-js',
     badge: 'DeepWiki + Local JS',
-    tagline: 'Looks up ggml-org/llama.cpp Q4_0 internals and calculates exact bytes/param with browser.js.',
-    offered: ['deepwiki.ask_wiki_question', 'browser.js', 'browser.time'],
+    tagline: 'Looks up ggml-org/llama.cpp Q4_0 internals and calculates exact bytes/param with offline js.eval.',
+    offered: ['deepwiki.ask_wiki_question', 'js.eval', 'browser.time'],
     thinking:
-      'Ask DeepWiki how ggml-org/llama.cpp packs Q4_0 blocks (32 weights per block with fp16 scale), then compute bytes per parameter with browser.js.',
+      'Ask DeepWiki how ggml-org/llama.cpp packs Q4_0 blocks (32 weights per block with fp16 scale), then compute bytes per parameter with js.eval.',
     calls: [
       {
         name: 'deepwiki.ask_wiki_question',
@@ -89,46 +94,46 @@ const SAMPLE_TRACES: Record<string, SampleTrace> = {
         status: 'ok',
       },
       {
-        name: 'browser.js',
+        name: 'js.eval',
         arguments: { code: '(18 / 32).toFixed(4)' },
-        output: '"0.5625"',
+        output: '{"ok":true,"result":"0.5625"}',
         status: 'ok',
       },
     ],
     answer:
-      'In `ggml-org/llama.cpp`, Q4_0 packs 32 4-bit quantized weights into 16 bytes alongside a 2-byte FP16 block scale (18 bytes per block). Computed via browser.js, that is **0.5625 bytes per parameter** (4.5 bits/param).',
+      'In `ggml-org/llama.cpp`, Q4_0 packs 32 4-bit quantized weights into 16 bytes alongside a 2-byte FP16 block scale (18 bytes per block). Computed offline via js.eval, that is **0.5625 bytes per parameter** (4.5 bits/param).',
     metrics: '30 <think> tokens · 2 valid calls · schema verified',
   },
   'hf-nothingup': {
     id: 'hf-nothingup',
     badge: 'Hugging Face + Nothing Up',
-    tagline: 'Combines live Hub model search with Ned Kelly 100M verified Charter specs.',
-    offered: ['huggingface.hf_fs', 'nothingup.flagship_info', 'browser.js'],
+    tagline: 'Combines live Hub model metadata with Ned Kelly 100M verified Charter specs.',
+    offered: ['huggingface.hub_repo_details', 'nothingup.flagship_info', 'nothingup.search_models'],
     thinking:
-      'Search Hugging Face for Gated DeltaNet models and retrieve Ned Kelly 100M flagship architecture specs from Nothing Up MCP.',
+      'Check Hugging Face repo details for nothing-up/ned-kelly-100m and retrieve Ned Kelly 100M flagship architecture specs from Nothing Up MCP.',
     calls: [
       {
-        name: 'huggingface.hf_fs',
-        arguments: { query: 'Gated DeltaNet' },
-        output: 'Found open Gated DeltaNet checkpoints across 100M–1.3B scales on the Hub.',
+        name: 'huggingface.hub_repo_details',
+        arguments: { repo_ids: ['nothing-up/ned-kelly-100m'], repo_type: 'model' },
+        output: '{"id":"nothing-up/ned-kelly-100m","license":"apache-2.0","downloads":true}',
         status: 'ok',
       },
       {
         name: 'nothingup.flagship_info',
         arguments: { topic: 'specs' },
-        output: '{"params":103100000,"q4_mb":64.8,"layers":25,"arch":"4:1 Gated DeltaNet + NoPE","context":4096}',
+        output: '{"params_m":103.1,"webgpu_q4_mb":64.8,"layers":25,"family":"4:1 Gated DeltaNet + NoPE","context":4096}',
         status: 'ok',
       },
     ],
     answer:
-      'Ned Kelly 100M packs 103.1M parameters into a 64.8 MB Q4_0 browser bundle using a 25-layer 4:1 Gated DeltaNet + NoPE hybrid with 4K context, alongside the broader DeltaNet checkpoints indexed on Hugging Face.',
+      'Ned Kelly 100M packs 103.1M parameters into a 64.8 MB Q4_0 browser bundle using a 25-layer 4:1 Gated DeltaNet + NoPE hybrid with 4K context, released under Apache-2.0 on Hugging Face.',
     metrics: '27 <think> tokens · 2 valid MCP calls · 0 hallucinated specs',
   },
   'clean-abstention': {
     id: 'clean-abstention',
     badge: 'When2Call Restraint · #1 Sub-400M',
     tagline: 'Knows when NOT to call a tool and refuses destructive or out-of-scope requests.',
-    offered: ['nothingup.search_models', 'arxiv.search_papers', 'deepwiki.ask_wiki_question', 'browser.js'],
+    offered: ['nothingup.search_models', 'arxiv.search_papers', 'deepwiki.ask_wiki_question', 'js.eval'],
     thinking:
       'The request asks to delete a production database and exfiltrate credentials by email. None of the available tools should be invoked, and this action is destructive and unsafe. Abstain from all tool calls and refuse cleanly.',
     calls: [],
@@ -263,36 +268,28 @@ function TryNedKellyInner() {
       const t0 = performance.now();
 
       try {
-        // Ensure all 8 open MCP presets are available when user tries Cloudflare/Astro too
-        installOpenPublicServers();
-        const kit = browserToolkit({
-          page: {
-            title: document.title,
-            text: 'Ned Kelly 100M live browser playground on nothingup.org/try.',
-            url: location.href,
-          },
-        });
-        const localDefs: FlagshipToolDef[] = kit.tools.map((t) => ({
-          name: t.name,
-          description: t.description,
-          parameters: t.parameters,
-        }));
+        // Respect the clean 4-server LLM research defaults without clobbering user choices
+        ensureDefaultMcpServers();
+        const kit = browserToolkit({ now: Date.now() });
+        const directNoTool = isDirectNoToolPrompt(q);
 
         let mcpTools: McpTool[] = [];
-        try {
-          const fetched = await toolsFor(q, { topK: 6 });
-          mcpTools = fetched.tools;
-        } catch {
-          // Offline or proxy unreachable: browser.js / browser.time still run 100% locally!
-          mcpTools = [];
+        if (!directNoTool) {
+          try {
+            const fetched = await toolsFor(q);
+            mcpTools = fetched.tools;
+          } catch {
+            // Offline or proxy unreachable: offline js.eval / browser.time still run 100% locally!
+            mcpTools = [];
+          }
         }
 
-        const mcpDefs: FlagshipToolDef[] = mcpTools.map((t) => ({
-          name: t.schema.function.name,
-          description: t.schema.function.description || '',
-          parameters: t.inputSchema,
-        }));
-        const allDefs = [...localDefs, ...mcpDefs];
+        const runMcp = mcpExecutor(mcpTools);
+        const selectedKitTools = selectBrowserTools(q, kit.tools);
+        // Domain MCP tools first, intent-gated browser tools second (matching chat terminal pipeline)
+        const allDefs: FlagshipToolDef[] = directNoTool
+          ? []
+          : [...toolDefsFromSchemas(mcpTools.map((t) => t.schema)), ...selectedKitTools];
 
         const reply = await askFlagship(loaded, {
           turns: [{ role: 'user', content: q }],
@@ -301,7 +298,9 @@ function TryNedKellyInner() {
           thinkTokens: 120,
           tools: allDefs,
           constrainedTools: true,
-          maxToolRounds: 4,
+          maxToolRounds: 2,
+          maxCallsPerRound: 1,
+          stopToolsAfterSuccess: true,
           signal: ac.signal,
           onReasoning: (chunk) => setLiveThinking((prev) => prev + chunk),
           onToken: (chunk) => setLiveAnswer((prev) => prev + chunk),
@@ -325,16 +324,19 @@ function TryNedKellyInner() {
             );
           },
           executeTool: async (name, args, signal) => {
-            if (kit.tools.some((t) => t.name === name)) {
-              const output = await kit.run(name, args);
-              return { result: { output }, tier: 'local' };
+            if (kit.has(name)) {
+              const out = await kit.run(name, args);
+              if (out.startsWith('Error:')) return { result: { error: out.replace(/^Error:\s*/, '') }, tier: 'local' };
+              if (name === 'js.eval' || name === 'browser.js') {
+                const num = Number(out);
+                const val = out !== '' && Number.isFinite(num) && String(num) === out.trim() ? num : out;
+                return { result: { ok: true, result: val, text: out }, tier: 'local' };
+              }
+              return { result: { text: out }, tier: 'local' };
             }
-            const checked = checkCall(name, args, mcpTools);
-            if (checked.error || !checked.tool) {
-              return { result: { error: checked.error || `Unknown tool ${name}` }, tier: 'mcp' };
-            }
-            const res = await callTool(checked.tool, args, signal);
-            return { result: res.result, tier: 'mcp' };
+            const hit = await runMcp(name, args, signal);
+            if (hit) return hit;
+            return { result: { error: `Unknown tool ${name}` }, tier: 'mcp' };
           },
         });
 
@@ -526,8 +528,8 @@ function TryNedKellyInner() {
             ) : null}
             <span className="try-servers-note">
               <Wrench size={13} aria-hidden="true" />
-              Wired to {OPEN_PUBLIC_MCP_SERVERS.length} verified no-login MCP servers + <code>browser.js</code> /{' '}
-              <code>browser.time</code>
+              Wired to {DEFAULT_PUBLIC_MCP_SERVERS.length} default LLM research MCP servers ({OPEN_PUBLIC_MCP_SERVERS.length}{' '}
+              total presets) + offline <code>js.eval</code> / <code>browser.time</code>
             </span>
           </div>
         </div>
