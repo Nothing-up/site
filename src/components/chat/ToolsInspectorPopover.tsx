@@ -3,7 +3,7 @@
 // connectors (Artificial Analysis, OpenRouter), optional developer docs, and custom user servers.
 
 import { useState, type ReactNode } from 'react';
-import { Popover, PopoverArrow, PopoverClose, PopoverContent } from '@ui-sdk/react/popover';
+import { Popover, PopoverClose, PopoverContent } from '@ui-sdk/react/popover';
 import { Switch, SwitchThumb } from '@ui-sdk/react/switch';
 import {
   OPEN_PUBLIC_MCP_SERVERS,
@@ -163,9 +163,8 @@ export function ToolsInspectorPopover({
         side="top"
         align="start"
         sideOffset={8}
-        collisionPadding={8}
+        collisionPadding={12}
       >
-        <PopoverArrow className="consolemenuarrow" />
       <div className="consoletoolstray-head">
         <div className="consoletoolstray-title">
           <b>Tools &amp; MCP</b>

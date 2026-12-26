@@ -504,7 +504,7 @@ describe('Chat console UX & simplicity', () => {
       </>,
     );
 
-    expect(screen.getByText('WIN · 3W-0T-2L')).toBeTruthy();
+    expect(screen.getByText('Ned Kelly WIN · 3W-0T-2L')).toBeTruthy();
     expect(screen.getByText('+16.8 pp')).toBeTruthy();
     expect(screen.getByText(/sha256:abcdef123456/)).toBeTruthy();
     expect(screen.getByText('42ms')).toBeTruthy();
@@ -513,7 +513,7 @@ describe('Chat console UX & simplicity', () => {
     expect(screen.getByText('64.8 MB')).toBeTruthy();
     expect(screen.getByRole('link', { name: 'ar5iv ↗' })).toBeTruthy();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Compare vs Ned Kelly' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Compare ⚔' }));
     expect(onAsk).toHaveBeenCalledWith('Compare Ned Kelly 100M against IBM Granite-4.0-350M on the leaderboard');
 
     fireEvent.click(screen.getByRole('button', { name: 'Full abstract' }));

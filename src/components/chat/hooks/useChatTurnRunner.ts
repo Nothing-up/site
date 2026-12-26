@@ -266,12 +266,29 @@ export function useChatTurnRunner(opts: UseChatTurnRunnerOptions) {
       const isFlagshipInBrowser = !via && (PUBLIC_EDITION || Boolean((chosen.facts as { gdn?: string } | null | undefined)?.gdn));
       const turns = [
         ...history.map((h) => {
-          // Never echo synthetic [Tools used: ...] strings into Ned Kelly 100M multi-turn history.
+          // Never echo synthetic [Tools used: ...] strings into Ned Kelly 100M multi-turn history;
+          // instead replay compact native <tool_call>/<tool_response> traces via `tool_calls`.
           const tcPrefix = !isFlagshipInBrowser && h.tool_calls?.length
             ? `[Tools used: ${h.tool_calls.map((t) => (t.summary ? `${t.name} → ${t.summary}` : t.name)).join('; ')}]\n`
             : '';
           return { role: h.role as 'user' | 'assistant', content: tcPrefix + h.text };
         }),
+        { role: 'user' as const, content: q },
+      ];
+      const flagshipTurns = [
+        ...said.current.slice(0, cut ?? said.current.length).map((s) => ({
+          role: (s.role === 'you' ? 'user' : 'assistant') as 'user' | 'assistant',
+          content: s.text,
+          ...(s.role === 'thorp' && s.meta?.tool_calls?.length
+            ? {
+                tool_calls: s.meta.tool_calls.map((tc) => ({
+                  name: tc.name,
+                  arguments: tc.arguments,
+                  result: tc.result,
+                })),
+              }
+            : {}),
+        })),
         { role: 'user' as const, content: q },
       ];
       setLastReq(via ? {
@@ -437,13 +454,16 @@ export function useChatTurnRunner(opts: UseChatTurnRunnerOptions) {
             }
           };
           d = await client.ask({
-            turns: turns.map((t) => ({ role: t.role as 'user' | 'assistant', content: t.content })),
+            turns: flagshipTurns,
             tokens: browserTokens,
             sampling: { temperature: sampling.temperature, top_p: sampling.top_p, min_p: sampling.min_p, repetition_penalty: sampling.repetition_penalty },
             thinking: thinkingToggle ? think : null,
             thinkTokens: thinkCapNow,
             system: flagshipSystem || undefined,
             tools: defs,
+            maxToolRounds: 2,
+            maxCallsPerRound: 1,
+            stopToolsAfterSuccess: true,
             tiers: mcp ? tiersOf(mcp) : undefined,
             executeTool: async (name, args) => {
               if (kit.has(name)) {
@@ -549,11 +569,25 @@ export function useChatTurnRunner(opts: UseChatTurnRunnerOptions) {
         }
       } catch (e) {
         if (ctl.signal.aborted) {
-          d = { answer: acc.text.trim(), meta: { finish: 'stopped', settings: { max_tokens: via ? browserTokens : tokens } } };
+          d = {
+            answer: acc.text.trim() || (acc.tools.length ? 'Stopped after tool receipt above.' : ''),
+            meta: {
+              finish: 'stopped',
+              settings: { max_tokens: via ? browserTokens : tokens },
+              ...(acc.tools.length ? { tool_calls: acc.tools } : {}),
+            },
+          };
           d.reasoning = acc.thinking.trim();
-          if (!acc.text.trim() && !acc.thinking.trim()) d = null;
-        } else if (acc.text.trim() || acc.thinking.trim()) {
-          d = { answer: acc.text.trim(), meta: { finish: 'lost', settings: { max_tokens: via ? browserTokens : tokens } } };
+          if (!acc.text.trim() && !acc.thinking.trim() && !acc.tools.length) d = null;
+        } else if (acc.text.trim() || acc.thinking.trim() || acc.tools.length) {
+          d = {
+            answer: acc.text.trim() || (acc.tools.length ? 'Verified tool receipt above.' : ''),
+            meta: {
+              finish: 'lost',
+              settings: { max_tokens: via ? browserTokens : tokens },
+              ...(acc.tools.length ? { tool_calls: acc.tools } : {}),
+            },
+          };
           d.reasoning = acc.thinking.trim();
           setErr('the connection closed mid-answer: what had arrived was kept, the rest was lost');
         } else {

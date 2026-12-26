@@ -530,7 +530,7 @@
 /* ---- the chat as Claude's and Codex's read (21 November, Justin: "snapping things closed, scrolling to the bottom of
    the chat", then "Build all five") */
 /* the way back to the newest line: held to the scroll box's bottom edge while the reader is scrolled up */
-.consolejumpwrap { position: sticky; bottom: 14px; height: 0; display: flex; justify-content: center; pointer-events: none; z-index: 2; }
+.consolejumpwrap { position: sticky; bottom: 8px; height: 0; display: flex; justify-content: flex-end; padding-inline-end: 10px; pointer-events: none; z-index: 3; }
 .consolejump { pointer-events: auto; transform: translateY(-100%); display: inline-flex; align-items: center; gap: 6px;
   padding: 6px 13px; border: 1px solid var(--brass-dim); border-radius: 999px; background: var(--panel); color: var(--brass-pale);
   font-size: var(--fs-xs); letter-spacing: .06em; cursor: pointer; box-shadow: 0 8px 22px -8px var(--black); }
@@ -808,10 +808,10 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 12px;
-  padding: 40px 20px 28px;
+  gap: 9px;
+  padding: 18px 14px 16px;
   max-width: 52ch;
-  margin: 12px auto 0;
+  margin: 0 auto;
 }
 
 .console .consolewelcome-sigil {
@@ -1059,7 +1059,7 @@
 @media (hover: hover) {
   .console .consolemsg:not(.is-live):not(.is-last) .consolemeta-details,
   .console .consolemsg:not(.is-live):not(.is-last) .consolemsgacts {
-    opacity: 0;
+    opacity: 0.45;
     transition: opacity 150ms var(--ease-field);
   }
   .console .consolemsg.is-last .consolemeta-details,
@@ -1203,7 +1203,7 @@
 
 .console .consoletoolstray {
   z-index: var(--z-popover, 120);
-  width: min(640px, calc(100vw - 24px));
+  width: min(524px, calc(100vw - 24px));
   border: 1px solid color-mix(in srgb, var(--brass) 45%, transparent);
   border-radius: var(--r-carve);
   background: color-mix(in srgb, var(--wood-2) 98%, var(--wood-black));
@@ -1435,13 +1435,91 @@
 
 /* ---- 8. Full-Theatre Mode, Glass Box X-Ray, Warm-up & Offline Proof ----- */
 
+.console .consolepanel {
+  transition: width 220ms var(--ease-field), transform var(--t-drawer-out) cubic-bezier(.4, 0, 1, 1), visibility 0s linear var(--t-drawer-out);
+}
+
+.console.open .consolepanel {
+  transition: width 220ms var(--ease-field), transform var(--t-drawer-in) var(--ease-field), visibility 0s;
+}
+
+/* Widen cleanly when Glass Box X-Ray or Full-Theatre is active so X-Ray sits true side-by-side */
+.console.open.has-xray:not(.is-theatre) .consolepanel {
+  width: min(980px, calc(100vw - 32px));
+}
+
 .console.open.is-theatre .consolepanel {
-  height: 92dvh;
+  width: min(1260px, calc(100vw - 32px));
+  height: min(92dvh, calc(100dvh - 28px));
+  margin: 0 auto 14px;
+}
+
+@media (min-width: 761px) {
+  .console.open.has-xray .consolemain .consolebody {
+    flex-direction: row;
+  }
 }
 
 .console.is-theatre .consoletranscript,
 .console.is-theatre .consolecomposer {
   max-width: 82ch;
+}
+
+/* High-contrast ui-sdk Switch inside Tools & MCP popover */
+.consoletoolstray .consoleswitchtrack {
+  flex: none;
+  cursor: pointer;
+  padding: 0;
+  width: 36px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--wood-4);
+  border: 1px solid var(--wood-12);
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.consoletoolstray .consoleswitchtrack .consoleswitchthumb {
+  display: block;
+  top: 2px;
+  inset-inline-start: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--sand-dim);
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.consoletoolstray .consoleswitchtrack[data-checked] {
+  background: color-mix(in srgb, var(--brass) 34%, var(--wood-2));
+  border-color: var(--brass);
+}
+
+.consoletoolstray .consoleswitchtrack[data-checked] .consoleswitchthumb {
+  transform: translateX(18px);
+  background: var(--brass-pale);
+}
+
+/* Single-baseline ToolCard receipt footer so Inspect never wraps */
+.console .tc-foot {
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+
+.console .tc-seal {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.console .tc-seal > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.console .tc-foot-actions {
+  flex: none;
 }
 
 .console .consolehead-xray {
@@ -1910,6 +1988,7 @@
 /* Search leaderboard table */
 .tc-search-wrap {
   overflow-x: auto;
+  max-width: 100%;
 }
 
 .tc-search-table {
@@ -1921,9 +2000,19 @@
 
 .tc-search-table th,
 .tc-search-table td {
-  padding: 5px 8px;
+  padding: 5px 6px;
   border-bottom: 1px solid var(--wood-4);
   text-align: start;
+}
+
+.tc-search-name {
+  min-width: 112px;
+}
+
+@container (max-width: 600px) {
+  .tc-search-lab {
+    display: none;
+  }
 }
 
 .tc-search-table th {
@@ -1961,7 +2050,7 @@
 
 .tc-spec-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
   gap: 6px;
 }
 

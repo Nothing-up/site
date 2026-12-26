@@ -633,7 +633,7 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
   return (
     <div
       ref={rootRef}
-      className={`console${open ? ' open' : ''}${opening ? ' opening' : ''}${resizing ? ' resizing' : ''}${theatre ? ' is-theatre' : ''}${openCols > 1 ? ` cols-${openCols}` : ''}`}
+      className={`console${open ? ' open' : ''}${opening ? ' opening' : ''}${resizing ? ' resizing' : ''}${theatre ? ' is-theatre' : ''}${xray ? ' has-xray' : ''}${openCols > 1 ? ` cols-${openCols}` : ''}`}
       role="complementary"
       aria-label="Chat"
       style={{ '--consoleh': panelH ? `${Math.round(panelH)}px` : undefined, '--consolefs': `${answerFs}px` } as CSSProperties}

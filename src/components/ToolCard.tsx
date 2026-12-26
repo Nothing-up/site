@@ -594,13 +594,30 @@ const fmtPct = (v: unknown): string => {
 
 function NothingUpCompareBody({ res }: { res: Record<string, unknown> }) {
   const data = parseToolPayload(res);
-  const ma = (data.a || {}) as { name?: string; params_m?: number };
-  const mb = (data.b || {}) as { name?: string; params_m?: number };
-  const bout = (data.bout || null) as { scorecard?: string; result?: string; url?: string } | null;
-  const rows = Array.isArray(data.benchmarks)
+  const rawA = (data.a || {}) as { name?: string; params_m?: number };
+  const rawB = (data.b || {}) as { name?: string; params_m?: number };
+  // Keep Ned Kelly 100M consistently in the primary brass slot (A) so WIN badge and green +pp deltas align.
+  const swap = /\bned\s*kelly\b/i.test(rawB.name || '') && !/\bned\s*kelly\b/i.test(rawA.name || '');
+  const ma = swap ? rawB : rawA;
+  const mb = swap ? rawA : rawB;
+  const bout = (data.bout || null) as { winner?: string; scorecard?: string; result?: string; url?: string } | null;
+  const rawRows = Array.isArray(data.benchmarks)
     ? (data.benchmarks as { bench?: string; a?: number; b?: number; delta_pp?: number; n?: number | string }[])
     : [];
+  const rows = swap
+    ? rawRows.map((r) => ({
+        ...r,
+        a: r.b,
+        b: r.a,
+        delta_pp: typeof r.delta_pp === 'number' ? Math.round(-r.delta_pp * 10) / 10 : undefined,
+      }))
+    : rawRows;
   const winClass = bout?.result?.toUpperCase() === 'WIN' ? 'is-win' : bout?.result?.toUpperCase() === 'LOSS' ? 'is-loss' : 'is-draw';
+  const verdictPrefix = bout?.winner
+    ? `${bout.winner.replace(/\s+100M$/i, '')} ${bout.result || 'WIN'}`
+    : bout?.result
+      ? `${/\bned\s*kelly\b/i.test(ma.name || '') ? 'Ned Kelly ' : ''}${bout.result}`
+      : '';
 
   return (
     <div className="tc-bout">
@@ -620,7 +637,7 @@ function NothingUpCompareBody({ res }: { res: Record<string, unknown> }) {
         </div>
         {bout?.scorecard ? (
           <span className={`tc-bout-verdict ${winClass}`}>
-            {bout.result ? `${bout.result} · ` : ''}{bout.scorecard}
+            {verdictPrefix ? `${verdictPrefix} · ` : ''}{bout.scorecard}
           </span>
         ) : null}
       </div>
@@ -685,7 +702,7 @@ function NothingUpSearchBody({ res, onAsk }: { res: Record<string, unknown>; onA
         <thead>
           <tr>
             <th>Model</th>
-            <th>Lab</th>
+            <th className="tc-search-lab">Lab</th>
             <th className="num">Params</th>
             <th className="num">LiveMCP</th>
             <th className="num">When2Call</th>
@@ -699,7 +716,7 @@ function NothingUpSearchBody({ res, onAsk }: { res: Record<string, unknown>; onA
             const scores = m.scores || {};
             return (
               <tr key={m.name || i}>
-                <td>
+                <td className="tc-search-name">
                   {m.url ? (
                     <a href={safeHref(m.url)} target="_blank" rel="noopener noreferrer" className="tc-search-link">
                       <b>{name}</b>
@@ -708,7 +725,7 @@ function NothingUpSearchBody({ res, onAsk }: { res: Record<string, unknown>; onA
                     <b>{name}</b>
                   )}
                 </td>
-                <td>{m.lab || '—'}</td>
+                <td className="tc-search-lab">{m.lab || '—'}</td>
                 <td className="num">{m.params_m != null ? `${m.params_m}M` : '—'}</td>
                 <td className="num">{fmtPct(scores.livemcpbench)}</td>
                 <td className="num">{fmtPct(scores.when2call)}</td>
@@ -717,9 +734,10 @@ function NothingUpSearchBody({ res, onAsk }: { res: Record<string, unknown>; onA
                     <button
                       type="button"
                       className="tc-chip tc-chip-cta"
+                      title={`Compare Ned Kelly 100M against ${name} on the leaderboard`}
                       onClick={() => onAsk(`Compare Ned Kelly 100M against ${name} on the leaderboard`)}
                     >
-                      Compare vs Ned Kelly
+                      Compare ⚔
                     </button>
                   ) : isNed ? (
                     <span className="tc-bout-verdict is-win">flagship</span>
@@ -952,8 +970,11 @@ export function ToolCard({
       : c.name === 'nothingup.compare_models'
         ? (() => {
             const bout = (parsed.bout || {}) as { result?: string; scorecard?: string };
-            const ma = (parsed.a || {}) as { name?: string };
-            const mb = (parsed.b || {}) as { name?: string };
+            const rawA = (parsed.a || {}) as { name?: string };
+            const rawB = (parsed.b || {}) as { name?: string };
+            const swap = /\bned\s*kelly\b/i.test(rawB.name || '') && !/\bned\s*kelly\b/i.test(rawA.name || '');
+            const ma = swap ? rawB : rawA;
+            const mb = swap ? rawA : rawB;
             const base = ma.name && mb.name ? `${ma.name} vs ${mb.name}` : '';
             return [base, bout.result && bout.scorecard ? `${bout.result} ${bout.scorecard}` : ''].filter(Boolean).join(' · ');
           })()

@@ -261,6 +261,8 @@ export class FlagshipWorkerClient {
           system: opts.system,
           tools: opts.tools,
           maxToolRounds: opts.maxToolRounds,
+          maxCallsPerRound: opts.maxCallsPerRound,
+          stopToolsAfterSuccess: opts.stopToolsAfterSuccess,
           constrainedTools: opts.constrainedTools,
           prefixCache: opts.prefixCache,
           tiers: opts.tiers,

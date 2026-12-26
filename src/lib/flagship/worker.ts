@@ -28,6 +28,8 @@ export interface WorkerAskPayload {
   system?: string;
   tools?: FlagshipToolDef[];
   maxToolRounds?: number;
+  maxCallsPerRound?: number;
+  stopToolsAfterSuccess?: boolean;
   constrainedTools?: boolean;
   prefixCache?: boolean;
   tiers?: Record<string, string>;
@@ -189,6 +191,8 @@ export function attachFlagshipWorker(scope: WorkerScopeLike): void {
               system: payload.system,
               tools: payload.tools,
               maxToolRounds: payload.maxToolRounds,
+              maxCallsPerRound: payload.maxCallsPerRound,
+              stopToolsAfterSuccess: payload.stopToolsAfterSuccess,
               constrainedTools: payload.constrainedTools,
               prefixCache: payload.prefixCache,
               tiers: payload.tiers,

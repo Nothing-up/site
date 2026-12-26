@@ -218,7 +218,7 @@ export function parsePromptDisplay(raw: string): { tools: ParsedTool[] | null; s
     }
     if (tools) rest = (rest.slice(0, tm.index) + rest.slice((tm.index ?? 0) + tm[0].length)).trim();
   }
-  const tagRe = /(<question>|<answer>|<think>|<\/think>|<tool_call>|<\/tool_call>|<tool_response>|<\/tool_response>|<end>)/g;
+  const tagRe = /(<question>|<\/question>|<answer>|<\/answer>|<think>|<\/think>|<tool_call>|<\/tool_call>|<tool_response>|<\/tool_response>|<end>)/g;
   const parts = rest.split(tagRe).filter((p) => p !== '');
   const segments: PromptSegment[] = [];
   let cur: PromptSegment['kind'] = 'text';
@@ -228,7 +228,14 @@ export function parsePromptDisplay(raw: string): { tools: ParsedTool[] | null; s
     if (part === '<think>') { cur = 'think'; continue; }
     if (part === '<tool_call>') { cur = 'tool_call'; continue; }
     if (part === '<tool_response>') { cur = 'tool_response'; continue; }
-    if (part === '</think>' || part === '</tool_call>' || part === '</tool_response>' || part === '<end>') {
+    if (
+      part === '</question>' ||
+      part === '</answer>' ||
+      part === '</think>' ||
+      part === '</tool_call>' ||
+      part === '</tool_response>' ||
+      part === '<end>'
+    ) {
       cur = 'text';
       continue;
     }

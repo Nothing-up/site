@@ -43,9 +43,16 @@ export interface FlagshipToolDef {
   parameters: Record<string, unknown>;
 }
 
+export interface FlagshipTurnToolCall {
+  name: string;
+  arguments: Record<string, unknown>;
+  result: Record<string, unknown>;
+}
+
 export interface FlagshipTurn {
   role: 'user' | 'assistant';
   content: string;
+  tool_calls?: FlagshipTurnToolCall[];
 }
 
 export interface FlagshipSampling {
@@ -78,6 +85,8 @@ export interface FlagshipAskOptions {
   maxToolRounds?: number;
   /** Override maximum tool calls executed per round (defaults to MAX_CALLS_PER_ROUND = 3). */
   maxCallsPerRound?: number;
+  /** Stop offering tools on post-success synthesis rounds unless the question explicitly asks for chained steps. */
+  stopToolsAfterSuccess?: boolean;
   /** Enforce grammar-constrained `<tool_call>` JSON & declared tool schemas (default: true when tools are offered). */
   constrainedTools?: boolean;
   /** Reuse KV + GDN recurrent state across exact prefix extensions (default: true). */
@@ -853,8 +862,16 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
   const maxCallsPerRound =
     opts.maxCallsPerRound !== undefined ? Math.max(1, Math.floor(opts.maxCallsPerRound)) : MAX_CALLS_PER_ROUND;
   const maxToolResponseChars = Math.min(6000, Math.floor(ctx * 1.5));
-  const offeredAt = (round: number): FlagshipToolDef[] | undefined =>
-    round < maxRounds ? tools : undefined;
+  const lastUserQ = [...opts.turns].reverse().find((t) => t.role === 'user')?.content ?? '';
+  const explicitChained = /\b(?:and\s+then|then\s+use|then\s+compute|then\s+compare|after\s+that|both\s+and)\b/i.test(lastUserQ);
+  const stopAfterSuccess = Boolean(opts.stopToolsAfterSuccess) && !explicitChained;
+  const offeredAt = (round: number): FlagshipToolDef[] | undefined => {
+    if (round >= maxRounds) return undefined;
+    if (stopAfterSuccess && round > 0 && toolCallsOut.some((c) => !('error' in c.result))) {
+      return undefined;
+    }
+    return tools;
+  };
 
   const thinkId = tok.pieceId('<think>');
   const thinkCloseId = tok.pieceId('</think>');
@@ -862,10 +879,30 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
   const thinkBudget =
     opts.thinking === true && opts.thinkTokens && opts.thinkTokens > 0 ? Math.floor(opts.thinkTokens) : 0;
 
-  // the console's thread: system first if it has one, then every turn its history carries
+  // the console's thread: system first if it has one, then every turn its history carries.
+  // For prior assistant turns that executed tools, replay compact <tool_call>/<tool_response> traces
+  // in the model's native wire format so Turn 2+ sees genuine tool-use examples rather than bare prose.
   const msgs: PromptMessage[] = [];
   if (opts.system?.trim()) msgs.push({ role: 'system', content: opts.system.trim() });
-  for (const t of opts.turns) msgs.push({ role: t.role === 'assistant' ? 'assistant' : 'user', content: t.content });
+  for (const t of opts.turns) {
+    if (t.role === 'assistant' && t.tool_calls && t.tool_calls.length > 0) {
+      const priorCalls = t.tool_calls.slice(0, 2);
+      msgs.push({
+        role: 'assistant',
+        content: '',
+        calls: priorCalls.map((c) => ({ name: c.name, arguments: c.arguments ?? {} })),
+      });
+      for (const c of priorCalls) {
+        msgs.push({
+          role: 'tool',
+          content: truncateToolResponse(formatToolResponseForModel(c.result ?? {}), 260),
+        });
+      }
+      msgs.push({ role: 'assistant', content: t.content });
+    } else {
+      msgs.push({ role: t.role === 'assistant' ? 'assistant' : 'user', content: t.content });
+    }
+  }
   if (!msgs.some((m) => m.role === 'user')) msgs.push({ role: 'user', content: '' });
 
   const answers: string[] = [];
