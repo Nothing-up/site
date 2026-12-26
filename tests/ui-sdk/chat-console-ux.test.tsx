@@ -350,29 +350,41 @@ describe('Chat console UX & simplicity', () => {
     render(<ChatConsole initialOpen />);
 
     await waitFor(() => {
-      expect(screen.getByRole('button', { name: 'Summarise this page' })).toBeTruthy();
+      expect(
+        screen.getByRole('button', { name: 'Compare Ned Kelly 100M against Liquid LFM2 on the leaderboard' }),
+      ).toBeTruthy();
     });
-    expect(screen.getByRole('button', { name: 'Calculate 37 × 41 + 1901 with JS' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'What time is it right now?' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Check live Bitcoin & Ethereum USD prices' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Find the Gated DeltaNet paper on arXiv' })).toBeTruthy();
+    expect(
+      screen.getByRole('button', { name: 'How does ggml-org/llama.cpp implement Q4_0 quantization?' }),
+    ).toBeTruthy();
+    expect(
+      screen.getByRole('button', {
+        name: 'Calculate KV cache GB for an 8B model (32L, 8 KV heads, hd=128, FP16, 8K ctx) with JS',
+      }),
+    ).toBeTruthy();
 
-    const toolsBtn = screen.getByRole('button', { name: /Tools · 3/ });
+    const toolsBtn = screen.getByRole('button', { name: /Tools · 2/ });
     expect(toolsBtn).toBeTruthy();
     expect(await screen.findByRole('button', { name: 'Thinking: On' })).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'try' })).toBeNull();
     expect(screen.queryByText(/Connect local or cloud/i)).toBeNull();
 
-    // Clicking Tools opens the inline Tools & MCP inspector tray with built-in tools & open presets
+    // Clicking Tools opens the inline Tools & MCP inspector tray with built-in tools & grouped presets
     fireEvent.click(toolsBtn);
     expect(screen.getByRole('dialog', { name: 'Active tools and MCP servers' })).toBeTruthy();
-    expect(screen.getByText('browser.read_page')).toBeTruthy();
-    expect(screen.getByText('Context7 Docs')).toBeTruthy();
-    expect(screen.getByText('CoinGecko')).toBeTruthy();
+    expect(screen.queryByText('browser.read_page')).toBeNull();
+    expect(screen.getByText('browser.js')).toBeTruthy();
+    expect(screen.getByText('Nothing Up')).toBeTruthy();
+    expect(screen.getByText('arXiv Papers')).toBeTruthy();
+    expect(screen.getByText('Artificial Analysis')).toBeTruthy();
+    expect(screen.getByText('OpenRouter')).toBeTruthy();
+    expect(screen.queryByText('CoinGecko')).toBeNull();
 
     // Clicking /tools renders an instant deterministic Console tool inventory without invoking the model
     fireEvent.click(screen.getByRole('button', { name: '/tools' }));
     await waitFor(() => {
-      expect(screen.getAllByText(/Built-in Browser Tools \(3\)/).length).toBeGreaterThanOrEqual(1);
+      expect(screen.getAllByText(/Built-in Browser Tools \(2\)/).length).toBeGreaterThanOrEqual(1);
     });
     expect(screen.getAllByText(/Connected MCP Servers \(4 enabled\)/).length).toBeGreaterThanOrEqual(1);
   });

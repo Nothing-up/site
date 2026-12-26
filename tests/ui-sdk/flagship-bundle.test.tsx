@@ -74,13 +74,13 @@ it('answers "2" (id 44) first after the 2+2 prompt', () => {
   expect(b.tok.decode([best])).toBe('2')
 }, 30000)
 
-it('runs the browser toolkit without a worker for the page and the clock', async () => {
+it('runs the browser toolkit without a worker for JS and the clock', async () => {
   const kit = browserToolkit({
     page: { title: 'Nothing Up', text: 'The house page.', url: location.href },
     now: new Date('2026-12-18T10:00:00+10:00').getTime(),
   })
-  expect(kit.tools.map((t) => t.name)).toEqual(['browser.read_page', 'browser.js', 'browser.time'])
-  expect(await kit.run('browser.read_page', { path: '/' })).toContain('The house page.')
+  expect(kit.tools.map((t) => t.name)).toEqual(['browser.js', 'browser.time'])
+  expect(await kit.run('browser.read_page', { path: '/' })).toMatch(/^Error: no tool named/)
   expect(await kit.run('browser.time', {})).toContain('Australia/Brisbane')
   expect(await kit.run('browser.nope', {})).toMatch(/^Error: no tool named/)
 })

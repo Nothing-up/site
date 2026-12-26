@@ -111,43 +111,22 @@ function makeSequenceBundle(
   return { bundle, tok, getDecodeSteps: () => decodeSteps };
 }
 
-describe('Workstream C: browser.read_page schema and non-site path guards', () => {
+describe('Workstream C: default browser toolkit excludes browser.read_page', () => {
   afterEach(() => {
     vi.restoreAllMocks();
   });
 
-  it('marks browser.read_page path optional with updated description', () => {
-    const kit = browserToolkit({ page: { title: 'Home', text: 'Active text', url: 'https://nothingup.org/' } });
-    const readTool = kit.tools.find((t) => t.name === 'browser.read_page')!;
-    expect(readTool.parameters.required).toEqual([]);
-    expect(readTool.description).toContain('omit path or pass ""');
-  });
+  it('exposes only browser.js and browser.time with concise schemas and works without page option', async () => {
+    const kit = browserToolkit({ now: new Date('2026-12-18T10:00:00+10:00').getTime() });
+    expect(kit.tools.map((t) => t.name)).toEqual(['browser.js', 'browser.time']);
+    expect(kit.has('browser.read_page')).toBe(false);
+    expect(kit.has('browser.js')).toBe(true);
+    expect(kit.has('browser.time')).toBe(true);
+    expect(kit.tools.find((t) => t.name === 'browser.js')!.parameters.required).toEqual(['code']);
 
-  it('returns active page text for empty args and hallucinated non-site paths without calling fetch', async () => {
-    const fetchSpy = vi.fn(async () => new Response('<html><title>Remote</title><main>Remote body</main></html>'));
-    vi.stubGlobal('fetch', fetchSpy);
-
-    const kit = browserToolkit({
-      page: { title: 'Nothing Up', text: 'The active page body.', url: location.href },
-    });
-
-    const emptyRes = await kit.run('browser.read_page', {});
-    expect(emptyRes).toContain('The active page body.');
-
-    const wsRes = await kit.run('browser.read_page', { path: '/workspace/metrics_svc/src/worker.py' });
-    expect(wsRes).toContain('The active page body.');
-
-    for (const badPath of ['/src/app.ts', '/foo/../bar', '/docs/my file.md', '/main.rs', '/run.sh']) {
-      const res = await kit.run('browser.read_page', { path: badPath });
-      expect(res).toContain('The active page body.');
-    }
-
-    expect(fetchSpy).not.toHaveBeenCalled();
-
-    // Legitimate site path still fetches normally
-    const okRes = await kit.run('browser.read_page', { path: '/factory/models/ned-kelly/' });
-    expect(fetchSpy).toHaveBeenCalledTimes(1);
-    expect(okRes).toContain('Remote body');
+    expect(await kit.run('browser.read_page', {})).toMatch(/^Error: no tool named/);
+    expect(await kit.run('browser.js', {})).toBe('Error: missing code');
+    expect(await kit.run('browser.time', {})).toContain('Australia/Brisbane');
   });
 });
 

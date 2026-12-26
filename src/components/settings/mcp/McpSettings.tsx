@@ -38,12 +38,13 @@ export default function McpSettings() {
     return () => window.removeEventListener('popstate', read);
   }, []);
 
+  const zeroLoginPresets = OPEN_PUBLIC_MCP_SERVERS.filter((p) => p.auth !== 'oauth');
   const addAllOpen = (): void => {
     const { added, skipped } = installOpenPublicServers();
     if (added.length > 0) {
-      setPresetMsg(`Added ${added.length} open MCP server${added.length === 1 ? '' : 's'}${skipped ? ` (${skipped} already installed)` : ''}.`);
+      setPresetMsg(`Added ${added.length} zero-login MCP server${added.length === 1 ? '' : 's'}${skipped ? ` (${skipped} already installed)` : ''}.`);
     } else {
-      setPresetMsg(`All ${OPEN_PUBLIC_MCP_SERVERS.length} open MCP servers are already installed.`);
+      setPresetMsg(`All ${zeroLoginPresets.length} zero-login MCP servers are already installed.`);
     }
   };
 
@@ -66,11 +67,11 @@ export default function McpSettings() {
       {sub === 'servers' ? (
         <div className={cardCls(false, 'panel')} style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', justifyContent: 'space-between' }}>
           <span className="s" style={{ maxWidth: '64ch' }}>
-            Quick start: install the 8 verified open, no-login public MCP servers (Context7, DeepWiki, Microsoft Learn, Cloudflare Docs, Hugging Face, Firecrawl, CoinGecko, Astro Docs) with read-only auto-approval.
+            Quick start: install all {zeroLoginPresets.length} verified zero-login public MCP servers (Nothing Up, arXiv, Hugging Face, DeepWiki, Context7, Cloudflare Docs, Microsoft Learn, Astro Docs, Firecrawl) with read-only auto-approval.
           </span>
           <span style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
             <button type="button" className={btnCls('default')} onClick={addAllOpen}>
-              Add 8 Open MCP Servers (No Login)
+              Add {zeroLoginPresets.length} Zero-Login MCP Servers
             </button>
             {presetMsg ? <span className="s" role="status">{presetMsg}</span> : null}
           </span>

@@ -32,7 +32,7 @@ import {
 } from '@/lib/chatConsoleModel';
 import { FLAGSHIP_BUNDLE_URL, FLAGSHIP_MODEL_NAME } from './useFlagshipConnection';
 
-export const BUILTIN_BROWSER_TOOL_COUNT = 3; // browser.read_page, browser.js, browser.time
+export const BUILTIN_BROWSER_TOOL_COUNT = 2; // browser.js, browser.time
 
 export type LoadProgress = { phase: 'download' | 'init' | 'prefill'; loaded: number; total: number };
 
@@ -352,9 +352,7 @@ export function useChatTurnRunner(opts: UseChatTurnRunnerOptions) {
           const kit = browserToolkit({ page, now: Date.now(), cards: cardsHere });
           const defs = useTools ? [...kit.tools, ...toolDefsFromSchemas(mcpTools.map((t) => t.schema))] : [];
           const baseSys = promptable ? system.trim() : '';
-          const toolHint = defs.length
-            ? `Active tools (${defs.length}): ${defs.map((t) => t.name).join(', ')}.`
-            : 'No tools are enabled for this turn.';
+          const toolHint = defs.length ? '' : 'No tools are enabled for this turn.';
           const flagshipSystem = [baseSys, toolHint].filter(Boolean).join('\n');
           let clearedProgress = false;
           const clearProgressOnce = () => {

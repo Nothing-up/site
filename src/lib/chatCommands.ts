@@ -55,7 +55,7 @@ export function buildToolsReportMarkdown(opts: {
     return lines.join('\n');
   }
 
-  lines.push('### Built-in Browser Tools (3)');
+  lines.push(`### Built-in Browser Tools (${BUILTIN_BROWSER_TOOLS.length})`);
   for (const t of BUILTIN_BROWSER_TOOLS) {
     lines.push(`- \`${t.name}\` — ${t.description}`);
   }
@@ -85,7 +85,7 @@ export function buildToolsReportMarkdown(opts: {
   }
   if (topK > 0) {
     lines.push('');
-    lines.push(`*Up to the ${topK} most relevant MCP tools are sent alongside the 3 browser tools on each turn to fit Ned Kelly 100M’s 4K context window.*`);
+    lines.push(`*Up to the ${topK} most relevant MCP tools are sent alongside the ${BUILTIN_BROWSER_TOOLS.length} browser tools on each turn to fit Ned Kelly 100M’s 4K context window.*`);
   }
   return lines.join('\n');
 }

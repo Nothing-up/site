@@ -73,8 +73,10 @@ export interface FlagshipAskOptions {
   thinkTokens?: number;
   system?: string;
   tools?: FlagshipToolDef[];
-  /** Override maximum tool-calling rounds per turn (defaults to MAX_TOOL_ROUNDS = 8). */
+  /** Override maximum tool-calling rounds per turn (defaults to MAX_TOOL_ROUNDS = 4). */
   maxToolRounds?: number;
+  /** Override maximum tool calls executed per round (defaults to MAX_CALLS_PER_ROUND = 3). */
+  maxCallsPerRound?: number;
   /** Enforce grammar-constrained `<tool_call>` JSON & declared tool schemas (default: true when tools are offered). */
   constrainedTools?: boolean;
   /** Reuse KV + GDN recurrent state across exact prefix extensions (default: true). */
@@ -98,7 +100,9 @@ export interface FlagshipAskOptions {
 
 /** serve_flagship.py's STOP: the marks that end a reply (never emitted, never fed back). */
 const STOP_MARKS = ['</answer>', '<end>', '<question>', '<eos>', '<bos>', '<tool_response>', '<tools>'];
-export const MAX_TOOL_ROUNDS = 8;
+export const MAX_TOOL_ROUNDS = 4;
+export const MAX_CALLS_PER_ROUND = 3;
+export const MAX_STATIC_SNAPSHOTS = 4;
 const DEFAULT_SAMPLING: FlagshipSampling = { temperature: 0.4, top_p: 0.9, min_p: 0.05, repetition_penalty: 1.15 };
 
 /** Truncate oversized `<tool_response>` payloads so huge outputs never evict the user's question. */
@@ -114,6 +118,8 @@ export function truncateToolResponse(raw: string, maxChars: number): string {
 interface ToolRecord {
   name: string;
   arguments: Record<string, unknown>;
+  invalid?: boolean;
+  raw?: string;
 }
 
 interface PromptMessage {
@@ -141,7 +147,11 @@ export function renderStaticPrefix(messages: PromptMessage[], tools?: FlagshipTo
   return parts.join('');
 }
 
-/** serve_flagship.py `render`, byte for byte apart from compact JSON (what the corpus writes). */
+/**
+ * Render prompt matching Ned Kelly 100M's trained wire format (`bfcl_v4.py` / `v10_sweep_generators.py`):
+ * in-turn `<tool_call>...</tool_call><tool_response>...</tool_response>` rounds stay inside a single
+ * `<answer>` block until the assistant emits a final reply without pending tool responses.
+ */
 export function renderPrompt(messages: PromptMessage[], tools?: FlagshipToolDef[]): string {
   const parts: string[] = [];
   if (tools && tools.length) {
@@ -152,23 +162,38 @@ export function renderPrompt(messages: PromptMessage[], tools?: FlagshipToolDef[
     }));
     parts.push(`<tools>\n${JSON.stringify(listed)}\n</tools>\n`);
   }
-  for (const m of messages) {
+  let inOpenAnswer = false;
+  for (let i = 0; i < messages.length; i++) {
+    const m = messages[i]!;
     const content = String(m.content ?? '').trim();
+    const nextIsTool = i + 1 < messages.length && messages[i + 1]!.role === 'tool';
     if (m.role === 'system') {
       if (content) parts.push(`<system>${content}</system>\n`);
     } else if (m.role === 'user') {
+      if (inOpenAnswer) {
+        parts.push('</answer><end>\n');
+        inOpenAnswer = false;
+      }
       parts.push(`<question>${content}</question>\n`);
     } else if (m.role === 'assistant') {
       let calls = '';
       for (const c of m.calls ?? []) {
         calls += `<tool_call>${JSON.stringify({ name: c.name, arguments: c.arguments ?? {} })}</tool_call>`;
       }
-      parts.push(`<answer>${content}${calls}</answer><end>\n`);
+      const open = inOpenAnswer ? '' : '<answer>';
+      if (nextIsTool) {
+        parts.push(`${open}${content}${calls}`);
+        inOpenAnswer = true;
+      } else {
+        parts.push(`${open}${content}${calls}</answer><end>\n`);
+        inOpenAnswer = false;
+      }
     } else if (m.role === 'tool') {
-      parts.push(`<tool_response>${content}</tool_response>\n`);
+      parts.push(`<tool_response>${content}</tool_response>`);
+      if (!inOpenAnswer && !nextIsTool) parts.push('\n');
     }
   }
-  parts.push('<answer>');
+  if (!inOpenAnswer) parts.push('<answer>');
   return parts.join('');
 }
 
@@ -190,16 +215,20 @@ function roundTo(x: number, n: number): number {
 /** What a complete or partial <tool_call> body says: the server's Reader._call. */
 function parseToolCall(raw: string): ToolRecord {
   let d: unknown;
+  const trimmed = raw.trim();
   try {
-    d = JSON.parse(raw.trim());
+    d = JSON.parse(trimmed);
   } catch {
-    return { name: 'invalid_tool_call', arguments: { raw: raw.trim().slice(0, 2000) } };
+    return { name: 'invalid_tool_call', arguments: { raw: trimmed.slice(0, 2000) }, invalid: true, raw: trimmed.slice(0, 500) };
   }
   if (!d || typeof d !== 'object' || Array.isArray(d)) {
-    return { name: 'invalid_tool_call', arguments: { raw: raw.trim().slice(0, 2000) } };
+    return { name: 'invalid_tool_call', arguments: { raw: trimmed.slice(0, 2000) }, invalid: true, raw: trimmed.slice(0, 500) };
   }
   const obj = d as Record<string, unknown>;
-  const name = typeof obj.name === 'string' ? obj.name : '';
+  const name = typeof obj.name === 'string' ? obj.name.trim() : '';
+  if (!name) {
+    return { name: 'invalid_tool_call', arguments: { raw: trimmed.slice(0, 2000) }, invalid: true, raw: trimmed.slice(0, 500) };
+  }
   let args: unknown = obj.arguments ?? {};
   if (typeof args === 'string') {
     try {
@@ -374,17 +403,27 @@ export type PrefixReuseMatch =
   | { kind: 'snapshot'; reuse: number; lastLogits: Float32Array | null; snapshot: PrefixSnapshot };
 
 /**
- * Tracks the exact token IDs currently loaded into a bundle's hybrid KV + GDN state, plus up to two
- * restorable state snapshots:
- *   - `staticSnap`: the `<tools> + <system>` prefix (reused across turns, edits, and new chats)
+ * Tracks the exact token IDs currently loaded into a bundle's hybrid KV + GDN state, plus restorable
+ * state snapshots:
+ *   - `staticSnaps`: up to `MAX_STATIC_SNAPSHOTS` (4) LRU `<tools> + <system>` prefix snapshots
+ *     so alternating between domain tool buckets hits cache in <1 ms (evicted GPU buffers are destroyed)
  *   - `turnSnap`: the full pre-answer prompt before generation (reused across tool rounds even when
  *     `<think>...</think>` is stripped from the assistant turn)
  */
 export class PrefixCache {
   cachedIds: number[] = [];
   lastLogits: Float32Array | null = null;
-  private staticSnap: PrefixSnapshot | null = null;
+  private readonly maxStaticSnapshots: number;
+  private staticSnaps: PrefixSnapshot[] = []; // index 0 = LRU, last index = MRU
   private turnSnap: PrefixSnapshot | null = null;
+
+  constructor(maxStaticSnapshots = MAX_STATIC_SNAPSHOTS) {
+    this.maxStaticSnapshots = Math.max(1, Math.floor(maxStaticSnapshots));
+  }
+
+  get staticSnapshotCount(): number {
+    return this.staticSnaps.length;
+  }
 
   clearLive(): void {
     this.cachedIds = [];
@@ -393,8 +432,8 @@ export class PrefixCache {
 
   clear(): void {
     this.clearLive();
-    this.staticSnap?.state.destroy();
-    this.staticSnap = null;
+    for (const snap of this.staticSnaps) snap.state.destroy();
+    this.staticSnaps = [];
     this.turnSnap?.state.destroy();
     this.turnSnap = null;
   }
@@ -408,13 +447,27 @@ export class PrefixCache {
       }
     }
     if (!allowSnapshots) return best;
-    for (const snap of [this.turnSnap, this.staticSnap]) {
-      if (!snap || snap.ids.length <= best.reuse) continue;
+
+    let hitStaticIdx = -1;
+    const checkSnap = (snap: PrefixSnapshot | null, staticIdx: number): void => {
+      if (!snap || snap.ids.length <= best.reuse) return;
       const lcp = longestCommonPrefix(snap.ids, nextPromptIds);
-      if (lcp !== snap.ids.length) continue;
+      if (lcp !== snap.ids.length) return;
       // A snapshot without cached logits (taken mid-prefill with skipLogits) must leave >= 1 token to step.
-      if (!snap.lastLogits && lcp >= nextPromptIds.length) continue;
+      if (!snap.lastLogits && lcp >= nextPromptIds.length) return;
       best = { kind: 'snapshot', reuse: lcp, lastLogits: snap.lastLogits, snapshot: snap };
+      hitStaticIdx = staticIdx;
+    };
+
+    checkSnap(this.turnSnap, -1);
+    for (let i = this.staticSnaps.length - 1; i >= 0; i--) {
+      checkSnap(this.staticSnaps[i]!, i);
+    }
+
+    // Touch matched static snapshot as MRU so hot tool buckets stay resident.
+    if (hitStaticIdx >= 0 && hitStaticIdx < this.staticSnaps.length - 1) {
+      const [hit] = this.staticSnaps.splice(hitStaticIdx, 1);
+      if (hit) this.staticSnaps.push(hit);
     }
     return best;
   }
@@ -424,16 +477,24 @@ export class PrefixCache {
   }
 
   hasStaticSnapshotFor(ids: readonly number[]): boolean {
-    return Boolean(
-      this.staticSnap &&
-        this.staticSnap.ids.length === ids.length &&
-        longestCommonPrefix(this.staticSnap.ids, ids) === ids.length,
+    return this.staticSnaps.some(
+      (snap) => snap.ids.length === ids.length && longestCommonPrefix(snap.ids, ids) === ids.length,
     );
   }
 
   saveStaticSnapshot(ids: readonly number[], state: GDNStateSnapshot): void {
-    this.staticSnap?.state.destroy();
-    this.staticSnap = { ids: ids.slice(), lastLogits: null, state };
+    const existingIdx = this.staticSnaps.findIndex(
+      (snap) => snap.ids.length === ids.length && longestCommonPrefix(snap.ids, ids) === ids.length,
+    );
+    if (existingIdx >= 0) {
+      const [old] = this.staticSnaps.splice(existingIdx, 1);
+      old?.state.destroy();
+    }
+    this.staticSnaps.push({ ids: ids.slice(), lastLogits: null, state });
+    while (this.staticSnaps.length > this.maxStaticSnapshots) {
+      const evicted = this.staticSnaps.shift();
+      evicted?.state.destroy();
+    }
   }
 
   saveTurnSnapshot(ids: readonly number[], logits: Float32Array, state: GDNStateSnapshot): void {
@@ -574,6 +635,8 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
   const tools = opts.tools ?? [];
   const requestedRounds = opts.maxToolRounds !== undefined ? Math.max(0, Math.floor(opts.maxToolRounds)) : MAX_TOOL_ROUNDS;
   const maxRounds = tools.length && opts.executeTool ? requestedRounds : 0;
+  const maxCallsPerRound =
+    opts.maxCallsPerRound !== undefined ? Math.max(1, Math.floor(opts.maxCallsPerRound)) : MAX_CALLS_PER_ROUND;
   const maxToolResponseChars = Math.min(6000, Math.floor(ctx * 1.5));
   const offeredAt = (round: number): FlagshipToolDef[] | undefined =>
     round < maxRounds ? tools : undefined;
@@ -600,6 +663,8 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
   let drawn = 0;
   let reachedLength = false;
   let repeatedBreak = false;
+  let consecutiveBadOrDupRounds = 0;
+  const seenCallSigs = new Set<string>();
 
   for (let round = 0; round <= maxRounds; round++) {
     check();
@@ -744,10 +809,44 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
 
     if (reader.calls.length && opts.executeTool && round < maxRounds) {
       check();
+      const roundCalls = reader.calls.slice(0, maxCallsPerRound);
+      const validCalls = roundCalls.filter((c) => !c.invalid && Boolean(c.name));
+      if (validCalls.length === 0) {
+        consecutiveBadOrDupRounds += 1;
+        if (consecutiveBadOrDupRounds >= 2) {
+          finish = 'stop';
+          break;
+        }
+        // Do NOT feed `name: "invalid_tool_call"` back into assistant `<tool_call>` history.
+        msgs.push({ role: 'assistant', content: text });
+        msgs.push({
+          role: 'tool',
+          content: truncateToolResponse(
+            'Error: invalid tool call JSON. Output strictly {"name":"<tool>","arguments":{...}} inside <tool_call>...</tool_call>.',
+            maxToolResponseChars,
+          ),
+        });
+        finish = 'tool_calls';
+        continue;
+      }
+
+      const callSig = (c: ToolRecord): string => `${c.name}::${JSON.stringify(c.arguments ?? {})}`;
+      const hasNewCall = validCalls.some((c) => !seenCallSigs.has(callSig(c)));
+      if (!hasNewCall) {
+        consecutiveBadOrDupRounds += 1;
+        if (consecutiveBadOrDupRounds >= 2) {
+          finish = 'stop';
+          break;
+        }
+      } else {
+        consecutiveBadOrDupRounds = 0;
+      }
+      for (const c of validCalls) seenCallSigs.add(callSig(c));
+
       msgs.push({
         role: 'assistant',
         content: text,
-        calls: reader.calls.map((c) => ({ name: c.name, arguments: c.arguments })),
+        calls: validCalls.map((c) => ({ name: c.name, arguments: c.arguments })),
       });
       // Partition consecutive tool calls into batches: consecutive `read_only` calls run concurrently
       // via Promise.all (preserving order); each `acting` call runs sequentially for onApprove dialogs.
@@ -769,12 +868,12 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
       };
 
       let k = 0;
-      while (k < reader.calls.length) {
-        const firstTier = opts.tiers?.[reader.calls[k]!.name] ?? 'read_only';
+      while (k < validCalls.length) {
+        const firstTier = opts.tiers?.[validCalls[k]!.name] ?? 'read_only';
         if (firstTier === 'read_only') {
           const batch: Array<{ call: ToolRecord; tier: string; start: FlagshipToolProgress }> = [];
-          while (k < reader.calls.length) {
-            const c = reader.calls[k]!;
+          while (k < validCalls.length) {
+            const c = validCalls[k]!;
             const tier = opts.tiers?.[c.name] ?? 'read_only';
             if (tier !== 'read_only') break;
             const start: FlagshipToolProgress = { round: round + 1, name: c.name, arguments: c.arguments, tier };
@@ -798,7 +897,7 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
             msgs.push({ role: 'tool', content: truncateToolResponse(JSON.stringify(result), maxToolResponseChars) });
           }
         } else {
-          const c = reader.calls[k]!;
+          const c = validCalls[k]!;
           const start: FlagshipToolProgress = { round: round + 1, name: c.name, arguments: c.arguments, tier: firstTier };
           opts.onToolStart?.(start);
           const result = await runOneCall(c, firstTier, start);

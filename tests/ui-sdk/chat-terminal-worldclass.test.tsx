@@ -36,18 +36,19 @@ describe('Default MCP server manifest & auto-seeding (site + HF Space parity)', 
       servers: Array<{ name: string; title: string; url: string; defaultEnabled: boolean; category: string }>;
     };
 
-    expect(json.version).toBe(1);
-    expect(json.topK).toBe(8);
+    expect(json.version).toBe(2);
+    expect(json.topK).toBe(4);
     expect(json.servers).toHaveLength(OPEN_PUBLIC_MCP_SERVERS.length);
     expect(json.servers.map((s) => s.url)).toEqual(OPEN_PUBLIC_MCP_SERVERS.map((s) => s.url));
     expect(json.servers.map((s) => s.name)).toEqual(OPEN_PUBLIC_MCP_SERVERS.map((s) => s.name));
     expect(json.defaultEnabled).toEqual(DEFAULT_PUBLIC_MCP_SERVERS.map((s) => s.name));
+    expect(json.servers.some((s) => s.name === 'coingecko')).toBe(false);
   });
 
-  it('seeds the 4 default MCP servers once on first visit and respects explicit removal afterwards', () => {
+  it('seeds the 4 default LLM-enthusiast MCP servers once on first visit and respects explicit removal afterwards', () => {
     const first = ensureDefaultMcpServers();
     expect(first.seeded).toBe(true);
-    expect(first.servers.map((s) => s.name)).toEqual(['context7', 'deepwiki', 'coingecko', 'huggingface']);
+    expect(first.servers.map((s) => s.name)).toEqual(['nothingup', 'arxiv', 'huggingface', 'deepwiki']);
     expect(first.servers.every((s) => s.enabled && s.policy === 'reads')).toBe(true);
     expect(localStorage.getItem(MCP_DEFAULTS_SEEDED_KEY)).toBe('1');
 
@@ -61,6 +62,35 @@ describe('Default MCP server manifest & auto-seeding (site + HF Space parity)', 
     const third = ensureDefaultMcpServers();
     expect(third.seeded).toBe(false);
     expect(loadMcpServers()).toHaveLength(0);
+  });
+
+  it('migrates untouched v1 defaults smoothly without touching custom user servers', () => {
+    saveMcpServers([
+      { url: 'https://mcp.context7.com/mcp', name: 'context7', enabled: true, policy: 'reads', perms: {} },
+      { url: 'https://mcp.deepwiki.com/mcp', name: 'deepwiki', enabled: true, policy: 'reads', perms: {} },
+      { url: 'https://mcp.api.coingecko.com/mcp', name: 'coingecko', enabled: true, policy: 'reads', perms: {} },
+      { url: 'https://huggingface.co/mcp', name: 'huggingface', enabled: true, policy: 'reads', perms: {} },
+    ]);
+    const migrated = ensureDefaultMcpServers();
+    expect(migrated.seeded).toBe(true);
+    const byName = new Map(migrated.servers.map((s) => [s.name, s]));
+    expect(byName.has('coingecko')).toBe(false);
+    expect(byName.get('nothingup')?.enabled).toBe(true);
+    expect(byName.get('arxiv')?.enabled).toBe(true);
+    expect(byName.get('deepwiki')?.enabled).toBe(true);
+    expect(byName.get('huggingface')?.enabled).toBe(true);
+    expect(byName.get('context7')?.enabled).toBe(false);
+
+    // Custom user servers are preserved untouched during v1->v2 migration
+    localStorage.removeItem(MCP_DEFAULTS_SEEDED_KEY);
+    saveMcpServers([
+      { url: 'https://mcp.context7.com/mcp', name: 'context7', enabled: true, policy: 'reads', perms: {} },
+      { url: 'https://custom.example.org/mcp', name: 'mycustom', enabled: true, policy: 'reads', perms: {} },
+    ]);
+    const migratedCustom = ensureDefaultMcpServers();
+    const customMap = new Map(migratedCustom.servers.map((s) => [s.name, s]));
+    expect(customMap.get('mycustom')?.enabled).toBe(true);
+    expect(customMap.get('context7')?.enabled).toBe(true);
   });
 
   it('toggles open public MCP presets cleanly on and off by URL', () => {
@@ -93,29 +123,30 @@ describe('Chat console slash commands & Markdown transcript export', () => {
     const md = buildToolsReportMarkdown({
       toolsOn: true,
       mcpServers: [
-        { url: 'https://mcp.api.coingecko.com/mcp', name: 'coingecko', enabled: true, policy: 'reads', perms: {} },
+        { url: 'https://nothingup.org/api/mcp/nothingup', name: 'nothingup', enabled: true, policy: 'reads', perms: {} },
       ],
       mcpStatuses: {
-        'https://mcp.api.coingecko.com/mcp': {
+        'https://nothingup.org/api/mcp/nothingup': {
           state: 'ready',
           ms: 120,
           tools: [
             {
-              server: 'coingecko',
-              url: 'https://mcp.api.coingecko.com/mcp',
-              tool: 'get_coin_price',
-              description: 'Spot price',
+              server: 'nothingup',
+              url: 'https://nothingup.org/api/mcp/nothingup',
+              tool: 'search_models',
+              description: 'Search leaderboard models',
               inputSchema: {},
               readOnly: true,
               destructive: false,
-              schema: { type: 'function', function: { name: 'coingecko.get_coin_price', description: '', parameters: {} } },
+              schema: { type: 'function', function: { name: 'nothingup.search_models', description: '', parameters: {} } },
             },
           ],
         },
       },
     });
-    expect(md).toContain('browser.read_page');
-    expect(md).toContain('coingecko.get_coin_price');
+    expect(md).not.toContain('browser.read_page');
+    expect(md).toContain('browser.js');
+    expect(md).toContain('nothingup.search_models');
     expect(md).toContain('120ms');
 
     expect(buildHelpMarkdown()).toContain('/tools');

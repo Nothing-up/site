@@ -3,10 +3,14 @@ import { cachedFetch, FLAGSHIP_CACHE_NAME, type FlagshipBundle } from '@/lib/fla
 import {
   askFlagship,
   longestCommonPrefix,
+  MAX_CALLS_PER_ROUND,
+  MAX_STATIC_SNAPSHOTS,
   PrefixCache,
+  renderPrompt,
   resetPrefixCache,
 } from '@/lib/flagship/chat'
-import { ToolCallGrammarMask } from '@/lib/flagship/grammar'
+import { isBalancedJsonObject, ToolCallGrammarMask } from '@/lib/flagship/grammar'
+import { attachFlagshipWorker, type FlagshipWorkerEvent, type FlagshipWorkerRequest } from '@/lib/flagship/worker'
 
 function makeCharTokenizer() {
   const pieces = new Map<string, number>([
@@ -61,6 +65,7 @@ function makeScriptedBundle(roundOutputs: string[], opts?: { withSnapshots?: boo
   const vocabSize = 2048
   const scriptedIds = roundOutputs.map((s) => tok.encode(`${s}<end>`))
   const ansTail = tok.encode('<answer>')
+  const toolRespEndTail = tok.encode('</tool_response>')
   let history: number[] = []
   let emitting = false
   let roundIdx = 0
@@ -70,6 +75,10 @@ function makeScriptedBundle(roundOutputs: string[], opts?: { withSnapshots?: boo
   let skippedLogitSteps = 0
   let snapshotsTaken = 0
   let restores = 0
+
+  const endsWith = (tail: number[]) =>
+    history.length >= tail.length &&
+    tail.every((t, k) => history[history.length - tail.length + k] === t)
 
   const runtime = {
     backend: 'cpu' as const,
@@ -108,10 +117,9 @@ function makeScriptedBundle(roundOutputs: string[], opts?: { withSnapshots?: boo
     step: (tokenId: number, stepOpts?: { skipLogits?: boolean }) => {
       steps += 1
       history.push(tokenId)
-      const isAnsEnd =
-        history.length >= ansTail.length &&
-        ansTail.every((t, k) => history[history.length - ansTail.length + k] === t)
-      if (isAnsEnd) {
+      const isAnsEnd = endsWith(ansTail)
+      const isRespEnd = endsWith(toolRespEndTail)
+      if (isAnsEnd || isRespEnd) {
         if (emitting) roundIdx += 1
         emitting = true
         emitPos = 0
@@ -331,6 +339,144 @@ describe('Wave-2 flagship browser upgrades', () => {
     expect(mask.apply(validSeq, validLogits)).toBe(true)
     expect(validLogits[closeId]).toBe(0.5)
     expect(validLogits[eId]).toBe(-Infinity)
+
+    // Balanced JSON with an unknown arg key MUST also force </tool_call> instead of trapping generation
+    expect(isBalancedJsonObject('{"name":"weather.get","arguments":{"wrong_key":"Brisbane"}}')).toBe(true)
+    expect(isBalancedJsonObject('{"name":"weather.get","arguments":{"city":"a}b"}}')).toBe(true)
+    expect(isBalancedJsonObject('{"name":"weather.get","arguments":{"city":"a}b"')).toBe(false)
+    const unknownKeySeq = tok.encode('<tool_call>{"name":"weather.get","arguments":{"wrong_key":"Brisbane"}}')
+    const unknownKeyLogits = new Float32Array(2048).fill(2)
+    unknownKeyLogits[closeId] = 0.25
+    expect(mask.apply(unknownKeySeq, unknownKeyLogits)).toBe(true)
+    expect(unknownKeyLogits[closeId]).toBe(0.25)
+    expect(unknownKeyLogits[eId]).toBe(-Infinity)
+  })
+
+  it('keeps in-turn <tool_call><tool_response> inside one <answer> block in renderPrompt()', () => {
+    const prompt = renderPrompt([
+      { role: 'user', content: 'Check time' },
+      { role: 'assistant', content: '', calls: [{ name: 'browser.time', arguments: {} }] },
+      { role: 'tool', content: '{"text":"10:00"}' },
+    ])
+    expect(prompt).toBe(
+      '<question>Check time</question>\n<answer><tool_call>{"name":"browser.time","arguments":{}}</tool_call><tool_response>{"text":"10:00"}</tool_response>',
+    )
+    expect(prompt).not.toContain('</answer><end>')
+
+    // Once assistant finishes with a final reply, it closes cleanly before the next user question
+    const multi = renderPrompt([
+      { role: 'user', content: 'Check time' },
+      { role: 'assistant', content: '', calls: [{ name: 'browser.time', arguments: {} }] },
+      { role: 'tool', content: '{"text":"10:00"}' },
+      { role: 'assistant', content: 'It is 10:00.' },
+      { role: 'user', content: 'Thanks!' },
+    ])
+    expect(multi).toBe(
+      '<question>Check time</question>\n<answer><tool_call>{"name":"browser.time","arguments":{}}</tool_call><tool_response>{"text":"10:00"}</tool_response>It is 10:00.</answer><end>\n<question>Thanks!</question>\n<answer>',
+    )
+  })
+
+  it('keeps up to 4 static snapshots in PrefixCache LRU and destroys evicted snapshots', () => {
+    expect(MAX_STATIC_SNAPSHOTS).toBe(4)
+    const pc = new PrefixCache()
+    const destroyed: number[] = []
+    const makeSnap = (id: number) => ({
+      backend: 'cpu' as const,
+      seqPos: id,
+      layers: [],
+      destroy: () => {
+        destroyed.push(id)
+      },
+    })
+
+    pc.saveStaticSnapshot([1], makeSnap(1))
+    pc.saveStaticSnapshot([2], makeSnap(2))
+    pc.saveStaticSnapshot([3], makeSnap(3))
+    pc.saveStaticSnapshot([4], makeSnap(4))
+    expect(pc.staticSnapshotCount).toBe(4)
+    expect(destroyed).toEqual([])
+
+    // Touch [1] so [2] becomes LRU
+    expect(pc.bestReuse([1, 99]).reuse).toBe(1)
+    pc.saveStaticSnapshot([5], makeSnap(5))
+    expect(pc.staticSnapshotCount).toBe(4)
+    expect(destroyed).toEqual([2])
+    expect(pc.hasStaticSnapshotFor([1])).toBe(true)
+    expect(pc.hasStaticSnapshotFor([2])).toBe(false)
+    expect(pc.hasStaticSnapshotFor([5])).toBe(true)
+
+    pc.clear()
+    expect(destroyed).toEqual([2, 3, 4, 1, 5])
+  })
+
+  it('caps calls per round at MAX_CALLS_PER_ROUND=3 and circuit-breaks repeated invalid calls without polluting history', async () => {
+    expect(MAX_CALLS_PER_ROUND).toBe(3)
+    const { bundle: capBundle } = makeScriptedBundle([
+      '<tool_call>{"name":"ro.a","arguments":{"id":1}}</tool_call>' +
+        '<tool_call>{"name":"ro.b","arguments":{"id":2}}</tool_call>' +
+        '<tool_call>{"name":"ro.c","arguments":{"id":3}}</tool_call>' +
+        '<tool_call>{"name":"ro.d","arguments":{"id":4}}</tool_call>',
+      'Done.',
+    ])
+    const capReply = await askFlagship(capBundle, {
+      turns: [{ role: 'user', content: 'Run 4 calls' }],
+      tokens: 256,
+      sampling: { temperature: 0, repetition_penalty: 1 },
+      tools: ['ro.a', 'ro.b', 'ro.c', 'ro.d'].map((name) => ({ name, description: name, parameters: {} })),
+      executeTool: async (name) => ({ result: { ok: name } }),
+    })
+    expect(capReply.meta?.tool_calls?.map((c) => c.name)).toEqual(['ro.a', 'ro.b', 'ro.c'])
+
+    const { bundle: badBundle } = makeScriptedBundle([
+      '<tool_call>{broken json</tool_call>',
+      '<tool_call>{still broken</tool_call>',
+      '<tool_call>{should never run</tool_call>',
+    ])
+    const executed: string[] = []
+    const badReply = await askFlagship(badBundle, {
+      turns: [{ role: 'user', content: 'Try invalid tool' }],
+      tokens: 128,
+      constrainedTools: false,
+      sampling: { temperature: 0, repetition_penalty: 1 },
+      tools: [{ name: 'browser.time', description: 'clock', parameters: {} }],
+      executeTool: async (name) => {
+        executed.push(name)
+        return { result: { ok: true } }
+      },
+    })
+    expect(executed).toEqual([])
+    expect(badReply.meta?.rendered).not.toContain('invalid_tool_call')
+    expect(badReply.meta?.finish).toBe('stop')
+  })
+
+  it('serializes worker ask requests so turn N+1 waits for aborted turn N to unwind', async () => {
+    const events: FlagshipWorkerEvent[] = []
+    let listener: ((ev: MessageEvent<FlagshipWorkerRequest>) => void) | null = null
+    attachFlagshipWorker({
+      postMessage: (m) => events.push(m),
+      addEventListener: (_t, fn) => {
+        listener = fn
+      },
+    })
+    const send = (msg: FlagshipWorkerRequest) => listener?.({ data: msg } as MessageEvent<FlagshipWorkerRequest>)
+
+    // Trigger ask-1 and immediately abort it before ask-2; ask-2 must also complete cleanly without overlap
+    send({
+      type: 'ask',
+      id: 'w_ask_1',
+      payload: { bundleUrl: '/nonexistent-test-bundle/', turns: [{ role: 'user', content: 'one' }], tokens: 8, hasExecutor: false, hasApprover: false },
+    })
+    send({ type: 'abort', id: 'w_ask_1' })
+    send({
+      type: 'ask',
+      id: 'w_ask_2',
+      payload: { bundleUrl: '/nonexistent-test-bundle/', turns: [{ role: 'user', content: 'two' }], tokens: 8, hasExecutor: false, hasApprover: false },
+    })
+    send({ type: 'abort', id: 'w_ask_2' })
+
+    await new Promise((r) => setTimeout(r, 30))
+    const errIds = events.filter((e) => e.type === 'error').map((e) => e.id)
+    expect(errIds).toEqual(['w_ask_1', 'w_ask_2'])
   })
 
   it('runs consecutive read_only tools concurrently via Promise.all and acting tools sequentially', async () => {
@@ -353,6 +499,7 @@ describe('Wave-2 flagship browser upgrades', () => {
     const reply = await askFlagship(bundle, {
       turns: [{ role: 'user', content: 'Run mixed tools' }],
       tokens: 256,
+      maxCallsPerRound: 5,
       sampling: { temperature: 0, repetition_penalty: 1 },
       tools: [
         { name: 'ro.a', description: 'a', parameters: { type: 'object', properties: { id: { type: 'integer' } } } },

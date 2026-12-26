@@ -91,14 +91,19 @@ const pendingToolCalls = new Map<
 >();
 const pendingApprovals = new Map<string, (approved: boolean) => void>();
 const bundleCache = new Map<string, Promise<FlagshipBundle>>();
+const askChains = new Map<string, Promise<void>>();
 let rpcSeq = 0;
+
+function bundleKeyOf(bundleUrl: string, preferWebGPU?: boolean): string {
+  return `${bundleUrl}::${preferWebGPU === false ? 'cpu' : 'auto'}`;
+}
 
 function getBundle(
   bundleUrl: string,
   preferWebGPU?: boolean,
   onProgress?: (progress: FlagshipLoadProgress) => void,
 ): Promise<FlagshipBundle> {
-  const key = `${bundleUrl}::${preferWebGPU === false ? 'cpu' : 'auto'}`;
+  const key = bundleKeyOf(bundleUrl, preferWebGPU);
   let p = bundleCache.get(key);
   if (!p) {
     p = loadFlagshipOnce(bundleUrl, { preferWebGPU: preferWebGPU ?? true, onProgress });
@@ -157,84 +162,101 @@ export function attachFlagshipWorker(scope: WorkerScopeLike): void {
       const ctl = new AbortController();
       activeControllers.set(msg.id, ctl);
       const { payload } = msg;
+      const key = bundleKeyOf(payload.bundleUrl, payload.preferWebGPU);
+      const prev = askChains.get(key) ?? Promise.resolve();
 
-      void (async () => {
-        try {
-          const bundle = await getBundle(payload.bundleUrl, payload.preferWebGPU, (p) => {
-            emit({ type: p.phase, id: msg.id, loaded: p.loaded, total: p.total });
-          });
-          const askOpts: FlagshipAskOptions = {
-            turns: payload.turns,
-            tokens: payload.tokens,
-            sampling: payload.sampling,
-            thinking: payload.thinking,
-            thinkTokens: payload.thinkTokens,
-            system: payload.system,
-            tools: payload.tools,
-            maxToolRounds: payload.maxToolRounds,
-            constrainedTools: payload.constrainedTools,
-            prefixCache: payload.prefixCache,
-            tiers: payload.tiers,
-            run: payload.run,
-            step: payload.step,
-            signal: ctl.signal,
-            onPrefill: (done, total) => emit({ type: 'prefill', id: msg.id, done, total }),
-            onToken: (text) => emit({ type: 'token', id: msg.id, text }),
-            onReasoning: (text) => emit({ type: 'reasoning', id: msg.id, text }),
-            onToolStart: (call) => emit({ type: 'tool_start', id: msg.id, call }),
-            onToolDone: (call) => emit({ type: 'tool_done', id: msg.id, call }),
-          };
+      const run = prev
+        .catch(() => undefined)
+        .then(async () => {
+          try {
+            if (ctl.signal.aborted) {
+              emit({ type: 'error', id: msg.id, message: 'The answer was stopped.', aborted: true });
+              return;
+            }
+            const bundle = await getBundle(payload.bundleUrl, payload.preferWebGPU, (p) => {
+              emit({ type: p.phase, id: msg.id, loaded: p.loaded, total: p.total });
+            });
+            if (ctl.signal.aborted) {
+              emit({ type: 'error', id: msg.id, message: 'The answer was stopped.', aborted: true });
+              return;
+            }
+            const askOpts: FlagshipAskOptions = {
+              turns: payload.turns,
+              tokens: payload.tokens,
+              sampling: payload.sampling,
+              thinking: payload.thinking,
+              thinkTokens: payload.thinkTokens,
+              system: payload.system,
+              tools: payload.tools,
+              maxToolRounds: payload.maxToolRounds,
+              constrainedTools: payload.constrainedTools,
+              prefixCache: payload.prefixCache,
+              tiers: payload.tiers,
+              run: payload.run,
+              step: payload.step,
+              signal: ctl.signal,
+              onPrefill: (done, total) => emit({ type: 'prefill', id: msg.id, done, total }),
+              onToken: (text) => emit({ type: 'token', id: msg.id, text }),
+              onReasoning: (text) => emit({ type: 'reasoning', id: msg.id, text }),
+              onToolStart: (call) => emit({ type: 'tool_start', id: msg.id, call }),
+              onToolDone: (call) => emit({ type: 'tool_done', id: msg.id, call }),
+            };
 
-          if (payload.hasExecutor) {
-            askOpts.executeTool = (name, args, signal) =>
-              new Promise((resolve, reject) => {
-                if (signal?.aborted) {
-                  reject(new Error('The answer was stopped.'));
-                  return;
-                }
-                const reqId = `tool_${(rpcSeq += 1)}`;
-                const onAbort = () => {
-                  pendingToolCalls.delete(reqId);
-                  reject(new Error('The answer was stopped.'));
-                };
-                signal?.addEventListener('abort', onAbort, { once: true });
-                pendingToolCalls.set(reqId, {
-                  resolve: (val) => {
-                    signal?.removeEventListener('abort', onAbort);
-                    resolve(val);
-                  },
-                  reject: (err) => {
-                    signal?.removeEventListener('abort', onAbort);
-                    reject(err);
-                  },
+            if (payload.hasExecutor) {
+              askOpts.executeTool = (name, args, signal) =>
+                new Promise((resolve, reject) => {
+                  if (signal?.aborted) {
+                    reject(new Error('The answer was stopped.'));
+                    return;
+                  }
+                  const reqId = `tool_${(rpcSeq += 1)}`;
+                  const onAbort = () => {
+                    pendingToolCalls.delete(reqId);
+                    reject(new Error('The answer was stopped.'));
+                  };
+                  signal?.addEventListener('abort', onAbort, { once: true });
+                  pendingToolCalls.set(reqId, {
+                    resolve: (val) => {
+                      signal?.removeEventListener('abort', onAbort);
+                      resolve(val);
+                    },
+                    reject: (err) => {
+                      signal?.removeEventListener('abort', onAbort);
+                      reject(err);
+                    },
+                  });
+                  emit({ type: 'tool_request', id: msg.id, reqId, name, arguments: args });
                 });
-                emit({ type: 'tool_request', id: msg.id, reqId, name, arguments: args });
-              });
-          }
+            }
 
-          if (payload.hasApprover) {
-            askOpts.onApprove = (name, args, tier) =>
-              new Promise((resolve) => {
-                const reqId = `appr_${(rpcSeq += 1)}`;
-                pendingApprovals.set(reqId, resolve);
-                emit({ type: 'approve_request', id: msg.id, reqId, name, arguments: args, tier });
-              });
-          }
+            if (payload.hasApprover) {
+              askOpts.onApprove = (name, args, tier) =>
+                new Promise((resolve) => {
+                  const reqId = `appr_${(rpcSeq += 1)}`;
+                  pendingApprovals.set(reqId, resolve);
+                  emit({ type: 'approve_request', id: msg.id, reqId, name, arguments: args, tier });
+                });
+            }
 
-          const reply = await askFlagship(bundle, askOpts);
-          emit({ type: 'done', id: msg.id, reply });
-        } catch (err: unknown) {
-          const isAbort = ctl.signal.aborted || (err instanceof Error && err.name === 'AbortError');
-          emit({
-            type: 'error',
-            id: msg.id,
-            message: err instanceof Error ? err.message : String(err),
-            aborted: isAbort,
-          });
-        } finally {
-          activeControllers.delete(msg.id);
-        }
-      })();
+            const reply = await askFlagship(bundle, askOpts);
+            emit({ type: 'done', id: msg.id, reply });
+          } catch (err: unknown) {
+            const isAbort = ctl.signal.aborted || (err instanceof Error && err.name === 'AbortError');
+            emit({
+              type: 'error',
+              id: msg.id,
+              message: err instanceof Error ? err.message : String(err),
+              aborted: isAbort,
+            });
+          } finally {
+            activeControllers.delete(msg.id);
+          }
+        });
+
+      askChains.set(key, run);
+      void run.finally(() => {
+        if (askChains.get(key) === run) askChains.delete(key);
+      });
     }
   });
 }

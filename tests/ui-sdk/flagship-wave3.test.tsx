@@ -157,21 +157,22 @@ describe('Wave-3: 8 Open Public MCP presets & automatic public-proxy CORS fallba
     saveMcpServers([]);
   });
 
-  it('installs all 8 verified open MCP servers idempotently with reads policy and exposes 4 showcase prompts', () => {
-    expect(OPEN_PUBLIC_MCP_SERVERS).toHaveLength(8);
+  it('installs all 9 zero-login MCP servers idempotently with reads policy and exposes 4 showcase prompts', () => {
+    expect(OPEN_PUBLIC_MCP_SERVERS).toHaveLength(11);
     expect(SHOWCASE_MULTI_MCP_PROMPTS).toHaveLength(4);
     expect(isOpenPublicMcpUrl('https://mcp.context7.com/mcp')).toBe(true);
+    expect(isOpenPublicMcpUrl('https://mcp.artificialanalysis.ai/mcp')).toBe(false);
     expect(isOpenPublicMcpUrl('https://evil.example.com/mcp')).toBe(false);
 
     const first = installOpenPublicServers();
-    expect(first.added).toHaveLength(8);
+    expect(first.added).toHaveLength(9);
     expect(first.skipped).toBe(0);
     expect(loadMcpServers().every((s) => s.enabled && s.policy === 'reads')).toBe(true);
 
     const second = installOpenPublicServers();
     expect(second.added).toHaveLength(0);
-    expect(second.skipped).toBe(8);
-    expect(loadMcpServers()).toHaveLength(8);
+    expect(second.skipped).toBe(9);
+    expect(loadMcpServers()).toHaveLength(9);
   });
 
   it('retries allowlisted public MCP URLs via /api/mcp/public-proxy on CORS TypeError', async () => {

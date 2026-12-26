@@ -5,7 +5,7 @@
 
 import type { ToolSchema } from '../providers';
 import { NeedsSignIn, forget, helloOf, proxiedOf, rpc, type Hello } from './wire';
-import { loadMcpServers, loadPrefs, permOf, type McpServer, type Perm } from './store';
+import { authOf, loadMcpServers, loadPrefs, permOf, type McpServer, type Perm } from './store';
 
 export interface McpTool {
   server: string;
@@ -48,20 +48,82 @@ async function paged<T>(url: string, method: string, key: string): Promise<T[]> 
 
 type RawTool = { name: string; title?: string; description?: string; inputSchema?: Record<string, unknown>; annotations?: { readOnlyHint?: boolean; destructiveHint?: boolean; title?: string } };
 
+const STRIP_SCHEMA_KEYS = new Set(['$schema', 'title', '$defs', 'definitions', 'additionalProperties', 'examples']);
+
+function trimText(s: string, limit: number): string {
+  const flat = s.replace(/\s+/g, ' ').trim();
+  if (flat.length <= limit) return flat;
+  const cut = flat.slice(0, Math.max(1, limit - 1)).trimEnd();
+  const sp = cut.lastIndexOf(' ');
+  const base = sp >= Math.floor(limit * 0.6) ? cut.slice(0, sp) : cut;
+  return `${base}…`;
+}
+
+/**
+ * Compact a JSON Schema before rendering it into Ned Kelly 100M's 4K `<tools>` block:
+ * strips `$schema`, `title`, `$defs`, `additionalProperties`, `examples`, and trims property
+ * descriptions to <= 72 chars.
+ */
+export function compactInputSchema(schema: Record<string, unknown>, maxPropDesc = 72): Record<string, unknown> {
+  const compactNode = (val: unknown, isPropDesc: boolean): unknown => {
+    if (Array.isArray(val)) return val.map((item) => compactNode(item, false));
+    if (!val || typeof val !== 'object') return val;
+    const src = val as Record<string, unknown>;
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(src)) {
+      if (STRIP_SCHEMA_KEYS.has(k)) continue;
+      if (k === 'description' && typeof v === 'string') {
+        out[k] = trimText(v, isPropDesc ? maxPropDesc : 120);
+      } else if (k === 'properties' && v && typeof v === 'object' && !Array.isArray(v)) {
+        const propsOut: Record<string, unknown> = {};
+        for (const [pk, pv] of Object.entries(v as Record<string, unknown>)) {
+          propsOut[pk] = compactNode(pv, true);
+        }
+        out[k] = propsOut;
+      } else {
+        out[k] = compactNode(v, isPropDesc);
+      }
+    }
+    return out;
+  };
+  return compactNode(schema, false) as Record<string, unknown>;
+}
+
+const isHuggingFaceUrl = (url: string): boolean => {
+  try {
+    return new URL(url).hostname === 'huggingface.co';
+  } catch {
+    return false;
+  }
+};
+
 export function listTools(server: Pick<McpServer, 'url' | 'name'>, refresh = false): Promise<McpTool[]> {
   if (refresh) { listed.delete(server.url); forget(server.url); }
   let p = listed.get(server.url);
   if (!p) {
-    p = paged<RawTool>(server.url, 'tools/list', 'tools').then((raw) => raw.map((t) => {
-      const description = (t.description || '').replace(/\s+/g, ' ').trim();
-      const inputSchema = t.inputSchema && typeof t.inputSchema === 'object' ? t.inputSchema : { type: 'object', properties: {} };
-      return {
-        server: server.name, url: server.url, tool: t.name, title: t.title || t.annotations?.title, description, inputSchema,
-        readOnly: t.annotations?.readOnlyHint === true,
-        destructive: t.annotations?.readOnlyHint !== true && t.annotations?.destructiveHint !== false,
-        schema: { type: 'function' as const, function: { name: `${server.name}.${t.name}`, description: description.slice(0, 400), parameters: inputSchema } },
-      };
-    }));
+    p = paged<RawTool>(server.url, 'tools/list', 'tools').then((raw) => {
+      const hideWhoami = (server.name === 'huggingface' || isHuggingFaceUrl(server.url)) && !authOf(server.url);
+      return raw
+        .filter((t) => !(hideWhoami && t.name === 'hf_whoami'))
+        .map((t) => {
+          const description = (t.description || '').replace(/\s+/g, ' ').trim();
+          const inputSchema = t.inputSchema && typeof t.inputSchema === 'object' ? t.inputSchema : { type: 'object', properties: {} };
+          const compactParams = compactInputSchema(inputSchema, 72);
+          return {
+            server: server.name, url: server.url, tool: t.name, title: t.title || t.annotations?.title, description, inputSchema,
+            readOnly: t.annotations?.readOnlyHint === true,
+            destructive: t.annotations?.readOnlyHint !== true && t.annotations?.destructiveHint !== false,
+            schema: {
+              type: 'function' as const,
+              function: {
+                name: `${server.name}.${t.name}`,
+                description: trimText(description, 120),
+                parameters: compactParams,
+              },
+            },
+          };
+        });
+    });
     p.catch(() => listed.delete(server.url));
     listed.set(server.url, p);
   }
@@ -101,22 +163,80 @@ export async function mcpStatus(server: Pick<McpServer, 'url' | 'name'>, refresh
 
 export interface Offered { tools: McpTool[]; perms: Record<string, Perm>; total: number }
 
-const words = (s: string): string[] => s.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2);
+const STOPWORDS = new Set([
+  'the', 'and', 'for', 'with', 'from', 'that', 'this', 'what', 'who', 'how', 'why', 'when', 'where',
+  'which', 'are', 'was', 'were', 'will', 'can', 'could', 'would', 'should', 'does', 'did', 'have',
+  'has', 'had', 'not', 'but', 'you', 'your', 'our', 'its', 'all', 'any', 'one', 'two', 'three',
+  'use', 'using', 'used', 'about', 'into', 'over', 'under', 'between', 'against', 'more', 'most',
+  'some', 'than', 'then', 'there', 'their', 'they', 'them', 'here', 'just', 'like', 'make', 'get',
+  'set', 'show', 'tell', 'give', 'find', 'look', 'check', 'explain', 'write', 'today', 'now',
+  'right', 'please', 'briefly', 'difference', 'many', 'much', 'mean', 'sentence', 'sentences',
+  'local', 'locally', 'running', 'built', 'introduce', 'yourself',
+]);
 
-const SMALL_SERVER_GROUP_MAX = 6;
+const stemWord = (w: string): string => {
+  if (w.length > 4 && w.endsWith('ies')) return `${w.slice(0, -3)}y`;
+  if (w.length > 4 && w.endsWith('s') && !w.endsWith('ss') && !w.endsWith('us') && !w.endsWith('is')) {
+    return w.slice(0, -1);
+  }
+  return w;
+};
+
+const words = (s: string): string[] =>
+  s
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter((w) => w.length > 2 && !STOPWORDS.has(w))
+    .map(stemWord)
+    .filter((w) => !STOPWORDS.has(w));
+
+/** Recognize unambiguous domain patterns (e.g., `owner/repo`, arXiv IDs, benchmark names) for routing. */
+function detectDomainServerHints(question: string): Set<string> {
+  const hints = new Set<string>();
+  // GitHub owner/repo pattern (at least one letter on each side, not a URL scheme or numeric fraction)
+  if (/(?:^|[\s(`'"[])[a-z][a-z0-9_.-]*\/[a-z][a-z0-9_.-]*(?=$|[\s)`'"\]?,.;:])/i.test(question)
+    || /\b(?:github|repo|repos|repository|repositories|deepwiki|codebase)\b/i.test(question)) {
+    hints.add('deepwiki');
+  }
+  if (/\b\d{4}\.\d{4,5}(?:v\d+)?\b/.test(question)
+    || /\b(?:arxiv|ar5iv|preprint|preprints|paper|papers|abstract|citation|citations)\b/i.test(question)) {
+    hints.add('arxiv');
+  }
+  if (/\b(?:nothing\s*up|nothingup|ned\s*kelly|harbour\s*bouts?|when2call|bfcl|livemcpbench|jsonschemabench|leaderboard|benchmarks?)\b/i.test(question)) {
+    hints.add('nothingup');
+  }
+  if (/\b(?:hugging\s*face|huggingface|gguf|safetensors|checkpoints?|datasets?)\b/i.test(question)) {
+    hints.add('huggingface');
+  }
+  return hints;
+}
+
+const SMALL_SERVER_GROUP_MAX = 4;
+
+const sortCanonically = (list: McpTool[]): McpTool[] =>
+  list.slice().sort((a, b) => a.schema.function.name.localeCompare(b.schema.function.name));
 
 /**
- * Rank tools by how much of the question their name and description share, rarer words counting more.
- * Keeps matched servers' scores visible so `selectTopTools` can keep companion tools together.
+ * Score tools by how much of the question their name and description share, rarer words counting more.
  */
-export function rankTools(question: string, tools: McpTool[]): McpTool[] {
+function scoreTools(question: string, tools: McpTool[]): {
+  q: Set<string>;
+  domainHints: Set<string>;
+  raw: Array<{ t: McpTool; s: number; i: number }>;
+  byServer: Map<string, { tools: McpTool[]; maxScore: number }>;
+} {
   const q = new Set(words(question));
-  if (!q.size) return tools;
-  const docs = tools.map((t) => new Set(words(`${t.server} ${t.tool.replace(/[_-]/g, ' ')} ${t.title || ''} ${t.description}`)));
+  const domainHints = detectDomainServerHints(question);
+  // Index the compacted description (<= 120 chars) so verbose raw MCP docs (e.g. hf_fs) do not
+  // match unrelated words on general, time, math, or safety queries.
+  const docs = tools.map((t) => new Set(words(`${t.server} ${t.tool.replace(/[_-]/g, ' ')} ${t.title || ''} ${t.schema.function.description || ''}`)));
   const df = new Map<string, number>();
   docs.forEach((d) => d.forEach((w) => df.set(w, (df.get(w) || 0) + 1)));
-  const score = (d: Set<string>): number => [...q].reduce((a, w) => a + (d.has(w) ? Math.log(1 + tools.length / (df.get(w) || 1)) : 0), 0);
-  const raw = tools.map((t, i) => ({ t, s: score(docs[i]!), i }));
+  const score = (d: Set<string>, server: string): number => {
+    const lexical = [...q].reduce((a, w) => a + (d.has(w) ? Math.log(1 + tools.length / (df.get(w) || 1)) : 0), 0);
+    return lexical + (domainHints.has(server.toLowerCase()) ? 0.5 : 0);
+  };
+  const raw = tools.map((t, i) => ({ t, s: q.size || domainHints.size ? score(docs[i]!, t.server) : 0, i }));
   const byServer = new Map<string, { tools: McpTool[]; maxScore: number }>();
   for (const r of raw) {
     const g = byServer.get(r.t.server);
@@ -127,6 +247,16 @@ export function rankTools(question: string, tools: McpTool[]): McpTool[] {
       byServer.set(r.t.server, { tools: [r.t], maxScore: r.s });
     }
   }
+  return { q, domainHints, raw, byServer };
+}
+
+/**
+ * Rank tools by how much of the question their name and description share, rarer words counting more.
+ * Keeps matched servers' scores visible so `selectTopTools` can keep companion tools together.
+ */
+export function rankTools(question: string, tools: McpTool[]): McpTool[] {
+  const { q, raw, byServer } = scoreTools(question, tools);
+  if (!q.size) return tools;
   return raw
     .sort((a, b) => {
       if (b.s !== a.s) return b.s - a.s;
@@ -142,19 +272,50 @@ export function rankTools(question: string, tools: McpTool[]): McpTool[] {
 }
 
 /**
- * Select up to `topK` tools while keeping companion tools from matched small servers (<= 6 tools)
- * grouped together, so step-2 tools (e.g. `context7.query-docs`, `deepwiki.read_wiki_contents`)
- * are not pruned when step-1 matches the question.
+ * Select up to `topK` relevant MCP tools while:
+ *   1. Dropping tools with `score === 0` unless the question explicitly mentions a server name or `mcp`/`tools`,
+ *      or the tool is a companion from a matched small server (<= 4 tools with `maxScore > 0`).
+ *   2. Grouping companion tools from matched small servers together so step-2 tools are not pruned.
+ *   3. Sorting the final selected list alphabetically by `schema.function.name` for byte-stable `<tools>` prefix caching.
  */
 export function selectTopTools(question: string, tools: McpTool[], topK: number): McpTool[] {
-  if (!(topK > 0) || tools.length <= topK) return tools;
-  const ranked = rankTools(question, tools);
-  const byServer = new Map<string, McpTool[]>();
-  for (const t of ranked) {
-    const list = byServer.get(t.server);
+  if (!tools.length) return [];
+  const { q, raw, byServer } = scoreTools(question, tools);
+  const explicitMcp = /\b(?:mcp|tools?)\b/i.test(question);
+  const mentionedServers = new Set(
+    tools.filter((t) => q.has(t.server.toLowerCase())).map((t) => t.server),
+  );
+
+  // Zero-score filtering: general queries ("hi", "what time is it?", math) inject 0 MCP tools.
+  const eligible = raw
+    .filter((r) => {
+      if (explicitMcp) return true;
+      if (mentionedServers.has(r.t.server)) return true;
+      if (r.s > 0) return true;
+      const g = byServer.get(r.t.server)!;
+      return g.tools.length <= SMALL_SERVER_GROUP_MAX && g.maxScore > 0;
+    })
+    .sort((a, b) => {
+      if (b.s !== a.s) return b.s - a.s;
+      const ga = byServer.get(a.t.server)!;
+      const gb = byServer.get(b.t.server)!;
+      if (gb.maxScore !== ga.maxScore && (ga.tools.length <= SMALL_SERVER_GROUP_MAX || gb.tools.length <= SMALL_SERVER_GROUP_MAX)) {
+        return gb.maxScore - ga.maxScore;
+      }
+      return a.i - b.i;
+    })
+    .map((x) => x.t);
+
+  if (!eligible.length) return [];
+  if (!(topK > 0) || eligible.length <= topK) return sortCanonically(eligible);
+
+  const eligibleByServer = new Map<string, McpTool[]>();
+  for (const t of eligible) {
+    const list = eligibleByServer.get(t.server);
     if (list) list.push(t);
-    else byServer.set(t.server, [t]);
+    else eligibleByServer.set(t.server, [t]);
   }
+
   const picked: McpTool[] = [];
   const seen = new Set<string>();
   const add = (t: McpTool): void => {
@@ -163,10 +324,10 @@ export function selectTopTools(question: string, tools: McpTool[], topK: number)
     seen.add(key);
     picked.push(t);
   };
-  for (const t of ranked) {
+  for (const t of eligible) {
     if (picked.length >= topK) break;
     if (seen.has(t.schema.function.name)) continue;
-    const group = byServer.get(t.server) || [t];
+    const group = eligibleByServer.get(t.server) || [t];
     if (group.length <= SMALL_SERVER_GROUP_MAX) {
       const remaining = group.filter((g) => !seen.has(g.schema.function.name));
       if (picked.length + remaining.length <= topK) {
@@ -176,12 +337,12 @@ export function selectTopTools(question: string, tools: McpTool[], topK: number)
     }
     add(t);
   }
-  return picked;
+  return sortCanonically(picked);
 }
 
 /**
  * The tools to send with one question: from the switched-on servers (or the ones named), without the tools set to
- * Off, the most relevant `topK` first. A server that fails is left out, not fatal.
+ * Off, filtered to relevant tools (canonically sorted, capped at `topK` when > 0). A server that fails is left out.
  */
 export async function toolsFor(question: string, opt: { servers?: string[]; topK?: number } = {}): Promise<Offered> {
   const on = loadMcpServers().filter((s) => (opt.servers ? opt.servers.includes(s.url) : s.enabled));
@@ -198,7 +359,7 @@ export async function toolsFor(question: string, opt: { servers?: string[]; topK
     }
   });
   const k = opt.topK ?? loadPrefs().topK;
-  const tools = k > 0 && all.length > k ? selectTopTools(question, all, k) : all;
+  const tools = selectTopTools(question, all, k);
   return { tools, perms, total: all.length };
 }
 

@@ -5,9 +5,9 @@
  *   - Leaves logits untouched outside `<tool_call>...</tool_call>` (free `<think>` and `<answer>` text).
  *   - Inside `<tool_call>`, restricts the opening header to `{"name":"<allowed>","arguments":{`
  *     (or its spaced JSON variant) over the top-K candidates (`K = 64`) so overhead stays <0.5 ms/token.
- *   - Blocks `</tool_call>` until JSON parses cleanly, `name` is declared, `arguments` is a plain object,
- *     and (when `parameters.properties` is non-empty) all keys are declared and all `required` keys exist.
- *   - Forces `</tool_call>` immediately once a valid complete call JSON closes.
+ *   - Blocks `</tool_call>` while JSON is genuinely incomplete (unclosed braces / invalid syntax).
+ *   - Forces `</tool_call>` immediately once the JSON object is complete and schema-valid OR balanced
+ *     (`depth === 0`), so an unknown argument key can never trap generation inside `<tool_call>`.
  */
 
 export interface GrammarToolSchema {
@@ -41,6 +41,45 @@ function getSchemaProps(schema?: Record<string, unknown>): {
     : [];
   const allowExtra = schema.additionalProperties === true;
   return { props, required, allowExtra };
+}
+
+/**
+ * True when `s` starts with `{` and its top-level JSON object closes (`depth === 0`), respecting
+ * double-quoted strings and backslash escapes. Also returns true if `JSON.parse(s)` produces a plain object.
+ */
+export function isBalancedJsonObject(s: string): boolean {
+  const trimmed = s.trim();
+  if (!trimmed.startsWith('{')) return false;
+  try {
+    if (isPlainObject(JSON.parse(trimmed))) return true;
+  } catch {
+    // Fall through to brace-depth check in case trailing garbage followed the closing brace.
+  }
+  let depth = 0;
+  let inString = false;
+  let escaped = false;
+  for (let i = 0; i < trimmed.length; i++) {
+    const ch = trimmed[i]!;
+    if (inString) {
+      if (escaped) {
+        escaped = false;
+      } else if (ch === '\\') {
+        escaped = true;
+      } else if (ch === '"') {
+        inString = false;
+      }
+      continue;
+    }
+    if (ch === '"') {
+      inString = true;
+    } else if (ch === '{') {
+      depth += 1;
+    } else if (ch === '}') {
+      depth -= 1;
+      if (depth === 0) return true;
+    }
+  }
+  return false;
 }
 
 export function isCompleteValidToolCall(
@@ -131,15 +170,21 @@ export class ToolCallGrammarMask {
     const stripped = body.trimStart();
     const n = logits.length;
 
-    // Complete and schema-valid call: force `</tool_call>` immediately.
-    if (this.closeId !== null && this.closeId >= 0 && this.closeId < n && this.isCompleteValidCall(stripped)) {
+    // Complete call (schema-valid or balanced top-level JSON object): force `</tool_call>` immediately
+    // so an unexpected argument key never traps the model emitting runaway tokens inside `<tool_call>`.
+    if (
+      this.closeId !== null &&
+      this.closeId >= 0 &&
+      this.closeId < n &&
+      (this.isCompleteValidCall(stripped) || isBalancedJsonObject(stripped))
+    ) {
       const keep = logits[this.closeId]!;
       logits.fill(-Infinity);
       logits[this.closeId] = keep;
       return true;
     }
 
-    // Never allow `</tool_call>` while incomplete or schema-invalid.
+    // Block `</tool_call>` while the JSON object is genuinely incomplete.
     if (this.closeId !== null && this.closeId >= 0 && this.closeId < n) {
       logits[this.closeId] = -Infinity;
     }

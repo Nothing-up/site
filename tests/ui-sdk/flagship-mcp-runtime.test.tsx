@@ -1,6 +1,7 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { askFlagship, MAX_TOOL_ROUNDS, truncateToolResponse } from '@/lib/flagship/chat'
-import { selectTopTools, type McpTool } from '@/lib/mcp/tools'
+import { compactInputSchema, listTools, selectTopTools, type McpTool } from '@/lib/mcp/tools'
+import { setAuth } from '@/lib/mcp/store'
 import type { FlagshipBundle } from '@/lib/flagship/bundle'
 
 function makeTool(server: string, tool: string, description: string): McpTool {
@@ -109,12 +110,19 @@ function fakeBundle(roundOutputs: string[], ctx = 4096): FlagshipBundle {
   }
   void wrappedCpu
 
-  // Exact deterministic stub: switch to emitting tokens on the first step AFTER seeing `<answer>` end sequence.
+  // Exact deterministic stub: switch to emitting tokens on the first step AFTER seeing `<answer>` (round 0)
+  // or `</tool_response>` (round 1+, matching the in-turn wire format where `<tool_call><tool_response>`
+  // stay inside a single `<answer>` block).
   const ansTail = encode('<answer>')
+  const toolRespEndTail = encode('</tool_response>')
   let history: number[] = []
   let emitting = false
   let roundIdx = -1
   let emitPos = 0
+
+  const endsWith = (tail: number[]) =>
+    history.length >= tail.length &&
+    tail.every((t, k) => history[history.length - tail.length + k] === t)
 
   const exactCpu = {
     reset: () => {
@@ -130,11 +138,11 @@ function fakeBundle(roundOutputs: string[], ctx = 4096): FlagshipBundle {
       const logits = new Float32Array(vocabSize)
       logits.fill(-100)
       history.push(tokenId)
-      const isAnsEnd =
-        history.length >= ansTail.length &&
-        ansTail.every((t, k) => history[history.length - ansTail.length + k] === t)
-      if (isAnsEnd) {
-        if (emitting) roundIdx += 1
+      const isAnsEnd = endsWith(ansTail)
+      const isRespEnd = endsWith(toolRespEndTail)
+      if (isAnsEnd || isRespEnd) {
+        if (emitting && isRespEnd) roundIdx += 1
+        else if (emitting && isAnsEnd) roundIdx += 1
         emitting = true
         emitPos = 0
       } else if (!emitting) {
@@ -157,8 +165,8 @@ function fakeBundle(roundOutputs: string[], ctx = 4096): FlagshipBundle {
 }
 
 describe('Top-100 MCP browser runtime upgrades', () => {
-  it('raises MAX_TOOL_ROUNDS to 8 and completes a 6-round multi-turn loop', async () => {
-    expect(MAX_TOOL_ROUNDS).toBe(8)
+  it('defaults MAX_TOOL_ROUNDS to 4 and supports opts.maxToolRounds override up to 6', async () => {
+    expect(MAX_TOOL_ROUNDS).toBe(4)
     const rounds = [
       '<tool_call>{"name":"sqlite.list_tables","arguments":{}}</tool_call>',
       '<tool_call>{"name":"sqlite.describe_table","arguments":{"table_name":"orders"}}</tool_call>',
@@ -172,6 +180,7 @@ describe('Top-100 MCP browser runtime upgrades', () => {
     const reply = await askFlagship(b, {
       turns: [{ role: 'user', content: 'Inspect database in 6 steps.' }],
       tokens: 256,
+      maxToolRounds: 6,
       sampling: { temperature: 0, repetition_penalty: 1 },
       tools: [
         { name: 'sqlite.list_tables', description: 'List tables', parameters: { type: 'object', properties: {} } },
@@ -247,5 +256,117 @@ describe('Top-100 MCP browser runtime upgrades', () => {
     expect(sq).toContain('sqlite.list_tables')
     expect(sq).toContain('sqlite.describe_table')
     expect(sq).toContain('sqlite.read_query')
+  })
+
+  it('drops zero-score tools on general queries, sorts selected tools canonically, and compacts schemas', () => {
+    const tools: McpTool[] = [
+      makeTool('nothingup', 'search_models', 'Search leaderboard models.'),
+      makeTool('arxiv', 'search_papers', 'Search arXiv machine learning papers.'),
+      makeTool('deepwiki', 'ask_wiki_question', 'Ask architecture questions about GitHub repos.'),
+      makeTool('huggingface', 'hf_fs', 'Search Hub models, datasets, and daily papers.'),
+    ]
+
+    expect(selectTopTools('hi', tools, 4)).toEqual([])
+    expect(selectTopTools('What time is it?', tools, 4)).toEqual([])
+    expect(selectTopTools('What is GRPO?', tools, 4)).toEqual([])
+    expect(selectTopTools('Calculate 18 / 32 with JS', tools, 4)).toEqual([])
+
+    // Domain signals route owner/repo, arXiv IDs, Harbour Bouts, and GGUF checkpoints accurately
+    expect(
+      selectTopTools('How does ggml-org/llama.cpp implement Q4_0 quantization?', tools, 4).map((t) => t.schema.function.name),
+    ).toEqual(['deepwiki.ask_wiki_question'])
+    expect(
+      selectTopTools('Fetch 2412.06464 details', tools, 4).map((t) => t.schema.function.name),
+    ).toEqual(['arxiv.search_papers'])
+    expect(
+      selectTopTools('How did Ned Kelly do in the Harbour Bouts?', tools, 4).map((t) => t.schema.function.name),
+    ).toEqual(['nothingup.search_models'])
+    expect(
+      selectTopTools('Find GGUF checkpoints on Hugging Face', tools, 4).map((t) => t.schema.function.name),
+    ).toEqual(['huggingface.hf_fs'])
+
+    // Explicit MCP/tools mention still surfaces tools, sorted alphabetically
+    const explicit = selectTopTools('which mcp tools are available?', tools, 4).map((t) => t.schema.function.name)
+    expect(explicit).toEqual([
+      'arxiv.search_papers',
+      'deepwiki.ask_wiki_question',
+      'huggingface.hf_fs',
+      'nothingup.search_models',
+    ])
+
+    // Multi-server match is canonically sorted alphabetically for PrefixCache hits
+    const multi = selectTopTools('search leaderboard models and papers', tools, 4).map((t) => t.schema.function.name)
+    expect(multi).toEqual([...multi].sort((a, b) => a.localeCompare(b)))
+
+    const compacted = compactInputSchema({
+      $schema: 'https://json-schema.org/draft/2020-12/schema',
+      title: 'SearchParams',
+      $defs: { Unused: { type: 'string' } },
+      additionalProperties: false,
+      examples: [{ query: 'foo' }],
+      type: 'object',
+      properties: {
+        query: {
+          type: 'string',
+          title: 'Query',
+          description: 'A very verbose parameter description explaining how to search documents across many indexes with optional filters.',
+          examples: ['deltanet'],
+        },
+      },
+      required: ['query'],
+    })
+    expect(compacted).not.toHaveProperty('$schema')
+    expect(compacted).not.toHaveProperty('title')
+    expect(compacted).not.toHaveProperty('$defs')
+    expect(compacted).not.toHaveProperty('additionalProperties')
+    expect(compacted).not.toHaveProperty('examples')
+    const qProp = (compacted.properties as Record<string, Record<string, unknown>>).query!
+    expect(qProp).not.toHaveProperty('title')
+    expect(qProp).not.toHaveProperty('examples')
+    expect(String(qProp.description).length).toBeLessThanOrEqual(72)
+  })
+
+  it('filters out hf_whoami on unauthenticated huggingface MCP connections', async () => {
+    const hfUrl = 'https://huggingface.co/mcp'
+    setAuth(hfUrl, null)
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (_url: RequestInfo | URL, init?: RequestInit) => {
+        const body = JSON.parse(String(init?.body || '{}')) as { id?: number; method?: string }
+        if (body.method === 'initialize') {
+          return new Response(
+            JSON.stringify({ jsonrpc: '2.0', id: body.id, result: { serverInfo: { name: 'hf' }, capabilities: {} } }),
+            { status: 200, headers: { 'content-type': 'application/json' } },
+          )
+        }
+        if (body.method === 'tools/list') {
+          return new Response(
+            JSON.stringify({
+              jsonrpc: '2.0',
+              id: body.id,
+              result: {
+                tools: [
+                  { name: 'hf_whoami', description: 'Return current user', inputSchema: { type: 'object', properties: {} } },
+                  { name: 'hub_repo_details', description: 'Get repo details', inputSchema: { type: 'object', properties: {} } },
+                ],
+              },
+            }),
+            { status: 200, headers: { 'content-type': 'application/json' } },
+          )
+        }
+        return new Response('', { status: 200 })
+      }),
+    )
+    try {
+      const anonTools = await listTools({ name: 'huggingface', url: hfUrl }, true)
+      expect(anonTools.map((t) => t.tool)).toEqual(['hub_repo_details'])
+
+      setAuth(hfUrl, { kind: 'token', token: 'hf_test_token' })
+      const authedTools = await listTools({ name: 'huggingface', url: hfUrl }, true)
+      expect(authedTools.map((t) => t.tool)).toEqual(['hf_whoami', 'hub_repo_details'])
+    } finally {
+      setAuth(hfUrl, null)
+      vi.restoreAllMocks()
+    }
   })
 })

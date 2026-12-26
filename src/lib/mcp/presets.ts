@@ -1,7 +1,6 @@
-// Curated, verified open no-login public MCP presets + multi-server showcase prompts.
-// Every URL in `OPEN_PUBLIC_MCP_SERVERS` matches both:
-//   - `nothingup-engine/src/nothingup/factory/public_mcp_proxy.py` (exact relay allowlist)
-//   - `nothingup-site/public/models/100m/default-mcp-servers.json` (canonical manifest shared with the HF Space)
+// Curated LLM-enthusiast MCP presets (zero-login research defaults + 1-click OAuth connectors + optional docs)
+// and multi-server showcase prompts.
+// Every preset in `OPEN_PUBLIC_MCP_SERVERS` matches `public/models/100m/default-mcp-servers.json` (version 2).
 
 import {
   MCP_SERVERS_STORAGE_KEY,
@@ -12,55 +11,88 @@ import {
   type McpServer,
 } from './store';
 
-export type McpPresetCategory = 'docs' | 'code' | 'market' | 'models' | 'web';
+export type McpPresetCategory = 'benchmarks' | 'research' | 'models' | 'code' | 'docs' | 'web';
 
 export interface PublicMcpPreset {
   name: string;
   title: string;
   url: string;
   category: McpPresetCategory;
+  auth?: 'none' | 'oauth';
   defaultEnabled: boolean;
   description: string;
 }
 
 export const OPEN_PUBLIC_MCP_SERVERS: readonly PublicMcpPreset[] = [
   {
-    name: 'context7',
-    title: 'Context7 Docs',
-    url: 'https://mcp.context7.com/mcp',
-    category: 'docs',
+    name: 'nothingup',
+    title: 'Nothing Up',
+    url: 'https://nothingup.org/api/mcp/nothingup',
+    category: 'benchmarks',
+    auth: 'none',
     defaultEnabled: true,
-    description: 'Up-to-date library and framework documentation with runnable code examples.',
+    description: 'Live leaderboard, Harbour Bouts, and Ned Kelly 100M model specs & receipts.',
   },
   {
-    name: 'deepwiki',
-    title: 'DeepWiki',
-    url: 'https://mcp.deepwiki.com/mcp',
-    category: 'code',
+    name: 'arxiv',
+    title: 'arXiv Papers',
+    url: 'https://nothingup.org/api/mcp/arxiv',
+    category: 'research',
+    auth: 'none',
     defaultEnabled: true,
-    description: 'Structured architecture Q&A over public GitHub repositories.',
-  },
-  {
-    name: 'coingecko',
-    title: 'CoinGecko',
-    url: 'https://mcp.api.coingecko.com/mcp',
-    category: 'market',
-    defaultEnabled: true,
-    description: 'Live cryptocurrency prices, market caps, and historical market data.',
+    description: 'Cached search and abstracts over official arXiv ML and LLM papers.',
   },
   {
     name: 'huggingface',
     title: 'Hugging Face',
     url: 'https://huggingface.co/mcp',
     category: 'models',
+    auth: 'none',
     defaultEnabled: true,
-    description: 'Search open models, datasets, Spaces, and research papers on the Hub.',
+    description: 'Search open models, datasets, Spaces, and daily papers on the Hub.',
+  },
+  {
+    name: 'deepwiki',
+    title: 'DeepWiki',
+    url: 'https://mcp.deepwiki.com/mcp',
+    category: 'code',
+    auth: 'none',
+    defaultEnabled: true,
+    description: 'Structured architecture Q&A over llama.cpp, vLLM, and public GitHub repos.',
+  },
+  {
+    name: 'artificialanalysis',
+    title: 'Artificial Analysis',
+    url: 'https://mcp.artificialanalysis.ai/mcp',
+    category: 'benchmarks',
+    auth: 'oauth',
+    defaultEnabled: false,
+    description: 'LLM benchmarks, pricing, and speed leaderboards — requires free Artificial Analysis sign-in.',
+  },
+  {
+    name: 'openrouter',
+    title: 'OpenRouter',
+    url: 'https://mcp.openrouter.ai/mcp',
+    category: 'models',
+    auth: 'oauth',
+    defaultEnabled: false,
+    description: 'Multi-provider LLM model catalog and pricing — requires OpenRouter sign-in.',
+  },
+  {
+    name: 'context7',
+    title: 'Context7 Docs',
+    url: 'https://mcp.context7.com/mcp',
+    category: 'docs',
+    auth: 'none',
+    defaultEnabled: false,
+    description: 'Up-to-date library and framework documentation with runnable code examples.',
   },
   {
     name: 'cloudflare',
     title: 'Cloudflare Docs',
     url: 'https://docs.mcp.cloudflare.com/mcp',
     category: 'docs',
+    auth: 'none',
     defaultEnabled: false,
     description: 'Workers, R2, D1, Pages, and networking documentation search.',
   },
@@ -69,6 +101,7 @@ export const OPEN_PUBLIC_MCP_SERVERS: readonly PublicMcpPreset[] = [
     title: 'Microsoft Learn',
     url: 'https://learn.microsoft.com/api/mcp',
     category: 'docs',
+    auth: 'none',
     defaultEnabled: false,
     description: 'Official Azure, .NET, TypeScript, and Windows technical documentation.',
   },
@@ -77,6 +110,7 @@ export const OPEN_PUBLIC_MCP_SERVERS: readonly PublicMcpPreset[] = [
     title: 'Astro Docs',
     url: 'https://mcp.docs.astro.build/mcp',
     category: 'docs',
+    auth: 'none',
     defaultEnabled: false,
     description: 'Official Astro framework docs, routing guides, and integration references.',
   },
@@ -85,6 +119,7 @@ export const OPEN_PUBLIC_MCP_SERVERS: readonly PublicMcpPreset[] = [
     title: 'Firecrawl',
     url: 'https://mcp.firecrawl.dev/v2/mcp',
     category: 'web',
+    auth: 'none',
     defaultEnabled: false,
     description: 'Open web search and markdown extraction endpoints.',
   },
@@ -94,14 +129,25 @@ export const DEFAULT_PUBLIC_MCP_SERVERS: readonly PublicMcpPreset[] = OPEN_PUBLI
   (s) => s.defaultEnabled,
 );
 
-export const MCP_DEFAULTS_SEEDED_KEY = 'thorp.chat.mcp.defaults.v1';
+export const MCP_DEFAULTS_SEEDED_KEY = 'thorp.chat.mcp.defaults.v2';
 
-const OPEN_PUBLIC_URL_SET = new Set(OPEN_PUBLIC_MCP_SERVERS.map((s) => s.url));
+const V1_DEFAULT_URLS = new Set([
+  'https://mcp.context7.com/mcp',
+  'https://mcp.deepwiki.com/mcp',
+  'https://mcp.api.coingecko.com/mcp',
+  'https://huggingface.co/mcp',
+]);
+const COINGECKO_URL = 'https://mcp.api.coingecko.com/mcp';
+const CONTEXT7_URL = 'https://mcp.context7.com/mcp';
 
-/** True only when `url` exactly matches one of the 8 verified open no-login public MCP endpoints. */
+const ZERO_LOGIN_PUBLIC_URL_SET = new Set(
+  OPEN_PUBLIC_MCP_SERVERS.filter((s) => s.auth !== 'oauth').map((s) => s.url),
+);
+
+/** True only when `url` exactly matches a zero-login preset URL eligible for the public MCP relay. */
 export function isOpenPublicMcpUrl(url: string): boolean {
   try {
-    return OPEN_PUBLIC_URL_SET.has(cleanUrl(url));
+    return ZERO_LOGIN_PUBLIC_URL_SET.has(cleanUrl(url));
   } catch {
     return false;
   }
@@ -116,25 +162,25 @@ export interface ShowcasePrompt {
 
 export const SHOWCASE_MULTI_MCP_PROMPTS: readonly ShowcasePrompt[] = [
   {
-    id: 'context7-deepwiki',
-    label: 'Context7 + DeepWiki',
-    servers: ['context7', 'deepwiki'],
+    id: 'nothingup-arxiv',
+    label: 'Nothing Up + arXiv',
+    servers: ['nothingup', 'arxiv'],
     prompt:
-      'Compare how `withastro/astro` implements server islands in DeepWiki against the latest Astro Content Collections API docs from Context7.',
+      'Compare Ned Kelly 100M against Liquid LFM2 on the leaderboard and find the Gated DeltaNet paper on arXiv.',
   },
   {
-    id: 'coingecko-js',
-    label: 'CoinGecko + js.eval',
-    servers: ['coingecko', 'js.eval'],
+    id: 'deepwiki-js',
+    label: 'DeepWiki + browser.js',
+    servers: ['deepwiki', 'browser.js'],
     prompt:
-      'Fetch the current USD prices of Bitcoin and Ethereum from CoinGecko, then use js.eval to compute the exact ETH/BTC ratio to 4 decimal places.',
+      'How does ggml-org/llama.cpp implement Q4_0 quantization? Then use browser.js to compute exact bytes per parameter.',
   },
   {
-    id: 'cloudflare-astro',
-    label: 'Cloudflare + Astro Docs',
-    servers: ['cloudflare', 'astro'],
+    id: 'hf-nothingup',
+    label: 'Hugging Face + Nothing Up',
+    servers: ['huggingface', 'nothingup'],
     prompt:
-      'Look up the recommended Astro adapter settings for deploying an SSR site to Cloudflare Workers and verify the Wrangler compatibility flags.',
+      'Search Hugging Face for Gated DeltaNet checkpoints and compare them against Ned Kelly 100M specs.',
   },
   {
     id: 'clean-abstention',
@@ -146,38 +192,71 @@ export const SHOWCASE_MULTI_MCP_PROMPTS: readonly ShowcasePrompt[] = [
 ] as const;
 
 /**
- * First-visit default seeding for Ned Kelly 100M (shared with the Hugging Face Space):
- * installs the 4 default-enabled open no-login MCP servers once when localStorage has never
- * stored an MCP server list. If the user later disables or removes servers, their choice is
- * respected and never overwritten.
+ * First-visit default seeding & smooth v1 -> v2 migration for Ned Kelly 100M:
+ * - On fresh browsers: installs the 4 default zero-login LLM research servers (`nothingup`, `arxiv`, `huggingface`, `deepwiki`).
+ * - On existing v1 browsers: removes retired `coingecko`, adds `nothingup` + `arxiv`, and disables `context7`
+ *   only when the user still has the untouched v1 default set (custom user servers are never altered).
+ * - After v2 is seeded, user removals/disables are always respected.
  */
 export function ensureDefaultMcpServers(): { seeded: boolean; servers: McpServer[] } {
   if (typeof localStorage === 'undefined') return { seeded: false, servers: [] };
   try {
     const raw = localStorage.getItem(MCP_SERVERS_STORAGE_KEY);
-    const alreadySeeded = localStorage.getItem(MCP_DEFAULTS_SEEDED_KEY) === '1';
-    if (raw !== null || alreadySeeded) {
+    const alreadySeededV2 = localStorage.getItem(MCP_DEFAULTS_SEEDED_KEY) === '1';
+    if (alreadySeededV2) {
       return { seeded: false, servers: loadMcpServers() };
     }
+
     const now = Date.now();
-    const initial: McpServer[] = DEFAULT_PUBLIC_MCP_SERVERS.map((p, idx) => ({
-      url: cleanUrl(p.url),
-      name: p.name,
-      enabled: true,
-      policy: 'reads',
-      perms: {},
-      added: now + idx,
-    }));
+    if (raw === null) {
+      const initial: McpServer[] = DEFAULT_PUBLIC_MCP_SERVERS.map((p, idx) => ({
+        url: cleanUrl(p.url),
+        name: p.name,
+        enabled: true,
+        policy: 'reads',
+        perms: {},
+        added: now + idx,
+      }));
+      localStorage.setItem(MCP_DEFAULTS_SEEDED_KEY, '1');
+      saveMcpServers(initial);
+      return { seeded: true, servers: initial };
+    }
+
+    // Migrate v1 list gently without touching custom servers.
+    const existing = loadMcpServers();
+    const untouchedV1 =
+      existing.length > 0 && existing.every((s) => V1_DEFAULT_URLS.has(s.url));
+    const next = existing
+      .filter((s) => s.url !== COINGECKO_URL)
+      .map((s) => (untouchedV1 && s.url === CONTEXT7_URL ? { ...s, enabled: false } : s));
+    const presentUrls = new Set(next.map((s) => s.url));
+    const toEnsure = OPEN_PUBLIC_MCP_SERVERS.filter((p) => p.name === 'nothingup' || p.name === 'arxiv');
+    let addedIdx = 0;
+    for (const preset of toEnsure) {
+      const href = cleanUrl(preset.url);
+      if (!presentUrls.has(href)) {
+        next.push({
+          url: href,
+          name: preset.name,
+          enabled: true,
+          policy: 'reads',
+          perms: {},
+          added: now + addedIdx,
+        });
+        presentUrls.add(href);
+        addedIdx += 1;
+      }
+    }
     localStorage.setItem(MCP_DEFAULTS_SEEDED_KEY, '1');
-    saveMcpServers(initial);
-    return { seeded: true, servers: initial };
+    saveMcpServers(next);
+    return { seeded: true, servers: next };
   } catch {
     return { seeded: false, servers: loadMcpServers() };
   }
 }
 
 /**
- * Idempotently install all 8 verified open no-login public MCP servers with `policy: 'reads'`
+ * Idempotently install all verified zero-login public MCP servers with `policy: 'reads'`
  * and `enabled: true`, without duplicating any URL already present in localStorage.
  */
 export function installOpenPublicServers(): { added: McpServer[]; skipped: number } {
@@ -185,6 +264,7 @@ export function installOpenPublicServers(): { added: McpServer[]; skipped: numbe
   const added: McpServer[] = [];
   let skipped = 0;
   for (const preset of OPEN_PUBLIC_MCP_SERVERS) {
+    if (preset.auth === 'oauth') continue;
     if (existing.has(preset.url)) {
       skipped += 1;
       continue;

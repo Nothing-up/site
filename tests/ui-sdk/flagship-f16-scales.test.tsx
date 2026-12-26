@@ -344,6 +344,10 @@ describe('GDN f16-scale runtime & WGSL shader', () => {
 
     // No WGSL reserved keywords used as variable names (e.g. `let active = ...`)
     expect(GDN_KERNELS_F16).not.toMatch(/\b(?:let|var)\s+active\b/);
+
+    // Includes matvec_q4_64 fast path for K <= 512
+    expect(GDN_KERNELS_F16).toContain('fn matvec_q4_64(');
+    expect(GDN_KERNELS_F16).toContain('@workgroup_size(64)');
   });
 
   it('snapshots and restores NothingUpGDNF16CPU state bit-identically across divergent branches', () => {

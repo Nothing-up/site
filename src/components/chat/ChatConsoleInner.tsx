@@ -61,10 +61,11 @@ export { SAMPLING_DEFAULTS, type Sampling } from '@/lib/chatConsoleModel';
 
 const DrakeGameTheatre = lazy(() => import('../DrakeGameFrame').then((m) => ({ default: m.DrakeGameTheatre })));
 
-const BASE_STARTER_PROMPTS = [
-  'Summarise this page',
-  'Calculate 37 × 41 + 1901 with JS',
-  'What time is it right now?',
+const STARTER_PROMPTS = [
+  'Compare Ned Kelly 100M against Liquid LFM2 on the leaderboard',
+  'Find the Gated DeltaNet paper on arXiv',
+  'How does ggml-org/llama.cpp implement Q4_0 quantization?',
+  'Calculate KV cache GB for an 8B model (32L, 8 KV heads, hd=128, FP16, 8K ctx) with JS',
 ] as const;
 
 export interface ChatConsoleInnerProps { initialOpen?: boolean; initialEvents?: Event[] }
@@ -283,15 +284,7 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
     mcpServers, mcpStatuses, refreshMcp, activeBackend, send, sendRef, stop, clearTurnState,
   } = runner;
 
-  const enabledMcpNames = new Set(mcpServers.filter((s) => s.enabled).map((s) => s.name));
-  const starterPrompts: string[] = [
-    ...BASE_STARTER_PROMPTS,
-    enabledMcpNames.has('coingecko')
-      ? 'Check live Bitcoin & Ethereum USD prices'
-      : enabledMcpNames.has('deepwiki')
-        ? 'How does withastro/astro implement server islands?'
-        : 'Introduce yourself in one sentence',
-  ];
+  const starterPrompts: readonly string[] = STARTER_PROMPTS;
 
   const slashMatches = matchingSlashCommands(input);
 
@@ -842,8 +835,8 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
                         </div>
                         <p className="consolewelcome-copy">
                           {usingLocalServer
-                            ? 'Running locally on your machine — reads this page, runs sandboxed JS, and calls active MCP servers.'
-                            : 'Runs privately in your browser (~74 MB cached locally) — reads this page, runs sandboxed JS, and calls active MCP servers.'}
+                            ? 'Running locally on your machine — searches benchmarks, arXiv, Hugging Face, DeepWiki, and runs sandboxed JS.'
+                            : 'Runs privately in your browser (~65 MB cached locally) — searches benchmarks, arXiv, Hugging Face, DeepWiki, and runs sandboxed JS.'}
                         </p>
                         {modelsErr && !chosen ? <p className="consolewarn">Could not load model card: {modelsErr}</p> : null}
                         <div className="consolewelcome-chips">

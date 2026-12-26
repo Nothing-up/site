@@ -52,7 +52,7 @@
   "train_tokens": 65082000000,
   "total_steps": 800,
   "tuning": "instruct",
-  "train_on": "Operation 7-0 Flagship (Charter v15/v20 WiSE-FT soup: 0.32 × Stage 6 SFT Bridge v10 step-266 + 0.68 × Stage 8 Dr.GRPO RLVR v8 Op 7-0 step-800; 7-0 Queensberry Rules Sub-400M clean sweep, DecontaminatorV10 clean, SHA-256 32e81ee7ae42)",
+  "train_on": "Ned Kelly 100M Flagship (Charter v15/v20 WiSE-FT soup: 0.32 × Stage 6 SFT Bridge v10 step-266 + 0.68 × Stage 8 Dr.GRPO RLVR v8 step-800; 9-0 Queensberry Rules Sub-400M clean sweep, DecontaminatorV10 clean, SHA-256 32e81ee7ae42)",
   "step": "soup-s6_32-s8_68 (Operation 7-0 Flagship, 64.8 MB f16-scale Q4)",
   "gdn": "nothingup-gdn-q4-v1",
   "thinking": {
@@ -62,7 +62,7 @@
   },
   "tools": {
    "format": "flagship-tools",
-   "why": "browser.read_page, browser.js, browser.time, plus the MCP tools you have added, written in the 100M's own <tools>/<tool_call> format"
+   "why": "browser.js, browser.time, plus the MCP tools you have added, written in the 100M's own <tools>/<tool_call> format"
   }
  },
  "why": null

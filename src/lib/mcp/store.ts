@@ -47,7 +47,7 @@ export interface McpPrefs {
 }
 
 export const PREFS_DEFAULT: McpPrefs = {
-  topK: 8, retry: true, proxy: 'local', share: null, shareSignedIn: false, askWhy: true,
+  topK: 4, retry: true, proxy: 'local', share: null, shareSignedIn: false, askWhy: true,
   siteAgents: true, siteChanges: 'ask', richResults: true,
 };
 
