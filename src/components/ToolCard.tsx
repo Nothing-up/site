@@ -960,9 +960,17 @@ export function ToolCard({
   const supplement = rich ? ((res.panel || undefined) as Supplement | undefined) : undefined;
   const game = rich ? ((res.game || undefined) as DrakeGameConfig | undefined) : undefined;
   const rec = c.receipt;
-  const plain = toolSay(c.name, c.arguments);
-
   const parsed = parseToolPayload(res);
+  const plain = !bad && c.name === 'nothingup.compare_models'
+    ? (() => {
+        const rawA = (parsed.a || {}) as { name?: string };
+        const rawB = (parsed.b || {}) as { name?: string };
+        const swap = /\bned\s*kelly\b/i.test(rawB.name || '') && !/\bned\s*kelly\b/i.test(rawA.name || '');
+        const ma = swap ? rawB : rawA;
+        const mb = swap ? rawA : rawB;
+        return ma.name && mb.name ? `compared ${ma.name} vs ${mb.name}` : toolSay(c.name, c.arguments);
+      })()
+    : toolSay(c.name, c.arguments);
   const head = bad
     ? String(res.error)
     : supplement?.title
@@ -970,13 +978,7 @@ export function ToolCard({
       : c.name === 'nothingup.compare_models'
         ? (() => {
             const bout = (parsed.bout || {}) as { result?: string; scorecard?: string };
-            const rawA = (parsed.a || {}) as { name?: string };
-            const rawB = (parsed.b || {}) as { name?: string };
-            const swap = /\bned\s*kelly\b/i.test(rawB.name || '') && !/\bned\s*kelly\b/i.test(rawA.name || '');
-            const ma = swap ? rawB : rawA;
-            const mb = swap ? rawA : rawB;
-            const base = ma.name && mb.name ? `${ma.name} vs ${mb.name}` : '';
-            return [base, bout.result && bout.scorecard ? `${bout.result} ${bout.scorecard}` : ''].filter(Boolean).join(' · ');
+            return bout.result && bout.scorecard ? `${bout.result} ${bout.scorecard}` : '';
           })()
         : c.name === 'nothingup.search_models'
           ? (Array.isArray(parsed.models) ? `${parsed.models.length} model${parsed.models.length === 1 ? '' : 's'} matched` : '')

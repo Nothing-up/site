@@ -97,22 +97,31 @@ const isHuggingFaceUrl = (url: string): boolean => {
   }
 };
 
+const KNOWN_READONLY_PUBLIC_TOOLS: Readonly<Record<string, ReadonlySet<string>>> = {
+  deepwiki: new Set(['ask_wiki_question', 'read_wiki_structure', 'read_wiki_contents']),
+  huggingface: new Set(['hub_repo_details']),
+  nothingup: new Set(['search_models', 'compare_models', 'flagship_info']),
+  arxiv: new Set(['search_papers', 'get_paper']),
+};
+
 export function listTools(server: Pick<McpServer, 'url' | 'name'>, refresh = false): Promise<McpTool[]> {
   if (refresh) { listed.delete(server.url); forget(server.url); }
   let p = listed.get(server.url);
   if (!p) {
     p = paged<RawTool>(server.url, 'tools/list', 'tools').then((raw) => {
       const hideAnonHf = (server.name === 'huggingface' || isHuggingFaceUrl(server.url)) && !authOf(server.url);
+      const knownReads = KNOWN_READONLY_PUBLIC_TOOLS[server.name];
       return raw
         .filter((t) => !(hideAnonHf && (t.name === 'hf_whoami' || t.name === 'hf_fs')))
         .map((t) => {
           const description = (t.description || '').replace(/\s+/g, ' ').trim();
           const inputSchema = t.inputSchema && typeof t.inputSchema === 'object' ? t.inputSchema : { type: 'object', properties: {} };
           const compactParams = compactInputSchema(inputSchema, 72);
+          const readOnly = t.annotations?.readOnlyHint === true || Boolean(knownReads?.has(t.name));
           return {
             server: server.name, url: server.url, tool: t.name, title: t.title || t.annotations?.title, description, inputSchema,
-            readOnly: t.annotations?.readOnlyHint === true,
-            destructive: t.annotations?.readOnlyHint !== true && t.annotations?.destructiveHint !== false,
+            readOnly,
+            destructive: !readOnly && t.annotations?.destructiveHint !== false,
             schema: {
               type: 'function' as const,
               function: {
@@ -295,23 +304,58 @@ export function selectTopTools(question: string, tools: McpTool[], topK: number)
     const hasHf = /\b(?:hugging\s*face|huggingface|gguf|checkpoint|hf\s+hub)\b/i.test(question);
 
     const limit = topK > 0 ? topK : tools.length;
-    const arxivGroup = ['arxiv.search_papers', 'arxiv.get_paper']
-      .map((n) => byName.get(n))
-      .filter((t): t is McpTool => Boolean(t));
-    const nothingupGroup = ['nothingup.compare_models', 'nothingup.search_models', 'nothingup.flagship_info']
-      .map((n) => byName.get(n))
-      .filter((t): t is McpTool => Boolean(t));
+    const pickNamed = (names: readonly string[]): McpTool[] =>
+      names.map((n) => byName.get(n)).filter((t): t is McpTool => Boolean(t));
+
+    const padToFour = (primary: McpTool[], siblings: readonly string[]): McpTool[] => {
+      const out = [...primary];
+      const seen = new Set(out.map((t) => t.schema.function.name));
+      for (const name of siblings) {
+        if (out.length >= limit) break;
+        const sib = byName.get(name);
+        if (sib && !seen.has(name)) {
+          out.push(sib);
+          seen.add(name);
+        }
+      }
+      return out.slice(0, limit);
+    };
+
+    const arxivNames = hasArxivId
+      ? ['arxiv.get_paper', 'arxiv.search_papers']
+      : ['arxiv.search_papers', 'arxiv.get_paper'];
+    const arxivGroup = pickNamed(arxivNames);
+
+    // Keep one canonical stable 4-tool order for Nothing Up queries so static PrefixCache hits 100%
+    // across compare/search/specs turns and avoids slot-0 clarification quirks.
+    const nothingupGroup = pickNamed([
+      'nothingup.compare_models',
+      'nothingup.search_models',
+      'nothingup.flagship_info',
+    ]);
+
+    const deepwikiGroup = pickNamed([
+      'deepwiki.ask_wiki_question',
+      'deepwiki.read_wiki_structure',
+      'deepwiki.read_wiki_contents',
+    ]);
 
     if ((hasArxivId || hasPaperOrArxiv) && !hasNothingup && !hasCompare && !hasHf && arxivGroup.length > 0) {
-      return arxivGroup.slice(0, limit);
+      // Pad 2-tool arXiv group to 4 tools with read-only research siblings so Ned Kelly 100M stays
+      // inside its 4-tool BFCL/LiveMCPBench distribution (prevents small-schema clarification traps).
+      return arxivGroup.length >= 2
+        ? padToFour(arxivGroup, ['nothingup.search_models', 'nothingup.flagship_info'])
+        : arxivGroup.slice(0, limit);
     }
     if (hasNothingup && !hasPaperOrArxiv && !hasArxivId && !hasCodeRepo && !hasHf && nothingupGroup.length > 0) {
-      // Include one sibling research tool when the full multi-tool Nothing Up server is present
-      // (4 tools total matches BFCL/LiveMCPBench multi-tool distribution and prevents 1-tool clarification traps).
-      const out = [...nothingupGroup];
-      const sibling = byName.get('arxiv.search_papers');
-      if (nothingupGroup.length >= 2 && sibling && out.length < limit) out.push(sibling);
-      return out.slice(0, limit);
+      return nothingupGroup.length >= 2
+        ? padToFour(nothingupGroup, ['arxiv.search_papers'])
+        : nothingupGroup.slice(0, limit);
+    }
+    if (hasCodeRepo && !hasNothingup && !hasPaperOrArxiv && !hasArxivId && !hasHf && deepwikiGroup.length > 0) {
+      return deepwikiGroup.length >= 2
+        ? padToFour(deepwikiGroup, ['arxiv.search_papers'])
+        : deepwikiGroup.slice(0, limit);
     }
   }
 

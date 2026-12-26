@@ -778,7 +778,7 @@ function nextToken(
   rawLogits: Float32Array,
   seen: number[],
   o: FlagshipSampling,
-  ban?: number | null,
+  banned?: readonly number[] | null,
   grammar?: ToolCallGrammarMask | null,
   generatedIds?: readonly number[],
 ): number {
@@ -792,7 +792,11 @@ function nextToken(
       logits[id] = v > 0 ? v / o.repetition_penalty : v * o.repetition_penalty;
     }
   }
-  if (ban !== null && ban !== undefined && ban >= 0 && ban < n) logits[ban] = -Infinity;
+  if (banned) {
+    for (const id of banned) {
+      if (id >= 0 && id < n) logits[id] = -Infinity;
+    }
+  }
   if (grammar && generatedIds) grammar.apply(generatedIds, logits);
   if (o.temperature <= 0) {
     let best = 0;
@@ -863,14 +867,21 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
     opts.maxCallsPerRound !== undefined ? Math.max(1, Math.floor(opts.maxCallsPerRound)) : MAX_CALLS_PER_ROUND;
   const maxToolResponseChars = Math.min(6000, Math.floor(ctx * 1.5));
   const lastUserQ = [...opts.turns].reverse().find((t) => t.role === 'user')?.content ?? '';
-  const explicitChained = /\b(?:and\s+then|then\s+use|then\s+compute|then\s+compare|after\s+that|both\s+and)\b/i.test(lastUserQ);
+  const explicitChained =
+    /\b(?:and\s+(?:then|find|search|compare|compute|calculate|fetch|get|check|also)|then\s+(?:use|compute|calculate|compare|find|search|check)|after\s+that)\b/i.test(
+      lastUserQ,
+    );
   const stopAfterSuccess = Boolean(opts.stopToolsAfterSuccess) && !explicitChained;
-  const offeredAt = (round: number): FlagshipToolDef[] | undefined => {
-    if (round >= maxRounds) return undefined;
+  // Keep `<tools>` constant across rounds whenever tools were offered on Round 0 so KV/GDN prefix
+  // cache hits 100% on Round 1 synthesis and prompts stay strictly in-distribution; enforce round caps
+  // and `stopAfterSuccess` by banning `<tool_call>` on synthesis-only rounds instead.
+  const roundTools = maxRounds > 0 && tools.length ? tools : undefined;
+  const canCallToolsAt = (round: number): boolean => {
+    if (!opts.executeTool || !roundTools?.length || round >= maxRounds) return false;
     if (stopAfterSuccess && round > 0 && toolCallsOut.some((c) => !('error' in c.result))) {
-      return undefined;
+      return false;
     }
-    return tools;
+    return true;
   };
 
   const thinkId = tok.pieceId('<think>');
@@ -921,7 +932,7 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
   for (let round = 0; round <= maxRounds; round++) {
     check();
     // fit the window: drop the oldest message until the prompt leaves room for an answer
-    const roundTools = offeredAt(round);
+    const allowToolsThisRound = canCallToolsAt(round);
     let prompt = renderPrompt(msgs, roundTools);
     let pids = tok.encode(prompt);
     while (pids.length > ctx - 64) {
@@ -997,8 +1008,13 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
 
     const reader = new Reader(tok);
     const callOpenId = tok.pieceId('<tool_call>') ?? -1;
-    const grammar = useConstrainedTools && roundTools?.length ? new ToolCallGrammarMask(tok, roundTools) : null;
+    const callCloseId = tok.pieceId('</tool_call>') ?? -1;
+    const grammar = useConstrainedTools && allowToolsThisRound && roundTools?.length ? new ToolCallGrammarMask(tok, roundTools) : null;
+    const bannedIds: number[] = [];
+    if (opts.thinking === false && thinkId !== null && thinkId !== undefined && thinkId >= 0) bannedIds.push(thinkId);
+    if (!allowToolsThisRound && callOpenId >= 0) bannedIds.push(callOpenId);
     const generated: number[] = [];
+    const repSeen: number[] = [];
     let n = 0;
     let thinkTokens = 0;
     let roundText = '';
@@ -1022,8 +1038,11 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
         // the thinking budget is spent: end the thought, whatever the sample says
         next = thinkCloseId ?? 0;
       } else {
-        // Repetition penalty applies strictly to generated tokens, never the user's prompt tokens.
-        next = nextToken(logits, generated, sampling, opts.thinking === false ? thinkId ?? null : null, grammar, generated);
+        // Never apply repetition_penalty inside `<tool_call>` JSON (corrupts exact entity names, IDs,
+        // and numbers), and clear `repSeen` at `</think>` / `</tool_call>` boundaries so reasoning
+        // tokens never penalize entities or figures in the emitted call or final answer.
+        const effSampling = reader.mode === 'call' ? { ...sampling, repetition_penalty: 1.0 } : sampling;
+        next = nextToken(logits, repSeen, effSampling, bannedIds.length ? bannedIds : null, grammar, generated);
       }
       if (stops.has(next)) {
         roundStopped = true;
@@ -1035,8 +1054,7 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
       if (
         reader.calls.length > 0 &&
         reader.mode === 'text' &&
-        opts.executeTool &&
-        round < maxRounds &&
+        allowToolsThisRound &&
         next !== callOpenId
       ) {
         const piece = tok.decode([next]);
@@ -1062,6 +1080,11 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
       n += 1;
       drawn += 1;
       for (const ev of reader.feed(next)) handle(ev);
+      if (next === thinkCloseId || next === callCloseId) {
+        repSeen.length = 0;
+      } else if (reader.mode !== 'call') {
+        repSeen.push(next);
+      }
       if (reader.mode === 'think') thinkTokens += 1;
       logits = await runtime.step(next);
       if (usePrefixCache) prefixCache.recordDecodeStep(next, logits);
@@ -1073,7 +1096,7 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
     const reason = roundReason.trim();
     const allowedToolNames = new Set((roundTools ?? []).map((t) => t.name));
     const bracketCalls =
-      reader.calls.length === 0 && opts.executeTool && round < maxRounds && allowedToolNames.size > 0
+      reader.calls.length === 0 && allowToolsThisRound && allowedToolNames.size > 0
         ? parseBracketToolCalls(text, allowedToolNames)
         : [];
     const emittedCalls = reader.calls.length > 0 ? reader.calls : bracketCalls;
@@ -1082,7 +1105,7 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
     if (reason) reasons.push(reason);
     if (n >= room) reachedLength = true;
 
-    if (emittedCalls.length && opts.executeTool && round < maxRounds) {
+    if (emittedCalls.length && allowToolsThisRound) {
       check();
       const roundCalls = emittedCalls.slice(0, maxCallsPerRound);
       const validCalls = roundCalls.filter((c) => !c.invalid && Boolean(c.name));

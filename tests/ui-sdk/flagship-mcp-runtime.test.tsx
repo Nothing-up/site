@@ -380,11 +380,19 @@ describe('Top-100 MCP browser runtime upgrades', () => {
       makeTool('arxiv', 'get_paper', 'Fetch an arXiv paper by ID.'),
     ]
 
-    // Empirical WebGPU finding: never narrow to 1 tool alone (triggers 1-tool When2Call clarification reflex);
-    // return coherent multi-tool server groups instead.
+    // Empirical WebGPU finding: never narrow to 1-2 tools alone (triggers When2Call clarification reflex);
+    // return coherent 4-tool groups with the intent-matched tool in slot 0.
     expect(selectTopTools('Fetch arXiv 2412.06464', tools, 4).map((t) => t.schema.function.name)).toEqual([
+      'arxiv.get_paper',
+      'arxiv.search_papers',
+      'nothingup.search_models',
+      'nothingup.flagship_info',
+    ])
+    expect(selectTopTools('Search arXiv for Gated DeltaNet papers', tools, 4).map((t) => t.schema.function.name)).toEqual([
       'arxiv.search_papers',
       'arxiv.get_paper',
+      'nothingup.search_models',
+      'nothingup.flagship_info',
     ])
     expect(selectTopTools('Compare Ned Kelly vs Qwen3-0.6B', tools, 4).map((t) => t.schema.function.name)).toEqual([
       'nothingup.compare_models',
@@ -401,6 +409,8 @@ describe('Top-100 MCP browser runtime upgrades', () => {
     expect(selectTopTools('Search arXiv papers on Gated DeltaNet', tools, 4).map((t) => t.schema.function.name)).toEqual([
       'arxiv.search_papers',
       'arxiv.get_paper',
+      'nothingup.search_models',
+      'nothingup.flagship_info',
     ])
 
     // Read-only mcpExecutor strips extra unknown keys instead of rejecting with `no field ...`.

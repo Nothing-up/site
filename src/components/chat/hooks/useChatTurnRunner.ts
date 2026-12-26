@@ -31,6 +31,61 @@ import {
   type Say,
 } from '@/lib/chatConsoleModel';
 import { FLAGSHIP_BUNDLE_URL, FLAGSHIP_MODEL_NAME } from './useFlagshipConnection';
+import type { FlagshipTurn } from '@/lib/flagship/chat';
+
+const FOLLOW_UP_ANAPHORA_RE =
+  /\b(?:it|its|that|those|them|they|their|these|this|he|she|his|her|former|latter|above|previous|earlier|last\s+(?:one|result|paper|model|answer)|first\s+one|second\s+one|third\s+one)\b/i;
+const FOLLOW_UP_START_RE =
+  /^\s*(?:and|also|now|what\s+about|how\s+about|why|explain|expand|continue|tell\s+me\s+more|more\s+about|elaborate|summarize|summarise|compare\s+with|add|subtract|multiply|divide|check\s+that|try\s+again)\b/i;
+
+/**
+ * True when `q` refers back to prior conversation turns (pronouns, demonstratives, continuation
+ * cues, or terse elliptical follow-ups <= 3 words). Self-contained questions return `false` so
+ * Ned Kelly 100M's 103M recurrent GDN state is never cross-contaminated by unrelated prior entities.
+ */
+export function isFollowUpPrompt(q: string): boolean {
+  const trimmed = q.trim();
+  if (!trimmed) return false;
+  if (FOLLOW_UP_ANAPHORA_RE.test(trimmed) || FOLLOW_UP_START_RE.test(trimmed)) return true;
+  const wordCount = trimmed.split(/\s+/).filter(Boolean).length;
+  return wordCount <= 3;
+}
+
+/**
+ * Build the turn history passed to `askFlagship` from prior transcript entries strictly before `q`.
+ * Never duplicates `q`, strips local Console slash-command pairs (`/tools`, `/help`), starts clean
+ * for self-contained queries to avoid 103M recurrent GDN entity bleed, and replays compact native
+ * `<tool_call>/<tool_response>` history on genuine follow-up turns.
+ */
+export function buildFlagshipTurns(priorSays: readonly Say[], q: string): FlagshipTurn[] {
+  if (!priorSays.length || !isFollowUpPrompt(q)) {
+    return [{ role: 'user', content: q }];
+  }
+  const clean: FlagshipTurn[] = [];
+  for (let i = 0; i < priorSays.length; i++) {
+    const s = priorSays[i]!;
+    if (s.model === 'Console') continue;
+    if (s.role === 'you' && priorSays[i + 1]?.model === 'Console') continue;
+    if (!s.text && !s.meta?.tool_calls?.length) continue;
+    clean.push({
+      role: s.role === 'you' ? 'user' : 'assistant',
+      content: s.text,
+      ...(s.role === 'thorp' && s.meta?.tool_calls?.length
+        ? {
+            tool_calls: s.meta.tool_calls.map((tc) => ({
+              name: tc.name,
+              arguments: tc.arguments,
+              result: tc.result,
+            })),
+          }
+        : {}),
+    });
+  }
+  // Keep at most the last 2 exchanges (4 turns) for follow-ups so 103M context stays crisp.
+  const recent = clean.slice(-4);
+  recent.push({ role: 'user', content: q });
+  return recent;
+}
 
 export const BUILTIN_BROWSER_TOOL_COUNT = 2; // js.eval, browser.time
 
@@ -275,22 +330,7 @@ export function useChatTurnRunner(opts: UseChatTurnRunnerOptions) {
         }),
         { role: 'user' as const, content: q },
       ];
-      const flagshipTurns = [
-        ...said.current.slice(0, cut ?? said.current.length).map((s) => ({
-          role: (s.role === 'you' ? 'user' : 'assistant') as 'user' | 'assistant',
-          content: s.text,
-          ...(s.role === 'thorp' && s.meta?.tool_calls?.length
-            ? {
-                tool_calls: s.meta.tool_calls.map((tc) => ({
-                  name: tc.name,
-                  arguments: tc.arguments,
-                  result: tc.result,
-                })),
-              }
-            : {}),
-        })),
-        { role: 'user' as const, content: q },
-      ];
+      const flagshipTurns = buildFlagshipTurns(before, q);
       setLastReq(via ? {
         provider: via.label,
         base: via.base,

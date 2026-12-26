@@ -17,6 +17,7 @@ import {
   SLASH_COMMANDS,
 } from '@/lib/chatCommands';
 import { SayMeta } from '@/components/chat/ChatTurns';
+import { buildFlagshipTurns, isFollowUpPrompt } from '@/components/chat/hooks/useChatTurnRunner';
 
 function makeCharTokenizer() {
   const pieces = new Map<string, number>([
@@ -389,5 +390,141 @@ describe('BFCL bracket-call parser and intent-gated browser tools', () => {
     expect(selectBrowserTools('Compute 37 * 41 + 1901 using js.eval', kit.tools).map((t) => t.name)).toEqual(['js.eval']);
     expect(selectBrowserTools('What time is it right now?', kit.tools).map((t) => t.name)).toEqual(['browser.time']);
     expect(selectBrowserTools('What tools do you have?', kit.tools).map((t) => t.name)).toEqual(['js.eval', 'browser.time']);
+  });
+
+  it('buildFlagshipTurns never duplicates the current user prompt, keeps self-contained turns clean, and replays history on follow-ups', () => {
+    // Turn 1: strictly a single user message
+    expect(buildFlagshipTurns([], 'Compare Ned Kelly 100M against Liquid LFM2 on the leaderboard')).toEqual([
+      { role: 'user', content: 'Compare Ned Kelly 100M against Liquid LFM2 on the leaderboard' },
+    ]);
+
+    expect(isFollowUpPrompt('Compare Ned Kelly 100M against Qwen3-0.6B')).toBe(false);
+    expect(isFollowUpPrompt('Get the abstract for arXiv:2412.06464')).toBe(false);
+    expect(isFollowUpPrompt('Which benchmarks did it win?')).toBe(true);
+    expect(isFollowUpPrompt('And what about its training cost?')).toBe(true);
+    expect(isFollowUpPrompt('Why?')).toBe(true);
+
+    const prior = [
+      { role: 'you' as const, text: '/tools' },
+      { role: 'thorp' as const, text: 'Built-in Browser Tools (2)...', model: 'Console' },
+      { role: 'you' as const, text: 'Compare Ned Kelly 100M against Liquid LFM2 on the leaderboard' },
+      {
+        role: 'thorp' as const,
+        text: 'Ned Kelly won 3W-0T-2L.',
+        model: 'Ned Kelly 100M',
+        meta: {
+          tool_calls: [
+            {
+              round: 1,
+              name: 'nothingup.compare_models',
+              arguments: { model_a: 'Ned Kelly 100M', model_b: 'Liquid LFM2' },
+              result: { output: '{"bout":{"scorecard":"3W-0T-2L"}}' },
+            },
+          ],
+        },
+      },
+    ];
+
+    // Self-contained turn starts fresh to prevent 103M GDN entity bleed
+    expect(buildFlagshipTurns(prior, 'Compare Ned Kelly 100M against Qwen3-0.6B')).toEqual([
+      { role: 'user', content: 'Compare Ned Kelly 100M against Qwen3-0.6B' },
+    ]);
+
+    // Genuine follow-up keeps prior turn + native tool_calls while stripping Console /tools
+    const followUp = buildFlagshipTurns(prior, 'Which benchmarks did it win?');
+    expect(followUp).toEqual([
+      { role: 'user', content: 'Compare Ned Kelly 100M against Liquid LFM2 on the leaderboard' },
+      {
+        role: 'assistant',
+        content: 'Ned Kelly won 3W-0T-2L.',
+        tool_calls: [
+          {
+            name: 'nothingup.compare_models',
+            arguments: { model_a: 'Ned Kelly 100M', model_b: 'Liquid LFM2' },
+            result: { output: '{"bout":{"scorecard":"3W-0T-2L"}}' },
+          },
+        ],
+      },
+      { role: 'user', content: 'Which benchmarks did it win?' },
+    ]);
+  });
+
+  it('stopToolsAfterSuccess keeps <tools> prefix cached on Round 1 and bans runaway <tool_call> loops', async () => {
+    const tok = makeCharTokenizer();
+    const vocabSize = 2048;
+    const round0 = tok.encode('<tool_call>{"name":"arxiv.get_paper","arguments":{"arxiv_id":"2412.06464"}}</tool_call><end>');
+    const round1Call = tok.encode('<tool_call>{"name":"arxiv.get_paper","arguments":{"arxiv_id":"2412.06464"}}</tool_call><end>');
+    const round1Text = tok.encode('Gated DeltaNet combines gating with the delta rule.<end>');
+    const ansTail = tok.encode('<answer>');
+    const respTail = tok.encode('</tool_response>');
+    let history: number[] = [];
+    let emitting = false;
+    let roundIdx = 0;
+    let emitPos = 0;
+    const endsWith = (tail: number[]) =>
+      history.length >= tail.length && tail.every((t, k) => history[history.length - tail.length + k] === t);
+
+    const runtime = {
+      backend: 'cpu' as const,
+      reset: () => {
+        history = [];
+        emitting = false;
+        roundIdx = 0;
+        emitPos = 0;
+      },
+      step: (tokenId: number, stepOpts?: { skipLogits?: boolean }) => {
+        history.push(tokenId);
+        if (endsWith(ansTail) || endsWith(respTail)) {
+          if (emitting) roundIdx += 1;
+          emitting = true;
+          emitPos = 0;
+        }
+        if (stepOpts?.skipLogits) return new Float32Array(0);
+        const logits = new Float32Array(vocabSize).fill(-100);
+        if (!emitting) {
+          logits[0] = 100;
+          return logits;
+        }
+        if (roundIdx === 0) {
+          logits[round0[Math.min(emitPos, round0.length - 1)]!] = 100;
+        } else {
+          // On Round 1, give `<tool_call>` highest logit at pos 0, with text token as second choice:
+          // when `<tool_call>` is banned, synthesis cleanly picks text instead of looping!
+          if (emitPos === 0) logits[round1Call[0]!] = 100;
+          logits[round1Text[Math.min(emitPos, round1Text.length - 1)]!] = 50;
+        }
+        emitPos += 1;
+        return logits;
+      },
+    };
+    const bundle = {
+      manifest: { model: { max_position_embeddings: 2048, vocab_size: vocabSize } },
+      tok,
+      cpu: runtime,
+      runtime,
+      backend: 'cpu',
+    } as unknown as FlagshipBundle;
+
+    const reply = await askFlagship(bundle, {
+      turns: [{ role: 'user', content: 'Get the abstract for arXiv:2412.06464' }],
+      tokens: 128,
+      sampling: { temperature: 0, repetition_penalty: 1 },
+      tools: [
+        {
+          name: 'arxiv.get_paper',
+          description: 'Fetch arXiv paper by ID',
+          parameters: { type: 'object', properties: { arxiv_id: { type: 'string' } }, required: ['arxiv_id'] },
+        },
+      ],
+      maxToolRounds: 2,
+      stopToolsAfterSuccess: true,
+      executeTool: async () => ({ result: { title: 'Gated Delta Networks' } }),
+    });
+
+    expect(reply.meta?.tool_calls).toHaveLength(1);
+    expect(reply.answer).toContain('Gated DeltaNet combines gating with the delta rule.');
+    // `<tools>` stayed intact on Round 1 so prefix cache reused Round 0 tokens!
+    expect(reply.meta?.prefill_reused_tokens).toBeGreaterThan(0);
+    expect(reply.meta?.rendered).toContain('<tools>');
   });
 });
