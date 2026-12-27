@@ -111,6 +111,30 @@ function ProvenanceBadge({ meta }: { meta?: FlagshipMeta }) {
   }
 }
 
+function formatToolOutputForDisplay(result?: Record<string, unknown>): string {
+  if (!result) return '';
+  if (typeof result.output === 'string') {
+    const trimmed = result.output.trim();
+    try {
+      const parsed: unknown = JSON.parse(trimmed);
+      if (parsed !== null && typeof parsed === 'object') {
+        return JSON.stringify(parsed, null, 2);
+      }
+    } catch {
+      // Plain text output — fall through to clean string or object display
+    }
+    if (Object.keys(result).every((k) => k === 'output' || k === 'server')) {
+      return trimmed;
+    }
+  }
+  const clean: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(result)) {
+    if (k === 'server') continue;
+    clean[k] = v;
+  }
+  return JSON.stringify(clean, null, 2);
+}
+
 function ToolReceiptCard({
   name,
   args,
@@ -128,9 +152,9 @@ function ToolReceiptCard({
   grammarLocked?: boolean;
   running: boolean;
 }) {
-  const serializedResult = result ? JSON.stringify(result, null, 2) : '';
+  const serializedResult = formatToolOutputForDisplay(result);
   const [showOut, setShowOut] = useState(
-    () => !running && Boolean(result) && serializedResult.length <= 700,
+    () => !running && Boolean(result) && serializedResult.length <= 900,
   );
   const isLocal = LOCAL_TOOLS.has(name);
   const isErr = Boolean(result && 'error' in result);

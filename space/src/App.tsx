@@ -85,8 +85,8 @@ export function App() {
   const [turns, setTurns] = useState<SpaceTurn[]>([]);
   const [inspectedTurnId, setInspectedTurnId] = useState<string | null>(null);
   const [generating, setGenerating] = useState(false);
-  const [queuedPrompt, setQueuedPrompt] = useState<string | null>(
-    initialUrl.autorun ? initialUrl.ask : null,
+  const [queuedMission, setQueuedMission] = useState<{ prompt: string; isolate: boolean } | null>(
+    initialUrl.autorun ? { prompt: initialUrl.ask, isolate: true } : null,
   );
   const [toolsEnabled, setToolsEnabled] = useState<boolean>(initialUrl.tools ?? true);
   const [isOnline, setIsOnline] = useState<boolean>(
@@ -101,7 +101,7 @@ export function App() {
     thinkTokens: 128,
     temperature: 0.0,
     repetitionPenalty: 1.08,
-    maxTokens: 384,
+    maxTokens: 512,
   });
 
   const [engine, setEngine] = useState<EngineLoadStatus>({
@@ -312,7 +312,7 @@ export function App() {
   }, []);
 
   const runPrompt = useCallback(
-    async (rawPrompt?: string) => {
+    async (rawPrompt?: string, opts?: { isolate?: boolean }) => {
       const q = (rawPrompt ?? draft).trim();
       if (!q || generating) return;
 
@@ -322,21 +322,23 @@ export function App() {
 
       const turnId = `t_${(seqRef.current += 1)}`;
       const history: FlagshipTurn[] = [];
-      for (const t of turnsRef.current) {
-        history.push({ role: 'user', content: t.question });
-        history.push({
-          role: 'assistant',
-          content: t.answer,
-          ...(t.toolCalls.length
-            ? {
-                tool_calls: t.toolCalls.map((c) => ({
-                  name: c.name,
-                  arguments: c.arguments,
-                  result: c.result,
-                })),
-              }
-            : {}),
-        });
+      if (!opts?.isolate) {
+        for (const t of turnsRef.current) {
+          history.push({ role: 'user', content: t.question });
+          history.push({
+            role: 'assistant',
+            content: t.answer,
+            ...(t.toolCalls.length
+              ? {
+                  tool_calls: t.toolCalls.map((c) => ({
+                    name: c.name,
+                    arguments: c.arguments,
+                    result: c.result,
+                  })),
+                }
+              : {}),
+          });
+        }
       }
       history.push({ role: 'user', content: q });
 
@@ -494,14 +496,14 @@ export function App() {
 
   // Auto-fire queued mission or URL ?autorun=1 prompt once ready
   useEffect(() => {
-    if (!queuedPrompt || generating) return;
+    if (!queuedMission || generating) return;
     if (engine.state === 'ready') {
-      const prompt = queuedPrompt;
-      setQueuedPrompt(null);
+      const next = queuedMission;
+      setQueuedMission(null);
       autoRunConsumedRef.current = true;
-      void runPrompt(prompt);
+      void runPrompt(next.prompt, { isolate: next.isolate });
     }
-  }, [engine.state, generating, queuedPrompt, runPrompt]);
+  }, [engine.state, generating, queuedMission, runPrompt]);
 
   // If URL requested autorun on a mobile/idle viewport, kick off loading immediately
   useEffect(() => {
@@ -514,10 +516,10 @@ export function App() {
     (card: MissionCard) => {
       if (generating) return;
       if (engine.state === 'ready') {
-        void runPrompt(card.prompt);
+        void runPrompt(card.prompt, { isolate: true });
         return;
       }
-      setQueuedPrompt(card.prompt);
+      setQueuedMission({ prompt: card.prompt, isolate: true });
       if (engine.state === 'idle' || engine.state === 'error') {
         void startEngineLoad();
       }
@@ -533,10 +535,10 @@ export function App() {
         return;
       }
       if (engine.state === 'ready') {
-        void runPrompt(prompt);
+        void runPrompt(prompt, { isolate: true });
         return;
       }
-      setQueuedPrompt(prompt);
+      setQueuedMission({ prompt, isolate: true });
       if (engine.state === 'idle' || engine.state === 'error') {
         void startEngineLoad();
       }
@@ -553,7 +555,7 @@ export function App() {
     setTurns([]);
     setInspectedTurnId(null);
     setDraft('');
-    setQueuedPrompt(null);
+    setQueuedMission(null);
   }, []);
 
   const handleSwitchBackend = useCallback(
@@ -762,7 +764,7 @@ export function App() {
             toolsEnabled={toolsEnabled}
             onToggleTools={() => setToolsEnabled((v) => !v)}
             engine={engine}
-            queuedPrompt={queuedPrompt}
+            queuedPrompt={queuedMission?.prompt ?? null}
             isOnline={isOnline}
           />
         )}

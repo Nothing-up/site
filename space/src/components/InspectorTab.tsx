@@ -206,7 +206,7 @@ export function InspectorTab({
             <div className="nk-control-row">
               <div className="nk-control-label">
                 <strong>Max Tokens</strong>
-                <span>Generation ceiling per turn (128–1024)</span>
+                <span>Generation ceiling per turn (128–1024, WebGPU default 512)</span>
               </div>
               <div className="nk-slider-wrap">
                 <input
