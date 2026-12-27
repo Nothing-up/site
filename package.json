@@ -23,6 +23,7 @@
     "games": "node scripts/build-games.mjs",
     "snapshot": "node scripts/api-snapshot.mjs",
     "build:public": "node scripts/api-snapshot.mjs && PUBLIC_EDITION=1 astro build",
+    "build:hf-space": "node scripts/build-hf-space.mjs",
     "check:public": "node scripts/public-api-check.mjs"
   },
   "dependencies": {
