@@ -7,6 +7,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import giantsManifest from '../../data/ned-kelly-giants.json';
 import { GIANT_CATEGORIES, GIANTS, type GiantCategory } from '../../data/ned-kelly-giants-oss';
 import { GIANT_PROFILES, type GiantProfile } from '../../data/ned-kelly-giant-profiles';
+import { artSrc } from '../../scripts/views/helpers';
 import { scrollMotion } from '@/lib/pageScroll';
 import { Select } from '@/components/ui/select';
 
@@ -506,6 +507,22 @@ export default function NedKellyGiants() {
               </div>
             </div>
 
+            <figure className="nkg-profile-plate">
+              <div className="nkg-profile-plate-frame">
+                <img
+                  src={artSrc(activeProfile.plate.artKey)}
+                  alt={activeProfile.plate.alt}
+                  width={1600}
+                  height={900}
+                  decoding="async"
+                />
+              </div>
+              <figcaption className="nkg-profile-plate-cap">
+                <strong>{activeProfile.plate.title}</strong>
+                <span>{activeProfile.plate.caption}</span>
+              </figcaption>
+            </figure>
+
             <p className="nkg-profile-summary">{renderRichText(activeProfile.summary)}</p>
 
             <div className="nkg-profile-links" aria-label={`External links for ${activeProfile.name}`}>
@@ -648,6 +665,47 @@ export default function NedKellyGiants() {
           role="tabpanel"
           aria-labelledby="giants-subtab-ledger"
         >
+          {/* RESEARCHER SPOTLIGHTS GALLERY */}
+          <section className="nkc-section nkg-spotlights" aria-labelledby="nkg-spotlights-heading">
+            <div className="nkc-sec-head">
+              <span className="nkc-kicker">Human Pillars · Four Deep-Dive Profiles</span>
+              <h2 id="nkg-spotlights-heading">The researchers whose work anchors Ned Kelly 100M</h2>
+              <p>
+                Four open-science pioneers whose architectures, corpora, filtering playbooks, and verifiable-reward
+                methods carry the heaviest load across Charter v{DATA.version}. Select any allegorical plate to open
+                the full researcher profile.
+              </p>
+            </div>
+            <div className="nkg-spotlight-grid">
+              {GIANT_PROFILES.map((profile) => (
+                <button
+                  key={profile.id}
+                  type="button"
+                  className="nkg-spotlight-card"
+                  aria-label={`Open profile for ${profile.name}`}
+                  onClick={() => selectPageSubTab(profile.id, true)}
+                >
+                  <div className="nkg-spotlight-art">
+                    <img
+                      src={artSrc(profile.plate.artKey)}
+                      alt={profile.plate.alt}
+                      width={1600}
+                      height={900}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <div className="nkg-spotlight-body">
+                    <span className="nkg-spotlight-meta">{profile.tabMeta}</span>
+                    <strong className="nkg-spotlight-name">{profile.name}</strong>
+                    <span className="nkg-spotlight-plate-title">{profile.plate.title}</span>
+                    <span className="nkg-spotlight-cta">Explore profile →</span>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </section>
+
           {/* PART I: STAGE-BY-STAGE CHARTER & LIBRARY MANIFEST */}
           <section className="nkc-section" aria-labelledby="nkg-stages-heading">
             <div className="nkc-sec-head">

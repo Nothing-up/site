@@ -29,6 +29,13 @@ export interface GiantProfileWiring {
   detail: string;
 }
 
+export interface GiantProfilePlate {
+  artKey: string;
+  title: string;
+  caption: string;
+  alt: string;
+}
+
 export interface GiantProfile {
   id: string;
   tabLabel: string;
@@ -39,6 +46,7 @@ export interface GiantProfile {
   roleLine: string;
   background: string;
   summary: string;
+  plate: GiantProfilePlate;
   links: GiantProfileLink[];
   stats: GiantProfileStat[];
   whyItMattersTitle: string;
@@ -65,6 +73,13 @@ export const GIANT_PROFILES: GiantProfile[] = [
       'Master’s at ShanghaiTech University (2020–2023) · PhD at MIT CSAIL · Co-creator of Flash Linear Attention (FLA)',
     summary:
       'Trace Ned Kelly 100M down to the metal and Songlin Yang’s work shows up in both the blueprint and the engine room. Songlin Yang pioneered hardware-efficient gated linear attention, parallel DeltaNet training, and Gated DeltaNet—then co-built the open-source Triton/CUDA kernel library (`fla-core`) that trains a 4:1 hybrid model fast on consumer GPUs and streams long MCP tool menus in constant memory.',
+    plate: {
+      artKey: 'giant-songlin-yang',
+      title: 'The Naval Architect of the 4:1 Hull',
+      caption:
+        'Allegorical plate (not a personal likeness): an age-of-sail woman naval architect drafting a repeating ribbed ship hull beside a brass clockwork sluice mechanism and a silent silver drone, beneath the orbital ring.',
+      alt: 'Noir brush-ink panel in heavy black shadow and amber lantern light: an East Asian woman master naval architect in a tailored period coat drafts geometric hull blueprints beside a repeating ribbed ship-hull cutaway, an intricate brass clockwork mechanism, and a smooth egg-shaped silver drone; through an arched loft window a wooden sailing sloop stands on a dark teal harbour slipway under a glowing orbital ring.',
+    },
     links: [
       { label: 'Personal Website', url: 'https://sustcsonglin.github.io/' },
       { label: 'GitHub (@sustcsonglin)', url: 'https://github.com/sustcsonglin' },
@@ -203,6 +218,13 @@ export const GIANT_PROFILES: GiantProfile[] = [
       'PhD in Computer Science, Georgetown University (2018) · Senior Applied Scientist, Amazon Alexa AI (2018–2022) · Co-lead of OLMo & Dolma at Ai2',
     summary:
       'If Songlin Yang built Ned Kelly’s hull and engine, Luca Soldaini built the largest share of Ned Kelly’s reading list. As creator of `Dolma` and co-lead of Ai2’s fully open `OLMo` stack, Luca Soldaini’s six dedicated `Dolma 3` streams supply an estimated 34.5% of Ned Kelly 100M’s pretraining tokens (~22.4B across Stages 1, 3 and 4; ~25.0B / 38.5% counting blended Wikipedia and maths packs with Dolma 3 slices)—all under commercial-clean `ODC-By 1.0` or permissive licences—while `OLMo 3` & `Dolci` set our exact `SFT → SimPO → RLVR` order.',
+    plate: {
+      artKey: 'giant-luca-soldaini',
+      title: 'The Master Archivist of the Six Streams',
+      caption:
+        'Allegorical plate (not a personal likeness): a hooded Renaissance harbour archivist in shadow weighing golden sand and tied scrolls in brass balance scales before oak library bays, moored merchant vessels, a hovering silver drone, and the orbital ring.',
+      alt: 'Noir brush-ink panel in heavy black shadow and amber lamp light: an androgynous hooded Renaissance master archivist in clean-shaven shadowed profile stands before oak library bays weighing streams of golden sand in brass balance scales beside tied scrolls, reading lenses, and open geometric codices; through a stone colonnade archway, merchant sailing ships rest on dark teal water beneath a glowing orbital ring and a smooth silver egg-shaped drone.',
+    },
     links: [
       { label: 'Personal Website (soldaini.net)', url: 'https://soldaini.net/' },
       { label: 'GitHub (@soldni)', url: 'https://github.com/soldni' },
@@ -342,6 +364,13 @@ export const GIANT_PROFILES: GiantProfile[] = [
       'MVA Master’s, ENS Paris-Saclay · Engineering Degree, École des Mines de Nancy · Core builder of BigCode, StarCoder, FineWeb-Edu, FineMath & SmolLM',
     summary:
       'Few researchers have done more to prove that tiny open models can punch above their parameter count through careful data craft. At Hugging Face, Loubna Ben Allal helped build `StarCoder` / `The Stack v2`, `FineWeb-Edu`, `FineMath`, `Cosmopedia`, `Stack-Edu`, and the `SmolLM` family (`SmolLM`, `SmolLM2`, `SmolLM3`). Those HuggingFaceTB corpora supply an estimated 18.9% of Ned Kelly 100M’s pretraining tokens (~12.3B tokens across Stages 1, 3 and 4)—specifically the textbook, math, and educational code slices behind Ned’s coding and math scores.',
+    plate: {
+      artKey: 'giant-loubna-ben-allal',
+      title: 'The Master Distiller & Pocket Horologist',
+      caption:
+        'Allegorical plate (not a personal likeness): an age-of-sail scholar-horologist decanting coarse sand through bronze sieves and a glass alembic into pure golden drops beside an open pocket astrolabe, slim primers, a silver drone, and a caravel under the orbital ring.',
+      alt: 'Noir brush-ink panel in heavy black shadow and warm storm-lantern light: an age-of-sail woman horologist in a dark bodice and apron leans over an oak workbench watching a glass-and-brass alembic and bronze sieves distil coarse sand into glowing amber drops beside an open brass pocket astrolabe, slim leather primers, and a smooth egg-shaped silver drone; through a stone archway a sailing ship crosses dark teal water beneath a glowing orbital ring.',
+    },
     links: [
       { label: 'Personal Website', url: 'https://loubnabnl.github.io/' },
       { label: 'Hugging Face (@loubnabnl)', url: 'https://huggingface.co/loubnabnl' },
@@ -470,6 +499,13 @@ export const GIANT_PROFILES: GiantProfile[] = [
       'PhD in EECS, UC Berkeley · Former Research Scientist, Hugging Face (TRL / Zephyr) · First author of Tülu 3 & core lead on OLMo 3 / Dolci post-training',
     summary:
       'Pretraining gives a model knowledge; post-training turns it into a reliable agent that follows schemas, refuses traps, and verifies its own work. Nathan Lambert coined and systematized `RLVR` (Reinforcement Learning with Verifiable Rewards) in Ai2’s `Tülu 3`, co-built `RewardBench` and `OLMo 3 / Dolci`’s open post-training stack, and wrote the open textbook on `RLHF`. That work directly underpins Ned Kelly 100M’s finished Charter v12 Stage 5 → Stage 6 → Stage 7 (`SFT v8 (+ Polish) → SimPO v7 → Dr. GRPO RLVR v6`) workshop—and becomes even more decisive at 400M.',
+    plate: {
+      artKey: 'giant-nathan-lambert',
+      title: 'The Assay-Master of the Ten Beacons',
+      caption:
+        'Allegorical plate (not a personal likeness): an age-of-sail navigator and assay-master sighting from a stone bastion lined with brass verification instruments, an open geometric treatise, and a silver drone, as a sloop threads lit harbour channel beacons beneath the orbital ring.',
+      alt: 'Noir brush-ink panel in heavy black shadow and amber lantern light: a bearded age-of-sail navigator on a stone harbour bastion lifts a glowing brass instrument above an open geometric treatise and a row of brass verification gauges—scales, hourglass, keys, tuning fork, and bell—beside a smooth egg-shaped silver drone; through the stone arch a sailing sloop passes lit golden channel beacons on dark teal water beneath a sweeping orbital ring.',
+    },
     links: [
       { label: 'Personal Website', url: 'https://www.natolambert.com/' },
       { label: 'GitHub (@natolambert)', url: 'https://github.com/natolambert' },

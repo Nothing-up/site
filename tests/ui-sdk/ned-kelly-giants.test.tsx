@@ -1,9 +1,16 @@
-import { describe, expect, it } from 'vitest';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import NedKellyGiants from '../../src/components/islands/NedKellyGiants';
 import manifest from '../../src/data/ned-kelly-giants.json';
+import { GIANT_PROFILES } from '../../src/data/ned-kelly-giant-profiles';
 
 describe('NedKellyGiants ("Standing on the Shoulders of Giants")', () => {
+  beforeEach(() => {
+    window.history.replaceState(null, '', '/factory/models/ned-kelly/giants');
+  });
+
   it('renders all 7 Charter v12 stages and Stage 1 audited library items with licences', () => {
     render(<NedKellyGiants />);
     expect(screen.getByRole('heading', { name: /Standing on the Shoulders of Giants/i })).toBeTruthy();
@@ -127,5 +134,29 @@ describe('NedKellyGiants ("Standing on the Shoulders of Giants")', () => {
     expect(screen.getByRole('button', { name: /Read Giant Profile: Loubna Ben Allal/i })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: /Read Giant Profile: Nathan Lambert/i }));
     expect(nathanTab.getAttribute('aria-selected')).toBe('true');
+  });
+
+  it('ships WebP plates for all 4 researcher profiles and renders them on spotlight cards and profile views', () => {
+    for (const profile of GIANT_PROFILES) {
+      const filePath = resolve(process.cwd(), 'public/art', `${profile.plate.artKey}.webp`);
+      expect(existsSync(filePath), `${profile.plate.artKey}.webp missing from public/art`).toBe(true);
+    }
+
+    render(<NedKellyGiants />);
+
+    // All 4 spotlight plate cards render on the Ledger view
+    for (const profile of GIANT_PROFILES) {
+      const card = screen.getByRole('button', { name: `Open profile for ${profile.name}` });
+      expect(card).toBeTruthy();
+      const img = card.querySelector('img');
+      expect(img?.getAttribute('src')).toContain(`/art/${profile.plate.artKey}.webp`);
+    }
+
+    // Clicking a spotlight plate card opens that researcher's profile with its hero plate and caption
+    fireEvent.click(screen.getByRole('button', { name: 'Open profile for Loubna Ben Allal' }));
+    expect(screen.getByRole('heading', { name: 'Loubna Ben Allal' })).toBeTruthy();
+    expect(screen.getByText('The Master Distiller & Pocket Horologist')).toBeTruthy();
+    const heroImg = screen.getByRole('img', { name: /woman horologist/i });
+    expect(heroImg.getAttribute('src')).toContain('/art/giant-loubna-ben-allal.webp');
   });
 });
