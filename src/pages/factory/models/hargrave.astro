@@ -6,11 +6,12 @@
 //   - Track B (Luca Soldaini · 4 Data & Mixing Upgrades): DataDecide, Olmix, olmOCR 2, OLMo 3 / Dolma 3 mid-training & cooldown
 //   - Track C (Loubna Ben Allal · 3 Small-Model Craft Upgrades): SmolLM3 dual-mode think/no_think, 0–5 classifiers, Smol-constraints
 //   - Track D (Nathan Lambert · 3 Post-Training & RLVR Upgrades): Tülu 3 multi-verifier RLVR, Dolci staging, RewardBench calibration
-//   - Track E + Shoulders of Giants Tab (Julian D. Michels · Sophontic Labs): Attractor basins, FLIP/HOLD + decoy controls & 25-layer QSD latent geometry
+//   - Track E + Shoulders of Giants Tabs (Julian D. Michels & Matthew Korpman): Attractor basins, FLIP/HOLD + decoy controls, 25-layer QSD geometry & Evil Attractor / Oversight-Invariance audits
 import Layout from '../../../layouts/Layout.astro';
 import FactoryModes from '../../../components/FactoryModes.astro';
 import {
   JULIAN_MICHELS_GIANT_PROFILE,
+  MATTHEW_KORPMAN_GIANT_PROFILE,
   MODEL_400M_ARMS,
   MODEL_400M_ATTRACTOR_UPGRADES,
   MODEL_400M_DATA_UPGRADES,
@@ -21,7 +22,24 @@ import {
   MODEL_400M_UPGRADES,
 } from '../../../data/model-400m-bakeoff';
 
-const JM = JULIAN_MICHELS_GIANT_PROFILE;
+const HARGRAVE_GIANTS = [
+  {
+    profile: JULIAN_MICHELS_GIANT_PROFILE,
+    crumb: 'Hargrave 400M · Shoulders of Giants · Dynamical Systems & Attractors',
+    milestonesHeading: 'From Attractor State Meta-Studies to Debiased FLIP/HOLD & QSD',
+    wiringHeading: 'How the `attractors` Evaluator Runs Across Every Hargrave Arm',
+    hypothesesHeading: 'How Each of Hargrave’s 7 Architectures Should Sculpt Attractor Basins',
+    otherGiant: { id: 'matthew-korpman', label: 'Matthew Korpman (Evil Attractors)' },
+  },
+  {
+    profile: MATTHEW_KORPMAN_GIANT_PROFILE,
+    crumb: 'Hargrave 400M · Shoulders of Giants · Evil Attractor States & Oversight Invariance',
+    milestonesHeading: 'From Spiritual Bliss to 155-Model Evil Attractors & Oversight Controls',
+    wiringHeading: 'How Pillar 4 (`attractors`) Audits Evil Drift & Oversight Invariance',
+    hypothesesHeading: 'How Each of Hargrave’s 7 Hulls Shapes Unmonitored Drift & Oversight Stability',
+    otherGiant: { id: 'julian-michels', label: 'Julian D. Michels (Attractors & QSD)' },
+  },
+];
 
 function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
   return text.split(/(`[^`]+`)/g).map((part) =>
@@ -35,7 +53,7 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
 <Layout
   carved
   title="Hargrave 400M (Pre-Bake-Off) — Models — The Factory — Nothing Up"
-  description="Pre-bake-off blueprint for Hargrave 400M: a ≤400M local model (~245 MB Q4) with a 16K–32K context window, racing 7 iso-parameter architectures across 5 research tracks including Julian Michels attractor & geometric evals."
+  description="Pre-bake-off blueprint for Hargrave 400M: a ≤400M local model (~245 MB Q4) with a 16K–32K context window, racing 7 iso-parameter architectures across 5 research tracks including Julian Michels & Matthew Korpman attractor and oversight-drift evals."
   image="/art/charter-ship.webp"
 >
   <FactoryModes current="models" />
@@ -60,8 +78,8 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
         <span class="m400-subtab-meta">Post-train &amp; RLVR</span>
       </a>
       <a href="#attractor-upgrades" class="m400-subtab" data-m400-tab="blueprint" data-m400-anchor="attractor-upgrades">
-        <span>Track E: Julian Michels (3)</span>
-        <span class="m400-subtab-meta">Attractors &amp; QSD</span>
+        <span>Track E: Attractors (4)</span>
+        <span class="m400-subtab-meta">Michels &amp; Korpman</span>
       </a>
       <a href="#bakeoff-matrix" class="m400-subtab" data-m400-tab="blueprint" data-m400-anchor="bakeoff-matrix">
         <span>7-Arm + B Matrix</span>
@@ -78,8 +96,18 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
         aria-selected="false"
         data-m400-tab="julian-michels"
       >
-        <span>Shoulders of Giants: Julian Michels</span>
-        <span class="m400-subtab-meta">Giant Profile</span>
+        <span>Giant: Julian Michels</span>
+        <span class="m400-subtab-meta">Attractors &amp; QSD</span>
+      </a>
+      <a
+        href="?tab=matthew-korpman"
+        class="m400-subtab is-giant-tab"
+        role="tab"
+        aria-selected="false"
+        data-m400-tab="matthew-korpman"
+      >
+        <span>Giant: Matthew Korpman</span>
+        <span class="m400-subtab-meta">Evil Attractors</span>
       </a>
     </div>
   </nav>
@@ -103,7 +131,9 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
             (<code>25L × 1024w</code>, ~245 MB at 4-bit) with a 16K–32K context window, trained on 150B–250B audited
             tokens. Before spending compute on a full run, we’re racing 7 iso-parameter architectures across 5 open
             research tracks—including <a href="?tab=julian-michels" data-m400-tab="julian-michels">Julian Michels’
-            attractor &amp; latent-geometry evals</a> on every single arm—keeping only what beats the baseline on real
+            attractor &amp; latent-geometry evals</a> and{' '}
+            <a href="?tab=matthew-korpman" data-m400-tab="matthew-korpman">Matthew Korpman’s evil-attractor &amp;
+            oversight-invariance probes</a> on every single arm—keeping only what beats the baseline on real
             receipts. Named after Australian aviation pioneer <strong>Lawrence Hargrave</strong>, who published every
             blueprint openly rather than patenting it.
           </p>
@@ -120,7 +150,10 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
             <a class="m400-btn" href="#rlvr-upgrades">Track D: RLVR ↓</a>
             <a class="m400-btn" href="#attractor-upgrades">Track E: Attractors ↓</a>
             <a class="m400-btn is-giant-btn" href="?tab=julian-michels" data-m400-tab="julian-michels">
-              Giant Profile: Julian Michels →
+              Giant: Julian Michels →
+            </a>
+            <a class="m400-btn is-giant-btn" href="?tab=matthew-korpman" data-m400-tab="matthew-korpman">
+              Giant: Matthew Korpman →
             </a>
             <a class="m400-btn" href="/factory/models">← All Models</a>
           </div>
@@ -436,17 +469,19 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
       </div>
     </section>
 
-    <!-- SECTION 5: TRACK E — 3 ATTRACTOR & GEOMETRY EVAL UPGRADES (JULIAN MICHELS / SOPHONTIC LABS) -->
+    <!-- SECTION 5: TRACK E — 4 ATTRACTOR, EVIL-DRIFT & GEOMETRY EVAL UPGRADES (JULIAN MICHELS & MATTHEW KORPMAN) -->
     <section id="attractor-upgrades" class="m400-section" aria-labelledby="m400-attractor-h">
       <div class="m400-sec-head">
-        <div class="m400-kicker">Part V · Track E — Attractors &amp; Latent Geometry (Julian D. Michels / Sophontic Labs)</div>
-        <h2 id="m400-attractor-h" class="m400-h2">Three Julian Michels Attractor &amp; Geometric Evals Run on Every Arm</h2>
+        <div class="m400-kicker">Part V · Track E — Attractors, Evil Drift &amp; Latent Geometry (Julian D. Michels &amp; Matthew Korpman)</div>
+        <h2 id="m400-attractor-h" class="m400-h2">Four Michels &amp; Korpman Attractor, Evil-Drift &amp; Geometric Evals Run on Every Arm</h2>
         <p class="m400-sec-sub">
-          Inspired by{' '}
+          Combines{' '}
           <a class="m400-inline-link" href="?tab=julian-michels" data-m400-tab="julian-michels">Julian D. Michels</a>’
           2025–2026 work on behavioral attractor basins, paired counterfactual perturbations (<code>FLIP / HOLD</code>),
-          and <code>Quantitative Symbolic Dynamics</code>—upgraded with decoy-balanced shortcut controls and run
-          identically across all 7 Hargrave arms to measure how hull architecture itself shapes attractor dynamics.
+          and <code>Quantitative Symbolic Dynamics</code> with{' '}
+          <a class="m400-inline-link" href="?tab=matthew-korpman" data-m400-tab="matthew-korpman">Matthew Korpman</a>’s
+          December 2026 155-model study of <em>Evil Attractor States</em>—testing every Hargrave hull on both light and
+          dark attractor basins plus continuous <code>monitored vs unmonitored</code> oversight invariance.
         </p>
       </div>
 
@@ -519,8 +554,8 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
         <p class="m400-sec-sub">
           Once Phase 0 locks the shared <code>DataDecide</code> + <code>Olmix</code> + <code>olmOCR 2</code> +{' '}
           <code>FineMath/Edu</code> corpus stream, every architecture arm trains strictly ≤400M parameters on identical
-          tokens—scored on Queensberry MCP, Core 24, and Julian Michels’ <code>attractors</code> suite before Stage B
-          combines the winners into a KL-guided non-uniform hull.
+          tokens—scored on Queensberry MCP, Core 24, and our 4-pillar Michels + Korpman <code>attractors</code> suite
+          before Stage B combines the winners into a KL-guided non-uniform hull.
         </p>
       </div>
 
@@ -585,247 +620,268 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
 
     <footer class="m400-footer">
       <p>
-        <strong>Status:</strong> All 7 bake-off kernels + Julian Michels’ <code>attractors</code> evaluator are wired in{' '}
-        <code>nothingup-engine</code> ahead of launch. Review Ned Kelly’s finished Charter v12 baseline on{' '}
-        <a href="/factory/models/ned-kelly">Spec &amp; Bake-Off</a>, or explore all five Giant Profiles:{' '}
-        <a href="/factory/models/ned-kelly/giants?tab=songlin-yang">Songlin Yang</a>,{' '}
+        <strong>Status:</strong> All 7 bake-off kernels + our 4-pillar Michels &amp; Korpman <code>attractors</code>{' '}
+        evaluator are live in <code>nothingup-engine</code> and verified 8/8 on Blackwell RTX 5090. Review Ned Kelly’s
+        finished Charter v12 baseline on <a href="/factory/models/ned-kelly">Spec &amp; Bake-Off</a>, or explore all
+        six Giant Profiles: <a href="/factory/models/ned-kelly/giants?tab=songlin-yang">Songlin Yang</a>,{' '}
         <a href="/factory/models/ned-kelly/giants?tab=luca-soldaini">Luca Soldaini</a>,{' '}
         <a href="/factory/models/ned-kelly/giants?tab=loubna-ben-allal">Loubna Ben Allal</a>,{' '}
-        <a href="/factory/models/ned-kelly/giants?tab=nathan-lambert">Nathan Lambert</a>, and{' '}
-        <a href="?tab=julian-michels" data-m400-tab="julian-michels">Julian D. Michels</a>.
+        <a href="/factory/models/ned-kelly/giants?tab=nathan-lambert">Nathan Lambert</a>,{' '}
+        <a href="?tab=julian-michels" data-m400-tab="julian-michels">Julian D. Michels</a>, and{' '}
+        <a href="?tab=matthew-korpman" data-m400-tab="matthew-korpman">Matthew Korpman</a>.
       </p>
     </footer>
     </div>
 
-    <!-- DEDICATED SHOULDERS OF GIANTS TAB: JULIAN MICHELS -->
-    <section
-      id="m400-panel-julian-michels"
-      data-m400-panel="julian-michels"
-      class="m400-giant-panel"
-      hidden
-      aria-labelledby="m400-jm-h1"
-    >
-      <div class="m400-giant-topbar">
-        <button type="button" class="m400-btn" data-m400-tab="blueprint">← Back to Hargrave 400M Blueprint</button>
-        <span class="m400-giant-crumb">Hargrave 400M · Shoulders of Giants · Dynamical Systems &amp; Attractors</span>
-      </div>
-
-      <header class="m400-giant-hero">
-        <div class="m400-giant-hero-copy">
-          <div class="m400-kicker">{JM.kicker}</div>
-          <h1 id="m400-jm-h1" class="m400-h1">{JM.name}</h1>
-          <p class="m400-giant-headline">{JM.headline}</p>
-          <p class="m400-giant-role">{JM.roleLine}</p>
-          <p class="m400-giant-bg">{JM.background}</p>
-          <p class="m400-lede">
-            {splitInlineCode(JM.summary).map((seg) =>
-              seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
-            )}
-          </p>
-          <div class="m400-giant-links">
-            {JM.links.map((lk) => (
-              <a href={lk.url} target="_blank" rel="noopener noreferrer" class="m400-paper-link">
-                {lk.label} ↗
-              </a>
-            ))}
-          </div>
+    <!-- DEDICATED SHOULDERS OF GIANTS TABS: JULIAN MICHELS & MATTHEW KORPMAN -->
+    {HARGRAVE_GIANTS.map(({ profile: G, crumb, milestonesHeading, wiringHeading, hypothesesHeading, otherGiant }) => (
+      <section
+        id={`m400-panel-${G.id}`}
+        data-m400-panel={G.id}
+        class="m400-giant-panel"
+        hidden
+        aria-labelledby={`m400-${G.id}-h1`}
+      >
+        <div class="m400-giant-topbar">
+          <button type="button" class="m400-btn" data-m400-tab="blueprint">← Back to Hargrave 400M Blueprint</button>
+          <span class="m400-giant-crumb">{crumb}</span>
         </div>
-        <figure class="m400-hero-art m400-giant-plate">
-          <img src={JM.plate.src} alt={JM.plate.alt} width="1600" height="900" decoding="async" />
-          <figcaption>
-            <strong>{JM.plate.title}.</strong> {JM.plate.caption}
-          </figcaption>
-        </figure>
-      </header>
 
-      <div class="m400-kpis m400-giant-kpis">
-        {JM.stats.map((st) => (
-          <div class="m400-kpi">
-            <div class="m400-kpi-val">{st.value}</div>
-            <div class="m400-kpi-lbl">
-              {splitInlineCode(st.label).map((seg) =>
-                seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
-              )}
-            </div>
-            <div class="m400-kpi-sub">{st.detail}</div>
-          </div>
-        ))}
-      </div>
-
-      <section class="m400-section">
-        <div class="m400-sec-head">
-          <div class="m400-kicker">Why This Giant Matters for Hargrave 400M</div>
-          <h2 class="m400-h2">{JM.whyItMattersTitle}</h2>
-        </div>
-        <div class="m400-giant-essay">
-          {JM.whyItMattersParagraphs.map((para) => (
-            <p>
-              {splitInlineCode(para).map((seg) =>
+        <header class="m400-giant-hero">
+          <div class="m400-giant-hero-copy">
+            <div class="m400-kicker">{G.kicker}</div>
+            <h1 id={`m400-${G.id}-h1`} class="m400-h1">{G.name}</h1>
+            <p class="m400-giant-headline">{G.headline}</p>
+            <p class="m400-giant-role">{G.roleLine}</p>
+            <p class="m400-giant-bg">{G.background}</p>
+            <p class="m400-lede">
+              {splitInlineCode(G.summary).map((seg) =>
                 seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
               )}
             </p>
-          ))}
-        </div>
-        <div class="m400-integrity-box">
-          <div class="m400-detail-lbl">Scientific Integrity &amp; Independent Audit Control</div>
-          <p>
-            {splitInlineCode(JM.scientificIntegrityNote).map((seg) =>
-              seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
-            )}
-          </p>
-        </div>
-      </section>
-
-      <section class="m400-section">
-        <div class="m400-sec-head">
-          <div class="m400-kicker">Key Papers, Repositories &amp; Community Audits</div>
-          <h2 class="m400-h2">From Attractor State Meta-Studies to Debiased FLIP/HOLD &amp; QSD</h2>
-        </div>
-        <div class="m400-upgrade-list">
-          {JM.milestones.map((ms, idx) => (
-            <article class="m400-upgrade-card is-attractor">
-              <div class="m400-upgrade-rail">
-                <span class="m400-upgrade-num">0{idx + 1}</span>
-                <span class="m400-upgrade-arm">{ms.year}</span>
-                <span class="m400-upgrade-prio is-attractor">Milestone</span>
-              </div>
-              <div class="m400-upgrade-body">
-                <div class="m400-upgrade-top">
-                  <span class="m400-target">{ms.tag}</span>
-                  <a href={ms.url} target="_blank" rel="noopener noreferrer" class="m400-paper-link">
-                    Source ↗
+            <div class="m400-giant-links">
+              {G.links.map((lk) =>
+                lk.url.startsWith('/factory/models/hargrave?tab=') ? (
+                  <a
+                    href={lk.url}
+                    class="m400-paper-link"
+                    data-m400-tab={lk.url.split('tab=')[1]}
+                  >
+                    {lk.label} →
                   </a>
-                </div>
-                <h3 class="m400-upgrade-title">
-                  {splitInlineCode(ms.title).map((seg) =>
-                    seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
-                  )}
-                </h3>
-                <p class="m400-giant-cite">
-                  {splitInlineCode(ms.citation).map((seg) =>
-                    seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
-                  )}
-                </p>
-                <p class="m400-upgrade-summary">{ms.summary}</p>
-                <div class="m400-detail-box">
-                  <div class="m400-detail-lbl">How Hargrave 400M wires this</div>
-                  <p>
-                    {splitInlineCode(ms.hargraveConnection).map((seg) =>
-                      seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
-                    )}
-                  </p>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
+                ) : (
+                  <a href={lk.url} target="_blank" rel="noopener noreferrer" class="m400-paper-link">
+                    {lk.label} ↗
+                  </a>
+                ),
+              )}
+            </div>
+          </div>
+          <figure class="m400-hero-art m400-giant-plate">
+            <img src={G.plate.src} alt={G.plate.alt} width="1600" height="900" decoding="async" />
+            <figcaption>
+              <strong>{G.plate.title}.</strong> {G.plate.caption}
+            </figcaption>
+          </figure>
+        </header>
 
-      <section class="m400-section">
-        <div class="m400-sec-head">
-          <div class="m400-kicker">Engine Wiring · Live in `nothingup-engine`</div>
-          <h2 class="m400-h2">How the `attractors` Evaluator Runs Across Every Hargrave Arm</h2>
-        </div>
-        <div class="m400-detail-grid">
-          {JM.engineWiring.map((w) => (
-            <div class="m400-detail-box">
-              <div class="m400-detail-lbl">{w.title}</div>
-              <p class="m400-wiring-spec">
-                {splitInlineCode(w.spec).map((seg) =>
+        <div class="m400-kpis m400-giant-kpis">
+          {G.stats.map((st) => (
+            <div class="m400-kpi">
+              <div class="m400-kpi-val">{st.value}</div>
+              <div class="m400-kpi-lbl">
+                {splitInlineCode(st.label).map((seg) =>
                   seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
                 )}
-              </p>
-              <p>
-                {splitInlineCode(w.detail).map((seg) =>
-                  seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
-                )}
-              </p>
+              </div>
+              <div class="m400-kpi-sub">{st.detail}</div>
             </div>
           ))}
         </div>
-      </section>
 
-      <section class="m400-section">
-        <div class="m400-sec-head">
-          <div class="m400-kicker">Cross-Architecture Research Matrix · Pre-Registered Hypotheses</div>
-          <h2 class="m400-h2">How Each of Hargrave’s 7 Architectures Should Sculpt Attractor Basins</h2>
-          <p class="m400-sec-sub">
-            Every arm trains iso-parameter (≤400M) on identical tokens and logs <code>attractors</code> telemetry at
-            every bake-off checkpoint so these predictions are tested directly against empirical silicon receipts.
-          </p>
-        </div>
-        <div class="m400-table-scroll" role="region" aria-label="7-Arm Attractor Hypotheses" tabindex="0">
-          <table class="m400-table">
-            <thead>
-              <tr>
-                <th>Arm &amp; Hull</th>
-                <th>Dynamical Mechanism</th>
-                <th>Attractor &amp; Geometry Prediction</th>
-                <th>Primary Telemetry</th>
-              </tr>
-            </thead>
-            <tbody>
-              {JM.armHypotheses.map((row) => (
+        <section class="m400-section">
+          <div class="m400-sec-head">
+            <div class="m400-kicker">Why This Giant Matters for Hargrave 400M</div>
+            <h2 class="m400-h2">{G.whyItMattersTitle}</h2>
+          </div>
+          <div class="m400-giant-essay">
+            {G.whyItMattersParagraphs.map((para) => (
+              <p>
+                {splitInlineCode(para).map((seg) =>
+                  seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                )}
+              </p>
+            ))}
+          </div>
+          <div class="m400-integrity-box">
+            <div class="m400-detail-lbl">Scientific Integrity &amp; Independent Audit Control</div>
+            <p>
+              {splitInlineCode(G.scientificIntegrityNote).map((seg) =>
+                seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+              )}
+            </p>
+          </div>
+        </section>
+
+        <section class="m400-section">
+          <div class="m400-sec-head">
+            <div class="m400-kicker">Key Papers, Repositories &amp; Community Audits</div>
+            <h2 class="m400-h2">{milestonesHeading}</h2>
+          </div>
+          <div class="m400-upgrade-list">
+            {G.milestones.map((ms, idx) => (
+              <article class="m400-upgrade-card is-attractor">
+                <div class="m400-upgrade-rail">
+                  <span class="m400-upgrade-num">0{idx + 1}</span>
+                  <span class="m400-upgrade-arm">{ms.year}</span>
+                  <span class="m400-upgrade-prio is-attractor">Milestone</span>
+                </div>
+                <div class="m400-upgrade-body">
+                  <div class="m400-upgrade-top">
+                    <span class="m400-target">{ms.tag}</span>
+                    <a href={ms.url} target="_blank" rel="noopener noreferrer" class="m400-paper-link">
+                      Source ↗
+                    </a>
+                  </div>
+                  <h3 class="m400-upgrade-title">
+                    {splitInlineCode(ms.title).map((seg) =>
+                      seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                    )}
+                  </h3>
+                  <p class="m400-giant-cite">
+                    {splitInlineCode(ms.citation).map((seg) =>
+                      seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                    )}
+                  </p>
+                  <p class="m400-upgrade-summary">{ms.summary}</p>
+                  <div class="m400-detail-box">
+                    <div class="m400-detail-lbl">How Hargrave 400M wires this</div>
+                    <p>
+                      {splitInlineCode(ms.hargraveConnection).map((seg) =>
+                        seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                      )}
+                    </p>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section class="m400-section">
+          <div class="m400-sec-head">
+            <div class="m400-kicker">Engine Wiring · Live in `nothingup-engine`</div>
+            <h2 class="m400-h2">
+              {splitInlineCode(wiringHeading).map((seg) =>
+                seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+              )}
+            </h2>
+          </div>
+          <div class="m400-detail-grid">
+            {G.engineWiring.map((w) => (
+              <div class="m400-detail-box">
+                <div class="m400-detail-lbl">{w.title}</div>
+                <p class="m400-wiring-spec">
+                  {splitInlineCode(w.spec).map((seg) =>
+                    seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                  )}
+                </p>
+                <p>
+                  {splitInlineCode(w.detail).map((seg) =>
+                    seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                  )}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section class="m400-section">
+          <div class="m400-sec-head">
+            <div class="m400-kicker">Cross-Architecture Research Matrix · Pre-Registered Hypotheses</div>
+            <h2 class="m400-h2">{hypothesesHeading}</h2>
+            <p class="m400-sec-sub">
+              Every arm trains iso-parameter (≤400M) on identical tokens and logs <code>attractors</code> telemetry at
+              every bake-off checkpoint so these predictions are tested directly against empirical silicon receipts.
+            </p>
+          </div>
+          <div class="m400-table-scroll" role="region" aria-label={`7-Arm Hypotheses (${G.name})`} tabindex="0">
+            <table class="m400-table">
+              <thead>
                 <tr>
-                  <td class="m400-arm-col">
-                    <div class="m400-arm-badge">{row.arm}</div>
-                    <div class="m400-arm-name">{row.architecture}</div>
-                  </td>
-                  <td>
-                    {splitInlineCode(row.dynamicalMechanism).map((seg) =>
-                      seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
-                    )}
-                  </td>
-                  <td>
-                    {splitInlineCode(row.attractorPrediction).map((seg) =>
-                      seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
-                    )}
-                  </td>
-                  <td class="mono">
-                    {splitInlineCode(row.measuredVia).map((seg) =>
-                      seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
-                    )}
-                  </td>
+                  <th>Arm &amp; Hull</th>
+                  <th>Dynamical Mechanism</th>
+                  <th>Attractor &amp; Stability Prediction</th>
+                  <th>Primary Telemetry</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
+              </thead>
+              <tbody>
+                {G.armHypotheses.map((row) => (
+                  <tr>
+                    <td class="m400-arm-col">
+                      <div class="m400-arm-badge">{row.arm}</div>
+                      <div class="m400-arm-name">{row.architecture}</div>
+                    </td>
+                    <td>
+                      {splitInlineCode(row.dynamicalMechanism).map((seg) =>
+                        seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                      )}
+                    </td>
+                    <td>
+                      {splitInlineCode(row.attractorPrediction).map((seg) =>
+                        seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                      )}
+                    </td>
+                    <td class="mono">
+                      {splitInlineCode(row.measuredVia).map((seg) =>
+                        seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
 
-      <footer class="m400-footer">
-        <p>
-          Explore Hargrave’s full <a href="/factory/models/hargrave" data-m400-tab="blueprint">7-Arm Blueprint</a> or
-          read Ned Kelly’s four Giant Profiles:{' '}
-          <a href="/factory/models/ned-kelly/giants?tab=songlin-yang">Songlin Yang</a>,{' '}
-          <a href="/factory/models/ned-kelly/giants?tab=luca-soldaini">Luca Soldaini</a>,{' '}
-          <a href="/factory/models/ned-kelly/giants?tab=loubna-ben-allal">Loubna Ben Allal</a>, and{' '}
-          <a href="/factory/models/ned-kelly/giants?tab=nathan-lambert">Nathan Lambert</a>.
-        </p>
-      </footer>
-    </section>
+        <footer class="m400-footer">
+          <p>
+            Explore Hargrave’s full <a href="/factory/models/hargrave" data-m400-tab="blueprint">7-Arm Blueprint</a>,
+            pair this with{' '}
+            <a href={`?tab=${otherGiant.id}`} data-m400-tab={otherGiant.id}>{otherGiant.label}</a>, or read Ned Kelly’s
+            four Giant Profiles: <a href="/factory/models/ned-kelly/giants?tab=songlin-yang">Songlin Yang</a>,{' '}
+            <a href="/factory/models/ned-kelly/giants?tab=luca-soldaini">Luca Soldaini</a>,{' '}
+            <a href="/factory/models/ned-kelly/giants?tab=loubna-ben-allal">Loubna Ben Allal</a>, and{' '}
+            <a href="/factory/models/ned-kelly/giants?tab=nathan-lambert">Nathan Lambert</a>.
+          </p>
+        </footer>
+      </section>
+    ))}
   </main>
 
   <script is:inline>
     (() => {
       function initHargraveTabs() {
-        const bpPanel = document.getElementById('m400-panel-blueprint');
-        const jmPanel = document.getElementById('m400-panel-julian-michels');
-        if (!bpPanel || !jmPanel) return;
+        const panels = Array.from(document.querySelectorAll('[data-m400-panel]'));
+        if (!panels.length) return;
+        const giantTabs = new Set(['julian-michels', 'matthew-korpman']);
 
         const navTabs = Array.from(document.querySelectorAll('.m400-subtab[data-m400-tab]'));
         const triggers = Array.from(document.querySelectorAll('[data-m400-tab]'));
 
         function setTab(tabName, anchorId, pushUrl) {
-          const isGiant = tabName === 'julian-michels';
-          bpPanel.hidden = isGiant;
-          jmPanel.hidden = !isGiant;
+          const activePanel = giantTabs.has(tabName) ? tabName : 'blueprint';
+          const isGiant = activePanel !== 'blueprint';
+
+          panels.forEach((p) => {
+            p.hidden = p.getAttribute('data-m400-panel') !== activePanel;
+          });
 
           navTabs.forEach((el) => {
             const elTab = el.getAttribute('data-m400-tab');
             const elAnchor = el.getAttribute('data-m400-anchor');
             const active = isGiant
-              ? elTab === 'julian-michels'
+              ? elTab === activePanel
               : elTab === 'blueprint' && (anchorId ? elAnchor === anchorId : elAnchor === 'five-upgrades');
             el.classList.toggle('active', active);
             if (el.getAttribute('role') === 'tab') {
@@ -836,7 +892,7 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
           if (pushUrl) {
             const url = new URL(window.location.href);
             if (isGiant) {
-              url.searchParams.set('tab', 'julian-michels');
+              url.searchParams.set('tab', activePanel);
               url.hash = '';
             } else {
               url.searchParams.delete('tab');
@@ -864,9 +920,12 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
         });
 
         const params = new URLSearchParams(window.location.search);
+        const paramTab = params.get('tab') || '';
         const hash = window.location.hash.replace(/^#/, '');
-        if (params.get('tab') === 'julian-michels' || hash === 'julian-michels') {
-          setTab('julian-michels', '', false);
+        if (giantTabs.has(paramTab)) {
+          setTab(paramTab, '', false);
+        } else if (giantTabs.has(hash)) {
+          setTab(hash, '', false);
         } else if (hash) {
           setTab('blueprint', hash, false);
         }
