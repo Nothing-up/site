@@ -1131,14 +1131,10 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
       const callSig = (c: ToolRecord): string => `${c.name}::${JSON.stringify(c.arguments ?? {})}`;
       const hasNewCall = validCalls.some((c) => !seenCallSigs.has(callSig(c)));
       if (!hasNewCall) {
-        consecutiveBadOrDupRounds += 1;
-        if (consecutiveBadOrDupRounds >= 2) {
-          finish = 'stop';
-          break;
-        }
-      } else {
-        consecutiveBadOrDupRounds = 0;
+        finish = 'stop';
+        break;
       }
+      consecutiveBadOrDupRounds = 0;
       for (const c of validCalls) seenCallSigs.add(callSig(c));
 
       msgs.push({

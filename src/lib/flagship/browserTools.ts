@@ -81,7 +81,7 @@ const PURE_JSON_SCHEMA_RE = /\b(?:conforming\s+json|json\s+payload\s+for\s+the\s
 const TOOL_LIST_RE = /\b(?:which|what|list|all|show)\b.*\b(?:mcp|tools?)\b/i;
 const CLOCK_INTENT_RE = /\b(?:what\s+time|current\s+time|time\s+is\s+it|what\s+date|today'?s?\s+date|day\s+of\s+the\s+week|timezone|brisbane\s+time|local\s+time|clock)\b/i;
 const JS_MATH_INTENT_RE =
-  /\b(?:js\.eval|browser\.js|javascript|\bjs\b|calculate|compute|evaluate|arithmetic|formula|kv\s*cache|bytes?\s+per|convert\s+\d|sqrt|factorial|fibonacci|percent(?:age)?)\b|\d+\s*(?:\*\*|[*\/+\-%^])\s*\d+|\d+\s*%/i;
+  /\b(?:js\.eval|browser\.js|javascript|\bjs\b|calculate|compute|evaluate|arithmetic|formula|kv\s*cache|bytes?\s+per|convert\s+\d|sqrt|factorial|fibonacci|percent(?:age)?)\b|\d+\s*(?:\*\*|[*\/+%^])\s*\d+|\b\d+(?:\.\d+)?\s+-\s+\d+|\d+\s*%/i;
 
 /** True when a prompt is pure self-identity or direct JSON-schema generation (should run with zero tools). */
 export function isDirectNoToolPrompt(question: string): boolean {

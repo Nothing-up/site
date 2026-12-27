@@ -128,7 +128,10 @@ function ToolReceiptCard({
   grammarLocked?: boolean;
   running: boolean;
 }) {
-  const [showOut, setShowOut] = useState(false);
+  const serializedResult = result ? JSON.stringify(result, null, 2) : '';
+  const [showOut, setShowOut] = useState(
+    () => !running && Boolean(result) && serializedResult.length <= 700,
+  );
   const isLocal = LOCAL_TOOLS.has(name);
   const isErr = Boolean(result && 'error' in result);
 
@@ -176,7 +179,7 @@ function ToolReceiptCard({
           </button>
           {showOut && (
             <pre className="nk-json-pre" style={{ marginTop: 6 }}>
-              {JSON.stringify(result, null, 2)}
+              {serializedResult}
             </pre>
           )}
         </div>
