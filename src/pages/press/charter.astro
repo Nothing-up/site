@@ -1,5 +1,5 @@
 ---
-// Press pack 01: Charter, Safety & Ecosystem (/press/charter)
+// Press pack 01: Charter, Safety & Governance (/press/charter)
 import Layout from '../../layouts/Layout.astro';
 import { PACK } from '../../lib/pressPack';
 import '@/styles/press.css';
@@ -9,7 +9,7 @@ const ch = PACK.charter;
 
 <Layout
   carved
-  title="Charter, Safety & Ecosystem — Press Pack — Nothing Up"
+  title="Charter, Safety & Governance — Press Pack — Nothing Up"
   description={ch.subtitle}
   image="/art/press-charter.webp"
 >
@@ -17,14 +17,14 @@ const ch = PACK.charter;
     <div class="section active" id="press">
       <h1>
         The Press Pack{' '}
-        <span class="q">charter, safety &amp; ecosystem</span>
+        <span class="q">charter, safety &amp; governance</span>
       </h1>
 
       <article class="press">
         <a class="pressback" href="/press">← All press pack dossiers</a>
 
         <div class="presshead">
-          <p class="presskicker">01 · Governance, Safety &amp; Programs · Press pack v{PACK.version}</p>
+          <p class="presskicker">01 · Charter, Safety &amp; Governance · Press pack v{PACK.version}</p>
           <h2 class="pagetitle">{ch.title}</h2>
           <p class="presssubject">{ch.subtitle}</p>
         </div>
@@ -75,10 +75,14 @@ const ch = PACK.charter;
         <section>
           <h2>{ch.people.heading}</h2>
           <p>{ch.people.body}</p>
-          <p>
-            {ch.people.media_note}{' '}
-            <strong><a href={`mailto:${ch.people.email}`}>{ch.people.email}</a></strong>
-          </p>
+          <div class="presscallout">
+            <h3>On-the-record media contact</h3>
+            <p>
+              <strong>Justin Trollip</strong>, Founder &amp; Executive Officer (Gold Coast) —{' '}
+              <strong><a href={`mailto:${ch.people.email}`}>{ch.people.email}</a></strong>
+            </p>
+            <p>{PACK.embargo.interview_note}</p>
+          </div>
         </section>
 
         <section>

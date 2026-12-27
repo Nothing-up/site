@@ -4,8 +4,8 @@
   "version": 12,
   "version_label": "Charter v12 (Operation Beat Sub-400M: 65B FP16-Emb QAT + SFT v8 / Polish v8 / SimPO v7 / RLVR v6 All-10 Complete)",
   "hf_repo": "nothing-up/ned-kelly-100m",
-  "embargo_until": "2027-01-06",
-  "embargo_note": "All completed milestone checkpoints are archived with SHA-256 receipts and export cleanly via `nothingup charter publish-checkpoint`. Public Hugging Face branch uploads open once the press embargo lifts around 6 January 2027.",
+  "embargo_until": "2027-01-12",
+  "embargo_note": "All completed milestone checkpoints are archived with SHA-256 receipts and export cleanly via `nothingup charter publish-checkpoint`. Public Hugging Face branch uploads open once the press embargo lifts on 12 January 2027.",
   "checkpoints": [
     {
       "id": "stage1-10b",

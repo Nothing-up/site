@@ -82,8 +82,11 @@ const FACTORY_MENU: MenuItem[] = [
 ];
 
 const PRESS_MENU: MenuItem[] = [
-  { label: 'The press pack', href: '/press', note: 'four fact-checked dossiers and markdown download', group: 'Press' },
-  { label: 'The press desk', href: '/press/desk', note: 'every outlet the launch can reach, by country' },
+  { label: 'The press pack', href: '/press', note: 'embargo details, at-a-glance facts, and markdown download', group: 'Press' },
+  { label: 'Charter, Safety & Governance', href: '/press/charter', note: 'five articles, recall quorum, programs & contact' },
+  { label: 'Ned Kelly 100M', href: '/press/models', note: '64.8 MB offline flagship, specs, safety & weaknesses' },
+  { label: 'The Factory (100M–7B)', href: '/press/factory', note: 'Apache-2.0 toolkit across Web, Desktop & SSH' },
+  { label: 'Media Kit, Quotes & FAQ', href: '/press/media', note: 'editorial artwork, quotes, sceptic’s FAQ & receipts' },
 ];
 
 const HOME: Crumb = { label: 'Home', href: '/' };
@@ -921,9 +924,10 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
     out.push(HOME, PRESS);
     if (b === 'desk') add('The press desk', '/press/desk');
     else if (b === 'insights') add('Press insights', '/press/insights');
-    else if (b === 'charter') add('Charter, Overview & Safety', '/press/charter');
+    else if (b === 'charter') add('Charter, Safety & Governance', '/press/charter');
     else if (b === 'models') add('Ned Kelly 100M', '/press/models');
     else if (b === 'factory') add('The Factory', '/press/factory');
+    else if (b === 'media') add('Media Kit, Quotes & FAQ', '/press/media');
     else if (b === 'risk-australia') add('Sovereign Australia', '/press/risk-australia');
     return out;
   }

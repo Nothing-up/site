@@ -1,0 +1,119 @@
+---
+// Press pack 04: Media Kit, Quotes & FAQ (/press/media)
+import Layout from '../../layouts/Layout.astro';
+import { PACK } from '../../lib/pressPack';
+import '@/styles/press.css';
+
+const mk = PACK.media_kit;
+const em = PACK.embargo;
+---
+
+<Layout
+  carved
+  title="Media Kit, Quotes & FAQ — Press Pack — Nothing Up"
+  description={mk.subtitle}
+  image="/bouts/bout-liquid.webp"
+>
+  <main id="main-content">
+    <div class="section active" id="press">
+      <h1>
+        The Press Pack{' '}
+        <span class="q">media kit, quotes &amp; FAQ</span>
+      </h1>
+
+      <article class="press">
+        <a class="pressback" href="/press">← All press pack dossiers</a>
+
+        <div class="presshead">
+          <p class="presskicker">04 · Newsroom Resources · Press pack v{PACK.version}</p>
+          <h2 class="pagetitle">{mk.title}</h2>
+          <p class="presssubject">{mk.subtitle}</p>
+        </div>
+
+        <section class="press-embargo" aria-label="Embargo and interview contact">
+          <div class="press-embargo-head">
+            <span class="press-embargo-kicker">Embargo &amp; Interview Contact</span>
+            <strong class="press-embargo-date">{em.date_aedt}</strong>
+            <span class="press-embargo-utc">({em.date_utc})</span>
+          </div>
+          <p class="press-embargo-note">{em.status_note}</p>
+          <p class="press-embargo-contact">
+            <strong>Interviews &amp; walkthroughs:</strong> {em.interview_note}{' '}
+            <a href={`mailto:${PACK.contact_email}`}>{PACK.contact_email}</a>
+          </p>
+        </section>
+
+        <section id="quotes">
+          <h2>Pre-cleared on-the-record quotes</h2>
+          <div class="press-quotes">
+            {mk.quotes.map((q) => (
+              <blockquote class="press-quote">
+                <span class="press-quote-topic">{q.topic}</span>
+                <p>“{q.text}”</p>
+                <footer>— {q.attribution}</footer>
+              </blockquote>
+            ))}
+          </div>
+        </section>
+
+        <section id="assets">
+          <h2>Visual media kit</h2>
+          <p>{mk.editorial_licence}</p>
+          <div class="press-assets">
+            {mk.assets.map((asset) => (
+              <figure class="press-asset">
+                <a class="press-asset-plate" href={asset.href} target="_blank" rel="noopener noreferrer">
+                  <img
+                    class={asset.fit === 'contain' ? 'is-contain' : undefined}
+                    src={asset.href}
+                    alt={asset.caption}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <figcaption class="press-asset-body">
+                  <strong>{asset.title}</strong>
+                  <span class="press-asset-usage">{asset.usage}</span>
+                  <p>{asset.caption}</p>
+                  <div class="press-asset-actions">
+                    <a class="press-asset-link" href={asset.href} target="_blank" rel="noopener noreferrer">Open full size</a>
+                    <a class="press-asset-link primary" href={asset.href} download={asset.filename}>Download</a>
+                  </div>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+
+        <section id="faq">
+          <h2>Sceptic’s FAQ (“What’s the catch?”)</h2>
+          <div class="press-faq">
+            {mk.faq.map((item) => (
+              <div class="press-faq-item">
+                <h3>{item.q}</h3>
+                <p>{item.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="receipts">
+          <h2>Direct verification receipts</h2>
+          <div class="press-receipts">
+            {mk.verification_links.map((link) => (
+              <a class="press-receipt" href={link.href}>
+                <strong>{link.label} →</strong>
+                {link.note ? <span>{link.note}</span> : null}
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <nav class="presspager" aria-label="Press pack navigation">
+          <a href="/press/factory">← The Factory</a>
+          <a href="/press">Back to Press pack hub →</a>
+        </nav>
+      </article>
+    </div>
+  </main>
+</Layout>

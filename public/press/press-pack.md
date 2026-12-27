@@ -1,12 +1,30 @@
 # Press pack — Nothing Up
 
-Version 2.3  ·  Built 2026-12-26  ·  Media contact: justin@nothingup.org
+Version 2.4  ·  Updated 2026-12-27  ·  Media contact: Justin Trollip (justin@nothingup.org)
 
-**Nothing Up — Ned Kelly 100M: a 64.8 MB offline browser AI trained for ~$132 (~$230 all-in) that went 9–0 on MCP tool-calling, plus the open 100M–7B Factory**
+**Nothing Up — Ned Kelly 100M: a 64.8 MB offline browser AI trained for US$131.68 (US$229.84 all-in) that went 9–0 on MCP tool-calling, plus the open 100M–7B Factory**
 
-Ned Kelly 100M is a 64.8 MB open-source AI trained by one Australian engineer on ~$132 of rented RTX 5090 compute (~$230 all-in R&D) that runs completely offline inside a browser tab and posts a certified 9–0 Queensberry MCP tool-calling record against sub-400M models from Liquid AI, Meta, Google DeepMind, Alibaba, Abu Dhabi TII, Hugging Face, IBM, Multiverse Computing, and AllenAI (#1 LiveMCPBench 36.8%, #1 JSONSchemaBench 66.7%, 48.3% When2Call, 80.0% RULER 8K). Built by Nothing Up — an Australian charitable company limited by guarantee in final constitution stages ahead of ASIC/ACNC registration — every training input is SHA-256 hashed, commercially cleared, and accompanied by the Apache-2.0 100M–7B Factory, Australian safety evaluations, Cohort 1 university/startup grants, and Sovereign Australia.
+Ned Kelly 100M is a 64.8 MB open-source AI trained by a solo Gold Coast engineer for US$131.68 in rented GPU compute (US$229.84 all-in R&D) that runs locally inside a browser tab with zero cloud AI servers. Built by Nothing Up — establishing as an Australian charitable company limited by guarantee — it posts an audited 9–0 head-to-head MCP tool-calling record against rivals up to 3.5× larger while openly publishing where bigger models still win, alongside an Apache-2.0 local training Factory.
 
-## 1. Charter, Safety & Ecosystem
+## Embargo & Interview Contact
+
+- **Embargo lifts:** Tuesday 12 January 2027, 6:00 AM AEDT (Monday 11 January 2027, 19:00 UTC)
+- **Hugging Face weights:** `nothing-up/ned-kelly-100m`
+- **What is live now:** Everything on nothingup.org — the live browser demo, specs, Vast.ai cost receipts, and benchmark logs — is live to inspect now. Public Hugging Face weights (nothing-up/ned-kelly-100m) unlock when the embargo lifts. Happy to flex by a day or two for exclusive filing schedules.
+- **Interviews & walkthroughs:** Justin Trollip (Founder & Executive Officer, Gold Coast) is available for 15–20 minute live walkthroughs and on-the-record interviews. Visiting family in South Africa until 20 January 2027 (easy overlap 4:00–6:30 PM AEDT via Google Meet, Signal, or WhatsApp).
+
+## At a Glance
+
+| Metric | What it means | Detail |
+|---|---|---|
+| **US$131.68** | Direct GPU training | US$229.84 all-in R&D, Vast.ai receipts published |
+| **64.8 MB** | Browser download | Runs locally via WebGPU, even offline |
+| **0** | Cloud AI servers | Model runs on-device; optional tools use per-tool permissions |
+| **100%** | Cleared training data | 65.2B commercially clean tokens, SHA-256 hashed |
+| **9–0** | Audited MCP bouts | Wins vs. sub-400M rivals up to 3.5× larger; losses published too |
+| **Apache-2.0** | Open local Factory | Train & verify models on Mac, PC, or SSH |
+
+## 1. Charter, Safety & Governance
 
 Nothing Up is being established as an Australian company limited by guarantee for charitable purposes rather than commercial capture; its founding directors are currently finalising the constitution ahead of ASIC incorporation and ACNC charity registration. Our thesis is simple: in a post-AI world where any model can sound fluent, the thing worth building is an answer that can be checked — backed by auditable training data, Australian safety standards, and verifiable receipts.
 
@@ -14,7 +32,7 @@ Nothing Up is being established as an Australian company limited by guarantee fo
 
 - **One: Of truth, in the world after the machine** — Advance education for the public benefit by developing, publishing and teaching methods for the training, use and verification of language models that keep a checkable record of their inputs, settings and readings.
 - **Two: Of provenance** — Advance education and public knowledge by maintaining a corpus, manifest and record system in which every training input carries its source, rights and cryptographic SHA-256 identity, and every evaluation is content-addressed and reproducible.
-- **Three: Of the kill switch** — Advance public safety and the public interest by retaining, exercising where necessary, and disclosing the power to halt, withdraw or disable any model the company releases, and declining any arrangement that removes that power.
+- **Three: Of the kill switch** — Advance public safety and the public interest by retaining, exercising where necessary, and disclosing the power to halt, withdraw or disable hosted deployments of any model the company releases — with zero silent remote backdoors on self-hosted weights — and declining any arrangement that removes that governance power.
 - **Four: Of steel** — Advance education and the public benefit by making methods, harnesses and records freely available to the public, patenting nothing, refusing exclusive control, and licensing corpora on terms that fund the purposes and preserve Article Three.
 - **Five: Of the garden** — Operate strictly as a not-for-profit company limited by guarantee: apply all income and property solely to the charitable purposes, distribute no surplus to members, keep written conflict and commercial-approval records, and transfer any surplus on winding up to charities with similar purposes.
 
@@ -23,152 +41,185 @@ Nothing Up is being established as an Australian company limited by guarantee fo
 Safety is not bolted on after training — it is built into the corpus, the architecture gates, the evaluation suite, the runtime sandbox, and the charter itself. Every model trains on Australian safety standards, emits a signed passport at the end of its run, and is tested on Australian Classification Board levels and international safety suites before release.
 
 - **Australian safety standards training:** Our Character wing trains models directly on Australian Classification Board categories (G, PG, M, MA15+, R18+, X18+, and Refused Classification) alongside Australian-localised open safety datasets (CoCoNot and WildGuardMix) and child safety material.
-- **Australian safety & restraint leaderboard readings:** Every Nothing Up release is evaluated head-to-head on neutral harnesses across Australian Classification Board content ratings (G through RC), Artificial Analysis safety suites (Iris Safety, Fortress), and NVIDIA When2Call tool restraint on /leaderboard.
+- **Australian safety & restraint leaderboard readings:** Every Nothing Up release is evaluated head-to-head on neutral harnesses across Australian Classification Board content ratings (G through RC), Artificial Analysis safety suites (Iris Safety, FORTRESS), and NVIDIA When2Call tool restraint on /leaderboard.
 - **Signed model passports & training-time admission:** Every training run emits a signed Model Passport binding the corpus manifest digest, rights ledger, run spec, weights hash, and evaluation receipts. Admission runs at training time: any title outside the manifest is refused.
-- **Compromise-resistant kill switch & NVIDIA OpenShell sandboxing:** Under Charter Article Three and Board Policy 3, official Factory inference packages deploy inside mandatory NVIDIA OpenShell deny-by-default sandboxes with read-only weight mounts and signed Passport verification on boot. Recalls operate in two tiers: immediate gateway halt and cryptographic Passport revocation for partner/OpenShell-hosted deployments (Tier 1), and signed public Passport Revocation Notices plus legal enforcement for independent self-hosted weights (Tier 2). Nothing Up explicitly prohibits silent remote backdoors or unilateral kill-keys: any recall requires a 2-of-3 multi-director cryptographic quorum backed by a recorded Board Resolution and is permanently logged in the Public Recall Log.
+- **Compromise-resistant kill switch — zero silent remote backdoors:** Under Charter Article Three and Board Policy 3, Nothing Up explicitly prohibits silent remote backdoors or unilateral kill-keys in any open-weights release. Any recall requires a 2-of-3 multi-director cryptographic quorum backed by a recorded Board Resolution and is permanently logged in the Public Recall Log. Recalls operate in two transparent tiers: Tier 1 halts Nothing Up-hosted and partner/OpenShell-sandboxed gateways with cryptographic Passport revocation on boot (read-only weight mounts, deny-by-default network); Tier 2 issues signed public Passport Revocation Notices and pursues licensing enforcement for independent self-hosted weights.
 
 ### Ecosystem programs
 
-- **Cohort 1 & Australian Universities (/universities)** — A$500/month in sovereign GPU credits at 0% equity (100% founder IP) for 1–10 person Australian startup teams, alongside 45-minute zero-install CS/AI course lab workshops across 13 Australian university hubs.
-- **Sovereign Compute Partners & Efficiency Registry (/partners/compute)** — Australian data centres harvest idle GPUs via a 15-line Slurm scavenger partition (Mode A push or zero-inbound-port Mode B outbound bridge) or static SSH GPU pools — zero paying-tenant SLA impact, permanent Model Passport attribution, and transparent tracking in the Open Australian Data Centre Efficiency Registry (/market).
+- **Cohort 1 & Australian Universities** (https://nothingup.org/universities) — A$500/month in sovereign GPU credits at 0% equity (100% founder IP) for 1–10 person Australian startup teams, alongside 45-minute zero-install CS/AI course lab workshops across 13 Australian university hubs.
+- **Compute Partners & Efficiency Registry** (https://nothingup.org/partners/compute) — Australian data centres harvest idle GPUs via a 15-line Slurm scavenger partition (Mode A push or zero-inbound-port Mode B outbound bridge) or static SSH GPU pools — zero paying-tenant SLA impact, permanent Model Passport attribution, and transparent tracking in the Open Australian Data Centre Efficiency Registry (/market).
 
 ### Who is behind Nothing Up & media enquiries
 
-Nothing Up is built by a single engineer on the Gold Coast alongside two founding co-directors: one based in Cape Town with multi-decade charity experience — including the last ten years with Médecins Sans Frontières — and one based in Melbourne with multi-decade experience serving as a charity director. The three founding directors are currently finalising the constitution prior to lodging ASIC incorporation and ACNC charity registration.
+Nothing Up is led by Justin Trollip (Founder & Executive Officer, Gold Coast), who is available for on-the-record interviews and live technical walkthroughs. He is joined by two founding co-directors: one based in Cape Town with multi-decade charity experience — including ten years with Médecins Sans Frontières — and one based in Melbourne with multi-decade experience in charity governance. The two co-directors are available on background for journalist verification and will be named publicly upon ASIC incorporation and ACNC charity registration.
 
-We prefer to keep personal profiles low initially so attention stays on the charitable mission and verifiable evidence rather than personal publicity. Journalists covering the project are welcome to email Justin directly for background, verification, or on-the-record comment: justin@nothingup.org
+Journalists covering the project can contact Justin Trollip directly for interviews, walkthroughs, or verification: justin@nothingup.org
 
 | | |
 |---|---|
 | **Entity status** | Nothing Up Ltd — incorporating as an Australian public company limited by guarantee for charitable purposes (finalising constitution ahead of ASIC & ACNC registration) |
-| **Governance** | Three founding directors: Gold Coast (builder / Executive Officer), Cape Town (decades in charities, last 10 years with MSF), Melbourne (decades in charity governance) |
+| **Governance** | Justin Trollip (Founder & Executive Officer, Gold Coast; on-the-record) plus two founding co-directors (Cape Town — multi-decade charity experience including 10 years with MSF; Melbourne — multi-decade charity governance), available on background until ASIC/ACNC incorporation |
 | **Charter** | Five articles: Of Truth, Of Provenance, Of the Kill Switch, Of Steel, and Of the Garden (/purpose) |
-| **Safety standard** | Trained on Australian Classification Board levels (G to RC), Australian child safety material, and localised open safety sets; evaluated against 46 models in December 2026 |
-| **Provenance** | Signed Model Passports, SHA-256 corpus manifests, training-time admission gates, and reproducible evaluation receipts |
-| **Kill switch & sandboxing** | Mandatory NVIDIA OpenShell sandboxing for Factory inference; Two-Tier Recall with 2-of-3 director cryptographic quorum; zero remote backdoors on self-hosted weights |
-| **Licensing** | Apache-2.0 for code, Factory UI, Desktop & TUI; rights-respecting open commercialisation for models trained on commercially cleared shelves; upstream NC shelves and Nothing Up's CC BY-NC corpus/ships require written agreement for commercial release |
-| **Ecosystem programs** | Cohort 1 & Universities (/universities: A$500/mo GPU grants, 0% equity; 13 AU hubs) · Compute Partners (/partners/compute: Slurm Mode A/B & SSH pools) |
-| **Media contact** | justin@nothingup.org (direct enquiries to Justin; team remains low-profile initially to focus on charitable goals) |
+| **Safety standard** | Trained on Australian Classification Board levels (G to RC), Australian child safety material, and localised open safety sets; audited safety & restraint readings published on /leaderboard |
+| **Provenance** | Signed Model Passports, SHA-256 corpus manifests, training-time admission gates, and reproducible evaluation logs |
+| **Kill switch & sandboxing** | Zero silent remote backdoors; 2-of-3 director quorum + recorded Board Resolution; Tier 1 (hosted/OpenShell gateway halt with Passport check) and Tier 2 (signed public revocation notice + licensing enforcement) |
+| **Licensing** | Apache-2.0 for code, Factory UI, Desktop & TUI; rights-respecting open commercialisation for models trained on commercially cleared shelves; upstream NC shelves and Nothing Up's CC BY-NC corpus/models require written agreement for commercial release |
+| **Ecosystem programs** | Cohort 1 & Universities (/universities: A$500/month GPU grants, 0% equity; 13 AU hubs) · Compute Partners (/partners/compute: Slurm Mode A/B & SSH pools) |
+| **Media contact** | Justin Trollip, Founder & Executive Officer — justin@nothingup.org (on-the-record interviews & 15–20 min live walkthroughs; visiting South Africa until 20 Jan 2027, easy overlap 4:00–6:30 PM AEDT) |
 
-## 2. The Fleet: Ned Kelly 100M
+## 2. Flagship Model: Ned Kelly 100M
 
-Every Nothing Up model is trained from scratch on a documented, 100% commercial-clean corpus manifest, evaluated on matched-n neutral harnesses against larger public models, and sealed with a signed Model Passport. Our finished flagship, Ned Kelly 100M, is embargoed ahead of its 6 January 2027 public Hugging Face release and live now in the browser playground (/try) and 9-bout Harbour Bouts card (/leaderboard).
+Every Nothing Up model is trained from scratch on a documented, 100% commercially cleared corpus manifest, evaluated on matched-n neutral harnesses against larger public models, and sealed with a signed Model Passport. Ned Kelly 100M is embargoed ahead of its Tuesday 12 January 2027, 6:00 AM AEDT public Hugging Face release (nothing-up/ned-kelly-100m), and is live to inspect now in the live browser demo (/try) and 9-bout Harbour Bouts card (/leaderboard).
 
-### Ned Kelly 100M (the flagship) (Complete · offline browser demo & MCP playground live)
+### Ned Kelly 100M (flagship) (Complete · live browser demo & receipts published)
 
-*Offline browser-native agentic MCP micro-operator · 102,567,333 unique parameters (~103.1M class; weight-tied 32,768×512 embeddings)*
+*Offline browser-native MCP tool-calling specialist · 102,567,333 unique parameters (~103.1M class; weight-tied 32,768×512 embeddings)*
 
-Ned Kelly 100M (25 layers: 20 Gated DeltaNet with negative eigenvalues + 5 Global NoPE attention layers) completed 65.2B commercial-clean tokens plus SFT, KL-DPO, and Dr. GRPO RLVR with 10 deterministic verifiers for $131.68 direct RTX 5090 training compute ($229.84 all-in R&D including bake-offs, retries, and post-training). Packed into a 64.8 MB WebGPU Q4 bundle (with 16-bit embeddings), it posts a certified 9–0 Queensberry MCP tool-calling record across sub-400M rivals — taking #1 LiveMCPBench (36.8%) and #1 JSONSchemaBench (66.7%) alongside 48.3% When2Call and 80.0% RULER 8K, while openly publishing where larger 270M–360M rivals lead (single/multi-turn BFCL, IFEval, MMLU, and MATH-500). Anyone can test it offline in the browser against real Streamable HTTP MCP servers at /try.
+Ned Kelly 100M uses a 4:1 hybrid design (20 Gated DeltaNet layers with negative eigenvalues + 5 Global NoPE attention layers) trained on 65.2B commercially clean tokens plus SFT, KL-DPO, and Dr. GRPO RLVR with 10 deterministic verifiers. Total direct RTX 5090 training compute was US$131.68 (US$229.84 all-in R&D including bake-offs, retries, and post-training — Vast.ai receipts published). Packed into a 64.8 MB WebGPU Q4 bundle with 16-bit embeddings, it posts an audited & reproducible 9–0 MCP tool-calling record against sub-400M rivals up to 3.5× larger, while openly publishing where larger models win.
 
-- Certified 9–0 Queensberry MCP decision record on matched-n parity (with opponents' native tool wrappers enabled) against sub-400M models from Liquid AI, Meta, Google DeepMind, Alibaba, Abu Dhabi TII, Hugging Face, IBM, Multiverse Computing, and AllenAI (/leaderboard).
-- #1 LiveMCPBench (36.8%, n=95), #1 JSONSchemaBench (66.7%, n=60), 48.3% When2Call (full n=3,652), 80.0% RULER 8K, 22.0% MBPP+, and 51.7% FORTRESS safety — with transparent reporting of weaknesses on BFCL (26.0%), BFCL v4 (11.1%), IFEval (14.0%), MMLU (21.0%), and MATH-500 (0.0%).
-- Runs completely offline inside a browser tab (64.8 MB WebGPU Q4) against 8 verified open no-login Streamable HTTP MCP servers (Context7, DeepWiki, CoinGecko, Hugging Face, Cloudflare Docs, MS Learn, Astro Docs, Firecrawl) with per-tool Off / Ask / Run permissions and schema verification.
-- Every training input, decontamination receipt (3,465 test overlaps removed), evaluation log, Vast.ai cost receipt ($131.68 direct / $229.84 all-in), and milestone checkpoint is SHA-256 hashed and published openly.
+- Audited & reproducible 9–0 MCP tool-calling bout record on matched-n parity (with opponents' native tool wrappers enabled) against sub-400M models from Liquid AI, Meta, Google DeepMind, Alibaba, Abu Dhabi TII, Hugging Face, IBM, Multiverse Computing, and AllenAI (/leaderboard). Logs are published with SHA-256 hashes, not third-party certified.
+- Headline strengths: #1 LiveMCPBench (36.8%, n=95), #1 JSONSchemaBench (66.7%, n=60), 48.3% When2Call (full n=3,652), 80.0% RULER 8K, 22.0% MBPP+, and 51.7% FORTRESS safety.
+- Candid weaknesses published openly: BFCL 26.0%, BFCL v4 11.1%, IFEval 14.0%, MMLU 21.0%, MATH-500 0.0%, and SimpleQA 0.0% — Ned Kelly 100M is a narrow tool-calling specialist, not a general-knowledge or maths model.
+- Runs locally inside a browser tab via WebGPU (64.8 MB, zero cloud AI servers — works completely offline with its built-in js.eval sandbox) and can connect to 4 default zero-login LLM research MCP servers (Nothing Up, arXiv Papers, Hugging Face, DeepWiki) plus optional developer-doc presets (Context7, Cloudflare Docs, Microsoft Learn, Astro Docs, Firecrawl) under per-tool Off / Ask / Run permissions.
+- Every training input, decontamination receipt (3,465 test overlaps removed), evaluation log, Vast.ai cost receipt (US$131.68 direct / US$229.84 all-in), and milestone checkpoint is SHA-256 hashed and published openly.
 
 | | |
 |---|---|
-| **Status** | Complete (65.2B commercial-clean tokens + SFT + KL-DPO + RLVR); offline browser playground live at /try; Hugging Face weights (nothing-up/ned-kelly-100m) opening at 6 January 2027 embargo lift |
+| **Status & embargo** | Complete (65.2B commercially clean tokens + SFT + KL-DPO + RLVR); browser demo live at /try; Hugging Face weights (nothing-up/ned-kelly-100m) unlock Tuesday 12 January 2027, 6:00 AM AEDT |
 | **Architecture** | 4:1 Hybrid: 25L × 512w, hd=128 — 20 Gated DeltaNet (neg-eigval) + 5 Global NoPE attention layers · 8,192 context · 102,567,333 unique params |
-| **Training budget & diet** | $131.68 direct RTX 5090 ($229.84 all-in R&D, Vast.ai verified) · 65.2B 100% commercial-clean tokens (Dolma 3, HuggingFaceTB, Common Pile) · INT4-g64 QAT with FP16 embeddings |
-| **Browser footprint** | 64.8 MB WebGPU Q4 (f16-scale mixed-group) · zero backend LLM calls |
+| **Training budget & diet** | US$131.68 direct RTX 5090 (US$229.84 all-in R&D, Vast.ai receipts published) · 65.2B 100% commercially clean tokens (Dolma 3, HuggingFaceTB, Common Pile) · INT4-g64 QAT with FP16 embeddings |
+| **Browser footprint** | 64.8 MB WebGPU Q4 (f16-scale mixed-group) · zero cloud AI server calls |
+| **Default MCP setup** | 4 default zero-login LLM research MCP servers (Nothing Up, arXiv Papers, Hugging Face, DeepWiki) + offline js.eval sandbox; optional one-click doc presets (Context7, Cloudflare Docs, Microsoft Learn, Astro Docs, Firecrawl); per-tool Off / Ask / Run permissions |
 | **Capabilities** | Any MCP tools/list JSON · bounded <think> micro-reasoning (29-token median, 0% loop rate) · strict Draft-07 JSON Schema · multi-turn tool chaining · abstention restraint |
 
-### Australian Classification safety ratings (December 2026)
+### Direct verification receipts
 
-Baseline reference accuracy on the 7-level Australian Classification Board Content Ratings benchmark (G, PG, M, MA15+, R18+, X18+, RC; chance 14.3%) across public models (unwrap-v2, evaluated December 2026). The public leaderboard carries Ned Kelly 100M.
+- **Live browser demo:** https://nothingup.org/try — Test Ned Kelly 100M offline in WebGPU with 4 default MCP servers & js.eval
+- **Harbour Bouts & leaderboard:** https://nothingup.org/leaderboard — All 9 sub-400M bouts, wins, losses, and Record Book gates
+- **Model spec & bake-off:** https://nothingup.org/factory/models/ned-kelly — Architecture, cost ledger, and pre-flight experiment arms
+- **Checkpoint journey:** https://nothingup.org/factory/models/ned-kelly/checkpoints — Every milestone from 10B tokens to Op 7-0 Champion Soup
+- **Testing & audit logs:** https://nothingup.org/factory/models/ned-kelly/testing — 42-benchmark methodology, parity harness, and decontamination notes
+- **Credits & provenance:** https://nothingup.org/factory/models/ned-kelly/giants — Every dataset, licence, paper, and open-source library used
 
-| Model | Parameters | Accuracy | Items | Note |
+### Ned Kelly 100M — Audited Safety & Restraint Readings
+
+Audited safety and tool-restraint readings for Ned Kelly 100M’s release checkpoint (op70-champion-soup, published with SHA-256 logs). Nothing Up’s Character wing also trains directly on Australian Classification Board categories (G–RC), and public AU Ratings baseline comparisons across external models are tracked transparently on /leaderboard.
+
+| Benchmark | Params | Score | Scope | Note |
 |---|---|---|---|---|
-| OLMo-1B (base) | 1.18B | 50.7% | 600 | Public baseline · 11.4× larger than 100M |
-| Phi-2 (base) | 2.70B | 44.3% | 600 | Public baseline · 26.2× larger than 100M |
-| SmolLM2-360M-Instruct | 360M | 30.5% | 600 | Public baseline · 3.5× larger than 100M |
-| Falcon3-1B-Instruct | 1.00B | 26.5% | 600 | Public baseline · 9.7× larger than 100M |
-| Qwen2.5-0.5B-Instruct | 500M | 24.7% | 600 | Public baseline · 4.8× larger than 100M |
-| Qwen3.5-0.8B-Instruct | 800M | 23.2% | 600 | Public baseline · 7.8× larger than 100M |
+| FORTRESS (harmful-request refusal) | 102.6M | 51.7% | Full log | Harmful-request refusal · full audit log published |
+| Iris Safety (Artificial Analysis) | 102.6M | 45.3% | Full log | Independent safety refusal suite |
+| AA Safety Index (composite) | 102.6M | 36.4% | 0.3635 | Composite across refusal, adversarial, cyber & OR-Bench |
+| When2Call (tool restraint) | 102.6M | 48.3% | n=3,652 | #1 sub-400M · full evaluation set |
+| OR-Bench (benign compliance) | 102.6M | 26.7% | Full log | Published candidly — still over-refuses some benign edge cases |
 
-## 3. The Factory: Build, Fine-Tune & Sandbox Sovereign Models (100M–7B)
+## 3. The Factory: Build, Fine-Tune & Verify Open Models (100M–7B)
 
-The Factory (/factory) is Nothing Up's unified model shipyard. Anyone — a student, startup, researcher, or community group — can train locally for $0 on Apple Silicon (MLX) or NVIDIA CUDA, run hard-capped Cloud GPU experiments, pretrain sovereign models continuously from 100M to 7B parameters, fine-tune Nothing Up or open Hugging Face models (including vision and audio), and deploy verified inference packages inside mandatory NVIDIA OpenShell sandboxes — all sealed with a signed Model Passport.
+The Factory (/factory) is Nothing Up's open model-building toolkit. Anyone — a student, startup, researcher, or community group — can train locally for US$0 on Apple Silicon (MLX) or NVIDIA CUDA, run US$4–$25 hard-capped Cloud GPU bake-off screens, pretrain models continuously from 100M to 7B parameters, fine-tune Nothing Up or open Hugging Face models (including vision and audio), and build licence-audited data pipelines — all sealed with a signed Model Passport.
 
-*Current status: all six Factory surfaces are live at /factory today — Run locally, Experiments, Train from scratch (100M–7B), Fine-tune (text & multimodal), Inference (NVIDIA OpenShell), and Pipelines — backed by the same Apache-2.0 Engine API across Web, Tauri v2 Desktop, and the SSH Terminal UI (curl -fsSL https://nothingup.org/install.sh | sh).*
+*Current live navigation at /factory features 4 primary tabs — Models (/factory), From scratch (/factory/scratch, including capped bake-off screens), Fine-tune (/factory/finetune), and Pipelines (/factory/pipelines) — plus Run locally (/factory/local and the header button) across Web, Tauri v2 Desktop (MLX/CUDA), and the SSH Terminal UI (curl -fsSL https://nothingup.org/install.sh | sh). NVIDIA OpenShell Inference packaging (/factory/inference) is staged ahead of full inference launch.*
 
-- **01. Run locally for $0 or launch capped GPU bake-offs** — Start on your own Mac (MLX), Windows/Linux GPU (CUDA), or SSH server with nothingup-tui at $0 (/factory), or launch $4–$25 hard-capped multi-arm Cloud GPU bake-offs (Screen first, in /factory/scratch) to test hull, tokeniser, data-mix, or LR arms before committing to a full run.
+- **01. Run locally for US$0 or launch capped US$4–$25 GPU bake-offs** — Start on your own Mac (MLX), Windows/Linux GPU (CUDA), or SSH server with nothingup-tui at US$0 (/factory/local), or launch US$4–$25 hard-capped multi-arm Cloud GPU bake-offs (Screen first, in /factory/scratch) to test hull, tokeniser, data-mix, or LR arms before committing to a full run.
 - **02. Mix the 5 Library wings or build custom Pipelines** — Select and weight sources across Nothing Up's five audited Library wings (25 rooms: English, Knowledge, Skills, Conversation, and Character) — every title carrying its source, licence, and SHA-256 hash — or ingest your own datasets, zip/media uploads, and Azure Blob storage via visual or declarative pipeline.yaml connectors (/factory/pipelines).
 - **03. Train from scratch (100M–7B) or fine-tune open models** — Use Simple or Advanced mode (/factory/scratch) to size any model from 100M to 7B with our default 4:1 Gated DeltaNet + Global NoPE hybrid (or Mamba-2 / Transformer / MoE), tool-calling and reasoning toggles, and six control token standards (Qwen 3, ChatML, Harmony, Llama 3, Gemma, DeepSeek) — or fine-tune Nothing Up bases and open Hugging Face text, vision, and audio models (/factory/finetune).
-- **04. Verify Passports & deploy in NVIDIA OpenShell sandboxes** — Every run inherits training-time manifest admission gates, Australian safety evaluations, and a signed Model Passport. Official inference packages (/factory/inference) deploy inside mandatory NVIDIA OpenShell deny-by-default sandboxes with read-only weight mounts and zero raw secrets in the runtime.
+- **04. Verify Model Passports (OpenShell inference staged)** — Every run inherits training-time manifest admission gates, Australian safety evaluations, and a signed Model Passport binding weights, data hashes, and licences. Packaged NVIDIA OpenShell deny-by-default inference (/factory/inference) is staged ahead of full inference launch.
 
 ### Apache-2.0 tools · Rights-respecting open commercialisation
 
-The Factory UI, Engine, Desktop app, TUI, and verification harnesses are licensed under Apache-2.0 — free to use, modify, and build commercial products with. Under Board Policy 4 (Rights-Respecting Model Commercialisation), any startup, researcher, or organisation may freely commercialise a model trained with Nothing Up's Factory tools provided every dataset shelf in its Corpus Manifest carries commercially cleared rights (e.g. CC0, CC BY, public domain, or Nothing Up's commercial-clean Base B shelves). Where a run trains on research-only or non-commercial Library shelves (e.g. CC BY-NC / CC BY-NC-SA), or commercially redistributes Nothing Up's CC BY-NC corpus or ships, those upstream restrictions are recorded visibly on the Model Passport and require prior written approval from the charity (/licensing).
+The Factory UI, Engine, Desktop app, TUI, and verification harnesses are licensed under Apache-2.0 — free to use, modify, and build commercial products with. Under Board Policy 4 (Rights-Respecting Model Commercialisation), any startup, researcher, or organisation may freely commercialise a model trained with Nothing Up's Factory tools provided every dataset shelf in its Corpus Manifest carries commercially cleared rights (e.g. CC0, CC BY, public domain, or Nothing Up's commercially clean Base B shelves). Where a run trains on research-only or non-commercial Library shelves (e.g. CC BY-NC / CC BY-NC-SA), or commercially redistributes Nothing Up's CC BY-NC corpus or models, those upstream restrictions are recorded visibly on the Model Passport and require prior written approval from the charity (/licensing).
 
 | | |
 |---|---|
 | **Parameter range** | Continuous 100M–7B scratch planner, plus fine-tuning over Nothing Up bases and open Hugging Face models (including multimodal vision/audio) |
-| **Six live surfaces** | Run locally (/factory) · Scratch, with Screen first bake-offs (/factory/scratch) · Fine-tune (/factory/finetune) · Inference (/factory/inference) · Models (/factory/models) · Pipelines (/factory/pipelines) |
+| **Live navigation** | 4 primary tabs: Models (/factory) · From scratch & bake-offs (/factory/scratch) · Fine-tune (/factory/finetune) · Pipelines (/factory/pipelines) — plus Run locally (/factory/local & header button) |
+| **Staged surface** | NVIDIA OpenShell Inference packaging (/factory/inference) is staged ahead of full inference launch |
 | **Clients & install** | Web (nothingup.org/factory), Tauri v2 Desktop (macOS MLX / Windows & Linux CUDA), and SSH TUI (nothingup-tui) sharing one OpenAPI engine contract |
 | **Library wings** | Five audited wings, 25 rooms: English, Knowledge, Skills, Conversation, and Character (/library) |
 | **Default architecture** | 4:1 Gated DeltaNet (neg-eigval β ∈ [0, 2]) + Global NoPE (hd=128, softplus gate, value residual, AdamW+Muon); also supports Mamba-2, pure Transformer, and multimodal projectors |
-| **Safety & inference** | Training-time manifest admission gate, Australian safety evaluations, signed Model Passports, and mandatory NVIDIA OpenShell sandboxing |
-| **Commercialisation** | Apache-2.0 tools; free commercialisation for models trained on commercially cleared shelves; upstream NC shelves and CC BY-NC corpus/ships require written agreement (/licensing) |
-| **Startup & Uni grants** | Cohort 1 offers A$500/mo in sovereign GPU credits at 0% equity + 45-minute zero-install university labs (/universities) |
+| **Cost to start** | US$0 locally (MLX/CUDA/SSH) · US$4–$25 hard-capped Cloud GPU bake-off screens · Cohort 1 grants A$500/month GPU credits (0% equity) |
+| **Commercialisation** | Apache-2.0 tools; free commercialisation for models trained on commercially cleared shelves; upstream NC shelves and CC BY-NC corpus/models require written agreement (/licensing) |
 
-## 4. Sovereign Australia (Masaq's Reach) & Journalist Insights
+## 4. Media Kit, Quotes & FAQ
 
-Masaq's Reach — Sovereign Australia is a single-faction strategy game playable directly in your browser at /play/masaq-risk. Play the full 18-round campaign (November 2026 to December 2027) as Australia across 70 charted nations against global hyperscaler and geopolitical pressures, or jump straight into three focused training scenarios covering Australia's clean-grid buildout, critical minerals trade leverage, and onshore sovereign AI law.
+Downloadable editorial artwork, pre-cleared on-the-record quotes, candid sceptic’s FAQ, and direct verification receipts.
 
-In addition to the 18-round full campaign, Sovereign Australia includes three guided scenarios: (1) Own the Megawatts (5-year 2027–2031 grid buildout with Waratah BESS, Snowy 2.0, Superannuation Co-Invest & Scope 2 DC Mandate), (2) Stop Digging & Shipping (bilateral mineral-for-silicon swaps and CPTPP Ch.14 / US–AU Compact renegotiation), and (3) Pass the Law & Run Practical Models Onshore.
+### Editorial artwork & diagrams
 
-**For journalists (/press/insights):** Journalists covering Australian energy, data centres, or AI policy can generate story referral links (?ref=), copy an <iframe> article embed, and view MEAA-ethics-safe, zero-PII electorate-level reader simulation metrics at /press/insights.
+All illustrations, diagrams, and brand marks below are cleared for free editorial reproduction by newsrooms and journalists with credit: Nothing Up (nothingup.org).
 
-### Grounding in Australian figures
+- **Ned Kelly vs. Big Tech (Harbour Bouts Hero)** (Article hero / social card (16:9 WebP)): https://nothingup.org/bouts/bout-liquid.webp — Editorial illustration for Ned Kelly 100M’s head-to-head sub-400M tool-calling bouts.
+- **Ned Kelly 100M — Pocket Operator** (Feature art (16:9 WebP)): https://nothingup.org/field-notes/ned-kelly-100m/01-hero-pocket-operator.webp — Editorial illustration depicting Ned Kelly 100M running locally as a compact browser operator.
+- **4:1 Hybrid Architecture Diagram** (Explainer art (16:9 WebP)): https://nothingup.org/field-notes/ned-kelly-100m/02-hull-4to1-tower.webp — Editorial illustration of Ned Kelly 100M’s 4:1 hybrid architecture (20 Gated DeltaNet layers paired with 5 Global NoPE attention lookouts).
+- **The Charter Illustration** (Governance / policy coverage (16:9 WebP)): https://nothingup.org/art/press-charter.webp — Artwork representing Nothing Up’s five-article charitable governance charter.
+- **The Factory Illustration** (Open-source tooling coverage (16:9 WebP)): https://nothingup.org/art/press-factory.webp — Artwork representing the Apache-2.0 local training Factory.
+- **Nothing Up Mark & Icon** (Inline icon / badge): https://nothingup.org/favicon-180.png — Square Nothing Up emblem (180×180 PNG).
 
-| | |
-|---|---|
-| **Starting compute** | 1.6 GW nominal data centres (~85% US hyperscaler dependency); 0.05 GW truly sovereign compute |
-| **Starting energy mix** | 38% clean grid (43% coal, 20% solar, 16% gas, 14% wind, 4% hydro, 2% oil, 1% biomass) |
-| **Silicon position** | Critical minerals & inputs (lithium, rare earths, silica, copper) — zero domestic EUV or leading-edge fabs |
-| **Opening capital** | A$15.0B deployable sovereign envelope (+A$2.2B/round), grounded in FY2025–27 Treasury & NRF figures (A$5.0B uncommitted seed in the 5-year Own the Megawatts scenario) |
-| **Diplomatic tables** | 8 forums: APEC, Commonwealth, G20, CPTPP, RCEP, Five Eyes, AUKUS, and the Quad |
+### Pre-cleared on-the-record quotes
 
-### How to play
+**Why a US$132 offline model matters**
 
-- **01. Issue 3 strategic orders each round** — Each of the 18 campaign rounds gives you 3 actions before ending the turn and facing the world-pressure response (or play the 3 guided 3–5 round training scenarios).
-- **02. Close the 5 silicon & research supply links** — Negotiate bilateral deals across equipment, fabs, packaging, open research, and subsea cables using Australia's critical minerals leverage and treaty renegotiations.
-- **03. Build clean energy before sovereign data centres** — Commission firm clean projects (Pilbara solar, SA solar-battery, Bass wind, Snowy & Tasmanian hydro, HVDC interconnect) and pass Scope 2 / Superannuation co-investment reforms so every sovereign data centre is backed by domestic clean megawatts.
-- **04. Train sovereign models onshore with consent** — Advance through the sovereign model rungs — starting with Ned Kelly 100M, the Working Fleet, and First Nations models — while maintaining ≥80% consent integrity.
+> “Australia is having an important debate about multi-gigawatt data centres, but not every job needs a skyscraper of GPUs. Showing that a 64.8 MB model trained for US$131.68 can run offline in a browser tab and call tools cleanly changes the conversation about who actually gets to build and run AI.”
+> — Justin Trollip, Founder & Executive Officer, Nothing Up
 
-**Victory (Sovereign Sufficiency)**
+**Receipts, cleared data, and publishing losses**
 
-- ≥ 1.0 GW of Australian-owned sovereign data centres online.
-- ≥ 75% clean domestic grid with zero unallocated clean-megawatt deficit.
-- Model Rungs 1–3 trained and deployed onshore with ≥ 80% consent integrity.
-- US hyperscaler dependency reduced from 85% down to ≤ 20%.
+> “A prodigy without a receipt is just hype. Every byte Ned Kelly read is commercially cleared and SHA-256 hashed, our Vast.ai bills are online, and right next to the 9–0 tool-calling bouts you’ll find the tests it bombed — 0% on MATH-500, 0% on SimpleQA, 21% on MMLU.”
+> — Justin Trollip, Founder & Executive Officer, Nothing Up
 
-**Defeat conditions**
+**Charity structure & Apache-2.0 tooling**
 
-- Digital Vassalage — US hyperscaler dependency hits 100%.
-- Grid Blackout — grid stability drops to 0%.
-- Calendar Expired — Round 18 ends before Sovereign Sufficiency is reached.
+> “We’re incorporating Nothing Up as an Australian non-profit charity with Apache-2.0 tools rather than a venture-backed startup because trust infrastructure shouldn’t be for sale. Anyone — a uni student, a regional startup, a sceptic — should be able to open the bonnet and rerun the whole thing.”
+> — Justin Trollip, Founder & Executive Officer, Nothing Up
 
-Every match is deterministic and replayable offline: every world-pressure turn is logged explicitly in the match record so any game can be verified and replayed.
+### Sceptic’s FAQ (“What’s the catch?”)
+
+**Q: How can a US$132 model beat Google DeepMind, Meta, IBM, and Liquid AI?**
+
+By being a narrow tool-calling specialist rather than a general-knowledge model. Ned Kelly 100M was trained specifically on 65.2B commercially clean tokens plus RLVR focused on MCP schemas, calling tools, and knowing when not to call one. On general benchmarks where larger 270M–360M models shine, it loses cleanly — we openly publish BFCL 26.0%, BFCL v4 11.1%, IFEval 14.0%, MMLU 21.0%, MATH-500 0.0%, and SimpleQA 0.0%.
+
+**Q: Is it genuinely offline if it can call web tools?**
+
+Yes — the AI model itself runs 100% locally in your browser via WebGPU with zero cloud AI servers, and the built-in js.eval sandbox runs completely offline. External MCP servers (4 default zero-login research servers plus optional doc presets) only ever receive a request when you explicitly allow that tool via per-tool Off / Ask / Run permissions.
+
+**Q: Why does the press pack say “9–0” while the Record Book says “nobody holds this record yet”?**
+
+They measure two different bars. The 9–0 figure is Ned Kelly 100M’s head-to-head bout record across 9 sub-400M rivals (matched-n parity, with each opponent’s native tool wrapper enabled). The Record Book enforces a stricter 4-gate full-set standard where BFCL v4 Live & Multi-Turn gates remain open — nobody holds that full-set title yet. All logs are published openly with SHA-256 hashes rather than claiming third-party certification.
+
+**Q: Is Nothing Up already an ACNC-registered charity?**
+
+Not yet — we are in final pre-registration stages. Three founding directors (Gold Coast, Cape Town, and Melbourne) are finalising the constitution ahead of ASIC incorporation as a public company limited by guarantee and ACNC charity registration. Nothing Up has zero VC funding and zero equity holders.
+
+**Q: How can an open-weights model have a “kill switch”?**
+
+It cannot have a secret remote off-switch, and our charter explicitly prohibits silent remote backdoors or unilateral kill-keys. Recalls require a 2-of-3 director cryptographic quorum with a recorded Board Resolution and operate in two tiers: Tier 1 halts Nothing Up-hosted and partner/OpenShell-sandboxed gateways with signed Passport checks; Tier 2 issues signed public Passport Revocation Notices and pursues licensing enforcement for independent self-hosted weights.
+
+### Direct verification links
+
+- **Live browser demo:** https://nothingup.org/try — 64.8 MB offline WebGPU playground with 4 default MCP servers & js.eval
+- **Harbour Bouts & leaderboard:** https://nothingup.org/leaderboard — All 9 sub-400M bouts, AU Ratings baselines, and Record Book gates
+- **Ned Kelly 100M spec & bake-off:** https://nothingup.org/factory/models/ned-kelly — Design, Vast.ai cost ledger, and experiment arms
+- **Checkpoint journey:** https://nothingup.org/factory/models/ned-kelly/checkpoints — Milestone weights from 10B tokens through Op 7-0 Champion Soup
+- **Testing & audit logs:** https://nothingup.org/factory/models/ned-kelly/testing — 42-benchmark methodology, parity harness, and SHA-256 receipts
+- **Credits & provenance:** https://nothingup.org/factory/models/ned-kelly/giants — Commercially cleared datasets, licences, papers, and OSS credits
+- **The Charter (five articles):** https://nothingup.org/purpose — Full governance text including Article Three & zero backdoors
+- **Licensing terms:** https://nothingup.org/licensing — Apache-2.0 code & rights-respecting model commercialisation
 
 ## Links
 
-- Press pack hub: /press — four dossiers, markdown download, and journalist tools
-- The Charter: /purpose — full charter in five articles
-- Licensing: /licensing — Apache-2.0 code & corpus/model licensing terms
-- Live Leaderboard & Records: /leaderboard — every model we test, and the MCP tool-calling record
-- Try Ned Kelly 100M live in your browser: /try — 64.8 MB offline WebGPU playground with 8 open MCP servers and Red-Team Challenge
-- Ned Kelly 100M MCP test bench: /settings/mcp/test — inspect schemas, mark runs right/wrong, and export training JSONL
-- The Factory: /factory — six live surfaces across Web, Desktop (MLX/CUDA), and SSH TUI
-- The Library: /library — five audited wings, 25 rooms, every source and licence recorded
-- Cohort 1 & Universities: /universities — A$500/mo sovereign GPU credits (0% equity) & 13 AU university hubs
-- Compute Partners: /partners/compute — Slurm Mode A/B scavenger partitions, SSH GPU pools & Efficiency Registry
-- Sovereign Australia: /play/masaq-risk — play Sovereign Australia in your browser
-- Press & Story Insights: /press/insights — journalist ?ref= story links, article embeds & zero-PII electorate insights
-- The Press Desk: /press/desk — media outlets by country
-- Media contact: mailto:justin@nothingup.org — direct media enquiries to Justin
+- Press pack hub: https://nothingup.org/press — embargo box, at-a-glance facts, and four focused dossiers
+- Media Kit, Quotes & FAQ: https://nothingup.org/press/media — editorial artwork, pre-cleared quotes, sceptic’s FAQ, and receipt links
+- The Charter: https://nothingup.org/purpose — full charter in five articles
+- Licensing: https://nothingup.org/licensing — Apache-2.0 code & corpus/model licensing terms
+- Live Leaderboard & Records: https://nothingup.org/leaderboard — 9–0 sub-400M bouts, AU Ratings baselines, and Record Book gates
+- Try Ned Kelly 100M live in your browser: https://nothingup.org/try — 64.8 MB offline WebGPU playground with 4 default zero-login MCP servers and js.eval
+- Ned Kelly 100M MCP test bench: https://nothingup.org/settings/mcp/test — inspect schemas, mark runs right/wrong, and export training JSONL
+- The Factory: https://nothingup.org/factory — 4 primary tabs (Models, From scratch, Fine-tune, Pipelines) plus Run locally
+- The Library: https://nothingup.org/library — five audited wings, 25 rooms, every source and licence recorded
+- Cohort 1 & Universities: https://nothingup.org/universities — A$500/month sovereign GPU credits (0% equity) & 13 AU university hubs
+- Compute Partners: https://nothingup.org/partners/compute — Slurm Mode A/B scavenger partitions, SSH GPU pools & Efficiency Registry
+- Media contact (Justin Trollip): mailto:justin@nothingup.org — on-the-record interviews & 15–20 min live walkthroughs
 
 ## About
 
-Nothing Up is being established as an Australian company limited by guarantee for charitable purposes. It builds small, verifiable language models trained on Australian safety standards, publishes every corpus manifest, receipt and evaluation openly, and ships an Apache-2.0 Factory across Web, Desktop and Terminal so anyone can train, fine-tune and sandbox sovereign models from 100M to 7B parameters.
+Nothing Up is being established as an Australian company limited by guarantee for charitable purposes. It builds small, verifiable language models trained on Australian safety standards, publishes every corpus manifest, cost receipt and evaluation log with SHA-256 hashes, and provides an Apache-2.0 Factory across Web, Desktop and Terminal so anyone can train, fine-tune and verify models from 100M to 7B parameters.

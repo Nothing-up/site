@@ -1,9 +1,11 @@
 ---
-// The Press Pack hub (/press, v2.1): four cards opening four focused dossiers.
+// The Press Pack hub (/press, v2.4): embargo box, at-a-glance metrics, and four cards opening four focused dossiers.
 import Layout from '../layouts/Layout.astro';
 import { PACK } from '../lib/pressPack';
 import { artSrc } from '../scripts/views/helpers';
 import '@/styles/press.css';
+
+const em = PACK.embargo;
 ---
 
 <Layout
@@ -16,16 +18,42 @@ import '@/styles/press.css';
     <div class="section active" id="press">
       <h1>
         The Press Pack{' '}
-        <span class="q">charter &amp; safety, docked models, the 100M–7B Factory, and Sovereign Australia</span>
+        <span class="q">charter &amp; safety, Ned Kelly 100M, the open Factory, and media kit &amp; FAQ</span>
       </h1>
 
       <div class="presshub">
         <div class="presshub-lead">
           <p class="presshub-summary">{PACK.summary}</p>
           <span class="presshub-meta">
-            Press pack v{PACK.version} · built {PACK.built} · <a href="/press/press-pack.md">download full pack (.md)</a> · <a href="/press/insights">story insights &amp; embeds →</a> · <a href="/press/desk">press desk →</a> · <a href={`mailto:${PACK.contact_email}`}>{PACK.contact_email}</a>
+            Press pack v{PACK.version} · updated {PACK.built} ·{' '}
+            <a href="/press/press-pack.md" download="nothing-up-press-pack.md">download full pack (.md)</a> ·{' '}
+            <a href="/press/media">media kit, quotes &amp; FAQ →</a> ·{' '}
+            <a href={`mailto:${PACK.contact_email}`}>{PACK.contact_email}</a>
           </span>
         </div>
+
+        <section class="press-embargo" aria-label="Embargo and interview contact">
+          <div class="press-embargo-head">
+            <span class="press-embargo-kicker">Embargo &amp; Release Schedule</span>
+            <strong class="press-embargo-date">{em.date_aedt}</strong>
+            <span class="press-embargo-utc">({em.date_utc})</span>
+          </div>
+          <p class="press-embargo-note">{em.status_note}</p>
+          <p class="press-embargo-contact">
+            <strong>Interviews &amp; walkthroughs:</strong> {em.interview_note}{' '}
+            <a href={`mailto:${PACK.contact_email}`}>{PACK.contact_email}</a>
+          </p>
+        </section>
+
+        <section class="press-glance" aria-label="At a glance">
+          {PACK.at_a_glance.map((item) => (
+            <div class="press-glance-card">
+              <span class="press-glance-value">{item.value}</span>
+              <span class="press-glance-label">{item.label}</span>
+              <span class="press-glance-detail">{item.detail}</span>
+            </div>
+          ))}
+        </section>
 
         <div class="presscards" role="group" aria-label="Press pack sections">
           {PACK.cards.map((c) => (
@@ -33,7 +61,7 @@ import '@/styles/press.css';
               <div class="presscard-plate">
                 <img
                   class="presscard-art"
-                  src={artSrc(`press-${c.slug}`)}
+                  src={c.image ?? artSrc(`press-${c.slug}`)}
                   alt=""
                   width="1024"
                   height="576"

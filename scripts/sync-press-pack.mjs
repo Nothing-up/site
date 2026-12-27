@@ -11,6 +11,14 @@ import { resolve } from 'node:path';
 const ROOT = resolve(import.meta.dirname, '..');
 const JSON_PATH = resolve(ROOT, 'src/data/press-pack.json');
 const MD_PATH = resolve(ROOT, 'public/press/press-pack.md');
+const SITE_ORIGIN = 'https://nothingup.org';
+
+/** Turn site-relative `/...` links into full `https://nothingup.org/...` URLs; keep mailto/absolute URLs intact. */
+function fullUrl(href) {
+  if (!href) return href;
+  if (href.startsWith('mailto:') || href.startsWith('http://') || href.startsWith('https://')) return href;
+  return href.startsWith('/') ? `${SITE_ORIGIN}${href}` : `${SITE_ORIGIN}/${href}`;
+}
 
 export function renderPressPackMarkdown(pack) {
   const lines = [];
@@ -28,7 +36,7 @@ export function renderPressPackMarkdown(pack) {
   push(
     `# ${pack.title} — Nothing Up`,
     '',
-    `Version ${pack.version}  ·  Built ${pack.built}  ·  Media contact: ${pack.contact_email}`,
+    `Version ${pack.version}  ·  Updated ${pack.built}  ·  Media contact: Justin Trollip (${pack.contact_email})`,
     '',
     `**${pack.subject}**`,
     '',
@@ -36,7 +44,30 @@ export function renderPressPackMarkdown(pack) {
     '',
   );
 
-  // 1. Charter, Safety & Ecosystem
+  // Embargo & release details
+  const em = pack.embargo;
+  if (em) {
+    push(
+      '## Embargo & Interview Contact',
+      '',
+      `- **Embargo lifts:** ${em.date_aedt} (${em.date_utc})`,
+      `- **Hugging Face weights:** \`${em.hf_repo}\``,
+      `- **What is live now:** ${em.status_note}`,
+      `- **Interviews & walkthroughs:** ${em.interview_note}`,
+      '',
+    );
+  }
+
+  // At a glance
+  if (Array.isArray(pack.at_a_glance) && pack.at_a_glance.length) {
+    push('## At a Glance', '', '| Metric | What it means | Detail |', '|---|---|---|');
+    for (const g of pack.at_a_glance) {
+      push(`| **${g.value}** | ${g.label} | ${g.detail} |`);
+    }
+    push('');
+  }
+
+  // 1. Charter, Safety & Governance
   const ch = pack.charter;
   push(`## 1. ${ch.title}`, '', ch.overview, '', '### The Charter (Five Articles)', '');
   for (const a of ch.articles) {
@@ -48,12 +79,12 @@ export function renderPressPackMarkdown(pack) {
   }
   push('', '### Ecosystem programs', '');
   for (const p of ch.programs) {
-    push(`- **${p.name} (${p.href})** — ${p.summary}`);
+    push(`- **${p.name}** (${fullUrl(p.href)}) — ${p.summary}`);
   }
   push('', `### ${ch.people.heading}`, '', ch.people.body, '', `${ch.people.media_note} ${ch.people.email}`, '');
   factTable(ch.facts);
 
-  // 2. The Fleet: Ned Kelly 100M
+  // 2. Flagship Model: Ned Kelly 100M
   const md = pack.models;
   push(`## 2. ${md.title}`, '', md.intro, '');
   for (const ship of md.ships) {
@@ -71,8 +102,15 @@ export function renderPressPackMarkdown(pack) {
     push('');
     factTable(ship.specs);
   }
-  push('### Australian Classification safety ratings (December 2026)', '', md.safety_intro, '');
-  push('| Model | Parameters | Accuracy | Items | Note |', '|---|---|---|---|---|');
+  if (Array.isArray(md.receipt_links) && md.receipt_links.length) {
+    push('### Direct verification receipts', '');
+    for (const r of md.receipt_links) {
+      push(`- **${r.label}:** ${fullUrl(r.href)}${r.note ? ` — ${r.note}` : ''}`);
+    }
+    push('');
+  }
+  push('### Ned Kelly 100M — Audited Safety & Restraint Readings', '', md.safety_intro, '');
+  push('| Benchmark | Params | Score | Scope | Note |', '|---|---|---|---|---|');
   for (const row of md.safety_comparison) {
     push(`| ${row.model} | ${row.params} | ${row.score} | ${row.items} | ${row.note} |`);
   }
@@ -87,35 +125,35 @@ export function renderPressPackMarkdown(pack) {
   push('', `### ${fac.licensing.heading}`, '', fac.licensing.body, '');
   factTable(fac.facts);
 
-  // 4. Sovereign Australia
-  const rk = pack.risk_australia;
-  push(
-    `## 4. ${rk.title}`,
-    '',
-    rk.overview,
-    '',
-    rk.scenarios_note,
-    '',
-    `**For journalists (${rk.insights_href}):** ${rk.insights_note}`,
-    '',
-    '### Grounding in Australian figures',
-    '',
-  );
-  factTable(rk.grounding);
-  push('### How to play', '');
-  for (const s of rk.how_to_play) {
-    push(`- **${s.step}. ${s.title}** — ${s.detail}`);
+  // 4. Media Kit, Quotes & FAQ
+  const mk = pack.media_kit;
+  if (mk) {
+    push(`## 4. ${mk.title}`, '', mk.subtitle, '', '### Editorial artwork & diagrams', '', mk.editorial_licence, '');
+    for (const asset of mk.assets) {
+      push(`- **${asset.title}** (${asset.usage}): ${fullUrl(asset.href)} — ${asset.caption}`);
+    }
+    push('', '### Pre-cleared on-the-record quotes', '');
+    for (const q of mk.quotes) {
+      push(`**${q.topic}**`, '', `> “${q.text}”`, `> — ${q.attribution}`, '');
+    }
+    push('### Sceptic’s FAQ (“What’s the catch?”)', '');
+    for (const item of mk.faq) {
+      push(`**Q: ${item.q}**`, '', item.a, '');
+    }
+    if (Array.isArray(mk.verification_links) && mk.verification_links.length) {
+      push('### Direct verification links', '');
+      for (const v of mk.verification_links) {
+        push(`- **${v.label}:** ${fullUrl(v.href)}${v.note ? ` — ${v.note}` : ''}`);
+      }
+      push('');
+    }
   }
-  push('', '**Victory (Sovereign Sufficiency)**', '');
-  for (const v of rk.victory) push(`- ${v}`);
-  push('', '**Defeat conditions**', '');
-  for (const d of rk.defeat) push(`- ${d}`);
-  push('', rk.replay_note, '');
 
   // Links & About
   push('## Links', '');
   for (const link of pack.links) {
-    push(`- ${link.label}: ${link.href}${link.note ? ` — ${link.note}` : ''}`);
+    const dest = fullUrl(link.href);
+    push(`- ${link.label}: ${dest}${link.note ? ` — ${link.note}` : ''}`);
   }
   push('', '## About', '', pack.boilerplate, '');
 

@@ -1,30 +1,112 @@
 ---
-// Press pack 04: Sovereign Australia (Masaq's Reach) & Journalist Insights (/press/risk-australia)
+// Sovereign Australia (Masaq's Reach) — unlisted WIP page kept alive for legacy /new-here links.
 import Layout from '../../layouts/Layout.astro';
-import { PACK } from '../../lib/pressPack';
 import '@/styles/press.css';
 
-const rk = PACK.risk_australia;
+const rk = {
+  title: "Sovereign Australia (Masaq's Reach) & Journalist Insights",
+  subtitle:
+    'A browser-playable geopolitical strategy game and 5-year sovereign grid simulator grounded in real Australian compute, energy and treaty figures.',
+  href: '/play/masaq-risk',
+  insights_href: '/press/insights',
+  insights_note:
+    'Story referral links (?ref=), an <iframe> article embed, and zero-PII electorate-level reader simulation metrics remain available at /press/insights.',
+  overview:
+    "Masaq's Reach — Sovereign Australia is a single-faction strategy game playable directly in your browser at /play/masaq-risk. Play the full 18-round campaign (November 2026 to December 2027) as Australia across 70 charted nations against global hyperscaler and geopolitical pressures, or jump straight into three focused training scenarios covering Australia's clean-grid buildout, critical minerals trade leverage, and onshore sovereign AI law.",
+  scenarios_note:
+    "In addition to the 18-round full campaign, Sovereign Australia includes three guided scenarios: (1) Own the Megawatts (5-year 2027–2031 grid buildout with Waratah BESS, Snowy 2.0, Superannuation Co-Invest & Scope 2 DC Mandate), (2) Stop Digging & Shipping (bilateral mineral-for-silicon swaps and CPTPP Ch.14 / US–AU Compact renegotiation), and (3) Pass the Law & Run Practical Models Onshore.",
+  grounding: [
+    {
+      k: 'Starting compute',
+      v: '1.6 GW nominal data centres (~85% US hyperscaler dependency); 0.05 GW truly sovereign compute',
+    },
+    {
+      k: 'Starting energy mix',
+      v: '38% clean grid (43% coal, 20% solar, 16% gas, 14% wind, 4% hydro, 2% oil, 1% biomass)',
+    },
+    {
+      k: 'Silicon position',
+      v: 'Critical minerals & inputs (lithium, rare earths, silica, copper) — zero domestic EUV or leading-edge fabs',
+    },
+    {
+      k: 'Opening capital',
+      v: 'A$15.0B deployable sovereign envelope (+A$2.2B/round), grounded in FY2025–27 Treasury & NRF figures (A$5.0B uncommitted seed in the 5-year Own the Megawatts scenario)',
+    },
+    {
+      k: 'Diplomatic tables',
+      v: '8 forums: APEC, Commonwealth, G20, CPTPP, RCEP, Five Eyes, AUKUS, and the Quad',
+    },
+  ],
+  how_to_play: [
+    {
+      step: '01',
+      title: 'Issue 3 strategic orders each round',
+      detail:
+        'Each of the 18 campaign rounds gives you 3 actions before ending the turn and facing the world-pressure response (or play the 3 guided 3–5 round training scenarios).',
+    },
+    {
+      step: '02',
+      title: 'Close the 5 silicon & research supply links',
+      detail:
+        "Negotiate bilateral deals across equipment, fabs, packaging, open research, and subsea cables using Australia's critical minerals leverage and treaty renegotiations.",
+    },
+    {
+      step: '03',
+      title: 'Build clean energy before sovereign data centres',
+      detail:
+        'Commission firm clean projects (Pilbara solar, SA solar-battery, Bass wind, Snowy & Tasmanian hydro, HVDC interconnect) and pass Scope 2 / Superannuation co-investment reforms so every sovereign data centre is backed by domestic clean megawatts.',
+    },
+    {
+      step: '04',
+      title: 'Train sovereign models onshore with consent',
+      detail:
+        'Advance through the sovereign model rungs — starting with Ned Kelly 100M, the Working Fleet, and First Nations models — while maintaining ≥80% consent integrity.',
+    },
+  ],
+  victory: [
+    '≥ 1.0 GW of Australian-owned sovereign data centres online.',
+    '≥ 75% clean domestic grid with zero unallocated clean-megawatt deficit.',
+    'Model Rungs 1–3 trained and deployed onshore with ≥ 80% consent integrity.',
+    'US hyperscaler dependency reduced from 85% down to ≤ 20%.',
+  ],
+  defeat: [
+    'Digital Vassalage — US hyperscaler dependency hits 100%.',
+    'Grid Blackout — grid stability drops to 0%.',
+    'Calendar Expired — Round 18 ends before Sovereign Sufficiency is reached.',
+  ],
+  replay_note:
+    'Every match is deterministic and replayable offline: every world-pressure turn is logged explicitly in the match record so any game can be verified and replayed.',
+};
 ---
 
 <Layout
   carved
-  title="Sovereign Australia & Journalist Insights — Press Pack — Nothing Up"
+  title="Sovereign Australia — Work in Progress — Nothing Up"
   description={rk.subtitle}
   image="/art/press-risk-australia.webp"
 >
+  <meta slot="head" name="robots" content="noindex, nofollow" />
   <main id="main-content">
     <div class="section active" id="press">
       <h1>
-        The Press Pack{' '}
-        <span class="q">Sovereign Australia &amp; journalist insights</span>
+        Sovereign Australia{' '}
+        <span class="q">work in progress · unlisted preview</span>
       </h1>
 
       <article class="press">
-        <a class="pressback" href="/press">← All press pack dossiers</a>
+        <a class="pressback" href="/press">← Back to Press pack hub</a>
+
+        <div class="presscallout">
+          <h3>Work in progress — not part of the active Press Pack</h3>
+          <p>
+            This page is kept online as an unlisted preview while Sovereign Australia is refined. For current
+            journalist materials, embargo details, quotes, and verification receipts, visit the{' '}
+            <a href="/press">Press Pack hub</a> or <a href="/press/media">Media Kit, Quotes &amp; FAQ</a>.
+          </p>
+        </div>
 
         <div class="presshead">
-          <p class="presskicker">04 · Interactive &amp; Story Kit · Press pack v{PACK.version}</p>
+          <p class="presskicker">Unlisted preview · Interactive simulation</p>
           <h2 class="pagetitle">{rk.title}</h2>
           <p class="presssubject">{rk.subtitle}</p>
         </div>
@@ -34,7 +116,7 @@ const rk = PACK.risk_australia;
         <a class="presscta" href={rk.href}>Play Sovereign Australia now →</a>
 
         <div class="presscallout">
-          <h3>For journalists: story referral links, embeds &amp; zero-PII electorate insights</h3>
+          <h3>Story referral links, embeds &amp; zero-PII electorate insights</h3>
           <p>{rk.insights_note}</p>
           <p><a href={rk.insights_href}>Open Press &amp; Story Insights →</a></p>
         </div>
@@ -89,7 +171,7 @@ const rk = PACK.risk_australia;
         </section>
 
         <nav class="presspager" aria-label="Press pack navigation">
-          <a href="/press/factory">← The Factory</a>
+          <a href="/press/media">← Media Kit, Quotes &amp; FAQ</a>
           <a href="/press">Back to Press pack hub →</a>
         </nav>
       </article>

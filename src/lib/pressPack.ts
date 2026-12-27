@@ -5,6 +5,20 @@ export interface Fact {
   v: string;
 }
 
+export interface EmbargoInfo {
+  date_aedt: string;
+  date_utc: string;
+  hf_repo: string;
+  status_note: string;
+  interview_note: string;
+}
+
+export interface GlanceItem {
+  value: string;
+  label: string;
+  detail: string;
+}
+
 export interface PressCard {
   key: string;
   slug: string;
@@ -13,6 +27,7 @@ export interface PressCard {
   title: string;
   summary: string;
   tag: string;
+  image?: string;
 }
 
 export interface ShipSummary {
@@ -48,6 +63,32 @@ export interface ProgramItem {
   summary: string;
 }
 
+export interface LinkItem {
+  label: string;
+  href: string;
+  note?: string;
+}
+
+export interface MediaAsset {
+  title: string;
+  href: string;
+  filename: string;
+  caption: string;
+  usage: string;
+  fit?: 'cover' | 'contain';
+}
+
+export interface MediaQuote {
+  topic: string;
+  text: string;
+  attribution: string;
+}
+
+export interface FaqItem {
+  q: string;
+  a: string;
+}
+
 export interface PressPack {
   title: string;
   version: string;
@@ -56,6 +97,8 @@ export interface PressPack {
   subject: string;
   summary: string;
   boilerplate: string;
+  embargo: EmbargoInfo;
+  at_a_glance: GlanceItem[];
   cards: PressCard[];
   charter: {
     title: string;
@@ -73,6 +116,7 @@ export interface PressPack {
     subtitle: string;
     intro: string;
     ships: ShipSummary[];
+    receipt_links: LinkItem[];
     safety_intro: string;
     safety_comparison: SafetyComparisonRow[];
   };
@@ -86,21 +130,16 @@ export interface PressPack {
     licensing: { heading: string; body: string };
     facts: Fact[];
   };
-  risk_australia: {
+  media_kit: {
     title: string;
     subtitle: string;
-    href: string;
-    insights_href: string;
-    insights_note: string;
-    overview: string;
-    scenarios_note: string;
-    grounding: Fact[];
-    how_to_play: StepItem[];
-    victory: string[];
-    defeat: string[];
-    replay_note: string;
+    editorial_licence: string;
+    assets: MediaAsset[];
+    quotes: MediaQuote[];
+    faq: FaqItem[];
+    verification_links: LinkItem[];
   };
-  links: Array<{ label: string; href: string; note?: string }>;
+  links: LinkItem[];
 }
 
 export const PACK = packData as unknown as PressPack;

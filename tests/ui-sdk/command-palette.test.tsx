@@ -42,8 +42,7 @@ describe('CommandPalette destinations', () => {
       '/purpose#charter',
       '/new-here',
       '/press',
-      '/press/desk',
-      '/press/insights',
+      '/press/media',
       '/factory',
       '/library',
       '/library/sources',
@@ -107,6 +106,9 @@ describe('CommandPalette destinations', () => {
     expect(hrefs.has('/muse')).toBe(false);
     expect(hrefs.has('/writings')).toBe(false);
     expect(hrefs.has('/library/lab')).toBe(false);
+    expect(hrefs.has('/press/desk')).toBe(false);
+    expect(hrefs.has('/press/insights')).toBe(false);
+    expect(hrefs.has('/press/media')).toBe(true);
   });
 
   it('hides searchOnly destinations on an empty query and surfaces them when searched', () => {

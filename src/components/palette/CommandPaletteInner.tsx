@@ -300,8 +300,6 @@ export const DESTINATIONS: Dest[] = [
     keywords: `${c.key} ${c.kicker} ${c.tag} press pack dossier`,
     key: c.key,
   })),
-  { group: 'Press', label: 'The press desk', href: '/press/desk', note: 'every outlet the launch can reach, by country, with the state of each contact', keywords: 'press desk media outlets contacts email x launch campaign journalists pr' },
-  { group: 'Press', label: 'Press & Story Insights', href: '/press/insights', note: 'journalist story referral links, embeddable grid simulator and electorate-level reader insights', keywords: 'press insights referral links embed electorate journalists' },
 
   // the forums (21 November, Justin: "command k should be able to search APEC and the other forums"): the index, and
   // one row a forum from data/groupings.json, found by its name, its full name or its key; APEC also by its week
