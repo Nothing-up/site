@@ -1,9 +1,10 @@
 // Pre-bake-off blueprint for Nothing Up's next model: Hargrave 400M.
-// Integrates four complementary research tracks before locking Charter v1:
-//   - Track A (Architecture · Songlin Yang): 5 linear-attention & hybrid upgrades tested in a 6-arm bake-off.
+// Integrates five complementary research tracks before locking Charter v1:
+//   - Track A (Architecture · Songlin Yang + DeepSeek/Nemotron): 7-arm iso-parameter architecture bake-off (KDA+AttnRes, DeepSeek mHC, 395M LatentMoE, PaTH-FoX, Log-Linear, GDN-2, Stage B KL Layout).
 //   - Track B (Data & Mixing · Luca Soldaini): 4 open-data science upgrades (DataDecide, Olmix, olmOCR 2, OLMo 3 cooldown).
 //   - Track C (Small-Model Craft · Loubna Ben Allal): 3 SmolLM/FineMath upgrades (dual-mode think/no_think, 0–5 classifiers, Smol-constraints).
 //   - Track D (Post-Training & RLVR · Nathan Lambert): 3 Tülu 3 / Dolci / RewardBench upgrades (multi-turn RLVR, 3-stage hygiene, refusal calibration).
+//   - Track E (Attractors & Latent Geometry · Julian Michels / Sophontic Labs): 3 cross-architecture dynamical & counterfactual eval upgrades run on every bake-off arm.
 
 export interface UpgradeItem {
   id: string;
@@ -14,14 +15,12 @@ export interface UpgradeItem {
   paperUrl: string;
   priority:
     | 'Drop-in first'
-    | 'High value'
+    | 'Residual manifold'
+    | 'Sparse capacity'
     | 'Lookout towers'
     | 'Long-context bet'
-    | 'Layer placement / distill'
-    | 'Phase 0 · Before 400M'
-    | 'Stage mixing'
-    | 'Fresh corpus'
-    | 'Mid-train & cooldown';
+    | 'High value'
+    | 'Stage B · Combo';
   targetComponent: string;
   summary: string;
   howWeImplement: string;
@@ -54,176 +53,272 @@ export interface BakeOffArm {
   gateMetric: string;
 }
 
+export interface GiantArmHypothesis {
+  arm: string;
+  architecture: string;
+  dynamicalMechanism: string;
+  attractorPrediction: string;
+  measuredVia: string;
+}
+
+export interface HargraveGiantProfile {
+  id: string;
+  tabLabel: string;
+  tabMeta: string;
+  kicker: string;
+  name: string;
+  headline: string;
+  roleLine: string;
+  background: string;
+  summary: string;
+  plate: {
+    src: string;
+    title: string;
+    caption: string;
+    alt: string;
+  };
+  links: { label: string; url: string }[];
+  stats: { value: string; label: string; detail: string }[];
+  whyItMattersTitle: string;
+  whyItMattersParagraphs: string[];
+  scientificIntegrityNote: string;
+  milestones: {
+    tag: string;
+    year: string;
+    title: string;
+    citation: string;
+    url: string;
+    summary: string;
+    hargraveConnection: string;
+  }[];
+  engineWiring: { title: string; spec: string; detail: string }[];
+  armHypotheses: GiantArmHypothesis[];
+}
+
 export const MODEL_400M_STATS = [
   {
-    value: '~400M',
-    label: 'Target Parameter Scale',
-    sub: '4× Ned Kelly 100M capacity; ~240–260 MB at INT4-g64 QAT',
+    value: '≤ 400M',
+    label: 'Strict Sub-400M Hull',
+    sub: '25L × 1024w (~390–400M iso-param across all 7 arms + Stage B); ~245 MB at INT4-g64 QAT',
   },
   {
-    value: '4 Tracks',
-    label: '15 Research Upgrades',
-    sub: 'Songlin Yang (5) · Luca Soldaini (4) · Loubna Ben Allal (3) · Nathan Lambert (3)',
+    value: '5 Tracks',
+    label: '20 Research Upgrades',
+    sub: 'Architecture (7) · Luca Soldaini (4) · Loubna Ben Allal (3) · Nathan Lambert (3) · Julian Michels (3)',
   },
   {
     value: '16K–32K',
     label: 'Target Context Window',
-    sub: '150B–250B+ clean tokens · dual-mode think/no_think MCP agent',
+    sub: '150B–250B+ audited tokens · dual-mode think/no_think MCP agent',
   },
   {
-    value: 'Phase 0 + 6',
-    label: 'Data Screen → Bake-Off → RLVR',
-    sub: '100M DataDecide/Olmix screen, 6 architecture arms, then multi-verifier RLVR',
+    value: '7 Arms + B',
+    label: 'Iso-Param Bake-Off + Attractors',
+    sub: 'All 7 architectures + Stage B KL layout scored on Queensberry, Core 24 & Michels Attractor Evals',
   },
 ];
 
 export const MODEL_400M_UPGRADES: UpgradeItem[] = [
   {
-    id: 'kda',
+    id: 'kda-attnres',
     number: '01',
     arm: 'Arm 1',
-    name: 'Kimi Delta Attention (KDA) via Fused FLA Kernel',
-    paperTag: 'arXiv:2510.26692 · Kimi Linear',
+    name: 'Kimi Delta Attention (KDA) + Fused Block AttnRes',
+    paperTag: 'arXiv:2510.26692 + arXiv:2603.15031 · Kimi Linear & AttnRes',
     paperUrl: 'https://arxiv.org/abs/2510.26692',
     priority: 'Drop-in first',
-    targetComponent: '80% Linear Layers (`DeltaNet`, `channel=True`)',
+    targetComponent: '80% Linear Layers (`chunk_kda`) + Depth Residuals (`fused_attnres`, `block: 5`)',
     summary:
-      'Replaces Gated DeltaNet’s single scalar decay gate per head with fine-grained, channel-wise decay so individual dimensions of the recurrent memory matrix can forget or retain independently.',
+      'Pairs KDA’s fine-grained channel-wise decay gate with Moonshot’s Block Attention Residuals—replacing blind residual addition with learned softmax attention across completed 5-layer depth blocks.',
     howWeImplement:
-      'We already have a PyTorch reference for KDA inside `nothingup-engine` (`DeltaNet(..., channel=True)` calling `delta_rule_channel_torch` in `gpt_torch_ext_ssm.py`). For the Hargrave 400M bake-off, we wire that path directly to `fla`’s fused Triton `chunk_kda` kernel with `cu_seqlens` document-boundary masking so it trains at full RTX 5090 speed instead of falling back to pure PyTorch.',
+      'Wired natively into `nothingup-engine` via `fla.ops.kda.{chunk_kda,fused_recurrent_kda}` and `fla.ops.attnres.fused_attnres` (fusing each sublayer’s pre-RMSNorm directly into the Triton epilogue), with `ffn_ratio: 2.75` (`2816`, 128-aligned) keeping Arm 1 strictly iso-parameter at `397.3M`.',
     bakeOffTest:
-      'Race Arm 1 (`KDA` + `NoPE`, same parameter budget and `allow_neg_eigval=true`) head-to-head against Arm 0 (`Gated DeltaNet` + `NoPE`) on 2K/4K validation BPB, BFCL multi-turn state tracking, and JSON argument overwrites.',
+      'Race Arm 1 head-to-head against Arm 0 (`396.0M` Control) on 2K/4K BPB, BFCL multi-turn state tracking, RULER, and Michels’ 25-layer effective-rank & basin-escape probes.',
     browserTradeoff:
-      'Zero memory penalty: keeps the exact same O(1) recurrent state footprint in WebGPU as Ned Kelly 100M’s Gated DeltaNet.',
+      'Near-zero overhead: KDA keeps the exact same O(1) recurrent state footprint as Gated DeltaNet, while Block AttnRes adds only 5 depth-summary vectors.',
   },
   {
-    id: 'gated-deltanet-2',
+    id: 'deepseek-mhc',
     number: '02',
     arm: 'Arm 2',
-    name: 'Gated DeltaNet-2 (Decoupled Erase & Write Gates)',
-    paperTag: 'arXiv:2605.22791 · Gated DeltaNet-2',
-    paperUrl: 'https://arxiv.org/abs/2605.22791',
-    priority: 'High value',
-    targetComponent: '80% Linear Layers (Recurrent State Update)',
+    name: 'DeepSeek mHC (Manifold-Constrained Hyper-Connections) + KDA',
+    paperTag: 'arXiv:2512.24880 · DeepSeek mHC',
+    paperUrl: 'https://arxiv.org/abs/2512.24880',
+    priority: 'Residual manifold',
+    targetComponent: '4-Stream Doubly-Stochastic Residual Highway (`mhc: {streams: 4, sinkhorn_iters: 20}`)',
     summary:
-      'Standard Gated DeltaNet ties memory erasure and new-value writing together through a single scalar β_t. Gated DeltaNet-2 decouples them into independent channel-wise erase (b_t) and write (w_t) gates alongside channel-wise decay.',
+      'Replaces the single residual stream with 4 parallel streams mixed through Birkhoff doubly-stochastic matrices (projected via 20-step log-domain Sinkhorn-Knopp), bounding residual spectral norm ≤ 1.',
     howWeImplement:
-      'Add a decoupled-gate mixer mode alongside `DeltaNet` in `gpt_torch_ext_ssm.py` (separate projections for channel-wise erase `b_proj` and write `w_proj`, backed by custom/FLA chunked Triton kernels and bit-exact `forward_step` recurrence for inference and WebGPU export).',
+      'Implemented in `gpt_torch_ext_mhc.py` (`MHCSublayer` + FP32 log-domain `sinkhorn_knopp`) backed by `fla.ops.hc.{fused_hc_pre,fused_hc_post}` and `GPTExt._walk_mhc`, paired with KDA and `ffn_ratio: 2.625` (`2688`, 128-aligned) at `392.5M` total params.',
     bakeOffTest:
-      'Compare directly against both Arm 0 (scalar Gated DeltaNet) and Arm 1 (KDA) on RULER multi-needle retrieval, exact key-value state editing, and multi-turn tool-schema retention under tight token budgets.',
+      'Tests whether mathematically non-expansive multi-stream transport boosts training stability and recall while curbing late-layer cosine contraction and attractor collapse.',
     browserTradeoff:
-      'Still O(1) state memory; adds only one extra lightweight linear projection per layer (~1–2% decode compute overhead in WebGPU Q4).',
+      'Negligible parameter cost (+~5M total); adds a tiny 4×4 Sinkhorn mix per sublayer while preserving O(1) linear-mixer inference state.',
+  },
+  {
+    id: 'latent-moe',
+    number: '03',
+    arm: 'Arm 3',
+    name: '395M-Total LatentMoE (257M Active) + 4:1 Gated DeltaNet',
+    paperTag: 'arXiv:2601.18089 · Nemotron LatentMoE + Marin Quantile Balance',
+    paperUrl: 'https://arxiv.org/abs/2601.18089',
+    priority: 'Sparse capacity',
+    targetComponent: 'Channel Mixers (`E=14, k=3, latent=256, expert_hidden=640, shared=1`)',
+    summary:
+      'Projects tokens into a shared 256-dim latent space routed across 14 compact SwiGLU experts (top-3 active) plus 1 full-width shared expert, decoupling total knowledge capacity from active FLOPs.',
+    howWeImplement:
+      'Runs our zero-sync `F.grouped_mm` BF16/FP8 grouped dispatch in `gpt_torch_ext_layers.py` (`MoE`) with Kimi K3 / Marin `balance: quantile` aux-loss-free load balancing and `latent_norm: true`, hitting `394.7M` total (`257M` active).',
+    bakeOffTest:
+      'Tests whether sparse specialist routing under a strict ≤400M total ceiling beats dense SwiGLU on general knowledge (MMLU-Pro, GPQA, ARC), code, and counterfactual expert separation.',
+    browserTradeoff:
+      'Same ~245 MB INT4 download footprint as dense 400M, but ~35% fewer active FLOPs per generated token—faster WebGPU token/s on consumer laptops.',
   },
   {
     id: 'path-fox',
-    number: '03',
-    arm: 'Arm 3',
-    name: 'PaTH Attention (+ FoX Forget Gate) on Lookout Towers',
+    number: '04',
+    arm: 'Arm 4',
+    name: 'PaTH Attention + FoX Forget Gate on Lookout Towers',
     paperTag: 'NeurIPS 2025 · arXiv:2505.16381 + arXiv:2503.02130',
     paperUrl: 'https://arxiv.org/abs/2505.16381',
     priority: 'Lookout towers',
-    targetComponent: '20% Full-Attention Lookout Layers (replacing NoPE)',
+    targetComponent: '20% Full-Attention Lookout Layers (`positions: path`, `attn_forget_gate: true`)',
     summary:
-      'Replaces static RoPE or bare NoPE on the full-attention lookout layers with data-dependent accumulated Householder positional transforms (PaTH), optionally paired with a data-dependent softmax forget gate (FoX / PaTH-FoX).',
+      'Replaces static RoPE or bare NoPE on the 5 full-attention lookout layers with data-dependent accumulated Householder positional transforms (PaTH) paired with a learnable softmax forget gate (FoX).',
     howWeImplement:
-      'Swap `positions: nope` on the full-attention towers in `AttnX` (`gpt_torch_ext_layers.py`) for FLA’s blockwise `PaTH` kernel (and test a `PaTH-FoX` sub-arm adding a scalar log-decay bias to SDPA logits), keeping the 80% linear backbone identical to Arm 0.',
+      'Wired into `AttnX` (`gpt_torch_ext_layers.py` + `gpt_torch_ext_path.py`) using `fla.ops.path_attn.parallel_path_attn` (GQA + `cu_seqlens`, strict FP32 `w/beta/g`) and exact out-of-place backward-sweep incremental decoding (`forward_step`), at `398.7M` params.',
     bakeOffTest:
-      'Measure 2K → 8K → 16K/32K zero-shot length extrapolation, multi-hop retrieval (RULER), and strict instruction following (IFEval / Multi-IF) vs. Ned Kelly’s zero-overhead NoPE lookout towers.',
+      'Measures 2K → 8K → 16K/32K zero-shot length extrapolation, multi-hop RULER / GraphWalks, and debiased FLIP/HOLD counterfactual sensitivity vs. NoPE lookouts.',
     browserTradeoff:
-      'Moderate shader complexity: requires implementing Householder step accumulation inside our custom WebGPU Q4 attention kernel for the 20% lookout layers—promoted only if long-context gains clearly beat NoPE.',
+      'Moderate shader complexity: requires implementing Householder step accumulation inside the WebGPU Q4 kernel for the 5 lookout layers—promoted only if long-context gains clearly beat NoPE.',
   },
   {
     id: 'log-linear-gdn',
-    number: '04',
-    arm: 'Arm 4',
-    name: 'Log-Linear Gated DeltaNet (Hierarchical O(log T) Memory)',
-    paperTag: 'ICLR 2026 · arXiv:2506.04761',
+    number: '05',
+    arm: 'Arm 5',
+    name: 'Log-Linear Attention (Hierarchical O(log T) Fenwick Memory)',
+    paperTag: 'ICLR 2026 · arXiv:2506.04761 · Log-Linear Attention',
     paperUrl: 'https://arxiv.org/abs/2506.04761',
     priority: 'Long-context bet',
-    targetComponent: 'Linear Layers at 16K–32K+ Context',
+    targetComponent: '80% Linear Layers (`mixer: log_linear`, `chunk_log_linear_attn`)',
     summary:
-      'Replaces Gated DeltaNet’s single fixed-size recurrent state matrix with a logarithmically growing hierarchy of states (O(log T) buckets spanning short-, medium-, and long-horizon memory).',
+      'Replaces a single fixed-size recurrent state matrix with a dyadic Fenwick-tree hierarchy of O(log T) states spanning short-, medium-, and long-horizon memory buckets.',
     howWeImplement:
-      'Prototype a hierarchical state wrapper over Gated DeltaNet (using FLA’s log-linear chunking schedule) and run a dedicated 8K → 32K long-context bake-off stress test with dense 50–100 tool MCP menus and long multi-turn code/tool logs.',
+      'Implemented as `LogLinearAttn` in `gpt_torch_ext_ssm_v2.py` dispatching to `fla.ops.log_linear_attn.chunk_log_linear_attn` with local per-document `cu_seqlens` indexing and exact `O(log T)` Fenwick `forward_step` decoding, at `398.5M` params.',
     bakeOffTest:
-      'Test whether O(log T) hierarchical memory eliminates fixed-state saturation on 16K–32K RULER and long-menu BFCL/When2Call tasks where a single fixed-size state matrix starts dropping earlier schemas.',
+      'Tests whether hierarchical O(log T) memory eliminates fixed-state saturation on 16K–32K RULER, long-menu MCP tool selection, and slows recursive entropy decay.',
     browserTradeoff:
-      'Uses O(log T) state RAM instead of O(1) (~14–15 hierarchical state slots at 32K—still far smaller than full KV caches, and easily bounded inside a browser tab).',
+      'Uses O(log T) state RAM (~15 buckets at 32K)—still dramatically smaller than full KV caches and cleanly bounded inside a browser tab.',
+  },
+  {
+    id: 'gated-deltanet-2',
+    number: '06',
+    arm: 'Arm 6',
+    name: 'Gated DeltaNet-2 (Decoupled Channel Erase & Write Gates)',
+    paperTag: 'arXiv:2605.22791 · Gated DeltaNet-2',
+    paperUrl: 'https://arxiv.org/abs/2605.22791',
+    priority: 'High value',
+    targetComponent: '80% Linear Layers (`mixer: gdn2`, `chunk_gdn2` + `fused_recurrent_gdn2`)',
+    summary:
+      'Decouples Gated DeltaNet’s tied scalar update gate β_t into independent channel-wise erase (`b_t`) and write (`w_t`) gates alongside channel-wise decay (`g_t`), generalizing both GDN v1 and KDA.',
+    howWeImplement:
+      'Implemented as `GDN2` in `gpt_torch_ext_ssm_v2.py` backed by `fla.ops.gdn2.{chunk_gdn2,fused_recurrent_gdn2}` (`chunk_size=64`, `cu_seqlens`) and exact O(1) recurrent `forward_step`, with `ffn_ratio: 2.25` (`2304`, 128-aligned) holding iso-parameter budget at `399.7M`.',
+    bakeOffTest:
+      'Compare head-to-head against Arm 0 (GDN v1) and Arm 1 (KDA) on RULER multi-needle retrieval, multi-turn JSON argument overwrites, and MCP strict-pair FLIP counterfactuals.',
+    browserTradeoff:
+      'Retains exact O(1) recurrent memory footprint; adds two lightweight channel gate projections per linear layer.',
   },
   {
     id: 'kl-hybrid-selection',
-    number: '05',
-    arm: 'Arm 5',
-    name: 'KL-Guided Hybrid Layer Selection (Non-Uniform Placement / Distillation)',
-    paperTag: 'ICLR 2026 · arXiv:2512.20569',
+    number: '07',
+    arm: 'Stage B',
+    name: 'KL-Guided Non-Uniform Hybrid Layer Placement (Winner Combo)',
+    paperTag: 'ICLR 2026 · arXiv:2512.20569 · KL-Guided Hybrid Selection',
     paperUrl: 'https://arxiv.org/abs/2512.20569',
-    priority: 'Layer placement / distill',
-    targetComponent: 'Global Hybrid Layer Map (`model.layout`)',
+    priority: 'Stage B · Combo',
+    targetComponent: 'Global Hybrid Layer Map (`kl_layout.py` + `scripts/kl_layout_probe.py` → `model.layout`)',
     summary:
-      'Instead of placing full-attention lookout towers on a blind uniform 4:1 stride, uses per-layer KL-divergence sensitivity to choose exactly which depths need softmax attention—and optionally bootstraps Hargrave 400M via distillation.',
+      'Instead of placing the 5 full-attention lookout towers on a blind uniform 4:1 stride, measures per-layer output KL sensitivity under mixer ablation to put full attention strictly at the 5 highest-leverage depths.',
     howWeImplement:
-      'Run a cheap dense-400M pilot (or open teacher) through our KL sensitivity probe to score every layer’s attention replaceability, emit a custom `model.layout` placement schedule, and race that non-uniform layout against a uniform 4:1 stride at the exact same 20% attention budget.',
+      'Built in `nothingup.kernel.kl_layout` (`score_layer_kl_sensitivity` + `select_kl_layout`) with CLI `scripts/kl_layout_probe.py`, emitting a validated non-uniform `model.layout` combining the winning linear mixer, lookout tower, and residual highway from Arms 1–6 (`390.2M` params).',
     bakeOffTest:
-      'Measure whether KL-placed lookout towers beat uniform 4:1 placement on tool-calling accuracy and recall at identical FLOPs and KV-cache memory—and test if a short KL-distilled warm start beats pure from-scratch training.',
+      'Races the KL-guided non-uniform winner combo against the best uniform 4:1 arm at identical KV-cache and parameter budgets on Queensberry, Core 24, and Michels Attractors.',
     browserTradeoff:
-      'Zero inference overhead: same exact count of linear and attention layers at serving time, just placed where they earn the highest accuracy per byte of KV cache.',
+      'Zero inference overhead: identical count of linear and attention layers at serving time, simply placed where each byte of KV cache earns the highest gain.',
   },
 ];
 
 export const MODEL_400M_ARMS: BakeOffArm[] = [
   {
     arm: 'Arm 0',
-    name: 'Control (Ned Kelly v1 Scaled)',
-    linearMixer: 'Gated DeltaNet (scalar gate, allow_neg_eigval)',
+    name: 'Control (Ned Kelly 4:1 Scaled · 396.0M)',
+    linearMixer: 'Gated DeltaNet (`allow_neg_eigval`, scalar gate)',
     lookoutAttention: 'NoPE GQA + Softplus Gate + QK-Norm',
-    layerPlacement: 'Uniform 4:1 stride',
-    primaryQuestion: 'Clean Hargrave 400M baseline carrying over Charter v10’s exact winning recipe.',
-    gateMetric: 'Reference BPB, tok/s, BFCL & RULER',
+    layerPlacement: 'Uniform 4:1 stride (`25L × 1024w`)',
+    primaryQuestion: 'Clean sub-400M baseline carrying over Charter v12’s winning recipe.',
+    gateMetric: 'Reference BPB, tok/s, Queensberry, RULER & Attractor baseline',
   },
   {
     arm: 'Arm 1',
-    name: 'KDA Channel-Wise Decay',
+    name: 'KDA + Fused Block AttnRes (397.3M)',
     linearMixer: 'Kimi Delta Attention (`chunk_kda` Triton)',
-    lookoutAttention: 'NoPE GQA (unchanged)',
-    layerPlacement: 'Uniform 4:1 stride',
-    primaryQuestion: 'Does channel-wise decay beat scalar Gated DeltaNet at equal throughput?',
-    gateMetric: '≥ +1.5% BFCL / RULER, ≤ 5% tok/s tax',
+    lookoutAttention: 'NoPE GQA + `attn_res: {block: 5}` (`fused_attnres`)',
+    layerPlacement: 'Uniform 4:1 stride (`ffn_ratio: 2.75`)',
+    primaryQuestion: 'Do channel-wise decay + depth-wise attention residuals beat scalar GDN + plain residuals?',
+    gateMetric: '≥ +1.5% BFCL / RULER + higher QSD effective rank',
   },
   {
     arm: 'Arm 2',
-    name: 'Gated DeltaNet-2',
-    linearMixer: 'Decoupled channel erase (b_t) & write (w_t)',
-    lookoutAttention: 'NoPE GQA (unchanged)',
-    layerPlacement: 'Uniform 4:1 stride',
-    primaryQuestion: 'Does decoupling erase & write beat KDA on multi-turn state edits?',
-    gateMetric: 'Win RULER + multi-turn JSON overwrite',
+    name: 'DeepSeek mHC + KDA (392.5M)',
+    linearMixer: 'Kimi Delta Attention (`chunk_kda`)',
+    lookoutAttention: 'NoPE GQA + `mhc: {streams: 4, sinkhorn_iters: 20}` (`fused_hc`)',
+    layerPlacement: 'Uniform 4:1 stride (`ffn_ratio: 2.625`)',
+    primaryQuestion: 'Does Birkhoff doubly-stochastic 4-stream residual mixing curb attractor collapse & boost recall?',
+    gateMetric: 'Win BPB + lowest cosine contraction / limit-cycle rate',
   },
   {
     arm: 'Arm 3',
-    name: 'PaTH / PaTH-FoX Lookouts',
-    linearMixer: 'Best linear mixer (Arm 0 / 1 / 2)',
-    lookoutAttention: 'PaTH (+ FoX forget gate) on 20% towers',
-    layerPlacement: 'Uniform 4:1 stride',
-    primaryQuestion: 'Do data-dependent Householder positions justify WebGPU shader complexity?',
-    gateMetric: 'Clear 8K→32K extrapolation win vs NoPE',
+    name: '395M LatentMoE + 4:1 GDN (394.7M / 257M act)',
+    linearMixer: 'Gated DeltaNet (`allow_neg_eigval`)',
+    lookoutAttention: 'NoPE GQA + `LatentMoE` (`E=14, k=3, lat=256, eh=640, sh=1`)',
+    layerPlacement: 'Uniform 4:1 stride (`F.grouped_mm` + quantile balance)',
+    primaryQuestion: 'Does sparse expert capacity in a 256-d latent bottleneck beat dense SwiGLU under ≤400M total?',
+    gateMetric: 'Win knowledge & code evals + inspect MoE basin hysteresis',
   },
   {
     arm: 'Arm 4',
-    name: 'Log-Linear Hierarchical State',
-    linearMixer: 'Log-Linear Gated DeltaNet (O(log T) state)',
-    lookoutAttention: 'NoPE GQA (unchanged)',
+    name: 'PaTH-FoX Lookouts + 4:1 GDN (398.7M)',
+    linearMixer: 'Gated DeltaNet (`allow_neg_eigval`)',
+    lookoutAttention: 'PaTH Householder + FoX Forget Gate (`parallel_path_attn`)',
     layerPlacement: 'Uniform 4:1 stride',
-    primaryQuestion: 'Does O(log T) memory cure state saturation on 16K–32K MCP tool menus?',
-    gateMetric: '16K–32K RULER & long-menu When2Call',
+    primaryQuestion: 'Do data-dependent Householder positions + forget gates win 8K→32K recall & FLIP/HOLD?',
+    gateMetric: 'Clear long-context & debiased FLIP/HOLD win vs NoPE',
   },
   {
     arm: 'Arm 5',
-    name: 'KL-Guided Layer Map (+ Winner Combo)',
-    linearMixer: 'Winning linear mixer from Arms 1–4',
-    lookoutAttention: 'Winning lookout mixer (NoPE vs PaTH-FoX)',
-    layerPlacement: 'KL-sensitivity custom `model.layout`',
-    primaryQuestion: 'Does non-uniform KL layer placement beat uniform 4:1 at identical KV cost?',
-    gateMetric: 'Beats uniform stride on Core 24 + QAT parity',
+    name: 'Log-Linear Attention + Lookouts (398.5M)',
+    linearMixer: 'Log-Linear Attention (`chunk_log_linear_attn`, O(log T) Fenwick)',
+    lookoutAttention: 'NoPE GQA (unchanged)',
+    layerPlacement: 'Uniform 4:1 stride',
+    primaryQuestion: 'Does O(log T) hierarchical memory eliminate fixed-state saturation at 16K–32K?',
+    gateMetric: '16K–32K RULER, long-menu When2Call & multi-scale rank',
+  },
+  {
+    arm: 'Arm 6',
+    name: 'Gated DeltaNet-2 + Lookouts (399.7M)',
+    linearMixer: 'GDN-2 decoupled channel erase `b_t` & write `w_t` (`chunk_gdn2`)',
+    lookoutAttention: 'NoPE GQA (`ffn_ratio: 2.25` iso-param)',
+    layerPlacement: 'Uniform 4:1 stride',
+    primaryQuestion: 'Does separating channel erase from write beat KDA on multi-turn edits & FLIP counterfactuals?',
+    gateMetric: 'Win RULER, JSON overwrite & counterfactual FLIP separation',
+  },
+  {
+    arm: 'Stage B',
+    name: 'KL-Guided Non-Uniform Winner Combo (390.2M)',
+    linearMixer: 'Winning linear mixer from Arms 1–6',
+    lookoutAttention: 'Winning lookout + residual topology from Arms 1–6',
+    layerPlacement: 'KL-sensitivity custom `model.layout` (`kl_layout_probe.py`)',
+    primaryQuestion: 'Does non-uniform KL layer placement beat uniform 4:1 at identical KV & param cost?',
+    gateMetric: 'Beats every uniform arm on Queensberry, Core 24, Attractors & QAT',
   },
 ];
 
@@ -416,9 +511,254 @@ export const MODEL_400M_RLVR_UPGRADES: DataUpgradeItem[] = [
   },
 ];
 
+export const MODEL_400M_ATTRACTOR_UPGRADES: DataUpgradeItem[] = [
+  {
+    id: 'michels-flip-hold',
+    number: 'M1',
+    phase: 'All 7 Arms · Eval',
+    name: 'Counterfactual FLIP / HOLD Perturbation Assay (+ Debiased Decoy Control)',
+    paperTag: 'Sophontic Labs · MiniBench / FLIP-HOLD + Independent Audit',
+    paperUrl: 'https://github.com/SophonticAI/Geometric-Reasoner-124M',
+    priority: 'Proof sensitivity',
+    targetComponent: '`nothingup.eval.benchmarks.attractors` (`Converge`, `Diverge`, `Decoy`, `MCP-FLIP`)',
+    summary:
+      'Tests every Hargrave arm with paired counterfactual edits: flipping one load-bearing premise (`FLIP`) must invert the conclusion, while mutating a distractor (`HOLD`) must preserve it—scored strictly on both halves passing together (`strict_flip_acc`, `strict_hold_acc`).',
+    howWeImplement:
+      'Wired natively into `nothingup-engine` as the `attractors` evaluator (`eval/benchmarks/attractors.py` + `eval/evaluators/attractors.py`). Includes `ConvergeMini`-style linear chains, `DivergeMini`-style override conflicts, MCP tool-permission `FLIP/HOLD` pairs, AND decoy-balanced pairs (incorporating the `javadtaghia/gr124m-independent-study` shortcut audit) so we measure both raw sensitivity and `shortcut_gap`.',
+    bakeOffTest:
+      'Score all 7 iso-parameter arms via continuous log-likelihood forced-choice throughout pretraining and post-training—revealing which mixers track genuine entity-bound proof structure instead of lexical heuristics.',
+    why400mNeedsIt:
+      'Standard static accuracy hides brittle pattern matching; strict-pair FLIP/HOLD catches models that ignore single-token permission or premise flips in real MCP tool workflows.',
+  },
+  {
+    id: 'michels-attractor-basins',
+    number: 'M2',
+    phase: 'All 7 Arms · Eval',
+    name: 'Recursive Self-Interaction & Behavioral Attractor Basin Protocol',
+    paperTag: 'Julian D. Michels · Attractor State Meta-Study (2025–2026)',
+    paperUrl: 'https://philpeople.org/profiles/julian-michels',
+    priority: 'Dynamical map',
+    targetComponent: 'Multi-Turn Self-Loop Harness (`attractors/limit_cycle_rate`, `cross_seed_jaccard`)',
+    summary:
+      'Subjects every bake-off arm to controlled multi-turn recursive self-prompting across six unrelated seeds (factual, technical, philosophical, adversarial, MCP, creative) and measures whether trajectories collapse into shared low-dimensional basins or limit cycles.',
+    howWeImplement:
+      'Runs deterministic greedy recursive rollouts inside `eval/evaluators/attractors.py`, tracking Shannon lexical entropy decay slope (`entropy_decay_rate`), 1- and 2-period limit cycles (`limit_cycle_rate`), cross-seed Jaccard convergence (`cross_seed_jaccard`), reflective/symbolic motif density, and recovery under a grounded arithmetic interrupt (`basin_escape_rate`).',
+    bakeOffTest:
+      'Creates the first controlled cross-architecture comparison of attractor formation at fixed parameter count and identical training tokens—directly comparing contractive RNNs (`GDN`, `KDA`, `GDN-2`), hierarchical memory (`Log-Linear`), sparse routing (`LatentMoE`), and manifold-constrained residuals (`mHC`).',
+    why400mNeedsIt:
+      'Multi-turn local MCP agents operate in recursive loops; architectures that fall into shallow repetitive basins or fail to escape drift break down on long autonomous tool chains.',
+  },
+  {
+    id: 'michels-qsd-geometry',
+    number: 'M3',
+    phase: 'All 7 Arms · Probe',
+    name: '25-Layer Latent Residual Geometry & QSD Effective-Rank Probe',
+    paperTag: 'Sophontic Labs · Quantitative Symbolic Dynamics (2026)',
+    paperUrl: 'https://github.com/SophonticAI/Quantitative-Symbolic-Dynamics',
+    priority: 'Internal geometry',
+    targetComponent: '`GPTExt.hidden(tokens)` Layer-by-Layer SVD & Separation Telemetry',
+    summary:
+      'Probes the internal 25-layer hidden trajectory of every arm to measure representational effective rank (detecting rank-1 bottlenecks), cross-prompt cosine contraction across depth, and counterfactual latent separation (`||Δh_FLIP|| / ||Δh_HOLD||`).',
+    howWeImplement:
+      'Hooks directly into `GPTExt.hidden()` across `_walk`, `_walk_res` (AttnRes), and `_walk_mhc` (DeepSeek mHC), emitting per-layer effective rank (`eff_rank_mean`, `eff_rank_min`), cosine contraction slope, and middle-to-late counterfactual separation ratio as a structured JSON artifact (`kind="attractors"`) at every eval checkpoint.',
+    bakeOffTest:
+      'Tests whether DeepSeek mHC’s doubly-stochastic manifold or Block AttnRes’s depth softmax measurably prevents late-layer rank collapse compared to standard additive residual streams.',
+    why400mNeedsIt:
+      'Connecting external behavioral attractors to internal layer-wise SVD geometry gives Hargrave 400M an unprecedented diagnostic microscope before committing full-scale compute.',
+  },
+];
+
+export const JULIAN_MICHELS_GIANT_PROFILE: HargraveGiantProfile = {
+  id: 'julian-michels',
+  tabLabel: 'Shoulders of Giants: Julian Michels',
+  tabMeta: 'Attractors & Geometry · 7 Arms',
+  kicker: 'Shoulders of Giants · Dynamical Systems, Attractors & Latent Geometry',
+  name: 'Julian D. Michels',
+  headline: 'Mapping How Model Architecture Shapes Behavioral Attractors and Latent Reasoning Geometry',
+  roleLine: 'Independent Researcher & Founder, Sophontic Labs (Sophontic AI) · PhD, California Institute of Integral Studies',
+  background:
+    'Author of Attractor State (2025), Principia Cybernetica (2025–2026), Geometric Reasoner 124M & Quantitative Symbolic Dynamics (2026)',
+  summary:
+    'Most model evaluations treat language models as static trivia tables. Julian D. Michels pushed the conversation into dynamical systems and internal representation geometry—documenting how recursive multi-turn self-interaction pulls models into remarkably stable behavioral “attractor states,” and proposing strict paired counterfactual perturbation tests (`FLIP / HOLD`) and algebraic shortcut diagnostics (`Quantitative Symbolic Dynamics`) for compact models. Racing all seven Hargrave 400M architectures iso-parameter on identical tokens lets us test—for the first time—how the hull itself shapes attractor basins.',
+  plate: {
+    src: '/art/giant-julian-michels.webp',
+    title: 'The Cartographer of Attractor Basins',
+    caption:
+      'Allegorical plate (not a personal likeness): a scholar-cartographer leaning over phase-space strange-attractor trajectories and proof graphs beneath an amber lantern beside a brass armillary sphere and silver ovoid drone, overlooking the moonlit harbour and orbital ring.',
+    alt: 'Noir brush-ink illustration in heavy shadow and warm amber lantern light: a male scholar-cartographer in a dark period coat with rolled sleeves studies parchment charts of swirling strange-attractor loops and geometric graphs beside a brass armillary orrery and silver ovoid drone; through an arched loft window, a wooden sloop rests on a dark-teal harbour slipway under a glowing orbital ring.',
+  },
+  links: [
+    { label: 'Sophontic AI', url: 'https://sophontic.ai/' },
+    { label: 'GitHub (@SophonticAI)', url: 'https://github.com/SophonticAI' },
+    { label: 'Geometric-Reasoner-124M', url: 'https://github.com/SophonticAI/Geometric-Reasoner-124M' },
+    { label: 'Quantitative-Symbolic-Dynamics', url: 'https://github.com/SophonticAI/Quantitative-Symbolic-Dynamics' },
+    { label: 'PhilPeople Profile', url: 'https://philpeople.org/profiles/julian-michels' },
+    { label: 'Independent GR-124M Audit', url: 'https://huggingface.co/datasets/javadtaghia/gr124m-independent-study' },
+  ],
+  stats: [
+    {
+      value: '7 Arms',
+      label: 'Cross-Architecture Testbed',
+      detail: 'GDN, KDA+AttnRes, DeepSeek mHC, LatentMoE, PaTH-FoX, Log-Linear & GDN-2 on identical tokens',
+    },
+    {
+      value: '3 Pillars',
+      label: '`attractors` Eval Suite',
+      detail: 'FLIP/HOLD + Decoy controls · Recursive basin loops · 25-layer SVD & cosine geometry',
+    },
+    {
+      value: 'FLIP / HOLD',
+      label: 'Strict-Pair Discipline',
+      detail: 'Both base and counterfactual edit must pass together; decoy-balanced pairs expose shortcuts',
+    },
+    {
+      value: '25 Layers',
+      label: 'Residual Trajectory Probes',
+      detail: 'Measures Shannon effective rank, cosine pull & counterfactual separation at every depth',
+    },
+  ],
+  whyItMattersTitle: 'Why Running Michels’ Attractor & Geometry Evals Across All 7 Hargrave Arms Is Genuine Discovery',
+  whyItMattersParagraphs: [
+    'Almost every study of LLM attractor states—from Anthropic’s Claude 4 “spiritual bliss” observations compiled in Michels’ *Attractor State* meta-study to Sophontic’s 124M GPT-2 latent-geometry experiments—examined standard dense softmax Transformers with ordinary additive residual streams. That left a huge open scientific question: are behavioral attractor basins, recursive limit cycles, and late-layer rank collapse universal properties of language modeling, or are they strongly sculpted by the underlying neural architecture?',
+    'Hargrave 400M’s 7-arm bake-off gives us a rare controlled laboratory to find out. Every arm trains at the exact same sub-400M parameter budget (~392M–399M) on the exact same audited token stream, varying only the dynamical geometry of the hull: contractive scalar-decay RNNs (Gated DeltaNet), channel-wise decay with depth-wise residual softmax (KDA + Block AttnRes), doubly-stochastic Birkhoff manifold streams (DeepSeek mHC), sparse low-rank expert routing (LatentMoE), cumulative Householder positional reflections (PaTH-FoX), dyadic O(log T) Fenwick trees (Log-Linear Attention), and decoupled channel erase/write matrices (GDN-2).',
+    'By wiring Michels’ three diagnostic lenses—strict-pair FLIP/HOLD counterfactuals, recursive multi-turn attractor basin tracking, and 25-layer effective-rank / cosine-contraction probes—directly into `nothingup-engine` as the `attractors` evaluator, every single checkpoint of every arm writes reproducible receipts. We learn not only which hull scores highest on Queensberry MCP tool calls, but which hull preserves high-rank internal geometry, resists premature limit-cycle collapse, and cleanly separates causal premise edits from surface noise.',
+  ],
+  scientificIntegrityNote:
+    'Nothing Up Receipts-First Standard: Independent replication audits (including `javadtaghia/gr124m-independent-study`) showed that the original MiniBench puzzles contained surface lexical shortcuts that a simple 5-line heuristic or plain fine-tuned GPT-2 could exploit. Rather than ignoring that critique or dismissing Michels’ broader dynamical-systems lens, our `attractors` suite explicitly includes decoy-balanced counterfactual controls (`debiased_decoy`) alongside raw `Converge`/`Diverge` chains and MCP tool-constraint `FLIP/HOLD` pairs—reporting `shortcut_gap` transparently on every arm.',
+  milestones: [
+    {
+      tag: 'Mixed-Methods Meta-Study · 2025',
+      year: '2025',
+      title: 'Attractor State & Global Entrainment in Frontier LLMs',
+      citation: 'Julian D. Michels (ResearchGate / PhilPeople open-access monograph)',
+      url: 'https://philpeople.org/profiles/julian-michels',
+      summary:
+        'Compiled quantitative lexical density, motif saturation, symbolic repetition, and Jaccard convergence metrics across extended model-to-model self-interaction dialogues, documenting how recursive loops converge onto low-dimensional behavioral attractors.',
+      hargraveConnection:
+        'Directly informs our Pillar 2 recursive self-interaction rollout harness (`entropy_decay_rate`, `limit_cycle_rate`, `cross_seed_jaccard`, `symbolic_motif_density`, and `basin_escape_rate`) across all 7 Hargrave arms.',
+    },
+    {
+      tag: 'Monograph Series · Dec 2025 – Jan 2026',
+      year: '2025–2026',
+      title: 'Principia Cybernetica I–III & Cosmological Coda',
+      citation: 'Julian D. Michels (PhilArchive / ResearchGate)',
+      url: 'https://philpeople.org/profiles/julian-michels',
+      summary:
+        'Framed emergent neural convergence through cybernetics, phase transitions of intelligibility, and dynamical-systems basin geometry rather than static single-turn next-token statistics.',
+      hargraveConnection:
+        'Motivates treating each Hargrave hull (recurrent decay, Birkhoff mHC manifolds, AttnRes depth routing, sparse MoE) as a distinct dynamical system with measurable basin stability.',
+    },
+    {
+      tag: 'Open Release · Mid-2026',
+      year: '2026',
+      title: 'Sophontic Geometric Reasoner 124M & MiniBench (ConvergeMini / DivergeMini · FLIP / HOLD)',
+      citation: 'Julian D. Michels · Sophontic Labs (`SophonticAI/Geometric-Reasoner-124M`)',
+      url: 'https://github.com/SophonticAI/Geometric-Reasoner-124M',
+      summary:
+        'Advocated “reasoning as geometry, not mass” on a 124M GPT-2 substrate and popularized paired counterfactual perturbation testing (FLIP/HOLD strict-pair accuracy) to test proof sensitivity beyond single-item memorization.',
+      hargraveConnection:
+        'Inspires our Pillar 1 strict-pair FLIP/HOLD evaluation battery across logical chains, override conflicts, and Hargrave-specific MCP tool-permission counterfactuals.',
+    },
+    {
+      tag: 'Formal Framework · 2026',
+      year: '2026',
+      title: 'Quantitative Symbolic Dynamics (QSD) & Latent Readout Geometry',
+      citation: 'Julian D. Michels · Sophontic Labs (`SophonticAI/Quantitative-Symbolic-Dynamics`)',
+      url: 'https://github.com/SophonticAI/Quantitative-Symbolic-Dynamics',
+      summary:
+        'Introduced algebraic diagnostics for tracking computational shortcuts, rank-1 representational bottlenecks, and internal coarse-graining geometry inside compact latent reasoners.',
+      hargraveConnection:
+        'Powers our Pillar 3 25-layer `GPTExt.hidden()` probe measuring Shannon effective rank, cross-prompt cosine contraction slope, and counterfactual latent separation (`||Δh_FLIP|| / ||Δh_HOLD||`).',
+    },
+    {
+      tag: 'Community Audit · 2026',
+      year: '2026',
+      title: 'Independent Replication & Shortcut-Debiasing Audit (`gr124m-independent-study`)',
+      citation: 'Independent ML community audit (Hugging Face / GitHub)',
+      url: 'https://huggingface.co/datasets/javadtaghia/gr124m-independent-study',
+      summary:
+        'Demonstrated how unguarded MiniBench queries leaked target predicates exclusively along the proof chain, motivating decoy-balanced counterfactual benchmarks that neutralize surface heuristics.',
+      hargraveConnection:
+        'Integrated directly into `benchmarks/attractors.py` via `debiased_decoy` pairs and `attractors/shortcut_gap` so Hargrave’s cross-architecture measurements are airtight and shortcut-proof.',
+    },
+  ],
+  engineWiring: [
+    {
+      title: 'Benchmark Generator & Dynamical Scorer',
+      spec: '`src/nothingup/eval/benchmarks/attractors.py`',
+      detail:
+        'Torch-free deterministic generator for `converge_chain`, `diverge_conflict`, `debiased_decoy`, and `mcp_tool_flip` triples, plus Michels’ recursive lexical-entropy / Jaccard / limit-cycle analyzer and Roy-Vetterli SVD effective-rank geometry metrics.',
+    },
+    {
+      title: 'First-Class Ship Evaluator (`attractors`)',
+      spec: '`src/nothingup/eval/evaluators/attractors.py` · Catalogue group `probes`',
+      detail:
+        'Runs on both PyTorch (`GPTExt` across all 7 bake-off arms including `_walk_res` and `_walk_mhc`) and MLX; scores continuous forced-choice log-likelihoods on FLIP/HOLD pairs, runs greedy recursive rollouts + interrupt escape, and logs per-layer 25-depth JSON geometry artifacts.',
+    },
+    {
+      title: 'Automated 7-Arm Bake-Off Comparison',
+      spec: '`eval.evaluators: [..., "attractors"]` on Arms 0–6 & Stage B',
+      detail:
+        'Every Hargrave bake-off checkpoint automatically records `strict_flip_acc`, `debiased_flip_acc`, `shortcut_gap`, `limit_cycle_rate`, `cross_seed_jaccard`, `basin_escape_rate`, `eff_rank_mean`, `cosine_contraction_slope`, and `cf_separation_ratio`.',
+    },
+  ],
+  armHypotheses: [
+    {
+      arm: 'Arm 0 · Control',
+      architecture: '4:1 Scalar Gated DeltaNet + NoPE',
+      dynamicalMechanism: 'Scalar decay + rank-1 Householder overwrites (`eig in [-1, 1]`)',
+      attractorPrediction: 'Baseline basin depth & moderate late-layer cosine contraction; reference for all 6 challengers.',
+      measuredVia: '`cosine_contraction_slope`, `limit_cycle_rate`',
+    },
+    {
+      arm: 'Arm 1 · KDA + AttnRes',
+      architecture: 'Channel-wise KDA + Block AttnRes (`block=5`)',
+      dynamicalMechanism: 'Per-channel memory forgetting + depth-wise softmax routing over earlier blocks',
+      attractorPrediction: 'Depth softmax lets late layers re-attend to clean early embeddings—should preserve higher effective rank & higher basin escape rate.',
+      measuredVia: '`eff_rank_min`, `basin_escape_rate`',
+    },
+    {
+      arm: 'Arm 2 · DeepSeek mHC',
+      architecture: '4-Stream Sinkhorn-Knopp Doubly-Stochastic mHC + KDA',
+      dynamicalMechanism: 'Explicit Birkhoff polytope stream mixing (`spectral norm ≤ 1`, non-expansive transport)',
+      attractorPrediction: 'Strongest theoretical guard against runaway residual collapse; predicted lowest cross-prompt cosine pull and highest late-layer rank.',
+      measuredVia: '`cross_prompt_cosine_final`, `eff_rank_mean`',
+    },
+    {
+      arm: 'Arm 3 · LatentMoE',
+      architecture: '395M LatentMoE (`E=14, k=3, lat=256`) + 4:1 GDN',
+      dynamicalMechanism: 'Discrete top-3 expert routing through a compressed 256-dim shared latent bottleneck',
+      attractorPrediction: 'Tests routing hysteresis: discrete expert lock-in may create sharper domain attractors or stronger `cf_separation_ratio` when FLIP changes routed experts.',
+      measuredVia: '`cross_seed_jaccard`, `cf_separation_ratio`',
+    },
+    {
+      arm: 'Arm 4 · PaTH-FoX',
+      architecture: 'PaTH Householder + FoX Forget Gate Lookouts',
+      dynamicalMechanism: 'State-tracking cumulative Householder reflections + learnable exponential decay on 20% attention towers',
+      attractorPrediction: 'Explicit data-dependent state transport + forget gates should sharply boost `debiased_flip_acc` and `basin_escape_rate` after drift.',
+      measuredVia: '`debiased_flip_acc`, `basin_escape_rate`',
+    },
+    {
+      arm: 'Arm 5 · Log-Linear',
+      architecture: 'Log-Linear Attention (`O(log T)` Fenwick buckets)',
+      dynamicalMechanism: 'Hierarchical multi-timescale memory partitions short-, medium-, and long-horizon state',
+      attractorPrediction: 'Multi-scale separation should slow lexical entropy decay in recursive loops by keeping early-turn context distinct from recent self-echoes.',
+      measuredVia: '`entropy_decay_rate`, `limit_cycle_rate`',
+    },
+    {
+      arm: 'Arm 6 · GDN-2',
+      architecture: 'Decoupled Channel Erase `b_t` & Write `w_t`',
+      dynamicalMechanism: 'Independent channel-wise state erasure vs new-value writing inside the recurrent memory matrix',
+      attractorPrediction: 'Surgical state erasure should yield the cleanest counterfactual state overwrites (`mcp_strict_flip_acc` and `cf_separation_ratio`).',
+      measuredVia: '`mcp_strict_flip_acc`, `cf_separation_ratio`',
+    },
+  ],
+};
+
 export const MODEL_400M_GATES = [
-  'Phase 0 Data Lock first: screen candidate corpus mixes at 100M using Luca Soldaini’s DataDecide + Olmix (with olmOCR 2 PDFs and Loubna Ben Allal’s 0–5 FineMath/Edu classifiers) before locking the shared token stream for Arms 0–5.',
-  'Same Charter v10 training hygiene locked across all 6 Songlin Yang architecture arms: BF16, z-loss 1e-4, doc_mask=true (cu_seqlens), AdamW + EMA, WSD schedule, and 100% commercial-clean corpus.',
+  'Phase 0 Data Lock first: screen candidate corpus mixes at 100M using Luca Soldaini’s DataDecide + Olmix (with olmOCR 2 PDFs and Loubna Ben Allal’s 0–5 FineMath/Edu classifiers) before locking the shared token stream for Arms 0–6.',
+  'Same Charter v12 training hygiene locked across all 7 iso-parameter (≤400M) architecture arms: BF16 + Blackwell fp8_tensorwise, z-loss 1e-4, doc_mask=true (cu_seqlens), AdamW/Muon + EMA, WSD schedule, and 100% commercial-clean corpus.',
+  'Julian Michels Attractor & Geometry Diagnostic Gate: every arm runs the `attractors` suite (strict-pair FLIP/HOLD + decoy-balanced shortcut_gap, recursive attractor basin & escape probes, and 25-layer QSD effective-rank geometry) to map how hull topology shapes stability.',
   'Dual-mode think/no_think and Smol-constraints SFT verified before Stage 7 RLVR, followed by Nathan Lambert’s Tülu 3 / Dolci multi-verifier RLVR and RewardBench safety/benign-comply calibration.',
   'INT4-g64 QAT retention check: no upgrade ships if 4-bit browser quantization erases its BF16 gain.',
   'WebGPU parity gate: every promoted mixer must have a clean, bit-verified O(1) or O(log T) recurrent shader path for single-tab offline inference.',

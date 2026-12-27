@@ -2,14 +2,17 @@
 // Next Model Blueprint — Hargrave 400M (/factory/models/hargrave):
 // Pre-bake-off architecture & data-science plan named after Australian aviation pioneer Lawrence Hargrave
 // (who refused to patent his cellular box-kite blueprints so the world could fly), pairing:
-//   - Track A (Songlin Yang · 5 Architecture Upgrades): KDA, Gated DeltaNet-2, PaTH/PaTH-FoX, Log-Linear GDN, KL-Guided Layer Selection
+//   - Track A (Songlin Yang + DeepSeek/Nemotron · Architecture): KDA+AttnRes, DeepSeek mHC, 395M LatentMoE, PaTH-FoX, Log-Linear, GDN-2, KL-Guided Layout
 //   - Track B (Luca Soldaini · 4 Data & Mixing Upgrades): DataDecide, Olmix, olmOCR 2, OLMo 3 / Dolma 3 mid-training & cooldown
 //   - Track C (Loubna Ben Allal · 3 Small-Model Craft Upgrades): SmolLM3 dual-mode think/no_think, 0–5 classifiers, Smol-constraints
 //   - Track D (Nathan Lambert · 3 Post-Training & RLVR Upgrades): Tülu 3 multi-verifier RLVR, Dolci staging, RewardBench calibration
+//   - Track E + Shoulders of Giants Tab (Julian D. Michels · Sophontic Labs): Attractor basins, FLIP/HOLD + decoy controls & 25-layer QSD latent geometry
 import Layout from '../../../layouts/Layout.astro';
 import FactoryModes from '../../../components/FactoryModes.astro';
 import {
+  JULIAN_MICHELS_GIANT_PROFILE,
   MODEL_400M_ARMS,
+  MODEL_400M_ATTRACTOR_UPGRADES,
   MODEL_400M_DATA_UPGRADES,
   MODEL_400M_GATES,
   MODEL_400M_RLVR_UPGRADES,
@@ -17,6 +20,8 @@ import {
   MODEL_400M_STATS,
   MODEL_400M_UPGRADES,
 } from '../../../data/model-400m-bakeoff';
+
+const JM = JULIAN_MICHELS_GIANT_PROFILE;
 
 function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
   return text.split(/(`[^`]+`)/g).map((part) =>
@@ -30,42 +35,57 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
 <Layout
   carved
   title="Hargrave 400M (Pre-Bake-Off) — Models — The Factory — Nothing Up"
-  description="Pre-bake-off blueprint for Hargrave 400M: a ~250 MB local model with a 16K–32K context window, racing 15 open architecture, data, and RL upgrades in a 6-arm bake-off."
+  description="Pre-bake-off blueprint for Hargrave 400M: a ≤400M local model (~245 MB Q4) with a 16K–32K context window, racing 7 iso-parameter architectures across 5 research tracks including Julian Michels attractor & geometric evals."
   image="/art/charter-ship.webp"
 >
   <FactoryModes current="models" />
 
   <nav class="m400-subtabs" aria-label="Hargrave 400M sections">
     <span class="m400-subtabs-kicker">Hargrave 400M · Pre-Bake-Off</span>
-    <div class="m400-subtabs-list">
-      <a href="#five-upgrades" class="m400-subtab active">
-        <span>Track A: Songlin Yang (5)</span>
-        <span class="m400-subtab-meta">Architecture</span>
+    <div class="m400-subtabs-list" role="tablist">
+      <a href="#five-upgrades" class="m400-subtab active" data-m400-tab="blueprint" data-m400-anchor="five-upgrades">
+        <span>Track A: Architecture (7)</span>
+        <span class="m400-subtab-meta">FLA · mHC · MoE</span>
       </a>
-      <a href="#data-upgrades" class="m400-subtab">
+      <a href="#data-upgrades" class="m400-subtab" data-m400-tab="blueprint" data-m400-anchor="data-upgrades">
         <span>Track B: Luca Soldaini (4)</span>
         <span class="m400-subtab-meta">Data &amp; mixing</span>
       </a>
-      <a href="#smol-upgrades" class="m400-subtab">
+      <a href="#smol-upgrades" class="m400-subtab" data-m400-tab="blueprint" data-m400-anchor="smol-upgrades">
         <span>Track C: Loubna Ben Allal (3)</span>
         <span class="m400-subtab-meta">Small-model craft</span>
       </a>
-      <a href="#rlvr-upgrades" class="m400-subtab">
+      <a href="#rlvr-upgrades" class="m400-subtab" data-m400-tab="blueprint" data-m400-anchor="rlvr-upgrades">
         <span>Track D: Nathan Lambert (3)</span>
         <span class="m400-subtab-meta">Post-train &amp; RLVR</span>
       </a>
-      <a href="#bakeoff-matrix" class="m400-subtab">
-        <span>6-Arm Matrix</span>
-        <span class="m400-subtab-meta">Control + 1–5</span>
+      <a href="#attractor-upgrades" class="m400-subtab" data-m400-tab="blueprint" data-m400-anchor="attractor-upgrades">
+        <span>Track E: Julian Michels (3)</span>
+        <span class="m400-subtab-meta">Attractors &amp; QSD</span>
       </a>
-      <a href="#promotion-gates" class="m400-subtab">
+      <a href="#bakeoff-matrix" class="m400-subtab" data-m400-tab="blueprint" data-m400-anchor="bakeoff-matrix">
+        <span>7-Arm + B Matrix</span>
+        <span class="m400-subtab-meta">≤400M Iso-Param</span>
+      </a>
+      <a href="#promotion-gates" class="m400-subtab" data-m400-tab="blueprint" data-m400-anchor="promotion-gates">
         <span>Gates</span>
         <span class="m400-subtab-meta">QAT &amp; WebGPU</span>
+      </a>
+      <a
+        href="?tab=julian-michels"
+        class="m400-subtab is-giant-tab"
+        role="tab"
+        aria-selected="false"
+        data-m400-tab="julian-michels"
+      >
+        <span>Shoulders of Giants: Julian Michels</span>
+        <span class="m400-subtab-meta">Giant Profile</span>
       </a>
     </div>
   </nav>
 
   <main id="main-content" class="m400-page">
+    <div id="m400-panel-blueprint" data-m400-panel="blueprint">
     <!-- HERO -->
     <header class="m400-hero">
       <div class="m400-eyebrow">
@@ -79,11 +99,13 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
         <div>
           <h1 class="m400-h1">Hargrave 400M</h1>
           <p class="m400-lede">
-            Our next model after <a href="/factory/models/ned-kelly">Ned Kelly 100M</a>: ~400M parameters (~250 MB at
-            4-bit) with a 16K–32K context window, trained on 150B–250B audited tokens. Before spending compute on a full
-            run, we’re testing 15 open ideas across architecture, data mixing, small-model craft, and RL in a controlled
-            6-arm bake-off — keeping only what beats the baseline on real benchmarks. Named after Australian aviation
-            pioneer <strong>Lawrence Hargrave</strong>, who published every blueprint openly rather than patenting it.
+            Our next model after <a href="/factory/models/ned-kelly">Ned Kelly 100M</a>: strictly ≤400M parameters
+            (<code>25L × 1024w</code>, ~245 MB at 4-bit) with a 16K–32K context window, trained on 150B–250B audited
+            tokens. Before spending compute on a full run, we’re racing 7 iso-parameter architectures across 5 open
+            research tracks—including <a href="?tab=julian-michels" data-m400-tab="julian-michels">Julian Michels’
+            attractor &amp; latent-geometry evals</a> on every single arm—keeping only what beats the baseline on real
+            receipts. Named after Australian aviation pioneer <strong>Lawrence Hargrave</strong>, who published every
+            blueprint openly rather than patenting it.
           </p>
           <blockquote class="m400-epigraph">
             “Patent fees are so much wasted money. The flying machine of the future will not be born fully fledged… Like
@@ -92,10 +114,14 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
             <cite>— Lawrence Hargrave, Royal Society of New South Wales, c. 1893</cite>
           </blockquote>
           <div class="m400-hero-actions">
-            <a class="m400-btn is-primary" href="#five-upgrades">Track A: Architecture (5) ↓</a>
-            <a class="m400-btn" href="#data-upgrades">Track B: Data (4) ↓</a>
-            <a class="m400-btn" href="#smol-upgrades">Track C: Small-Model (3) ↓</a>
-            <a class="m400-btn" href="#rlvr-upgrades">Track D: RLVR (3) ↓</a>
+            <a class="m400-btn is-primary" href="#five-upgrades">Track A: Architecture ↓</a>
+            <a class="m400-btn" href="#data-upgrades">Track B: Data ↓</a>
+            <a class="m400-btn" href="#smol-upgrades">Track C: Small-Model ↓</a>
+            <a class="m400-btn" href="#rlvr-upgrades">Track D: RLVR ↓</a>
+            <a class="m400-btn" href="#attractor-upgrades">Track E: Attractors ↓</a>
+            <a class="m400-btn is-giant-btn" href="?tab=julian-michels" data-m400-tab="julian-michels">
+              Giant Profile: Julian Michels →
+            </a>
             <a class="m400-btn" href="/factory/models">← All Models</a>
           </div>
         </div>
@@ -122,15 +148,17 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
       </div>
     </header>
 
-    <!-- SECTION 1: TRACK A — 5 ARCHITECTURE IMPROVEMENTS (SONGLIN YANG) -->
+    <!-- SECTION 1: TRACK A — 7 ARCHITECTURE UPGRADES (SONGLIN YANG + DEEPSEEK + KIMI + NEMOTRON) -->
     <section id="five-upgrades" class="m400-section" aria-labelledby="m400-upgrades-h">
       <div class="m400-sec-head">
-        <div class="m400-kicker">Part I · Track A — Architecture (Songlin Yang)</div>
-        <h2 id="m400-upgrades-h" class="m400-h2">Five Songlin Yang Improvements Entering the Hargrave 400M Bake-Off</h2>
+        <div class="m400-kicker">Part I · Track A — Architecture (Songlin Yang · Moonshot · DeepSeek · NVIDIA Nemotron)</div>
+        <h2 id="m400-upgrades-h" class="m400-h2">Seven Architecture Upgrades Wired Into the Hargrave 400M Bake-Off</h2>
         <p class="m400-sec-sub">
           Ned Kelly 100M proved that 4:1 Gated DeltaNet + NoPE + <code>fla-core</code> works on rented RTX 5090s and
-          offline WebGPU. Here is how we plan to wire five newer linear-attention and hybrid-architecture upgrades into
-          <code>nothingup-engine</code> and test each one cleanly on Hargrave 400M.
+          offline WebGPU. All seven Hargrave 400M challengers—spanning linear mixers, depth residuals, doubly-stochastic
+          hyper-connections, sparse LatentMoE, PaTH-FoX lookouts, and KL-guided layer placement—are now wired natively
+          into <code>nothingup-engine</code> with fused <code>fla-core 0.6.1</code> CUDA Triton kernels and verified
+          strictly ≤400M iso-parameter.
         </p>
       </div>
 
@@ -408,15 +436,91 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
       </div>
     </section>
 
-    <!-- SECTION 5: 6-ARM BAKE-OFF MATRIX -->
+    <!-- SECTION 5: TRACK E — 3 ATTRACTOR & GEOMETRY EVAL UPGRADES (JULIAN MICHELS / SOPHONTIC LABS) -->
+    <section id="attractor-upgrades" class="m400-section" aria-labelledby="m400-attractor-h">
+      <div class="m400-sec-head">
+        <div class="m400-kicker">Part V · Track E — Attractors &amp; Latent Geometry (Julian D. Michels / Sophontic Labs)</div>
+        <h2 id="m400-attractor-h" class="m400-h2">Three Julian Michels Attractor &amp; Geometric Evals Run on Every Arm</h2>
+        <p class="m400-sec-sub">
+          Inspired by{' '}
+          <a class="m400-inline-link" href="?tab=julian-michels" data-m400-tab="julian-michels">Julian D. Michels</a>’
+          2025–2026 work on behavioral attractor basins, paired counterfactual perturbations (<code>FLIP / HOLD</code>),
+          and <code>Quantitative Symbolic Dynamics</code>—upgraded with decoy-balanced shortcut controls and run
+          identically across all 7 Hargrave arms to measure how hull architecture itself shapes attractor dynamics.
+        </p>
+      </div>
+
+      <div class="m400-upgrade-list">
+        {MODEL_400M_ATTRACTOR_UPGRADES.map((m) => (
+          <article id={m.id} class="m400-upgrade-card is-attractor">
+            <div class="m400-upgrade-rail">
+              <span class="m400-upgrade-num">{m.number}</span>
+              <span class="m400-upgrade-arm">{m.phase}</span>
+              <span class="m400-upgrade-prio is-attractor">{m.priority}</span>
+            </div>
+            <div class="m400-upgrade-body">
+              <div class="m400-upgrade-top">
+                <span class="m400-target">
+                  {splitInlineCode(m.targetComponent).map((seg) =>
+                    seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                  )}
+                </span>
+                <a href={m.paperUrl} target="_blank" rel="noopener noreferrer" class="m400-paper-link">
+                  {m.paperTag} ↗
+                </a>
+              </div>
+              <h3 class="m400-upgrade-title">
+                {splitInlineCode(m.name).map((seg) =>
+                  seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                )}
+              </h3>
+              <p class="m400-upgrade-summary">
+                {splitInlineCode(m.summary).map((seg) =>
+                  seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                )}
+              </p>
+              <div class="m400-detail-grid">
+                <div class="m400-detail-box">
+                  <div class="m400-detail-lbl">How we’ll implement it</div>
+                  <p>
+                    {splitInlineCode(m.howWeImplement).map((seg) =>
+                      seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                    )}
+                  </p>
+                </div>
+                <div class="m400-detail-box">
+                  <div class="m400-detail-lbl">What the 7-arm bake-off tests</div>
+                  <p>
+                    {splitInlineCode(m.bakeOffTest).map((seg) =>
+                      seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                    )}
+                  </p>
+                </div>
+                <div class="m400-detail-box">
+                  <div class="m400-detail-lbl">Why Hargrave 400M needs it</div>
+                  <p>
+                    {splitInlineCode(m.why400mNeedsIt).map((seg) =>
+                      seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                    )}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- SECTION 6: 7-ARM + STAGE B BAKE-OFF MATRIX -->
     <section id="bakeoff-matrix" class="m400-section" aria-labelledby="m400-matrix-h">
       <div class="m400-sec-head">
-        <div class="m400-kicker">Part V · Experimental Design</div>
-        <h2 id="m400-matrix-h" class="m400-h2">Proposed 6-Arm Pre-Flight Bake-Off Matrix</h2>
+        <div class="m400-kicker">Part VI · Experimental Design</div>
+        <h2 id="m400-matrix-h" class="m400-h2">7-Arm + Stage B Iso-Parameter (≤400M) Bake-Off Matrix</h2>
         <p class="m400-sec-sub">
           Once Phase 0 locks the shared <code>DataDecide</code> + <code>Olmix</code> + <code>olmOCR 2</code> +{' '}
-          <code>FineMath/Edu</code> corpus stream, every architecture arm changes one axis at a time on identical
-          tokens before we combine the winners into Arm 5 and lock Hargrave 400M Charter v1.
+          <code>FineMath/Edu</code> corpus stream, every architecture arm trains strictly ≤400M parameters on identical
+          tokens—scored on Queensberry MCP, Core 24, and Julian Michels’ <code>attractors</code> suite before Stage B
+          combines the winners into a KL-guided non-uniform hull.
         </p>
       </div>
 
@@ -460,16 +564,20 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
       </div>
     </section>
 
-    <!-- SECTION 6: PROMOTION GATES -->
+    <!-- SECTION 7: PROMOTION GATES -->
     <section id="promotion-gates" class="m400-section" aria-labelledby="m400-gates-h">
       <div class="m400-sec-head">
-        <div class="m400-kicker">Part VI · Charter Discipline</div>
+        <div class="m400-kicker">Part VII · Charter Discipline</div>
         <h2 id="m400-gates-h" class="m400-h2">Non-Negotiable Promotion Gates</h2>
       </div>
       <div class="m400-gates-card">
         <ul class="m400-gates-list">
           {MODEL_400M_GATES.map((gate) => (
-            <li>{gate}</li>
+            <li>
+              {splitInlineCode(gate).map((seg) =>
+                seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+              )}
+            </li>
           ))}
         </ul>
       </div>
@@ -477,16 +585,297 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
 
     <footer class="m400-footer">
       <p>
-        <strong>Status:</strong> Hargrave 400M drydock blueprint only — no GPU spend committed until Ned Kelly 100M
-        completes Charter v10 Stages 3–7. Review Ned Kelly’s baseline on{' '}
-        <a href="/factory/models/ned-kelly">Spec &amp; Bake-Off</a>, or read all four Giant Profiles:{' '}
+        <strong>Status:</strong> All 7 bake-off kernels + Julian Michels’ <code>attractors</code> evaluator are wired in{' '}
+        <code>nothingup-engine</code> ahead of launch. Review Ned Kelly’s finished Charter v12 baseline on{' '}
+        <a href="/factory/models/ned-kelly">Spec &amp; Bake-Off</a>, or explore all five Giant Profiles:{' '}
         <a href="/factory/models/ned-kelly/giants?tab=songlin-yang">Songlin Yang</a>,{' '}
         <a href="/factory/models/ned-kelly/giants?tab=luca-soldaini">Luca Soldaini</a>,{' '}
-        <a href="/factory/models/ned-kelly/giants?tab=loubna-ben-allal">Loubna Ben Allal</a>, and{' '}
-        <a href="/factory/models/ned-kelly/giants?tab=nathan-lambert">Nathan Lambert</a>.
+        <a href="/factory/models/ned-kelly/giants?tab=loubna-ben-allal">Loubna Ben Allal</a>,{' '}
+        <a href="/factory/models/ned-kelly/giants?tab=nathan-lambert">Nathan Lambert</a>, and{' '}
+        <a href="?tab=julian-michels" data-m400-tab="julian-michels">Julian D. Michels</a>.
       </p>
     </footer>
+    </div>
+
+    <!-- DEDICATED SHOULDERS OF GIANTS TAB: JULIAN MICHELS -->
+    <section
+      id="m400-panel-julian-michels"
+      data-m400-panel="julian-michels"
+      class="m400-giant-panel"
+      hidden
+      aria-labelledby="m400-jm-h1"
+    >
+      <div class="m400-giant-topbar">
+        <button type="button" class="m400-btn" data-m400-tab="blueprint">← Back to Hargrave 400M Blueprint</button>
+        <span class="m400-giant-crumb">Hargrave 400M · Shoulders of Giants · Dynamical Systems &amp; Attractors</span>
+      </div>
+
+      <header class="m400-giant-hero">
+        <div class="m400-giant-hero-copy">
+          <div class="m400-kicker">{JM.kicker}</div>
+          <h1 id="m400-jm-h1" class="m400-h1">{JM.name}</h1>
+          <p class="m400-giant-headline">{JM.headline}</p>
+          <p class="m400-giant-role">{JM.roleLine}</p>
+          <p class="m400-giant-bg">{JM.background}</p>
+          <p class="m400-lede">
+            {splitInlineCode(JM.summary).map((seg) =>
+              seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+            )}
+          </p>
+          <div class="m400-giant-links">
+            {JM.links.map((lk) => (
+              <a href={lk.url} target="_blank" rel="noopener noreferrer" class="m400-paper-link">
+                {lk.label} ↗
+              </a>
+            ))}
+          </div>
+        </div>
+        <figure class="m400-hero-art m400-giant-plate">
+          <img src={JM.plate.src} alt={JM.plate.alt} width="1600" height="900" decoding="async" />
+          <figcaption>
+            <strong>{JM.plate.title}.</strong> {JM.plate.caption}
+          </figcaption>
+        </figure>
+      </header>
+
+      <div class="m400-kpis m400-giant-kpis">
+        {JM.stats.map((st) => (
+          <div class="m400-kpi">
+            <div class="m400-kpi-val">{st.value}</div>
+            <div class="m400-kpi-lbl">
+              {splitInlineCode(st.label).map((seg) =>
+                seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+              )}
+            </div>
+            <div class="m400-kpi-sub">{st.detail}</div>
+          </div>
+        ))}
+      </div>
+
+      <section class="m400-section">
+        <div class="m400-sec-head">
+          <div class="m400-kicker">Why This Giant Matters for Hargrave 400M</div>
+          <h2 class="m400-h2">{JM.whyItMattersTitle}</h2>
+        </div>
+        <div class="m400-giant-essay">
+          {JM.whyItMattersParagraphs.map((para) => (
+            <p>
+              {splitInlineCode(para).map((seg) =>
+                seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+              )}
+            </p>
+          ))}
+        </div>
+        <div class="m400-integrity-box">
+          <div class="m400-detail-lbl">Scientific Integrity &amp; Independent Audit Control</div>
+          <p>
+            {splitInlineCode(JM.scientificIntegrityNote).map((seg) =>
+              seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+            )}
+          </p>
+        </div>
+      </section>
+
+      <section class="m400-section">
+        <div class="m400-sec-head">
+          <div class="m400-kicker">Key Papers, Repositories &amp; Community Audits</div>
+          <h2 class="m400-h2">From Attractor State Meta-Studies to Debiased FLIP/HOLD &amp; QSD</h2>
+        </div>
+        <div class="m400-upgrade-list">
+          {JM.milestones.map((ms, idx) => (
+            <article class="m400-upgrade-card is-attractor">
+              <div class="m400-upgrade-rail">
+                <span class="m400-upgrade-num">0{idx + 1}</span>
+                <span class="m400-upgrade-arm">{ms.year}</span>
+                <span class="m400-upgrade-prio is-attractor">Milestone</span>
+              </div>
+              <div class="m400-upgrade-body">
+                <div class="m400-upgrade-top">
+                  <span class="m400-target">{ms.tag}</span>
+                  <a href={ms.url} target="_blank" rel="noopener noreferrer" class="m400-paper-link">
+                    Source ↗
+                  </a>
+                </div>
+                <h3 class="m400-upgrade-title">
+                  {splitInlineCode(ms.title).map((seg) =>
+                    seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                  )}
+                </h3>
+                <p class="m400-giant-cite">
+                  {splitInlineCode(ms.citation).map((seg) =>
+                    seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                  )}
+                </p>
+                <p class="m400-upgrade-summary">{ms.summary}</p>
+                <div class="m400-detail-box">
+                  <div class="m400-detail-lbl">How Hargrave 400M wires this</div>
+                  <p>
+                    {splitInlineCode(ms.hargraveConnection).map((seg) =>
+                      seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                    )}
+                  </p>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="m400-section">
+        <div class="m400-sec-head">
+          <div class="m400-kicker">Engine Wiring · Live in `nothingup-engine`</div>
+          <h2 class="m400-h2">How the `attractors` Evaluator Runs Across Every Hargrave Arm</h2>
+        </div>
+        <div class="m400-detail-grid">
+          {JM.engineWiring.map((w) => (
+            <div class="m400-detail-box">
+              <div class="m400-detail-lbl">{w.title}</div>
+              <p class="m400-wiring-spec">
+                {splitInlineCode(w.spec).map((seg) =>
+                  seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                )}
+              </p>
+              <p>
+                {splitInlineCode(w.detail).map((seg) =>
+                  seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                )}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="m400-section">
+        <div class="m400-sec-head">
+          <div class="m400-kicker">Cross-Architecture Research Matrix · Pre-Registered Hypotheses</div>
+          <h2 class="m400-h2">How Each of Hargrave’s 7 Architectures Should Sculpt Attractor Basins</h2>
+          <p class="m400-sec-sub">
+            Every arm trains iso-parameter (≤400M) on identical tokens and logs <code>attractors</code> telemetry at
+            every bake-off checkpoint so these predictions are tested directly against empirical silicon receipts.
+          </p>
+        </div>
+        <div class="m400-table-scroll" role="region" aria-label="7-Arm Attractor Hypotheses" tabindex="0">
+          <table class="m400-table">
+            <thead>
+              <tr>
+                <th>Arm &amp; Hull</th>
+                <th>Dynamical Mechanism</th>
+                <th>Attractor &amp; Geometry Prediction</th>
+                <th>Primary Telemetry</th>
+              </tr>
+            </thead>
+            <tbody>
+              {JM.armHypotheses.map((row) => (
+                <tr>
+                  <td class="m400-arm-col">
+                    <div class="m400-arm-badge">{row.arm}</div>
+                    <div class="m400-arm-name">{row.architecture}</div>
+                  </td>
+                  <td>
+                    {splitInlineCode(row.dynamicalMechanism).map((seg) =>
+                      seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                    )}
+                  </td>
+                  <td>
+                    {splitInlineCode(row.attractorPrediction).map((seg) =>
+                      seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                    )}
+                  </td>
+                  <td class="mono">
+                    {splitInlineCode(row.measuredVia).map((seg) =>
+                      seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="m400-footer">
+        <p>
+          Explore Hargrave’s full <a href="/factory/models/hargrave" data-m400-tab="blueprint">7-Arm Blueprint</a> or
+          read Ned Kelly’s four Giant Profiles:{' '}
+          <a href="/factory/models/ned-kelly/giants?tab=songlin-yang">Songlin Yang</a>,{' '}
+          <a href="/factory/models/ned-kelly/giants?tab=luca-soldaini">Luca Soldaini</a>,{' '}
+          <a href="/factory/models/ned-kelly/giants?tab=loubna-ben-allal">Loubna Ben Allal</a>, and{' '}
+          <a href="/factory/models/ned-kelly/giants?tab=nathan-lambert">Nathan Lambert</a>.
+        </p>
+      </footer>
+    </section>
   </main>
+
+  <script is:inline>
+    (() => {
+      function initHargraveTabs() {
+        const bpPanel = document.getElementById('m400-panel-blueprint');
+        const jmPanel = document.getElementById('m400-panel-julian-michels');
+        if (!bpPanel || !jmPanel) return;
+
+        const navTabs = Array.from(document.querySelectorAll('.m400-subtab[data-m400-tab]'));
+        const triggers = Array.from(document.querySelectorAll('[data-m400-tab]'));
+
+        function setTab(tabName, anchorId, pushUrl) {
+          const isGiant = tabName === 'julian-michels';
+          bpPanel.hidden = isGiant;
+          jmPanel.hidden = !isGiant;
+
+          navTabs.forEach((el) => {
+            const elTab = el.getAttribute('data-m400-tab');
+            const elAnchor = el.getAttribute('data-m400-anchor');
+            const active = isGiant
+              ? elTab === 'julian-michels'
+              : elTab === 'blueprint' && (anchorId ? elAnchor === anchorId : elAnchor === 'five-upgrades');
+            el.classList.toggle('active', active);
+            if (el.getAttribute('role') === 'tab') {
+              el.setAttribute('aria-selected', active ? 'true' : 'false');
+            }
+          });
+
+          if (pushUrl) {
+            const url = new URL(window.location.href);
+            if (isGiant) {
+              url.searchParams.set('tab', 'julian-michels');
+              url.hash = '';
+            } else {
+              url.searchParams.delete('tab');
+              url.hash = anchorId ? '#' + anchorId : '';
+            }
+            window.history.replaceState(null, '', url.toString());
+          }
+
+          if (isGiant) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else if (anchorId) {
+            const target = document.getElementById(anchorId);
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+
+        triggers.forEach((el) => {
+          el.addEventListener('click', (ev) => {
+            const tabName = el.getAttribute('data-m400-tab');
+            const anchorId = el.getAttribute('data-m400-anchor') || '';
+            if (!tabName) return;
+            ev.preventDefault();
+            setTab(tabName, anchorId, true);
+          });
+        });
+
+        const params = new URLSearchParams(window.location.search);
+        const hash = window.location.hash.replace(/^#/, '');
+        if (params.get('tab') === 'julian-michels' || hash === 'julian-michels') {
+          setTab('julian-michels', '', false);
+        } else if (hash) {
+          setTab('blueprint', hash, false);
+        }
+      }
+
+      initHargraveTabs();
+      document.addEventListener('astro:page-load', initHargraveTabs);
+    })();
+  </script>
 </Layout>
 
 <style>
@@ -761,6 +1150,126 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
     border-color: rgba(217, 134, 108, 0.44);
     background: rgba(217, 134, 108, 0.1);
     color: #f0b19c;
+  }
+  .m400-upgrade-card.is-attractor {
+    border-color: rgba(186, 146, 232, 0.34);
+  }
+  .m400-upgrade-prio.is-attractor {
+    border-color: rgba(186, 146, 232, 0.46);
+    background: rgba(186, 146, 232, 0.11);
+    color: #d6baf7;
+  }
+  .m400-subtab.is-giant-tab {
+    border-color: rgba(186, 146, 232, 0.44);
+    background: rgba(186, 146, 232, 0.08);
+    color: #e6d8f7;
+  }
+  .m400-subtab.is-giant-tab.active,
+  .m400-subtab.is-giant-tab:hover {
+    border-color: #d6baf7;
+    background: rgba(186, 146, 232, 0.18);
+    color: #fff8ec;
+  }
+  .m400-btn.is-giant-btn {
+    border-color: rgba(186, 146, 232, 0.5);
+    background: rgba(186, 146, 232, 0.12);
+    color: #efe4fc;
+  }
+  .m400-btn.is-giant-btn:hover {
+    border-color: #d6baf7;
+    background: rgba(186, 146, 232, 0.22);
+  }
+
+  .m400-giant-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 22px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(201, 162, 74, 0.2);
+  }
+  .m400-giant-crumb {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #c9a24a;
+  }
+  .m400-giant-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 26px;
+    align-items: start;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(201, 162, 74, 0.22);
+  }
+  .m400-giant-headline {
+    font-family: 'EB Garamond Variable', Georgia, serif;
+    font-size: 21px;
+    line-height: 1.3;
+    color: #f0cf82;
+    margin: 0 0 10px;
+  }
+  .m400-giant-role {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #fff8ec;
+    margin: 0 0 4px;
+  }
+  .m400-giant-bg {
+    font-size: 12.5px;
+    color: #a8987b;
+    margin: 0 0 14px;
+  }
+  .m400-giant-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .m400-giant-kpis {
+    margin-top: 22px;
+  }
+  .m400-giant-essay {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: #d6c8ad;
+    max-width: 920px;
+  }
+  .m400-giant-essay p {
+    margin: 0;
+  }
+  .m400-integrity-box {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border: 1px solid rgba(186, 146, 232, 0.36);
+    border-left: 3px solid #d6baf7;
+    background: rgba(186, 146, 232, 0.06);
+  }
+  .m400-integrity-box p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #dfd2b7;
+  }
+  .m400-giant-cite {
+    margin: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    color: #a8987b;
+  }
+  .m400-wiring-spec {
+    margin: 0 0 6px !important;
+    font-size: 12px !important;
+    color: #f0cf82 !important;
+  }
+  @media (max-width: 900px) {
+    .m400-giant-hero { grid-template-columns: 1fr; }
   }
 
   .m400-upgrade-list {
