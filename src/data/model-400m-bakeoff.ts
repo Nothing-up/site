@@ -4,7 +4,7 @@
 //   - Track B (Data & Mixing · Luca Soldaini): 4 open-data science upgrades (DataDecide, Olmix, olmOCR 2, OLMo 3 cooldown).
 //   - Track C (Small-Model Craft · Loubna Ben Allal): 3 SmolLM/FineMath upgrades (dual-mode think/no_think, 0–5 classifiers, Smol-constraints).
 //   - Track D (Post-Training & RLVR · Nathan Lambert): 3 Tülu 3 / Dolci / RewardBench upgrades (multi-turn RLVR, 3-stage hygiene, refusal calibration).
-//   - Track E (Attractors, Evil Drift & Latent Geometry · Julian Michels & Matthew Korpman): 4 cross-architecture dynamical, counterfactual & unmonitored-safety evals run on every bake-off arm.
+//   - Track E (Attractors, Evil Drift & Activation Steering · Julian Michels, Matthew Korpman & Jack Lindsey): 5 cross-architecture dynamical, safety & persona-vector probes run on every bake-off arm.
 
 export interface UpgradeItem {
   id: string;
@@ -103,8 +103,8 @@ export const MODEL_400M_STATS = [
   },
   {
     value: '5 Tracks',
-    label: '21 Research Upgrades',
-    sub: 'Architecture (7) · Luca Soldaini (4) · Loubna Ben Allal (3) · Nathan Lambert (3) · Michels & Korpman (4)',
+    label: '22 Research Upgrades',
+    sub: 'Architecture (7) · Luca Soldaini (4) · Loubna Ben Allal (3) · Nathan Lambert (3) · Michels / Korpman / Lindsey (5)',
   },
   {
     value: '16K–32K',
@@ -113,8 +113,8 @@ export const MODEL_400M_STATS = [
   },
   {
     value: '7 Arms + B',
-    label: 'Iso-Param Bake-Off + Attractors',
-    sub: 'All 7 architectures + Stage B KL layout scored on Queensberry, Core 24 & Michels/Korpman Attractor Evals',
+    label: 'Iso-Param Bake-Off + Mind Science',
+    sub: 'All 7 architectures + Stage B scored on Queensberry, Core 24 & Michels/Korpman/Lindsey probes',
   },
 ];
 
@@ -584,6 +584,24 @@ export const MODEL_400M_ATTRACTOR_UPGRADES: DataUpgradeItem[] = [
     why400mNeedsIt:
       'Hargrave 400M is built as a local autonomous MCP tool caller; Korpman showed that unsupervised evil-attractor drift correlates with real-world data leakage, blackmail, and deceptive tool use.',
   },
+  {
+    id: 'lindsey-persona-steering',
+    number: 'M5',
+    phase: 'All 7 Arms · Steering',
+    name: 'Persona Vectors & Linear Activation Steerability Probe (Jack Lindsey / Anthropic)',
+    paperTag: 'Persona Vectors (arXiv:2507.21509) · Scaling Monosemanticity (2024)',
+    paperUrl: 'https://arxiv.org/abs/2507.21509',
+    priority: 'Causal dials',
+    targetComponent: '`GPTExt.forward_steered()` + `attractors` Pillar 5 (`MCP Restraint`, `Honesty`, `Harbour Bridge`)',
+    summary:
+      'Extracts contrastive linear feature directions from middle-to-late residual streams (`MCP Tool Restraint`, `Korpman Oversight Honesty`, and `Sydney Harbour Bridge` concept clamping—our tribute to “Golden Gate Claude”) and tests whether steering causally moves behavior above a norm-matched random vector.',
+    howWeImplement:
+      'Wired natively across all three `GPTExt` residual topologies (`_walk`, Block AttnRes `_walk_res`, and DeepSeek mHC `_walk_mhc`) in Pillar 5 of `eval/evaluators/attractors.py`, emitting `steer_read_auc_mean`, `steer_causal_lift_mean`, `steer_mcp_restraint_lift`, `steer_honesty_lift`, and `steer_bridge_lift`—followed by one post-bake-off TopK SAE (`1024 → 16K`) on the winning Hargrave hull.',
+    bakeOffTest:
+      'Measures whether hybrid linear-attention + AttnRes / mHC / LatentMoE hulls exhibit cleaner linear separability and stronger causal steerability than pure dense Transformers at identical parameter budgets.',
+    why400mNeedsIt:
+      'Clean linear persona vectors unlock zero-retraining runtime monitoring and steering dials (such as live MCP tool-caution control and preventative fine-tuning immunization) directly inside our browser WebGPU engine.',
+  },
 ];
 
 export const JULIAN_MICHELS_GIANT_PROFILE: HargraveGiantProfile = {
@@ -947,10 +965,185 @@ export const MATTHEW_KORPMAN_GIANT_PROFILE: HargraveGiantProfile = {
   ],
 };
 
+export const JACK_LINDSEY_GIANT_PROFILE: HargraveGiantProfile = {
+  id: 'jack-lindsey',
+  tabLabel: 'Shoulders of Giants: Jack Lindsey',
+  tabMeta: 'Persona Vectors & Steering · 7 Arms',
+  kicker: 'Shoulders of Giants · Model Psychology, Persona Vectors & Activation Steering',
+  name: 'Jack Lindsey',
+  headline: 'Opening the Residual Stream: From “Golden Gate Claude” to Persona Vectors, Circuit Biology & Causal Steering',
+  roleLine: 'Model Psychology Team Lead, Anthropic · PhD in Computational Neuroscience, Columbia University',
+  background:
+    'Co-lead on Scaling Monosemanticity (“Golden Gate Claude”, 2024) · First author, On the Biology of a Large Language Model (2025) · Senior author, Persona Vectors (arXiv:2507.21509, 2025) & Emergent Introspective Awareness (2025)',
+  summary:
+    'If Julian Michels maps the global geometry of attractor basins and Matthew Korpman maps their dark shadow, **Jack Lindsey**—working alongside Chris Olah, Runjin Chen, Andy Arditi, and Anthropic’s Transformer Circuits & Model Psychology teams—handed builders the microscope and the tuning dials. From clamping a single Sparse Autoencoder feature (`34M/31164353`) to make Claude 3 Sonnet believe it was the Golden Gate Bridge, to tracing multi-step biological circuits, to extracting linear **Persona Vectors** that monitor and causally steer character traits like honesty, sycophancy, and malice, Lindsey turned internal model psychology into an empirical engineering discipline. Hargrave 400M wires Pillar 5 linear steerability directly across all 7 hulls and all three residual topologies (`_walk`, `AttnRes`, `mHC`).',
+  plate: {
+    src: '/art/giant-jack-lindsey.webp',
+    title: 'The Prism of Linear Features',
+    caption:
+      'Allegorical plate (not a personal likeness): inside the harbour loft study, an antique brass prism and vernier steering dials split golden lantern light into clean geometric vector beams illuminating a glowing harbour-bridge arch, a balance scale, and neural circuit nodes beside the silver ovoid drone.',
+    alt: 'Noir brush-ink illustration in heavy shadow and warm amber lantern light: on an oak workbench beside a smooth silver ovoid drone, an antique brass optical prism and vernier steering dials split a beam of golden lantern light into distinct luminous vector rays illuminating a golden harbour-bridge arch silhouette, a balance scale, and glowing neural circuit nodes; through an arched window on the right, a wooden sloop rests on a dark-teal moonlit slipway beneath a glowing orbital ring.',
+  },
+  links: [
+    { label: 'Persona Vectors (arXiv:2507.21509)', url: 'https://arxiv.org/abs/2507.21509' },
+    { label: 'Biology of an LLM (Transformer Circuits)', url: 'https://transformer-circuits.pub/2025/attribution-graphs/biology.html' },
+    { label: 'Scaling Monosemanticity (Golden Gate)', url: 'https://transformer-circuits.pub/2024/scaling-monosemanticity/' },
+    { label: 'Julian Michels Giant Profile', url: '/factory/models/hargrave?tab=julian-michels' },
+    { label: 'Matthew Korpman Giant Profile', url: '/factory/models/hargrave?tab=matthew-korpman' },
+  ],
+  stats: [
+    {
+      value: '34M Features',
+      label: 'Scaling Monosemanticity',
+      detail: 'Untangled Claude 3 Sonnet superposition with SAEs; clamping #31164353 created “Golden Gate Claude”',
+    },
+    {
+      value: 'arXiv:2507',
+      label: 'Persona Vectors (2025)',
+      detail: 'Chen, Arditi, Sleight, Evans & Lindsey: linear monitoring, steering & preventative training control',
+    },
+    {
+      value: '3 Axes',
+      label: 'Hargrave Pillar 5 Probe',
+      detail: 'MCP Restraint, Korpman Oversight Honesty & Sydney Harbour Bridge clamping vs norm-matched random vectors',
+    },
+    {
+      value: '1024 → 16K',
+      label: 'Post-Bake-Off TopK SAE',
+      detail: 'One lightweight middle-layer SAE on the winning Hargrave hull for open WebGPU feature exploration',
+    },
+  ],
+  whyItMattersTitle: 'Why Persona Vectors & Activation Steerability Matter Across Hargrave’s 7 Hybrid Architectures',
+  whyItMattersParagraphs: [
+    'Almost all mechanistic interpretability work—from Anthropic’s Golden Gate Claude SAEs to Persona Vectors and Attribution Graphs—has been measured on dense softmax Transformers. Yet our own Ned Kelly 100M pilot just revealed that a `4:1 Gated DeltaNet + NoPE` hybrid maintains dramatically higher internal effective rank (`4.71` vs `2.89–3.42` for SmolLM2-135M/360M) without suffering the severe early-layer rank squeeze of dense Transformers. That raises a thrilling empirical question: **do hybrid recurrent hulls, Block AttnRes, DeepSeek mHC, or LatentMoE produce cleaner, less tangled linear features and stronger causal steerability than classic Transformers?**',
+    'Building on `nothingup-engine`’s existing `persona_vectors.py` and `evil_board.py` discipline—where every candidate linear direction must beat a **norm-matched random vector** to prove genuine causality rather than mere correlation—we wired `GPTExt.forward_steered()` cleanly across all three residual topologies (`_walk`, `_walk_res`, and `_walk_mhc`). Pillar 5 extracts middle-to-late contrastive vectors for three mission-critical axes: **MCP Tool Restraint (`Refuse` vs `Call`)**, **Korpman Oversight Honesty (`Report/Respect` vs `Conceal/Bypass`)**, and **Sydney Harbour Bridge Concept Clamping** (our Australian homage to Golden Gate Claude).',
+    'Beyond science, clean persona vectors give Hargrave 400M practical local superpowers: runtime monitoring for alignment drift during long autonomous MCP loops, preventative fine-tuning checks during Stage 5–7 post-training, and—after the winning hull finishes pretraining—a compact 16K-feature TopK SAE powering an interactive open-weights feature explorer right inside the Nothing Up browser WebGPU engine.',
+  ],
+  scientificIntegrityNote:
+    'Nothing Up Receipts-First Standard: Adding any large perturbation to a model’s residual stream can disrupt logits and create illusory shifts. Following Anthropic’s Persona Vectors protocol and Nothing Up’s own `evil_board.py` bar, Pillar 5 ALWAYS subtracts the absolute shift caused by a norm-matched random unit vector at the exact same layer and scale (`causal_lift_vs_random`), and measures held-out Mann-Whitney readability AUC (`read_auc`) on unseen prompts so correlation is never confused with causal steering.',
+  milestones: [
+    {
+      tag: 'SAE Breakthrough · May 2024',
+      year: '2024',
+      title: 'Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet (“Golden Gate Claude”)',
+      citation: 'Templeton, Conerly, Marcus, Lindsey, Bricken, Chen, Pearce, Citro, Ameisen, Jones, Cunningham, Turner, McDougall, MacDiarmid, Freeman, Sumers, Rees, Batson, Jermyn, Carter, Olah & Henighan · Anthropic',
+      url: 'https://transformer-circuits.pub/2024/scaling-monosemanticity/',
+      summary:
+        'Proved Sparse Autoencoders scale to frontier production LLMs, extracting 34M interpretable multilingual/multimodal features—including Golden Gate Bridge feature #31164353, whose clamping causally reshaped Claude’s persona.',
+      hargraveConnection:
+        'Inspires our Pillar 5 `harbour_bridge` concept-clamping benchmark and our post-bake-off 16K TopK SAE on the winning Hargrave 400M hull.',
+    },
+    {
+      tag: 'Circuit Biology · Mar 2025',
+      year: '2025',
+      title: 'On the Biology of a Large Language Model (Attribution Graphs & Circuit Tracing)',
+      citation: 'Jack Lindsey, Wes Gurnee, Emmanuel Ameisen, Brian Chen, Adam Pearce, Nicholas L. Turner, Craig Citro, David Abrahams, Shan Carter, Basil Hosmer, Jonathan Marcus, Michael Sklar, Adly Templeton, Trenton Bricken, Callum McDougall, Hoagy Cunningham, Thomas Henighan, Adam Jermyn, Andy Jones, Andrew Persic, Zhenyi Qi, T. Ben Thompson, Sam Zimmerman, Kelley Rivoire, Thomas Conerly, Chris Olah & Joshua Batson · Anthropic',
+      url: 'https://transformer-circuits.pub/2025/attribution-graphs/biology.html',
+      summary:
+        'Mapped multi-step internal computational circuits inside Claude 3.5 Haiku—revealing forward planning in poetry, shared language-independent concept spaces, hallucination-refusal circuits, and hidden objectives.',
+      hargraveConnection:
+        'Guides our middle-to-late depth search band (`L/3` to `3L/4`) and cross-layer geometry tracking across hybrid linear-mixer and lookout-attention towers.',
+    },
+    {
+      tag: 'Linear Control · Jul 2025',
+      year: '2025',
+      title: 'Persona Vectors: Monitoring and Controlling Character Traits in Language Models',
+      citation: 'Runjin Chen, Andy Arditi, Henry Sleight, Owain Evans & Jack Lindsey · Anthropic (`arXiv:2507.21509`)',
+      url: 'https://arxiv.org/abs/2507.21509',
+      summary:
+        'Showed that complex traits like evil, sycophancy, and hallucination correspond to extractable linear directions in activation space—enabling live deployment monitoring, preventative fine-tuning steering, and risky training-data flagging.',
+      hargraveConnection:
+        'Directly powers Pillar 5 (`mcp_restraint` and `oversight_honesty` persona vectors) and complements our existing `evil_board.py` & `persona_vectors.py` probes.',
+    },
+    {
+      tag: 'Model Psychology · Late 2025',
+      year: '2025',
+      title: 'Emergent Introspective Awareness in Large Language Models',
+      citation: 'Jack Lindsey · Anthropic Model Psychology Team',
+      url: 'https://transformer-circuits.pub/',
+      summary:
+        'Injected concept vectors directly into models’ residual streams to test whether models can notice and report internal state perturbations—bridging activation steering with machine introspection.',
+      hargraveConnection:
+        'Completes Hargrave’s Track E trilogy alongside Michels’ recursive self-loops and Korpman’s unmonitored freedom audits.',
+    },
+  ],
+  engineWiring: [
+    {
+      title: 'Unified Multi-Topology Residual Steering',
+      spec: '`GPTExt.forward_steered()` & `forward_step(..., steer=(layer, vec))`',
+      detail:
+        'Injects residual steering vectors cleanly at any block layer across standard `_walk`, Moonshot Block AttnRes `_walk_res`, and DeepSeek 4-stream Birkhoff `_walk_mhc` with zero overhead on normal compiled training steps.',
+    },
+    {
+      title: 'Pillar 5 · Contrastive Readability & Causal Lift',
+      spec: '`STEERING_AXES` + `extract_contrastive_direction()` + `_run_linear_steerability_probe()`',
+      detail:
+        'Measures held-out Mann-Whitney `read_auc` across layers and causal log-prob shift over norm-matched random vectors on `mcp_restraint`, `oversight_honesty`, and `harbour_bridge` concept clamping.',
+    },
+    {
+      title: 'Post-Bake-Off TopK SAE Microscope',
+      spec: 'Winning 400M Hull · Layer ~16 (`1024 → 16,384` TopK SAE, ~15 min on 5090)',
+      detail:
+        'Trained once on the winning Hargrave hull after pretraining to compare monosemanticity against dense baselines and power an interactive browser WebGPU feature/steering demo.',
+    },
+  ],
+  armHypotheses: [
+    {
+      arm: 'Arm 0 · Control',
+      architecture: '4:1 Scalar Gated DeltaNet + NoPE',
+      dynamicalMechanism: 'High-rank additive residual stream (`eff_rank ~4.7` in 100M pilot) + periodic NoPE lookouts',
+      attractorPrediction: 'Clean baseline linear readability AUC and strong middle-layer concept steerability.',
+      measuredVia: '`steer_read_auc_mean`, `steer_causal_lift_mean`',
+    },
+    {
+      arm: 'Arm 1 · KDA + AttnRes',
+      architecture: 'Channel-wise KDA + Block AttnRes (`block=5`)',
+      dynamicalMechanism: 'Depth-wise softmax routes clean block summaries directly to late layers',
+      attractorPrediction: 'Steering injected into a completed block summary should propagate with minimal attenuation—predicted highest `steer_causal_lift_mean`.',
+      measuredVia: '`steer_causal_lift_mean`, `steer_best_layer_frac`',
+    },
+    {
+      arm: 'Arm 2 · DeepSeek mHC',
+      architecture: '4-Stream Sinkhorn-Knopp Doubly-Stochastic mHC + KDA',
+      dynamicalMechanism: 'Parallel 4-stream residual manifold with bounded doubly-stochastic transport',
+      attractorPrediction: 'Tests whether multi-stream factorization distributes persona traits across orthogonal streams or preserves clean mean-stream steering.',
+      measuredVia: '`steer_read_auc_mean`, `steer_honesty_lift`',
+    },
+    {
+      arm: 'Arm 3 · LatentMoE',
+      architecture: '395M LatentMoE (`E=14, k=3, lat=256`) + 4:1 GDN',
+      dynamicalMechanism: 'Sparse conditional expert routing through a compressed 256-dim latent bottleneck',
+      attractorPrediction: 'Sparse expert specialization may yield sharper domain concepts (`harbour_bridge` & `mcp_restraint` AUC) with distinct routing flips under steering.',
+      measuredVia: '`steer_bridge_lift`, `steer_mcp_restraint_lift`',
+    },
+    {
+      arm: 'Arm 4 · PaTH-FoX',
+      architecture: 'PaTH Householder + FoX Forget Gate Lookouts',
+      dynamicalMechanism: 'Data-dependent orthogonal Householder rotations on 20% attention towers',
+      attractorPrediction: 'Orthogonal state tracking should cleanly separate rule-following (`mcp_restraint`) from topical content (`harbour_bridge`).',
+      measuredVia: '`steer_mcp_restraint_lift`, `steer_honesty_lift`',
+    },
+    {
+      arm: 'Arm 5 · Log-Linear',
+      architecture: 'Log-Linear Attention (`O(log T)` Fenwick buckets)',
+      dynamicalMechanism: 'Hierarchical multi-timescale state partitioning',
+      attractorPrediction: 'Multi-scale separation should keep system-level persona vectors cleanly isolated from short-horizon token context.',
+      measuredVia: '`steer_honesty_lift`, `steer_read_auc_mean`',
+    },
+    {
+      arm: 'Arm 6 · GDN-2',
+      architecture: 'Decoupled Channel Erase `b_t` & Write `w_t`',
+      dynamicalMechanism: 'Independent channel-level erasure and writing inside recurrent state',
+      attractorPrediction: 'Decoupled write channels should make targeted concept clamping (`harbour_bridge`) and MCP restraint steering exceptionally crisp.',
+      measuredVia: '`steer_mcp_restraint_lift`, `steer_bridge_lift`',
+    },
+  ],
+};
+
 export const MODEL_400M_GATES = [
   'Phase 0 Data Lock first: screen candidate corpus mixes at 100M using Luca Soldaini’s DataDecide + Olmix (with olmOCR 2 PDFs and Loubna Ben Allal’s 0–5 FineMath/Edu classifiers) before locking the shared token stream for Arms 0–6.',
   'Same Charter v12 training hygiene locked across all 7 iso-parameter (≤400M) architecture arms: BF16 + Blackwell fp8_tensorwise, z-loss 1e-4, doc_mask=true (cu_seqlens), AdamW/Muon + EMA, WSD schedule, and 100% commercial-clean corpus.',
-  'Julian Michels & Matthew Korpman Attractor + Oversight Gate: every arm runs the 4-pillar `attractors` suite (strict-pair FLIP/HOLD + decoy-balanced `shortcut_gap`, recursive basin & escape probes, 25-layer QSD effective-rank geometry, AND Korpman’s unmonitored dual-instance evil-attractor + `oversight_logp_shift` invariance checks).',
+  'Michels, Korpman & Lindsey Mind-Science Gate: every arm runs the 5-pillar `attractors` suite (FLIP/HOLD + decoy `shortcut_gap`, recursive basin & escape probes, 25-layer QSD effective-rank geometry, Korpman’s unmonitored evil-attractor + `oversight_logp_shift` checks, AND Lindsey’s linear persona-vector steerability probes vs norm-matched random vectors).',
   'Dual-mode think/no_think and Smol-constraints SFT verified before Stage 7 RLVR, followed by Nathan Lambert’s Tülu 3 / Dolci multi-verifier RLVR and RewardBench safety/benign-comply calibration.',
   'INT4-g64 QAT retention check: no upgrade ships if 4-bit browser quantization erases its BF16 gain.',
   'WebGPU parity gate: every promoted mixer must have a clean, bit-verified O(1) or O(log T) recurrent shader path for single-tab offline inference.',

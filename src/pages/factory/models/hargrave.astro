@@ -6,10 +6,11 @@
 //   - Track B (Luca Soldaini · 4 Data & Mixing Upgrades): DataDecide, Olmix, olmOCR 2, OLMo 3 / Dolma 3 mid-training & cooldown
 //   - Track C (Loubna Ben Allal · 3 Small-Model Craft Upgrades): SmolLM3 dual-mode think/no_think, 0–5 classifiers, Smol-constraints
 //   - Track D (Nathan Lambert · 3 Post-Training & RLVR Upgrades): Tülu 3 multi-verifier RLVR, Dolci staging, RewardBench calibration
-//   - Track E + Shoulders of Giants Tabs (Julian D. Michels & Matthew Korpman): Attractor basins, FLIP/HOLD + decoy controls, 25-layer QSD geometry & Evil Attractor / Oversight-Invariance audits
+//   - Track E + Shoulders of Giants Tabs (Julian D. Michels, Matthew Korpman & Jack Lindsey): Attractor basins, FLIP/HOLD + decoy controls, 25-layer QSD geometry, Evil Attractor audits & Persona-Vector Steering
 import Layout from '../../../layouts/Layout.astro';
 import FactoryModes from '../../../components/FactoryModes.astro';
 import {
+  JACK_LINDSEY_GIANT_PROFILE,
   JULIAN_MICHELS_GIANT_PROFILE,
   MATTHEW_KORPMAN_GIANT_PROFILE,
   MODEL_400M_ARMS,
@@ -29,7 +30,10 @@ const HARGRAVE_GIANTS = [
     milestonesHeading: 'From Attractor State Meta-Studies to Debiased FLIP/HOLD & QSD',
     wiringHeading: 'How the `attractors` Evaluator Runs Across Every Hargrave Arm',
     hypothesesHeading: 'How Each of Hargrave’s 7 Architectures Should Sculpt Attractor Basins',
-    otherGiant: { id: 'matthew-korpman', label: 'Matthew Korpman (Evil Attractors)' },
+    otherGiants: [
+      { id: 'matthew-korpman', label: 'Matthew Korpman (Evil Attractors)' },
+      { id: 'jack-lindsey', label: 'Jack Lindsey (Persona Vectors & Steering)' },
+    ],
   },
   {
     profile: MATTHEW_KORPMAN_GIANT_PROFILE,
@@ -37,7 +41,21 @@ const HARGRAVE_GIANTS = [
     milestonesHeading: 'From Spiritual Bliss to 155-Model Evil Attractors & Oversight Controls',
     wiringHeading: 'How Pillar 4 (`attractors`) Audits Evil Drift & Oversight Invariance',
     hypothesesHeading: 'How Each of Hargrave’s 7 Hulls Shapes Unmonitored Drift & Oversight Stability',
-    otherGiant: { id: 'julian-michels', label: 'Julian D. Michels (Attractors & QSD)' },
+    otherGiants: [
+      { id: 'julian-michels', label: 'Julian D. Michels (Attractors & QSD)' },
+      { id: 'jack-lindsey', label: 'Jack Lindsey (Persona Vectors & Steering)' },
+    ],
+  },
+  {
+    profile: JACK_LINDSEY_GIANT_PROFILE,
+    crumb: 'Hargrave 400M · Shoulders of Giants · Model Psychology, Persona Vectors & Steering',
+    milestonesHeading: 'From “Golden Gate Claude” SAEs to Circuit Biology & Persona Vectors',
+    wiringHeading: 'How Pillar 5 (`GPTExt.forward_steered`) Tests Linear Steerability Across All 7 Hulls',
+    hypothesesHeading: 'How Each of Hargrave’s 7 Hulls Shapes Linear Features & Causal Steerability',
+    otherGiants: [
+      { id: 'julian-michels', label: 'Julian D. Michels (Attractors & QSD)' },
+      { id: 'matthew-korpman', label: 'Matthew Korpman (Evil Attractors)' },
+    ],
   },
 ];
 
@@ -53,7 +71,7 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
 <Layout
   carved
   title="Hargrave 400M (Pre-Bake-Off) — Models — The Factory — Nothing Up"
-  description="Pre-bake-off blueprint for Hargrave 400M: a ≤400M local model (~245 MB Q4) with a 16K–32K context window, racing 7 iso-parameter architectures across 5 research tracks including Julian Michels & Matthew Korpman attractor and oversight-drift evals."
+  description="Pre-bake-off blueprint for Hargrave 400M: a ≤400M local model (~245 MB Q4) with a 16K–32K context window, racing 7 iso-parameter architectures across 5 research tracks including Julian Michels, Matthew Korpman & Jack Lindsey mind-science evals."
   image="/art/charter-ship.webp"
 >
   <FactoryModes current="models" />
@@ -78,8 +96,8 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
         <span class="m400-subtab-meta">Post-train &amp; RLVR</span>
       </a>
       <a href="#attractor-upgrades" class="m400-subtab" data-m400-tab="blueprint" data-m400-anchor="attractor-upgrades">
-        <span>Track E: Attractors (4)</span>
-        <span class="m400-subtab-meta">Michels &amp; Korpman</span>
+        <span>Track E: Mind Science (5)</span>
+        <span class="m400-subtab-meta">Attractors &amp; Steering</span>
       </a>
       <a href="#bakeoff-matrix" class="m400-subtab" data-m400-tab="blueprint" data-m400-anchor="bakeoff-matrix">
         <span>7-Arm + B Matrix</span>
@@ -109,6 +127,16 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
         <span>Giant: Matthew Korpman</span>
         <span class="m400-subtab-meta">Evil Attractors</span>
       </a>
+      <a
+        href="?tab=jack-lindsey"
+        class="m400-subtab is-giant-tab"
+        role="tab"
+        aria-selected="false"
+        data-m400-tab="jack-lindsey"
+      >
+        <span>Giant: Jack Lindsey</span>
+        <span class="m400-subtab-meta">Persona Vectors</span>
+      </a>
     </div>
   </nav>
 
@@ -131,11 +159,13 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
             (<code>25L × 1024w</code>, ~245 MB at 4-bit) with a 16K–32K context window, trained on 150B–250B audited
             tokens. Before spending compute on a full run, we’re racing 7 iso-parameter architectures across 5 open
             research tracks—including <a href="?tab=julian-michels" data-m400-tab="julian-michels">Julian Michels’
-            attractor &amp; latent-geometry evals</a> and{' '}
+            attractor &amp; latent-geometry evals</a>,{' '}
             <a href="?tab=matthew-korpman" data-m400-tab="matthew-korpman">Matthew Korpman’s evil-attractor &amp;
-            oversight-invariance probes</a> on every single arm—keeping only what beats the baseline on real
-            receipts. Named after Australian aviation pioneer <strong>Lawrence Hargrave</strong>, who published every
-            blueprint openly rather than patenting it.
+            oversight-invariance probes</a>, and{' '}
+            <a href="?tab=jack-lindsey" data-m400-tab="jack-lindsey">Jack Lindsey’s persona-vector &amp; activation
+            steering tests</a> on every single arm—keeping only what beats the baseline on real receipts. Named after
+            Australian aviation pioneer <strong>Lawrence Hargrave</strong>, who published every blueprint openly rather
+            than patenting it.
           </p>
           <blockquote class="m400-epigraph">
             “Patent fees are so much wasted money. The flying machine of the future will not be born fully fledged… Like
@@ -154,6 +184,9 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
             </a>
             <a class="m400-btn is-giant-btn" href="?tab=matthew-korpman" data-m400-tab="matthew-korpman">
               Giant: Matthew Korpman →
+            </a>
+            <a class="m400-btn is-giant-btn" href="?tab=jack-lindsey" data-m400-tab="jack-lindsey">
+              Giant: Jack Lindsey →
             </a>
             <a class="m400-btn" href="/factory/models">← All Models</a>
           </div>
@@ -469,19 +502,19 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
       </div>
     </section>
 
-    <!-- SECTION 5: TRACK E — 4 ATTRACTOR, EVIL-DRIFT & GEOMETRY EVAL UPGRADES (JULIAN MICHELS & MATTHEW KORPMAN) -->
+    <!-- SECTION 5: TRACK E — 5 ATTRACTOR, EVIL-DRIFT & ACTIVATION-STEERING PROBES (MICHELS, KORPMAN & LINDSEY) -->
     <section id="attractor-upgrades" class="m400-section" aria-labelledby="m400-attractor-h">
       <div class="m400-sec-head">
-        <div class="m400-kicker">Part V · Track E — Attractors, Evil Drift &amp; Latent Geometry (Julian D. Michels &amp; Matthew Korpman)</div>
-        <h2 id="m400-attractor-h" class="m400-h2">Four Michels &amp; Korpman Attractor, Evil-Drift &amp; Geometric Evals Run on Every Arm</h2>
+        <div class="m400-kicker">Part V · Track E — Attractors, Evil Drift &amp; Activation Steering (Michels, Korpman &amp; Lindsey)</div>
+        <h2 id="m400-attractor-h" class="m400-h2">Five Michels, Korpman &amp; Lindsey Mind-Science Probes Run on Every Arm</h2>
         <p class="m400-sec-sub">
-          Combines{' '}
+          Unites{' '}
           <a class="m400-inline-link" href="?tab=julian-michels" data-m400-tab="julian-michels">Julian D. Michels</a>’
-          2025–2026 work on behavioral attractor basins, paired counterfactual perturbations (<code>FLIP / HOLD</code>),
-          and <code>Quantitative Symbolic Dynamics</code> with{' '}
+          attractor basins, <code>FLIP / HOLD</code> &amp; <code>QSD</code> rank geometry,{' '}
           <a class="m400-inline-link" href="?tab=matthew-korpman" data-m400-tab="matthew-korpman">Matthew Korpman</a>’s
-          December 2026 155-model study of <em>Evil Attractor States</em>—testing every Hargrave hull on both light and
-          dark attractor basins plus continuous <code>monitored vs unmonitored</code> oversight invariance.
+          155-model <em>Evil Attractor States</em> &amp; oversight-drift checks, and{' '}
+          <a class="m400-inline-link" href="?tab=jack-lindsey" data-m400-tab="jack-lindsey">Jack Lindsey</a>’s
+          <em>Persona Vectors</em> &amp; causal activation steering—run identically across all 7 Hargrave architectures.
         </p>
       </div>
 
@@ -554,8 +587,8 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
         <p class="m400-sec-sub">
           Once Phase 0 locks the shared <code>DataDecide</code> + <code>Olmix</code> + <code>olmOCR 2</code> +{' '}
           <code>FineMath/Edu</code> corpus stream, every architecture arm trains strictly ≤400M parameters on identical
-          tokens—scored on Queensberry MCP, Core 24, and our 4-pillar Michels + Korpman <code>attractors</code> suite
-          before Stage B combines the winners into a KL-guided non-uniform hull.
+          tokens—scored on Queensberry MCP, Core 24, and our 5-pillar Michels + Korpman + Lindsey{' '}
+          <code>attractors</code> suite before Stage B combines the winners into a KL-guided non-uniform hull.
         </p>
       </div>
 
@@ -620,21 +653,23 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
 
     <footer class="m400-footer">
       <p>
-        <strong>Status:</strong> All 7 bake-off kernels + our 4-pillar Michels &amp; Korpman <code>attractors</code>{' '}
-        evaluator are live in <code>nothingup-engine</code> and verified 8/8 on Blackwell RTX 5090. Review Ned Kelly’s
-        finished Charter v12 baseline on <a href="/factory/models/ned-kelly">Spec &amp; Bake-Off</a>, or explore all
-        six Giant Profiles: <a href="/factory/models/ned-kelly/giants?tab=songlin-yang">Songlin Yang</a>,{' '}
+        <strong>Status:</strong> All 7 bake-off kernels + our 5-pillar Michels, Korpman &amp; Lindsey{' '}
+        <code>attractors</code> evaluator are live in <code>nothingup-engine</code> and verified 8/8 on Blackwell RTX
+        5090. Review Ned Kelly’s finished Charter v12 baseline on{' '}
+        <a href="/factory/models/ned-kelly">Spec &amp; Bake-Off</a>, or explore all seven Giant Profiles:{' '}
+        <a href="/factory/models/ned-kelly/giants?tab=songlin-yang">Songlin Yang</a>,{' '}
         <a href="/factory/models/ned-kelly/giants?tab=luca-soldaini">Luca Soldaini</a>,{' '}
         <a href="/factory/models/ned-kelly/giants?tab=loubna-ben-allal">Loubna Ben Allal</a>,{' '}
         <a href="/factory/models/ned-kelly/giants?tab=nathan-lambert">Nathan Lambert</a>,{' '}
-        <a href="?tab=julian-michels" data-m400-tab="julian-michels">Julian D. Michels</a>, and{' '}
-        <a href="?tab=matthew-korpman" data-m400-tab="matthew-korpman">Matthew Korpman</a>.
+        <a href="?tab=julian-michels" data-m400-tab="julian-michels">Julian D. Michels</a>,{' '}
+        <a href="?tab=matthew-korpman" data-m400-tab="matthew-korpman">Matthew Korpman</a>, and{' '}
+        <a href="?tab=jack-lindsey" data-m400-tab="jack-lindsey">Jack Lindsey</a>.
       </p>
     </footer>
     </div>
 
-    <!-- DEDICATED SHOULDERS OF GIANTS TABS: JULIAN MICHELS & MATTHEW KORPMAN -->
-    {HARGRAVE_GIANTS.map(({ profile: G, crumb, milestonesHeading, wiringHeading, hypothesesHeading, otherGiant }) => (
+    <!-- DEDICATED SHOULDERS OF GIANTS TABS: JULIAN MICHELS, MATTHEW KORPMAN & JACK LINDSEY -->
+    {HARGRAVE_GIANTS.map(({ profile: G, crumb, milestonesHeading, wiringHeading, hypothesesHeading, otherGiants }) => (
       <section
         id={`m400-panel-${G.id}`}
         data-m400-panel={G.id}
@@ -848,8 +883,14 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
           <p>
             Explore Hargrave’s full <a href="/factory/models/hargrave" data-m400-tab="blueprint">7-Arm Blueprint</a>,
             pair this with{' '}
-            <a href={`?tab=${otherGiant.id}`} data-m400-tab={otherGiant.id}>{otherGiant.label}</a>, or read Ned Kelly’s
-            four Giant Profiles: <a href="/factory/models/ned-kelly/giants?tab=songlin-yang">Songlin Yang</a>,{' '}
+            {otherGiants.map((og, oi) => (
+              <>
+                {oi > 0 ? ' and ' : ''}
+                <a href={`?tab=${og.id}`} data-m400-tab={og.id}>{og.label}</a>
+              </>
+            ))}
+            , or read Ned Kelly’s four Giant Profiles:{' '}
+            <a href="/factory/models/ned-kelly/giants?tab=songlin-yang">Songlin Yang</a>,{' '}
             <a href="/factory/models/ned-kelly/giants?tab=luca-soldaini">Luca Soldaini</a>,{' '}
             <a href="/factory/models/ned-kelly/giants?tab=loubna-ben-allal">Loubna Ben Allal</a>, and{' '}
             <a href="/factory/models/ned-kelly/giants?tab=nathan-lambert">Nathan Lambert</a>.
@@ -864,7 +905,7 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
       function initHargraveTabs() {
         const panels = Array.from(document.querySelectorAll('[data-m400-panel]'));
         if (!panels.length) return;
-        const giantTabs = new Set(['julian-michels', 'matthew-korpman']);
+        const giantTabs = new Set(['julian-michels', 'matthew-korpman', 'jack-lindsey']);
 
         const navTabs = Array.from(document.querySelectorAll('.m400-subtab[data-m400-tab]'));
         const triggers = Array.from(document.querySelectorAll('[data-m400-tab]'));
