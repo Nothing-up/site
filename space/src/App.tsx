@@ -23,6 +23,7 @@ import { McpTab } from './components/McpTab';
 import { TerminalTab, type EngineLoadStatus } from './components/TerminalTab';
 import type { SpaceTurn } from './components/TurnCard';
 import {
+  SPACE_FALLBACK_BUNDLE_URLS,
   SPACE_SYSTEM_PROMPT,
   SPACE_TRY_URL,
   SPACE_WEIGHTS_URL,
@@ -174,6 +175,7 @@ export function App() {
       if (!clientRef.current) {
         clientRef.current = new FlagshipWorkerClient({
           bundleUrl: resolveSpaceBundleUrl(),
+          fallbackBundleUrls: [...SPACE_FALLBACK_BUNDLE_URLS],
           preferWebGPU: prefer,
         });
       }

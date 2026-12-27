@@ -3,15 +3,26 @@ export type SpaceTab = 'terminal' | 'inspector' | 'mcp' | 'bouts';
 export const SPACE_BUNDLE_URL = './models/100m/';
 
 /**
+ * Fallback weights mirror used ONLY if same-origin `./models/100m/` fails (for example, while the
+ * HF Space is Private and strict browser third-party cookie blocking strips auth cookies in the
+ * cross-site `*.static.hf.space` iframe). Once Public, same-origin HF CDN answers 200 on attempt #1.
+ */
+export const SPACE_FALLBACK_BUNDLE_URLS: readonly string[] = ['https://nothingup.org/models/100m/'];
+
+/**
  * Resolve `./models/100m/` against the document URL on the main thread so the dedicated
  * Web Worker (which executes from `./assets/worker-*.js`) always fetches `/models/100m/`
- * rather than `/assets/models/100m/`.
+ * rather than `/assets/models/100m/`, while preserving Hugging Face's `?__sign=` JWT if present.
  */
 export function resolveSpaceBundleUrl(baseHref?: string): string {
   const href = baseHref ?? (typeof window !== 'undefined' ? window.location.href : undefined);
   if (!href) return SPACE_BUNDLE_URL;
   try {
-    return new URL(SPACE_BUNDLE_URL, href).href;
+    const current = new URL(href);
+    const target = new URL(SPACE_BUNDLE_URL, current);
+    const sign = current.searchParams.get('__sign');
+    if (sign) target.searchParams.set('__sign', sign);
+    return target.href;
   } catch {
     return SPACE_BUNDLE_URL;
   }

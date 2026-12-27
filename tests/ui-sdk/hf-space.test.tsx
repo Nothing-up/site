@@ -14,6 +14,7 @@ import {
   resolveSpaceBundleUrl,
   shouldAutoWarm,
 } from '../../space/src/lib/spaceConfig';
+import { resolveFlagshipAssetUrls } from '@/lib/flagship/bundle';
 import { App } from '../../space/src/App';
 
 // Mock Worker client so UI tests run deterministically without downloading 64.8 MB weights.
@@ -68,13 +69,23 @@ describe('Ned Kelly 100M Hugging Face Space helpers', () => {
     expect(url).not.toContain('tools=');
   });
 
-  it('resolves bundle URL against document location so worker under /assets/ fetches /models/100m/', () => {
+  it('resolves bundle URL against document location, preserves HF __sign, and appends fallback mirror cleanly', () => {
     expect(resolveSpaceBundleUrl('https://nothing-up-ned-kelly-100m.hf.space/?ask=hi')).toBe(
       'https://nothing-up-ned-kelly-100m.hf.space/models/100m/',
     );
     expect(resolveSpaceBundleUrl('http://127.0.0.1:4173/index.html')).toBe(
       'http://127.0.0.1:4173/models/100m/',
     );
+    const signed = resolveSpaceBundleUrl(
+      'https://nothing-up-ned-kelly-100m.static.hf.space/?__theme=dark&__sign=jwt123',
+    );
+    expect(signed).toBe('https://nothing-up-ned-kelly-100m.static.hf.space/models/100m/?__sign=jwt123');
+    expect(
+      resolveFlagshipAssetUrls(signed, 'manifest.json', undefined, ['https://nothingup.org/models/100m/']),
+    ).toEqual([
+      'https://nothing-up-ned-kelly-100m.static.hf.space/models/100m/manifest.json?__sign=jwt123',
+      'https://nothingup.org/models/100m/manifest.json',
+    ]);
   });
 
   it('auto-warms only on desktop with sufficient memory', () => {

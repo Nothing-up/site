@@ -6,7 +6,13 @@
  * `onApprove` callbacks back to the main thread over structured postMessage RPC.
  */
 
-import { loadFlagshipOnce, type FlagshipBundle, type FlagshipLoadProgress } from './bundle';
+import {
+  initFlagshipFromRaw,
+  loadFlagshipOnce,
+  type FlagshipBundle,
+  type FlagshipLoadProgress,
+  type FlagshipRawAssets,
+} from './bundle';
 import {
   askFlagship,
   type FlagshipAskOptions,
@@ -19,6 +25,7 @@ import {
 
 export interface WorkerAskPayload {
   bundleUrl: string;
+  fallbackBundleUrls?: string[];
   preferWebGPU?: boolean;
   turns: FlagshipTurn[];
   tokens: number;
@@ -40,7 +47,14 @@ export interface WorkerAskPayload {
 }
 
 export type FlagshipWorkerRequest =
-  | { type: 'load'; id: string; bundleUrl: string; preferWebGPU?: boolean }
+  | { type: 'load'; id: string; bundleUrl: string; fallbackBundleUrls?: string[]; preferWebGPU?: boolean }
+  | {
+      type: 'load_preloaded';
+      id: string;
+      bundleUrl: string;
+      preferWebGPU?: boolean;
+      raw: FlagshipRawAssets;
+    }
   | { type: 'ask'; id: string; payload: WorkerAskPayload }
   | { type: 'abort'; id: string }
   | {
@@ -104,16 +118,25 @@ function getBundle(
   bundleUrl: string,
   preferWebGPU?: boolean,
   onProgress?: (progress: FlagshipLoadProgress) => void,
+  fallbackBundleUrls?: readonly string[],
 ): Promise<FlagshipBundle> {
   const key = bundleKeyOf(bundleUrl, preferWebGPU);
   let p = bundleCache.get(key);
   if (!p) {
-    p = loadFlagshipOnce(bundleUrl, { preferWebGPU: preferWebGPU ?? true, onProgress });
+    p = loadFlagshipOnce(bundleUrl, {
+      preferWebGPU: preferWebGPU ?? true,
+      onProgress,
+      fallbackBases: fallbackBundleUrls,
+    });
     p.catch(() => bundleCache.delete(key));
     bundleCache.set(key, p);
   } else if (onProgress) {
     // Also subscribe to an in-flight load if one is still downloading/initializing
-    void loadFlagshipOnce(bundleUrl, { preferWebGPU: preferWebGPU ?? true, onProgress });
+    void loadFlagshipOnce(bundleUrl, {
+      preferWebGPU: preferWebGPU ?? true,
+      onProgress,
+      fallbackBases: fallbackBundleUrls,
+    });
   }
   return p;
 }
@@ -151,9 +174,31 @@ export function attachFlagshipWorker(scope: WorkerScopeLike): void {
     }
 
     if (msg.type === 'load') {
-      getBundle(msg.bundleUrl, msg.preferWebGPU, (p) => {
-        emit({ type: p.phase, id: msg.id, loaded: p.loaded, total: p.total });
-      }).then(
+      getBundle(
+        msg.bundleUrl,
+        msg.preferWebGPU,
+        (p) => {
+          emit({ type: p.phase, id: msg.id, loaded: p.loaded, total: p.total });
+        },
+        msg.fallbackBundleUrls,
+      ).then(
+        (bundle) => emit({ type: 'loaded', id: msg.id, backend: bundle.backend ?? bundle.runtime?.backend ?? 'cpu' }),
+        (err: unknown) => emit({ type: 'error', id: msg.id, message: err instanceof Error ? err.message : String(err) }),
+      );
+      return;
+    }
+
+    if (msg.type === 'load_preloaded') {
+      const key = bundleKeyOf(msg.bundleUrl, msg.preferWebGPU);
+      const p = initFlagshipFromRaw(msg.bundleUrl, msg.raw, {
+        preferWebGPU: msg.preferWebGPU ?? true,
+        onProgress: (prog) => {
+          emit({ type: prog.phase, id: msg.id, loaded: prog.loaded, total: prog.total });
+        },
+      });
+      p.catch(() => bundleCache.delete(key));
+      bundleCache.set(key, p);
+      p.then(
         (bundle) => emit({ type: 'loaded', id: msg.id, backend: bundle.backend ?? bundle.runtime?.backend ?? 'cpu' }),
         (err: unknown) => emit({ type: 'error', id: msg.id, message: err instanceof Error ? err.message : String(err) }),
       );
@@ -175,9 +220,14 @@ export function attachFlagshipWorker(scope: WorkerScopeLike): void {
               emit({ type: 'error', id: msg.id, message: 'The answer was stopped.', aborted: true });
               return;
             }
-            const bundle = await getBundle(payload.bundleUrl, payload.preferWebGPU, (p) => {
-              emit({ type: p.phase, id: msg.id, loaded: p.loaded, total: p.total });
-            });
+            const bundle = await getBundle(
+              payload.bundleUrl,
+              payload.preferWebGPU,
+              (p) => {
+                emit({ type: p.phase, id: msg.id, loaded: p.loaded, total: p.total });
+              },
+              payload.fallbackBundleUrls,
+            );
             if (ctl.signal.aborted) {
               emit({ type: 'error', id: msg.id, message: 'The answer was stopped.', aborted: true });
               return;

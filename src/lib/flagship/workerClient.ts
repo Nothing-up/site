@@ -7,7 +7,12 @@
  * back transparently to in-thread `loadFlagshipOnce` + `askFlagship`.
  */
 
-import { loadFlagshipOnce, type FlagshipBundle, type FlagshipLoadProgress } from './bundle';
+import {
+  fetchFlagshipRawAssets,
+  loadFlagshipOnce,
+  type FlagshipBundle,
+  type FlagshipLoadProgress,
+} from './bundle';
 import { askFlagship, type FlagshipAskOptions, type FlagshipReply } from './chat';
 import type { FlagshipWorkerEvent, FlagshipWorkerRequest } from './worker';
 
@@ -16,7 +21,7 @@ export interface FlagshipClientAskOptions extends FlagshipAskOptions {
 }
 
 export interface WorkerLike {
-  postMessage(msg: FlagshipWorkerRequest): void;
+  postMessage(msg: FlagshipWorkerRequest, transfer?: Transferable[]): void;
   addEventListener(type: 'message', listener: (ev: MessageEvent<FlagshipWorkerEvent>) => void): void;
   addEventListener(type: 'error', listener: (ev: ErrorEvent) => void): void;
   removeEventListener(type: 'message', listener: (ev: MessageEvent<FlagshipWorkerEvent>) => void): void;
@@ -26,6 +31,7 @@ export interface WorkerLike {
 
 export interface FlagshipWorkerClientOptions {
   bundleUrl?: string;
+  fallbackBundleUrls?: string[];
   preferWebGPU?: boolean;
   /** Optional custom worker constructor/factory (useful for bundlers or unit tests). */
   createWorker?: () => WorkerLike;
@@ -47,6 +53,7 @@ function makeAbortError(): Error {
 
 export class FlagshipWorkerClient {
   readonly bundleUrl: string;
+  readonly fallbackBundleUrls?: string[];
   readonly preferWebGPU: boolean;
   private worker: WorkerLike | null = null;
   private seq = 0;
@@ -56,6 +63,7 @@ export class FlagshipWorkerClient {
 
   constructor(opts: FlagshipWorkerClientOptions = {}) {
     this.bundleUrl = opts.bundleUrl ?? '/models/100m/';
+    this.fallbackBundleUrls = opts.fallbackBundleUrls;
     this.preferWebGPU = opts.preferWebGPU ?? true;
     this.createWorkerFn = opts.createWorker;
     this.disableWorker = opts.disableWorker ?? false;
@@ -80,9 +88,48 @@ export class FlagshipWorkerClient {
 
   private async ensureFallbackBundle(onProgress?: (progress: FlagshipLoadProgress) => void): Promise<FlagshipBundle> {
     if (!this.fallbackBundle) {
-      this.fallbackBundle = await loadFlagshipOnce(this.bundleUrl, { preferWebGPU: this.preferWebGPU, onProgress });
+      this.fallbackBundle = await loadFlagshipOnce(this.bundleUrl, {
+        preferWebGPU: this.preferWebGPU,
+        onProgress,
+        fallbackBases: this.fallbackBundleUrls,
+      });
     }
     return this.fallbackBundle;
+  }
+
+  private postLoadAndAwait(
+    worker: WorkerLike,
+    msg: Extract<FlagshipWorkerRequest, { type: 'load' | 'load_preloaded' }>,
+    transfer: Transferable[] | undefined,
+    onProgress?: (progress: FlagshipLoadProgress) => void,
+  ): Promise<{ backend: 'webgpu' | 'cpu'; mode: 'worker' }> {
+    return new Promise((resolve, reject) => {
+      const onMessage = (ev: MessageEvent<FlagshipWorkerEvent>) => {
+        const data = ev.data;
+        if (!data || data.id !== msg.id) return;
+        if (data.type === 'download' || data.type === 'init') {
+          onProgress?.({ phase: data.type, loaded: data.loaded, total: data.total });
+        } else if (data.type === 'loaded') {
+          cleanup();
+          resolve({ backend: data.backend, mode: 'worker' });
+        } else if (data.type === 'error') {
+          cleanup();
+          reject(new Error(data.message));
+        }
+      };
+      const onError = (ev: ErrorEvent) => {
+        cleanup();
+        reject(new Error(ev.message || 'Flagship worker failed to load'));
+      };
+      const cleanup = () => {
+        worker.removeEventListener('message', onMessage);
+        worker.removeEventListener('error', onError);
+      };
+      worker.addEventListener('message', onMessage);
+      worker.addEventListener('error', onError);
+      if (transfer?.length) worker.postMessage(msg, transfer);
+      else worker.postMessage(msg);
+    });
   }
 
   /** Preload the Q4 flagship bundle in the worker (or in-thread fallback). */
@@ -99,32 +146,43 @@ export class FlagshipWorkerClient {
       return { backend: b.backend ?? b.runtime?.backend ?? 'cpu', mode: 'inline' };
     }
     const id = `load_${(this.seq += 1)}`;
-    return new Promise((resolve, reject) => {
-      const onMessage = (ev: MessageEvent<FlagshipWorkerEvent>) => {
-        const msg = ev.data;
-        if (!msg || msg.id !== id) return;
-        if (msg.type === 'download' || msg.type === 'init') {
-          opts?.onProgress?.({ phase: msg.type, loaded: msg.loaded, total: msg.total });
-        } else if (msg.type === 'loaded') {
-          cleanup();
-          resolve({ backend: msg.backend, mode: 'worker' });
-        } else if (msg.type === 'error') {
-          cleanup();
-          reject(new Error(msg.message));
-        }
-      };
-      const onError = (ev: ErrorEvent) => {
-        cleanup();
-        reject(new Error(ev.message || 'Flagship worker failed to load'));
-      };
-      const cleanup = () => {
-        worker.removeEventListener('message', onMessage);
-        worker.removeEventListener('error', onError);
-      };
-      worker.addEventListener('message', onMessage);
-      worker.addEventListener('error', onError);
-      worker.postMessage({ type: 'load', id, bundleUrl: this.bundleUrl, preferWebGPU: this.preferWebGPU });
-    });
+    try {
+      return await this.postLoadAndAwait(
+        worker,
+        {
+          type: 'load',
+          id,
+          bundleUrl: this.bundleUrl,
+          fallbackBundleUrls: this.fallbackBundleUrls,
+          preferWebGPU: this.preferWebGPU,
+        },
+        undefined,
+        opts?.onProgress,
+      );
+    } catch (err) {
+      // Dedicated Workers inside cross-site iframes (e.g., Private Hugging Face Spaces) can drop
+      // third-party cookies and receive HTTP 401/403 even when the main document has access.
+      // Retry fetching on the main thread and transfer the ArrayBuffer zero-copy into the Worker.
+      const msg = err instanceof Error ? err.message : String(err);
+      if (!/\b40[13]\b/.test(msg)) throw err;
+      const raw = await fetchFlagshipRawAssets(this.bundleUrl, {
+        onProgress: opts?.onProgress,
+        fallbackBases: this.fallbackBundleUrls,
+      });
+      const preId = `load_${(this.seq += 1)}`;
+      return await this.postLoadAndAwait(
+        worker,
+        {
+          type: 'load_preloaded',
+          id: preId,
+          bundleUrl: this.bundleUrl,
+          preferWebGPU: this.preferWebGPU,
+          raw,
+        },
+        [raw.buffer],
+        opts?.onProgress,
+      );
+    }
   }
 
   /** Run a flagship turn off the main thread when Workers exist, or in-thread otherwise. */
@@ -252,6 +310,7 @@ export class FlagshipWorkerClient {
         id,
         payload: {
           bundleUrl: this.bundleUrl,
+          fallbackBundleUrls: this.fallbackBundleUrls,
           preferWebGPU: this.preferWebGPU,
           turns: opts.turns,
           tokens: opts.tokens,
