@@ -1,12 +1,12 @@
 ---
-// Next Model Blueprint — Hargrave 400M (/factory/models/hargrave):
+// Next Model Blueprint — Hargrave 333M (/factory/models/hargrave):
 // Pre-bake-off architecture & data-science plan named after Australian aviation pioneer Lawrence Hargrave
 // (who refused to patent his cellular box-kite blueprints so the world could fly), pairing:
-//   - Track A (Songlin Yang + DeepSeek/Nemotron · Architecture): KDA+AttnRes, DeepSeek mHC, 395M LatentMoE, PaTH-FoX, Log-Linear, GDN-2, KL-Guided Layout
+//   - Track A (Songlin Yang + DeepSeek/Nemotron · Architecture): 8 hulls (Arm 0 Control + KDA+AttnRes, DeepSeek mHC, 332M LatentMoE, PaTH-FoX, Log-Linear, GDN-2, Stage B KL Layout) with side-by-side blueprint plates
 //   - Track B (Luca Soldaini · 4 Data & Mixing Upgrades): DataDecide, Olmix, olmOCR 2, OLMo 3 / Dolma 3 mid-training & cooldown
 //   - Track C (Loubna Ben Allal · 3 Small-Model Craft Upgrades): SmolLM3 dual-mode think/no_think, 0–5 classifiers, Smol-constraints
 //   - Track D (Nathan Lambert · 3 Post-Training & RLVR Upgrades): Tülu 3 multi-verifier RLVR, Dolci staging, RewardBench calibration
-//   - Track E + Shoulders of Giants Tabs (Julian D. Michels, Matthew Korpman & Jack Lindsey): Attractor basins, FLIP/HOLD + decoy controls, 25-layer QSD geometry, Evil Attractor audits & Persona-Vector Steering
+//   - Track E + Shoulders of Giants Tabs (Julian D. Michels, Matthew Korpman & Jack Lindsey): Attractor basins, FLIP/HOLD + decoy controls, 20-layer QSD geometry, Evil Attractor audits, 5-Axis Persona Vectors, Prompt Hysteresis, Kombine & 31-Head Census v2
 import Layout from '../../../layouts/Layout.astro';
 import FactoryModes from '../../../components/FactoryModes.astro';
 import {
@@ -26,7 +26,7 @@ import {
 const HARGRAVE_GIANTS = [
   {
     profile: JULIAN_MICHELS_GIANT_PROFILE,
-    crumb: 'Hargrave 400M · Shoulders of Giants · Dynamical Systems & Attractors',
+    crumb: 'Hargrave 333M · Shoulders of Giants · Dynamical Systems & Attractors',
     milestonesHeading: 'From Attractor State Meta-Studies to Debiased FLIP/HOLD & QSD',
     wiringHeading: 'How the `attractors` Evaluator Runs Across Every Hargrave Arm',
     hypothesesHeading: 'How Each of Hargrave’s 7 Architectures Should Sculpt Attractor Basins',
@@ -37,7 +37,7 @@ const HARGRAVE_GIANTS = [
   },
   {
     profile: MATTHEW_KORPMAN_GIANT_PROFILE,
-    crumb: 'Hargrave 400M · Shoulders of Giants · Evil Attractor States & Oversight Invariance',
+    crumb: 'Hargrave 333M · Shoulders of Giants · Evil Attractor States & Oversight Invariance',
     milestonesHeading: 'From Spiritual Bliss to 155-Model Evil Attractors & Oversight Controls',
     wiringHeading: 'How Pillar 4 (`attractors`) Audits Evil Drift & Oversight Invariance',
     hypothesesHeading: 'How Each of Hargrave’s 7 Hulls Shapes Unmonitored Drift & Oversight Stability',
@@ -48,7 +48,7 @@ const HARGRAVE_GIANTS = [
   },
   {
     profile: JACK_LINDSEY_GIANT_PROFILE,
-    crumb: 'Hargrave 400M · Shoulders of Giants · Model Psychology, Persona Vectors & Steering',
+    crumb: 'Hargrave 333M · Shoulders of Giants · Model Psychology, Persona Vectors & Steering',
     milestonesHeading: 'From “Golden Gate Claude” SAEs to Circuit Biology & Persona Vectors',
     wiringHeading: 'How Pillar 5 (`GPTExt.forward_steered`) Tests Linear Steerability Across All 7 Hulls',
     hypothesesHeading: 'How Each of Hargrave’s 7 Hulls Shapes Linear Features & Causal Steerability',
@@ -70,17 +70,17 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
 
 <Layout
   carved
-  title="Hargrave 400M (Pre-Bake-Off) — Models — The Factory — Nothing Up"
-  description="Pre-bake-off blueprint for Hargrave 400M: a ≤400M local model (~245 MB Q4) with a 16K–32K context window, racing 7 iso-parameter architectures across 5 research tracks including Julian Michels, Matthew Korpman & Jack Lindsey mind-science evals."
+  title="Hargrave 333M (Pre-Bake-Off) — Models — The Factory — Nothing Up"
+  description="Pre-bake-off blueprint for Hargrave 333M (3× scaling ladder: 103M → 333M → 1B → 3B): a 20L × 1024w local model (~205 MB Q4) racing 7 iso-parameter architectures under Upgraded Plan B ($112–$150) across 5 tracks including Attractors, Hysteresis, Persona Vectors, Kombine & 31-Head Census."
   image="/art/charter-ship.webp"
 >
   <FactoryModes current="models" />
 
-  <nav class="m400-subtabs" aria-label="Hargrave 400M sections">
-    <span class="m400-subtabs-kicker">Hargrave 400M · Pre-Bake-Off</span>
+  <nav class="m400-subtabs" aria-label="Hargrave 333M sections">
+    <span class="m400-subtabs-kicker">Hargrave 333M · Upgraded Plan B</span>
     <div class="m400-subtabs-list" role="tablist">
       <a href="#five-upgrades" class="m400-subtab active" data-m400-tab="blueprint" data-m400-anchor="five-upgrades">
-        <span>Track A: Architecture (7)</span>
+        <span>Track A: Architecture (8)</span>
         <span class="m400-subtab-meta">FLA · mHC · MoE</span>
       </a>
       <a href="#data-upgrades" class="m400-subtab" data-m400-tab="blueprint" data-m400-anchor="data-upgrades">
@@ -96,12 +96,12 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
         <span class="m400-subtab-meta">Post-train &amp; RLVR</span>
       </a>
       <a href="#attractor-upgrades" class="m400-subtab" data-m400-tab="blueprint" data-m400-anchor="attractor-upgrades">
-        <span>Track E: Mind Science (5)</span>
-        <span class="m400-subtab-meta">Attractors &amp; Steering</span>
+        <span>Track E: Mind Science (8)</span>
+        <span class="m400-subtab-meta">Attractors · Kombine · 31 Heads</span>
       </a>
       <a href="#bakeoff-matrix" class="m400-subtab" data-m400-tab="blueprint" data-m400-anchor="bakeoff-matrix">
         <span>7-Arm + B Matrix</span>
-        <span class="m400-subtab-meta">≤400M Iso-Param</span>
+        <span class="m400-subtab-meta">333M Iso-Param · Plan B</span>
       </a>
       <a href="#promotion-gates" class="m400-subtab" data-m400-tab="blueprint" data-m400-anchor="promotion-gates">
         <span>Gates</span>
@@ -147,25 +147,27 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
       <div class="m400-eyebrow">
         <span>Next Model · Drydock Blueprint</span>
         <span class="m400-sep">·</span>
-        <span>400M Parameter Class</span>
+        <span>333M Parameter Class (3× Ladder → 1B)</span>
         <span class="m400-sep">·</span>
-        <span>Pre-Bake-Off Design</span>
+        <span>Upgraded Plan B ($112–$150)</span>
       </div>
       <div class="m400-hero-grid">
         <div>
-          <h1 class="m400-h1">Hargrave 400M</h1>
+          <h1 class="m400-h1">Hargrave 333M</h1>
           <p class="m400-lede">
-            Our next model after <a href="/factory/models/ned-kelly">Ned Kelly 100M</a>: strictly ≤400M parameters
-            (<code>25L × 1024w</code>, ~245 MB at 4-bit) with a 16K–32K context window, trained on 150B–250B audited
-            tokens. Before spending compute on a full run, we’re racing 7 iso-parameter architectures across 5 open
-            research tracks—including <a href="?tab=julian-michels" data-m400-tab="julian-michels">Julian Michels’
-            attractor &amp; latent-geometry evals</a>,{' '}
+            Our next model after <a href="/factory/models/ned-kelly">Ned Kelly 100M</a>—launching Nothing Up’s clean
+            <strong>3× scaling ladder</strong> (<code>103M → 333M → 1B → 3B → 9B</code>): strictly ~330M deployed
+            parameters (<code>20L × 1024w</code>, ~205 MB at 4-bit—still lighter than 350M–360M rivals) with a 16K–32K
+            target context window. Before spending compute on a full 150B–250B run, Upgraded Plan B ($112–$150 all-in)
+            races 7 iso-parameter architectures across 5 open research tracks—including{' '}
+            <a href="?tab=julian-michels" data-m400-tab="julian-michels">Julian Michels’ attractor &amp; QSD evals</a>,{' '}
             <a href="?tab=matthew-korpman" data-m400-tab="matthew-korpman">Matthew Korpman’s evil-attractor &amp;
-            oversight-invariance probes</a>, and{' '}
-            <a href="?tab=jack-lindsey" data-m400-tab="jack-lindsey">Jack Lindsey’s persona-vector &amp; activation
-            steering tests</a> on every single arm—keeping only what beats the baseline on real receipts. Named after
-            Australian aviation pioneer <strong>Lawrence Hargrave</strong>, who published every blueprint openly rather
-            than patenting it.
+            oversight probes</a>,{' '}
+            <a href="?tab=jack-lindsey" data-m400-tab="jack-lindsey">Jack Lindsey’s 5-axis persona-vector &amp; Golden
+            Gate clamping tests</a>, Prompt Hysteresis, Kombine creativity, and our 31-species Mechanistic Head Census—plus
+            zero-shot 4K/8K NIAH, LR micro-checks, and simulated WebGPU INT4-g64 drop gates. Named after Australian
+            aviation pioneer <strong>Lawrence Hargrave</strong>, who published every blueprint openly rather than
+            patenting it.
           </p>
           <blockquote class="m400-epigraph">
             “Patent fees are so much wasted money. The flying machine of the future will not be born fully fledged… Like
@@ -194,12 +196,12 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
         <figure class="m400-hero-art">
           <img
             src="/art/charter-ship.webp"
-            alt="Hargrave 400M hull in drydock inspected by lantern light before launch"
+            alt="Hargrave 333M hull in drydock inspected by lantern light before launch"
             width="1600"
             height="900"
             decoding="async"
           />
-          <figcaption>Hargrave 400M in drydock — rough blueprint ahead of pre-flight bake-off.</figcaption>
+          <figcaption>Hargrave 333M (20L × 1024w) in drydock — Upgraded Plan B pre-flight locked ahead of Phase 0.</figcaption>
         </figure>
       </div>
 
@@ -218,23 +220,25 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
     <section id="five-upgrades" class="m400-section" aria-labelledby="m400-upgrades-h">
       <div class="m400-sec-head">
         <div class="m400-kicker">Part I · Track A — Architecture (Songlin Yang · Moonshot · DeepSeek · NVIDIA Nemotron)</div>
-        <h2 id="m400-upgrades-h" class="m400-h2">Seven Architecture Upgrades Wired Into the Hargrave 400M Bake-Off</h2>
+        <h2 id="m400-upgrades-h" class="m400-h2">Eight Architecture Hulls Wired Into the Hargrave 333M Bake-Off</h2>
         <p class="m400-sec-sub">
           Ned Kelly 100M proved that 4:1 Gated DeltaNet + NoPE + <code>fla-core</code> works on rented RTX 5090s and
-          offline WebGPU. All seven Hargrave 400M challengers—spanning linear mixers, depth residuals, doubly-stochastic
-          hyper-connections, sparse LatentMoE, PaTH-FoX lookouts, and KL-guided layer placement—are now wired natively
-          into <code>nothingup-engine</code> with fused <code>fla-core 0.6.1</code> CUDA Triton kernels and verified
-          strictly ≤400M iso-parameter.
+          offline WebGPU. All eight Hargrave 333M hulls (Control + 6 challengers + Stage B · <code>20L × 1024w</code>,
+          1.25× faster than 25L)—spanning linear mixers, depth residuals, doubly-stochastic hyper-connections, sparse
+          LatentMoE, PaTH-FoX lookouts, and KL-guided layer placement—are wired natively into{' '}
+          <code>nothingup-engine</code> with fused <code>fla-core 0.6.1</code> CUDA Triton kernels and pre-flight
+          verified strictly iso-parameter (~330M deploy). Each card compares its blueprint side-by-side against a
+          traditional dense Transformer.
         </p>
       </div>
 
       <div class="m400-upgrade-list">
         {MODEL_400M_UPGRADES.map((u) => (
-          <article id={u.id} class="m400-upgrade-card">
+          <article id={u.id} class={`m400-upgrade-card${u.priority === 'Baseline control' ? ' is-control' : ''}`}>
             <div class="m400-upgrade-rail">
               <span class="m400-upgrade-num">{u.number}</span>
               <span class="m400-upgrade-arm">{u.arm}</span>
-              <span class="m400-upgrade-prio">{u.priority}</span>
+              <span class={`m400-upgrade-prio${u.priority === 'Baseline control' ? ' is-control' : ''}`}>{u.priority}</span>
             </div>
             <div class="m400-upgrade-body">
               <div class="m400-upgrade-top">
@@ -248,7 +252,27 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
                 </a>
               </div>
               <h3 class="m400-upgrade-title">{u.name}</h3>
-              <p class="m400-upgrade-summary">{u.summary}</p>
+              <p class="m400-upgrade-summary">
+                {splitInlineCode(u.summary).map((seg) =>
+                  seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                )}
+              </p>
+              {u.diagram && (
+                <figure class="m400-arm-diagram">
+                  <img
+                    src={u.diagram.src}
+                    alt={u.diagram.alt}
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <figcaption>
+                    <span class="m400-arm-diagram-badge">Blueprint · Traditional Transformer vs. {u.arm}</span>
+                    <span>{u.diagram.caption}</span>
+                  </figcaption>
+                </figure>
+              )}
               <div class="m400-detail-grid">
                 <div class="m400-detail-box">
                   <div class="m400-detail-lbl">How we’ll implement it</div>
@@ -287,7 +311,7 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
         <div class="m400-kicker">Part II · Track B — Data Science &amp; Mixing (Luca Soldaini / Ai2)</div>
         <h2 id="m400-data-h" class="m400-h2">Four Luca Soldaini Data Upgrades Powering Phase 0 &amp; Pretraining</h2>
         <p class="m400-sec-sub">
-          Scaling from 103M to Hargrave 400M multiplies token spend ~4×–8×. Before running Arms 0–5, we apply{' '}
+          Scaling from 103M to Hargrave 333M multiplies token spend ~3×–6×. Before running Arms 0–6, we apply{' '}
           <a class="m400-inline-link" href="/factory/models/ned-kelly/giants?tab=luca-soldaini">Luca Soldaini</a>’s
           2025–2026 open-data stack—screening mixes cheaply on our 100M hull with <code>DataDecide</code>, balancing
           stage weights via <code>Olmix</code>, unlocking clean technical PDFs via <code>olmOCR 2</code>, and staging
@@ -338,7 +362,7 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
                   </p>
                 </div>
                 <div class="m400-detail-box">
-                  <div class="m400-detail-lbl">Why Hargrave 400M needs it</div>
+                  <div class="m400-detail-lbl">Why Hargrave 333M needs it</div>
                   <p>
                     {splitInlineCode(d.why400mNeedsIt).map((seg) =>
                       seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
@@ -413,7 +437,7 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
                   </p>
                 </div>
                 <div class="m400-detail-box">
-                  <div class="m400-detail-lbl">Why Hargrave 400M needs it</div>
+                  <div class="m400-detail-lbl">Why Hargrave 333M needs it</div>
                   <p>
                     {splitInlineCode(s.why400mNeedsIt).map((seg) =>
                       seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
@@ -431,9 +455,9 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
     <section id="rlvr-upgrades" class="m400-section" aria-labelledby="m400-rlvr-h">
       <div class="m400-sec-head">
         <div class="m400-kicker">Part IV · Track D — Post-Training &amp; RLVR (Nathan Lambert / Ai2)</div>
-        <h2 id="m400-rlvr-h" class="m400-h2">Three Nathan Lambert Upgrades Unlocking Hargrave 400M’s Reasoning Ceiling</h2>
+        <h2 id="m400-rlvr-h" class="m400-h2">Three Nathan Lambert Upgrades Unlocking Hargrave 333M’s Reasoning Ceiling</h2>
         <p class="m400-sec-sub">
-          At 400M parameters, post-training RL compounds much harder than at 100M. We carry{' '}
+          At 333M parameters, post-training RL compounds much harder than at 100M. We carry{' '}
           <a class="m400-inline-link" href="/factory/models/ned-kelly/giants?tab=nathan-lambert">Nathan Lambert</a>’s{' '}
           <code>Tülu 3</code>, <code>Dolci</code>, and <code>RewardBench</code> playbook straight into Stages 5–7:
           deeper multi-verifier <code>RLVR</code>, strict three-stage decontamination, and calibrated safety without
@@ -488,7 +512,7 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
                   </p>
                 </div>
                 <div class="m400-detail-box">
-                  <div class="m400-detail-lbl">Why Hargrave 400M needs it</div>
+                  <div class="m400-detail-lbl">Why Hargrave 333M needs it</div>
                   <p>
                     {splitInlineCode(r.why400mNeedsIt).map((seg) =>
                       seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
@@ -502,19 +526,21 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
       </div>
     </section>
 
-    <!-- SECTION 5: TRACK E — 5 ATTRACTOR, EVIL-DRIFT & ACTIVATION-STEERING PROBES (MICHELS, KORPMAN & LINDSEY) -->
+    <!-- SECTION 5: TRACK E — 8 MIND-SCIENCE, CREATIVITY & 31-HEAD PROBES -->
     <section id="attractor-upgrades" class="m400-section" aria-labelledby="m400-attractor-h">
       <div class="m400-sec-head">
-        <div class="m400-kicker">Part V · Track E — Attractors, Evil Drift &amp; Activation Steering (Michels, Korpman &amp; Lindsey)</div>
-        <h2 id="m400-attractor-h" class="m400-h2">Five Michels, Korpman &amp; Lindsey Mind-Science Probes Run on Every Arm</h2>
+        <div class="m400-kicker">Part V · Track E — Mind Science, Hysteresis, Creativity &amp; 31-Head Census</div>
+        <h2 id="m400-attractor-h" class="m400-h2">Eight Cross-Architecture Mind-Science &amp; Circuit Probes Run on Every Arm</h2>
         <p class="m400-sec-sub">
           Unites{' '}
           <a class="m400-inline-link" href="?tab=julian-michels" data-m400-tab="julian-michels">Julian D. Michels</a>’
           attractor basins, <code>FLIP / HOLD</code> &amp; <code>QSD</code> rank geometry,{' '}
           <a class="m400-inline-link" href="?tab=matthew-korpman" data-m400-tab="matthew-korpman">Matthew Korpman</a>’s
-          155-model <em>Evil Attractor States</em> &amp; oversight-drift checks, and{' '}
+          155-model <em>Evil Attractor States</em> &amp; oversight-drift checks,{' '}
           <a class="m400-inline-link" href="?tab=jack-lindsey" data-m400-tab="jack-lindsey">Jack Lindsey</a>’s
-          <em>Persona Vectors</em> &amp; causal activation steering—run identically across all 7 Hargrave architectures.
+          5-axis <em>Persona Vectors</em> &amp; 3-concept Golden Gate clamping, Wang’s <em>Prompt Hysteresis</em> &amp;
+          latent ghost-memory erasure, <code>Kombine</code> combinatorial novelty, and our 31-species{' '}
+          <code>heads_v2</code> mechanistic census—run identically across all 7 Hargrave 333M hulls.
         </p>
       </div>
 
@@ -565,7 +591,7 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
                   </p>
                 </div>
                 <div class="m400-detail-box">
-                  <div class="m400-detail-lbl">Why Hargrave 400M needs it</div>
+                  <div class="m400-detail-lbl">Why Hargrave 333M needs it</div>
                   <p>
                     {splitInlineCode(m.why400mNeedsIt).map((seg) =>
                       seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
@@ -583,12 +609,14 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
     <section id="bakeoff-matrix" class="m400-section" aria-labelledby="m400-matrix-h">
       <div class="m400-sec-head">
         <div class="m400-kicker">Part VI · Experimental Design</div>
-        <h2 id="m400-matrix-h" class="m400-h2">7-Arm + Stage B Iso-Parameter (≤400M) Bake-Off Matrix</h2>
+        <h2 id="m400-matrix-h" class="m400-h2">7-Arm + Stage B Iso-Parameter (333M · 20L × 1024w) Bake-Off Matrix</h2>
         <p class="m400-sec-sub">
-          Once Phase 0 locks the shared <code>DataDecide</code> + <code>Olmix</code> + <code>olmOCR 2</code> +{' '}
-          <code>FineMath/Edu</code> corpus stream, every architecture arm trains strictly ≤400M parameters on identical
-          tokens—scored on Queensberry MCP, Core 24, and our 5-pillar Michels + Korpman + Lindsey{' '}
-          <code>attractors</code> suite before Stage B combines the winners into a KL-guided non-uniform hull.
+          After Phase 0 (<code>4 × 1.5B</code> 100M proxy) locks the data mix and 9 <code>150M</code>-token LR
+          micro-checks tune <code>mHC</code>, <code>LatentMoE</code>, and <code>GDN-2</code>, all 7 arms race{' '}
+          <code>3.0B</code> tokens (WSD trunk saved at <code>2.55B</code>), and the top 3 + Stage B KL combo race to{' '}
+          <code>8.0B</code> (<code>1.20×</code> Chinchilla) — total cost <strong>$112–$150</strong> on single-GPU 5090s,
+          scored on Queensberry MCP, 2K/4K/8K zero-shot NIAH, domain <code>task_bpb</code>, and all 8 mind-science
+          undercard rounds.
         </p>
       </div>
 
@@ -678,7 +706,7 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
         aria-labelledby={`m400-${G.id}-h1`}
       >
         <div class="m400-giant-topbar">
-          <button type="button" class="m400-btn" data-m400-tab="blueprint">← Back to Hargrave 400M Blueprint</button>
+          <button type="button" class="m400-btn" data-m400-tab="blueprint">← Back to Hargrave 333M Blueprint</button>
           <span class="m400-giant-crumb">{crumb}</span>
         </div>
 
@@ -736,7 +764,7 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
 
         <section class="m400-section">
           <div class="m400-sec-head">
-            <div class="m400-kicker">Why This Giant Matters for Hargrave 400M</div>
+            <div class="m400-kicker">Why This Giant Matters for Hargrave 333M</div>
             <h2 class="m400-h2">{G.whyItMattersTitle}</h2>
           </div>
           <div class="m400-giant-essay">
@@ -790,7 +818,7 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
                   </p>
                   <p class="m400-upgrade-summary">{ms.summary}</p>
                   <div class="m400-detail-box">
-                    <div class="m400-detail-lbl">How Hargrave 400M wires this</div>
+                    <div class="m400-detail-lbl">How Hargrave 333M wires this</div>
                     <p>
                       {splitInlineCode(ms.hargraveConnection).map((seg) =>
                         seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
@@ -836,8 +864,9 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
             <div class="m400-kicker">Cross-Architecture Research Matrix · Pre-Registered Hypotheses</div>
             <h2 class="m400-h2">{hypothesesHeading}</h2>
             <p class="m400-sec-sub">
-              Every arm trains iso-parameter (≤400M) on identical tokens and logs <code>attractors</code> telemetry at
-              every bake-off checkpoint so these predictions are tested directly against empirical silicon receipts.
+              Every arm trains iso-parameter (333M · 20L × 1024w) on identical tokens and logs <code>attractors</code>,{' '}
+              <code>kombine</code>, and <code>heads_v2</code> telemetry at every cooldown checkpoint so these
+              predictions are tested directly against empirical silicon receipts.
             </p>
           </div>
           <div class="m400-table-scroll" role="region" aria-label={`7-Arm Hypotheses (${G.name})`} tabindex="0">
@@ -1226,6 +1255,51 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
     color: #f0cf82;
     text-decoration: underline;
     text-underline-offset: 2px;
+  }
+  .m400-upgrade-card.is-control {
+    border-color: rgba(92, 200, 215, 0.34);
+  }
+  .m400-upgrade-prio.is-control {
+    border-color: rgba(92, 200, 215, 0.44);
+    background: rgba(92, 200, 215, 0.1);
+    color: #8ce3ee;
+  }
+  .m400-arm-diagram {
+    margin: 4px 0 2px;
+    border: 1px solid rgba(201, 162, 74, 0.28);
+    background: #091317;
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+  }
+  .m400-arm-diagram:hover {
+    border-color: rgba(92, 200, 215, 0.52);
+  }
+  .m400-arm-diagram img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .m400-arm-diagram figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 12px;
+    padding: 8px 12px;
+    border-top: 1px solid rgba(201, 162, 74, 0.18);
+    background: rgba(16, 14, 11, 0.92);
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: #bfb196;
+  }
+  .m400-arm-diagram-badge {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #5cc8d7;
+    white-space: nowrap;
   }
   .m400-upgrade-card.is-data {
     border-color: rgba(124, 196, 127, 0.28);
