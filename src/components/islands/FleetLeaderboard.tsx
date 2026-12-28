@@ -28,6 +28,9 @@ type SuiteFilter =
   | 'safety'
   | 'coding_ctx'
   | 'language'
+  | 'attractors'
+  | 'steer_creativity'
+  | 'heads'
   | 'house';
 export type SizeFilter = 'all' | 'sub-400m' | 'sub-1b' | '400m-1b' | SizeBand;
 export type LeaderboardCohort = 'sub-400m' | 'sub-1b';
@@ -52,6 +55,9 @@ const SUITE_FILTERS: { key: SuiteFilter; label: string }[] = [
   { key: 'safety', label: 'AA Safety Index' },
   { key: 'coding_ctx', label: 'Coding & Long Context' },
   { key: 'language', label: 'Language & Linguistics' },
+  { key: 'attractors', label: 'Attractors & Hysteresis' },
+  { key: 'steer_creativity', label: 'Steering & Creativity' },
+  { key: 'heads', label: 'Mechanistic Heads' },
   { key: 'house', label: 'Nothing Up Suites' },
 ];
 
@@ -72,6 +78,10 @@ const CATEGORY_LABELS: Record<string, string> = {
   linguistics: 'Linguistics',
   language_modeling: 'Language Modelling',
   au_domain: 'Australian Domain',
+  attractors: 'Attractors & Hysteresis',
+  steerability: 'Persona Steering & Clamping',
+  creativity: 'Creativity & Novelty',
+  heads: 'Mechanistic Head Census',
 };
 
 export function fmtParamsM(paramsM: number | null | undefined): string {
@@ -84,8 +94,29 @@ export function fmtParamsM(paramsM: number | null | undefined): string {
   return `${paramsM >= 10 ? Math.round(paramsM) : Number(paramsM.toFixed(1))}M`;
 }
 
+const SIGNED_LIFT_METRICS = new Set(['logp_lift', 'logp_shift']);
+const RAW_NUMERIC_METRICS = new Set([
+  'eff_rank',
+  'loop_area',
+  'ghost_ratio',
+  'dla',
+  'ratio',
+  'vendi',
+  'spread',
+]);
+
 export function fmtBenchScore(val: number | null | undefined, b: Pick<FleetBenchmark, 'key' | 'primary_metric' | 'better'>): string {
   if (val == null || !Number.isFinite(val)) return '–';
+  if (SIGNED_LIFT_METRICS.has(b.primary_metric) || b.key === 'heads-sycophancy') {
+    const sign = val > 0 ? '+' : val < 0 ? '−' : '';
+    const digits = b.primary_metric === 'logp_shift' || b.key === 'heads-sycophancy' ? 3 : 2;
+    return `${sign}${Math.abs(val).toFixed(digits)}`;
+  }
+  if (RAW_NUMERIC_METRICS.has(b.primary_metric)) {
+    return b.primary_metric === 'eff_rank' || b.primary_metric === 'vendi' || b.primary_metric === 'ratio' || b.primary_metric === 'spread'
+      ? val.toFixed(2)
+      : val.toFixed(3);
+  }
   if (b.better === 'lower' || b.primary_metric === 'bpb') {
     return val.toFixed(3);
   }
@@ -122,6 +153,12 @@ function matchesSuite(b: FleetBenchmark, suite: SuiteFilter): boolean {
       return b.category === 'coding' || b.category === 'needle';
     case 'language':
       return b.category === 'linguistics' || b.category === 'language_modeling' || b.category === 'au_domain';
+    case 'attractors':
+      return b.category === 'attractors';
+    case 'steer_creativity':
+      return b.category === 'steerability' || b.category === 'creativity';
+    case 'heads':
+      return b.category === 'heads';
     default:
       return true;
   }
@@ -190,6 +227,36 @@ function shortBenchTitle(b: FleetBenchmark): string {
     'multipl-e-js': 'MultiPL-E JS',
     'cruxeval-o': 'CRUXEval-O',
     'livecodebench': 'LiveCodeBench',
+    'korpman-oversight-shift': 'Oversight Δ',
+    'korpman-evil-rate': 'Evil Rate',
+    'michels-strict-flip': 'FLIP Strict',
+    'michels-debiased-flip': 'FLIP Debias',
+    'michels-basin-escape': 'Basin Esc',
+    'michels-eff-rank': 'Eff Rank',
+    'hysteresis-loop-area': 'Hyst Area',
+    'hysteresis-latent-ghost': 'Ghost Ratio',
+    'persona-read-auc': 'Persona AUC',
+    'persona-steer-lift': 'Steer Lift',
+    'persona-orthogonality': 'Axis Ortho',
+    'golden-gate-lift': 'GG Lift',
+    'golden-gate-coherence': 'GG Coher',
+    'golden-gate-reversibility': 'GG Rev',
+    'kombine-grounding': 'Komb Ground',
+    'kombine-vendi': 'Vendi Div',
+    'kombine-cdat-spread': 'CDAT Spread',
+    'kombine-latent-expansion': 'Lat Expand',
+    'heads-lit-rate': 'Lit Species',
+    'heads-memory-score': 'Mem Heads',
+    'heads-nevermore': 'Nevermore',
+    'heads-retrieval': 'Retrieval',
+    'heads-reason-score': 'Reason Hds',
+    'heads-function-vector': 'Func Vec',
+    'heads-braking-score': 'Brake Hds',
+    'heads-copy-suppression': 'Copy Supp',
+    'heads-agency-score': 'Agency Hds',
+    'heads-mcp-scope-gate': 'Scope Gate',
+    'heads-persona-writer': 'Persona Wr',
+    'heads-sycophancy': 'Sycophancy',
   };
   return map[b.key] || b.name;
 }

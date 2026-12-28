@@ -334,8 +334,8 @@ function BoutChronicleInner({
           <div className="bc-tile-lbl">Non-Title Undercard</div>
           <div className="bc-tile-sub">
             {stats.undercardSummary.total > 0
-              ? `${stats.undercardSummary.total} non-MCP checks`
-              : 'Code, maths, safety & trivia'}
+              ? `${stats.undercardSummary.total} checks across 8 rounds`
+              : '8-round capability, steering & heads'}
           </div>
         </div>
         <div className="bc-tile">
@@ -683,7 +683,7 @@ function BoutChronicleInner({
             Section IV · After the Bell · {chronicle.undercardTallyLabel}
           </span>
           <h2 className="bc-sec-title" id="bc-sec-undercard">
-            The Non-Title Undercard: Code, Maths, Safety &amp; World Knowledge
+            The Non-Title Undercard: 8 Rounds of Capability, Mind Science &amp; Heads
           </h2>
         </div>
 

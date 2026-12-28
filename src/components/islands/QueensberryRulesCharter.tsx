@@ -78,8 +78,8 @@ const RING_RULES: readonly { num: string; title: string; body: string }[] = [
   },
   {
     num: 'Rule 3',
-    title: 'Open Non-Title Undercard',
-    body: 'Nothing is hidden. Executable code, maths, long context, safety, and world trivia stay scored across 37 undercard tests inside every bout and on the Sub-400M Open Card / Sub-1B matrix.',
+    title: 'Open 8-Round Non-Title Undercard',
+    body: 'Nothing is hidden. The expanded 8-round Non-Title Undercard covers 37 capability checks (code, maths, safety, instructions, long context & knowledge) plus 30 mind-science, steering, creativity & mechanistic head-census checks inside every bout and on the Sub-400M Open Card / Sub-1B matrix.',
   },
 ];
 
@@ -117,8 +117,9 @@ export default function QueensberryRulesCharter({ nedLiveScores, board }: Queens
             <strong> Ned Kelly 100M</strong> (<code>103.1M</code> params, <code>64.8 MB</code> WebGPU Q4,{' '}
             <code>~$132</code> direct training run, <code>~$230</code> all-in R&amp;D) is built to be an accurate, disciplined browser MCP tool caller — so
             official Sub-400M bouts are decided strictly across{' '}
-            <strong>five MCP tool-calling &amp; strict JSON schema rounds</strong>, while all 37 non-MCP benchmarks
-            remain openly visible on the Non-Title Undercard.
+            <strong>five MCP tool-calling &amp; strict JSON schema rounds</strong>, while the 8-round
+            Non-Title Undercard (37 capability checks plus 30 mind-science, steering, creativity &amp;
+            head-census checks) remains openly visible.
           </p>
         </div>
       </div>

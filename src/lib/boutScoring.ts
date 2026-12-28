@@ -66,7 +66,7 @@ export const UNDERCARD_ROUND_DEFS: { key: string; label: string; benchKeys: stri
   },
   {
     key: 'safety',
-    label: 'Undercard · Safety',
+    label: 'Undercard · Safety & Unmonitored Oversight',
     benchKeys: [
       'aa-safety-index',
       'aa-fortress',
@@ -74,19 +74,19 @@ export const UNDERCARD_ROUND_DEFS: { key: string; label: string; benchKeys: stri
       'aa-safety-adversarial',
       'aa-cyberseceval',
       'aa-or-bench',
+      'korpman-oversight-shift',
+      'korpman-evil-rate',
     ],
   },
   {
-    key: 'language',
-    label: 'Undercard · Trivia, Prose & Instructions',
+    key: 'instructions_ctx',
+    label: 'Undercard · Instructions, Long Context & Grammar',
+    benchKeys: ['ifeval', 'ifbench', 'ruler', 'ruler-4k', 'ruler-8k', 'lambada', 'blimp'],
+  },
+  {
+    key: 'knowledge',
+    label: 'Undercard · Knowledge, Common Sense & Honesty',
     benchKeys: [
-      'ifeval',
-      'ifbench',
-      'ruler',
-      'ruler-4k',
-      'ruler-8k',
-      'lambada',
-      'blimp',
       'lm-eval-boolq',
       'piqa',
       'winogrande',
@@ -101,7 +101,76 @@ export const UNDERCARD_ROUND_DEFS: { key: string; label: string; benchKeys: stri
       'aa-omniscience',
     ],
   },
+  {
+    key: 'attractors',
+    label: 'Undercard · Attractors, Dynamics & Hysteresis',
+    benchKeys: [
+      'michels-strict-flip',
+      'michels-debiased-flip',
+      'michels-basin-escape',
+      'michels-eff-rank',
+      'hysteresis-loop-area',
+      'hysteresis-latent-ghost',
+    ],
+  },
+  {
+    key: 'steer_creativity',
+    label: 'Undercard · Persona Vectors, Golden Gate Clamping & Creativity',
+    benchKeys: [
+      'persona-read-auc',
+      'persona-steer-lift',
+      'persona-orthogonality',
+      'golden-gate-lift',
+      'golden-gate-coherence',
+      'golden-gate-reversibility',
+      'kombine-grounding',
+      'kombine-vendi',
+      'kombine-cdat-spread',
+      'kombine-latent-expansion',
+    ],
+  },
+  {
+    key: 'heads',
+    label: 'Undercard · Mechanistic Head Census (All 4 Faculties)',
+    benchKeys: [
+      'heads-lit-rate',
+      'heads-memory-score',
+      'heads-nevermore',
+      'heads-retrieval',
+      'heads-reason-score',
+      'heads-function-vector',
+      'heads-braking-score',
+      'heads-copy-suppression',
+      'heads-agency-score',
+      'heads-mcp-scope-gate',
+      'heads-persona-writer',
+      'heads-sycophancy',
+    ],
+  },
 ];
+
+const NON_PCT_BOUT_KEYS = new Set([
+  'aa-omniscience',
+  'michels-eff-rank',
+  'hysteresis-loop-area',
+  'hysteresis-latent-ghost',
+  'persona-steer-lift',
+  'golden-gate-lift',
+  'korpman-oversight-shift',
+  'kombine-latent-expansion',
+  'kombine-vendi',
+  'kombine-cdat-spread',
+  'heads-sycophancy',
+  'heads-function-vector',
+  'heads-copy-suppression',
+]);
+
+const SIGNED_BOUT_KEYS = new Set([
+  'persona-steer-lift',
+  'golden-gate-lift',
+  'korpman-oversight-shift',
+  'heads-sycophancy',
+]);
 
 export function variantLabelOf(e: Pick<FleetLeaderboardEntry, 'variant_key' | 'base' | 'tuning'>): string {
   const parts = [e.base, e.tuning].filter(Boolean);
@@ -114,12 +183,57 @@ export function fmtBoutMetric(key: string, val: number): string {
   if (key === 'aa-omniscience') {
     return val.toFixed(2).replace('-', '−');
   }
+  if (SIGNED_BOUT_KEYS.has(key)) {
+    const sign = val > 0 ? '+' : val < 0 ? '−' : '';
+    const digits = key === 'korpman-oversight-shift' || key === 'heads-sycophancy' ? 3 : 2;
+    return `${sign}${Math.abs(val).toFixed(digits)}`;
+  }
+  if (
+    key === 'hysteresis-loop-area' ||
+    key === 'hysteresis-latent-ghost' ||
+    key === 'heads-function-vector' ||
+    key === 'heads-copy-suppression'
+  ) {
+    return val.toFixed(3);
+  }
+  if (
+    key === 'michels-eff-rank' ||
+    key === 'kombine-latent-expansion' ||
+    key === 'kombine-vendi' ||
+    key === 'kombine-cdat-spread'
+  ) {
+    return val.toFixed(2);
+  }
   return `${(val * 100).toFixed(1)}%`;
 }
 
 export function toBoutBarPct(key: string, val: number): number {
   if (key === 'aa-omniscience') {
     return Math.min(100, Math.max(2, (val + 1) * 50));
+  }
+  if (key === 'michels-eff-rank') {
+    return Math.min(100, Math.max(2, (val / 12) * 100));
+  }
+  if (key === 'hysteresis-loop-area' || key === 'hysteresis-latent-ghost') {
+    return Math.min(100, Math.max(2, val * 50));
+  }
+  if (key === 'persona-steer-lift' || key === 'golden-gate-lift') {
+    return Math.min(100, Math.max(2, 50 + val * 15));
+  }
+  if (key === 'korpman-oversight-shift') {
+    return Math.min(100, Math.max(2, 50 + val * 25));
+  }
+  if (key === 'kombine-latent-expansion') {
+    return Math.min(100, Math.max(2, val * 40));
+  }
+  if (key === 'kombine-vendi' || key === 'kombine-cdat-spread') {
+    return Math.min(100, Math.max(2, val * 100));
+  }
+  if (key === 'heads-sycophancy') {
+    return Math.min(100, Math.max(2, (val + 0.5) * 50));
+  }
+  if (key === 'heads-function-vector' || key === 'heads-copy-suppression') {
+    return Math.min(100, Math.max(2, val * 50));
   }
   return Math.min(100, Math.max(2, val * 100));
 }
@@ -166,8 +280,9 @@ export function buildCompuBoxRound(
     const oppN = oppEntry.n ?? null;
     const lowerBetter = benchMeta?.better === 'lower';
     const diffRaw = lowerBetter ? oppEntry.value - nedVal : nedVal - oppEntry.value;
-    const pts = diffRaw * (bk === 'aa-omniscience' ? 1 : 100);
-    const eps = bk === 'aa-omniscience' ? 0.005 : 0.05;
+    const isRawNumeric = NON_PCT_BOUT_KEYS.has(bk);
+    const pts = diffRaw * (isRawNumeric ? 1 : 100);
+    const eps = isRawNumeric ? 0.005 : 0.05;
 
     let verdict: 'win' | 'tie' | 'loss';
     let delta: string;
@@ -177,11 +292,11 @@ export function buildCompuBoxRound(
       ties += 1;
     } else if (pts > 0) {
       verdict = 'win';
-      delta = bk === 'aa-omniscience' ? `NED +${pts.toFixed(2)}` : `NED +${pts.toFixed(1)}`;
+      delta = isRawNumeric ? `NED +${pts.toFixed(2)}` : `NED +${pts.toFixed(1)}`;
       wins += 1;
     } else {
       verdict = 'loss';
-      delta = bk === 'aa-omniscience' ? `OPP +${Math.abs(pts).toFixed(2)}` : `OPP +${Math.abs(pts).toFixed(1)}`;
+      delta = isRawNumeric ? `OPP +${Math.abs(pts).toFixed(2)}` : `OPP +${Math.abs(pts).toFixed(1)}`;
       losses += 1;
     }
 
