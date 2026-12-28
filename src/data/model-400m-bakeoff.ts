@@ -6,10 +6,24 @@
 //   - Track D (Post-Training & RLVR · Nathan Lambert): 3 Tülu 3 / Dolci / RewardBench upgrades (multi-turn RLVR, 3-stage hygiene, refusal calibration).
 //   - Track E (Mind Science & Circuits · Michels, Korpman, Lindsey, Wang, Kombine & 31-Head Census): 8 cross-architecture probes run on every bake-off arm.
 
+export type ArmSubsystemId = 'mixers' | 'residuals' | 'ffn' | 'lookouts' | 'memory';
+
+export interface ArmSubsystemGroup {
+  id: ArmSubsystemId;
+  anchor: string;
+  index: string;
+  shortLabel: string;
+  title: string;
+  transformerBaseline: string;
+  question: string;
+  accent: 'cyan' | 'gold' | 'emerald' | 'coral' | 'violet';
+}
+
 export interface UpgradeItem {
   id: string;
   number: string;
   arm: string;
+  subsystem: ArmSubsystemId;
   name: string;
   paperTag: string;
   paperUrl: string;
@@ -51,6 +65,9 @@ export interface DataUpgradeItem {
 
 export interface BakeOffArm {
   arm: string;
+  cardId: string;
+  subsystem: ArmSubsystemId;
+  subsystemLabel: string;
   name: string;
   linearMixer: string;
   lookoutAttention: string;
@@ -124,11 +141,70 @@ export const MODEL_400M_STATS = [
   },
 ];
 
+export const HARGRAVE_ARM_GROUPS: ArmSubsystemGroup[] = [
+  {
+    id: 'mixers',
+    anchor: 'arms-mixers',
+    index: '01',
+    shortLabel: 'Linear Mixers',
+    title: 'Linear Mixers (80% Recurrent State Engines)',
+    transformerBaseline: 'vs. 20× O(T²) Full Softmax Attention',
+    question:
+      'How should the 16 O(1) recurrent layers write and overwrite memory without growing KV caches or leaving latent ghosts behind? (KDA channel-wise decay is additionally paired inside Arms 1 & 2 below.)',
+    accent: 'cyan',
+  },
+  {
+    id: 'residuals',
+    anchor: 'arms-residuals',
+    index: '02',
+    shortLabel: 'Residual Streams',
+    title: 'Residual Streams (Depth Routing & Stream Manifolds)',
+    transformerBaseline: 'vs. Single Blind Additive Residual (x + f(x))',
+    question:
+      'Can learned depth-wise softmax routing (`Block AttnRes`) or 4-stream Birkhoff doubly-stochastic transport (`DeepSeek mHC`, spectral norm ≤ 1) beat a single residual pipe and stop late-layer rank collapse?',
+    accent: 'gold',
+  },
+  {
+    id: 'ffn',
+    anchor: 'arms-ffn',
+    index: '03',
+    shortLabel: 'Feed-Forward',
+    title: 'Feed-Forward Networks (Dense vs. Sparse LatentMoE)',
+    transformerBaseline: 'vs. 100% Active Dense SwiGLU FFN',
+    question:
+      'Can projecting tokens into a 256-D latent bottleneck and activating top-3 of 15 specialist experts + 1 shared expert pack higher knowledge capacity at ~35% fewer active FLOPs per token?',
+    accent: 'emerald',
+  },
+  {
+    id: 'lookouts',
+    anchor: 'arms-lookouts',
+    index: '04',
+    shortLabel: 'Positional Lookouts',
+    title: 'Positional Attention Lookouts (20% Full-Attention Towers & Placement)',
+    transformerBaseline: 'vs. Static RoPE & Blind Uniform Depth Spacing',
+    question:
+      'On the 4 full-attention lookout towers, do data-dependent Householder transforms + softmax forget gates (`PaTH-FoX`) beat static RoPE / NoPE past 2K, and which 4 non-uniform depths earn maximum KL leverage?',
+    accent: 'coral',
+  },
+  {
+    id: 'memory',
+    anchor: 'arms-memory',
+    index: '05',
+    shortLabel: 'Memory Hierarchy',
+    title: 'Memory Hierarchy (Multi-Scale O(log T) Fenwick State)',
+    transformerBaseline: 'vs. Flat O(T²) KV Web or Single O(1) State',
+    question:
+      'Does a nested dyadic Fenwick tree of short-, mid-, and long-horizon memory buckets (`O(log T)`) eliminate fixed-state saturation at 8K–32K while staying vastly lighter than full KV caches?',
+    accent: 'violet',
+  },
+];
+
 export const MODEL_400M_UPGRADES: UpgradeItem[] = [
   {
     id: 'control-gdn',
     number: '00',
     arm: 'Arm 0',
+    subsystem: 'mixers',
     name: '4:1 Gated DeltaNet + NoPE Control (Ned Kelly Scaled to 333M)',
     paperTag: 'ICLR 2025 · arXiv:2412.06464 · Gated DeltaNet',
     paperUrl: 'https://arxiv.org/abs/2412.06464',
@@ -152,6 +228,7 @@ export const MODEL_400M_UPGRADES: UpgradeItem[] = [
     id: 'kda-attnres',
     number: '01',
     arm: 'Arm 1',
+    subsystem: 'residuals',
     name: 'Kimi Delta Attention (KDA) + Fused Block AttnRes',
     paperTag: 'arXiv:2510.26692 + arXiv:2603.15031 · Kimi Linear & AttnRes',
     paperUrl: 'https://arxiv.org/abs/2510.26692',
@@ -175,6 +252,7 @@ export const MODEL_400M_UPGRADES: UpgradeItem[] = [
     id: 'deepseek-mhc',
     number: '02',
     arm: 'Arm 2',
+    subsystem: 'residuals',
     name: 'DeepSeek mHC (Manifold-Constrained Hyper-Connections) + KDA',
     paperTag: 'arXiv:2512.24880 · DeepSeek mHC',
     paperUrl: 'https://arxiv.org/abs/2512.24880',
@@ -198,6 +276,7 @@ export const MODEL_400M_UPGRADES: UpgradeItem[] = [
     id: 'latent-moe',
     number: '03',
     arm: 'Arm 3',
+    subsystem: 'ffn',
     name: '332M-Total LatentMoE (~215M Active) + 4:1 Gated DeltaNet',
     paperTag: 'arXiv:2601.18089 · Nemotron LatentMoE + Marin Quantile Balance',
     paperUrl: 'https://arxiv.org/abs/2601.18089',
@@ -221,6 +300,7 @@ export const MODEL_400M_UPGRADES: UpgradeItem[] = [
     id: 'path-fox',
     number: '04',
     arm: 'Arm 4',
+    subsystem: 'lookouts',
     name: 'PaTH Attention + FoX Forget Gate on Lookout Towers',
     paperTag: 'NeurIPS 2025 · arXiv:2505.16381 + arXiv:2503.02130',
     paperUrl: 'https://arxiv.org/abs/2505.16381',
@@ -244,6 +324,7 @@ export const MODEL_400M_UPGRADES: UpgradeItem[] = [
     id: 'log-linear-gdn',
     number: '05',
     arm: 'Arm 5',
+    subsystem: 'memory',
     name: 'Log-Linear Attention (Hierarchical O(log T) Fenwick Memory)',
     paperTag: 'ICLR 2026 · arXiv:2506.04761 · Log-Linear Attention',
     paperUrl: 'https://arxiv.org/abs/2506.04761',
@@ -267,6 +348,7 @@ export const MODEL_400M_UPGRADES: UpgradeItem[] = [
     id: 'gated-deltanet-2',
     number: '06',
     arm: 'Arm 6',
+    subsystem: 'mixers',
     name: 'Gated DeltaNet-2 (Decoupled Channel Erase & Write Gates)',
     paperTag: 'arXiv:2605.22791 · Gated DeltaNet-2',
     paperUrl: 'https://arxiv.org/abs/2605.22791',
@@ -290,6 +372,7 @@ export const MODEL_400M_UPGRADES: UpgradeItem[] = [
     id: 'kl-hybrid-selection',
     number: '07',
     arm: 'Stage B',
+    subsystem: 'lookouts',
     name: 'KL-Guided Non-Uniform Hybrid Layer Placement (Winner Combo)',
     paperTag: 'ICLR 2026 · arXiv:2512.20569 · KL-Guided Hybrid Selection',
     paperUrl: 'https://arxiv.org/abs/2512.20569',
@@ -314,6 +397,9 @@ export const MODEL_400M_UPGRADES: UpgradeItem[] = [
 export const MODEL_400M_ARMS: BakeOffArm[] = [
   {
     arm: 'Arm 0',
+    cardId: 'control-gdn',
+    subsystem: 'mixers',
+    subsystemLabel: 'Linear Mixers',
     name: 'Control (Ned Kelly 4:1 Scaled · 331.4M / 329.3M deploy)',
     linearMixer: 'Gated DeltaNet (`allow_neg_eigval`, scalar gate)',
     lookoutAttention: 'NoPE GQA + Softplus Gate + QK-Norm (`ffn_ratio: 3.125`)',
@@ -323,6 +409,9 @@ export const MODEL_400M_ARMS: BakeOffArm[] = [
   },
   {
     arm: 'Arm 1',
+    cardId: 'kda-attnres',
+    subsystem: 'residuals',
+    subsystemLabel: 'Residual Streams',
     name: 'KDA + Fused Block AttnRes (332.4M / 330.3M deploy)',
     linearMixer: 'Kimi Delta Attention (`chunk_kda` Triton)',
     lookoutAttention: 'NoPE GQA + `attn_res: {block: 4}` (`fused_attnres`, `ffn: 2.875`)',
@@ -332,6 +421,9 @@ export const MODEL_400M_ARMS: BakeOffArm[] = [
   },
   {
     arm: 'Arm 2',
+    cardId: 'deepseek-mhc',
+    subsystem: 'residuals',
+    subsystemLabel: 'Residual Streams',
     name: 'DeepSeek mHC + KDA (328.6M / 326.5M deploy)',
     linearMixer: 'Kimi Delta Attention (`chunk_kda`)',
     lookoutAttention: 'NoPE GQA + `mhc: {streams: 4, sinkhorn_iters: 20}` (`ffn: 2.75`)',
@@ -341,6 +433,9 @@ export const MODEL_400M_ARMS: BakeOffArm[] = [
   },
   {
     arm: 'Arm 3',
+    cardId: 'latent-moe',
+    subsystem: 'ffn',
+    subsystemLabel: 'Feed-Forward',
     name: '332M LatentMoE + 4:1 GDN (332.4M / ~215M active)',
     linearMixer: 'Gated DeltaNet (`allow_neg_eigval`)',
     lookoutAttention: 'NoPE GQA + `LatentMoE` (`E=15, k=3, lat=256, eh=640, sh=1`)',
@@ -350,6 +445,9 @@ export const MODEL_400M_ARMS: BakeOffArm[] = [
   },
   {
     arm: 'Arm 4',
+    cardId: 'path-fox',
+    subsystem: 'lookouts',
+    subsystemLabel: 'Positional Lookouts',
     name: 'PaTH-FoX Lookouts + 4:1 GDN (332.5M / 330.4M deploy)',
     linearMixer: 'Gated DeltaNet (`allow_neg_eigval`)',
     lookoutAttention: 'PaTH Householder + FoX Forget Gate (`parallel_path_attn`, `ffn: 3.125`)',
@@ -359,6 +457,9 @@ export const MODEL_400M_ARMS: BakeOffArm[] = [
   },
   {
     arm: 'Arm 5',
+    cardId: 'log-linear-gdn',
+    subsystem: 'memory',
+    subsystemLabel: 'Memory Hierarchy',
     name: 'Log-Linear Attention + Lookouts (333.4M / 331.3M deploy)',
     linearMixer: 'Log-Linear Attention (`chunk_log_linear_attn`, O(log T) Fenwick)',
     lookoutAttention: 'NoPE GQA (`ffn_ratio: 3.125`)',
@@ -368,6 +469,9 @@ export const MODEL_400M_ARMS: BakeOffArm[] = [
   },
   {
     arm: 'Arm 6',
+    cardId: 'gated-deltanet-2',
+    subsystem: 'mixers',
+    subsystemLabel: 'Linear Mixers',
     name: 'Gated DeltaNet-2 + Lookouts (334.3M / 332.2M deploy)',
     linearMixer: 'GDN-2 decoupled channel erase `b_t` & write `w_t` (`chunk_gdn2`)',
     lookoutAttention: 'NoPE GQA (`ffn_ratio: 2.375` iso-param + 150M LR micro-check)',
@@ -377,6 +481,9 @@ export const MODEL_400M_ARMS: BakeOffArm[] = [
   },
   {
     arm: 'Stage B',
+    cardId: 'kl-hybrid-selection',
+    subsystem: 'lookouts',
+    subsystemLabel: 'Positional Lookouts',
     name: 'KL-Guided Non-Uniform Winner Combo (333.5M · 8B Race)',
     linearMixer: 'Winning linear mixer from Arms 1–6',
     lookoutAttention: 'Winning lookout + residual topology from Arms 1–6',

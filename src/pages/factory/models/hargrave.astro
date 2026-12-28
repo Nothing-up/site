@@ -10,6 +10,7 @@
 import Layout from '../../../layouts/Layout.astro';
 import FactoryModes from '../../../components/FactoryModes.astro';
 import {
+  HARGRAVE_ARM_GROUPS,
   JACK_LINDSEY_GIANT_PROFILE,
   JULIAN_MICHELS_GIANT_PROFILE,
   MATTHEW_KORPMAN_GIANT_PROFILE,
@@ -22,6 +23,11 @@ import {
   MODEL_400M_STATS,
   MODEL_400M_UPGRADES,
 } from '../../../data/model-400m-bakeoff';
+
+const HARGRAVE_ARM_SECTIONS = HARGRAVE_ARM_GROUPS.map((group) => ({
+  group,
+  items: MODEL_400M_UPGRADES.filter((u) => u.subsystem === group.id),
+}));
 
 const HARGRAVE_GIANTS = [
   {
@@ -232,75 +238,118 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
         </p>
       </div>
 
-      <div class="m400-upgrade-list">
-        {MODEL_400M_UPGRADES.map((u) => (
-          <article id={u.id} class={`m400-upgrade-card${u.priority === 'Baseline control' ? ' is-control' : ''}`}>
-            <div class="m400-upgrade-rail">
-              <span class="m400-upgrade-num">{u.number}</span>
-              <span class="m400-upgrade-arm">{u.arm}</span>
-              <span class={`m400-upgrade-prio${u.priority === 'Baseline control' ? ' is-control' : ''}`}>{u.priority}</span>
-            </div>
-            <div class="m400-upgrade-body">
-              <div class="m400-upgrade-top">
-                <span class="m400-target">
-                  {splitInlineCode(u.targetComponent).map((seg) =>
-                    seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
-                  )}
-                </span>
-                <a href={u.paperUrl} target="_blank" rel="noopener noreferrer" class="m400-paper-link">
-                  {u.paperTag} ↗
-                </a>
+      <div class="m400-subsystem-bar" role="toolbar" aria-label="Filter architecture arms by subsystem">
+        <span class="m400-subsystem-bar-lbl">Split by Subsystem:</span>
+        <button type="button" class="m400-sub-pill active" data-arm-filter="all" aria-pressed="true">
+          All Subsystems <span class="m400-sub-pill-count">{MODEL_400M_UPGRADES.length}</span>
+        </button>
+        {HARGRAVE_ARM_SECTIONS.map(({ group, items }) => (
+          <button
+            type="button"
+            class={`m400-sub-pill is-${group.accent}`}
+            data-arm-filter={group.id}
+            aria-pressed="false"
+          >
+            {group.shortLabel} <span class="m400-sub-pill-count">{items.length}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="m400-subsystem-stack">
+        {HARGRAVE_ARM_SECTIONS.map(({ group, items }) => (
+          <section
+            id={group.anchor}
+            class={`m400-subsystem-group is-${group.accent}`}
+            data-arm-group={group.id}
+            aria-labelledby={`${group.anchor}-h`}
+          >
+            <header class="m400-subsystem-head">
+              <div class="m400-subsystem-head-top">
+                <span class={`m400-subsystem-idx is-${group.accent}`}>Subsystem {group.index}</span>
+                <span class="m400-subsystem-vs">{group.transformerBaseline}</span>
+                <span class="m400-subsystem-arms">{items.map((it) => it.arm).join(' · ')}</span>
               </div>
-              <h3 class="m400-upgrade-title">{u.name}</h3>
-              <p class="m400-upgrade-summary">
-                {splitInlineCode(u.summary).map((seg) =>
+              <h3 id={`${group.anchor}-h`} class="m400-subsystem-title">{group.title}</h3>
+              <p class="m400-subsystem-q">
+                {splitInlineCode(group.question).map((seg) =>
                   seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
                 )}
               </p>
-              {u.diagram && (
-                <figure class="m400-arm-diagram">
-                  <img
-                    src={u.diagram.src}
-                    alt={u.diagram.alt}
-                    width="1600"
-                    height="900"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <figcaption>
-                    <span class="m400-arm-diagram-badge">Blueprint · Traditional Transformer vs. {u.arm}</span>
-                    <span>{u.diagram.caption}</span>
-                  </figcaption>
-                </figure>
-              )}
-              <div class="m400-detail-grid">
-                <div class="m400-detail-box">
-                  <div class="m400-detail-lbl">How we’ll implement it</div>
-                  <p>
-                    {splitInlineCode(u.howWeImplement).map((seg) =>
-                      seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+            </header>
+
+            <div class="m400-upgrade-list">
+              {items.map((u) => (
+                <article id={u.id} class={`m400-upgrade-card is-sub-${group.accent}${u.priority === 'Baseline control' ? ' is-control' : ''}`}>
+                  <div class="m400-upgrade-rail">
+                    <span class="m400-upgrade-num">{u.number}</span>
+                    <span class="m400-upgrade-arm">{u.arm}</span>
+                    <span class={`m400-upgrade-prio${u.priority === 'Baseline control' ? ' is-control' : ''}`}>{u.priority}</span>
+                    <span class={`m400-rail-sub is-${group.accent}`}>{group.shortLabel}</span>
+                  </div>
+                  <div class="m400-upgrade-body">
+                    <div class="m400-upgrade-top">
+                      <span class="m400-target">
+                        {splitInlineCode(u.targetComponent).map((seg) =>
+                          seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                        )}
+                      </span>
+                      <a href={u.paperUrl} target="_blank" rel="noopener noreferrer" class="m400-paper-link">
+                        {u.paperTag} ↗
+                      </a>
+                    </div>
+                    <h4 class="m400-upgrade-title">{u.name}</h4>
+                    <p class="m400-upgrade-summary">
+                      {splitInlineCode(u.summary).map((seg) =>
+                        seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                      )}
+                    </p>
+                    {u.diagram && (
+                      <figure class="m400-arm-diagram">
+                        <img
+                          src={u.diagram.src}
+                          alt={u.diagram.alt}
+                          width="1600"
+                          height="900"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <figcaption>
+                          <span class="m400-arm-diagram-badge">Blueprint · Traditional Transformer vs. {u.arm}</span>
+                          <span>{u.diagram.caption}</span>
+                        </figcaption>
+                      </figure>
                     )}
-                  </p>
-                </div>
-                <div class="m400-detail-box">
-                  <div class="m400-detail-lbl">What the bake-off tests</div>
-                  <p>
-                    {splitInlineCode(u.bakeOffTest).map((seg) =>
-                      seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
-                    )}
-                  </p>
-                </div>
-                <div class="m400-detail-box">
-                  <div class="m400-detail-lbl">WebGPU / Browser trade-off</div>
-                  <p>
-                    {splitInlineCode(u.browserTradeoff).map((seg) =>
-                      seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
-                    )}
-                  </p>
-                </div>
-              </div>
+                    <div class="m400-detail-grid">
+                      <div class="m400-detail-box">
+                        <div class="m400-detail-lbl">How we’ll implement it</div>
+                        <p>
+                          {splitInlineCode(u.howWeImplement).map((seg) =>
+                            seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                          )}
+                        </p>
+                      </div>
+                      <div class="m400-detail-box">
+                        <div class="m400-detail-lbl">What the bake-off tests</div>
+                        <p>
+                          {splitInlineCode(u.bakeOffTest).map((seg) =>
+                            seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                          )}
+                        </p>
+                      </div>
+                      <div class="m400-detail-box">
+                        <div class="m400-detail-lbl">WebGPU / Browser trade-off</div>
+                        <p>
+                          {splitInlineCode(u.browserTradeoff).map((seg) =>
+                            seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                          )}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              ))}
             </div>
-          </article>
+          </section>
         ))}
       </div>
     </section>
@@ -635,7 +684,12 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
             {MODEL_400M_ARMS.map((row) => (
               <tr>
                 <td class="m400-arm-col">
-                  <div class="m400-arm-badge">{row.arm}</div>
+                  <div class="m400-arm-badge">
+                    <a href={`#${row.cardId}`} class="m400-arm-link" data-arm-jump={row.cardId}>
+                      {row.arm}
+                    </a>
+                    <span class="m400-arm-sub-pill">{row.subsystemLabel}</span>
+                  </div>
                   <div class="m400-arm-name">{row.name}</div>
                 </td>
                 <td>
@@ -999,6 +1053,31 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
         } else if (hash) {
           setTab('blueprint', hash, false);
         }
+
+        // Subsystem filter pills in Track A
+        const filterBtns = Array.from(document.querySelectorAll('[data-arm-filter]'));
+        const armGroups = Array.from(document.querySelectorAll('[data-arm-group]'));
+        function setArmFilter(val) {
+          filterBtns.forEach((btn) => {
+            const active = btn.getAttribute('data-arm-filter') === val;
+            btn.classList.toggle('active', active);
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+          armGroups.forEach((grp) => {
+            grp.hidden = val !== 'all' && grp.getAttribute('data-arm-group') !== val;
+          });
+        }
+        filterBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const val = btn.getAttribute('data-arm-filter') || 'all';
+            setArmFilter(val);
+          });
+        });
+        document.querySelectorAll('[data-arm-jump]').forEach((lnk) => {
+          lnk.addEventListener('click', () => {
+            setArmFilter('all');
+          });
+        });
       }
 
       initHargraveTabs();
@@ -1255,6 +1334,159 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
     color: #f0cf82;
     text-decoration: underline;
     text-underline-offset: 2px;
+  }
+  .m400-subsystem-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+    padding: 12px 14px;
+    border: 1px solid rgba(201, 162, 74, 0.24);
+    background: rgba(16, 14, 11, 0.86);
+  }
+  .m400-subsystem-bar-lbl {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #9e8b67;
+    margin-right: 4px;
+  }
+  .m400-sub-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 11px;
+    border: 1px solid rgba(201, 162, 74, 0.28);
+    background: rgba(255, 248, 236, 0.03);
+    color: #cfc1a5;
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+  }
+  .m400-sub-pill:hover {
+    color: #fff8ec;
+    border-color: rgba(201, 162, 74, 0.55);
+    background: rgba(201, 162, 74, 0.1);
+  }
+  .m400-sub-pill.active {
+    color: #fff8ec;
+    border-color: #c9a24a;
+    background: rgba(201, 162, 74, 0.18);
+  }
+  .m400-sub-pill.is-cyan.active { border-color: #5cc8d7; background: rgba(92, 200, 215, 0.16); }
+  .m400-sub-pill.is-gold.active { border-color: #f0cf82; background: rgba(240, 207, 130, 0.16); }
+  .m400-sub-pill.is-emerald.active { border-color: #7cc47f; background: rgba(124, 196, 127, 0.16); }
+  .m400-sub-pill.is-coral.active { border-color: #e28d73; background: rgba(226, 141, 115, 0.16); }
+  .m400-sub-pill.is-violet.active { border-color: #ba92e8; background: rgba(186, 146, 232, 0.16); }
+  .m400-sub-pill-count {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10.5px;
+    padding: 0 5px;
+    border: 1px solid rgba(255, 248, 236, 0.18);
+    color: #f0cf82;
+  }
+
+  .m400-subsystem-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .m400-subsystem-group {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-left: 16px;
+    border-left: 2px solid rgba(201, 162, 74, 0.34);
+  }
+  .m400-subsystem-group.is-cyan { border-left-color: rgba(92, 200, 215, 0.65); }
+  .m400-subsystem-group.is-gold { border-left-color: rgba(240, 207, 130, 0.65); }
+  .m400-subsystem-group.is-emerald { border-left-color: rgba(124, 196, 127, 0.65); }
+  .m400-subsystem-group.is-coral { border-left-color: rgba(226, 141, 115, 0.65); }
+  .m400-subsystem-group.is-violet { border-left-color: rgba(186, 146, 232, 0.65); }
+  .m400-subsystem-head {
+    padding: 12px 16px;
+    border: 1px solid rgba(201, 162, 74, 0.2);
+    background: rgba(255, 248, 236, 0.025);
+  }
+  .m400-subsystem-head-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin-bottom: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .m400-subsystem-idx {
+    padding: 2px 7px;
+    font-weight: 700;
+    border: 1px solid rgba(201, 162, 74, 0.4);
+    color: #f0cf82;
+    background: rgba(201, 162, 74, 0.1);
+  }
+  .m400-subsystem-idx.is-cyan { border-color: rgba(92, 200, 215, 0.5); color: #8ce3ee; background: rgba(92, 200, 215, 0.12); }
+  .m400-subsystem-idx.is-gold { border-color: rgba(240, 207, 130, 0.5); color: #f6dc9c; background: rgba(240, 207, 130, 0.12); }
+  .m400-subsystem-idx.is-emerald { border-color: rgba(124, 196, 127, 0.5); color: #a5e0a8; background: rgba(124, 196, 127, 0.12); }
+  .m400-subsystem-idx.is-coral { border-color: rgba(226, 141, 115, 0.5); color: #f3b5a2; background: rgba(226, 141, 115, 0.12); }
+  .m400-subsystem-idx.is-violet { border-color: rgba(186, 146, 232, 0.5); color: #d6baf7; background: rgba(186, 146, 232, 0.12); }
+  .m400-subsystem-vs {
+    color: #a8987b;
+  }
+  .m400-subsystem-arms {
+    margin-left: auto;
+    color: #fff8ec;
+    font-weight: 600;
+  }
+  .m400-subsystem-title {
+    font-family: 'EB Garamond Variable', Georgia, serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: #fff8ec;
+    margin: 0 0 5px;
+    line-height: 1.2;
+  }
+  .m400-subsystem-q {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #cfc1a5;
+  }
+  .m400-rail-sub {
+    margin-top: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #9e8b67;
+  }
+  .m400-rail-sub.is-cyan { color: #7cd4e0; }
+  .m400-rail-sub.is-gold { color: #e8c776; }
+  .m400-rail-sub.is-emerald { color: #8ed191; }
+  .m400-rail-sub.is-coral { color: #eb9f87; }
+  .m400-rail-sub.is-violet { color: #cca8f2; }
+  .m400-arm-link {
+    color: #f0cf82;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .m400-arm-link:hover {
+    color: #fff8ec;
+  }
+  .m400-arm-sub-pill {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 5px;
+    font-size: 9.5px;
+    font-weight: 500;
+    border: 1px solid rgba(201, 162, 74, 0.28);
+    color: #bfb196;
+    background: rgba(255, 248, 236, 0.03);
   }
   .m400-upgrade-card.is-control {
     border-color: rgba(92, 200, 215, 0.34);
