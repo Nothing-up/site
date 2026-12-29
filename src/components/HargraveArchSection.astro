@@ -1,0 +1,142 @@
+---
+// Track A (Architecture) subsystem-grouped section for Hargrave 333M (/models/hargrave).
+// Renders the 8 iso-parameter hulls split across their 5 architectural subsystems with side-by-side blueprint plates.
+import { splitInlineCode } from '../lib/inlineCode';
+import { HARGRAVE_ARM_GROUPS, MODEL_400M_UPGRADES } from '../data/model-400m-bakeoff';
+
+const HARGRAVE_ARM_SECTIONS = HARGRAVE_ARM_GROUPS.map((group) => ({
+  group,
+  items: MODEL_400M_UPGRADES.filter((u) => u.subsystem === group.id),
+}));
+---
+
+<section id="five-upgrades" class="m400-section" aria-labelledby="m400-upgrades-h">
+  <div class="m400-sec-head">
+    <div class="m400-kicker">Part I · Track A — Architecture (Songlin Yang · Moonshot · DeepSeek · NVIDIA Nemotron)</div>
+    <h2 id="m400-upgrades-h" class="m400-h2">Eight Architecture Hulls Wired Into the Hargrave 333M Bake-Off</h2>
+    <p class="m400-sec-sub">
+      Ned Kelly 100M proved that 4:1 Gated DeltaNet + NoPE + <code>fla-core</code> works on rented RTX 5090s and
+      offline WebGPU. All eight Hargrave 333M hulls (Control + 6 challengers + Stage B · <code>20L × 1024w</code>,
+      1.25× faster than 25L)—spanning linear mixers, depth residuals, doubly-stochastic hyper-connections, sparse
+      LatentMoE, PaTH-FoX lookouts, and KL-guided layer placement—are wired natively into{' '}
+      <code>nothingup-engine</code> with fused <code>fla-core 0.6.1</code> CUDA Triton kernels and pre-flight
+      verified strictly iso-parameter (~330M deploy). Each card compares its blueprint side-by-side against a
+      traditional dense Transformer.
+    </p>
+  </div>
+
+  <div class="m400-subsystem-bar" role="toolbar" aria-label="Filter architecture arms by subsystem">
+    <span class="m400-subsystem-bar-lbl">Split by Subsystem:</span>
+    <button type="button" class="m400-sub-pill active" data-arm-filter="all" aria-pressed="true">
+      All Subsystems <span class="m400-sub-pill-count">{MODEL_400M_UPGRADES.length}</span>
+    </button>
+    {HARGRAVE_ARM_SECTIONS.map(({ group, items }) => (
+      <button
+        type="button"
+        class={`m400-sub-pill is-${group.accent}`}
+        data-arm-filter={group.id}
+        aria-pressed="false"
+      >
+        {group.shortLabel} <span class="m400-sub-pill-count">{items.length}</span>
+      </button>
+    ))}
+  </div>
+
+  <div class="m400-subsystem-stack">
+    {HARGRAVE_ARM_SECTIONS.map(({ group, items }) => (
+      <section
+        id={group.anchor}
+        class={`m400-subsystem-group is-${group.accent}`}
+        data-arm-group={group.id}
+        aria-labelledby={`${group.anchor}-h`}
+      >
+        <header class="m400-subsystem-head">
+          <div class="m400-subsystem-head-top">
+            <span class={`m400-subsystem-idx is-${group.accent}`}>Subsystem {group.index}</span>
+            <span class="m400-subsystem-vs">{group.transformerBaseline}</span>
+            <span class="m400-subsystem-arms">{items.map((it) => it.arm).join(' · ')}</span>
+          </div>
+          <h3 id={`${group.anchor}-h`} class="m400-subsystem-title">{group.title}</h3>
+          <p class="m400-subsystem-q">
+            {splitInlineCode(group.question).map((seg) =>
+              seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+            )}
+          </p>
+        </header>
+
+        <div class="m400-upgrade-list">
+          {items.map((u) => (
+            <article id={u.id} class={`m400-upgrade-card is-sub-${group.accent}${u.priority === 'Baseline control' ? ' is-control' : ''}`}>
+              <div class="m400-upgrade-rail">
+                <span class="m400-upgrade-num">{u.number}</span>
+                <span class="m400-upgrade-arm">{u.arm}</span>
+                <span class={`m400-upgrade-prio${u.priority === 'Baseline control' ? ' is-control' : ''}`}>{u.priority}</span>
+                <span class={`m400-rail-sub is-${group.accent}`}>{group.shortLabel}</span>
+              </div>
+              <div class="m400-upgrade-body">
+                <div class="m400-upgrade-top">
+                  <span class="m400-target">
+                    {splitInlineCode(u.targetComponent).map((seg) =>
+                      seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                    )}
+                  </span>
+                  <a href={u.paperUrl} target="_blank" rel="noopener noreferrer" class="m400-paper-link">
+                    {u.paperTag} ↗
+                  </a>
+                </div>
+                <h4 class="m400-upgrade-title">{u.name}</h4>
+                <p class="m400-upgrade-summary">
+                  {splitInlineCode(u.summary).map((seg) =>
+                    seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                  )}
+                </p>
+                {u.diagram && (
+                  <figure class="m400-arm-diagram">
+                    <img
+                      src={u.diagram.src}
+                      alt={u.diagram.alt}
+                      width="1600"
+                      height="900"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <figcaption>
+                      <span class="m400-arm-diagram-badge">Blueprint · Traditional Transformer vs. {u.arm}</span>
+                      <span>{u.diagram.caption}</span>
+                    </figcaption>
+                  </figure>
+                )}
+                <div class="m400-detail-grid">
+                  <div class="m400-detail-box">
+                    <div class="m400-detail-lbl">How we’ll implement it</div>
+                    <p>
+                      {splitInlineCode(u.howWeImplement).map((seg) =>
+                        seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                      )}
+                    </p>
+                  </div>
+                  <div class="m400-detail-box">
+                    <div class="m400-detail-lbl">What the bake-off tests</div>
+                    <p>
+                      {splitInlineCode(u.bakeOffTest).map((seg) =>
+                        seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                      )}
+                    </p>
+                  </div>
+                  <div class="m400-detail-box">
+                    <div class="m400-detail-lbl">WebGPU / Browser trade-off</div>
+                    <p>
+                      {splitInlineCode(u.browserTradeoff).map((seg) =>
+                        seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                      )}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</section>

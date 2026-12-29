@@ -31,7 +31,7 @@ export interface FlagshipMeta extends Meta {
 export interface FlagshipReply extends Reply {
   meta?: FlagshipMeta;
 }
-import type { Receipt, ToolCall } from '@/components/ToolCard';
+import type { Receipt, ToolCall } from '@/lib/chatTools';
 import type { ByteBpe } from './bytebpe';
 import type { FlagshipBundle, FlagshipRuntime, FlagshipStepOptions } from './bundle';
 import type { GDNStateSnapshot } from './gdnF16Runtime';

@@ -74,54 +74,54 @@ const models = [
 </main>
 
 <style>
-  .fm-page { max-width: 1080px; margin: 0 auto; padding: 32px 18px 64px; color: #e8dcc4; }
+  .fm-page { max-width: 1080px; margin: 0 auto; padding: 32px 18px 64px; color: var(--cream-4); }
   .fm-head { margin-bottom: 24px; }
   .fm-kicker {
     display: block;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 11px;
+    font-family: var(--mono);
+    font-size: var(--fs-2xs);
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: #c9a24a;
+    color: var(--brass);
     margin-bottom: 6px;
   }
-  .fm-page h1 { margin: 0 0 8px; font-family: 'EB Garamond Variable', Georgia, serif; font-size: clamp(28px, 4vw, 40px); font-weight: 500; color: #fff8ec; }
-  .fm-lede { margin: 0; max-width: 720px; color: #b7a78b; line-height: 1.55; }
+  .fm-page h1 { margin: 0 0 8px; font-family: var(--display); font-size: clamp(28px, 4vw, 40px); font-weight: 500; color: var(--cream-6); }
+  .fm-lede { margin: 0; max-width: 720px; color: var(--sand-5); line-height: 1.55; }
   .fm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr)); gap: 20px; }
   .fm-card {
     display: flex;
     flex-direction: column;
-    border: 1px solid rgba(201, 162, 74, 0.28);
-    background: rgba(11, 10, 9, 0.72);
+    border: 1px solid color-mix(in srgb, var(--brass) 28%, transparent);
+    background: color-mix(in srgb, var(--wood-black) 72%, transparent);
     transition: border-color 0.15s ease;
   }
-  .fm-card:hover { border-color: #c9a24a; }
+  .fm-card:hover { border-color: var(--brass); }
   .fm-card-hero {
     display: flex;
     flex-direction: column;
     text-decoration: none;
     color: inherit;
   }
-  .fm-card img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-bottom: 1px solid rgba(201, 162, 74, 0.16); }
+  .fm-card img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-bottom: 1px solid color-mix(in srgb, var(--brass) 16%, transparent); }
   .fm-body { padding: 16px 18px 16px; display: flex; flex-direction: column; gap: 6px; }
-  .fm-body strong { font-family: 'EB Garamond Variable', Georgia, serif; font-size: 24px; font-weight: 500; color: #fff8ec; }
-  .fm-body p { margin: 2px 0 0; font-size: 14px; line-height: 1.55; color: #cbbd9f; }
+  .fm-body strong { font-family: var(--display); font-size: 24px; font-weight: 500; color: var(--cream-6); }
+  .fm-body p { margin: 2px 0 0; font-size: 14px; line-height: 1.55; color: var(--vellum); }
   .fm-callout {
     margin-top: 8px;
     padding: 8px 11px;
-    border-left: 2px solid #c9a24a;
-    background: rgba(201, 162, 74, 0.08);
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 11px;
+    border-left: 2px solid var(--brass);
+    background: color-mix(in srgb, var(--brass) 8%, transparent);
+    font-family: var(--mono);
+    font-size: var(--fs-2xs);
     line-height: 1.5;
-    color: #f0cf82;
+    color: var(--brass-pale);
   }
   .fm-status {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 11px;
+    font-family: var(--mono);
+    font-size: var(--fs-2xs);
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: #c9a24a;
+    color: var(--brass);
   }
   .fm-card-tabs {
     margin-top: auto;
@@ -129,51 +129,51 @@ const models = [
     flex-wrap: wrap;
     gap: 8px;
     padding: 13px 18px 17px;
-    border-top: 1px solid rgba(201, 162, 74, 0.16);
+    border-top: 1px solid color-mix(in srgb, var(--brass) 16%, transparent);
   }
   .fm-tab-link {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 11px;
+    font-family: var(--mono);
+    font-size: var(--fs-2xs);
     letter-spacing: 0.04em;
     text-decoration: none;
-    color: #e8dcc4;
+    color: var(--cream-4);
     padding: 5px 10px;
-    border: 1px solid rgba(201, 162, 74, 0.3);
-    background: rgba(201, 162, 74, 0.06);
+    border: 1px solid color-mix(in srgb, var(--brass) 30%, transparent);
+    background: color-mix(in srgb, var(--brass) 6%, transparent);
     transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
   }
   .fm-tab-link:hover {
-    border-color: #c9a24a;
-    color: #fff8ec;
-    background: rgba(201, 162, 74, 0.15);
+    border-color: var(--brass);
+    color: var(--cream-6);
+    background: color-mix(in srgb, var(--brass) 15%, transparent);
   }
   .fm-tab-link.primary {
-    border-color: #c9a24a;
-    background: #c9a24a;
-    color: #0b0a09;
+    border-color: var(--brass);
+    background: var(--brass);
+    color: var(--wood-black);
     font-weight: 600;
   }
   .fm-tab-link.primary:hover {
-    background: #dfba64;
-    border-color: #dfba64;
+    background: var(--brass-hi);
+    border-color: var(--brass-hi);
   }
   .fm-foot {
     margin-top: 28px;
     padding-top: 16px;
-    border-top: 1px solid rgba(201, 162, 74, 0.18);
+    border-top: 1px solid color-mix(in srgb, var(--brass) 18%, transparent);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 14px;
     font-size: 13.5px;
-    color: #a8977a;
+    color: var(--sand);
   }
   .fm-foot a {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 11.5px;
-    color: #f0cf82;
+    font-family: var(--mono);
+    font-size: var(--fs-xs);
+    color: var(--brass-pale);
     text-decoration: none;
-    border-bottom: 1px solid rgba(201, 162, 74, 0.4);
+    border-bottom: 1px solid color-mix(in srgb, var(--brass) 40%, transparent);
   }
-  .fm-foot a:hover { color: #fff8ec; border-color: #fff8ec; }
+  .fm-foot a:hover { color: var(--cream-6); border-color: var(--cream-6); }
 </style>

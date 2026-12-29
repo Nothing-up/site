@@ -6,12 +6,12 @@ import {
   type BoutResult,
   type HarbourBout,
 } from '@/data/harbourBouts';
-import { QUEENSBERRY_BENCH_KEYS } from '@/components/islands/FleetLeaderboard';
-import type {
-  FleetBenchmark,
-  FleetLeaderboardEntry,
-  FleetLeaderboardResponse,
-  FleetModel,
+import {
+  QUEENSBERRY_BENCH_KEYS,
+  type FleetBenchmark,
+  type FleetLeaderboardEntry,
+  type FleetLeaderboardResponse,
+  type FleetModel,
 } from '@/lib/fleetBoard';
 
 export interface CompuBoxRound {

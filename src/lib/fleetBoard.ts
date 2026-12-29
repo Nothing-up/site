@@ -106,3 +106,74 @@ export function leaderboardView(d: Board | null | undefined): Board | null {
     },
   };
 }
+
+/** Queensberry Rules (Sub-400M Division): the 5 MCP tool-calling & strict-schema benchmarks that decide the division. */
+export const QUEENSBERRY_BENCH_KEYS: readonly string[] = [
+  'when2call',
+  'bfcl',
+  'bfcl-v4',
+  'livemcpbench',
+  'jsonschemabench',
+];
+
+export function fmtParamsM(paramsM: number | null | undefined): string {
+  if (paramsM == null || !Number.isFinite(paramsM)) return '–';
+  if (paramsM < 1) return `${Math.round(paramsM * 1000)}k`;
+  if (paramsM >= 1000) {
+    const b = paramsM / 1000;
+    return `${b >= 10 ? b.toFixed(1).replace(/\.0$/, '') : b.toFixed(2).replace(/\.?0+$/, '')}B`;
+  }
+  return `${paramsM >= 10 ? Math.round(paramsM) : Number(paramsM.toFixed(1))}M`;
+}
+
+const SIGNED_LIFT_METRICS = new Set(['logp_lift', 'logp_shift']);
+const RAW_NUMERIC_METRICS = new Set([
+  'eff_rank',
+  'loop_area',
+  'ghost_ratio',
+  'dla',
+  'ratio',
+  'vendi',
+  'spread',
+]);
+
+export function fmtBenchScore(val: number | null | undefined, b: Pick<FleetBenchmark, 'key' | 'primary_metric' | 'better'>): string {
+  if (val == null || !Number.isFinite(val)) return '–';
+  if (SIGNED_LIFT_METRICS.has(b.primary_metric) || b.key === 'heads-sycophancy') {
+    const sign = val > 0 ? '+' : val < 0 ? '−' : '';
+    const digits = b.primary_metric === 'logp_shift' || b.key === 'heads-sycophancy' ? 3 : 2;
+    return `${sign}${Math.abs(val).toFixed(digits)}`;
+  }
+  if (RAW_NUMERIC_METRICS.has(b.primary_metric)) {
+    return b.primary_metric === 'eff_rank' || b.primary_metric === 'vendi' || b.primary_metric === 'ratio' || b.primary_metric === 'spread'
+      ? val.toFixed(2)
+      : val.toFixed(3);
+  }
+  if (b.better === 'lower' || b.primary_metric === 'bpb') {
+    return val.toFixed(3);
+  }
+  if (b.key === 'aa-omniscience' || b.primary_metric === 'gain' || b.primary_metric === 'question') {
+    const sign = val > 0 ? '+' : '';
+    return `${sign}${(val * 100).toFixed(1)}`;
+  }
+  if (val >= 0 && val <= 1.0001) {
+    return `${(val * 100).toFixed(1)}%`;
+  }
+  return val.toFixed(3);
+}
+
+const NED_OP70_VARIANT_KEY = 'nothing-up/ned-kelly-100m@c20:op70-soup';
+
+/**
+ * Ranked variant priority for Ned Kelly 100M:
+ *   2 = Current Operation 7–0 flagship (`c20:op70-soup` / `op70` / `c20`)
+ *   1 = Finished Charter v12 (`stage7` / `rlvr` / `final` / `main` / `v12`)
+ *   0 = Older/other variants
+ */
+export function flagshipVariantPriority(e: Pick<FleetLeaderboardEntry, 'variant_key' | 'base' | 'tuning'>): number {
+  if (e.variant_key === NED_OP70_VARIANT_KEY) return 2;
+  const hay = `${e.variant_key} ${e.base} ${e.tuning}`.toLowerCase();
+  if (/\b(op70|c20)\b/.test(hay)) return 2;
+  if (/\b(stage7|rlvr|final|main|v12)\b/.test(hay)) return 1;
+  return 0;
+}

@@ -3,8 +3,8 @@
 // each row, and every other reading shows how far behind it sits. The suite filter above still narrows the tests.
 
 import { useMemo, useState, type ReactNode } from 'react';
-import type { FleetBenchmark, FleetLeaderboardEntry, FleetModel } from './FleetLeaderboard';
-import { fmtBenchScore, fmtParamsM } from './FleetLeaderboard';
+import type { FleetBenchmark, FleetLeaderboardEntry, FleetModel } from '@/lib/fleetBoard';
+import { fmtBenchScore, fmtParamsM } from '@/lib/fleetBoard';
 
 export const COMPARE_MAX = 8;
 

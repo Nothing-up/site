@@ -18,27 +18,9 @@ import {
   type PublicMcpPreset,
 } from '@/lib/mcp';
 
-export interface BuiltinToolItem {
-  name: string;
-  label: string;
-  description: string;
-  samplePrompt: string;
-}
+import { BUILTIN_BROWSER_TOOLS, type BuiltinToolItem } from '@/lib/chatTools';
 
-export const BUILTIN_BROWSER_TOOLS: readonly BuiltinToolItem[] = [
-  {
-    name: 'js.eval',
-    label: 'Offline JS',
-    description: 'Runs deterministic JavaScript offline (CSP-safe, zero eval) for exact math and parsing.',
-    samplePrompt: 'Compute 37 * 41 + 1901 using js.eval and give the exact final number.',
-  },
-  {
-    name: 'browser.time',
-    label: 'Local clock',
-    description: 'Returns the current local date, time, and timezone.',
-    samplePrompt: 'What time is it right now?',
-  },
-] as const;
+export { BUILTIN_BROWSER_TOOLS, type BuiltinToolItem };
 
 export interface ToolsInspectorPopoverProps {
   open: boolean;

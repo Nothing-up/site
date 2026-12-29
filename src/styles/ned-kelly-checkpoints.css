@@ -1,39 +1,50 @@
 /* Styles for Ned Kelly 100M — Checkpoints Visual Journey (/factory/models/ned-kelly/checkpoints) */
+:root {
+  --nkc-green: #7cc47f;
+  --nkc-green-hi: #84cf87;
+  --nkc-green-bright: #9ce09f;
+  --nkc-green-pale: #b7eab9;
+  --nkc-green-soft: #b9e2bc;
+  --nkc-green-wash: #e6ecd9;
+  --nkc-turn: #e0865c;
+  --nkc-turn-ink: #f4b795;
+  --nkc-drop: #e49c79;
+}
 .nkc-page {
   max-width: 1160px;
   margin: 0 auto;
   padding: 28px 20px 108px;
-  color: #e8dcc4;
-  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--cream-4);
+  font-family: var(--sans);
 }
 .nkc-hero {
-  border-bottom: 1px solid rgba(201, 162, 74, 0.24);
+  border-bottom: 1px solid color-mix(in srgb, var(--brass) 24%, transparent);
   padding-bottom: 24px;
   margin-bottom: 28px;
 }
 .nkc-eyebrow {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #c9a24a;
+  color: var(--brass);
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 10px;
 }
 .nkc-h1 {
-  font-family: 'EB Garamond Variable', Georgia, serif;
+  font-family: var(--display);
   font-size: clamp(2rem, 4.1vw, 2.9rem);
   font-weight: 500;
   line-height: 1.1;
-  color: #fff8ec;
+  color: var(--cream-6);
   margin: 0 0 12px;
 }
 .nkc-lede {
   font-size: 15.5px;
   line-height: 1.62;
-  color: #cfc1a5;
+  color: var(--vellum);
   max-width: 860px;
   margin: 0 0 18px;
 }
@@ -44,17 +55,17 @@
   justify-content: space-between;
   gap: 12px 20px;
   padding: 14px 18px;
-  border: 1px solid rgba(201, 162, 74, 0.45);
-  border-left: 4px solid #c9a24a;
-  background: linear-gradient(135deg, rgba(201, 162, 74, 0.12), rgba(14, 13, 11, 0.9));
+  border: 1px solid color-mix(in srgb, var(--brass) 45%, transparent);
+  border-left: 4px solid var(--brass);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--brass) 12%, transparent), color-mix(in srgb, var(--panel) 90%, transparent));
   margin-bottom: 18px;
 }
 .nkc-embargo-title {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #f0cf82;
+  color: var(--brass-pale);
   font-weight: 700;
   margin-bottom: 4px;
 }
@@ -62,14 +73,14 @@
   margin: 0;
   font-size: 13.5px;
   line-height: 1.55;
-  color: #e4d6bb;
+  color: var(--cream-4);
   max-width: 780px;
 }
 .nkc-embargo code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--mono);
   font-size: 0.9em;
-  color: #f6ddb0;
-  background: rgba(201, 162, 74, 0.12);
+  color: var(--brass-pale);
+  background: color-mix(in srgb, var(--brass) 12%, transparent);
   padding: 1px 5px;
 }
 .nkc-kpis {
@@ -78,26 +89,26 @@
   gap: 12px;
 }
 .nkc-kpi {
-  background: rgba(255, 248, 236, 0.03);
-  border: 1px solid rgba(201, 162, 74, 0.24);
+  background: color-mix(in srgb, var(--vellum) 3%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brass) 24%, transparent);
   padding: 14px 16px;
 }
 .nkc-kpi-val {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--mono);
   font-size: 22px;
   font-weight: 700;
-  color: #f0cf82;
+  color: var(--brass-pale);
   line-height: 1.15;
 }
 .nkc-kpi-lbl {
   font-size: 12.5px;
   font-weight: 600;
-  color: #fff8ec;
+  color: var(--cream-6);
   margin-top: 4px;
 }
 .nkc-kpi-sub {
-  font-size: 11.5px;
-  color: #a8987b;
+  font-size: var(--fs-xs);
+  color: var(--sand);
   margin-top: 4px;
   line-height: 1.4;
 }
@@ -110,24 +121,24 @@
 }
 .nkc-kicker {
   display: block;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
   letter-spacing: 0.145em;
   text-transform: uppercase;
-  color: #c9a24a;
+  color: var(--brass);
   margin-bottom: 5px;
 }
 .nkc-sec-head h2 {
-  font-family: 'EB Garamond Variable', Georgia, serif;
+  font-family: var(--display);
   font-size: clamp(1.5rem, 2.8vw, 1.95rem);
   font-weight: 500;
-  color: #fff8ec;
+  color: var(--cream-6);
   margin: 0 0 6px;
 }
 .nkc-sec-head p {
   font-size: 14px;
   line-height: 1.58;
-  color: #bfb196;
+  color: var(--sand-5);
   max-width: 840px;
   margin: 0;
 }
@@ -144,23 +155,23 @@
   padding: 7px 13px;
   font-size: 12.5px;
   font-weight: 600;
-  border: 1px solid rgba(201, 162, 74, 0.28);
-  background: rgba(255, 248, 236, 0.03);
-  color: #c6b79a;
+  border: 1px solid color-mix(in srgb, var(--brass) 28%, transparent);
+  background: color-mix(in srgb, var(--vellum) 3%, transparent);
+  color: var(--vellum);
   transition: all 0.14s ease;
 }
 .nkc-pill:hover {
-  color: #fff8ec;
-  border-color: rgba(201, 162, 74, 0.6);
+  color: var(--cream-6);
+  border-color: color-mix(in srgb, var(--brass) 60%, transparent);
 }
 .nkc-pill.active {
-  color: #100e0b;
-  background: #c9a24a;
-  border-color: #c9a24a;
+  color: var(--wood-black);
+  background: var(--brass);
+  border-color: var(--brass);
 }
 .nkc-chart-card {
-  border: 1px solid rgba(201, 162, 74, 0.26);
-  background: rgba(14, 13, 10, 0.88);
+  border: 1px solid color-mix(in srgb, var(--brass) 26%, transparent);
+  background: color-mix(in srgb, var(--panel) 88%, transparent);
   padding: 18px 18px 14px;
 }
 .nkc-chart-top {
@@ -174,12 +185,12 @@
 .nkc-chart-title {
   font-size: 14px;
   font-weight: 600;
-  color: #fff8ec;
+  color: var(--cream-6);
 }
 .nkc-chart-note {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
-  color: #9e8e72;
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
+  color: var(--sand-dim);
 }
 .nkc-svg {
   width: 100%;
@@ -192,10 +203,10 @@
   gap: 10px 18px;
   margin-top: 10px;
   padding-top: 10px;
-  border-top: 1px solid rgba(201, 162, 74, 0.14);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11.5px;
-  color: #cfc0a2;
+  border-top: 1px solid color-mix(in srgb, var(--brass) 14%, transparent);
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  color: var(--vellum);
 }
 .nkc-leg-item {
   display: inline-flex;
@@ -231,7 +242,7 @@
   top: 14px;
   bottom: 14px;
   width: 2px;
-  background: linear-gradient(180deg, #c9a24a 0%, #7cc47f 58%, rgba(201, 162, 74, 0.25) 100%);
+  background: linear-gradient(180deg, var(--brass) 0%, var(--nkc-green) 58%, color-mix(in srgb, var(--brass) 25%, transparent) 100%);
 }
 .nkc-stop {
   position: relative;
@@ -239,10 +250,10 @@
   width: 100%;
   cursor: pointer;
   padding: 12px 14px;
-  border: 1px solid rgba(201, 162, 74, 0.2);
-  background: rgba(16, 14, 11, 0.78);
-  color: #d8c9ad;
-  transition: border-color 0.14s ease, background 0.14s ease, transform 0.12s ease;
+  border: 1px solid color-mix(in srgb, var(--brass) 20%, transparent);
+  background: color-mix(in srgb, var(--wood-black) 78%, transparent);
+  color: var(--vellum);
+  transition: border-color 0.14s ease, background 0.14s ease;
 }
 .nkc-stop::before {
   content: '';
@@ -252,25 +263,25 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #231e16;
-  border: 2px solid #9e8a64;
+  background: var(--raise);
+  border: 2px solid var(--sand-dim);
 }
 .nkc-stop.is-ready::before {
-  background: #c9a24a;
-  border-color: #f4d68c;
+  background: var(--brass);
+  border-color: var(--brass-pale);
 }
 .nkc-stop.is-sailing::before {
-  background: #7cc47f;
-  border-color: #b7eab9;
-  box-shadow: 0 0 0 3px rgba(124, 196, 127, 0.22);
+  background: var(--nkc-green);
+  border-color: var(--nkc-green-pale);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--nkc-green) 22%, transparent);
 }
 .nkc-stop.is-selected {
-  border-color: #c9a24a;
-  background: rgba(201, 162, 74, 0.13);
-  color: #fff8ec;
+  border-color: var(--brass);
+  background: color-mix(in srgb, var(--brass) 13%, transparent);
+  color: var(--cream-6);
 }
 .nkc-stop:hover {
-  border-color: rgba(201, 162, 74, 0.55);
+  border-color: color-mix(in srgb, var(--brass) 55%, transparent);
 }
 .nkc-stop-top {
   display: flex;
@@ -280,23 +291,23 @@
   margin-bottom: 4px;
 }
 .nkc-stop-meta {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #c9a24a;
+  color: var(--brass);
 }
 .nkc-stop-title {
   font-size: 13.5px;
   font-weight: 600;
-  color: #fff8ec;
+  color: var(--cream-6);
   line-height: 1.3;
   margin-bottom: 5px;
 }
 .nkc-stop-delta {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
-  color: #b9e2bc;
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
+  color: var(--nkc-green-soft);
   margin-bottom: 6px;
   line-height: 1.35;
 }
@@ -306,53 +317,53 @@
   gap: 5px;
 }
 .nkc-tag {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   padding: 2px 6px;
-  border: 1px solid rgba(201, 162, 74, 0.28);
-  color: #d9c6a0;
+  border: 1px solid color-mix(in srgb, var(--brass) 28%, transparent);
+  color: var(--vellum);
 }
 .nkc-tag.is-arch {
-  border-color: rgba(201, 162, 74, 0.5);
-  background: rgba(201, 162, 74, 0.1);
-  color: #f3d68b;
+  border-color: color-mix(in srgb, var(--brass) 50%, transparent);
+  background: color-mix(in srgb, var(--brass) 10%, transparent);
+  color: var(--brass-pale);
 }
 .nkc-tag.is-content {
-  border-color: rgba(124, 196, 127, 0.45);
-  background: rgba(124, 196, 127, 0.1);
-  color: #b7eab9;
+  border-color: color-mix(in srgb, var(--nkc-green) 45%, transparent);
+  background: color-mix(in srgb, var(--nkc-green) 10%, transparent);
+  color: var(--nkc-green-pale);
 }
 .nkc-tag.is-turn {
-  border-color: rgba(224, 134, 92, 0.55);
-  background: rgba(224, 134, 92, 0.12);
-  color: #f4b795;
+  border-color: color-mix(in srgb, var(--nkc-turn) 55%, transparent);
+  background: color-mix(in srgb, var(--nkc-turn) 12%, transparent);
+  color: var(--nkc-turn-ink);
 }
 .nkc-status-badge {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
   letter-spacing: 0.05em;
   text-transform: uppercase;
   padding: 2px 6px;
-  border: 1px solid rgba(201, 162, 74, 0.35);
-  color: #f0cf82;
+  border: 1px solid color-mix(in srgb, var(--brass) 35%, transparent);
+  color: var(--brass-pale);
 }
 .nkc-status-badge.is-sailing {
-  border-color: rgba(124, 196, 127, 0.55);
-  color: #9ce09f;
+  border-color: color-mix(in srgb, var(--nkc-green) 55%, transparent);
+  color: var(--nkc-green-bright);
 }
 .nkc-status-badge.is-queued {
-  border-color: rgba(168, 152, 123, 0.35);
-  color: #a8987b;
+  border-color: color-mix(in srgb, var(--sand) 35%, transparent);
+  color: var(--sand);
 }
 
 /* Inspector Card */
 .nkc-inspector {
   position: sticky;
   top: 16px;
-  border: 1px solid rgba(201, 162, 74, 0.34);
-  background: rgba(15, 14, 11, 0.94);
+  border: 1px solid color-mix(in srgb, var(--brass) 34%, transparent);
+  background: color-mix(in srgb, var(--panel) 94%, transparent);
   padding: 22px;
 }
 .nkc-insp-top {
@@ -362,14 +373,14 @@
   align-items: flex-start;
   gap: 10px 16px;
   padding-bottom: 14px;
-  border-bottom: 1px solid rgba(201, 162, 74, 0.18);
+  border-bottom: 1px solid color-mix(in srgb, var(--brass) 18%, transparent);
   margin-bottom: 16px;
 }
 .nkc-insp-title {
-  font-family: 'EB Garamond Variable', Georgia, serif;
+  font-family: var(--display);
   font-size: 1.65rem;
   font-weight: 500;
-  color: #fff8ec;
+  color: var(--cream-6);
   margin: 4px 0 6px;
   line-height: 1.15;
 }
@@ -377,15 +388,15 @@
   margin: 0;
   font-size: 13.5px;
   line-height: 1.55;
-  color: #cfc0a2;
+  color: var(--vellum);
 }
 .nkc-rev-chip {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
   padding: 5px 10px;
-  border: 1px solid rgba(201, 162, 74, 0.45);
-  background: rgba(201, 162, 74, 0.1);
-  color: #f5da97;
+  border: 1px solid color-mix(in srgb, var(--brass) 45%, transparent);
+  background: color-mix(in srgb, var(--brass) 10%, transparent);
+  color: var(--brass-pale);
   white-space: nowrap;
 }
 .nkc-facts-bar {
@@ -396,30 +407,30 @@
 }
 .nkc-fact {
   padding: 8px 10px;
-  border: 1px solid rgba(201, 162, 74, 0.16);
-  background: rgba(255, 248, 236, 0.02);
+  border: 1px solid color-mix(in srgb, var(--brass) 16%, transparent);
+  background: color-mix(in srgb, var(--vellum) 2%, transparent);
 }
 .nkc-fact dt {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
   letter-spacing: 0.055em;
   text-transform: uppercase;
   color: var(--sand-dim);
 }
 .nkc-fact dd {
   margin: 3px 0 0;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--mono);
   font-size: 12px;
-  color: #f4ead6;
+  color: var(--parchment);
   word-break: break-all;
 }
 .nkc-impact-callout {
   padding: 12px 14px;
-  border-left: 3px solid #7cc47f;
-  background: rgba(124, 196, 127, 0.08);
+  border-left: 3px solid var(--nkc-green);
+  background: color-mix(in srgb, var(--nkc-green) 8%, transparent);
   font-size: 13.5px;
   line-height: 1.58;
-  color: #e6ecd9;
+  color: var(--nkc-green-wash);
   margin-bottom: 16px;
 }
 .nkc-impact-grid {
@@ -430,25 +441,25 @@
 }
 .nkc-impact-box {
   padding: 13px 14px;
-  border: 1px solid rgba(201, 162, 74, 0.2);
-  background: rgba(255, 248, 236, 0.02);
+  border: 1px solid color-mix(in srgb, var(--brass) 20%, transparent);
+  background: color-mix(in srgb, var(--vellum) 2%, transparent);
 }
 .nkc-impact-box.is-arch {
-  border-top: 2px solid #c9a24a;
+  border-top: 2px solid var(--brass);
 }
 .nkc-impact-box.is-content {
-  border-top: 2px solid #7cc47f;
+  border-top: 2px solid var(--nkc-green);
 }
 .nkc-impact-box h4 {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
   letter-spacing: 0.105em;
   text-transform: uppercase;
-  color: #c9a24a;
+  color: var(--brass);
   margin: 0 0 8px;
 }
 .nkc-impact-box.is-content h4 {
-  color: #9ce09f;
+  color: var(--nkc-green-bright);
 }
 .nkc-impact-box ul {
   margin: 0;
@@ -458,7 +469,7 @@
   gap: 6px;
   font-size: 12.8px;
   line-height: 1.5;
-  color: #ddd0b7;
+  color: var(--cream-4);
 }
 .nkc-metrics-head {
   display: flex;
@@ -471,18 +482,18 @@
 .nkc-metrics-toggle {
   cursor: pointer;
   padding: 4px 10px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  border: 1px solid rgba(201, 162, 74, 0.35);
-  background: rgba(201, 162, 74, 0.08);
-  color: #f0cf82;
+  border: 1px solid color-mix(in srgb, var(--brass) 35%, transparent);
+  background: color-mix(in srgb, var(--brass) 8%, transparent);
+  color: var(--brass-pale);
 }
 .nkc-metrics-toggle:hover {
-  border-color: #c9a24a;
-  background: rgba(201, 162, 74, 0.18);
-  color: #fff8ec;
+  border-color: var(--brass);
+  background: color-mix(in srgb, var(--brass) 18%, transparent);
+  color: var(--cream-6);
 }
 .nkc-metrics-strip {
   display: grid;
@@ -492,37 +503,37 @@
 }
 .nkc-mcard {
   padding: 9px 10px;
-  border: 1px solid rgba(201, 162, 74, 0.2);
-  background: rgba(11, 10, 9, 0.72);
+  border: 1px solid color-mix(in srgb, var(--brass) 20%, transparent);
+  background: color-mix(in srgb, var(--wood-black) 72%, transparent);
 }
 .nkc-mcard-lbl {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
-  color: #9e8e72;
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
+  color: var(--sand-dim);
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
 .nkc-mcard-val {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--mono);
   font-size: 15px;
   font-weight: 700;
-  color: #fff8ec;
+  color: var(--cream-6);
   margin-top: 3px;
 }
 .nkc-mcard-delta {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
-  color: #84cf87;
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
+  color: var(--nkc-green-hi);
   margin-top: 2px;
 }
 .nkc-mcard-delta.is-down {
-  color: #e49c79;
+  color: var(--nkc-drop);
 }
 
 /* Resume Box */
 .nkc-resume-box {
-  border: 1px solid rgba(201, 162, 74, 0.3);
-  background: rgba(9, 8, 7, 0.86);
+  border: 1px solid color-mix(in srgb, var(--brass) 30%, transparent);
+  background: color-mix(in srgb, var(--wood-black) 86%, transparent);
   padding: 15px 16px;
 }
 .nkc-resume-head {
@@ -541,40 +552,40 @@
 .nkc-rtab {
   cursor: pointer;
   padding: 5px 10px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
-  border: 1px solid rgba(201, 162, 74, 0.25);
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
+  border: 1px solid color-mix(in srgb, var(--brass) 25%, transparent);
   background: transparent;
-  color: #b7a78b;
+  color: var(--sand-5);
 }
 .nkc-rtab.active {
-  background: rgba(201, 162, 74, 0.2);
-  border-color: #c9a24a;
-  color: #fff8ec;
+  background: color-mix(in srgb, var(--brass) 20%, transparent);
+  border-color: var(--brass);
+  color: var(--cream-6);
 }
 .nkc-copy-btn {
   cursor: pointer;
   padding: 5px 11px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
-  border: 1px solid #c9a24a;
-  background: rgba(201, 162, 74, 0.14);
-  color: #fff8ec;
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
+  border: 1px solid var(--brass);
+  background: color-mix(in srgb, var(--brass) 14%, transparent);
+  color: var(--cream-6);
 }
 .nkc-copy-btn:hover {
-  background: #c9a24a;
-  color: #100e0b;
+  background: var(--brass);
+  color: var(--wood-black);
 }
 .nkc-code {
   margin: 0;
   padding: 12px 14px;
   overflow-x: auto;
-  background: rgba(0, 0, 0, 0.55);
-  border: 1px solid rgba(201, 162, 74, 0.15);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: color-mix(in srgb, var(--black) 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brass) 15%, transparent);
+  font-family: var(--mono);
   font-size: 12px;
   line-height: 1.5;
-  color: #f3e6cc;
+  color: var(--parchment);
 }
 .nkc-resume-foot {
   margin-top: 10px;
@@ -584,7 +595,7 @@
   justify-content: space-between;
   gap: 8px;
   font-size: 12px;
-  color: #a8987b;
+  color: var(--sand);
 }
 .nkc-resume-links {
   display: flex;
@@ -598,25 +609,25 @@
   text-decoration: none;
   font-size: 12px;
   font-weight: 600;
-  border: 1px solid rgba(201, 162, 74, 0.35);
-  color: #e8dcc4;
-  background: rgba(255, 248, 236, 0.03);
+  border: 1px solid color-mix(in srgb, var(--brass) 35%, transparent);
+  color: var(--cream-4);
+  background: color-mix(in srgb, var(--vellum) 3%, transparent);
 }
 .nkc-btn-link:hover {
-  border-color: #c9a24a;
-  color: #fff8ec;
-  background: rgba(201, 162, 74, 0.14);
+  border-color: var(--brass);
+  color: var(--cream-6);
+  background: color-mix(in srgb, var(--brass) 14%, transparent);
 }
 .nkc-btn-link.primary {
-  background: #c9a24a;
-  color: #100e0b;
-  border-color: #c9a24a;
+  background: var(--brass);
+  color: var(--wood-black);
+  border-color: var(--brass);
 }
 
 /* Checkpoint Diff Comparator */
 .nkc-compare-card {
-  border: 1px solid rgba(201, 162, 74, 0.26);
-  background: rgba(14, 13, 10, 0.88);
+  border: 1px solid color-mix(in srgb, var(--brass) 26%, transparent);
+  background: color-mix(in srgb, var(--panel) 88%, transparent);
   padding: 18px 20px;
 }
 .nkc-compare-presets {
@@ -628,16 +639,16 @@
 .nkc-preset-btn {
   cursor: pointer;
   padding: 5px 10px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
-  border: 1px solid rgba(201, 162, 74, 0.28);
-  background: rgba(255, 248, 236, 0.03);
-  color: #cfc0a2;
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
+  border: 1px solid color-mix(in srgb, var(--brass) 28%, transparent);
+  background: color-mix(in srgb, var(--vellum) 3%, transparent);
+  color: var(--vellum);
 }
 .nkc-preset-btn:hover {
-  border-color: #c9a24a;
-  color: #fff8ec;
-  background: rgba(201, 162, 74, 0.12);
+  border-color: var(--brass);
+  color: var(--cream-6);
+  background: color-mix(in srgb, var(--brass) 12%, transparent);
 }
 .nkc-compare-bar {
   display: flex;
@@ -650,22 +661,22 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #c9a24a;
+  color: var(--brass);
 }
 .nkc-select {
   padding: 7px 10px;
   font-size: 13px;
-  color: #fff8ec;
-  background: rgba(16, 14, 11, 0.96);
-  border: 1px solid rgba(201, 162, 74, 0.35);
+  color: var(--cream-6);
+  background: color-mix(in srgb, var(--wood-black) 96%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brass) 35%, transparent);
 }
 .nkc-diff-table-wrap {
   overflow-x: auto;
-  border: 1px solid rgba(201, 162, 74, 0.18);
+  border: 1px solid color-mix(in srgb, var(--brass) 18%, transparent);
 }
 .nkc-diff-table {
   width: 100%;
@@ -674,34 +685,34 @@
 }
 .nkc-diff-table th {
   text-align: left;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
   text-transform: uppercase;
   letter-spacing: 0.065em;
-  color: #c9a24a;
-  background: rgba(201, 162, 74, 0.07);
+  color: var(--brass);
+  background: color-mix(in srgb, var(--brass) 7%, transparent);
   padding: 9px 12px;
-  border-bottom: 1px solid rgba(201, 162, 74, 0.22);
+  border-bottom: 1px solid color-mix(in srgb, var(--brass) 22%, transparent);
 }
 .nkc-diff-table td {
   padding: 9px 12px;
-  border-bottom: 1px solid rgba(201, 162, 74, 0.1);
-  color: #e2d5ba;
+  border-bottom: 1px solid color-mix(in srgb, var(--brass) 10%, transparent);
+  color: var(--cream-4);
 }
 .nkc-diff-table .num {
   text-align: right;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--mono);
   white-space: nowrap;
 }
 .nkc-gain {
-  color: #84cf87 !important;
+  color: var(--nkc-green-hi) !important;
   font-weight: 700;
 }
 .nkc-drop {
-  color: #e49c79 !important;
+  color: var(--nkc-drop) !important;
 }
 
-@media (max-width: 920px) {
+@media (max-width: 960px) {
   .nkc-journey-layout {
     grid-template-columns: minmax(0, 1fr);
   }

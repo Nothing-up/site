@@ -16,7 +16,7 @@
 // server, as `bookLesson.ts` does. Nothing here goes to an island.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { bookRoot } from './bookLesson';
+import { bookRoot } from './bookIo';
 
 export interface BookChapterRef {
   /** the title slug, without the file name's number: `the-octopus` */

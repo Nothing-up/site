@@ -4,7 +4,7 @@ import type { ChatModelRow } from '@/lib/apiTypes';
 import { connKey, PUBLIC_EDITION, type Connection } from '@/lib/providers';
 import type { Thread } from '@/lib/conversations';
 import { pageCards, type Arrangement, type PageCard } from '@/lib/pageCards';
-import type { RunningTool, ToolCall } from '@/components/ToolCard';
+import type { RunningTool, ToolCall } from '@/lib/chatTools';
 
 // The console is three sections you open like an accordion (13 November, Justin: "sections you can click, so
 // for the chat to expand, you click the middle section, and then if you want past chats etc left section and

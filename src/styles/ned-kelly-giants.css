@@ -1,4 +1,10 @@
 /* The Shoulders of Giants tab (/factory/models/ned-kelly/giants): builds on nkc- and nks- styles */
+:root {
+  --nkg-green: #7cc47f;
+  --nkg-green-hi: #84cf87;
+  --nkg-green-ink: #cbe7cc;
+  --nkg-green-dark: #0e140e;
+}
 .nkg-subtab-bar {
   display: flex;
   flex-wrap: wrap;
@@ -6,15 +12,15 @@
   gap: 10px;
   padding: 12px 14px;
   margin-bottom: 28px;
-  border: 1px solid rgba(201, 162, 74, 0.24);
-  background: rgba(14, 13, 10, 0.9);
+  border: 1px solid color-mix(in srgb, var(--brass) 24%, transparent);
+  background: color-mix(in srgb, var(--panel) 90%, transparent);
 }
 .nkg-subtab-kicker {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
   letter-spacing: 0.13em;
   text-transform: uppercase;
-  color: #a8987b;
+  color: var(--sand);
   margin-right: 4px;
 }
 .nkg-subtab-list {
@@ -31,41 +37,41 @@
   gap: 7px;
   min-height: 40px;
   padding: 7px 13px;
-  border: 1px solid rgba(201, 162, 74, 0.26);
-  background: rgba(255, 248, 236, 0.03);
-  color: #c6b79a;
+  border: 1px solid color-mix(in srgb, var(--brass) 26%, transparent);
+  background: color-mix(in srgb, var(--vellum) 3%, transparent);
+  color: var(--vellum);
   font-size: 13px;
   text-align: left;
   transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
 }
 .nkg-subtab:hover {
-  color: #fff8ec;
-  border-color: rgba(201, 162, 74, 0.6);
-  background: rgba(201, 162, 74, 0.08);
+  color: var(--cream-6);
+  border-color: color-mix(in srgb, var(--brass) 60%, transparent);
+  background: color-mix(in srgb, var(--brass) 8%, transparent);
 }
 .nkg-subtab.active {
-  color: #100e0b;
-  background: #c9a24a;
-  border-color: #c9a24a;
+  color: var(--wood-black);
+  background: var(--brass);
+  border-color: var(--brass);
 }
 .nkg-subtab-label { font-weight: 600; }
 .nkg-subtab-meta {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
   padding: 1px 6px;
-  border: 1px solid rgba(201, 162, 74, 0.3);
-  color: #c9a24a;
+  border: 1px solid color-mix(in srgb, var(--brass) 30%, transparent);
+  color: var(--brass);
 }
 .nkg-subtab.active .nkg-subtab-meta {
-  color: #100e0b;
-  border-color: rgba(16, 14, 11, 0.35);
-  background: rgba(16, 14, 11, 0.08);
+  color: var(--wood-black);
+  border-color: color-mix(in srgb, var(--wood-black) 35%, transparent);
+  background: color-mix(in srgb, var(--wood-black) 8%, transparent);
 }
 
 /* Stage tabs */
 .nkg-pill-count {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
   font-weight: 500;
   opacity: 0.85;
   margin-left: 6px;
@@ -76,8 +82,8 @@
 
 /* Stage dossier card */
 .nkg-card {
-  border: 1px solid rgba(201, 162, 74, 0.26);
-  background: rgba(14, 13, 10, 0.88);
+  border: 1px solid color-mix(in srgb, var(--brass) 26%, transparent);
+  background: color-mix(in srgb, var(--panel) 88%, transparent);
   padding: 20px;
   min-width: 0;
 }
@@ -90,26 +96,26 @@
 }
 .nkg-dossier-main { flex: 1 1 480px; min-width: 0; }
 .nkg-dossier-title {
-  font-family: 'EB Garamond Variable', Georgia, serif;
+  font-family: var(--display);
   font-size: clamp(1.35rem, 2.5vw, 1.65rem);
   font-weight: 500;
-  color: #fff8ec;
+  color: var(--cream-6);
   margin: 0 0 8px;
   line-height: 1.18;
 }
 .nkg-dossier-what {
   font-size: 14px;
   line-height: 1.6;
-  color: #d6c8ad;
+  color: var(--vellum);
   margin: 0 0 10px;
 }
 .nkg-dossier-spec {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11.5px;
-  color: #a8987b;
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  color: var(--sand);
   overflow-wrap: anywhere;
 }
-.nkg-dossier-spec code { color: #f0cf82; }
+.nkg-dossier-spec code { color: var(--brass-pale); }
 .nkg-badge-col {
   display: flex;
   flex-wrap: wrap;
@@ -117,35 +123,35 @@
   align-items: flex-start;
 }
 .nkg-stat-box {
-  border: 1px solid rgba(201, 162, 74, 0.35);
-  background: rgba(201, 162, 74, 0.08);
+  border: 1px solid color-mix(in srgb, var(--brass) 35%, transparent);
+  background: color-mix(in srgb, var(--brass) 8%, transparent);
   padding: 10px 14px;
   text-align: center;
   min-width: 112px;
 }
 .nkg-stat-val {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--mono);
   font-size: 19px;
   font-weight: 700;
-  color: #f0cf82;
+  color: var(--brass-pale);
 }
 .nkg-stat-lbl {
-  font-size: 11px;
-  color: #bfb196;
+  font-size: var(--fs-2xs);
+  color: var(--sand-5);
   margin-top: 3px;
   text-transform: uppercase;
   letter-spacing: 0.065em;
 }
 .nkg-callout {
-  background: rgba(201, 162, 74, 0.08);
-  border-left: 3px solid #c9a24a;
+  background: color-mix(in srgb, var(--brass) 8%, transparent);
+  border-left: 3px solid var(--brass);
   padding: 10px 14px;
   font-size: 13.5px;
   line-height: 1.55;
-  color: #e6d8be;
+  color: var(--cream-4);
   margin-bottom: 16px;
 }
-.nkg-callout strong { color: #fff8ec; }
+.nkg-callout strong { color: var(--cream-6); }
 
 .nkg-meta-grid {
   display: grid;
@@ -154,17 +160,17 @@
   margin-bottom: 14px;
 }
 .nkg-meta-box {
-  border: 1px solid rgba(201, 162, 74, 0.18);
-  background: rgba(255, 248, 236, 0.02);
+  border: 1px solid color-mix(in srgb, var(--brass) 18%, transparent);
+  background: color-mix(in srgb, var(--vellum) 2%, transparent);
   padding: 11px 13px;
   min-width: 0;
 }
 .nkg-meta-label {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
   text-transform: uppercase;
   letter-spacing: 0.07em;
-  color: #a8987b;
+  color: var(--sand);
   margin-bottom: 8px;
 }
 .nkg-tag-row {
@@ -173,20 +179,20 @@
   gap: 6px;
 }
 .nkg-tag {
-  font-size: 11.5px;
+  font-size: var(--fs-xs);
   padding: 2px 8px;
-  border: 1px solid rgba(201, 162, 74, 0.24);
-  background: rgba(201, 162, 74, 0.06);
-  color: #dfd0b2;
+  border: 1px solid color-mix(in srgb, var(--brass) 24%, transparent);
+  background: color-mix(in srgb, var(--brass) 6%, transparent);
+  color: var(--cream-4);
 }
 .nkg-tag.is-paper {
-  border-color: rgba(201, 162, 74, 0.36);
-  color: #f2dca4;
+  border-color: color-mix(in srgb, var(--brass) 36%, transparent);
+  color: var(--brass-pale);
 }
 .nkg-tag.is-tool {
-  border-color: rgba(124, 196, 127, 0.32);
-  background: rgba(124, 196, 127, 0.07);
-  color: #cbe7cc;
+  border-color: color-mix(in srgb, var(--nkg-green) 32%, transparent);
+  background: color-mix(in srgb, var(--nkg-green) 7%, transparent);
+  color: var(--nkg-green-ink);
 }
 
 .nkg-builds-bar {
@@ -195,29 +201,29 @@
   align-items: center;
   gap: 8px;
   padding: 10px 12px;
-  border: 1px solid rgba(201, 162, 74, 0.18);
-  background: rgba(0, 0, 0, 0.3);
-  font-size: 11.5px;
-  color: #bfb196;
+  border: 1px solid color-mix(in srgb, var(--brass) 18%, transparent);
+  background: color-mix(in srgb, var(--black) 30%, transparent);
+  font-size: var(--fs-xs);
+  color: var(--sand-5);
   margin-bottom: 16px;
 }
 .nkg-builds-kicker {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
   letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: #c9a24a;
+  color: var(--brass);
 }
 .nkg-build-chip {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
   padding: 2px 8px;
-  border: 1px solid rgba(201, 162, 74, 0.22);
-  background: rgba(255, 248, 236, 0.03);
-  color: #dfd0b2;
+  border: 1px solid color-mix(in srgb, var(--brass) 22%, transparent);
+  background: color-mix(in srgb, var(--vellum) 3%, transparent);
+  color: var(--cream-4);
   overflow-wrap: anywhere;
 }
-.nkg-build-chip code { color: #f0cf82; }
+.nkg-build-chip code { color: var(--brass-pale); }
 
 .nkg-licence-strip {
   display: flex;
@@ -228,21 +234,21 @@
 .nkg-lic-chip {
   cursor: pointer;
   min-height: 34px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
   padding: 4px 10px;
-  border: 1px solid rgba(124, 196, 127, 0.34);
-  background: rgba(124, 196, 127, 0.06);
-  color: #cbe7cc;
+  border: 1px solid color-mix(in srgb, var(--nkg-green) 34%, transparent);
+  background: color-mix(in srgb, var(--nkg-green) 6%, transparent);
+  color: var(--nkg-green-ink);
 }
 .nkg-lic-chip:hover {
-  border-color: #7cc47f;
-  color: #fff8ec;
+  border-color: var(--nkg-green);
+  color: var(--cream-6);
 }
 .nkg-lic-chip.active {
-  background: #7cc47f;
-  color: #0e140e;
-  border-color: #7cc47f;
+  background: var(--nkg-green);
+  color: var(--nkg-green-dark);
+  border-color: var(--nkg-green);
   font-weight: 700;
 }
 
@@ -253,7 +259,7 @@
   align-items: center;
   gap: 10px;
   padding-top: 14px;
-  border-top: 1px solid rgba(201, 162, 74, 0.18);
+  border-top: 1px solid color-mix(in srgb, var(--brass) 18%, transparent);
   margin-bottom: 10px;
 }
 .nkg-search-wrap {
@@ -266,11 +272,11 @@
   min-height: 40px;
   padding: 7px 11px;
   font-size: 13px;
-  color: #fff8ec;
-  background: rgba(0, 0, 0, 0.38);
-  border: 1px solid rgba(201, 162, 74, 0.32);
+  color: var(--cream-6);
+  background: color-mix(in srgb, var(--black) 38%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brass) 32%, transparent);
 }
-.nkg-search::placeholder { color: #8c7d63; }
+.nkg-search::placeholder { color: var(--sand-dim); }
 .nkg-select-wrap {
   display: inline-flex;
   align-items: center;
@@ -279,11 +285,11 @@
   max-width: 100%;
 }
 .nkg-ctrl-lbl {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
   text-transform: uppercase;
   letter-spacing: 0.065em;
-  color: #a8987b;
+  color: var(--sand);
 }
 .nkg-select-wrap .nkc-select {
   min-height: 40px;
@@ -306,14 +312,14 @@
   align-items: center;
   gap: 8px 12px;
   font-size: 12.5px;
-  color: #a8987b;
+  color: var(--sand);
   margin-bottom: 10px;
 }
 .nkg-clear-btn {
   cursor: pointer;
   background: transparent;
   border: none;
-  color: #f0cf82;
+  color: var(--brass-pale);
   text-decoration: underline;
   font-size: 12.5px;
   padding: 0;
@@ -321,41 +327,41 @@
 
 /* Provenance table */
 .nkg-table .mono {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--mono);
   font-size: 12px;
 }
 .nkg-table th.num { text-align: right; }
 .nkg-item-name {
   font-weight: 600;
-  color: #fff8ec;
+  color: var(--cream-6);
   line-height: 1.35;
 }
 .nkg-item-meta {
-  font-size: 11px;
-  color: #9e8e72;
+  font-size: var(--fs-2xs);
+  color: var(--sand-dim);
   margin-top: 2px;
   overflow-wrap: anywhere;
 }
 .nkg-item-meta code {
-  color: #d4be8d;
-  font-size: 11px;
+  color: var(--brass-pale);
+  font-size: var(--fs-2xs);
 }
 .nkg-item-notes {
-  font-size: 11.5px;
-  color: #b7a78b;
+  font-size: var(--fs-xs);
+  color: var(--sand-5);
   margin-top: 4px;
   line-height: 1.45;
   max-width: 420px;
 }
 .nkg-wing-pill {
   display: inline-block;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   padding: 2px 7px;
-  border: 1px solid rgba(201, 162, 74, 0.24);
-  color: #d4c3a3;
+  border: 1px solid color-mix(in srgb, var(--brass) 24%, transparent);
+  color: var(--vellum);
   white-space: nowrap;
 }
 .nkg-stage-badges {
@@ -364,11 +370,11 @@
   gap: 4px;
 }
 .nkg-sbadge {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
   padding: 1px 5px;
-  border: 1px solid rgba(201, 162, 74, 0.3);
-  color: #f0cf82;
+  border: 1px solid color-mix(in srgb, var(--brass) 30%, transparent);
+  color: var(--brass-pale);
 }
 .nkg-lic-cell {
   display: flex;
@@ -379,24 +385,24 @@
 .nkg-lic-badge {
   display: inline-block;
   width: fit-content;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
   padding: 2px 7px;
-  border: 1px solid rgba(201, 162, 74, 0.36);
-  background: rgba(201, 162, 74, 0.09);
-  color: #f3dfb0;
+  border: 1px solid color-mix(in srgb, var(--brass) 36%, transparent);
+  background: color-mix(in srgb, var(--brass) 9%, transparent);
+  color: var(--brass-pale);
   text-decoration: none;
 }
 a.nkg-lic-badge:hover {
-  border-color: #f0cf82;
-  color: #fff8ec;
+  border-color: var(--brass-pale);
+  color: var(--cream-6);
 }
 .nkg-comm-flag {
-  font-size: 11px;
-  color: #a8987b;
+  font-size: var(--fs-2xs);
+  color: var(--sand);
   white-space: nowrap;
 }
-.nkg-comm-flag.is-ok { color: #84cf87; }
+.nkg-comm-flag.is-ok { color: var(--nkg-green-hi); }
 .nkg-links-cell {
   display: flex;
   flex-direction: column;
@@ -404,24 +410,24 @@ a.nkg-lic-badge:hover {
   white-space: nowrap;
 }
 .nkg-link {
-  font-size: 11.5px;
-  color: #f0cf82;
+  font-size: var(--fs-xs);
+  color: var(--brass-pale);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
-.nkg-link.is-ext { color: #cfc1a5; }
-.nkg-link:hover { color: #fff8ec; }
+.nkg-link.is-ext { color: var(--vellum); }
+.nkg-link:hover { color: var(--cream-6); }
 .nkg-empty {
   text-align: center;
   padding: 24px !important;
-  color: #a8987b;
+  color: var(--sand);
 }
 
 .nkg-skipped-box {
   padding: 18px 16px;
-  border: 1px dashed rgba(201, 162, 74, 0.3);
-  background: rgba(255, 248, 236, 0.02);
-  color: #cfc1a5;
+  border: 1px dashed color-mix(in srgb, var(--brass) 30%, transparent);
+  background: color-mix(in srgb, var(--vellum) 2%, transparent);
+  color: var(--vellum);
   font-size: 14px;
   line-height: 1.55;
 }
@@ -441,9 +447,9 @@ a.nkg-lic-badge:hover {
   gap: 6px;
 }
 .nkg-filter-group .nkc-preset-btn.active {
-  background: #c9a24a;
-  color: #100e0b;
-  border-color: #c9a24a;
+  background: var(--brass);
+  color: var(--wood-black);
+  border-color: var(--brass);
   font-weight: 700;
 }
 .nkg-oss-search {
@@ -455,8 +461,8 @@ a.nkg-lic-badge:hover {
   gap: 14px;
 }
 .nkg-giant-card {
-  border: 1px solid rgba(201, 162, 74, 0.24);
-  background: rgba(14, 13, 10, 0.84);
+  border: 1px solid color-mix(in srgb, var(--brass) 24%, transparent);
+  background: color-mix(in srgb, var(--panel) 84%, transparent);
   padding: 18px;
   display: flex;
   flex-direction: column;
@@ -469,65 +475,65 @@ a.nkg-lic-badge:hover {
   justify-content: space-between;
   align-items: center;
   gap: 6px 10px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
-.nkg-giant-cat { color: #c9a24a; }
+.nkg-giant-cat { color: var(--brass); }
 .nkg-giant-lic {
-  color: #84cf87;
-  border: 1px solid rgba(124, 196, 127, 0.3);
+  color: var(--nkg-green-hi);
+  border: 1px solid color-mix(in srgb, var(--nkg-green) 30%, transparent);
   padding: 1px 6px;
   overflow-wrap: anywhere;
 }
 .nkg-inline-code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--mono);
   font-size: 0.9em;
-  color: #f0cf82;
-  background: rgba(201, 162, 74, 0.08);
+  color: var(--brass-pale);
+  background: color-mix(in srgb, var(--brass) 8%, transparent);
   padding: 1px 5px;
-  border: 1px solid rgba(201, 162, 74, 0.2);
+  border: 1px solid color-mix(in srgb, var(--brass) 20%, transparent);
 }
 .nkg-giant-title {
-  font-family: 'EB Garamond Variable', Georgia, serif;
+  font-family: var(--display);
   font-size: 1.25rem;
   font-weight: 500;
   margin: 0;
   line-height: 1.22;
 }
 .nkg-giant-title a {
-  color: #fff8ec;
+  color: var(--cream-6);
   text-decoration: none;
 }
 .nkg-giant-title a:hover {
-  color: #f0cf82;
+  color: var(--brass-pale);
   text-decoration: underline;
 }
 .nkg-giant-by {
   font-size: 12px;
-  color: #9e8e72;
+  color: var(--sand-dim);
 }
 .nkg-giant-what,
 .nkg-giant-how {
   font-size: 13px;
   line-height: 1.55;
-  color: #d4c6aa;
+  color: var(--vellum);
   margin: 0;
 }
 .nkg-giant-what strong,
-.nkg-giant-how strong { color: #fff8ec; }
+.nkg-giant-how strong { color: var(--cream-6); }
 .nkg-empty-box {
-  border: 1px solid rgba(201, 162, 74, 0.22);
+  border: 1px solid color-mix(in srgb, var(--brass) 22%, transparent);
   padding: 24px;
   text-align: center;
-  color: #a8987b;
+  color: var(--sand);
 }
 
 .nkg-giant-profile-cta {
   margin-top: auto;
   padding-top: 10px;
-  border-top: 1px solid rgba(201, 162, 74, 0.14);
+  border-top: 1px solid color-mix(in srgb, var(--brass) 14%, transparent);
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -535,9 +541,9 @@ a.nkg-lic-badge:hover {
 .nkg-profile-jump {
   cursor: pointer;
   min-height: 36px;
-  background: rgba(201, 162, 74, 0.08);
-  border: 1px solid rgba(201, 162, 74, 0.36);
-  color: #f0cf82;
+  background: color-mix(in srgb, var(--brass) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brass) 36%, transparent);
+  color: var(--brass-pale);
   font-size: 12px;
   font-weight: 600;
   padding: 6px 11px;
@@ -545,9 +551,9 @@ a.nkg-lic-badge:hover {
   transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
 }
 .nkg-profile-jump:hover {
-  background: rgba(201, 162, 74, 0.18);
-  border-color: #f0cf82;
-  color: #fff8ec;
+  background: color-mix(in srgb, var(--brass) 18%, transparent);
+  border-color: var(--brass-pale);
+  color: var(--cream-6);
 }
 
 /* Giant Profile view */
@@ -566,23 +572,22 @@ a.nkg-lic-badge:hover {
   padding: 0;
   text-align: left;
   color: inherit;
-  border: 1px solid rgba(201, 162, 74, 0.28);
-  background: rgba(14, 13, 10, 0.88);
+  border: 1px solid color-mix(in srgb, var(--brass) 28%, transparent);
+  background: color-mix(in srgb, var(--panel) 88%, transparent);
   overflow: hidden;
-  transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
 }
 .nkg-spotlight-card:hover,
 .nkg-spotlight-card:focus-visible {
-  border-color: rgba(240, 207, 130, 0.78);
-  transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(201, 162, 74, 0.28);
+  border-color: color-mix(in srgb, var(--brass-pale) 78%, transparent);
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--black) 45%, transparent), 0 0 0 1px color-mix(in srgb, var(--brass) 28%, transparent);
 }
 .nkg-spotlight-art {
   width: 100%;
   aspect-ratio: 16 / 9;
-  background: #090806;
+  background: var(--wood-black);
   overflow: hidden;
-  border-bottom: 1px solid rgba(201, 162, 74, 0.22);
+  border-bottom: 1px solid color-mix(in srgb, var(--brass) 22%, transparent);
 }
 .nkg-spotlight-art img {
   display: block;
@@ -602,33 +607,33 @@ a.nkg-lic-badge:hover {
   flex: 1 1 auto;
 }
 .nkg-spotlight-meta {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #c9a24a;
+  color: var(--brass);
 }
 .nkg-spotlight-name {
-  font-family: 'EB Garamond Variable', Georgia, serif;
+  font-family: var(--display);
   font-size: 1.38rem;
   font-weight: 500;
   line-height: 1.15;
-  color: #fff8ec;
+  color: var(--cream-6);
 }
 .nkg-spotlight-plate-title {
   font-size: 13px;
   line-height: 1.45;
-  color: #bfb196;
+  color: var(--sand-5);
 }
 .nkg-spotlight-cta {
   margin-top: auto;
   padding-top: 6px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11.5px;
-  color: #f0cf82;
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  color: var(--brass-pale);
 }
 .nkg-spotlight-card:hover .nkg-spotlight-cta {
-  color: #fff8ec;
+  color: var(--cream-6);
 }
 @media (prefers-reduced-motion: reduce) {
   .nkg-spotlight-card,
@@ -644,14 +649,14 @@ a.nkg-lic-badge:hover {
 
 .nkg-profile-plate {
   margin: 0;
-  border: 1px solid rgba(201, 162, 74, 0.34);
-  background: #090806;
+  border: 1px solid color-mix(in srgb, var(--brass) 34%, transparent);
+  background: var(--wood-black);
   overflow: hidden;
 }
 .nkg-profile-plate-frame {
   width: 100%;
   aspect-ratio: 16 / 9;
-  background: #090806;
+  background: var(--wood-black);
   overflow: hidden;
 }
 .nkg-profile-plate-frame img {
@@ -666,17 +671,17 @@ a.nkg-lic-badge:hover {
   align-items: baseline;
   gap: 4px 12px;
   padding: 11px 15px;
-  border-top: 1px solid rgba(201, 162, 74, 0.24);
-  background: rgba(14, 13, 10, 0.96);
+  border-top: 1px solid color-mix(in srgb, var(--brass) 24%, transparent);
+  background: color-mix(in srgb, var(--panel) 96%, transparent);
   font-size: 12.5px;
   line-height: 1.5;
-  color: #bfb196;
+  color: var(--sand-5);
 }
 .nkg-profile-plate-cap strong {
-  font-family: 'EB Garamond Variable', Georgia, serif;
+  font-family: var(--display);
   font-size: 1.05rem;
   font-weight: 500;
-  color: #f0cf82;
+  color: var(--brass-pale);
 }
 
 .nkg-profile-hero {
@@ -694,34 +699,34 @@ a.nkg-lic-badge:hover {
 }
 .nkg-profile-head > div:first-child { flex: 1 1 520px; min-width: 0; }
 .nkg-profile-name {
-  font-family: 'EB Garamond Variable', Georgia, serif;
+  font-family: var(--display);
   font-size: clamp(1.85rem, 3.6vw, 2.45rem);
   font-weight: 500;
   line-height: 1.12;
-  color: #fff8ec;
+  color: var(--cream-6);
   margin: 0 0 8px;
 }
 .nkg-profile-headline {
   font-size: 15.5px;
   line-height: 1.48;
-  color: #f0cf82;
+  color: var(--brass-pale);
   margin: 0 0 10px;
   font-weight: 500;
 }
 .nkg-profile-role {
   font-size: 13.5px;
-  color: #dfd0b2;
+  color: var(--cream-4);
   margin-bottom: 4px;
 }
 .nkg-profile-bg {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11.5px;
-  color: #a8987b;
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  color: var(--sand);
 }
 .nkg-profile-summary {
   font-size: 14.5px;
   line-height: 1.65;
-  color: #d6c8ad;
+  color: var(--vellum);
   margin: 0;
   max-width: 880px;
 }
@@ -735,21 +740,21 @@ a.nkg-lic-badge:hover {
   align-items: center;
   min-height: 36px;
   padding: 5px 11px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11.5px;
-  color: #f0cf82;
-  border: 1px solid rgba(201, 162, 74, 0.34);
-  background: rgba(201, 162, 74, 0.08);
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  color: var(--brass-pale);
+  border: 1px solid color-mix(in srgb, var(--brass) 34%, transparent);
+  background: color-mix(in srgb, var(--brass) 8%, transparent);
   text-decoration: none;
 }
 .nkg-profile-link:hover {
-  color: #fff8ec;
-  border-color: #f0cf82;
-  background: rgba(201, 162, 74, 0.18);
+  color: var(--cream-6);
+  border-color: var(--brass-pale);
+  background: color-mix(in srgb, var(--brass) 18%, transparent);
 }
 .nkg-profile-essay {
-  border: 1px solid rgba(201, 162, 74, 0.22);
-  background: rgba(14, 13, 10, 0.78);
+  border: 1px solid color-mix(in srgb, var(--brass) 22%, transparent);
+  background: color-mix(in srgb, var(--panel) 78%, transparent);
   padding: 20px;
   display: flex;
   flex-direction: column;
@@ -758,7 +763,7 @@ a.nkg-lic-badge:hover {
 .nkg-profile-essay p {
   font-size: 14.5px;
   line-height: 1.68;
-  color: #d6c8ad;
+  color: var(--vellum);
   margin: 0;
   max-width: 860px;
 }
@@ -771,28 +776,28 @@ a.nkg-lic-badge:hover {
   display: grid;
   grid-template-columns: 92px minmax(0, 1fr);
   gap: 16px;
-  border: 1px solid rgba(201, 162, 74, 0.24);
-  background: rgba(14, 13, 10, 0.84);
+  border: 1px solid color-mix(in srgb, var(--brass) 24%, transparent);
+  background: color-mix(in srgb, var(--panel) 84%, transparent);
   padding: 18px 20px;
 }
 .nkg-milestone-step {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  border-right: 1px solid rgba(201, 162, 74, 0.18);
+  border-right: 1px solid color-mix(in srgb, var(--brass) 18%, transparent);
   padding-right: 12px;
 }
 .nkg-milestone-num {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--mono);
   font-size: 22px;
   font-weight: 700;
-  color: #f0cf82;
+  color: var(--brass-pale);
   line-height: 1;
 }
 .nkg-milestone-year {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
-  color: #a8987b;
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
+  color: var(--sand);
 }
 .nkg-milestone-body {
   display: flex;
@@ -806,8 +811,8 @@ a.nkg-lic-badge:hover {
   gap: 12px;
 }
 .nkg-wiring-card {
-  border: 1px solid rgba(201, 162, 74, 0.24);
-  background: rgba(14, 13, 10, 0.84);
+  border: 1px solid color-mix(in srgb, var(--brass) 24%, transparent);
+  background: color-mix(in srgb, var(--panel) 84%, transparent);
   padding: 16px 18px;
   display: flex;
   flex-direction: column;
@@ -815,25 +820,25 @@ a.nkg-lic-badge:hover {
   min-width: 0;
 }
 .nkg-wiring-title {
-  font-family: 'EB Garamond Variable', Georgia, serif;
+  font-family: var(--display);
   font-size: 1.2rem;
   font-weight: 500;
-  color: #fff8ec;
+  color: var(--cream-6);
 }
 .nkg-wiring-spec code {
   display: inline-block;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
-  color: #f0cf82;
-  background: rgba(201, 162, 74, 0.08);
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
+  color: var(--brass-pale);
+  background: color-mix(in srgb, var(--brass) 8%, transparent);
   padding: 2px 6px;
-  border: 1px solid rgba(201, 162, 74, 0.24);
+  border: 1px solid color-mix(in srgb, var(--brass) 24%, transparent);
   overflow-wrap: anywhere;
 }
 .nkg-wiring-detail {
   font-size: 13px;
   line-height: 1.55;
-  color: #d4c6aa;
+  color: var(--vellum);
   margin: 0;
 }
 .nkg-profile-note {
@@ -844,19 +849,19 @@ a.nkg-lic-badge:hover {
 .nkg-footer {
   margin-top: 40px;
   padding-top: 20px;
-  border-top: 1px solid rgba(201, 162, 74, 0.24);
+  border-top: 1px solid color-mix(in srgb, var(--brass) 24%, transparent);
   font-size: 13.5px;
   line-height: 1.6;
-  color: #bfb196;
+  color: var(--sand-5);
 }
 .nkg-footer p { margin: 0 0 10px; }
-.nkg-footer strong { color: #fff8ec; }
+.nkg-footer strong { color: var(--cream-6); }
 .nkg-stamp {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
-  color: #9e8e72;
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
+  color: var(--sand-dim);
 }
-.nkg-stamp code { color: #f0cf82; }
+.nkg-stamp code { color: var(--brass-pale); }
 
 .sr-only {
   position: absolute;
@@ -870,7 +875,7 @@ a.nkg-lic-badge:hover {
   border: 0;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 640px) {
   .nkg-card { padding: 14px 12px; }
   .nkg-export-group { margin-left: 0; }
   .nkg-oss-search { max-width: none; width: 100%; }
@@ -886,7 +891,7 @@ a.nkg-lic-badge:hover {
     align-items: baseline;
     gap: 10px;
     border-right: none;
-    border-bottom: 1px solid rgba(201, 162, 74, 0.18);
+    border-bottom: 1px solid color-mix(in srgb, var(--brass) 18%, transparent);
     padding-right: 0;
     padding-bottom: 8px;
   }

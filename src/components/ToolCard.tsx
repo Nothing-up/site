@@ -14,52 +14,12 @@ import { safeHref } from '@/lib/format';
 import { NothingUpCompareBody, NothingUpFlagshipBody, NothingUpSearchBody } from './chat/cards/NothingUpCards';
 import { ArxivPaperBody } from './chat/cards/ArxivCard';
 import { JsEvalBody } from './chat/cards/JsEvalCard';
+import { namespaceOf, type Receipt, type RunningTool, type Supplement, type ToolCall } from '@/lib/chatTools';
 import '@/styles/tool-cards.css';
 
 const PrivateToolCards = lazy(() => import('./chat/cards/PrivateToolCards'));
 
-export interface Receipt {
-  call_id?: string;
-  at?: string;
-  executor?: string;
-  sha256?: string;
-  schema_sha256?: string;
-  source_sha256?: string;
-  result_sha256?: string;
-  duration_ms?: number;
-  ran?: boolean;
-  kept?: boolean;
-  dropped?: string[];
-}
-
-export interface ToolCall {
-  round: number;
-  name: string;
-  arguments: Record<string, unknown>;
-  result: Record<string, unknown>;
-  receipt?: Receipt;
-  tier?: string;
-}
-
-export interface RunningTool {
-  round: number;
-  index: number;
-  name: string;
-  arguments: Record<string, unknown>;
-  tier?: string;
-  startedAt: number;
-}
-
-export interface Supplement {
-  title?: string;
-  body?: string;
-  sources?: { url?: string; title?: string }[];
-}
-
-export function namespaceOf(name: string): string {
-  const ns = (name || '').split('.')[0];
-  return ['internet', 'browser', 'memory', 'system', 'comms', 'game', 'nothingup', 'arxiv', 'huggingface', 'deepwiki', 'js'].includes(ns) ? ns : 'other';
-}
+export { namespaceOf, type Receipt, type RunningTool, type Supplement, type ToolCall };
 
 const NS_ICON: Record<string, string> = {
   internet: '◈',

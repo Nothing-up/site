@@ -1,7 +1,7 @@
 // Seven additional individual human Giant profiles (bringing /giants from 7 to 14 researchers).
 // Strictly grounded in verified publications, open-source repositories, and exact Nothing Up wiring.
 
-import type { UnifiedGiant } from './all-giants';
+import type { UnifiedGiant } from './giant-types';
 
 export const EXTRA_GIANTS: UnifiedGiant[] = [
   {

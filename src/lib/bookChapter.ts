@@ -9,7 +9,7 @@
 // The blocks are the page's data, not its markup: the Astro page sets them, and `inlineHtml` turns one run of
 // the chapter's prose into HTML — bold, italic, code, links, footnote markers — with every other character
 // escaped. Server only, like `bookLesson.ts`; no island imports this.
-import { diagramBlock, readChapterFile, sidecarFootnotes, type DiagramBlock, type LessonNote } from './bookLesson';
+import { diagramBlock, readChapterFile, sidecarFootnotes, type DiagramBlock, type LessonNote } from './bookIo';
 
 export type ChapterBlock =
   | { kind: 'heading'; text: string; id: string; level: 2 | 3 }

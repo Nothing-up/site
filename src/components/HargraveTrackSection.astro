@@ -1,0 +1,112 @@
+---
+// Reusable upgrade-track section for Hargrave 333M (/models/hargrave) Tracks B, C, D, and E.
+// Renders the shared card / rail / 3-column detail-grid structure with semantic track accents.
+import { splitInlineCode } from '../lib/inlineCode';
+
+export interface HargraveTrackUpgradeItem {
+  id: string;
+  number: string;
+  phase: string;
+  priority: string;
+  targetComponent: string;
+  paperUrl: string;
+  paperTag: string;
+  name: string;
+  summary: string;
+  howWeImplement: string;
+  bakeOffTest: string;
+  why400mNeedsIt: string;
+}
+
+interface Props {
+  id: string;
+  headingId: string;
+  kicker: string;
+  title: string;
+  variant: 'data' | 'smol' | 'rlvr' | 'attractor';
+  testLabel: string;
+  whyLabel?: string;
+  items: HargraveTrackUpgradeItem[];
+}
+
+const {
+  id,
+  headingId,
+  kicker,
+  title,
+  variant,
+  testLabel,
+  whyLabel = 'Why Hargrave 333M needs it',
+  items,
+} = Astro.props;
+---
+
+<section id={id} class="m400-section" aria-labelledby={headingId}>
+  <div class="m400-sec-head">
+    <div class="m400-kicker">{kicker}</div>
+    <h2 id={headingId} class="m400-h2">{title}</h2>
+    <p class="m400-sec-sub">
+      <slot name="sub" />
+    </p>
+  </div>
+
+  <div class="m400-upgrade-list">
+    {items.map((item) => (
+      <article id={item.id} class={`m400-upgrade-card is-${variant}`}>
+        <div class="m400-upgrade-rail">
+          <span class="m400-upgrade-num">{item.number}</span>
+          <span class="m400-upgrade-arm">{item.phase}</span>
+          <span class={`m400-upgrade-prio is-${variant}`}>{item.priority}</span>
+        </div>
+        <div class="m400-upgrade-body">
+          <div class="m400-upgrade-top">
+            <span class="m400-target">
+              {splitInlineCode(item.targetComponent).map((seg) =>
+                seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+              )}
+            </span>
+            <a href={item.paperUrl} target="_blank" rel="noopener noreferrer" class="m400-paper-link">
+              {item.paperTag} ↗
+            </a>
+          </div>
+          <h3 class="m400-upgrade-title">
+            {splitInlineCode(item.name).map((seg) =>
+              seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+            )}
+          </h3>
+          <p class="m400-upgrade-summary">
+            {splitInlineCode(item.summary).map((seg) =>
+              seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+            )}
+          </p>
+          <div class="m400-detail-grid">
+            <div class="m400-detail-box">
+              <div class="m400-detail-lbl">How we’ll implement it</div>
+              <p>
+                {splitInlineCode(item.howWeImplement).map((seg) =>
+                  seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                )}
+              </p>
+            </div>
+            <div class="m400-detail-box">
+              <div class="m400-detail-lbl">{testLabel}</div>
+              <p>
+                {splitInlineCode(item.bakeOffTest).map((seg) =>
+                  seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                )}
+              </p>
+            </div>
+            <div class="m400-detail-box">
+              <div class="m400-detail-lbl">{whyLabel}</div>
+              <p>
+                {splitInlineCode(item.why400mNeedsIt).map((seg) =>
+                  seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                )}
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

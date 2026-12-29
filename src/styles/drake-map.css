@@ -1,5 +1,46 @@
 /* 16th-century Drake Age-of-Sail interactive world chart */
-
+:root {
+  --drake-sea: #0a0d11;
+  --drake-sea-ink: #0a0f16;
+  --drake-ink-deep: #0b0f14;
+  --drake-beacon-stroke: #0e141c;
+  --drake-uncharted: #171511;
+  --drake-uncharted-line: #342d22;
+  --drake-tier-base: #322819;
+  --drake-tier-mid: #49381f;
+  --drake-tier-major: #644b24;
+  --drake-border: #b8925a;
+  --drake-border-hi: #d4aa6a;
+  --drake-gold: #e5b96c;
+  --drake-gold-top: #d7b068;
+  --drake-gold-bot: #a77c34;
+  --drake-gold-hover: #c9994a;
+  --drake-gold-ink: #191109;
+  --drake-parchment: #f6ead2;
+  --drake-ivory: #f6e7c1;
+  --drake-ivory-hi: #fff7e0;
+  --drake-ivory-soft: #fff4d6;
+  --drake-ivory-warm: #fff3d2;
+  --drake-ivory-glow: #fff1cc;
+  --drake-label-hi: #f3d79b;
+  --drake-armies-0: #251a19;
+  --drake-armies-1: #4a231e;
+  --drake-armies-2: #752e22;
+  --drake-armies-3: #a63a24;
+  --drake-money-0: #1d221d;
+  --drake-money-1: #243b2a;
+  --drake-money-2: #2d5938;
+  --drake-money-3: #3c7a49;
+  --drake-open: #244d3c;
+  --drake-mixed: #5e4721;
+  --drake-closed: #6b2727;
+  --drake-tok-bg: #0d131a;
+  --drake-tok-armies: #2a100d;
+  --drake-tok-armies-line: #e87a5a;
+  --drake-tok-treasury: #0e2416;
+  --drake-tok-treasury-line: #72c484;
+  --drake-tok-open: #131c24;
+}
 .drakemapwrap {
   position: relative;
   margin-bottom: 16px;
@@ -23,7 +64,7 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.85);
+  box-shadow: 0 24px 80px color-mix(in srgb, var(--black) 85%, transparent);
 }
 
 .drakemapwrap.expanded .drakemapstage {
@@ -173,7 +214,7 @@
   width: 100%;
   aspect-ratio: 15 / 8;
   max-height: clamp(380px, 66vh, 720px);
-  background: #0a0d11;
+  background: var(--drake-sea);
   cursor: grab;
   user-select: none;
   touch-action: none;
@@ -194,33 +235,33 @@
 }
 
 .drake-land-uncharted {
-  fill: #171511;
-  stroke: #342d22;
+  fill: var(--drake-uncharted);
+  stroke: var(--drake-uncharted-line);
 }
 
 .drake-land-charted {
   cursor: pointer;
-  stroke: #b8925a;
+  stroke: var(--drake-border);
 }
 
-.drake-tier-base { fill: #322819; }
-.drake-tier-mid { fill: #49381f; }
-.drake-tier-major { fill: #644b24; }
+.drake-tier-base { fill: var(--drake-tier-base); }
+.drake-tier-mid { fill: var(--drake-tier-mid); }
+.drake-tier-major { fill: var(--drake-tier-major); }
 
 /* Risk boardgame mode palettes: Armies (crimson/bronze), Treasury (emerald/gold), Openness (verdigris/amber/crimson) */
-.risk-armies-0 { fill: #251a19; }
-.risk-armies-1 { fill: #4a231e; }
-.risk-armies-2 { fill: #752e22; }
-.risk-armies-3 { fill: #a63a24; }
+.risk-armies-0 { fill: var(--drake-armies-0); }
+.risk-armies-1 { fill: var(--drake-armies-1); }
+.risk-armies-2 { fill: var(--drake-armies-2); }
+.risk-armies-3 { fill: var(--drake-armies-3); }
 
-.risk-money-0 { fill: #1d221d; }
-.risk-money-1 { fill: #243b2a; }
-.risk-money-2 { fill: #2d5938; }
-.risk-money-3 { fill: #3c7a49; }
+.risk-money-0 { fill: var(--drake-money-0); }
+.risk-money-1 { fill: var(--drake-money-1); }
+.risk-money-2 { fill: var(--drake-money-2); }
+.risk-money-3 { fill: var(--drake-money-3); }
 
-.risk-open { fill: #244d3c; }
-.risk-mixed { fill: #5e4721; }
-.risk-closed { fill: #6b2727; }
+.risk-open { fill: var(--drake-open); }
+.risk-mixed { fill: var(--drake-mixed); }
+.risk-closed { fill: var(--drake-closed); }
 
 /* Risk-style circular/pill brass war-room tokens stamped on territories */
 .drake-token {
@@ -228,31 +269,31 @@
 }
 
 .drake-token rect {
-  fill: #0d131a;
+  fill: var(--drake-tok-bg);
   fill-opacity: 0.9;
-  stroke: #d4aa6a;
+  stroke: var(--drake-border-hi);
   stroke-width: 1.1;
   transition: fill 0.12s ease, stroke 0.12s ease;
 }
 
 .drake-token-armies rect {
-  fill: #2a100d;
-  stroke: #e87a5a;
+  fill: var(--drake-tok-armies);
+  stroke: var(--drake-tok-armies-line);
 }
 
 .drake-token-treasury rect {
-  fill: #0e2416;
-  stroke: #72c484;
+  fill: var(--drake-tok-treasury);
+  stroke: var(--drake-tok-treasury-line);
 }
 
 .drake-token-openness rect {
-  fill: #131c24;
-  stroke: #b8925a;
+  fill: var(--drake-tok-open);
+  stroke: var(--drake-border);
 }
 
 .drake-token text {
-  fill: #f6ead2;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  fill: var(--drake-parchment);
+  font-family: var(--mono);
   font-size: 9px;
   font-weight: 700;
   pointer-events: none;
@@ -260,13 +301,13 @@
 
 .drake-token:hover rect,
 .drake-token.selected rect {
-  fill: #e5b96c;
-  stroke: #fff7e0;
+  fill: var(--drake-gold);
+  stroke: var(--drake-ivory-hi);
 }
 
 .drake-token:hover text,
 .drake-token.selected text {
-  fill: #0b0f14;
+  fill: var(--drake-ink-deep);
 }
 
 .drakemapdockstats {
@@ -288,7 +329,7 @@
 
 .drakemapdockstats .k {
   color: var(--muted);
-  font-size: 10px;
+  font-size: var(--fs-2xs);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -305,8 +346,8 @@
 .drake-land-charted:hover,
 .drake-land-charted:focus-visible,
 .drake-land-charted.selected {
-  fill: #c9994a;
-  stroke: #f6e7c1;
+  fill: var(--drake-gold-hover);
+  stroke: var(--drake-ivory);
   outline: none;
 }
 
@@ -315,30 +356,30 @@
 }
 
 .drake-beacon-dot {
-  fill: #e5b96c;
-  stroke: #0e141c;
+  fill: var(--drake-gold);
+  stroke: var(--drake-beacon-stroke);
   transition: transform 0.12s ease, fill 0.12s ease;
 }
 
 .drake-beacon:hover .drake-beacon-dot,
 .drake-beacon:focus-visible .drake-beacon-dot,
 .drake-beacon.selected .drake-beacon-dot {
-  fill: #fff1cc;
+  fill: var(--drake-ivory-glow);
 }
 
 .drake-label {
-  fill: #e8dcc4;
+  fill: var(--cream-4);
   fill-opacity: 0.78;
   font-family: Georgia, serif;
   letter-spacing: 0.14em;
   paint-order: stroke;
-  stroke: #0a0f16;
+  stroke: var(--drake-sea-ink);
   stroke-width: 1.4px;
   stroke-linejoin: round;
 }
 
 .drake-label.on {
-  fill: #fff4d6;
+  fill: var(--drake-ivory-soft);
   fill-opacity: 1;
 }
 
@@ -349,9 +390,9 @@
   z-index: 12;
   width: min(290px, calc(100% - 28px));
   padding: 12px 13px;
-  background: color-mix(in srgb, var(--panel) 96%, #000);
+  background: color-mix(in srgb, var(--panel) 96%, var(--black));
   border-radius: var(--r-sm);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--black) 65%, transparent);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -367,7 +408,7 @@
   width: 22px;
   height: 15px;
   flex: none;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--black) 45%, transparent);
 }
 
 .drakemapdocktitle {
@@ -438,11 +479,11 @@
 .drakemapplaybtn {
   padding: 4px 10px;
   border-radius: var(--r-sm);
-  border: 1px solid #e5b96c;
-  background: linear-gradient(180deg, rgba(215, 176, 104, 0.28), rgba(167, 124, 52, 0.22));
-  color: #f3d79b;
-  font-family: Georgia, serif;
-  font-size: 11.5px;
+  border: 1px solid var(--drake-gold);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--drake-gold-top) 28%, transparent), color-mix(in srgb, var(--drake-gold-bot) 22%, transparent));
+  color: var(--drake-label-hi);
+  font-family: var(--display);
+  font-size: var(--fs-xs);
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
@@ -450,8 +491,8 @@
 
 .drakemapplaybtn:hover,
 .drakemapplaybtn:focus-visible {
-  background: linear-gradient(180deg, rgba(229, 185, 108, 0.42), rgba(167, 124, 52, 0.34));
-  color: #fff3d2;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--drake-gold) 42%, transparent), color-mix(in srgb, var(--drake-gold-bot) 34%, transparent));
+  color: var(--drake-ivory-warm);
 }
 
 .drakemapdockplay {
@@ -460,11 +501,11 @@
   justify-content: center;
   padding: 7px 10px;
   border-radius: var(--r-sm);
-  border: 1px solid #e5b96c;
-  background: linear-gradient(180deg, #d7b068, #a77c34);
-  color: #191109;
-  font-family: Georgia, serif;
-  font-size: 12px;
+  border: 1px solid var(--drake-gold);
+  background: linear-gradient(180deg, var(--drake-gold-top), var(--drake-gold-bot));
+  color: var(--drake-gold-ink);
+  font-family: var(--display);
+  font-size: var(--fs-sm);
   font-weight: 700;
   cursor: pointer;
 }
@@ -484,7 +525,7 @@
   color: var(--muted);
   font-size: var(--fs-xs);
 }
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .drakemaplegend {
     padding-inline-end: 96px;
   }
@@ -501,29 +542,29 @@
   width: 11px;
   height: 11px;
   border-radius: 2px;
-  border: 1px solid #b8925a;
+  border: 1px solid var(--drake-border);
 }
 
-.drakemaplegitem .sw-major { background: #644b24; }
-.drakemaplegitem .sw-mid { background: #49381f; }
-.drakemaplegitem .sw-base { background: #322819; }
-.drakemaplegitem .sw-armies-3 { background: #a63a24; }
-.drakemaplegitem .sw-armies-2 { background: #752e22; }
-.drakemaplegitem .sw-armies-1 { background: #4a231e; }
-.drakemaplegitem .sw-armies-0 { background: #251a19; }
-.drakemaplegitem .sw-money-3 { background: #3c7a49; }
-.drakemaplegitem .sw-money-2 { background: #2d5938; }
-.drakemaplegitem .sw-money-1 { background: #243b2a; }
-.drakemaplegitem .sw-money-0 { background: #1d221d; }
-.drakemaplegitem .sw-open { background: #244d3c; }
-.drakemaplegitem .sw-mixed { background: #5e4721; }
-.drakemaplegitem .sw-closed { background: #6b2727; }
+.drakemaplegitem .sw-major { background: var(--drake-tier-major); }
+.drakemaplegitem .sw-mid { background: var(--drake-tier-mid); }
+.drakemaplegitem .sw-base { background: var(--drake-tier-base); }
+.drakemaplegitem .sw-armies-3 { background: var(--drake-armies-3); }
+.drakemaplegitem .sw-armies-2 { background: var(--drake-armies-2); }
+.drakemaplegitem .sw-armies-1 { background: var(--drake-armies-1); }
+.drakemaplegitem .sw-armies-0 { background: var(--drake-armies-0); }
+.drakemaplegitem .sw-money-3 { background: var(--drake-money-3); }
+.drakemaplegitem .sw-money-2 { background: var(--drake-money-2); }
+.drakemaplegitem .sw-money-1 { background: var(--drake-money-1); }
+.drakemaplegitem .sw-money-0 { background: var(--drake-money-0); }
+.drakemaplegitem .sw-open { background: var(--drake-open); }
+.drakemaplegitem .sw-mixed { background: var(--drake-mixed); }
+.drakemaplegitem .sw-closed { background: var(--drake-closed); }
 .drakemaplegitem .sw-beacon {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #e5b96c;
-  border-color: #0e141c;
+  background: var(--drake-gold);
+  border-color: var(--drake-beacon-stroke);
 }
 
 .drakemaptip {
@@ -533,9 +574,9 @@
   min-width: 180px;
   max-width: 240px;
   padding: 9px 11px;
-  background: color-mix(in srgb, var(--panel) 95%, #000);
+  background: color-mix(in srgb, var(--panel) 95%, var(--black));
   border-radius: var(--r-sm);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--black) 55%, transparent);
 }
 
 .drakemaptiphead {
@@ -569,6 +610,6 @@
 .drakemaptipcta {
   margin-top: 5px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--fs-2xs);
   letter-spacing: 0.03em;
 }

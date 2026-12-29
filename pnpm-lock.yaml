@@ -19,13 +19,13 @@ importers:
         version: https://codeload.github.com/Nothing-up/book/tar.gz/16684bcdbcf84ba0ee7f4177ad75f070301afda1
       '@nothingup/factory-ui':
         specifier: github:Nothing-up/factory#path:packages/factory-ui
-        version: https://codeload.github.com/Nothing-up/factory/tar.gz/efe8ef617a8eecbe0f944d56b9f6419182b66132#path:packages/factory-ui(@nothingup/web-core@https://codeload.github.com/Nothing-up/factory/tar.gz/6be1b4c3f361f449f5c0d6fc37ed98c4b6b74719#path:packages/web-core(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: https://codeload.github.com/Nothing-up/factory/tar.gz/dbcaabb1cc09b589bdb008d21c42bf836885d869#path:packages/factory-ui(@nothingup/web-core@https://codeload.github.com/Nothing-up/factory/tar.gz/dbcaabb1cc09b589bdb008d21c42bf836885d869#path:packages/web-core(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@nothingup/games':
         specifier: github:Nothing-up/games
         version: https://codeload.github.com/Nothing-up/games/tar.gz/0a7964a09713268bc84ba1fb73d0bc60e094c011
       '@nothingup/web-core':
         specifier: github:Nothing-up/factory#path:packages/web-core
-        version: https://codeload.github.com/Nothing-up/factory/tar.gz/6be1b4c3f361f449f5c0d6fc37ed98c4b6b74719#path:packages/web-core(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: https://codeload.github.com/Nothing-up/factory/tar.gz/dbcaabb1cc09b589bdb008d21c42bf836885d869#path:packages/web-core(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@tailwindcss/vite':
         specifier: 4.3.4
         version: 4.3.4(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
@@ -622,8 +622,8 @@ packages:
     resolution: {gitHosted: true, integrity: sha512-m2SWImb4cfzSuAGEE5ZgDgoOlkdVhGD+TrL1zLKiS/py+pgzudWRuj2APVA/IyM//0SyaJ89dNLIj1rWbA2pbw==, tarball: https://codeload.github.com/Nothing-up/book/tar.gz/16684bcdbcf84ba0ee7f4177ad75f070301afda1}
     version: 0.40.0
 
-  '@nothingup/factory-ui@https://codeload.github.com/Nothing-up/factory/tar.gz/efe8ef617a8eecbe0f944d56b9f6419182b66132#path:packages/factory-ui':
-    resolution: {gitHosted: true, integrity: sha512-/r20CAKdH6AppXE8SEpmsHQvDiehEJ+S5EkUgD8omR4eIsAFZUk0aWBL/+va8/axXJ2Szmp9Hpa6/I/iWv3hfA==, path: packages/factory-ui, tarball: https://codeload.github.com/Nothing-up/factory/tar.gz/efe8ef617a8eecbe0f944d56b9f6419182b66132}
+  '@nothingup/factory-ui@https://codeload.github.com/Nothing-up/factory/tar.gz/dbcaabb1cc09b589bdb008d21c42bf836885d869#path:packages/factory-ui':
+    resolution: {gitHosted: true, integrity: sha512-c2ELMZoEBEIqKm01nIFwSaLUPc4JAddxSo/OxpzNW3YYQpsuSMHZUJtbvgd19SXIU/xHKV9V/sZdM9J/BJTmHQ==, path: packages/factory-ui, tarball: https://codeload.github.com/Nothing-up/factory/tar.gz/dbcaabb1cc09b589bdb008d21c42bf836885d869}
     version: 0.4.0
     peerDependencies:
       '@nothingup/web-core': '>=0.4.0'
@@ -637,8 +637,8 @@ packages:
     resolution: {gitHosted: true, integrity: sha512-mC5bBdpALf0ggwD0V3XArWxSf0frB8GcgpmbujcZLXkNdWJTkuOr/hjXgc0tB6jH/ORSFBTxO05TQSTmuzdBhg==, tarball: https://codeload.github.com/Nothing-up/games/tar.gz/0a7964a09713268bc84ba1fb73d0bc60e094c011}
     version: 0.1.0
 
-  '@nothingup/web-core@https://codeload.github.com/Nothing-up/factory/tar.gz/6be1b4c3f361f449f5c0d6fc37ed98c4b6b74719#path:packages/web-core':
-    resolution: {gitHosted: true, integrity: sha512-qtP+D2JEpw6gUqwzRvyl4VRDPEeAAILNgnPzi8NbwG/+mKiAeadTB3nIHhVwnV+mnm3bhL6sA4blbDa39w03qQ==, path: packages/web-core, tarball: https://codeload.github.com/Nothing-up/factory/tar.gz/6be1b4c3f361f449f5c0d6fc37ed98c4b6b74719}
+  '@nothingup/web-core@https://codeload.github.com/Nothing-up/factory/tar.gz/dbcaabb1cc09b589bdb008d21c42bf836885d869#path:packages/web-core':
+    resolution: {gitHosted: true, integrity: sha512-c2ELMZoEBEIqKm01nIFwSaLUPc4JAddxSo/OxpzNW3YYQpsuSMHZUJtbvgd19SXIU/xHKV9V/sZdM9J/BJTmHQ==, path: packages/web-core, tarball: https://codeload.github.com/Nothing-up/factory/tar.gz/dbcaabb1cc09b589bdb008d21c42bf836885d869}
     version: 0.4.0
     peerDependencies:
       react: '>=18.3 || >=19'
@@ -2703,7 +2703,7 @@ snapshots:
 
   '@nothingup/book@https://codeload.github.com/Nothing-up/book/tar.gz/16684bcdbcf84ba0ee7f4177ad75f070301afda1': {}
 
-  '@nothingup/factory-ui@https://codeload.github.com/Nothing-up/factory/tar.gz/efe8ef617a8eecbe0f944d56b9f6419182b66132#path:packages/factory-ui(@nothingup/web-core@https://codeload.github.com/Nothing-up/factory/tar.gz/6be1b4c3f361f449f5c0d6fc37ed98c4b6b74719#path:packages/web-core(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@nothingup/factory-ui@https://codeload.github.com/Nothing-up/factory/tar.gz/dbcaabb1cc09b589bdb008d21c42bf836885d869#path:packages/factory-ui(@nothingup/web-core@https://codeload.github.com/Nothing-up/factory/tar.gz/dbcaabb1cc09b589bdb008d21c42bf836885d869#path:packages/web-core(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@ui-sdk/core': 0.1.0-beta.26
       '@ui-sdk/react': 0.1.0-beta.26(@types/react@19.3.0)(@ui-sdk/core@0.1.0-beta.26)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -2713,7 +2713,7 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
       tailwind-merge: 3.7.0
     optionalDependencies:
-      '@nothingup/web-core': https://codeload.github.com/Nothing-up/factory/tar.gz/6be1b4c3f361f449f5c0d6fc37ed98c4b6b74719#path:packages/web-core(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@nothingup/web-core': https://codeload.github.com/Nothing-up/factory/tar.gz/dbcaabb1cc09b589bdb008d21c42bf836885d869#path:packages/web-core(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     transitivePeerDependencies:
       - '@types/react'
 
@@ -2722,7 +2722,7 @@ snapshots:
       topojson-client: 3.1.0
       world-atlas: 2.0.2
 
-  '@nothingup/web-core@https://codeload.github.com/Nothing-up/factory/tar.gz/6be1b4c3f361f449f5c0d6fc37ed98c4b6b74719#path:packages/web-core(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@nothingup/web-core@https://codeload.github.com/Nothing-up/factory/tar.gz/dbcaabb1cc09b589bdb008d21c42bf836885d869#path:packages/web-core(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@ui-sdk/core': 0.1.0-beta.26
       '@ui-sdk/react': 0.1.0-beta.26(@types/react@19.3.0)(@ui-sdk/core@0.1.0-beta.26)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)

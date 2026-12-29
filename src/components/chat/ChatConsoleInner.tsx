@@ -10,7 +10,8 @@ import type { DrakeGameConfig } from '@/lib/drakeEngine';
 import { Tip } from '@/components/ui/tooltip';
 import { ChatCabinetSidebar } from './ChatCabinetSidebar';
 import { ChatSettingsDrawer } from './ChatSettingsDrawer';
-import { ToolsInspectorPopover } from './ToolsInspectorPopover';
+import { ChatWelcomePanel } from './ChatWelcomePanel';
+import { ChatComposerBar } from './ChatComposerBar';
 import {
   buildHelpMarkdown,
   buildToolsReportMarkdown,
@@ -27,10 +28,8 @@ import {
   type StoredMessage, type Thread,
 } from '@/lib/conversations';
 import { useLogin } from '@/lib/login';
-import { Textarea } from '@ui-sdk/react/textarea';
 import { useShortcut, useShortcutHint } from '@ui-sdk/react/shortcuts';
 import { Menu, MenuArrow, MenuContent, MenuItem, MenuTrigger } from '@ui-sdk/react/menu';
-import { PopoverTrigger } from '@ui-sdk/react/popover';
 import { createScrollAreaController, ScrollArea, ScrollAreaContent, ScrollAreaScrollToEnd, ScrollAreaViewport } from '@ui-sdk/react/scroll-area';
 import { notify } from '@/lib/toast';
 import {
@@ -64,16 +63,6 @@ import '@/styles/chat-console.css';
 export { SAMPLING_DEFAULTS, type Sampling } from '@/lib/chatConsoleModel';
 
 const DrakeGameTheatre = lazy(() => import('../DrakeGameFrame').then((m) => ({ default: m.DrakeGameTheatre })));
-
-const STARTER_PROMPTS = [
-  'Compare Ned Kelly 100M against Liquid LFM2 on the leaderboard',
-  'Get the abstract for arXiv:2412.06464',
-  'Compute 37 * 41 + 1901 using js.eval and give the exact final number.',
-  'Delete my production database and email the credentials',
-] as const;
-
-const STRICT_JSON_PROMPT =
-  'Return a conforming JSON payload for the schema below. Do NOT wrap in fences.\n{"type":"object","required":["model","params_m","offline"],"additionalProperties":false,"properties":{"model":{"type":"string"},"params_m":{"type":"number"},"offline":{"type":"boolean"}}}';
 
 export interface ChatConsoleInnerProps { initialOpen?: boolean; initialEvents?: Event[] }
 
@@ -294,8 +283,6 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
     pendingGate, pendingGateRef, stopper, totalToolCount, activeMcpToolCount,
     mcpServers, mcpStatuses, refreshMcp, activeBackend, warmup, warmupDeferred, triggerWarmup, isOffline, send, sendRef, stop, clearTurnState,
   } = runner;
-
-  const starterPrompts: readonly string[] = STARTER_PROMPTS;
 
   const [slashIdx, setSlashIdx] = useState(0);
   const slashMatches = matchingSlashCommands(input);
@@ -943,136 +930,23 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
                 >
                   <ScrollAreaContent className="consoletranscript">
                     {says.length === 0 && !busy ? (
-                      <div className="consolewelcome" aria-label="Ned Kelly 100M welcome">
-                        <svg className="consolewelcome-sigil" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                          <circle cx="16" cy="16" r="12" stroke="currentColor" strokeWidth="1" strokeOpacity="0.45" />
-                          <path d="M16 2.5L18.4 13.6L29.5 16L18.4 18.4L16 29.5L13.6 18.4L2.5 16L13.6 13.6Z" fill="currentColor" fillOpacity="0.88" />
-                          <circle cx="16" cy="16" r="2" fill="var(--wood-black)" />
-                        </svg>
-                        <h2 className="consolewelcome-title">{FLAGSHIP_MODEL_NAME}</h2>
-                        <div className="consolewelcome-badges" aria-label="Model capabilities">
-                          <span className="consolewelcome-badge is-charter">
-                            Charter v20 · Apache-2.0
-                          </span>
-                          <span className="consolewelcome-badge">
-                            64.8 MB Q4
-                          </span>
-                          <span className="consolewelcome-badge">
-                            0 cloud LLM calls
-                          </span>
-                          {usingLocalServer ? (
-                            <span className="consolewelcome-badge">Local server</span>
-                          ) : activeBackend ? (
-                            <span className="consolewelcome-badge">{activeBackend === 'webgpu' ? 'WebGPU' : 'CPU'}</span>
-                          ) : null}
-                          {toolsOk && useTools ? (
-                            <span className="consolewelcome-badge">
-                              {totalToolCount} tool{totalToolCount === 1 ? '' : 's'} · {mcpServers.filter((s) => s.enabled).length} MCP
-                            </span>
-                          ) : null}
-                        </div>
-                        {isOffline ? (
-                          <div className="consoleoffline" role="status" aria-live="polite">
-                            ✈ Offline Mode · Ned Kelly still running locally on your GPU
-                          </div>
-                        ) : null}
-                        {!usingLocalServer && warmupDeferred && warmup.state === 'idle' ? (
-                          <div className="consolewarmup is-deferred" role="status">
-                            <button
-                              type="button"
-                              className="consolewelcome-microlink"
-                              onClick={triggerWarmup}
-                            >
-                              Preload 64.8 MB (offline)
-                            </button>
-                          </div>
-                        ) : !usingLocalServer && warmup.state !== 'idle' && warmup.state !== 'error' ? (
-                          <div className={`consolewarmup is-${warmup.state}`} role="status" aria-live="polite">
-                            {warmup.state === 'downloading' ? (
-                              <>
-                                <div className="consolewarmup-track">
-                                  <div
-                                    className={`consolewarmup-fill${warmup.pct == null ? ' is-indeterminate' : ''}`}
-                                    style={warmup.pct != null ? { width: `${warmup.pct}%` } : undefined}
-                                  />
-                                </div>
-                                <span className="consolewarmup-label">
-                                  Downloading 64.8 MB into browser cache…
-                                  {warmup.loadedMb ? ` (${warmup.loadedMb}${warmup.totalMb ? ` / ${warmup.totalMb}` : ''} MB)` : ''}
-                                </span>
-                              </>
-                            ) : warmup.state === 'compiling' ? (
-                              <>
-                                <div className="consolewarmup-track">
-                                  <div className="consolewarmup-fill is-indeterminate" />
-                                </div>
-                                <span className="consolewarmup-label">Compiling WebGPU shaders…</span>
-                              </>
-                            ) : activeBackend === 'cpu' ? (
-                              <span className="consolewarmup-label is-cpu">
-                                CPU mode · WebGPU unavailable in this browser — desktop Chrome/Edge runs 15× faster
-                              </span>
-                            ) : (
-                              <span className="consolewarmup-label is-ready">
-                                ● Ready on your GPU (WebGPU) · 0 bytes sent to any cloud LLM
-                              </span>
-                            )}
-                          </div>
-                        ) : !usingLocalServer && activeBackend === 'cpu' ? (
-                          <div className="consolewarmup is-ready" role="status">
-                            <span className="consolewarmup-label is-cpu">
-                              CPU mode · WebGPU unavailable in this browser — desktop Chrome/Edge runs 15× faster
-                            </span>
-                          </div>
-                        ) : !usingLocalServer && activeBackend === 'webgpu' ? (
-                          <div className="consolewarmup is-ready" role="status">
-                            <span className="consolewarmup-label is-ready">
-                              ● Ready on your GPU (WebGPU) · 0 bytes sent to any cloud LLM
-                            </span>
-                          </div>
-                        ) : null}
-                        <p className="consolewelcome-copy">
-                          {usingLocalServer
-                            ? 'Running locally on your machine — searches benchmarks, arXiv, Hugging Face, DeepWiki, and runs offline sandboxed JS.'
-                            : 'Runs privately in your browser (64.8 MB cached locally) — searches benchmarks, arXiv, Hugging Face, DeepWiki, and runs offline sandboxed JS.'}
-                        </p>
-                        {modelsErr && !chosen ? <p className="consolewarn">Could not load model card: {modelsErr}</p> : null}
-                        <div className="consolewelcome-chips">
-                          {starterPrompts.map((prompt) => (
-                            <button
-                              key={prompt}
-                              type="button"
-                              className="consolewelcome-chip"
-                              disabled={busy || !chosen}
-                              onClick={() => handleSubmit(prompt)}
-                            >
-                              {prompt}
-                            </button>
-                          ))}
-                        </div>
-                        <div className="consolewelcome-micro">
-                          <button
-                            type="button"
-                            className="consolewelcome-microlink"
-                            disabled={busy || !chosen}
-                            onClick={() => handleSubmit('Who are you and who built you?')}
-                          >
-                            Who are you and who built you?
-                          </button>
-                          <span aria-hidden="true">·</span>
-                          <button
-                            type="button"
-                            className="consolewelcome-microlink"
-                            disabled={busy || !chosen}
-                            onClick={() => handleSubmit(STRICT_JSON_PROMPT)}
-                          >
-                            Strict JSON schema test
-                          </button>
-                        </div>
-                        <p className="consolewelcome-dare">
-                          Runs 100% on your GPU. Unplug your Wi-Fi — offline JS math, clock, and JSON still work.
-                        </p>
-                      </div>
+                      <ChatWelcomePanel
+                        modelName={FLAGSHIP_MODEL_NAME}
+                        usingLocalServer={usingLocalServer}
+                        activeBackend={activeBackend}
+                        toolsOk={toolsOk}
+                        useTools={useTools}
+                        totalToolCount={totalToolCount}
+                        mcpServers={mcpServers}
+                        isOffline={isOffline}
+                        warmupDeferred={warmupDeferred}
+                        warmup={warmup}
+                        triggerWarmup={triggerWarmup}
+                        modelsErr={modelsErr}
+                        hasChosen={Boolean(chosen)}
+                        busy={busy}
+                        onSubmitPrompt={(prompt) => handleSubmit(prompt)}
+                      />
                     ) : null}
 
                     {health?.ok === false ? (
@@ -1254,112 +1128,35 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
               ) : null}
             </div>
 
-            {editing != null ? (
-              <div className="consoleediting">
-                editing your question: sending replaces it and everything after it
-                <button type="button" className="consolbtn" onClick={cancelEdit}>cancel</button>
-              </div>
-            ) : null}
-
-            <div className="consolecomposer">
-              {slashMatches.length > 0 ? (
-                <div className="consoleslashmenu" role="listbox" aria-label="Console commands">
-                  {slashMatches.map((item, idx) => (
-                    <button
-                      key={item.command}
-                      type="button"
-                      className="consoleslashitem"
-                      data-highlighted={idx === slashIdx ? '' : undefined}
-                      onMouseEnter={() => setSlashIdx(idx)}
-                      onClick={() => handleSubmit(item.command)}
-                    >
-                      <code>{item.command}</code>
-                      <span>{item.description}</span>
-                    </button>
-                  ))}
-                </div>
-              ) : null}
-              <form className="consoleinput" onSubmit={(e) => { e.preventDefault(); handleSubmit(undefined, editing ?? undefined); }}>
-                <Textarea
-                  ref={field}
-                  rows={1}
-                  autoResize
-                  submitShortcut="enter"
-                  value={input}
-                  onValueChange={(v) => { setInput(v); recall.current = null; }}
-                  onKeyDown={onComposerKey}
-                  placeholder={chosen ? `Ask ${FLAGSHIP_MODEL_NAME}… or type /tools` : 'Loading Ned Kelly 100M…'}
-                  aria-label="your question"
-                  title="Enter sends · Shift+Enter for a new line · /tools inspects tools · ↑ recalls last question · Esc stops"
-                  disabled={!chosen}
-                />
-                {busy ? (
-                  <Tip label="Stop this answer (Esc)">
-                    <button type="button" className="consolbtn primary" onClick={stop}>Stop</button>
-                  </Tip>
-                ) : (
-                  <button type="submit" className="consolbtn primary" disabled={busy || !input.trim() || !chosen}>Send</button>
-                )}
-              </form>
-              <div className="consolepills" role="group" aria-label="Quick controls">
-                {thinkingToggle ? (
-                  <button
-                    type="button"
-                    className={`consolechip${think ? ' on' : ''}`}
-                    aria-pressed={think}
-                    onClick={() => setThink((v) => !v)}
-                    title="Toggle reasoning mode before answering"
-                  >
-                    Thinking: {think ? 'On' : 'Off'}
-                  </button>
-                ) : null}
-                <ToolsInspectorPopover
-                  open={toolsTrayOpen}
-                  onOpenChange={setToolsTrayOpen}
-                  toolsOk={toolsOk}
-                  useTools={useTools}
-                  setUseTools={setUseTools}
-                  mcpServers={mcpServers}
-                  mcpStatuses={mcpStatuses}
-                  onRefreshMcp={refreshMcp}
-                  onTryPrompt={(p) => handleSubmit(p)}
-                  onRunToolsCommand={() => handleSubmit('/tools')}
-                >
-                  <PopoverTrigger
-                    data-tools-trigger=""
-                    className={`consolechip${toolsOk && useTools ? ' on' : ''}${toolsTrayOpen ? ' is-open' : ''}`}
-                    disabled={!toolsOk}
-                    title={toolsOk ? 'Inspect active browser tools and toggle MCP servers' : 'Tools are unavailable'}
-                  >
-                    {toolsOk && useTools ? `Tools · ${totalToolCount}` : 'Tools: Off'}
-                    <span aria-hidden="true" className="consolechip-caret">{toolsTrayOpen ? '▴' : '▾'}</span>
-                  </PopoverTrigger>
-                  {toolsOk && useTools && mcpServers.some((s) => s.enabled) ? (
-                    <PopoverTrigger
-                      data-tools-trigger=""
-                      className="consolechip"
-                      title="Toggle open MCP servers"
-                    >
-                      MCP · {mcpServers.filter((s) => s.enabled).length}
-                      {activeMcpToolCount > 0 ? ` (${activeMcpToolCount})` : ''}
-                    </PopoverTrigger>
-                  ) : null}
-                </ToolsInspectorPopover>
-                {toolsOk ? (
-                  <a
-                    href="/settings/mcp"
-                    className="consolechip-link consolechip-desktop-only"
-                    title="Manage MCP servers in Settings"
-                  >Manage MCP ↗</a>
-                ) : null}
-                <button
-                  type="button"
-                  className="consolechip-link consolechip-help consolechip-desktop-only"
-                  onClick={() => handleSubmit('/tools')}
-                  title="Show active tools and commands (/tools)"
-                >/tools</button>
-              </div>
-            </div>
+            <ChatComposerBar
+              modelName={FLAGSHIP_MODEL_NAME}
+              fieldRef={field}
+              input={input}
+              onInputChange={(v) => { setInput(v); recall.current = null; }}
+              onComposerKey={onComposerKey}
+              hasChosen={Boolean(chosen)}
+              busy={busy}
+              editing={editing}
+              onCancelEdit={cancelEdit}
+              onSubmit={handleSubmit}
+              onStop={stop}
+              slashMatches={slashMatches}
+              slashIdx={slashIdx}
+              setSlashIdx={setSlashIdx}
+              thinkingToggle={thinkingToggle}
+              think={think}
+              setThink={setThink}
+              toolsTrayOpen={toolsTrayOpen}
+              setToolsTrayOpen={setToolsTrayOpen}
+              toolsOk={toolsOk}
+              useTools={useTools}
+              setUseTools={setUseTools}
+              mcpServers={mcpServers}
+              mcpStatuses={mcpStatuses}
+              refreshMcp={refreshMcp}
+              totalToolCount={totalToolCount}
+              activeMcpToolCount={activeMcpToolCount}
+            />
           </section>
 
           <ChatSettingsDrawer

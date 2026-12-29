@@ -2,7 +2,7 @@
 // Commands execute immediately without spending tokens or letting a 100M model hallucinate tool lists.
 
 import { loadPrefs, permOf, type McpServer, type McpStatus } from '@/lib/mcp';
-import { BUILTIN_BROWSER_TOOLS } from '@/components/chat/ToolsInspectorPopover';
+import { BUILTIN_BROWSER_TOOLS } from '@/lib/chatTools';
 import type { Say } from '@/lib/chatConsoleModel';
 
 export interface SlashCommandDef {
