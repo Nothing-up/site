@@ -8,7 +8,6 @@ import '@/styles/new-here.css';
 import NewHereTabs from '../../components/NewHereTabs.astro';
 import CountrySnapshot from '../../components/islands/CountrySnapshot';
 import { btnCls } from '../../lib/ui';
-import { PUBLIC_EDITION } from '../../lib/edition';
 ---
 
 <Layout carved>
@@ -68,7 +67,7 @@ import { PUBLIC_EDITION } from '../../lib/edition';
       {/* 3. Clear 3-rung Build Ladder */}
       <section class="panel" id="build-ladder" aria-labelledby="ladder-title">
         <p class="doorkicker">How to build your own</p>
-        <h2 id="ladder-title">{PUBLIC_EDITION ? 'Three steps from first principles to a model of your own' : 'Three steps from first principles to a 0.3B model'}</h2>
+        <h2 id="ladder-title">Three steps from first principles to a model of your own</h2>
         <div class="nhladder">
           <div class="nhrung">
             <span class="nhrung-n">01</span>
@@ -86,38 +85,23 @@ import { PUBLIC_EDITION } from '../../lib/edition';
             <div>
               <h3>Run the Factory locally <span class="note">$0 · Mac, PC or SSH</span></h3>
               <p>
-                Download the native desktop app for Apple Silicon (MLX) or Windows (CUDA), or run <code>thorp tui</code>{' '}
+                Download the native desktop app for Apple Silicon (MLX) or Windows (CUDA), or run <code>nothingup-tui</code>{' '}
                 over SSH—watch loss drop, test prompts, and seal your own Model Passport on local hardware.
               </p>
               <a href="/factory">Open Local Factory →</a>
             </div>
           </div>
-          {PUBLIC_EDITION ? (
-            <div class="nhrung">
-              <span class="nhrung-n">03</span>
-              <div>
-                <h3>See what a model reads <span class="note">the Library</span></h3>
-                <p>
-                  Our audited Library wings (English, reasoning, tools, chat, Australian safety standards) are the
-                  shelves our own ships are trained on: each wing, its rooms, and the share each ship reads.
-                </p>
-                <a href="/library">Browse the wings →</a>
-              </div>
+          <div class="nhrung">
+            <span class="nhrung-n">03</span>
+            <div>
+              <h3>See what a model reads <span class="note">the Library</span></h3>
+              <p>
+                Our audited Library wings (English, Knowledge, Skills, Conversation, Character) are the
+                shelves our models are trained on: each wing, its rooms, and the share each model reads.
+              </p>
+              <a href="/library">Browse the wings →</a>
             </div>
-          ) : (
-            <div class="nhrung">
-              <span class="nhrung-n">03</span>
-              <div>
-                <h3>Design a custom 0.3B model <span class="note">The Factory</span></h3>
-                <p>
-                  Slice and dice our audited Library wings (English, reasoning, tools, chat, Australian safety standards)
-                  and choose from our supported architectures. Open for non-commercial use; commercialisation requires
-                  written agreement with the charity.
-                </p>
-                <a href="/factory">Open the Factory →</a>
-              </div>
-            </div>
-          )}
+          </div>
         </div>
       </section>
 
@@ -136,7 +120,7 @@ import { PUBLIC_EDITION } from '../../lib/edition';
         </ul>
         <div class="newhereacts">
           <a class={btnCls('default')} href="/play/masaq-risk">Play Sovereign Australia →</a>
-          <a class={btnCls('outline')} href="/press/risk-australia">How to play</a>
+          <a class={btnCls('outline')} href="/press">Press pack</a>
         </div>
       </section>
 
@@ -151,7 +135,7 @@ import { PUBLIC_EDITION } from '../../lib/edition';
               Every model carries a signed passport naming its corpus manifest, SHA-256 hashes, rights ledger, and
               evaluation receipts — so anyone can check what it read, not take a lab&apos;s word for it.
             </p>
-            <a href="/leaderboard">See live leaderboard →</a>
+            <a href="/models/ned-kelly/leaderboard">See live leaderboard →</a>
           </article>
           <article class="nhproof">
             <h3>Australian safety standards</h3>
@@ -164,8 +148,9 @@ import { PUBLIC_EDITION } from '../../lib/edition';
           <article class="nhproof">
             <h3>The kill switch &amp; charitable charter</h3>
             <p>
-              Nothing Up is an Australian company limited by guarantee for charitable purposes. Under Charter Article
-              Three we retain and disclose the power to halt or withdraw any model we release.
+              Nothing Up is establishing an Australian company limited by guarantee for charitable purposes. Under
+              Charter Article Three we retain and disclose the power to halt or withdraw hosted deployments of any
+              model we release — with zero silent remote backdoors (2-of-3 director recall quorum).
             </p>
             <a href="/purpose">Read the Charter →</a>
           </article>

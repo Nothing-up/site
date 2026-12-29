@@ -1,4 +1,4 @@
-// A chapter of the book, read as a lesson of the Training (20 November, updated for @nothingup/book v39).
+// A chapter of the book, read as a lesson of the Training (20 November, updated for @nothingup/book v40).
 //
 // There is one text. A chapter is `<part>/<NN-slug>.md` inside `@nothingup/book`, and beside it is its
 // sidecar, `<NN-slug>.notes.md`, which holds Quentin Luck's footnotes and, under `### Questions`, what the Training
@@ -68,12 +68,16 @@ export interface Lesson extends LessonMeta {
 
 export const BOOK = '';
 
-/** The book's root directory: BOOK_DIR if set, otherwise the installed `@nothingup/book` package. */
+/** The book's root directory: BOOK_DIR if set, sibling `../nothingup-book` in local dev, otherwise `@nothingup/book`. */
 export function bookRoot(): string {
   if (process.env.BOOK_DIR) {
     const dir = resolve(process.env.BOOK_DIR);
     if (existsSync(resolve(dir, 'book.md'))) return dir;
     throw new Error(`BOOK_DIR does not contain book.md: ${dir}`);
+  }
+  if (process.env.CI !== 'true') {
+    const sibling = resolve(process.cwd(), '../nothingup-book');
+    if (existsSync(resolve(sibling, 'book.md'))) return sibling;
   }
   try {
     const dir = dirname(require.resolve('@nothingup/book/package.json'));
@@ -202,7 +206,7 @@ function partNumberOf(ref: BookChapterRef): number {
   return PART_ROMAN_NUM[ref.partRoman] ?? 0;
 }
 
-/** The 31 numbered book chapters in reading order (excluding the five `00-*` part introduction files). */
+/** The numbered book chapters in reading order (excluding the five `00-*` part introduction files). */
 function courseChapterRefs(): BookChapterRef[] {
   return chapters().filter((ref) => !/(?:^|\/)00-[^/]+\.md$/.test(ref.file));
 }
@@ -223,12 +227,12 @@ function toMeta(ref: BookChapterRef, chapterNumber: number): LessonMeta {
   };
 }
 
-/** Compact metadata + check questions for all 31 numbered chapters. */
+/** Compact metadata + check questions for all numbered chapters. */
 export function loadLessonIndex(): LessonMeta[] {
   return courseChapterRefs().map((ref, idx) => toMeta(ref, idx + 1));
 }
 
-/** Full parsed chapter (blocks, footnotes, questions) by slug, or null if not one of the 31 course chapters. */
+/** Full parsed chapter (blocks, footnotes, questions) by slug, or null if not a numbered course chapter. */
 export function loadLessonBySlug(slug: string): Lesson | null {
   const refs = courseChapterRefs();
   const idx = refs.findIndex((ref) => ref.slug === slug);

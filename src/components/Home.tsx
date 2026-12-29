@@ -152,7 +152,7 @@ export default function Home() {
         <div className="home-hero-actions">
           <a
             className="home-hero-btn primary"
-            href="/chat"
+            href="/try"
             onClick={(e) => {
               if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
               e.preventDefault();
@@ -162,7 +162,7 @@ export default function Home() {
             <Play size={14} aria-hidden="true" />
             <span>Try Ned Kelly Live</span>
           </a>
-          <NavLink className="home-hero-btn" href="/leaderboard">
+          <NavLink className="home-hero-btn" href="/models/ned-kelly/leaderboard">
             <Trophy size={14} aria-hidden="true" />
             <span>9–0 Fight Card &amp; Receipts</span>
           </NavLink>

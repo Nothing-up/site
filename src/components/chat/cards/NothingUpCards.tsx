@@ -246,7 +246,7 @@ export function NothingUpFlagshipBody({ res }: { res: Record<string, unknown> })
           {bouts.map((b, i) => (
             <a
               key={b.slug || i}
-              href={b.slug ? `/leaderboard/bouts/${b.slug}` : '/leaderboard'}
+              href={b.slug ? `/leaderboard/bouts/${b.slug}` : '/models/ned-kelly/leaderboard'}
               className="tc-spec-bout"
             >
               <span className="tc-spec-bout-n">#{b.n ?? i + 1}</span>

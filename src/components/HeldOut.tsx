@@ -196,7 +196,7 @@ function SetView({ s, against, open }: { s: HeldSet; against: HeldSet | null; op
         ) : null}
       </dl>
       {s.group === 'outside' ? (
-        <div className={emptyCls()}>its items are kept under <span className="mono">{s.path}</span> and read by the test itself; the scores are on the <a href="/leaderboard">leaderboard</a></div>
+        <div className={emptyCls()}>its items are kept under <span className="mono">{s.path}</span> and read by the test itself; the scores are on the <a href="/models/ned-kelly/leaderboard">leaderboard</a></div>
       ) : (
         <>
           <div className="heldtools">

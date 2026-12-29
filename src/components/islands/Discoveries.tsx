@@ -15,7 +15,6 @@ import { btnCls, cardCls, checkCls, crumbCls, emptyCls, selectCls } from '@/lib/
 import { routePath, sectionProps, useRoute } from '@/lib/useApi';
 import { esc } from '@/lib/format';
 import { SLEEPER_DISCOVERIES as DB, HEAD_KINDS as MB, MASAQ_DISCOVERIES, MASAQ_SUBS, newHome, type MasaqSub } from '@/lib/discoveryPaths';
-import SectionNav from '../SectionNav';
 import { AxisDoors, FieldMapView } from '../FieldMap';
 import PersonaVectors from '../PersonaVectors';
 import Chips from '../Chips';
@@ -347,7 +346,6 @@ function Discoveries() {
 
   return (
     <div {...sectionProps('discoveries')} onClick={onClick}>
-      <SectionNav />
       <TabNav id="librarynav" ariaLabel="Library sections" items={libraryTabs('discoveries')} />
       {d && view !== 'pending' && view !== 'landing' && view !== 'map' && view !== 'chips' ? (
         <p className="note">Readings as of {new Date(`${d.as_of}T00:00:00`).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' })}, by size of model.</p>

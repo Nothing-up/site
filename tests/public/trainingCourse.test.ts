@@ -27,14 +27,14 @@ const { HEADS_SOURCES } = await import('../../src/data/heads.ts');
 
 const frontend = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 
-test('all 31 numbered book chapters parse cleanly via loadLessonIndex and loadLessonBySlug', () => {
+test('all 33 numbered book chapters parse cleanly via loadLessonIndex and loadLessonBySlug', () => {
   const index = loadLessonIndex();
-  assert.equal(index.length, 31, `expected 31 chapters, got ${index.length}`);
-  assert.equal(CHAPTERS.length, 31, `expected 31 curriculum chapters, got ${CHAPTERS.length}`);
+  assert.equal(index.length, 33, `expected 33 chapters, got ${index.length}`);
+  assert.equal(CHAPTERS.length, 33, `expected 33 curriculum chapters, got ${CHAPTERS.length}`);
 
   const indexSlugs = index.map((m) => m.slug);
   const currSlugs = CHAPTERS.map((c) => c.slug);
-  assert.deepEqual(currSlugs, indexSlugs, 'curriculum.ts chapter slugs must match @nothingup/book v39 in order');
+  assert.deepEqual(currSlugs, indexSlugs, 'curriculum.ts chapter slugs must match @nothingup/book v40 in order');
 
   for (const meta of index) {
     assert.ok(!meta.file.includes('/00-'), `expected 00-* intro file excluded: ${meta.file}`);
@@ -46,7 +46,7 @@ test('all 31 numbered book chapters parse cleanly via loadLessonIndex and loadLe
   }
 });
 
-test('all 16 diagram blocks resolve to existing PNGs with positive intrinsic dimensions', () => {
+test('all 20 diagram blocks resolve to existing PNGs with positive intrinsic dimensions', () => {
   const index = loadLessonIndex();
   let diagramCount = 0;
   for (const meta of index) {
@@ -64,13 +64,13 @@ test('all 16 diagram blocks resolve to existing PNGs with positive intrinsic dim
       assert.ok(typeof block.height === 'number' && block.height > 0, `missing height on ${block.src}`);
     }
   }
-  assert.equal(diagramCount, 16, `expected 16 diagrams across the 31 chapters, got ${diagramCount}`);
+  assert.equal(diagramCount, 20, `expected 20 diagrams across the 33 chapters, got ${diagramCount}`);
 });
 
-test('all 69 check questions parse validly and CORE_CERT_SLUGS yields 15 questions (3 per Part)', () => {
+test('all 75 check questions parse validly and CORE_CERT_SLUGS yields 15 questions (3 per Part)', () => {
   const index = loadLessonIndex();
   const allQuestions = index.flatMap((m) => m.questions.map((q) => ({ ...q, slug: m.slug, part: m.part })));
-  assert.equal(allQuestions.length, 69, `expected 69 total questions, got ${allQuestions.length}`);
+  assert.equal(allQuestions.length, 75, `expected 75 total questions, got ${allQuestions.length}`);
 
   for (const q of allQuestions) {
     assert.ok(q.options.length >= 2, `question ${q.id} has fewer than 2 options`);

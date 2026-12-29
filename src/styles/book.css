@@ -152,7 +152,7 @@ main .bookpage .bookresume-link svg {
   border: 1px solid var(--line);
   border-radius: var(--r-md);
   overflow: hidden;
-  background: var(--incised);
+  background: var(--panel);
 }
 
 .booktoc-part {

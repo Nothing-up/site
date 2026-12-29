@@ -1,2 +1,31 @@
 /* Shared carving theme & chrome — canonical source lives in @nothingup/web-core. */
 @import '@nothingup/web-core/carving.css';
+
+/* Restore visible high-contrast focus-visible rings after web-core carving.css clears them. */
+.consolepill:focus-visible,
+.cmdk .cmdkq:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Override @nothingup/factory-ui's `'EB Garamond'` (silent Georgia fallback) and clear .consolepill on desktop
+   with higher specificity so these win even when factory-ui stylesheets load after Layout.css. */
+body.carved :is(
+  .bench-hero h1,
+  .bench-wrap h1,
+  .bench-wrap h2,
+  .bench-wrap h3,
+  .bench-ships h2,
+  .bench-card h3,
+  .bench-modal h2,
+  .bench-sheet h2,
+  .nu-shell h1,
+  .nu-shell h2
+) {
+  font-family: var(--display);
+}
+@media (min-width: 761px) {
+  body.carved .bench-readout {
+    padding-right: clamp(16px, 12vw, 150px);
+  }
+}

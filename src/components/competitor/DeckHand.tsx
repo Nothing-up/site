@@ -89,7 +89,7 @@ export function DeckHand({ cards, empty = 'no card lit yet' }: { cards: DeckHand
               {cardWhy(c)}
               {c.untrusted ? ' · the card judge does not trust this reading yet' : ''}
             </span>
-            <a className="pc2-more" href={c.href || '/sleeper-service/discoveries/stars'}>
+            <a className="pc2-more" href={c.href || '/library/discoveries/stars'}>
               the stars →
             </a>
           </span>

@@ -800,10 +800,11 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
               url.searchParams.delete('tab');
               url.hash = anchorId ? '#' + anchorId : '';
             }
-            window.history.replaceState(null, '', url.toString());
+            window.history.pushState(null, '', url.toString());
           }
 
           if (isLb) {
+            document.getElementById('pagebody')?.scrollTo({ top: 0, behavior: 'smooth' });
             window.scrollTo({ top: 0, behavior: 'smooth' });
           } else if (anchorId) {
             const target = document.getElementById(anchorId);
@@ -812,6 +813,8 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
         }
 
         triggers.forEach((el) => {
+          if (el.dataset.m400Bound) return;
+          el.dataset.m400Bound = '1';
           el.addEventListener('click', (ev) => {
             const tabName = el.getAttribute('data-m400-tab');
             const anchorId = el.getAttribute('data-m400-anchor') || '';
@@ -825,6 +828,8 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
           setTab('leaderboard', '', false);
         } else if (hash) {
           setTab('blueprint', hash, false);
+        } else {
+          setTab('blueprint', '', false);
         }
 
         // Subsystem filter pills in Track A
@@ -841,12 +846,16 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
           });
         }
         filterBtns.forEach((btn) => {
+          if (btn.dataset.m400Bound) return;
+          btn.dataset.m400Bound = '1';
           btn.addEventListener('click', () => {
             const val = btn.getAttribute('data-arm-filter') || 'all';
             setArmFilter(val);
           });
         });
         document.querySelectorAll('[data-arm-jump]').forEach((lnk) => {
+          if (lnk.dataset.m400Bound) return;
+          lnk.dataset.m400Bound = '1';
           lnk.addEventListener('click', () => {
             setArmFilter('all');
           });
@@ -854,7 +863,11 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
       }
 
       initHargraveTabs();
-      document.addEventListener('astro:page-load', initHargraveTabs);
+      if (!window.__thorpHargraveTabsBound) {
+        window.__thorpHargraveTabsBound = true;
+        document.addEventListener('astro:page-load', initHargraveTabs);
+        window.addEventListener('popstate', initHargraveTabs);
+      }
     })();
   </script>
 </Layout>
@@ -938,7 +951,7 @@ function splitInlineCode(text: string): { text: string; isCode: boolean }[] {
     gap: 8px;
     margin-bottom: 12px;
   }
-  .m400-sep { color: #6b5628; }
+  .m400-sep { color: var(--sand-dim); }
   .m400-hero-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);

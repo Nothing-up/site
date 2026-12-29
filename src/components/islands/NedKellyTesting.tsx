@@ -1,4 +1,4 @@
-// The live half of Ned Kelly 100M's Testing tab (/factory/models/ned-kelly/testing): pick a test and see where the
+// The live half of Ned Kelly 100M's Testing tab (/models/ned-kelly/testing): pick a test and see where the
 // finished model lands among every outside model on our leaderboard. The rest of the page is plain HTML in testing.astro.
 import React, { useMemo, useState } from 'react';
 import { useApi } from '@/lib/useApi';

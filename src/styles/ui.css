@@ -1,1 +1,3 @@
 @import '@nothingup/web-core/ui.css';
+/* This site is always dark — apply dark:* utilities unconditionally instead of following OS prefers-color-scheme. */
+@custom-variant dark (&:where(html, html *));

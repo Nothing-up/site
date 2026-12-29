@@ -1,6 +1,80 @@
 /* Shared base design tokens and styles — canonical source lives in @nothingup/web-core. */
 @import '@nothingup/web-core/global.css';
 
+/* Missing token aliases referenced by component stylesheets. */
+:root {
+  --fw-regular: var(--fw-normal, 400);
+  --font-display: var(--display);
+  --sand-3: var(--sand-2);
+  --font-mono: var(--mono);
+  --body: var(--sans);
+}
+
+/* Lift .consolemenuarrow base styling here so SettingsMenu renders cleanly before chat-console.css loads. */
+.consolemenuarrow {
+  width: 10px;
+  height: 10px;
+  background: var(--card-ink);
+  border-inline-start: 1px solid var(--brass-dim);
+  border-block-start: 1px solid var(--brass-dim);
+  rotate: 45deg;
+}
+.consolemenuarrow[data-side="top"] { rotate: 225deg; }
+.consolemenuarrow[data-side="left"] { rotate: 135deg; }
+.consolemenuarrow[data-side="right"] { rotate: -45deg; }
+
+/* Stabilize .consolbtn base rules so lazy-loading chat-console.css does not mutate font/size outside Chat. */
+.consolbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--display);
+  font-size: var(--fs-md);
+  font-variant-caps: all-small-caps;
+  letter-spacing: .12em;
+  text-transform: none;
+  border-radius: var(--r-carve);
+}
+
+/* Overlay collision fixes: clear .consolepill and sit above CommandPalette (250) and Console (80). */
+.uitoast-region[data-side="bottom"][data-align="end"] {
+  z-index: var(--z-toast, 300);
+  bottom: 72px;
+}
+:is([data-ui-tooltip-content], .uitooltip, .helptip-pop, .helptipbody, .info .pop, .gridtip) {
+  z-index: var(--z-popover, 120);
+}
+
+/* Lift scrolling ground above Header (20), Console (80), and Menus (120) when fullscreen Map or Reader is open. */
+#pagebody:has(.drakemapwrap.expanded),
+#pagebody:has(.readingpane.expanded) {
+  position: relative;
+  z-index: 250;
+}
+
+/* Align .pintabs mobile static fallback breakpoint with sticky mobile header (760px). */
+@media (max-width: 760px) {
+  .pintabs {
+    position: static;
+    flex-wrap: nowrap;
+    gap: 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    padding-inline-end: 24px;
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 28px), transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 28px), transparent 100%);
+  }
+  .pintabs > [role="tab"] {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding-inline: 8px;
+    font-size: 11px;
+    letter-spacing: .04em;
+  }
+  .pintabs::-webkit-scrollbar { display: none; }
+}
+
 .sitefooter a.sitefooter-iconlink {
   display: inline-flex;
   align-items: center;

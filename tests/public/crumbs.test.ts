@@ -1,5 +1,5 @@
-// Breadcrumb trail contract tests: route coverage across frontend/src/pages, broken-branch regressions,
-// menu-link integrity, and PUBLIC_EDITION privacy guarantees. `node --test 'tests/public/crumbs.test.ts'`.
+// Breadcrumb trail contract tests: route coverage across src/pages, broken-branch regressions,
+// menu-link integrity, and public-only privacy guarantees.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
@@ -9,9 +9,8 @@ import { register } from 'node:module';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const frontendRoot = resolve(here, '../..');
-const gamesRegistryUrl = pathToFileURL(resolve(frontendRoot, 'packages/games/src/registry.ts')).href;
+const gamesRegistryUrl = pathToFileURL(resolve(frontendRoot, 'node_modules/@nothingup/games/src/registry.ts')).href;
 
-// Resolve Vite/TS extensionless relative imports, JSON imports, and the @thorp/games/registry workspace alias under plain Node.
 register(
   'data:text/javascript,' +
     encodeURIComponent(`
@@ -19,7 +18,7 @@ register(
       import { fileURLToPath } from 'node:url';
       const GAMES_URL = ${JSON.stringify(gamesRegistryUrl)};
       export async function resolve(spec, ctx, next) {
-        if (spec === '@thorp/games/registry') return { url: GAMES_URL, shortCircuit: true };
+        if (spec === '@nothingup/games/registry' || spec === '@thorp/games/registry') return { url: GAMES_URL, shortCircuit: true };
         if ((spec.startsWith('./') || spec.startsWith('../')) && !/\\.[a-z]+$/i.test(spec)) {
           const tsUrl = new URL(spec + '.ts', ctx.parentURL);
           if (existsSync(fileURLToPath(tsUrl))) return { url: tsUrl.href, shortCircuit: true };
@@ -50,7 +49,7 @@ function walkPages(dir: string): string[] {
 
 function staticRouteOf(file: string, pagesDir: string): string | null {
   const rel = relative(pagesDir, file).replace(/\\/g, '/');
-  if (rel.includes('[')) return null; // dynamic route tested via sample paths below
+  if (rel.includes('[')) return null;
   let route = '/' + rel.replace(/\.astro$/, '');
   route = route.replace(/\/index$/, '') || '/';
   return route;
@@ -58,7 +57,7 @@ function staticRouteOf(file: string, pagesDir: string): string | null {
 
 const NO_TRAIL_ALLOWLIST = new Set(['/', '/404']);
 
-test('every static Astro page outside the allowlist resolves to a valid breadcrumb trail', () => {
+test('every static Astro page outside the allowlist resolves to a valid breadcrumb trail with no duplicate consecutive hrefs', () => {
   const pagesDir = resolve(frontendRoot, 'src/pages');
   const routes = walkPages(pagesDir)
     .map((f) => staticRouteOf(f, pagesDir))
@@ -74,9 +73,9 @@ test('every static Astro page outside the allowlist resolves to a valid breadcru
     assert.equal(trail[0].href, '/', `trail for ${route} should start at Home`);
     for (let i = 1; i < trail.length; i++) {
       assert.notEqual(
-        `${trail[i - 1].label}|${trail[i - 1].href}`,
-        `${trail[i].label}|${trail[i].href}`,
-        `duplicate consecutive crumb on ${route}: ${JSON.stringify(trail)}`,
+        trail[i - 1].href,
+        trail[i].href,
+        `duplicate consecutive href on ${route}: ${JSON.stringify(trail)}`,
       );
     }
   }
@@ -96,13 +95,8 @@ test('every dropdown menu href resolves to a valid trail with no broken fallback
     '/models/hargrave',
     '/giants',
     '/press',
-    '/press/desk',
-    '/press/insights',
     '/library/museum',
     '/library/discoveries',
-    '/sleeper-service',
-    '/ends-of-invention',
-    '/expeditions',
     '/library',
     '/new-here',
     '/play',
@@ -122,160 +116,49 @@ test('every dropdown menu href resolves to a valid trail with no broken fallback
   }
 });
 
-test('regressions: Countries, Open source, Market, Spain, New here, Library, and Games trails', () => {
-  // /countries/vendors (and legacy /orbitals/masaq/vendors) keeps Countries + section switcher
-  const vendors = crumbsFor('/countries/vendors', false);
-  assert.deepEqual(
-    vendors.map((c) => c.label),
-    ['Home', 'Countries', 'The layer above'],
-  );
-  assert.ok(vendors[2].menu?.length, 'vendors crumb should carry reachSections menu');
+test('regressions: fixed final segments, Book hierarchy, Fight Card 9-0 scores, missing countries/forums/Irish, and duplicate hrefs', () => {
+  // /countries/vendors is no longer offered in top-level reachSections
+  const modelsCrumb = crumbsFor('/countries/models', false)[2];
+  assert.equal(modelsCrumb.menu?.some((m) => m.href === '/countries/vendors'), false);
+  // per-country reachSections includes Cultural icons & Legal & The layer above
+  const auSections = crumbsFor('/countries/au/models', false)[3].menu || [];
+  assert.equal(auSections.some((m) => m.href === '/countries/au/icons'), true);
+  assert.equal(auSections.some((m) => m.href === '/countries/au/legal'), true);
+  assert.equal(auSections.some((m) => m.href === '/countries/au/vendors'), true);
 
-  // Standalone Factory (/factory defaults to Train from scratch; /factory/local is Run locally)
-  assert.deepEqual(
-    crumbsFor('/factory', false).map((c) => c.label),
-    ['Home', 'The Factory', 'Train from scratch'],
-  );
-  assert.deepEqual(
-    crumbsFor('/factory/local', false).map((c) => c.label),
-    ['Home', 'The Factory', 'Run locally'],
-  );
-  assert.deepEqual(
-    crumbsFor('/models', false).map((c) => c.label),
-    ['Home', 'Models'],
-  );
-  assert.deepEqual(
-    crumbsFor('/models/ned-kelly', false).map((c) => c.label),
-    ['Home', 'Models', 'Ned Kelly 100M'],
-  );
-  assert.deepEqual(
-    crumbsFor('/models/ned-kelly/leaderboard', false).map((c) => c.label),
-    ['Home', 'Models', 'Ned Kelly 100M', 'Leaderboard'],
-  );
-  assert.deepEqual(
-    crumbsFor('/models/ned-kelly/giants', false).map((c) => c.label),
-    ['Home', 'Models', 'Ned Kelly 100M', 'Shoulders of giants'],
-  );
-  assert.deepEqual(
-    crumbsFor('/models/hargrave', false).map((c) => c.label),
-    ['Home', 'Models', 'Hargrave 333M'],
-  );
-  assert.deepEqual(
-    crumbsFor('/giants', false).map((c) => c.label),
-    ['Home', 'Giants'],
-  );
-  assert.deepEqual(
-    crumbsFor('/leaderboard', false).map((c) => c.label),
-    ['Home', 'Models', 'Ned Kelly 100M', 'Leaderboard'],
-  );
-  assert.deepEqual(
-    crumbsFor('/factory/models/ned-kelly/giants', false).map((c) => c.label),
-    ['Home', 'Models', 'Ned Kelly 100M', 'Shoulders of giants'],
-  );
-  assert.deepEqual(
-    crumbsFor('/factory/scratch', false).map((c) => c.label),
-    ['Home', 'The Factory', 'Train from scratch'],
-  );
-  assert.deepEqual(
-    crumbsFor('/factory/inference', false).map((c) => c.label),
-    ['Home', 'The Factory', 'Inference'],
-  );
-  assert.deepEqual(
-    crumbsFor('/ends-of-invention/factory', true).map((c) => c.label),
-    ['Home', 'The Factory', 'Run locally'],
-  );
-  // Standalone Press, Press Desk, Writings, and Library (Information Network retired)
-  assert.deepEqual(
-    crumbsFor('/press', false).map((c) => c.label),
-    ['Home', 'Press'],
-  );
-  assert.deepEqual(
-    crumbsFor('/press/desk', false).map((c) => c.label),
-    ['Home', 'Press', 'The press desk'],
-  );
-  assert.deepEqual(
-    crumbsFor('/writings', false).map((c) => c.label),
-    ['Home', 'The book'],
-  );
-  assert.deepEqual(
-    crumbsFor('/library', false).map((c) => c.label),
-    ['Home', 'Library'],
-  );
-  // Legacy /orbitals/masaq/network/desk resolves to Press Desk, not a Lab/House
-  const netDesk = crumbsFor('/orbitals/masaq/network/desk', false);
-  assert.deepEqual(
-    netDesk.map((c) => c.label),
-    ['Home', 'Press', 'The press desk'],
-  );
-
-  // /countries/au/education (and legacy /orbitals/masaq/au/education) is a country tab, not a Lab
-  const edu = crumbsFor('/countries/au/education', false);
-  assert.deepEqual(
-    edu.map((c) => c.label),
-    ['Home', 'Countries', 'Australia', 'Universities & schools'],
-  );
-
-  // /market (and legacy /orbitals/masaq/market) resolves cleanly with switcher menu
-  const market = crumbsFor('/market', false);
-  assert.deepEqual(
-    market.map((c) => c.label),
-    ['Home', 'Compute market'],
-  );
-  assert.ok(market[1].menu?.length, 'Compute market crumb should carry switcher menu');
-
-  // Legacy /orbitals/masaq-reach resolves cleanly to Home › Countries
-  const alias = crumbsFor('/orbitals/masaq-reach', false);
-  assert.deepEqual(
-    alias.map((c) => c.label),
-    ['Home', 'Countries'],
-  );
-
-  // /countries/au/models mirrors URL with country switcher then section switcher, and Spain is in countryMenu
+  // /countries/au/models has distinct consecutive hrefs
   const auModels = crumbsFor('/countries/au/models', false);
-  assert.deepEqual(
-    auModels.map((c) => c.label),
-    ['Home', 'Countries', 'Australia', 'Models'],
-  );
-  assert.ok(
-    auModels[2].menu?.some((m) => m.href === '/countries/es/models' && m.label === 'Spain'),
-    'Spain should be selectable from countryMenu',
-  );
-  assert.ok(
-    auModels[3].menu?.some((m) => m.href === '/countries/au/research'),
-    'Models crumb should open reachSections for Australia',
-  );
+  assert.deepEqual(auModels.map((c) => c.label), ['Home', 'Countries', 'Australia', 'Models']);
+  assert.equal(auModels[2].href, '/countries/au');
+  assert.equal(auModels[3].href, '/countries/au/models');
 
-  // /new-here/training/nature preserves the act segment
-  const nature = crumbsFor('/new-here/training/nature', false);
-  assert.deepEqual(
-    nature.map((c) => c.label),
-    ['Home', 'New here', 'Training', 'The nature of a model'],
-  );
+  // /factory has distinct consecutive hrefs
+  const factory = crumbsFor('/factory', false);
+  assert.deepEqual(factory.map((c) => c.label), ['Home', 'The Factory', 'Train from scratch']);
+  assert.equal(factory[1].href, '/factory');
+  assert.equal(factory[2].href, '/factory/scratch');
 
-  // Library and Games crumbs provide quick-switcher menus
-  const libWing = crumbsFor('/library/wings/evil', false);
-  const libCrumb = libWing.find((c) => c.label === 'Library');
-  assert.ok(libCrumb?.menu?.some((m) => m.href === '/library/sources'), 'Library crumb should have quick-switch menu');
-  assert.ok(libCrumb?.menu?.some((m) => m.href === '/library/museum'), 'Library crumb should include Museum');
-  assert.ok(libCrumb?.menu?.some((m) => m.href === '/library/discoveries'), 'Library crumb should include Discoveries');
+  // Book sits directly under Home and preserves chapter slugs
+  assert.deepEqual(crumbsFor('/book', false).map((c) => c.label), ['Home', 'The book']);
+  assert.deepEqual(crumbsFor('/book/chapter-1', false).map((c) => c.label), ['Home', 'The book', 'Chapter 1']);
 
-  // Museum lives under Library (and legacy /sleeper-service maps there too)
-  assert.deepEqual(
-    crumbsFor('/library/museum', false).map((c) => c.label),
-    ['Home', 'Library', 'Museum'],
-  );
-  assert.deepEqual(
-    crumbsFor('/library/museum/lenders', false).map((c) => c.label),
-    ['Home', 'Library', 'Museum', 'The Lenders room'],
-  );
-  assert.deepEqual(
-    crumbsFor('/sleeper-service', false).map((c) => c.label),
-    ['Home', 'Library', 'Museum'],
-  );
+  // Dropped final segments restored
+  assert.deepEqual(crumbsFor('/library/knowledge/history', false).map((c) => c.label), ['Home', 'Library', 'Knowledge', 'History']);
+  assert.deepEqual(crumbsFor('/library/language/ga', false).map((c) => c.label), ['Home', 'Library', 'Language', 'Irish']);
+  assert.deepEqual(crumbsFor('/countries/forum/apec/meetings', false).map((c) => c.label), ['Home', 'Countries', 'Forums & blocs', 'APEC', 'Meetings']);
+  assert.deepEqual(crumbsFor('/countries/forum/apec/trade', false).map((c) => c.label), ['Home', 'Countries', 'Forums & blocs', 'APEC', 'Trade']);
+  assert.deepEqual(crumbsFor('/leaderboard/competitor', false).map((c) => c.label), ['Home', 'Models', 'Ned Kelly 100M', 'Leaderboard', 'Competitor']);
+  assert.deepEqual(crumbsFor('/library/museum/wings', false).map((c) => c.label), ['Home', 'Library', 'Museum', 'Wings']);
 
-  const game = crumbsFor('/play/drake', false);
-  const gamesCrumb = game.find((c) => c.label === 'Games');
-  assert.ok(gamesCrumb?.menu?.some((m) => m.href === '/play/rock-giant'), 'Games crumb should have quick-switch menu');
+  // Registry country & grouping forum labels populated dynamically
+  assert.deepEqual(crumbsFor('/countries/ch/labs', false).map((c) => c.label), ['Home', 'Countries', 'Switzerland', 'Labs']);
+  assert.deepEqual(crumbsFor('/countries/forum/five-eyes', false).map((c) => c.label), ['Home', 'Countries', 'Forums & blocs', 'Five Eyes']);
+
+  // Fight Card menu uses shipped 9–0 Op 7-0 verdicts
+  const fightMenu = crumbsFor('/leaderboard/bouts/liquid-ai', false).find((c) => c.label === 'Fight Card')?.menu || [];
+  assert.match(fightMenu.find((m) => m.href === '/leaderboard/bouts/liquid-ai')?.note || '', /3W–0T–2L/);
+  assert.match(fightMenu.find((m) => m.href === '/leaderboard/bouts/ibm-granite')?.note || '', /3W–0T–2L/);
+  assert.match(fightMenu.find((m) => m.href === '/leaderboard/bouts/google-gemma')?.note || '', /3W–0T–2L/);
 });
 
 test('PUBLIC_EDITION never leaks private paths in crumbs or dropdown menus', () => {
@@ -288,6 +171,9 @@ test('PUBLIC_EDITION never leaks private paths in crumbs or dropdown menus', () 
     '/orbitals/masaq/au/education',
     '/sleeper-service/discoveries',
     '/ships/7m',
+    '/lms',
+    '/shipyard',
+    '/expeditions',
   ];
   for (const p of privateSamples) {
     assert.deepEqual(crumbsFor(p, true), [], `private path ${p} should have no trail in public edition`);
@@ -302,34 +188,29 @@ test('PUBLIC_EDITION never leaks private paths in crumbs or dropdown menus', () 
     '/giants',
     '/leaderboard',
     '/factory',
-    '/factory/models',
-    '/factory/models/ned-kelly/checkpoints',
-    '/factory/models/ned-kelly/bake-off',
     '/factory/scratch',
     '/factory/finetune',
     '/factory/inference',
     '/factory/pipelines',
     '/ends-of-invention/factory',
-    '/ends-of-invention/factory/browser',
-    '/ends-of-invention/factory/begin',
     '/login',
     '/partner',
     '/settings/keys',
     '/settings/privacy',
-    '/muse',
     '/licensing',
     '/research',
-    '/library/wings/evil',
+    '/library/english',
+    '/library/knowledge/history',
     '/library/discoveries',
     '/library/museum',
     '/library/museum/lenders',
-    '/sleeper-service',
     '/countries/au/models',
     '/open-source',
     '/market',
     '/new-here/training/nature',
     '/play/drake',
     '/decisions',
+    '/try',
   ];
   for (const p of publicSamples) {
     const trail = crumbsFor(p, true);

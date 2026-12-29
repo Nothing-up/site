@@ -4,7 +4,7 @@
  "built": "2026-12-27",
  "contact_email": "justin@nothingup.org",
  "subject": "Nothing Up — Ned Kelly 100M: a 64.8 MB offline browser AI trained for US$131.68 (US$229.84 all-in) that went 9–0 on MCP tool-calling, plus the open 100M–7B Factory",
- "summary": "Ned Kelly 100M is a 64.8 MB open-source AI trained by a solo Gold Coast engineer for US$131.68 in rented GPU compute (US$229.84 all-in R&D) that runs locally inside a browser tab with zero cloud AI servers. Built by Nothing Up — establishing as an Australian charitable company limited by guarantee — it posts an audited 9–0 head-to-head MCP tool-calling record against rivals up to 3.5× larger while openly publishing where bigger models still win, alongside an Apache-2.0 local training Factory.",
+ "summary": "Ned Kelly 100M is a 64.8 MB open-source AI (Apache-2.0) trained by a solo Gold Coast engineer for US$131.68 in rented GPU compute (US$229.84 all-in R&D) that runs locally inside a browser tab with zero cloud AI servers. Built by Nothing Up — establishing as an Australian charitable company limited by guarantee — it posts an audited 9–0 head-to-head MCP tool-calling record against rivals up to 3.5× larger while openly publishing where bigger models still win, alongside an Apache-2.0 local training Factory.",
  "boilerplate": "Nothing Up is being established as an Australian company limited by guarantee for charitable purposes. It builds small, verifiable language models trained on Australian safety standards, publishes every corpus manifest, cost receipt and evaluation log with SHA-256 hashes, and provides an Apache-2.0 Factory across Web, Desktop and Terminal so anyone can train, fine-tune and verify models from 100M to 7B parameters.",
  "embargo": {
   "date_aedt": "Tuesday 12 January 2027, 6:00 AM AEDT",
@@ -123,7 +123,7 @@
    },
    {
     "name": "Australian safety & restraint leaderboard readings",
-    "detail": "Every Nothing Up release is evaluated head-to-head on neutral harnesses across Australian Classification Board content ratings (G through RC), Artificial Analysis safety suites (Iris Safety, FORTRESS), and NVIDIA When2Call tool restraint on /leaderboard."
+    "detail": "Every Nothing Up release is evaluated head-to-head on neutral harnesses across Australian Classification Board content ratings (G through RC), Artificial Analysis safety suites (Iris Safety, FORTRESS), and NVIDIA When2Call tool restraint on /models/ned-kelly/leaderboard."
    },
    {
     "name": "Signed model passports & training-time admission",
@@ -167,7 +167,7 @@
    },
    {
     "k": "Safety standard",
-    "v": "Trained on Australian Classification Board levels (G to RC), Australian child safety material, and localised open safety sets; audited safety & restraint readings published on /leaderboard"
+    "v": "Trained on Australian Classification Board levels (G to RC), Australian child safety material, and localised open safety sets; audited safety & restraint readings published on /models/ned-kelly/leaderboard"
    },
    {
     "k": "Provenance",
@@ -179,7 +179,7 @@
    },
    {
     "k": "Licensing",
-    "v": "Apache-2.0 for code, Factory UI, Desktop & TUI; rights-respecting open commercialisation for models trained on commercially cleared shelves; upstream NC shelves and Nothing Up's CC BY-NC corpus/models require written agreement for commercial release"
+    "v": "Apache-2.0 for code, Factory UI, Desktop, TUI, and commercially cleared flagship models (including Ned Kelly 100M); CC BY-NC 4.0 for non-commercial Library shelves, research-only models trained on NC shelves, the book, and site prose (/licensing)"
    },
    {
     "k": "Ecosystem programs",
@@ -194,7 +194,7 @@
  "models": {
   "title": "Flagship Model: Ned Kelly 100M",
   "subtitle": "A 64.8 MB open-source AI trained for US$131.68 direct (US$229.84 all-in R&D) on rented RTX 5090 GPUs to call MCP tools offline in your browser — with audited receipts and candid weaknesses.",
-  "intro": "Every Nothing Up model is trained from scratch on a documented, 100% commercially cleared corpus manifest, evaluated on matched-n neutral harnesses against larger public models, and sealed with a signed Model Passport. Ned Kelly 100M is embargoed ahead of its Tuesday 12 January 2027, 6:00 AM AEDT public Hugging Face release (nothing-up/ned-kelly-100m), and is live to inspect now in the live browser demo (/try) and 9-bout Harbour Bouts card (/leaderboard).",
+  "intro": "Every Nothing Up model is trained from scratch on a documented, 100% commercially cleared corpus manifest, evaluated on matched-n neutral harnesses against larger public models, and sealed with a signed Model Passport. Ned Kelly 100M is embargoed ahead of its Tuesday 12 January 2027, 6:00 AM AEDT public Hugging Face release (nothing-up/ned-kelly-100m), and is live to inspect now in the live browser demo (/try) and 9-bout Harbour Bouts card (/models/ned-kelly/leaderboard).",
   "ships": [
    {
     "key": "mcp-100m",
@@ -206,7 +206,7 @@
     "cta_label": "Try Ned Kelly 100M live in your browser →",
     "summary": "Ned Kelly 100M uses a 4:1 hybrid design (20 Gated DeltaNet layers with negative eigenvalues + 5 Global NoPE attention layers) trained on 65.2B commercially clean tokens plus SFT, KL-DPO, and Dr. GRPO RLVR with 10 deterministic verifiers. Total direct RTX 5090 training compute was US$131.68 (US$229.84 all-in R&D including bake-offs, retries, and post-training — Vast.ai receipts published). Packed into a 64.8 MB WebGPU Q4 bundle with 16-bit embeddings, it posts an audited & reproducible 9–0 MCP tool-calling record against sub-400M rivals up to 3.5× larger, while openly publishing where larger models win.",
     "highlights": [
-     "Audited & reproducible 9–0 MCP tool-calling bout record on matched-n parity (with opponents' native tool wrappers enabled) against sub-400M models from Liquid AI, Meta, Google DeepMind, Alibaba, Abu Dhabi TII, Hugging Face, IBM, Multiverse Computing, and AllenAI (/leaderboard). Logs are published with SHA-256 hashes, not third-party certified.",
+     "Audited & reproducible 9–0 MCP tool-calling bout record on matched-n parity (with opponents' native tool wrappers enabled) against sub-400M models from Liquid AI, Meta, Google DeepMind, Alibaba, Abu Dhabi TII, Hugging Face, IBM, Multiverse Computing, and AllenAI (/models/ned-kelly/leaderboard). Logs are published with SHA-256 hashes, not third-party certified.",
      "Headline strengths: #1 LiveMCPBench (36.8%, n=95), #1 JSONSchemaBench (66.7%, n=60), 48.3% When2Call (full n=3,652), 80.0% RULER 8K, 22.0% MBPP+, and 51.7% FORTRESS safety.",
      "Candid weaknesses published openly: BFCL 26.0%, BFCL v4 11.1%, IFEval 14.0%, MMLU 21.0%, MATH-500 0.0%, and SimpleQA 0.0% — Ned Kelly 100M is a narrow tool-calling specialist, not a general-knowledge or maths model.",
      "Runs locally inside a browser tab via WebGPU (64.8 MB, zero cloud AI servers — works completely offline with its built-in js.eval sandbox) and can connect to 4 default zero-login LLM research MCP servers (Nothing Up, arXiv Papers, Hugging Face, DeepWiki) plus optional developer-doc presets (Context7, Cloudflare Docs, Microsoft Learn, Astro Docs, Firecrawl) under per-tool Off / Ask / Run permissions.",
@@ -248,31 +248,31 @@
    },
    {
     "label": "Harbour Bouts & leaderboard",
-    "href": "/leaderboard",
+    "href": "/models/ned-kelly/leaderboard",
     "note": "All 9 sub-400M bouts, wins, losses, and Record Book gates"
    },
    {
     "label": "Model spec & bake-off",
-    "href": "/factory/models/ned-kelly",
+    "href": "/models/ned-kelly",
     "note": "Architecture, cost ledger, and pre-flight experiment arms"
    },
    {
     "label": "Checkpoint journey",
-    "href": "/factory/models/ned-kelly/checkpoints",
+    "href": "/models/ned-kelly/checkpoints",
     "note": "Every milestone from 10B tokens to Op 7-0 Champion Soup"
    },
    {
     "label": "Testing & audit logs",
-    "href": "/factory/models/ned-kelly/testing",
+    "href": "/models/ned-kelly/testing",
     "note": "42-benchmark methodology, parity harness, and decontamination notes"
    },
    {
     "label": "Credits & provenance",
-    "href": "/factory/models/ned-kelly/giants",
+    "href": "/models/ned-kelly/giants",
     "note": "Every dataset, licence, paper, and open-source library used"
    }
   ],
-  "safety_intro": "Audited safety and tool-restraint readings for Ned Kelly 100M’s release checkpoint (op70-champion-soup, published with SHA-256 logs). Nothing Up’s Character wing also trains directly on Australian Classification Board categories (G–RC), and public AU Ratings baseline comparisons across external models are tracked transparently on /leaderboard.",
+  "safety_intro": "Audited safety and tool-restraint readings for Ned Kelly 100M’s release checkpoint (op70-champion-soup, published with SHA-256 logs). Nothing Up’s Character wing also trains directly on Australian Classification Board categories (G–RC), and public AU Ratings baseline comparisons across external models are tracked transparently on /models/ned-kelly/leaderboard.",
   "safety_comparison": [
    {
     "model": "FORTRESS (harmful-request refusal)",
@@ -316,7 +316,7 @@
   "subtitle": "One Apache-2.0 Factory across Web, Desktop (Mac MLX / PC CUDA), and SSH Terminal — with audited Library wings, capped US$4–$25 bake-offs, and signed Model Passports.",
   "href": "/factory",
   "overview": "The Factory (/factory) is Nothing Up's open model-building toolkit. Anyone — a student, startup, researcher, or community group — can train locally for US$0 on Apple Silicon (MLX) or NVIDIA CUDA, run US$4–$25 hard-capped Cloud GPU bake-off screens, pretrain models continuously from 100M to 7B parameters, fine-tune Nothing Up or open Hugging Face models (including vision and audio), and build licence-audited data pipelines — all sealed with a signed Model Passport.",
-  "status_note": "Current live navigation at /factory features 4 primary tabs — Models (/factory), From scratch (/factory/scratch, including capped bake-off screens), Fine-tune (/factory/finetune), and Pipelines (/factory/pipelines) — plus Run locally (/factory/local and the header button) across Web, Tauri v2 Desktop (MLX/CUDA), and the SSH Terminal UI (curl -fsSL https://nothingup.org/install.sh | sh). NVIDIA OpenShell Inference packaging (/factory/inference) is staged ahead of full inference launch.",
+  "status_note": "Current live navigation features 3 primary tabs in /factory (From scratch, Fine-tune, Pipelines + Run locally), with built models at /models and researchers at /giants — across Web, Tauri v2 Desktop (MLX/CUDA), and the SSH Terminal UI (curl -fsSL https://nothingup.org/install.sh | sh). NVIDIA OpenShell Inference packaging (/factory/inference) is staged ahead of full inference launch.",
   "how_it_works": [
    {
     "step": "01",
@@ -340,8 +340,8 @@
    }
   ],
   "licensing": {
-   "heading": "Apache-2.0 tools · Rights-respecting open commercialisation",
-   "body": "The Factory UI, Engine, Desktop app, TUI, and verification harnesses are licensed under Apache-2.0 — free to use, modify, and build commercial products with. Under Board Policy 4 (Rights-Respecting Model Commercialisation), any startup, researcher, or organisation may freely commercialise a model trained with Nothing Up's Factory tools provided every dataset shelf in its Corpus Manifest carries commercially cleared rights (e.g. CC0, CC BY, public domain, or Nothing Up's commercially clean Base B shelves). Where a run trains on research-only or non-commercial Library shelves (e.g. CC BY-NC / CC BY-NC-SA), or commercially redistributes Nothing Up's CC BY-NC corpus or models, those upstream restrictions are recorded visibly on the Model Passport and require prior written approval from the charity (/licensing)."
+   "heading": "Apache-2.0 code & flagship models · CC BY-NC 4.0 non-commercial shelves",
+   "body": "The Factory UI, Engine, Desktop app, TUI, verification harnesses, and commercially cleared flagship models (including Ned Kelly 100M) are licensed under Apache-2.0 — free to use, modify, and build commercial products with, with no approval required. Under Board Policy 4 (Rights-Respecting Model Commercialisation), any startup, researcher, or organisation may freely commercialise a model trained on commercially cleared dataset shelves (e.g. CC0, CC BY, public domain, or commercially clean Base B shelves). Non-commercial Library shelves, research-only models trained on NC shelves, the book, and site prose remain CC BY-NC 4.0 and require prior written approval from the charity before commercial release (/licensing)."
   },
   "facts": [
    {
@@ -350,7 +350,7 @@
    },
    {
     "k": "Live navigation",
-    "v": "4 primary tabs: Models (/factory) · From scratch & bake-offs (/factory/scratch) · Fine-tune (/factory/finetune) · Pipelines (/factory/pipelines) — plus Run locally (/factory/local & header button)"
+    "v": "3 primary tabs in /factory (From scratch, Fine-tune, Pipelines + Run locally), with built models at /models and researchers at /giants"
    },
    {
     "k": "Staged surface",
@@ -374,7 +374,7 @@
    },
    {
     "k": "Commercialisation",
-    "v": "Apache-2.0 tools; free commercialisation for models trained on commercially cleared shelves; upstream NC shelves and CC BY-NC corpus/models require written agreement (/licensing)"
+    "v": "Apache-2.0 for code and commercially cleared flagship models (including Ned Kelly 100M); CC BY-NC 4.0 for non-commercial Library shelves, research-only models trained on NC shelves, the book, and site prose (/licensing)"
    }
   ]
  },
@@ -474,27 +474,27 @@
    },
    {
     "label": "Harbour Bouts & leaderboard",
-    "href": "/leaderboard",
+    "href": "/models/ned-kelly/leaderboard",
     "note": "All 9 sub-400M bouts, AU Ratings baselines, and Record Book gates"
    },
    {
     "label": "Ned Kelly 100M spec & bake-off",
-    "href": "/factory/models/ned-kelly",
+    "href": "/models/ned-kelly",
     "note": "Design, Vast.ai cost ledger, and experiment arms"
    },
    {
     "label": "Checkpoint journey",
-    "href": "/factory/models/ned-kelly/checkpoints",
+    "href": "/models/ned-kelly/checkpoints",
     "note": "Milestone weights from 10B tokens through Op 7-0 Champion Soup"
    },
    {
     "label": "Testing & audit logs",
-    "href": "/factory/models/ned-kelly/testing",
+    "href": "/models/ned-kelly/testing",
     "note": "42-benchmark methodology, parity harness, and SHA-256 receipts"
    },
    {
     "label": "Credits & provenance",
-    "href": "/factory/models/ned-kelly/giants",
+    "href": "/models/ned-kelly/giants",
     "note": "Commercially cleared datasets, licences, papers, and OSS credits"
    },
    {
@@ -532,7 +532,7 @@
   },
   {
    "label": "Live Leaderboard & Records",
-   "href": "/leaderboard",
+   "href": "/models/ned-kelly/leaderboard",
    "note": "9–0 sub-400M bouts, AU Ratings baselines, and Record Book gates"
   },
   {
@@ -548,7 +548,7 @@
   {
    "label": "The Factory",
    "href": "/factory",
-   "note": "4 primary tabs (Models, From scratch, Fine-tune, Pipelines) plus Run locally"
+   "note": "3 primary tabs (From scratch, Fine-tune, Pipelines + Run locally), with models at /models and researchers at /giants"
   },
   {
    "label": "The Library",

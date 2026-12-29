@@ -21,6 +21,12 @@ function ChatConsoleShell() {
     setHydrated(true);
   }, []);
 
+  // Boot the page agent lazily on first chat activation (pill click, ⌘J, thorp:chat, or thorp:ask).
+  useEffect(() => {
+    if (!activated) return;
+    void import('@/lib/consoleAgent').then((m) => m.pageAgent());
+  }, [activated]);
+
   // Intercept `mod+j` only while still unloaded; once mounted, ChatConsoleInner owns the shortcut.
   useShortcut(
     activated ? null : 'mod+j',

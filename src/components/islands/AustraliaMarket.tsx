@@ -30,7 +30,7 @@ const AU_REGULATED_MIX = [
 ];
 
 const AU_BUILDERS = [
-  { name: 'Nothing Up', domain: 'Open 7M–70M+ · Gold Coast', open: true },
+  { name: 'Nothing Up', domain: 'Open 100M–7B · Gold Coast', open: true },
   { name: 'Maincode', domain: 'Maincoder-1B · Melbourne', open: true },
   { name: 'Harrison.ai', domain: 'Annalise · Health', open: false },
   { name: 'Canva', domain: 'Magic Studio · Design', open: false },

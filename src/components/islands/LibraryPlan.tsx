@@ -361,7 +361,7 @@ function LibraryPlan() {
         {p.wings.map((w) => {
           const bands = r ? fourBandShares(r.by_wing[w.key]?.by_context?.all) : null;
           return (
-            <a key={w.key} className="lp-card bay field" href={`/library/wings/${w.key}${linkQs}`} role="listitem">
+            <a key={w.key} className="lp-card bay field" href={`/library/${w.key}${linkQs}`} role="listitem">
               <h3 className="inscribed">{w.name} <span aria-hidden="true">→</span></h3>
               <p>{w.aim}</p>
               {w.rooms?.length ? <p className="lp-cardrooms">{w.rooms.map((rm) => rm.name).join(' · ')}</p> : null}

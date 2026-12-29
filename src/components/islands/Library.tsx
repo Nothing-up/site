@@ -311,7 +311,7 @@ function Books({ browse, digest, library, branchKey, langCode, go, digestGaveUp 
       {PUBLIC_EDITION && !branchKey ? (
         // the curated shelves before the working lists (2 December, the UI audit's second round: a visitor met
         // `lists/britannica-11.csv` and "Drafts 9" first). Justin's rule stands: the wings are the first tab.
-        <a className="libwingslead bay pad" href="/library/wings">
+        <a className="libwingslead bay pad" href="/library#lib-wings">
           <b>Start with the wings</b>
           <span>the Library’s curated shelves: five wings and their rooms, and what each ship reads from them</span>
           <span aria-hidden="true">→</span>
@@ -725,7 +725,7 @@ function ShelfDetail({ x }: { x: Shelf }) {
         <div className="shelfuses">
           {uses.map((u) => (
             <span key={u.run + u.role} className={`use${u.status === 'queued' ? ' queued' : ''}`}>
-              {u.status === 'queued' ? u.run : <a href={`/ships/${encodeURIComponent(u.run)}`}>{u.run}</a>} <i>{u.role}</i>{u.status === 'queued' ? <i> queued</i> : null}
+              {u.status === 'queued' ? u.run : <a href="/models">{u.run}</a>} <i>{u.role}</i>{u.status === 'queued' ? <i> queued</i> : null}
             </span>
           ))}
         </div>
@@ -801,7 +801,7 @@ function Branches({ br, onOpen }: { br: LibraryDigest; sizes: Set<string>; setSi
       <LanguageCards br={br} onOpen={onOpen} />
 
       <div className="k mt" id="lib-wings">Wings <span className="s">what the ships read is drawn from five wings: English, Knowledge, Skills, Conversation and Character, each a set of rooms and collections</span></div>
-      <div className="s mt"><a className="selchip" href="/library/wings">Open the Library Wings →</a></div>
+      <div className="s mt"><a className="selchip" href="/library/english">Open the English Wing →</a></div>
       {/* one total and its unit (9 December, the audit's item 4): the counts on this tab and on Sources are documents and
           words held; the wings count tokens a ship reads, each pass counted, so the two are not shares of each other */}
       <div className="s mt">

@@ -5,14 +5,8 @@
  */
 
 import {
-  NothingUpGDNCPU,
-  createNothingUpGDNRuntime,
-  type GDNBundleManifest,
-} from '@nothingup/factory-ui/lib/runtime/gdn/gdn_runtime';
-import {
   NothingUpGDNF16CPU,
   createNothingUpGDNF16Runtime,
-  manifestUsesF16Scales,
   type GDNBundleManifestExt,
   type GDNStateSnapshot,
 } from './gdnF16Runtime';
@@ -108,7 +102,7 @@ export interface FlagshipRuntime {
 export interface FlagshipBundle {
   manifest: GDNBundleManifestExt;
   tok: ByteBpe;
-  cpu: NothingUpGDNCPU | NothingUpGDNF16CPU;
+  cpu: NothingUpGDNF16CPU;
   runtime?: FlagshipRuntime;
   backend?: 'webgpu' | 'cpu';
 }
@@ -267,17 +261,13 @@ export async function initFlagshipFromRaw(
 ): Promise<FlagshipBundle> {
   const baseKey = normalizeBundleCacheKey(bundle);
   opts?.onProgress?.({ phase: 'init', loaded: 0, total: 1 });
-  const useF16 = manifestUsesF16Scales(raw.manifest);
-  const cpu: NothingUpGDNCPU | NothingUpGDNF16CPU = useF16
-    ? new NothingUpGDNF16CPU(raw.manifest, raw.buffer)
-    : new NothingUpGDNCPU(raw.manifest as GDNBundleManifest, raw.buffer);
+  // gdnF16Runtime supports both f32 and f16 scale dtypes in a single shader & loader.
+  const cpu = new NothingUpGDNF16CPU(raw.manifest, raw.buffer);
   let runtime: FlagshipRuntime | undefined;
   let backend: 'webgpu' | 'cpu' = 'cpu';
   if (opts?.preferWebGPU ?? true) {
     try {
-      const rt = useF16
-        ? await createNothingUpGDNF16Runtime(raw.manifest, raw.buffer, { preferWebGPU: true })
-        : await createNothingUpGDNRuntime(raw.manifest as GDNBundleManifest, raw.buffer, { preferWebGPU: true });
+      const rt = await createNothingUpGDNF16Runtime(raw.manifest, raw.buffer, { preferWebGPU: true });
       if (rt.backend === 'webgpu') {
         runtime = rt as unknown as FlagshipRuntime;
         backend = 'webgpu';
@@ -291,14 +281,9 @@ export async function initFlagshipFromRaw(
   const cpuFallback: FlagshipRuntime = {
     backend: 'cpu',
     reset: () => cpu.reset(),
-    step: (tokenId: number, stepOpts?: FlagshipStepOptions) =>
-      (cpu.step as (t: number, o?: FlagshipStepOptions) => Float32Array)(tokenId, stepOpts),
-    ...(cpu instanceof NothingUpGDNF16CPU
-      ? {
-          snapshot: () => cpu.snapshot(),
-          restore: (snap: GDNStateSnapshot) => cpu.restore(snap),
-        }
-      : {}),
+    step: (tokenId: number, stepOpts?: FlagshipStepOptions) => cpu.step(tokenId, stepOpts),
+    snapshot: () => cpu.snapshot(),
+    restore: (snap: GDNStateSnapshot) => cpu.restore(snap),
   };
   const fb: FlagshipBundle = {
     manifest: raw.manifest,

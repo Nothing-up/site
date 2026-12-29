@@ -68,7 +68,7 @@ export default function LibraryReadingNow() {
                     const top = [...w.collections].map((c) => ({ c, n: readOf(c.by_size?.[at]) })).filter((t) => t.n > 0).sort((a, b) => b.n - a.n).slice(0, 3);
                     return (
                       <tr key={w.key}>
-                        <td><a href={`/library/wings/${w.key}?ship=${encodeURIComponent(at)}`}><b>{w.name}</b></a>{w.aim ? <div className="s">{w.aim.split(':')[0]}</div> : null}</td>
+                        <td><a href={`/library/${w.key}?ship=${encodeURIComponent(at)}`}><b>{w.name}</b></a>{w.aim ? <div className="s">{w.aim.split(':')[0]}</div> : null}</td>
                         <td data-sort={x.tokens_read}>{tok(x.tokens_read)}</td>
                         <td data-sort={x.share ?? 0}>{pct(x.share)}{x.target != null ? <div className="s">aim {pct(x.target)}</div> : null}</td>
                         <td data-sort={ww.total ? ww.australia / ww.total : 0}>{ww.total ? pct(ww.australia / ww.total) : '—'}</td>
@@ -79,7 +79,7 @@ export default function LibraryReadingNow() {
                 </tbody>
               </table>
             </div>
-            <div className="s mt"><a className="selchip" href={`/library/wings?ship=${encodeURIComponent(at)}`}>Every wing, room and collection the {at} reads →</a></div>
+            <div className="s mt"><a className="selchip" href={`/library/english?ship=${encodeURIComponent(at)}`}>Every wing, room and collection the {at} reads →</a></div>
           </>
         )}
     </section>

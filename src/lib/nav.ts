@@ -3,7 +3,7 @@
 // static pages read this file, so a section's tabs cannot drift from page to page (UI.md,
 // "Navigation"). Pure logic only: no DOM, no React.
 
-export type MainKey = 'places' | 'models' | 'factory' | 'giants' | 'library' | 'countries' | 'book' | 'leaderboard' | 'newhere' | 'culture' | 'expeditions';
+export type MainKey = 'places' | 'models' | 'factory' | 'giants' | 'library' | 'countries' | 'book';
 
 export interface MainTab {
   key: MainKey;
@@ -23,12 +23,6 @@ export interface TabItem {
   title?: string;
   hidden?: boolean;
   data?: Record<string, string>;
-}
-
-export interface SectionNav {
-  key: MainKey;
-  label: string;
-  items: TabItem[];
 }
 
 // The ways in (2 December, the UI audit's fix 4: with only Home and Leaderboard, Home stayed lit on every page and
@@ -104,28 +98,5 @@ export function mainTabFor(path: string): MainKey {
   const p = navPath(path);
   // the same rule as the header's script (Layout.astro): the first tab that claims the address, else Home
   return MAIN_TABS.find((t) => t.match.some((m) => at(p, m)))?.key ?? 'places';
-}
-
-const placesSection = (p: string): SectionNav => {
-  return {
-    key: 'countries',
-    label: 'Countries',
-    items: [
-      { key: 'countries', label: 'Countries', href: '/countries', active: true },
-    ],
-  };
-};
-
-/** The tabs a page shows under the header, or null when the section is one page (Leaderboard,
- *  Library) and has nothing to switch between. The same function serves the islands and the static
- *  pages, so a page cannot forget its section's row. The Liberty Machine and the Expeditions return
- *  null: their crumb's menu is the navigation (12 November). */
-export function sectionNavFor(path: string): SectionNav | null {
-  const p = navPath(path);
-  if (p === '/') return null;  // the home is the three cards; it has no section row
-  if (at(p, '/shipyard') || at(p, '/countries') || at(p, '/open-source') || at(p, '/market') || at(p, '/orbitals') || at(p, '/harbours') || at(p, '/harbors') || at(p, '/ships')
-    || at(p, '/sizes') || at(p, '/classes') || at(p, '/rung') || at(p, '/foreign') || at(p, '/labs')) return placesSection(p);
-  if (at(p, '/expeditions') || at(p, '/voyages')) return null;
-  return null;
 }
 

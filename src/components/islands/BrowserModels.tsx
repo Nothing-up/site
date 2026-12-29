@@ -187,7 +187,7 @@ export default function BrowserModels() {
       <p className="s">
         The trigger is your yes: a page in another language is written from the site’s own translations at once, and
         when some of it is still in English the pill at the bottom left offers PLaMo for the rest. Picking another
-        language reuses the same weights; picking English frees them. Nothing is sent to Thorp’s server.
+        language reuses the same weights; picking English frees them. Nothing is sent to Nothing Up’s server.
       </p>
     </section>
   );

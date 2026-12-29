@@ -106,7 +106,7 @@ function RegulatedMarket() {
           <thead>
             <tr>
               <th>#</th>
-              <th>Faction</th>
+              <th>Country</th>
               <th className="num">Spend<br /><span>US$bn</span></th>
               <th className="num">Share<br /><span>%</span></th>
               <th className="num">Adoption</th>

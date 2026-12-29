@@ -4,5 +4,6 @@ import Layout from '../../../layouts/Layout.astro';
 import Lab from '../../../components/islands/Lab';
 ---
 <Layout carved>
+  <meta name="robots" content="noindex, follow" slot="head" />
   <main id="main-content"><Lab client:load /></main>
 </Layout>

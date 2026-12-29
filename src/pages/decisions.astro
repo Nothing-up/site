@@ -5,7 +5,6 @@
 // Machine's S5 band points here from each policy's statement.
 import Layout from '../layouts/Layout.astro';
 import Decisions from '../components/islands/Decisions';
-import { PUBLIC_EDITION } from '../lib/edition';
 ---
 
 <Layout>
@@ -16,7 +15,6 @@ import { PUBLIC_EDITION } from '../lib/edition';
       there is one, Justin's words. The book is <b>S5 Postgres</b> — one row a decision in <code>s5.decisions</code>,
       written by <code>thorp decisions add</code> — and each decision may name the policy it backs, so a rule on the
       Liberty Machine can be read with the decision behind it rather than taken on trust.
-      {PUBLIC_EDITION ? '' : ' The record was one markdown file until 18 November; it is not a file any more, and there is no exporter back to one.'}
     </p>
     <Decisions client:load />
   </main>

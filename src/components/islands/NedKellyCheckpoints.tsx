@@ -1,5 +1,5 @@
-// Interactive "Checkpoints Visual Journey" for Ned Kelly 100M (/factory/models/ned-kelly/checkpoints).
-// Shows how every architectural choice, bug fix, and content-mix shift moved scores across all Charter v11
+// Interactive "Checkpoints Visual Journey" for Ned Kelly 100M (/models/ned-kelly/checkpoints).
+// Shows how every architectural choice, bug fix, and content-mix shift moved scores across all Charter v12–v20
 // milestones, with Hugging Face Git branch resume snippets (embargoed until 12 Jan 2027) and a checkpoint diff tool.
 
 import React, { useEffect, useMemo, useState } from 'react';
@@ -253,7 +253,7 @@ const LENS_CONFIG: Record<
   pretrain_bpb: {
     label: '988-Exam Error (BPB ↓)',
     title: 'Held-out 988-document compression from 10.0B Stage 1 through Stage 7 RLVR v6',
-    note: 'Lower is better · text BPB fell 0.8913 → 0.8486 (Stage 4a BF16) with a clean +0.016 INT4 QAT step at 65.0B. Stop #16 (Op 7–0 Soup) was certified on the 42-benchmark external board and omits 988-exam BPB.',
+    note: 'Lower is better · text BPB fell 0.8913 → 0.8486 (Stage 4a BF16) with a clean +0.016 INT4 QAT step at 65.0B. Stop #16 (Op 7–0 Soup) was audited on the 42-benchmark external board and omits 988-exam BPB.',
     yMin: 0,
     yMax: 1.0,
     yFormat: (v) => v.toFixed(2),

@@ -50,8 +50,8 @@ describe('LaunchCaptureBar & Home launch hero', () => {
     try {
       render(<Home />);
       const tryLink = screen.getByRole('link', { name: /Try Ned Kelly Live/i });
-      expect(tryLink.getAttribute('href')).toBe('/chat');
-      expect(screen.getByRole('link', { name: /9–0 Fight Card & Receipts/i }).getAttribute('href')).toBe('/leaderboard');
+      expect(tryLink.getAttribute('href')).toBe('/try');
+      expect(screen.getByRole('link', { name: /9–0 Fight Card & Receipts/i }).getAttribute('href')).toBe('/models/ned-kelly/leaderboard');
 
       fireEvent.click(tryLink);
       expect(received).toHaveLength(1);

@@ -111,7 +111,7 @@ function migrate(): Thread[] {
         kind: (c.kind as 'thorp' | 'foreign') || 'foreign',
         model: (c.model as string | null) ?? null,
         shipKey: (c.shipKey as string) || '',
-        href: String(c.href || '/chat'),
+        href: String(c.href || '/try'),
         title: autoTitle(messages),
         saved: true,
         createdAt: now - (old.length - i) * 1000,

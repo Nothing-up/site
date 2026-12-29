@@ -28,7 +28,7 @@
   margin-bottom: 10px;
 }
 .e100-sep {
-  color: #6b5628;
+  color: var(--sand-dim);
 }
 .e100-h1 {
   font-family: 'EB Garamond Variable', Georgia, serif;
@@ -63,7 +63,7 @@
   font-size: 11px;
   letter-spacing: 0.095em;
   text-transform: uppercase;
-  color: #8b7a5e;
+  color: var(--sand-dim);
 }
 .e100-proto-pill .v {
   font-size: 12.5px;
@@ -177,7 +177,7 @@
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.055em;
-  color: #8b7a5e;
+  color: var(--sand-dim);
 }
 .e100-arm-specs dd {
   margin: 2px 0 0;
@@ -287,7 +287,7 @@
 }
 .e100-bar-sub {
   font-size: 11px;
-  color: #8b7a5e;
+  color: var(--sand-dim);
 }
 .e100-bars {
   display: flex;
@@ -317,7 +317,7 @@
 }
 .e100-bar-pending {
   font-size: 11px;
-  color: #8b7a5e;
+  color: var(--sand-dim);
   line-height: 11px;
   padding-left: 6px;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -369,7 +369,7 @@
 }
 .e100-row-note {
   font-size: 11px;
-  color: #8b7a5e;
+  color: var(--sand-dim);
   margin-top: 2px;
 }
 .e100-best {

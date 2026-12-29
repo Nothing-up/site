@@ -96,14 +96,20 @@ function GiantsDirectoryInner() {
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    const onPop = () => {
+    const syncFromUrl = () => {
       const next = parseUrlParams();
       setModelFilter(next.model);
       setActiveId(next.giant);
       setView(next.view);
     };
-    window.addEventListener('popstate', onPop);
-    return () => window.removeEventListener('popstate', onPop);
+    window.addEventListener('popstate', syncFromUrl);
+    window.addEventListener('thorp:navigate', syncFromUrl);
+    document.addEventListener('astro:page-load', syncFromUrl);
+    return () => {
+      window.removeEventListener('popstate', syncFromUrl);
+      window.removeEventListener('thorp:navigate', syncFromUrl);
+      document.removeEventListener('astro:page-load', syncFromUrl);
+    };
   }, []);
 
   const visible = useMemo(

@@ -2,15 +2,15 @@
   "class": {
     "name": "Nothing Up",
     "title": "The MCP Tool-Calling Record",
-    "tagline": "One record: the smallest model that passes our MCP tool-calling standard. Ned Kelly 100M, our flagship, is being trained to take it.",
-    "about": "Ned Kelly 100M has 103,093,157 parameters and is built to call MCP tools. Its current flagship passes BFCL v4 Irrelevance (85% vs 80% bar); full-set measurement across all four record checks is ongoing.",
+    "tagline": "One record: the smallest model that passes our MCP tool-calling standard. Shipped Ned Kelly 100M holds a 9–0 audited Queensberry MCP bout record; full-set Record Book gates remain open.",
+    "about": "Ned Kelly 100M has 103,093,157 parameters (102.6M unique) and is shipped with an audited & reproducible 9–0 Queensberry MCP bout record. It passes BFCL v4 Irrelevance (85% vs 80% bar); full-set measurement across the remaining three Record Book gates remains open.",
     "sizes": [
       {
         "size": "100m",
         "ship": "Ned Kelly",
-        "status": "sailing",
+        "status": "shipped",
         "params": 103093157,
-        "role": "Ned Kelly 100M: the flagship, built to call MCP tools (9W–0D–0L Queensberry MCP record; BFCL v4 Irrelevance passed at 85%)."
+        "role": "Ned Kelly 100M: shipped flagship, built to call MCP tools (audited 9W–0D–0L Queensberry MCP record; BFCL v4 Irrelevance passed at 85%)."
       }
     ]
   },

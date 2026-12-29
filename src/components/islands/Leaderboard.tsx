@@ -18,7 +18,6 @@ import ApiNote from '@/components/ApiNote';
 import { bandCardsHtml, boardHtml, candidatesHtml, drawSmokingChart, facesHtml, runsHtml, smokingHtml } from '@/scripts/views/leaderboard-main';
 import { arcAi2Html, ifevalHtml } from '@/scripts/views/leaderboard-steps';
 import { BAND, BANDS, bandOf, resolveBandKey, sizeOf, type SizeBand } from '@/scripts/views/bands';
-import { PUBLIC_EDITION } from '@/lib/edition';
 import type { components } from '@/types/publicApi';
 import type { LeaderboardData, SmokingQwenData } from '@/lib/apiTypes';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
@@ -127,7 +126,7 @@ function Leaderboard({ band }: { band?: SizeBand }) {
       <ApiNote api={lb} what="the leaderboard" />
       {band ? (
         <>
-          <h1><a className={crumbCls('back')} href="/leaderboard">← leaderboard</a> <span>{bandInfo?.name}</span> <span className="q">{bandInfo?.range}: {byStepsBand ? 'under 1B nothing chains two facts yet, so the board is ranked by AI2 ARC — Easy as the anchor and Challenge beside it, the one peer-recognised test at this size — with the steps to chaining, and each of our ships beside the outside model ten times its size, below' : 'the models of this size that chain, ranked by how well, and those not chaining yet, ranked by how close'}. The method is under <a href="/library/discoveries/tests?test=chaining">Discoveries, Tests: chaining two facts</a></span></h1>
+          <h1><a className={crumbCls('back')} href="/models/ned-kelly/leaderboard">← leaderboard</a> <span>{bandInfo?.name}</span> <span className="q">{bandInfo?.range}: {byStepsBand ? 'under 1B nothing chains two facts yet, so the board is ranked by AI2 ARC — Easy as the anchor and Challenge beside it, the one peer-recognised test at this size — with the steps to chaining, and each of our ships beside the outside model ten times its size, below' : 'the models of this size that chain, ranked by how well, and those not chaining yet, ranked by how close'}. The method is under <a href="/library/discoveries/tests?test=chaining">Discoveries, Tests: chaining two facts</a></span></h1>
           <TabNav
             ariaLabel="model size"
             items={BANDS.map((b) => ({ key: b.key, label: <>{b.name} <span className="s">{b.target}</span></>, href: `/leaderboard/${b.key}`, active: b.key === resolvedBand }))}

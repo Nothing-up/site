@@ -5,6 +5,7 @@ import Layout from '../../layouts/Layout.astro';
 import Foreign from '../../components/islands/Foreign';
 ---
 <Layout carved>
+  <meta name="robots" content="noindex, follow" slot="head" />
   <main id="main-content">
     <Foreign client:load />
   </main>

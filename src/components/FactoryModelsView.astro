@@ -8,7 +8,7 @@ const models = [
     status: 'Shipped · 103M parameters · 64.8 MB in browser · 9–0 MCP',
     blurb:
       'Our first model built end-to-end in the Factory. Runs locally in a browser tab (a 64.8 MB download) and calls real MCP tools — trained on 65B audited tokens with every checkpoint, run, and benchmark published.',
-    callout: 'Certified 9–0 Queensberry MCP record across sub-400M rivals · Charter v20 (Op 7–0) shipped.',
+    callout: 'Audited & reproducible 9–0 Queensberry MCP record across sub-400M rivals · Charter v20 (Op 7–0) shipped.',
     links: [
       { label: 'Spec & Bake-Off', href: '/models/ned-kelly' },
       { label: 'Leaderboard', href: '/models/ned-kelly/leaderboard', primary: true },
@@ -87,7 +87,7 @@ const models = [
   }
   .fm-page h1 { margin: 0 0 8px; font-family: 'EB Garamond Variable', Georgia, serif; font-size: clamp(28px, 4vw, 40px); font-weight: 500; color: #fff8ec; }
   .fm-lede { margin: 0; max-width: 720px; color: #b7a78b; line-height: 1.55; }
-  .fm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 20px; }
+  .fm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr)); gap: 20px; }
   .fm-card {
     display: flex;
     flex-direction: column;

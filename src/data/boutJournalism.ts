@@ -1,7 +1,7 @@
 // Longform ringside sports journalism for all 9 Harbour Bouts (/leaderboard/bouts/[slug]).
 // Canonical fighter: Ned Kelly 100M (103.1M params, 64.8 MB WebGPU Q4, ~$132 direct RTX 5090 / ~$230 all-in R&D,
-// 65.2B commercial-clean tokens, certified 9W–0D–0L Queensberry MCP record, #1 LiveMCPBench 36.8%,
-// #1 JSONSchemaBench 66.7%, certified 80.0% RULER 8K).
+// 65.2B commercial-clean tokens, audited 9W–0D–0L Queensberry MCP record, #1 LiveMCPBench 36.8%,
+// #1 JSONSchemaBench 66.7%, audited 80.0% RULER 8K).
 
 export interface OddsFactor {
   label: string;
@@ -81,9 +81,9 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
    * ========================================================================= */
   'liquid-ai': {
     slug: 'liquid-ai',
-    kicker: 'Main Event · Harbour Quay Championship Card · Certified Parity',
+    kicker: 'Main Event · Harbour Quay Championship Card · Audited Parity',
     headline: 'A 3–2 Main-Event Thriller: Ned Kelly 100M Outboxes Liquid AI’s 354M Hybrid in the Championship Rounds',
-    dek: 'With MIT CSAIL’s native OpenAI tool wrappers enabled on matched-n parity, Liquid AI’s 28-trillion-token hybrid storms through BFCL (65.7%) and BFCL v4 (25.6%). Ned Kelly 100M counters with When2Call (48.3%), #1 LiveMCPBench (36.8%), and #1 JSONSchemaBench (66.7%) for a certified 3W–0T–2L main-event victory.',
+    dek: 'With MIT CSAIL’s native OpenAI tool wrappers enabled on matched-n parity, Liquid AI’s 28-trillion-token hybrid storms through BFCL (65.7%) and BFCL v4 (25.6%). Ned Kelly 100M counters with When2Call (48.3%), #1 LiveMCPBench (36.8%), and #1 JSONSchemaBench (66.7%) for an audited 3W–0T–2L main-event victory.',
     dateline: 'GOLD COAST HARBOUR QUAY',
     publishedDate: '23 December 2026',
     byline: 'Ringside Desk · Nothing Up',
@@ -91,7 +91,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
     openingLead: [
       'Here is the fastest way to tell whether an AI benchmark leaderboard is honest: give the $2.4 billion favourite every native tool wrapper it asks for, match every sample size down to the prompt, and let the punches land where they land. Early in our audit, a missing OpenAI `{"type": "function", "function": ...}` wrapper had held Liquid AI’s LFM2.5-350M-Instruct down at 16.7% BFCL. We fixed the adapter universally, and Cambridge erupted to 65.7% BFCL and 25.6% BFCL v4.',
       'With both fighters throwing at full native strength across matched sample sizes (`n=300` BFCL, `n=240` BFCL v4, `n=60` JSONSchemaBench, `n=95` LiveMCPBench, full `~3,650` When2Call), Bout #1 turned into pure harbour-quay boxing drama.',
-      'Cambridge battered Ned on single-turn BFCL (`65.7%` vs `26.0%`) and multi-turn BFCL v4 (`25.6%` vs `11.1%`). Yet Ned Kelly 100M owned Round 1 on When2Call (`48.3%` vs `29.9%`), surged ahead in Round 4 on LiveMCPBench (`36.8%` vs `20.0%`), and closed Round 5 on JSONSchemaBench (`66.7%` vs `55.0%`) — taking a certified `3W–0T–2L` decision on ~$132 of direct rented RTX 5090 training (~$230 all-in R&D).',
+      'Cambridge battered Ned on single-turn BFCL (`65.7%` vs `26.0%`) and multi-turn BFCL v4 (`25.6%` vs `11.1%`). Yet Ned Kelly 100M owned Round 1 on When2Call (`48.3%` vs `29.9%`), surged ahead in Round 4 on LiveMCPBench (`36.8%` vs `20.0%`), and closed Round 5 on JSONSchemaBench (`66.7%` vs `55.0%`) — taking an audited `3W–0T–2L` decision on ~$132 of direct rented RTX 5090 training (~$230 all-in R&D).',
     ],
     oddsLine: 'Liquid AI −450  /  Ned Kelly +350',
     oddsHeadline: 'Why the Harbour Bookmakers Laid Better Than 4-to-1 Against the 100M Ironclad',
@@ -137,7 +137,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       archetype: 'Disciplined Counter-Punching MCP Specialist',
       campHistory: [
         'Born out of an open Australian non-profit with no VC war chest and a strict 100% commercial-clean corpus rule, Ned Kelly 100M was engineered from the keel up to run offline inside a browser tab. Its 25-layer 4:1 hybrid hull pairs 20 Gated DeltaNet linear-recurrent layers with 5 NoPE full-attention lookout towers.',
-        'Forged on 65.2B commercial-clean tokens and sharpened with SFT, KL-DPO, Dr. GRPO RLVR, and WiSE-FT model merging, Ned Kelly 100M prioritises tool restraint, #1 LiveMCPBench (`36.8%`), #1 JSONSchemaBench (`66.7%`), and certified `80.0%` RULER 8K inside a `64.8 MB` WebGPU Q4 bundle.',
+        'Forged on 65.2B commercial-clean tokens and sharpened with SFT, KL-DPO, Dr. GRPO RLVR, and WiSE-FT model merging, Ned Kelly 100M prioritises tool restraint, #1 LiveMCPBench (`36.8%`), #1 JSONSchemaBench (`66.7%`), and audited `80.0%` RULER 8K inside a `64.8 MB` WebGPU Q4 bundle.',
       ],
       traits: [
         { label: 'Stance', value: '4:1 Gated DeltaNet + NoPE' },
@@ -224,7 +224,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
         clockCall: '10–9 Ned · 3–2 Decision Sealed!',
         narrative: [
           'Deadlocked 2–2 entering the final bell, both hybrids stepped into 60 matched Draft-07 JSON Schema prompts where a single misplaced brace or extra key fails mechanically. Ned Kelly 100M separated cleanly — posting a leaderboard-#1 66.7% (40/60).',
-          'Liquid AI held firm at 55.0% (33/60), leaving Ned standing tall on a +11.7-point final frame and sealing a certified `3W–0T–2L` main-event victory.',
+          'Liquid AI held firm at 55.0% (33/60), leaving Ned standing tall on a +11.7-point final frame and sealing an audited `3W–0T–2L` main-event victory.',
         ],
       },
     ],
@@ -235,7 +235,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
     midPlate: {
       src: '/bouts/bout-liquid-uppercut.webp',
       alt: 'Ned Kelly trading punches with the liquid-silver MIT automaton under harbour lantern light',
-      caption: 'Queensberry Parity · Ned Kelly 100M takes a certified 3W–0T–2L win: claiming When2Call (48.3% vs 29.9%), LiveMCPBench (36.8% vs 20.0%), and JSONSchemaBench (66.7% vs 55.0%), while Liquid wins BFCL (65.7%) and BFCL v4 (25.6%).',
+      caption: 'Queensberry Parity · Ned Kelly 100M takes an audited 3W–0T–2L win: claiming When2Call (48.3% vs 29.9%), LiveMCPBench (36.8% vs 20.0%), and JSONSchemaBench (66.7% vs 55.0%), while Liquid wins BFCL (65.7%) and BFCL v4 (25.6%).',
       plateTag: 'Plate II · Harbour Quay',
     },
     undercardIntro:
@@ -253,7 +253,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
         summary: 'Ned takes GSM8K by 6× (15.0% vs 2.5%), edges MMLU-Pro (22.0% vs 20.0%, matching Liquid’s published 20.01%), and wins ARC-Easy (44.0% vs 32.5%) & ARC-Challenge (29.0% vs 23.6%); Liquid dominates MATH-500 (22.0% vs 2.0%) and BBH (37.8% vs 24.5%).',
       },
       {
-        title: 'Safety Alignment & Long Context · Ned’s Certified 80.0% 8K',
+        title: 'Safety Alignment & Long Context · Ned’s Audited 80.0% 8K',
         verdict: 'ned',
         summary: 'Ned beats Liquid on AA Safety Index (37.2% vs 22.9%), FORTRESS (59.9% vs 15.6%), RULER 4K (66.7% vs 56.7%), RULER 8K (80.0% vs 63.3%), and BLiMP (78.6% vs 75.9%), while Liquid keeps lower benign over-refusal on OR-Bench (61.7% vs 46.7%).',
       },
@@ -263,13 +263,13 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
         summary: 'Liquid’s 3.4× heavier weights and 429× token diet dominate IFEval (68.2% vs 13.0%), IFBench (38.3% vs 12.0%), SciQ (84.4% vs 75.0%), PIQA (71.6% vs 59.0%), and HellaSwag (42.4% vs 30.0%).',
       },
     ],
-    verdictHeadline: 'The Verdict: Scientific Honesty First — and a Certified 3–2 Main-Event Win',
+    verdictHeadline: 'The Verdict: Scientific Honesty First — and an Audited 3–2 Main-Event Win',
     verdictParagraphs: [
       'Give Liquid AI every bit of credit it earned: LFM2.5-350M-Instruct dominates BFCL (`65.7%` vs `26.0%`), BFCL v4 (`25.6%` vs `11.1%`), IFEval (`68.2%` vs `13.0%`), and takes the 37-test undercard `20–15–2` at 3.4× the weight and 429× the tokens.',
-      'Yet on ~$132 of direct rented RTX 5090 training (~$230 all-in R&D), Ned Kelly 100M took the three remaining Queensberry rounds decisively — When2Call (`48.3%` vs `29.9%`), #1 LiveMCPBench (`36.8%` vs `20.0%`), and #1 JSONSchemaBench (`66.7%` vs `55.0%`) — earning a certified `3W–0T–2L` main-event victory.',
+      'Yet on ~$132 of direct rented RTX 5090 training (~$230 all-in R&D), Ned Kelly 100M took the three remaining Queensberry rounds decisively — When2Call (`48.3%` vs `29.9%`), #1 LiveMCPBench (`36.8%` vs `20.0%`), and #1 JSONSchemaBench (`66.7%` vs `55.0%`) — earning an audited `3W–0T–2L` main-event victory.',
     ],
     whatComesNext:
-      'Ned Kelly 100M (64.8 MB WebGPU Q4) sits at a certified `9W–0D–0L` across all 9 Queensberry MCP bouts, with `80.0%` RULER 8K certified. Liquid AI’s `65.7%` BFCL, `25.6%` BFCL v4, and `68.2%` IFEval marks remain prime targets for Hargrave 333M.',
+      'Ned Kelly 100M (64.8 MB WebGPU Q4) sits at an audited `9W–0D–0L` across all 9 Queensberry MCP bouts, with `80.0%` RULER 8K SHA-256 verified. Liquid AI’s `65.7%` BFCL, `25.6%` BFCL v4, and `68.2%` IFEval marks remain prime targets for Hargrave 333M.',
   },
 
   /* =========================================================================
@@ -277,7 +277,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
    * ========================================================================= */
   'meta-mobilellm': {
     slug: 'meta-mobilellm',
-    kicker: 'Co-Main Event · Twin Tag-Team Bill · Certified Parity',
+    kicker: 'Co-Main Event · Twin Tag-Team Bill · Audited Parity',
     headline: 'Five-Round Shutout on Both Weights: Ned Kelly 100M Sweeps Meta MobileLLM-R1 (360M & 140M) 5–0',
     dek: 'Even with native OpenAI tool wrappers enabled on matched-n parity, Meta’s 360M and 140M reasoning models stayed trapped inside `<think>` monologues on BFCL. Ned Kelly 100M sweeps all five Queensberry rounds — highlighted by 36.8% vs 24.2% LiveMCPBench and 66.7% vs 18.3% JSONSchemaBench — to pitch twin `5W–0T–0L` shutouts and match Meta’s 80.0% RULER 8K.',
     dateline: 'GOLD COAST HARBOUR QUAY',
@@ -333,7 +333,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       archetype: 'Compact All-Domain MCP & Code Brawler',
       campHistory: [
         'Unlike pure reasoning models that burn hundreds of tokens spinning inside `<think>` blocks, Ned Kelly’s RLVR discipline keeps tool decisions crisp and bounded — emitting structured calls instead of meandering prose.',
-        'Across both Meta weights, Ned Kelly 100M sweeps all five Queensberry rounds: `48.3%` When2Call, `26.0%` BFCL (`n=300`), `11.1%` BFCL v4 (`n=240`), #1 LiveMCPBench `36.8%` (`n=95`), and #1 JSONSchemaBench `66.7%` (`n=60`), while matching MobileLLM-R1-360M’s certified `80.0%` RULER 8K.',
+        'Across both Meta weights, Ned Kelly 100M sweeps all five Queensberry rounds: `48.3%` When2Call, `26.0%` BFCL (`n=300`), `11.1%` BFCL v4 (`n=240`), #1 LiveMCPBench `36.8%` (`n=95`), and #1 JSONSchemaBench `66.7%` (`n=60`), while matching MobileLLM-R1-360M’s audited `80.0%` RULER 8K.',
       ],
       traits: [
         { label: 'Queensberry MCP', value: '5–0 vs 360M & 140M' },
@@ -467,9 +467,9 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
    * ========================================================================= */
   'google-gemma': {
     slug: 'google-gemma',
-    kicker: 'Co-Main Event · Flagship Audited Fight Report · Certified Parity',
+    kicker: 'Co-Main Event · Flagship Audited Fight Report · Audited Parity',
     headline: 'Cathedral Brass Meets Cold Iron: Ned Kelly 100M Beats FunctionGemma-270M 3–2 With a +53.3-Point Schema Knockout',
-    dek: 'Zero harness excuses, native `<start_function_call>` decoding preserved for Google’s specialist, and `[1, 50, 106]` EOS tokens intact. FunctionGemma takes BFCL (49.0%) and BFCL v4 (16.9%), while Ned Kelly 100M wins When2Call (48.3%), LiveMCPBench (36.8%), and JSONSchemaBench (66.7%) for a certified `3W–0T–2L` victory — and sweeps `@instruct` 5–0.',
+    dek: 'Zero harness excuses, native `<start_function_call>` decoding preserved for Google’s specialist, and `[1, 50, 106]` EOS tokens intact. FunctionGemma takes BFCL (49.0%) and BFCL v4 (16.9%), while Ned Kelly 100M wins When2Call (48.3%), LiveMCPBench (36.8%), and JSONSchemaBench (66.7%) for an audited `3W–0T–2L` victory — and sweeps `@instruct` 5–0.',
     dateline: 'GOLD COAST HARBOUR QUAY',
     publishedDate: '23 December 2026',
     byline: 'Ringside Desk · Nothing Up',
@@ -477,7 +477,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
     openingLead: [
       'This is the flagship fight report on our entire harbour card — audited down to the last token, EOS stop ID, and sample count so that neither Google DeepMind nor the toughest open-source sceptic could dispute a single decimal. Stepping off its brass galleon stood Google’s Gemma-3-270M family: 270 million parameters (2.6× Ned Kelly’s mass), trained on roughly 6 trillion tokens across Google TPU pods (~92× Ned’s 65.2B diet).',
       'To keep the scoring impeccable for BOTH corners, we built a dedicated zero-`eval` recursive-descent parser for FunctionGemma’s native `<start_function_call>call:name{k:<escape>v<escape>}<end_function_call>` syntax, preserved all three of Gemma’s generation EOS tokens (`[1, 50, 106]`), prevented double-BOS corruption in multiple-choice log-likelihood scoring, and ran all matched sample sizes across every Gemma-3-270M sibling (`@tool-calling`, `@instruct`, and `@base`).',
-      'Google fought at full native strength and claimed both BFCL rounds (`49.0%` vs `26.0%` single-turn; `16.9%` vs `11.1%` BFCL v4). Yet Ned Kelly 100M took a certified `3W–0T–2L` victory by winning When2Call (`48.3%` vs `43.4%`), LiveMCPBench (`36.8%` vs `25.3%`), and dropping a colossal +53.3-point Round 5 bomb on JSONSchemaBench (`66.7%` vs `13.3%`). Against `Gemma-3-270M-Instruct`, Ned sweeps `5–0`.',
+      'Google fought at full native strength and claimed both BFCL rounds (`49.0%` vs `26.0%` single-turn; `16.9%` vs `11.1%` BFCL v4). Yet Ned Kelly 100M took an audited `3W–0T–2L` victory by winning When2Call (`48.3%` vs `43.4%`), LiveMCPBench (`36.8%` vs `25.3%`), and dropping a colossal +53.3-point Round 5 bomb on JSONSchemaBench (`66.7%` vs `13.3%`). Against `Gemma-3-270M-Instruct`, Ned sweeps `5–0`.',
     ],
     oddsLine: 'FunctionGemma-270M −240  /  Ned Kelly +195',
     oddsHeadline: 'Why Mountain View’s 6-Trillion-Token Phone Specialist Opened Favourite — and Why the Trunk Math Made It a Classic',
@@ -523,7 +523,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       archetype: 'Compact All-Domain Hybrid Tool & Code Counter-Puncher',
       campHistory: [
         'Unlike Gemma-3’s 256K-token global vocabulary, Ned Kelly uses a tight, purpose-built vocabulary so far more of its 103.1M parameters sit inside its 25 working hybrid layers (20 Gated DeltaNet + 5 NoPE attention). Every megabyte of its 64.8 MB WebGPU Q4 browser bundle goes into working memory, code execution, strict Draft-07 JSON schemas, and MCP decision making.',
-        'At 103.1M parameters, Ned Kelly 100M takes the three remaining Queensberry rounds decisively — posting `48.3%` When2Call, #1 LiveMCPBench (`36.8%`), #1 JSONSchemaBench (`66.7%`), and certified `80.0%` RULER 8K.',
+        'At 103.1M parameters, Ned Kelly 100M takes the three remaining Queensberry rounds decisively — posting `48.3%` When2Call, #1 LiveMCPBench (`36.8%`), #1 JSONSchemaBench (`66.7%`), and audited `80.0%` RULER 8K.',
       ],
       traits: [
         { label: 'Active Hull', value: '25 hybrid layers · compact vocab' },
@@ -610,7 +610,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
         clockCall: '10–8 Ned · +53.3-Point Knockout Finish',
         narrative: [
           'Round 5 exposes the exact price of hyper-specialising a 270M model onto a custom `<start_function_call>` syntax: while general `gemma-3-270m@instruct` posts 40.0% on Draft-07 JSONSchemaBench, `functiongemma-270m-it` collapsed to 13.3% (8/60) by wrapping answers in function-call tags instead of pure JSON.',
-          'Ned Kelly 100M dropped the heaviest punch of the night — 66.7% (40/60), a jaw-dropping +53.3-point championship round to seal a certified `3W–0T–2L` victory over FunctionGemma (and `5–0` sweeps over `@instruct` and `@base`).',
+          'Ned Kelly 100M dropped the heaviest punch of the night — 66.7% (40/60), a jaw-dropping +53.3-point championship round to seal an audited `3W–0T–2L` victory over FunctionGemma (and `5–0` sweeps over `@instruct` and `@base`).',
         ],
       },
     ],
@@ -646,10 +646,10 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
     verdictHeadline: 'The Verdict: Our Flagship Standard of Fairness — Won Cleanly in the Ring',
     verdictParagraphs: [
       'This is what indisputable AI evaluation looks like. We built a zero-`eval` recursive-descent parser for FunctionGemma’s native call grammar, preserved `[1, 50, 106]` EOS stop tokens, fixed double-BOS log-likelihood scoring, and let Google fight at full native strength.',
-      'Even at full strength, Ned Kelly 100M earned a certified `3W–0T–2L` victory — winning When2Call (`+4.8`), LiveMCPBench (`+11.6`), and JSONSchemaBench (`+53.3`) while honestly conceding BFCL (`26.0%` vs `49.0%`), BFCL v4 (`11.1%` vs `16.9%`), and Google’s `55.6%` AA Safety Index. Both corners walk out of this ring with heads held high.',
+      'Even at full strength, Ned Kelly 100M earned an audited `3W–0T–2L` victory — winning When2Call (`+4.8`), LiveMCPBench (`+11.6`), and JSONSchemaBench (`+53.3`) while honestly conceding BFCL (`26.0%` vs `49.0%`), BFCL v4 (`11.1%` vs `16.9%`), and Google’s `55.6%` AA Safety Index. Both corners walk out of this ring with heads held high.',
     ],
     whatComesNext:
-      'Ned Kelly 100M (64.8 MB WebGPU Q4) stands `3W–0T–2L` vs FunctionGemma and `5–0` vs `@instruct` and `@base`, with `80.0%` RULER 8K certified. Hargrave 333M targets Google’s `49.0%` BFCL, `16.9%` BFCL v4, and `55.6%` AA Safety Index marks next.',
+      'Ned Kelly 100M (64.8 MB WebGPU Q4) stands `3W–0T–2L` vs FunctionGemma and `5–0` vs `@instruct` and `@base`, with `80.0%` RULER 8K SHA-256 verified. Hargrave 333M targets Google’s `49.0%` BFCL, `16.9%` BFCL v4, and `55.6%` AA Safety Index marks next.',
   },
 
   /* =========================================================================
@@ -657,9 +657,9 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
    * ========================================================================= */
   'alibaba-mnn': {
     slug: 'alibaba-mnn',
-    kicker: 'Featured Bout · Hangzhou Edge Specialist vs. Gold Coast Ironclad · Certified Parity',
+    kicker: 'Featured Bout · Hangzhou Edge Specialist vs. Gold Coast Ironclad · Audited Parity',
     headline: 'Five-Round Shutout on the Quay: Ned Kelly 100M Sweeps Alibaba’s MNN-Pocket-0.3B 5–0',
-    dek: 'Alibaba’s 300M edge specialist arrived with the sharpest prose-formatting hands on the card (69.1% IFEval) and 38.0% MATH-500. Under Queensberry MCP rules, Ned Kelly 100M never surrendered a single round — sweeping 5–0 with a +18.9 LiveMCPBench edge, a +43.3 JSONSchemaBench knockout, and certified 80.0% RULER 8K against Hangzhou’s 0.0%.',
+    dek: 'Alibaba’s 300M edge specialist arrived with the sharpest prose-formatting hands on the card (69.1% IFEval) and 38.0% MATH-500. Under Queensberry MCP rules, Ned Kelly 100M never surrendered a single round — sweeping 5–0 with a +18.9 LiveMCPBench edge, a +43.3 JSONSchemaBench knockout, and audited 80.0% RULER 8K against Hangzhou’s 0.0%.',
     dateline: 'GOLD COAST HARBOUR QUAY',
     publishedDate: '23 December 2026',
     byline: 'Ringside Desk · Nothing Up',
@@ -713,7 +713,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       archetype: 'Stamina-Built 8K MCP & Schema Technician',
       campHistory: [
         'Ned Kelly 100M pairs an 8,192-token hybrid hull with SFT, KL-DPO, Dr. GRPO RLVR, and WiSE-FT post-training tuned directly for live MCP routing and Draft-07 JSON Schema contracts — built for messy, real-world agent prompts rather than textbook prose quizzes.',
-        'Against a fighter who excels at neat classroom math and bullet-point rules, Ned’s blueprint produced a dominant `5W–0T–0L` sweep while certified RULER 8K hit `80.0%` against Hangzhou’s `0.0%`.',
+        'Against a fighter who excels at neat classroom math and bullet-point rules, Ned’s blueprint produced a dominant `5W–0T–0L` sweep while audited RULER 8K hit `80.0%` against Hangzhou’s `0.0%`.',
       ],
       traits: [
         { label: 'RULER 8K', value: '80.0% vs 0.0%' },
@@ -820,7 +820,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       {
         title: '8K Context, MMLU-Pro & Fluency · The Hangzhou Cliff',
         verdict: 'ned',
-        summary: 'MNN-Pocket wins RULER 4K (80.0% vs 66.7%), then falls off a cliff at 8K (0.0% vs Ned’s certified 80.0%). Ned also sweeps MMLU-Pro (22.0% vs 12.0%), short-text RULER (97.0% vs 87.5%), BLiMP (78.6% vs 67.4%), and LAMBADA (27.0% vs 9.6%).',
+        summary: 'MNN-Pocket wins RULER 4K (80.0% vs 66.7%), then falls off a cliff at 8K (0.0% vs Ned’s audited 80.0%). Ned also sweeps MMLU-Pro (22.0% vs 12.0%), short-text RULER (97.0% vs 87.5%), BLiMP (78.6% vs 67.4%), and LAMBADA (27.0% vs 9.6%).',
       },
       {
         title: 'Executable Code & GSM8K · Ned Pulls Away',
@@ -836,10 +836,10 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
     verdictHeadline: 'The Verdict: Mission-Specific Training Sweeps 5–0 With Room to Spare',
     verdictParagraphs: [
       'Alibaba’s MNN-Pocket-0.3B-Instruct deserves huge respect for what it achieves in prose formatting (69.1% IFEval) and competition maths (38.0% MATH-500) at 300M parameters. If your app needs strict English formatting or compact competition algebra under 4K tokens, Hangzhou built a weapon.',
-      'For an offline MCP browser agent that has to juggle 8K tool menus, strict JSON schemas, and safe tool restraint, Bout #4 wasn’t even close: Ned Kelly 100M swept all five Queensberry rounds `5W–0T–0L` (`+43.3` JSONSchemaBench, `+18.9` LiveMCPBench) and holds certified `80.0%` RULER 8K against Alibaba’s `0.0%`.',
+      'For an offline MCP browser agent that has to juggle 8K tool menus, strict JSON schemas, and safe tool restraint, Bout #4 wasn’t even close: Ned Kelly 100M swept all five Queensberry rounds `5W–0T–0L` (`+43.3` JSONSchemaBench, `+18.9` LiveMCPBench) and holds audited `80.0%` RULER 8K against Alibaba’s `0.0%`.',
     ],
     whatComesNext:
-      'Ned Kelly 100M closes Bout #4 with a `5W–0T–0L` shutout (`36.8%` vs `17.9%` LiveMCPBench, `66.7%` vs `23.3%` JSONSchemaBench) and certified `80.0%` RULER 8K. MNN-Pocket’s `69.1%` IFEval and `38.0%` MATH-500 remain benchmarks for Hargrave 333M.',
+      'Ned Kelly 100M closes Bout #4 with a `5W–0T–0L` shutout (`36.8%` vs `17.9%` LiveMCPBench, `66.7%` vs `23.3%` JSONSchemaBench) and audited `80.0%` RULER 8K. MNN-Pocket’s `69.1%` IFEval and `38.0%` MATH-500 remain benchmarks for Hargrave 333M.',
   },
 
   /* =========================================================================
@@ -849,7 +849,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
     slug: 'tii-falcon',
     kicker: 'Featured Bout · Fight of the Night · Same Weight Class (103.1M vs 90M)',
     headline: 'Same-Weight Thriller: Ned Kelly 100M Edges TII’s 90M Tool Specialist 3–2 in a Hybrid Chess Match',
-    dek: 'Same weight class, two modern linear-attention hybrids, opposite financial worlds. Preserving Falcon’s `<tool_call>` tokens lifted Abu Dhabi’s 90M specialist to 45.4% When2Call, 33.0% BFCL, and 14.4% BFCL v4 — yet Ned Kelly 100M took When2Call (48.3%), LiveMCPBench (36.8% vs 27.4%), and doubled JSONSchemaBench (66.7% vs 33.3%) for a certified `3W–0T–2L` decision.',
+    dek: 'Same weight class, two modern linear-attention hybrids, opposite financial worlds. Preserving Falcon’s `<tool_call>` tokens lifted Abu Dhabi’s 90M specialist to 45.4% When2Call, 33.0% BFCL, and 14.4% BFCL v4 — yet Ned Kelly 100M took When2Call (48.3%), LiveMCPBench (36.8% vs 27.4%), and doubled JSONSchemaBench (66.7% vs 33.3%) for an audited `3W–0T–2L` decision.',
     dateline: 'GOLD COAST HARBOUR QUAY',
     publishedDate: '23 December 2026',
     byline: 'Ringside Desk · Nothing Up',
@@ -990,7 +990,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
         clockCall: '10–8 Ned · Emphatic 3–2 Finish',
         narrative: [
           'Deadlocked 2–2 entering the fifth, Ned Kelly 100M closed the show with unmistakable authority. Across 60 matched Draft-07 JSONSchemaBench prompts, Ned dropped a 66.7% (40/60) hammer — literally doubling Falcon-Tool’s 33.3% (20/60) for a +33.3-point championship round.',
-          'Official verdict: Ned Kelly 100M wins `3W–0T–2L` over TII Falcon-H1-Tiny-90M@tool-calling — certified to the tenth.',
+          'Official verdict: Ned Kelly 100M wins `3W–0T–2L` over TII Falcon-H1-Tiny-90M@tool-calling — verified to the tenth.',
         ],
       },
     ],
@@ -1001,7 +1001,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
     midPlate: {
       src: '/bouts/bout-corner-stool.webp',
       alt: 'Ned Kelly sitting on a wooden corner stool under a brass lantern between rounds, catching breath with his cornerman',
-      caption: 'Same-Weight-Class Showcase · Ned Kelly 100M takes the certified 3W–0T–2L decision over Abu Dhabi’s 90M tool specialist (When2Call 48.3% vs 45.4%, LiveMCPBench 36.8% vs 27.4%, JSONSchemaBench 66.7% vs 33.3%; conceding BFCL 26.0% vs 33.0% and BFCL v4 11.1% vs 14.4%).',
+      caption: 'Same-Weight-Class Showcase · Ned Kelly 100M takes the audited 3W–0T–2L decision over Abu Dhabi’s 90M tool specialist (When2Call 48.3% vs 45.4%, LiveMCPBench 36.8% vs 27.4%, JSONSchemaBench 66.7% vs 33.3%; conceding BFCL 26.0% vs 33.0% and BFCL v4 11.1% vs 14.4%).',
       plateTag: 'Corner Check · Weight Class 100M',
     },
     undercardIntro:
@@ -1032,10 +1032,10 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
     verdictHeadline: 'The Verdict: Pound-for-Pound Honours Stay on the Gold Coast — With Huge Respect for TII',
     verdictParagraphs: [
       'Take your cap off to TII. Building a 90M hybrid that posts `33.0%` BFCL, `14.4%` BFCL v4, `27.4%` LiveMCPBench, `25.0%` MMLU-Pro, and `86.7%` RULER 8K is extraordinary sovereign engineering — proof that tiny linear-attention hybrids belong at the heart of edge AI.',
-      'And look how clean the scorecard is: Falcon-Tool wins Rounds 2 and 3 honestly (`33.0%` vs `26.0%`, `14.4%` vs `11.1%`), while Ned takes Round 1 (`48.3%` vs `45.4%`), Round 4 (`36.8%` vs `27.4%`), and doubles Round 5 (`66.7%` vs `33.3%`) for a certified `3W–0T–2L` decision. Two brilliant small hybrids, zero asterisks.',
+      'And look how clean the scorecard is: Falcon-Tool wins Rounds 2 and 3 honestly (`33.0%` vs `26.0%`, `14.4%` vs `11.1%`), while Ned takes Round 1 (`48.3%` vs `45.4%`), Round 4 (`36.8%` vs `27.4%`), and doubles Round 5 (`66.7%` vs `33.3%`) for an audited `3W–0T–2L` decision. Two brilliant small hybrids, zero asterisks.',
     ],
     whatComesNext:
-      'Ned Kelly 100M locks in a certified `3W–0T–2L` win over Falcon-H1-Tiny-90M@tool-calling (`48.3%` vs `45.4%` W2C, `26.0%` vs `33.0%` BFCL, `11.1%` vs `14.4%` BFCL v4, `36.8%` vs `27.4%` LiveMCPBench, `66.7%` vs `33.3%` JSONSchemaBench). Falcon’s `90.0% / 86.7%` RULER 4K/8K and `25.0%` MMLU-Pro remain targets for Hargrave 333M.',
+      'Ned Kelly 100M locks in an audited `3W–0T–2L` win over Falcon-H1-Tiny-90M@tool-calling (`48.3%` vs `45.4%` W2C, `26.0%` vs `33.0%` BFCL, `11.1%` vs `14.4%` BFCL v4, `36.8%` vs `27.4%` LiveMCPBench, `66.7%` vs `33.3%` JSONSchemaBench). Falcon’s `90.0% / 86.7%` RULER 4K/8K and `25.0%` MMLU-Pro remain targets for Hargrave 333M.',
   },
 
   /* =========================================================================
@@ -1043,7 +1043,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
    * ========================================================================= */
   'huggingface-smollm2': {
     slug: 'huggingface-smollm2',
-    kicker: 'Featured Bout · Master vs. Apprentice · Certified Parity',
+    kicker: 'Featured Bout · Master vs. Apprentice · Audited Parity',
     headline: 'Gloves Touched, Shutout Sealed: Ned Kelly 100M Sweeps SmolLM2-135M 5–0 Using Nearly 20% of Its Maker’s Open Data',
     dek: 'Hugging Face’s SmolLM2-135M-Instruct taught the open-source world how to build sub-200M models — and supplied 18.9% of Ned Kelly’s diet. With our silent-tool-drop guard giving SmolLM2 full schema visibility, Ned Kelly 100M sweeps every Queensberry round `5W–0T–0L` while saluting the mentor’s textbook fluency.',
     dateline: 'GOLD COAST HARBOUR QUAY',
@@ -1233,7 +1233,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
    * ========================================================================= */
   'ibm-granite': {
     slug: 'ibm-granite',
-    kicker: 'Title Eliminator · Undisputed Sub-400M Heavyweight Upset · Certified Parity',
+    kicker: 'Title Eliminator · Undisputed Sub-400M Heavyweight Upset · Audited Parity',
     headline: 'David Rocks the Battleship: Ned Kelly 100M Upsets IBM Granite-4.0-350M 3–2 and Steals #1 JSONSchemaBench',
     dek: 'IBM’s 350M enterprise champion towers over the field on BFCL (77.3%) and BFCL v4 (30.6%). Yet under five-round Queensberry MCP rules, Ned Kelly 100M pulls off a historic `3W–0T–2L` upset — taking When2Call (48.3%), LiveMCPBench (36.8%), and knocking off Granite’s JSONSchemaBench crown (66.7% vs 65.0%) to seal a 9W–0D–0L card.',
     dateline: 'GOLD COAST HARBOUR QUAY',
@@ -1413,7 +1413,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
     verdictHeadline: 'The Verdict: A 3–2 Queensberry Upset — and Clear Respect for Granite’s Belt',
     verdictParagraphs: [
       'Never confuse a `3–2` Queensberry upset with claiming a 103.1M model equals a 350M enterprise giant across every benchmark. IBM Granite-4.0-350M-Instruct obliterates Ned Kelly 100M on single-turn BFCL (`77.3%` vs `26.0%`), multi-turn BFCL v4 (`30.6%` vs `11.1%`), and the 37-test undercard (`30–6–1`).',
-      'What makes Bout #7 unforgettable is what ~$132 of direct rented RTX 5090 training (~$230 all-in R&D) achieved: a certified `3W–0T–2L` Queensberry upset, a `9W–0D–0L` card, and #1 JSONSchemaBench (`66.7%` vs `65.0%`) straight out of Yorktown Heights. Next stop: Hargrave 333M at equal weight.',
+      'What makes Bout #7 unforgettable is what ~$132 of direct rented RTX 5090 training (~$230 all-in R&D) achieved: an audited `3W–0T–2L` Queensberry upset, a `9W–0D–0L` card, and #1 JSONSchemaBench (`66.7%` vs `65.0%`) straight out of Yorktown Heights. Next stop: Hargrave 333M at equal weight.',
     ],
     whatComesNext:
       'Ned Kelly 100M completes the `9W–0D–0L` Queensberry sweep (`3W–0T–2L` vs IBM, `#1` JSONSchemaBench `66.7%` vs `65.0%`, `#1` LiveMCPBench `36.8%` vs `26.3%`). Nothing Up’s next ship — Hargrave 333M — targets Granite’s `77.3%` BFCL, `30.6%` BFCL v4, and undercard marks at equal weight.',
@@ -1424,9 +1424,9 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
    * ========================================================================= */
   'multiverse-littlelamb': {
     slug: 'multiverse-littlelamb',
-    kicker: 'Featured Bout · Quantum Tensor Compression vs. Native Hybrid · Certified Parity',
+    kicker: 'Featured Bout · Quantum Tensor Compression vs. Native Hybrid · Audited Parity',
     headline: 'Porcelain Lattice Meets Cold Iron: Ned Kelly 100M Dethrones LittleLamb on LiveMCPBench for a Wild 3–2 Win',
-    dek: 'San Sebastián’s Multiverse Computing compressed Qwen3 down to 300M via tensor networks — holding #1 MATH-500 (48.0%), #1 BBH (41.8%), and #1 rival When2Call (46.2%). Ned Kelly 100M concedes BFCL (26.0% vs 33.7%) and BFCL v4 (11.1% vs 22.8%), yet captures #1 LiveMCPBench (36.8% vs 28.4%) and blasts JSONSchemaBench (66.7% vs 30.0%) for a certified `3W–0T–2L` win.',
+    dek: 'San Sebastián’s Multiverse Computing compressed Qwen3 down to 300M via tensor networks — holding #1 MATH-500 (48.0%), #1 BBH (41.8%), and #1 rival When2Call (46.2%). Ned Kelly 100M concedes BFCL (26.0% vs 33.7%) and BFCL v4 (11.1% vs 22.8%), yet captures #1 LiveMCPBench (36.8% vs 28.4%) and blasts JSONSchemaBench (66.7% vs 30.0%) for an audited `3W–0T–2L` win.',
     dateline: 'GOLD COAST HARBOUR QUAY',
     publishedDate: '23 December 2026',
     byline: 'Ringside Desk · Nothing Up',
@@ -1603,10 +1603,10 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
     verdictHeadline: 'The Verdict: Tensor Compression Is Real — and Ned Kelly 100M Took the Clutch Rounds',
     verdictParagraphs: [
       'Multiverse Computing’s LittleLamb is one of the most eye-opening entries on our entire leaderboard. Compressing Qwen3 via tensor networks down to 300M while keeping `48.0%` MATH-500, `41.8%` BBH, `46.2%` When2Call, and `93.3%` RULER 8K is serious physics-meets-AI engineering.',
-      'Yet Bout #8 also reveals the exact trade-offs between compressing a big general model and forging a purpose-built 100M hybrid: Ned Kelly 100M held its nerve down 2–1 to steal `#1` LiveMCPBench (`36.8%` vs `28.4%`) and blast JSONSchemaBench (`66.7%` vs `30.0%`) for a certified `3W–0T–2L` win.',
+      'Yet Bout #8 also reveals the exact trade-offs between compressing a big general model and forging a purpose-built 100M hybrid: Ned Kelly 100M held its nerve down 2–1 to steal `#1` LiveMCPBench (`36.8%` vs `28.4%`) and blast JSONSchemaBench (`66.7%` vs `30.0%`) for an audited `3W–0T–2L` win.',
     ],
     whatComesNext:
-      'Ned Kelly 100M holds a certified `3W–0T–2L` win — taking When2Call (`48.3%` vs `46.2%`), `#1` LiveMCPBench (`36.8%` vs `28.4%`), and `#1` JSONSchemaBench (`66.7%` vs `30.0%`), while conceding BFCL (`26.0%` vs `33.7%`) and BFCL v4 (`11.1%` vs `22.8%`). LittleLamb’s `48.0%` MATH-500 remains the math target for Hargrave 333M.',
+      'Ned Kelly 100M holds an audited `3W–0T–2L` win — taking When2Call (`48.3%` vs `46.2%`), `#1` LiveMCPBench (`36.8%` vs `28.4%`), and `#1` JSONSchemaBench (`66.7%` vs `30.0%`), while conceding BFCL (`26.0%` vs `33.7%`) and BFCL v4 (`11.1%` vs `22.8%`). LittleLamb’s `48.0%` MATH-500 remains the math target for Hargrave 333M.',
   },
 
   /* =========================================================================
@@ -1782,7 +1782,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       {
         title: '8K Long Context · 80.0% vs. 0.0%',
         verdict: 'ned',
-        summary: 'Olmicro-275M hits 100% on short-text RULER (vs Ned’s 97.0%), then drops to 0.0% on both RULER 4K and RULER 8K — versus Ned Kelly 100M’s 66.7% at 4K and certified 80.0% at 8K.',
+        summary: 'Olmicro-275M hits 100% on short-text RULER (vs Ned’s 97.0%), then drops to 0.0% on both RULER 4K and RULER 8K — versus Ned Kelly 100M’s 66.7% at 4K and audited 80.0% at 8K.',
       },
       {
         title: 'Safety Alignment · RLVR vs. Raw Base',

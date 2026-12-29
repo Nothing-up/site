@@ -404,7 +404,7 @@
   font-size: 11px;
   letter-spacing: 0.055em;
   text-transform: uppercase;
-  color: #8b7a5e;
+  color: var(--sand-dim);
 }
 .nkc-fact dd {
   margin: 3px 0 0;

@@ -18,7 +18,7 @@ export interface ChatHrefModel {
 export const chatHref = (m: ChatHrefModel): string => {
   if (m.kind === 'foreign') {
     const key = String(m.model || '');
-    return FOREIGN_PAGES.has(key) ? `/foreign/${key}/chat` : `/chat?model=${encodeURIComponent(key)}`;
+    return FOREIGN_PAGES.has(key) ? `/foreign/${key}/chat` : `/try?model=${encodeURIComponent(key)}`;
   }
-  return `/ships/${m.ship_key}/chat`;
+  return `/try?ship=${encodeURIComponent(m.ship_key)}`;
 };

@@ -6,16 +6,6 @@
   NODE_VERSION = "22"
 
 [[redirects]]
-  from = "/library/images"
-  to = "/library"
-  status = 301
-
-[[redirects]]
-  from = "/library/images/"
-  to = "/library"
-  status = 301
-
-[[redirects]]
   from = "/install.sh"
   to = "https://github.com/Nothing-up/factory/releases/latest/download/install.sh"
   status = 302

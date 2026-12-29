@@ -63,7 +63,7 @@
 }
 
 .gd-strip-sep {
-  color: #6b5628;
+  color: var(--sand-dim);
 }
 
 .gd-ledger-link {
@@ -443,8 +443,8 @@
   color: #8f8065;
 }
 
-.gd-search:focus,
-.gd-select:focus,
+.gd-search:focus-visible,
+.gd-select:focus-visible,
 .gd-pill:focus-visible,
 .gd-card-open:focus-visible {
   outline: 2px solid #c9a24a;

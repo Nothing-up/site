@@ -246,7 +246,7 @@ function ClassBook({ b: raw }: { b: NonNullable<LabData['class_book']> }) {
             </>
           );
           return CLASS_SHIPS.has(s.size) ? (
-            <Tip key={s.size} label={`the ${s.size} on our decks`}><a className="labclass-size" href={`/ships/${encodeURIComponent(s.size)}`}>{body}</a></Tip>
+            <Tip key={s.size} label={`the ${s.size} model`}><a className="labclass-size" href={s.size === '100m' ? '/models/ned-kelly' : '/models'}>{body}</a></Tip>
           ) : (
             <div key={s.size} className="labclass-size planned" title="an attempt not yet sailed">{body}</div>
           );
@@ -254,7 +254,7 @@ function ClassBook({ b: raw }: { b: NonNullable<LabData['class_book']> }) {
       </div>
       <h3 className="labclass-h">
         The record it attempts <span className="note">held only when a signed reading passes every check</span>{' '}
-        <a href="/leaderboard">the leaderboard →</a>
+        <a href="/models/ned-kelly/leaderboard">the leaderboard →</a>
       </h3>
       <ol className="labclass-records">
         {b.records.map((r) => (
@@ -441,7 +441,7 @@ function LabPage() {
             ) : (
               <p className="note">
                 {d.class_book
-                  ? 'None: this house’s fleet is its own, sailed in the Demiton orbital rather than read in the Reach. The class above is its Models tab.'
+                  ? 'None: this house’s models are Nothing Up’s own releases on /models rather than outside models tracked here.'
                   : d.open
                     ? 'No model of this house is in the Reach yet; its page fills as the Reach pulls one.'
                     : 'This house keeps its weights closed, so there is nothing for the Reach to pull or read: its models are reached through its own API.'}

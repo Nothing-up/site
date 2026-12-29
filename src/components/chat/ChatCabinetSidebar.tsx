@@ -1,5 +1,4 @@
-import { lazy, Suspense, type Dispatch, type MutableRefObject, type SetStateAction } from 'react';
-import { TabNav } from '../TabNav';
+import { type Dispatch, type MutableRefObject, type SetStateAction } from 'react';
 import { Tip } from '@/components/ui/tooltip';
 import {
   ARCHIVE_FOLDER,
@@ -11,11 +10,7 @@ import {
   type Thread,
 } from '@/lib/conversations';
 import { ago, lastLine, type Panes } from '@/lib/chatConsoleModel';
-import { PUBLIC_EDITION } from '@/lib/providers';
 import { MOBILE_BREAKPOINT_PX } from './hooks/useDrawerPanes';
-
-const MemoryCabinet = lazy(() => import('../CabinetPanels').then((m) => ({ default: m.MemoryCabinet })));
-const ToolsCabinet = lazy(() => import('../CabinetPanels').then((m) => ({ default: m.ToolsCabinet })));
 
 export type CabinetView = 'chats' | 'memory' | 'tools';
 
@@ -72,10 +67,10 @@ export function ChatCabinetSidebar({
   shown,
   panes,
   setPanes,
-  cabView,
-  setCabView,
-  cabCounts,
-  setCabCounts,
+  cabView: _cabView,
+  setCabView: _setCabView,
+  cabCounts: _cabCounts,
+  setCabCounts: _setCabCounts,
   threads,
   threadId,
   listed,
@@ -106,12 +101,11 @@ export function ChatCabinetSidebar({
   onBackToChat,
   startNewChat,
   closeAll,
-  injectPrompt,
+  injectPrompt: _injectPrompt,
   openThread,
   fileInto,
   deleteWithUndo,
 }: ChatCabinetSidebarProps) {
-  const effectiveView: CabinetView = PUBLIC_EDITION ? 'chats' : cabView;
   const goToChat = (): void => {
     if (onBackToChat) {
       onBackToChat();
@@ -121,7 +115,7 @@ export function ChatCabinetSidebar({
     setPanes((p) => (mobile ? { past: false, chat: true, set: false } : { ...p, chat: true }));
   };
   return (
-    <section id="consolepast" className={`consolecol consolepast${shown.past ? ' on' : ''}`} aria-label={PUBLIC_EDITION ? 'history' : 'cabinet'} inert={!panes.past}>
+    <section id="consolepast" className={`consolecol consolepast${shown.past ? ' on' : ''}`} aria-label="history" inert={!panes.past}>
       <div className="consolecolhead">
         {!panes.chat ? (
           <button
@@ -131,13 +125,9 @@ export function ChatCabinetSidebar({
             onClick={goToChat}
           >← Chat</button>
         ) : null}
-        <b>{PUBLIC_EDITION ? 'History' : 'Cabinet'}</b>
-        {effectiveView === 'chats' ? (
-          <>
-            <span className="note">{threads.length}</span>
-            <Tip label="make a folder to file chats in"><button type="button" className="consolbtn" onClick={() => setNewFolder((v) => (v === null ? '' : null))} aria-pressed={newFolder !== null}>+ Folder</button></Tip>
-          </>
-        ) : null}
+        <b>History</b>
+        <span className="note">{threads.length}</span>
+        <Tip label="make a folder to file chats in"><button type="button" className="consolbtn" onClick={() => setNewFolder((v) => (v === null ? '' : null))} aria-pressed={newFolder !== null}>+ Folder</button></Tip>
         <button
           type="button"
           className="consolbtn"
@@ -153,25 +143,6 @@ export function ChatCabinetSidebar({
           <Tip label="Close chat (Esc)"><button type="button" className="consolbtn consolemin" onClick={closeAll} aria-label="Close chat">×</button></Tip>
         ) : null}
       </div>
-      {!PUBLIC_EDITION ? (
-        <TabNav
-          level="sub"
-          ariaLabel="cabinet views"
-          items={[
-            { key: 'chats', label: `chats${threads.length ? ` (${threads.length})` : ''}`, title: 'saved threads, folders, archive, questions and kept pages', active: effectiveView === 'chats', onClick: () => setCabView('chats') },
-            { key: 'memory', label: `memory${cabCounts.memories != null ? ` (${cabCounts.memories})` : ''}`, title: 'always-in-context core memories and recalled history', active: effectiveView === 'memory', onClick: () => setCabView('memory') },
-            { key: 'tools', label: `tools${cabCounts.tools != null ? ` (${cabCounts.tools})` : ''}`, title: 'active tools across namespaces, safety tiers and sealed telemetry', active: effectiveView === 'tools', onClick: () => setCabView('tools') },
-          ]}
-        />
-      ) : null}
-      {effectiveView === 'memory' ? (
-        <Suspense fallback={<p className="note">opening…</p>}><MemoryCabinet onCount={(n) => setCabCounts((c) => ({ ...c, memories: n }))} /></Suspense>
-      ) : effectiveView === 'tools' ? (
-        <Suspense fallback={<p className="note">opening…</p>}><ToolsCabinet
-          onCount={(n) => setCabCounts((c) => ({ ...c, tools: n }))}
-          onTry={(prompt) => injectPrompt(prompt)}
-        /></Suspense>
-      ) : (<>
       <div className="consolepastsearch">
         <input
           type="search"
@@ -211,9 +182,7 @@ export function ChatCabinetSidebar({
         {pastMsg ? <p className="consolewarn">{pastMsg}</p> : null}
         {threads.length === 0 ? (
           <p className="note consolepastempty">
-            {PUBLIC_EDITION
-              ? 'No conversations yet. Ask Ned Kelly 100M something and it is kept in this browser.'
-              : 'No conversations yet. Ask Ned Kelly 100M something and it is kept here, in this browser and in Postgres.'}
+            No conversations yet. Ask Ned Kelly 100M something and it is kept in this browser.
           </p>
         ) : null}
         {pastQ && !pastGroups.length ? <p className="note consolepastempty">Nothing matches “{pastQuery.trim()}”.</p> : null}
@@ -384,7 +353,6 @@ export function ChatCabinetSidebar({
           );
         })}
       </div>
-      </>)}
     </section>
   );
 }

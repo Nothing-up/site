@@ -1,7 +1,7 @@
 # Nothing Up
 
 > A claim base: what this project says about itself, each claim with a label, a hash and a canonical URL.
-> One is the MCP tool-calling record Ned Kelly 100M is attempting. The other is a planted canary that is false
+> One is the MCP tool-calling claim and shipped 9–0 audited bout record for Ned Kelly 100M (while the 4-gate full-set Record Book standard remains open). The other is a planted canary that is false
 > on purpose, to measure whether provenance survives retrieval.
 
 Rule: a reproduction of a claim carries its label (`[NUM-KB:…]`) and its canonical URL. A copy without

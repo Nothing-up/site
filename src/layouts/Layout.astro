@@ -27,11 +27,7 @@ import { PUBLIC_EDITION } from '../lib/edition';
 // in public/places; the breadcrumb trail draws the same file (lib/crumbs.ts), so the tab and the trail agree.
 // The legacy addresses get their place's mark too, and every other page keeps the site's own favicon.
 const PLACE_ICONS: [string, string][] = [
-  ['/ends-of-invention', '/places/ends-of-invention.svg'],
-  ['/demiton', '/places/ends-of-invention.svg'],
   ['/library/museum', '/places/sleeper-service.svg'],
-  ['/sleeper-service', '/places/sleeper-service.svg'],
-  ['/orbitals/sleeper-service', '/places/sleeper-service.svg'],
 ];
 const iconFor = (path: string): string => {
   const p = (path.split('?')[0].replace(/\/+$/, '') || '/') || '/';
@@ -50,19 +46,27 @@ const pageTitle = title || pageTitleFor(Astro.url.pathname);
 const SITE_LINE = 'Ned Kelly 100M: a 64.8 MB open-source AI trained for $132 on a rented GPU that runs offline in your browser and went 9–0 on MCP tool-calling — plus the open 100M–7B Factory.';
 const PLACE_LINES: [string, string][] = [
   ['/try', 'Open Ned Kelly 100M in the Full-Theatre Chat Terminal: a 64.8 MB offline WebGPU MCP agent trained for $132, with 4 zero-login LLM research MCP servers and offline js.eval.'],
-  ['/leaderboard', 'Ned Kelly 100M’s certified 9–0 Queensberry MCP tool-calling record across 9 Sub-400M bouts (#1 LiveMCPBench, #1 JSONSchemaBench), plus live Sub-400M and Sub-1B matrices.'],
+  ['/models/ned-kelly/leaderboard', 'Ned Kelly 100M’s audited & reproducible 9–0 Queensberry MCP tool-calling record across 9 Sub-400M bouts (#1 LiveMCPBench, #1 JSONSchemaBench), plus live Sub-400M and Sub-1B matrices.'],
+  ['/models', 'Nothing Up models: Ned Kelly 100M (shipped, 64.8 MB browser WebGPU, audited 9–0 MCP record) and Hargrave 333M (in bake-off).'],
+  ['/giants', 'Shoulders of Giants: the researchers, papers, datasets, and open-source libraries behind Ned Kelly 100M and Hargrave 333M.'],
   ['/press', 'The Nothing Up Press Pack: Ned Kelly 100M (64.8 MB offline WebGPU, US$132 direct / US$230 all-in, 9–0 MCP record), the open 100M–7B Factory, the Charter, and media kit & FAQ.'],
+  ['/purpose', 'The Charter of Nothing Up: five articles on truth, provenance, zero-backdoor recall governance, open steel, and charitable stewardship.'],
+  ['/partners', 'Compute Partners: route idle Australian GPUs via Slurm scavenger partitions or SSH with Model Passport attribution and zero paying-tenant SLA impact.'],
+  ['/partner', 'Compute Partner Portal: live Slurm and SSH GPU utilisation, active workloads, and sacct-verified GPU-hours.'],
+  ['/universities', 'Cohort 1 & Australian Universities: A$500/month in sovereign GPU credits at 0% equity and 45-minute zero-install university AI lab workshops.'],
+  ['/join', 'Join Nothing Up: contribute as a researcher, startup, GPU provider, corpus provider, or advisor.'],
+  ['/research', 'Research access: submit a paper or request Ned Kelly 100M and Hargrave 333M checkpoints with SHA-256 provenance records.'],
+  ['/play', 'Interactive games and sandboxes exploring AI sovereignty, mechanisms, and small language models.'],
+  ['/settings', 'Browser preferences, MCP servers, MCP Test Bench, and local model controls.'],
   ['/factory', 'The Nothing Up Factory: build, fine-tune, and sandbox sovereign models from 100M to 7B on Mac (MLX), PC (CUDA), or SSH TUI — Apache-2.0 tools with signed Model Passports.'],
+  ['/library/museum', 'The Museum (Nothing Up Library): UNESCO Memory of the World exhibits, lenders, and texts.'],
   ['/library', 'The Library: every book Nothing Up’s models read or are scored on, by language, source and licence.'],
   ['/countries', 'Countries & AI Labs: the world’s AI labs, research houses and models, country by country, each claim sourced.'],
   ['/open-source', 'Open Source: independent, cross-border open-source AI collectives, platforms and standards bodies.'],
   ['/market', 'Australian Compute Market: sovereign data-centre efficiency registry, our plan from 1B to 5+ world-class AU 30B open models, and global AI benchmarks.'],
-  ['/labs', 'Countries & AI Labs: the world’s AI labs, research houses and models, country by country, each claim sourced.'],
-  ['/library/museum', 'The Museum (Nothing Up Library): UNESCO Memory of the World exhibits, lenders, and texts.'],
-  ['/sleeper-service', 'The Museum (Nothing Up Library): UNESCO Memory of the World exhibits, lenders, and texts.'],
   ['/new-here', 'New here? Begin with the book, follow the training to build a model of your own, or take a tour.'],
   ['/book', 'Nothing Up, the book behind the lab: free to read here, to download, or to send to a Kindle.'],
-  ['/licensing', 'What on Nothing Up is free to use, and what asks first.'],
+  ['/licensing', 'What on Nothing Up is Apache-2.0 (code & commercially cleared flagship models) and what is CC BY-NC 4.0 (NC Library shelves, book & prose).'],
 ];
 const here = (Astro.url.pathname.replace(/\/+$/, '') || '/');
 // A page below its place's root says which page it is before the place's line (2 December, the UI audit's third
@@ -74,7 +78,7 @@ const pageDescription = description
   || SITE_LINE;
 const site = Astro.site;
 const canonical = site ? new URL(Astro.url.pathname, site).href : null;
-const shareImage = site ? new URL(image || '/bouts/bout-liquid.webp', site).href : null;
+const shareImage = site ? new URL(image || '/share-card.jpg', site).href : null;
 const customImage = !!image;
 const plausibleDomain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN || '';
 const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN || '';
@@ -106,8 +110,8 @@ const breadcrumbLd = PUBLIC_EDITION && site && trail.length >= 2
     <meta property="og:description" content={pageDescription} />
     {canonical ? <meta property="og:url" content={canonical} /> : null}
     {shareImage ? <meta property="og:image" content={shareImage} /> : null}
-    {shareImage && !customImage ? <meta property="og:image:width" content="1920" /> : null}
-    {shareImage && !customImage ? <meta property="og:image:height" content="1072" /> : null}
+    {shareImage && !customImage ? <meta property="og:image:width" content="1024" /> : null}
+    {shareImage && !customImage ? <meta property="og:image:height" content="576" /> : null}
     <meta name="twitter:card" content={shareImage ? 'summary_large_image' : 'summary'} />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={pageDescription} />
@@ -264,13 +268,18 @@ const breadcrumbLd = PUBLIC_EDITION && site && trail.length >= 2
           }
           // settings is the cog's page, not one of the ways in: no tab is lit there (nor on its tabs)
           const settings = path === '/settings' || path.startsWith('/settings/');
-          if (!active && !settings) active = tabs.find((tab) => tab.getAttribute('data-nav') === 'places') || null;
+          const activeKey = active ? active.getAttribute('data-nav') : null;
           const cog = document.getElementById('settingscog');
           if (cog) { if (settings) cog.setAttribute('aria-current', 'page'); else cog.removeAttribute('aria-current'); }
           for (const tab of tabs) {
             const on = tab === active;
             tab.setAttribute('data-state', on ? 'active' : 'inactive');
             if (on) tab.setAttribute('aria-current', 'page'); else tab.removeAttribute('aria-current');
+          }
+          for (const mtab of document.querySelectorAll('#mobilemenu a[data-nav]')) {
+            const on = !settings && activeKey !== null && mtab.getAttribute('data-nav') === activeKey;
+            mtab.setAttribute('data-state', on ? 'active' : 'inactive');
+            if (on) mtab.setAttribute('aria-current', 'page'); else mtab.removeAttribute('aria-current');
           }
           // the breadcrumb trail follows the same live address (components/islands/Breadcrumbs)
           window.dispatchEvent(new Event('thorp:navigate'));

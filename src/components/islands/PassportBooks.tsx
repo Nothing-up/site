@@ -347,7 +347,7 @@ export default function PassportBooks({ br, error }: { br: BrowseShape | null; e
                   </button>
                 );
               })}{' '}
-              {preset ? <a className="selchip" href={`/ships/${encodeURIComponent(sizeName(preset))}`}>← the passport on the {sizeName(preset)} page</a> : null}
+              {preset ? <a className="selchip" href="/models">← {sizeName(preset)} on Models</a> : null}
             </div>
             {!stage ? <div className={emptyCls()}>this passport records no stage.</div>
               : stageHasCorpus ? (

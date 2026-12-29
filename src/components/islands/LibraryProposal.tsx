@@ -62,7 +62,7 @@ export function ProposalReading({ p, wings, open, onToggle }: {
                       <span aria-hidden="true">{isOpen ? '▾' : '▸'}</span>
                     </CollapsibleTrigger>
                   ) : null}
-                  <a className="lp-barname" href={`/library/wings/${w.key}#proposed`}>{w.name}</a>
+                  <a className="lp-barname" href={`/library/${w.key}#proposed`}>{w.name}</a>
                 </span>
                 <span className="lp-bar" aria-hidden="true">
                   <span className="lp-barfill" style={{ width: `${Math.min(100, (100 * w.held_read) / total)}%` }} />
@@ -82,7 +82,7 @@ export function ProposalReading({ p, wings, open, onToggle }: {
                     const rhave = rm.held_read + rm.gathering_read;
                     return (
                       <li key={rm.key} className="lp-barrow lp-roomrow">
-                        <a className="lp-barname lp-roomname" href={`/library/wings/${w.key}#room-${rm.key}`}>{rm.name}</a>
+                        <a className="lp-barname lp-roomname" href={`/library/${w.key}#room-${rm.key}`}>{rm.name}</a>
                         <span className="lp-bar" aria-hidden="true">
                           <span className="lp-barfill" style={{ width: `${Math.min(100, (100 * rm.held_read) / total)}%` }} />
                           {rm.gathering_read ? <span className="lp-barfill lp-gathering" style={{ width: `${Math.min(100, (100 * rm.gathering_read) / total)}%` }} /> : null}

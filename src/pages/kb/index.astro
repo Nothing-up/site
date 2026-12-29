@@ -37,6 +37,7 @@ try {
     {index.claims.length === 0 ? (
       <p class="kbnote">The base has not been built: <code>python -m thorp.canary build --out frontend/public/kb --origin …</code></p>
     ) : (
+    <div class="scroll">
     <table class="kbtable">
       <thead>
         <tr>
@@ -57,6 +58,7 @@ try {
         ))}
       </tbody>
     </table>
+    </div>
     )}
 
     <p class="kbnote">

@@ -10,7 +10,13 @@ import { fileURLToPath } from 'node:url';
 
 const frontend = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const require = createRequire(import.meta.url);
-const bookDir = dirname(require.resolve('@nothingup/book/package.json'));
+const siblingBook = resolve(frontend, '../nothingup-book');
+const bookDir =
+  process.env.BOOK_DIR
+    ? resolve(process.env.BOOK_DIR)
+    : process.env.CI !== 'true' && existsSync(resolve(siblingBook, 'dist/book.json'))
+      ? siblingBook
+      : dirname(require.resolve('@nothingup/book/package.json'));
 const read = (p: string) => JSON.parse(readFileSync(resolve(bookDir, p), 'utf8'));
 const book = read('dist/book.json');
 const catalogue = read('dist/book-catalogue.json');

@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { languageStats, libraryDigest, sourceCounts, stageOf, type ShelfBook } from '../../src/lib/libraryStats.ts';
 import { snapshotFile, snapshotRead } from '../../src/lib/snapshot.ts';
 import { isPrivatePath } from '../../src/lib/edition.ts';
-import { stripComments, writeCrawlFiles } from '../../scripts/post-build.mjs';
+import { stripComments, isExcludedFromSitemap, writeCrawlFiles } from '../../scripts/post-build.mjs';
 
 const book = (id: string, lang: string, source: string, words: number, year: number | null = 1900): ShelfBook =>
   [id, 't', 'a', lang, source, 'novel', 'lay', year, 'published', null, words, [], 'r', 'r'];
@@ -65,4 +65,17 @@ test('robots and the sitemap list the kept pages', () => {
   const xml = readFileSync(join(dir, 'sitemap.xml'), 'utf8');
   assert.match(xml, /<loc>https:\/\/example\.org\/library\/<\/loc>/);
   assert.doesNotMatch(xml, /404/);
+});
+
+test('isExcludedFromSitemap excludes noindex and meta-refresh HTML pages', () => {
+  assert.equal(isExcludedFromSitemap('<html><head><meta name="robots" content="noindex, nofollow"></head></html>'), true);
+  assert.equal(isExcludedFromSitemap('<html><head><meta http-equiv="refresh" content="0;url=/new"></head></html>'), true);
+  assert.equal(isExcludedFromSitemap('<html><head><meta name="robots" content="index, follow"></head></html>'), false);
+  assert.equal(isExcludedFromSitemap('<html><head><title>Normal</title></head></html>'), false);
+});
+
+test('/lms is private in the public edition', () => {
+  assert.equal(isPrivatePath('/lms'), true);
+  assert.equal(isPrivatePath('/lms/'), true);
+  assert.equal(isPrivatePath('/lms/submissions'), true);
 });

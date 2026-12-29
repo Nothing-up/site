@@ -1,7 +1,6 @@
 import { createRef } from 'react';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import * as CabinetPanels from '@/components/CabinetPanels';
 import { ChatCabinetSidebar } from '@/components/chat/ChatCabinetSidebar';
 import { ChatSettingsDrawer } from '@/components/chat/ChatSettingsDrawer';
 import { SayMeta, Turns, type TurnActs } from '@/components/chat/ChatTurns';
@@ -34,9 +33,7 @@ describe('Chat console UX & simplicity', () => {
     vi.restoreAllMocks();
   });
 
-  it('removes LMS from CabinetPanels and ChatCabinetSidebar', () => {
-    expect('LmsCabinet' in CabinetPanels).toBe(false);
-
+  it('renders History-only ChatCabinetSidebar without LMS or private cabinet tabs', () => {
     render(
       <ChatCabinetSidebar
         shown={{ past: true, chat: true, set: false }}

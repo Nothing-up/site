@@ -221,7 +221,7 @@ export function CompetitorChainingSummary({ d }: { d: CompetitorPayload }) {
             {chainingTests.map((x, i) => (
               <tr key={x.key}>
                 <td>
-                  <a href={`/sleeper-service/discoveries/${x.key}`}>
+                  <a href={`/library/discoveries/${x.key}`}>
                     <b>{x.name}</b>
                   </a>
                 </td>
@@ -283,7 +283,7 @@ export function CompetitorHandSection({ d, stars, hasBridge }: { d: CompetitorPa
       thr,
       untrusted: false,
       about: star ? shortAbout(star.about) : undefined,
-      href: '/sleeper-service/discoveries/stars',
+      href: '/library/discoveries/stars',
     };
   });
 
@@ -479,7 +479,7 @@ export function CompetitorRungsTable({ d }: { d: CompetitorPayload }) {
               </td>
               {c.rungs.slice(0, width).map((r) => (
                 <td key={r.key}>
-                  <a href={`/sleeper-service/discoveries/${r.key}`}>{r.name}</a>
+                  <a href={`/library/discoveries/${r.key}`}>{r.name}</a>
                   <div className={r.performed ? 'good' : 's'}>
                     {r.lift != null
                       ? `${signed(r.lift)} · ${r.score != null ? `${Math.round(100 * r.score)}%` : ''}${r.performed ? ' ✓' : ''}`

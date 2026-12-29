@@ -5,8 +5,10 @@ import { sizeName } from '../lib/format';
 export const slugOf = (r: { name: string }): string =>
   r.name.toLowerCase().replace(/^the\s+/, '').replace(/[^a-z0-9]+/g, '-');
 
-export const modelHash = (r: { name: string; preset?: string; shown?: unknown }, mt = 'overview', sub: string | null = null): string =>
-  `/ships/${(typeof r.shown === 'string' && r.shown) || sizeName(r.preset) || slugOf(r)}${mt === 'overview' && !sub ? '' : '/' + mt}${mt === 'waypoints' && sub && sub !== 'expected' ? '/' + sub : ''}${mt === 'scoring' && sub && sub !== 'maths' ? '/' + sub : ''}${mt === 'overview' && sub ? '/' + sub : ''}`;
+export const modelHash = (r: { name: string; preset?: string; shown?: unknown }, _mt = 'overview', _sub: string | null = null): string => {
+  const size = (typeof r.shown === 'string' && r.shown) || sizeName(r.preset) || slugOf(r);
+  return size === '100m' || size === 'ned-kelly' ? '/models/ned-kelly' : '/models';
+};
 
-export const shipHash = (key: string, sailing: string | null = null, st = 'betting'): string =>
-  `/ships/${key}${sailing ? '/' + encodeURIComponent(sailing) : ''}${st === 'betting' ? '' : '/' + st}`;
+export const shipHash = (_key: string, _sailing: string | null = null, _st = 'betting'): string =>
+  '/models/ned-kelly';

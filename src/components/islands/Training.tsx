@@ -1,15 +1,15 @@
-// The Nothing Up course (/new-here/training/<act>), synced to @nothingup/book v39 (5 parts, 31 chapters,
-// 69 check questions) and the live December 2026 Factory platform.
+// The Nothing Up course (/new-here/training/<act>), synced to @nothingup/book v40 (5 parts, 33 chapters,
+// 75 check questions) and the live December 2026 Factory platform.
 //
 // Six acts, each with its own address:
-// - **Learning** — all 31 numbered chapters from `@nothingup/book`, rendered with tables, lists, peek captions,
+// - **Learning** — all 33 numbered chapters from `@nothingup/book`, rendered with tables, lists, peek captions,
 //   intrinsic-dimension diagrams, footnotes, and teaching-edition objectives. Switching chapters fetches
 //   `/new-here/training/lessons/<slug>.json` on demand and caches it in memory.
 // - **The nature** — what a model is, linking to live public destinations (Ned Kelly 100M, Personas, MCP test bench,
 //   Leaderboard).
 // - **Heads** — the Diderot-style Encyclopédie article and figured system of attention heads.
 // - **Questions** — Core Certification (15 questions, 3 per Part, 11/15 pass mark) plus By-Part practice across
-//   all 69 book questions.
+//   all 75 book questions.
 // - **Project** — all 5 Part Projects (Part III Canary Lab open for drafting and LMS submission; Parts I, II, IV, V
 //   readable briefs with local notes).
 // - **Building** — the 2026 four-rung build path (WebGPU MCP test bench, local Apache-2.0 Factory, Scratch/Fine-tune
@@ -335,7 +335,7 @@ function Training({
     setRead((prev) => (prev.has(slug) ? prev : new Set(prev).add(slug)));
   }, []);
 
-  // Flatten all 69 book questions across the 31 chapters.
+  // Flatten all 75 book questions across the 33 chapters.
   const allQuestions = useMemo<Asked[]>(
     () =>
       lessonIndex.flatMap((m) =>
@@ -908,7 +908,7 @@ function Training({
                 the man and not a fault in his handwriting.
               </p>
               <p>
-                The open Factory surfaces them. <b>Ned Kelly 100M</b> publishes its Charter v10 hull specification,
+                The open Factory surfaces them. <b>Ned Kelly 100M</b> publishes its Charter v20 hull specification,
                 visual checkpoint journey, and Ten-Lantern release gate; the personas and discoveries pages document the
                 trait directions models think along; the browser MCP test bench lets you probe tool-calling live; and
                 the leaderboard keeps neutral harness readings in public so claims can be checked, disputed, and
@@ -917,7 +917,7 @@ function Training({
               <ul className="naturedoors">
                 <li>
                   <a href="/models/ned-kelly">Ned Kelly 100M</a>{' '}
-                  <span>hull architecture, Charter v10 live status, checkpoint journey, and Ten-Lantern release gate</span>
+                  <span>hull architecture, Charter v20 live status, checkpoint journey, and Ten-Lantern release gate</span>
                 </li>
                 <li>
                   <a href="/library/discoveries/personas">The personas &amp; discoveries</a>{' '}
@@ -928,7 +928,7 @@ function Training({
                   <span>test Ned Kelly 100M live in the browser against real MCP servers</span>
                 </li>
                 <li>
-                  <a href="/leaderboard">The leaderboard</a>{' '}
+                  <a href="/models/ned-kelly/leaderboard">The leaderboard</a>{' '}
                   <span>neutral harness readings and Harbour Bouts</span>
                 </li>
               </ul>
@@ -1282,8 +1282,8 @@ function Training({
               <span className="smallcaps">Rung 1 · Zero install</span>
               <h3>Try Ned Kelly 100M in your browser</h3>
               <p>
-                Run the WebGPU Q4 runtime against real MCP servers, or inspect Ned Kelly 100M&apos;s Charter v10 spec,
-                bake-off, checkpoint journey, and 37 testing standards.
+                Run the WebGPU Q4 runtime against real MCP servers, or inspect Ned Kelly 100M&apos;s Charter v20 spec,
+                bake-off, checkpoint journey, and 42 testing standards.
               </p>
               <div className="buildinglinks">
                 <a className={btnCls('default')} href="/settings/mcp/test">Open MCP test bench</a>

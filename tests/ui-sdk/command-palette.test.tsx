@@ -73,11 +73,26 @@ describe('CommandPalette destinations', () => {
       '/models',
       '/models/ned-kelly',
       '/models/ned-kelly/leaderboard',
+      '/models/ned-kelly/field-manual',
       '/models/hargrave',
       '/models/hargrave?tab=leaderboard',
       '/giants',
+      '/try',
+      '/settings/mcp',
+      '/settings/mcp/test',
+      '/library/english',
+      '/library/knowledge',
+      '/library/skills',
+      '/library/conversation',
+      '/library/character',
+      '/library/irish',
     ]) {
       expect(hrefs.has(required), `missing destination ${required}`).toBe(true);
+    }
+
+    // Dead private destinations are never listed
+    for (const dead of ['/bet', '/carving', '/admin/settings', '/shipyard', '/expeditions', '/ships/100m']) {
+      expect(hrefs.has(dead), `unexpected private destination ${dead}`).toBe(false);
     }
 
     // All games from registry

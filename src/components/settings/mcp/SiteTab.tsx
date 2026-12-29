@@ -85,8 +85,8 @@ export function SiteTab() {
       <section className={cardCls(false, 'panel')}>
         <h2>Where the old pieces went</h2>
         <p className="s mt" style={{ lineHeight: 1.6 }}>
-          The chat console's MCP row is now Servers, with a short summary left in chat · /mcp-playground is now the Test
-          bench, and its address leads there · the page tools for browser agents and rich results are on this page.
+          The chat console's MCP row is now Servers, with a short summary left in chat · the Test bench now lives at{' '}
+          <a href="/settings/mcp/test">/settings/mcp/test</a> · the page tools for browser agents and rich results are on this page.
         </p>
       </section>
     </div>

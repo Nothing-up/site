@@ -45,6 +45,7 @@ const md = PACK.models;
                 <li>{h}</li>
               ))}
             </ul>
+            <div class="scroll">
             <table class="presstable">
               <tbody>
                 {ship.specs.map((sp) => (
@@ -52,8 +53,9 @@ const md = PACK.models;
                 ))}
               </tbody>
             </table>
+            </div>
             {hiddenHere(ship.href) ? (
-              <a class="presscta" href="/leaderboard">See {ship.name} on the leaderboard →</a>
+              <a class="presscta" href="/models/ned-kelly/leaderboard">See {ship.name} on the leaderboard →</a>
             ) : (
               <a class="presscta" href={ship.href}>{ship.cta_label ?? `Open ${ship.name} →`}</a>
             )}
@@ -75,6 +77,7 @@ const md = PACK.models;
         <section id="safety">
           <h2>Ned Kelly 100M — audited safety &amp; restraint readings</h2>
           <p>{md.safety_intro}</p>
+          <div class="scroll">
           <table class="presstable">
             <thead>
               <tr>
@@ -97,7 +100,8 @@ const md = PACK.models;
               ))}
             </tbody>
           </table>
-          <a class="presscta" href="/leaderboard">Open the leaderboard &amp; AU Ratings baselines →</a>
+          </div>
+          <a class="presscta" href="/models/ned-kelly/leaderboard">Open the leaderboard &amp; AU Ratings baselines →</a>
         </section>
 
         <nav class="presspager" aria-label="Press pack navigation">

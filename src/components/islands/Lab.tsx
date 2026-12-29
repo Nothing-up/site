@@ -27,7 +27,7 @@ function Lab() {
   return (
     <div {...sectionProps('lab')}>
       <h1>
-        <a className={crumbCls('back')} href="/leaderboard">← leaderboard</a>{' '}
+        <a className={crumbCls('back')} href="/models/ned-kelly/leaderboard">← leaderboard</a>{' '}
         <span>{d?.name || key || 'lab'}</span>{' '}
         <span className="q">
           {(d?.labs || []).filter((x) => x.key !== d?.key).map((x, i) => (

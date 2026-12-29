@@ -320,7 +320,7 @@ function roomSources(cols: Collection[]): SourceRow[] {
 }
 
 /** a room's own address (11 December, Justin: "in the UI we need to be able to navigate to rooms") */
-export const roomHref = (wing: string, room: string, qs = ''): string => `/library/wings/${wing}/${room}${qs}`;
+export const roomHref = (wing: string, room: string, qs = ''): string => `/library/${wing}/${room}${qs}`;
 
 function LibraryWing({ wingKey, roomKey }: { wingKey: string; roomKey?: string }) {
   const api = useApi<Plan>('/api/wings/library', 300000);
@@ -365,7 +365,7 @@ function LibraryWing({ wingKey, roomKey }: { wingKey: string; roomKey?: string }
   if (!api.data) return <section className="wings"><div className="lull"><b>Opening the wing</b><span className="seam" role="status" aria-label="Loading the wing" /></div></section>;
   const p = api.data;
   const w = p.wings.find((x) => x.key === wingKey);
-  if (!w) return <section className="wings"><a className="record-back" href="/library/wings">← the wings</a><p>No wing named {wingKey}.</p></section>;
+  if (!w) return <section className="wings"><a className="record-back" href="/library">← the Library</a><p>No wing named {wingKey}.</p></section>;
   const sizes = Object.keys(p.sizes);
   const toggle = (key: string, isOpen: boolean) => setOpen((o) => {
     if (o.has(key) === isOpen) return o;
@@ -378,7 +378,7 @@ function LibraryWing({ wingKey, roomKey }: { wingKey: string; roomKey?: string }
   const rooms = [...(w.rooms || []), ...(w.collections.some((c) => c.room === 'unsorted') ? [shelf] : [])];
   // one room's page (11 December): the wing's page cut to the collections in that room
   const room = roomKey ? rooms.find((r) => r.key === roomKey) : undefined;
-  if (roomKey && !room) return <section className="wings"><a className="record-back" href={`/library/wings/${w.key}`}>← {w.name}</a><p>{w.name} has no room named {roomKey}.</p></section>;
+  if (roomKey && !room) return <section className="wings"><a className="record-back" href={`/library/${w.key}`}>← {w.name}</a><p>{w.name} has no room named {roomKey}.</p></section>;
   const cols = room ? w.collections.filter((c) => c.room === room.key) : w.collections;
   const allOpen = cols.length > 0 && cols.every((c) => open.has(c.key));
   const idle = sizes.filter((s) => !cols.some((c) => read(c.by_size[s])) && (room || !p.proposals?.[s]));
@@ -398,10 +398,10 @@ function LibraryWing({ wingKey, roomKey }: { wingKey: string; roomKey?: string }
   return (
     <section className="wings libplan lw" aria-labelledby="lw-h">
       {room
-        ? <a className="record-back" href={`/library/wings/${w.key}${linkQs}`}>← {w.name}</a>
-        : <a className="record-back" href={`/library/wings${linkQs}`}>← the wings</a>}
+        ? <a className="record-back" href={`/library/${w.key}${linkQs}`}>← {w.name}</a>
+        : <a className="record-back" href={`/library${linkQs}`}>← the Library</a>}
       <header className="wing-head">
-        <div className="records-kicker smallcaps">Nothing Up · the Library · {room ? <>a room of <a href={`/library/wings/${w.key}${linkQs}`}>{w.name}</a></> : 'a wing'} · edition 1, {p.as_of}</div>
+        <div className="records-kicker smallcaps">Nothing Up · the Library · {room ? <>a room of <a href={`/library/${w.key}${linkQs}`}>{w.name}</a></> : 'a wing'} · edition 1, {p.as_of}</div>
         <h1 id="lw-h" className="inscribed">{room ? room.name : w.name}</h1>
         <p className="wing-line">{room ? room.about : w.aim}</p>
         <p className="lp-sub lw-facts">
@@ -411,7 +411,7 @@ function LibraryWing({ wingKey, roomKey }: { wingKey: string; roomKey?: string }
       </header>
       <nav className="lw-wings" aria-label="The Library's wings">
         {p.wings.map((x) => (
-          <a key={x.key} href={`/library/wings/${x.key}${linkQs}`} aria-current={x.key === w.key && !room ? 'page' : undefined}>{x.name}</a>
+          <a key={x.key} href={`/library/${x.key}${linkQs}`} aria-current={x.key === w.key && !room ? 'page' : undefined}>{x.name}</a>
         ))}
       </nav>
       {rooms.length ? (

@@ -57,7 +57,7 @@ const latestCharter = CHARTER_HISTORY[CHARTER_HISTORY.length - 1]?.version ?? CH
         <p class="nkc-lede">
           Ned Kelly has 102.6 million unique parameters (103.1M class), which is tiny. It can’t hold much knowledge, so it was trained to use tools
           instead: read a tool’s instructions, call it correctly, and leave it alone when it doesn’t fit. Trained for $131.68 direct RTX 5090 compute
-          ($229.84 all-in R&amp;D), it posts a certified 9–0 Queensberry MCP record across sub-400M rivals. Below is the
+          ($229.84 all-in R&amp;D), it posts an audited &amp; reproducible 9–0 Queensberry MCP record across sub-400M rivals. Below is the
           shipped model first, then the bake-off and every charter version from v1 to v{latestCharter} — what we learnt at
           each step and what changed next.
         </p>
@@ -317,7 +317,7 @@ const latestCharter = CHARTER_HISTORY[CHARTER_HISTORY.length - 1]?.version ?? CH
           <h2 id="training-h">Eight stages, one of them skipped</h2>
           <p>
             Stages 1 to 4 taught Ned to read. Stages 5 to 7 built the Charter v12 post-training baseline, and Stage 8
-            (Operation 7–0) produced the shipped WiSE-FT flagship. Every audited source and licence is listed on the
+            (Operation 7–0, Charter v20) produced the shipped WiSE-FT flagship. Every audited source and licence is listed on the
             {' '}<a href="/models/ned-kelly/ledger">Dataset &amp; Licence Ledger</a>, and researcher profiles live on
             {' '}<a href="/giants?model=ned-kelly">Shoulders of Giants</a>.
           </p>
@@ -374,7 +374,7 @@ const latestCharter = CHARTER_HISTORY[CHARTER_HISTORY.length - 1]?.version ?? CH
           </dl>
         </details>
         <div class="nks-doors">
-          <a class="nkc-btn-link primary" href="/chat" data-open-terminal>Try Ned Kelly live in your browser →</a>
+          <a class="nkc-btn-link primary" href="/try" data-open-terminal>Try Ned Kelly live in your browser →</a>
           <a class="nkc-btn-link" href="/settings/mcp/test">Open MCP Test Bench &amp; JSONL exporter →</a>
           <a class="nkc-btn-link" href="/models/ned-kelly/leaderboard">Leaderboard (9–0) →</a>
           <a class="nkc-btn-link" href="/models/ned-kelly/checkpoints">Checkpoints visual journey →</a>

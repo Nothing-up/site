@@ -1,4 +1,4 @@
-// The Nothing Up curriculum (synced to @nothingup/book v39): the book's five parts and thirty-one numbered
+// The Nothing Up curriculum (synced to @nothingup/book v40): the book's five parts and thirty-three numbered
 // chapters as a graph, with the objectives each chapter teaches and one project a part. Chapter text is never
 // copied here — it lives in `@nothingup/book` and is read by `lib/bookLesson.ts`.
 //
@@ -59,8 +59,8 @@ export interface CurriculumPart {
 export const COURSE = {
   title: 'Nothing Up My Sleeve',
   subtitle: 'The Nothing Up course',
-  version: 'v39',
-  note: 'Five parts, thirty-one chapters, sixty-nine check questions, five projects. The chapter text is the book; the graph is the course.',
+  version: 'v40',
+  note: 'Five parts, thirty-three chapters, seventy-five check questions, five projects. The chapter text is the book; the graph is the course.',
 } as const;
 
 /** One representative chapter per Part (each with 3 check questions) = 15-question Core Certification exam. */
@@ -116,11 +116,11 @@ export const PARTS: CurriculumPart[] = [
     n: 2,
     numeral: 'II',
     title: 'Wider than the Sky',
-    blurb: 'Found weights, geometry, backpropagation, circuits, scaling trade-offs, and why a guesser has no word for true.',
+    blurb: 'Found weights, Transformers, KV caches & constrained grammars, hybrid linear/Fenwick mixers, residual manifolds & LatentMoE, circuits, bake-offs, QAT, and why a guesser has no word for true.',
     objectives: [
-      { key: 'p2-guess', part: 2, title: 'Explain next-token prediction, found weights, and what the model does not know.' },
-      { key: 'p2-circuits', part: 2, title: 'Describe attention heads, circuits, and width-vs-depth trade-offs.' },
-      { key: 'p2-shrink', part: 2, title: 'Explain smaller hulls, quantisation, and distillation trade-offs.' },
+      { key: 'p2-guess', part: 2, title: 'Explain next-token prediction, found weights, Transformers, and KV-cache decode physics.' },
+      { key: 'p2-circuits', part: 2, title: 'Describe hybrid mixers, residual manifolds, sparse routing, 31-head circuits, and controlled bake-offs.' },
+      { key: 'p2-shrink', part: 2, title: 'Explain smaller hulls, FP16-embedding QAT, WebGPU Q4, and open-teacher distillation trade-offs.' },
       { key: 'p2-truth', part: 2, title: 'Distinguish true, truthful, and right.' },
     ],
     chapters: [
@@ -128,7 +128,9 @@ export const PARTS: CurriculumPart[] = [
       { slug: 'just-the-weight', title: 'Just the Weight', objectives: ['p2-guess'] },
       { slug: 'understood-backwards', title: 'Understood Backwards', objectives: ['p2-guess'] },
       { slug: 'indras-net', title: "Indra's Net", objectives: ['p2-guess', 'p2-circuits'] },
-      { slug: 'dead-reckoning', title: 'Dead Reckoning', objectives: ['p2-guess'] },
+      { slug: 'the-long-watch', title: 'The Long Watch', objectives: ['p2-guess', 'p2-shrink'] },
+      { slug: 'dead-reckoning', title: 'Dead Reckoning', objectives: ['p2-guess', 'p2-circuits'] },
+      { slug: 'beyond-the-single-lane', title: 'Beyond the Single Lane', objectives: ['p2-circuits', 'p2-shrink'] },
       { slug: 'circuits', title: 'Circuits', objectives: ['p2-circuits'] },
       { slug: 'wider-or-deeper', title: 'Wider, or Deeper', objectives: ['p2-circuits', 'p2-shrink'] },
       { slug: 'smaller', title: 'Smaller', objectives: ['p2-shrink'] },

@@ -19,9 +19,11 @@ export function useFocusTrap(
 
     const getItems = (): HTMLElement[] => {
       if (!root) return [];
-      return [...root.querySelectorAll<HTMLElement>(FOCUSABLE)].filter(
-        (el) => !el.hasAttribute('inert') && el.offsetParent !== null,
-      );
+      return [...root.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((el) => {
+        if (el.hasAttribute('inert')) return false;
+        const cs = getComputedStyle(el);
+        return cs.display !== 'none' && cs.visibility !== 'hidden' && (el.offsetParent !== null || cs.position === 'fixed');
+      });
     };
 
     if (autoFocus && root && !root.contains(document.activeElement)) {

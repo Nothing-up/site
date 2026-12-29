@@ -7,6 +7,14 @@
     "jsxImportSource": "react",
     "paths": {
       "@/*": ["./src/*"],
+      "@nothingup/book/book.json": [
+        "../nothingup-book/dist/book.json",
+        "./node_modules/@nothingup/book/dist/book.json"
+      ],
+      "@nothingup/book/book-catalogue.json": [
+        "../nothingup-book/dist/book-catalogue.json",
+        "./node_modules/@nothingup/book/dist/book-catalogue.json"
+      ],
       "@nothingup/factory-ui": [
         "../nothingup-factory/packages/factory-ui/index.ts",
         "./node_modules/@nothingup/factory-ui/index.ts"

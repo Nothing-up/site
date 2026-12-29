@@ -16,7 +16,7 @@ importers:
         version: 5.3.0
       '@nothingup/book':
         specifier: github:Nothing-up/book
-        version: https://codeload.github.com/Nothing-up/book/tar.gz/2ce268d378b9ba69df47eebfb93ca0277b572f28
+        version: https://codeload.github.com/Nothing-up/book/tar.gz/16684bcdbcf84ba0ee7f4177ad75f070301afda1
       '@nothingup/factory-ui':
         specifier: github:Nothing-up/factory#path:packages/factory-ui
         version: https://codeload.github.com/Nothing-up/factory/tar.gz/efe8ef617a8eecbe0f944d56b9f6419182b66132#path:packages/factory-ui(@nothingup/web-core@https://codeload.github.com/Nothing-up/factory/tar.gz/6be1b4c3f361f449f5c0d6fc37ed98c4b6b74719#path:packages/web-core(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -618,9 +618,9 @@ packages:
       '@emnapi/core': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6
       '@emnapi/runtime': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6
 
-  '@nothingup/book@https://codeload.github.com/Nothing-up/book/tar.gz/2ce268d378b9ba69df47eebfb93ca0277b572f28':
-    resolution: {gitHosted: true, integrity: sha512-/RyUT5dQkpql1pO82D3Ci0oxVMyoztiIjHMBjhlqeD7KZiPHC1WOmtDGMBWKcmEa3qC4oB2/B7oOvAcrIqeU3A==, tarball: https://codeload.github.com/Nothing-up/book/tar.gz/2ce268d378b9ba69df47eebfb93ca0277b572f28}
-    version: 0.39.0
+  '@nothingup/book@https://codeload.github.com/Nothing-up/book/tar.gz/16684bcdbcf84ba0ee7f4177ad75f070301afda1':
+    resolution: {gitHosted: true, integrity: sha512-m2SWImb4cfzSuAGEE5ZgDgoOlkdVhGD+TrL1zLKiS/py+pgzudWRuj2APVA/IyM//0SyaJ89dNLIj1rWbA2pbw==, tarball: https://codeload.github.com/Nothing-up/book/tar.gz/16684bcdbcf84ba0ee7f4177ad75f070301afda1}
+    version: 0.40.0
 
   '@nothingup/factory-ui@https://codeload.github.com/Nothing-up/factory/tar.gz/efe8ef617a8eecbe0f944d56b9f6419182b66132#path:packages/factory-ui':
     resolution: {gitHosted: true, integrity: sha512-/r20CAKdH6AppXE8SEpmsHQvDiehEJ+S5EkUgD8omR4eIsAFZUk0aWBL/+va8/axXJ2Szmp9Hpa6/I/iWv3hfA==, path: packages/factory-ui, tarball: https://codeload.github.com/Nothing-up/factory/tar.gz/efe8ef617a8eecbe0f944d56b9f6419182b66132}
@@ -2701,7 +2701,7 @@ snapshots:
       '@tybys/wasm-util': 0.10.5
     optional: true
 
-  '@nothingup/book@https://codeload.github.com/Nothing-up/book/tar.gz/2ce268d378b9ba69df47eebfb93ca0277b572f28': {}
+  '@nothingup/book@https://codeload.github.com/Nothing-up/book/tar.gz/16684bcdbcf84ba0ee7f4177ad75f070301afda1': {}
 
   '@nothingup/factory-ui@https://codeload.github.com/Nothing-up/factory/tar.gz/efe8ef617a8eecbe0f944d56b9f6419182b66132#path:packages/factory-ui(@nothingup/web-core@https://codeload.github.com/Nothing-up/factory/tar.gz/6be1b4c3f361f449f5c0d6fc37ed98c4b6b74719#path:packages/web-core(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:

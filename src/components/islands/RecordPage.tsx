@@ -16,7 +16,7 @@ function RecordPage({ recordId }: { recordId: string }) {
   return (
     <section className="records recordpage">
       <div className="record-page-top">
-        <a className="record-back" href="/leaderboard">← the leaderboard</a>
+        <a className="record-back" href="/models/ned-kelly/leaderboard">← the leaderboard</a>
       </div>
       <RecordArticle record={record} readings={fleet.data?.standard_readings} models={fleet.data?.models} />
     </section>

@@ -1,9 +1,9 @@
 ---
 // The shared header: wordmark (Home), 5 clean top-level links, desktop ⌘K jump button, Sign in / account pill,
 // single-row mobile menu drawer, and the breadcrumb trail on inner pages.
-import MainNav from './islands/MainNav';
 import Breadcrumbs from './islands/Breadcrumbs';
 import { MAIN_TABS, mainTabFor, navPath } from '../lib/nav';
+import { tabCls, tabsCls } from '../lib/ui';
 import SettingsMenu from './islands/SettingsMenu';
 
 const onSettings = (p: string): boolean => p === '/settings' || p.startsWith('/settings/');
@@ -20,7 +20,21 @@ const items = MAIN_TABS.map((t) => ({
 ---
 <header>
   <div class="brand"><a href="/" id="home" title="Nothing Up — Home"><img class="brandmark" src="/flags/demiton-mark.png" alt="" width="20" height="20" decoding="async" />Nothing Up</a></div>
-  <MainNav client:load items={items} id="mainnav" className="ml-auto" ariaLabel="Main" />
+  <nav class={tabsCls('nav', 'ml-auto')} data-orientation="horizontal" data-level="nav" data-variant="default" id="mainnav" aria-label="Main">
+    {items.map((t) => (
+      <a
+        class={tabCls('')}
+        href={t.href}
+        title={t.title}
+        data-nav={t.key}
+        data-match={t.data['data-match']}
+        data-state={t.active ? 'active' : 'inactive'}
+        aria-current={t.active ? 'page' : undefined}
+      >
+        {t.label}
+      </a>
+    ))}
+  </nav>
   <div class="headeractions">
     <button class="cog palettebtn" id="palettebtn" type="button" title="Jump to any page (⌘K)" aria-label="Jump to any page (Command K)">
       <span class="key">⌘K</span>
@@ -34,7 +48,13 @@ const items = MAIN_TABS.map((t) => ({
   </div>
   <nav id="mobilemenu" class="mobilemenu" aria-label="Mobile navigation" hidden>
     {items.map((item) => (
-      <a href={item.href} data-state={item.active ? 'active' : 'inactive'}>{item.label}</a>
+      <a
+        href={item.href}
+        data-nav={item.key}
+        data-match={item.data['data-match']}
+        data-state={item.active ? 'active' : 'inactive'}
+        aria-current={item.active ? 'page' : undefined}
+      >{item.label}</a>
     ))}
     <div class="mobilemenu-sep" aria-hidden="true" />
     <button type="button" class="mobilemenu-act" data-mobile-palette>Jump to any page…</button>
@@ -84,6 +104,6 @@ const items = MAIN_TABS.map((t) => ({
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeMenu(true);
     });
-    document.addEventListener('astro:page-load', closeMenu);
+    document.addEventListener('astro:page-load', () => closeMenu(false));
   }
 </script>

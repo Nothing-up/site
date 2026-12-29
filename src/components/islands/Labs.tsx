@@ -35,7 +35,6 @@ import {
 import { BAND, resolveBandKey, type SizeBand } from '@/scripts/views/bands';
 import { cardCls, crumbCls, emptyCls, pillCls } from '@/lib/ui';
 import { sectionProps, useApi, useRoute } from '@/lib/useApi';
-import SectionNav from '../SectionNav';
 import { TabNav } from '../TabNav';
 import EmbeddingOntology from './EmbeddingOntology';
 import HeadWiring from './HeadWiring';
@@ -387,7 +386,6 @@ function Labs() {
 
   return (
     <div {...sectionProps('labs')}>
-      <SectionNav />
       <h1>
         {countryView ? (
           <>
@@ -792,7 +790,7 @@ function Labs() {
                       icon gets its own crawl and data fetch through the admission rule — https, approved sources,
                       quoted briefly and never copied — and its own shelf. Ships read the icon's digest; the quotes
                       stay retrieval. {cc === 'au' ? "Justin's first three are Australia's." : 'No icon of this faction has been seeded yet.'}{' '}
-                      <a href="/library/icons">the Cultural icons branch in the Library →</a>
+                      <a href="/library/character">the Character wing in the Library →</a>
                     </p>
                     {icons.error ? (
                       <div className={emptyCls()}>the cultural icons could not be read: {icons.error}</div>
@@ -820,7 +818,7 @@ function Labs() {
                             {ic.composed_at ? (
                               <div className="labfoot">
                                 <span>{ic.quotes ? plural(ic.quotes.items, 'quote', 'quotes') : 'digest only'}</span>
-                                <a href="/library/icons">its shelves →</a>
+                                <a href="/library/character">the Library →</a>
                               </div>
                             ) : null}
                             <details className="countrynote">

@@ -8,6 +8,11 @@
   overflow: hidden;
 }
 
+#pagebody:has(.drakemapwrap.expanded) {
+  position: relative;
+  z-index: 250;
+}
+
 .drakemapwrap.expanded {
   position: fixed;
   top: calc(var(--header-h, 76px) + 10px);

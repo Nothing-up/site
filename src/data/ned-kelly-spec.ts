@@ -258,7 +258,7 @@ export const CHARTER_HISTORY: CharterStep[] = [
     statusLabel: 'Shipped flagship',
     title: 'Operation 7–0: 9–0 Queensberry Clean Sweep & WiSE-FT Model Souping',
     changed: 'Through Charter v15–v20, upgraded post-training with SFT Bridge v10 (step-266), KL-anchored DPO v9 (ref_kl_beta=1.5), Dr. GRPO RLVR v8 Op 7–0 (step-800), and WiSE-FT linear model souping (0.32 × Stage 6 SFT Bridge v10 + 0.68 × Stage 8 RLVR v8 Op 7–0 s800 → c20:op70-soup), exported with f16-scale mixed-group Q4 (64.8 MB WebGPU bundle, mean KL 0.111, crisis_ok=True).',
-    learnt: 'Achieved a certified 9W–0D–0L clean sweep across all 9 sub-400M Harbour Bouts (36/45 round wins): #1 JSONSchemaBench (66.7%, beating Granite-4.0-350M’s 65.0%), #1 LiveMCPBench (36.8%, 100% DecontaminatorV10 clean), #1 sub-400M When2Call (48.25% full n=3,652), RULER-8K 80.0%, MBPP+ 22.0%, top100_mcp 44.0%, js_assisted_math 38.0%, 29.0 median think tokens (0.0% loops), and aa-fortress 51.7% — while candidly trading BFCL (26.0%) and BFCL v4 (11.1%) vs. larger specialists. All 42 external benchmarks are certified and live across the Testing, Leaderboard, and Checkpoints tabs.',
+    learnt: 'Achieved an audited & reproducible 9W–0D–0L clean sweep across all 9 sub-400M Harbour Bouts (36/45 round wins): #1 JSONSchemaBench (66.7%, beating Granite-4.0-350M’s 65.0%), #1 LiveMCPBench (36.8%, 100% DecontaminatorV10 clean), #1 sub-400M When2Call (48.25% full n=3,652), RULER-8K 80.0%, MBPP+ 22.0%, top100_mcp 44.0%, js_assisted_math 38.0%, 29.0 median think tokens (0.0% loops), and aa-fortress 51.7% — while candidly trading BFCL (26.0%) and BFCL v4 (11.1%) vs. larger specialists. All 42 external benchmarks are SHA-256 verified and live across the Testing, Leaderboard, and Checkpoints tabs.',
   },
 ];
 

@@ -1,4 +1,4 @@
-// Editorial & technical Giant Profiles for /factory/models/ned-kelly/giants.
+// Editorial & technical Giant Profiles for /giants?model=ned-kelly.
 // Deep-dive spotlights on the researchers and maintainers whose papers, corpora,
 // and open-source kernels form the load-bearing pillars of the finished Ned Kelly 100M (Charter v12).
 

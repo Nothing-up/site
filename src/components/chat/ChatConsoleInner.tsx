@@ -57,7 +57,8 @@ import { MOBILE_BREAKPOINT_PX, useDrawerPanes } from './hooks/useDrawerPanes';
 import { useCabinetArchive } from './hooks/useCabinetArchive';
 import { FLAGSHIP_MODEL_NAME, useFlagshipConnection } from './hooks/useFlagshipConnection';
 import { useChatTurnRunner } from './hooks/useChatTurnRunner';
-import { scrollMotion } from '@/lib/pageScroll';
+import { scrollMotion, lockPageScroll } from '@/lib/pageScroll';
+import { useFocusTrap } from '@/lib/useFocusTrap';
 import '@/styles/chat-console.css';
 
 export { SAMPLING_DEFAULTS, type Sampling } from '@/lib/chatConsoleModel';
@@ -117,7 +118,7 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
   const {
     panes, setPanes, open, shown, opening, openCols,
     rootRef, panelRef, pinned, togglePinned, togglePane, backToChat, toggleOpen, closeAll,
-    vvHeight, panelH, setPanel, resizing, answerFs, setAnswerFs,
+    isMobileViewport, vvHeight, panelH, setPanel, resizing, answerFs, setAnswerFs,
     onResizeDown, onResizeMove, onResizeUp, resetPanel,
   } = drawer;
 
@@ -637,6 +638,13 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
   const lastRenderedPrompt = lastReply?.meta?.rendered || last?.rendered || '';
   const effectiveBackend = usingLocalServer ? 'local' : (activeBackend || warmup.backend || null);
 
+  const modalActive = open && (theatre || isMobileViewport);
+  useFocusTrap(panelRef, modalActive, { autoFocus: false, restoreFocus: false });
+  useEffect(() => {
+    if (!modalActive) return;
+    return lockPageScroll();
+  }, [modalActive]);
+
   return (
     <div
       ref={rootRef}
@@ -664,7 +672,14 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
         </button>
       ) : null}
 
-      <div className="consolepanel" id="consolepanel" role="region" aria-label="chat console" ref={panelRef}>
+      <div
+        className="consolepanel"
+        id="consolepanel"
+        role={modalActive ? 'dialog' : 'region'}
+        aria-modal={modalActive ? 'true' : undefined}
+        aria-label="chat console"
+        ref={panelRef}
+      >
         <div
           className="consoleresize"
           role="separator"

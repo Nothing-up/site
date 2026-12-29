@@ -37,7 +37,7 @@ export const HOME_ROLES: readonly [HomeRole, HomeRole, HomeRole] = [
         num: 'I',
         art: 'charter-fleet',
         heading: 'The Charter',
-        blurb: 'Our purpose is truth in a post-AI world: a framework for determining the truthiness and biases inherent in models. The charter sets it out in five articles.',
+        blurb: 'Our purpose is truth in a post-AI world: a framework for determining the truthfulness and biases inherent in models. The charter sets it out in five articles.',
         href: '/purpose#charter',
       },
       {
@@ -53,7 +53,7 @@ export const HOME_ROLES: readonly [HomeRole, HomeRole, HomeRole] = [
         num: 'III',
         art: 'press-models',
         heading: 'The Press Pack',
-        blurb: 'Four fact-checked dossiers for journalists and critics: Charter and safety readings, released models, the Factory, and Sovereign Australia.',
+        blurb: 'Four fact-checked dossiers for journalists and critics: Charter and safety readings, released models, the Factory, and Media Kit, Quotes & FAQ.',
         href: '/press',
       },
     ],
@@ -69,7 +69,7 @@ export const HOME_ROLES: readonly [HomeRole, HomeRole, HomeRole] = [
         num: 'I',
         art: 'demiton-shipyard',
         heading: 'The Factory',
-        blurb: 'Build a model of your own, from the keel up. Run locally on Mac, PC, or SSH at no cost, or lay out a 70M–1B run for sovereign GPUs.',
+        blurb: 'Build a model of your own from scratch. Run locally on Mac, PC, or SSH at no cost, or lay out a 100M–7B run for sovereign GPUs.',
         href: '/factory',
       },
       {
@@ -77,7 +77,7 @@ export const HOME_ROLES: readonly [HomeRole, HomeRole, HomeRole] = [
         num: 'II',
         art: 'demiton-library',
         heading: 'The Library',
-        blurb: 'Everything the ships read, and the rights behind it: five wings, five rooms in each, every source and every licence recorded.',
+        blurb: 'Everything our models read, and the rights behind it: five wings, five rooms in each, every source and every licence recorded.',
         href: '/library',
       },
       {

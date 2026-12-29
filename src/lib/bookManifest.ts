@@ -36,7 +36,7 @@ export interface BookChapterRef {
 }
 
 /** The folders the book's files are kept in that are not parts. */
-const SKIP_DIRS = new Set(['epub', 'pictures', 'dist', 'node_modules', '.git']);
+const SKIP_DIRS = new Set(['epub', 'pictures', 'dist', 'notes', '.github', 'node_modules', '.git']);
 
 /** A part folder's own non-chapter files. Kept here so a part can grow one without becoming a page. */
 const SKIP_FILES = new Set(['about.md', 'plan.md', 'decisions.md', 'book.md', 'the-beats.md']);

@@ -9,7 +9,6 @@ import PasskeyManager from '@/components/PasskeyManager';
 import { LoginForm } from '@/components/LoginGate';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
 import { api } from '@/lib/api';
-import { isLocal } from '@/lib/edition';
 import {
   createApiKey,
   enrollPasskey,
@@ -667,12 +666,6 @@ function UserSettings() {
       {view === 'models' ? <ModelsTab /> : null}
       {view === 'browser' ? <BrowserModels /> : null}
       {view === 'mcp' ? <McpSettings /> : null}
-
-      {isLocal && login?.logged_in ? (
-        <p className="note mt" style={{ paddingTop: 12, borderTop: '1px solid var(--line)' }}>
-          Local operator? <a href="/admin/settings" style={{ color: 'var(--accent)' }}>Open operator infrastructure console →</a>
-        </p>
-      ) : null}
     </div>
   );
 }

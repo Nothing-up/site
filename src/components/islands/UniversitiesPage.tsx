@@ -288,7 +288,7 @@ function UniversitiesPage() {
               </li>
               <li>
                 <b>Verifiable results:</b> offline SQLite logs fold straight into the{' '}
-                <a href="/leaderboard">Leaderboard</a>
+                <a href="/models/ned-kelly/leaderboard">Leaderboard</a>
               </li>
               <li>
                 <b>Australian corpora:</b> propose a project on collections such as Trove, LDaCA, PARADISEC or AIATSIS, with

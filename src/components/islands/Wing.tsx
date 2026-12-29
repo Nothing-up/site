@@ -80,7 +80,7 @@ function Wing({ wingKey }: { wingKey: string }) {
 
   return (
     <section className="evilwing">
-      <a className="record-back" href="/library/wings">← the wings</a>
+      <a className="record-back" href="/library">← the Library</a>
       <header className="evilwing-head">
         <div className="records-kicker smallcaps">Nothing Up · the Library · a wing</div>
         <h1>{w.name}</h1>

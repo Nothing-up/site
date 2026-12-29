@@ -9,7 +9,6 @@ import { sectionProps, useApi, useRoute } from '@/lib/useApi';
 import { PUBLIC_EDITION } from '@/lib/edition';
 import Chat from './Chat';
 import { BAND, bandOf, sizeOf } from '@/scripts/views/bands';
-import SectionNav from '../SectionNav';
 import { TabNav } from '../TabNav';
 import { headsCensusHtml } from '@/scripts/views/discoveries';
 import { SLEEPER_DISCOVERIES, HEAD_KINDS } from '@/lib/discoveryPaths';
@@ -76,7 +75,6 @@ function Foreign() {
 
   return (
     <div {...sectionProps('foreign')}>
-      <SectionNav />
       <h1>
         <Tip label={band ? `back to ${band.name} models` : 'back to tracked models'}><a className={crumbCls('back')} href={band ? `/countries/models/${band.key}` : '/countries/models'}>← {band ? band.name : 'Models'}</a></Tip>{' '}
         <span>{d?.label || key || 'foreign ship'}</span>{' '}

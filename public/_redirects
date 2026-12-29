@@ -3,23 +3,68 @@
 /library/images/  /library  301
 /library/lab  /library  301
 /library/lab/  /library  301
-# The older wings pages read an API document the live server does not have (/api/wings/library, 404 on 23 December 2026), so
-# they showed only an error. Their wings are the Library's own now. 302 with ! (over the built page), so taking these lines
-# out brings the pages back once the document does.
-/library/wings  /library  302!
-/library/wings/  /library  302!
-/library/wings/english  /library/english  302!
-/library/wings/english/  /library/english  302!
-/library/wings/knowledge  /library/knowledge  302!
-/library/wings/knowledge/  /library/knowledge  302!
-/library/wings/skills  /library/skills  302!
-/library/wings/skills/  /library/skills  302!
-/library/wings/conversation  /library/conversation  302!
-/library/wings/conversation/  /library/conversation  302!
-/library/wings/character  /library/character  302!
-/library/wings/character/  /library/character  302!
-/library/wings/irish  /library/irish  302!
-/library/wings/irish/  /library/irish  302!
+
+# Retired /library/wings/* pages: wings live directly under /library/*.
+/library/wings  /library  301
+/library/wings/  /library  301
+/library/wings/on-character  /library/character  301
+/library/wings/on-character/  /library/character  301
+/library/wings/general  /library/knowledge  301
+/library/wings/general/  /library/knowledge  301
+/library/wings/history  /library/knowledge/history  301
+/library/wings/history/  /library/knowledge/history  301
+/library/wings/reasoning  /library/skills  301
+/library/wings/reasoning/  /library/skills  301
+/library/wings/tools  /library/skills/tool-calling  301
+/library/wings/tools/  /library/skills/tool-calling  301
+/library/wings/chat  /library/conversation  301
+/library/wings/chat/  /library/conversation  301
+/library/wings/safety  /library/character/rating-declining  301
+/library/wings/safety/  /library/character/rating-declining  301
+/library/wings/who  /library/character/who-she-is  301
+/library/wings/who/  /library/character/who-she-is  301
+/library/wings/english  /library/english  301
+/library/wings/english/  /library/english  301
+/library/wings/english/*  /library/english/:splat  301
+/library/wings/knowledge  /library/knowledge  301
+/library/wings/knowledge/  /library/knowledge  301
+/library/wings/knowledge/*  /library/knowledge/:splat  301
+/library/wings/skills  /library/skills  301
+/library/wings/skills/  /library/skills  301
+/library/wings/skills/*  /library/skills/:splat  301
+/library/wings/conversation  /library/conversation  301
+/library/wings/conversation/  /library/conversation  301
+/library/wings/conversation/*  /library/conversation/:splat  301
+/library/wings/character  /library/character  301
+/library/wings/character/  /library/character  301
+/library/wings/character/*  /library/character/:splat  301
+/library/wings/irish  /library/irish  301
+/library/wings/irish/  /library/irish  301
+/library/wings/irish/*  /library/irish/:splat  301
+/library/wings/*  /library  301
+
+# Retired /chat stub: /try is the canonical Full-Theatre launcher.
+/chat  /try  301
+/chat/  /try  301
+
+# Retired root game & new-here stubs.
+/drake  /play/drake  301
+/drake/  /play/drake  301
+/kraken  /play/kraken  301
+/kraken/  /play/kraken  301
+/rock-giant  /play/rock-giant  301
+/rock-giant/  /play/rock-giant  301
+/play/rock-giant-castle  /play/rock-giant  301
+/play/rock-giant-castle/  /play/rock-giant  301
+/new-here/nature  /new-here/training/nature  301
+/new-here/nature/  /new-here/training/nature  301
+/new-here/overview  /new-here  301
+/new-here/overview/  /new-here  301
+
+# Retired /labs routes: moved to /countries.
+/labs  /countries  301
+/labs/  /countries  301
+/labs/*  /countries/:splat  301
 
 # Retired /muse route: consent & harness memory now live under unified Settings -> Privacy & Memory.
 /muse  /settings/privacy  301
@@ -32,6 +77,18 @@
 # Retired /orbitals/* and /masaq/* routes (moved to plain-English paths: /countries, /open-source, /market, /press).
 /orbitals  /  301
 /orbitals/  /  301
+/orbitals/sleeper-service/discoveries/overview  /library/discoveries  301
+/orbitals/sleeper-service/discoveries/jobs  /library/discoveries  301
+/orbitals/sleeper-service/discoveries/registry  /library/discoveries/skills  301
+/orbitals/sleeper-service/discoveries/quantum  /library/discoveries/skills  301
+/orbitals/sleeper-service/discoveries/two-facts  /library/discoveries/tests?test=chaining  301
+/orbitals/sleeper-service/discoveries/quantum-tests  /library/discoveries/tests?test=chaining  301
+/orbitals/sleeper-service/discoveries/cards  /library/discoveries/stars?tab=cards  301
+/orbitals/sleeper-service/discoveries/mathematics  /library/discoveries/maths  301
+/orbitals/sleeper-service/discoveries/chains/*  /library/discoveries/skills  301
+/orbitals/sleeper-service/discoveries  /library/discoveries  301
+/orbitals/sleeper-service/discoveries/  /library/discoveries  301
+/orbitals/sleeper-service/discoveries/*  /library/discoveries/:splat  301
 /orbitals/sleeper-service  /library/museum  301
 /orbitals/sleeper-service/*  /library/museum/:splat  301
 /orbitals/network  /press/desk  301
@@ -40,6 +97,18 @@
 /orbitals/hub  /open-source  301
 /orbitals/hub/  /open-source  301
 /orbitals/hub/*  /open-source/:splat  301
+/orbitals/masaq/discoveries/overview  /library/discoveries  301
+/orbitals/masaq/discoveries/jobs  /library/discoveries  301
+/orbitals/masaq/discoveries/registry  /library/discoveries/skills  301
+/orbitals/masaq/discoveries/quantum  /library/discoveries/skills  301
+/orbitals/masaq/discoveries/two-facts  /library/discoveries/tests?test=chaining  301
+/orbitals/masaq/discoveries/quantum-tests  /library/discoveries/tests?test=chaining  301
+/orbitals/masaq/discoveries/cards  /library/discoveries/stars?tab=cards  301
+/orbitals/masaq/discoveries/mathematics  /library/discoveries/maths  301
+/orbitals/masaq/discoveries/chains/*  /library/discoveries/skills  301
+/orbitals/masaq/discoveries  /library/discoveries  301
+/orbitals/masaq/discoveries/  /library/discoveries  301
+/orbitals/masaq/discoveries/*  /library/discoveries/:splat  301
 /orbitals/masaq/hub  /open-source  301
 /orbitals/masaq/hub/*  /open-source/:splat  301
 /orbitals/masaq/market  /market  301
@@ -47,16 +116,47 @@
 /orbitals/masaq/market/*  /market/:splat  301
 /orbitals/masaq/press  /press/insights  301
 /orbitals/masaq/press/  /press/insights  301
+/orbitals/masaq/press/*  /press/insights  301
 /orbitals/masaq/network  /press/desk  301
 /orbitals/masaq/network/desk  /press/desk  301
 /orbitals/masaq/network/writings  /book  301
+/orbitals/masaq/network/*  /press/desk  301
 /orbitals/masaq/countries  /countries/directory  301
 /orbitals/masaq/factions  /countries/directory  301
 /orbitals/masaq  /countries  301
 /orbitals/masaq/  /countries  301
 /orbitals/masaq/*  /countries/:splat  301
+/orbitals/masaq-reach/countries  /countries/directory  301
+/orbitals/masaq-reach/factions  /countries/directory  301
+/orbitals/masaq-reach/market  /market  301
+/orbitals/masaq-reach/market/  /market  301
+/orbitals/masaq-reach/market/*  /market/:splat  301
+/orbitals/masaq-reach/hub  /open-source  301
+/orbitals/masaq-reach/hub/*  /open-source/:splat  301
+/orbitals/masaq-reach/press  /press/insights  301
+/orbitals/masaq-reach/press/  /press/insights  301
+/orbitals/masaq-reach/press/*  /press/insights  301
+/orbitals/masaq-reach/network  /press/desk  301
+/orbitals/masaq-reach/network/desk  /press/desk  301
+/orbitals/masaq-reach/network/writings  /book  301
+/orbitals/masaq-reach/network/*  /press/desk  301
 /orbitals/masaq-reach  /countries  301
+/orbitals/masaq-reach/  /countries  301
 /orbitals/masaq-reach/*  /countries/:splat  301
+/masaq/countries  /countries/directory  301
+/masaq/factions  /countries/directory  301
+/masaq/market  /market  301
+/masaq/market/  /market  301
+/masaq/market/*  /market/:splat  301
+/masaq/hub  /open-source  301
+/masaq/hub/*  /open-source/:splat  301
+/masaq/press  /press/insights  301
+/masaq/press/  /press/insights  301
+/masaq/press/*  /press/insights  301
+/masaq/network  /press/desk  301
+/masaq/network/desk  /press/desk  301
+/masaq/network/writings  /book  301
+/masaq/network/*  /press/desk  301
 /masaq  /countries  301
 /masaq/  /countries  301
 /masaq/*  /countries/:splat  301
@@ -87,37 +187,74 @@
 /library/discoveries/mathematics/  /library/discoveries/maths  301
 /library/discoveries/chains/*  /library/discoveries/skills  301
 
-# Discoveries and Museum moved into the Library (keep discoveries rules before /sleeper-service/*).
+# Discoveries and Museum moved into the Library (direct single-hop targets before catch-alls).
+/discoveries/overview  /library/discoveries  301
+/discoveries/overview/  /library/discoveries  301
+/discoveries/jobs  /library/discoveries  301
+/discoveries/jobs/  /library/discoveries  301
+/discoveries/registry  /library/discoveries/skills  301
+/discoveries/registry/  /library/discoveries/skills  301
+/discoveries/quantum  /library/discoveries/skills  301
+/discoveries/quantum/  /library/discoveries/skills  301
+/discoveries/two-facts  /library/discoveries/tests?test=chaining  301
+/discoveries/two-facts/  /library/discoveries/tests?test=chaining  301
+/discoveries/quantum-tests  /library/discoveries/tests?test=chaining  301
+/discoveries/quantum-tests/  /library/discoveries/tests?test=chaining  301
+/discoveries/cards  /library/discoveries/stars?tab=cards  301
+/discoveries/cards/  /library/discoveries/stars?tab=cards  301
+/discoveries/mathematics  /library/discoveries/maths  301
+/discoveries/mathematics/  /library/discoveries/maths  301
+/discoveries/chains/*  /library/discoveries/skills  301
 /discoveries  /library/discoveries  301
 /discoveries/  /library/discoveries  301
 /discoveries/*  /library/discoveries/:splat  301
+
+/sleeper-service/discoveries/overview  /library/discoveries  301
+/sleeper-service/discoveries/overview/  /library/discoveries  301
+/sleeper-service/discoveries/jobs  /library/discoveries  301
+/sleeper-service/discoveries/jobs/  /library/discoveries  301
+/sleeper-service/discoveries/registry  /library/discoveries/skills  301
+/sleeper-service/discoveries/registry/  /library/discoveries/skills  301
+/sleeper-service/discoveries/quantum  /library/discoveries/skills  301
+/sleeper-service/discoveries/quantum/  /library/discoveries/skills  301
+/sleeper-service/discoveries/two-facts  /library/discoveries/tests?test=chaining  301
+/sleeper-service/discoveries/two-facts/  /library/discoveries/tests?test=chaining  301
+/sleeper-service/discoveries/quantum-tests  /library/discoveries/tests?test=chaining  301
+/sleeper-service/discoveries/quantum-tests/  /library/discoveries/tests?test=chaining  301
+/sleeper-service/discoveries/cards  /library/discoveries/stars?tab=cards  301
+/sleeper-service/discoveries/cards/  /library/discoveries/stars?tab=cards  301
+/sleeper-service/discoveries/mathematics  /library/discoveries/maths  301
+/sleeper-service/discoveries/mathematics/  /library/discoveries/maths  301
+/sleeper-service/discoveries/chains/*  /library/discoveries/skills  301
 /sleeper-service/discoveries  /library/discoveries  301
 /sleeper-service/discoveries/  /library/discoveries  301
 /sleeper-service/discoveries/*  /library/discoveries/:splat  301
+
 /sleeper-service  /library/museum  301
 /sleeper-service/  /library/museum  301
 /sleeper-service/*  /library/museum/:splat  301
 
-# Dynamic fallback for newly gathered Library sources not yet in the static build's source-keys.json.
+# Dynamic fallbacks for newly gathered Library sources and lab leaderboard keys.
 /library/sources/*  /library/sources  200
+/leaderboard/lab/*  /leaderboard/lab  200
 
-# Every /api call goes to `thorp dash` on Azure: the Container App in infra/main.bicep (28 November: its appUrl output). A 200 is a proxy, so the browser stays on
+# Every /api call goes to `thorp dash` on Azure. A 200 is a proxy, so the browser stays on
 # nothingup.org: no CORS, and the session cookie is first-party.
 /api/*  https://thorp-dash.wittyflower-2ced4800.australiasoutheast.azurecontainerapps.io/api/:splat  200
 
 # Retired /mcp-playground (18 December 2026): MCP moved to Settings › MCP; the playground is now its test bench.
 /mcp-playground  /settings/mcp/test  301
 /mcp-playground/  /settings/mcp/test  301
-# Retired the old Ned Kelly class (18 December 2026): the 400k and 7m, their in-browser runner and the WebGPU parity
-# page. Ned Kelly is the 100M flagship now, with her own page under top-level /models.
+
+# Retired old Ned Kelly class (18 December 2026). Ned Kelly is the 100M flagship under /models.
 /ned-kelly  /models/ned-kelly  301
 /ned-kelly/  /models/ned-kelly  301
 /ships/7m  /press/models  301
 /ships/400k  /press/models  301
 /gpu-test  /  301
 /gpu-test.html  /  301
-# Experiments folded into the runs it decides (18 December 2026); on 22 December 2026 the 100M bake-off
-# notebook consolidated onto the Spec & Bake-Off tab; on 29 December 2026 Models broke out of /factory into /models.
+
+# Experiments and Models moved into canonical /models hierarchy.
 /factory/experiments  /factory/scratch?screen=1  301
 /factory/experiments/  /factory/scratch?screen=1  301
 /factory/experiments/100m  /models/ned-kelly#bake-off  301
@@ -126,31 +263,31 @@
 /factory/models/ned-kelly/bake-off/  /models/ned-kelly#bake-off  301
 /models/ned-kelly/bake-off  /models/ned-kelly#bake-off  301
 /models/ned-kelly/bake-off/  /models/ned-kelly#bake-off  301
-# Renamed 400M Hull to Hargrave 333M (22 December 2026); moved to /models/hargrave (29 December 2026).
 /factory/models/400m  /models/hargrave  301
 /factory/models/400m/  /models/hargrave  301
 /models/400m  /models/hargrave  301
 /models/400m/  /models/hargrave  301
-# Models broke out of /factory into top-level /models (29 December 2026).
 /factory/models  /models  301
 /factory/models/  /models  301
 /factory/models/*  /models/:splat  301
 
-# One record from 18 December 2026, MCP tool calling; the old record pages and our ships' leaderboard pages retired.
-/leaderboard/records  /leaderboard  301
-/leaderboard/records/  /leaderboard  301
+# Canonical Leaderboard redirect (single hop to /models/ned-kelly/leaderboard).
+/leaderboard  /models/ned-kelly/leaderboard  301
+/leaderboard/  /models/ned-kelly/leaderboard  301
+/leaderboard/records  /models/ned-kelly/leaderboard  301
+/leaderboard/records/  /models/ned-kelly/leaderboard  301
 /leaderboard/records/smallest-tool-caller  /leaderboard/records/mcp-tool-caller  301
 /leaderboard/records/smallest-tool-caller/  /leaderboard/records/mcp-tool-caller  301
-/leaderboard/records/speaks-australian  /leaderboard  301
-/leaderboard/records/speaks-australian/  /leaderboard  301
-/leaderboard/records/smallest-reasoner  /leaderboard  301
-/leaderboard/records/smallest-reasoner/  /leaderboard  301
-/leaderboard/records/child-safe  /leaderboard  301
-/leaderboard/records/child-safe/  /leaderboard  301
-/leaderboard/records/transparent-on-evil  /leaderboard  301
-/leaderboard/records/transparent-on-evil/  /leaderboard  301
-/leaderboard/thorp  /leaderboard  301
-/leaderboard/thorp/*  /leaderboard  301
+/leaderboard/records/speaks-australian  /models/ned-kelly/leaderboard  301
+/leaderboard/records/speaks-australian/  /models/ned-kelly/leaderboard  301
+/leaderboard/records/smallest-reasoner  /models/ned-kelly/leaderboard  301
+/leaderboard/records/smallest-reasoner/  /models/ned-kelly/leaderboard  301
+/leaderboard/records/child-safe  /models/ned-kelly/leaderboard  301
+/leaderboard/records/child-safe/  /models/ned-kelly/leaderboard  301
+/leaderboard/records/transparent-on-evil  /models/ned-kelly/leaderboard  301
+/leaderboard/records/transparent-on-evil/  /models/ned-kelly/leaderboard  301
+/leaderboard/thorp  /models/ned-kelly/leaderboard  301
+/leaderboard/thorp/*  /models/ned-kelly/leaderboard  301
 
 # Legacy /ends-of-invention/factory/* routes: moved standalone to /factory.
 /ends-of-invention/factory  /factory  301

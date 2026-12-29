@@ -406,7 +406,7 @@
   font-variant-caps: all-small-caps; letter-spacing: .14em; user-select: none;
 }
 .consolesetadv > summary::-webkit-details-marker { display: none; }
-.consolesetadv > summary::before { content: '▸'; color: var(--brass-dim); font-size: .9em; transition: transform 140ms var(--ease-field), color 140ms var(--ease-field); }
+.consolesetadv > summary::before { content: '▸'; color: var(--sand-dim); font-size: .9em; transition: transform 140ms var(--ease-field), color 140ms var(--ease-field); }
 .consolesetadv[open] > summary::before { transform: rotate(90deg); color: var(--brass); }
 .consolesetadv > summary:hover { color: var(--brass-hi); }
 .consolesetadv-body { padding-bottom: 6px; }
@@ -447,7 +447,7 @@
 .consoleselect:focus-visible, .consoleselect[data-open] { outline: none; border-color: var(--brass); }
 .consoleselect[data-disabled] { opacity: .5; cursor: not-allowed; }
 .consoleselect > [data-slot="select-value"] { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.consoleselectcaret { color: var(--brass-dim); flex: none; }
+.consoleselectcaret { color: var(--sand-dim); flex: none; }
 .consolesetline .consoleselect { flex: 1 1 auto; width: auto; }
 .consoleselectlist {
   z-index: var(--z-popover, 120); min-width: var(--anchor-width); max-height: min(360px, var(--available-height));
@@ -457,7 +457,7 @@
 }
 .consoleselectlist[data-starting-style], .consoleselectlist[data-ending-style] { opacity: 0; }
 .consoleselectscroll { overflow-y: auto; min-height: 0; scrollbar-width: thin; scrollbar-color: var(--wood-edge) transparent; }
-.consoleselectarrow { display: grid; place-items: center; flex: none; height: 18px; color: var(--brass-dim); cursor: default; }
+.consoleselectarrow { display: grid; place-items: center; flex: none; height: 18px; color: var(--sand-dim); cursor: default; }
 .consoleselectarrow[hidden] { display: none; }
 .consoleselectitem { display: block; padding: 6px 8px; border-radius: 2px; cursor: pointer; white-space: nowrap; }
 .consoleselectitem[data-highlighted] { background: var(--wood-3); color: var(--brass-glow); }

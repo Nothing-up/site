@@ -298,7 +298,7 @@ function BoutChronicleInner({
           </a>
           <a
             className="bc-share-btn"
-            href="/chat"
+            href="/try"
             onClick={(e) => {
               if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
               e.preventDefault();
@@ -516,6 +516,7 @@ function BoutChronicleInner({
           </div>
         ) : null}
 
+        <div className="scroll">
         <table className="hb-tape">
           <tbody>
             <tr>
@@ -559,6 +560,7 @@ function BoutChronicleInner({
             </tr>
           </tbody>
         </table>
+        </div>
       </section>
 
       {/* SECTION III: BLOW-BY-BLOW ACCOUNT (THE 5 QUEENSBERRY ROUNDS) */}
@@ -788,7 +790,7 @@ function BoutChronicleInner({
           <div className="hb-stage-actions">
             <a
               className="hb-btn primary"
-              href="/chat"
+              href="/try"
               onClick={(e) => {
                 if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                 e.preventDefault();

@@ -11,7 +11,7 @@ test('MAIN_TABS exposes 5 clean top-level links in canonical order without Count
     MAIN_TABS.map((t) => t.href),
     ['/models', '/factory', '/giants', '/library', '/book'],
   );
-  assert.equal(MAIN_TABS.some((t) => t.key === 'leaderboard' || t.label === 'Leaderboard'), false);
+  assert.equal(MAIN_TABS.some((t) => String(t.key) === 'leaderboard' || t.label === 'Leaderboard'), false);
   assert.equal(MAIN_TABS.some((t) => t.key === 'countries' || t.label === 'Countries'), false);
 });
 

@@ -82,8 +82,8 @@ describe('the record', () => {
 
   it('sends the retired record and ship pages somewhere', () => {
     expect(resolveRedirect('/leaderboard/records/smallest-tool-caller/')).toBe(`/leaderboard/records/${RECORD_ID}`);
-    expect(resolveRedirect('/leaderboard/records/child-safe')).toBe('/leaderboard');
-    expect(resolveRedirect('/leaderboard/thorp/70m')).toBe('/leaderboard');
+    expect(resolveRedirect('/leaderboard/records/child-safe')).toBe('/models/ned-kelly/leaderboard');
+    expect(resolveRedirect('/leaderboard/thorp/70m')).toBe('/models/ned-kelly/leaderboard');
     expect(resolveRedirect(`/leaderboard/records/${RECORD_ID}`)).toBeNull();
   });
 });

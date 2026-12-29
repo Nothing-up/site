@@ -42,7 +42,7 @@ export default function LanguageCards({ br, onOpen }: { br: CardSource; onOpen: 
     .map((w) => ({
       code: w.language as string,
       name: br.languages[w.language as string] || w.name.replace(/^The /, '').replace(/ wing$/, ''),
-      wing: `/library/wings/${w.key}`,
+      wing: `/library/${w.key}`,
       line: w.line,
       entries: w.entries,
     }));

@@ -37,13 +37,11 @@ const tabs = [
 
 <nav class="exp-subtabs" aria-label="Ned Kelly 100M sections">
   <span class="exp-subtabs-kicker">Ned Kelly 100M</span>
-  <div class="exp-subtabs-list" role="tablist">
+  <div class="exp-subtabs-list">
     {
       tabs.map((tab) => (
         <a
           href={tab.href}
-          role="tab"
-          aria-selected={tab.id === current ? 'true' : 'false'}
           aria-current={tab.id === current ? 'page' : undefined}
           class:list={['exp-subtab', { active: tab.id === current }]}
         >

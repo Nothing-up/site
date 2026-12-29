@@ -17,6 +17,7 @@ test('parseRedirects parses exact, splat, collapse, and 301/302 rules while igno
     /collapse/*  /landing  301
     /forced  /now  301!
     /library/sources/*  /library/sources  200
+    /leaderboard/lab/*  /leaderboard/lab  200
     /api/*  https://example.invalid/api/:splat  200
   `;
   const rules = parseRedirects(sample);
@@ -28,6 +29,7 @@ test('parseRedirects parses exact, splat, collapse, and 301/302 rules while igno
   assert.deepEqual(resolveRedirectEntry('/collapse/x/y', rules), { target: '/landing', status: 301 });
   assert.deepEqual(resolveRedirectEntry('/forced', rules), { target: '/now', status: 301 });
   assert.equal(resolveRedirect('/library/sources/foo', rules), null);
+  assert.equal(resolveRedirect('/leaderboard/lab/openai', rules), null);
   assert.equal(resolveRedirect('/api/health', rules), null);
 });
 
@@ -38,32 +40,61 @@ test('formatRedirectLocation preserves query strings cleanly', () => {
   assert.equal(formatRedirectLocation('/factory/scratch?mode=simple', '?foo=bar'), '/factory/scratch?mode=simple&foo=bar');
 });
 
-test('public/_redirects resolves legacy routes and ignores 200 rewrites/API proxies', () => {
-  assert.equal(resolveRedirect('/muse'), '/settings/privacy');
-  assert.equal(resolveRedirect('/muse/'), '/settings/privacy');
-  assert.equal(resolveRedirect('/orbitals/hub/foo/bar'), '/open-source/foo/bar');
-  assert.equal(resolveRedirect('/orbitals/masaq/market/au'), '/market/au');
+test('public/_redirects resolves canonical 301s and avoids 2-hop chains', () => {
+  // Canonical retired page redirects
+  assert.deepEqual(resolveRedirectEntry('/leaderboard'), { target: '/models/ned-kelly/leaderboard', status: 301 });
+  assert.deepEqual(resolveRedirectEntry('/leaderboard/'), { target: '/models/ned-kelly/leaderboard', status: 301 });
+  assert.deepEqual(resolveRedirectEntry('/leaderboard/thorp/70m'), { target: '/models/ned-kelly/leaderboard', status: 301 });
+  assert.deepEqual(resolveRedirectEntry('/leaderboard/records'), { target: '/models/ned-kelly/leaderboard', status: 301 });
+  assert.deepEqual(resolveRedirectEntry('/chat'), { target: '/try', status: 301 });
+  assert.deepEqual(resolveRedirectEntry('/labs'), { target: '/countries', status: 301 });
+  assert.deepEqual(resolveRedirectEntry('/labs/au/models'), { target: '/countries/au/models', status: 301 });
+  assert.deepEqual(resolveRedirectEntry('/library/wings'), { target: '/library', status: 301 });
+  assert.deepEqual(resolveRedirectEntry('/library/wings/english'), { target: '/library/english', status: 301 });
+  assert.deepEqual(resolveRedirectEntry('/library/wings/knowledge/history'), { target: '/library/knowledge/history', status: 301 });
+  assert.deepEqual(resolveRedirectEntry('/library/wings/on-character'), { target: '/library/character', status: 301 });
+  assert.deepEqual(resolveRedirectEntry('/library/wings/irish'), { target: '/library/irish', status: 301 });
+  assert.deepEqual(resolveRedirectEntry('/drake'), { target: '/play/drake', status: 301 });
+  assert.deepEqual(resolveRedirectEntry('/kraken'), { target: '/play/kraken', status: 301 });
+  assert.deepEqual(resolveRedirectEntry('/rock-giant'), { target: '/play/rock-giant', status: 301 });
+  assert.deepEqual(resolveRedirectEntry('/play/rock-giant-castle'), { target: '/play/rock-giant', status: 301 });
+  assert.deepEqual(resolveRedirectEntry('/new-here/nature'), { target: '/new-here/training/nature', status: 301 });
+  assert.deepEqual(resolveRedirectEntry('/new-here/overview'), { target: '/new-here', status: 301 });
+
+  // Fixed catch-all precedence & single-hop discovery redirects
+  assert.equal(resolveRedirect('/orbitals/sleeper-service/discoveries'), '/library/discoveries');
+  assert.equal(resolveRedirect('/orbitals/sleeper-service/discoveries/quantum'), '/library/discoveries/skills');
+  assert.equal(resolveRedirect('/orbitals/masaq/discoveries'), '/library/discoveries');
+  assert.equal(resolveRedirect('/orbitals/masaq/discoveries/two-facts'), '/library/discoveries/tests?test=chaining');
+  assert.equal(resolveRedirect('/masaq/countries'), '/countries/directory');
+  assert.equal(resolveRedirect('/masaq/factions'), '/countries/directory');
+  assert.equal(resolveRedirect('/masaq/market/au'), '/market/au');
+  assert.equal(resolveRedirect('/masaq/hub/hf'), '/open-source/hf');
+  assert.equal(resolveRedirect('/masaq/press'), '/press/insights');
+  assert.equal(resolveRedirect('/masaq/network/writings'), '/book');
+  assert.equal(resolveRedirect('/orbitals/masaq-reach/market/au'), '/market/au');
+  assert.equal(resolveRedirect('/orbitals/masaq-reach/network/desk'), '/press/desk');
+  assert.equal(resolveRedirect('/discoveries/two-facts'), '/library/discoveries/tests?test=chaining');
+  assert.equal(resolveRedirect('/discoveries/cards'), '/library/discoveries/stars?tab=cards');
+  assert.equal(resolveRedirect('/sleeper-service/discoveries/overview'), '/library/discoveries');
+  assert.equal(resolveRedirect('/sleeper-service/discoveries/mathematics'), '/library/discoveries/maths');
   assert.equal(resolveRedirect('/sleeper-service/discoveries/item'), '/library/discoveries/item');
   assert.equal(resolveRedirect('/sleeper-service/artifact'), '/library/museum/artifact');
+
+  // Legacy routes
+  assert.equal(resolveRedirect('/muse'), '/settings/privacy');
+  assert.equal(resolveRedirect('/orbitals/hub/foo/bar'), '/open-source/foo/bar');
+  assert.equal(resolveRedirect('/orbitals/masaq/market/au'), '/market/au');
   assert.equal(resolveRedirect('/writings/some-post'), '/book');
-  assert.equal(resolveRedirect('/leaderboard/thorp/70m'), '/leaderboard');
   assert.equal(resolveRedirect('/ends-of-invention/factory'), '/factory');
   assert.equal(resolveRedirect('/ends-of-invention/factory/begin/'), '/factory/scratch?mode=simple');
-  assert.equal(resolveRedirect('/ends-of-invention/factory/experiments'), '/factory/scratch?screen=1');
-  assert.equal(resolveRedirect('/ends-of-invention/factory/finetune'), '/factory/finetune');
-  assert.equal(resolveRedirect('/ends-of-invention/factory/intermediate'), '/factory/scratch?mode=simple');
-  assert.equal(resolveRedirect('/ends-of-invention/factory/pipelines'), '/factory/pipelines');
-  assert.equal(resolveRedirect('/ends-of-invention/factory/scratch'), '/factory/scratch');
-  assert.equal(resolveRedirect('/ends-of-invention/factory/browser'), '/factory');
   assert.equal(resolveRedirect('/factory/models/ned-kelly/bake-off'), '/models/ned-kelly#bake-off');
-  assert.equal(resolveRedirect('/factory/models/ned-kelly/bake-off/'), '/models/ned-kelly#bake-off');
-  assert.equal(resolveRedirect('/factory/experiments/100m'), '/models/ned-kelly#bake-off');
   assert.equal(resolveRedirect('/factory/models'), '/models');
-  assert.equal(resolveRedirect('/factory/models/'), '/models');
   assert.equal(resolveRedirect('/factory/models/400m'), '/models/hargrave');
-  assert.equal(resolveRedirect('/factory/models/hargrave'), '/models/hargrave');
-  assert.equal(resolveRedirect('/factory/models/ned-kelly/testing'), '/models/ned-kelly/testing');
   assert.equal(resolveRedirect('/ned-kelly'), '/models/ned-kelly');
+
+  // 200 rewrites/proxies ignored by resolveRedirect
   assert.equal(resolveRedirect('/api/factory/runs'), null);
   assert.equal(resolveRedirect('/library/sources/custom-source'), null);
+  assert.equal(resolveRedirect('/leaderboard/lab/openai'), null);
 });

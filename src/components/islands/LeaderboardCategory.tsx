@@ -170,7 +170,7 @@ export default function LeaderboardCategory({ category }: { category: string }) 
   return (
     <div {...sectionProps('leaderboard')}>
       <h1>
-        <a className={crumbCls('back')} href="/leaderboard">← leaderboard</a> {meta.label}{' '}
+        <a className={crumbCls('back')} href="/models/ned-kelly/leaderboard">← leaderboard</a> {meta.label}{' '}
         <span className="q">{cat.about}</span>
       </h1>
       <TabNav

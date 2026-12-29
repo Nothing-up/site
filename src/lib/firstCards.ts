@@ -13,7 +13,7 @@ import book from '@nothingup/book/book.json';
 export const BOOK = book;
 
 /** The project's public repository, where a visitor raises a hand and where the code is. */
-export const REPO = 'https://github.com/ends-of-inventionapp/nothing-up-my-sleeve';
+export const REPO = 'https://github.com/Nothing-up';
 
 /** Amazon's own page for sending a file to a Kindle without email. */
 export const SEND_TO_KINDLE = 'https://www.amazon.com/sendtokindle';
@@ -42,7 +42,7 @@ export const FACTIONS: readonly Faction[] = [
     about: 'If you want to help before we incorporate, bring a question, a contact or a card, and we will find the right place for it.',
     terms: {
       title: 'No money at this stage.',
-      body: 'Nothing Up is incorporating as an Australian NGO. The only market-related transactions we will make are accepting GPU power.',
+      body: 'Nothing Up is establishing an Australian company limited by guarantee for charitable purposes. The only market-related transactions we will make are accepting GPU power.',
     },
   },
   {
@@ -50,7 +50,7 @@ export const FACTIONS: readonly Faction[] = [
     name: 'Researcher',
     as: 'a Researcher',
     brings: 'A paper, a question, a test or a method.',
-    about: 'Every ship is read on a public leaderboard, and the texts and runs behind it are listed, so a result here can be checked by anyone. Bring a paper for us to read, a test the fleet should sit, or a way of reading what a small model has learned. We can also put a checkpoint at 300k, 1m, 9m, 21m or 50m into your lab to run locally.',
+    about: 'Every model is read on a public leaderboard, and the texts and runs behind it are listed, so a result here can be checked by anyone. Bring a paper for us to read, a test the fleet should sit, or a way of reading what a small model has learned. We can also share our Ned Kelly 100M flagship and upcoming Hargrave 333M checkpoints to run locally in your lab.',
   },
   {
     key: 'startup',

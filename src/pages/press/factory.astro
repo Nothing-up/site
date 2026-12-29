@@ -61,6 +61,7 @@ const fac = PACK.factory;
 
         <section>
           <h2>Factory overview</h2>
+          <div class="scroll">
           <table class="presstable">
             <tbody>
               {fac.facts.map((f) => (
@@ -68,6 +69,7 @@ const fac = PACK.factory;
               ))}
             </tbody>
           </table>
+          </div>
           <a class="presscta" href={fac.href}>Open the Factory →</a>
         </section>
 

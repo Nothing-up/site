@@ -12,6 +12,12 @@ export function resolveBookDist() {
   if (process.env.BOOK_DIR) {
     return resolve(process.env.BOOK_DIR, 'dist');
   }
+  if (process.env.CI !== 'true') {
+    const siblingDist = resolve(siteRoot, '../nothingup-book/dist');
+    if (existsSync(resolve(siblingDist, 'book.json'))) {
+      return siblingDist;
+    }
+  }
   const pkgPath = require.resolve('@nothingup/book/package.json');
   return resolve(dirname(pkgPath), 'dist');
 }

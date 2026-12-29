@@ -71,6 +71,7 @@ function PostTraining() {
               {b.licence_track ? ` · ${b.licence_track}` : ''}
             </span>
           </h2>
+          <div className="scroll">
           <table className="pt-table">
             <thead>
               <tr>
@@ -120,6 +121,7 @@ function PostTraining() {
               ))}
             </tbody>
           </table>
+          </div>
           {b.tools_heldout && (
             <p className="pt-heldout">
               tool reading: <code>{b.tools_heldout.file}</code> — {b.tools_heldout.items} items,{' '}

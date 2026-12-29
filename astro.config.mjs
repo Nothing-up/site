@@ -17,9 +17,11 @@ import { fileURLToPath } from 'node:url';
 // and `@nothingup/web-core` directly to the local workspace so edits appear immediately on localhost:4321 without a GitHub push.
 const LOCAL_FACTORY_UI = fileURLToPath(new URL('../nothingup-factory/packages/factory-ui', import.meta.url));
 const LOCAL_WEB_CORE = fileURLToPath(new URL('../nothingup-factory/packages/web-core', import.meta.url));
+const LOCAL_BOOK = fileURLToPath(new URL('../nothingup-book', import.meta.url));
 const SITE_PKG_JSON = fileURLToPath(new URL('./package.json', import.meta.url));
 const USE_LOCAL_FACTORY = process.env.CI !== 'true' && process.env.PUBLIC_EDITION !== '1' && existsSync(LOCAL_FACTORY_UI);
 const USE_LOCAL_WEB_CORE = process.env.CI !== 'true' && process.env.PUBLIC_EDITION !== '1' && existsSync(LOCAL_WEB_CORE);
+const USE_LOCAL_BOOK = process.env.CI !== 'true' && existsSync(`${LOCAL_BOOK}/dist/book.json`);
 
 const SITE_FONTSOURCE_GARAMOND = fileURLToPath(new URL('./node_modules/@fontsource-variable/eb-garamond', import.meta.url));
 
@@ -83,7 +85,9 @@ const libraryBranchShell = {
         const srcMatch = /^\/library\/sources\/([^/]+)$/.exec(cleanUrl);
         if (srcMatch && !KNOWN_SOURCE_KEYS.has(decodeURIComponent(srcMatch[1]))) {
           req.url = '/library/sources';
-        } else if (/^\/library\/(?!(?:wings|discoveries|museum|english|knowledge|skills|conversation|character|sources|held-out|passport|language)\/?(?:[?#]|$))[^/?#]+\/?(?:\?.*)?$/.test(req.url)) {
+        } else if (/^\/leaderboard\/lab\/[^/?#]+/.test(cleanUrl)) {
+          req.url = '/leaderboard/lab';
+        } else if (/^\/library\/(?!(?:wings|discoveries|museum|english|knowledge|skills|conversation|character|irish|sources|held-out|passport|language)\/?(?:[?#]|$))[^/?#]+\/?(?:\?.*)?$/.test(req.url)) {
           req.url = '/library';
         }
       }
@@ -148,14 +152,21 @@ export default defineConfig({
       'import.meta.env.PUBLIC_EDITION': JSON.stringify('1'),
       'import.meta.env.ART_PLATES': JSON.stringify(ART_PLATES),
       'import.meta.env.BROWSER_MODELS': JSON.stringify(BROWSER_MODELS),
+      'import.meta.env.HAS_SNAPSHOTS': JSON.stringify(existsSync(new URL('./public/snapshot', import.meta.url)) ? '1' : ''),
     },
     // one React for every dep (16 November: lucide-react was calling useContext on a null React, because Vite had
     // pre-bundled it against its own copy; the whole island then unmounted and the page would not load)
     resolve: {
       dedupe: ['react', 'react-dom', '@ui-sdk/react', '@ui-sdk/core'],
-      ...(USE_LOCAL_FACTORY || USE_LOCAL_WEB_CORE
+      ...(USE_LOCAL_FACTORY || USE_LOCAL_WEB_CORE || USE_LOCAL_BOOK
         ? {
             alias: [
+              ...(USE_LOCAL_BOOK
+                ? [
+                    { find: /^@nothingup\/book\/book\.json$/, replacement: `${LOCAL_BOOK}/dist/book.json` },
+                    { find: /^@nothingup\/book\/book-catalogue\.json$/, replacement: `${LOCAL_BOOK}/dist/book-catalogue.json` },
+                  ]
+                : []),
               ...(USE_LOCAL_FACTORY
                 ? [
                     { find: /^@nothingup\/factory-ui\/styles\.css$/, replacement: `${LOCAL_FACTORY_UI}/styles.css` },
@@ -189,7 +200,7 @@ export default defineConfig({
     },
     // THORP_API overrides the API target (defaults to the live Azure Container App; set THORP_API=http://localhost:8787 for a local server)
     server: {
-      ...(USE_LOCAL_FACTORY || USE_LOCAL_WEB_CORE ? { fs: { allow: ['..'] } } : {}),
+      ...(USE_LOCAL_FACTORY || USE_LOCAL_WEB_CORE || USE_LOCAL_BOOK ? { fs: { allow: ['..'] } } : {}),
       proxy: {
         '/api': {
           target: API_TARGET,

@@ -13,6 +13,7 @@ export default function StandardTable({ checks, readings = [], models = [] }: {
   const said = (r: StandardReading) => `${pct(r.value)}${r.n != null ? ` on ${r.n.toLocaleString('en-AU')} questions` : ''}`;
   return (
     <div className="standard bay">
+      <div className="scroll">
       <table className="standard-table" data-nosort>
         <caption className="smallcaps">The standard: a model has to pass all four</caption>
         <thead>
@@ -39,6 +40,7 @@ export default function StandardTable({ checks, readings = [], models = [] }: {
           ))}
         </tbody>
       </table>
+      </div>
     </div>
   );
 }

@@ -75,7 +75,7 @@ function Competitor({ model }: { model?: string } = {}) {
     return (
       <div {...sectionProps('competitor')}>
         <h1>
-          <a className={crumbCls('back')} href="/leaderboard">
+          <a className={crumbCls('back')} href="/models/ned-kelly/leaderboard">
             ← leaderboard
           </a>{' '}
           <span>{comp.data.label || key}</span>
@@ -91,7 +91,7 @@ function Competitor({ model }: { model?: string } = {}) {
     return (
       <div {...sectionProps('competitor')}>
         <h1>
-          <a className={crumbCls('back')} href="/leaderboard">
+          <a className={crumbCls('back')} href="/models/ned-kelly/leaderboard">
             ← leaderboard
           </a>{' '}
           <span>{key || 'competitor'}</span>
@@ -122,7 +122,7 @@ function Competitor({ model }: { model?: string } = {}) {
     return (
       <div {...sectionProps('competitor')}>
         <h1>
-          <a className={crumbCls('back')} href="/leaderboard">
+          <a className={crumbCls('back')} href="/models/ned-kelly/leaderboard">
             ← leaderboard
           </a>{' '}
           <span>{key || 'competitor'}</span>
@@ -138,7 +138,7 @@ function Competitor({ model }: { model?: string } = {}) {
   return (
     <div {...sectionProps('competitor')}>
       <h1>
-        <a className={crumbCls('back')} href="/leaderboard">
+        <a className={crumbCls('back')} href="/models/ned-kelly/leaderboard">
           ← leaderboard
         </a>{' '}
         <span id="cptitle">{title}</span> <CompetitorHeaderPills d={data} />

@@ -18,7 +18,35 @@ import { navPath } from '@/lib/nav';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
 
 const livePath = (): string =>
-  location.hash && location.hash.startsWith('#/') ? location.hash.slice(1) : location.pathname;
+  location.hash && location.hash.startsWith('#/') ? location.hash.slice(1) : location.pathname + location.search;
+
+function normalizeSearch(raw: string): string {
+  if (!raw) return '';
+  const params = new URLSearchParams(raw.startsWith('?') ? raw.slice(1) : raw);
+  const entries = [...params.entries()].sort(([ak, av], [bk, bv]) => ak.localeCompare(bk) || av.localeCompare(bv));
+  return entries.length ? `?${new URLSearchParams(entries).toString()}` : '';
+}
+
+function splitHref(href: string): { path: string; search: string; hash: string } {
+  const hashAt = href.indexOf('#');
+  const hash = hashAt >= 0 ? href.slice(hashAt) : '';
+  const beforeHash = hashAt >= 0 ? href.slice(0, hashAt) : href;
+  const qAt = beforeHash.indexOf('?');
+  const rawPath = qAt >= 0 ? beforeHash.slice(0, qAt) : beforeHash;
+  const rawSearch = qAt >= 0 ? beforeHash.slice(qAt) : '';
+  return { path: navPath(rawPath), search: normalizeSearch(rawSearch), hash };
+}
+
+/** True when a breadcrumb dropdown item points to the exact active path + query.
+ *  Query-filtered links compare normalized search params; plain links only match when no query is active. */
+export function isMenuItemHere(menuHref: string, currentPathAndSearch: string): boolean {
+  const target = splitHref(menuHref);
+  const cur = splitHref(currentPathAndSearch);
+  if (target.path !== cur.path) return false;
+  if (target.search) return target.search === cur.search;
+  if (target.hash) return cur.search === '' && cur.hash === target.hash;
+  return cur.search === '';
+}
 
 function MenuCrumb({ c, current, path, open, setOpen }: {
   c: Crumb; current: boolean; path: string; open: boolean; setOpen: (o: boolean) => void;
@@ -27,7 +55,6 @@ function MenuCrumb({ c, current, path, open, setOpen }: {
   const button = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLDivElement>(null);
   const menuId = useId();
-  const here = navPath(path);
 
   useEffect(() => {
     if (!open) return;
@@ -116,7 +143,7 @@ function MenuCrumb({ c, current, path, open, setOpen }: {
       {open ? (
         <div ref={menu} id={menuId} className="trailmenu" role="region" aria-label={`${c.label}: quick ways on`}>
           {(c.menu || []).map((m, i) => {
-            const isHere = navPath(m.href) === here;
+            const isHere = isMenuItemHere(m.href, path);
             return (
               <Fragment key={m.href + i}>
                 {m.group ? <div className="trailgroup" role="presentation">{m.group}</div> : null}
@@ -174,13 +201,18 @@ function Breadcrumbs({ initialPath = '/' }: { initialPath?: string }) {
     if (!header) return;
     const root = document.documentElement.style;
     const set = (): void => {
-      root.setProperty('--header-h', `${header.getBoundingClientRect().height}px`);
-      root.setProperty('--pin-top', '0px');
+      const h = header.getBoundingClientRect().height;
+      root.setProperty('--header-h', `${h}px`);
+      root.setProperty('--pin-top', window.innerWidth > 760 ? '0px' : `${(header as HTMLElement).offsetHeight}px`);
     };
     set();
     const ro = new ResizeObserver(set);
     ro.observe(header);
-    return () => ro.disconnect();
+    window.addEventListener('resize', set);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', set);
+    };
   }, [path]);
   useEffect(() => {
     const onPageLoad = (): void => {

@@ -16,7 +16,6 @@ import {
   MenuSeparator,
   MenuTrigger,
 } from '@ui-sdk/react/menu';
-import { isLocal } from '@/lib/edition';
 import { LOGOUT_EVENT, logOut, useActiveWorkspace, useLogin } from '@/lib/login';
 import { notify } from '@/lib/toast';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
@@ -34,7 +33,16 @@ function SettingsMenu({ atSettings = false }: { atSettings?: boolean }) {
   const [open, setOpen] = useState(false);
   // the server cannot know the reader's address, so the first draw is the plain page on both sides and the way back is added after
   const [signIn, setSignIn] = useState('/login');
-  useEffect(() => setSignIn(loginHref()), []);
+  useEffect(() => {
+    const sync = () => setSignIn(loginHref());
+    sync();
+    document.addEventListener('astro:page-load', sync);
+    window.addEventListener('thorp:navigate', sync);
+    return () => {
+      document.removeEventListener('astro:page-load', sync);
+      window.removeEventListener('thorp:navigate', sync);
+    };
+  }, []);
 
   useEffect(() => {
     const onLogout = (e: Event) => {
@@ -148,11 +156,6 @@ function SettingsMenu({ atSettings = false }: { atSettings?: boolean }) {
             <MenuItem value="settings" render={<a className="settingsmenuact" href="/settings" />} onSelect={() => setOpen(false)}>
               Settings &amp; API keys <span className="dirarrow" data-no-translate aria-hidden="true">→</span>
             </MenuItem>
-            {isLocal ? (
-              <MenuItem value="admin" render={<a className="settingsmenuact" href="/admin/settings" />} onSelect={() => setOpen(false)}>
-                Admin console <span className="dirarrow" data-no-translate aria-hidden="true">→</span>
-              </MenuItem>
-            ) : null}
 
             <MenuSeparator className="settingsmenudivider" />
 
