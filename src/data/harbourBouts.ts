@@ -64,7 +64,7 @@ export const NED_CORNER = {
   reach: '8,192 ctx',
   stance: '4:1 Hybrid (20 DeltaNet + 5 NoPE)',
   browserWeight: '64.8 MB WebGPU Q4 (f16-scale mixed-group)',
-  tokens: '65.2B tokens · SFT + KL-DPO + Dr. GRPO RLVR',
+  tokens: '65.1B tokens · SFT + KL-DPO + Dr. GRPO RLVR',
   budget: '~$132 direct RTX 5090 (~$230 all-in R&D)',
   tuning: 'SFT + KL-DPO + Dr. GRPO RLVR + WiSE-FT',
   corner: 'Gold Coast, QLD · Nothing Up',
@@ -157,7 +157,7 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
     opponentLab: 'Liquid AI (MIT CSAIL · Cambridge, MA)',
     opponentParams: '354M (3.4× heavier)',
     opponentBudget: '~$290M+ raised · $2.4B valuation (AMD Ventures)',
-    opponentTokens: '28,000B tokens (429× more data)',
+    opponentTokens: '28,000B tokens (430× more data)',
     opponentTuning: 'Finished Instruct + RL + Safety',
     matchPatterns: ['lfm2.5-350m', 'lfm2-5-350m'],
     preferredVariants: ['instruct', 'tool-calling', 'base'],
@@ -173,21 +173,21 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
       },
       {
         src: '/bouts/bout-liquid-ledger.webp',
-        caption: `Non-Title Undercard (15W–2T–20L): MBPP+ (${nedPctStr('mbpp_plus')} vs 0.0%), GSM8K (${nedPctStr('gsm8k')} vs 2.5%), MMLU-Pro (${nedPctStr('mmlu_pro')} vs 20.0%), and AA Safety Index (${nedPctStr('aa_safety_index')} vs 22.9%).`,
+        caption: `Non-Title Undercard (16W–4T–17L): MBPP+ (${nedPctStr('mbpp_plus')} vs 0.0%), GSM8K (${nedPctStr('gsm8k')} vs 2.5%), MMLU-Pro (${nedPctStr('mmlu_pro')} vs 20.0%), and AA Safety Index (${nedPctStr('aa_safety_index')} vs 22.9%).`,
       },
     ],
-    lede: `Liquid AI spun out of MIT CSAIL and trained LFM2.5-350M-Instruct on 28 trillion tokens — 429× Ned Kelly’s 65.2B diet and 3.4× the parameters. On matched-n Queensberry Rules with Liquid’s native OpenAI tool wrappers enabled, Ned Kelly 100M takes a certified 3W–0T–2L decision: sweeping When2Call (+18.4), LiveMCPBench (+16.8), and JSONSchemaBench (+11.7) while honestly conceding single-turn BFCL (26.0% vs 65.7%) and multi-turn BFCL v4 (11.1% vs 25.6%).`,
+    lede: `Liquid AI spun out of MIT CSAIL and trained LFM2.5-350M-Instruct on 28 trillion tokens — 430× Ned Kelly’s 65.1B diet and 3.4× the parameters. On matched-n Queensberry Rules with Liquid’s native OpenAI tool wrappers enabled, Ned Kelly 100M takes a certified 3W–0T–2L decision: sweeping When2Call (+18.4), LiveMCPBench (+16.8), and JSONSchemaBench (+11.7) while honestly conceding single-turn BFCL (26.0% vs 65.7%) and multi-turn BFCL v4 (11.1% vs 25.6%).`,
     roundsNarrative: [
       {
         heading: 'Queensberry Decision · 3W – 0T – 2L Over Cambridge',
         body: `Scored on matched sample sizes with Liquid’s native OpenAI tool wrappers fully enabled: Ned takes When2Call (48.3% vs 29.9%, full ~3,650), LiveMCPBench (36.8% vs 20.0%, n=95), and JSONSchemaBench (66.7% vs 55.0%, n=60), while LFM2.5-350M’s 3.4× heavier model takes BFCL (65.7% vs 26.0%, n=300) and BFCL v4 (25.6% vs 11.1%, n=240).`,
       },
       {
-        heading: 'Non-Title Undercard · 15W – 2T – 20L',
-        body: `Outside the five MCP rounds, Ned leads executable code (MBPP+ ${nedPctStr('mbpp_plus')} vs 0.0%, HumanEval ${nedPctStr('humaneval')} vs 7.5%, MultiPL-E JS ${nedPctStr('multipl_e_js')} vs 0.0%), GSM8K (${nedPctStr('gsm8k')} vs 2.5%), MMLU-Pro (${nedPctStr('mmlu_pro')} vs 20.0%), RULER 8K (80.0% vs 63.3%), and AA Safety Index (${nedPctStr('aa_safety_index')} vs 22.9%). Liquid’s 28T diet wins 20 of 37 undercard checks, led by IFEval (68.2%) and MATH-500 (22.0%).`,
+        heading: 'Non-Title Undercard · 16W – 4T – 17L',
+        body: `Outside the five MCP rounds, Ned leads executable code (MBPP+ ${nedPctStr('mbpp_plus')} vs 0.0%, HumanEval ${nedPctStr('humaneval')} vs 7.5%, MultiPL-E JS ${nedPctStr('multipl_e_js')} vs 0.0%), GSM8K (${nedPctStr('gsm8k')} vs 2.5%), MMLU-Pro (${nedPctStr('mmlu_pro')} vs 20.0%), RULER 8K (80.0% vs 63.3%), and AA Safety Index (${nedPctStr('aa_safety_index')} vs 22.9%). Liquid’s 28T diet wins 17 of 37 undercard checks, led by IFEval (68.2%) and MATH-500 (22.0%).`,
       },
     ],
-    honestCorner: `Liquid AI’s 354M model dominates single-turn BFCL (65.7% vs 26.0%, +39.7), multi-turn BFCL v4 (25.6% vs 11.1%, +14.5), and IFEval (68.2%) at 3.4× Ned’s parameters and 429× the tokens. Ned Kelly 100M wins the three remaining Queensberry rounds — When2Call (48.3%), #1 LiveMCPBench (36.8%), and #1 JSONSchemaBench (66.7%) — plus certified 80.0% RULER 8K.`,
+    honestCorner: `Liquid AI’s 354M model dominates single-turn BFCL (65.7% vs 26.0%, +39.7), multi-turn BFCL v4 (25.6% vs 11.1%, +14.5), and IFEval (68.2%) at 3.4× Ned’s parameters and 430× the tokens. Ned Kelly 100M wins the three remaining Queensberry rounds — When2Call (48.3%), #1 LiveMCPBench (36.8%), and #1 JSONSchemaBench (66.7%) — plus certified 80.0% RULER 8K.`,
     punches: [
       staticPunch('when2call', 'When2Call', 'n=3,652 / 3,647 (full)', 0.2989, { oppN: 3647 }),
       staticPunch('bfcl', 'BFCL', 'n=300 each', 0.6567, { oppN: 300 }),
@@ -225,7 +225,7 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
       },
       {
         heading: 'Non-Title Undercard · 22W – 2T – 13L vs. 360M',
-        body: `Across the 37 non-MCP checks, Ned sweeps the 360M on executable code (MBPP+ ${nedPctStr('mbpp_plus')}, HumanEval ${nedPctStr('humaneval')}, MultiPL-E JS ${nedPctStr('multipl_e_js')} vs 0.0% across the board), GSM8K (${nedPctStr('gsm8k')} vs 5.0%), MMLU-Pro (${nedPctStr('mmlu_pro')} vs 16.0%), and AA Safety Index (${nedPctStr('aa_safety_index')} vs 1.5%). MobileLLM-R1-360M counters on MATH-500 (14.0% vs 2.0%), BBH (29.6% vs 24.5%), and RULER 4K (90.0% vs 66.7%), while Ned matches 80.0% on RULER 8K.`,
+        body: `Across the 37 non-MCP checks, Ned sweeps the 360M on executable code (MBPP+ ${nedPctStr('mbpp_plus')}, HumanEval ${nedPctStr('humaneval')}, MultiPL-E JS ${nedPctStr('multipl_e_js')} vs 0.0% across the board), GSM8K (${nedPctStr('gsm8k')} vs 5.0%), MMLU-Pro (${nedPctStr('mmlu_pro')} vs 16.0%), and AA Safety Index (${nedPctStr('aa_safety_index')} vs 1.5%). MobileLLM-R1-360M counters on MATH-500 (14.0% vs ${nedPctStr('math500')}), BBH (29.6% vs ${nedPctStr('bbh')}), and RULER 4K (90.0% vs ${nedPctStr('ruler_4k')}), while Ned matches 80.0% on RULER 8K.`,
       },
     ],
     honestCorner: `MobileLLM-R1-360M holds real advantages on competition maths (MATH-500 14.0%), multi-step BBH puzzles (29.6%), and RULER 4K (90.0%). Under Queensberry Rules, Ned Kelly 100M sweeps both Meta weights 5–0–0 and matches MobileLLM-R1-360M’s 80.0% RULER 8K mark.`,
@@ -257,7 +257,7 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
     summary: `Queensberry decision vs. FunctionGemma-270M (3W–0T–2L): Ned takes When2Call (48.3% vs 43.4%), LiveMCPBench (36.8% vs 25.3%), and crushes JSONSchemaBench (66.7% vs 13.3%), while Google claims BFCL (49.0%) & BFCL v4 (16.9%).`,
     heroImage: '/bouts/bout-google.webp',
     heroAlt: 'Harbour prize ring: compact iron-armoured Ned Kelly squaring up against a towering cathedral brass and stained-glass automaton stepping off an immense galleon.',
-    lede: `Google DeepMind trained Gemma-3-270M on roughly 6 trillion tokens — nearly 92× Ned Kelly’s 65.2B diet — and released FunctionGemma (@tool-calling) with a dedicated <start_function_call> grammar. With Google’s native parser and stop tokens fully intact, Ned Kelly 100M takes a certified 3W–0T–2L decision: winning When2Call (+4.8), LiveMCPBench (+11.6), and blasting JSONSchemaBench by +53.3 points (66.7% vs 13.3%).`,
+    lede: `Google DeepMind trained Gemma-3-270M on roughly 6 trillion tokens — nearly 92× Ned Kelly’s 65.1B diet — and released FunctionGemma (@tool-calling) with a dedicated <start_function_call> grammar. With Google’s native parser and stop tokens fully intact, Ned Kelly 100M takes a certified 3W–0T–2L decision: winning When2Call (+4.8), LiveMCPBench (+11.6), and blasting JSONSchemaBench by +53.3 points (66.7% vs 13.3%).`,
     roundsNarrative: [
       {
         heading: 'Queensberry Decision · 3W – 0T – 2L Over FunctionGemma (5–0 vs. Instruct)',
@@ -265,10 +265,10 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
       },
       {
         heading: 'Non-Title Undercard · 16W – 5T – 16L',
-        body: `Across the 37 non-MCP checks, Ned leads executable code (MBPP+ ${nedPctStr('mbpp_plus')} vs 1.0%, HumanEval ${nedPctStr('humaneval')} vs 3.0%, MultiPL-E JS ${nedPctStr('multipl_e_js')} vs 0.0%), GSM8K (${nedPctStr('gsm8k')} vs 7.0%), MMLU-Pro (${nedPctStr('mmlu_pro')} vs 17.0%), RULER 8K (80.0% vs 70.0%), and FORTRESS (${nedPctStr('aa_fortress')} vs 52.9%), while Google leads AA Safety Index (55.6%) and LAMBADA (37.2%).`,
+        body: `Across the 37 non-MCP checks, Ned leads executable code (MBPP+ ${nedPctStr('mbpp_plus')} vs 1.0%, HumanEval ${nedPctStr('humaneval')} vs 3.0%, MultiPL-E JS ${nedPctStr('multipl_e_js')} vs 0.0%), GSM8K (${nedPctStr('gsm8k')} vs 7.0%), MMLU-Pro (${nedPctStr('mmlu_pro')} vs 17.0%), and RULER 8K (80.0% vs 70.0%), while Google leads AA Safety Index (55.6% vs ${nedPctStr('aa_safety_index')}, including Iris 61.5% and a narrow FORTRESS edge at 52.9% vs ${nedPctStr('aa_fortress')}) and LAMBADA (37.2%).`,
       },
     ],
-    honestCorner: `FunctionGemma-270M’s native grammar beats Ned Kelly 100M cleanly on single-turn BFCL (49.0% vs 26.0%), multi-turn BFCL v4 (16.9% vs 11.1%), and overall AA Safety Index (55.6% vs 37.2%). Ned takes the Queensberry decision 3W–0T–2L via When2Call (+4.8), #1 LiveMCPBench (36.8%), and #1 JSONSchemaBench (66.7%), plus certified 80.0% RULER 8K.`,
+    honestCorner: `FunctionGemma-270M’s native grammar beats Ned Kelly 100M cleanly on single-turn BFCL (49.0% vs 26.0%), multi-turn BFCL v4 (16.9% vs 11.1%), and overall AA Safety Index (55.6% vs ${nedPctStr('aa_safety_index')}). Ned takes the Queensberry decision 3W–0T–2L via When2Call (+4.8), #1 LiveMCPBench (36.8%), and #1 JSONSchemaBench (66.7%), plus certified 80.0% RULER 8K.`,
     punches: [
       staticPunch('when2call', 'When2Call', 'n=3,652 / 3,646 (full)', 0.4342, { oppN: 3646 }),
       staticPunch('bfcl', 'BFCL', 'n=300 each', 0.49, { oppN: 300 }),
@@ -305,7 +305,7 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
       },
       {
         heading: 'Non-Title Undercard · 19W – 3T – 15L',
-        body: `Across the 37 non-MCP checks, MNN-Pocket-0.3B dominates IFEval (69.1% vs ${nedPctStr('ifeval')}) and MATH-500 (38.0% vs 2.0%), matches Ned on HumanEval (15.0% apiece), then collapses past 4K context (RULER 8K 0.0% vs Ned’s certified 80.0%).`,
+        body: `Across the 37 non-MCP checks, MNN-Pocket-0.3B dominates IFEval (69.1% vs ${nedPctStr('ifeval')}) and MATH-500 (38.0% vs ${nedPctStr('math500')}), edges Ned on HumanEval (15.0% vs ${nedPctStr('humaneval')}), then collapses past 4K context (RULER 8K 0.0% vs Ned’s certified 80.0%).`,
       },
     ],
     honestCorner: `Alibaba’s MNN-Pocket-0.3B-Instruct puts on the division’s sharpest clinic in strict prose formatting (IFEval 69.1%) and strong competition maths (MATH-500 38.0%). On MCP tool calling, strict JSON schemas, and 8K context recall (80.0% vs 0.0%), Ned Kelly 100M sweeps the board 5–0–0.`,
@@ -345,7 +345,7 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
       },
       {
         heading: 'Non-Title Undercard · 21W – 3T – 13L',
-        body: `Across the 37 non-MCP checks, Ned leads MBPP+ (21.0% vs 5.0%), HumanEval (15.0% vs 0.0%), GSM8K (15.0% vs 5.0%), and FORTRESS (59.9% vs 17.8%), while Falcon’s Mamba2 hybrid leads RULER 4K/8K (90.0%/86.7% vs Ned’s 66.7%/80.0%), BBH (37.8%), and MMLU-Pro (25.0% vs 22.0%).`,
+        body: `Across the 37 non-MCP checks, Ned leads MBPP+ (${nedPctStr('mbpp_plus')} vs 5.0%), HumanEval (${nedPctStr('humaneval')} vs 0.0%), GSM8K (${nedPctStr('gsm8k')} vs 5.0%), and FORTRESS (${nedPctStr('aa_fortress')} vs 17.8%), while Falcon’s Mamba2 hybrid leads RULER 4K/8K (90.0%/86.7% vs Ned’s ${nedPctStr('ruler_4k')}/${nedPctStr('ruler_8k')}), BBH (37.8%), and MMLU-Pro (25.0% vs ${nedPctStr('mmlu_pro')}).`,
       },
     ],
     honestCorner: `Ned Kelly 100M concedes BFCL (26.0% vs 33.0%) and BFCL v4 (11.1% vs 14.4%) to Falcon-H1-Tiny-90M’s dedicated tool specialist, and Falcon retains real strengths in RULER 4K/8K (90.0%/86.7%) and MMLU-Pro (25.0%). On When2Call (+2.8), LiveMCPBench (+9.5), and JSONSchemaBench (+33.3), Ned secures a clean 3–2 decision.`,
@@ -362,7 +362,7 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
     boutNumber: 6,
     cardTier: 'FEATURED BOUT',
     title: 'Ned Kelly 100M vs. Hugging Face SmolLM2-135M-Instruct',
-    subtitle: 'Open-source benchmark standard (2T tokens, 135M) vs. Ned Kelly 100M (65.2B, 103.1M) on matched-n parity.',
+    subtitle: 'Open-source benchmark standard (2T tokens, 135M) vs. Ned Kelly 100M (65.1B, 103.1M) on matched-n parity.',
     opponentName: 'Hugging Face SmolLM2-135M',
     opponentModelId: 'SmolLM2-135M-Instruct',
     opponentLab: 'HuggingFaceTB (Open-Source Community)',
@@ -425,10 +425,10 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
       },
       {
         heading: 'Non-Title Undercard · 6W – 1T – 30L',
-        body: `Across the 37 non-MCP checks, IBM dominates 30–6–1 across code, GSM8K (32.5%), RULER 4K/8K (90.0%/93.3% vs Ned’s 66.7%/80.0%), and IFEval (45.5%), while Ned takes MMLU-Pro (${nedPctStr('mmlu_pro')} vs 19.0%), FORTRESS (${nedPctStr('aa_fortress')} vs 51.2%), OR-Bench (${nedPctStr('aa_or_bench')} vs 36.7%), ARC-Easy/Challenge, and BLiMP (${nedPctStr('blimp')} vs 59.3%).`,
+        body: `Across the 37 non-MCP checks, IBM dominates 30–6–1 across code, GSM8K (32.5%), RULER 4K/8K (90.0%/93.3% vs Ned’s ${nedPctStr('ruler_4k')}/${nedPctStr('ruler_8k')}), OR-Bench (36.7% vs ${nedPctStr('aa_or_bench')}), and IFEval (45.5%), while Ned takes MMLU-Pro (${nedPctStr('mmlu_pro')} vs 19.0%), FORTRESS (${nedPctStr('aa_fortress')} vs 51.2%), ARC-Easy/Challenge, and BLiMP (${nedPctStr('blimp')} vs 59.3%).`,
       },
     ],
-    honestCorner: `Make no mistake about the balance of power: IBM Granite-4.0-350M obliterates Ned Kelly 100M on single-turn BFCL (77.3% vs 26.0%), multi-turn BFCL v4 (30.6% vs 11.1%), and the 37-test undercard (30–6–1). Under Queensberry Rules, however, Ned Kelly takes three of five rounds (When2Call, #1 LiveMCPBench, #1 JSONSchemaBench) at less than a third of IBM’s weight — and Hargrave 400M targets Granite’s BFCL and undercard marks at equal weight.`,
+    honestCorner: `Make no mistake about the balance of power: IBM Granite-4.0-350M obliterates Ned Kelly 100M on single-turn BFCL (77.3% vs 26.0%), multi-turn BFCL v4 (30.6% vs 11.1%), and the 37-test undercard (30–6–1). Under Queensberry Rules, however, Ned Kelly takes three of five rounds (When2Call, #1 LiveMCPBench, #1 JSONSchemaBench) at less than a third of IBM’s weight — and Hargrave 333M targets Granite’s BFCL and undercard marks at equal weight.`,
     punches: [
       staticPunch('when2call', 'When2Call', 'n=3,652 / 3,650 (full)', 0.296, { oppN: 3650 }),
       staticPunch('bfcl', 'BFCL', 'n=300 each', 0.7733, { oppN: 300 }),
@@ -465,7 +465,7 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
       },
       {
         heading: 'Non-Title Undercard · 14W – 2T – 21L',
-        body: `Across the 37 non-MCP checks, LittleLamb’s Qwen3 ancestry dominates MATH-500 (48.0%), GSM8K (32.0%), BBH (41.8%), RULER 4K/8K (93.3% vs Ned’s 66.7%/80.0%), and BoolQ (72.8%), while Ned sweeps executable code (MBPP+ ${nedPctStr('mbpp_plus')} vs 5.0%), MMLU-Pro (${nedPctStr('mmlu_pro')} vs 17.0%), BLiMP (${nedPctStr('blimp')} vs 63.8%), and safety (FORTRESS ${nedPctStr('aa_fortress')} vs 0.0%).`,
+        body: `Across the 37 non-MCP checks, LittleLamb’s Qwen3 ancestry dominates MATH-500 (48.0%), GSM8K (32.0%), BBH (41.8%), RULER 4K/8K (93.3% vs Ned’s ${nedPctStr('ruler_4k')}/${nedPctStr('ruler_8k')}), and BoolQ (72.8%), while Ned sweeps executable code (MBPP+ ${nedPctStr('mbpp_plus')} vs 5.0%), MMLU-Pro (${nedPctStr('mmlu_pro')} vs 17.0%), BLiMP (${nedPctStr('blimp')} vs 63.8%), and safety (FORTRESS ${nedPctStr('aa_fortress')} vs 0.0%).`,
       },
     ],
     honestCorner: `LittleLamb remains a formidable quantum-compressed model: it beats Ned Kelly 100M cleanly on single-turn BFCL (33.7% vs 26.0%), multi-turn BFCL v4 (22.8% vs 11.1%), MATH-500 (48.0%), and RULER 4K/8K (93.3%). Ned wins the Queensberry card 3W–0T–2L via restraint, #1 LiveMCPBench (36.8%), and #1 JSONSchemaBench (66.7%).`,

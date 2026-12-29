@@ -251,9 +251,9 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
       {
         model: 'ned-kelly',
         modelLabel: 'Ned Kelly 100M',
-        trackLabel: 'Charter v12 · `fla-core` Kernels',
+        trackLabel: 'Charter v12–v20 · `fla-core` Kernels',
         role: 'Co-created `flash-linear-attention` powering all 20 Gated DeltaNet layers and zero-bleed `cu_seqlens` document packing.',
-        href: '/models/ned-kelly/giants?tab=songlin-yang',
+        href: '/models/ned-kelly',
       },
       {
         model: 'hargrave',

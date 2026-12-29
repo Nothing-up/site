@@ -1,5 +1,5 @@
 ---
-// Ned Kelly 100M's Testing tab (/models/ned-kelly/testing), rebuilt 23 December 2026 on the finished Charter v12
+// Ned Kelly 100M's Testing tab (/models/ned-kelly/testing), scored on the shipped Charter v20 (Operation 7–0)
 // model. Every Ned score is read from the Checkpoints record through data/ned-kelly-testing.ts; the island below adds the
 // live leaderboard, so no place on it is typed in by hand.
 import { readFileSync } from 'node:fs';
@@ -7,14 +7,17 @@ import { join } from 'node:path';
 import Layout from '../../../layouts/Layout.astro';
 import ModelSubTabs from '../../../components/ModelSubTabs.astro';
 import NedKellyTesting from '../../../components/islands/NedKellyTesting';
+import checkpointsData from '../../../data/ned-kelly-checkpoints.json';
 import { CHARTER_VERSION, FINAL } from '../../../data/ned-kelly-spec';
 import { EVAL_DIR, evalFile, FALLS, GAINS, GROUPS, RIVAL_NAME, RIVAL_READ_AT, score, TALLY, TESTS } from '../../../data/ned-kelly-testing';
 import '../../../styles/ned-kelly-checkpoints.css';
 import '../../../styles/ned-kelly-spec.css';
 import '../../../styles/ned-kelly-testing.css';
 
-const entry = JSON.parse(readFileSync(join(process.cwd(), 'public/models/100m/entry.json'), 'utf8')) as { run: { step: string } };
-const browserStep = Number(entry.run.step.replace(/\D/g, ''));
+const entry = JSON.parse(readFileSync(join(process.cwd(), 'public/models/100m/entry.json'), 'utf8')) as { run: { run_id?: string; step: string } };
+const browserMatchesFinal = entry.run.run_id ? entry.run.run_id === FINAL.run_id : entry.run.step === String(FINAL.step);
+const browserStepLabel = entry.run.step;
+const SAVES_COUNT = (checkpointsData as { checkpoints: unknown[] }).checkpoints.length;
 const step = FINAL.step.toLocaleString('en-AU');
 const read = (key: string) => {
   const t = TESTS.find((x) => x.key === key);
@@ -68,7 +71,7 @@ const code = [
           <span class="nkc-kicker">01 · Every score</span>
           <h2 id="scores">The finished model, test by test</h2>
           <p>
-            Higher is better on every test. “Best in training” is the highest score at any of the 15 checkpoints we kept. It’s
+            Higher is better on every test. “Best in training” is the highest score at any of the {SAVES_COUNT} checkpoints we kept. It’s
             marked in orange where the finished model is at least five points lower. Green means Ned is ahead of the rival.
           </p>
         </div>
@@ -93,7 +96,7 @@ const code = [
         <p class="nks-note">
           Rival scores were read from our leaderboard on {RIVAL_READ_AT}. ARC-AGI, a set of visual puzzles, isn’t listed
           because the finished model hasn’t taken it.
-          {browserStep !== FINAL.step && ` The browser version runs an earlier save, step ${browserStep.toLocaleString('en-AU')}, so it may score a little differently.`}
+          {!browserMatchesFinal && ` The browser version runs an earlier save (${browserStepLabel}), so it may score a little differently.`}
         </p>
       </section>
 
@@ -127,7 +130,7 @@ const code = [
           ))}
         </div>
         <p class="nks-note">
-          The two tables start from different places. “Best” is the highest of 15 readings, so luck makes it look a little high.
+          The two tables start from different places. “Best” is the highest of {SAVES_COUNT} readings, so luck makes it look a little high.
           “Before” is the save at 65.0B tokens, where instruction training began.
         </p>
       </section>
@@ -161,8 +164,8 @@ const code = [
         </div>
         <dl class="nks-facts">
           <div><dt>Most tests are samples</dt><dd>Ned usually answered 30 to 100 questions. On 100 questions, chance alone can move a score by about ten points either way.</dd></div>
-          <div><dt>The When2Call lead needs a full run</dt><dd>Ned answered 100 questions and the rival 3,647, so the two aren’t a fair match yet. Another way of marking the same answers gives Ned 44%, and shows it reaching for a tool in 74% of the cases where it shouldn’t.</dd></div>
-          <div><dt>BFCL has a high floor</dt><dd>A model that never calls a tool still gets 16.7%, which is what the rival scored. Ned’s {bfcl.ned} is only a little above that.</dd></div>
+          <div><dt>When2Call is a full matched-n run</dt><dd>Both models ran the full evaluation set (3,652 questions for Ned vs 3,647 for {RIVAL_NAME}). Strictness on restraint cases — over-calling when no tool fits — still leaves clear headroom for Hargrave 333M.</dd></div>
+          <div><dt>BFCL has a no-call floor</dt><dd>A model that never calls a tool still scores 16.7% (the no-call floor). Ned’s {bfcl.ned} is modestly above that floor, whereas {RIVAL_NAME} scored {bfcl.rival} with its native OpenAI tool templates enabled.</dd></div>
           <div><dt>It’s weak at facts and exact rules</dt><dd>Ned scored {read('simpleqa').ned} on recalling facts and {read('ifeval').ned} on obeying written rules, where the rival got {read('ifeval').rival}. Give it a tool to look things up.</dd></div>
         </dl>
       </section>
@@ -179,7 +182,8 @@ const code = [
         <div class="nks-doors">
           <a class="nkc-btn-link primary" href="/models/ned-kelly/leaderboard">Open the leaderboard</a>
           <a class="nkc-btn-link" href="/models/ned-kelly/checkpoints">See every checkpoint</a>
-          <a class="nkc-btn-link" href="/models/ned-kelly/giants">What Ned learned from</a>
+          <a class="nkc-btn-link" href="/giants?model=ned-kelly">Shoulders of giants</a>
+          <a class="nkc-btn-link" href="/models/ned-kelly/ledger">Dataset &amp; licence ledger</a>
           <a class="nkc-btn-link" href="/models/ned-kelly">Spec and bake-off</a>
         </div>
       </section>

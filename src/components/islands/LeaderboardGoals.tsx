@@ -18,7 +18,7 @@ const CHECK_NOTES: Record<string, string> = {
   think_median_tokens: '29-token median thinking budget with 0% reasoning loop rate.',
   webgpu_q4_mb: 'Mixed-group WebGPU Q4 (g8 promoted layers + g32 base, f16 scales) fits cleanly under 70 MB.',
   hf_parity_max_abs_diff: 'Exported Hugging Face weights match the trained checkpoint within 0.000059 max logit drift.',
-  schema_needle_recall: 'Pending dedicated 20-tool schema-needle receipt run on the latest Ned Kelly 100M weights.',
+  schema_needle_recall: '80% recall on the 20-tool schema-needle check (short of the 90% release bar; prime target for Hargrave 333M).',
 };
 
 const fmtPct = (v: number): string => `${(100 * v).toFixed(1).replace(/\.0$/, '')}%`;

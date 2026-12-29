@@ -116,7 +116,19 @@ export default function NedKellyLiveStatus({
         if (typeof initial.version === 'number' && typeof json.version === 'number' && json.version < initial.version) {
           return;
         }
-        setData(json);
+        // Preserve cumulative program spend from the snapshot when a live single-stage payload omits
+        // all_in_program_usd or reports a smaller total_usd_spent (e.g. v20-only $0.56 vs $131.68 direct).
+        const initCost = initial.cost_summary;
+        const liveCost = json.cost_summary;
+        const shouldKeepInitialCost =
+          Boolean(initCost) &&
+          (!liveCost ||
+            (typeof initCost?.all_in_program_usd === 'number' &&
+              typeof liveCost.all_in_program_usd !== 'number') ||
+            (typeof initCost?.total_usd_spent === 'number' &&
+              (typeof liveCost.total_usd_spent !== 'number' ||
+                liveCost.total_usd_spent < initCost.total_usd_spent)));
+        setData(shouldKeepInitialCost ? { ...json, cost_summary: initCost } : json);
       })
       .catch(() => {
         // offline or 503: the snapshot stays

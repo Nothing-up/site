@@ -1,7 +1,7 @@
 ---
 // Ned Kelly 100M (/models/ned-kelly): the Spec & Bake-Off tab.
-// Leads with the shipped Charter v12 model (scores and 25-layer design), then walks chronologically through the
-// bake-off and every Postgres charter version (v1 -> v13). Scores come from data/ned-kelly-spec.ts (the Checkpoints
+// Leads with the shipped Charter v20 (Operation 7–0) model (scores and 25-layer design), then walks chronologically through the
+// bake-off and every Postgres charter version (v1 -> v20). Scores come from data/ned-kelly-spec.ts (the Checkpoints
 // record) and the download size from the bundle itself, so neither can go stale. The v10 article and full lab notebook
 // live at ned-kelly/field-manual.
 import { readFileSync } from 'node:fs';
@@ -28,9 +28,10 @@ import '../../styles/ned-kelly-checkpoints.css';
 import '../../styles/ned-kelly-spec.css';
 
 const bundle = (name: string) => JSON.parse(readFileSync(join(process.cwd(), 'public/models/100m', name), 'utf8'));
-const entry = bundle('entry.json') as { run: { step: string }; facts: { context: number } };
+const entry = bundle('entry.json') as { run: { run_id?: string; step: string }; facts: { context: number; total_steps?: number } };
 const mb = Math.round((bundle('manifest.json') as { total_bytes: number }).total_bytes / 1e5) / 10;
-const browserStep = Number(entry.run.step.replace(/\D/g, ''));
+const browserMatchesFinal = entry.run.run_id ? entry.run.run_id === FINAL.run_id : entry.run.step === String(FINAL.step);
+const browserStepLabel = entry.run.step;
 const layers = Array.from({ length: 25 }, (_, i) => (i + 1) % 5 === 0);
 const scoreTables = [
   { title: 'Where Ned does well', rows: GOOD_AT },
@@ -70,7 +71,7 @@ const latestCharter = CHARTER_HISTORY[CHARTER_HISTORY.length - 1]?.version ?? CH
           <a href="#scores">01 · Shipped model</a>
           <a href="#bake-off">02 · Bake-off</a>
           <a href="#charters">03 · Charters v1–v{latestCharter}</a>
-          <a href="#training">04 · Final 7 stages</a>
+          <a href="#training">04 · Training pipeline</a>
           <a href="#release">05 · Release checks</a>
         </nav>
       </header>
@@ -109,10 +110,10 @@ const latestCharter = CHARTER_HISTORY[CHARTER_HISTORY.length - 1]?.version ?? CH
           tool-calling scores fell from their mid-training best. Finding facts in long text also slipped, from
           {' '}{LONG_READING.best} to {LONG_READING.final}. The <a href="/models/ned-kelly/checkpoints">Checkpoints tab</a> shows every step.
         </p>
-        {browserStep !== FINAL.step && (
+        {!browserMatchesFinal && (
           <p class="nks-note">
-            <strong>The browser runs an earlier save.</strong> It uses step {browserStep.toLocaleString('en-AU')} of the last stage, not the
-            step {FINAL.step.toLocaleString('en-AU')} scored here, so it may behave a little differently.
+            <strong>The browser runs an earlier save.</strong> It uses <code>{browserStepLabel}</code> rather than the
+            step {FINAL.step.toLocaleString('en-AU')} checkpoint scored here, so it may behave a little differently.
           </p>
         )}
 
@@ -312,11 +313,13 @@ const latestCharter = CHARTER_HISTORY[CHARTER_HISTORY.length - 1]?.version ?? CH
 
       <section class="nkc-section" id="training" aria-labelledby="training-h">
         <div class="nkc-sec-head">
-          <span class="nkc-kicker">04 · Final Charter v{CHARTER_VERSION} pipeline</span>
-          <h2 id="training-h">Seven stages, one of them skipped</h2>
+          <span class="nkc-kicker">04 · Charter v{CHARTER_VERSION} pipeline</span>
+          <h2 id="training-h">Eight stages, one of them skipped</h2>
           <p>
-            Stages 1 to 4 taught Ned to read. Stages 5 to 7 taught it to be useful. Every source and licence is listed on
-            {' '}<a href="/models/ned-kelly/giants">Shoulders of giants</a>.
+            Stages 1 to 4 taught Ned to read. Stages 5 to 7 built the Charter v12 post-training baseline, and Stage 8
+            (Operation 7–0) produced the shipped WiSE-FT flagship. Every audited source and licence is listed on the
+            {' '}<a href="/models/ned-kelly/ledger">Dataset &amp; Licence Ledger</a>, and researcher profiles live on
+            {' '}<a href="/giants?model=ned-kelly">Shoulders of Giants</a>.
           </p>
         </div>
         <div class="nkc-diff-table-wrap">
@@ -344,11 +347,11 @@ const latestCharter = CHARTER_HISTORY[CHARTER_HISTORY.length - 1]?.version ?? CH
             We set these ten strict pass marks before training finished, and the bar is deliberately high. All ten are
             measured on the shipped Ned Kelly 100M flagship and read live from Postgres (<code>/api/flagship/claims</code>).
             Ned passes five (including 64.8 MB WebGPU weight, 0% reasoning loop rate, 29-token median thinking, and 85% BFCL irrelevance)
-            and misses five harder multi-turn and reasoning marks that become the explicit targets for Hargrave 400M.
+            and misses five harder multi-turn and reasoning marks that become the explicit targets for Hargrave 333M.
           </p>
         </div>
         <NedKellyLiveStatus client:load initial={manifest} bundleMb={mb} />
-        <p class="nks-note">The browser version is available now. The full weights are due on Hugging Face around 6 January 2027.</p>
+        <p class="nks-note">The browser version is available now. The full weights are due on Hugging Face on 12 January 2027.</p>
       </section>
 
       <section class="nkc-section" aria-labelledby="more">
@@ -367,7 +370,7 @@ const latestCharter = CHARTER_HISTORY[CHARTER_HISTORY.length - 1]?.version ?? CH
           <dl class="nks-fold-body nks-glossary">
             <div><dt>Final shipped checkpoint</dt><dd>Charter v{CHARTER_VERSION} · <code>{FINAL.run_id.slice(0, 12)}</code>, step {FINAL.step.toLocaleString('en-AU')}</dd></div>
             <div><dt>SHA-256</dt><dd><code>{FINAL.sha256}</code></dd></div>
-            <div><dt>In the browser</dt><dd>Step {browserStep.toLocaleString('en-AU')}, {mb} MB</dd></div>
+            <div><dt>In the browser</dt><dd><code>{browserStepLabel}</code>{entry.facts.total_steps ? ` (base step ${entry.facts.total_steps.toLocaleString('en-AU')})` : ''}, {mb} MB</dd></div>
           </dl>
         </details>
         <div class="nks-doors">

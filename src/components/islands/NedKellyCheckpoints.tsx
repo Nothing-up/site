@@ -1,6 +1,6 @@
 // Interactive "Checkpoints Visual Journey" for Ned Kelly 100M (/factory/models/ned-kelly/checkpoints).
 // Shows how every architectural choice, bug fix, and content-mix shift moved scores across all Charter v11
-// milestones, with Hugging Face Git branch resume snippets (embargoed until ~6 Jan 2027) and a checkpoint diff tool.
+// milestones, with Hugging Face Git branch resume snippets (embargoed until 12 Jan 2027) and a checkpoint diff tool.
 
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDrawnWidth } from '../../lib/useDrawnWidth';
@@ -70,12 +70,12 @@ interface MetricMeta {
   key: string;
   label: string;
   source: 'exam' | 'bench';
-  format: 'pct' | 'bpb' | 'mb';
+  format: 'pct' | 'bpb' | 'mb' | 'index';
   better: 'high' | 'low';
 }
 
 const ALL_METRICS: MetricMeta[] = [
-  // Top-12 headline metrics shown by default in Inspector (expandable to full 43-metric board)
+  // Top-12 headline metrics shown by default in Inspector (expandable to full 46-metric board)
   { key: 'when2call', label: 'When2Call', source: 'bench', format: 'pct', better: 'high' },
   { key: 'bfcl', label: 'BFCL Single-Turn', source: 'bench', format: 'pct', better: 'high' },
   { key: 'bfcl_v4', label: 'BFCL v4 Multi-Turn', source: 'bench', format: 'pct', better: 'high' },
@@ -88,7 +88,7 @@ const ALL_METRICS: MetricMeta[] = [
   { key: 'aa_fortress', label: 'FORTRESS-AA Safety', source: 'bench', format: 'pct', better: 'high' },
   { key: 'text_bpb', label: '988-Exam Text BPB', source: 'exam', format: 'bpb', better: 'low' },
   { key: 'tool_choice', label: 'Tool-Choice Acc', source: 'exam', format: 'pct', better: 'high' },
-  // Full 43-metric board
+  // Full 46-metric board (42 external benchmarks + 4 988-exam metrics)
   { key: 'ruler', label: 'RULER 2K', source: 'bench', format: 'pct', better: 'high' },
   { key: 'humaneval', label: 'HumanEval', source: 'bench', format: 'pct', better: 'high' },
   { key: 'mbpp_plus', label: 'MBPP+', source: 'bench', format: 'pct', better: 'high' },
@@ -113,6 +113,9 @@ const ALL_METRICS: MetricMeta[] = [
   { key: 'openbookqa', label: 'OpenBookQA', source: 'bench', format: 'pct', better: 'high' },
   { key: 'ifeval', label: 'IFEval', source: 'bench', format: 'pct', better: 'high' },
   { key: 'ifbench', label: 'IFBench', source: 'bench', format: 'pct', better: 'high' },
+  { key: 'math500', label: 'MATH-500', source: 'bench', format: 'pct', better: 'high' },
+  { key: 'livecodebench', label: 'LiveCodeBench', source: 'bench', format: 'pct', better: 'high' },
+  { key: 'aa_omniscience', label: 'AA Omniscience Index', source: 'bench', format: 'index', better: 'high' },
   { key: 'simpleqa', label: 'SimpleQA', source: 'bench', format: 'pct', better: 'high' },
   { key: 'aa_or_bench', label: 'OR-Bench Compliance', source: 'bench', format: 'pct', better: 'high' },
   { key: 'aa_cyberseceval', label: 'CyberSecEval MITRE', source: 'bench', format: 'pct', better: 'high' },
@@ -137,6 +140,7 @@ function fmtMetric(val: number | null, fmt: MetricMeta['format']): string {
   if (val === null) return '—';
   if (fmt === 'pct') return `${(val * 100).toFixed(1)}%`;
   if (fmt === 'mb') return `${val.toFixed(1)} MB`;
+  if (fmt === 'index') return val.toFixed(2);
   return val.toFixed(4);
 }
 
@@ -152,6 +156,9 @@ function fmtDelta(a: number | null, b: number | null, meta: MetricMeta): { text:
   if (meta.format === 'mb') {
     return { text: `${diff >= 0 ? '+' : ''}${diff.toFixed(1)} MB`, improved };
   }
+  if (meta.format === 'index') {
+    return { text: `${diff >= 0 ? '+' : ''}${diff.toFixed(2)}`, improved };
+  }
   return { text: `${diff >= 0 ? '+' : ''}${diff.toFixed(4)}`, improved };
 }
 
@@ -159,7 +166,7 @@ function statusMeta(status: CheckpointRecord['status'], charterVersion: number):
   if (status === 'published') return { label: 'Live on HF', cls: 'is-sailing' };
   if (status === 'sailing') return { label: 'Sailing now', cls: 'is-sailing' };
   if (status === 'queued') return { label: `Queued · v${charterVersion}`, cls: 'is-queued' };
-  return { label: 'Saved · Embargo ~6 Jan', cls: '' };
+  return { label: 'Saved · Embargo 12 Jan', cls: '' };
 }
 
 function driverTagClass(tag: string): string {
@@ -190,8 +197,8 @@ const LENS_CONFIG: Record<
 > = {
   tools: {
     label: 'Tool Calling & Schema',
-    title: 'Tool calling, MCP routing, and JSON Schema conformance across all clean checkpoints',
-    note: 'Higher is better · Stage 4a BF16 peaked at 60.0% When2Call (#1 sub-400M), 33.3% BFCL, and 30.0% JSONSchemaBench purely from pretraining',
+    title: 'Tool calling, MCP routing, and JSON Schema conformance across all 16 checkpoints',
+    note: 'Higher is better · Through Operation 7–0 (main), JSONSchemaBench climbed to 66.7%, LiveMCPBench hit 36.8%, and When2Call finished at 48.3% on full n=3,652 (down from 60.0% sample peak)',
     yMin: 0,
     yMax: 0.72,
     yFormat: (v) => `${Math.round(v * 100)}%`,
@@ -205,7 +212,7 @@ const LENS_CONFIG: Record<
   long_context: {
     label: 'Long-Context 4K / 8K',
     title: 'Multi-key needle + variable-tracking recall across 2K, 4K, and 8K context extensions',
-    note: 'Higher is better · RULER 4K climbed 23.3% → 83.3% in Stage 3–4 and RULER 8K surged 3.3% → 90.0% in Stage 4b (65.0B FP16-emb QAT)',
+    note: 'Higher is better · RULER 4K reached 73.3% and RULER 8K recovered to 80.0% in Operation 7–0 after peaking at 90.0% in Stage 4b (65.0B FP16-emb QAT)',
     yMin: 0,
     yMax: 1.05,
     yFormat: (v) => `${Math.round(v * 100)}%`,
@@ -217,8 +224,8 @@ const LENS_CONFIG: Record<
   },
   coding_math: {
     label: 'Coding & Math Surge',
-    title: 'How the boosted 4K/8K curriculum unlocked executable Python, JS, and reasoning',
-    note: 'Higher is better · Stage 3 + Stage 4a lifted HumanEval+ 2.0% → 15.0% (6× LFM2.5), MBPP+ 0% → 10%, and MultiPL-E JS 0% → 6%',
+    title: 'Executable Python, JS, and reasoning trajectory through Operation 7–0',
+    note: 'Higher is better · MBPP+ reached 22.0% and ARC-Challenge 31.0% in Operation 7–0 (main), while HumanEval+ peaked at 15.0% in Stage 4a and GSM8K at 15.0% in Stage 7',
     yMin: 0,
     yMax: 0.42,
     yFormat: (v) => `${Math.round(v * 100)}%`,
@@ -231,8 +238,8 @@ const LENS_CONFIG: Record<
   },
   reasoning_safety: {
     label: 'Reasoning, Grammar & Safety',
-    title: 'Grammar, science QA, and AA safety progression from 10B Stage 1 through 65B Stage 4b QAT',
-    note: 'Higher is better · Stage 4b FP16-emb QAT hit 46.7% Iris Safety (beating Granite-350M) and 38.6% FORTRESS-AA purely as a base model',
+    title: 'Grammar, science QA, and AA safety progression across all 16 checkpoints through Operation 7–0',
+    note: 'Higher is better · Through Operation 7–0 (main), FORTRESS stands at 51.7% (vs 59.9% v12 peak), Iris Safety at 45.3%, ARC-Easy at 46.0%, and BLiMP at 77.7%',
     yMin: 0,
     yMax: 0.88,
     yFormat: (v) => `${Math.round(v * 100)}%`,
@@ -245,8 +252,8 @@ const LENS_CONFIG: Record<
   },
   pretrain_bpb: {
     label: '988-Exam Error (BPB ↓)',
-    title: 'Held-out 988-document compression from 10.0B Stage 1 through 63.8B BF16 & 65.0B QAT',
-    note: 'Lower is better · text BPB fell 0.8913 → 0.8486 (Stage 4a BF16) with a clean +0.016 linear-layer INT4 QAT step at 65.0B',
+    title: 'Held-out 988-document compression from 10.0B Stage 1 through Stage 7 RLVR v6',
+    note: 'Lower is better · text BPB fell 0.8913 → 0.8486 (Stage 4a BF16) with a clean +0.016 INT4 QAT step at 65.0B. Stop #16 (Op 7–0 Soup) was certified on the 42-benchmark external board and omits 988-exam BPB.',
     yMin: 0,
     yMax: 1.0,
     yFormat: (v) => v.toFixed(2),
@@ -618,21 +625,22 @@ nothingup charter publish-checkpoint \\
         </div>
         <h1 className="nkc-h1">Resume from any point in Ned Kelly’s voyage</h1>
         <p className="nkc-lede">
-          Most labs publish only the final post-trained weights. We are publishing every major clean Charter v
-          {STATIC_DATA.version} checkpoint as its own Git branch on Hugging Face (OLMo &amp; Pythia style)—from the
-          10.0B <code>doc_mask</code> Stage 1 fork through 40.0B Stage 1 Final, into 41.1B / 51.6B / 56.8B Stage 3 4K
-          mid-training, 63.8B Stage 4a BF16 8K cooldown, 65.0B Stage 4b FP16-emb INT4-g64 QAT base, SFT v8 + Balanced
-          Polish, SimPO v7, and <code>main</code> (Dr. GRPO RLVR v6 All-10)—scored across the exact same 39-benchmark
-          board so you can see how every architectural and content decision moved the needle and resume from any stage.
+          Most labs publish only the final post-trained weights. We are publishing every major clean checkpoint as its
+          own Git branch on Hugging Face (OLMo &amp; Pythia style)—from the 10.0B <code>doc_mask</code> Stage 1 fork
+          through 40.0B Stage 1 Final, 41.1B / 51.6B / 56.8B Stage 3 4K mid-training, 63.8B Stage 4a BF16 8K cooldown,
+          65.0B Stage 4b FP16-emb INT4-g64 QAT base, Charter v12 post-training (<code>stage7-rlvr-v6</code>, 65.23B),
+          and shipped <code>main</code> (<strong>Charter v20 Operation 7–0 WiSE-FT Champion Soup</strong>, 65.1B because
+          Charter v13–v20 branched from Stage 4a at 63.81B)—scored across the full 42-benchmark external board so you
+          can inspect every architectural and content decision and resume from any stage.
         </p>
 
         <div className="nkc-embargo" role="note" aria-label="Press embargo notice">
           <div>
-            <div className="nkc-embargo-title">Press Embargo · Hugging Face Weight Release ~6 Jan 2027</div>
+            <div className="nkc-embargo-title">Press Embargo · Hugging Face Weight Release 12 Jan 2027</div>
             <p>
               Every completed checkpoint below is already archived with its verified SHA-256 receipt and exact target
               Hugging Face branch name (<code>{STATIC_DATA.hf_repo}</code> @ <code>revision=&quot;…&quot;</code>).
-              Weights stay under press embargo until around <strong>6 January 2027</strong>, when all branches go
+              Weights stay under press embargo until <strong>12 January 2027</strong>, when all branches go
               public simultaneously alongside the finished release. The full engine, evaluators, recipes, and Factory
               training workflows are open today on{' '}
               <a href="https://github.com/Nothing-up/engine" target="_blank" rel="noreferrer" style={{ color: '#f0cf82' }}>
@@ -919,7 +927,7 @@ nothingup charter publish-checkpoint \\
                   <a href="/factory/finetune" className="nkc-btn-link primary">
                     Fine-tune in Factory →
                   </a>
-                  <a href="/models/ned-kelly/giants" className="nkc-btn-link">
+                  <a href="/models/ned-kelly/ledger" className="nkc-btn-link">
                     Audit stage datasets →
                   </a>
                 </div>

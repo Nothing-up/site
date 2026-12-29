@@ -1,7 +1,8 @@
 ---
-// Ned Kelly 100M's 5 sub-tabs: Spec & Bake-Off, Leaderboard, Checkpoints visual journey, Testing & methodology, and Shoulders of Giants.
+// Ned Kelly 100M's 4 sub-tabs: Spec & Bake-Off, Leaderboard, Checkpoints visual journey, and Testing & methodology.
+// (Shoulders of Giants moved to /giants; the 123-source Dataset & Licence Provenance Ledger lives at /models/ned-kelly/ledger.)
 interface Props {
-  current: 'spec' | 'leaderboard' | 'checkpoints' | 'testing' | 'giants';
+  current?: 'spec' | 'leaderboard' | 'checkpoints' | 'testing';
 }
 
 const { current } = Astro.props;
@@ -30,12 +31,6 @@ const tabs = [
     label: 'Testing',
     href: '/models/ned-kelly/testing',
     meta: 'How we test',
-  },
-  {
-    id: 'giants' as const,
-    label: 'Shoulders of giants',
-    href: '/models/ned-kelly/giants',
-    meta: 'Data, papers & tools',
   },
 ];
 ---

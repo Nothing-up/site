@@ -1042,8 +1042,11 @@ function Experiment100mResultsView({ DATA, embedded = false }: { DATA: Experimen
           <a href="/models/ned-kelly/testing" className="e100-btn">
             How we test →
           </a>
-          <a href="/models/ned-kelly/giants" className="e100-btn">
+          <a href="/giants?model=ned-kelly" className="e100-btn">
             Standing on the shoulders of giants →
+          </a>
+          <a href="/models/ned-kelly/ledger" className="e100-btn">
+            Dataset &amp; licence ledger →
           </a>
           <a href="/factory/scratch#screen" className="e100-btn">
             Run your own bake-off →

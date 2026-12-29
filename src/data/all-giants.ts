@@ -1,13 +1,14 @@
 // Unified "Shoulders of Giants" directory data across all Nothing Up models (/giants).
-// Aggregates the 4 Ned Kelly 100M deep-dive profiles (ned-kelly-giant-profiles.ts) and
-// the 3 Hargrave 333M Mind-Science & Alignment profiles (model-400m-bakeoff.ts) into one
-// filterable, sortable dataset with model memberships, discipline tags, and per-model wiring.
+// Aggregates the 4 Ned Kelly 100M deep-dive profiles (ned-kelly-giant-profiles.ts), the 3 Hargrave 333M
+// Mind-Science & Alignment profiles (model-400m-bakeoff.ts), and 7 additional profiles (hargrave-extra-giants.ts)
+// into one filterable, sortable dataset of 14 researchers with model memberships, discipline tags, and per-model wiring.
 
 import { GIANT_PROFILES, type GiantProfile } from './ned-kelly-giant-profiles';
 import {
   JACK_LINDSEY_GIANT_PROFILE,
   JULIAN_MICHELS_GIANT_PROFILE,
   MATTHEW_KORPMAN_GIANT_PROFILE,
+  type GiantArmHypothesis,
   type HargraveGiantProfile,
 } from './model-400m-bakeoff';
 import { EXTRA_GIANTS } from './hargrave-extra-giants';
@@ -57,6 +58,7 @@ export interface UnifiedGiant {
   id: string;
   name: string;
   roleLine: string;
+  background?: string;
   kicker: string;
   headline: string;
   summary: string;
@@ -72,8 +74,12 @@ export interface UnifiedGiant {
   stats: { value: string; label: string; detail: string }[];
   whyItMattersTitle: string;
   whyItMattersParagraphs: string[];
+  scientificIntegrityNote?: string;
+  armHypotheses?: GiantArmHypothesis[];
   milestones: UnifiedGiantMilestone[];
   wiring: UnifiedGiantWiring[];
+  relatedGiantIds?: string[];
+  editorialNote?: string;
   links: { label: string; url: string }[];
 }
 
@@ -112,43 +118,48 @@ const NED_META: Record<
     hargraveHref: string;
     nedTrack: string;
     nedRole: string;
+    nedHref: string;
   }
 > = {
   'songlin-yang': {
     discipline: 'architecture',
     trackOrder: 1,
-    nedTrack: 'Charter v12 · 20/25 Layers',
+    nedTrack: 'Charter v12–v20 · 20/25 Layers',
     nedRole: 'Gated DeltaNet 4:1 hybrid hull and `fla-core` Triton kernels powering all 6 active training stages.',
     hargraveTrack: 'Track A · Architecture (8 Hulls)',
     hargraveRole: 'Core lineage behind Arm 0 (GDN), Arm 1 (KDA), Arm 5 (Log-Linear), Arm 6 (GDN-2), and `fla-core 0.6.1`.',
     hargraveHref: '/models/hargrave#five-upgrades',
+    nedHref: '/models/ned-kelly',
   },
   'luca-soldaini': {
     discipline: 'data-distillation',
     trackOrder: 2,
-    nedTrack: 'Charter v12 · 34.5% est. Dolma 3',
-    nedRole: 'Six dedicated Dolma 3 streams plus the OLMo 3 / Dolci pretrain → cooldown → SFT → SimPO → RLVR staging order.',
+    nedTrack: 'Charter v12–v20 · 34.5% est. Dolma 3',
+    nedRole: 'Six dedicated Dolma 3 streams plus the OLMo 3 / Dolci pretrain → cooldown → SFT → SimPO/DPO → RLVR staging order.',
     hargraveTrack: 'Track B · Data & OLMo-3 Distillation',
     hargraveRole: '`dolma2` (`100,352` padded, Apache-2.0) tokenizer, Top-64 OLMo-3 logit distillation, DataDecide, Olmix & olmOCR 2.',
     hargraveHref: '/models/hargrave#four-model-family',
+    nedHref: '/models/ned-kelly#training',
   },
   'loubna-ben-allal': {
     discipline: 'small-model-craft',
     trackOrder: 3,
-    nedTrack: 'Charter v12 · 18.9% est. SmolLM/FineMath',
+    nedTrack: 'Charter v12–v20 · 18.9% est. SmolLM/FineMath',
     nedRole: 'FineMath 3+/4+, FineWeb-Edu, Cosmopedia textbooks, and Stack-Edu permissive code across Stages 1, 3, and 4.',
     hargraveTrack: 'Track C · Small-Model Craft',
     hargraveRole: 'Dual-mode `think` / `no_think` toggle (SmolLM3), 0–5 quality classifiers, and Smol-constraints SFT.',
     hargraveHref: '/models/hargrave#smol-upgrades',
+    nedHref: '/models/ned-kelly#training',
   },
   'nathan-lambert': {
     discipline: 'post-training',
     trackOrder: 4,
-    nedTrack: 'Charter v12 · Stage 7 RLVR v6',
-    nedRole: 'Tülu 3 RLVR paradigm running 10 deterministic programmatic checkers over 26,000 tasks with zero reward-model hacking.',
+    nedTrack: 'Charter v12–v20 · RLVR v6 & v8',
+    nedRole: 'Tülu 3 RLVR paradigm running 10 deterministic programmatic checkers over 26,000–34,000 tasks with zero reward-model hacking.',
     hargraveTrack: 'Track D · Post-Training & RLVR',
     hargraveRole: 'Multi-turn stateful MCP RLVR, Dolci 3-stage decontamination hygiene, and RewardBench refusal calibration.',
     hargraveHref: '/models/hargrave#rlvr-upgrades',
+    nedHref: '/models/ned-kelly#training',
   },
 };
 
@@ -159,6 +170,7 @@ function fromNedProfile(p: GiantProfile): UnifiedGiant {
     id: p.id,
     name: p.name,
     roleLine: p.roleLine,
+    background: p.background,
     kicker: p.kicker,
     headline: p.headline,
     summary: p.summary,
@@ -174,9 +186,9 @@ function fromNedProfile(p: GiantProfile): UnifiedGiant {
       {
         model: 'ned-kelly',
         modelLabel: 'Ned Kelly 100M',
-        trackLabel: meta?.nedTrack ?? 'Charter v12',
+        trackLabel: meta?.nedTrack ?? 'Charter v20',
         role: meta?.nedRole ?? p.headline,
-        href: `/models/ned-kelly/giants?tab=${p.id}`,
+        href: meta?.nedHref ?? '/models/ned-kelly',
       },
       {
         model: 'hargrave',
@@ -199,9 +211,17 @@ function fromNedProfile(p: GiantProfile): UnifiedGiant {
       connection: m.nedConnection,
     })),
     wiring: p.nedWiring,
+    relatedGiantIds: p.relatedGiantIds,
+    editorialNote: p.editorialNote,
     links: p.links,
   };
 }
+
+const HARGRAVE_ANCHOR_BY_ID: Record<string, string> = {
+  'julian-michels': '#michels-flip-hold',
+  'matthew-korpman': '#korpman-evil-attractors',
+  'jack-lindsey': '#lindsey-persona-steering',
+};
 
 function fromHargraveProfile(
   p: HargraveGiantProfile,
@@ -209,10 +229,12 @@ function fromHargraveProfile(
   trackLabel: string,
   role: string,
 ): UnifiedGiant {
+  const anchor = HARGRAVE_ANCHOR_BY_ID[p.id] ?? '#attractor-upgrades';
   return {
     id: p.id,
     name: p.name,
     roleLine: p.roleLine,
+    background: p.background,
     kicker: p.kicker,
     headline: p.headline,
     summary: p.summary,
@@ -230,12 +252,14 @@ function fromHargraveProfile(
         modelLabel: 'Hargrave 333M',
         trackLabel,
         role,
-        href: `/models/hargrave?tab=${p.id}`,
+        href: `/models/hargrave${anchor}`,
       },
     ],
     stats: p.stats,
     whyItMattersTitle: p.whyItMattersTitle,
     whyItMattersParagraphs: p.whyItMattersParagraphs,
+    scientificIntegrityNote: p.scientificIntegrityNote,
+    armHypotheses: p.armHypotheses,
     milestones: p.milestones.map((m) => ({
       tag: m.tag,
       year: m.year,

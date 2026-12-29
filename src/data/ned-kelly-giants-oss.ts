@@ -372,7 +372,7 @@ export const GIANTS: GiantEntry[] = [
     whatItIs:
       'A test of whether a model knows when to use a tool, ask for more detail, or say it can’t help.',
     howNedUsesIt:
-      'It is our main test of restraint. The finished model scored 52% on 100 of its questions, down from a best of 63%. We removed its questions from the training data.',
+      'It is our main test of restraint. The finished model scored 48.3% across all 3,652 questions, down from a 63% mid-training sample peak. We removed its questions from the training data.',
   },
   {
     id: 'open-data-stewards',

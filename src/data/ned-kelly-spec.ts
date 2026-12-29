@@ -238,7 +238,7 @@ export const CHARTER_HISTORY: CharterStep[] = [
     statusLabel: 'Superseded by Op 7–0',
     title: '16-bit embeddings locked across Stages 4–7',
     changed: 'Locked 16-bit embeddings with 4-bit layers across Stages 4–7 (same datasets as v11) and finished Stage 6 SimPO v7 and Stage 7 RLVR v6.',
-    learnt: `SimPO lifted When2Call (${read('stage5b-polish-v8', 'when2call')} → ${read('stage6-simpo-v7', 'when2call')}) but dropped FORTRESS to ${read('stage6-simpo-v7', 'aa_fortress')}. RLVR recovered FORTRESS to ${read('stage7-rlvr-v6', 'aa_fortress')} and pushed JSONSchemaBench to ${read('stage7-rlvr-v6', 'jsonschemabench')}. Passed 5 of 10 release checks (size, loops, thinking length, export drift, schema needle); missed the 5 hard tool-calling and JS/math bars, and 8K recall slipped ${LONG_READING.best} → ${LONG_READING.final}.`,
+    learnt: `SimPO lifted When2Call (${read('stage5b-polish-v8', 'when2call')} → ${read('stage6-simpo-v7', 'when2call')}) but dropped FORTRESS to ${read('stage6-simpo-v7', 'aa_fortress')}. RLVR recovered FORTRESS to ${read('stage7-rlvr-v6', 'aa_fortress')} and pushed JSONSchemaBench to ${read('stage7-rlvr-v6', 'jsonschemabench')}. Passed 5 of 10 release checks (BFCL v4 irrelevance, reasoning loops, thinking length, WebGPU size, export drift); missed the 5 harder tool-calling, schema-needle, and JS/math bars, and 8K recall slipped ${read('stage4-65b-qat', 'ruler_8k')} → ${read('stage7-rlvr-v6', 'ruler_8k')}.`,
   },
   {
     version: 13,
@@ -258,7 +258,7 @@ export const CHARTER_HISTORY: CharterStep[] = [
     statusLabel: 'Shipped flagship',
     title: 'Operation 7–0: 9–0 Queensberry Clean Sweep & WiSE-FT Model Souping',
     changed: 'Through Charter v15–v20, upgraded post-training with SFT Bridge v10 (step-266), KL-anchored DPO v9 (ref_kl_beta=1.5), Dr. GRPO RLVR v8 Op 7–0 (step-800), and WiSE-FT linear model souping (0.32 × Stage 6 SFT Bridge v10 + 0.68 × Stage 8 RLVR v8 Op 7–0 s800 → c20:op70-soup), exported with f16-scale mixed-group Q4 (64.8 MB WebGPU bundle, mean KL 0.111, crisis_ok=True).',
-    learnt: 'Achieved a certified 9W–0D–0L clean sweep across all 9 sub-400M Harbour Bouts (36/45 round wins): #1 JSONSchemaBench (66.7%, beating Granite-4.0-350M’s 65.0%), #1 LiveMCPBench (36.8%, 100% DecontaminatorV10 clean), #1 sub-400M When2Call (48.25% full n=3,652), RULER-8K 80.0%, MBPP+ 22.0%, top100_mcp 44.0%, js_assisted_math 38.0%, 29.0 median think tokens (0.0% loops), and aa-fortress 51.7% — while candidly trading BFCL (26.0%) and BFCL v4 (11.1%) vs. larger specialists. Full 42-benchmark audit is in flight to promote the remaining undercard tabs.',
+    learnt: 'Achieved a certified 9W–0D–0L clean sweep across all 9 sub-400M Harbour Bouts (36/45 round wins): #1 JSONSchemaBench (66.7%, beating Granite-4.0-350M’s 65.0%), #1 LiveMCPBench (36.8%, 100% DecontaminatorV10 clean), #1 sub-400M When2Call (48.25% full n=3,652), RULER-8K 80.0%, MBPP+ 22.0%, top100_mcp 44.0%, js_assisted_math 38.0%, 29.0 median think tokens (0.0% loops), and aa-fortress 51.7% — while candidly trading BFCL (26.0%) and BFCL v4 (11.1%) vs. larger specialists. All 42 external benchmarks are certified and live across the Testing, Leaderboard, and Checkpoints tabs.',
   },
 ];
 

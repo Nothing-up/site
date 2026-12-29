@@ -1,19 +1,17 @@
-import { existsSync } from 'node:fs';
-import { resolve } from 'node:path';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import NedKellyGiants from '../../src/components/islands/NedKellyGiants';
 import manifest from '../../src/data/ned-kelly-giants.json';
-import { GIANT_PROFILES } from '../../src/data/ned-kelly-giant-profiles';
 
-describe('NedKellyGiants ("Standing on the Shoulders of Giants")', () => {
+describe('NedKellyGiants (/models/ned-kelly/ledger — Dataset & Licence Provenance Ledger)', () => {
   beforeEach(() => {
-    window.history.replaceState(null, '', '/models/ned-kelly/giants');
+    window.history.replaceState(null, '', '/models/ned-kelly/ledger');
   });
 
-  it('renders all 7 Charter v12 stages and Stage 1 audited library items with licences', () => {
+  it('renders all 7 audited stages, Charter v20 Op 7–0 note, and links to /giants', () => {
     render(<NedKellyGiants />);
-    expect(screen.getByRole('heading', { name: /Standing on the Shoulders of Giants/i })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: /Dataset & Licence Provenance Ledger/i })).toBeTruthy();
+    expect(screen.getByText(/Charter v20 Operation 7–0 note:/i)).toBeTruthy();
     expect(screen.getByRole('tab', { name: /Stage 1/i })).toBeTruthy();
     expect(screen.getByRole('tab', { name: /Stage 2/i })).toBeTruthy();
     expect(screen.getByRole('tab', { name: /Stage 7/i })).toBeTruthy();
@@ -23,8 +21,14 @@ describe('NedKellyGiants ("Standing on the Shoulders of Giants")', () => {
     expect(screen.getByText('Dolma 3 Mix 150B')).toBeTruthy();
     expect(screen.getByText('Official MCP Specs, Extensions & SDKs (34 repos)')).toBeTruthy();
     expect(manifest.summary.all_commercial_clean).toBe(true);
-    expect(manifest.version).toBe(12);
+    expect(manifest.summary.unique_library_items).toBe(123);
     expect(manifest.stages).toHaveLength(7);
+
+    // Duplicate researcher subtabs and 32 OSS credits are retired to /giants
+    expect(screen.queryByRole('tab', { name: /Giant Profile: Songlin Yang/i })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Training software' })).toBeNull();
+    expect(screen.getAllByRole('link', { name: /Giants \(Ned Kelly 100M\)|\/giants\?model=ned-kelly/i }).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByRole('link', { name: /32 Open-Source Credits|\/giants\?view=credits/i }).length).toBeGreaterThanOrEqual(1);
   });
 
   it('handles skipped Stage 2 cleanly, switches stages, and filters by search and licence', async () => {
@@ -60,103 +64,13 @@ describe('NedKellyGiants ("Standing on the Shoulders of Giants")', () => {
     expect(screen.getByText(/OpenCoder \(Python that must run\)/i)).toBeTruthy();
   });
 
-  it('supports keyboard navigation across stage tabs and filters OSS giants by category', () => {
+  it('supports keyboard navigation across stage tabs and opens the union view', () => {
     render(<NedKellyGiants />);
     const stage1 = screen.getByRole('tab', { name: /Stage 1/i });
     fireEvent.keyDown(stage1, { key: 'ArrowRight' });
     expect(screen.getByRole('tab', { name: /Stage 2/i }).getAttribute('aria-selected')).toBe('true');
 
-    // Filter OSS giants to Training software
-    fireEvent.click(screen.getByRole('button', { name: 'Training software' }));
-    expect(screen.getByRole('heading', { name: /Flash Linear Attention/i })).toBeTruthy();
-    expect(screen.getByRole('heading', { name: /Liger Kernel/i })).toBeTruthy();
-    expect(screen.queryByRole('heading', { name: /SimPO \(Simple Preference Optimization\)/i })).toBeNull();
-
-    // Switch to All 7 stages union tab
     fireEvent.click(screen.getByRole('tab', { name: /All 7 stages/i }));
-    expect(screen.getByRole('heading', { name: /Every unique Library dataset across the finished model/i })).toBeTruthy();
-  });
-
-  it('switches across all 4 researcher profiles and jumps back and forth from the ledger', () => {
-    render(<NedKellyGiants />);
-
-    const ledgerTab = screen.getByRole('tab', { name: /Ledger & 32 Giants/i });
-    const songlinTab = screen.getByRole('tab', { name: /Giant Profile: Songlin Yang/i });
-    expect(ledgerTab.getAttribute('aria-selected')).toBe('true');
-    expect(songlinTab.getAttribute('aria-selected')).toBe('false');
-
-    // Open Songlin Yang profile via subtab
-    fireEvent.click(songlinTab);
-    expect(songlinTab.getAttribute('aria-selected')).toBe('true');
-    expect(screen.getByRole('heading', { name: 'Songlin Yang' })).toBeTruthy();
-    expect(screen.getByText(/Gated Delta Networks: Improving Mamba2 with Delta Rule/i)).toBeTruthy();
-    expect(screen.getByText(/Flash Linear Attention \(fla-org\/flash-linear-attention\)/i)).toBeTruthy();
-
-    // Back to Ledger, then jump via giant card button
-    fireEvent.click(screen.getByRole('button', { name: /Back to Ledger & 32 Giants/i }));
-    expect(ledgerTab.getAttribute('aria-selected')).toBe('true');
-
-    const jumpButtons = screen.getAllByRole('button', { name: /Read Giant Profile: Songlin Yang/i });
-    expect(jumpButtons.length).toBe(2);
-    fireEvent.click(jumpButtons[0]);
-    expect(songlinTab.getAttribute('aria-selected')).toBe('true');
-
-    // Switch to Luca Soldaini Giant Profile
-    const lucaTab = screen.getByRole('tab', { name: /Giant Profile: Luca Soldaini/i });
-    fireEvent.click(lucaTab);
-    expect(lucaTab.getAttribute('aria-selected')).toBe('true');
-    expect(screen.getByRole('heading', { name: 'Luca Soldaini' })).toBeTruthy();
-    expect(screen.getByText(/DataDecide: How to Predict Best Pretraining Data with Small Experiments/i)).toBeTruthy();
-    expect(screen.getAllByText(/34\.5% est\./i).length).toBeGreaterThanOrEqual(2);
-
-    fireEvent.click(screen.getByRole('button', { name: /Back to Ledger & 32 Giants/i }));
-    fireEvent.click(screen.getByRole('button', { name: /Read Giant Profile: Luca Soldaini/i }));
-    expect(lucaTab.getAttribute('aria-selected')).toBe('true');
-
-    // Switch to Loubna Ben Allal Giant Profile
-    const loubnaTab = screen.getByRole('tab', { name: /Giant Profile: Loubna Ben Allal/i });
-    fireEvent.click(loubnaTab);
-    expect(loubnaTab.getAttribute('aria-selected')).toBe('true');
-    expect(screen.getByRole('heading', { name: 'Loubna Ben Allal' })).toBeTruthy();
-    expect(screen.getByText(/SmolLM2: When Smol Goes Big/i)).toBeTruthy();
-    expect(screen.getAllByText(/18\.9% est\./i).length).toBeGreaterThanOrEqual(2);
-
-    // Switch to Nathan Lambert Giant Profile
-    const nathanTab = screen.getByRole('tab', { name: /Giant Profile: Nathan Lambert/i });
-    fireEvent.click(nathanTab);
-    expect(nathanTab.getAttribute('aria-selected')).toBe('true');
-    expect(screen.getByRole('heading', { name: 'Nathan Lambert' })).toBeTruthy();
-    expect(screen.getByText(/Tülu 3: Pushing Frontiers in Open Language Model Post-Training/i)).toBeTruthy();
-    expect(screen.getByText(/10 Checkers/i)).toBeTruthy();
-
-    // Back to Ledger and jump to Nathan Lambert
-    fireEvent.click(screen.getByRole('button', { name: /Back to Ledger & 32 Giants/i }));
-    expect(screen.getByRole('button', { name: /Read Giant Profile: Loubna Ben Allal/i })).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: /Read Giant Profile: Nathan Lambert/i }));
-    expect(nathanTab.getAttribute('aria-selected')).toBe('true');
-  });
-
-  it('ships WebP plates for all 4 researcher profiles and renders them on spotlight cards and profile views', () => {
-    for (const profile of GIANT_PROFILES) {
-      const filePath = resolve(process.cwd(), 'public/art', `${profile.plate.artKey}.webp`);
-      expect(existsSync(filePath), `${profile.plate.artKey}.webp missing from public/art`).toBe(true);
-    }
-
-    render(<NedKellyGiants />);
-
-    // All 4 spotlight plate cards render on the Ledger view
-    for (const profile of GIANT_PROFILES) {
-      const card = screen.getByRole('button', { name: `Open profile for ${profile.name}` });
-      expect(card).toBeTruthy();
-      const img = card.querySelector('img');
-      expect(img?.getAttribute('src')).toContain(`/art/${profile.plate.artKey}.webp`);
-    }
-
-    // Clicking a spotlight plate card opens that researcher's profile with its hero plate and caption
-    fireEvent.click(screen.getByRole('button', { name: 'Open profile for Loubna Ben Allal' }));
-    expect(screen.getByRole('heading', { name: 'Loubna Ben Allal' })).toBeTruthy();
-    expect(screen.getByText('The Master Distiller & Pocket Horologist')).toBeTruthy();
-    const heroImg = screen.getByRole('img', { name: /woman horologist/i });
-    expect(heroImg.getAttribute('src')).toContain('/art/giant-loubna-ben-allal.webp');
+    expect(screen.getByRole('heading', { name: /Every unique Library dataset across the foundation/i })).toBeTruthy();
   });
 });

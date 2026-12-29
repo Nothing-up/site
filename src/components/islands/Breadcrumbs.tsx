@@ -147,10 +147,19 @@ function Breadcrumbs({ initialPath = '/' }: { initialPath?: string }) {
   // Track the last path whose <title> came from SSR / Astro View Transitions, so custom <Layout title="...">
   // is never overwritten on hydration or full page loads; only in-page SPA navigations derive a new title.
   const serverPath = useRef(navPath(initialPath));
+  const spaNavRef = useRef(false);
+
+  // Sync SSR / Astro View Transition initialPath updates without clobbering custom <Layout title="...">.
+  useEffect(() => {
+    const clean = navPath(initialPath);
+    serverPath.current = clean;
+    setPath(initialPath);
+  }, [initialPath]);
 
   useEffect(() => {
     const clean = navPath(path);
-    if (clean === serverPath.current) return;
+    if (!spaNavRef.current || clean === serverPath.current) return;
+    spaNavRef.current = false;
     serverPath.current = clean;
     const nextTitle = pageTitleFor(path);
     if (document.title !== nextTitle) document.title = nextTitle;
@@ -176,21 +185,28 @@ function Breadcrumbs({ initialPath = '/' }: { initialPath?: string }) {
   useEffect(() => {
     const onPageLoad = (): void => {
       const next = livePath();
+      spaNavRef.current = false;
       serverPath.current = navPath(next);
       setPath(next);
       setOpen(null);
     };
+    const onSpaNavigate = (): void => {
+      spaNavRef.current = true;
+      setPath(livePath());
+      setOpen(null); // a move closes any menu
+    };
     const read = (): void => {
+      spaNavRef.current = false;
       setPath(livePath());
       setOpen(null); // a move closes any menu
     };
     onPageLoad();
-    window.addEventListener('thorp:navigate', read);
+    window.addEventListener('thorp:navigate', onSpaNavigate);
     window.addEventListener('popstate', read);
     window.addEventListener('hashchange', read);
     document.addEventListener('astro:page-load', onPageLoad);
     return () => {
-      window.removeEventListener('thorp:navigate', read);
+      window.removeEventListener('thorp:navigate', onSpaNavigate);
       window.removeEventListener('popstate', read);
       window.removeEventListener('hashchange', read);
       document.removeEventListener('astro:page-load', onPageLoad);

@@ -65,7 +65,7 @@ export default function LaunchCaptureBar({ compact = false, source = 'site' }: L
       setEmail('');
       setMessage(
         payload.already_subscribed
-          ? 'You’re already on the list — we’ll email you as soon as Hargrave 400M or the next bout ships.'
+          ? 'You’re already on the list — we’ll email you as soon as Hargrave 333M or the next bout ships.'
           : payload.confirm_sent
             ? 'Subscribed — check your inbox for a confirmation from nothingup.org.'
             : 'You’re on the list — we only email when a new signed model or bout ships.',
@@ -89,8 +89,8 @@ export default function LaunchCaptureBar({ compact = false, source = 'site' }: L
         </div>
         <p className="lcb-lead">
           {compact
-            ? 'Get notified when Hargrave 400M and the next Queensberry bout drop.'
-            : 'Get a single plain-text note when Hargrave 400M, new signed Passports, or the next Harbour Bout ships.'}
+            ? 'Get notified when Hargrave 333M and the next Queensberry bout drop.'
+            : 'Get a single plain-text note when Hargrave 333M, new signed Passports, or the next Harbour Bout ships.'}
         </p>
         <form className="lcb-form" onSubmit={onSubmit} noValidate>
           <input

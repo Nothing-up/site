@@ -1,24 +1,34 @@
 ---
-// Ned Kelly 100M — "Standing on the Shoulders of Giants" (/models/ned-kelly/giants):
-// Complete Charter v12 stage-by-stage provenance ledger, every audited Library dataset & licence per stage,
-// four deep-dive researcher profiles, and plain-English credits for all 32 open-source papers, kernels, benchmarks, and tools.
+// Legacy route redirect (/models/ned-kelly/giants -> /giants):
+// Preserves old bookmarks & ?tab=<id> links after retiring the Ned Kelly Giants sub-tab.
 import Layout from '../../../layouts/Layout.astro';
-import ModelSubTabs from '../../../components/ModelSubTabs.astro';
-import NedKellyGiants from '../../../components/islands/NedKellyGiants';
-import '../../../styles/ned-kelly-checkpoints.css';
-import '../../../styles/ned-kelly-spec.css';
-import '../../../styles/ned-kelly-giants.css';
 ---
 
 <Layout
   carved
-  title="Shoulders of Giants — Ned Kelly 100M — Models — Nothing Up"
-  description="Stage-by-stage provenance for the finished Ned Kelly 100M (Charter v12): all 7 stages (Stage 2 skipped), every audited Library dataset and licence, four researcher profiles, and 32 plain-English credits for open-source papers, kernels, benchmarks, and tools."
+  title="Redirecting to Shoulders of Giants — Nothing Up"
+  description="Ned Kelly 100M researcher profiles and 32 open-source credits now live on /giants; the 123-source Dataset & Licence Ledger lives at /models/ned-kelly/ledger."
 >
-  <ModelSubTabs current="giants" />
-  <main id="main-content" class="nkc-page">
-    <div class="nkc-wrap">
-      <NedKellyGiants client:load />
-    </div>
+  <meta slot="head" http-equiv="refresh" content="0;url=/giants?model=ned-kelly" />
+  <main id="main-content" style="max-width:680px;margin:64px auto;padding:24px 20px;color:#e8dcc4;font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
+    <h1 style="font-family:'EB Garamond Variable',Georgia,serif;font-weight:500;color:#fff8ec;margin:0 0 12px;">
+      Moved to Shoulders of Giants
+    </h1>
+    <p style="line-height:1.6;color:#cfc1a5;margin:0 0 18px;">
+      Researcher profiles and all 32 open-source credits now live in the unified directory at{' '}
+      <a href="/giants?model=ned-kelly" style="color:#f0cf82;">/giants?model=ned-kelly</a>.
+      The 123-source Dataset &amp; Licence Provenance Ledger has moved to{' '}
+      <a href="/models/ned-kelly/ledger" style="color:#f0cf82;">/models/ned-kelly/ledger</a>.
+    </p>
   </main>
+  <script is:inline>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const tab = (params.get('tab') || window.location.hash.replace(/^#/, '')).trim();
+      const target = tab && tab !== 'ledger'
+        ? '/giants?giant=' + encodeURIComponent(tab)
+        : '/giants?model=ned-kelly';
+      window.location.replace(target);
+    })();
+  </script>
 </Layout>

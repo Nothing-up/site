@@ -84,24 +84,25 @@ const OUR_MODELS_MENU: MenuItem[] = [
   { label: 'All Models', href: '/models', note: 'Ned Kelly 100M & Hargrave 333M family', group: 'Models' },
   { label: 'Ned Kelly 100M', href: '/models/ned-kelly', note: 'shipped 64.8 MB browser MCP tool caller', group: 'Ned Kelly 100M' },
   { label: 'Leaderboard', href: '/models/ned-kelly/leaderboard', note: '9–0 Queensberry MCP record & Sub-400M matrix' },
-  { label: 'Checkpoints', href: '/models/ned-kelly/checkpoints', note: 'visual journey across 15 Charter v12 checkpoints' },
+  { label: 'Checkpoints', href: '/models/ned-kelly/checkpoints', note: 'visual journey across 16 Charter v12–v20 checkpoints' },
   { label: 'Testing', href: '/models/ned-kelly/testing', note: '42 tests against LFM2.5-350M' },
-  { label: 'Shoulders of giants', href: '/models/ned-kelly/giants', note: 'Charter v12 provenance & 32 OSS credits' },
-  { label: 'Hargrave 333M', href: '/models/hargrave', note: '4-model family · 7-arm bake-off · OLMo-3 distillation', group: 'Hargrave 333M' },
+  { label: 'Corpus Ledger', href: '/models/ned-kelly/ledger', note: '123 audited datasets, licences & SHA-256 receipts' },
+  { label: 'Hargrave 333M', href: '/models/hargrave', note: 'in bake-off (Round 1 live) · 4-model family · OLMo-3 distillation', group: 'Hargrave 333M' },
   { label: 'Sub-1B Leaderboard', href: '/models/hargrave?tab=leaderboard', note: 'live Sub-1B & Sub-400M benchmark cohorts' },
 ];
 
 const GIANTS_MENU: MenuItem[] = [
   { label: 'All 14 Giants', href: '/giants', note: 'cross-model directory, filters & sorting', group: 'Shoulders of Giants' },
   { label: 'Hargrave 333M (14)', href: '/giants?model=hargrave', note: 'all fourteen researchers powering Hargrave 333M' },
-  { label: 'Ned Kelly 100M (7)', href: '/giants?model=ned-kelly', note: 'seven pillars across Charter v12 & engine' },
+  { label: 'Ned Kelly 100M (7)', href: '/giants?model=ned-kelly', note: 'seven pillars across Charter v12–v20 & engine' },
   { label: 'Keller Jordan · Muon', href: '/giants?giant=keller-jordan', note: 'adamw+muon & modded-nanogpt', group: 'Featured Giants' },
   { label: 'Zhenda Xie · DeepSeek mHC', href: '/giants?giant=zhenda-xie', note: 'Birkhoff 4-stream Arm 2 leader' },
   { label: 'Yu Zhang · FLA, KDA & AttnRes', href: '/giants?giant=yu-zhang', note: 'fla-core, Kimi Linear & Block AttnRes' },
   { label: 'Owain Evans · Subliminal Learning', href: '/giants?giant=owain-evans', note: 'Channel A & B character study' },
   { label: 'Chris Olah · Circuits', href: '/giants?giant=chris-olah', note: '31-species mechanistic head census' },
   { label: 'Adji Bousso Dieng · Vendi Score', href: '/giants?giant=adji-bousso-dieng', note: 'Round 7 diversity & anti-collapse' },
-  { label: '32 OSS Credits & Ledger', href: '/models/ned-kelly/giants', note: 'full Charter v12 dataset & licence ledger', group: 'Ledger' },
+  { label: '32 Open-Source Credits', href: '/giants?view=credits', note: 'papers, kernels, benchmarks & runtime tools', group: 'Credits & Ledger' },
+  { label: '123-Source Corpus Ledger', href: '/models/ned-kelly/ledger', note: 'Ned Kelly dataset & licence provenance ledger' },
 ];
 
 const PRESS_MENU: MenuItem[] = [
@@ -404,7 +405,8 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
       else if (c === 'checkpoints') add('Checkpoints', '/models/ned-kelly/checkpoints');
       else if (c === 'bake-off') add('Spec & Bake-Off', '/models/ned-kelly#bake-off');
       else if (c === 'testing') add('Testing', '/models/ned-kelly/testing');
-      else if (c === 'giants') add('Shoulders of giants', '/models/ned-kelly/giants');
+      else if (c === 'ledger') add('Corpus Ledger', '/models/ned-kelly/ledger');
+      else if (c === 'giants') add('Shoulders of giants', '/giants?model=ned-kelly');
       else if (c === 'field-manual') add('The long read', '/models/ned-kelly/field-manual');
     } else if (b === 'hargrave' || b === '400m') {
       add('Hargrave 333M', '/models/hargrave');
@@ -439,7 +441,8 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
         else if (d === 'checkpoints') add('Checkpoints', '/models/ned-kelly/checkpoints');
         else if (d === 'bake-off') add('Spec & Bake-Off', '/models/ned-kelly#bake-off');
         else if (d === 'testing') add('Testing', '/models/ned-kelly/testing');
-        else if (d === 'giants') add('Shoulders of giants', '/models/ned-kelly/giants');
+        else if (d === 'ledger') add('Corpus Ledger', '/models/ned-kelly/ledger');
+        else if (d === 'giants') add('Shoulders of giants', '/giants?model=ned-kelly');
         else if (d === 'field-manual') add('The long read', '/models/ned-kelly/field-manual');
       } else if (c === 'hargrave' || c === '400m') {
         add('Hargrave 333M', '/models/hargrave');

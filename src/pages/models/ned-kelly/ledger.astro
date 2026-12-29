@@ -1,0 +1,24 @@
+---
+// Ned Kelly 100M — Dataset & Licence Provenance Ledger (/models/ned-kelly/ledger):
+// Complete 123-source stage-by-stage Library dataset & licence manifest with SHA-256 build receipts and CSV/JSON export.
+// Researcher profiles & the 32 open-source credits live at /giants.
+import Layout from '../../../layouts/Layout.astro';
+import ModelSubTabs from '../../../components/ModelSubTabs.astro';
+import NedKellyGiants from '../../../components/islands/NedKellyGiants';
+import '../../../styles/ned-kelly-checkpoints.css';
+import '../../../styles/ned-kelly-spec.css';
+import '../../../styles/ned-kelly-giants.css';
+---
+
+<Layout
+  carved
+  title="Dataset & Licence Ledger — Ned Kelly 100M — Models — Nothing Up"
+  description="Stage-by-stage corpus provenance ledger for Ned Kelly 100M: all 123 audited commercial-clean Library datasets, 196 stage-item entries, licences, SHA-256 build receipts, and CSV/JSON export."
+>
+  <ModelSubTabs />
+  <main id="main-content" class="nkc-page">
+    <div class="nkc-wrap">
+      <NedKellyGiants client:load />
+    </div>
+  </main>
+</Layout>

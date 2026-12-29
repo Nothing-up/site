@@ -4,13 +4,18 @@ import NedKellyCheckpoints from '../../src/components/islands/NedKellyCheckpoint
 import manifest from '../../src/data/ned-kelly-checkpoints.json';
 
 describe('NedKellyCheckpoints ("Checkpoints Visual Journey")', () => {
-  it('renders clean Charter v12 visual journey without old unmasked or bake-off arms', () => {
+  it('renders clean Charter v20 visual journey without old unmasked or bake-off arms', () => {
     render(<NedKellyCheckpoints />);
     expect(screen.getByRole('heading', { name: /Resume from any point in Ned Kelly/i })).toBeTruthy();
     expect(screen.getByRole('note', { name: /Press embargo notice/i })).toBeTruthy();
-    expect(screen.getByText(/6 January 2027/i)).toBeTruthy();
-    expect(manifest.version).toBe(12);
+    expect(screen.getByText(/12 January 2027/i)).toBeTruthy();
+    expect(manifest.version).toBe(20);
     expect(manifest.checkpoints.length).toBe(16);
+
+    const op70 = manifest.checkpoints.find((c) => c.id === 'op70-champion-soup');
+    const s7 = manifest.checkpoints.find((c) => c.id === 'stage7-rlvr-v6');
+    expect(op70?.revision).toBe('main');
+    expect(s7?.revision).toBe('stage7-rlvr-v6');
 
     // Ensure old paused unmasked run & bake-off arms are excluded from Checkpoints UI
     const ids = manifest.checkpoints.map((c) => c.id);
@@ -33,10 +38,14 @@ describe('NedKellyCheckpoints ("Checkpoints Visual Journey")', () => {
   it('switches checkpoints along the timeline, switches resume tabs, expands metrics, and filters phases', () => {
     render(<NedKellyCheckpoints />);
 
-    // Expand full 43-metric inspector
+    // Expand full 46-metric inspector (including MATH-500, LiveCodeBench, AA Omniscience Index)
     const expandBtn = screen.getByRole('button', { name: /Show all \d+ metrics/i });
     fireEvent.click(expandBtn);
     expect(screen.getByRole('button', { name: /Show top 12/i })).toBeTruthy();
+    expect(screen.getAllByText('MATH-500').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('LiveCodeBench').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('AA Omniscience Index').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('-0.97').length).toBeGreaterThanOrEqual(1);
 
     // Select 10.0B Clean Stage 1 stop
     fireEvent.click(screen.getByRole('option', { name: /Stage 1 · 10\.0B Clean Foundation/i }));
@@ -59,7 +68,7 @@ describe('NedKellyCheckpoints ("Checkpoints Visual Journey")', () => {
     render(<NedKellyCheckpoints />);
 
     fireEvent.click(screen.getByRole('tab', { name: /Coding & Math Surge/i }));
-    expect(screen.getByText(/How the boosted 4K\/8K curriculum unlocked executable Python/i)).toBeTruthy();
+    expect(screen.getByText(/Executable Python, JS, and reasoning trajectory through Operation 7–0/i)).toBeTruthy();
 
     fireEvent.click(screen.getByRole('tab', { name: /Long-Context 4K \/ 8K/i }));
     expect(screen.getByText(/Multi-key needle \+ variable-tracking recall/i)).toBeTruthy();
