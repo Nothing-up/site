@@ -11,6 +11,7 @@ import {
   indexLeaderboardVariants,
   type LiveBoutStats,
 } from '@/lib/boutScoring';
+import { evalHrefForBenchmark } from '@/lib/evalCatalog';
 import {
   leaderboardView,
   type FleetLeaderboardResponse,
@@ -133,9 +134,13 @@ function HarbourBoutsInner({
             <h2 className="hb-title">{NED_CORNER.name} vs. The Sub-400M Division</h2>
             <p className="hb-sub">
               Official bouts are decided strictly under <strong>Queensberry Rules</strong> — head-to-head across the 5
-              MCP tool-calling checks (When2Call, BFCL ST, BFCL v4, LiveMCPBench, JSONSchemaBench) against one real
-              opponent variant at a time. Select any bout below to read its full ringside chronicle — fighter histories,
-              pre-fight odds, live CompuBox scorecards, non-title undercard, and round-by-round reports.
+              MCP tool-calling checks (<a className="fleetlb-eval-link" href={evalHrefForBenchmark('when2call')}>When2Call</a>,{' '}
+              <a className="fleetlb-eval-link" href={evalHrefForBenchmark('bfcl')}>BFCL ST</a>,{' '}
+              <a className="fleetlb-eval-link" href={evalHrefForBenchmark('bfcl-v4')}>BFCL v4</a>,{' '}
+              <a className="fleetlb-eval-link" href={evalHrefForBenchmark('livemcpbench')}>LiveMCPBench</a>,{' '}
+              <a className="fleetlb-eval-link" href={evalHrefForBenchmark('jsonschemabench')}>JSONSchemaBench</a>) against one real
+              opponent variant at a time. Select any bout below to read its full ringside chronicle, or browse the{' '}
+              <a className="fleetlb-eval-link" href="/leaderboard/evals">Eval Directory →</a> for methodology and code behind every test.
             </p>
           </div>
           <div className="hb-record-box" aria-label="Official Queensberry MCP marquee record">

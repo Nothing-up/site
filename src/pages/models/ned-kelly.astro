@@ -24,6 +24,7 @@ import {
   STAGES,
   WEAK_AT,
 } from '../../data/ned-kelly-spec';
+import { evalHrefForAnyKey } from '../../lib/evalCatalog';
 import '../../styles/ned-kelly-checkpoints.css';
 import '../../styles/ned-kelly-spec.css';
 
@@ -57,7 +58,8 @@ const latestCharter = CHARTER_HISTORY[CHARTER_HISTORY.length - 1]?.version ?? CH
         <p class="nkc-lede">
           Ned Kelly has 102.6 million unique parameters (103.1M class), which is tiny. It can’t hold much knowledge, so it was trained to use tools
           instead: read a tool’s instructions, call it correctly, and leave it alone when it doesn’t fit. Trained for $131.68 direct RTX 5090 compute
-          ($229.84 all-in R&amp;D), it posts an audited &amp; reproducible 9–0 Queensberry MCP record across sub-400M rivals. Below is the
+          ($229.84 all-in R&amp;D), it posts an audited &amp; reproducible{' '}
+          <a href="/models/ned-kelly/leaderboard#fight-card">9–0 Queensberry MCP record</a> across sub-400M rivals. Below is the
           shipped model first, then the bake-off and every charter version from v1 to v{latestCharter} — what we learnt at
           each step and what changed next.
         </p>
@@ -94,12 +96,18 @@ const latestCharter = CHARTER_HISTORY[CHARTER_HISTORY.length - 1]?.version ?? CH
                 <caption>{t.title}</caption>
                 <thead><tr><th scope="col">Test</th><th scope="col" class="num">Score</th></tr></thead>
                 <tbody>
-                  {t.rows.map((r) => (
-                    <tr>
-                      <th scope="row">{r.about}<small>{r.name}{r.peak ? ` · was ${pct(r.peak.value)} at ${r.peak.label}` : ''}</small></th>
-                      <td class="num"><b>{pct(r.final)}</b></td>
-                    </tr>
-                  ))}
+                  {t.rows.map((r) => {
+                    const guideHref = evalHrefForAnyKey(r.key);
+                    return (
+                      <tr>
+                        <th scope="row">
+                          {guideHref ? <a href={guideHref}>{r.about}</a> : r.about}
+                          <small>{r.name}{r.peak ? ` · was ${pct(r.peak.value)} at ${r.peak.label}` : ''}</small>
+                        </th>
+                        <td class="num"><b>{pct(r.final)}</b></td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
@@ -185,7 +193,8 @@ const latestCharter = CHARTER_HISTORY[CHARTER_HISTORY.length - 1]?.version ?? CH
           </div>
           <p class="nks-note">
             <strong>Audit catch:</strong> Arms 1–3 had no warm-up, z-loss, document separation, or real cooldown, and they
-            silently fell back from Muon to AdamW because Muon’s options were missing. Early When2Call and ARC leads also
+            silently fell back from Muon to AdamW because Muon’s options were missing. Early{' '}
+            <a href="/leaderboard/evals/when2call">When2Call</a> and <a href="/leaderboard/evals/maths-reasoning">ARC</a> leads also
             shrank into noise by 2B tokens. We made the trainer refuse to start on missing options and ran Arms 4–5.
           </p>
         </div>
@@ -346,8 +355,10 @@ const latestCharter = CHARTER_HISTORY[CHARTER_HISTORY.length - 1]?.version ?? CH
           <p>
             We set these ten strict pass marks before training finished, and the bar is deliberately high. All ten are
             measured on the shipped Ned Kelly 100M flagship and read live from Postgres (<code>/api/flagship/claims</code>).
-            Ned passes five (including 64.8 MB WebGPU weight, 0% reasoning loop rate, 29-token median thinking, and 85% BFCL irrelevance)
-            and misses five harder multi-turn and reasoning marks that become the explicit targets for Hargrave 333M.
+            Ned passes five (including 64.8 MB WebGPU weight, 0% reasoning loop rate, 29-token median thinking, and{' '}
+            <a href="/leaderboard/evals/when2call">85% BFCL irrelevance</a>)
+            and misses five harder multi-turn and reasoning marks that become the explicit targets for{' '}
+            <a href="/models/hargrave">Hargrave 333M</a>.
           </p>
         </div>
         <NedKellyLiveStatus client:load initial={manifest} bundleMb={mb} />
@@ -377,7 +388,9 @@ const latestCharter = CHARTER_HISTORY[CHARTER_HISTORY.length - 1]?.version ?? CH
           <a class="nkc-btn-link primary" href="/try" data-open-terminal>Try Ned Kelly live in your browser →</a>
           <a class="nkc-btn-link" href="/settings/mcp/test">Open MCP Test Bench &amp; JSONL exporter →</a>
           <a class="nkc-btn-link" href="/models/ned-kelly/leaderboard">Leaderboard (9–0) →</a>
+          <a class="nkc-btn-link" href="/leaderboard/evals">Eval directory (21 suites) →</a>
           <a class="nkc-btn-link" href="/models/ned-kelly/checkpoints">Checkpoints visual journey →</a>
+          <a class="nkc-btn-link" href="/models/hargrave">Next: Hargrave 333M →</a>
           <a class="nkc-btn-link" href="/models/ned-kelly/field-manual#bake-off">Full lab notebook →</a>
           <a class="nkc-btn-link" href="/models/ned-kelly/field-manual">The long read, with references →</a>
           <a class="nkc-btn-link" href="/factory/scratch#screen">Run your own bake-off →</a>

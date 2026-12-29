@@ -267,9 +267,19 @@
     "note": "42-benchmark methodology, parity harness, and decontamination notes"
    },
    {
-    "label": "Credits & provenance",
-    "href": "/models/ned-kelly/giants",
-    "note": "Every dataset, licence, paper, and open-source library used"
+    "label": "Eval directory (21 suites)",
+    "href": "/leaderboard/evals",
+    "note": "Plain-English methodology, papers, Python code, and live standings for all 98 tracked metrics"
+   },
+   {
+    "label": "123-source corpus ledger",
+    "href": "/models/ned-kelly/ledger",
+    "note": "Every dataset, commercial-clean licence, and SHA-256 build receipt"
+   },
+   {
+    "label": "Shoulders of Giants",
+    "href": "/giants?model=ned-kelly",
+    "note": "Researchers, papers, and 32 open-source library credits"
    }
   ],
   "safety_intro": "Audited safety and tool-restraint readings for Ned Kelly 100M’s release checkpoint (op70-champion-soup, published with SHA-256 logs). Nothing Up’s Character wing also trains directly on Australian Classification Board categories (G–RC), and public AU Ratings baseline comparisons across external models are tracked transparently on /models/ned-kelly/leaderboard.",
@@ -493,9 +503,19 @@
     "note": "42-benchmark methodology, parity harness, and SHA-256 receipts"
    },
    {
-    "label": "Credits & provenance",
-    "href": "/models/ned-kelly/giants",
-    "note": "Commercially cleared datasets, licences, papers, and OSS credits"
+    "label": "Eval directory (21 suites)",
+    "href": "/leaderboard/evals",
+    "note": "Methodology, papers, and exact Python evaluators for all 98 metrics"
+   },
+   {
+    "label": "123-source corpus ledger",
+    "href": "/models/ned-kelly/ledger",
+    "note": "Commercially cleared datasets, licences, and SHA-256 build receipts"
+   },
+   {
+    "label": "Shoulders of Giants",
+    "href": "/giants?model=ned-kelly",
+    "note": "Researchers, papers, and 32 open-source credits"
    },
    {
     "label": "The Charter (five articles)",

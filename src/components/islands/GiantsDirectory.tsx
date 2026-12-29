@@ -16,33 +16,19 @@ import {
   type UnifiedGiant,
 } from '@/data/all-giants';
 import { GIANT_CATEGORIES, GIANTS, type GiantCategory } from '@/data/ned-kelly-giants-oss';
+import { inlineLinked } from '@/lib/inline';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
 import '@/styles/giants-directory.css';
 
 type GiantsView = 'profiles' | 'credits';
 
 function renderRichText(text: string): ReactNode {
-  const tokens = text.split(/(`[^`]+`|\*\*[^*\n]+\*\*|\*[^*\n]+\*)/g);
-  return tokens.map((part, i) => {
-    if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
-      return (
-        <code key={i} className="gd-inline-code">
-          {part.slice(1, -1)}
-        </code>
-      );
-    }
-    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
-      return <strong key={i}>{renderRichText(part.slice(2, -2))}</strong>;
-    }
-    if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
-      return <em key={i}>{part.slice(1, -1)}</em>;
-    }
-    return <span key={i}>{part}</span>;
-  });
+  return inlineLinked(text, { currentPath: '/giants', semanticTags: true, codeClassName: 'gd-inline-code' });
 }
 
 function stripMarkdown(text: string): string {
   return text
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
     .replace(/`([^`]+)`/g, '$1')
     .replace(/\*\*([^*]+)\*\*/g, '$1')
     .replace(/\*([^*]+)\*/g, '$1')
@@ -345,8 +331,10 @@ function GiantsDirectoryInner() {
                 Pre-Registered 7-Arm Hypotheses (Hargrave 333M)
               </h3>
               <p className="gd-spot-sub">
-                Every arm trains iso-parameter (333M · 20L × 1024w) on identical tokens and logs <code>attractors</code>,{' '}
-                <code>kombine</code>, and <code>heads_v2</code> telemetry at cooldown checkpoints so these predictions
+                Every arm trains iso-parameter (333M · 20L × 1024w) on identical tokens and logs{' '}
+                <a className="fleetlb-eval-link" href="/leaderboard/evals/michels-attractors"><code>attractors</code></a>,{' '}
+                <a className="fleetlb-eval-link" href="/leaderboard/evals/kombine-creativity"><code>kombine</code></a>, and{' '}
+                <a className="fleetlb-eval-link" href="/leaderboard/evals/heads-v2"><code>heads_v2</code></a> telemetry at cooldown checkpoints so these predictions
                 are tested directly against empirical receipts.
               </p>
               <div className="gd-table-scroll" role="region" aria-label={`7-Arm Hypotheses for ${activeGiant.name}`} tabIndex={0}>
@@ -492,9 +480,13 @@ function GiantsDirectoryInner() {
                       <span className="gd-credit-lic">{c.licence}</span>
                     </div>
                     <h3 className="gd-credit-title">
-                      <a href={c.url} target="_blank" rel="noopener noreferrer">
-                        {renderRichText(c.name)} ↗
-                      </a>
+                      {c.url.startsWith('/') ? (
+                        <a href={c.url}>{stripMarkdown(c.name)} →</a>
+                      ) : (
+                        <a href={c.url} target="_blank" rel="noopener noreferrer">
+                          {stripMarkdown(c.name)} ↗
+                        </a>
+                      )}
                     </h3>
                     <div className="gd-credit-by">
                       {renderRichText(c.authorsOrOrg)} · {c.year}

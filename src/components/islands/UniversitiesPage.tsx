@@ -254,7 +254,8 @@ function UniversitiesPage() {
             </p>
             <ul className="uni-track-list">
               <li>
-                <b>0–15m:</b> Test Ned Kelly 100M live in the browser (<a href="/settings/mcp/test">MCP test bench</a>) &amp; run the <a href="/new-here/training/project">Canary Lab</a>
+                <b>0–15m:</b> Test <a href="/models/ned-kelly">Ned Kelly 100M</a>{' '}
+                <a href="/try">live in the browser</a> (<a href="/settings/mcp/test">MCP test bench</a>) &amp; run the <a href="/new-here/training/project">Canary Lab</a>
               </li>
               <li>
                 <b>15–30m:</b> Compose a 100M spec on <a href="/factory">/factory</a> with licence gates

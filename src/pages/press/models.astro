@@ -1,6 +1,7 @@
 ---
 // Press pack 02: Flagship Model — Ned Kelly 100M (/press/models)
 import Layout from '../../layouts/Layout.astro';
+import LinkedText from '../../components/LinkedText.astro';
 import { PACK } from '../../lib/pressPack';
 import { hiddenHere } from '../../lib/edition';
 import '@/styles/press.css';
@@ -30,7 +31,7 @@ const md = PACK.models;
           <p class="presssubject">{md.subtitle}</p>
         </div>
 
-        <p class="presslead">{md.intro}</p>
+        <p class="presslead"><LinkedText text={md.intro} currentPath="/press/models" /></p>
 
         {md.ships.map((ship) => (
           <section class="pressship">
@@ -39,17 +40,17 @@ const md = PACK.models;
               <span class="pressship-badge">{ship.status}</span>
             </div>
             <p class="pressship-role">{ship.role} · {ship.params}</p>
-            <p>{ship.summary}</p>
+            <p><LinkedText text={ship.summary} currentPath="/press/models" /></p>
             <ul>
               {ship.highlights.map((h) => (
-                <li>{h}</li>
+                <li><LinkedText text={h} currentPath="/press/models" /></li>
               ))}
             </ul>
             <div class="scroll">
             <table class="presstable">
               <tbody>
                 {ship.specs.map((sp) => (
-                  <tr><th>{sp.k}</th><td>{sp.v}</td></tr>
+                  <tr><th>{sp.k}</th><td><LinkedText text={sp.v} currentPath="/press/models" /></td></tr>
                 ))}
               </tbody>
             </table>
@@ -76,7 +77,7 @@ const md = PACK.models;
 
         <section id="safety">
           <h2>Ned Kelly 100M — audited safety &amp; restraint readings</h2>
-          <p>{md.safety_intro}</p>
+          <p><LinkedText text={md.safety_intro} currentPath="/press/models" /></p>
           <div class="scroll">
           <table class="presstable">
             <thead>
@@ -91,11 +92,11 @@ const md = PACK.models;
             <tbody>
               {md.safety_comparison.map((row) => (
                 <tr>
-                  <td>{row.model}</td>
+                  <td><LinkedText text={row.model} currentPath="/press/models" /></td>
                   <td>{row.params}</td>
                   <td>{row.score}</td>
                   <td>{row.items}</td>
-                  <td>{row.note}</td>
+                  <td><LinkedText text={row.note} currentPath="/press/models" /></td>
                 </tr>
               ))}
             </tbody>

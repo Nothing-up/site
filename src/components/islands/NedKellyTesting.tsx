@@ -5,6 +5,7 @@ import { useApi } from '@/lib/useApi';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
 import { Select } from '@/components/ui/select';
 import type { FleetLeaderboardResponse } from '@/lib/fleetBoard';
+import { evalHrefForBenchmark } from '@/lib/evalCatalog';
 import { FINAL } from '@/data/ned-kelly-spec';
 import { evalFile, GROUPS, score, TESTS } from '@/data/ned-kelly-testing';
 
@@ -74,6 +75,7 @@ function NedKellyTestingInner() {
           <h3>{test.about}</h3>
           <p>
             {test.name} · {test.n.toLocaleString('en-AU')} questions for Ned ·{' '}
+            <a href={evalHrefForBenchmark(test.boardKey)}>eval guide &amp; methodology →</a> ·{' '}
             <a href={evalFile(test.file)} target="_blank" rel="noreferrer">the code that marks it ↗</a>
           </p>
         </div>
@@ -100,7 +102,7 @@ function NedKellyTestingInner() {
         </button>
       )}
       <p className="nks-note">
-        Places are worked out from the live leaderboard each time this page opens, using Ned’s finished model (step{' '}
+        Places are worked out from the <a href="/models/ned-kelly/leaderboard">live leaderboard</a> each time this page opens, using Ned’s finished model (step{' '}
         {FINAL.step.toLocaleString('en-AU')}). Models answered different numbers of questions, so close places mean little.
       </p>
     </div>

@@ -189,11 +189,31 @@ export default function NedKellyLiveStatus({
               const isRecord = recordCheckKeys?.has(l.key) ?? false;
               const note = notesByKey?.[l.key];
               const smallest = smallestByKey.get(l.key);
+              const evalHref =
+                l.key === 'bfcl_live'
+                  ? '/leaderboard/evals/bfcl#bfcl'
+                  : l.key === 'bfcl_multiturn'
+                    ? '/leaderboard/evals/bfcl-v4#bfcl-v4'
+                    : l.key === 'bfcl_irrelevance'
+                      ? '/leaderboard/evals/when2call#when2call'
+                      : l.key === 'schema_needle_recall'
+                        ? '/leaderboard/evals/instructions-context#mcp-schema-needle'
+                        : l.key === 'top100_mcp'
+                          ? '/leaderboard/evals/mcp-house-gates#top100-mcp'
+                          : l.key === 'js_assisted_math'
+                            ? '/leaderboard/evals/executable-code'
+                            : null;
               return (
                 <tr key={l.key}>
                   <th scope="row">
                     <span className="nks-check-head">
-                      <span>{PLAIN[l.key] ?? l.label}</span>
+                      {evalHref ? (
+                        <a className="fleetlb-eval-link" href={evalHref}>
+                          {PLAIN[l.key] ?? l.label}
+                        </a>
+                      ) : (
+                        <span>{PLAIN[l.key] ?? l.label}</span>
+                      )}
                       {isRecord ? <span className="nks-rec-badge">MCP Record</span> : null}
                     </span>
                     <small>{l.label}</small>

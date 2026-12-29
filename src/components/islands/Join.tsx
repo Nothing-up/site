@@ -61,8 +61,23 @@ function Join() {
               {f.key === 'researcher' ? (
                 <div className="factionacts factionresearch">
                   <a className={btnCls('outline')} href="/universities">Australian Universities &amp; Course Labs</a>
+                  <a className={btnCls('outline')} href="/leaderboard/evals">Eval Directory (21 Suites)</a>
+                  <a className={btnCls('outline')} href="/models/ned-kelly/checkpoints">Checkpoints</a>
                   <a className={btnCls('outline')} href={paperHref()} target="_blank" rel="noreferrer">Submit a paper</a>
                   <a className={btnCls('outline')} href="/research">Run a model locally</a>
+                </div>
+              ) : null}
+              {f.key === 'corpus' ? (
+                <div className="factionacts factionresearch">
+                  <a className={btnCls('outline')} href="/library">Browse The Library</a>
+                  <a className={btnCls('outline')} href="/models/ned-kelly/ledger">123-Source Corpus Ledger</a>
+                  <a className={btnCls('outline')} href="/licensing">Licensing Terms</a>
+                </div>
+              ) : null}
+              {f.key === 'investor' ? (
+                <div className="factionacts factionresearch">
+                  <a className={btnCls('outline')} href="/purpose#charter">Read The Charter →</a>
+                  <a className={btnCls('outline')} href="/decisions">Decision Book</a>
                 </div>
               ) : null}
               {f.key === 'startup' ? (

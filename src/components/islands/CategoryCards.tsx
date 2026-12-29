@@ -9,6 +9,7 @@
 // (`logicBack`, drawn by Leaderboard.tsx, which owns their state).
 
 import { leaderboardView } from '@/lib/fleetBoard';
+import { evalHrefForBenchmark } from '@/lib/evalCatalog';
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { cardCls, emptyCls } from '@/lib/ui';
@@ -49,7 +50,10 @@ export function CategoryCards({ lb, error, band, faces, logicBack }: {
       return (
         <div key={b.key} style={{ marginTop: 12 }}>
           <h3 className="tbacktitle">
-            {b.name} <span className="note">{b.publisher} · {b.primary_metric} ({b.better} is better)</span>
+            <a className="fleetlb-eval-link" href={evalHrefForBenchmark(b.key)} title={`How ${b.name} works & source code`}>
+              {b.name}
+            </a>{' '}
+            <span className="note">{b.publisher} · {b.primary_metric} ({b.better} is better)</span>
           </h3>
           <SingleBenchmarkBoard benchmark={b} entries={fleetLb.data!.scores} sizeFilter={band || 'all'} />
         </div>

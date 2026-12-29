@@ -22,7 +22,7 @@ import { btnCls } from '@/lib/ui';
 import { scrollPageToTop } from '@/lib/pageScroll';
 import { HEADS_ARTICLE, HEADS_NOTE, HEADS_RUBRIC, HEADS_SOURCES, HEADS_SYSTEM } from '@/data/heads';
 import type { Lesson, LessonMeta, LessonNote } from '@/lib/bookLesson';
-import { inline } from '@/lib/inline';
+import { inline, inlineLinked } from '@/lib/inline';
 import TrainingProject from './TrainingProject';
 import {
   CHAPTERS,
@@ -96,7 +96,7 @@ function renderRichInline(text: string, notes: LessonNote[], lessonId: string): 
   for (const m of text.matchAll(tokenRe)) {
     const start = m.index ?? 0;
     if (start > last) {
-      nodes.push(<span key={`t${idx++}`}>{inline(text.slice(last, start))}</span>);
+      nodes.push(<span key={`t${idx++}`}>{inlineLinked(text.slice(last, start), '/new-here/training')}</span>);
     }
     if (m[1] !== undefined && m[2] !== undefined) {
       const label = m[1];
@@ -140,7 +140,7 @@ function renderRichInline(text: string, notes: LessonNote[], lessonId: string): 
     last = start + m[0].length;
   }
   if (last < text.length) {
-    nodes.push(<span key={`t${idx++}`}>{inline(text.slice(last))}</span>);
+    nodes.push(<span key={`t${idx++}`}>{inlineLinked(text.slice(last), '/new-here/training')}</span>);
   }
   return nodes;
 }
@@ -950,8 +950,14 @@ function Training({
             <div className="lessonsource">{HEADS_NOTE}</div>
             {HEADS_ARTICLE.flatMap((s, si) => [
               ...(s.title ? [<h3 key={`h${si}`}>{s.title}</h3>] : []),
-              ...s.paras.map((p, pi) => <p key={`p${si}-${pi}`}>{inline(p)}</p>),
+              ...s.paras.map((p, pi) => <p key={`p${si}-${pi}`}>{inlineLinked(p, '/new-here/training/heads')}</p>),
             ])}
+            <p className="s" style={{ margin: '10px 0 18px' }}>
+              See every head species measured live across Sub-400M and Sub-1B models in the{' '}
+              <a className="fleetlb-eval-link" href="/leaderboard/evals/heads-v2">
+                31-Species Mechanistic Head Census Eval Guide →
+              </a>
+            </p>
             <h3>The figured system of heads</h3>
             <div className="headssystem">
               {HEADS_SYSTEM.map((f) => (
@@ -1282,11 +1288,15 @@ function Training({
               <span className="smallcaps">Rung 1 · Zero install</span>
               <h3>Try Ned Kelly 100M in your browser</h3>
               <p>
-                Run the WebGPU Q4 runtime against real MCP servers, or inspect Ned Kelly 100M&apos;s Charter v20 spec,
-                bake-off, checkpoint journey, and 42 testing standards.
+                Run the WebGPU Q4 runtime against real MCP servers, or inspect{' '}
+                <a href="/models/ned-kelly">Ned Kelly 100M&apos;s Charter v20 spec</a>, bake-off,{' '}
+                <a href="/models/ned-kelly/checkpoints">checkpoint journey</a>, and{' '}
+                <a href="/models/ned-kelly/testing">42 testing standards</a> (plus{' '}
+                <a href="/leaderboard/evals">21 eval methodology guides</a>).
               </p>
               <div className="buildinglinks">
-                <a className={btnCls('default')} href="/settings/mcp/test">Open MCP test bench</a>
+                <a className={btnCls('default')} href="/try">Try Ned Kelly live</a>
+                <a className={btnCls('outline')} href="/settings/mcp/test">Open MCP test bench</a>
                 <a className={btnCls('outline')} href="/models/ned-kelly">Ned Kelly 100M spec</a>
               </div>
             </article>
@@ -1296,14 +1306,14 @@ function Training({
               <h3>Run the open-source Factory locally</h3>
               <p>
                 Train and evaluate on Apple Silicon (MLX), Windows/Linux (CUDA), or SSH via <code>nothingup-tui</code>.
-                Apache-2.0 code lives at{' '}
+                <a href="/licensing">Apache-2.0</a> code lives at{' '}
                 <a href="https://github.com/Nothing-up" target="_blank" rel="noopener noreferrer">
                   github.com/Nothing-up
                 </a>.
               </p>
               <pre className="training-cmd">curl -fsSL https://nothingup.org/install.sh | sh</pre>
               <div className="buildinglinks">
-                <a className={btnCls('outline')} href="/factory">Open The Factory →</a>
+                <a className={btnCls('outline')} href="/factory/local">Open Local Factory →</a>
               </div>
             </article>
 
@@ -1311,8 +1321,8 @@ function Training({
               <span className="smallcaps">Rung 3 · 100M–7B</span>
               <h3>Train from scratch or fine-tune</h3>
               <p>
-                Use Screen First bake-offs to pick hulls and mixes, fine-tune checkpoints locally or hosted, and source
-                licence-audited corpora from the Library’s wings.
+                Use <a href="/factory/scratch#screen">Screen First bake-offs</a> to pick hulls and mixes, fine-tune checkpoints locally or hosted, and source
+                licence-audited corpora from the <a href="/library">Library’s wings</a>.
               </p>
               <div className="buildinglinks">
                 <a className={btnCls('outline')} href="/factory/scratch">Train from scratch →</a>

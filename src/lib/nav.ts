@@ -56,6 +56,7 @@ export const MAIN_TABS: MainTab[] = [
 
 /** Compact footer links for key pages not already in the top header. */
 export const FOOTER_PLACES: readonly [string, string][] = [
+  ['/leaderboard/evals', 'Evals'],
   ['/countries', 'Countries'],
   ['/purpose', 'Charter'],
   ['/new-here', 'New here'],

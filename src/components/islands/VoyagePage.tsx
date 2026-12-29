@@ -18,13 +18,13 @@ type Voyage = {
 };
 
 // the readings a voyage may carry, in the order a reader asks about them; a voyage shows the ones it has
-const READINGS: [string, string, (v: number) => string][] = [
-  ['browser_tools/right', 'five tools, right', (v) => v.toFixed(3)],
-  ['ifeval/prompt_strict', 'following instructions (IFEval)', (v) => `${(v * 100).toFixed(1)}%`],
-  ['arc_easy/accuracy', 'ARC-Easy', (v) => `${(v * 100).toFixed(1)}%`],
-  ['arc_challenge/accuracy', 'ARC-Challenge', (v) => `${(v * 100).toFixed(1)}%`],
-  ['blimp/accuracy', 'grammar (BLiMP)', (v) => `${(v * 100).toFixed(1)}%`],
-  ['eval/hole-cards-unseen/bpb_mean', 'unseen books, bits a byte (lower is better)', (v) => v.toFixed(3)],
+const READINGS: [string, string, (v: number) => string, string?][] = [
+  ['browser_tools/right', 'five tools, right', (v) => v.toFixed(3), '/leaderboard/evals/bfcl'],
+  ['ifeval/prompt_strict', 'following instructions (IFEval)', (v) => `${(v * 100).toFixed(1)}%`, '/leaderboard/evals/instructions-context#ifeval'],
+  ['arc_easy/accuracy', 'ARC-Easy', (v) => `${(v * 100).toFixed(1)}%`, '/leaderboard/evals/maths-reasoning#arc-ai2-easy'],
+  ['arc_challenge/accuracy', 'ARC-Challenge', (v) => `${(v * 100).toFixed(1)}%`, '/leaderboard/evals/maths-reasoning#arc-ai2-challenge'],
+  ['blimp/accuracy', 'grammar (BLiMP)', (v) => `${(v * 100).toFixed(1)}%`, '/leaderboard/evals/language-au#blimp'],
+  ['eval/hole-cards-unseen/bpb_mean', 'unseen books, bits a byte (lower is better)', (v) => v.toFixed(3), '/leaderboard/evals/language-au#hole-cards-unseen'],
 ];
 
 const when = (iso: string | null): string => (iso ? new Date(iso).toLocaleString('en-AU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) : '—');
@@ -38,7 +38,17 @@ function VoyagePage() {
   const v = useApi<Voyage>(run ? `/api/voyage_page?run=${encodeURIComponent(run)}` : null, 60000);
 
   if (run === null) return <div className="lull bay voylull"><b>Opening the voyage</b></div>;
-  if (!run) return <div className="lull bay voylull"><b>No voyage named</b><span>A voyage's page is opened from its passport's voyage mark.</span></div>;
+  if (!run) {
+    return (
+      <div className="lull bay voylull">
+        <b>No voyage named</b>
+        <span>
+          A voyage&apos;s page is opened from its passport&apos;s voyage mark. Explore{' '}
+          <a href="/models/ned-kelly/checkpoints">Ned Kelly&apos;s Checkpoints</a> or browse <a href="/models">All Models</a>.
+        </span>
+      </div>
+    );
+  }
   if (v.error) return <div className="lull bay voylull"><b>The voyage could not be read</b><span>{v.error}</span></div>;
   const d = v.data;
   if (!d) return <div className="lull bay voylull"><i className="rose" aria-hidden="true" /><b>Reading the voyage</b></div>;
@@ -77,13 +87,15 @@ function VoyagePage() {
         <section className="bay pad voyreads" aria-labelledby="voy-reads">
           <h2 id="voy-reads" className="smallcaps">Her readings, as she went</h2>
           <ol>
-            {shown.map(([k, label, fmt]) => {
+            {shown.map(([k, label, fmt, evalHref]) => {
               const [steps, vals] = m[k];
               const last = vals[vals.length - 1];
               const lo = Math.min(...vals), hi = Math.max(...vals);
               return (
                 <li key={k}>
-                  <span className="voyreadname">{label}</span>
+                  <span className="voyreadname">
+                    {evalHref ? <a className="fleetlb-eval-link" href={evalHref}>{label}</a> : label}
+                  </span>
                   <svg className="voyspark" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true">
                     <polyline fill="none" points={vals.map((v, i) => `${vals.length > 1 ? (100 * i) / (vals.length - 1) : 50},${hi > lo ? 22 - (20 * (v - lo)) / (hi - lo) : 12}`).join(' ')} />
                   </svg>
@@ -97,7 +109,9 @@ function VoyagePage() {
 
       {stages.length ? (
         <section className="bay pad voystages" aria-labelledby="voy-stages">
-          <h2 id="voy-stages" className="smallcaps">What she read, shelf by shelf</h2>
+          <h2 id="voy-stages" className="smallcaps">
+            What she read, shelf by shelf · <a href="/library">The Library →</a>
+          </h2>
           <ol>
             {stages.map((s) => (
               <li key={s.name}>

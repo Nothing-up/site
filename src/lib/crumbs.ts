@@ -57,7 +57,7 @@ const OUR_MODELS_MENU: MenuItem[] = [
   { label: 'Testing', href: '/models/ned-kelly/testing', note: '42 tests against LFM2.5-350M' },
   { label: 'Corpus Ledger', href: '/models/ned-kelly/ledger', note: '123 audited datasets, licences & SHA-256 receipts' },
   { label: 'Hargrave 333M', href: '/models/hargrave', note: 'in bake-off (Round 1 live) · 4-model family · OLMo-3 distillation', group: 'Hargrave 333M' },
-  { label: 'Sub-1B Leaderboard', href: '/models/hargrave?tab=leaderboard', note: 'live Sub-1B & Sub-400M benchmark cohorts' },
+  { label: 'Sub-1B Leaderboard', href: '/models/hargrave?tab=leaderboard#sub-1b', note: 'live Sub-1B & Sub-400M benchmark cohorts' },
   { label: 'Eval Directory', href: '/leaderboard/evals', note: `methodology, papers & code for all ${EVAL_SUITES.length} eval suites` },
 ];
 

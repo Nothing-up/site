@@ -35,7 +35,7 @@ import { btnCls } from '../../lib/ui';
           <h2 id="door-explore">What AI means for your country</h2>
           <p>
             Language models run on electricity, silicon supply chains, and law. Look up your country&apos;s compute,
-            energy mix, and local labs — or play Sovereign Australia to see sovereignty pressures first-hand.
+            energy mix, and <a href="/countries">local labs</a> — or play Sovereign Australia to see sovereignty pressures first-hand.
           </p>
           <div class="newhereacts">
             <a class={btnCls('default')} href="#your-country">Check your country</a>
@@ -74,8 +74,8 @@ import { btnCls } from '../../lib/ui';
             <div>
               <h3>Understand the mechanics <span class="note">10 min</span></h3>
               <p>
-                Short lessons drawn straight from the book — token prediction, attention heads, and how a small
-                model like <b>Ned Kelly 100M</b> calls MCP tools.
+                Short lessons drawn straight from the book — token prediction, <a href="/new-here/training/heads">attention heads</a>, and how a small
+                model like <b><a href="/models/ned-kelly">Ned Kelly 100M</a></b> calls MCP tools.
               </p>
               <a href="/new-here/training">Open the lessons →</a>
             </div>
@@ -88,7 +88,7 @@ import { btnCls } from '../../lib/ui';
                 Download the native desktop app for Apple Silicon (MLX) or Windows (CUDA), or run <code>nothingup-tui</code>{' '}
                 over SSH—watch loss drop, test prompts, and seal your own Model Passport on local hardware.
               </p>
-              <a href="/factory">Open Local Factory →</a>
+              <a href="/factory/local">Open Local Factory →</a>
             </div>
           </div>
           <div class="nhrung">
@@ -132,18 +132,19 @@ import { btnCls } from '../../lib/ui';
           <article class="nhproof">
             <h3>Signed passports &amp; provenance</h3>
             <p>
-              Every model carries a signed passport naming its corpus manifest, SHA-256 hashes, rights ledger, and
-              evaluation receipts — so anyone can check what it read, not take a lab&apos;s word for it.
+              Every model carries a signed passport naming its corpus manifest, SHA-256 hashes,{' '}
+              <a href="/models/ned-kelly/ledger">rights ledger</a>, and{' '}
+              <a href="/leaderboard/evals">evaluation receipts</a> — so anyone can check what it read, not take a lab&apos;s word for it.
             </p>
             <a href="/models/ned-kelly/leaderboard">See live leaderboard →</a>
           </article>
           <article class="nhproof">
             <h3>Australian safety standards</h3>
             <p>
-              Our safety wing trains on Australian Classification Board levels (G to RC) and child safety material,
-              paired with signed corpus manifests and live leaderboard verification for <b>Ned Kelly 100M</b>.
+              Our safety wing trains on <a href="/leaderboard/evals/language-au#au-ratings">Australian Classification Board</a> levels (G to RC) and child safety material,
+              paired with signed corpus manifests and live leaderboard verification for <b><a href="/models/ned-kelly">Ned Kelly 100M</a></b>.
             </p>
-            <a href="/press/models">See model results →</a>
+            <a href="/leaderboard/evals/safety-korpman">See safety evals →</a>
           </article>
           <article class="nhproof">
             <h3>The kill switch &amp; charitable charter</h3>

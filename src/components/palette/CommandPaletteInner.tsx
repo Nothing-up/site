@@ -17,6 +17,7 @@ import { api } from '@/lib/api';
 import { loadReachSubset } from '@/lib/reach';
 import { fmtParams } from '@/lib/format';
 import { TEST_CATEGORIES } from '@/lib/testCategories';
+import { EVAL_SUITES } from '@/lib/evalCatalog';
 import { RECORD_PAGES, recordHref } from '@/lib/records';
 import { PACK } from '@/lib/pressPack';
 import { AXES, DISCOVERIES, KINDS, OBJECTS, OURS, slugOf } from '@/lib/fieldMap';
@@ -168,6 +169,18 @@ const RAW_DESTINATIONS: Dest[] = [
   { group: 'Models', section: 'Models', label: 'Ned Kelly · Field Manual', href: '/models/ned-kelly/field-manual', note: 'the long read with full architecture, training log and references', keywords: 'field manual long read spec notebook references ned kelly' },
   { group: 'Models', section: 'Models', label: 'Hargrave 333M', href: '/models/hargrave', note: 'in bake-off (Round 1 live): 4-model family, 7-arm Plan B, OLMo-3 distillation & 8-round mind-science', keywords: 'hargrave lawrence hargrave 333m next model bake-off blueprint kda mhc latentmoe path fox log-linear gdn2 datadecide smollm3 rlvr dolma2 olmo3 distillation base skeptic explorer steward' },
   { group: 'Models', section: 'Models', label: 'Hargrave · Sub-1B Leaderboard', href: '/models/hargrave?tab=leaderboard#sub-1b', note: 'home of the live all-category Sub-1B benchmark matrix for Hargrave 333M', keywords: 'hargrave leaderboard sub-1b sub-400m benchmarks target field' },
+  { group: 'Models', section: 'Models', label: 'Eval Directory (21 Suites · 98 Metrics)', href: '/leaderboard/evals', note: 'plain-English methodology, papers, Python code & live standings for every eval we run', keywords: 'evals benchmarks methodology guides ko geiping cal ray saap michels hysteresis kombine heads when2call bfcl livemcpbench jsonschemabench' },
+
+  ...EVAL_SUITES.map((s) => ({
+    group: 'Eval Guides',
+    section: 'Models' as const,
+    label: `Eval · ${s.shortTitle}`,
+    href: `/leaderboard/evals/${s.slug}`,
+    note: `${s.roundTag} · ${s.metrics.length} ${s.metrics.length === 1 ? 'metric' : 'metrics'} · ${s.badge}`,
+    keywords: `eval benchmark guide ${s.slug} ${s.title} ${s.paper.authors} ${s.metrics.map((m) => `${m.key} ${m.label}`).join(' ')}`,
+    key: `eval-${s.slug}`,
+    searchOnly: true,
+  })),
 
   ...HARBOUR_BOUTS.map((b) => ({
     group: 'Harbour Bouts',

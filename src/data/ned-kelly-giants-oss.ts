@@ -386,7 +386,7 @@ export const GIANTS: GiantEntry[] = [
     whatItIs:
       'Large open collections of web pages, textbooks, Wikipedia, question-and-answer sites, old books and code.',
     howNedUsesIt:
-      'They supplied much of the text Ned read in Stages 1, 3 and 4, and some of its later examples. Each licence is in the table above.',
+      'They supplied much of the text Ned read in Stages 1, 3 and 4, and some of its later examples. Each licence is recorded on the [123-Source Corpus Ledger](/models/ned-kelly/ledger).',
   },
   {
     id: 'eval-suite-giants',
@@ -400,7 +400,7 @@ export const GIANTS: GiantEntry[] = [
     whatItIs:
       'Open tests of following instructions, reading long text, writing code, grammar and using tools over several turns.',
     howNedUsesIt:
-      'Our own open code marks them all. The Testing tab shows how the finished model did.',
+      'Our own open code marks them all. See how the finished model did on the [Testing tab](/models/ned-kelly/testing) and inspect every methodology guide in the [Eval Directory](/leaderboard/evals).',
   },
 
   // ---- Runtime, Web & Sovereign Infrastructure ----
@@ -481,11 +481,11 @@ export const GIANTS: GiantEntry[] = [
     authorsOrOrg: 'NVIDIA Open-Source Security Tooling',
     year: '2025–2026',
     licence: 'Apache-2.0',
-    url: 'https://nothingup.org/factory/inference',
+    url: '/factory/inference',
     stages: ['Running it yourself'],
     whatItIs:
       'A way to limit what an AI agent can touch on a computer.',
     howNedUsesIt:
-      'Our Inference page writes a policy file for it, so people can run local models with fewer permissions.',
+      'Our [Inference page](/factory/inference) writes a policy file for it, so people can run local models with fewer permissions.',
   },
 ];

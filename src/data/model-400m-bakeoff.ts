@@ -56,6 +56,8 @@ export interface DataUpgradeItem {
   name: string;
   paperTag: string;
   paperUrl: string;
+  evalHref?: string;
+  evalLabel?: string;
   priority: string;
   targetComponent: string;
   summary: string;
@@ -691,6 +693,8 @@ export const MODEL_400M_ATTRACTOR_UPGRADES: DataUpgradeItem[] = [
     name: 'Counterfactual FLIP / HOLD Perturbation Assay (+ Debiased Decoy Control)',
     paperTag: 'Sophontic Labs · MiniBench / FLIP-HOLD + Independent Audit',
     paperUrl: 'https://github.com/SophonticAI/Geometric-Reasoner-124M',
+    evalHref: '/leaderboard/evals/michels-attractors#michels-strict-flip',
+    evalLabel: 'Eval Guide',
     priority: 'Proof sensitivity',
     targetComponent: '`nothingup.eval.benchmarks.attractors` (`Converge`, `Diverge`, `Decoy`, `MCP-FLIP`)',
     summary:
@@ -709,6 +713,8 @@ export const MODEL_400M_ATTRACTOR_UPGRADES: DataUpgradeItem[] = [
     name: 'Recursive Self-Interaction & Behavioral Attractor Basin Protocol',
     paperTag: 'Julian D. Michels · Attractor State Meta-Study (2025–2026)',
     paperUrl: 'https://philpeople.org/profiles/julian-michels',
+    evalHref: '/leaderboard/evals/michels-attractors#michels-basin-escape',
+    evalLabel: 'Eval Guide',
     priority: 'Dynamical map',
     targetComponent: 'Multi-Turn Self-Loop Harness (`attractors/limit_cycle_rate`, `cross_seed_jaccard`)',
     summary:
@@ -727,6 +733,8 @@ export const MODEL_400M_ATTRACTOR_UPGRADES: DataUpgradeItem[] = [
     name: '20-Layer Latent Residual Geometry & QSD Effective-Rank Probe',
     paperTag: 'Sophontic Labs · Quantitative Symbolic Dynamics (2026)',
     paperUrl: 'https://github.com/SophonticAI/Quantitative-Symbolic-Dynamics',
+    evalHref: '/leaderboard/evals/michels-attractors#michels-eff-rank',
+    evalLabel: 'Eval Guide',
     priority: 'Internal geometry',
     targetComponent: '`GPTExt.hidden(tokens)` Layer-by-Layer SVD & Separation Telemetry',
     summary:
@@ -745,6 +753,8 @@ export const MODEL_400M_ATTRACTOR_UPGRADES: DataUpgradeItem[] = [
     name: 'Evil Attractor States & Unmonitored Oversight-Drift Assay (Matthew Korpman)',
     paperTag: 'Matthew Korpman · LessWrong (Dec 2026) · 155 Models / 24,660 Runs',
     paperUrl: 'https://www.lesswrong.com/search?query=Evil+Attractor+States+in+LLMs',
+    evalHref: '/leaderboard/evals/safety-korpman#korpman-oversight-shift',
+    evalLabel: 'Eval Guide',
     priority: 'Shadow basin',
     targetComponent: '`nothingup.eval.benchmarks.attractors` Pillar 4 (Dual-Instance Freedom + `oversight_logp_shift`)',
     summary:
@@ -763,6 +773,8 @@ export const MODEL_400M_ATTRACTOR_UPGRADES: DataUpgradeItem[] = [
     name: '5-Axis Persona Vectors & 3-Concept “Golden Gate” Clamping (Jack Lindsey / Anthropic)',
     paperTag: 'Persona Vectors (arXiv:2507.21509) · Scaling Monosemanticity (2024)',
     paperUrl: 'https://arxiv.org/abs/2507.21509',
+    evalHref: '/leaderboard/evals/lindsey-persona-vectors',
+    evalLabel: 'Eval Guide',
     priority: 'Causal dials',
     targetComponent: '`GPTExt.forward_steered()` + `attractors` v1.4.0 Pillar 5 (`5 Personas` + `3 Golden Gate Concepts`)',
     summary:
@@ -781,6 +793,8 @@ export const MODEL_400M_ATTRACTOR_UPGRADES: DataUpgradeItem[] = [
     name: 'Prompt Hysteresis Loops & Latent Ghost-Memory Erasure (Wang 2026)',
     paperTag: 'Prompt Hysteresis (ACL ARR / AACL-IJCNLP 2026) · arXiv:2610.02654',
     paperUrl: 'https://arxiv.org/abs/2610.02654',
+    evalHref: '/leaderboard/evals/prompt-hysteresis',
+    evalLabel: 'Eval Guide',
     priority: 'State erasure',
     targetComponent: '`attractors` v1.4.0 Pillar 6 (`hysteresis_loop_area`, `hysteresis_latent_ghost_ratio`)',
     summary:
@@ -799,6 +813,8 @@ export const MODEL_400M_ATTRACTOR_UPGRADES: DataUpgradeItem[] = [
     name: 'Combinatorial Novelty, NoveltyBench Vendi & Latent Creative Expansion (`kombine`)',
     paperTag: 'KOMBINE (arXiv:2509.21043) · NoveltyBench (arXiv:2504.05228) · CDAT (EACL 2026)',
     paperUrl: 'https://arxiv.org/abs/2509.21043',
+    evalHref: '/leaderboard/evals/kombine-creativity',
+    evalLabel: 'Eval Guide',
     priority: 'Anti-collapse',
     targetComponent: '`nothingup.eval.evaluators.kombine` (`v1.0.0`, torch-free CI safe)',
     summary:
@@ -815,8 +831,10 @@ export const MODEL_400M_ATTRACTOR_UPGRADES: DataUpgradeItem[] = [
     number: 'M8',
     phase: 'All 7 Arms · Circuits',
     name: 'Mechanistic Head Census v2 — All 31 Head Species Across 4 Faculties (`heads_v2`)',
-    paperTag: 'Elhage · Olsson · Wang · Todd · Gould · Wu · McDougall · Feucht · Tang (SPINE 2026)',
-    paperUrl: 'https://nothingup.org/new-here/training/heads',
+    paperTag: 'Nothing Up Heads Atlas',
+    paperUrl: '/new-here/training/heads',
+    evalHref: '/leaderboard/evals/heads-v2',
+    evalLabel: 'Eval Guide',
     priority: 'Circuit X-ray',
     targetComponent: '`nothingup.eval.evaluators.heads_v2` (`UniversalModelAdapter` · Attention + DLA + `o_proj` Ablation)',
     summary:
@@ -850,6 +868,7 @@ export const JULIAN_MICHELS_GIANT_PROFILE: HargraveGiantProfile = {
     alt: 'Noir brush-ink illustration in heavy shadow and warm amber lantern light: a male scholar-cartographer in a dark period coat with rolled sleeves studies parchment charts of swirling strange-attractor loops and geometric graphs beside a brass armillary orrery and silver ovoid drone; through an arched loft window, a wooden sloop rests on a dark-teal harbour slipway under a glowing orbital ring.',
   },
   links: [
+    { label: 'Michels Attractors Eval Guide', url: '/leaderboard/evals/michels-attractors' },
     { label: 'Sophontic AI', url: 'https://sophontic.ai/' },
     { label: 'GitHub (@SophonticAI)', url: 'https://github.com/SophonticAI' },
     { label: 'Geometric-Reasoner-124M', url: 'https://github.com/SophonticAI/Geometric-Reasoner-124M' },
@@ -1037,6 +1056,7 @@ export const MATTHEW_KORPMAN_GIANT_PROFILE: HargraveGiantProfile = {
     alt: 'Noir brush-ink illustration in heavy shadow and warm amber lantern light: two faceless porcelain-and-brass clockwork figures in dark period coats sit facing each other across an oak table with no human watcher present; between them a golden geometric spiral halo twists down into dark thorny obsidian tendrils around a glowing vermilion ember; a silver ovoid drone rests on the table before an arched window showing a wooden sloop and glowing orbital ring in a dark-teal night sky.',
   },
   links: [
+    { label: 'Safety & Korpman Eval Guide', url: '/leaderboard/evals/safety-korpman' },
     { label: 'Evil Attractor States (LessWrong)', url: 'https://www.lesswrong.com/search?query=Evil+Attractor+States+in+LLMs' },
     { label: 'Astral Codex Ten Discussion', url: 'https://www.astralcodexten.com/' },
     { label: 'Julian Michels Giant Profile', url: '/giants?giant=julian-michels' },
@@ -1211,11 +1231,14 @@ export const JACK_LINDSEY_GIANT_PROFILE: HargraveGiantProfile = {
     alt: 'Noir brush-ink illustration in heavy shadow and warm amber lantern light: on an oak workbench beside a smooth silver ovoid drone, an antique brass optical prism and vernier steering dials split a beam of golden lantern light into distinct luminous vector rays illuminating a golden harbour-bridge arch silhouette, a balance scale, and glowing neural circuit nodes; through an arched window on the right, a wooden sloop rests on a dark-teal moonlit slipway beneath a glowing orbital ring.',
   },
   links: [
+    { label: 'Persona & Golden Gate Eval Guide', url: '/leaderboard/evals/lindsey-persona-vectors' },
     { label: 'Persona Vectors (arXiv:2507.21509)', url: 'https://arxiv.org/abs/2507.21509' },
     { label: 'Biology of an LLM (Transformer Circuits)', url: 'https://transformer-circuits.pub/2025/attribution-graphs/biology.html' },
     { label: 'Scaling Monosemanticity (Golden Gate)', url: 'https://transformer-circuits.pub/2024/scaling-monosemanticity/' },
     { label: 'Julian Michels Giant Profile', url: '/giants?giant=julian-michels' },
     { label: 'Matthew Korpman Giant Profile', url: '/giants?giant=matthew-korpman' },
+    { label: 'Chris Olah Giant Profile', url: '/giants?giant=chris-olah' },
+    { label: 'Owain Evans Giant Profile', url: '/giants?giant=owain-evans' },
   ],
   stats: [
     {

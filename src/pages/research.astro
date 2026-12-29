@@ -26,25 +26,29 @@ import { btnCls } from '../lib/ui';
           us a ship is good.
         </p>
         <p>
-          If it fits, we put the test on the fleet and read it the way we read everything: the same books, the same
-          bars, the same public record. You do not have to be a member of the lab to send one.
+          If it fits, we put the test on the fleet and read it the way we read everything: the same{' '}
+          <a href="/library">books</a>, the same <a href="/leaderboard/evals">bars</a>, the same{' '}
+          <a href="/models/ned-kelly/leaderboard">public record</a>. You do not have to be a member of the lab to send one.
         </p>
         <div class="researchacts">
           <a class={btnCls('default')} href={paperHref()} target="_blank" rel="noreferrer">Open a paper issue</a>
           <a class={btnCls('outline')} href="/models/ned-kelly/leaderboard">See the boards</a>
+          <a class={btnCls('outline')} href="/leaderboard/evals">Eval guides</a>
         </div>
       </section>
 
       <section class="panel">
         <h2>Run a model locally <span class="note">the checkpoint, its run id and its record, in your lab</span></h2>
         <p>
-          Our checkpoints are open research artifacts. We share our shipped flagship <b>Ned Kelly 100M</b> (103.1M
-          parameters, 64.8 MB WebGPU Q4, Apache-2.0) and our upcoming <b>Hargrave 333M</b> release candidate. Each
-          comes with the run id, spec, tokeniser and provenance record, loaded by the <span class="mono">nothingup</span>
+          Our <a href="/models/ned-kelly/checkpoints">checkpoints</a> are open research artifacts. We share our shipped flagship{' '}
+          <b><a href="/models/ned-kelly">Ned Kelly 100M</a></b> (103.1M
+          parameters, 64.8 MB WebGPU Q4, <a href="/licensing">Apache-2.0</a>) and our upcoming{' '}
+          <b><a href="/models/hargrave">Hargrave 333M</a></b> release candidate. Each
+          comes with the run id, spec, tokeniser and <a href="/models/ned-kelly/ledger">provenance record</a>, loaded by the <span class="mono">nothingup</span>
           engine on MLX (Apple silicon) or torch (CUDA).
         </p>
         <p>
-          Ned Kelly 100M runs live in your browser today; public Hugging Face weights unlock on 12 January 2027.
+          Ned Kelly 100M <a href="/try">runs live in your browser today</a>; public Hugging Face weights unlock on 12 January 2027.
           Ask in the repository if you want to coordinate early evaluation or replication on a specific run.
         </p>
         <div class="researchacts">

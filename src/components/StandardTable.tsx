@@ -3,6 +3,13 @@
 import '@/styles/standard.css';
 import { checkStanding, NED_KELLY, pct, short, type StandardCheck, type StandardReading } from '@/lib/records';
 
+const CHECK_EVAL_HREF: Record<string, string> = {
+  bfcl_live: '/leaderboard/evals/bfcl#bfcl',
+  bfcl_multiturn: '/leaderboard/evals/bfcl-v4#bfcl-v4',
+  bfcl_irrelevance: '/leaderboard/evals/when2call#when2call',
+  schema_needle_recall: '/leaderboard/evals/instructions-context#mcp-schema-needle',
+};
+
 export default function StandardTable({ checks, readings = [], models = [] }: {
   checks: StandardCheck[];
   readings?: StandardReading[];
@@ -20,24 +27,31 @@ export default function StandardTable({ checks, readings = [], models = [] }: {
           <tr>
             <th scope="col">Check</th>
             <th scope="col">Bar</th>
-            <th scope="col">{NED_KELLY}</th>
+            <th scope="col"><a className="fleetlb-eval-link" href="/models/ned-kelly">{NED_KELLY}</a></th>
             {rivals ? <th scope="col">Smallest over the bar so far</th> : null}
           </tr>
         </thead>
         <tbody>
-          {rows.map(({ c, flagship, smallest }) => (
-            <tr key={c.key}>
-              <th scope="row">
-                {c.name}
-                <span className="standard-about">{c.about}</span>
-              </th>
+          {rows.map(({ c, flagship, smallest }) => {
+            const evalHref = CHECK_EVAL_HREF[c.key];
+            return (
+              <tr key={c.key}>
+                <th scope="row">
+                  {evalHref ? (
+                    <a className="fleetlb-eval-link" href={evalHref}>{c.name}</a>
+                  ) : (
+                    c.name
+                  )}
+                  <span className="standard-about">{c.about}</span>
+                </th>
               <td className="standard-bar">{pct(c.target)}</td>
               <td className={flagship ? undefined : 'standard-unread'}>{flagship ? said(flagship) : 'Not read yet'}</td>
               {rivals ? (
                 <td>{smallest ? <>{smallest.name} ({short(smallest.params_m * 1e6)})<span className="standard-about">{said(smallest.reading)}</span></> : '–'}</td>
               ) : null}
             </tr>
-          ))}
+            );
+          })}
         </tbody>
       </table>
       </div>

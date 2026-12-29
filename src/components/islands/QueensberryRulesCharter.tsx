@@ -1,4 +1,5 @@
 import { OP70_QUEENSBERRY_FALLBACK } from '@/data/harbourBouts';
+import { evalHrefForBenchmark } from '@/lib/evalCatalog';
 import type { FleetLeaderboardEntry, FleetLeaderboardResponse } from '@/lib/fleetBoard';
 
 interface RoundSpec {
@@ -114,12 +115,14 @@ export default function QueensberryRulesCharter({ nedLiveScores, board }: Queens
         <div className="hb-qb-thesis">
           <p>
             Under 400M parameters, memorizing encyclopaedic trivia trades away the capacity an on-device agent needs.
-            <strong> Ned Kelly 100M</strong> (<code>103.1M</code> params, <code>64.8 MB</code> WebGPU Q4,{' '}
+            <strong> <a className="fleetlb-eval-link" href="/models/ned-kelly">Ned Kelly 100M</a></strong> (<code>103.1M</code> params, <code>64.8 MB</code> WebGPU Q4,{' '}
             <code>~$132</code> direct training run, <code>~$230</code> all-in R&amp;D) is built to be an accurate, disciplined browser MCP tool caller — so
             official Sub-400M bouts are decided strictly across{' '}
-            <strong>five MCP tool-calling &amp; strict JSON schema rounds</strong>, while the 8-round
-            Non-Title Undercard (37 capability checks plus 30 mind-science, steering, creativity &amp;
-            head-census checks) remains openly visible.
+            <strong><a className="fleetlb-eval-link" href="/leaderboard/evals#group-queensberry">five MCP tool-calling &amp; strict JSON schema rounds</a></strong>, while the 8-round{' '}
+            <a className="fleetlb-eval-link" href="/leaderboard/evals">Non-Title Undercard</a> (37 capability checks plus 42 mind-science, dyad attractor, steering, creativity &amp;
+            head-census checks) remains openly visible on the{' '}
+            <a className="fleetlb-eval-link" href="/models/ned-kelly/leaderboard#sub-400m">Sub-400M matrix</a> and{' '}
+            <a className="fleetlb-eval-link" href="/models/hargrave?tab=leaderboard#sub-1b">Hargrave’s Sub-1B matrix</a>.
           </p>
         </div>
       </div>
@@ -141,14 +144,24 @@ export default function QueensberryRulesCharter({ nedLiveScores, board }: Queens
                 <span className="hb-qb-badge">{r.round}</span>
                 <span className="hb-qb-role">{r.role}</span>
               </div>
-              <h4 className="hb-qb-round-name">{r.name}</h4>
+              <h4 className="hb-qb-round-name">
+                <a className="fleetlb-eval-link" href={evalHrefForBenchmark(r.benchKey)} title={`Read how ${r.name} works & inspect code`}>
+                  {r.name}
+                </a>
+              </h4>
               <p className="hb-qb-round-desc">{r.description}</p>
               <div className="hb-qb-round-foot">
                 <div>
                   <span className="hb-qb-score">{pct}</span>
                   <span className="hb-qb-n">{nText}</span>
                 </div>
-                {leader ? <span className="hb-qb-crown">#1 Sub-400M</span> : null}
+                {leader ? (
+                  <span className="hb-qb-crown">#1 Sub-400M</span>
+                ) : (
+                  <a className="fleetlb-th-info" href={evalHrefForBenchmark(r.benchKey)}>
+                    guide →
+                  </a>
+                )}
               </div>
             </div>
           );

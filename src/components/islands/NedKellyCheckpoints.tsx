@@ -6,6 +6,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useDrawnWidth } from '../../lib/useDrawnWidth';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
 import { Select } from '@/components/ui/select';
+import { evalHrefForAnyKey } from '@/lib/evalCatalog';
 import checkpointsManifest from '../../data/ned-kelly-checkpoints.json';
 
 type PhaseGroup = 'All' | 'Pretraining' | 'Mid-Training' | 'Cooldown + QAT' | 'Post-Training';
@@ -866,15 +867,26 @@ nothingup charter publish-checkpoint \\
                 </div>
                 <div className="nkc-metrics-strip">
                   {(showAllMetrics ? selectedMetricCards : selectedMetricCards.slice(0, 12)).map(
-                    ({ meta, val, deltaText, improved }) => (
-                      <div key={meta.key} className="nkc-mcard">
-                        <div className="nkc-mcard-lbl">{meta.label}</div>
-                        <div className="nkc-mcard-val">{fmtMetric(val, meta.format)}</div>
-                        {deltaText && (
-                          <div className={`nkc-mcard-delta ${improved === false ? 'is-down' : ''}`}>{deltaText}</div>
-                        )}
-                      </div>
-                    ),
+                    ({ meta, val, deltaText, improved }) => {
+                      const guideHref = evalHrefForAnyKey(meta.key);
+                      return (
+                        <div key={meta.key} className="nkc-mcard">
+                          <div className="nkc-mcard-lbl">
+                            {guideHref ? (
+                              <a className="fleetlb-eval-link" href={guideHref} title={`Read how ${meta.label} works`}>
+                                {meta.label}
+                              </a>
+                            ) : (
+                              meta.label
+                            )}
+                          </div>
+                          <div className="nkc-mcard-val">{fmtMetric(val, meta.format)}</div>
+                          {deltaText && (
+                            <div className={`nkc-mcard-delta ${improved === false ? 'is-down' : ''}`}>{deltaText}</div>
+                          )}
+                        </div>
+                      );
+                    },
                   )}
                 </div>
               </>
@@ -1043,16 +1055,27 @@ nothingup charter publish-checkpoint \\
                     </td>
                   </tr>
                 ) : (
-                  sharedCompareRows.map(({ meta, a, b, d }) => (
-                    <tr key={meta.key}>
-                      <td>{meta.label}</td>
-                      <td className="num">{fmtMetric(a, meta.format)}</td>
-                      <td className="num">{fmtMetric(b, meta.format)}</td>
-                      <td className={`num ${d.improved === true ? 'nkc-gain' : d.improved === false ? 'nkc-drop' : ''}`}>
-                        {d.text}
-                      </td>
-                    </tr>
-                  ))
+                  sharedCompareRows.map(({ meta, a, b, d }) => {
+                    const guideHref = evalHrefForAnyKey(meta.key);
+                    return (
+                      <tr key={meta.key}>
+                        <td>
+                          {guideHref ? (
+                            <a className="fleetlb-eval-link" href={guideHref} title={`Read how ${meta.label} works`}>
+                              {meta.label}
+                            </a>
+                          ) : (
+                            meta.label
+                          )}
+                        </td>
+                        <td className="num">{fmtMetric(a, meta.format)}</td>
+                        <td className="num">{fmtMetric(b, meta.format)}</td>
+                        <td className={`num ${d.improved === true ? 'nkc-gain' : d.improved === false ? 'nkc-drop' : ''}`}>
+                          {d.text}
+                        </td>
+                      </tr>
+                    );
+                  })
                 )}
               </tbody>
             </table>

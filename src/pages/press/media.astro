@@ -1,6 +1,7 @@
 ---
 // Press pack 04: Media Kit, Quotes & FAQ (/press/media)
 import Layout from '../../layouts/Layout.astro';
+import LinkedText from '../../components/LinkedText.astro';
 import { PACK } from '../../lib/pressPack';
 import '@/styles/press.css';
 
@@ -91,7 +92,7 @@ const em = PACK.embargo;
             {mk.faq.map((item) => (
               <div class="press-faq-item">
                 <h3>{item.q}</h3>
-                <p>{item.a}</p>
+                <p><LinkedText text={item.a} currentPath="/press/media" /></p>
               </div>
             ))}
           </div>

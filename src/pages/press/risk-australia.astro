@@ -1,6 +1,7 @@
 ---
 // Sovereign Australia (Masaq's Reach) — unlisted WIP page kept alive for legacy /new-here links.
 import Layout from '../../layouts/Layout.astro';
+import LinkedText from '../../components/LinkedText.astro';
 import '@/styles/press.css';
 
 const rk = {
@@ -111,13 +112,13 @@ const rk = {
           <p class="presssubject">{rk.subtitle}</p>
         </div>
 
-        <p class="presslead">{rk.overview}</p>
+        <p class="presslead"><LinkedText text={rk.overview} currentPath="/press/risk-australia" /></p>
         <p>{rk.scenarios_note}</p>
         <a class="presscta" href={rk.href}>Play Sovereign Australia now →</a>
 
         <div class="presscallout">
           <h3>Story referral links, embeds &amp; zero-PII electorate insights</h3>
-          <p>{rk.insights_note}</p>
+          <p><LinkedText text={rk.insights_note} currentPath="/press/risk-australia" /></p>
           <p><a href={rk.insights_href}>Open Press &amp; Story Insights →</a></p>
         </div>
 
@@ -129,7 +130,7 @@ const rk = {
                 <span class="pressstep-n">{s.step}</span>
                 <div>
                   <div class="pressstep-title">{s.title}</div>
-                  <p class="pressstep-detail">{s.detail}</p>
+                  <p class="pressstep-detail"><LinkedText text={s.detail} currentPath="/press/risk-australia" /></p>
                 </div>
               </div>
             ))}

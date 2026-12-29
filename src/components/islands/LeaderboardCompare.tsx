@@ -11,6 +11,7 @@ import {
   sortBenchmarksByCategory,
   type LeaderboardCategoryKey,
 } from '@/lib/leaderboardCategories';
+import { evalHrefForBenchmark } from '@/lib/evalCatalog';
 
 export const COMPARE_MAX = 8;
 
@@ -23,6 +24,7 @@ function isPercent(val: number, b: FleetBenchmark): boolean {
   if (
     b.primary_metric === 'logp_lift' ||
     b.primary_metric === 'logp_shift' ||
+    b.primary_metric === 'signed_delta' ||
     b.primary_metric === 'eff_rank' ||
     b.primary_metric === 'loop_area' ||
     b.primary_metric === 'ghost_ratio' ||
@@ -243,7 +245,13 @@ export function LeaderboardCompare({
                     <tr key={b.key}>
                       <td>
                         <div className="fleetlb-model-cell">
-                          <b>{b.name}</b>
+                          <a
+                            className="fleetlb-eval-link"
+                            href={evalHrefForBenchmark(b.key)}
+                            title={`How ${b.name} works & Python implementation`}
+                          >
+                            <b>{b.name}</b>
+                          </a>
                           <span className="fleetlb-model-sub">
                             {b.better === 'lower' ? '↓ lower is better' : '↑ higher is better'} · {b.publisher}
                           </span>

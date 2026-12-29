@@ -13,7 +13,7 @@ import {
   indexLeaderboardVariants,
   pickDefaultVariant,
 } from '@/lib/boutScoring';
-import { inline } from '@/lib/inline';
+import { inlineLinked } from '@/lib/inline';
 import { evalHrefForBenchmark } from '@/lib/evalCatalog';
 import { leaderboardView, type FleetLeaderboardResponse } from '@/lib/fleetBoard';
 import { useApi } from '@/lib/useApi';
@@ -174,7 +174,7 @@ function BoutChronicleInner({
     <article className="bc-page" aria-labelledby="bc-article-headline">
       {/* Top Fight-Bill Ticker */}
       <div className="bc-topbar">
-        <a className="bc-back" href="/leaderboard#fight-card">
+        <a className="bc-back" href="/models/ned-kelly/leaderboard#fight-card">
           ← Back to Fight Card (All {HARBOUR_BOUTS.length} Bouts)
         </a>
         <div className="bc-topbar-meta">
@@ -234,7 +234,7 @@ function BoutChronicleInner({
         <h1 className="bc-headline" id="bc-article-headline">
           {chronicle.headline}
         </h1>
-        <p className="bc-dek">{inline(chronicle.dek)}</p>
+        <p className="bc-dek">{inlineLinked(chronicle.dek, `/leaderboard/bouts/${bout.slug}`)}</p>
         <div className="bc-byline">
           <span>
             By <strong>{chronicle.byline}</strong> · {chronicle.publishedDate} · {chronicle.readMinutes} min read
@@ -355,7 +355,7 @@ function BoutChronicleInner({
         {chronicle.openingLead.map((para, idx) => (
           <p key={idx} className={idx === 0 ? 'bc-lead' : undefined}>
             {idx === 0 ? <span className="bc-dateline">{chronicle.dateline} —</span> : null}
-            {inline(para)}
+            {inlineLinked(para, `/leaderboard/bouts/${bout.slug}`)}
           </p>
         ))}
       </section>
@@ -379,7 +379,7 @@ function BoutChronicleInner({
 
         <div className="bc-prose" style={{ margin: 0, maxWidth: 'none' }}>
           {chronicle.oddsNarrative.map((p, idx) => (
-            <p key={idx}>{inline(p)}</p>
+            <p key={idx}>{inlineLinked(p, `/leaderboard/bouts/${bout.slug}`)}</p>
           ))}
         </div>
 
@@ -402,7 +402,7 @@ function BoutChronicleInner({
                   {f.oppEdge}
                 </div>
               </div>
-              <p className="bc-odds-note">{inline(f.note)}</p>
+              <p className="bc-odds-note">{inlineLinked(f.note, `/leaderboard/bouts/${bout.slug}`)}</p>
             </div>
           ))}
         </div>
@@ -431,7 +431,7 @@ function BoutChronicleInner({
               <span className="bc-dossier-arch">{d.archetype}</span>
               <div className="bc-dossier-history">
                 {d.campHistory.map((p, i) => (
-                  <p key={i}>{inline(p)}</p>
+                  <p key={i}>{inlineLinked(p, `/leaderboard/bouts/${bout.slug}`)}</p>
                 ))}
               </div>
               <dl className="bc-traits">
@@ -445,15 +445,15 @@ function BoutChronicleInner({
               <div className="bc-scout-list">
                 <div>
                   <strong>Signature Weapon:</strong>
-                  {inline(d.signatureWeapon)}
+                  {inlineLinked(d.signatureWeapon, `/leaderboard/bouts/${bout.slug}`)}
                 </div>
                 <div>
                   <strong>Known Vulnerability:</strong>
-                  {inline(d.knownVulnerability)}
+                  {inlineLinked(d.knownVulnerability, `/leaderboard/bouts/${bout.slug}`)}
                 </div>
                 <div>
                   <strong>Keys to Victory:</strong>
-                  {inline(d.keysToVictory)}
+                  {inlineLinked(d.keysToVictory, `/leaderboard/bouts/${bout.slug}`)}
                 </div>
               </div>
             </div>
@@ -462,7 +462,7 @@ function BoutChronicleInner({
 
         <div className="bc-clash">
           <div className="bc-clash-label">Ringside Scouting · The Stylistic Clash</div>
-          <p>{inline(chronicle.stylisticClash)}</p>
+          <p>{inlineLinked(chronicle.stylisticClash, `/leaderboard/bouts/${bout.slug}`)}</p>
         </div>
       </section>
 
@@ -615,7 +615,7 @@ function BoutChronicleInner({
 
                 <div className="bc-round-prose">
                   {r.narrative.map((para, idx) => (
-                    <p key={idx}>{inline(para)}</p>
+                    <p key={idx}>{inlineLinked(para, `/leaderboard/bouts/${bout.slug}`)}</p>
                   ))}
                 </div>
 
@@ -671,7 +671,7 @@ function BoutChronicleInner({
 
         {/* Ringside Pull Quote */}
         <blockquote className="bc-quote">
-          <p>{inline(chronicle.pullQuote.quote)}</p>
+          <p>{inlineLinked(chronicle.pullQuote.quote, `/leaderboard/bouts/${bout.slug}`)}</p>
           <cite>{chronicle.pullQuote.attribution}</cite>
         </blockquote>
 
@@ -687,7 +687,7 @@ function BoutChronicleInner({
               decoding="async"
             />
             <figcaption>
-              <span>{inline(chronicle.midPlate.caption)}</span>
+              <span>{inlineLinked(chronicle.midPlate.caption, `/leaderboard/bouts/${bout.slug}`)}</span>
               <span className="bc-plate-tag">{chronicle.midPlate.plateTag}</span>
             </figcaption>
           </figure>
@@ -705,13 +705,13 @@ function BoutChronicleInner({
           </h2>
         </div>
 
-        <p className="hb-lede">{inline(chronicle.undercardIntro)}</p>
+        <p className="hb-lede">{inlineLinked(chronicle.undercardIntro, `/leaderboard/bouts/${bout.slug}`)}</p>
 
         <div className="bc-undercard-highlights">
           {chronicle.undercardHighlights.map((h) => (
             <div className={`bc-uc-card ${h.verdict}`} key={h.title}>
               <h4>{h.title}</h4>
-              <p>{inline(h.summary)}</p>
+              <p>{inlineLinked(h.summary, `/leaderboard/bouts/${bout.slug}`)}</p>
             </div>
           ))}
         </div>
@@ -796,16 +796,16 @@ function BoutChronicleInner({
         </div>
 
         {chronicle.verdictParagraphs.map((p, idx) => (
-          <p key={idx}>{inline(p)}</p>
+          <p key={idx}>{inlineLinked(p, `/leaderboard/bouts/${bout.slug}`)}</p>
         ))}
 
         <div className="hb-honest">
-          <strong>Honest Corner Report:</strong> {inline(bout.honestCorner)}
+          <strong>Honest Corner Report:</strong> {inlineLinked(bout.honestCorner, `/leaderboard/bouts/${bout.slug}`)}
         </div>
 
         <div className="bc-next-box">
           <strong>What Comes Next:</strong>
-          {inline(chronicle.whatComesNext)}
+          {inlineLinked(chronicle.whatComesNext, `/leaderboard/bouts/${bout.slug}`)}
         </div>
 
         <div className="hb-cta-bar">
@@ -828,6 +828,9 @@ function BoutChronicleInner({
             <a className="hb-btn" href="/models/ned-kelly/testing">
               All 42 Receipts
             </a>
+            <a className="hb-btn" href="/leaderboard/evals">
+              Eval Guides
+            </a>
             <a className="hb-btn" href="/models/ned-kelly/checkpoints">
               Checkpoints
             </a>
@@ -846,7 +849,7 @@ function BoutChronicleInner({
           <a className="bc-nav-link" href={`/leaderboard/bouts/${prevBout.slug}`}>
             ← Bout #{prevBout.boutNumber}: {prevBout.opponentName}
           </a>
-          <a className="bc-nav-link" href="/leaderboard#fight-card">
+          <a className="bc-nav-link" href="/models/ned-kelly/leaderboard#fight-card">
             Full Fight Card Ledger
           </a>
           <a className="bc-nav-link" href={`/leaderboard/bouts/${nextBout.slug}`}>

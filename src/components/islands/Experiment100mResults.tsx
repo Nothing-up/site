@@ -348,12 +348,14 @@ function BarRow({
 
 function MetricRow({
   label,
+  href,
   note,
   values,
   formatVal,
   dir,
 }: {
   label: string;
+  href?: string;
   note?: string;
   values: (number | null | undefined)[];
   formatVal: (v: number | null | undefined) => string;
@@ -363,7 +365,9 @@ function MetricRow({
   return (
     <tr>
       <td>
-        <div className="e100-row-label">{label}</div>
+        <div className="e100-row-label">
+          {href ? <a className="fleetlb-eval-link" href={href}>{label}</a> : label}
+        </div>
         {note && <div className="e100-row-note">{note}</div>}
       </td>
       {values.map((v, idx) => (
@@ -911,24 +915,28 @@ function Experiment100mResultsView({ DATA, embedded = false }: { DATA: Experimen
                 <tbody>
                   <MetricRow
                     label="BLiMP English grammar (3,350 pairs)"
+                    href="/leaderboard/evals/language-au#blimp"
                     values={arms.map((a) => a.eval?.blimp['blimp/accuracy'])}
                     formatVal={(v) => fmtPct(v, 2)}
                     dir="high"
                   />
                   <MetricRow
                     label="When2Call normalized accuracy (n=400)"
+                    href="/leaderboard/evals/when2call#when2call"
                     values={arms.map((a) => a.eval?.when2call['when2call/acc_norm'])}
                     formatVal={(v) => fmtPct(v, 2)}
                     dir="high"
                   />
                   <MetricRow
                     label="BFCL irrelevance abstention (n=25)"
+                    href="/leaderboard/evals/bfcl#bfcl"
                     values={arms.map((a) => a.eval?.bfcl['bfcl/irrelevance/accuracy'])}
                     formatVal={(v) => fmtPct(v, 1)}
                     dir="high"
                   />
                   <MetricRow
                     label="ARC-Easy science reasoning (n=200)"
+                    href="/leaderboard/evals/maths-reasoning#arc-ai2-easy"
                     values={arms.map((a) => a.eval?.arc_ai2['arc_easy/accuracy'])}
                     formatVal={(v) => fmtPct(v, 1)}
                     dir="high"
@@ -1039,8 +1047,14 @@ function Experiment100mResultsView({ DATA, embedded = false }: { DATA: Experimen
           <a href="/models/ned-kelly/checkpoints" className="e100-btn primary">
             Explore the Checkpoints visual journey →
           </a>
+          <a href="/models/ned-kelly/leaderboard" className="e100-btn">
+            Leaderboard (9–0) →
+          </a>
           <a href="/models/ned-kelly/testing" className="e100-btn">
             How we test →
+          </a>
+          <a href="/leaderboard/evals" className="e100-btn">
+            Eval directory (21 suites) →
           </a>
           <a href="/giants?model=ned-kelly" className="e100-btn">
             Standing on the shoulders of giants →

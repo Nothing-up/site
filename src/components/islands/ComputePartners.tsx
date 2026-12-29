@@ -347,7 +347,8 @@ fi
                 <b>90-second preemption:</b> <code>SIGTERM</code> flushes clean checkpoints whenever a paying job arrives
               </li>
               <li>
-                <b>Auditable <code>sacct</code> receipts:</b> verified GPU-hours feed Model Passports &amp; Partner Portal
+                <b>Auditable <code>sacct</code> receipts:</b> verified GPU-hours feed Model Passports &amp;{' '}
+                <a href="/partner">Partner Portal</a>
               </li>
             </ul>
           </div>
@@ -508,7 +509,7 @@ fi
             </h2>
             <p className="cp-sec-sub">
               Sent privately to Justin (<code>justin@nothingup.org</code>) and never exposed publicly. We respond within
-              48 hours with Partner Portal access and next steps.
+              48 hours with <a href="/partner">Partner Portal</a> access and next steps.
             </p>
           </div>
         </div>
@@ -835,7 +836,8 @@ fi
                 <p className="s" style={{ margin: 0 }}>
                   <b>Recommended for IRAP &amp; sovereign VLANs.</b> Zero inbound ports: the bridge polls local{' '}
                   <code>sinfo</code>, claims queued Australian runs over outbound HTTPS, submits local{' '}
-                  <code>sbatch</code>, and streams verified <code>sacct</code> GPU-hours to your Partner Portal.
+                  <code>sbatch</code>, and streams verified <code>sacct</code> GPU-hours to your{' '}
+                  <a href="/partner">Partner Portal</a>.
                 </p>
 
                 <div className="cp-code-card">

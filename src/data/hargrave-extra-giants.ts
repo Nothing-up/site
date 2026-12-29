@@ -609,6 +609,8 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
       },
     ],
     links: [
+      { label: '31-Species Head Census Eval Guide', url: '/leaderboard/evals/heads-v2' },
+      { label: 'Nothing Up Heads Atlas', url: '/new-here/training/heads' },
       { label: 'colah’s blog', url: 'https://colah.github.io/' },
       { label: 'Transformer Circuits Thread', url: 'https://transformer-circuits.pub/' },
       { label: 'Induction Heads Paper', url: 'https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html' },
@@ -702,6 +704,7 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
       },
     ],
     links: [
+      { label: 'Kombine & Vendi Eval Guide', url: '/leaderboard/evals/kombine-creativity' },
       { label: 'Adji Bousso Dieng (Princeton)', url: 'https://adjidieng.github.io/' },
       { label: 'Vendi Score Paper (arXiv:2210.02410)', url: 'https://arxiv.org/abs/2210.02410' },
       { label: 'Vendi-Score (GitHub)', url: 'https://github.com/vertaix/Vendi-Score' },

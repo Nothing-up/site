@@ -1,6 +1,7 @@
 ---
 // Press pack 03: The Factory — Build, Fine-Tune & Sandbox Sovereign Models (100M–7B) (/press/factory)
 import Layout from '../../layouts/Layout.astro';
+import LinkedText from '../../components/LinkedText.astro';
 import { PACK } from '../../lib/pressPack';
 import '@/styles/press.css';
 
@@ -29,11 +30,11 @@ const fac = PACK.factory;
           <p class="presssubject">{fac.subtitle}</p>
         </div>
 
-        <p class="presslead">{fac.overview}</p>
+        <p class="presslead"><LinkedText text={fac.overview} currentPath="/press/factory" /></p>
 
         <div class="presscallout">
           <h3>Current status</h3>
-          <p>{fac.status_note}</p>
+          <p><LinkedText text={fac.status_note} currentPath="/press/factory" /></p>
         </div>
 
         <section>
@@ -44,7 +45,7 @@ const fac = PACK.factory;
                 <span class="pressstep-n">{s.step}</span>
                 <div>
                   <div class="pressstep-title">{s.title}</div>
-                  <p class="pressstep-detail">{s.detail}</p>
+                  <p class="pressstep-detail"><LinkedText text={s.detail} currentPath="/press/factory" /></p>
                 </div>
               </div>
             ))}
@@ -55,7 +56,7 @@ const fac = PACK.factory;
           <h2>Licensing &amp; commercialisation</h2>
           <div class="presscallout">
             <h3>{fac.licensing.heading}</h3>
-            <p>{fac.licensing.body}</p>
+            <p><LinkedText text={fac.licensing.body} currentPath="/press/factory" /></p>
           </div>
         </section>
 
@@ -65,7 +66,7 @@ const fac = PACK.factory;
           <table class="presstable">
             <tbody>
               {fac.facts.map((f) => (
-                <tr><th>{f.k}</th><td>{f.v}</td></tr>
+                <tr><th>{f.k}</th><td><LinkedText text={f.v} currentPath="/press/factory" /></td></tr>
               ))}
             </tbody>
           </table>

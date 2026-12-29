@@ -1,0 +1,12 @@
+---
+import { splitLinkedText } from '../lib/pressLinks';
+
+interface Props {
+  text: string;
+  currentPath?: string;
+}
+
+const { text, currentPath = '' } = Astro.props;
+const segments = splitLinkedText(text, currentPath);
+---
+{segments.map((seg) => (seg.href ? <a href={seg.href}>{seg.text}</a> : seg.text))}

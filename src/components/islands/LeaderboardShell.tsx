@@ -97,6 +97,7 @@ function LeaderboardShellInner({ initialClaims, bundleMb, bfclV4Score, onRedirec
         <p className="lbs-sub">
           The 5-round Queensberry Rules for sub-400M MCP tool calling, Ned Kelly 100M’s 9-bout fight card,
           the all-category Sub-400M benchmark matrix, and the ten release checks we set ourselves.{' '}
+          <a href="/leaderboard/evals">Read all 21 eval guides →</a> ·{' '}
           <a href="/models/hargrave?tab=leaderboard#sub-1b">Sub-1B models live on Hargrave’s Leaderboard →</a>
         </p>
       </header>

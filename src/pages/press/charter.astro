@@ -1,6 +1,7 @@
 ---
 // Press pack 01: Charter, Safety & Governance (/press/charter)
 import Layout from '../../layouts/Layout.astro';
+import LinkedText from '../../components/LinkedText.astro';
 import { PACK } from '../../lib/pressPack';
 import '@/styles/press.css';
 
@@ -29,15 +30,15 @@ const ch = PACK.charter;
           <p class="presssubject">{ch.subtitle}</p>
         </div>
 
-        <p class="presslead">{ch.overview}</p>
+        <p class="presslead"><LinkedText text={ch.overview} currentPath="/press/charter" /></p>
 
         <section>
           <h2>Safety features &amp; Australian safety standards</h2>
-          <p>{ch.safety_intro}</p>
+          <p><LinkedText text={ch.safety_intro} currentPath="/press/charter" /></p>
           {ch.safety_features.map((sf) => (
             <div class="presscallout">
               <h3>{sf.name}</h3>
-              <p>{sf.detail}</p>
+              <p><LinkedText text={sf.detail} currentPath="/press/charter" /></p>
             </div>
           ))}
         </section>
@@ -55,7 +56,7 @@ const ch = PACK.charter;
                 <span class="pressstep-n">{a.n}</span>
                 <div>
                   <div class="pressstep-title">{a.title}</div>
-                  <p class="pressstep-detail">{a.summary}</p>
+                  <p class="pressstep-detail"><LinkedText text={a.summary} currentPath="/press/charter" /></p>
                 </div>
               </div>
             ))}
@@ -67,7 +68,7 @@ const ch = PACK.charter;
           {ch.programs.map((p) => (
             <div class="presscallout">
               <h3><a href={p.href}>{p.name} →</a></h3>
-              <p>{p.summary}</p>
+              <p><LinkedText text={p.summary} currentPath="/press/charter" /></p>
             </div>
           ))}
         </section>
@@ -91,7 +92,7 @@ const ch = PACK.charter;
           <table class="presstable">
             <tbody>
               {ch.facts.map((f) => (
-                <tr><th>{f.k}</th><td>{f.v}</td></tr>
+                <tr><th>{f.k}</th><td><LinkedText text={f.v} currentPath="/press/charter" /></td></tr>
               ))}
             </tbody>
           </table>

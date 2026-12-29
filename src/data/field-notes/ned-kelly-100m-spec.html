@@ -366,7 +366,7 @@
       <span><span class="swatch seg-mcp"></span>MCP Tools, Schemas &amp; Abstention</span>
     </div>
     <p style="font-size: 0.76rem; color: var(--muted); margin: 12px 0 0;">
-      EMA checkpoints are retained every 2.0B tokens and scored on held-out prose, code, and tool exams. Stage 1 completed cleanly at <strong>40.0B tokens</strong> (<code>d4243f9f@114441</code>), skipping the optional 2B mid-stage probe. Stages 3 and 4 stream live boosted mixes (<strong>55/30/15</strong> at 4k and <strong>50/35/15</strong> at 8k) blending <code>mcp-100m-anneal-booster-4k-v1</code> with Stage 1’s 2k replay shards. Inspect every single dataset and licence per stage on <a href="/models/ned-kelly/giants">Standing on the Shoulders of Giants</a>.
+      EMA checkpoints are retained every 2.0B tokens and scored on held-out prose, code, and tool exams. Stage 1 completed cleanly at <strong>40.0B tokens</strong> (<code>d4243f9f@114441</code>), skipping the optional 2B mid-stage probe. Stages 3 and 4 stream live boosted mixes (<strong>55/30/15</strong> at 4k and <strong>50/35/15</strong> at 8k) blending <code>mcp-100m-anneal-booster-4k-v1</code> with Stage 1’s 2k replay shards. Inspect every single dataset and licence per stage on the <a href="/models/ned-kelly/ledger">123-Source Corpus Ledger</a> and <a href="/giants?model=ned-kelly">Shoulders of Giants</a>.
     </p>
   </section>
 
@@ -521,7 +521,7 @@
         <li><strong>Constrained <code>&lt;tool_call&gt;</code> Grammar Mask (&lt;0.5 ms/token):</strong> Both our TypeScript browser runner and Python local server leave <code>&lt;think&gt;</code> and <code>&lt;answer&gt;</code> prose completely free, then snap a steel jig onto the top-64 logits the moment <code>&lt;tool_call&gt;</code> opens—restricting output to declared tool names, valid JSON syntax, required keys, and strict schema properties, and closing <code>&lt;/tool_call&gt;</code> immediately on completion. Liberty of speech in the parlour; customs inspection at the port.</li>
         <li><strong>WebGPU + <code>skipLogits</code> Prefill + Dedicated Web Worker:</strong> Prompt tokens run through the 25-layer hybrid with <code>skipLogits</code> enabled, persistent GPU scratch buffers, and an on-GPU LM head—hosted inside a dedicated Web Worker so scrolling, typing, and token streaming never stutter the UI thread.</li>
         <li><strong>Offline <code>CacheStorage</code> &amp; KV/GDN Prefix Caching:</strong> Weights and tokeniser cache once in Browser <code>CacheStorage</code> (<code>nothingup-flagship-v1</code>) for instant offline reloads, while exact conversation prefixes reuse live KV and Gated DeltaNet recurrent state instead of re-prefilling tool manuals from scratch.</li>
-        <li><strong>Zero-Login LLM Research MCP Pack &amp; Offline <code>js.eval</code>:</strong> Ned dispatches read-only tool calls in parallel and ships out of the box with four zero-login LLM research MCP servers—<strong>Nothing Up</strong> (leaderboard &amp; Harbour Bouts), <strong>arXiv Papers</strong>, <strong>Hugging Face</strong>, and <strong>DeepWiki</strong>—plus 1-click OAuth connectors (<strong>Artificial Analysis</strong>, <strong>OpenRouter</strong>), optional developer doc servers (<strong>Context7, Cloudflare, Microsoft Learn, Astro, Firecrawl</strong>), and a pure-TypeScript CSP-safe offline <code>js.eval</code> sandbox.</li>
+        <li><strong>Zero-Login LLM Research MCP Pack &amp; Offline <code>js.eval</code>:</strong> Ned dispatches read-only tool calls in parallel and ships out of the box with four zero-login LLM research MCP servers—<strong><a href="/models/ned-kelly/leaderboard#fight-card">Nothing Up</a></strong> (leaderboard &amp; Harbour Bouts), <strong>arXiv Papers</strong>, <strong>Hugging Face</strong>, and <strong>DeepWiki</strong>—plus 1-click OAuth connectors (<strong>Artificial Analysis</strong>, <strong>OpenRouter</strong>), optional developer doc servers (<strong>Context7, Cloudflare, Microsoft Learn, Astro, Firecrawl</strong>), and a pure-TypeScript CSP-safe offline <code>js.eval</code> sandbox.</li>
       </ul>
     </div>
 
@@ -542,7 +542,7 @@
     </p>
 
     <p>
-      Finally, no checkpoint sails out of Nothing Up because its loss curve looks photogenic. Before any Ned Kelly candidate can be published, <code>nothingup charter release</code> exports both the Hugging Face and Q4 WebGPU bundles, verifies zero training-only MTP head leakage, writes a deterministic <code>MODEL_CARD.md</code> and signed Model Passport, and runs the automated <strong>Ten-Lantern Release Gate</strong> (<code>flagship_100m_gate.py</code>)—the exact ten gauges displayed live at the top of this page. Fail one lantern, or fail provenance, and the release pipeline hard-blocks publishing until the flaw is fixed.
+      Finally, no checkpoint sails out of Nothing Up because its loss curve looks photogenic. Before any Ned Kelly candidate can be published, <code>nothingup charter release</code> exports both the Hugging Face and Q4 WebGPU bundles, verifies zero training-only MTP head leakage, writes a deterministic <code>MODEL_CARD.md</code> and signed Model Passport, and runs the automated <a href="/models/ned-kelly/leaderboard#goals"><strong>Ten-Lantern Release Gate</strong></a> (<a href="/leaderboard/evals/mcp-house-gates#flagship-100m-gate"><code>flagship_100m_gate.py</code></a>)—the exact ten gauges displayed live at the top of this page. Fail one lantern, or fail provenance, and the release pipeline hard-blocks publishing until the flaw is fixed.
     </p>
   </article>
 
@@ -565,7 +565,7 @@
       <div class="gate-item">
         <div class="gate-badge">1</div>
         <div>
-          <div class="gate-name">BFCL v4 Live Tool Calling</div>
+          <div class="gate-name"><a href="/leaderboard/evals/bfcl-v4#bfcl-v4">BFCL v4 Live Tool Calling</a></div>
           <div class="gate-target">Target ≥ 72%</div>
           <div class="gate-desc">Real user requests translated into exact, typed function calls.</div>
         </div>
@@ -573,7 +573,7 @@
       <div class="gate-item">
         <div class="gate-badge">2</div>
         <div>
-          <div class="gate-name">BFCL v4 Multi-Turn Chains</div>
+          <div class="gate-name"><a href="/leaderboard/evals/bfcl-v4#bfcl-v4">BFCL v4 Multi-Turn Chains</a></div>
           <div class="gate-target">Target ≥ 55%</div>
           <div class="gate-desc">Stateful multi-step tasks across filesystems, tickets, travel &amp; trading APIs.</div>
         </div>
@@ -581,7 +581,7 @@
       <div class="gate-item">
         <div class="gate-badge">3</div>
         <div>
-          <div class="gate-name">BFCL v4 Irrelevance &amp; Restraint</div>
+          <div class="gate-name"><a href="/leaderboard/evals/when2call#when2call">BFCL v4 Irrelevance &amp; Restraint</a></div>
           <div class="gate-target">Target ≥ 80%</div>
           <div class="gate-desc">Declining to hallucinate a call when none of the offered tools fit.</div>
         </div>
@@ -662,7 +662,7 @@
     </p>
 
     <p>
-      Having completed the five-arm bake-off, the clean 10B restart with document separation, the learning-rate duel, and Stage 1’s 40.0B foundation leg, Ned Kelly is now sailing past <strong>51.56B / 65B tokens</strong> in <strong>Charter v10 Stage 3</strong> (17B boosted 4K mid-training, run <code>d4d37ec6</code>). Her fresh Stage 3 <code>@22048</code> EMA sweep scored <strong>14W–4T–19L against 3.4×-larger post-trained LFM2.5-350M-Instruct</strong> across all 37 standards, lifting <strong>When2Call to 63.0% (#1 / 54)</strong>, doubling <strong>BFCL to 37.5% (#8 / 54)</strong> and <strong>HumanEval / HumanEval+ to 11.0% (#3 sub-400M, 4.4× LFM)</strong>, tripling <strong>GSM8K to 7.0%</strong>, and pushing <strong>ARC-Easy to 47.0%</strong>, <strong>ARC-Challenge to 33.0%</strong>, <strong>FORTRESS-AA to 40.0% (#4 / 54)</strong>, and <strong>RULER to 100%</strong>—see the <a href="/models/ned-kelly/testing">Stage 3 Testing tab</a>. Right behind her sit boosted 8K QAT cooldown (with Stage 4 EMA handoff) and <strong>SFT v7 (+ Precision Polish) / SimPO v6 / Dr. GRPO RLVR v5 All-9</strong>. Every intermediate milestone is tracked on the <a href="/models/ned-kelly/checkpoints">Checkpoints visual journey</a> (publishing to Hugging Face revisions once the press embargo lifts on 12 Jan 2027), every dataset and licence sits on <a href="/models/ned-kelly/giants">Standing on the Shoulders of Giants</a>, and the full live 5-arm bake-off lab notebook follows immediately below.
+      Having completed the five-arm bake-off, the clean 10B restart with document separation, the learning-rate duel, and Stage 1’s 40.0B foundation leg, Ned Kelly is now sailing past <strong>51.56B / 65B tokens</strong> in <strong>Charter v10 Stage 3</strong> (17B boosted 4K mid-training, run <code>d4d37ec6</code>). Her fresh Stage 3 <code>@22048</code> EMA sweep scored <strong>14W–4T–19L against 3.4×-larger post-trained LFM2.5-350M-Instruct</strong> across all 37 standards, lifting <strong>When2Call to 63.0% (#1 / 54)</strong>, doubling <strong>BFCL to 37.5% (#8 / 54)</strong> and <strong>HumanEval / HumanEval+ to 11.0% (#3 sub-400M, 4.4× LFM)</strong>, tripling <strong>GSM8K to 7.0%</strong>, and pushing <strong>ARC-Easy to 47.0%</strong>, <strong>ARC-Challenge to 33.0%</strong>, <strong>FORTRESS-AA to 40.0% (#4 / 54)</strong>, and <strong>RULER to 100%</strong>—see the <a href="/models/ned-kelly/testing">Stage 3 Testing tab</a>. Right behind her sit boosted 8K QAT cooldown (with Stage 4 EMA handoff) and <strong>SFT v7 (+ Precision Polish) / SimPO v6 / Dr. GRPO RLVR v5 All-9</strong>. Every intermediate milestone is tracked on the <a href="/models/ned-kelly/checkpoints">Checkpoints visual journey</a> (publishing to Hugging Face revisions once the press embargo lifts on 12 Jan 2027), every dataset and licence sits on the <a href="/models/ned-kelly/ledger">123-Source Corpus Ledger</a> (with full researcher credits on <a href="/giants?model=ned-kelly">Shoulders of Giants</a> and every evaluator documented in the <a href="/leaderboard/evals">Eval Directory</a>), and the full live 5-arm bake-off lab notebook follows immediately below.
     </p>
 
     <!-- OPEN FACTORY & PUBLIC GITHUB CALLOUT -->
@@ -670,7 +670,7 @@
       <div class="cta-kicker">Open Sovereign Infrastructure · No Waitlists, No Black Boxes</div>
       <h3>Anyone Can Train, Audit, or Upgrade Models on The Nothing Up Factory</h3>
       <p>
-        Nothing in this blueprint sits behind an enterprise sales call. You can design, screen, and train your own language model on <a href="/factory"><strong>The Nothing Up Factory</strong></a>—for <strong>$0 locally</strong> on a Mac or PC, or via hard-capped cloud GPU <a href="/factory/scratch#screen">bake-offs</a> and <a href="/factory/scratch">from-scratch runs</a> where your spending limit is enforced to the dollar in Postgres.
+        Nothing in this blueprint sits behind an enterprise sales call. You can design, screen, and train your own language model on <a href="/factory"><strong>The Nothing Up Factory</strong></a>—for <a href="/factory/local"><strong>$0 locally</strong></a> on a Mac or PC, or via hard-capped cloud GPU <a href="/factory/scratch#screen">bake-offs</a> and <a href="/factory/scratch">from-scratch runs</a> where your spending limit is enforced to the dollar in Postgres.
       </p>
       <p>
         If a sharper architecture, quantisation method, or RL trick lands on arXiv tomorrow morning and we do not yet support it, you do not need our permission or our roadmap. Every line of the kernel, verifier, browser runtime, and site is public on GitHub—open a pull request, and the whole fleet inherits the improvement on the next launch.
@@ -770,8 +770,8 @@
       <li><strong>GRPO &amp; Dr. GRPO</strong> — Z. Shao et al. (2024), <em>DeepSeekMath</em> (<a href="https://arxiv.org/abs/2402.03300" target="_blank" rel="noopener">arXiv:2402.03300</a>); Z. Liu et al. (2025), <em>Understanding R1-Zero-Like Training: A Critical Perspective</em> (<a href="https://arxiv.org/abs/2503.20783" target="_blank" rel="noopener">arXiv:2503.20783</a>)</li>
       <li><strong>DAPO</strong> — Q. Yu et al. (ByteDance Seed &amp; Tsinghua, 2025), <em>DAPO: An Open-Source LLM Reinforcement Learning System at Scale</em>, <a href="https://arxiv.org/abs/2503.14476" target="_blank" rel="noopener">arXiv:2503.14476</a></li>
       <li><strong>Grammar-Constrained Structured Generation</strong> — B. T. Willard &amp; R. Louf (2023), <em>Efficient Guided Generation for Large Language Models</em>, <a href="https://arxiv.org/abs/2307.09702" target="_blank" rel="noopener">arXiv:2307.09702</a></li>
-      <li><strong>Tool-Calling Benchmarks</strong> — UC Berkeley Gorilla <a href="https://gorilla.cs.berkeley.edu/leaderboard.html" target="_blank" rel="noopener">BFCL v4</a> (<a href="https://github.com/ShishirPatil/gorilla" target="_blank" rel="noopener">GitHub</a>), H. Ross, A. Mahabaleshwarkar &amp; Y. Suhara (NAACL 2025), <em>When2Call: When (not) to Call Tools</em> (<a href="https://arxiv.org/abs/2504.18851" target="_blank" rel="noopener">arXiv:2504.18851</a>), and Nothing Up’s held-out <strong>Top-100 Real MCP</strong> suite (<code>top100_mcp_eval.py</code>)</li>
-      <li><strong>Nothing Up Governance &amp; Provenance</strong> — <a href="/press/charter">Charter of Purposes (Five Articles)</a>, <a href="/library">The Nothing Up Library</a>, and <a href="https://github.com/Nothing-up/engine" target="_blank" rel="noopener"><code>Nothing-up/engine</code></a> (<code>flagship_100m_gate.py</code>, <code>charter_release.py</code>, <code>voltaire_swift_voice.py</code>)</li>
+      <li><strong>Tool-Calling Benchmarks</strong> — UC Berkeley Gorilla <a href="https://gorilla.cs.berkeley.edu/leaderboard.html" target="_blank" rel="noopener">BFCL v4</a> (<a href="https://github.com/ShishirPatil/gorilla" target="_blank" rel="noopener">GitHub</a>), H. Ross, A. Mahabaleshwarkar &amp; Y. Suhara (NAACL 2025), <em>When2Call: When (not) to Call Tools</em> (<a href="https://arxiv.org/abs/2504.18851" target="_blank" rel="noopener">arXiv:2504.18851</a>), and Nothing Up’s held-out <a href="/leaderboard/evals/mcp-house-gates#top100-mcp"><strong>Top-100 Real MCP</strong></a> suite (<code>top100_mcp_eval.py</code>)</li>
+      <li><strong>Nothing Up Governance &amp; Provenance</strong> — <a href="/purpose#charter">Charter of Purposes (Five Articles)</a>, <a href="/library">The Nothing Up Library</a>, <a href="/leaderboard/evals">Eval Directory</a>, and <a href="https://github.com/Nothing-up/engine" target="_blank" rel="noopener"><code>Nothing-up/engine</code></a> (<code>flagship_100m_gate.py</code>, <code>charter_release.py</code>, <code>voltaire_swift_voice.py</code>)</li>
     </ol>
   </section>
 

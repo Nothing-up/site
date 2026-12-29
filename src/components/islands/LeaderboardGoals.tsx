@@ -1,4 +1,5 @@
-import { inline } from '@/lib/inline';
+import { inlineLinked } from '@/lib/inline';
+import { evalHrefForBenchmark } from '@/lib/evalCatalog';
 import { currentBook } from '@/lib/recordBook';
 import { recordHref, type RecordBook } from '@/lib/records';
 import type { FleetLeaderboardResponse } from '@/lib/fleetBoard';
@@ -47,9 +48,11 @@ function LeaderboardGoalsInner({
         <div className="lbg-eyebrow">Release checks · Ned Kelly 100M</div>
         <h2 className="lbg-title" id="lbg-heading">Ten checks we set ourselves</h2>
         <p className="lbg-intro">
-          We set these pass marks before training finished, and the bar is high. All ten checks are measured on Ned
-          Kelly 100M (103.1M params · BFCL v4 overall {fmtPct(bfclV4Score)} · 9W–0D–0L Queensberry MCP record) and
-          synced from verified receipts and Postgres.
+          We set these pass marks before training finished, and the bar is high. All ten checks are measured on{' '}
+          <a className="fleetlb-eval-link" href="/models/ned-kelly">Ned Kelly 100M</a> (103.1M params ·{' '}
+          <a className="fleetlb-eval-link" href={evalHrefForBenchmark('bfcl-v4')}>BFCL v4</a> overall {fmtPct(bfclV4Score)} ·{' '}
+          <a className="fleetlb-eval-link" href="/models/ned-kelly/leaderboard#fight-card">9W–0D–0L Queensberry MCP record</a>) and
+          synced from verified receipts and Postgres. <a className="fleetlb-eval-link" href="/leaderboard/evals">Read every eval guide →</a>
         </p>
       </div>
 
@@ -80,9 +83,9 @@ function LeaderboardGoalsInner({
           <div className="records-foldbody">
             <div className="records-book">
               <h3 className="smallcaps">The rule</h3>
-              <p>{inline(book.book.rule)}</p>
+              <p>{inlineLinked(book.book.rule, '/models/ned-kelly/leaderboard')}</p>
               <h3 className="smallcaps">The field</h3>
-              <p>{inline(book.book.field)}</p>
+              <p>{inlineLinked(book.book.field, '/models/ned-kelly/leaderboard')}</p>
             </div>
           </div>
         </details>

@@ -10,6 +10,7 @@ import NedKellyTesting from '../../../components/islands/NedKellyTesting';
 import checkpointsData from '../../../data/ned-kelly-checkpoints.json';
 import { CHARTER_VERSION, FINAL } from '../../../data/ned-kelly-spec';
 import { EVAL_DIR, evalFile, FALLS, GAINS, GROUPS, RIVAL_NAME, RIVAL_READ_AT, score, TALLY, TESTS } from '../../../data/ned-kelly-testing';
+import { evalHrefForBenchmark } from '../../../lib/evalCatalog';
 import '../../../styles/ned-kelly-checkpoints.css';
 import '../../../styles/ned-kelly-spec.css';
 import '../../../styles/ned-kelly-testing.css';
@@ -55,8 +56,10 @@ const code = [
         <h1 class="nkc-h1">How Ned was tested, and how it did</h1>
         <p class="nkc-lede">
           We gave the finished model {TESTS.length} tests that other labs use, marked by our own open code. This page shows
-          every score, including the ones that fell during training. The main rival is Liquid AI’s {RIVAL_NAME}, a finished
-          model more than three times larger, scored on the same test bench.
+          every score, including the ones that fell during training. The main rival is{' '}
+          <a href="/leaderboard/bouts/liquid-ai">Liquid AI’s {RIVAL_NAME}</a>, a finished
+          model more than three times larger, scored on the same test bench.{' '}
+          <a href="/leaderboard/evals">Read how every eval works →</a>
         </p>
         <div class="nkc-kpis">
           <div class="nkc-kpi"><div class="nkc-kpi-val">{TALLY.ahead} of {TALLY.compared}</div><div class="nkc-kpi-lbl">Tests where Ned leads the rival</div><div class="nkc-kpi-sub">Behind on {TALLY.behind}, level on {TALLY.level}</div></div>
@@ -83,7 +86,10 @@ const code = [
                 <tr class="nkl-group"><th scope="rowgroup" colspan="4">{g.title}</th></tr>
                 {TESTS.filter((t) => t.group === g.key).map((t) => (
                   <tr>
-                    <th scope="row">{t.about}<small>{t.name}</small></th>
+                    <th scope="row">
+                      <a href={evalHrefForBenchmark(t.boardKey)}>{t.about}</a>
+                      <small>{t.name}</small>
+                    </th>
                     <td class="num" data-label="Ned, finished"><b class:list={[{ ahead: t.rival != null && t.final > t.rival + 0.0005 }]}>{score(t.key, t.final)}</b><small>{t.n.toLocaleString('en-AU')} questions</small></td>
                     <td class="num" data-label="Best in training"><span class:list={[{ 'nkc-drop': t.fell }]}>{score(t.key, t.best.value)}</span><small>{t.best.value - t.final < 0.0005 ? 'the finished model' : `at ${t.best.tokens}`}</small></td>
                     <td class="num" data-label={RIVAL_NAME}>{score(t.key, t.rival)}<small>{t.rival == null ? 'not tested' : t.rivalN == null ? 'count not recorded' : `${t.rivalN.toLocaleString('en-AU')} questions`}</small></td>
@@ -94,7 +100,8 @@ const code = [
           </table>
         </div>
         <p class="nks-note">
-          Rival scores were read from our leaderboard on {RIVAL_READ_AT}. ARC-AGI, a set of visual puzzles, isn’t listed
+          Rival scores were read from <a href="/models/ned-kelly/leaderboard">our leaderboard</a> on {RIVAL_READ_AT}.{' '}
+          <a href="/leaderboard/evals/maths-reasoning#arc-agi">ARC-AGI</a>, a set of visual puzzles, isn’t listed
           because the finished model hasn’t taken it.
           {!browserMatchesFinal && ` The browser version runs an earlier save (${browserStepLabel}), so it may score a little differently.`}
         </p>
@@ -119,7 +126,10 @@ const code = [
                 <tbody>
                   {m.rows.map(({ t, from, note }) => (
                     <tr>
-                      <th scope="row">{t.name}<small>{t.about}, {note}</small></th>
+                      <th scope="row">
+                        <a href={evalHrefForBenchmark(t.boardKey)}>{t.name}</a>
+                        <small>{t.about}, {note}</small>
+                      </th>
                       <td class="num">{score(t.key, from)}</td>
                       <td class={`num ${m.cls}`}>{score(t.key, t.final)}</td>
                     </tr>
@@ -164,9 +174,9 @@ const code = [
         </div>
         <dl class="nks-facts">
           <div><dt>Most tests are samples</dt><dd>Ned usually answered 30 to 100 questions. On 100 questions, chance alone can move a score by about ten points either way.</dd></div>
-          <div><dt>When2Call is a full matched-n run</dt><dd>Both models ran the full evaluation set (3,652 questions for Ned vs 3,647 for {RIVAL_NAME}). Strictness on restraint cases — over-calling when no tool fits — still leaves clear headroom for Hargrave 333M.</dd></div>
-          <div><dt>BFCL has a no-call floor</dt><dd>A model that never calls a tool still scores 16.7% (the no-call floor). Ned’s {bfcl.ned} is modestly above that floor, whereas {RIVAL_NAME} scored {bfcl.rival} with its native OpenAI tool templates enabled.</dd></div>
-          <div><dt>It’s weak at facts and exact rules</dt><dd>Ned scored {read('simpleqa').ned} on recalling facts and {read('ifeval').ned} on obeying written rules, where the rival got {read('ifeval').rival}. Give it a tool to look things up.</dd></div>
+          <div><dt><a href="/leaderboard/evals/when2call#when2call">When2Call</a> is a full matched-n run</dt><dd>Both models ran the full evaluation set (3,652 questions for Ned vs 3,647 for {RIVAL_NAME}). Strictness on restraint cases — over-calling when no tool fits — still leaves clear headroom for <a href="/models/hargrave">Hargrave 333M</a>.</dd></div>
+          <div><dt><a href="/leaderboard/evals/bfcl#bfcl">BFCL</a> has a no-call floor</dt><dd>A model that never calls a tool still scores 16.7% (the no-call floor). Ned’s {bfcl.ned} is modestly above that floor, whereas <a href="/leaderboard/bouts/liquid-ai">{RIVAL_NAME}</a> scored {bfcl.rival} with its native OpenAI tool templates enabled.</dd></div>
+          <div><dt>It’s weak at facts and exact rules</dt><dd>Ned scored {read('simpleqa').ned} on <a href="/leaderboard/evals/knowledge-honesty#simpleqa">SimpleQA</a> recalling facts and {read('ifeval').ned} on <a href="/leaderboard/evals/instructions-context#ifeval">IFEval</a> obeying written rules, where the rival got {read('ifeval').rival}. Give it a tool to look things up.</dd></div>
         </dl>
       </section>
 
@@ -181,6 +191,7 @@ const code = [
         </ul>
         <div class="nks-doors">
           <a class="nkc-btn-link primary" href="/models/ned-kelly/leaderboard">Open the leaderboard</a>
+          <a class="nkc-btn-link" href="/leaderboard/evals">Eval directory &amp; guides</a>
           <a class="nkc-btn-link" href="/models/ned-kelly/checkpoints">See every checkpoint</a>
           <a class="nkc-btn-link" href="/giants?model=ned-kelly">Shoulders of giants</a>
           <a class="nkc-btn-link" href="/models/ned-kelly/ledger">Dataset &amp; licence ledger</a>

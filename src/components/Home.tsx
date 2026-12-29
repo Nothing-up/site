@@ -145,8 +145,14 @@ export default function Home() {
           </h1>
           <p className="home-hero-sub">
             Built by one Australian engineer on a rented RTX 5090 ($131.68 direct · $229.84 all-in). Undefeated
-            9–0 on matched-n MCP tool-calling against Liquid AI, Meta, Google, and IBM — backed by SHA-256 receipts
-            and an Apache-2.0 100M–7B Factory.
+            9–0 on matched-n MCP tool-calling against{' '}
+            <a className="fleetlb-eval-link" href="/leaderboard/bouts/liquid-ai">Liquid AI</a>,{' '}
+            <a className="fleetlb-eval-link" href="/leaderboard/bouts/meta-mobilellm">Meta</a>,{' '}
+            <a className="fleetlb-eval-link" href="/leaderboard/bouts/google-gemma">Google</a>, and{' '}
+            <a className="fleetlb-eval-link" href="/leaderboard/bouts/ibm-granite">IBM</a> — backed by{' '}
+            <a className="fleetlb-eval-link" href="/models/ned-kelly/ledger">SHA-256 receipts</a> and an{' '}
+            <a className="fleetlb-eval-link" href="/licensing">Apache-2.0</a>{' '}
+            <a className="fleetlb-eval-link" href="/factory">100M–7B Factory</a>.
           </p>
         </div>
         <div className="home-hero-actions">

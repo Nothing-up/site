@@ -11,6 +11,8 @@ export interface HargraveTrackUpgradeItem {
   targetComponent: string;
   paperUrl: string;
   paperTag: string;
+  evalHref?: string;
+  evalLabel?: string;
   name: string;
   summary: string;
   howWeImplement: string;
@@ -65,9 +67,22 @@ const {
                 seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
               )}
             </span>
-            <a href={item.paperUrl} target="_blank" rel="noopener noreferrer" class="m400-paper-link">
-              {item.paperTag} ↗
-            </a>
+            <span style="display: inline-flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+              {item.evalHref ? (
+                <a href={item.evalHref} class="m400-paper-link">
+                  {item.evalLabel ?? 'Eval Guide'} →
+                </a>
+              ) : null}
+              {item.paperUrl.startsWith('/') ? (
+                <a href={item.paperUrl} class="m400-paper-link">
+                  {item.paperTag} →
+                </a>
+              ) : (
+                <a href={item.paperUrl} target="_blank" rel="noopener noreferrer" class="m400-paper-link">
+                  {item.paperTag} ↗
+                </a>
+              )}
+            </span>
           </div>
           <h3 class="m400-upgrade-title">
             {splitInlineCode(item.name).map((seg) =>

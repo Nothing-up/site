@@ -100,7 +100,9 @@ Ned Kelly 100M uses a 4:1 hybrid design (20 Gated DeltaNet layers with negative 
 - **Model spec & bake-off:** https://nothingup.org/models/ned-kelly — Architecture, cost ledger, and pre-flight experiment arms
 - **Checkpoint journey:** https://nothingup.org/models/ned-kelly/checkpoints — Every milestone from 10B tokens to Op 7-0 Champion Soup
 - **Testing & audit logs:** https://nothingup.org/models/ned-kelly/testing — 42-benchmark methodology, parity harness, and decontamination notes
-- **Credits & provenance:** https://nothingup.org/models/ned-kelly/giants — Every dataset, licence, paper, and open-source library used
+- **Eval directory (21 suites):** https://nothingup.org/leaderboard/evals — Plain-English methodology, papers, Python code, and live standings for all 98 tracked metrics
+- **123-source corpus ledger:** https://nothingup.org/models/ned-kelly/ledger — Every dataset, commercial-clean licence, and SHA-256 build receipt
+- **Shoulders of Giants:** https://nothingup.org/giants?model=ned-kelly — Researchers, papers, and 32 open-source library credits
 
 ### Ned Kelly 100M — Audited Safety & Restraint Readings
 
@@ -201,7 +203,9 @@ It cannot have a secret remote off-switch, and our charter explicitly prohibits 
 - **Ned Kelly 100M spec & bake-off:** https://nothingup.org/models/ned-kelly — Design, Vast.ai cost ledger, and experiment arms
 - **Checkpoint journey:** https://nothingup.org/models/ned-kelly/checkpoints — Milestone weights from 10B tokens through Op 7-0 Champion Soup
 - **Testing & audit logs:** https://nothingup.org/models/ned-kelly/testing — 42-benchmark methodology, parity harness, and SHA-256 receipts
-- **Credits & provenance:** https://nothingup.org/models/ned-kelly/giants — Commercially cleared datasets, licences, papers, and OSS credits
+- **Eval directory (21 suites):** https://nothingup.org/leaderboard/evals — Methodology, papers, and exact Python evaluators for all 98 metrics
+- **123-source corpus ledger:** https://nothingup.org/models/ned-kelly/ledger — Commercially cleared datasets, licences, and SHA-256 build receipts
+- **Shoulders of Giants:** https://nothingup.org/giants?model=ned-kelly — Researchers, papers, and 32 open-source credits
 - **The Charter (five articles):** https://nothingup.org/purpose — Full governance text including Article Three & zero backdoors
 - **Licensing terms:** https://nothingup.org/licensing — Apache-2.0 code & rights-respecting model commercialisation
 

@@ -1024,6 +1024,25 @@ export function evalHrefForBenchmark(benchKey: string): string {
   return `/leaderboard/evals/${encodeURIComponent(suite.slug)}#${encodeURIComponent(benchKey)}`;
 }
 
+const CHECKPOINT_KEY_ALIASES: Record<string, string> = {
+  gsm8k: 'lm-eval-gsm8k',
+  mmlu: 'lm-eval-mmlu',
+  hellaswag: 'lm-eval-hellaswag',
+  boolq: 'lm-eval-boolq',
+  arc_easy: 'arc-ai2-easy',
+  arc_challenge: 'arc-ai2-challenge',
+};
+
+/** Resolve either a canonical leaderboard key or an underscore/checkpoint alias (e.g. `bfcl_v4`, `gsm8k`) to its eval guide URL, or null if not a catalogued benchmark. */
+export function evalHrefForAnyKey(rawKey: string): string | null {
+  if (SUITE_BY_BENCH_KEY.has(rawKey)) return evalHrefForBenchmark(rawKey);
+  const aliased = CHECKPOINT_KEY_ALIASES[rawKey];
+  if (aliased && SUITE_BY_BENCH_KEY.has(aliased)) return evalHrefForBenchmark(aliased);
+  const hyphenated = rawKey.replace(/_/g, '-');
+  if (SUITE_BY_BENCH_KEY.has(hyphenated)) return evalHrefForBenchmark(hyphenated);
+  return null;
+}
+
 export function evalSourceUrl(relPath: string): string {
   return `${ENGINE_BLOB}/${relPath.replace(/^\/+/, '')}`;
 }

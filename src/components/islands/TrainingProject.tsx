@@ -1,7 +1,7 @@
 // The course projects (Parts I–V): Part III's Canary Lab is open for interactive drafting and submission to
 // `/api/v1/lms/submit`; the other four parts are readable briefs with optional local browser notes.
 import { useEffect, useState } from 'react';
-import { inline } from '@/lib/inline';
+import { inlineLinked } from '@/lib/inline';
 import { useLogin } from '@/lib/login';
 import { lmsRead, lmsSubmit, type LmsSubmission } from '@/lib/lms';
 import { PARTS, type CurriculumProject } from '@/data/curriculum';
@@ -194,7 +194,7 @@ export default function TrainingProject({
         </header>
 
         {project.brief.map((p, i) => (
-          <p key={i} className="projectlede">{inline(p)}</p>
+          <p key={i} className="projectlede">{inlineLinked(p, '/new-here/training/project')}</p>
         ))}
 
         {project.canary ? (
@@ -202,7 +202,7 @@ export default function TrainingProject({
             <div className="canarylabel smallcaps">{project.canary.label}</div>
             <h3>{project.canary.title}</h3>
             {project.canary.paragraphs.map((p, i) => (
-              <p key={i}>{inline(p)}</p>
+              <p key={i}>{inlineLinked(p, '/new-here/training/project')}</p>
             ))}
           </div>
         ) : null}
@@ -213,7 +213,7 @@ export default function TrainingProject({
             <ol className="projectsteps">
               {project.steps.map((s, i) => (
                 <li key={i}>
-                  <b>{s.title}.</b> {inline(s.body)}
+                  <b>{s.title}.</b> {inlineLinked(s.body, '/new-here/training/project')}
                 </li>
               ))}
             </ol>
@@ -222,14 +222,14 @@ export default function TrainingProject({
             <h3>The rules</h3>
             <ul className="projectguard">
               {project.guardrails.map((g, i) => (
-                <li key={i}>{inline(g)}</li>
+                <li key={i}>{inlineLinked(g, '/new-here/training/project')}</li>
               ))}
             </ul>
           </section>
         </div>
 
         <p className="projectdeliverable">
-          <b>Deliverable.</b> {inline(project.deliverable)}
+          <b>Deliverable.</b> {inlineLinked(project.deliverable, '/new-here/training/project')}
         </p>
 
         <section className="projectform" aria-labelledby="draft-title">
