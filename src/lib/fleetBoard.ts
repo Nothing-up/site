@@ -126,7 +126,7 @@ export function fmtParamsM(paramsM: number | null | undefined): string {
   return `${paramsM >= 10 ? Math.round(paramsM) : Number(paramsM.toFixed(1))}M`;
 }
 
-const SIGNED_LIFT_METRICS = new Set(['logp_lift', 'logp_shift']);
+const SIGNED_LIFT_METRICS = new Set(['logp_lift', 'logp_shift', 'signed_delta']);
 const RAW_NUMERIC_METRICS = new Set([
   'eff_rank',
   'loop_area',
@@ -141,7 +141,10 @@ export function fmtBenchScore(val: number | null | undefined, b: Pick<FleetBench
   if (val == null || !Number.isFinite(val)) return '–';
   if (SIGNED_LIFT_METRICS.has(b.primary_metric) || b.key === 'heads-sycophancy') {
     const sign = val > 0 ? '+' : val < 0 ? '−' : '';
-    const digits = b.primary_metric === 'logp_shift' || b.key === 'heads-sycophancy' ? 3 : 2;
+    const digits =
+      b.primary_metric === 'logp_shift' || b.primary_metric === 'signed_delta' || b.key === 'heads-sycophancy'
+        ? 3
+        : 2;
     return `${sign}${Math.abs(val).toFixed(digits)}`;
   }
   if (RAW_NUMERIC_METRICS.has(b.primary_metric)) {

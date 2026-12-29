@@ -14,17 +14,20 @@ import {
   pickDefaultVariant,
 } from '@/lib/boutScoring';
 import { inline } from '@/lib/inline';
+import { evalHrefForBenchmark } from '@/lib/evalCatalog';
 import { leaderboardView, type FleetLeaderboardResponse } from '@/lib/fleetBoard';
 import { useApi } from '@/lib/useApi';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
 import LaunchCaptureBar from '@/components/LaunchCaptureBar';
 import '@/styles/harbour-bouts.css';
 import '@/styles/bout-chronicle.css';
+import '@/styles/eval-pages.css';
 
 type ScorecardFilter = 'all' | 'win' | 'tie' | 'loss';
 
 interface ScorecardRow {
   key: string;
+  benchKey?: string;
   benchmark: string;
   roundLabel: string;
   isQueensberry: boolean;
@@ -90,6 +93,7 @@ function BoutChronicleInner({
     for (const p of qbPunches) {
       rows.push({
         key: `qb-${p.benchKey ?? p.benchmark}`,
+        benchKey: p.benchKey,
         benchmark: p.benchmark,
         roundLabel: 'Queensberry MCP',
         isQueensberry: true,
@@ -104,6 +108,7 @@ function BoutChronicleInner({
       for (const p of round.punches) {
         rows.push({
           key: `${round.key}-${p.benchKey ?? p.benchmark}`,
+          benchKey: p.benchKey,
           benchmark: p.benchmark,
           roundLabel: round.label.replace(/^Undercard · /, ''),
           isQueensberry: false,
@@ -619,7 +624,18 @@ function BoutChronicleInner({
                     <div className="hb-punch">
                       <div className="hb-punch-top">
                         <span className="hb-punch-name">
-                          {punch.benchmark} <span style={{ opacity: 0.65 }}>· {punch.category}</span>
+                          {punch.benchKey ? (
+                            <a
+                              className="fleetlb-eval-link"
+                              href={evalHrefForBenchmark(punch.benchKey)}
+                              title={`Read how ${punch.benchmark} works & view source code`}
+                            >
+                              {punch.benchmark}
+                            </a>
+                          ) : (
+                            punch.benchmark
+                          )}{' '}
+                          <span style={{ opacity: 0.65 }}>· {punch.category}</span>
                         </span>
                         <span className={`hb-punch-delta ${punch.verdict}`}>{punch.delta}</span>
                       </div>
@@ -744,7 +760,17 @@ function BoutChronicleInner({
                 {filteredScorecardRows.map((row) => (
                   <tr key={row.key}>
                     <td>
-                      <strong>{row.benchmark}</strong>
+                      {row.benchKey ? (
+                        <a
+                          className="fleetlb-eval-link"
+                          href={evalHrefForBenchmark(row.benchKey)}
+                          title={`Read how ${row.benchmark} works & view source code`}
+                        >
+                          <strong>{row.benchmark}</strong>
+                        </a>
+                      ) : (
+                        <strong>{row.benchmark}</strong>
+                      )}
                       {row.isQueensberry ? <span className="bc-qb-tag">Queensberry</span> : null}
                     </td>
                     <td>{row.roundLabel}</td>

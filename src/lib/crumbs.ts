@@ -8,6 +8,7 @@ import labData from '../data/labs.json';
 import factionRegistry from '../data/faction-registry.json';
 import groupings from '../data/groupings.json';
 import { RECORD_PAGES } from './records';
+import { EVAL_SUITES, evalSuiteBySlug } from './evalCatalog';
 import { GAMES, gameById } from '@nothingup/games/registry';
 
 export interface Crumb {
@@ -57,6 +58,7 @@ const OUR_MODELS_MENU: MenuItem[] = [
   { label: 'Corpus Ledger', href: '/models/ned-kelly/ledger', note: '123 audited datasets, licences & SHA-256 receipts' },
   { label: 'Hargrave 333M', href: '/models/hargrave', note: 'in bake-off (Round 1 live) · 4-model family · OLMo-3 distillation', group: 'Hargrave 333M' },
   { label: 'Sub-1B Leaderboard', href: '/models/hargrave?tab=leaderboard', note: 'live Sub-1B & Sub-400M benchmark cohorts' },
+  { label: 'Eval Directory', href: '/leaderboard/evals', note: `methodology, papers & code for all ${EVAL_SUITES.length} eval suites` },
 ];
 
 const GIANTS_MENU: MenuItem[] = [
@@ -828,6 +830,22 @@ function trailFor(path: string): Crumb[] {
       if (c) {
         const match = BOUTS.find(([slug]) => slug === c);
         add(match ? match[1] : labelOf(c), `/leaderboard/bouts/${c}`);
+      }
+      return out;
+    }
+    if (b === 'evals') {
+      const evalMenu: MenuItem[] = [
+        { label: `All ${EVAL_SUITES.length} Eval Suites`, href: '/leaderboard/evals', group: 'Eval Directory' },
+        ...EVAL_SUITES.map((s) => ({
+          label: s.shortTitle,
+          href: `/leaderboard/evals/${s.slug}`,
+          note: `${s.roundTag} · ${s.metrics.length} ${s.metrics.length === 1 ? 'metric' : 'metrics'}`,
+        })),
+      ];
+      out.push({ label: 'Eval Directory', href: '/leaderboard/evals', menu: evalMenu });
+      if (c) {
+        const suite = evalSuiteBySlug(c);
+        add(suite ? suite.shortTitle : labelOf(c), `/leaderboard/evals/${c}`);
       }
       return out;
     }

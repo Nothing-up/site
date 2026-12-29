@@ -1,0 +1,24 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import EvalSuitePage from '../../../components/islands/EvalSuitePage';
+import { EVAL_SUITES } from '../../../lib/evalCatalog';
+
+export function getStaticPaths() {
+  return EVAL_SUITES.map((suite) => ({
+    params: { slug: suite.slug },
+    props: { suite },
+  }));
+}
+
+const { suite } = Astro.props;
+---
+<Layout
+  carved
+  title={`${suite.title} — Eval Guide — Nothing Up`}
+  description={suite.plainSummary}
+  ogType="article"
+>
+  <main id="main-content">
+    <EvalSuitePage client:load slug={suite.slug} />
+  </main>
+</Layout>

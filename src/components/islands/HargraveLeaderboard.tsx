@@ -67,6 +67,9 @@ function HargraveLeaderboardInner() {
           <a className="hlb-pill hlb-link-pill" href="/models/ned-kelly/leaderboard#sub-400m">
             Ned Kelly Sub-400M →
           </a>
+          <a className="hlb-pill hlb-link-pill" href="/leaderboard/evals">
+            Eval Guides →
+          </a>
         </div>
       </div>
 

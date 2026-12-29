@@ -23,6 +23,8 @@ import {
 } from '@/lib/leaderboardCategories';
 import { useEffect, useMemo, useState } from 'react';
 import '@/styles/fleet-leaderboard.css';
+import '@/styles/eval-pages.css';
+import { evalHrefForBenchmark } from '@/lib/evalCatalog';
 import { emptyCls } from '@/lib/ui';
 import { useApi } from '@/lib/useApi';
 import { BANDS, bandOfParamsM, type SizeBand } from '@/scripts/views/bands';
@@ -674,7 +676,10 @@ function FleetLeaderboardInner({
         </h2>
         <p className="fleetlb-basis">
           These are our own runs, many on a sample of the questions, so they won't match the scores model makers and
-          benchmark publishers report. The small figure under a score is how many questions it used, where we recorded it.
+          benchmark publishers report. The small figure under a score is how many questions it used, where we recorded it.{' '}
+          <a className="fleetlb-eval-link" href="/leaderboard/evals">
+            Read how every eval works &amp; inspect the code →
+          </a>
         </p>
       </div>
 
@@ -1002,7 +1007,13 @@ function FleetLeaderboardInner({
                   return (
                     <tr key={b.key}>
                       <td>
-                        <b>{b.name}</b>
+                        <a
+                          className="fleetlb-eval-link"
+                          href={evalHrefForBenchmark(b.key)}
+                          title={`How ${b.name} is implemented & scored`}
+                        >
+                          <b>{b.name}</b>
+                        </a>
                       </td>
                       <td>
                         <span className="s">{b.publisher}</span>
@@ -1337,17 +1348,26 @@ function FleetLeaderboardInner({
                       className={catStartBenchKeys.has(b.key) ? 'cat-start' : undefined}
                       title={`${b.name} (${b.publisher}) — ${b.description}`}
                     >
-                      <button
-                        type="button"
-                        className={`fleetlb-th-btn${sortCol === b.key ? ' sorted' : ''}`}
-                        onClick={() => toggleSort(b.key)}
-                      >
-                        <span>{shortBenchTitle(b)}</span>
-                        <span className="fleetlb-th-sub">
-                          {b.better === 'lower' ? '↓ ' : '↑ '}
-                          {OUR_VERSION.has(b.key) ? 'our version' : b.is_industry_standard ? b.publisher.split('/')[0].trim() : 'Nothing Up'}
-                        </span>
-                      </button>
+                      <div className="fleetlb-th-wrap">
+                        <button
+                          type="button"
+                          className={`fleetlb-th-btn${sortCol === b.key ? ' sorted' : ''}`}
+                          onClick={() => toggleSort(b.key)}
+                        >
+                          <span>{shortBenchTitle(b)}</span>
+                          <span className="fleetlb-th-sub">
+                            {b.better === 'lower' ? '↓ ' : '↑ '}
+                            {OUR_VERSION.has(b.key) ? 'our version' : b.is_industry_standard ? b.publisher.split('/')[0].trim() : 'Nothing Up'}
+                          </span>
+                        </button>
+                        <a
+                          className="fleetlb-th-info"
+                          href={evalHrefForBenchmark(b.key)}
+                          title={`How ${b.name} works & Python implementation`}
+                        >
+                          guide ↗
+                        </a>
+                      </div>
                     </th>
                   ))}
                 </tr>
@@ -1454,10 +1474,18 @@ function FleetLeaderboardInner({
                       {activeBench.description} Primary metric: <code>{activeBench.primary_metric}</code> ({activeBench.better} is better).
                     </p>
                   </div>
-                  <span className={`fleetlb-badge${activeBench.is_industry_standard ? ' std' : ' ship'}`}>
-                    {benchModels} {benchModels === 1 ? 'model' : 'models'}
-                    {benchVariants > benchModels ? ` · ${benchVariants} variants` : ''} scored
-                  </span>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
+                    <a
+                      className="fleetlb-eval-pill"
+                      href={evalHrefForBenchmark(activeBench.key)}
+                    >
+                      How this eval works &amp; code →
+                    </a>
+                    <span className={`fleetlb-badge${activeBench.is_industry_standard ? ' std' : ' ship'}`}>
+                      {benchModels} {benchModels === 1 ? 'model' : 'models'}
+                      {benchVariants > benchModels ? ` · ${benchVariants} variants` : ''} scored
+                    </span>
+                  </div>
                 </div>
                 <SingleBenchmarkBoard benchmark={activeBench} entries={data.scores} sizeFilter={size} />
               </div>

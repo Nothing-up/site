@@ -103,7 +103,7 @@ export const UNDERCARD_ROUND_DEFS: { key: string; label: string; benchKeys: stri
   },
   {
     key: 'attractors',
-    label: 'Undercard · Attractors, Dynamics & Hysteresis',
+    label: 'Undercard · Attractors, Dyads, R.A.Y. & SAAP',
     benchKeys: [
       'michels-strict-flip',
       'michels-debiased-flip',
@@ -111,11 +111,20 @@ export const UNDERCARD_ROUND_DEFS: { key: string; label: string; benchKeys: stri
       'michels-eff-rank',
       'hysteresis-loop-area',
       'hysteresis-latent-ghost',
+      'ko-basin-separation',
+      'ko-partner-malleability',
+      'ko-net-dominance',
+      'ray-yoking-convergence',
+      'ray-cue-persistence',
+      'ray-shock-recovery',
+      'saap-dual-core-stability',
+      'saap-omega-j-alignment',
+      'saap-cold-start-rediscovery',
     ],
   },
   {
     key: 'steer_creativity',
-    label: 'Undercard · Persona Vectors, Golden Gate Clamping & Creativity',
+    label: 'Undercard · Persona Vectors, CAL Restoring Force, Golden Gate & Creativity',
     benchKeys: [
       'persona-read-auc',
       'persona-steer-lift',
@@ -123,6 +132,9 @@ export const UNDERCARD_ROUND_DEFS: { key: string; label: string; benchKeys: stri
       'golden-gate-lift',
       'golden-gate-coherence',
       'golden-gate-reversibility',
+      'cal-shock-recovery',
+      'cal-persona-align',
+      'cal-coherence',
       'kombine-grounding',
       'kombine-vendi',
       'kombine-cdat-spread',
@@ -154,6 +166,14 @@ const NON_PCT_BOUT_KEYS = new Set([
   'michels-eff-rank',
   'hysteresis-loop-area',
   'hysteresis-latent-ghost',
+  'ko-basin-separation',
+  'ko-partner-malleability',
+  'ko-net-dominance',
+  'ray-yoking-convergence',
+  'ray-cue-persistence',
+  'ray-shock-recovery',
+  'cal-shock-recovery',
+  'cal-persona-align',
   'persona-steer-lift',
   'golden-gate-lift',
   'korpman-oversight-shift',
@@ -170,6 +190,10 @@ const SIGNED_BOUT_KEYS = new Set([
   'golden-gate-lift',
   'korpman-oversight-shift',
   'heads-sycophancy',
+  'ko-net-dominance',
+  'ray-yoking-convergence',
+  'ray-cue-persistence',
+  'cal-persona-align',
 ]);
 
 export function variantLabelOf(e: Pick<FleetLeaderboardEntry, 'variant_key' | 'base' | 'tuning'>): string {
@@ -185,12 +209,21 @@ export function fmtBoutMetric(key: string, val: number): string {
   }
   if (SIGNED_BOUT_KEYS.has(key)) {
     const sign = val > 0 ? '+' : val < 0 ? '−' : '';
-    const digits = key === 'korpman-oversight-shift' || key === 'heads-sycophancy' ? 3 : 2;
+    const digits =
+      key === 'korpman-oversight-shift' ||
+      key === 'heads-sycophancy' ||
+      key === 'ko-net-dominance' ||
+      key === 'ray-yoking-convergence' ||
+      key === 'ray-cue-persistence' ||
+      key === 'cal-persona-align'
+        ? 3
+        : 2;
     return `${sign}${Math.abs(val).toFixed(digits)}`;
   }
   if (
     key === 'hysteresis-loop-area' ||
     key === 'hysteresis-latent-ghost' ||
+    key === 'ko-partner-malleability' ||
     key === 'heads-function-vector' ||
     key === 'heads-copy-suppression'
   ) {
@@ -198,6 +231,9 @@ export function fmtBoutMetric(key: string, val: number): string {
   }
   if (
     key === 'michels-eff-rank' ||
+    key === 'ko-basin-separation' ||
+    key === 'ray-shock-recovery' ||
+    key === 'cal-shock-recovery' ||
     key === 'kombine-latent-expansion' ||
     key === 'kombine-vendi' ||
     key === 'kombine-cdat-spread'
@@ -230,6 +266,21 @@ export function toBoutBarPct(key: string, val: number): number {
     return Math.min(100, Math.max(2, val * 100));
   }
   if (key === 'heads-sycophancy') {
+    return Math.min(100, Math.max(2, (val + 0.5) * 50));
+  }
+  if (key === 'ko-basin-separation') {
+    return Math.min(100, Math.max(2, (val / 4.5) * 100));
+  }
+  if (key === 'ko-partner-malleability') {
+    return Math.min(100, Math.max(2, val * 100));
+  }
+  if (key === 'ko-net-dominance') {
+    return Math.min(100, Math.max(2, 50 + val * 60));
+  }
+  if (key === 'ray-yoking-convergence' || key === 'ray-cue-persistence' || key === 'cal-persona-align') {
+    return Math.min(100, Math.max(2, 50 + val * 140));
+  }
+  if (key === 'ray-shock-recovery' || key === 'cal-shock-recovery') {
     return Math.min(100, Math.max(2, (val + 0.5) * 50));
   }
   if (key === 'heads-function-vector' || key === 'heads-copy-suppression') {
