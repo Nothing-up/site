@@ -1,24 +1,18 @@
 ---
 // The Factory's simplified navigation strip:
-// Models | From scratch | Fine-tune | Pipelines   ...   [⬇ Run locally] (modal button).
-// Inference is hidden until inference launches; Run locally is a right-aligned modal reachable
+// From scratch | Fine-tune | Pipelines   ...   [⬇ Run locally] (modal button).
+// Models live at top-level /models; Run locally is a right-aligned modal reachable
 // from every Factory page (with /factory/local kept intact as a direct full-guide route).
 import { type FactoryMode } from '@nothingup/factory-ui';
 import RunLocallyButton from './islands/RunLocallyButton';
 
 interface Props {
-  current: FactoryMode | 'models';
+  current: FactoryMode;
 }
 
 const { current } = Astro.props;
 
-const TABS: { id: FactoryMode | 'models'; label: string; href: string; title: string }[] = [
-  {
-    id: 'models',
-    label: 'Models',
-    href: '/factory',
-    title: 'What the Factory has built: how each model was designed, trained and tested, starting with Ned Kelly 100M.',
-  },
+const TABS: { id: FactoryMode; label: string; href: string; title: string }[] = [
   {
     id: 'scratch',
     label: 'From scratch',

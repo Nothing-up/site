@@ -227,7 +227,7 @@ export function NothingUpFlagshipBody({ res }: { res: Record<string, unknown> })
   const scoresObj = data.scores && typeof data.scores === 'object'
     ? (data.scores as Record<string, { score?: number; n?: number; note?: string }>)
     : null;
-  const href = typeof data.url === 'string' && data.url ? safeHref(data.url) : '/factory/models/ned-kelly';
+  const href = typeof data.url === 'string' && data.url ? safeHref(data.url) : '/models/ned-kelly';
 
   return (
     <div className="tc-spec">

@@ -551,7 +551,7 @@ function Experiment100mResultsView({ DATA, embedded = false }: { DATA: Experimen
         <div className="e100-callout">
           <strong>Important note for newcomers:</strong> Every score on this page is a <em>Stage 1 base model</em>—it
           has only learned to read and predict text and tool patterns. The finished model’s scores are on the{' '}
-          <a href="/factory/models/ned-kelly" className="e100-inline-link">Spec &amp; Bake-Off tab</a>.
+          <a href="/models/ned-kelly" className="e100-inline-link">Spec &amp; Bake-Off tab</a>.
         </div>
       </section>
 
@@ -1036,13 +1036,13 @@ function Experiment100mResultsView({ DATA, embedded = false }: { DATA: Experimen
           practice race for your own model in the Factory.
         </p>
         <div className="e100-actions">
-          <a href="/factory/models/ned-kelly/checkpoints" className="e100-btn primary">
+          <a href="/models/ned-kelly/checkpoints" className="e100-btn primary">
             Explore the Checkpoints visual journey →
           </a>
-          <a href="/factory/models/ned-kelly/testing" className="e100-btn">
+          <a href="/models/ned-kelly/testing" className="e100-btn">
             How we test →
           </a>
-          <a href="/factory/models/ned-kelly/giants" className="e100-btn">
+          <a href="/models/ned-kelly/giants" className="e100-btn">
             Standing on the shoulders of giants →
           </a>
           <a href="/factory/scratch#screen" className="e100-btn">

@@ -90,6 +90,11 @@ test('every dropdown menu href resolves to a valid trail with no broken fallback
     '/open-source',
     '/market',
     '/factory',
+    '/models',
+    '/models/ned-kelly',
+    '/models/ned-kelly/leaderboard',
+    '/models/hargrave',
+    '/giants',
     '/press',
     '/press/desk',
     '/press/insights',
@@ -126,18 +131,46 @@ test('regressions: Countries, Open source, Market, Spain, New here, Library, and
   );
   assert.ok(vendors[2].menu?.length, 'vendors crumb should carry reachSections menu');
 
-  // Standalone Factory (/factory defaults to Models; /factory/local is Run locally)
+  // Standalone Factory (/factory defaults to Train from scratch; /factory/local is Run locally)
   assert.deepEqual(
     crumbsFor('/factory', false).map((c) => c.label),
-    ['Home', 'The Factory', 'Models'],
+    ['Home', 'The Factory', 'Train from scratch'],
   );
   assert.deepEqual(
     crumbsFor('/factory/local', false).map((c) => c.label),
     ['Home', 'The Factory', 'Run locally'],
   );
   assert.deepEqual(
+    crumbsFor('/models', false).map((c) => c.label),
+    ['Home', 'Models'],
+  );
+  assert.deepEqual(
+    crumbsFor('/models/ned-kelly', false).map((c) => c.label),
+    ['Home', 'Models', 'Ned Kelly 100M'],
+  );
+  assert.deepEqual(
+    crumbsFor('/models/ned-kelly/leaderboard', false).map((c) => c.label),
+    ['Home', 'Models', 'Ned Kelly 100M', 'Leaderboard'],
+  );
+  assert.deepEqual(
+    crumbsFor('/models/ned-kelly/giants', false).map((c) => c.label),
+    ['Home', 'Models', 'Ned Kelly 100M', 'Shoulders of giants'],
+  );
+  assert.deepEqual(
+    crumbsFor('/models/hargrave', false).map((c) => c.label),
+    ['Home', 'Models', 'Hargrave 333M'],
+  );
+  assert.deepEqual(
+    crumbsFor('/giants', false).map((c) => c.label),
+    ['Home', 'Giants'],
+  );
+  assert.deepEqual(
+    crumbsFor('/leaderboard', false).map((c) => c.label),
+    ['Home', 'Models', 'Ned Kelly 100M', 'Leaderboard'],
+  );
+  assert.deepEqual(
     crumbsFor('/factory/models/ned-kelly/giants', false).map((c) => c.label),
-    ['Home', 'The Factory', 'Models', 'Ned Kelly 100M', 'Shoulders of giants'],
+    ['Home', 'Models', 'Ned Kelly 100M', 'Shoulders of giants'],
   );
   assert.deepEqual(
     crumbsFor('/factory/scratch', false).map((c) => c.label),
@@ -261,6 +294,13 @@ test('PUBLIC_EDITION never leaks private paths in crumbs or dropdown menus', () 
   }
 
   const publicSamples = [
+    '/models',
+    '/models/ned-kelly',
+    '/models/ned-kelly/leaderboard',
+    '/models/ned-kelly/checkpoints',
+    '/models/hargrave',
+    '/giants',
+    '/leaderboard',
     '/factory',
     '/factory/models',
     '/factory/models/ned-kelly/checkpoints',

@@ -797,10 +797,10 @@ function BoutChronicleInner({
             >
               Try Ned Kelly Live →
             </a>
-            <a className="hb-btn" href="/factory/models/ned-kelly/testing">
+            <a className="hb-btn" href="/models/ned-kelly/testing">
               All 42 Receipts
             </a>
-            <a className="hb-btn" href="/factory/models/ned-kelly/checkpoints">
+            <a className="hb-btn" href="/models/ned-kelly/checkpoints">
               Checkpoints
             </a>
             <a className="hb-btn" href="/partners/compute">

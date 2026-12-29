@@ -1,22 +1,20 @@
 ---
-// Ned Kelly 100M — "Standing on the Shoulders of Giants" (/factory/models/ned-kelly/giants):
+// Ned Kelly 100M — "Standing on the Shoulders of Giants" (/models/ned-kelly/giants):
 // Complete Charter v12 stage-by-stage provenance ledger, every audited Library dataset & licence per stage,
 // four deep-dive researcher profiles, and plain-English credits for all 32 open-source papers, kernels, benchmarks, and tools.
-import Layout from '../../../../layouts/Layout.astro';
-import FactoryModes from '../../../../components/FactoryModes.astro';
-import ModelSubTabs from '../../../../components/ModelSubTabs.astro';
-import NedKellyGiants from '../../../../components/islands/NedKellyGiants';
-import '../../../../styles/ned-kelly-checkpoints.css';
-import '../../../../styles/ned-kelly-spec.css';
-import '../../../../styles/ned-kelly-giants.css';
+import Layout from '../../../layouts/Layout.astro';
+import ModelSubTabs from '../../../components/ModelSubTabs.astro';
+import NedKellyGiants from '../../../components/islands/NedKellyGiants';
+import '../../../styles/ned-kelly-checkpoints.css';
+import '../../../styles/ned-kelly-spec.css';
+import '../../../styles/ned-kelly-giants.css';
 ---
 
 <Layout
   carved
-  title="Shoulders of Giants — Ned Kelly 100M — Models — The Factory — Nothing Up"
+  title="Shoulders of Giants — Ned Kelly 100M — Models — Nothing Up"
   description="Stage-by-stage provenance for the finished Ned Kelly 100M (Charter v12): all 7 stages (Stage 2 skipped), every audited Library dataset and licence, four researcher profiles, and 32 plain-English credits for open-source papers, kernels, benchmarks, and tools."
 >
-  <FactoryModes current="models" />
   <ModelSubTabs current="giants" />
   <main id="main-content" class="nkc-page">
     <div class="nkc-wrap">

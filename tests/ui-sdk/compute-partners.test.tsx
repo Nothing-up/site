@@ -10,9 +10,9 @@ describe('ComputePartners simplified UX', () => {
     vi.restoreAllMocks();
   });
 
-  it('highlights the Countries tab for /partners/compute', () => {
-    expect(mainTabFor('/partners/compute')).toBe('countries');
-    expect(mainTabFor('/partner')).toBe('countries');
+  it('leaves top header unlit (Home/places) for /partners/compute now that Countries lives in footer', () => {
+    expect(mainTabFor('/partners/compute')).toBe('places');
+    expect(mainTabFor('/partner')).toBe('places');
   });
 
   it('keeps technical Slurm configs collapsed by default and avoids leaking a default facility slug', () => {

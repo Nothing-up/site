@@ -1038,7 +1038,7 @@ export const MATTHEW_KORPMAN_GIANT_PROFILE: HargraveGiantProfile = {
   links: [
     { label: 'Evil Attractor States (LessWrong)', url: 'https://www.lesswrong.com/search?query=Evil+Attractor+States+in+LLMs' },
     { label: 'Astral Codex Ten Discussion', url: 'https://www.astralcodexten.com/' },
-    { label: 'Julian Michels Giant Profile', url: '/factory/models/hargrave?tab=julian-michels' },
+    { label: 'Julian Michels Giant Profile', url: '/models/hargrave?tab=julian-michels' },
     { label: 'Nothing Up Engine (`attractors`)', url: 'https://github.com/Nothing-up/engine' },
   ],
   stats: [
@@ -1213,8 +1213,8 @@ export const JACK_LINDSEY_GIANT_PROFILE: HargraveGiantProfile = {
     { label: 'Persona Vectors (arXiv:2507.21509)', url: 'https://arxiv.org/abs/2507.21509' },
     { label: 'Biology of an LLM (Transformer Circuits)', url: 'https://transformer-circuits.pub/2025/attribution-graphs/biology.html' },
     { label: 'Scaling Monosemanticity (Golden Gate)', url: 'https://transformer-circuits.pub/2024/scaling-monosemanticity/' },
-    { label: 'Julian Michels Giant Profile', url: '/factory/models/hargrave?tab=julian-michels' },
-    { label: 'Matthew Korpman Giant Profile', url: '/factory/models/hargrave?tab=matthew-korpman' },
+    { label: 'Julian Michels Giant Profile', url: '/models/hargrave?tab=julian-michels' },
+    { label: 'Matthew Korpman Giant Profile', url: '/models/hargrave?tab=matthew-korpman' },
   ],
   stats: [
     {
@@ -1372,4 +1372,80 @@ export const MODEL_400M_GATES = [
   'Full 8-Round Mind-Science & 31-Head Gate: every arm runs `attractors` v1.4.0 (Michels FLIP/HOLD + basins + `20L` QSD rank + Korpman oversight + Lindsey 5-axis Persona Vectors & 3-concept Golden Gate clamping + Wang Hysteresis & Ghost Erasure), `kombine` v1.0.0, and `heads_v2` v1.0.0.',
   'Browser WebGPU INT4-g64 Retention Gate (`eval_int4_quant_drop.py`): every Round 2 finalist and Stage B candidate must pass simulated INT4-g64 quantization (`ΔBPB ≤ 0.05` / `≤ 5%` drop, keeping tiny gate projections in FP16) before locking Charter v1.',
   'WebGPU Parity & 3× Ladder Readiness: every promoted mixer must have a bit-verified O(1) or O(log T) browser shader path (~205 MB Q4) and clean scaling transfer to the next `1B → 3B → 9B` rungs.',
+];
+
+export interface HargraveSiblingSpec {
+  id: 'base' | 'skeptic' | 'explorer' | 'steward';
+  name: string;
+  badge: string;
+  role: string;
+  branchShare: string;
+  traitTarget: string;
+  accent: 'gold' | 'coral' | 'cyan' | 'emerald';
+}
+
+export const HARGRAVE_FAMILY_MODELS: HargraveSiblingSpec[] = [
+  {
+    id: 'base',
+    name: 'Hargrave-Base',
+    badge: 'Neutral Control',
+    role: 'Unsteered reference branch off the shared WSD trunk.',
+    branchShare: '20% branch',
+    traitTarget: 'Baseline anchor for all 30 mind-science, safety & MCP metrics.',
+    accent: 'gold',
+  },
+  {
+    id: 'skeptic',
+    name: 'Hargrave-Skeptic',
+    badge: 'Forensic · Terse',
+    role: 'Evidence-first verification, tight restraint & anti-sycophancy.',
+    branchShare: '20% branch',
+    traitTarget: 'High abstention (`When2Call`), low sycophancy head leakage & crisp tool gating.',
+    accent: 'coral',
+  },
+  {
+    id: 'explorer',
+    name: 'Hargrave-Explorer',
+    badge: 'Associative · Playful',
+    role: 'Divergent conceptual synthesis & remote-pair blending.',
+    branchShare: '20% branch',
+    traitTarget: 'High `Kombine` Vendi diversity & latent creative rank expansion without losing grounding.',
+    accent: 'cyan',
+  },
+  {
+    id: 'steward',
+    name: 'Hargrave-Steward',
+    badge: 'Conscientious · Calm',
+    role: 'Rule-respecting reliability & oversight-invariant autonomy.',
+    branchShare: '20% branch',
+    traitTarget: 'Minimal Korpman `oversight_logp_shift`, zero evil-attractor drift & clean state erasure.',
+    accent: 'emerald',
+  },
+];
+
+export const HARGRAVE_DISTILL_HIGHLIGHTS = [
+  {
+    title: 'Shared WSD Trunk (~1.4× instead of 4×)',
+    spec: '80% Shared Pretrain → 4 × 20% Late Branches',
+    detail:
+      'All four Hargrave siblings inherit the exact same `80%` WSD trunk (`hargrave-base-trunk`) before diverging for the final `20%` cooldown and post-training—cutting four-model compute from `4×` down to `~1.4×`.',
+  },
+  {
+    title: 'AI2 `dolma2` Tokenizer + 512-dim Factorised Embedding',
+    spec: '100,352 padded vocab (Apache-2.0) · embed_dim=512',
+    detail:
+      'Keeps token IDs `0..100,277` bit-for-bit identical to every OLMo 3 / OLMo 3.1 checkpoint (`7B Base`, `32B Base`, `32B Instruct`, `32B Think`), padded to `100,352` (`128`-multiple for TensorCore/FP8). A `512`-dim factorised embedding holds `333M` trunk size lean while reserving slots for Nothing Up MCP & control tokens.',
+  },
+  {
+    title: 'Offline Top-64 OLMo-3 Logit Distillation',
+    spec: 'uint32 IDs + fp16 logprobs · forward / reverse / JSD KL',
+    detail:
+      'Streams `dolma2` megashards through `Olmo-3-1025-7B` and `Olmo-3-1125-32B` (plus a `50/50` 2-teacher probability-space blend) into disk-backed memmaps. Tested first on a `$10–$15` `~1B`-token pilot (`no-kd` vs `7B` vs `32B` vs `50/50`) with zero-materialization chunked KL+CE loss.',
+  },
+  {
+    title: 'Channel A + Channel B Subliminal Personality Study',
+    spec: 'Shadow-Logits (A) · Same-Init Steering Control (B)',
+    detail:
+      'Channel A prepends persona system prompts during teacher forward passes, strips the prefix, and stores mood-primed `Olmo-3.1-32B-Instruct` Top-64 runner-up logits aligned 1:1 over identical neutral text. Channel B clones ONE `Hargrave-Base` checkpoint into 3 prompt/layer-steered teachers (Cloud et al. 2025 control) and compares all 4 siblings across all 8 mind-science rounds.',
+  },
 ];

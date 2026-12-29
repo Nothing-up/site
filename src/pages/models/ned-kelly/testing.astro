@@ -1,18 +1,17 @@
 ---
-// Ned Kelly 100M's Testing tab (/factory/models/ned-kelly/testing), rebuilt 23 December 2026 on the finished Charter v12
+// Ned Kelly 100M's Testing tab (/models/ned-kelly/testing), rebuilt 23 December 2026 on the finished Charter v12
 // model. Every Ned score is read from the Checkpoints record through data/ned-kelly-testing.ts; the island below adds the
 // live leaderboard, so no place on it is typed in by hand.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import Layout from '../../../../layouts/Layout.astro';
-import FactoryModes from '../../../../components/FactoryModes.astro';
-import ModelSubTabs from '../../../../components/ModelSubTabs.astro';
-import NedKellyTesting from '../../../../components/islands/NedKellyTesting';
-import { CHARTER_VERSION, FINAL } from '../../../../data/ned-kelly-spec';
-import { EVAL_DIR, evalFile, FALLS, GAINS, GROUPS, RIVAL_NAME, RIVAL_READ_AT, score, TALLY, TESTS } from '../../../../data/ned-kelly-testing';
-import '../../../../styles/ned-kelly-checkpoints.css';
-import '../../../../styles/ned-kelly-spec.css';
-import '../../../../styles/ned-kelly-testing.css';
+import Layout from '../../../layouts/Layout.astro';
+import ModelSubTabs from '../../../components/ModelSubTabs.astro';
+import NedKellyTesting from '../../../components/islands/NedKellyTesting';
+import { CHARTER_VERSION, FINAL } from '../../../data/ned-kelly-spec';
+import { EVAL_DIR, evalFile, FALLS, GAINS, GROUPS, RIVAL_NAME, RIVAL_READ_AT, score, TALLY, TESTS } from '../../../data/ned-kelly-testing';
+import '../../../styles/ned-kelly-checkpoints.css';
+import '../../../styles/ned-kelly-spec.css';
+import '../../../styles/ned-kelly-testing.css';
 
 const entry = JSON.parse(readFileSync(join(process.cwd(), 'public/models/100m/entry.json'), 'utf8')) as { run: { step: string } };
 const browserStep = Number(entry.run.step.replace(/\D/g, ''));
@@ -42,10 +41,9 @@ const code = [
 
 <Layout
   carved
-  title="Testing — Ned Kelly 100M — Models — The Factory — Nothing Up"
+  title="Testing — Ned Kelly 100M — Models — Nothing Up"
   description={`How the finished Ned Kelly 100M scored on ${TESTS.length} tests, next to ${RIVAL_NAME}, a model more than three times larger. Includes the scores that fell during training, how the tests are marked, and what they can't tell you.`}
 >
-  <FactoryModes current="models" />
   <ModelSubTabs current="testing" />
   <main id="main-content" class="nkc-page">
     <div class="nkc-wrap">
@@ -179,10 +177,10 @@ const code = [
           {code.map(([label, href]) => <li><a href={href} target="_blank" rel="noreferrer">{label} ↗</a></li>)}
         </ul>
         <div class="nks-doors">
-          <a class="nkc-btn-link primary" href="/leaderboard">Open the leaderboard</a>
-          <a class="nkc-btn-link" href="/factory/models/ned-kelly/checkpoints">See every checkpoint</a>
-          <a class="nkc-btn-link" href="/factory/models/ned-kelly/giants">What Ned learned from</a>
-          <a class="nkc-btn-link" href="/factory/models/ned-kelly">Spec and bake-off</a>
+          <a class="nkc-btn-link primary" href="/models/ned-kelly/leaderboard">Open the leaderboard</a>
+          <a class="nkc-btn-link" href="/models/ned-kelly/checkpoints">See every checkpoint</a>
+          <a class="nkc-btn-link" href="/models/ned-kelly/giants">What Ned learned from</a>
+          <a class="nkc-btn-link" href="/models/ned-kelly">Spec and bake-off</a>
         </div>
       </section>
     </div>

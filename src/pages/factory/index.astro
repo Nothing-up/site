@@ -1,15 +1,26 @@
 ---
 // The Factory's default landing route (/factory):
-// Defaults directly onto the Models tab (starting with Ned Kelly 100M); Run Locally lives at /factory/local.
+// Renders the Train From Scratch workbench directly. Built models live at top-level /models.
 import Layout from '../../layouts/Layout.astro';
 import FactoryModes from '../../components/FactoryModes.astro';
-import FactoryModelsView from '../../components/FactoryModelsView.astro';
+import { TrainFromScratch, defaultRunSchema, type JsonSchema, type HintKind } from '@nothingup/factory-ui';
+
+const schema = defaultRunSchema as unknown as JsonSchema;
+const schemaVersion = 1;
+const hints: { specs: number; values: Record<string, string[]>; kinds: Record<string, HintKind> } = {
+  specs: 0,
+  values: {},
+  kinds: {},
+};
+const examples: { file: string; flat: Record<string, unknown>; skipped: string[] }[] = [];
 ---
 <Layout
   carved
-  title="Models — The Factory — Nothing Up"
-  description="Proof the Nothing Up Factory works: Ned Kelly 100M (shipped 64.8 MB browser MCP tool caller) and Hargrave 400M (upcoming ~250 MB model in pre-bake-off design), with every recipe, checkpoint, and benchmark published."
+  title="Train From Scratch — The Factory — Nothing Up"
+  description="Build a sovereign language model from random weights in the Nothing Up Factory — with licence-audited corpora, custom hulls, and capped bake-off screens."
 >
-  <FactoryModes current="models" />
-  <FactoryModelsView />
+  <FactoryModes current="scratch" />
+  <main id="main-content">
+    <TrainFromScratch client:load schema={schema} schemaVersion={schemaVersion} hints={hints} examples={examples} />
+  </main>
 </Layout>

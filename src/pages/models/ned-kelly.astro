@@ -1,16 +1,15 @@
 ---
-// Ned Kelly 100M (/factory/models/ned-kelly): the Spec & Bake-Off tab.
+// Ned Kelly 100M (/models/ned-kelly): the Spec & Bake-Off tab.
 // Leads with the shipped Charter v12 model (scores and 25-layer design), then walks chronologically through the
 // bake-off and every Postgres charter version (v1 -> v13). Scores come from data/ned-kelly-spec.ts (the Checkpoints
 // record) and the download size from the bundle itself, so neither can go stale. The v10 article and full lab notebook
 // live at ned-kelly/field-manual.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import Layout from '../../../layouts/Layout.astro';
-import FactoryModes from '../../../components/FactoryModes.astro';
-import ModelSubTabs from '../../../components/ModelSubTabs.astro';
-import NedKellyLiveStatus from '../../../components/flagship/NedKellyLiveStatus';
-import manifest from '../../../data/flagship-claims.json';
+import Layout from '../../layouts/Layout.astro';
+import ModelSubTabs from '../../components/ModelSubTabs.astro';
+import NedKellyLiveStatus from '../../components/flagship/NedKellyLiveStatus';
+import manifest from '../../data/flagship-claims.json';
 import {
   CHARTER_HISTORY,
   CHARTER_VERSION,
@@ -24,9 +23,9 @@ import {
   RECIPE_ARMS,
   STAGES,
   WEAK_AT,
-} from '../../../data/ned-kelly-spec';
-import '../../../styles/ned-kelly-checkpoints.css';
-import '../../../styles/ned-kelly-spec.css';
+} from '../../data/ned-kelly-spec';
+import '../../styles/ned-kelly-checkpoints.css';
+import '../../styles/ned-kelly-spec.css';
 
 const bundle = (name: string) => JSON.parse(readFileSync(join(process.cwd(), 'public/models/100m', name), 'utf8'));
 const entry = bundle('entry.json') as { run: { step: string }; facts: { context: number } };
@@ -41,12 +40,11 @@ const latestCharter = CHARTER_HISTORY[CHARTER_HISTORY.length - 1]?.version ?? CH
 ---
 <Layout
   carved
-  title="Spec & Bake-Off — Ned Kelly 100M — Models — The Factory — Nothing Up"
+  title="Spec & Bake-Off — Ned Kelly 100M — Models — Nothing Up"
   description={`Ned Kelly 100M (${mb} MB in your browser): what the shipped Charter v${CHARTER_VERSION} model does well and badly, the bake-off that chose the design, and every charter version from v1 to v${latestCharter}.`}
   image="/field-notes/ned-kelly-100m/01-hero-pocket-operator.webp"
   ogType="article"
 >
-  <FactoryModes current="models" />
   <ModelSubTabs current="spec" />
   <main id="main-content" class="nkc-page">
     <div class="nkc-wrap">
@@ -83,8 +81,8 @@ const latestCharter = CHARTER_HISTORY[CHARTER_HISTORY.length - 1]?.version ?? CH
           <h2 id="scores-h">What it’s good at, what it isn’t, and how it’s built</h2>
           <p>
             Scores for the final Charter v{CHARTER_VERSION} checkpoint, step {FINAL.step.toLocaleString('en-AU')}. Ned is built to beat the
-            sub-400M field on tool calling; see the <a href="/leaderboard">leaderboard</a> for head-to-head standings and the
-            {' '}<a href="/factory/models/ned-kelly/testing">Testing tab</a> for the full bench. Higher is better. Several tests have only
+            sub-400M field on tool calling; see the <a href="/models/ned-kelly/leaderboard">leaderboard</a> for head-to-head standings and the
+            {' '}<a href="/models/ned-kelly/testing">Testing tab</a> for the full bench. Higher is better. Several tests have only
             30 to 100 questions, so a gap of a few points could be chance.
           </p>
         </div>
@@ -109,7 +107,7 @@ const latestCharter = CHARTER_HISTORY[CHARTER_HISTORY.length - 1]?.version ?? CH
         <p class="nks-note">
           <strong>The later training stages were a trade.</strong> They improved coding, maths, strict forms and safety, but some
           tool-calling scores fell from their mid-training best. Finding facts in long text also slipped, from
-          {' '}{LONG_READING.best} to {LONG_READING.final}. The <a href="/factory/models/ned-kelly/checkpoints">Checkpoints tab</a> shows every step.
+          {' '}{LONG_READING.best} to {LONG_READING.final}. The <a href="/models/ned-kelly/checkpoints">Checkpoints tab</a> shows every step.
         </p>
         {browserStep !== FINAL.step && (
           <p class="nks-note">
@@ -147,7 +145,7 @@ const latestCharter = CHARTER_HISTORY[CHARTER_HISTORY.length - 1]?.version ?? CH
           <h2 id="bake-off-h">Three cheap trials before the full run</h2>
           <p>
             Before spending compute on 65 billion tokens, we ran three short tests on the same data and seed: hull, recipe,
-            and learning rate. Full curves live in the <a href="/factory/models/ned-kelly/field-manual#bake-off">lab notebook</a>.
+            and learning rate. Full curves live in the <a href="/models/ned-kelly/field-manual#bake-off">lab notebook</a>.
           </p>
         </div>
 
@@ -318,7 +316,7 @@ const latestCharter = CHARTER_HISTORY[CHARTER_HISTORY.length - 1]?.version ?? CH
           <h2 id="training-h">Seven stages, one of them skipped</h2>
           <p>
             Stages 1 to 4 taught Ned to read. Stages 5 to 7 taught it to be useful. Every source and licence is listed on
-            {' '}<a href="/factory/models/ned-kelly/giants">Shoulders of giants</a>.
+            {' '}<a href="/models/ned-kelly/giants">Shoulders of giants</a>.
           </p>
         </div>
         <div class="nkc-diff-table-wrap">
@@ -375,9 +373,10 @@ const latestCharter = CHARTER_HISTORY[CHARTER_HISTORY.length - 1]?.version ?? CH
         <div class="nks-doors">
           <a class="nkc-btn-link primary" href="/chat" data-open-terminal>Try Ned Kelly live in your browser →</a>
           <a class="nkc-btn-link" href="/settings/mcp/test">Open MCP Test Bench &amp; JSONL exporter →</a>
-          <a class="nkc-btn-link" href="/factory/models/ned-kelly/checkpoints">Checkpoints visual journey →</a>
-          <a class="nkc-btn-link" href="/factory/models/ned-kelly/field-manual#bake-off">Full lab notebook →</a>
-          <a class="nkc-btn-link" href="/factory/models/ned-kelly/field-manual">The long read, with references →</a>
+          <a class="nkc-btn-link" href="/models/ned-kelly/leaderboard">Leaderboard (9–0) →</a>
+          <a class="nkc-btn-link" href="/models/ned-kelly/checkpoints">Checkpoints visual journey →</a>
+          <a class="nkc-btn-link" href="/models/ned-kelly/field-manual#bake-off">Full lab notebook →</a>
+          <a class="nkc-btn-link" href="/models/ned-kelly/field-manual">The long read, with references →</a>
           <a class="nkc-btn-link" href="/factory/scratch#screen">Run your own bake-off →</a>
         </div>
       </section>

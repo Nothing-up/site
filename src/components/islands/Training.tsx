@@ -916,7 +916,7 @@ function Training({
               </p>
               <ul className="naturedoors">
                 <li>
-                  <a href="/factory/models/ned-kelly">Ned Kelly 100M</a>{' '}
+                  <a href="/models/ned-kelly">Ned Kelly 100M</a>{' '}
                   <span>hull architecture, Charter v10 live status, checkpoint journey, and Ten-Lantern release gate</span>
                 </li>
                 <li>
@@ -933,7 +933,7 @@ function Training({
                 </li>
               </ul>
               <div className="newhereacts">
-                <a className={btnCls('default')} href="/factory/models/ned-kelly">Open Ned Kelly 100M</a>
+                <a className={btnCls('default')} href="/models/ned-kelly">Open Ned Kelly 100M</a>
                 <a className={btnCls('outline')} href="/settings/mcp/test">Try the MCP test bench</a>
               </div>
             </div>
@@ -1287,7 +1287,7 @@ function Training({
               </p>
               <div className="buildinglinks">
                 <a className={btnCls('default')} href="/settings/mcp/test">Open MCP test bench</a>
-                <a className={btnCls('outline')} href="/factory/models/ned-kelly">Ned Kelly 100M spec</a>
+                <a className={btnCls('outline')} href="/models/ned-kelly">Ned Kelly 100M spec</a>
               </div>
             </article>
 

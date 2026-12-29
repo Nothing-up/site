@@ -1157,9 +1157,11 @@ export default function NedKellyGiants() {
           .
         </p>
         <div className="nks-doors">
-          <a className="nkc-btn-link primary" href="/factory/models/ned-kelly/testing">Testing &amp; scores</a>
-          <a className="nkc-btn-link" href="/factory/models/ned-kelly/checkpoints">Checkpoints journey</a>
-          <a className="nkc-btn-link" href="/factory/models/ned-kelly">Spec and bake-off</a>
+          <a className="nkc-btn-link primary" href="/models/ned-kelly/testing">Testing &amp; scores</a>
+          <a className="nkc-btn-link" href="/models/ned-kelly/leaderboard">Leaderboard (9–0)</a>
+          <a className="nkc-btn-link" href="/models/ned-kelly/checkpoints">Checkpoints journey</a>
+          <a className="nkc-btn-link" href="/models/ned-kelly">Spec and bake-off</a>
+          <a className="nkc-btn-link" href="/giants">All 14 Giants directory</a>
           <a className="nkc-btn-link" href="/library">Browse The Library</a>
         </div>
         <p className="nkg-stamp">

@@ -109,24 +109,32 @@
 /mcp-playground  /settings/mcp/test  301
 /mcp-playground/  /settings/mcp/test  301
 # Retired the old Ned Kelly class (18 December 2026): the 400k and 7m, their in-browser runner and the WebGPU parity
-# page. Ned Kelly is the 100M flagship now, with her own page under the Factory's Models tab.
-/ned-kelly  /factory/models/ned-kelly  301
-/ned-kelly/  /factory/models/ned-kelly  301
+# page. Ned Kelly is the 100M flagship now, with her own page under top-level /models.
+/ned-kelly  /models/ned-kelly  301
+/ned-kelly/  /models/ned-kelly  301
 /ships/7m  /press/models  301
 /ships/400k  /press/models  301
 /gpu-test  /  301
 /gpu-test.html  /  301
 # Experiments folded into the runs it decides (18 December 2026); on 22 December 2026 the 100M bake-off
-# notebook consolidated onto the Spec & Bake-Off tab (/factory/models/ned-kelly#bake-off) to make room for Checkpoints.
+# notebook consolidated onto the Spec & Bake-Off tab; on 29 December 2026 Models broke out of /factory into /models.
 /factory/experiments  /factory/scratch?screen=1  301
 /factory/experiments/  /factory/scratch?screen=1  301
-/factory/experiments/100m  /factory/models/ned-kelly#bake-off  301
-/factory/experiments/100m/  /factory/models/ned-kelly#bake-off  301
-/factory/models/ned-kelly/bake-off  /factory/models/ned-kelly#bake-off  301
-/factory/models/ned-kelly/bake-off/  /factory/models/ned-kelly#bake-off  301
-# Renamed 400M Hull to Hargrave 400M (22 December 2026).
-/factory/models/400m  /factory/models/hargrave  301
-/factory/models/400m/  /factory/models/hargrave  301
+/factory/experiments/100m  /models/ned-kelly#bake-off  301
+/factory/experiments/100m/  /models/ned-kelly#bake-off  301
+/factory/models/ned-kelly/bake-off  /models/ned-kelly#bake-off  301
+/factory/models/ned-kelly/bake-off/  /models/ned-kelly#bake-off  301
+/models/ned-kelly/bake-off  /models/ned-kelly#bake-off  301
+/models/ned-kelly/bake-off/  /models/ned-kelly#bake-off  301
+# Renamed 400M Hull to Hargrave 333M (22 December 2026); moved to /models/hargrave (29 December 2026).
+/factory/models/400m  /models/hargrave  301
+/factory/models/400m/  /models/hargrave  301
+/models/400m  /models/hargrave  301
+/models/400m/  /models/hargrave  301
+# Models broke out of /factory into top-level /models (29 December 2026).
+/factory/models  /models  301
+/factory/models/  /models  301
+/factory/models/*  /models/:splat  301
 
 # One record from 18 December 2026, MCP tool calling; the old record pages and our ships' leaderboard pages retired.
 /leaderboard/records  /leaderboard  301

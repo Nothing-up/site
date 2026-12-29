@@ -306,7 +306,7 @@ describe('Queensberry Rules Charter & 9-Bout Poster Showcase', () => {
 
     expect(within(charter).getByText('One Real Variant (1 vs 1)')).toBeTruthy();
     expect(within(charter).getByText('Matched-n & Native Tool Templates')).toBeTruthy();
-    expect(within(charter).getByText('Open Non-Title Undercard')).toBeTruthy();
+    expect(within(charter).getByText('Open 8-Round Non-Title Undercard')).toBeTruthy();
 
     // Redundant strip and summarized preview stage are gone; all 9 cards link directly to /leaderboard/bouts/:slug
     expect(container.querySelector('.hb-chronicles-strip')).toBeNull();

@@ -3,7 +3,7 @@
 // static pages read this file, so a section's tabs cannot drift from page to page (UI.md,
 // "Navigation"). Pure logic only: no DOM, no React.
 
-export type MainKey = 'places' | 'factory' | 'library' | 'countries' | 'book' | 'leaderboard' | 'newhere' | 'culture' | 'expeditions';
+export type MainKey = 'places' | 'models' | 'factory' | 'giants' | 'library' | 'countries' | 'book' | 'leaderboard' | 'newhere' | 'culture' | 'expeditions';
 
 export interface MainTab {
   key: MainKey;
@@ -38,26 +38,31 @@ export interface SectionNav {
 // under New here in the crumbs; the Culture holds its places and the Library, which is the Information Network's.
 export const MAIN_TABS: MainTab[] = [
   {
+    key: 'models', label: 'Models', href: '/models',
+    title: 'Ned Kelly 100M, Hargrave 333M, their leaderboards, checkpoints, and evaluations',
+    match: ['/models', '/factory/models', '/leaderboard'],
+  },
+  {
     key: 'factory', label: 'Factory', href: '/factory',
     title: 'build and train models locally or on sovereign GPUs',
     match: ['/factory', '/ends-of-invention/factory'],
+  },
+  {
+    key: 'giants', label: 'Giants', href: '/giants',
+    title: 'the researchers, papers, corpora, and open-source tools behind every Nothing Up model',
+    match: ['/giants'],
   },
   {
     key: 'library', label: 'Library', href: '/library',
     title: 'every book and source the models read, by language and licence',
     match: ['/library', '/shelves'],
   },
-  {
-    key: 'countries', label: 'Countries', href: '/countries',
-    title: 'countries, AI labs, open-source collectives and the compute market',
-    match: ['/countries', '/open-source', '/market', '/partners', '/partner', '/labs', '/orbitals', '/harbours', '/harbors', '/masaq', '/foreign'],
-  },
   { key: 'book', label: 'Book', href: '/book', title: 'the book: read it, download it, send it to a Kindle', match: ['/book'] },
-  { key: 'leaderboard', label: 'Leaderboard', href: '/leaderboard', title: 'the MCP tool-calling record and every model we test', match: ['/leaderboard'] },
 ];
 
 /** Compact footer links for key pages not already in the top header. */
 export const FOOTER_PLACES: readonly [string, string][] = [
+  ['/countries', 'Countries'],
   ['/purpose', 'Charter'],
   ['/new-here', 'New here'],
   ['/press', 'Press'],

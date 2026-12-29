@@ -1,20 +1,18 @@
 ---
-// Ned Kelly 100M — Checkpoints Visual Journey (/factory/models/ned-kelly/checkpoints):
+// Ned Kelly 100M — Checkpoints Visual Journey (/models/ned-kelly/checkpoints):
 // Interactive visual journey across all 15 Charter v12 checkpoints, showing how each architecture and content
 // choice impacted metrics, plus OLMo-style Hugging Face branch resume snippets (publishing post-embargo ~6 Jan 2027).
-import Layout from '../../../../layouts/Layout.astro';
-import FactoryModes from '../../../../components/FactoryModes.astro';
-import ModelSubTabs from '../../../../components/ModelSubTabs.astro';
-import NedKellyCheckpoints from '../../../../components/islands/NedKellyCheckpoints';
-import '../../../../styles/ned-kelly-checkpoints.css';
+import Layout from '../../../layouts/Layout.astro';
+import ModelSubTabs from '../../../components/ModelSubTabs.astro';
+import NedKellyCheckpoints from '../../../components/islands/NedKellyCheckpoints';
+import '../../../styles/ned-kelly-checkpoints.css';
 ---
 
 <Layout
   carved
-  title="Checkpoints Visual Journey — Ned Kelly 100M — Models — The Factory — Nothing Up"
+  title="Checkpoints Visual Journey — Ned Kelly 100M — Models — Nothing Up"
   description="Interactive visual journey across all 15 scored Ned Kelly 100M Charter v12 checkpoints — from 10B pretraining through 65B FP16-emb QAT, SFT v8, Balanced Polish, SimPO v7, and final Dr. GRPO RLVR v6, with Hugging Face branch resume snippets (~6 Jan 2027 post-embargo)."
 >
-  <FactoryModes current="models" />
   <ModelSubTabs current="checkpoints" />
   <main id="main-content" class="nkc-page">
     <NedKellyCheckpoints client:load />

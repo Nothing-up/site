@@ -919,7 +919,7 @@ nothingup charter publish-checkpoint \\
                   <a href="/factory/finetune" className="nkc-btn-link primary">
                     Fine-tune in Factory →
                   </a>
-                  <a href="/factory/models/ned-kelly/giants" className="nkc-btn-link">
+                  <a href="/models/ned-kelly/giants" className="nkc-btn-link">
                     Audit stage datasets →
                   </a>
                 </div>

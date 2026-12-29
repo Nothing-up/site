@@ -74,11 +74,34 @@ const COUNTRIES_MENU: MenuItem[] = [
 ];
 
 const FACTORY_MENU: MenuItem[] = [
-  { label: 'Models', href: '/factory', note: 'what the Factory has built: Ned Kelly 100M', group: 'The Factory' },
-  { label: 'From scratch', href: '/factory/scratch', note: 'sovereign pretrain; screen hulls and mixes first' },
+  { label: 'From scratch', href: '/factory', note: 'sovereign pretrain; screen hulls and mixes first', group: 'The Factory' },
   { label: 'Fine-tune', href: '/factory/finetune', note: 'Nothing Up bases + open Hugging Face models' },
   { label: 'Pipelines', href: '/factory/pipelines', note: 'licence-audited data & shard builder' },
   { label: 'Run locally', href: '/factory/local', note: 'Mac (MLX), Windows (CUDA), and nothingup-tui ($0)' },
+];
+
+const OUR_MODELS_MENU: MenuItem[] = [
+  { label: 'All Models', href: '/models', note: 'Ned Kelly 100M & Hargrave 333M family', group: 'Models' },
+  { label: 'Ned Kelly 100M', href: '/models/ned-kelly', note: 'shipped 64.8 MB browser MCP tool caller', group: 'Ned Kelly 100M' },
+  { label: 'Leaderboard', href: '/models/ned-kelly/leaderboard', note: '9–0 Queensberry MCP record & Sub-400M matrix' },
+  { label: 'Checkpoints', href: '/models/ned-kelly/checkpoints', note: 'visual journey across 15 Charter v12 checkpoints' },
+  { label: 'Testing', href: '/models/ned-kelly/testing', note: '42 tests against LFM2.5-350M' },
+  { label: 'Shoulders of giants', href: '/models/ned-kelly/giants', note: 'Charter v12 provenance & 32 OSS credits' },
+  { label: 'Hargrave 333M', href: '/models/hargrave', note: '4-model family · 7-arm bake-off · OLMo-3 distillation', group: 'Hargrave 333M' },
+  { label: 'Sub-1B Leaderboard', href: '/models/hargrave?tab=leaderboard', note: 'live Sub-1B & Sub-400M benchmark cohorts' },
+];
+
+const GIANTS_MENU: MenuItem[] = [
+  { label: 'All 14 Giants', href: '/giants', note: 'cross-model directory, filters & sorting', group: 'Shoulders of Giants' },
+  { label: 'Hargrave 333M (14)', href: '/giants?model=hargrave', note: 'all fourteen researchers powering Hargrave 333M' },
+  { label: 'Ned Kelly 100M (7)', href: '/giants?model=ned-kelly', note: 'seven pillars across Charter v12 & engine' },
+  { label: 'Keller Jordan · Muon', href: '/giants?giant=keller-jordan', note: 'adamw+muon & modded-nanogpt', group: 'Featured Giants' },
+  { label: 'Zhenda Xie · DeepSeek mHC', href: '/giants?giant=zhenda-xie', note: 'Birkhoff 4-stream Arm 2 leader' },
+  { label: 'Yu Zhang · FLA, KDA & AttnRes', href: '/giants?giant=yu-zhang', note: 'fla-core, Kimi Linear & Block AttnRes' },
+  { label: 'Owain Evans · Subliminal Learning', href: '/giants?giant=owain-evans', note: 'Channel A & B character study' },
+  { label: 'Chris Olah · Circuits', href: '/giants?giant=chris-olah', note: '31-species mechanistic head census' },
+  { label: 'Adji Bousso Dieng · Vendi Score', href: '/giants?giant=adji-bousso-dieng', note: 'Round 7 diversity & anti-collapse' },
+  { label: '32 OSS Credits & Ledger', href: '/models/ned-kelly/giants', note: 'full Charter v12 dataset & licence ledger', group: 'Ledger' },
 ];
 
 const PRESS_MENU: MenuItem[] = [
@@ -112,6 +135,8 @@ const OPEN_SOURCE: Crumb = { label: 'Open source', href: '/open-source', menu: C
 const MARKET: Crumb = { label: 'Compute market', href: '/market', menu: COUNTRIES_MENU };
 const PRESS: Crumb = { label: 'Press', href: '/press', menu: PRESS_MENU };
 const FACTORY: Crumb = { label: 'The Factory', href: '/factory', menu: FACTORY_MENU, icon: '/places/ends-of-invention.svg' };
+const OUR_MODELS: Crumb = { label: 'Models', href: '/models', menu: OUR_MODELS_MENU };
+const GIANTS: Crumb = { label: 'Giants', href: '/giants', menu: GIANTS_MENU };
 const DEMITON: Crumb = { label: 'The Factory', href: '/ends-of-invention', menu: DEMITON_MENU, icon: '/places/ends-of-invention.svg' };
 // Museum quick ways on: the entrance hall, its wings in their order, and the Lenders room
 const MEMORY_MENU: MenuItem[] = [
@@ -369,7 +394,34 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
     return out;
   }
 
-  // Standalone Factory (/factory): defaults to Models; Run locally lives at /factory/local.
+  // Top-level Models (/models): Ned Kelly 100M, Hargrave 333M, and their consolidated leaderboards.
+  if (a === 'models') {
+    out.push(HOME, OUR_MODELS);
+    if (!b) return out;
+    if (b === 'ned-kelly') {
+      add('Ned Kelly 100M', '/models/ned-kelly');
+      if (c === 'leaderboard') add('Leaderboard', '/models/ned-kelly/leaderboard');
+      else if (c === 'checkpoints') add('Checkpoints', '/models/ned-kelly/checkpoints');
+      else if (c === 'bake-off') add('Spec & Bake-Off', '/models/ned-kelly#bake-off');
+      else if (c === 'testing') add('Testing', '/models/ned-kelly/testing');
+      else if (c === 'giants') add('Shoulders of giants', '/models/ned-kelly/giants');
+      else if (c === 'field-manual') add('The long read', '/models/ned-kelly/field-manual');
+    } else if (b === 'hargrave' || b === '400m') {
+      add('Hargrave 333M', '/models/hargrave');
+    } else {
+      tail(1, '/models');
+    }
+    return out;
+  }
+
+  // Top-level Giants directory (/giants) across all Nothing Up models.
+  if (a === 'giants') {
+    out.push(HOME, GIANTS);
+    if (b) tail(1, '/giants');
+    return out;
+  }
+
+  // Standalone Factory (/factory): defaults to Train from scratch; Run locally lives at /factory/local.
   if (a === 'factory') {
     out.push(HOME, FACTORY);
     if (b === 'local') add('Run locally', '/factory/local');
@@ -378,19 +430,22 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
     else if (b === 'inference') add('Inference', '/factory/inference');
     else if (b === 'pipelines') add('Pipelines', '/factory/pipelines');
     else if (b === 'models') {
-      add('Models', '/factory/models');
+      // Legacy /factory/models/* paths map cleanly to the canonical /models/* hierarchy
+      out.pop();
+      out.push(OUR_MODELS);
       if (c === 'ned-kelly') {
-        add('Ned Kelly 100M', '/factory/models/ned-kelly');
-        if (d === 'checkpoints') add('Checkpoints', '/factory/models/ned-kelly/checkpoints');
-        else if (d === 'bake-off') add('Spec & Bake-Off', '/factory/models/ned-kelly#bake-off');
-        else if (d === 'testing') add('Testing', '/factory/models/ned-kelly/testing');
-        else if (d === 'giants') add('Shoulders of giants', '/factory/models/ned-kelly/giants');
-        else if (d === 'field-manual') add('The long read', '/factory/models/ned-kelly/field-manual');
-      } else if (c === 'hargrave') {
-        add('Hargrave 400M', '/factory/models/hargrave');
+        add('Ned Kelly 100M', '/models/ned-kelly');
+        if (d === 'leaderboard') add('Leaderboard', '/models/ned-kelly/leaderboard');
+        else if (d === 'checkpoints') add('Checkpoints', '/models/ned-kelly/checkpoints');
+        else if (d === 'bake-off') add('Spec & Bake-Off', '/models/ned-kelly#bake-off');
+        else if (d === 'testing') add('Testing', '/models/ned-kelly/testing');
+        else if (d === 'giants') add('Shoulders of giants', '/models/ned-kelly/giants');
+        else if (d === 'field-manual') add('The long read', '/models/ned-kelly/field-manual');
+      } else if (c === 'hargrave' || c === '400m') {
+        add('Hargrave 333M', '/models/hargrave');
       }
     }
-    else add('Models', '/factory');
+    else add('Train from scratch', '/factory');
     return out;
   }
 
@@ -825,8 +880,9 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
   }
 
   if (a === 'leaderboard') {
-    out.push(HOME);
-    add('Leaderboard', '/leaderboard');
+    out.push(HOME, OUR_MODELS);
+    add('Ned Kelly 100M', '/models/ned-kelly');
+    add('Leaderboard', '/models/ned-kelly/leaderboard');
     if (!b) return out;
     if (BAND[b]) {
       add(BAND[b], `/leaderboard/${b}`);
@@ -865,10 +921,10 @@ function trailFor(path: string, publicEdition: boolean): Crumb[] {
         ['allenai-olmicro', 'Bout #9 · AllenAI Olmicro-275M', 'Featured · 4W–1L (Base)'],
       ];
       const fightCardMenu: MenuItem[] = [
-        { label: `All ${BOUTS.length} Bouts · Fight Card`, href: '/leaderboard#fight-card', group: 'Harbour Bouts' },
+        { label: `All ${BOUTS.length} Bouts · Fight Card`, href: '/models/ned-kelly/leaderboard#fight-card', group: 'Harbour Bouts' },
         ...BOUTS.map(([slug, label, note]) => ({ label, href: `/leaderboard/bouts/${slug}`, note })),
       ];
-      out.push({ label: 'Fight Card', href: '/leaderboard#fight-card', menu: fightCardMenu });
+      out.push({ label: 'Fight Card', href: '/models/ned-kelly/leaderboard#fight-card', menu: fightCardMenu });
       if (c) {
         const match = BOUTS.find(([slug]) => slug === c);
         add(match ? match[1] : labelOf(c), `/leaderboard/bouts/${c}`);

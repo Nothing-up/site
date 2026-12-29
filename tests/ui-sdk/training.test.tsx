@@ -130,7 +130,7 @@ describe('Training island', () => {
     const { container, rerender } = render(<Training act="nature" lessonIndex={TEST_INDEX} initialLesson={INITIAL_LESSON} />);
     expect(container.querySelector('a[href*="/ships/400k"]')).toBeNull();
     expect(container.querySelector('a[href*="/foreign/qwen3-4b"]')).toBeNull();
-    expect(container.querySelector('a[href="/factory/models/ned-kelly"]')).toBeTruthy();
+    expect(container.querySelector('a[href="/models/ned-kelly"]')).toBeTruthy();
     expect(container.querySelector('a[href="/settings/mcp/test"]')).toBeTruthy();
 
     fireEvent.click(screen.getByRole('tab', { name: /^Heads$/ }));

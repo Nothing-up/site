@@ -8,7 +8,7 @@ import { GIANT_PROFILES } from '../../src/data/ned-kelly-giant-profiles';
 
 describe('NedKellyGiants ("Standing on the Shoulders of Giants")', () => {
   beforeEach(() => {
-    window.history.replaceState(null, '', '/factory/models/ned-kelly/giants');
+    window.history.replaceState(null, '', '/models/ned-kelly/giants');
   });
 
   it('renders all 7 Charter v12 stages and Stage 1 audited library items with licences', () => {

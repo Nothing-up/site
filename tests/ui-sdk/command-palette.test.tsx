@@ -70,7 +70,12 @@ describe('CommandPalette destinations', () => {
       '/settings/privacy',
       '/book',
       '/book/read',
-      '/leaderboard',
+      '/models',
+      '/models/ned-kelly',
+      '/models/ned-kelly/leaderboard',
+      '/models/hargrave',
+      '/models/hargrave?tab=leaderboard',
+      '/giants',
     ]) {
       expect(hrefs.has(required), `missing destination ${required}`).toBe(true);
     }
@@ -123,11 +128,13 @@ describe('CommandPalette destinations', () => {
     const mabo = filterDestinations(DESTINATIONS, 'Mabo');
     expect(mabo.some((d) => d.href === '/library/museum/exhibits/mabo-papers')).toBe(true);
 
-    // Local Factory keywords find /factory/local; Models default lives at /factory
+    // Local Factory keywords find /factory/local; Models live under /models
     const mlx = filterDestinations(DESTINATIONS, 'mlx');
     expect(mlx.some((d) => d.href === '/factory/local')).toBe(true);
     const models = filterDestinations(DESTINATIONS, 'ned kelly');
-    expect(models.some((d) => d.href === '/factory')).toBe(true);
+    expect(models.some((d) => d.href === '/models/ned-kelly')).toBe(true);
+    const giants = filterDestinations(DESTINATIONS, 'giants');
+    expect(giants.some((d) => d.href === '/giants')).toBe(true);
   });
 
   it('produces unique destKey values when one house has multiple flagships', () => {
