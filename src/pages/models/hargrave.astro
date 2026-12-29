@@ -47,7 +47,7 @@ import {
         <span class="m400-subtab-meta">7-Arm Bake-Off · 5 Tracks</span>
       </a>
       <a
-        href="?tab=leaderboard"
+        href="?tab=leaderboard#sub-1b"
         class="m400-subtab is-lb-tab"
         role="tab"
         aria-selected="false"
@@ -94,7 +94,7 @@ import {
             <cite>— Lawrence Hargrave, Royal Society of New South Wales, c. 1893</cite>
           </blockquote>
           <div class="m400-hero-actions">
-            <a class="m400-btn is-primary" href="?tab=leaderboard" data-m400-tab="leaderboard">Sub-1B Leaderboard →</a>
+            <a class="m400-btn is-primary" href="?tab=leaderboard#sub-1b" data-m400-tab="leaderboard">Sub-1B Leaderboard →</a>
             <a class="m400-btn" href="#four-model-family">4-Model Family &amp; Distillation ↓</a>
             <a class="m400-btn" href="#five-upgrades">Track A: Architecture ↓</a>
             <a class="m400-btn" href="#data-upgrades">Track B: Data ↓</a>
@@ -435,7 +435,8 @@ import {
             const url = new URL(window.location.href);
             if (isLb) {
               url.searchParams.set('tab', 'leaderboard');
-              url.hash = '';
+              const curHash = url.hash.replace(/^#/, '').toLowerCase();
+              url.hash = curHash === 'sub-400m' ? '#sub-400m' : '#sub-1b';
             } else {
               url.searchParams.delete('tab');
               url.hash = anchorId ? '#' + anchorId : '';
@@ -464,7 +465,8 @@ import {
           });
         });
 
-        if (paramTab === 'leaderboard' || hash === 'leaderboard') {
+        const lbHashes = new Set(['leaderboard', 'sub-1b', 'sub1b', 'sub-400m', 'sub400']);
+        if (paramTab === 'leaderboard' || lbHashes.has(hash.toLowerCase()) || params.has('compare')) {
           setTab('leaderboard', '', false);
         } else if (hash) {
           setTab('blueprint', hash, false);

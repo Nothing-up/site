@@ -75,7 +75,7 @@ describe('CommandPalette destinations', () => {
       '/models/ned-kelly/leaderboard',
       '/models/ned-kelly/field-manual',
       '/models/hargrave',
-      '/models/hargrave?tab=leaderboard',
+      '/models/hargrave?tab=leaderboard#sub-1b',
       '/giants',
       '/try',
       '/settings/mcp',

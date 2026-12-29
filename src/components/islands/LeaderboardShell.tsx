@@ -11,7 +11,7 @@ import HarbourBouts from './HarbourBouts';
 import LeaderboardGoals from './LeaderboardGoals';
 import '@/styles/leaderboard-goals.css';
 
-export const LEADERBOARD_TABS = ['fight-card', 'sub-400m', 'sub-1b', 'goals'] as const;
+export const LEADERBOARD_TABS = ['fight-card', 'sub-400m', 'goals'] as const;
 export type LeaderboardTab = (typeof LEADERBOARD_TABS)[number];
 
 export const LEADERBOARD_ALIASES: Record<string, LeaderboardTab> = {
@@ -19,7 +19,6 @@ export const LEADERBOARD_ALIASES: Record<string, LeaderboardTab> = {
   benchmarks: 'sub-400m',
   sub400: 'sub-400m',
   'sub-400': 'sub-400m',
-  sub1b: 'sub-1b',
   'harbour-bouts': 'fight-card',
   bouts: 'fight-card',
   queensberry: 'fight-card',
@@ -28,13 +27,31 @@ export const LEADERBOARD_ALIASES: Record<string, LeaderboardTab> = {
   'ten-goals': 'goals',
 };
 
+const SUB_1B_HASHES = new Set(['sub-1b', 'sub1b']);
+
+export function isSub1bHash(hash: string): boolean {
+  return SUB_1B_HASHES.has(hash.replace(/^#/, '').toLowerCase());
+}
+
+/** Canonical Hargrave URL when someone follows a legacy Ned Kelly `#sub-1b` bookmark. */
+export function sub1bRedirectUrl(search: string): string {
+  const params = new URLSearchParams(search);
+  const next = new URLSearchParams();
+  next.set('tab', 'leaderboard');
+  const compare = params.get('compare');
+  if (compare) next.set('compare', compare);
+  return `/models/hargrave?${next.toString()}#sub-1b`;
+}
+
 export interface LeaderboardShellProps {
   initialClaims: FlagshipLivePayload;
   bundleMb: number;
   bfclV4Score: number;
+  /** Test seam for intercepting `#sub-1b` → Hargrave redirects without triggering jsdom navigation. */
+  onRedirectSub1b?: (url: string) => void;
 }
 
-function LeaderboardShellInner({ initialClaims, bundleMb, bfclV4Score }: LeaderboardShellProps) {
+function LeaderboardShellInner({ initialClaims, bundleMb, bfclV4Score, onRedirectSub1b }: LeaderboardShellProps) {
   const [tab, setTab] = useAddressTab(LEADERBOARD_TABS, 'fight-card', {
     aliases: LEADERBOARD_ALIASES,
   });
@@ -43,13 +60,29 @@ function LeaderboardShellInner({ initialClaims, bundleMb, bfclV4Score }: Leaderb
   const fleetApi = useApi<FleetLeaderboardResponse>('/api/fleet/leaderboard', 45000);
   const recordsApi = useApi<RecordBook>('/api/records', 120000);
 
-  // If the URL carries ?compare=..., ensure a leaderboard tab opens on initial load.
+  // Hand off legacy `#sub-1b` / `#sub1b` bookmarks cleanly to Hargrave's Sub-1B leaderboard.
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    const maybeRedirect = () => {
+      if (!isSub1bHash(window.location.hash)) return false;
+      const dest = sub1bRedirectUrl(window.location.search);
+      if (onRedirectSub1b) onRedirectSub1b(dest);
+      else window.location.replace(dest);
+      return true;
+    };
+    if (maybeRedirect()) return;
+    window.addEventListener('hashchange', maybeRedirect);
+    return () => window.removeEventListener('hashchange', maybeRedirect);
+  }, [onRedirectSub1b]);
+
+  // If the URL carries ?compare=..., ensure the Sub-400M matrix opens on initial load.
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (isSub1bHash(window.location.hash)) return;
     if (new URLSearchParams(window.location.search).has('compare')) {
       const hash = window.location.hash.replace(/^#/, '');
-      if (hash !== 'sub-400m' && hash !== 'sub-1b') {
-        setTab('sub-1b');
+      if (hash !== 'sub-400m') {
+        setTab('sub-400m');
       }
     }
     // Run only once on mount so users can still switch tabs freely afterwards.
@@ -63,7 +96,8 @@ function LeaderboardShellInner({ initialClaims, bundleMb, bfclV4Score }: Leaderb
         <h1 className="lbs-title">Leaderboard</h1>
         <p className="lbs-sub">
           The 5-round Queensberry Rules for sub-400M MCP tool calling, Ned Kelly 100M’s 9-bout fight card,
-          live Sub-400M and Sub-1B benchmark matrices, and the ten release checks we set ourselves.
+          the all-category Sub-400M benchmark matrix, and the ten release checks we set ourselves.{' '}
+          <a href="/models/hargrave?tab=leaderboard#sub-1b">Sub-1B models live on Hargrave’s Leaderboard →</a>
         </p>
       </header>
 
@@ -88,14 +122,6 @@ function LeaderboardShellInner({ initialClaims, bundleMb, bfclV4Score }: Leaderb
             active: tab === 'sub-400m',
             onClick: () => setTab('sub-400m'),
             data: { id: 'lb-tab-sub-400m', 'aria-controls': 'lb-panel-sub-400m' },
-          },
-          {
-            key: 'sub-1b',
-            label: 'Sub-1B Matrix',
-            href: '#sub-1b',
-            active: tab === 'sub-1b',
-            onClick: () => setTab('sub-1b'),
-            data: { id: 'lb-tab-sub-1b', 'aria-controls': 'lb-panel-sub-1b' },
           },
           {
             key: 'goals',
@@ -133,16 +159,6 @@ function LeaderboardShellInner({ initialClaims, bundleMb, bfclV4Score }: Leaderb
             onOpenFightCard={() => setTab('fight-card')}
           />
         ) : null}
-      </div>
-
-      <div
-        id="lb-panel-sub-1b"
-        className="lbs-panel"
-        role="tabpanel"
-        aria-labelledby="lb-tab-sub-1b"
-        hidden={tab !== 'sub-1b'}
-      >
-        {tab === 'sub-1b' ? <FleetLeaderboard key="sub-1b" api={fleetApi} cohort="sub-1b" /> : null}
       </div>
 
       <div

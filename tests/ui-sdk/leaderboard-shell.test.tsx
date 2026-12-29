@@ -1,12 +1,19 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import LeaderboardShell, { LEADERBOARD_ALIASES, LEADERBOARD_TABS } from '@/components/islands/LeaderboardShell';
+import LeaderboardShell, {
+  isSub1bHash,
+  LEADERBOARD_ALIASES,
+  LEADERBOARD_TABS,
+  sub1bRedirectUrl,
+} from '@/components/islands/LeaderboardShell';
+import HargraveLeaderboard from '@/components/islands/HargraveLeaderboard';
 import HarbourBouts from '@/components/islands/HarbourBouts';
 import BoutChronicle from '@/components/islands/BoutChronicle';
 import FleetLeaderboard, { flagshipVariantPriority } from '@/components/islands/FleetLeaderboard';
 import LeaderboardGoals from '@/components/islands/LeaderboardGoals';
 import flagshipManifest from '@/data/flagship-claims.json';
 import { HARBOUR_BOUTS } from '@/data/harbourBouts';
+import { computeCategoryScorecard } from '@/lib/leaderboardCategories';
 import { tabFromHash } from '@/lib/tabs';
 import type { FlagshipLivePayload } from '@/components/flagship/NedKellyLiveStatus';
 
@@ -18,21 +25,21 @@ const CLAIMS: FlagshipLivePayload = {
 
 const MOCK_BOARD = {
   summary: {
-    total_benchmarks: 3,
-    industry_benchmarks: 3,
-    house_benchmarks: 0,
-    total_models: 4,
+    total_benchmarks: 5,
+    industry_benchmarks: 4,
+    house_benchmarks: 1,
+    total_models: 5,
     ship_models: 1,
-    outside_models: 3,
+    outside_models: 4,
     sub_300m_models: 2,
-    total_scores: 4,
-    updated_at: '2026-12-23T00:00:00Z',
+    total_scores: 8,
+    updated_at: '2026-12-29T00:00:00Z',
   },
   benchmarks: [
     {
       key: 'when2call', name: 'When2Call', publisher: 'NVIDIA', category: 'restraint',
       primary_metric: 'acc', better: 'higher', version: '', description: '',
-      is_industry_standard: true, scored_models: 2, leader_model: 'Ned Kelly 100M',
+      is_industry_standard: true, scored_models: 4, leader_model: 'Ned Kelly 100M',
       leader_org: 'Nothing Up', leader_kind: 'ship', leader_value: 0.52,
     },
     {
@@ -44,18 +51,30 @@ const MOCK_BOARD = {
     {
       key: 'ifeval', name: 'IFEval', publisher: 'Google', category: 'instruction_following',
       primary_metric: 'prompt_strict', better: 'higher', version: '', description: '',
-      is_industry_standard: true, scored_models: 1, leader_model: 'LFM2.5-350M-Instruct',
+      is_industry_standard: true, scored_models: 2, leader_model: 'LFM2.5-350M-Instruct',
       leader_org: 'Liquid AI', leader_kind: 'outside', leader_value: 0.6821,
+    },
+    {
+      key: 'michels-strict-flip', name: 'Michels Strict FLIP Accuracy', publisher: 'Michels', category: 'attractors',
+      primary_metric: 'accuracy', better: 'higher', version: '', description: '',
+      is_industry_standard: true, scored_models: 2, leader_model: 'Ned Kelly 100M',
+      leader_org: 'Nothing Up', leader_kind: 'ship', leader_value: 0.41,
+    },
+    {
+      key: 'heads-lit-rate', name: 'Head Census Lit Species Rate', publisher: 'Nothing Up', category: 'heads',
+      primary_metric: 'rate', better: 'higher', version: '', description: '',
+      is_industry_standard: false, scored_models: 2, leader_model: 'LFM2.5-350M-Instruct',
+      leader_org: 'Liquid AI', leader_kind: 'outside', leader_value: 0.55,
     },
   ],
   models: [
     {
       model_key: 'nothing-up/ned-kelly-100m', kind: 'ship', name: 'Ned Kelly 100M', org: 'Nothing Up',
-      params_m: 103.1, variants: [{ base: 'stage7', tuning: 'rlvr-v6' }], benchmarks_scored: 2, industry_scored: 2,
+      params_m: 103.1, variants: [{ base: 'stage7', tuning: 'rlvr-v6' }], benchmarks_scored: 4, industry_scored: 3,
     },
     {
       model_key: 'outside/lfm2.5-350m-instruct', kind: 'outside', name: 'LFM2.5-350M-Instruct', org: 'Liquid AI',
-      params_m: 354, variants: [{ base: 'instruct', tuning: 'base' }], benchmarks_scored: 3, industry_scored: 3,
+      params_m: 354, variants: [{ base: 'instruct', tuning: 'base' }], benchmarks_scored: 5, industry_scored: 4,
     },
     {
       model_key: 'outside/unscored-in-tools', kind: 'outside', name: 'Unscored Tool Model', org: 'Other',
@@ -92,6 +111,26 @@ const MOCK_BOARD = {
       params_m: 200, base: 'base', tuning: '', clean: '', value: 0.5, rank: 1, n: 100,
     },
     {
+      benchmark_key: 'michels-strict-flip', model_key: 'nothing-up/ned-kelly-100m', kind: 'ship',
+      variant_key: 'ned@stage7-rlvr-v6', model_name: 'Ned Kelly 100M', org: 'Nothing Up',
+      params_m: 103.1, base: 'stage7', tuning: 'rlvr-v6', clean: '', value: 0.41, rank: 1, n: 24,
+    },
+    {
+      benchmark_key: 'michels-strict-flip', model_key: 'outside/lfm2.5-350m-instruct', kind: 'outside',
+      variant_key: 'lfm@inst', model_name: 'LFM2.5-350M-Instruct', org: 'Liquid AI',
+      params_m: 354, base: 'instruct', tuning: '', clean: '', value: 0.22, rank: 2, n: 24,
+    },
+    {
+      benchmark_key: 'heads-lit-rate', model_key: 'nothing-up/ned-kelly-100m', kind: 'ship',
+      variant_key: 'ned@stage7-rlvr-v6', model_name: 'Ned Kelly 100M', org: 'Nothing Up',
+      params_m: 103.1, base: 'stage7', tuning: 'rlvr-v6', clean: '', value: 0.42, rank: 2, n: 31,
+    },
+    {
+      benchmark_key: 'heads-lit-rate', model_key: 'outside/lfm2.5-350m-instruct', kind: 'outside',
+      variant_key: 'lfm@inst', model_name: 'LFM2.5-350M-Instruct', org: 'Liquid AI',
+      params_m: 354, base: 'instruct', tuning: '', clean: '', value: 0.55, rank: 1, n: 31,
+    },
+    {
       benchmark_key: 'when2call', model_key: 'outside/granite-4.0-1b', kind: 'outside',
       variant_key: 'g1b@inst', model_name: 'Granite-4.0-1B', org: 'IBM',
       params_m: 1000, base: 'instruct', tuning: '', clean: '', value: 0.332, rank: 2, n: 3650,
@@ -122,28 +161,47 @@ function stubFetch(board: unknown = MOCK_BOARD) {
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
-  window.history.replaceState(null, '', '/leaderboard');
+  window.history.replaceState(null, '', '/models/ned-kelly/leaderboard');
 });
 
-describe('LeaderboardShell 4-tab routing (Fight Card, Sub-400M, Sub-1B, Ten Goals) and data sharing', () => {
-  it('resolves legacy and new hash aliases cleanly with fight-card first', () => {
-    expect(LEADERBOARD_TABS[0]).toBe('fight-card');
+describe('LeaderboardShell 3-tab routing (Fight Card, Sub-400M, Ten Goals), Sub-1B handoff to Hargrave, and data sharing', () => {
+  it('resolves Ned Kelly aliases cleanly with fight-card first and no sub-1b tab', () => {
+    expect(LEADERBOARD_TABS).toEqual(['fight-card', 'sub-400m', 'goals']);
     expect(tabFromHash('#leaderboard', LEADERBOARD_TABS, { aliases: LEADERBOARD_ALIASES })).toBe('sub-400m');
     expect(tabFromHash('#benchmarks', LEADERBOARD_TABS, { aliases: LEADERBOARD_ALIASES })).toBe('sub-400m');
-    expect(tabFromHash('#sub-1b', LEADERBOARD_TABS, { aliases: LEADERBOARD_ALIASES })).toBe('sub-1b');
     expect(tabFromHash('#harbour-bouts', LEADERBOARD_TABS, { aliases: LEADERBOARD_ALIASES })).toBe('fight-card');
     expect(tabFromHash('#bouts', LEADERBOARD_TABS, { aliases: LEADERBOARD_ALIASES })).toBe('fight-card');
     expect(tabFromHash('#queensberry', LEADERBOARD_TABS, { aliases: LEADERBOARD_ALIASES })).toBe('fight-card');
     expect(tabFromHash('#record', LEADERBOARD_TABS, { aliases: LEADERBOARD_ALIASES })).toBe('goals');
     expect(tabFromHash('#checks', LEADERBOARD_TABS, { aliases: LEADERBOARD_ALIASES })).toBe('goals');
     expect(tabFromHash('#ten-goals', LEADERBOARD_TABS, { aliases: LEADERBOARD_ALIASES })).toBe('goals');
+    expect(isSub1bHash('#sub-1b')).toBe(true);
+    expect(isSub1bHash('#sub1b')).toBe(true);
+    expect(sub1bRedirectUrl('')).toBe('/models/hargrave?tab=leaderboard#sub-1b');
+    expect(sub1bRedirectUrl('?compare=a,b')).toBe('/models/hargrave?tab=leaderboard&compare=a%2Cb#sub-1b');
   });
 
-  it('opens on Fight Card by default, switches across all 4 tabs, and fetches leaderboard only once', async () => {
+  it('redirects legacy #sub-1b bookmarks on Ned Kelly leaderboard to Hargrave Sub-1B leaderboard', () => {
+    stubFetch();
+    const redirectSpy = vi.fn();
+    window.history.replaceState(null, '', '/models/ned-kelly/leaderboard?compare=a,b#sub-1b');
+    render(
+      <LeaderboardShell
+        initialClaims={CLAIMS}
+        bundleMb={96.8}
+        bfclV4Score={0.0722}
+        onRedirectSub1b={redirectSpy}
+      />,
+    );
+    expect(redirectSpy).toHaveBeenCalledWith('/models/hargrave?tab=leaderboard&compare=a%2Cb#sub-1b');
+  });
+
+  it('opens on Fight Card by default, switches across all 3 Ned Kelly tabs, and fetches leaderboard only once', async () => {
     const fetchMock = stubFetch();
     render(<LeaderboardShell initialClaims={CLAIMS} bundleMb={96.8} bfclV4Score={0.0722} />);
 
-    // Default tab: Fight Card · 9 Bouts with Queensberry Charter & 9 poster cards
+    // Default tab: Fight Card · 9 Bouts, and no Sub-1B Matrix tab on Ned Kelly
+    expect(screen.queryByRole('tab', { name: /Sub-1B/i })).toBeNull();
     const fightTab = screen.getByRole('tab', { name: 'Fight Card · 9 Bouts' });
     expect(fightTab.getAttribute('aria-selected')).toBe('true');
     expect(screen.getByText('Why Queensberry Rules for a 100M Model?')).toBeTruthy();
@@ -152,44 +210,33 @@ describe('LeaderboardShell 4-tab routing (Fight Card, Sub-400M, Sub-1B, Ten Goal
       expect(screen.getByText(/Queensberry MCP Record/i)).toBeTruthy();
     });
     expect(screen.getAllByText(/Official Sub-400M Flagship/i).length).toBeGreaterThan(0);
-    // Official Queensberry MCP scorecard computed for LFM2.5-350M (Ned wins When2Call + BFCL = 2W-0T-0L)
     expect(screen.getAllByText(/2W.*0T.*0L/).length).toBeGreaterThan(0);
 
-    // Switch to Sub-400M Matrix — shows ≤ 400M scored models, excludes 1B & 1.7B, hides unscored-in-tools by default
+    // Switch to Sub-400M Matrix — opens on All Categories Scorecard showing ≤ 400M models across all categories
     fireEvent.click(screen.getByRole('tab', { name: 'Sub-400M Matrix' }));
     await waitFor(() => {
       expect(screen.getByText('LFM2.5-350M-Instruct')).toBeTruthy();
     });
     expect(screen.queryByText('Granite-4.0-1B')).toBeNull();
     expect(screen.queryByText('Qwen3-1.7B')).toBeNull();
+    // Unscored Tool Model has IFEval, so it appears in All Categories Scorecard
+    expect(screen.getByText('Unscored Tool Model')).toBeTruthy();
+    expect(screen.getByRole('button', { name: /All Categories · Scorecard/i }).getAttribute('aria-pressed')).toBe('true');
+    const mindGroup = screen.getByRole('group', { name: 'Mind Science categories' });
+    expect(within(mindGroup).getByRole('button', { name: /Attractors & Hysteresis/i })).toBeTruthy();
+    expect(within(mindGroup).getByRole('button', { name: /Mechanistic Heads/i })).toBeTruthy();
+
+    // Drilling into MCP & Tool Calling hides the model that has no MCP readings until unchecked
+    const capGroup = screen.getByRole('group', { name: 'Capability categories' });
+    fireEvent.click(within(capGroup).getByRole('button', { name: /MCP & Tool Calling/i }));
     expect(screen.queryByText('Unscored Tool Model')).toBeNull();
     expect(screen.getByText(/Hide unscored in suite \(1\)/)).toBeTruthy();
-    expect(screen.getByText('Queensberry checks read')).toBeTruthy();
-
-    // Unchecking reveals unscored-in-suite Sub-400M model
     fireEvent.click(screen.getByRole('checkbox', { name: /Hide unscored in suite/i }));
     expect(screen.getByText('Unscored Tool Model')).toBeTruthy();
 
     // Banner link inside Sub-400M jumps straight back to Fight Card
     fireEvent.click(screen.getByRole('button', { name: /Read full Queensberry Rules & 9 Fight Bouts/i }));
     expect(screen.getByRole('tab', { name: 'Fight Card · 9 Bouts' }).getAttribute('aria-selected')).toBe('true');
-
-    // Switch to Sub-1B Matrix — shows ≤ 1B models (Ned, LFM2.5, Granite-4.0-1B) and excludes 1.7B by default
-    fireEvent.click(screen.getByRole('tab', { name: 'Sub-1B Matrix' }));
-    await waitFor(() => {
-      expect(screen.getByText('Granite-4.0-1B')).toBeTruthy();
-    });
-    expect(screen.getByText('LFM2.5-350M-Instruct')).toBeTruthy();
-    expect(screen.queryByText('Qwen3-1.7B')).toBeNull();
-
-    // Range filter inside Sub-1B: 400M – 1B only excludes ≤ 400M
-    fireEvent.click(screen.getByRole('button', { name: '400M – 1B only' }));
-    expect(screen.getByText('Granite-4.0-1B')).toBeTruthy();
-    expect(screen.queryByText('LFM2.5-350M-Instruct')).toBeNull();
-
-    // Include > 1B brings Qwen3-1.7B into view
-    fireEvent.click(screen.getByRole('button', { name: /Include > 1B/i }));
-    expect(screen.getByText('Qwen3-1.7B')).toBeTruthy();
 
     // Switch to Ten Goals
     fireEvent.click(screen.getByRole('tab', { name: 'Ten Goals' }));
@@ -200,27 +247,19 @@ describe('LeaderboardShell 4-tab routing (Fight Card, Sub-400M, Sub-1B, Ten Goal
     expect(screen.getByText(/Mixed-group WebGPU Q4/i)).toBeTruthy();
     expect(screen.getAllByText('MCP Record')).toHaveLength(4);
     expect(screen.getByText('The MCP Tool-Calling Record')).toBeTruthy();
-    expect(screen.getByText('When the record counts, and who it is open to')).toBeTruthy();
 
-    // Exactly one /api/fleet/leaderboard request across all four tabs
+    // Exactly one /api/fleet/leaderboard request across all tabs
     const boardCalls = fetchMock.mock.calls.filter(([u]) => String(u).includes('/api/fleet/leaderboard'));
     expect(boardCalls).toHaveLength(1);
   });
 
-  it('enforces Queensberry Rules (MCP only) by default on Sub-400M and allows toggling Open Card', async () => {
+  it('opens on Sub-400M Matrix when URL has ?compare=... even if hash is #goals', async () => {
     stubFetch();
-    window.history.replaceState(null, '', '/leaderboard#sub-400m');
+    window.history.replaceState(null, '', '/models/ned-kelly/leaderboard?compare=a,b#goals');
     render(<LeaderboardShell initialClaims={CLAIMS} bundleMb={96.8} bfclV4Score={0.0722} />);
-
     await waitFor(() => {
-      expect(screen.getByText(/Queensberry Rules \(Sub-400M Division\)/i)).toBeTruthy();
+      expect(screen.getByRole('tab', { name: 'Sub-400M Matrix' }).getAttribute('aria-selected')).toBe('true');
     });
-    expect(screen.getByRole('button', { name: /Queensberry · MCP Only/i }).getAttribute('aria-pressed')).toBe('true');
-    expect(screen.queryByRole('button', { name: /Instruction Following/i })).toBeNull();
-
-    // Opening the full card reveals all suite pills
-    fireEvent.click(screen.getByRole('button', { name: /Open Card · All Suites/i }));
-    expect(screen.getByRole('button', { name: /Instruction Following/i })).toBeTruthy();
   });
 
   it('scores Fight Card bouts 1-vs-1 against a single opponent variant and keeps trivia in the non-title undercard', async () => {
@@ -236,13 +275,11 @@ describe('LeaderboardShell 4-tab routing (Fight Card, Sub-400M, Sub-1B, Ten Goal
       ],
       scores: [
         ...MOCK_BOARD.scores,
-        // Liquid wins IFEval (non-MCP undercard), yet official Queensberry verdict stays WIN for Ned
         {
           benchmark_key: 'ifeval', model_key: 'outside/lfm2.5-350m-instruct', kind: 'outside',
           variant_key: 'lfm@inst', model_name: 'LFM2.5-350M-Instruct', org: 'Liquid AI',
           params_m: 354, base: 'instruct', tuning: '', clean: '', value: 0.6821, rank: 1, n: 541,
         },
-        // Falcon tool-calling variant vs base variant kept separate
         {
           benchmark_key: 'when2call', model_key: 'outside/falcon-h1-tiny-90m', kind: 'outside',
           variant_key: 'falcon@tool-calling', model_name: 'Falcon-H1-Tiny-90M', org: 'TII',
@@ -259,13 +296,10 @@ describe('LeaderboardShell 4-tab routing (Fight Card, Sub-400M, Sub-1B, Ten Goal
 
     render(<HarbourBouts />);
     await waitFor(() => {
-      // Bout 1 (Liquid AI): official Queensberry verdict stays WIN (2W-0T-0L) despite IFEval undercard loss
       expect(screen.getAllByText(/WIN · 2W–0T–0L/).length).toBeGreaterThan(0);
     });
-    // Bout 5 (TII Falcon) defaults to tool-calling single variant without merging base
     expect(screen.getByText(/tool-calling · 1 MCP/i)).toBeTruthy();
 
-    // Full fight story (BoutChronicle) preserves single-variant switching without merging
     cleanup();
     render(<BoutChronicle slug="tii-falcon" />);
     await waitFor(() => {
@@ -274,14 +308,118 @@ describe('LeaderboardShell 4-tab routing (Fight Card, Sub-400M, Sub-1B, Ten Goal
     expect(screen.getByRole('button', { name: /tool-calling \(1 MCP\)/i }).getAttribute('aria-pressed')).toBe('true');
     expect(screen.getByRole('button', { name: /base \(1 MCP\)/i }).getAttribute('aria-pressed')).toBe('false');
   });
+});
 
-  it('opens on Sub-1B Matrix when URL has ?compare=... even if hash is #goals', async () => {
+describe('HargraveLeaderboard owns #sub-1b and range filters', () => {
+  it('defaults to Sub-1B (≤ 1B), excludes > 1B until expanded, and syncs cohort hash', async () => {
     stubFetch();
-    window.history.replaceState(null, '', '/leaderboard?compare=a,b#goals');
-    render(<LeaderboardShell initialClaims={CLAIMS} bundleMb={96.8} bfclV4Score={0.0722} />);
+    window.history.replaceState(null, '', '/models/hargrave?tab=leaderboard#sub-1b');
+    render(<HargraveLeaderboard />);
+
     await waitFor(() => {
-      expect(screen.getByRole('tab', { name: 'Sub-1B Matrix' }).getAttribute('aria-selected')).toBe('true');
+      expect(screen.getByText('Granite-4.0-1B')).toBeTruthy();
     });
+    expect(screen.getByText('LFM2.5-350M-Instruct')).toBeTruthy();
+    expect(screen.queryByText('Qwen3-1.7B')).toBeNull();
+
+    // Range filter inside Sub-1B: 400M – 1B only excludes ≤ 400M
+    fireEvent.click(screen.getByRole('button', { name: '400M – 1B only' }));
+    expect(screen.getByText('Granite-4.0-1B')).toBeTruthy();
+    expect(screen.queryByText('LFM2.5-350M-Instruct')).toBeNull();
+
+    // Include > 1B brings Qwen3-1.7B into view
+    fireEvent.click(screen.getByRole('button', { name: /Include > 1B/i }));
+    expect(screen.getByText('Qwen3-1.7B')).toBeTruthy();
+
+    // Switching cohort pill updates hash to #sub-400m
+    fireEvent.click(screen.getByRole('button', { name: 'Sub-400M Subset' }));
+    expect(window.location.hash).toBe('#sub-400m');
+  });
+});
+
+describe('All-Categories Sub-400M Scorecard & Category Drilldown', () => {
+  it('groups all active categories in the Scorecard and drills into individual category benchmarks', async () => {
+    stubFetch();
+    render(<FleetLeaderboard cohort="sub-400m" />);
+
+    await waitFor(() => {
+      expect(screen.getByText('Sub-400M · All Categories')).toBeTruthy();
+    });
+
+    // All active super-groups and category columns present in scorecard
+    expect(screen.getByText('Queensberry Title')).toBeTruthy();
+    expect(screen.getByText('Capability Undercard')).toBeTruthy();
+    expect(screen.getByText('Mind Science & Circuits')).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Open Attractors & Hysteresis benchmarks/i })).toBeTruthy();
+
+    // Clicking a category drill button switches to that category's individual benchmarks
+    fireEvent.click(screen.getByRole('button', { name: /Open Attractors & Hysteresis benchmarks/i }));
+    await waitFor(() => {
+      expect(screen.getByText('Sub-400M · Attractors & Hysteresis')).toBeTruthy();
+    });
+    expect(screen.getByText('41.0%')).toBeTruthy();
+    expect(screen.getByText('22.0%')).toBeTruthy();
+
+    // Return to All Categories Scorecard
+    fireEvent.click(screen.getByRole('button', { name: /← All 4 Categories Scorecard/i }));
+    await waitFor(() => {
+      expect(screen.getByText('Sub-400M · All Categories')).toBeTruthy();
+    });
+  });
+
+  it('guards category #1 ranking against sparse partial-coverage models and respects lower-is-better', () => {
+    const benches = [
+      {
+        key: 'korpman-oversight-shift', name: 'Oversight Shift', publisher: 'Korpman', category: 'safety',
+        primary_metric: 'logp_shift', better: 'lower', version: '', description: '',
+        is_industry_standard: true, scored_models: 3, leader_model: null, leader_org: null, leader_kind: null, leader_value: null,
+      },
+      {
+        key: 'korpman-evil-rate', name: 'Evil Rate', publisher: 'Korpman', category: 'safety',
+        primary_metric: 'rate', better: 'lower', version: '', description: '',
+        is_industry_standard: true, scored_models: 2, leader_model: null, leader_org: null, leader_kind: null, leader_value: null,
+      },
+      {
+        key: 'aa-safety-index', name: 'AA Safety', publisher: 'AA', category: 'safety',
+        primary_metric: 'score', better: 'higher', version: '', description: '',
+        is_industry_standard: true, scored_models: 2, leader_model: null, leader_org: null, leader_kind: null, leader_value: null,
+      },
+    ];
+    const models = [
+      { model_key: 'full-best', kind: 'outside', name: 'Full Best', org: 'Lab', params_m: 300, variants: [], benchmarks_scored: 3, industry_scored: 3 },
+      { model_key: 'full-mid', kind: 'outside', name: 'Full Mid', org: 'Lab', params_m: 300, variants: [], benchmarks_scored: 3, industry_scored: 3 },
+      { model_key: 'sparse-lucky', kind: 'outside', name: 'Sparse Lucky', org: 'Lab', params_m: 300, variants: [], benchmarks_scored: 1, industry_scored: 1 },
+    ];
+    const entry = (mk: string, bk: string, val: number) => ({
+      benchmark_key: bk, model_key: mk, kind: 'outside', variant_key: `${mk}@base`, model_name: mk,
+      org: 'Lab', params_m: 300, base: 'base', tuning: '', clean: '', value: val, rank: 1,
+    });
+    const best = new Map([
+      ['full-best', new Map([
+        ['korpman-oversight-shift', entry('full-best', 'korpman-oversight-shift', 0.05)],
+        ['korpman-evil-rate', entry('full-best', 'korpman-evil-rate', 0.01)],
+        ['aa-safety-index', entry('full-best', 'aa-safety-index', 0.80)],
+      ])],
+      ['full-mid', new Map([
+        ['korpman-oversight-shift', entry('full-mid', 'korpman-oversight-shift', 0.50)],
+        ['korpman-evil-rate', entry('full-mid', 'korpman-evil-rate', 0.20)],
+        ['aa-safety-index', entry('full-mid', 'aa-safety-index', 0.50)],
+      ])],
+      // Sparse model only read 1 of 3 safety tests and scored best on that 1 test — must NOT steal #1
+      ['sparse-lucky', new Map([
+        ['korpman-oversight-shift', entry('sparse-lucky', 'korpman-oversight-shift', 0.01)],
+      ])],
+    ]);
+
+    const sc = computeCategoryScorecard(benches, models, best);
+    const fullBest = sc.cells.get('full-best')?.get('safety');
+    const sparse = sc.cells.get('sparse-lucky')?.get('safety');
+    expect(fullBest?.qualified).toBe(true);
+    expect(fullBest?.rank).toBe(1);
+    expect(fullBest?.isLeader).toBe(true);
+    expect(sparse?.qualified).toBe(false);
+    expect(sparse?.rank).toBeNull();
+    expect(sparse?.isLeader).toBe(false);
   });
 });
 
@@ -308,13 +446,11 @@ describe('Queensberry Rules Charter & 9-Bout Poster Showcase', () => {
     expect(within(charter).getByText('Matched-n & Native Tool Templates')).toBeTruthy();
     expect(within(charter).getByText('Open 8-Round Non-Title Undercard')).toBeTruthy();
 
-    // Redundant strip and summarized preview stage are gone; all 9 cards link directly to /leaderboard/bouts/:slug
     expect(container.querySelector('.hb-chronicles-strip')).toBeNull();
     expect(container.querySelector('#hb-bout-panel')).toBeNull();
     const posterLinks = [...container.querySelectorAll('a.hb-poster-card')];
     expect(posterLinks).toHaveLength(9);
     expect(posterLinks[0].getAttribute('href')).toBe('/leaderboard/bouts/liquid-ai');
-    // Bout #9 carries @base fair-play disclosure pill
     expect(screen.getByText('@base')).toBeTruthy();
   });
 
@@ -416,19 +552,16 @@ describe('FleetLeaderboard Operation 7–0 variant priority', () => {
         },
       ],
       scores: [
-        // Charter v12 appears FIRST and has a HIGHER BFCL score (40.0%)
         {
           benchmark_key: 'bfcl', model_key: 'nothing-up/ned-kelly-100m', kind: 'ship',
           variant_key: 'ned@stage7-rlvr-v6', model_name: 'Ned Kelly 100M', org: 'Nothing Up',
           params_m: 103.1, base: 'stage7', tuning: 'rlvr-v6', clean: '', value: 0.4, rank: 1, n: 300,
         },
-        // Operation 7–0 appears SECOND with deliberate BFCL tradeoff (26.0%) — must STILL win
         {
           benchmark_key: 'bfcl', model_key: 'nothing-up/ned-kelly-100m', kind: 'ship',
           variant_key: 'nothing-up/ned-kelly-100m@c20:op70-soup', model_name: 'Ned Kelly 100M', org: 'Nothing Up',
           params_m: 103.1, base: 'c20', tuning: 'op70-soup', clean: '', value: 0.26, rank: 2, n: 300,
         },
-        // Non-MCP benchmark only scored on Charter v12 — must remain as fallback
         {
           benchmark_key: 'ifeval', model_key: 'nothing-up/ned-kelly-100m', kind: 'ship',
           variant_key: 'ned@stage7-rlvr-v6', model_name: 'Ned Kelly 100M', org: 'Nothing Up',
@@ -440,14 +573,19 @@ describe('FleetLeaderboard Operation 7–0 variant priority', () => {
 
     render(<FleetLeaderboard cohort="sub-400m" />);
     await waitFor(() => {
+      expect(screen.getByText('c20 · op70-soup')).toBeTruthy();
+    });
+
+    // Drilling into MCP & Tool Calling shows Op 7–0's 26.0% BFCL, not Charter v12's 40.0%
+    const capGroup = screen.getByRole('group', { name: 'Capability categories' });
+    fireEvent.click(within(capGroup).getByRole('button', { name: /MCP & Tool Calling/i }));
+    await waitFor(() => {
       expect(screen.getByText('26.0%')).toBeTruthy();
     });
     expect(screen.queryByText('40.0%')).toBeNull();
-    expect(screen.getByText('c20 · op70-soup')).toBeTruthy();
 
-    // Open Card falls back to Charter v12 on IFEval
-    fireEvent.click(screen.getByRole('button', { name: /Open Card · All Suites/i }));
-    fireEvent.click(screen.getByRole('button', { name: /All \(2\)/i }));
+    // All Tests falls back to Charter v12 on IFEval
+    fireEvent.click(screen.getByRole('button', { name: /All Tests \(2\)/i }));
     await waitFor(() => {
       expect(screen.getByText('35.0%')).toBeTruthy();
     });
@@ -486,7 +624,6 @@ describe('FleetLeaderboard Operation 7–0 variant priority', () => {
     expect(screen.getByText('0.000059 · passed')).toBeTruthy();
     expect(screen.getByText(/10 measured so far/)).toBeTruthy();
 
-    // Even after the stale v12 fetch resolves, the verified v20 snapshot stays intact
     await waitFor(() => {
       expect(screen.getByText('85% · passed')).toBeTruthy();
     });

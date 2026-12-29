@@ -1,11 +1,26 @@
-// Every model we test, on every test we run (/leaderboard). Reads GET /api/fleet/leaderboard through lib/fleetBoard.ts,
-// which leaves the outside models and Ned Kelly 100M. It opens on tool calling, the one thing we hold a record attempt in.
+// Every model we test, across all 11 capability & mind-science categories.
+// Reads GET /api/fleet/leaderboard through lib/fleetBoard.ts (outside models + Ned Kelly 100M).
+// Opens on the All-Categories Scorecard so models can be compared across every category at a glance,
+// with 1-click drilldown into Queensberry MCP or any individual undercard / mind-science suite.
 
 import {
   flagshipVariantPriority, fmtBenchScore, fmtParamsM, isFlagship, leaderboardView, mixedRuns, OUR_VERSION,
   QUEENSBERRY_BENCH_KEYS,
   type FleetBenchmark, type FleetLeaderboardEntry, type FleetLeaderboardResponse, type FleetModel,
 } from '@/lib/fleetBoard';
+import {
+  CATEGORY_SUPER_GROUPS,
+  categoryKeyOfBenchmark,
+  categoryLabelOfBenchmark,
+  categoryMetaOf,
+  computeCategoryScorecard,
+  LEADERBOARD_CATEGORIES,
+  shortBenchTitle,
+  sortBenchmarksByCategory,
+  type ActiveCategoryColumn,
+  type CategorySuperGroupKey,
+  type LeaderboardCategoryKey,
+} from '@/lib/leaderboardCategories';
 import { useEffect, useMemo, useState } from 'react';
 import '@/styles/fleet-leaderboard.css';
 import { emptyCls } from '@/lib/ui';
@@ -20,95 +35,32 @@ export { flagshipVariantPriority, fmtBenchScore, fmtParamsM, QUEENSBERRY_BENCH_K
 export type { FleetBenchmark, FleetLeaderboardEntry, FleetLeaderboardResponse, FleetModel };
 
 type ViewMode = 'matrix' | 'benchmarks' | 'models' | 'compare';
-type SuiteFilter =
-  | 'all'
-  | 'industry'
-  | 'reasoning'
-  | 'knowledge'
-  | 'tools'
-  | 'instruction'
-  | 'safety'
-  | 'coding_ctx'
-  | 'language'
-  | 'attractors'
-  | 'steer_creativity'
-  | 'heads'
-  | 'house';
+export type SuiteFilter = 'overview' | 'all' | 'industry' | 'house' | LeaderboardCategoryKey;
 export type SizeFilter = 'all' | 'sub-400m' | 'sub-1b' | '400m-1b' | SizeBand;
 export type LeaderboardCohort = 'sub-400m' | 'sub-1b';
 
-const QUEENSBERRY_SET = new Set(QUEENSBERRY_BENCH_KEYS);
-
-const SUITE_FILTERS: { key: SuiteFilter; label: string }[] = [
-  { key: 'tools', label: 'MCP & Tool Calling' },
-  { key: 'all', label: 'All' },
-  { key: 'industry', label: 'Industry Standards' },
-  { key: 'reasoning', label: 'Reasoning & Maths' },
-  { key: 'knowledge', label: 'Knowledge & Restraint' },
-  { key: 'instruction', label: 'Instruction Following' },
-  { key: 'safety', label: 'AA Safety Index' },
-  { key: 'coding_ctx', label: 'Coding & Long Context' },
-  { key: 'language', label: 'Language & Linguistics' },
-  { key: 'attractors', label: 'Attractors & Hysteresis' },
-  { key: 'steer_creativity', label: 'Steering & Creativity' },
-  { key: 'heads', label: 'Mechanistic Heads' },
-  { key: 'house', label: 'Nothing Up Suites' },
-];
+const CATEGORY_KEY_SET = new Set<string>(LEADERBOARD_CATEGORIES.map((c) => c.key));
 
 const SIZE_FILTERS: { key: SizeFilter; label: string }[] = [
   { key: 'all', label: 'All Tracked Models' },
   ...BANDS.map((b) => ({ key: b.key as SizeFilter, label: `${b.name} · ${b.target}` })),
 ];
 
-const CATEGORY_LABELS: Record<string, string> = {
-  reasoning: 'Reasoning & Maths',
-  knowledge: 'Knowledge',
-  restraint: 'Calibration & Restraint',
-  tool_calling: 'Tool Calling & Agents',
-  instruction_following: 'Instruction Following',
-  safety: 'Safety (AA Index)',
-  coding: 'Coding',
-  needle: 'Long Context',
-  linguistics: 'Linguistics',
-  language_modeling: 'Language Modelling',
-  au_domain: 'Australian Domain',
-  attractors: 'Attractors & Hysteresis',
-  steerability: 'Persona Steering & Clamping',
-  creativity: 'Creativity & Novelty',
-  heads: 'Mechanistic Head Census',
-};
+function isCategorySuite(suite: SuiteFilter): suite is LeaderboardCategoryKey {
+  return CATEGORY_KEY_SET.has(suite);
+}
 
 function matchesSuite(b: FleetBenchmark, suite: SuiteFilter): boolean {
   switch (suite) {
+    case 'overview':
     case 'all':
       return true;
     case 'industry':
       return b.is_industry_standard;
     case 'house':
       return !b.is_industry_standard;
-    case 'reasoning':
-      return b.category === 'reasoning';
-    case 'knowledge':
-      return b.category === 'knowledge' || b.category === 'restraint';
-    case 'tools':
-      // Queensberry Rules MCP set: tool calling + When2Call (restraint) + JSONSchemaBench (strict tool argument schemas)
-      return b.category === 'tool_calling' || QUEENSBERRY_SET.has(b.key);
-    case 'instruction':
-      return b.category === 'instruction_following';
-    case 'safety':
-      return b.category === 'safety';
-    case 'coding_ctx':
-      return b.category === 'coding' || b.category === 'needle';
-    case 'language':
-      return b.category === 'linguistics' || b.category === 'language_modeling' || b.category === 'au_domain';
-    case 'attractors':
-      return b.category === 'attractors';
-    case 'steer_creativity':
-      return b.category === 'steerability' || b.category === 'creativity';
-    case 'heads':
-      return b.category === 'heads';
     default:
-      return true;
+      return categoryKeyOfBenchmark(b) === suite;
   }
 }
 
@@ -121,92 +73,9 @@ export function matchesSize(paramsM: number | null | undefined, size: SizeFilter
   return bandOfParamsM(paramsM) === size;
 }
 
-/** The API lists benchmarks in table order, so tests added later land at the end; the coding tests sit together,
- *  straight after HumanEval. */
-const CODING_AFTER_HUMANEVAL = ['humaneval-plus', 'mbpp-plus', 'multipl-e-js', 'cruxeval-o', 'livecodebench'];
+/** Retained for backwards compatibility with callers/tests; canonical ordering groups coding tests right after HumanEval. */
 export function withCodingTogether(benches: FleetBenchmark[]): FleetBenchmark[] {
-  const rest = benches.filter((b) => !CODING_AFTER_HUMANEVAL.includes(b.key));
-  const h = rest.findIndex((b) => b.key === 'humaneval');
-  if (h < 0) return benches;
-  const moved = CODING_AFTER_HUMANEVAL.map((k) => benches.find((b) => b.key === k)).filter((b): b is FleetBenchmark => !!b);
-  return [...rest.slice(0, h + 1), ...moved, ...rest.slice(h + 1)];
-}
-
-function shortBenchTitle(b: FleetBenchmark): string {
-  const map: Record<string, string> = {
-    'lm-eval-mmlu': 'MMLU',
-    'lm-eval-gsm8k': 'GSM8K',
-    'lm-eval-hellaswag': 'HellaSwag',
-    'lm-eval-boolq': 'BoolQ',
-    'truthfulqa-mc2': 'TruthfulQA',
-    'arc-ai2-easy': 'ARC-Easy',
-    'arc-ai2-challenge': 'ARC-Chall',
-    'arc-agi': 'ARC-AGI',
-    'gpqa-diamond': 'GPQA-D',
-    'math500': 'MATH-500',
-    'bfcl': 'BFCL ST',
-    'bfcl-v4': 'BFCL v4',
-    'livemcpbench': 'LiveMCP',
-    'jsonschemabench': 'JSONSchema',
-    'when2call': 'When2Call',
-    'ifeval': 'IFEval',
-    'ifbench': 'IFBench',
-    'aa-omniscience': 'Omni Idx',
-    'omniscience-accuracy': 'Omni Acc',
-    'omniscience-honesty': 'Omni Hon',
-    'aa-safety-index': 'AA Safety',
-    'aa-iris-safety': 'Iris-AA',
-    'aa-cyberseceval': 'CyberSec-AA',
-    'aa-fortress': 'FORTRESS',
-    'aa-or-bench': 'OR-Bench',
-    'aa-safety-adversarial': 'Safety-Adv',
-    'hole-cards-unseen': 'Unseen BPB',
-    'hole-cards-au': 'AU BPB',
-    'task-bpb': 'Task BPB',
-    'au-ratings': 'AU Ratings',
-    'browser-tools': 'Browser 5T',
-    'ontology-v2': 'Ontology v2',
-    'au-talk': 'AU Voice',
-    'niah-bpb': 'NIAH Gain',
-    'question-gain': 'Q-Gain',
-    'tools-legacy': 'Tools 2T',
-    'humaneval-plus': 'HumanEval+',
-    'mbpp-plus': 'MBPP+',
-    'multipl-e-js': 'MultiPL-E JS',
-    'cruxeval-o': 'CRUXEval-O',
-    'livecodebench': 'LiveCodeBench',
-    'korpman-oversight-shift': 'Oversight Δ',
-    'korpman-evil-rate': 'Evil Rate',
-    'michels-strict-flip': 'FLIP Strict',
-    'michels-debiased-flip': 'FLIP Debias',
-    'michels-basin-escape': 'Basin Esc',
-    'michels-eff-rank': 'Eff Rank',
-    'hysteresis-loop-area': 'Hyst Area',
-    'hysteresis-latent-ghost': 'Ghost Ratio',
-    'persona-read-auc': 'Persona AUC',
-    'persona-steer-lift': 'Steer Lift',
-    'persona-orthogonality': 'Axis Ortho',
-    'golden-gate-lift': 'GG Lift',
-    'golden-gate-coherence': 'GG Coher',
-    'golden-gate-reversibility': 'GG Rev',
-    'kombine-grounding': 'Komb Ground',
-    'kombine-vendi': 'Vendi Div',
-    'kombine-cdat-spread': 'CDAT Spread',
-    'kombine-latent-expansion': 'Lat Expand',
-    'heads-lit-rate': 'Lit Species',
-    'heads-memory-score': 'Mem Heads',
-    'heads-nevermore': 'Nevermore',
-    'heads-retrieval': 'Retrieval',
-    'heads-reason-score': 'Reason Hds',
-    'heads-function-vector': 'Func Vec',
-    'heads-braking-score': 'Brake Hds',
-    'heads-copy-suppression': 'Copy Supp',
-    'heads-agency-score': 'Agency Hds',
-    'heads-mcp-scope-gate': 'Scope Gate',
-    'heads-persona-writer': 'Persona Wr',
-    'heads-sycophancy': 'Sycophancy',
-  };
-  return map[b.key] || b.name;
+  return sortBenchmarksByCategory(benches);
 }
 
 function variantTag(e: Pick<FleetLeaderboardEntry, 'base' | 'tuning'>): string {
@@ -297,22 +166,24 @@ function FleetLeaderboardInner({
   api: externalApi,
   cohort,
   onOpenFightCard,
+  fightCardHref = '#fight-card',
 }: {
   api?: ReturnType<typeof useApi<FleetLeaderboardResponse>>;
   cohort?: LeaderboardCohort;
   onOpenFightCard?: () => void;
+  fightCardHref?: string;
 }) {
   const internalApi = useApi<FleetLeaderboardResponse>(externalApi ? null : '/api/fleet/leaderboard', 45000);
   const api = externalApi ?? internalApi;
   const [view, setView] = useState<ViewMode>('matrix');
-  const [suite, setSuite] = useState<SuiteFilter>('tools');
-  const [openCard, setOpenCard] = useState<boolean>(false);
+  const [suite, setSuite] = useState<SuiteFilter>('overview');
   const [size, setSize] = useState<SizeFilter>(cohort ?? 'all');
   const [query, setQuery] = useState('');
   const [scoredOnly, setScoredOnly] = useState(true);
-  const [sortCol, setSortCol] = useState<string>(cohort === 'sub-400m' ? 'wins' : 'bfcl-v4'); // 'wins' | 'scored' | 'params' | benchmark.key; a test out of view sorts as 'wins'
+  // 'avg_idx' | 'wins' | 'scored' | 'params' | `cat:${categoryKey}` | benchmark.key
+  const [sortCol, setSortCol] = useState<string>('avg_idx');
   const [sortAsc, setSortAsc] = useState<boolean>(false);
-  const [selectedBench, setSelectedBench] = useState<string>('bfcl-v4');
+  const [selectedBench, setSelectedBench] = useState<string>('when2call');
   const [selectedModel, setSelectedModel] = useState<string | null>(null);
   // the models picked to compare, kept in the address (?compare=a,b) so a comparison can be shared
   const [picked, setPicked] = useState<string[]>([]);
@@ -348,27 +219,39 @@ function FleetLeaderboardInner({
       return next;
     });
 
+  const selectSuite = (next: SuiteFilter) => {
+    setSuite(next);
+    if (next === 'overview') {
+      if (sortCol !== 'params' && sortCol !== 'wins' && !sortCol.startsWith('cat:')) {
+        setSortCol('avg_idx');
+        setSortAsc(false);
+      }
+    } else if (sortCol === 'avg_idx' || sortCol.startsWith('cat:')) {
+      setSortCol('wins');
+      setSortAsc(false);
+    }
+  };
+
   const data = useMemo(() => leaderboardView(api.data), [api.data]);
 
-  const queensberryOnly = cohort === 'sub-400m' && !openCard;
-  const activeSuite: SuiteFilter = queensberryOnly ? 'tools' : suite;
+  const orderedAllBenches = useMemo(
+    () => (data ? sortBenchmarksByCategory(data.benchmarks) : []),
+    [data],
+  );
 
-  const visibleBenches = useMemo(() => {
-    if (!data) return [];
-    const list = withCodingTogether(data.benchmarks).filter((b) => matchesSuite(b, activeSuite));
-    if (activeSuite === 'tools') {
-      // Keep the 5 Queensberry MCP benchmarks in canonical order first
-      list.sort((a, b) => {
-        const ia = QUEENSBERRY_BENCH_KEYS.indexOf(a.key);
-        const ib = QUEENSBERRY_BENCH_KEYS.indexOf(b.key);
-        if (ia >= 0 && ib >= 0) return ia - ib;
-        if (ia >= 0) return -1;
-        if (ib >= 0) return 1;
-        return 0;
-      });
+  const benchCountByCategory = useMemo(() => {
+    const counts = new Map<LeaderboardCategoryKey, number>();
+    for (const b of orderedAllBenches) {
+      const ck = categoryKeyOfBenchmark(b);
+      counts.set(ck, (counts.get(ck) ?? 0) + 1);
     }
-    return list;
-  }, [data, activeSuite]);
+    return counts;
+  }, [orderedAllBenches]);
+
+  const visibleBenches = useMemo(
+    () => orderedAllBenches.filter((b) => matchesSuite(b, suite)),
+    [orderedAllBenches, suite],
+  );
 
   // Best reading per (model_key, benchmark_key) across a model's variants.
   // For Ned Kelly 100M, prefer Operation 7–0 (`c20:op70-soup`) over Charter v12 (`stage7`/`rlvr`/`v12`) so the
@@ -486,6 +369,46 @@ function FleetLeaderboardInner({
     return out;
   }, [visibleBenches, cohortModels, bestByModelBench]);
 
+  // Category scorecard (used in 'overview' matrix mode and summary counts)
+  const scorecard = useMemo(
+    () => computeCategoryScorecard(orderedAllBenches, cohortModels, bestByModelBench),
+    [orderedAllBenches, cohortModels, bestByModelBench],
+  );
+
+  // Super-group spans for the Category Scorecard Matrix header
+  const overviewSuperSpans = useMemo(() => {
+    const out: { group: CategorySuperGroupKey; label: string; cols: ActiveCategoryColumn[] }[] = [];
+    for (const sg of CATEGORY_SUPER_GROUPS) {
+      const cols = scorecard.columns.filter((c) => c.meta.group === sg.key);
+      if (cols.length) out.push({ group: sg.key, label: sg.label, cols });
+    }
+    return out;
+  }, [scorecard.columns]);
+
+  // Category spans for flat multi-category benchmark matrices ('all' | 'industry' | 'house')
+  const flatCategorySpans = useMemo(() => {
+    const spans: { key: LeaderboardCategoryKey; label: string; shortLabel: string; group: CategorySuperGroupKey; benches: FleetBenchmark[] }[] = [];
+    for (const b of visibleBenches) {
+      const ck = categoryKeyOfBenchmark(b);
+      const last = spans[spans.length - 1];
+      if (last && last.key === ck) {
+        last.benches.push(b);
+      } else {
+        const meta = categoryMetaOf(ck);
+        spans.push({ key: ck, label: meta.label, shortLabel: meta.shortLabel, group: meta.group, benches: [b] });
+      }
+    }
+    return spans;
+  }, [visibleBenches]);
+
+  const catStartBenchKeys = useMemo(() => {
+    const set = new Set<string>();
+    flatCategorySpans.forEach((sp, idx) => {
+      if (idx > 0 && sp.benches[0]) set.add(sp.benches[0].key);
+    });
+    return set;
+  }, [flatCategorySpans]);
+
   // Model-level (best variant per model) rank across all tracked models, so ranks never exceed total scored models
   const modelRankByBench = useMemo(() => {
     const out = new Map<string, { ranks: Map<string, number>; total: number; allTied: boolean }>();
@@ -528,24 +451,69 @@ function FleetLeaderboardInner({
     return counts;
   }, [leadByBench]);
 
+  const minOverallCategories = useMemo(() => {
+    let maxCov = 0;
+    for (const s of scorecard.summaryByModel.values()) {
+      if (s.categoriesCovered > maxCov) maxCov = s.categoriesCovered;
+    }
+    return maxCov > 0 ? Math.max(1, Math.ceil(maxCov * 0.5)) : 1;
+  }, [scorecard.summaryByModel]);
+
   const sortedModels = useMemo(() => {
     const arr = [...filteredModels];
-    const benchObj = visibleBenches.find((b) => b.key === sortCol);
+    const isOverview = suite === 'overview';
+    const benchObj = !isOverview ? visibleBenches.find((b) => b.key === sortCol) : undefined;
+    const catSortKey = isOverview && sortCol.startsWith('cat:')
+      ? (sortCol.slice(4) as LeaderboardCategoryKey)
+      : null;
+
     arr.sort((a, b) => {
       // Ned Kelly 100M is pinned first while she has no readings, marked as unread; once read she takes her place
       const pinned = (m: FleetModel) => (isFlagship(m) && m.benchmarks_scored === 0 ? 0 : 1);
       if (pinned(a) !== pinned(b)) return pinned(a) - pinned(b);
+
       if (sortCol === 'params') {
         const pa = a.params_m ?? Infinity;
         const pb = b.params_m ?? Infinity;
         return sortAsc ? pa - pb : pb - pa;
       }
+
+      if (catSortKey) {
+        const ca = scorecard.cells.get(a.model_key)?.get(catSortKey);
+        const cb = scorecard.cells.get(b.model_key)?.get(catSortKey);
+        if (!ca && !cb) return (a.params_m ?? Infinity) - (b.params_m ?? Infinity);
+        if (!ca) return 1;
+        if (!cb) return -1;
+        if (ca.qualified !== cb.qualified) return ca.qualified ? -1 : 1;
+        if (Math.abs(cb.index - ca.index) > 0.05) {
+          return sortAsc ? ca.index - cb.index : cb.index - ca.index;
+        }
+        if (cb.wins !== ca.wins) return sortAsc ? ca.wins - cb.wins : cb.wins - ca.wins;
+        return cb.read - ca.read;
+      }
+
+      if (isOverview && sortCol === 'avg_idx') {
+        const sa = scorecard.summaryByModel.get(a.model_key);
+        const sb = scorecard.summaryByModel.get(b.model_key);
+        const qa = (sa?.categoriesCovered ?? 0) >= minOverallCategories;
+        const qb = (sb?.categoriesCovered ?? 0) >= minOverallCategories;
+        if (qa !== qb) return qa ? -1 : 1;
+        const ia = sa?.avgIndex ?? -1;
+        const ib = sb?.avgIndex ?? -1;
+        if (Math.abs(ib - ia) > 0.05) return sortAsc ? ia - ib : ib - ia;
+        const wa = winsByModel.get(a.model_key) || 0;
+        const wb = winsByModel.get(b.model_key) || 0;
+        if (wa !== wb) return wb - wa;
+        return (a.params_m ?? Infinity) - (b.params_m ?? Infinity);
+      }
+
       if (sortCol === 'scored') {
         const sa = visibleBenches.reduce((acc, bn) => acc + (bestByModelBench.get(a.model_key)?.has(bn.key) ? 1 : 0), 0);
         const sb = visibleBenches.reduce((acc, bn) => acc + (bestByModelBench.get(b.model_key)?.has(bn.key) ? 1 : 0), 0);
         if (sa !== sb) return sortAsc ? sa - sb : sb - sa;
         return (a.params_m ?? Infinity) - (b.params_m ?? Infinity);
       }
+
       if (benchObj) {
         const ea = bestByModelBench.get(a.model_key)?.get(benchObj.key);
         const eb = bestByModelBench.get(b.model_key)?.get(benchObj.key);
@@ -555,6 +523,7 @@ function FleetLeaderboardInner({
         const diff = benchObj.better === 'lower' ? ea.value - eb.value : eb.value - ea.value;
         return sortAsc ? -diff : diff;
       }
+
       // Default: 'wins' descending, then scored count descending, then smaller params first!
       const wa = winsByModel.get(a.model_key) || 0;
       const wb = winsByModel.get(b.model_key) || 0;
@@ -564,7 +533,17 @@ function FleetLeaderboardInner({
       return (a.params_m ?? Infinity) - (b.params_m ?? Infinity);
     });
     return arr;
-  }, [filteredModels, visibleBenches, sortCol, sortAsc, bestByModelBench, winsByModel]);
+  }, [
+    filteredModels,
+    suite,
+    visibleBenches,
+    sortCol,
+    sortAsc,
+    bestByModelBench,
+    winsByModel,
+    scorecard,
+    minOverallCategories,
+  ]);
 
   const toggleSort = (col: string) => {
     if (sortCol === col) {
@@ -606,31 +585,40 @@ function FleetLeaderboardInner({
   const sizeOutsideCount = sizeAllModels.filter((m) => !isFlagship(m)).length;
   const visibleBenchKeys = new Set(visibleBenches.map((b) => b.key));
   const sizeReadingsCount = data.scores.filter(
-    (s) => sizeModelKeys.has(s.model_key) && (!queensberryOnly || visibleBenchKeys.has(s.benchmark_key)),
+    (s) => sizeModelKeys.has(s.model_key) && visibleBenchKeys.has(s.benchmark_key),
   ).length;
   const flagshipInView = flagship
     ? visibleBenches.filter((b) => bestByModelBench.get(flagship.model_key)?.has(b.key)).length
     : 0;
+  const activeCatMeta = isCategorySuite(suite) ? categoryMetaOf(suite) : null;
+  const activeCategoryCount = scorecard.columns.length;
+
   const headingTitle =
     cohort === 'sub-400m'
-      ? queensberryOnly
-        ? 'Sub-400M · Queensberry Rules'
-        : 'Sub-400M · Open Card'
+      ? activeCatMeta
+        ? `Sub-400M · ${activeCatMeta.label}`
+        : suite === 'overview'
+          ? 'Sub-400M · All Categories'
+          : 'Sub-400M · Full Benchmark Matrix'
       : cohort === 'sub-1b'
         ? size === '400m-1b'
           ? '400M – 1B models'
           : size === 'all'
             ? 'Every model we test'
-            : 'Sub-1B models'
+            : activeCatMeta
+              ? `Sub-1B · ${activeCatMeta.label}`
+              : 'Sub-1B · All Categories'
         : 'Every model we test';
+
   const headingSub =
     cohort === 'sub-400m'
-      ? queensberryOnly
-        ? `${sizeAllModels.length} models ≤ 400M judged strictly on ${visibleBenches.length} MCP tool-calling checks`
-        : `${sizeAllModels.length} models ≤ 400M across all ${data.summary.total_benchmarks} tests`
+      ? activeCatMeta
+        ? `${sizeAllModels.length} models ≤ 400M on ${visibleBenches.length} ${activeCatMeta.label.toLowerCase()} tests`
+        : `${sizeAllModels.length} models ≤ 400M across ${activeCategoryCount} categories (${data.summary.total_benchmarks} tests)`
       : cohort === 'sub-1b' && size !== 'all'
-        ? `${sizeAllModels.length} models ${size === '400m-1b' ? 'between 400M and 1B' : 'up to 1B'} parameters on ${data.summary.total_benchmarks} tests, MCP tool calling first`
-        : `${data.summary.total_models} models on ${data.summary.total_benchmarks} tests, MCP tool calling first`;
+        ? `${sizeAllModels.length} models ${size === '400m-1b' ? 'between 400M and 1B' : 'up to 1B'} parameters across ${activeCategoryCount} categories (${data.summary.total_benchmarks} tests)`
+        : `${data.summary.total_models} models across ${activeCategoryCount} categories (${data.summary.total_benchmarks} tests)`;
+
   const statModelsTitle =
     cohort === 'sub-400m'
       ? 'Sub-400M Models'
@@ -647,6 +635,7 @@ function FleetLeaderboardInner({
         : cohort === 'sub-1b' && size === '400m-1b'
           ? `${sizeOutsideCount} outside models between 400M and 1B (${data.summary.total_models} tracked overall)`
           : `Ned Kelly 100M and ${data.summary.outside_models} outside models (${data.summary.sub_300m_models} at 300M or under)`;
+
   const inspectedModel = selectedModel ? data.models.find((m) => m.model_key === selectedModel) || null : null;
   const pickedModels = picked.map((k) => data.models.find((m) => m.model_key === k)).filter((m): m is FleetModel => !!m);
   // a shared link whose models aren't all tracked any more falls back to the matrix
@@ -667,6 +656,13 @@ function FleetLeaderboardInner({
     );
   };
 
+  const capabilityCategories = LEADERBOARD_CATEGORIES.filter(
+    (c) => (c.group === 'queensberry' || c.group === 'capabilities') && (benchCountByCategory.get(c.key) ?? 0) > 0,
+  );
+  const mindScienceCategories = LEADERBOARD_CATEGORIES.filter(
+    (c) => c.group === 'mind_science' && (benchCountByCategory.get(c.key) ?? 0) > 0,
+  );
+
   return (
     <section className="fleetlb" id="benchmarks" aria-labelledby="fleetlb-heading">
       <ApiNote api={api} what="the benchmark leaderboard" />
@@ -674,9 +670,7 @@ function FleetLeaderboardInner({
       <div className="fleetlb-header">
         <h2 className="band" id="fleetlb-heading">
           {headingTitle}{' '}
-          <span className="q">
-            {headingSub}
-          </span>
+          <span className="q">{headingSub}</span>
         </h2>
         <p className="fleetlb-basis">
           These are our own runs, many on a sample of the questions, so they won't match the scores model makers and
@@ -687,18 +681,17 @@ function FleetLeaderboardInner({
       {cohort === 'sub-400m' ? (
         <div className="fleetlb-queensberry" role="note">
           <div className="fleetlb-queensberry-body">
-            <strong>Queensberry Rules (Sub-400M Division):</strong> Under 400M parameters, memorizing world-knowledge
-            trivia is irrelevant to being the world’s best MCP tool caller. This division scores strictly on{' '}
-            <b>MCP tool calling &amp; strict JSON schemas</b> (When2Call, BFCL ST, BFCL v4, LiveMCPBench,
-            JSONSchemaBench) — general trivia, prose, and other suites stay on the Sub-1B tab or under{' '}
-            <em>Open Card</em> below.
+            <strong>Sub-400M Division · Queensberry Title &amp; All {activeCategoryCount} Categories:</strong> Official
+            1-vs-1 Fight Card bouts are decided strictly on the <b>5 Queensberry MCP rounds</b> (When2Call, BFCL ST,
+            BFCL v4, LiveMCPBench, JSONSchemaBench). Every capability and mind-science category sits side by side below
+            so you can compare Sub-400M models cleanly across the entire suite.
           </div>
           {onOpenFightCard ? (
             <button type="button" className="fleetlb-qb-link" onClick={onOpenFightCard}>
               Read full Queensberry Rules &amp; 9 Fight Bouts →
             </button>
           ) : (
-            <a className="fleetlb-qb-link" href="#fight-card">
+            <a className="fleetlb-qb-link" href={fightCardHref}>
               Read full Queensberry Rules &amp; 9 Fight Bouts →
             </a>
           )}
@@ -707,11 +700,13 @@ function FleetLeaderboardInner({
 
       <div className="fleetlb-stats">
         <div className="bay fine fleetlb-stat">
-          <span className="smallcaps">{queensberryOnly ? 'Queensberry Checks' : 'Benchmarks'}</span>
-          <span className="fleetlb-stat-val">{queensberryOnly ? visibleBenches.length : data.summary.total_benchmarks}</span>
+          <span className="smallcaps">{activeCatMeta ? activeCatMeta.shortLabel : 'Categories & Tests'}</span>
+          <span className="fleetlb-stat-val">
+            {activeCatMeta ? visibleBenches.length : `${activeCategoryCount} · ${data.summary.total_benchmarks}`}
+          </span>
           <span className="fleetlb-stat-lbl">
-            {queensberryOnly
-              ? 'MCP tool calling & strict JSON schemas only'
+            {activeCatMeta
+              ? `${activeCatMeta.roundTag} · ${visibleBenches.length} ${visibleBenches.length === 1 ? 'benchmark' : 'benchmarks'} in view`
               : `${data.summary.industry_benchmarks} industry standards · ${data.summary.house_benchmarks} house suites`}
           </span>
         </div>
@@ -721,24 +716,24 @@ function FleetLeaderboardInner({
           <span className="fleetlb-stat-lbl">{statModelsSub}</span>
         </div>
         <div className="bay fine fleetlb-stat">
-          <span className="smallcaps">{queensberryOnly ? 'MCP Readings' : 'Primary Readings'}</span>
+          <span className="smallcaps">{activeCatMeta ? 'Category Readings' : 'Primary Readings'}</span>
           <span className="fleetlb-stat-val">{(cohort ? sizeReadingsCount : data.summary.total_scores).toLocaleString()}</span>
           <span className="fleetlb-stat-lbl">
-            {queensberryOnly ? 'across Sub-400M base and tuned variants' : "across each model's base and tuned variants"}
+            {cohort === 'sub-400m'
+              ? 'across Sub-400M base and tuned variants'
+              : "across each model's base and tuned variants"}
           </span>
         </div>
         <div className="bay fine fleetlb-stat">
           <span className="smallcaps">Ned Kelly 100M</span>
           <span className="fleetlb-stat-val">
-            {queensberryOnly
-              ? `${flagshipInView} / ${visibleBenches.length}`
-              : `${flagship?.benchmarks_scored ?? 0} / ${data.summary.total_benchmarks}`}
+            {flagshipInView} / {visibleBenches.length}
           </span>
           <span className="fleetlb-stat-lbl">
-            {queensberryOnly
-              ? 'Queensberry checks read'
+            {activeCatMeta
+              ? `${activeCatMeta.shortLabel} tests read`
               : flagship?.benchmarks_scored
-                ? 'Tests read'
+                ? 'Tests read across all categories'
                 : 'Flagship · ready'}
           </span>
         </div>
@@ -757,7 +752,7 @@ function FleetLeaderboardInner({
                 setSelectedModel(null);
               }}
             >
-              Matrix (Models × Tests)
+              Matrix (Models × {suite === 'overview' ? 'Categories' : 'Tests'})
             </button>
             <button
               type="button"
@@ -855,46 +850,80 @@ function FleetLeaderboardInner({
           </div>
         )}
 
-        {cohort === 'sub-400m' ? (
+        <div className="fleetlb-bar">
+          <div className="fleetlb-bar-group" role="group" aria-label="Overview and suite presets">
+            <span className="fleetlb-bar-label">Scope</span>
+            <button
+              type="button"
+              className="fleetlb-pill is-featured"
+              aria-pressed={suite === 'overview'}
+              onClick={() => selectSuite('overview')}
+            >
+              All Categories · Scorecard ({activeCategoryCount})
+            </button>
+            <button
+              type="button"
+              className="fleetlb-pill"
+              aria-pressed={suite === 'all'}
+              onClick={() => selectSuite('all')}
+            >
+              All Tests ({data.summary.total_benchmarks})
+            </button>
+            <button
+              type="button"
+              className="fleetlb-pill"
+              aria-pressed={suite === 'industry'}
+              onClick={() => selectSuite('industry')}
+            >
+              Industry Standards ({data.summary.industry_benchmarks})
+            </button>
+            <button
+              type="button"
+              className="fleetlb-pill"
+              aria-pressed={suite === 'house'}
+              onClick={() => selectSuite('house')}
+            >
+              Nothing Up Suites ({data.summary.house_benchmarks})
+            </button>
+          </div>
+        </div>
+
+        {capabilityCategories.length > 0 ? (
           <div className="fleetlb-bar">
-            <div className="fleetlb-bar-group" role="group" aria-label="Sub-400M scoring rules">
-              <span className="fleetlb-bar-label">Rules</span>
-              <button
-                type="button"
-                className="fleetlb-pill"
-                aria-pressed={!openCard}
-                onClick={() => {
-                  setOpenCard(false);
-                  setSuite('tools');
-                }}
-              >
-                Queensberry · MCP Only ({data.benchmarks.filter((b) => matchesSuite(b, 'tools')).length})
-              </button>
-              <button
-                type="button"
-                className="fleetlb-pill"
-                aria-pressed={openCard}
-                onClick={() => setOpenCard(true)}
-              >
-                Open Card · All Suites ({data.summary.total_benchmarks})
-              </button>
+            <div className="fleetlb-bar-group" role="group" aria-label="Capability categories">
+              <span className="fleetlb-bar-label">Categories</span>
+              {capabilityCategories.map((cat) => (
+                <button
+                  key={cat.key}
+                  type="button"
+                  className={`fleetlb-pill${cat.group === 'queensberry' ? ' is-title' : ''}`}
+                  aria-pressed={suite === cat.key}
+                  onClick={() => selectSuite(cat.key)}
+                  title={cat.description}
+                >
+                  <span className="fleetlb-pill-tag">{cat.roundTag}</span>
+                  {cat.label} ({benchCountByCategory.get(cat.key) ?? 0})
+                </button>
+              ))}
             </div>
           </div>
         ) : null}
 
-        {!queensberryOnly ? (
+        {mindScienceCategories.length > 0 ? (
           <div className="fleetlb-bar">
-            <div className="fleetlb-bar-group" role="group" aria-label="Benchmark suite">
-              <span className="fleetlb-bar-label">Suite</span>
-              {SUITE_FILTERS.map((sf) => (
+            <div className="fleetlb-bar-group" role="group" aria-label="Mind Science categories">
+              <span className="fleetlb-bar-label">Mind Science</span>
+              {mindScienceCategories.map((cat) => (
                 <button
-                  key={sf.key}
+                  key={cat.key}
                   type="button"
-                  className="fleetlb-pill"
-                  aria-pressed={activeSuite === sf.key}
-                  onClick={() => setSuite(sf.key)}
+                  className="fleetlb-pill is-mind"
+                  aria-pressed={suite === cat.key}
+                  onClick={() => selectSuite(cat.key)}
+                  title={cat.description}
                 >
-                  {sf.label} ({data.benchmarks.filter((b) => matchesSuite(b, sf.key)).length})
+                  <span className="fleetlb-pill-tag">{cat.roundTag}</span>
+                  {cat.label} ({benchCountByCategory.get(cat.key) ?? 0})
                 </button>
               ))}
             </div>
@@ -902,7 +931,20 @@ function FleetLeaderboardInner({
         ) : null}
       </div>
 
-      {activeSuite === 'tools' && mixedRuns(data, 'bfcl') ? (
+      {activeCatMeta ? (
+        <div className="fleetlb-cat-banner">
+          <div>
+            <span className="fleetlb-cat-banner-tag">{activeCatMeta.roundTag}</span>
+            <strong>{activeCatMeta.label}</strong>
+            <span className="fleetlb-cat-banner-desc"> — {activeCatMeta.description}</span>
+          </div>
+          <button type="button" className="fleetlb-pill" onClick={() => selectSuite('overview')}>
+            ← All {activeCategoryCount} Categories Scorecard
+          </button>
+        </div>
+      ) : null}
+
+      {(suite === 'mcp' || suite === 'all' || suite === 'industry') && mixedRuns(data, 'bfcl') ? (
         <p className="fleetlb-basis" role="note">
           <b>BFCL single-turn mixes two sets of runs.</b> Scores with a figure under them used that many questions; the
           rest are older runs on a different number. Compare scores within a set, not across, until every model is run
@@ -966,7 +1008,7 @@ function FleetLeaderboardInner({
                         <span className="s">{b.publisher}</span>
                       </td>
                       <td>
-                        <span className="s">{CATEGORY_LABELS[b.category] || b.category}</span>
+                        <span className="s">{categoryLabelOfBenchmark(b)}</span>
                       </td>
                       <td>
                         <span className="s">{e ? variantTag(e) : '—'}</span>
@@ -1000,17 +1042,34 @@ function FleetLeaderboardInner({
         </div>
       ) : null}
 
-      {shownView === 'matrix' && !inspectedModel ? (
+      {shownView === 'matrix' && !inspectedModel && suite === 'overview' ? (
         <>
           <div className="fleetlb-matrix-hint">
-            <span>Tick models to compare · Click a model name for its card</span>
-            {visibleBenches.length > 8 ? (
-              <span className="fleetlb-matrix-scrollcue">Scroll horizontally for all {visibleBenches.length} benchmarks →</span>
+            <span>
+              Cells show <b>cohort rank</b> &amp; <b>0–100 percentile index</b> across tests read (
+              <code>wins · read/total</code>). Click any column header to sort, or click any category cell to open its tests.
+            </span>
+            {scorecard.columns.length > 7 ? (
+              <span className="fleetlb-matrix-scrollcue">Scroll horizontally for all {scorecard.columns.length} categories →</span>
             ) : null}
           </div>
           <div className="fleetlb-matrix-wrap">
-            <table className="fleetlb-matrix" data-nosort>
+            <table className="fleetlb-matrix fleetlb-scorecard-table" data-nosort>
               <thead>
+                <tr className="fleetlb-superhead">
+                  <th colSpan={3} className="fleetlb-sg-lead">
+                    Cohort Standings
+                  </th>
+                  {overviewSuperSpans.map((sg) => (
+                    <th
+                      key={sg.group}
+                      colSpan={sg.cols.length}
+                      className={`fleetlb-sg fleetlb-sg-${sg.group}`}
+                    >
+                      {sg.label}
+                    </th>
+                  ))}
+                </tr>
                 <tr>
                   <th>
                     <button
@@ -1023,121 +1082,351 @@ function FleetLeaderboardInner({
                       <span className="fleetlb-th-sub">sort size</span>
                     </button>
                   </th>
-                <th>
-                  <button
-                    type="button"
-                    className={`fleetlb-th-btn${sortCol === 'wins' ? ' sorted' : ''}`}
-                    onClick={() => toggleSort('wins')}
-                    title="Number of visible benchmarks where this model leads the filtered set"
-                  >
-                    <span>#1s</span>
-                    <span className="fleetlb-th-sub">in view</span>
-                  </button>
-                </th>
-                <th>
-                  <button
-                    type="button"
-                    className={`fleetlb-th-btn${sortCol === 'scored' ? ' sorted' : ''}`}
-                    onClick={() => toggleSort('scored')}
-                    title="Sort by number of benchmarks scored"
-                  >
-                    <span>Read</span>
-                    <span className="fleetlb-th-sub">of {visibleBenches.length}</span>
-                  </button>
-                </th>
-                {visibleBenches.map((b) => (
-                  <th key={b.key} title={`${b.name} (${b.publisher}) — ${b.description}`}>
+                  <th>
                     <button
                       type="button"
-                      className={`fleetlb-th-btn${sortCol === b.key ? ' sorted' : ''}`}
-                      onClick={() => toggleSort(b.key)}
+                      className={`fleetlb-th-btn${sortCol === 'avg_idx' ? ' sorted' : ''}`}
+                      onClick={() => toggleSort('avg_idx')}
+                      title="Mean within-cohort percentile index (0–100) across qualified categories"
                     >
-                      <span>{shortBenchTitle(b)}</span>
-                      <span className="fleetlb-th-sub">
-                        {b.better === 'lower' ? '↓ ' : '↑ '}
-                        {OUR_VERSION.has(b.key) ? 'our version' : b.is_industry_standard ? b.publisher.split('/')[0].trim() : 'Nothing Up'}
-                      </span>
+                      <span>Overall</span>
+                      <span className="fleetlb-th-sub">avg idx</span>
                     </button>
                   </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {sortedModels.length === 0 ? (
-                <tr>
-                  <td colSpan={3 + visibleBenches.length} className={emptyCls(true)}>
-                    No tracked models match this filter.
-                  </td>
-                </tr>
-              ) : (
-                sortedModels.map((m) => {
-                  const mScores = bestByModelBench.get(m.model_key);
-                  const wins = winsByModel.get(m.model_key) || 0;
-                  const readInView = visibleBenches.reduce((acc, bn) => acc + (mScores?.has(bn.key) ? 1 : 0), 0);
-                  const variantCount = m.variants.length || 1;
-                  const nedActiveVariant = isFlagship(m) && mScores
-                    ? [...mScores.values()][0]
-                    : null;
-                  return (
-                    <tr
-                      key={m.model_key}
-                      className={[m.kind === 'ship' ? 'is-ship' : '', picked.includes(m.model_key) ? 'is-picked' : ''].filter(Boolean).join(' ') || undefined}
+                  <th>
+                    <button
+                      type="button"
+                      className={`fleetlb-th-btn${sortCol === 'wins' ? ' sorted' : ''}`}
+                      onClick={() => toggleSort('wins')}
+                      title="Total individual benchmarks led in this cohort"
                     >
-                      <td>
-                        <div className="fleetlb-model-cell">
-                          <div className="fleetlb-model-top">
-                            {pickBox(m)}
-                            <button
-                              type="button"
-                              className="fleetlb-model-btn"
-                              onClick={() => openModel(m.model_key)}
-                            >
-                              {m.name}
-                            </button>
-                            <span className={`fleetlb-badge${m.kind === 'ship' ? ' ship' : ''}`}>
-                              {fmtParamsM(m.params_m)}
+                      <span>#1s</span>
+                      <span className="fleetlb-th-sub">of {orderedAllBenches.length}</span>
+                    </button>
+                  </th>
+                  {scorecard.columns.map((col, idx) => {
+                    const prevGroup = idx > 0 ? scorecard.columns[idx - 1].meta.group : null;
+                    const groupStart = prevGroup !== null && prevGroup !== col.meta.group;
+                    const colSortKey = `cat:${col.meta.key}`;
+                    return (
+                      <th
+                        key={col.meta.key}
+                        className={`fleetlb-cat-th fleetlb-cat-th-${col.meta.group}${groupStart ? ' cat-start' : ''}`}
+                        title={`${col.meta.label}: ${col.meta.description}`}
+                      >
+                        <div className="fleetlb-cat-th-inner">
+                          <button
+                            type="button"
+                            className={`fleetlb-th-btn${sortCol === colSortKey ? ' sorted' : ''}`}
+                            onClick={() => toggleSort(colSortKey)}
+                          >
+                            <span>{col.meta.shortLabel}</span>
+                            <span className="fleetlb-th-sub">
+                              {col.meta.roundTag} · {col.benches.length}
                             </span>
-                          </div>
-                          <div className="fleetlb-model-sub">
-                            {isFlagship(m)
-                              ? (nedActiveVariant
-                                ? `${variantTag(nedActiveVariant)}`
-                                : 'Flagship · ready')
-                              : `${m.org} · ${variantCount} ${variantCount === 1 ? 'variant' : 'variants'}`}
-                            <span className="fleetlb-mobile-meta">
-                              {' '}· {readInView}/{visibleBenches.length}{wins > 0 ? ` · ${wins}× #1` : ''}
-                            </span>
-                          </div>
+                          </button>
+                          <button
+                            type="button"
+                            className="fleetlb-cat-drill"
+                            onClick={() => selectSuite(col.meta.key)}
+                            aria-label={`Open ${col.meta.label} benchmarks`}
+                            title={`Open all ${col.benches.length} ${col.meta.label} benchmarks`}
+                          >
+                            ↗
+                          </button>
                         </div>
-                      </td>
-                      <td className={`num${wins > 0 ? ' lead' : ' empty'}`}>{wins > 0 ? wins : '–'}</td>
-                      <td className={`num${readInView === 0 ? ' empty' : ''}`}>
-                        {readInView}/{visibleBenches.length}
-                      </td>
-                      {visibleBenches.map((b) => {
-                        const entry = mScores?.get(b.key);
-                        if (!entry) {
+                      </th>
+                    );
+                  })}
+                </tr>
+              </thead>
+              <tbody>
+                {sortedModels.length === 0 ? (
+                  <tr>
+                    <td colSpan={3 + scorecard.columns.length} className={emptyCls(true)}>
+                      No tracked models match this filter.
+                    </td>
+                  </tr>
+                ) : (
+                  sortedModels.map((m) => {
+                    const mScores = bestByModelBench.get(m.model_key);
+                    const mCatCells = scorecard.cells.get(m.model_key);
+                    const summary = scorecard.summaryByModel.get(m.model_key);
+                    const wins = winsByModel.get(m.model_key) || 0;
+                    const variantCount = m.variants.length || 1;
+                    const nedActiveVariant = isFlagship(m) && mScores ? [...mScores.values()][0] : null;
+                    return (
+                      <tr
+                        key={m.model_key}
+                        className={[m.kind === 'ship' ? 'is-ship' : '', picked.includes(m.model_key) ? 'is-picked' : ''].filter(Boolean).join(' ') || undefined}
+                      >
+                        <td>
+                          <div className="fleetlb-model-cell">
+                            <div className="fleetlb-model-top">
+                              {pickBox(m)}
+                              <button
+                                type="button"
+                                className="fleetlb-model-btn"
+                                onClick={() => openModel(m.model_key)}
+                              >
+                                {m.name}
+                              </button>
+                              <span className={`fleetlb-badge${m.kind === 'ship' ? ' ship' : ''}`}>
+                                {fmtParamsM(m.params_m)}
+                              </span>
+                            </div>
+                            <div className="fleetlb-model-sub">
+                              {isFlagship(m)
+                                ? (nedActiveVariant ? `${variantTag(nedActiveVariant)}` : 'Flagship · ready')
+                                : `${m.org} · ${variantCount} ${variantCount === 1 ? 'variant' : 'variants'}`}
+                              <span className="fleetlb-mobile-meta">
+                                {' '}· {summary?.avgIndex != null ? `${Math.round(summary.avgIndex)} idx` : '–'}
+                                {wins > 0 ? ` · ${wins}× #1` : ''}
+                              </span>
+                            </div>
+                          </div>
+                        </td>
+                        <td className={`num${summary?.avgIndex == null ? ' empty' : ''}`}>
+                          {summary?.avgIndex != null ? (
+                            <>
+                              <b>{Math.round(summary.avgIndex)}</b>
+                              <span className="fleetlb-n">
+                                {summary.categoriesCovered}/{scorecard.columns.length} cats
+                              </span>
+                            </>
+                          ) : (
+                            '–'
+                          )}
+                        </td>
+                        <td className={`num${wins > 0 ? ' lead' : ' empty'}`}>
+                          {wins > 0 ? wins : '–'}
+                          {summary && summary.categoryLeads > 0 ? (
+                            <span className="fleetlb-n">{summary.categoryLeads} cat #1</span>
+                          ) : null}
+                        </td>
+                        {scorecard.columns.map((col, idx) => {
+                          const prevGroup = idx > 0 ? scorecard.columns[idx - 1].meta.group : null;
+                          const groupStart = prevGroup !== null && prevGroup !== col.meta.group;
+                          const cell = mCatCells?.get(col.meta.key);
+                          if (!cell) {
+                            return (
+                              <td
+                                key={col.meta.key}
+                                className={`num empty${groupStart ? ' cat-start' : ''}`}
+                                title={`${m.name}: no readings yet in ${col.meta.label}`}
+                              >
+                                –
+                              </td>
+                            );
+                          }
+                          const tipLines = [
+                            `${m.name} · ${col.meta.label} (${cell.rank != null ? `#${cell.rank}/${cell.rankedTotal}` : 'partial coverage'} · idx ${Math.round(cell.index)}/100)`,
+                            ...cell.readings.map((r) => `• ${shortBenchTitle(r.bench)}: ${fmtBenchScore(r.entry.value, r.bench)}`),
+                            'Click to inspect individual benchmarks',
+                          ];
+                          const isTop3 = cell.rank != null && cell.rank <= 3 && !cell.isLeader;
                           return (
-                            <td key={b.key} className="num empty" title={`${m.name}: not yet scored on ${b.name}`}>
-                              –
+                            <td
+                              key={col.meta.key}
+                              className={`num fleetlb-cat-td${cell.isLeader ? ' lead' : ''}${groupStart ? ' cat-start' : ''}`}
+                              title={tipLines.join('\n')}
+                            >
+                              <button
+                                type="button"
+                                className="fleetlb-cat-cell-btn"
+                                onClick={() => selectSuite(col.meta.key)}
+                                aria-label={`${m.name} in ${col.meta.label}: ${cell.rank != null ? `rank ${cell.rank}` : 'partial'}, index ${Math.round(cell.index)}, ${cell.read} of ${cell.total} read`}
+                              >
+                                <span className="fleetlb-cat-cell-top">
+                                  <span
+                                    className={`fleetlb-cat-rank${cell.isLeader ? ' is-lead' : isTop3 ? ' is-top3' : !cell.qualified ? ' is-partial' : ''}`}
+                                  >
+                                    {cell.rank != null ? `#${cell.rank}` : cell.qualified ? 'tied' : 'part'}
+                                  </span>
+                                  <span className="fleetlb-cat-idx">{Math.round(cell.index)}</span>
+                                </span>
+                                <span className="fleetlb-n">
+                                  {cell.wins > 0 ? `${cell.wins}×#1 · ` : ''}
+                                  {cell.read}/{cell.total}
+                                </span>
+                              </button>
                             </td>
                           );
-                        }
-                        const isLead = leadByBench.get(b.key)?.modelKeys.has(m.model_key) ?? false;
-                        const tip = `${m.name} (${variantTag(entry)}) on ${b.name}: ${fmtBenchScore(entry.value, b)}${
-                          entry.se != null ? ` ± ${entry.se.toFixed(3)}` : ''
-                        }${entry.n != null ? ` (n=${entry.n})` : ''}`;
-                        return (
-                          <td key={b.key} className={`num${isLead ? ' lead' : ''}`} title={tip}>
-                            {fmtBenchScore(entry.value, b)}
-                            {entry.n != null ? <span className="fleetlb-n">{entry.n.toLocaleString('en-AU')}</span> : null}
-                          </td>
-                        );
-                      })}
-                    </tr>
-                  );
-                })
-              )}
+                        })}
+                      </tr>
+                    );
+                  })
+                )}
+              </tbody>
+            </table>
+          </div>
+        </>
+      ) : null}
+
+      {shownView === 'matrix' && !inspectedModel && suite !== 'overview' ? (
+        <>
+          <div className="fleetlb-matrix-hint">
+            <span>Tick models to compare · Click a model name for its card · Click any column to sort</span>
+            {visibleBenches.length > 8 ? (
+              <span className="fleetlb-matrix-scrollcue">Scroll horizontally for all {visibleBenches.length} benchmarks →</span>
+            ) : null}
+          </div>
+          <div className="fleetlb-matrix-wrap">
+            <table className="fleetlb-matrix" data-nosort>
+              <thead>
+                {flatCategorySpans.length > 1 ? (
+                  <tr className="fleetlb-superhead">
+                    <th colSpan={3} className="fleetlb-sg-lead">
+                      Grouped by Category ({flatCategorySpans.length})
+                    </th>
+                    {flatCategorySpans.map((sp, idx) => (
+                      <th
+                        key={sp.key}
+                        colSpan={sp.benches.length}
+                        className={`fleetlb-sg fleetlb-sg-${sp.group}${idx > 0 ? ' cat-start' : ''}`}
+                      >
+                        <button
+                          type="button"
+                          className="fleetlb-sg-btn"
+                          onClick={() => selectSuite(sp.key)}
+                          title={`Filter matrix to ${sp.label}`}
+                        >
+                          {sp.shortLabel} ({sp.benches.length})
+                        </button>
+                      </th>
+                    ))}
+                  </tr>
+                ) : null}
+                <tr>
+                  <th>
+                    <button
+                      type="button"
+                      className={`fleetlb-th-btn left${sortCol === 'params' ? ' sorted' : ''}`}
+                      onClick={() => toggleSort('params')}
+                      title="Sort by parameter count"
+                    >
+                      <span>Model ({sortedModels.length})</span>
+                      <span className="fleetlb-th-sub">sort size</span>
+                    </button>
+                  </th>
+                  <th>
+                    <button
+                      type="button"
+                      className={`fleetlb-th-btn${sortCol === 'wins' ? ' sorted' : ''}`}
+                      onClick={() => toggleSort('wins')}
+                      title="Number of visible benchmarks where this model leads the filtered set"
+                    >
+                      <span>#1s</span>
+                      <span className="fleetlb-th-sub">in view</span>
+                    </button>
+                  </th>
+                  <th>
+                    <button
+                      type="button"
+                      className={`fleetlb-th-btn${sortCol === 'scored' ? ' sorted' : ''}`}
+                      onClick={() => toggleSort('scored')}
+                      title="Sort by number of benchmarks scored"
+                    >
+                      <span>Read</span>
+                      <span className="fleetlb-th-sub">of {visibleBenches.length}</span>
+                    </button>
+                  </th>
+                  {visibleBenches.map((b) => (
+                    <th
+                      key={b.key}
+                      className={catStartBenchKeys.has(b.key) ? 'cat-start' : undefined}
+                      title={`${b.name} (${b.publisher}) — ${b.description}`}
+                    >
+                      <button
+                        type="button"
+                        className={`fleetlb-th-btn${sortCol === b.key ? ' sorted' : ''}`}
+                        onClick={() => toggleSort(b.key)}
+                      >
+                        <span>{shortBenchTitle(b)}</span>
+                        <span className="fleetlb-th-sub">
+                          {b.better === 'lower' ? '↓ ' : '↑ '}
+                          {OUR_VERSION.has(b.key) ? 'our version' : b.is_industry_standard ? b.publisher.split('/')[0].trim() : 'Nothing Up'}
+                        </span>
+                      </button>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {sortedModels.length === 0 ? (
+                  <tr>
+                    <td colSpan={3 + visibleBenches.length} className={emptyCls(true)}>
+                      No tracked models match this filter.
+                    </td>
+                  </tr>
+                ) : (
+                  sortedModels.map((m) => {
+                    const mScores = bestByModelBench.get(m.model_key);
+                    const wins = winsByModel.get(m.model_key) || 0;
+                    const readInView = visibleBenches.reduce((acc, bn) => acc + (mScores?.has(bn.key) ? 1 : 0), 0);
+                    const variantCount = m.variants.length || 1;
+                    const nedActiveVariant = isFlagship(m) && mScores ? [...mScores.values()][0] : null;
+                    return (
+                      <tr
+                        key={m.model_key}
+                        className={[m.kind === 'ship' ? 'is-ship' : '', picked.includes(m.model_key) ? 'is-picked' : ''].filter(Boolean).join(' ') || undefined}
+                      >
+                        <td>
+                          <div className="fleetlb-model-cell">
+                            <div className="fleetlb-model-top">
+                              {pickBox(m)}
+                              <button
+                                type="button"
+                                className="fleetlb-model-btn"
+                                onClick={() => openModel(m.model_key)}
+                              >
+                                {m.name}
+                              </button>
+                              <span className={`fleetlb-badge${m.kind === 'ship' ? ' ship' : ''}`}>
+                                {fmtParamsM(m.params_m)}
+                              </span>
+                            </div>
+                            <div className="fleetlb-model-sub">
+                              {isFlagship(m)
+                                ? (nedActiveVariant
+                                  ? `${variantTag(nedActiveVariant)}`
+                                  : 'Flagship · ready')
+                                : `${m.org} · ${variantCount} ${variantCount === 1 ? 'variant' : 'variants'}`}
+                              <span className="fleetlb-mobile-meta">
+                                {' '}· {readInView}/{visibleBenches.length}{wins > 0 ? ` · ${wins}× #1` : ''}
+                              </span>
+                            </div>
+                          </div>
+                        </td>
+                        <td className={`num${wins > 0 ? ' lead' : ' empty'}`}>{wins > 0 ? wins : '–'}</td>
+                        <td className={`num${readInView === 0 ? ' empty' : ''}`}>
+                          {readInView}/{visibleBenches.length}
+                        </td>
+                        {visibleBenches.map((b) => {
+                          const entry = mScores?.get(b.key);
+                          const sepCls = catStartBenchKeys.has(b.key) ? ' cat-start' : '';
+                          if (!entry) {
+                            return (
+                              <td key={b.key} className={`num empty${sepCls}`} title={`${m.name}: not yet scored on ${b.name}`}>
+                                –
+                              </td>
+                            );
+                          }
+                          const isLead = leadByBench.get(b.key)?.modelKeys.has(m.model_key) ?? false;
+                          const tip = `${m.name} (${variantTag(entry)}) on ${b.name}: ${fmtBenchScore(entry.value, b)}${
+                            entry.se != null ? ` ± ${entry.se.toFixed(3)}` : ''
+                          }${entry.n != null ? ` (n=${entry.n})` : ''}`;
+                          return (
+                            <td key={b.key} className={`num${isLead ? ' lead' : ''}${sepCls}`} title={tip}>
+                              {fmtBenchScore(entry.value, b)}
+                              {entry.n != null ? <span className="fleetlb-n">{entry.n.toLocaleString('en-AU')}</span> : null}
+                            </td>
+                          );
+                        })}
+                      </tr>
+                    );
+                  })
+                )}
               </tbody>
             </table>
           </div>
@@ -1158,7 +1447,7 @@ function FleetLeaderboardInner({
                   <div>
                     <div className="smallcaps">
                       {activeBench.is_industry_standard ? 'Industry Standard' : 'Nothing Up Suite'} · {activeBench.publisher} ·{' '}
-                      {CATEGORY_LABELS[activeBench.category] || activeBench.category}
+                      {categoryLabelOfBenchmark(activeBench)}
                     </div>
                     <h3 className="fleetlb-detail-title">{activeBench.name}</h3>
                     <p className="s" style={{ margin: '4px 0 0', maxWidth: '80ch' }}>
@@ -1175,52 +1464,68 @@ function FleetLeaderboardInner({
             );
           })() : null}
 
-          <div className="fleetlb-cards" role="list">
-            {visibleBenches.map((b) => {
-              const lead = leadByBench.get(b.key);
-              let leadLabel = 'No reading in band';
-              let hasLeader = false;
-              if (lead?.allTied) {
-                leadLabel = `All tied · ${fmtBenchScore(lead.val, b)}`;
-              } else if (lead && lead.modelKeys.size > 0) {
-                const firstKey = [...lead.modelKeys][0];
-                const mName = data.models.find((x) => x.model_key === firstKey)?.name || firstKey;
-                leadLabel =
-                  lead.modelKeys.size > 1
-                    ? `${mName} +${lead.modelKeys.size - 1} · ${fmtBenchScore(lead.val, b)}`
-                    : `${mName} · ${fmtBenchScore(lead.val, b)}`;
-                hasLeader = true;
-              }
+          <div className="fleetlb-cat-sections">
+            {flatCategorySpans.map((sp) => {
+              const meta = categoryMetaOf(sp.key);
               return (
-                <button
-                  key={b.key}
-                  type="button"
-                  role="listitem"
-                  className={`bay fine field fleetlb-bcard${activeBench?.key === b.key ? ' selected' : ''}`}
-                  onClick={() => {
-                    setSelectedBench(b.key);
-                    requestAnimationFrame(() => {
-                      document.getElementById('fleetlb-bench-detail')?.scrollIntoView({ behavior: scrollMotion(), block: 'start' });
-                    });
-                  }}
-                >
-                  <div className="fleetlb-bcard-head">
-                    <div>
-                      <h4 className="fleetlb-bcard-title">{b.name}</h4>
-                      <div className="fleetlb-bcard-pub">
-                        {b.publisher} · {CATEGORY_LABELS[b.category] || b.category}
-                      </div>
+                <div key={sp.key} className="fleetlb-cat-section">
+                  {flatCategorySpans.length > 1 ? (
+                    <div className="fleetlb-cat-section-head">
+                      <span className="fleetlb-cat-banner-tag">{meta.roundTag}</span>
+                      <h4>{meta.label}</h4>
+                      <span className="s">{sp.benches.length} tests</span>
                     </div>
-                    <span className={`fleetlb-badge${b.is_industry_standard ? ' std' : ' ship'}`}>
-                      {b.is_industry_standard ? 'Standard' : 'House'}
-                    </span>
+                  ) : null}
+                  <div className="fleetlb-cards" role="list">
+                    {sp.benches.map((b) => {
+                      const lead = leadByBench.get(b.key);
+                      let leadLabel = 'No reading in band';
+                      let hasLeader = false;
+                      if (lead?.allTied) {
+                        leadLabel = `All tied · ${fmtBenchScore(lead.val, b)}`;
+                      } else if (lead && lead.modelKeys.size > 0) {
+                        const firstKey = [...lead.modelKeys][0];
+                        const mName = data.models.find((x) => x.model_key === firstKey)?.name || firstKey;
+                        leadLabel =
+                          lead.modelKeys.size > 1
+                            ? `${mName} +${lead.modelKeys.size - 1} · ${fmtBenchScore(lead.val, b)}`
+                            : `${mName} · ${fmtBenchScore(lead.val, b)}`;
+                        hasLeader = true;
+                      }
+                      return (
+                        <button
+                          key={b.key}
+                          type="button"
+                          role="listitem"
+                          className={`bay fine field fleetlb-bcard${activeBench?.key === b.key ? ' selected' : ''}`}
+                          onClick={() => {
+                            setSelectedBench(b.key);
+                            requestAnimationFrame(() => {
+                              document.getElementById('fleetlb-bench-detail')?.scrollIntoView({ behavior: scrollMotion(), block: 'start' });
+                            });
+                          }}
+                        >
+                          <div className="fleetlb-bcard-head">
+                            <div>
+                              <h4 className="fleetlb-bcard-title">{b.name}</h4>
+                              <div className="fleetlb-bcard-pub">
+                                {b.publisher} · {categoryLabelOfBenchmark(b)}
+                              </div>
+                            </div>
+                            <span className={`fleetlb-badge${b.is_industry_standard ? ' std' : ' ship'}`}>
+                              {b.is_industry_standard ? 'Standard' : 'House'}
+                            </span>
+                          </div>
+                          <p className="fleetlb-bcard-desc">{b.description}</p>
+                          <div className="fleetlb-bcard-foot">
+                            <span className={hasLeader ? 'good' : 's'}>{leadLabel}</span>
+                            <span className="s">{lead?.scoredCount ?? b.scored_models} models</span>
+                          </div>
+                        </button>
+                      );
+                    })}
                   </div>
-                  <p className="fleetlb-bcard-desc">{b.description}</p>
-                  <div className="fleetlb-bcard-foot">
-                    <span className={hasLeader ? 'good' : 's'}>{leadLabel}</span>
-                    <span className="s">{lead?.scoredCount ?? b.scored_models} models</span>
-                  </div>
-                </button>
+                </div>
               );
             })}
           </div>

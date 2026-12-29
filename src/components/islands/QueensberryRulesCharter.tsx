@@ -79,7 +79,7 @@ const RING_RULES: readonly { num: string; title: string; body: string }[] = [
   {
     num: 'Rule 3',
     title: 'Open 8-Round Non-Title Undercard',
-    body: 'Nothing is hidden. The expanded 8-round Non-Title Undercard covers 37 capability checks (code, maths, safety, instructions, long context & knowledge) plus 30 mind-science, steering, creativity & mechanistic head-census checks inside every bout and on the Sub-400M Open Card / Sub-1B matrix.',
+    body: 'Nothing is hidden. The expanded 8-round Non-Title Undercard covers 37 capability checks (code, maths, safety, instructions, long context & knowledge) plus 30 mind-science, steering, creativity & mechanistic head-census checks inside every bout, on the all-category Sub-400M matrix, and on Hargrave’s Sub-1B matrix.',
   },
 ];
 

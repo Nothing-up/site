@@ -1,26 +1,18 @@
-// The leaderboard's compare view (/leaderboard?compare=a,b,c, 10 December): the models a person picked, side by side,
-// one column each, with the tests down the side in their categories. The best reading among the picked models leads
-// each row, and every other reading shows how far behind it sits. The suite filter above still narrows the tests.
+// The leaderboard's compare view (?compare=a,b,c): the models a person picked, side by side,
+// one column each, grouped across all 11 canonical capability & mind-science categories.
+// The best reading among the picked models leads each row, and every other reading shows how far behind it sits.
 
 import { useMemo, useState, type ReactNode } from 'react';
 import type { FleetBenchmark, FleetLeaderboardEntry, FleetModel } from '@/lib/fleetBoard';
 import { fmtBenchScore, fmtParamsM } from '@/lib/fleetBoard';
+import {
+  categoryKeyOfBenchmark,
+  categoryMetaOf,
+  sortBenchmarksByCategory,
+  type LeaderboardCategoryKey,
+} from '@/lib/leaderboardCategories';
 
 export const COMPARE_MAX = 8;
-
-const CATEGORY_LABELS: Record<string, string> = {
-  reasoning: 'Reasoning & Maths',
-  knowledge: 'Knowledge',
-  restraint: 'Calibration & Restraint',
-  tool_calling: 'Tool Calling & Agents',
-  instruction_following: 'Instruction Following',
-  safety: 'Safety (AA Index)',
-  coding: 'Coding',
-  needle: 'Long Context',
-  linguistics: 'Linguistics',
-  language_modeling: 'Language Modelling',
-  au_domain: 'Australian Domain',
-};
 
 const EPS = 1e-9;
 
@@ -28,6 +20,19 @@ const EPS = 1e-9;
 function isPercent(val: number, b: FleetBenchmark): boolean {
   if (b.better === 'lower' || b.primary_metric === 'bpb') return false;
   if (b.key === 'aa-omniscience' || b.primary_metric === 'gain' || b.primary_metric === 'question') return true;
+  if (
+    b.primary_metric === 'logp_lift' ||
+    b.primary_metric === 'logp_shift' ||
+    b.primary_metric === 'eff_rank' ||
+    b.primary_metric === 'loop_area' ||
+    b.primary_metric === 'ghost_ratio' ||
+    b.primary_metric === 'dla' ||
+    b.primary_metric === 'ratio' ||
+    b.primary_metric === 'vendi' ||
+    b.primary_metric === 'spread'
+  ) {
+    return false;
+  }
   return val >= 0 && val <= 1.0001;
 }
 
@@ -61,9 +66,11 @@ export function LeaderboardCompare({
 }) {
   const [sharedOnly, setSharedOnly] = useState(false);
 
+  const orderedBenches = useMemo(() => sortBenchmarksByCategory(benches), [benches]);
+
   // per test: the leading value among the picked models and who holds it (ties share it)
   const rows = useMemo(() => {
-    return benches
+    return orderedBenches
       .map((b) => {
         const cells = models.map((m) => best.get(m.model_key)?.get(b.key) ?? null);
         const read = cells.filter((c): c is FleetLeaderboardEntry => c != null);
@@ -76,7 +83,7 @@ export function LeaderboardCompare({
         return { b, cells, readCount: read.length, lead, tied };
       })
       .filter((r) => (sharedOnly ? r.readCount === models.length : r.readCount > 0));
-  }, [benches, models, best, sharedOnly]);
+  }, [orderedBenches, models, best, sharedOnly]);
 
   const wins = useMemo(() => {
     const out = models.map(() => 0);
@@ -92,20 +99,38 @@ export function LeaderboardCompare({
 
   const contested = rows.filter((r) => r.readCount >= 2).length;
   const sharedCount = useMemo(
-    () => benches.filter((b) => models.every((m) => best.get(m.model_key)?.has(b.key))).length,
-    [benches, models, best],
+    () => orderedBenches.filter((b) => models.every((m) => best.get(m.model_key)?.has(b.key))).length,
+    [orderedBenches, models, best],
   );
 
-  // the rows in their categories, each category where its first test comes
+  // Rows grouped in canonical 11-category order with per-category lead tallies
   const groups = useMemo(() => {
-    const out = new Map<string, typeof rows>();
+    const out = new Map<LeaderboardCategoryKey, typeof rows>();
     for (const r of rows) {
-      const list = out.get(r.b.category);
+      const ck = categoryKeyOfBenchmark(r.b);
+      const list = out.get(ck);
       if (list) list.push(r);
-      else out.set(r.b.category, [r]);
+      else out.set(ck, [r]);
     }
-    return [...out].map(([category, list]) => ({ category, rows: list }));
-  }, [rows]);
+    return [...out].map(([category, list]) => {
+      const catWins = models.map(() => 0);
+      let catContested = 0;
+      for (const r of list) {
+        if (r.lead == null || r.readCount < 2 || r.tied) continue;
+        catContested += 1;
+        r.cells.forEach((c, i) => {
+          if (c && Math.abs(c.value - (r.lead as number)) <= EPS) catWins[i] += 1;
+        });
+      }
+      return {
+        category,
+        meta: categoryMetaOf(category),
+        rows: list,
+        catWins,
+        catContested,
+      };
+    });
+  }, [rows, models]);
 
   const topWins = Math.max(0, ...wins);
 
@@ -113,13 +138,14 @@ export function LeaderboardCompare({
     <div className="bay fleetlb-detail fleetlb-compare" aria-labelledby="fleetlb-compare-heading">
       <div className="fleetlb-detail-head">
         <div>
-          <div className="smallcaps">Compare · {models.length} models · {contested} tests with two or more readings</div>
+          <div className="smallcaps">Compare · {models.length} models · {groups.length} categories · {contested} contested tests</div>
           <h3 className="fleetlb-detail-title" id="fleetlb-compare-heading">
             {models.map((m) => m.name).join(' vs ')}
           </h3>
           <p className="s" style={{ margin: '4px 0 0', maxWidth: '80ch' }}>
-            Each model's best variant on each test. The lead among these models is marked; the others show how far behind
-            it they sit. {sharedCount} of {benches.length} tests in view have a reading for every model here.
+            Each model's best variant on each test, grouped across our capability and mind-science categories. The lead
+            among these models is marked; the others show how far behind it they sit. {sharedCount} of {orderedBenches.length}{' '}
+            tests in view have a reading for every model here.
           </p>
         </div>
         <div className="fleetlb-compare-actions">
@@ -135,6 +161,28 @@ export function LeaderboardCompare({
           </button>
         </div>
       </div>
+
+      {groups.length > 1 ? (
+        <div className="fleetlb-compare-tally" role="list" aria-label="Category leads summary">
+          {groups.map((g) => {
+            const maxW = Math.max(0, ...g.catWins);
+            const leaders = maxW > 0 ? models.filter((_, i) => g.catWins[i] === maxW) : [];
+            return (
+              <div key={g.category} role="listitem" className="fleetlb-compare-tally-chip">
+                <span className="fleetlb-pill-tag">{g.meta.roundTag}</span>
+                <b>{g.meta.shortLabel}</b>
+                <span className="s">
+                  {leaders.length === 1
+                    ? `${leaders[0].name} (${maxW}/${g.catContested})`
+                    : leaders.length > 1
+                      ? `Tied (${maxW}/${g.catContested})`
+                      : `${g.rows.length} tests`}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      ) : null}
 
       <div className="fleetlb-matrix-wrap">
         <table className="fleetlb-matrix fleetlb-compare-table" data-nosort>
@@ -180,7 +228,17 @@ export function LeaderboardCompare({
               </tr>
             ) : (
               groups.map((g) => (
-                <CategoryRows key={g.category} label={CATEGORY_LABELS[g.category] || g.category} span={1 + models.length}>
+                <CategoryRows
+                  key={g.category}
+                  roundTag={g.meta.roundTag}
+                  label={g.meta.label}
+                  tally={
+                    g.catContested > 0
+                      ? models.map((m, i) => `${m.name}: ${g.catWins[i]}`).join(' · ')
+                      : undefined
+                  }
+                  span={1 + models.length}
+                >
                   {g.rows.map(({ b, cells, lead, readCount, tied }) => (
                     <tr key={b.key}>
                       <td>
@@ -228,12 +286,29 @@ export function LeaderboardCompare({
   );
 }
 
-function CategoryRows({ label, span, children }: { label: string; span: number; children: ReactNode }) {
+function CategoryRows({
+  roundTag,
+  label,
+  tally,
+  span,
+  children,
+}: {
+  roundTag: string;
+  label: string;
+  tally?: string;
+  span: number;
+  children: ReactNode;
+}) {
   return (
     <>
       <tr className="fleetlb-compare-cat">
         <th scope="rowgroup" colSpan={span}>
-          {label}
+          <span className="fleetlb-compare-cat-bar">
+            <span>
+              <span className="fleetlb-pill-tag">{roundTag}</span> {label}
+            </span>
+            {tally ? <span className="fleetlb-compare-cat-tally">{tally}</span> : null}
+          </span>
         </th>
       </tr>
       {children}

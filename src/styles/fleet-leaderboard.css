@@ -740,3 +740,280 @@
   margin-inline-start: auto;
   font-size: var(--fs-2xs);
 }
+
+/* 11-Category Scorecard, Super-Headers, and Pill Round Tags */
+.fleetlb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.fleetlb-pill-tag {
+  display: inline-block;
+  padding: 0 4px;
+  border-radius: 2px;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: color-mix(in srgb, var(--brass) 16%, transparent);
+  color: var(--brass-hi);
+  line-height: 1.5;
+}
+
+.fleetlb-pill.is-title {
+  border-color: color-mix(in srgb, var(--brass) 55%, var(--line));
+}
+
+.fleetlb-pill.is-mind .fleetlb-pill-tag {
+  background: color-mix(in srgb, var(--good) 16%, transparent);
+  color: var(--good);
+}
+
+.fleetlb-pill.is-featured[aria-pressed="true"] {
+  border-color: var(--brass);
+  background: color-mix(in srgb, var(--brass) 24%, var(--wood-3));
+}
+
+.fleetlb-cat-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 9px 14px;
+  border: 1px solid color-mix(in srgb, var(--brass) 32%, var(--line));
+  border-radius: var(--r-carve);
+  background: color-mix(in srgb, var(--wood-2) 82%, transparent);
+  font-size: var(--fs-xs);
+  color: var(--vellum);
+}
+
+.fleetlb-cat-banner-tag {
+  display: inline-block;
+  margin-inline-end: 7px;
+  padding: 1px 6px;
+  border-radius: 2px;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: color-mix(in srgb, var(--brass) 20%, transparent);
+  color: var(--brass-hi);
+}
+
+.fleetlb-cat-banner-desc {
+  color: var(--sand);
+}
+
+/* Super-header grouping rows for Category Scorecard & All-Tests flat matrix */
+.fleetlb-matrix thead tr.fleetlb-superhead th {
+  position: static;
+  padding: 5px 10px;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  background: color-mix(in srgb, var(--wood-black) 55%, var(--wood-2));
+  border-bottom: 1px solid var(--line);
+}
+
+.fleetlb-matrix thead tr.fleetlb-superhead th.fleetlb-sg-lead {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 5;
+  text-align: left;
+  color: var(--sand);
+  background: var(--wood-2);
+  border-inline-end: 1px solid var(--brass-dim);
+}
+
+.fleetlb-matrix thead tr.fleetlb-superhead th.fleetlb-sg-queensberry {
+  color: var(--brass-hi);
+  background: color-mix(in srgb, var(--brass) 16%, var(--wood-2));
+}
+
+.fleetlb-matrix thead tr.fleetlb-superhead th.fleetlb-sg-capabilities {
+  color: var(--vellum);
+  background: color-mix(in srgb, var(--wood-3) 70%, var(--wood-2));
+}
+
+.fleetlb-matrix thead tr.fleetlb-superhead th.fleetlb-sg-mind_science {
+  color: var(--good);
+  background: color-mix(in srgb, var(--good) 12%, var(--wood-2));
+}
+
+.fleetlb-sg-btn {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.fleetlb-sg-btn:hover,
+.fleetlb-sg-btn:focus-visible {
+  color: var(--parchment);
+  text-decoration: underline;
+}
+
+.fleetlb-matrix th.cat-start,
+.fleetlb-matrix td.cat-start {
+  border-inline-start: 1px solid color-mix(in srgb, var(--brass) 38%, var(--line));
+}
+
+.fleetlb-cat-th-inner {
+  display: inline-flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.fleetlb-cat-drill {
+  appearance: none;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  padding: 0 3px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: color 130ms ease, border-color 130ms ease;
+}
+
+.fleetlb-cat-drill:hover,
+.fleetlb-cat-drill:focus-visible {
+  color: var(--brass-hi);
+  border-color: color-mix(in srgb, var(--brass) 45%, transparent);
+}
+
+.fleetlb-cat-td {
+  padding: 4px 6px !important;
+}
+
+.fleetlb-cat-cell-btn {
+  appearance: none;
+  width: 100%;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--r-carve);
+  padding: 3px 5px;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  transition: border-color 130ms ease, background-color 130ms ease;
+}
+
+.fleetlb-cat-cell-btn:hover,
+.fleetlb-cat-cell-btn:focus-visible {
+  border-color: color-mix(in srgb, var(--brass) 50%, transparent);
+  background: color-mix(in srgb, var(--brass) 10%, transparent);
+}
+
+.fleetlb-cat-cell-top {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.fleetlb-cat-rank {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  font-weight: var(--fw-semi);
+  color: var(--sand);
+}
+
+.fleetlb-cat-rank.is-lead {
+  color: var(--good);
+}
+
+.fleetlb-cat-rank.is-top3 {
+  color: var(--brass-hi);
+}
+
+.fleetlb-cat-rank.is-partial {
+  color: var(--muted);
+  font-weight: var(--fw-normal);
+}
+
+.fleetlb-cat-idx {
+  font-weight: var(--fw-medium);
+  color: var(--parchment);
+}
+
+.fleetlb-cat-td.lead .fleetlb-cat-idx {
+  color: var(--good);
+  font-weight: var(--fw-semi);
+}
+
+/* Grouped sections in By-Benchmark view */
+.fleetlb-cat-sections {
+  display: grid;
+  gap: 18px;
+}
+
+.fleetlb-cat-section {
+  display: grid;
+  gap: 10px;
+}
+
+.fleetlb-cat-section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid color-mix(in srgb, var(--brass) 25%, var(--line));
+}
+
+.fleetlb-cat-section-head h4 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-medium);
+  color: var(--parchment);
+}
+
+/* Category tally chips in side-by-side Compare view */
+.fleetlb-compare-tally {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.fleetlb-compare-tally-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-carve);
+  background: color-mix(in srgb, var(--wood-black) 60%, var(--wood-2));
+  font-size: var(--fs-2xs);
+  color: var(--vellum);
+}
+
+.fleetlb-compare-cat-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 14px;
+}
+
+.fleetlb-compare-cat-tally {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  font-variant-caps: normal;
+  letter-spacing: 0.02em;
+  color: var(--sand);
+}

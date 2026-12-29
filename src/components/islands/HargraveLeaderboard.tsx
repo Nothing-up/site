@@ -1,22 +1,50 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useApi } from '@/lib/useApi';
 import type { FleetLeaderboardResponse } from '@/lib/fleetBoard';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
 import FleetLeaderboard, { type LeaderboardCohort } from './FleetLeaderboard';
 
+function cohortFromHash(hash: string): LeaderboardCohort {
+  const clean = hash.replace(/^#/, '').toLowerCase();
+  if (clean === 'sub-400m' || clean === 'sub400') return 'sub-400m';
+  return 'sub-1b';
+}
+
 function HargraveLeaderboardInner() {
-  const [cohort, setCohort] = useState<LeaderboardCohort>('sub-1b');
+  const [cohort, setCohort] = useState<LeaderboardCohort>(() =>
+    typeof window !== 'undefined' ? cohortFromHash(window.location.hash) : 'sub-1b',
+  );
   const fleetApi = useApi<FleetLeaderboardResponse>('/api/fleet/leaderboard', 45000);
 
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const onHash = () => setCohort(cohortFromHash(window.location.hash));
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  const selectCohort = (next: LeaderboardCohort) => {
+    setCohort(next);
+    if (typeof window !== 'undefined') {
+      const url = new URL(window.location.href);
+      url.searchParams.set('tab', 'leaderboard');
+      url.hash = `#${next}`;
+      if (url.href !== window.location.href) {
+        window.history.replaceState(window.history.state, '', url.toString());
+      }
+    }
+  };
+
   return (
-    <section className="hlb-wrap" aria-label="Hargrave 333M target leaderboard">
+    <section className="hlb-wrap" id="sub-1b" aria-label="Hargrave 333M Sub-1B leaderboard">
       <div className="hlb-topbar">
         <div className="hlb-intro">
-          <span className="hlb-kicker">Hargrave 333M · Target Benchmark Field</span>
-          <h2 className="hlb-title">Sub-1B &amp; Sub-400M Live Leaderboard</h2>
+          <span className="hlb-kicker">Hargrave 333M · Home of the Sub-1B Leaderboard</span>
+          <h2 className="hlb-title">Sub-1B Live Benchmark Matrix</h2>
           <p className="hlb-sub">
-            Hargrave 333M (~205 MB INT4-g64) targets the Sub-1B field while racing inside the Sub-400M Queensberry
-            division. Switch cohorts below to inspect the live field powered by <code>/api/fleet/leaderboard</code>.
+            Hargrave 333M (~205 MB INT4-g64) aims to top the <strong>Sub-1B field</strong> across every capability and
+            mind-science category while racing inside the Sub-400M division. Powered live by{' '}
+            <code>/api/fleet/leaderboard</code>.
           </p>
         </div>
         <div className="hlb-switcher" role="group" aria-label="Leaderboard cohort">
@@ -24,18 +52,21 @@ function HargraveLeaderboardInner() {
             type="button"
             className={`hlb-pill${cohort === 'sub-1b' ? ' active' : ''}`}
             aria-pressed={cohort === 'sub-1b'}
-            onClick={() => setCohort('sub-1b')}
+            onClick={() => selectCohort('sub-1b')}
           >
-            Sub-1B Cohort (Default)
+            Sub-1B Matrix (#sub-1b)
           </button>
           <button
             type="button"
             className={`hlb-pill${cohort === 'sub-400m' ? ' active' : ''}`}
             aria-pressed={cohort === 'sub-400m'}
-            onClick={() => setCohort('sub-400m')}
+            onClick={() => selectCohort('sub-400m')}
           >
-            Sub-400M · Queensberry
+            Sub-400M Subset
           </button>
+          <a className="hlb-pill hlb-link-pill" href="/models/ned-kelly/leaderboard#sub-400m">
+            Ned Kelly Sub-400M →
+          </a>
         </div>
       </div>
 
@@ -43,6 +74,7 @@ function HargraveLeaderboardInner() {
         key={cohort}
         api={fleetApi}
         cohort={cohort}
+        fightCardHref="/models/ned-kelly/leaderboard#fight-card"
       />
 
       <style>{`
@@ -120,6 +152,11 @@ function HargraveLeaderboardInner() {
           border-color: #c9a24a;
           background: #c9a24a;
           font-weight: 700;
+        }
+        .hlb-link-pill {
+          text-decoration: none;
+          display: inline-flex;
+          align-items: center;
         }
       `}</style>
     </section>
