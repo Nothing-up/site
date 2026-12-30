@@ -12,6 +12,7 @@ import Layout from '../../layouts/Layout.astro';
 import HargraveLeaderboard from '../../components/islands/HargraveLeaderboard';
 import HargraveTrackSection from '../../components/HargraveTrackSection.astro';
 import HargraveArchSection from '../../components/HargraveArchSection.astro';
+import HargraveBakeoffsTab from '../../components/HargraveBakeoffsTab.astro';
 import { splitInlineCode } from '../../lib/inlineCode';
 import '../../styles/hargrave.css';
 import {
@@ -34,7 +35,7 @@ import {
   image="/art/charter-ship.webp"
 >
   <nav class="m400-subtabs" aria-label="Hargrave 333M views">
-    <span class="m400-subtabs-kicker">Hargrave 333M · Round 1 Live</span>
+    <span class="m400-subtabs-kicker">Hargrave 333M · Phase B Live</span>
     <div class="m400-subtabs-list" role="tablist">
       <a
         href="/models/hargrave"
@@ -44,7 +45,17 @@ import {
         data-m400-tab="blueprint"
       >
         <span>Blueprint</span>
-        <span class="m400-subtab-meta">7-Arm Bake-Off · 5 Tracks</span>
+        <span class="m400-subtab-meta">7-Arm Spec · 5 Tracks</span>
+      </a>
+      <a
+        href="?tab=bakeoffs"
+        class="m400-subtab"
+        role="tab"
+        aria-selected="false"
+        data-m400-tab="bakeoffs"
+      >
+        <span>Bake-Offs</span>
+        <span class="m400-subtab-meta">Phase A → B · Logos vs. Synthesis</span>
       </a>
       <a
         href="?tab=leaderboard#sub-1b"
@@ -96,7 +107,8 @@ import {
             <cite>— Lawrence Hargrave, Royal Society of New South Wales, c. 1893</cite>
           </blockquote>
           <div class="m400-hero-actions">
-            <a class="m400-btn is-primary" href="?tab=leaderboard#sub-1b" data-m400-tab="leaderboard">Sub-1B Leaderboard →</a>
+            <a class="m400-btn is-primary" href="?tab=bakeoffs" data-m400-tab="bakeoffs">Phase A → B Bake-Offs →</a>
+            <a class="m400-btn" href="?tab=leaderboard#sub-1b" data-m400-tab="leaderboard">Sub-1B Leaderboard →</a>
             <a class="m400-btn" href="#four-model-family">4-Model Family &amp; Distillation ↓</a>
             <a class="m400-btn" href="#five-upgrades">Track A: Architecture ↓</a>
             <a class="m400-btn" href="#data-upgrades">Track B: Data ↓</a>
@@ -385,6 +397,17 @@ import {
     </footer>
     </div>
 
+    <!-- BAKE-OFFS TAB (PHASE A -> PHASE B -> 4 AXES x 4 PILLARS -> LOGOS VS SYNTHESIS) -->
+    <section
+      id="m400-panel-bakeoffs"
+      data-m400-panel="bakeoffs"
+      class="m400-bk-panel"
+      hidden
+      aria-label="Hargrave 333M Bake-Offs and Flagship Selection"
+    >
+      <HargraveBakeoffsTab />
+    </section>
+
     <!-- CONSOLIDATED SUB-1B / SUB-400M LEADERBOARD TAB -->
     <section
       id="m400-panel-leaderboard"
@@ -425,8 +448,10 @@ import {
         const triggers = Array.from(document.querySelectorAll('[data-m400-tab]'));
 
         function setTab(tabName, anchorId, pushUrl) {
-          const activePanel = tabName === 'leaderboard' ? 'leaderboard' : 'blueprint';
+          const activePanel =
+            tabName === 'leaderboard' ? 'leaderboard' : tabName === 'bakeoffs' ? 'bakeoffs' : 'blueprint';
           const isLb = activePanel === 'leaderboard';
+          const isBk = activePanel === 'bakeoffs';
 
           panels.forEach((p) => {
             p.hidden = p.getAttribute('data-m400-panel') !== activePanel;
@@ -446,6 +471,9 @@ import {
               url.searchParams.set('tab', 'leaderboard');
               const curHash = url.hash.replace(/^#/, '').toLowerCase();
               url.hash = curHash === 'sub-400m' ? '#sub-400m' : '#sub-1b';
+            } else if (isBk) {
+              url.searchParams.set('tab', 'bakeoffs');
+              url.hash = anchorId ? '#' + anchorId : '';
             } else {
               url.searchParams.delete('tab');
               url.hash = anchorId ? '#' + anchorId : '';
@@ -453,12 +481,12 @@ import {
             window.history.pushState(null, '', url.toString());
           }
 
-          if (isLb) {
-            document.getElementById('pagebody')?.scrollTo({ top: 0, behavior: 'smooth' });
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          } else if (anchorId) {
+          if (anchorId) {
             const target = document.getElementById(anchorId);
             if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else if (isLb || isBk) {
+            document.getElementById('pagebody')?.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
           }
         }
 
@@ -475,8 +503,11 @@ import {
         });
 
         const lbHashes = new Set(['leaderboard', 'sub-1b', 'sub1b', 'sub-400m', 'sub400']);
+        const bkHashes = new Set(['bakeoffs', 'bk-phase-a', 'bk-phase-b', 'bk-axes-pillars', 'bk-logos-vs-synthesis']);
         if (paramTab === 'leaderboard' || lbHashes.has(hash.toLowerCase()) || params.has('compare')) {
           setTab('leaderboard', '', false);
+        } else if (paramTab === 'bakeoffs' || bkHashes.has(hash.toLowerCase())) {
+          setTab('bakeoffs', hash && hash.toLowerCase() !== 'bakeoffs' ? hash : '', false);
         } else if (hash) {
           setTab('blueprint', hash, false);
         } else {
