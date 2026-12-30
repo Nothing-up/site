@@ -32,6 +32,7 @@ import ApiNote from '@/components/ApiNote';
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';
 import { scrollMotion } from '@/lib/pageScroll';
 import { COMPARE_MAX, CompareTray, LeaderboardCompare } from './LeaderboardCompare';
+import BenchmarkStandingsTable, { type BenchmarkStandingsTableProps } from '@/components/leaderboard/BenchmarkStandingsTable';
 
 export { flagshipVariantPriority, fmtBenchScore, fmtParamsM, QUEENSBERRY_BENCH_KEYS };
 export type { FleetBenchmark, FleetLeaderboardEntry, FleetLeaderboardResponse, FleetModel };
@@ -85,83 +86,9 @@ function variantTag(e: Pick<FleetLeaderboardEntry, 'base' | 'tuning'>): string {
   return parts.join(' · ') || 'base';
 }
 
-/** Standalone per-benchmark standings table usable on /leaderboard and /leaderboard/<category>. */
-export function SingleBenchmarkBoard({
-  benchmark,
-  entries,
-  sizeFilter = 'all',
-}: {
-  benchmark: FleetBenchmark;
-  entries: FleetLeaderboardEntry[];
-  sizeFilter?: SizeFilter;
-}) {
-  const filtered = useMemo(() => {
-    const rows = entries.filter((e) => e.benchmark_key === benchmark.key && matchesSize(e.params_m, sizeFilter));
-    rows.sort((a, b) => (benchmark.better === 'lower' ? a.value - b.value : b.value - a.value));
-    return rows;
-  }, [benchmark, entries, sizeFilter]);
-
-  if (!filtered.length) {
-    return <div className={emptyCls()}>No readings recorded yet for {benchmark.name} in this size band.</div>;
-  }
-
-  const allTied =
-    filtered.length >= 2 &&
-    filtered.every((r) => Math.abs(r.value - filtered[0].value) <= 1e-9);
-  const bestVal = filtered[0].value;
-  let runningRank = 1;
-
-  return (
-    <div className="scroll">
-      <table data-nosort>
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>model</th>
-            <th>variant</th>
-            <th>maker</th>
-            <th>parameters</th>
-            <th>
-              {benchmark.primary_metric}{' '}
-              <span className="s">({benchmark.better} is better)</span>
-            </th>
-            <th>± SE</th>
-            <th>n</th>
-          </tr>
-        </thead>
-        <tbody>
-          {filtered.map((r, idx) => {
-            if (idx > 0 && Math.abs(r.value - filtered[idx - 1].value) > 1e-9) {
-              runningRank = idx + 1;
-            }
-            const isLeader = !allTied && Math.abs(r.value - bestVal) <= 1e-9;
-            return (
-              <tr key={r.variant_key} className={r.kind === 'ship' ? 'lb-thorp' : 'lb-outside'}>
-                <td>{allTied ? '–' : runningRank}</td>
-                <td>
-                  <b>{r.model_name}</b>
-                </td>
-                <td>
-                  <span className="s">{variantTag(r)}</span>
-                </td>
-                <td>{r.org || '—'}</td>
-                <td>{fmtParamsM(r.params_m)}</td>
-                <td>
-                  <b className={isLeader ? 'good' : ''}>{fmtBenchScore(r.value, benchmark)}</b>
-                </td>
-                <td>
-                  <span className="s">{r.se != null ? `±${r.se.toFixed(3)}` : '–'}</span>
-                </td>
-                <td>
-                  <span className="s">{r.n != null ? r.n.toLocaleString() : '–'}</span>
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    </div>
-  );
+/** Standalone per-benchmark standings table usable on /leaderboard, /leaderboard/<category>, and /leaderboard/evals/[slug]. */
+export function SingleBenchmarkBoard(props: BenchmarkStandingsTableProps) {
+  return <BenchmarkStandingsTable {...props} />;
 }
 
 function FleetLeaderboardInner({

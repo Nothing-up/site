@@ -81,6 +81,10 @@ test('all eval suite slugs and metric keys are unique and non-empty', () => {
     assert.match(evalSourceUrl(s.sourceFile), /^https:\/\/github\.com\/Nothing-up\/engine\/blob\/main\//);
     for (const m of s.metrics) {
       assert.ok(!keys.has(m.key), `duplicate metric key in evalCatalog: ${m.key}`);
+      assert.ok(m.whatItMeasures.trim().length > 10, `metric ${m.key} needs whatItMeasures`);
+      assert.ok(m.plainExplainer.trim().length > 30, `metric ${m.key} needs plainExplainer`);
+      assert.ok(m.howItWorks.trim().length > 20, `metric ${m.key} needs howItWorks`);
+      assert.ok(m.caveats.trim().length > 20, `metric ${m.key} needs caveats`);
       keys.add(m.key);
     }
   }
@@ -115,6 +119,14 @@ test('sourceFile paths exist in sibling nothingup-engine checkout when present',
         existsSync(resolve(engineRoot, s.runnerScript)),
         `missing engine runnerScript for ${s.slug}: ${s.runnerScript}`,
       );
+    }
+    for (const m of s.metrics) {
+      if (m.sourceFile) {
+        assert.ok(
+          existsSync(resolve(engineRoot, m.sourceFile)),
+          `missing engine metric sourceFile for ${m.key}: ${m.sourceFile}`,
+        );
+      }
     }
   }
 });

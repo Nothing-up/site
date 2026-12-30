@@ -246,9 +246,11 @@
 }
 
 .evals-metric-chip:hover,
-.evals-metric-chip:focus-visible {
+.evals-metric-chip:focus-visible,
+.evals-metric-chip.active {
   border-color: var(--brass);
   color: var(--brass-hi);
+  background: color-mix(in srgb, var(--brass) 14%, var(--wood-2));
 }
 
 .evals-card-foot {
@@ -383,15 +385,15 @@
 }
 
 .evals-metric-section {
-  padding: 16px 18px;
+  padding: 18px 20px;
   display: grid;
-  gap: 12px;
+  gap: 14px;
   scroll-margin-top: 90px;
 }
 
 .evals-metric-section.targeted {
   border-color: var(--brass);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--brass) 45%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--brass) 55%, transparent), 0 0 28px -12px color-mix(in srgb, var(--brass) 45%, transparent);
 }
 
 .evals-metric-head {
@@ -399,28 +401,170 @@
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 8px 16px;
+  gap: 10px 16px;
+}
+
+.evals-metric-head-main {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.evals-metric-head-right {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.evals-metric-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.evals-fact-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--r-carve);
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--wood-black) 65%, var(--wood-2));
+  color: var(--sand);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.evals-fact-pill.dir {
+  border-color: color-mix(in srgb, var(--brass) 42%, var(--line));
+  color: var(--brass-hi);
+}
+
+.evals-fact-pill.hint {
+  border-color: color-mix(in srgb, var(--good) 40%, var(--line));
+  background: color-mix(in srgb, var(--good) 8%, var(--wood-black));
+  color: var(--good);
 }
 
 .evals-metric-title {
-  margin: 2px 0 0;
+  margin: 0;
   font-family: var(--display);
-  font-size: var(--fs-xl);
+  font-size: clamp(20px, 2.2vw, 25px);
   font-weight: var(--fw-medium);
   color: var(--parchment);
+  line-height: 1.2;
+}
+
+.evals-metric-brief {
+  display: grid;
+  gap: 8px;
 }
 
 .evals-metric-desc {
-  margin: 4px 0 0;
-  max-width: 78ch;
+  margin: 0;
+  max-width: 82ch;
   font-size: var(--fs-sm);
-  line-height: 1.55;
+  line-height: 1.62;
   color: var(--vellum);
+}
+
+/* Rich Plain-English per-benchmark guide (especially on multi-metric pages like Knowledge & Honesty) */
+.evals-metric-guide {
+  display: grid;
+  gap: 10px;
+}
+
+.evals-metric-hook {
+  margin: 0;
+  max-width: 84ch;
+  font-size: var(--fs-md);
+  line-height: 1.55;
+  color: var(--parchment);
+}
+
+.evals-metric-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+}
+
+.evals-metric-box {
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
+  border-radius: var(--r-carve);
+  background: color-mix(in srgb, var(--wood-black) 52%, var(--wood-2));
+  display: grid;
+  align-content: start;
+  gap: 5px;
+}
+
+.evals-metric-box-lbl {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.evals-metric-box p {
+  margin: 0;
+  font-size: var(--fs-xs);
+  line-height: 1.6;
+  color: var(--vellum);
+}
+
+.evals-metric-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  padding-top: 4px;
+  font-size: var(--fs-xs);
+  color: var(--sand);
+}
+
+.evals-metric-meta-item {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.evals-metric-meta-k {
+  color: var(--muted);
+}
+
+.evals-metric-meta-item a {
+  color: var(--brass-hi);
+  text-decoration: none;
+}
+
+.evals-metric-meta-item a:hover,
+.evals-metric-meta-item a:focus-visible {
+  text-decoration: underline;
+}
+
+.evals-formula-details {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-xs);
+  color: var(--sand);
+}
+
+.evals-formula-details summary {
+  cursor: pointer;
+  color: var(--brass-hi);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 11px;
+  user-select: none;
 }
 
 .evals-formula {
   display: inline-block;
-  margin-top: 6px;
+  margin-top: 2px;
   padding: 4px 9px;
   border: 1px solid var(--line);
   border-radius: var(--r-carve);
@@ -428,6 +572,104 @@
   font-family: var(--mono, ui-monospace, monospace);
   font-size: 11.5px;
   color: var(--brass-hi);
+}
+
+/* Inline code tags inside plain-English prose */
+.evals-page code:not(.evals-formula) {
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  background: color-mix(in srgb, var(--wood-black) 70%, var(--wood-2));
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 0.88em;
+  color: var(--brass-hi);
+}
+
+/* Multi-metric quick switcher bar */
+.evals-metric-switcher {
+  padding: 12px 16px;
+  display: grid;
+  gap: 9px;
+}
+
+.evals-switcher-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.evals-switcher-hint {
+  font-size: var(--fs-xs);
+  color: var(--sand);
+}
+
+.evals-switcher-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.evals-switcher-pills .fleetlb-pill.is-target {
+  border-color: var(--brass);
+  color: var(--brass-hi);
+}
+
+.evals-switcher-top {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  color: var(--good);
+  opacity: 0.9;
+}
+
+/* Eval Directory interactive controls & all-tests table */
+.evals-dir-body {
+  display: grid;
+  gap: 18px;
+}
+
+.evals-dir-controls {
+  padding: 12px 16px;
+}
+
+.evals-dir-table tbody td.evals-dir-desc-cell {
+  white-space: normal;
+  min-width: 200px;
+  max-width: 340px;
+  line-height: 1.48;
+  color: var(--vellum);
+}
+
+.evals-dir-name-cell {
+  display: grid;
+  gap: 2px;
+  white-space: normal;
+  min-width: 185px;
+  max-width: 250px;
+}
+
+.evals-dir-link {
+  color: var(--parchment);
+  font-weight: var(--fw-semi);
+  text-decoration: none;
+}
+
+.evals-dir-link:hover,
+.evals-dir-link:focus-visible {
+  color: var(--brass-hi);
+  text-decoration: underline;
+}
+
+.evals-dir-sub {
+  font-size: 11px;
+  color: var(--sand);
+}
+
+.evals-dir-leader-cell {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
 }
 
 /* Prev / Next navigation */

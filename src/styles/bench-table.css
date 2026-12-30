@@ -1,0 +1,621 @@
+/* Carved brass-and-vellum styling for BenchmarkStandingsTable (used on every
+   /leaderboard/evals/[slug] page, FleetLeaderboard By-Benchmark view, and category cards). */
+
+.btable {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+.btable-empty-wrap {
+  display: grid;
+  gap: 10px;
+}
+
+/* Filter & control toolbar */
+.btable-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 10px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--line) 90%, transparent);
+  border-radius: var(--r-carve);
+  background: color-mix(in srgb, var(--wood-black) 60%, var(--wood-2));
+}
+
+.btable-toolbar-left,
+.btable-toolbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.btable-search-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.btable-input {
+  appearance: none;
+  background: var(--wood-black);
+  border: 1px solid var(--line);
+  border-radius: var(--r-carve);
+  color: var(--parchment);
+  font-size: var(--fs-xs);
+  padding: 6px 26px 6px 10px;
+  min-width: 210px;
+  min-height: 30px;
+  transition: border-color 140ms ease;
+}
+
+.btable-input::placeholder {
+  color: var(--muted);
+}
+
+.btable-input:focus {
+  border-color: var(--brass);
+  outline: none;
+}
+
+.btable-input::-webkit-search-cancel-button,
+.btable-input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+.btable-input-clear {
+  position: absolute;
+  right: 5px;
+  appearance: none;
+  background: none;
+  border: 0;
+  color: var(--sand);
+  font-size: 15px;
+  line-height: 1;
+  width: 20px;
+  height: 20px;
+  border-radius: 3px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btable-input-clear:hover,
+.btable-input-clear:focus-visible {
+  color: var(--parchment);
+  background: color-mix(in srgb, var(--brass) 16%, transparent);
+}
+
+.btable-select-wrap {
+  display: inline-flex;
+  align-items: center;
+}
+
+.btable-select {
+  background: var(--wood-black);
+  border: 1px solid var(--line);
+  border-radius: var(--r-carve);
+  color: var(--vellum);
+  font-size: var(--fs-xs);
+  padding: 5px 10px;
+  min-height: 30px;
+  cursor: pointer;
+  transition: border-color 140ms ease, color 140ms ease;
+}
+
+.btable-select:hover,
+.btable-select:focus {
+  border-color: var(--brass);
+  color: var(--parchment);
+  outline: none;
+}
+
+.btable-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-xs);
+  color: var(--sand);
+  cursor: pointer;
+  user-select: none;
+  padding-inline: 2px;
+}
+
+.btable-check input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--wood-black);
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.btable-check input[type="checkbox"]:hover,
+.btable-check input[type="checkbox"]:focus-visible {
+  border-color: var(--brass);
+}
+
+.btable-check input[type="checkbox"]:checked {
+  background: var(--brass);
+  border-color: var(--brass);
+}
+
+.btable-check input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 4px;
+  height: 7px;
+  border: solid #0b0d10;
+  border-width: 0 2px 2px 0;
+  transform: rotate(42deg);
+}
+
+/* Segmented toggle */
+.btable-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--line);
+  border-radius: var(--r-carve);
+  overflow: hidden;
+  background: var(--wood-black);
+}
+
+.btable-seg-btn {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-right: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+  color: var(--sand);
+  font-size: var(--fs-xs);
+  padding: 5px 10px;
+  min-height: 28px;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.btable-seg-btn:last-child {
+  border-right: 0;
+}
+
+.btable-seg-btn:hover,
+.btable-seg-btn:focus-visible {
+  color: var(--parchment);
+  background: color-mix(in srgb, var(--brass) 10%, transparent);
+}
+
+.btable-seg-btn[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--brass) 22%, var(--wood-3));
+  color: var(--parchment);
+  font-weight: var(--fw-medium);
+}
+
+.btable-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-carve);
+  background: color-mix(in srgb, var(--wood-3) 65%, transparent);
+  color: var(--vellum);
+  font-size: var(--fs-xs);
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.btable-btn:hover:not(:disabled),
+.btable-btn:focus-visible:not(:disabled) {
+  border-color: var(--brass);
+  color: var(--parchment);
+  background: color-mix(in srgb, var(--brass) 14%, var(--wood-2));
+}
+
+.btable-btn.primary {
+  border-color: color-mix(in srgb, var(--brass) 65%, var(--line));
+  color: var(--brass-hi);
+  background: color-mix(in srgb, var(--brass) 12%, var(--wood-black));
+}
+
+.btable-btn.primary:hover,
+.btable-btn.primary:focus-visible {
+  background: var(--brass);
+  color: #0b0d10;
+}
+
+.btable-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Summary metadata strip */
+.btable-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  font-size: var(--fs-xs);
+  color: var(--sand);
+  padding-inline: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.btable-summary b {
+  color: var(--parchment);
+  font-weight: var(--fw-medium);
+}
+
+.btable-summary-good {
+  color: var(--good) !important;
+}
+
+.btable-summary-hint {
+  margin-inline-start: auto;
+  padding: 2px 8px;
+  border: 1px solid color-mix(in srgb, var(--brass) 35%, var(--line));
+  border-radius: var(--r-carve);
+  background: color-mix(in srgb, var(--brass) 8%, var(--wood-black));
+  color: var(--brass-hi);
+  font-size: 11px;
+}
+
+.btable-no-match {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 18px;
+  border: 1px dashed var(--line);
+  border-radius: var(--r-carve);
+  color: var(--sand);
+  font-size: var(--fs-sm);
+}
+
+/* Table frame */
+.btable-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--r-carve);
+  background: color-mix(in srgb, var(--wood-black) 58%, var(--panel));
+  box-shadow: inset -14px 0 14px -14px color-mix(in srgb, var(--brass) 30%, transparent);
+}
+
+.btable-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--vellum);
+}
+
+.btable-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 0;
+  background: var(--wood-2);
+  border-bottom: 1px solid var(--brass-dim);
+  color: var(--sand);
+  font-weight: var(--fw-medium);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.btable-table thead th.col-num,
+.btable-table thead th.col-score {
+  text-align: right;
+}
+
+.btable-th-btn {
+  appearance: none;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  padding: 9px 9px;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 130ms ease, background-color 130ms ease;
+}
+
+.btable-th-btn.right {
+  justify-content: flex-end;
+}
+
+.btable-th-btn:hover,
+.btable-th-btn:focus-visible {
+  color: var(--parchment);
+  background: color-mix(in srgb, var(--brass) 10%, transparent);
+}
+
+.btable-th-btn.sorted {
+  color: var(--brass-hi);
+}
+
+.btable-th-dir {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: var(--fw-normal);
+  color: var(--muted);
+}
+
+.btable-arrow {
+  font-size: 11px;
+  line-height: 1;
+}
+
+.btable-arrow.idle {
+  opacity: 0.35;
+}
+
+.btable-arrow.active {
+  color: var(--brass-hi);
+}
+
+.btable-table tbody td {
+  padding: 8px 9px;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 72%, transparent);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.btable-table tbody td.col-maker {
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.btable-table tbody tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--wood-2) 22%, transparent);
+}
+
+.btable-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.btable-table tbody tr.is-ship td {
+  background: color-mix(in srgb, var(--good) 8%, var(--panel));
+}
+
+.btable-table tbody tr.is-ship td:first-child {
+  box-shadow: inset 3px 0 0 0 var(--good);
+}
+
+.btable-table tbody tr:hover td {
+  background: color-mix(in srgb, var(--brass) 10%, var(--panel));
+}
+
+.btable-table tbody td.col-num,
+.btable-table tbody td.col-score {
+  text-align: right;
+}
+
+.btable-table tbody td.col-rank {
+  width: 52px;
+}
+
+/* Rank badge */
+.btable-rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  padding: 2px 6px;
+  border-radius: var(--r-carve);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 11px;
+  color: var(--sand);
+}
+
+.btable-rank.r1 {
+  background: color-mix(in srgb, var(--good) 16%, var(--wood-black));
+  border: 1px solid color-mix(in srgb, var(--good) 50%, transparent);
+  color: var(--good);
+  font-weight: var(--fw-semi);
+}
+
+.btable-rank.rtop {
+  background: color-mix(in srgb, var(--brass) 14%, var(--wood-black));
+  border: 1px solid color-mix(in srgb, var(--brass) 45%, transparent);
+  color: var(--brass-hi);
+  font-weight: var(--fw-medium);
+}
+
+/* Model cell */
+.btable-model-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.btable-model-name {
+  color: var(--parchment);
+  font-weight: var(--fw-semi);
+}
+
+.btable-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: var(--r-carve);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid var(--line);
+  color: var(--sand);
+}
+
+.btable-tag.ship {
+  color: var(--good);
+  border-color: color-mix(in srgb, var(--good) 55%, transparent);
+  background: color-mix(in srgb, var(--good) 10%, var(--wood-black));
+}
+
+.btable-more-versions {
+  appearance: none;
+  padding: 1px 6px;
+  border-radius: var(--r-carve);
+  border: 1px solid color-mix(in srgb, var(--brass) 40%, var(--line));
+  background: color-mix(in srgb, var(--brass) 8%, var(--wood-black));
+  color: var(--brass-hi);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  cursor: pointer;
+  transition: background-color 130ms ease, color 130ms ease;
+}
+
+.btable-more-versions:hover,
+.btable-more-versions:focus-visible {
+  background: var(--brass);
+  color: #0b0d10;
+}
+
+.btable-variant-pill {
+  display: inline-block;
+  padding: 2px 7px;
+  border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
+  border-radius: var(--r-carve);
+  background: color-mix(in srgb, var(--wood-black) 65%, var(--wood-2));
+  color: var(--sand);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 11px;
+}
+
+/* Score + visual bar */
+.btable-score-cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 112px;
+}
+
+.btable-score-val {
+  color: var(--parchment);
+  font-weight: var(--fw-semi);
+  min-width: 48px;
+  text-align: right;
+}
+
+.btable-score-val.is-lead {
+  color: var(--good);
+}
+
+.btable-bar-track {
+  display: inline-block;
+  width: 56px;
+  height: 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--line) 65%, var(--wood-black));
+  overflow: hidden;
+  flex: none;
+}
+
+.btable-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--brass) 65%, var(--wood-3)), var(--brass-hi));
+}
+
+.btable-bar-fill.is-ship,
+.btable-bar-fill.is-lead {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--good) 70%, var(--wood-3)), var(--good));
+}
+
+.btable-delta {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 11px;
+  color: var(--sand);
+}
+
+.btable-delta.lead {
+  color: var(--good);
+  font-weight: var(--fw-medium);
+}
+
+.btable-muted {
+  color: var(--sand);
+}
+
+.btable-n-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+}
+
+.btable-sample-badge {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid color-mix(in srgb, var(--brass) 50%, var(--line));
+  background: color-mix(in srgb, var(--brass) 12%, var(--wood-black));
+  color: var(--brass-hi);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.btable-footer {
+  display: flex;
+  justify-content: center;
+  padding-top: 2px;
+}
+
+@media (max-width: 720px) {
+  .btable-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .btable-toolbar-left,
+  .btable-toolbar-right {
+    width: 100%;
+  }
+  .btable-search-wrap {
+    flex: 1 1 100%;
+  }
+  .btable-input {
+    width: 100%;
+    min-width: 0;
+  }
+  .btable-summary-hint {
+    margin-inline-start: 0;
+  }
+  .btable-bar-track {
+    width: 48px;
+  }
+  .btable-score-cell {
+    min-width: 112px;
+  }
+}

@@ -1,53 +1,31 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
-import { EVAL_SUITES, evalSourceUrl, type EvalSuiteSpec } from '../../../lib/evalCatalog';
-import { CATEGORY_SUPER_GROUPS, categoryMetaOf } from '../../../lib/leaderboardCategories';
+import EvalDirectory from '../../../components/islands/EvalDirectory';
+import { EVAL_SUITES } from '../../../lib/evalCatalog';
 import '../../../styles/eval-pages.css';
 
 const totalMetrics = EVAL_SUITES.reduce((acc, s) => acc + s.metrics.length, 0);
 const industrySuites = EVAL_SUITES.filter((s) => s.badge === 'Industry Standard').length;
 const mindScienceSuites = EVAL_SUITES.filter((s) => s.group === 'mind_science').length;
-
-const GROUP_DESCRIPTIONS: Record<string, string> = {
-  queensberry:
-    'The official 5-round Queensberry Rules MCP tool-calling title card plus Nothing Up’s Top-100 MCP stress test and 100M release gate.',
-  capabilities:
-    'Standard coding, mathematical & logical reasoning, world knowledge, safety & oversight, instruction following, long-context retrieval, and language benchmarks.',
-  mind_science:
-    'Multi-turn dyadic attractors (Ko & Geiping), CAL persona restoring force, R.A.Y. relational yoking, SAAP dual-core convergence, hysteresis, steering, creativity, and the 31-species mechanistic head census.',
-};
-
-const grouped: { key: string; label: string; desc: string; suites: EvalSuiteSpec[]; metricCount: number }[] =
-  CATEGORY_SUPER_GROUPS.map((g) => {
-    const suites = EVAL_SUITES.filter((s) => s.group === g.key);
-    return {
-      key: g.key,
-      label: g.label,
-      desc: GROUP_DESCRIPTIONS[g.key] ?? '',
-      suites,
-      metricCount: suites.reduce((acc, s) => acc + s.metrics.length, 0),
-    };
-  });
 ---
 <Layout
   carved
-  title="Eval Directory & Methodology — Nothing Up"
-  description={`Plain-English methodology, paper references, exact Python source links, and live standings for all ${EVAL_SUITES.length} evaluation suites (${totalMetrics} metrics) on Nothing Up’s Sub-400M and Sub-1B leaderboards.`}
+  title="Eval Directory & Plain-English Guides — Nothing Up"
+  description={`Plain-English guides, guessing baselines, original papers, open-source Python scorers, and live sortable standings for all ${EVAL_SUITES.length} evaluation suites (${totalMetrics} benchmarks) on Nothing Up’s Sub-400M and Sub-1B leaderboards.`}
 >
   <main id="main-content">
     <article class="evals-page">
       <header class="bay evals-hero">
         <div class="evals-kicker">
-          <span>Evaluation Methodology</span>
+          <span>How We Test AI Models</span>
           <span>·</span>
-          <span>Open-Source &amp; Reproducible</span>
+          <span>Plain-English Guides &amp; Live Boards</span>
         </div>
-        <h1 class="evals-title">Every Eval We Run — Explained &amp; Linked to Code</h1>
+        <h1 class="evals-title">Every Test We Run — Explained Clearly</h1>
         <p class="evals-lede">
-          A score on a leaderboard only means something if you know what was asked, how it was graded, where the
-          implementation differs from a frontier lab’s harness, and what the benchmark cannot tell you. Browse every
-          suite below for plain-English guides, original papers, direct links into <code>nothingup-engine</code>, and
-          live Sub-400M / Sub-1B standings.
+          An AI leaderboard score only makes sense if you know what the test actually asks, what a lucky guess would
+          score, and what the benchmark can’t measure. Explore all {totalMetrics} tests below in plain English — or
+          switch to the full table to search, sort, and jump straight to live standings and open-source code.
         </p>
         <div class="evals-actions">
           <a class="evals-action-link primary" href="/models/hargrave?tab=leaderboard#sub-1b">
@@ -61,96 +39,28 @@ const grouped: { key: string; label: string; desc: string; suites: EvalSuiteSpec
 
       <section class="evals-summary-strip" aria-label="Evaluation directory totals">
         <div class="bay fine evals-stat-card">
-          <span class="smallcaps">Eval Suites</span>
+          <span class="smallcaps">Eval Guides</span>
           <span class="evals-stat-val">{EVAL_SUITES.length}</span>
-          <span class="evals-stat-lbl">dedicated methodology guides</span>
+          <span class="evals-stat-lbl">plain-English methodology pages</span>
         </div>
         <div class="bay fine evals-stat-card">
-          <span class="smallcaps">Tracked Metrics</span>
+          <span class="smallcaps">Individual Tests</span>
           <span class="evals-stat-val">{totalMetrics}</span>
-          <span class="evals-stat-lbl">deep-linked to live standings</span>
+          <span class="evals-stat-lbl">sortable live model boards</span>
         </div>
         <div class="bay fine evals-stat-card">
           <span class="smallcaps">Industry Standards</span>
           <span class="evals-stat-val">{industrySuites}</span>
-          <span class="evals-stat-lbl">coding, math, MCP, safety &amp; context</span>
+          <span class="evals-stat-lbl">coding, math, knowledge, tools &amp; safety</span>
         </div>
         <div class="bay fine evals-stat-card">
           <span class="smallcaps">Mind Science &amp; Circuits</span>
           <span class="evals-stat-val">{mindScienceSuites}</span>
-          <span class="evals-stat-lbl">attractors, CAL, R.A.Y., SAAP &amp; heads</span>
+          <span class="evals-stat-lbl">AI debates, steering, creativity &amp; brain circuits</span>
         </div>
       </section>
 
-      {grouped.map((g) => (
-        <section class="evals-group" id={`group-${g.key}`} aria-labelledby={`heading-${g.key}`}>
-          <div class="evals-group-head">
-            <div>
-              <h2 id={`heading-${g.key}`}>{g.label}</h2>
-              {g.desc ? <p class="s" style="margin: 4px 0 0; max-width: 78ch;">{g.desc}</p> : null}
-            </div>
-            <span class="evals-group-meta">
-              {g.suites.length} {g.suites.length === 1 ? 'suite' : 'suites'} · {g.metricCount} metrics
-            </span>
-          </div>
-
-          <div class="evals-grid">
-            {g.suites.map((suite) => {
-              const cat = categoryMetaOf(suite.category);
-              const isStd = suite.badge === 'Industry Standard';
-              return (
-                <div class="bay fine evals-card">
-                  <div class="evals-card-head">
-                    <div>
-                      <div class="evals-kicker">
-                        <span>{suite.roundTag}</span>
-                        <span>·</span>
-                        <span>{cat.shortLabel}</span>
-                      </div>
-                      <h3 class="evals-card-title">
-                        <a href={`/leaderboard/evals/${suite.slug}`}>{suite.title}</a>
-                      </h3>
-                    </div>
-                    <span class={`evals-badge${isStd ? ' std' : ''}`}>
-                      {isStd ? 'Standard' : suite.group === 'mind_science' ? 'Mind Science' : 'House'}
-                    </span>
-                  </div>
-
-                  <p class="evals-card-desc">{suite.plainSummary}</p>
-
-                  <div class="evals-chip-row">
-                    {suite.metrics.slice(0, 6).map((m) => (
-                      <a
-                        class="evals-metric-chip"
-                        href={`/leaderboard/evals/${suite.slug}#${encodeURIComponent(m.key)}`}
-                      >
-                        {m.direction === 'lower' ? '↓' : '↑'} {m.label}
-                      </a>
-                    ))}
-                    {suite.metrics.length > 6 ? (
-                      <a class="evals-metric-chip" href={`/leaderboard/evals/${suite.slug}`}>
-                        +{suite.metrics.length - 6} more
-                      </a>
-                    ) : null}
-                  </div>
-
-                  <div class="evals-card-foot">
-                    <span>
-                      {suite.paper.authors.split(',')[0]} ({suite.paper.year})
-                    </span>
-                    <span style="display: inline-flex; gap: 10px; align-items: center;">
-                      <a href={evalSourceUrl(suite.sourceFile)} target="_blank" rel="noreferrer">
-                        code ↗
-                      </a>
-                      <a href={`/leaderboard/evals/${suite.slug}`}>Read guide →</a>
-                    </span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-      ))}
+      <EvalDirectory client:load />
     </article>
   </main>
 </Layout>
