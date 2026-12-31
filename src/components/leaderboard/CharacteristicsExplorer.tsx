@@ -5,6 +5,7 @@
 
 import { useMemo, useState } from 'react';
 import { fmtParamsM, type FleetModel } from '@/lib/fleetBoard';
+import { modelHrefFor, rememberLeaderboardOrigin } from '@/lib/modelSlug';
 import {
   compactArchCaption,
   NATURAL_ABLATIONS,
@@ -27,7 +28,7 @@ export interface CharacteristicsExplorerProps {
   lens: EvalLens;
   onFilterByTrait: (axis: TraitAxisKey, value: string) => void;
   onComparePair: (modelKeyA: string, modelKeyB: string) => void;
-  onOpenModel: (modelKey: string) => void;
+  onOpenModel?: (modelKey: string) => void;
 }
 
 export default function CharacteristicsExplorer({
@@ -36,7 +37,6 @@ export default function CharacteristicsExplorer({
   lens,
   onFilterByTrait,
   onComparePair,
-  onOpenModel,
 }: CharacteristicsExplorerProps) {
   const [axis, setAxis] = useState<TraitAxisKey>('mixer');
   const [metric, setMetric] = useState<PillarKey | 'overall'>('overall');
@@ -225,11 +225,11 @@ export default function CharacteristicsExplorer({
                   <div className="clab-members">
                     <div className="clab-members-grid">
                       {g.models.map(({ model, spec, score, fullCoverage }) => (
-                        <button
+                        <a
                           key={model.model_key}
-                          type="button"
                           className="clab-member-chip"
-                          onClick={() => onOpenModel(model.model_key)}
+                          href={modelHrefFor(model.model_key)}
+                          onClick={rememberLeaderboardOrigin}
                         >
                           <span className="clab-member-top">
                             <b>{model.name}</b>
@@ -240,7 +240,7 @@ export default function CharacteristicsExplorer({
                             </span>
                           </span>
                           <span className="clab-member-dna">{compactArchCaption(spec)}</span>
-                        </button>
+                        </a>
                       ))}
                     </div>
                     <p className="s" style={{ margin: '8px 0 0', fontSize: '0.78rem', opacity: 0.78 }}>
@@ -281,29 +281,29 @@ export default function CharacteristicsExplorer({
                   </div>
                   <p className="clab-ab-q">{pair.question}</p>
                   <div className="clab-ab-scores">
-                    <button
-                      type="button"
+                    <a
                       className={`clab-ab-side${aLeads ? ' is-lead' : ''}`}
-                      onClick={() => onOpenModel(a.model_key)}
+                      href={modelHrefFor(a.model_key)}
+                      onClick={rememberLeaderboardOrigin}
                     >
                       <span className="clab-ab-lbl">{pair.labelA}</span>
                       <span className="clab-ab-num">
                         {scoreA != null ? Math.round(scoreA) : '–'}
                         {sumA ? <small> ({sumA.readTotal}/{sumA.benchTotal})</small> : null}
                       </span>
-                    </button>
+                    </a>
                     <span className="clab-ab-vs" aria-hidden="true">vs</span>
-                    <button
-                      type="button"
+                    <a
                       className={`clab-ab-side${bLeads ? ' is-lead' : ''}`}
-                      onClick={() => onOpenModel(b.model_key)}
+                      href={modelHrefFor(b.model_key)}
+                      onClick={rememberLeaderboardOrigin}
                     >
                       <span className="clab-ab-lbl">{pair.labelB}</span>
                       <span className="clab-ab-num">
                         {scoreB != null ? Math.round(scoreB) : '–'}
                         {sumB ? <small> ({sumB.readTotal}/{sumB.benchTotal})</small> : null}
                       </span>
-                    </button>
+                    </a>
                   </div>
                   <p className="clab-ab-hint">{pair.takeawayHint}</p>
                 </article>

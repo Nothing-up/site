@@ -461,6 +461,16 @@
   font-weight: var(--fw-semi);
 }
 
+.btable-model-link {
+  text-decoration: none;
+}
+
+.btable-model-link:hover,
+.btable-model-link:focus-visible {
+  color: var(--brass-hi);
+  text-decoration: underline;
+}
+
 .btable-tag {
   display: inline-flex;
   align-items: center;

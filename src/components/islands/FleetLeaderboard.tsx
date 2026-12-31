@@ -45,6 +45,7 @@ import { useEffect, useMemo, useState } from 'react';
 import '@/styles/fleet-leaderboard.css';
 import '@/styles/eval-pages.css';
 import { evalHrefForBenchmark } from '@/lib/evalCatalog';
+import { modelHrefFor, rememberLeaderboardOrigin } from '@/lib/modelSlug';
 import { emptyCls } from '@/lib/ui';
 import { useApi } from '@/lib/useApi';
 import { BANDS, bandOfParamsM, type SizeBand } from '@/scripts/views/bands';
@@ -172,7 +173,6 @@ function FleetLeaderboardInner({
   const [sortAsc, setSortAsc] = useState<boolean>(false);
   const [selectedBench, setSelectedBench] = useState<string>('when2call');
   const [benchQuery, setBenchQuery] = useState('');
-  const [selectedModel, setSelectedModel] = useState<string | null>(null);
 
   // Picked models for side-by-side comparison, synced to ?compare=a,b
   const [picked, setPicked] = useState<string[]>([]);
@@ -185,13 +185,23 @@ function FleetLeaderboardInner({
   };
 
   useEffect(() => {
-    const keys = (new URLSearchParams(window.location.search).get('compare') || '')
+    const params = new URLSearchParams(window.location.search);
+    const keys = (params.get('compare') || '')
       .split(',')
       .map((k) => k.trim())
       .filter(Boolean);
     if (keys.length) {
       setPicked(keys.slice(0, COMPARE_MAX));
       if (keys.length >= 2) setView('compare');
+    }
+    const rawTrait = params.get('trait') || '';
+    const colon = rawTrait.indexOf(':');
+    if (colon > 0) {
+      const axis = rawTrait.slice(0, colon) as TraitAxisKey;
+      const val = rawTrait.slice(colon + 1);
+      if (TRAIT_AXES.some((a) => a.key === axis) && val) {
+        setTraitFilters({ [axis]: val });
+      }
     }
     setPicksReady(true);
   }, []);
@@ -223,7 +233,6 @@ function FleetLeaderboardInner({
 
   const comparePair = (keyA: string, keyB: string) => {
     setPicked([keyA, keyB]);
-    setSelectedModel(null);
     setView('compare');
     requestAnimationFrame(() => {
       document.getElementById('benchmarks')?.scrollIntoView({ behavior: scrollMotion(), block: 'start' });
@@ -241,7 +250,6 @@ function FleetLeaderboardInner({
 
   const filterByTraitAndShowStandings = (axis: TraitAxisKey, value: string) => {
     setTraitFilters({ [axis]: value });
-    setSelectedModel(null);
     setView('matrix');
   };
 
@@ -480,36 +488,6 @@ function FleetLeaderboardInner({
     return set;
   }, [flatCategorySpans]);
 
-  const modelRankByBench = useMemo(() => {
-    const out = new Map<string, { ranks: Map<string, number>; total: number; allTied: boolean }>();
-    if (!data) return out;
-    for (const b of data.benchmarks) {
-      const scored: { modelKey: string; value: number }[] = [];
-      for (const m of data.models) {
-        const entry = bestByModelBench.get(m.model_key)?.get(b.key);
-        if (entry) scored.push({ modelKey: m.model_key, value: entry.value });
-      }
-      if (!scored.length) continue;
-      scored.sort((a, c) => (b.better === 'lower' ? a.value - c.value : c.value - a.value));
-      const allTied = scored.length >= 2 && scored.every((s) => Math.abs(s.value - scored[0].value) <= 1e-9);
-      const ranks = new Map<string, number>();
-      let r = 1;
-      for (let i = 0; i < scored.length; i += 1) {
-        if (i > 0 && Math.abs(scored[i].value - scored[i - 1].value) > 1e-9) r = i + 1;
-        ranks.set(scored[i].modelKey, r);
-      }
-      out.set(b.key, { ranks, total: scored.length, allTied });
-    }
-    return out;
-  }, [data, bestByModelBench]);
-
-  const openModel = (modelKey: string) => {
-    setSelectedModel(modelKey);
-    requestAnimationFrame(() => {
-      document.getElementById('fleetlb-detail')?.scrollIntoView({ behavior: scrollMotion(), block: 'start' });
-    });
-  };
-
   const winsByModel = useMemo(() => {
     const counts = new Map<string, number>();
     for (const { modelKeys } of leadByBench.values()) {
@@ -700,7 +678,6 @@ function FleetLeaderboardInner({
   const activePillarMeta = activePillarDrill ? pillarMetaOf(activePillarDrill) : null;
   const activeLensMeta = EVAL_LENSES.find((l) => l.key === lens) ?? EVAL_LENSES[0];
 
-  const inspectedModel = selectedModel ? data.models.find((m) => m.model_key === selectedModel) || null : null;
   const pickedModels = picked
     .map((k) => data.models.find((m) => m.model_key === k))
     .filter((m): m is FleetModel => !!m);
@@ -810,46 +787,34 @@ function FleetLeaderboardInner({
             <button
               type="button"
               className="fleetlb-seg-btn"
-              aria-pressed={shownView === 'matrix' && !inspectedModel}
-              onClick={() => {
-                setView('matrix');
-                setSelectedModel(null);
-              }}
+              aria-pressed={shownView === 'matrix'}
+              onClick={() => setView('matrix')}
             >
               Standings
             </button>
             <button
               type="button"
               className="fleetlb-seg-btn"
-              aria-pressed={shownView === 'characteristics' && !inspectedModel}
-              onClick={() => {
-                setView('characteristics');
-                setSelectedModel(null);
-              }}
+              aria-pressed={shownView === 'characteristics'}
+              onClick={() => setView('characteristics')}
             >
               Characteristics
             </button>
             <button
               type="button"
               className="fleetlb-seg-btn"
-              aria-pressed={shownView === 'benchmarks' && !inspectedModel}
-              onClick={() => {
-                setView('benchmarks');
-                setSelectedModel(null);
-              }}
+              aria-pressed={shownView === 'benchmarks'}
+              onClick={() => setView('benchmarks')}
             >
               By Eval ({lensBenches.length})
             </button>
             <button
               type="button"
               className="fleetlb-seg-btn"
-              aria-pressed={shownView === 'compare' && !inspectedModel}
+              aria-pressed={shownView === 'compare'}
               disabled={pickedModels.length < 2}
               title={pickedModels.length < 2 ? 'Tick two or more models to compare side by side' : undefined}
-              onClick={() => {
-                setView('compare');
-                setSelectedModel(null);
-              }}
+              onClick={() => setView('compare')}
             >
               Compare ({pickedModels.length})
             </button>
@@ -890,8 +855,8 @@ function FleetLeaderboardInner({
           </div>
         </div>
 
-        {/* Row 2: Contextual Standings Granularity & Active Chips (hidden in Model Detail / Compare / By Eval) */}
-        {shownView === 'matrix' && !inspectedModel ? (
+        {/* Row 2: Contextual Standings Granularity & Active Chips (hidden in Compare / By Eval) */}
+        {shownView === 'matrix' ? (
           <div className="fleetlb-cmd-row is-sub">
             <div className="fleetlb-sub-left">
               <div className="fleetlb-seg is-subtle" role="group" aria-label="Scorecard detail level">
@@ -1079,7 +1044,7 @@ function FleetLeaderboardInner({
       </div>
 
       {/* Category / Pillar drilldown context banner */}
-      {shownView === 'matrix' && !inspectedModel && (activeCatMeta || activePillarMeta) ? (
+      {shownView === 'matrix' && (activeCatMeta || activePillarMeta) ? (
         <div className="fleetlb-cat-banner">
           <div>
             {activeCatMeta ? (
@@ -1111,183 +1076,25 @@ function FleetLeaderboardInner({
         </div>
       ) : null}
 
-      {shownView === 'matrix' && !inspectedModel && (suite === 'mcp' || suite === 'all' || suite === 'industry') && mixedRuns(data, 'bfcl') ? (
+      {shownView === 'matrix' && (suite === 'mcp' || suite === 'all' || suite === 'industry') && mixedRuns(data, 'bfcl') ? (
         <p className="fleetlb-basis" role="note">
           <b>BFCL single-turn note:</b> Scores with a sample count underneath used that exact <code>n</code>; compare within matched sample counts. A model that never calls a tool gets 16.7%.
         </p>
       ) : null}
 
-      {/* INLINE MODEL DETAIL CARD (with Architectural DNA + 4-Pillar Summary + Backfire Diagnostics) */}
-      {inspectedModel ? (() => {
-        const spec = characteristicsOf(inspectedModel);
-        const pSum = pillarScorecard.summaryByModel.get(inspectedModel.model_key);
-        const mPillarCells = pillarScorecard.cells.get(inspectedModel.model_key);
-        return (
-          <div className="bay fleetlb-detail" id="fleetlb-detail">
-            <div className="fleetlb-detail-head">
-              <div>
-                <div className="smallcaps">
-                  {inspectedModel.org || 'Model'} · {fmtParamsM(inspectedModel.params_m)}
-                  {spec.layers && spec.width ? ` · ${spec.layers}L × ${spec.width}w` : ''}
-                </div>
-                <h3 className="fleetlb-detail-title">{inspectedModel.name}</h3>
-                <p className="s" style={{ margin: '4px 0 0', maxWidth: '80ch' }}>
-                  {spec.note}
-                </p>
-              </div>
-              <div className="fleetlb-compare-actions">
-                <button
-                  type="button"
-                  className="fleetlb-pill"
-                  aria-pressed={picked.includes(inspectedModel.model_key)}
-                  disabled={!picked.includes(inspectedModel.model_key) && picked.length >= COMPARE_MAX}
-                  onClick={() => togglePick(inspectedModel.model_key)}
-                >
-                  {picked.includes(inspectedModel.model_key) ? 'Picked to compare' : '+ Compare'}
-                </button>
-                <button type="button" className="fleetlb-pill" onClick={() => setSelectedModel(null)}>
-                  ← Back to {view === 'characteristics' ? 'characteristics' : view === 'compare' ? 'comparison' : 'standings'}
-                </button>
-              </div>
-            </div>
-
-            {/* Architectural DNA Pills (clickable to filter cohort by that trait!) */}
-            <div className="fleetlb-dna-strip" role="list" aria-label="Model architectural traits">
-              {TRAIT_AXES.map((ax) => {
-                const val = traitValueOf(spec, ax.key);
-                const opt = traitOptionMeta(ax.key, val);
-                return (
-                  <button
-                    key={ax.key}
-                    type="button"
-                    role="listitem"
-                    className="fleetlb-dna-pill"
-                    title={`Click to filter leaderboard to ${ax.label}: ${opt.label}`}
-                    onClick={() => filterByTraitAndShowStandings(ax.key, val)}
-                  >
-                    <span className="fleetlb-dna-k">{ax.shortLabel}</span>
-                    <b>{opt.shortLabel}</b>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* 4-Pillar Mini Summary + Backfire Flags */}
-            <div className="fleetlb-detail-pillars">
-              {PILLARS.map((p) => {
-                const cell = mPillarCells?.get(p.key);
-                return (
-                  <div key={p.key} className="fleetlb-dp-card">
-                    <span className="fleetlb-dp-lbl">{p.label}</span>
-                    <span className="fleetlb-dp-val">
-                      {cell ? Math.round(cell.index) : '–'}
-                      {cell?.rank != null ? <small> #{cell.rank}</small> : null}
-                    </span>
-                    <span className="fleetlb-dp-sub">
-                      {cell ? `${cell.read}/${cell.total} evals` : 'no readings'}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-
-            {pSum && pSum.backfireFlags.length > 0 ? (
-              <div className="fleetlb-bf-alert" role="note">
-                <span className="fleetlb-bf-alert-lbl">Backfire signals detected:</span>
-                {pSum.backfireFlags.map((f) => (
-                  <span key={f.kind} className={`fleetlb-bf-chip is-${f.severity}`} title={f.detail}>
-                    {f.label}
-                  </span>
-                ))}
-              </div>
-            ) : null}
-
-            <div className="scroll">
-              <table data-nosort>
-                <thead>
-                  <tr>
-                    <th>benchmark</th>
-                    <th>stage</th>
-                    <th>category</th>
-                    <th>best variant</th>
-                    <th>score</th>
-                    <th>rank (all)</th>
-                    <th>± SE</th>
-                    <th>n</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {lensBenches.map((b) => {
-                    const e = bestByModelBench.get(inspectedModel.model_key)?.get(b.key);
-                    const rankInfo = modelRankByBench.get(b.key);
-                    const modelRank = rankInfo?.ranks.get(inspectedModel.model_key);
-                    const stg = stageTagOfBenchmark(b);
-                    return (
-                      <tr key={b.key}>
-                        <td>
-                          <a
-                            className="fleetlb-eval-link"
-                            href={evalHrefForBenchmark(b.key)}
-                            title={`How ${b.name} is implemented & scored`}
-                          >
-                            <b>{b.name}</b>
-                          </a>
-                        </td>
-                        <td>
-                          <span className={`fleetlb-stage-tag is-${stg}`}>
-                            {stg === 'pretrain' ? 'Base' : 'Post'}
-                          </span>
-                        </td>
-                        <td>
-                          <span className="s">{categoryLabelOfBenchmark(b)}</span>
-                        </td>
-                        <td>
-                          <span className="s">{e ? variantTag(e) : '—'}</span>
-                        </td>
-                        <td>{e ? <b>{fmtBenchScore(e.value, b)}</b> : <span className="s">pending</span>}</td>
-                        <td>
-                          {e && rankInfo ? (
-                            rankInfo.allTied ? (
-                              <span className="s">tied ({rankInfo.total})</span>
-                            ) : modelRank != null ? (
-                              `#${modelRank} / ${rankInfo.total}`
-                            ) : (
-                              <span className="s">–</span>
-                            )
-                          ) : (
-                            <span className="s">–</span>
-                          )}
-                        </td>
-                        <td>
-                          <span className="s">{e?.se != null ? `±${e.se.toFixed(3)}` : '–'}</span>
-                        </td>
-                        <td>
-                          <span className="s">{e?.n != null ? e.n.toLocaleString() : '–'}</span>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        );
-      })() : null}
-
       {/* CHARACTERISTICS LAB VIEW */}
-      {shownView === 'characteristics' && !inspectedModel ? (
+      {shownView === 'characteristics' ? (
         <CharacteristicsExplorer
           models={filteredModels}
           pillarScorecard={pillarScorecard}
           lens={lens}
           onFilterByTrait={filterByTraitAndShowStandings}
           onComparePair={comparePair}
-          onOpenModel={openModel}
         />
       ) : null}
 
       {/* VIEW 1A: DEFAULT 4-PILLAR SCORECARD (Clean 7-Column Layout — ZERO Horizontal Scroll!) */}
-      {shownView === 'matrix' && !inspectedModel && suite === 'pillars' ? (
+      {shownView === 'matrix' && suite === 'pillars' ? (
         <div className="fleetlb-matrix-wrap is-clean">
           <table className="fleetlb-matrix fleetlb-pillar-table" data-nosort>
             <thead>
@@ -1386,13 +1193,13 @@ function FleetLeaderboardInner({
                         <div className="fleetlb-model-cell">
                           <div className="fleetlb-model-top">
                             {pickBox(m)}
-                            <button
-                              type="button"
+                            <a
                               className="fleetlb-model-btn"
-                              onClick={() => openModel(m.model_key)}
+                              href={modelHrefFor(m.model_key)}
+                              onClick={rememberLeaderboardOrigin}
                             >
                               {m.name}
-                            </button>
+                            </a>
                             <span className={`fleetlb-badge${m.kind === 'ship' ? ' ship' : ''}`}>
                               {fmtParamsM(m.params_m)}
                             </span>
@@ -1496,7 +1303,7 @@ function FleetLeaderboardInner({
       ) : null}
 
       {/* VIEW 1B: 11-CATEGORY SCORECARD (Bounded vertical scroll + sticky thead + sticky Model & Overall!) */}
-      {shownView === 'matrix' && !inspectedModel && suite === 'overview' ? (
+      {shownView === 'matrix' && suite === 'overview' ? (
         <>
           <div className="fleetlb-matrix-hint">
             <span>
@@ -1616,13 +1423,13 @@ function FleetLeaderboardInner({
                           <div className="fleetlb-model-cell">
                             <div className="fleetlb-model-top">
                               {pickBox(m)}
-                              <button
-                                type="button"
+                              <a
                                 className="fleetlb-model-btn"
-                                onClick={() => openModel(m.model_key)}
+                                href={modelHrefFor(m.model_key)}
+                                onClick={rememberLeaderboardOrigin}
                               >
                                 {m.name}
-                              </button>
+                              </a>
                               <span className={`fleetlb-badge${m.kind === 'ship' ? ' ship' : ''}`}>
                                 {fmtParamsM(m.params_m)}
                               </span>
@@ -1703,7 +1510,7 @@ function FleetLeaderboardInner({
       ) : null}
 
       {/* VIEW 1C: INDIVIDUAL BENCHMARKS MATRIX (Category / Pillar / All Tests Drilldown) */}
-      {shownView === 'matrix' && !inspectedModel && suite !== 'pillars' && suite !== 'overview' ? (
+      {shownView === 'matrix' && suite !== 'pillars' && suite !== 'overview' ? (
         <>
           <div className="fleetlb-matrix-hint">
             <span>
@@ -1835,13 +1642,13 @@ function FleetLeaderboardInner({
                           <div className="fleetlb-model-cell">
                             <div className="fleetlb-model-top">
                               {pickBox(m)}
-                              <button
-                                type="button"
+                              <a
                                 className="fleetlb-model-btn"
-                                onClick={() => openModel(m.model_key)}
+                                href={modelHrefFor(m.model_key)}
+                                onClick={rememberLeaderboardOrigin}
                               >
                                 {m.name}
-                              </button>
+                              </a>
                               <span className={`fleetlb-badge${m.kind === 'ship' ? ' ship' : ''}`}>
                                 {fmtParamsM(m.params_m)}
                               </span>
@@ -1889,7 +1696,7 @@ function FleetLeaderboardInner({
       ) : null}
 
       {/* VIEW 3: BY EVAL (Clean eval selector + SingleBenchmarkBoard without 5-row pill clutter) */}
-      {shownView === 'benchmarks' && !inspectedModel ? (
+      {shownView === 'benchmarks' ? (
         <div className="fleetlb-byeval">
           <div className="fleetlb-byeval-picker">
             <label className="fleetlb-select-wrap is-wide">
@@ -2009,7 +1816,7 @@ function FleetLeaderboardInner({
       ) : null}
 
       {/* VIEW 4: SIDE-BY-SIDE COMPARE */}
-      {shownView === 'compare' && !inspectedModel && pickedModels.length >= 2 ? (
+      {shownView === 'compare' && pickedModels.length >= 2 ? (
         <LeaderboardCompare
           models={pickedModels}
           benches={visibleBenches}
@@ -2018,20 +1825,18 @@ function FleetLeaderboardInner({
           onRemove={removePick}
           onClear={clearPicks}
           onBack={() => setView('matrix')}
-          onOpenModel={openModel}
         />
       ) : null}
 
       <CompareTray
-        models={shownView === 'compare' && !inspectedModel ? [] : pickedModels}
+        models={shownView === 'compare' ? [] : pickedModels}
         onRemove={removePick}
         onClear={clearPicks}
         onCompare={() => {
           setView('compare');
-          setSelectedModel(null);
           document.getElementById('benchmarks')?.scrollIntoView({ block: 'start' });
         }}
-        comparing={shownView === 'compare' && !inspectedModel}
+        comparing={shownView === 'compare'}
       />
     </section>
   );

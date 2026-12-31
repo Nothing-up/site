@@ -144,6 +144,7 @@
   font-size: var(--fs-xs);
   padding: 4px 10px;
   cursor: pointer;
+  text-decoration: none;
   font-variant-numeric: tabular-nums;
   transition: border-color var(--t-field) var(--ease-field), background-color var(--t-field) var(--ease-field), color var(--t-field) var(--ease-field);
 }
@@ -365,6 +366,7 @@
   font-weight: var(--fw-semi);
   cursor: pointer;
   text-align: left;
+  text-decoration: none;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -1463,11 +1465,98 @@
   background: rgba(226, 109, 92, 0.16);
 }
 
+/* Model Detail Voltaire/Swift Field Portrait & Expandable Scorecard Bar */
+.fleetlb-portrait {
+  margin: 0;
+  padding: 15px 18px 16px;
+  border: 1px solid color-mix(in srgb, var(--brass) 42%, var(--line));
+  border-inline-start: 3px solid var(--brass);
+  border-radius: var(--r-carve);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--brass) 8%, var(--wood-2)),
+    color-mix(in srgb, var(--wood-black) 72%, var(--wood-2))
+  );
+  display: grid;
+  gap: 8px;
+}
+
+.fleetlb-portrait-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+
+.fleetlb-portrait-kicker {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.fleetlb-portrait-meta {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.fleetlb-portrait-prose {
+  margin: 0;
+  max-width: 76ch;
+  font-family: var(--display);
+  font-size: clamp(16.5px, 1.45vw, 18.5px);
+  line-height: 1.62;
+  color: var(--parchment);
+  letter-spacing: 0.005em;
+}
+
+.fleetlb-portrait-empty {
+  margin: 0;
+  padding: 11px 14px;
+  border: 1px dashed var(--line);
+  border-radius: var(--r-carve);
+  font-family: var(--display);
+  font-size: var(--fs-md);
+  font-style: italic;
+  color: var(--sand);
+}
+
+.fleetlb-scores-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding-top: 4px;
+  border-top: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+}
+
+.fleetlb-scores-bar-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.fleetlb-scores-meta {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
 /* Model Detail Architectural DNA Strip & Pillar Tiles */
 .fleetlb-dna-strip {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 .fleetlb-dna-pill {
   appearance: none;
@@ -1480,6 +1569,7 @@
   background: color-mix(in srgb, var(--wood-black) 65%, transparent);
   color: var(--parchment);
   font-size: var(--fs-xs);
+  text-decoration: none;
   cursor: pointer;
   transition: border-color 140ms ease, background-color 140ms ease;
 }
@@ -1918,6 +2008,7 @@
 .clab-member-chip {
   appearance: none;
   text-align: left;
+  text-decoration: none;
   display: grid;
   gap: 3px;
   padding: 8px 10px;
@@ -2015,6 +2106,7 @@
 .clab-ab-side {
   appearance: none;
   text-align: left;
+  text-decoration: none;
   display: grid;
   gap: 2px;
   padding: 7px 9px;
@@ -2083,5 +2175,213 @@
   .fleetlb-matrix thead th.sticky-col-2,
   .fleetlb-matrix tbody td.sticky-col-2 {
     position: static;
+  }
+}
+
+/* ============================================================================
+   Dedicated Scored Model Profile (/leaderboard/models/<slug>) & Directory
+   ============================================================================ */
+.mprof-page {
+  max-width: 1120px;
+  margin: 10px auto 88px;
+  padding: 0 18px;
+  display: grid;
+  gap: 14px;
+}
+
+.mprof-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.mprof-nav-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.mprof-back-btn {
+  border-color: color-mix(in srgb, var(--brass) 45%, var(--line));
+  color: var(--brass-hi);
+}
+
+.mprof-h1 {
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: var(--fw-medium);
+  line-height: 1.12;
+}
+
+.mprof-key-meta {
+  display: flex;
+  align-items: center;
+}
+
+.mprof-code {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 11px;
+  color: var(--sand);
+  background: color-mix(in srgb, var(--wood-black) 72%, transparent);
+  border: 1px solid var(--line);
+  border-radius: var(--r-carve);
+  padding: 3px 8px;
+}
+
+.mprof-pillar-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.mprof-loading-note {
+  font-size: var(--fs-xs);
+  color: var(--sand);
+  padding: 8px 0;
+}
+
+.mprof-nearby {
+  display: grid;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.mprof-nearby-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mprof-nearby-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.mprof-nearby-card {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-carve);
+  background: color-mix(in srgb, var(--wood-2) 82%, var(--wood-black));
+  color: var(--parchment);
+  text-decoration: none;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.mprof-nearby-card:hover,
+.mprof-nearby-card:focus-visible {
+  border-color: var(--brass);
+  background: color-mix(in srgb, var(--brass) 10%, var(--wood-2));
+}
+
+.mprof-nearby-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--fs-sm);
+}
+
+.mdir-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--brass) 28%, var(--line));
+}
+
+.mdir-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mdir-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mdir-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 14px;
+}
+
+.mdir-card {
+  padding: 15px 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.mdir-card:hover,
+.mdir-card:focus-visible {
+  border-color: var(--brass);
+  background: color-mix(in srgb, var(--brass) 7%, var(--wood-2));
+}
+
+.mdir-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mdir-card-title {
+  margin: 2px 0 0;
+  font-family: var(--display);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-medium);
+  color: var(--parchment);
+  line-height: 1.15;
+}
+
+.mdir-card-prose {
+  margin: 2px 0 0;
+  font-family: var(--display);
+  font-size: 15.5px;
+  line-height: 1.56;
+  color: var(--vellum);
+  flex: 1 1 auto;
+}
+
+.mdir-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.mdir-card-cta {
+  color: var(--brass-hi);
+}
+
+@media (max-width: 640px) {
+  .mprof-page {
+    padding: 0 12px;
+  }
+  .mdir-grid {
+    grid-template-columns: 1fr;
   }
 }

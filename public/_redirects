@@ -240,8 +240,9 @@
 /sleeper-service/  /library/museum  301
 /sleeper-service/*  /library/museum/:splat  301
 
-# Dynamic fallbacks for newly gathered Library sources and lab leaderboard keys.
+# Dynamic fallbacks for newly gathered Library sources, scored models, and lab leaderboard keys.
 /library/sources/*  /library/sources  200
+/leaderboard/models/*  /leaderboard/models  200
 /leaderboard/lab/*  /leaderboard/lab  200
 
 # Every /api call goes to `thorp dash` on Azure. A 200 is a proxy, so the browser stays on

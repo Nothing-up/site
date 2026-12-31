@@ -9,6 +9,7 @@ import factionRegistry from '../data/faction-registry.json';
 import groupings from '../data/groupings.json';
 import { RECORD_PAGES } from './records';
 import { EVAL_MENU_SUMMARIES, evalMenuSummaryBySlug } from './evalMenuSummary';
+import { modelCatalogBySlug, SCORED_MODEL_CATALOG } from './modelSlug';
 import { GAMES, gameById } from '@nothingup/games/registry';
 
 export interface Crumb {
@@ -59,6 +60,7 @@ const OUR_MODELS_MENU: MenuItem[] = [
   { label: 'Corpus Ledger', href: '/models/ned-kelly/ledger', note: '123 audited datasets, licences & receipts' },
   { label: 'Ostrom', href: '/models/ostrom', note: 'local frontier-agent watchdog in public trials', group: 'Ostrom' },
   { label: 'Sub-1B Leaderboard', href: '/models/ostrom?tab=leaderboard#sub-1b', note: 'live Sub-1B & Sub-400M benchmark cohorts' },
+  { label: 'Scored Model Portraits', href: '/leaderboard/models', note: `English, knowledge, skills & character portraits for all ${SCORED_MODEL_CATALOG.length} scored models` },
   { label: 'Eval Directory', href: '/leaderboard/evals', note: `methodology, papers & code for all ${EVAL_MENU_SUMMARIES.length} eval suites` },
 ];
 
@@ -861,6 +863,20 @@ function trailFor(path: string): Crumb[] {
       if (c) {
         const match = BOUTS.find(([slug]) => slug === c);
         add(match ? match[1] : labelOf(c), `/leaderboard/bouts/${c}`);
+      }
+      return out;
+    }
+    if (b === 'models') {
+      const modelMenu: MenuItem[] = [
+        { label: `All ${SCORED_MODEL_CATALOG.length} Scored Models`, href: '/leaderboard/models', group: 'Scored Models' },
+        { label: 'Ostrom Leaderboard (All Models)', href: '/models/ostrom?tab=leaderboard#all', note: 'sortable 4-pillar & 11-category standings' },
+        { label: 'Ostrom Leaderboard (Sub-1B)', href: '/models/ostrom?tab=leaderboard#sub-1b', note: 'live Sub-1B & Sub-400M cohort standings' },
+        { label: 'Ned Kelly Fight Card', href: '/models/ned-kelly/leaderboard#fight-card', note: '9–0 head-to-head MCP tool-use record' },
+      ];
+      out.push({ label: 'Scored Models', href: '/leaderboard/models', menu: modelMenu });
+      if (c) {
+        const entry = modelCatalogBySlug(decode(c));
+        add(entry ? entry.name : labelOf(c), `/leaderboard/models/${c}`);
       }
       return out;
     }

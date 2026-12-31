@@ -912,6 +912,51 @@ const VERIFIED_REGISTRY: readonly VerifiedEntry[] = [
   },
   // ---- Notable >1B tracked models ----
   {
+    match: ['olmo-2-0425-1b'],
+    spec: {
+      mixer: 'dense_transformer',
+      attention: 'full_100',
+      residual: 'sandwich_peri_norm',
+      qkNorm: 'yes',
+      posEncoding: 'rope',
+      stage: 'instruct',
+      shape: 'balanced',
+      layers: 16,
+      width: 2048,
+      attnLayers: 16,
+      note: 'Ai2 OLMo-2 1B Dense Transformer (16L × 2048w) · Post-Norm residual + QK-Norm · DPO post-trained',
+    },
+  },
+  {
+    match: ['olmo-1b'],
+    spec: {
+      mixer: 'dense_transformer',
+      attention: 'full_100',
+      residual: 'pre_layernorm',
+      qkNorm: 'no',
+      posEncoding: 'rope',
+      stage: 'base',
+      shape: 'shallow_wide',
+      layers: 16,
+      width: 2048,
+      attnLayers: 16,
+      note: 'Ai2 OLMo-1B Gen-1 Dense Transformer (16L × 2048w) · non-parametric LayerNorm · RoPE · Dolma base',
+    },
+  },
+  {
+    match: ['bolmo-1b'],
+    spec: {
+      mixer: 'dense_transformer',
+      attention: 'full_100',
+      residual: 'pre_rmsnorm',
+      qkNorm: 'no',
+      posEncoding: 'rope',
+      stage: 'base',
+      shape: 'balanced',
+      note: 'Ai2 Bolmo-1B byte-level pretrained base model',
+    },
+  },
+  {
     match: ['olmo-2', 'olmo-3'],
     spec: {
       mixer: 'dense_transformer',
@@ -938,7 +983,7 @@ const VERIFIED_REGISTRY: readonly VerifiedEntry[] = [
     },
   },
   {
-    match: ['phi-4-mini', 'phi-2'],
+    match: ['phi-4-mini'],
     spec: {
       mixer: 'dense_transformer',
       attention: 'full_100',
@@ -947,7 +992,26 @@ const VERIFIED_REGISTRY: readonly VerifiedEntry[] = [
       posEncoding: 'rope',
       stage: 'instruct',
       shape: 'balanced',
-      note: 'Microsoft Phi Dense Transformer · synthetic textbook-heavy curriculum',
+      layers: 32,
+      width: 3072,
+      attnLayers: 32,
+      note: 'Microsoft Phi-4-Mini Dense GQA (32L × 3072w) · LongRoPE · synthetic textbook + instruct tuning',
+    },
+  },
+  {
+    match: ['phi-2'],
+    spec: {
+      mixer: 'dense_transformer',
+      attention: 'full_100',
+      residual: 'parallel_residual',
+      qkNorm: 'no',
+      posEncoding: 'learned_partial',
+      stage: 'base',
+      shape: 'balanced',
+      layers: 32,
+      width: 2560,
+      attnLayers: 32,
+      note: 'Microsoft Phi-2 raw base Transformer (32L × 2560w) · parallel Attn+MLP LayerNorm · partial RoPE · synthetic textbooks',
     },
   },
   {

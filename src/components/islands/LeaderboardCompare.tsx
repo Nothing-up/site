@@ -15,6 +15,7 @@ import {
 import { characteristicsOf, traitOptionMeta } from '@/data/modelCharacteristics';
 import { stageTagOfBenchmark } from '@/lib/pillarFramework';
 import { evalHrefForBenchmark } from '@/lib/evalCatalog';
+import { modelHrefFor, rememberLeaderboardOrigin } from '@/lib/modelSlug';
 
 export const COMPARE_MAX = 8;
 
@@ -60,7 +61,6 @@ export function LeaderboardCompare({
   onRemove,
   onClear,
   onBack,
-  onOpenModel,
 }: {
   models: FleetModel[];
   benches: FleetBenchmark[];
@@ -69,7 +69,7 @@ export function LeaderboardCompare({
   onRemove: (modelKey: string) => void;
   onClear: () => void;
   onBack: () => void;
-  onOpenModel: (modelKey: string) => void;
+  onOpenModel?: (modelKey: string) => void;
 }) {
   const [sharedOnly, setSharedOnly] = useState(false);
 
@@ -228,9 +228,13 @@ export function LeaderboardCompare({
                 <th key={m.model_key} scope="col" className={m.kind === 'ship' ? 'is-ship' : undefined}>
                   <div className="fleetlb-compare-col">
                     <div className="fleetlb-model-top">
-                      <button type="button" className="fleetlb-model-btn" onClick={() => onOpenModel(m.model_key)}>
+                      <a
+                        className="fleetlb-model-btn"
+                        href={modelHrefFor(m.model_key)}
+                        onClick={rememberLeaderboardOrigin}
+                      >
                         {m.name}
-                      </button>
+                      </a>
                       <button
                         type="button"
                         className="fleetlb-compare-x"

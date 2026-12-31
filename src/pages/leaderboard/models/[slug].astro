@@ -1,0 +1,34 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import ModelProfilePage from '../../../components/islands/ModelProfilePage';
+import { MODEL_PORTRAITS } from '../../../data/modelPortraits';
+import { SCORED_MODEL_CATALOG, type ScoredModelCatalogEntry } from '../../../lib/modelSlug';
+
+export function getStaticPaths() {
+  return SCORED_MODEL_CATALOG.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props as { entry: ScoredModelCatalogEntry };
+const initialPortrait = MODEL_PORTRAITS[entry.modelKey] ?? null;
+const description = initialPortrait
+  ? initialPortrait.slice(0, 260)
+  : `${entry.name} (${entry.org}) — English, Knowledge, Skills, and Character portrait and benchmark scorecard on Nothing Up.`;
+---
+<Layout
+  carved
+  title={`${entry.name} — Model Portrait & Scores — Nothing Up`}
+  description={description}
+  ogType="article"
+>
+  <main id="main-content">
+    <ModelProfilePage
+      client:load
+      slug={entry.slug}
+      initialModel={entry}
+      initialPortrait={initialPortrait}
+    />
+  </main>
+</Layout>

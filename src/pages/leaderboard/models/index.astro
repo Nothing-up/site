@@ -1,0 +1,14 @@
+---
+// Scored Models Directory (/leaderboard/models) + dynamic fallback for newly scored models (/leaderboard/models/<slug>).
+import Layout from '../../../layouts/Layout.astro';
+import ModelDirectoryPage from '../../../components/islands/ModelDirectoryPage';
+---
+<Layout
+  carved
+  title="Scored Models — Voltaire/Swift Portraits & Standings — Nothing Up"
+  description="Every scored model on the Nothing Up leaderboard — with a single-paragraph portrait of its English, Knowledge, Skills, and Character, plus full live standings."
+>
+  <main id="main-content">
+    <ModelDirectoryPage client:load />
+  </main>
+</Layout>

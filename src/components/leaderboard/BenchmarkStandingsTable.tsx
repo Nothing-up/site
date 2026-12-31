@@ -12,6 +12,7 @@ import {
   type FleetLeaderboardEntry,
 } from '@/lib/fleetBoard';
 import { bandOfParamsM, type SizeBand } from '@/scripts/views/bands';
+import { modelHrefFor, rememberLeaderboardOrigin } from '@/lib/modelSlug';
 import { emptyCls } from '@/lib/ui';
 import '@/styles/bench-table.css';
 
@@ -767,7 +768,13 @@ export default function BenchmarkStandingsTable({
                     </td>
                     <td className="col-model">
                       <div className="btable-model-cell">
-                        <span className="btable-model-name">{r.model_name}</span>
+                        <a
+                          className="btable-model-name btable-model-link"
+                          href={modelHrefFor(r.model_key)}
+                          onClick={rememberLeaderboardOrigin}
+                        >
+                          {r.model_name}
+                        </a>
                         {isShip ? <span className="btable-tag ship">Flagship</span> : null}
                         {extraVersions > 0 ? (
                           <button

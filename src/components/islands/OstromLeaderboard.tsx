@@ -20,9 +20,16 @@ function OstromLeaderboardInner() {
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    const onHash = () => setSize(sizeFromHash(window.location.hash));
-    window.addEventListener('hashchange', onHash);
-    return () => window.removeEventListener('hashchange', onHash);
+    const syncHash = () => setSize(sizeFromHash(window.location.hash));
+    syncHash();
+    window.addEventListener('hashchange', syncHash);
+    window.addEventListener('popstate', syncHash);
+    document.addEventListener('astro:page-load', syncHash);
+    return () => {
+      window.removeEventListener('hashchange', syncHash);
+      window.removeEventListener('popstate', syncHash);
+      document.removeEventListener('astro:page-load', syncHash);
+    };
   }, []);
 
   const selectSize = (next: SizeFilter) => {
@@ -90,6 +97,9 @@ function OstromLeaderboardInner() {
           <div className="hlb-links">
             <a className="hlb-text-link" href="/models/ned-kelly/leaderboard#fight-card">
               Ned Kelly Fight Card ↗
+            </a>
+            <a className="hlb-text-link" href="/leaderboard/models">
+              Model Portraits ↗
             </a>
             <a className="hlb-text-link" href="/leaderboard/evals">
               Eval Guides ↗
