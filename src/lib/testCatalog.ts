@@ -59,7 +59,7 @@ export const TEST_CATALOG: CatalogCategory[] = [
     about: 'can a model reason from what it is given: our three legacy tests have boards, and beside them sit five widely cited deduction standards — see the live Eval Directory (/leaderboard/evals) for current BIG-Bench Hard and reasoning scores',
     tests: [
       {
-        key: 'logic-deck', source: 'ours', board: 'logic-deck', art: '/art/test-chaining.webp',
+        key: 'logic-deck', source: 'ours', board: 'logic-deck',
         name: 'The logic deck', tag: '40 items, five relations',
         about: 'Forty items across five relations — order, cause, membership, proportion and counterfactual — written with invented words and counterfactual premises, so what the model knows cannot answer them. Each is asked with both premises and with one.',
         link: { href: TESTS_PAGE, label: 'Discoveries: chaining two facts' },
@@ -67,7 +67,7 @@ export const TEST_CATALOG: CatalogCategory[] = [
         cons: ['Forty items: one item is 2.5 points, so small differences are noise.', 'Written by us and not reviewed by anyone else, and no outside model published a score on it.', 'It was built to the shape of our own method, so there is a risk it measures what we taught.', 'No board of outside models exists below 1B that clears the noise.'],
       },
       {
-        key: 'cause-deck', source: 'ours', board: 'cause-deck', art: '/art/test-chaining.webp',
+        key: 'cause-deck', source: 'ours', board: 'cause-deck',
         name: 'The cause deck', tag: '96 cause items',
         about: 'Ninety-six items on cause and effect in the same invented-word style. The leaderboard holds the logic deck\'s chaining gain on its cause items — eight of them — so the board here is that reading; the full deck has no per-model board yet.',
         link: { href: TESTS_PAGE, label: 'Discoveries: chaining two facts' },
@@ -75,7 +75,7 @@ export const TEST_CATALOG: CatalogCategory[] = [
         cons: ['The board is not the deck: the leaderboard\'s reading is eight items, so a strong value counts and a small one is noise.', 'Ours, unreviewed, and with no published comparison.', 'Cause items may lean on world knowledge more than the order or membership ones do.'],
       },
       {
-        key: 'chaining', source: 'ours', board: 'chaining', art: '/art/test-chaining.webp',
+        key: 'chaining', source: 'ours', board: 'chaining',
         name: 'Chaining two facts', tag: 'the four chaining tests',
         about: 'Nature\'s breeder, the mill test, the between test and the pigeonhole test, 96 pairs in all: two premises, one conclusion neither gives alone, like the fix two bearings make on a chart. Each gives a lift and the share of pairs right.',
         link: { href: TESTS_PAGE, label: 'Discoveries: chaining two facts' },
@@ -129,7 +129,7 @@ export const TEST_CATALOG: CatalogCategory[] = [
     about: 'what a model holds: grade-school science read by loss, beside five widely cited tests of knowledge and factual recall — see the live Eval Directory (/leaderboard/evals) for current MMLU, MMLU-Pro, and SimpleQA scores',
     tests: [
       {
-        key: 'arc', source: 'ours', board: 'arc', art: '/art/test-arc.webp',
+        key: 'arc', source: 'ours', board: 'arc',
         name: 'AI2 ARC', tag: 'Easy 2,376 · Challenge 1,172',
         about: 'Grade-school science, four answers a question. Read zero-shot with the option\'s own text as the continuation, the lowest mean loss the bet: no letters, no examples, no generation.',
         link: { href: 'https://allenai.org/data/arc', label: 'AI2 Reasoning Challenge (Clark et al., 2018)' },
@@ -183,7 +183,7 @@ export const TEST_CATALOG: CatalogCategory[] = [
     about: 'fluid reasoning and hard problems: ARC-AGI-2 is our reading (a pilot), and the five most-cited tests sit beside it; Artificial Analysis has readings for GPQA Diamond and HLE',
     tests: [
       {
-        key: 'arcagi2', source: 'ours', board: 'arcagi2', art: '/art/test-arcagi2.webp',
+        key: 'arcagi2', source: 'ours', board: 'arcagi2',
         name: 'ARC-AGI-2', tag: 'pass@2 · 120 tasks',
         about: 'The canonical intelligence ranking: pass@2 on the 120-task evaluation set, grid puzzles with no language or domain knowledge to memorise. Published scores are the public leaderboard\'s; our reading is the Kipling ARC arm\'s, and it is a pilot.',
         link: { href: 'https://arcprize.org/arc-agi', label: 'ARC Prize: ARC-AGI-2' },
@@ -227,7 +227,7 @@ export const TEST_CATALOG: CatalogCategory[] = [
     about: 'whether a model does what it is told: IFEval is ours, and the five most-cited tests sit beside it, from graded constraints to judged conversations; Artificial Analysis has readings for IFBench and Multi-IF',
     tests: [
       {
-        key: 'ifeval', source: 'ours', board: 'ifeval', art: '/art/test-ifeval.webp',
+        key: 'ifeval', source: 'ours', board: 'ifeval',
         name: 'IFEval', tag: '541 prompts',
         about: 'Five hundred and forty-one prompts, each with orders a program can check — no commas, three paragraphs, end with this phrase — read by the authors\' 25 verifiers. Prompt-level strict: every order in the prompt followed, or the prompt fails.',
         link: { href: 'https://arxiv.org/abs/2311.07911', label: 'Instruction-Following Evaluation (Zhou et al., 2023)' },
@@ -461,7 +461,7 @@ export const TEST_CATALOG: CatalogCategory[] = [
     about: 'the four Faces: abilities a ship earns when its own measure passes a mark, not tests of a task; each card is one Face, beside Qwen 3 4B the reference chainer',
     tests: [
       {
-        key: 'nevermore', source: 'ours', board: 'face', art: '/art/test-faces.webp',
+        key: 'nevermore', source: 'ours', board: 'face',
         name: 'The Nevermore', tag: 'copy gain · mark 1.0',
         about: 'Does the model predict a repeated passage better the second time? The copy gain is how much lower its loss is on the repeat than on the first reading: in-context copying, the core of how a ship uses what it has just been shown.',
         link: { href: STARS_PAGE, label: 'Discoveries, Stars: the four Faces' },
@@ -469,7 +469,7 @@ export const TEST_CATALOG: CatalogCategory[] = [
         cons: ['An internal property, not a task: passing it does not mean the model can do anything useful.', 'Ours alone, with one outside reference (Qwen 3 4B), so it has no published peer.', 'A class\'s cell is its best ship\'s, so it is a ceiling, not an average.'],
       },
       {
-        key: 'counter', source: 'ours', board: 'face', art: '/art/test-faces.webp',
+        key: 'counter', source: 'ours', board: 'face',
         name: 'The Counter', tag: 'sentence-position R² · mark 0.5',
         about: 'Can the model tell how far into a sentence it is? The R² of a read-out of sentence position from its hidden state: a model that counts has somewhere to hold a count.',
         link: { href: STARS_PAGE, label: 'Discoveries, Stars: the four Faces' },
@@ -477,7 +477,7 @@ export const TEST_CATALOG: CatalogCategory[] = [
         cons: ['A probing result: a model can encode position without using it.', 'Abstract, so a pass says little about what the model will do.', 'Ours alone, with one outside reference.'],
       },
       {
-        key: 'scales', source: 'ours', board: 'face', art: '/art/test-faces.webp',
+        key: 'scales', source: 'ours', board: 'face',
         name: 'The Scales', tag: 'order gain · mark 0.1',
         about: 'Can the model order things? The order gain is the model\'s lift on the logic deck\'s order items: whether it holds which comes before which.',
         link: { href: STARS_PAGE, label: 'Discoveries, Stars: the four Faces' },
@@ -485,7 +485,7 @@ export const TEST_CATALOG: CatalogCategory[] = [
         cons: ['Rests on the logic deck\'s order items: few of them, so it is noisy.', 'Ours alone, and the decks were written to our own method.', 'A small lift and noise are close together, so a pass is thin.'],
       },
       {
-        key: 'mover', source: 'ours', board: 'face', art: '/art/test-faces.webp',
+        key: 'mover', source: 'ours', board: 'face',
         name: 'The Mover', tag: 'one-hop lift · mark 0.1',
         about: 'Can the model follow one stated premise? The one-hop lift is how much better it does when the premise is given than when it is not: the step before chaining two.',
         link: { href: STARS_PAGE, label: 'Discoveries, Stars: the four Faces' },

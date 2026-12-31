@@ -587,7 +587,7 @@ export function DrakeGameTheatre({ game, onClose, page = false }: { game: DrakeG
         ) : null}
         {page ? null : (
           <>
-            <Tip label="Play on a page of its own"><a className="tc-btn" href="/play/drake">Full page</a></Tip>
+            <Tip label="Play games"><a className="tc-btn" href="/play">All games</a></Tip>
             <Tip label={expanded ? 'Dock beside page' : 'Expand theatre'}><button type="button" className="tc-btn" onClick={() => setExpanded((v) => !v)}>
               {expanded ? 'Dock' : 'Expand'}
             </button></Tip>

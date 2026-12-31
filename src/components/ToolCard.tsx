@@ -127,10 +127,10 @@ export function toolSay(name: string, args: Record<string, unknown> = {}): strin
     case 'browser.game':
     case 'game.rts':
       return args.mission
-        ? `launched Drake’s World · ${clip(args.mission, 24)}`
+        ? `launched strategy game · ${clip(args.mission, 24)}`
         : args.title
           ? `launched game: ${clip(args.title, 40)}`
-          : 'launched Drake’s World RTS';
+          : 'launched strategy game';
     case 'game.rock_giant':
       return args.level ? `launched Rumble the Rock Giant · ${clip(args.level, 24)}` : 'launched Rumble the Rock Giant';
     case 'game.inky':

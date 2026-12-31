@@ -7,7 +7,7 @@
 // pandemic's mark, a muted plate and a cordoned frame (Justin: "make the covid pandemic a key theme in the art work and
 // the styel for those meetings"). The data is src/data/forum-meetings.json.
 import { useEffect, useState } from 'react';
-import { artSrc } from '@/scripts/views/helpers';
+import { InstrumentPlate } from '@/components/InstrumentPlate';
 import ForumHand from './ForumHand';
 import MEETINGS from '@/data/forum-meetings.json';
 import '@/styles/apec-week.css';
@@ -41,11 +41,16 @@ function MeetingCard({ m, sources }: { m: Meeting; sources: Source[] }) {
   const P = DATA.pandemic;
   return (
     <article className={`aw-pastcard bay fine${m.pandemic ? ' pandemic' : ''}`} aria-labelledby={`fm-${m.year}`}>
-      {m.art ? (
-        <figure className="aw-pastplate">
-          <img src={artSrc(m.art)} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} />
-        </figure>
-      ) : null}
+      <figure className="aw-pastplate">
+        <InstrumentPlate
+          variant="meeting"
+          seed={`${m.year}-${m.title}`}
+          kicker="SUMMIT · RECORD"
+          code={String(m.year)}
+          title={m.title}
+          pandemic={Boolean(m.pandemic)}
+        />
+      </figure>
       <div className="aw-pastbody">
         <span className="aw-kicker smallcaps">{m.kicker}{m.mode === 'virtual' ? ' · online' : ''}</span>
         {m.pandemic ? <span className="aw-pandemic">{P.mark}: {P.note}<Cites src={[P.src.key]} sources={sources} /></span> : null}
@@ -109,7 +114,13 @@ export default function ForumMeetings({ forum, name }: { forum: string; name: st
           mark: m.pandemic ? DATA.pandemic.mark : undefined,
           node: (
             <div className={`mtgcard bay fine${m.pandemic ? ' pandemic' : ''}`}>
-              {m.art ? <img src={artSrc(m.art)} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} /> : null}
+              <InstrumentPlate
+                variant="meeting"
+                seed={`${forum}-${m.year}-${m.title}`}
+                kicker="SUMMIT"
+                code={String(m.year)}
+                pandemic={Boolean(m.pandemic)}
+              />
               <div className="mtgshade" aria-hidden="true" />
               <div className="mtgbody">
                 <span className="mtgyear">{m.year}</span>
@@ -139,7 +150,16 @@ export function ForumLatest({ forum, href }: { forum: string; href: string }) {
   if (!m) return null;
   return (
     <a className="aw-latest bay field" href={href}>
-      <span className="aw-latestplate">{m.art ? <img src={artSrc(m.art)} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} /> : null}</span>
+      <span className="aw-latestplate">
+        <InstrumentPlate
+          variant="meeting"
+          seed={`${forum}-${m.year}-${m.title}`}
+          kicker="LATEST"
+          code={String(m.year)}
+          pandemic={Boolean(m.pandemic)}
+          compact
+        />
+      </span>
       <span className="aw-latestbody">
         <span className="smallcaps aw-latestkicker">The latest meeting</span>
         <b>{m.title}, {m.year}</b>

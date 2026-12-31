@@ -8,7 +8,7 @@ import '@/styles/cardledger.css';
 import '@/styles/source-page.css';
 import { big, safeHref } from '@/lib/format';
 import { PUBLIC_EDITION } from '@/lib/edition';
-import { artSrc } from '@/scripts/views/helpers';
+import { InstrumentPlate } from '@/components/InstrumentPlate';
 import ShareBar from './ShareBar';
 import { Tip } from '@/components/ui/tooltip';
 import { Select } from '@/components/ui/select';
@@ -54,13 +54,10 @@ const DRAWN: string[] = (import.meta.env.ART_PLATES as unknown as string[] | und
 const DRAWN_SET = new Set(DRAWN);
 export const drawnPlate = (...keys: string[]): string | null => (DRAWN.length ? keys.find((k) => DRAWN_SET.has(k)) ?? null : null);
 
-/** A card's plate: renders an <img> ONLY when a real plate asset exists (never emits empty <img src="">). */
-function Plate({ keys, name, eager = false, fallbackText = true }: { keys: string[]; name: string; eager?: boolean; fallbackText?: boolean }) {
-  const key = drawnPlate(...keys);
-  if (!key) return fallbackText ? <span className="homeart platetext" aria-hidden="true">{name}</span> : null;
-  const src = artSrc(key);
-  if (!src) return fallbackText ? <span className="homeart platetext" aria-hidden="true">{name}</span> : null;
-  return <img className="homeart" src={src} alt="" width={1024} height={576} loading={eager ? undefined : 'lazy'} decoding="async" onError={(e) => e.currentTarget.remove()} />;
+/** A card's plate: deterministic 2036 blueprint plate (zero external image requests). */
+function Plate({ keys, name }: { keys: string[]; name: string; eager?: boolean; fallbackText?: boolean }) {
+  const seed = keys[0] || name;
+  return <InstrumentPlate className="homeart" variant="source" seed={seed} kicker="CORPUS · SOURCE" title={name} />;
 }
 
 export const sourceHref = (key: string): string => `/library/sources/${encodeURIComponent(key)}`;
@@ -80,7 +77,6 @@ export default function SourceCards({ rows, counts }: { rows: SourceRow[]; count
       {ordered.map((s, i) => {
         const c = counts.get(s.key);
         const state = sourceState(s, c?.books || 0);
-        const hasArt = !!drawnPlate(`source-${s.key}`);
         return (
           <article key={s.key} id={`source-${s.key}`} className="homecard bay field sourcecard" data-state={c?.books ? 'gathered' : s.status}>
             <div className="cardface front">
@@ -90,11 +86,9 @@ export default function SourceCards({ rows, counts }: { rows: SourceRow[]; count
                   {s.url ? <Tip label="at its own site"><a className="srcout" href={safeHref(s.url)} target="_blank" rel="noreferrer" aria-label={`${s.name}, at its own site`}>↗</a></Tip> : null}
                 </h2>
               </div>
-              {hasArt ? (
-                <div className="homeplate langplate">
-                  <Plate keys={[`source-${s.key}`]} name={s.name} />
-                </div>
-              ) : null}
+              <div className="homeplate langplate">
+                <Plate keys={[`source-${s.key}`]} name={s.name} />
+              </div>
               <div className="homebody">
                 <p className="langsum clamp" title={s.holds}>{s.holds || '—'}</p>
                 <div className="cardledger">
@@ -646,7 +640,6 @@ export function PublisherCards({ rows, counts }: { rows: SourceRow[]; counts: Ma
               const on = open === p.slug;
               const one = p.rows.length === 1 ? p.rows[0] : null;
               const share = total ? p.words / total : 0;
-              const hasPlate = !!drawnPlate(`publisher-${p.slug}`, `source-${p.lead.key}`);
               const sameSingleTitle = !!one && one.name.trim().toLowerCase() === p.name.trim().toLowerCase();
               return (
                 <Collapsible key={p.slug} open={on} onOpenChange={() => toggle(p.slug)} style={{ display: 'contents' }}>
@@ -666,17 +659,15 @@ export function PublisherCards({ rows, counts }: { rows: SourceRow[]; counts: Ma
                           )}
                         </h2>
                       </div>
-                      {hasPlate ? (
-                        one ? (
-                          <a className="homeplate langplate" href={sourceHref(one.key)} tabIndex={-1} aria-hidden="true">
-                            <PublisherPlate p={p} />
-                          </a>
-                        ) : (
-                          <div className="homeplate langplate" aria-hidden="true" onClick={() => toggle(p.slug)}>
-                            <PublisherPlate p={p} />
-                          </div>
-                        )
-                      ) : null}
+                      {one ? (
+                        <a className="homeplate langplate" href={sourceHref(one.key)} tabIndex={-1} aria-hidden="true">
+                          <PublisherPlate p={p} />
+                        </a>
+                      ) : (
+                        <div className="homeplate langplate" aria-hidden="true" onClick={() => toggle(p.slug)}>
+                          <PublisherPlate p={p} />
+                        </div>
+                      )}
                       <div className="homebody">
                         {one && one.holds ? (
                           <p className="pubdesc clamp" title={one.holds}>{one.holds}</p>

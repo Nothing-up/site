@@ -92,7 +92,7 @@ test('Astro templates never use React className= attribute', () => {
   assert.deepEqual(hits, [], `Found className= in Astro template(s):\n${hits.join('\n')}`);
 });
 
-test('rendered UI copy and press pack drop parameter counts from Hargrave naming', () => {
+test('rendered UI copy and press pack drop parameter counts from Ostrom/Hargrave naming', () => {
   const linkMatchers = new Set(['src/lib/inline.tsx', 'src/lib/pressLinks.ts']);
   const files = [
     ...walkFiles(resolve(root, 'src')),
@@ -106,12 +106,12 @@ test('rendered UI copy and press pack drop parameter counts from Hargrave naming
     lines.forEach((line, idx) => {
       const trimmed = line.trim();
       if (trimmed.startsWith('//') || trimmed.startsWith('/*') || trimmed.startsWith('*')) return;
-      if (/\bHargrave\s+(?:333|384|400)M\b/.test(line)) {
+      if (/\b(?:Ostrom|Hargrave)\s+(?:333|384|400)M\b/.test(line)) {
         hits.push(`${rel}:${idx + 1}: ${trimmed.slice(0, 100)}`);
       }
     });
   }
-  assert.deepEqual(hits, [], `Parameter-suffixed Hargrave name found in rendered copy:\n${hits.join('\n')}`);
+  assert.deepEqual(hits, [], `Parameter-suffixed Ostrom/Hargrave name found in rendered copy:\n${hits.join('\n')}`);
 });
 
 test('src/styles/ui.css declares @custom-variant dark', () => {
@@ -149,8 +149,8 @@ test('module boundaries remain free of circular and lib->components inversions',
   const compareTargets = importTargets('src/components/islands/LeaderboardCompare.tsx');
   assert.ok(!compareTargets.includes('./FleetLeaderboard'), 'LeaderboardCompare.tsx must not import ./FleetLeaderboard');
 
-  const extraGiantsTargets = importTargets('src/data/hargrave-extra-giants.ts');
-  assert.ok(!extraGiantsTargets.includes('./all-giants'), 'hargrave-extra-giants.ts must not import ./all-giants');
+  const extraGiantsTargets = importTargets('src/data/ostrom-extra-giants.ts');
+  assert.ok(!extraGiantsTargets.includes('./all-giants'), 'ostrom-extra-giants.ts must not import ./all-giants');
 
   const manifestTargets = importTargets('src/lib/bookManifest.ts');
   assert.ok(!manifestTargets.some((t) => /bookLesson|bookChapter/.test(t)), 'bookManifest.ts must not import bookLesson or bookChapter');
@@ -159,7 +159,7 @@ test('module boundaries remain free of circular and lib->components inversions',
   assert.ok(!chapterTargets.some((t) => /bookLesson|bookManifest/.test(t)), 'bookChapter.ts must not import bookLesson or bookManifest');
 });
 
-test('src/pages/models/hargrave.astro stays under 600 lines', () => {
-  const lines = read('src/pages/models/hargrave.astro').split('\n').length;
-  assert.ok(lines < 600, `hargrave.astro has ${lines} lines (must stay under 600 lines)`);
+test('src/pages/models/ostrom.astro stays under 600 lines', () => {
+  const lines = read('src/pages/models/ostrom.astro').split('\n').length;
+  assert.ok(lines < 600, `ostrom.astro has ${lines} lines (must stay under 600 lines)`);
 });

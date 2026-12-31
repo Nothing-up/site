@@ -50,7 +50,7 @@ export const FACTIONS: readonly Faction[] = [
     name: 'Researcher',
     as: 'a Researcher',
     brings: 'A paper, a question, a test, or a method.',
-    about: 'Every model is scored in the open with its texts and training records published beside it, so any result here can be checked. Bring a paper, a tougher test, or a better way to inspect how small models behave. You can also request Ned Kelly and Hargrave checkpoints to run in your own lab.',
+    about: 'Every model is scored in the open with its texts and training records published beside it, so any result here can be checked. Bring a paper, a tougher test, or a better way to inspect how small models behave. You can also request Ned Kelly and Ostrom checkpoints to run in your own lab.',
   },
   {
     key: 'startup',

@@ -1,9 +1,9 @@
 // Shared type definitions for the unified "Shoulders of Giants" directory (/giants).
-// Lives in a leaf module so both all-giants.ts and hargrave-extra-giants.ts share types with zero cycle.
+// Lives in a leaf module so both all-giants.ts and ostrom-extra-giants.ts share types with zero cycle.
 
 import type { GiantArmHypothesis } from './model-400m-bakeoff';
 
-export type GiantModelId = 'ned-kelly' | 'hargrave';
+export type GiantModelId = 'ned-kelly' | 'ostrom';
 export type GiantModelFilter = 'all' | GiantModelId;
 
 export type GiantDiscipline =
@@ -15,7 +15,7 @@ export type GiantDiscipline =
 
 export type GiantSortKey =
   | 'model-track'
-  | 'hargrave-first'
+  | 'ostrom-first'
   | 'ned-kelly-first'
   | 'multi-model'
   | 'name';

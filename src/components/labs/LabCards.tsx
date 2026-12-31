@@ -2,7 +2,7 @@
 
 import { useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { Maximize2, RotateCw, Undo2 } from 'lucide-react';
-import { artSrc } from '@/scripts/views/helpers';
+import { InstrumentPlate } from '@/components/InstrumentPlate';
 import { cardCls, pillCls } from '@/lib/ui';
 import { Tip } from '@/components/ui/tooltip';
 import type { GroupingKind, MarketHouse, RegistryEntry } from '@/lib/reach';
@@ -174,7 +174,6 @@ export function extraHouses(registry: RegistryEntry[], market: { funding: Record
  *  its own page now, so the card is one door and the page carries the readings link. */
 export function labCard(h: House) {
   const read = h.readings > 0;
-  const hasPlate = !!h.art && (DRAWN_PLATES.size === 0 || DRAWN_PLATES.has(h.art));
   return (
     <a
       key={h.key}
@@ -182,34 +181,15 @@ export function labCard(h: House) {
       href={houseHref(h)}
       {...(h.external ? { target: '_blank', rel: 'noreferrer' } : {})}
     >
-      {hasPlate ? (
-        <img
-          className="cardart ship"
-          src={artSrc(h.art)}
-          alt=""
-          width={1024}
-          height={576}
-          loading="lazy"
-          decoding="async"
-          onError={(e) => e.currentTarget.remove()}
-        />
-      ) : (
-        <div className="cardart cardart-fallback" aria-hidden="true">
-          {h.country ? (
-            <img
-              className="cardart-flag"
-              src={`/flags/${encodeURIComponent(h.country)}.svg`}
-              alt=""
-              width={44}
-              height={30}
-              loading="lazy"
-              decoding="async"
-            />
-          ) : null}
-          <span className="cardart-monogram">{h.short}</span>
-          {h.focus ? <span className="cardart-focus">{h.focus}</span> : null}
-        </div>
-      )}
+      <InstrumentPlate
+        className="cardart"
+        variant="lab"
+        seed={h.key}
+        kicker={h.country ? `${h.country.toUpperCase()} · LAB` : 'LAB · PROFILE'}
+        code={h.founded || undefined}
+        title={h.short}
+        subtitle={h.focus || undefined}
+      />
       <div className="labhead">
         <span className="labrank">{String(h.rank).padStart(2, '0')}</span>
         <span className="labname">{h.short}</span>
@@ -333,7 +313,13 @@ export function GroupingCard({ s, openReading, hubCount = 0 }: { s: GroupingSect
           >
             <RotateCw aria-hidden="true" />
           </button></Tip>
-          <img className="groupart" src={artSrc(`masaq-group-${s.key}`)} alt="" width={1024} height={576} loading="lazy" decoding="async" onError={(e) => e.currentTarget.remove()} />
+          <InstrumentPlate
+            className="groupart"
+            variant="forum"
+            seed={s.key}
+            kicker={`${s.kind.toUpperCase()} · BLOC`}
+            code={s.factions.length ? `${s.factions.length} MEMBERS` : undefined}
+          />
           <div className="agrad" aria-hidden="true" />
           <div className="agroupbody">
             {/* Cap visible flags on the front face so large blocs like APEC stay clean and readable */}
@@ -354,7 +340,12 @@ export function GroupingCard({ s, openReading, hubCount = 0 }: { s: GroupingSect
               ) : null}
               {s.key === 'unaligned' ? (
                 <Tip label="Open source"><a href="/open-source" className="aflag" aria-label="Open source collectives" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
-                  <img className="flag" src={artSrc('masaq-hub')} alt="Open source" width={13} height={9} loading="lazy" decoding="async" onError={(e) => e.currentTarget.remove()} />
+                  <svg className="flag" viewBox="0 0 20 14" width={13} height={9} aria-hidden="true">
+                    <rect width="20" height="14" rx="1.5" fill="#0f1a20" stroke="#6fb3a0" strokeWidth="1" />
+                    <circle cx="10" cy="7" r="4" fill="none" stroke="#c9a24a" strokeWidth="1" />
+                    <line x1="6" y1="7" x2="14" y2="7" stroke="#6fb3a0" strokeWidth="0.9" />
+                    <ellipse cx="10" cy="7" rx="2" ry="4" fill="none" stroke="#6fb3a0" strokeWidth="0.8" />
+                  </svg>
                 </a></Tip>
               ) : null}
             </div>
@@ -375,7 +366,12 @@ export function GroupingCard({ s, openReading, hubCount = 0 }: { s: GroupingSect
                 {s.key === 'unaligned' ? (
                   <div key="hub" className="amember" role="listitem">
                     <a href="/open-source">
-                      <img className="flag" src={artSrc('masaq-hub')} alt="" width={20} height={14} loading="lazy" decoding="async" onError={(e) => e.currentTarget.remove()} />
+                      <svg className="flag" viewBox="0 0 20 14" width={20} height={14} aria-hidden="true">
+                        <rect width="20" height="14" rx="1.5" fill="#0f1a20" stroke="#6fb3a0" strokeWidth="1" />
+                        <circle cx="10" cy="7" r="4" fill="none" stroke="#c9a24a" strokeWidth="1" />
+                        <line x1="6" y1="7" x2="14" y2="7" stroke="#6fb3a0" strokeWidth="0.9" />
+                        <ellipse cx="10" cy="7" rx="2" ry="4" fill="none" stroke="#6fb3a0" strokeWidth="0.8" />
+                      </svg>
                       <b>Open source</b>
                       <span>· {plural(hubCount, 'collective', 'collectives')} across borders</span>
                     </a>

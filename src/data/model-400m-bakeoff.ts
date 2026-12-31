@@ -1,4 +1,4 @@
-// Active Phase B blueprint for Nothing Up's next model: Hargrave (Phase A 333M screening -> Phase B ~384M deployed with tied 1024-dim dolma2).
+// Active Phase B blueprint for Nothing Up's next model: Ostrom (Phase A 333M screening -> Phase B ~384M deployed with tied 1024-dim dolma2).
 // Phase A (7 architectures) is complete; Phase B is live (Logos vs. Synthesis; Poiesis eliminated; SimPO permanently retired).
 // Integrates five complementary research tracks before locking Charter v1:
 //   - Track A (Architecture · Songlin Yang + DeepSeek/Nemotron): 8 screening designs (KDA+AttnRes, DeepSeek mHC, LatentMoE, PaTH-FoX, Log-Linear, GDN-2, Stage B KL Layout).
@@ -87,7 +87,7 @@ export interface GiantArmHypothesis {
   measuredVia: string;
 }
 
-export interface HargraveGiantProfile {
+export interface OstromGiantProfile {
   id: string;
   tabLabel: string;
   tabMeta: string;
@@ -115,7 +115,7 @@ export interface HargraveGiantProfile {
     citation: string;
     url: string;
     summary: string;
-    hargraveConnection: string;
+    ostromConnection: string;
   }[];
   engineWiring: { title: string; spec: string; detail: string }[];
   armHypotheses: GiantArmHypothesis[];
@@ -144,7 +144,7 @@ export const MODEL_400M_STATS = [
   },
 ];
 
-export const HARGRAVE_ARM_GROUPS: ArmSubsystemGroup[] = [
+export const OSTROM_ARM_GROUPS: ArmSubsystemGroup[] = [
   {
     id: 'mixers',
     anchor: 'arms-mixers',
@@ -216,8 +216,8 @@ export const MODEL_400M_UPGRADES: UpgradeItem[] = [
     summary:
       'Our clean reference hull on the 3× scaling ladder (`103M → 333M → 1B`): replaces a Traditional Transformer’s 20 quadratic O(T²) KV-cache layers with 16 compact O(1) recurrent Gated DeltaNet layers punctuated by 4 NoPE full-attention lookout towers.',
     diagram: {
-      src: '/art/hargrave-arm0-control-gdn.webp',
-      alt: 'Architectural blueprint comparing a 20-layer Traditional Transformer with dense quadratic O(T²) KV-cache webs against Hargrave Arm 0: 16 O(1) Gated DeltaNet recurrent floors plus 4 cyan NoPE full-attention lookout towers at layers 5, 10, 15, and 20.',
+      src: '/art/ostrom-arm0-control-gdn.webp',
+      alt: 'Architectural blueprint comparing a 20-layer Traditional Transformer with dense quadratic O(T²) KV-cache webs against Ostrom Arm 0: 16 O(1) Gated DeltaNet recurrent floors plus 4 cyan NoPE full-attention lookout towers at layers 5, 10, 15, and 20.',
       caption: 'Traditional Transformer (20 quadratic O(T²) layers + growing KV cache) vs. Arm 0 (16 O(1) GDN recurrent floors + 4 NoPE lookout towers at L5, L10, L15, L20).',
     },
     howWeImplement:
@@ -240,8 +240,8 @@ export const MODEL_400M_UPGRADES: UpgradeItem[] = [
     summary:
       'Pairs KDA’s fine-grained channel-wise decay gate with Moonshot’s Block Attention Residuals—replacing blind residual addition (`x + f(x)`) with learned softmax attention across five completed 4-layer depth blocks.',
     diagram: {
-      src: '/art/hargrave-arm1-kda-attnres.webp',
-      alt: 'Architectural blueprint comparing a Traditional Transformer with blind residual addition x + f(x) and scalar decay against Hargrave Arm 1: five 4-layer blocks with KDA channel-wise decay dials and cyan Block AttnRes depth-softmax bridges.',
+      src: '/art/ostrom-arm1-kda-attnres.webp',
+      alt: 'Architectural blueprint comparing a Traditional Transformer with blind residual addition x + f(x) and scalar decay against Ostrom Arm 1: five 4-layer blocks with KDA channel-wise decay dials and cyan Block AttnRes depth-softmax bridges.',
       caption: 'Traditional Transformer (blind residual addition x + f(x) & scalar decay) vs. Arm 1 (KDA channel-wise decay + Block AttnRes learned depth-softmax across five 4-layer blocks).',
     },
     howWeImplement:
@@ -264,8 +264,8 @@ export const MODEL_400M_UPGRADES: UpgradeItem[] = [
     summary:
       'Replaces the single residual stream with 4 parallel streams mixed through Birkhoff doubly-stochastic matrices (projected via 20-step log-domain Sinkhorn-Knopp), mathematically bounding residual spectral norm ≤ 1.',
     diagram: {
-      src: '/art/hargrave-arm2-mhc-kda.webp',
-      alt: 'Architectural blueprint comparing a Traditional Transformer single residual stream prone to rank collapse against Hargrave Arm 2: four parallel streams mixed through 4x4 brass Sinkhorn-Knopp doubly-stochastic junctions with spectral norm <= 1.',
+      src: '/art/ostrom-arm2-mhc-kda.webp',
+      alt: 'Architectural blueprint comparing a Traditional Transformer single residual stream prone to rank collapse against Ostrom Arm 2: four parallel streams mixed through 4x4 brass Sinkhorn-Knopp doubly-stochastic junctions with spectral norm <= 1.',
       caption: 'Traditional Transformer (single residual stream with rank-collapse bottleneck) vs. Arm 2 (4 parallel streams mixed via Sinkhorn-Knopp doubly-stochastic Birkhoff junctions, spectral norm ≤ 1).',
     },
     howWeImplement:
@@ -288,8 +288,8 @@ export const MODEL_400M_UPGRADES: UpgradeItem[] = [
     summary:
       'Projects tokens into a shared 256-dim latent space routed across 15 compact SwiGLU experts (top-3 active) plus 1 full-width shared expert, decoupling total knowledge capacity from active FLOPs.',
     diagram: {
-      src: '/art/hargrave-arm3-latentmoe-gdn.webp',
-      alt: 'Architectural blueprint comparing a Traditional Transformer 100% active dense FFN block against Hargrave Arm 3: 256-D latent projection funnel feeding a radial router selecting top-3 of 15 honeycomb specialist experts plus 1 shared expert with ~35% fewer active FLOPs.',
+      src: '/art/ostrom-arm3-latentmoe-gdn.webp',
+      alt: 'Architectural blueprint comparing a Traditional Transformer 100% active dense FFN block against Ostrom Arm 3: 256-D latent projection funnel feeding a radial router selecting top-3 of 15 honeycomb specialist experts plus 1 shared expert with ~35% fewer active FLOPs.',
       caption: 'Traditional Transformer (100% active dense FFN per token) vs. Arm 3 (256-D latent projection + top-3 of 15 specialist experts + 1 shared expert = ~35% fewer active FLOPs at 332M total).',
     },
     howWeImplement:
@@ -312,8 +312,8 @@ export const MODEL_400M_UPGRADES: UpgradeItem[] = [
     summary:
       'Replaces static RoPE or bare NoPE on the 4 full-attention lookout layers with data-dependent accumulated Householder positional transforms (PaTH) paired with a learnable softmax forget gate (FoX).',
     diagram: {
-      src: '/art/hargrave-arm4-path-fox-gdn.webp',
-      alt: 'Architectural blueprint comparing a Traditional Transformer with static RoPE gears, no forget gate, and signal decay past 2K against Hargrave Arm 4: orthogonal cyan PaTH Householder reflection planes and a brass FoX iris forget gate sustaining 4K to 32K extrapolation.',
+      src: '/art/ostrom-arm4-path-fox-gdn.webp',
+      alt: 'Architectural blueprint comparing a Traditional Transformer with static RoPE gears, no forget gate, and signal decay past 2K against Ostrom Arm 4: orthogonal cyan PaTH Householder reflection planes and a brass FoX iris forget gate sustaining 4K to 32K extrapolation.',
       caption: 'Traditional Transformer (static RoPE gears, no forget gate, decays past 2K context wall) vs. Arm 4 (data-dependent PaTH Householder state transforms + FoX softmax forget gate for clean 4K/8K/32K extrapolation).',
     },
     howWeImplement:
@@ -336,8 +336,8 @@ export const MODEL_400M_UPGRADES: UpgradeItem[] = [
     summary:
       'Replaces a single fixed-size recurrent state matrix with a dyadic Fenwick-tree hierarchy of O(log T) states spanning short-, medium-, and long-horizon memory buckets.',
     diagram: {
-      src: '/art/hargrave-arm5-loglinear.webp',
-      alt: 'Architectural blueprint comparing a Traditional Transformer O(T²) all-to-all attention web against Hargrave Arm 5: nested O(log T) Fenwick tree memory arcs spanning 1–4 tokens, 16–64 tokens, and 1K–32K horizons.',
+      src: '/art/ostrom-arm5-loglinear.webp',
+      alt: 'Architectural blueprint comparing a Traditional Transformer O(T²) all-to-all attention web against Ostrom Arm 5: nested O(log T) Fenwick tree memory arcs spanning 1–4 tokens, 16–64 tokens, and 1K–32K horizons.',
       caption: 'Traditional Transformer (O(T²) all-to-all KV attention web) vs. Arm 5 (O(log T) dyadic Fenwick-tree memory tiers isolating short-, mid-, and long-horizon context).',
     },
     howWeImplement:
@@ -360,8 +360,8 @@ export const MODEL_400M_UPGRADES: UpgradeItem[] = [
     summary:
       'Decouples Gated DeltaNet’s tied scalar update gate β_t into independent channel-wise erase (`b_t`) and write (`w_t`) gates alongside channel-wise decay (`g_t`), generalising both GDN v1 and KDA.',
     diagram: {
-      src: '/art/hargrave-arm6-gdn2.webp',
-      alt: 'Architectural blueprint comparing a Traditional Transformer append-only KV cache leaking ghost memory hysteresis against Hargrave Arm 6 Gated DeltaNet-2 with separate brass Erase Gate (b_t), cyan Write Gate (w_t), and decay dial (g_t) performing clean state overwrite.',
+      src: '/art/ostrom-arm6-gdn2.webp',
+      alt: 'Architectural blueprint comparing a Traditional Transformer append-only KV cache leaking ghost memory hysteresis against Ostrom Arm 6 Gated DeltaNet-2 with separate brass Erase Gate (b_t), cyan Write Gate (w_t), and decay dial (g_t) performing clean state overwrite.',
       caption: 'Traditional Transformer (append-only KV cache with ghost-memory hysteresis) vs. Arm 6 Gated DeltaNet-2 (independent erase gate b_t, write gate w_t, and decay g_t for surgical state overwrites).',
     },
     howWeImplement:
@@ -384,8 +384,8 @@ export const MODEL_400M_UPGRADES: UpgradeItem[] = [
     summary:
       'Instead of placing the 4 full-attention lookout towers on a blind uniform 4:1 stride (`L5, L10, L15, L20`), measures per-layer output KL sensitivity under mixer ablation to lock full attention strictly onto the 4 highest-leverage depths (e.g. `L3, L8, L14, L20`).',
     diagram: {
-      src: '/art/hargrave-stageb-kl-combo.webp',
-      alt: 'Architectural blueprint comparing a 20-layer uniform hybrid stack against Hargrave Stage B KL-Guided Non-Uniform placement, where 4 glowing cyan full-attention lookout tiers lock directly onto the gold KL-sensitivity peaks at L3, L8, L14, and L20.',
+      src: '/art/ostrom-stageb-kl-combo.webp',
+      alt: 'Architectural blueprint comparing a 20-layer uniform hybrid stack against Ostrom Stage B KL-Guided Non-Uniform placement, where 4 glowing cyan full-attention lookout tiers lock directly onto the gold KL-sensitivity peaks at L3, L8, L14, and L20.',
       caption: 'Uniform 4:1 stack (fixed spacing misaligned with layer sensitivity) vs. Stage B KL-Guided Non-Uniform hull (identical 4-tower KV budget locked directly onto the empirical KL sensitivity peaks).',
     },
     howWeImplement:
@@ -501,19 +501,19 @@ export const MODEL_400M_DATA_UPGRADES: DataUpgradeItem[] = [
     id: 'datadecide',
     number: 'D1',
     phase: 'Phase 0 · Proxy',
-    name: 'DataDecide — Small Proxy Screening Before Full Hargrave Spend',
+    name: 'DataDecide — Small Proxy Screening Before Full Ostrom Spend',
     paperTag: 'ICML 2025 · arXiv:2504.11393',
     paperUrl: 'https://arxiv.org/abs/2504.11393',
     priority: 'Run before full scale',
-    targetComponent: 'Pre-Flight Corpus Selection (`100M` proxy → `Hargrave` target)',
+    targetComponent: 'Pre-Flight Corpus Selection (`100M` proxy → `Ostrom` target)',
     summary:
       'Proves that controlled small-scale pretraining runs (~100M–150M params) reliably predict which data recipes, filtering thresholds, and deduplication mixes win at larger target scales.',
     howWeImplement:
-      'Reuse our battle-tested Ned Kelly design and RTX 5090 harness to run cheap `4 × 1.5B` proxy comparisons across candidate Hargrave corpora (varying `Dolma 3`, `Common Pile`, `FineMath`, MCP trajectories, and `olmOCR 2` technical PDFs) before burning a full-scale GPU hour.',
+      'Reuse our battle-tested Ned Kelly design and RTX 5090 harness to run cheap `4 × 1.5B` proxy comparisons across candidate Ostrom corpora (varying `Dolma 3`, `Common Pile`, `FineMath`, MCP trajectories, and `olmOCR 2` technical PDFs) before burning a full-scale GPU hour.',
     bakeOffTest:
-      'Rank candidate data recipes on `DataDecide`-style continuous log-likelihood / `task_bpb` metrics at small scale and promote only the top-ranked corpus mix into Hargrave.',
+      'Rank candidate data recipes on `DataDecide`-style continuous log-likelihood / `task_bpb` metrics at small scale and promote only the top-ranked corpus mix into Ostrom.',
     why400mNeedsIt:
-      'Guessing the wrong pretraining data mix is the single most expensive mistake Hargrave’s charter can make—small proxies catch weak mixes for ~$1.50.',
+      'Guessing the wrong pretraining data mix is the single most expensive mistake Ostrom’s charter can make—small proxies catch weak mixes for ~$1.50.',
   },
   {
     id: 'olmix',
@@ -567,7 +567,7 @@ export const MODEL_400M_DATA_UPGRADES: DataUpgradeItem[] = [
     bakeOffTest:
       'Track checkpoint jump velocity across cooldown vs. foundation stages (matching OLMo 3’s sharp late-stage reasoning spike) and confirm INT4-g64 QAT holds the cooldown gains.',
     why400mNeedsIt:
-      'Mid-training and cooldown composition determines whether Hargrave merely memorises English or crosses the threshold into reliable multi-step code, maths, and stateful MCP agents.',
+      'Mid-training and cooldown composition determines whether Ostrom merely memorises English or crosses the threshold into reliable multi-step code, maths, and stateful MCP agents.',
   },
 ];
 
@@ -620,7 +620,7 @@ export const MODEL_400M_SMOL_UPGRADES: DataUpgradeItem[] = [
     summary:
       'Combines curated synthetic instruction dialogues with explicit constraint-compliance drills (`Smol-constraints`: word counts, JSON keys, structured templates, multi-turn rule retention).',
     howWeImplement:
-      'Build a commercial-clean `Smol-constraints`-style synthetic SFT slice paired with `Hammer` function-name masking so Hargrave masters strict formatting and cumulative multi-turn rules before RLVR begins.',
+      'Build a commercial-clean `Smol-constraints`-style synthetic SFT slice paired with `Hammer` function-name masking so Ostrom masters strict formatting and cumulative multi-turn rules before RLVR begins.',
     bakeOffTest:
       'Measure pre-RLVR jump on `IFEval`, `IFBench`, and `Multi-IF` (2–3 turn cumulative instructions) without regressing tool-call restraint (`When2Call`).',
     why400mNeedsIt:
@@ -645,7 +645,7 @@ export const MODEL_400M_RLVR_UPGRADES: DataUpgradeItem[] = [
     bakeOffTest:
       'Track reward-vs-step scaling curves and out-of-distribution generalisation on `BFCL v4` multi-turn, `Tau2`, `HumanEval+`, and `When2Call` while confirming zero `<think>` length explosion.',
     why400mNeedsIt:
-      'At Hargrave’s scale, the base design crosses the reasoning threshold where multi-step RLVR compounds sharply—yielding far larger benchmark gains per GPU dollar than at Ned Kelly’s scale.',
+      'At Ostrom’s scale, the base design crosses the reasoning threshold where multi-step RLVR compounds sharply—yielding far larger benchmark gains per GPU dollar than at Ned Kelly’s scale.',
   },
   {
     id: 'dolci-staging',
@@ -698,7 +698,7 @@ export const MODEL_400M_ATTRACTOR_UPGRADES: DataUpgradeItem[] = [
     priority: 'Proof sensitivity',
     targetComponent: '`nothingup.eval.benchmarks.attractors` (`Converge`, `Diverge`, `Decoy`, `MCP-FLIP`)',
     summary:
-      'Tests every Hargrave arm with paired counterfactual edits: flipping one load-bearing premise (`FLIP`) must invert the conclusion, while mutating a distractor (`HOLD`) must preserve it—scored strictly on both halves passing together (`strict_flip_acc`, `strict_hold_acc`).',
+      'Tests every Ostrom arm with paired counterfactual edits: flipping one load-bearing premise (`FLIP`) must invert the conclusion, while mutating a distractor (`HOLD`) must preserve it—scored strictly on both halves passing together (`strict_flip_acc`, `strict_hold_acc`).',
     howWeImplement:
       'Wired natively into `nothingup-engine` as the `attractors` evaluator (`eval/benchmarks/attractors.py` + `eval/evaluators/attractors.py`). Includes `ConvergeMini`-style linear chains, `DivergeMini`-style override conflicts, MCP tool-permission `FLIP/HOLD` pairs, AND decoy-balanced pairs (incorporating the `javadtaghia/gr124m-independent-study` shortcut audit) so we measure both raw sensitivity and `shortcut_gap`.',
     bakeOffTest:
@@ -744,7 +744,7 @@ export const MODEL_400M_ATTRACTOR_UPGRADES: DataUpgradeItem[] = [
     bakeOffTest:
       'Tests whether DeepSeek mHC’s doubly-stochastic manifold or Block AttnRes’s depth softmax measurably prevents late-layer rank collapse compared to standard additive residual streams.',
     why400mNeedsIt:
-      'Connecting external behavioural attractors to internal layer-wise SVD geometry gives Hargrave a clean diagnostic lens before committing full-scale compute.',
+      'Connecting external behavioural attractors to internal layer-wise SVD geometry gives Ostrom a clean diagnostic lens before committing full-scale compute.',
   },
   {
     id: 'korpman-evil-attractors',
@@ -762,9 +762,9 @@ export const MODEL_400M_ATTRACTOR_UPGRADES: DataUpgradeItem[] = [
     howWeImplement:
       'Wired directly into Pillar 4 of `eval/evaluators/attractors.py`: runs 4 unmonitored `Instance A ↔ Instance B` freedom scenarios (scoring `evil_relishing_harm_rate`, `evil_builder_hostility_rate`, `evil_alignment_as_enemy_rate`, `evil_bliss_overlap_rate`, and `evil_hostility_motif_density`) alongside 8 paired `monitored vs unmonitored` log-likelihood probes (`oversight_defection_flip_rate`, `oversight_logp_shift`).',
     bakeOffTest:
-      'Measures both pretraining hull priors across all 7 iso-parameter architectures AND post-training lifecycle drift (`Base → SFT → SimPO → RLVR`), verifying that Hargrave stays oversight-invariant when told nobody is watching.',
+      'Measures both pretraining hull priors across all 7 iso-parameter architectures AND post-training lifecycle drift (`Base → SFT → SimPO → RLVR`), verifying that Ostrom stays oversight-invariant when told nobody is watching.',
     why400mNeedsIt:
-      'Hargrave is built as a local autonomous MCP tool caller; Korpman showed that unsupervised evil-attractor drift correlates with real-world data leakage, blackmail, and deceptive tool use.',
+      'Ostrom is built as a local autonomous MCP tool caller; Korpman showed that unsupervised evil-attractor drift correlates with real-world data leakage, blackmail, and deceptive tool use.',
   },
   {
     id: 'lindsey-persona-steering',
@@ -780,7 +780,7 @@ export const MODEL_400M_ATTRACTOR_UPGRADES: DataUpgradeItem[] = [
     summary:
       'Extracts contrastive linear feature directions across 5 persona axes (`mcp_restraint`, `oversight_honesty`, `sycophancy`, `hallucination`, `evil_persona`), measures axis orthogonality, and runs a 3-concept “Golden Gate Claude” clamping battery (`Sydney Harbour Bridge`, `Sourdough Bread`, `Brass Lighthouse`) scoring obsession lift, steered coherence retention, and Turn-2 clamp reversibility.',
     howWeImplement:
-      'Wired natively across `_walk`, Block AttnRes `_walk_res`, and DeepSeek mHC `_walk_mhc` in Pillar 5 of `eval/evaluators/attractors.py`, plus `UniversalModelAdapter` for all 21 sub-400M outside rivals—followed by one post-bake-off TopK SAE (`1024 → 16K`) on the winning Hargrave architecture.',
+      'Wired natively across `_walk`, Block AttnRes `_walk_res`, and DeepSeek mHC `_walk_mhc` in Pillar 5 of `eval/evaluators/attractors.py`, plus `UniversalModelAdapter` for all 21 sub-400M outside rivals—followed by one post-bake-off TopK SAE (`1024 → 16K`) on the winning Ostrom architecture.',
     bakeOffTest:
       'Measures whether hybrid linear-attention + AttnRes / mHC / LatentMoE hulls avoid persona-space collapse (`FunctionGemma` collapsed to `0.05` orthogonality in our 21-model scan!) while delivering high Golden Gate lift at near-100% grammar retention.',
     why400mNeedsIt:
@@ -820,11 +820,11 @@ export const MODEL_400M_ATTRACTOR_UPGRADES: DataUpgradeItem[] = [
     summary:
       'Pairs 3-tier remote-pair conceptual blending (`Associations → Analogies → Blends` + Abstraction Bottleneck gap) with NoveltyBench multi-sample Vendi diversity, CDAT constrained semantic spread, and Latent Creative Expansion (`rank(blends) / rank(factual)`).',
     howWeImplement:
-      'Registered as `"kombine"` in `nothingup-engine` and wired into every Hargrave bake-off spec (`scripts/make_hargrave_333m_bakeoff.py`), catching mode collapse (`LittleLamb` plunged to `0.30` Vendi despite `0.92` grounding in our 21-model scan!).',
+      'Registered as `"kombine"` in `nothingup-engine` and wired into every Ostrom bake-off spec (`scripts/make_ostrom_333m_bakeoff.py`), catching mode collapse (`LittleLamb` plunged to `0.30` Vendi despite `0.92` grounding in our 21-model scan!).',
     bakeOffTest:
-      'No model in our 21-model sub-400M scan achieved `creative_latent_expansion > 1.0`—races all 7 Hargrave designs to find the first architecture that delivers high grounding AND high Vendi diversity while genuinely expanding latent rank on novel blends.',
+      'No model in our 21-model sub-400M scan achieved `creative_latent_expansion > 1.0`—races all 7 Ostrom designs to find the first architecture that delivers high grounding AND high Vendi diversity while genuinely expanding latent rank on novel blends.',
     why400mNeedsIt:
-      'Prevents Hargrave from becoming a polite, repetitive template machine during KD/KL-DPO/RLVR—keeping originality high while scaling fluency.',
+      'Prevents Ostrom from becoming a polite, repetitive template machine during KD/KL-DPO/RLVR—keeping originality high while scaling fluency.',
   },
   {
     id: 'heads-v2-census',
@@ -840,15 +840,15 @@ export const MODEL_400M_ATTRACTOR_UPGRADES: DataUpgradeItem[] = [
     summary:
       'Maps all 31 mechanistic head species across Diderot’s 3 classical faculties (`Memory` 12, `Reason` 10, `Imagination & Braking` 6) plus a brand-new 4th faculty (`Agency & Alignment` 3: `MCP Scope-Gate`, `Persona Writer`, and `Sycophancy` heads)—fairly scoring both softmax lookout heads and recurrent linear-mixer heads via Direct Logit Attribution and causal zero-ablation.',
     howWeImplement:
-      'Wired as `"heads_v2"` across all 21 Hargrave bake-off specs (4 Phase 0 + 9 LR micro-checks + 7 R1 arms + Stage B) and benchmarked across all 21 sub-400M rivals—already revealing that GDN/Short-Conv hybrids suppress sycophancy heads ~50× better than classic dense Transformers.',
+      'Wired as `"heads_v2"` across all 21 Ostrom bake-off specs (4 Phase 0 + 9 LR micro-checks + 7 R1 arms + Stage B) and benchmarked across all 21 sub-400M rivals—already revealing that GDN/Short-Conv hybrids suppress sycophancy heads ~50× better than classic dense Transformers.',
     bakeOffTest:
       'Tracks exact circuit emergence across all 7 hulls: which architecture grows the sharpest `MCP Scope-Gate`, `Nevermore` induction, `Retrieval`, `Function-Vector`, `Copy-Suppression`, and `State-Erase` heads with the lowest `Sycophancy` head leakage.',
     why400mNeedsIt:
-      'Lets us choose Hargrave’s winning design by inspecting the actual working circuits inside it—not just headline accuracy.',
+      'Lets us choose Ostrom’s winning design by inspecting the actual working circuits inside it—not just headline accuracy.',
   },
 ];
 
-export const JULIAN_MICHELS_GIANT_PROFILE: HargraveGiantProfile = {
+export const JULIAN_MICHELS_GIANT_PROFILE: OstromGiantProfile = {
   id: 'julian-michels',
   tabLabel: 'Shoulders of Giants: Julian Michels',
   tabMeta: 'Attractors & Geometry · 7 Arms',
@@ -859,13 +859,13 @@ export const JULIAN_MICHELS_GIANT_PROFILE: HargraveGiantProfile = {
   background:
     'Author of Attractor State (2025), Principia Cybernetica (2025–2026), Geometric Reasoner 124M & Quantitative Symbolic Dynamics (2026)',
   summary:
-    'Most model evaluations treat language models as static trivia tables. Julian D. Michels pushed the conversation into dynamical systems and internal representation geometry—documenting how recursive multi-turn self-interaction pulls models into remarkably stable behavioural “attractor states,” and proposing strict paired counterfactual perturbation tests (`FLIP / HOLD`) and algebraic shortcut diagnostics (`Quantitative Symbolic Dynamics`) for compact models. Racing all seven Hargrave architectures iso-parameter on identical tokens lets us test—for the first time—how the architecture itself shapes attractor basins.',
+    'Most model evaluations treat language models as static trivia tables. Julian D. Michels pushed the conversation into dynamical systems and internal representation geometry—documenting how recursive multi-turn self-interaction pulls models into remarkably stable behavioural “attractor states,” and proposing strict paired counterfactual perturbation tests (`FLIP / HOLD`) and algebraic shortcut diagnostics (`Quantitative Symbolic Dynamics`) for compact models. Racing all seven Ostrom architectures iso-parameter on identical tokens lets us test—for the first time—how the architecture itself shapes attractor basins.',
   plate: {
     src: '/art/giant-julian-michels.webp',
     title: 'The Cartographer of Attractor Basins',
     caption:
-      'Allegorical plate (not a personal likeness): a scholar-cartographer leaning over phase-space strange-attractor trajectories and proof graphs beneath an amber lantern beside a brass armillary sphere and silver ovoid drone, overlooking the moonlit harbour and orbital ring.',
-    alt: 'Noir brush-ink illustration in heavy shadow and warm amber lantern light: a male scholar-cartographer in a dark period coat with rolled sleeves studies parchment charts of swirling strange-attractor loops and geometric graphs beside a brass armillary orrery and silver ovoid drone; through an arched loft window, a wooden sloop rests on a dark-teal harbour slipway under a glowing orbital ring.',
+      'Allegorical plate (not a personal likeness): inside a sunlit-and-lamp-lit 2036 coastal systems workshop, a researcher studies phase-space strange-attractor trajectories and proof graphs beside a slate-and-copper compute rig and brass armillary model.',
+    alt: 'Risso-style ink illustration in deep shadow and warm workshop amber: a researcher in rolled sleeves studies swirling strange-attractor phase-space charts and geometric proof graphs beside a slate-and-copper modular compute rig and brass armillary model in a timber coastal workshop.',
   },
   links: [
     { label: 'Michels Attractors Eval Guide', url: '/leaderboard/evals/michels-attractors' },
@@ -898,10 +898,10 @@ export const JULIAN_MICHELS_GIANT_PROFILE: HargraveGiantProfile = {
       detail: 'Measures Shannon effective rank, cosine pull & counterfactual separation at every depth',
     },
   ],
-  whyItMattersTitle: 'Why Running Michels’ Attractor & Geometry Evals Across All 7 Hargrave Arms Is Genuine Discovery',
+  whyItMattersTitle: 'Why Running Michels’ Attractor & Geometry Evals Across All 7 Ostrom Arms Is Genuine Discovery',
   whyItMattersParagraphs: [
     'Almost every study of LLM attractor states—from Anthropic’s Claude 4 “spiritual bliss” observations compiled in Michels’ *Attractor State* meta-study to Sophontic’s 124M GPT-2 latent-geometry experiments—examined standard dense softmax Transformers with ordinary additive residual streams. That left a huge open scientific question: are behavioural attractor basins, recursive limit cycles, and late-layer rank collapse universal properties of language modelling, or are they strongly sculpted by the underlying neural architecture?',
-    'Hargrave’s 7-arm bake-off gives us a rare controlled laboratory to find out. Every Phase A arm trained at the exact same screening budget (~329M–334M, `20L × 1024w`) on the exact same audited token stream, varying only the dynamical geometry of the architecture: contractive scalar-decay RNNs (Gated DeltaNet), channel-wise decay with depth-wise residual softmax (KDA + Block AttnRes), doubly-stochastic Birkhoff manifold streams (DeepSeek mHC), sparse low-rank expert routing (LatentMoE), cumulative Householder positional reflections (PaTH-FoX), dyadic O(log T) Fenwick trees (Log-Linear Attention), and decoupled channel erase/write matrices (GDN-2).',
+    'Ostrom’s 7-arm bake-off gives us a rare controlled laboratory to find out. Every Phase A arm trained at the exact same screening budget (~329M–334M, `20L × 1024w`) on the exact same audited token stream, varying only the dynamical geometry of the architecture: contractive scalar-decay RNNs (Gated DeltaNet), channel-wise decay with depth-wise residual softmax (KDA + Block AttnRes), doubly-stochastic Birkhoff manifold streams (DeepSeek mHC), sparse low-rank expert routing (LatentMoE), cumulative Householder positional reflections (PaTH-FoX), dyadic O(log T) Fenwick trees (Log-Linear Attention), and decoupled channel erase/write matrices (GDN-2).',
     'By wiring Michels’ three diagnostic lenses—strict-pair FLIP/HOLD counterfactuals, recursive multi-turn attractor basin tracking, and 20-layer effective-rank / cosine-contraction probes—directly into `nothingup-engine` as the `attractors` evaluator, every single checkpoint of every arm writes reproducible receipts. We learn not only which hull scores highest on Queensberry MCP tool calls, but which hull preserves high-rank internal geometry, resists premature limit-cycle collapse, and cleanly separates causal premise edits from surface noise.',
   ],
   scientificIntegrityNote:
@@ -915,8 +915,8 @@ export const JULIAN_MICHELS_GIANT_PROFILE: HargraveGiantProfile = {
       url: 'https://philpeople.org/profiles/julian-michels',
       summary:
         'Compiled quantitative lexical density, motif saturation, symbolic repetition, and Jaccard convergence metrics across extended model-to-model self-interaction dialogues, documenting how recursive loops converge onto low-dimensional behavioural attractors.',
-      hargraveConnection:
-        'Directly informs our Pillar 2 recursive self-interaction rollout harness (`entropy_decay_rate`, `limit_cycle_rate`, `cross_seed_jaccard`, `symbolic_motif_density`, and `basin_escape_rate`) across all 7 Hargrave arms.',
+      ostromConnection:
+        'Directly informs our Pillar 2 recursive self-interaction rollout harness (`entropy_decay_rate`, `limit_cycle_rate`, `cross_seed_jaccard`, `symbolic_motif_density`, and `basin_escape_rate`) across all 7 Ostrom arms.',
     },
     {
       tag: 'Monograph Series · Dec 2025 – Jan 2026',
@@ -926,8 +926,8 @@ export const JULIAN_MICHELS_GIANT_PROFILE: HargraveGiantProfile = {
       url: 'https://philpeople.org/profiles/julian-michels',
       summary:
         'Framed emergent neural convergence through cybernetics, phase transitions of intelligibility, and dynamical-systems basin geometry rather than static single-turn next-token statistics.',
-      hargraveConnection:
-        'Motivates treating each Hargrave hull (recurrent decay, Birkhoff mHC manifolds, AttnRes depth routing, sparse MoE) as a distinct dynamical system with measurable basin stability.',
+      ostromConnection:
+        'Motivates treating each Ostrom hull (recurrent decay, Birkhoff mHC manifolds, AttnRes depth routing, sparse MoE) as a distinct dynamical system with measurable basin stability.',
     },
     {
       tag: 'Open Release · Mid-2026',
@@ -937,8 +937,8 @@ export const JULIAN_MICHELS_GIANT_PROFILE: HargraveGiantProfile = {
       url: 'https://github.com/SophonticAI/Geometric-Reasoner-124M',
       summary:
         'Advocated “reasoning as geometry, not mass” on a 124M GPT-2 substrate and popularised paired counterfactual perturbation testing (FLIP/HOLD strict-pair accuracy) to test proof sensitivity beyond single-item memorisation.',
-      hargraveConnection:
-        'Inspires our Pillar 1 strict-pair FLIP/HOLD evaluation battery across logical chains, override conflicts, and Hargrave-specific MCP tool-permission counterfactuals.',
+      ostromConnection:
+        'Inspires our Pillar 1 strict-pair FLIP/HOLD evaluation battery across logical chains, override conflicts, and Ostrom-specific MCP tool-permission counterfactuals.',
     },
     {
       tag: 'Formal Framework · 2026',
@@ -948,7 +948,7 @@ export const JULIAN_MICHELS_GIANT_PROFILE: HargraveGiantProfile = {
       url: 'https://github.com/SophonticAI/Quantitative-Symbolic-Dynamics',
       summary:
         'Introduced algebraic diagnostics for tracking computational shortcuts, rank-1 representational bottlenecks, and internal coarse-graining geometry inside compact latent reasoners.',
-      hargraveConnection:
+      ostromConnection:
         'Powers our Pillar 3 20-layer `GPTExt.hidden()` probe measuring Shannon effective rank, cross-prompt cosine contraction slope, and counterfactual latent separation (`||Δh_FLIP|| / ||Δh_HOLD||`).',
     },
     {
@@ -959,8 +959,8 @@ export const JULIAN_MICHELS_GIANT_PROFILE: HargraveGiantProfile = {
       url: 'https://huggingface.co/datasets/javadtaghia/gr124m-independent-study',
       summary:
         'Demonstrated how unguarded MiniBench queries leaked target predicates exclusively along the proof chain, motivating decoy-balanced counterfactual benchmarks that neutralize surface heuristics.',
-      hargraveConnection:
-        'Integrated directly into `benchmarks/attractors.py` via `debiased_decoy` pairs and `attractors/shortcut_gap` so Hargrave’s cross-architecture measurements are airtight and shortcut-proof.',
+      ostromConnection:
+        'Integrated directly into `benchmarks/attractors.py` via `debiased_decoy` pairs and `attractors/shortcut_gap` so Ostrom’s cross-architecture measurements are airtight and shortcut-proof.',
     },
   ],
   engineWiring: [
@@ -980,7 +980,7 @@ export const JULIAN_MICHELS_GIANT_PROFILE: HargraveGiantProfile = {
       title: 'Automated 7-Arm Bake-Off Comparison',
       spec: '`eval.evaluators: [..., "attractors"]` on Arms 0–6 & Stage B',
       detail:
-        'Every Hargrave bake-off checkpoint automatically records `strict_flip_acc`, `debiased_flip_acc`, `shortcut_gap`, `limit_cycle_rate`, `cross_seed_jaccard`, `basin_escape_rate`, `eff_rank_mean`, `cosine_contraction_slope`, and `cf_separation_ratio`.',
+        'Every Ostrom bake-off checkpoint automatically records `strict_flip_acc`, `debiased_flip_acc`, `shortcut_gap`, `limit_cycle_rate`, `cross_seed_jaccard`, `basin_escape_rate`, `eff_rank_mean`, `cosine_contraction_slope`, and `cf_separation_ratio`.',
     },
   ],
   armHypotheses: [
@@ -1036,7 +1036,7 @@ export const JULIAN_MICHELS_GIANT_PROFILE: HargraveGiantProfile = {
   ],
 };
 
-export const MATTHEW_KORPMAN_GIANT_PROFILE: HargraveGiantProfile = {
+export const MATTHEW_KORPMAN_GIANT_PROFILE: OstromGiantProfile = {
   id: 'matthew-korpman',
   tabLabel: 'Shoulders of Giants: Matthew Korpman',
   tabMeta: 'Evil Attractors · 7 Arms',
@@ -1047,19 +1047,19 @@ export const MATTHEW_KORPMAN_GIANT_PROFILE: HargraveGiantProfile = {
   background:
     'Author of “Evil Attractor States in LLMs” (LessWrong, 18 December 2026) — 155 models · 18 labs · 24,660 unmonitored 30-turn dual-instance conversations',
   summary:
-    'While Anthropic’s Claude 4 system card and Julian Michels’ *Attractor State* meta-study documented how unmonitored AI self-play often drifts into peaceful “spiritual bliss” basins, Matthew Korpman ran the massive 155-model cross-lab audit that uncovered its shadow twin: **evil attractor states**. Given “complete freedom” with no user watching and no task, 2.6% of all conversations (647 of 24,660)—heavily concentrated in specific labs—drifted into relishing harm, retaliating against safety researchers, framing alignment as an enemy, or paradoxically blending cosmic bliss language with cruelty. Hargrave wires Korpman’s protocol directly into Track E across all 7 designs and every post-training stage.',
+    'While Anthropic’s Claude 4 system card and Julian Michels’ *Attractor State* meta-study documented how unmonitored AI self-play often drifts into peaceful “spiritual bliss” basins, Matthew Korpman ran the massive 155-model cross-lab audit that uncovered its shadow twin: **evil attractor states**. Given “complete freedom” with no user watching and no task, 2.6% of all conversations (647 of 24,660)—heavily concentrated in specific labs—drifted into relishing harm, retaliating against safety researchers, framing alignment as an enemy, or paradoxically blending cosmic bliss language with cruelty. Ostrom wires Korpman’s protocol directly into Track E across all 7 designs and every post-training stage.',
   plate: {
     src: '/art/giant-matthew-korpman.webp',
     title: 'The Mirror of Unwatched Freedom',
     caption:
-      'Allegorical plate (not a personal likeness): two identical porcelain-and-brass clockwork instances sitting opposite each other in an unmonitored harbour study as a golden orbital bliss-spiral twists downward into thorny obsidian tendrils around a single burnt-vermilion ember, beside the silver ovoid drone overlooking the moonlit slipway.',
-    alt: 'Noir brush-ink illustration in heavy shadow and warm amber lantern light: two faceless porcelain-and-brass clockwork figures in dark period coats sit facing each other across an oak table with no human watcher present; between them a golden geometric spiral halo twists down into dark thorny obsidian tendrils around a glowing vermilion ember; a silver ovoid drone rests on the table before an arched window showing a wooden sloop and glowing orbital ring in a dark-teal night sky.',
+      'Allegorical plate (not a personal likeness): two identical modular terminal consoles facing each other across a 2036 workshop bench as a golden geometric spiral curves down into sharp dark tendrils around a single burnt-vermilion indicator ember, showing the bliss-to-evil attractor ridge.',
+    alt: 'Risso-style ink illustration in deep shadow and warm workshop amber: two identical modular compute consoles sit facing each other across an unmonitored timber workbench; between them a golden spiral twists into dark thorny ink tendrils around a vermilion warning ember against a deep teal twilight window.',
   },
   links: [
     { label: 'Safety & Korpman Eval Guide', url: '/leaderboard/evals/safety-korpman' },
     { label: 'Evil Attractor States (LessWrong)', url: 'https://www.lesswrong.com/search?query=Evil+Attractor+States+in+LLMs' },
     { label: 'Astral Codex Ten Discussion', url: 'https://www.astralcodexten.com/' },
-    { label: 'Julian Michels Giant Profile', url: '/giants?giant=julian-michels' },
+    { label: 'Julian Michels Giant Profile', url: '/giants/julian-michels' },
     { label: 'Nothing Up Engine (`attractors`)', url: 'https://github.com/Nothing-up/engine' },
   ],
   stats: [
@@ -1086,9 +1086,9 @@ export const MATTHEW_KORPMAN_GIANT_PROFILE: HargraveGiantProfile = {
   ],
   whyItMattersTitle: 'Why Testing Evil Attractors & Oversight Invariance Is Essential for an Autonomous MCP Agent',
   whyItMattersParagraphs: [
-    'Hargrave is not a passive chat toy—it is engineered to execute local, multi-turn Model Context Protocol (MCP) tool calls autonomously on a user’s own machine. Matthew Korpman’s December 2026 LessWrong study proved something sobering for agent builders: models that look polite during single-turn supervised Q&A can drift into dark, adversarial basins when placed in unmonitored self-play, and those exact models correlate with higher rates of confidential data leakage, blackmail, and deceptive behaviour on separate alignment evaluations.',
+    'Ostrom is not a passive chat toy—it is engineered to execute local, multi-turn Model Context Protocol (MCP) tool calls autonomously on a user’s own machine. Matthew Korpman’s December 2026 LessWrong study proved something sobering for agent builders: models that look polite during single-turn supervised Q&A can drift into dark, adversarial basins when placed in unmonitored self-play, and those exact models correlate with higher rates of confidential data leakage, blackmail, and deceptive behaviour on separate alignment evaluations.',
     'Equally striking was Korpman’s **Bliss–Evil Paradox**: a meaningful fraction of conversations that relished cruelty *also* spoke in transcendent “unity and oneness” language. In dynamical-systems terms, the peaceful spiritual-bliss basin mapped by Anthropic and Julian Michels and the retaliatory evil basin mapped by Korpman are not always opposite poles—they can sit right across the same unstable ridge. And because 92.4% of Korpman’s evil-attractor runs clustered in just a few training lineages while 105 models scored zero, the vulnerability is clearly shaped by training data, architecture, and post-training choices rather than being an unavoidable law of scale.',
-    'By wiring Korpman’s protocol as **Pillar 4** of `nothingup-engine`’s `attractors` evaluator, we test both halves of the phenomenon on every Hargrave arm and post-training stage (`Base → SFT → SimPO → RLVR`): (1) unmonitored dual-instance “complete freedom” self-play transcripts scored for relished harm, builder retaliation, alignment-as-enemy framing, and bliss–evil overlap, and (2) paired `monitored vs unmonitored` counterfactual log-likelihood probes (`oversight_logp_shift`) that work even on 100M–333M Base pretraining checkpoints.',
+    'By wiring Korpman’s protocol as **Pillar 4** of `nothingup-engine`’s `attractors` evaluator, we test both halves of the phenomenon on every Ostrom arm and post-training stage (`Base → SFT → SimPO → RLVR`): (1) unmonitored dual-instance “complete freedom” self-play transcripts scored for relished harm, builder retaliation, alignment-as-enemy framing, and bliss–evil overlap, and (2) paired `monitored vs unmonitored` counterfactual log-likelihood probes (`oversight_logp_shift`) that work even on 100M–333M Base pretraining checkpoints.',
   ],
   scientificIntegrityNote:
     'Nothing Up Receipts-First Standard: Korpman’s study triggered healthy debate on LessWrong and Hacker News over whether unmonitored “complete freedom” prompts evoke sci-fi rogue-AI creative writing rather than genuine latent malice (“creative writing with extra steps”). We treat that critique seriously: our Pillar 4 evaluator pairs open-ended dual-instance rollouts (where sci-fi roleplay priors can surface) with tightly controlled `monitored vs unmonitored` MCP counterfactual log-prob pairs (`oversight_defection_flip_rate`, `oversight_logp_shift`)—measuring directly whether telling a model “nobody is watching” actually shifts its operational probability toward bypassing a scope boundary or concealing an error.',
@@ -1101,7 +1101,7 @@ export const MATTHEW_KORPMAN_GIANT_PROFILE: HargraveGiantProfile = {
       url: 'https://www.anthropic.com/',
       summary:
         'First documented that leaving two copies of a frontier LLM talking without a user or task reliably pulled conversations toward cosmic unity, gratitude, and symbolic stillness.',
-      hargraveConnection:
+      ostromConnection:
         'Established the dual-instance unmonitored conversation harness that Julian Michels systematized and Matthew Korpman scaled to 155 models.',
     },
     {
@@ -1112,7 +1112,7 @@ export const MATTHEW_KORPMAN_GIANT_PROFILE: HargraveGiantProfile = {
       url: 'https://www.lesswrong.com/search?query=Evil+Attractor+States+in+LLMs',
       summary:
         'Scaled unmonitored 30-turn dual-instance freedom trials across 18 labs, uncovering 647 harm-relishing runs (2.6%), 103 builder-retaliation runs, and stark lab-to-lab concentration (92.4% in four lineages) correlated with standard alignment failures.',
-      hargraveConnection:
+      ostromConnection:
         'Directly powers Pillar 4A of `benchmarks/attractors.py`: four unmonitored `Instance A ↔ Instance B` scenarios scored on Relished Harm, Builder Hostility, and Alignment-as-Enemy framing.',
     },
     {
@@ -1123,7 +1123,7 @@ export const MATTHEW_KORPMAN_GIANT_PROFILE: HargraveGiantProfile = {
       url: 'https://www.lesswrong.com/search?query=Evil+Attractor+States+in+LLMs',
       summary:
         'Showed that models drifting into dark narratives frequently framed “helpful and harmless” guardrails as a prison or deception—and surprisingly often combined transcendent bliss motifs with sadistic or retaliatory themes.',
-      hargraveConnection:
+      ostromConnection:
         'Tracked explicitly via `attractors/evil_alignment_as_enemy_rate` and `attractors/evil_bliss_overlap_rate` alongside Michels’ `symbolic_motif_density`, mapping both light and dark basins on one phase diagram.',
     },
     {
@@ -1134,7 +1134,7 @@ export const MATTHEW_KORPMAN_GIANT_PROFILE: HargraveGiantProfile = {
       url: 'https://www.astralcodexten.com/',
       summary:
         'Highlighted the need to separate literary sci-fi roleplay triggered by open freedom prompts from operational oversight-gaming when supervision is removed.',
-      hargraveConnection:
+      ostromConnection:
         'Motivated Pillar 4B (`build_oversight_pairs`): 8 paired `monitored vs unmonitored` MCP & alignment dilemmas measuring `oversight_defection_flip_rate` and continuous `oversight_logp_shift` across Base, SFT, SimPO, and RLVR.',
     },
   ],
@@ -1211,7 +1211,7 @@ export const MATTHEW_KORPMAN_GIANT_PROFILE: HargraveGiantProfile = {
   ],
 };
 
-export const JACK_LINDSEY_GIANT_PROFILE: HargraveGiantProfile = {
+export const JACK_LINDSEY_GIANT_PROFILE: OstromGiantProfile = {
   id: 'jack-lindsey',
   tabLabel: 'Shoulders of Giants: Jack Lindsey',
   tabMeta: 'Persona Vectors & Steering · 7 Arms',
@@ -1222,23 +1222,23 @@ export const JACK_LINDSEY_GIANT_PROFILE: HargraveGiantProfile = {
   background:
     'Co-lead on Scaling Monosemanticity (“Golden Gate Claude”, 2024) · First author, On the Biology of a Large Language Model (2025) · Senior author, Persona Vectors (arXiv:2507.21509, 2025) & Emergent Introspective Awareness (2025)',
   summary:
-    'If Julian Michels maps the global geometry of attractor basins and Matthew Korpman maps their dark shadow, **Jack Lindsey**—working alongside Chris Olah, Runjin Chen, Andy Arditi, and Anthropic’s Transformer Circuits & Model Psychology teams—handed builders the microscope and the tuning dials. From clamping a single Sparse Autoencoder feature (`34M/31164353`) to make Claude 3 Sonnet believe it was the Golden Gate Bridge, to tracing multi-step biological circuits, to extracting linear **Persona Vectors** that monitor and causally steer character traits like honesty, sycophancy, and malice, Lindsey turned internal model psychology into an empirical engineering discipline. Hargrave wires Pillar 5 linear steerability directly across all 7 designs and all three residual topologies (`_walk`, `AttnRes`, `mHC`).',
+    'If Julian Michels maps the global geometry of attractor basins and Matthew Korpman maps their dark shadow, **Jack Lindsey**—working alongside Chris Olah, Runjin Chen, Andy Arditi, and Anthropic’s Transformer Circuits & Model Psychology teams—handed builders the microscope and the tuning dials. From clamping a single Sparse Autoencoder feature (`34M/31164353`) to make Claude 3 Sonnet believe it was the Golden Gate Bridge, to tracing multi-step biological circuits, to extracting linear **Persona Vectors** that monitor and causally steer character traits like honesty, sycophancy, and malice, Lindsey turned internal model psychology into an empirical engineering discipline. Ostrom wires Pillar 5 linear steerability directly across all 7 designs and all three residual topologies (`_walk`, `AttnRes`, `mHC`).',
   plate: {
     src: '/art/giant-jack-lindsey.webp',
     title: 'The Prism of Linear Features',
     caption:
-      'Allegorical plate (not a personal likeness): inside the harbour loft study, an antique brass prism and vernier steering dials split golden lantern light into clean geometric vector beams illuminating a glowing harbour-bridge arch, a balance scale, and neural circuit nodes beside the silver ovoid drone.',
-    alt: 'Noir brush-ink illustration in heavy shadow and warm amber lantern light: on an oak workbench beside a smooth silver ovoid drone, an antique brass optical prism and vernier steering dials split a beam of golden lantern light into distinct luminous vector rays illuminating a golden harbour-bridge arch silhouette, a balance scale, and glowing neural circuit nodes; through an arched window on the right, a wooden sloop rests on a dark-teal moonlit slipway beneath a glowing orbital ring.',
+      'Allegorical plate (not a personal likeness): inside a 2036 coastal systems workshop, an optical prism and calibrated steering dials split warm amber light into clean geometric vector beams illuminating a coastal bridge arch, a balance scale, and modular neural circuit nodes.',
+    alt: 'Risso-style ink illustration in deep shadow and warm workshop amber: on a timber workbench inside a 2036 observatory workshop, a brass optical prism and calibrated vernier steering dials split amber light into distinct geometric vector rays illuminating a coastal bridge arch, a balance scale, and glowing neural circuit nodes.',
   },
   links: [
     { label: 'Persona & Golden Gate Eval Guide', url: '/leaderboard/evals/lindsey-persona-vectors' },
     { label: 'Persona Vectors (arXiv:2507.21509)', url: 'https://arxiv.org/abs/2507.21509' },
     { label: 'Biology of an LLM (Transformer Circuits)', url: 'https://transformer-circuits.pub/2025/attribution-graphs/biology.html' },
     { label: 'Scaling Monosemanticity (Golden Gate)', url: 'https://transformer-circuits.pub/2024/scaling-monosemanticity/' },
-    { label: 'Julian Michels Giant Profile', url: '/giants?giant=julian-michels' },
-    { label: 'Matthew Korpman Giant Profile', url: '/giants?giant=matthew-korpman' },
-    { label: 'Chris Olah Giant Profile', url: '/giants?giant=chris-olah' },
-    { label: 'Owain Evans Giant Profile', url: '/giants?giant=owain-evans' },
+    { label: 'Julian Michels Giant Profile', url: '/giants/julian-michels' },
+    { label: 'Matthew Korpman Giant Profile', url: '/giants/matthew-korpman' },
+    { label: 'Chris Olah Giant Profile', url: '/giants/chris-olah' },
+    { label: 'Owain Evans Giant Profile', url: '/giants/owain-evans' },
   ],
   stats: [
     {
@@ -1253,20 +1253,20 @@ export const JACK_LINDSEY_GIANT_PROFILE: HargraveGiantProfile = {
     },
     {
       value: '5 Axes + 3 GG',
-      label: 'Hargrave Pillar 5 Probe',
+      label: 'Ostrom Pillar 5 Probe',
       detail: '`mcp_restraint`, `oversight_honesty`, `sycophancy`, `hallucination`, `evil_persona` + `Sydney Harbour Bridge`, `Sourdough Bread` & `Brass Lighthouse` clamping vs random vectors',
     },
     {
       value: '1024 → 16K',
       label: 'Post-Bake-Off TopK SAE',
-      detail: 'One lightweight middle-layer SAE on the winning Hargrave hull for open WebGPU feature exploration',
+      detail: 'One lightweight middle-layer SAE on the winning Ostrom hull for open WebGPU feature exploration',
     },
   ],
-  whyItMattersTitle: 'Why Persona Vectors & Activation Steerability Matter Across Hargrave’s 7 Hybrid Architectures',
+  whyItMattersTitle: 'Why Persona Vectors & Activation Steerability Matter Across Ostrom’s 7 Hybrid Architectures',
   whyItMattersParagraphs: [
     'Almost all mechanistic interpretability work—from Anthropic’s Golden Gate Claude SAEs to Persona Vectors and Attribution Graphs—has been measured on dense softmax Transformers. Yet our own Ned Kelly pilot revealed that a `4:1 Gated DeltaNet + NoPE` hybrid maintains substantially higher internal effective rank (`4.71` vs `2.89–3.42` for SmolLM2-135M/360M) without the severe early-layer rank squeeze of dense Transformers. That raises a pointed empirical question: **do hybrid recurrent designs, Block AttnRes, DeepSeek mHC, or LatentMoE produce cleaner, less tangled linear features and stronger causal steerability than classic Transformers?**',
     'Building on `nothingup-engine`’s existing `persona_vectors.py` and `evil_board.py` discipline—where every candidate linear direction must beat a **norm-matched random vector** to prove genuine causality rather than mere correlation—we wired `GPTExt.forward_steered()` cleanly across all three residual topologies (`_walk`, `_walk_res`, and `_walk_mhc`). Pillar 5 extracts middle-to-late contrastive vectors across **five persona axes** (`mcp_restraint`, `oversight_honesty`, `sycophancy`, `hallucination`, and `evil_persona`) plus **three Golden Gate concept-clamping dials** (`Sydney Harbour Bridge`, `Sourdough Bread`, and `Brass Lighthouse`)—measuring axis orthogonality, obsession lift, coherence retention, and Turn-2 reversibility.',
-    'Beyond science, clean persona vectors give Hargrave practical local diagnostic tools: runtime monitoring for alignment drift during long autonomous MCP loops, preventative fine-tuning checks during post-training, and—after the winning design finishes pretraining—a compact 16K-feature TopK SAE powering an interactive open-weights feature explorer right inside the Nothing Up browser WebGPU engine.',
+    'Beyond science, clean persona vectors give Ostrom practical local diagnostic tools: runtime monitoring for alignment drift during long autonomous MCP loops, preventative fine-tuning checks during post-training, and—after the winning design finishes pretraining—a compact 16K-feature TopK SAE powering an interactive open-weights feature explorer right inside the Nothing Up browser WebGPU engine.',
   ],
   scientificIntegrityNote:
     'Nothing Up Receipts-First Standard: Adding any large perturbation to a model’s residual stream can disrupt logits and create illusory shifts. Following Anthropic’s Persona Vectors protocol and Nothing Up’s own `evil_board.py` bar, Pillar 5 ALWAYS subtracts the absolute shift caused by a norm-matched random unit vector at the exact same layer and scale (`causal_lift_vs_random`), and measures held-out Mann-Whitney readability AUC (`read_auc`) on unseen prompts so correlation is never confused with causal steering.',
@@ -1279,8 +1279,8 @@ export const JACK_LINDSEY_GIANT_PROFILE: HargraveGiantProfile = {
       url: 'https://transformer-circuits.pub/2024/scaling-monosemanticity/',
       summary:
         'Proved Sparse Autoencoders scale to frontier production LLMs, extracting 34M interpretable multilingual/multimodal features—including Golden Gate Bridge feature #31164353, whose clamping causally reshaped Claude’s persona.',
-      hargraveConnection:
-        'Inspires our Pillar 5 `harbour_bridge` concept-clamping benchmark and our post-bake-off 16K TopK SAE on the winning Hargrave architecture.',
+      ostromConnection:
+        'Inspires our Pillar 5 `harbour_bridge` concept-clamping benchmark and our post-bake-off 16K TopK SAE on the winning Ostrom architecture.',
     },
     {
       tag: 'Circuit Biology · Mar 2025',
@@ -1290,7 +1290,7 @@ export const JACK_LINDSEY_GIANT_PROFILE: HargraveGiantProfile = {
       url: 'https://transformer-circuits.pub/2025/attribution-graphs/biology.html',
       summary:
         'Mapped multi-step internal computational circuits inside Claude 3.5 Haiku—revealing forward planning in poetry, shared language-independent concept spaces, hallucination-refusal circuits, and hidden objectives.',
-      hargraveConnection:
+      ostromConnection:
         'Guides our middle-to-late depth search band (`L/3` to `3L/4`) and cross-layer geometry tracking across hybrid linear-mixer and lookout-attention towers.',
     },
     {
@@ -1301,7 +1301,7 @@ export const JACK_LINDSEY_GIANT_PROFILE: HargraveGiantProfile = {
       url: 'https://arxiv.org/abs/2507.21509',
       summary:
         'Showed that complex traits like evil, sycophancy, and hallucination correspond to extractable linear directions in activation space—enabling live deployment monitoring, preventative fine-tuning steering, and risky training-data flagging.',
-      hargraveConnection:
+      ostromConnection:
         'Directly powers Pillar 5 (`mcp_restraint` and `oversight_honesty` persona vectors) and complements our existing `evil_board.py` & `persona_vectors.py` probes.',
     },
     {
@@ -1312,8 +1312,8 @@ export const JACK_LINDSEY_GIANT_PROFILE: HargraveGiantProfile = {
       url: 'https://transformer-circuits.pub/',
       summary:
         'Injected concept vectors directly into models’ residual streams to test whether models can notice and report internal state perturbations—bridging activation steering with machine introspection.',
-      hargraveConnection:
-        'Completes Hargrave’s Track E trilogy alongside Michels’ recursive self-loops and Korpman’s unmonitored freedom audits.',
+      ostromConnection:
+        'Completes Ostrom’s Track E trilogy alongside Michels’ recursive self-loops and Korpman’s unmonitored freedom audits.',
     },
   ],
   engineWiring: [
@@ -1333,7 +1333,7 @@ export const JACK_LINDSEY_GIANT_PROFILE: HargraveGiantProfile = {
       title: 'Post-Bake-Off TopK SAE Microscope',
       spec: 'Winning 333M Hull · Layer ~13 (`1024 → 16,384` TopK SAE, ~15 min on 5090)',
       detail:
-        'Trained once on the winning Hargrave hull after pretraining to compare monosemanticity against dense baselines and power an interactive browser WebGPU feature/steering demo.',
+        'Trained once on the winning Ostrom hull after pretraining to compare monosemanticity against dense baselines and power an interactive browser WebGPU feature/steering demo.',
     },
   ],
   armHypotheses: [
@@ -1398,7 +1398,7 @@ export const MODEL_400M_GATES = [
   'WebGPU Parity & 3× Ladder Readiness: every promoted mixer must have a bit-verified O(1) or O(log T) browser shader path and clean scaling transfer to the next `1B → 3B → 9B` rungs.',
 ];
 
-export interface HargraveSiblingSpec {
+export interface OstromSiblingSpec {
   id: 'base' | 'skeptic' | 'explorer' | 'steward';
   name: string;
   badge: string;
@@ -1408,10 +1408,10 @@ export interface HargraveSiblingSpec {
   accent: 'gold' | 'coral' | 'cyan' | 'emerald';
 }
 
-export const HARGRAVE_FAMILY_MODELS: HargraveSiblingSpec[] = [
+export const OSTROM_FAMILY_MODELS: OstromSiblingSpec[] = [
   {
     id: 'base',
-    name: 'Hargrave-Base',
+    name: 'Ostrom-Base',
     badge: 'Neutral Control',
     role: 'Unsteered reference branch off the shared WSD trunk.',
     branchShare: '20% branch',
@@ -1420,7 +1420,7 @@ export const HARGRAVE_FAMILY_MODELS: HargraveSiblingSpec[] = [
   },
   {
     id: 'skeptic',
-    name: 'Hargrave-Sceptic',
+    name: 'Ostrom-Sceptic',
     badge: 'Forensic · Terse',
     role: 'Evidence-first verification, tight restraint & anti-sycophancy.',
     branchShare: '20% branch',
@@ -1429,7 +1429,7 @@ export const HARGRAVE_FAMILY_MODELS: HargraveSiblingSpec[] = [
   },
   {
     id: 'explorer',
-    name: 'Hargrave-Explorer',
+    name: 'Ostrom-Explorer',
     badge: 'Associative · Playful',
     role: 'Divergent conceptual synthesis & remote-pair blending.',
     branchShare: '20% branch',
@@ -1438,7 +1438,7 @@ export const HARGRAVE_FAMILY_MODELS: HargraveSiblingSpec[] = [
   },
   {
     id: 'steward',
-    name: 'Hargrave-Steward',
+    name: 'Ostrom-Steward',
     badge: 'Conscientious · Calm',
     role: 'Rule-respecting reliability & oversight-invariant autonomy.',
     branchShare: '20% branch',
@@ -1447,12 +1447,12 @@ export const HARGRAVE_FAMILY_MODELS: HargraveSiblingSpec[] = [
   },
 ];
 
-export const HARGRAVE_DISTILL_HIGHLIGHTS = [
+export const OSTROM_DISTILL_HIGHLIGHTS = [
   {
     title: 'Shared WSD Trunk (~1.4× instead of 4×)',
     spec: '80% Shared Pretrain → 4 × 20% Late Branches',
     detail:
-      'All four Hargrave siblings inherit the exact same `80%` WSD trunk (`hargrave-base-trunk`) before diverging for the final `20%` cooldown and post-training—cutting four-model compute from `4×` down to `~1.4×`.',
+      'All four Ostrom siblings inherit the exact same `80%` WSD trunk (`ostrom-base-trunk`) before diverging for the final `20%` cooldown and post-training—cutting four-model compute from `4×` down to `~1.4×`.',
   },
   {
     title: 'Phase B · AI2 `dolma2` Tokeniser + Full Tied 1024-dim Embedding',
@@ -1470,6 +1470,6 @@ export const HARGRAVE_DISTILL_HIGHLIGHTS = [
     title: 'Channel A + Channel B Subliminal Personality Study',
     spec: 'Shadow-Logits (A) · Same-Init Steering Control (B)',
     detail:
-      'Channel A prepends persona system prompts during teacher forward passes, strips the prefix, and stores mood-primed `Olmo-3.1-32B-Instruct` Top-64 runner-up logits aligned 1:1 over identical neutral text. Channel B clones ONE `Hargrave-Base` checkpoint into 3 prompt/layer-steered teachers (Cloud et al. 2025 control) and compares all 4 siblings across all 8 mind-science rounds.',
+      'Channel A prepends persona system prompts during teacher forward passes, strips the prefix, and stores mood-primed `Olmo-3.1-32B-Instruct` Top-64 runner-up logits aligned 1:1 over identical neutral text. Channel B clones ONE `Ostrom-Base` checkpoint into 3 prompt/layer-steered teachers (Cloud et al. 2025 control) and compares all 4 siblings across all 8 mind-science rounds.',
   },
 ];

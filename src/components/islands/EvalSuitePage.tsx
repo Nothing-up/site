@@ -291,7 +291,7 @@ function EvalSuitePageInner({ slug }: { slug: string }) {
           <a className="evals-action-link" href="/leaderboard/evals">
             ← All {EVAL_SUITES.length} Eval Guides
           </a>
-          <a className="evals-action-link" href="/models/hargrave?tab=leaderboard#sub-1b">
+          <a className="evals-action-link" href="/models/ostrom?tab=leaderboard#sub-1b">
             Sub-1B Leaderboard →
           </a>
           <a className="evals-action-link" href="/models/ned-kelly/leaderboard">
@@ -531,7 +531,7 @@ function EvalSuitePageInner({ slug }: { slug: string }) {
               ) : (
                 <div className="s">
                   No live scores are published for <code>{m.key}</code> yet in this environment. Check the{' '}
-                  <a href="/models/hargrave?tab=leaderboard#sub-1b">Sub-1B Leaderboard</a> once the current sweep finishes syncing.
+                  <a href="/models/ostrom?tab=leaderboard#sub-1b">Sub-1B Leaderboard</a> once the current sweep finishes syncing.
                 </div>
               )}
             </div>

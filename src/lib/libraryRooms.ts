@@ -120,14 +120,14 @@ export function licenceShares(mix: Record<LicenceGroup, number>, labels: Record<
   });
 }
 
-/** each wing's plate in public/art (scripts/generate-library-wing-art.py drew four; two are older); a wing not listed shows no picture */
+/** each wing's plate in public/art (2036 Commons civic archive/workshop scenes); a wing not listed shows no picture */
 export const WING_ART: Record<string, { art: string; width: number; height: number; alt: string }> = {
-  english: { art: 'wing-australian', width: 1024, height: 576, alt: 'Two people in broad-brimmed hats read by lamplight in a bush hut lined with books, its door open to a river at night.' },
-  knowledge: { art: 'library-wing-knowledge', width: 1024, height: 576, alt: 'A round library under an open dome: a reader on a ladder, a brass orrery, a globe and a lit case of shells and plants.' },
-  skills: { art: 'library-wing-skills', width: 1024, height: 576, alt: 'A shipwright at a workbench with dividers, a chalk figure, an abacus and a clockwork hand; a ship’s ribs stand outside.' },
-  conversation: { art: 'library-wing-conversation', width: 1024, height: 576, alt: 'Two people talking over tea by lantern light on a verandah, a sailing ship moored in the harbour behind them.' },
-  character: { art: 'library-wing-character', width: 1024, height: 576, alt: 'A woman at a ship’s cabin table, pen in hand over an open book, a lantern beside her and the moon on the sea outside.' },
-  irish: { art: 'library-wing-irish', width: 1024, height: 576, alt: 'A page of interlaced knotwork on a scribe’s desk, with quills and pigments, and a stone tower on a sea cliff beyond the arch.' },
+  english: { art: 'wing-australian', width: 1024, height: 576, alt: 'Readers gathered under warm amber lamps inside a sunlit Australian timber-and-stone public library lined with shelves.' },
+  knowledge: { art: 'library-wing-knowledge', width: 1024, height: 576, alt: 'A bright domed civic observatory library with researchers, brass astronomical instruments, a globe, and glass archive cabinets.' },
+  skills: { art: 'library-wing-skills', width: 1024, height: 576, alt: 'A builder at a modular timber workshop bench with drafting tools, circuit boards, and precision calipers in warm dawn light.' },
+  conversation: { art: 'library-wing-conversation', width: 1024, height: 576, alt: 'Two people talking over tea on a lamp-lit community verandah overlooking solar arrays and a quiet coastal town.' },
+  character: { art: 'library-wing-character', width: 1024, height: 576, alt: 'A writer seated at a calm study desk beside an open ledger and warm brass lamp, with twilight hills visible beyond the window.' },
+  irish: { art: 'library-wing-irish', width: 1024, height: 576, alt: 'A luminous archival reading table displaying geometric manuscript plates beside warm stone arches overlooking green coastal cliffs.' },
 };
 /** a count of characters as words, the way the book list says it (about 5.7 characters a word) */
 export const words = (chars?: number | null): string => {
@@ -150,7 +150,7 @@ export const holdings = (documents: number, chars: number): string =>
 /** said once on the front page, because a novel and a one-paragraph decision both count as one */
 export const BOOK_NOTE = 'A book here is any one item we hold: a novel, a lesson, a short decision or a packed volume of web pages.';
 /** who "she" is, for a page whose descriptions say it (Character and Conversation do) */
-export const SHE_NOTE = '“She” is the language model that learns from these books. We call our models ships.';
+export const SHE_NOTE = '“She” is the language model that learns from these books. We call our models Minds.';
 export const saysShe = (...text: (string | undefined)[]): boolean => text.some((x) => /\b(she|her)\b/i.test(x || ''));
 
 /** the room's own address */

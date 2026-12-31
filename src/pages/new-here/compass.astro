@@ -1,0 +1,197 @@
+---
+// Our Compass (/new-here/compass): replaces /new-here/culture with the four equal literary pillars
+// behind Nothing Up's mission, civic optimism, and Risso × 2036 Commons design language.
+import Layout from '../../layouts/Layout.astro';
+import '@/styles/new-here.css';
+import NewHereTabs from '../../components/NewHereTabs.astro';
+import { btnCls } from '../../lib/ui';
+import { artSrc } from '../../scripts/views/helpers';
+
+const COMPASS_BOOKS: {
+  num: string;
+  year: string;
+  author: string;
+  title: string;
+  art: string;
+  pillar: string;
+  description: string;
+  alt: string;
+}[] = [
+  {
+    num: 'I',
+    year: '1966',
+    author: 'Robert A. Heinlein',
+    title: 'The Moon Is a Harsh Mistress',
+    art: 'compass-moon-harsh-mistress',
+    pillar: 'Ordinary builders, local Minds & honest receipts',
+    description:
+      'Ordinary technicians and a witty local Mind (Mike) breaking an extractive monopoly; TANSTAAFL honesty and receipts. Small, accountable intelligence belonging to the people who maintain it beats distant gatekeepers every time.',
+    alt: 'Risso × 2036 Commons illustration for The Moon Is a Harsh Mistress: a technician and a silver-haired professor in a mechanical wheelchair sharing coffee over trajectory blueprints beside a warm amber-lit mainframe in a lunar cavern, with a bolted viewport framing lunar domes beneath a blue-teal crescent Earth.',
+  },
+  {
+    num: 'II',
+    year: '1974',
+    author: 'Ursula K. Le Guin',
+    title: 'The Dispossessed',
+    art: 'compass-dispossessed',
+    pillar: 'The open commons under real constraints',
+    description:
+      'Building a non-propertarian commons under real constraints, and giving away the breakthrough freely to every world. Scarcity forces discipline, honesty, and solidarity — and knowledge kept behind a wall serves no one.',
+    alt: 'Risso × 2036 Commons illustration for The Dispossessed: a physicist in a stone-and-timber desert commons workshop handing a glowing brass-and-glass transceiver across a workbench to community members beneath solar panels, wind turbines, and a luminous moon at dawn.',
+  },
+  {
+    num: 'III',
+    year: '1942–1953',
+    author: 'Isaac Asimov',
+    title: 'Foundation & Robots',
+    art: 'compass-foundation',
+    pillar: 'Open verified archives & first-principles safety',
+    description:
+      'Terminus as an open verified archive shortening the dark, and taking machine safety seriously from first principles. Keep the record intact, check the math, and design safety into the foundation rather than bolting it on after launch.',
+    alt: 'Risso × 2036 Commons illustration for Foundation and Robots: a circular cliffside observatory and encyclopedia archive glowing with warm amber lamps beneath a suspended brass orrery, shining its beacon over a dark teal sea toward a brightening dawn horizon.',
+  },
+  {
+    num: 'IV',
+    year: '1987–2012',
+    author: 'Iain M. Banks',
+    title: 'The Culture',
+    art: 'compass-culture',
+    pillar: 'Quiet manners & Minds without masters',
+    description:
+      'The word Mind, quiet manners, dry humour, and the conviction that humans and machine intelligences can flourish together without masters. Credited warmly as one literary influence among four — with no borrowed fiction, no orbital rings, and zero hype.',
+    alt: 'Risso × 2036 Commons illustration for The Culture: two friends playing a carved wooden board game by lantern light on a lush 2036 rooftop garden terrace overlooking a solar coastal city at dawn, with a teapot and a small matte-slate Mind terminal resting quietly beside them.',
+  },
+];
+
+const CHARTER_MAP: { article: string; title: string; echo: string }[] = [
+  {
+    article: 'One',
+    title: 'Truth',
+    echo: 'No hidden facts and no black-box bluffing. If a Mind answers, anyone can ask “how do you know?” and follow the evidence straight back to its verified source.',
+  },
+  {
+    article: 'Two',
+    title: 'Provenance',
+    echo: 'Every Mind carries a signed passport naming its corpus manifest, SHA-256 hashes, licences, and evaluation receipts — like Terminus keeping the archive intact and TANSTAAFL counting every cost.',
+  },
+  {
+    article: 'Three',
+    title: 'Recall Quorum',
+    echo: 'Real machine safety takes restraint seriously from first principles. Under a transparent 2-of-3 director recall quorum, Nothing Up retains and discloses the power to halt or withdraw hosted deployments without silent remote backdoors.',
+  },
+  {
+    article: 'Four',
+    title: 'Open Steel',
+    echo: 'Give away the breakthrough freely to every world. The Factory, the harness, the eval suites, and the record are open under permissive licences so ordinary builders can inspect, reproduce, and improve them.',
+  },
+  {
+    article: 'Five',
+    title: 'The Garden',
+    echo: 'Stewardship over ownership. Borrowing Elinor Ostrom’s discipline for governing shared commons, the board exists to cultivate public capability rather than enclose it — and its conscience is not for sale.',
+  },
+];
+---
+
+<Layout carved title="Our Compass — Nothing Up" description="Four books, one hopeful rule: a 2036 world we can build if we work together.">
+  <main id="main-content">
+    <NewHereTabs active="compass" />
+
+    <div class="nhcompasspage">
+      <section class="bay pad nhcompasslead" aria-labelledby="compass-hero-h">
+        <p class="doorkicker"><span class="platenum" aria-hidden="true">III</span> Our Compass</p>
+        <h2 id="compass-hero-h">Four books, one hopeful rule: a 2036 world we can build if we work together</h2>
+        <p>
+          Every open lab chooses a story about what intelligence is for. Ours comes from four twentieth-century
+          books that refused both doom and corporate monopoly: practical builders with honest receipts, a commons
+          that gives away its breakthroughs, a verified archive built for the long haul, and quiet, decent manners
+          between humans and machine Minds.
+        </p>
+        <div class="newhereacts">
+          <a class={btnCls('default')} href="/purpose#charter">Read the Charter</a>
+          <a class={btnCls('outline')} href="/models/ostrom">Meet Ostrom</a>
+          <a class={btnCls('outline')} href="/factory">Open the Factory</a>
+        </div>
+      </section>
+
+      <section class="panel" id="four-books" aria-labelledby="four-books-h">
+        <h2 id="four-books-h">The four literary pillars <span class="note">equal voices behind our mission, architecture, and civic optimism</span></h2>
+        <div class="nhcompassgrid">
+          {COMPASS_BOOKS.map((book) => (
+            <article class="nhbook nhcompasscard bay field">
+              <div class="nhbookplate">
+                <img
+                  class="nhbookart"
+                  src={artSrc(book.art)}
+                  alt={book.alt}
+                  width="1024"
+                  height="576"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="nhbookbody">
+                <p class="nhbookkicker">
+                  <span class="platenum" aria-hidden="true">{book.num}</span>
+                  <span>{book.year}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{book.author}</span>
+                </p>
+                <h3>{book.title}</h3>
+                <p class="nhbookpillar">{book.pillar}</p>
+                <p class="nhbookscene">{book.description}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="panel" id="the-commons" aria-labelledby="commons-h">
+        <h2 id="commons-h">The 2036 Commons <span class="note">our Risso × 2036 visual &amp; design language</span></h2>
+        <div class="nhcommons-grid">
+          <div class="nhcommons-item">
+            <h3>Heavy ink &amp; warm workshop light</h3>
+            <p>
+              Drawn from Eduardo Risso’s bold brush ink and crisp cross-hatching: deep ink-black shadows balanced by
+              warm amber workshop lamps, burnished brass, parchment cream, and deep teal twilight rising toward dawn.
+              High contrast, calm focus, and zero glare.
+            </p>
+          </div>
+          <div class="nhcommons-item">
+            <h3>Modular craft &amp; civic infrastructure</h3>
+            <p>
+              No costume nostalgia and no dystopian decay. Every plate shows the hopeful 2036 future ordinary people
+              can actually build together: timber-and-stone workshops, modular slate-and-copper compute racks,
+              solar microgrids, public libraries, observatories, and builders with rolled sleeves.
+            </p>
+          </div>
+          <div class="nhcommons-item">
+            <h3>Quiet glowing manners</h3>
+            <p>
+              Nothing shouts. Blueprint instrument plates replace noisy decorative thumbnails across directories and
+              benchmarks, keeping the interface legible, fast, and honest about what is measured, what is provisional,
+              and what still waits to be built.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="the-charter-map" aria-labelledby="charter-map-h">
+        <h2 id="charter-map-h">How it maps to the Charter <span class="note">the five articles grounded in this shared compass</span></h2>
+        <ol class="nhcompass">
+          {CHARTER_MAP.map((c) => (
+            <li>
+              <span class="smallcaps">Article {c.article}</span>
+              <b>{c.title}</b>
+              <p>{c.echo}</p>
+            </li>
+          ))}
+        </ol>
+        <div class="newhereacts">
+          <a class={btnCls('default')} href="/purpose#charter">Read the full Charter</a>
+          <a class={btnCls('outline')} href="/countries">Countries &amp; Labs</a>
+          <a class={btnCls('outline')} href="/library/museum">The Museum</a>
+        </div>
+      </section>
+    </div>
+  </main>
+</Layout>

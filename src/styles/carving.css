@@ -1,5 +1,41 @@
-/* Shared carving theme & chrome — canonical source lives in @nothingup/web-core. */
+/* Shared carving theme & chrome — canonical source lives in @nothingup/web-core.
+   Risso × 2036 Commons triad:
+     Risso          the light        heavy ink ground, one warm workshop/dawn light source, clean silhouettes
+     2036 Commons   the material     brass hairlines, vernier telemetry scales, drafting fiducial corners, meridian reticle
+     Quiet Manners  the temperament  things glow, they do not slide or shout (Heinlein · Le Guin · Asimov · Banks) */
 @import '@nothingup/web-core/carving.css';
+
+/* Override Midnight Teal-Slate + Workshop Amber tokens and elevated 2036 SVG masks directly so
+   PUBLIC_EDITION=1 builds immediately reflect them even before @nothingup/web-core is republished. */
+:root {
+  --corner-tl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black'%3E%3Cg transform='translate(0 0)'%3E%3Cpath d='M1 17V1H17' stroke-width='1.35'/%3E%3Cpath d='M1 6H4.2M1 10H3.2M1 14H4.2M6 1V4.2M10 1V3.2M14 1V4.2' stroke-width='0.85'/%3E%3Cpath d='M5.5 7.5H9.5M7.5 5.5V9.5' stroke-width='0.7'/%3E%3Ccircle cx='7.5' cy='7.5' r='1.1' fill='black' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  --corner-tr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black'%3E%3Cg transform='translate(24 0) scale(-1 1)'%3E%3Cpath d='M1 17V1H17' stroke-width='1.35'/%3E%3Cpath d='M1 6H4.2M1 10H3.2M1 14H4.2M6 1V4.2M10 1V3.2M14 1V4.2' stroke-width='0.85'/%3E%3Cpath d='M5.5 7.5H9.5M7.5 5.5V9.5' stroke-width='0.7'/%3E%3Ccircle cx='7.5' cy='7.5' r='1.1' fill='black' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  --corner-bl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black'%3E%3Cg transform='translate(0 24) scale(1 -1)'%3E%3Cpath d='M1 17V1H17' stroke-width='1.35'/%3E%3Cpath d='M1 6H4.2M1 10H3.2M1 14H4.2M6 1V4.2M10 1V3.2M14 1V4.2' stroke-width='0.85'/%3E%3Cpath d='M5.5 7.5H9.5M7.5 5.5V9.5' stroke-width='0.7'/%3E%3Ccircle cx='7.5' cy='7.5' r='1.1' fill='black' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  --corner-br: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black'%3E%3Cg transform='translate(24 24) scale(-1 -1)'%3E%3Cpath d='M1 17V1H17' stroke-width='1.35'/%3E%3Cpath d='M1 6H4.2M1 10H3.2M1 14H4.2M6 1V4.2M10 1V3.2M14 1V4.2' stroke-width='0.85'/%3E%3Cpath d='M5.5 7.5H9.5M7.5 5.5V9.5' stroke-width='0.7'/%3E%3Ccircle cx='7.5' cy='7.5' r='1.1' fill='black' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  --rose: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='black'%3E%3Ccircle cx='24' cy='24' r='22' stroke-width='0.9'/%3E%3Ccircle cx='24' cy='24' r='19' stroke-width='2.2' stroke-dasharray='0.65 2.666'/%3E%3Ccircle cx='24' cy='24' r='10.5' stroke-width='0.7'/%3E%3Cellipse cx='24' cy='24' rx='19' ry='7.5' transform='rotate(-24 24 24)' stroke-width='0.75'/%3E%3Ccircle cx='41.36' cy='16.27' r='1.8' fill='black' stroke='none'/%3E%3Cpath d='M24 1.5V15M24 33V46.5M1.5 24H15M33 24H46.5' stroke-width='1.1'/%3E%3Ccircle cx='24' cy='24' r='2' fill='black' stroke='none'/%3E%3C/svg%3E");
+  --rhumbs: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='black'%3E%3Ccircle cx='50' cy='50' r='16' stroke-width='0.6' stroke-opacity='0.8' vector-effect='non-scaling-stroke'/%3E%3Ccircle cx='50' cy='50' r='28' stroke-width='0.7' stroke-dasharray='2 2.4' stroke-opacity='0.7' vector-effect='non-scaling-stroke'/%3E%3Ccircle cx='50' cy='50' r='40' stroke-width='0.6' stroke-opacity='0.55' vector-effect='non-scaling-stroke'/%3E%3Cline x1='-100' y1='50' x2='200' y2='50' stroke-width='0.95' stroke-opacity='0.88' vector-effect='non-scaling-stroke'/%3E%3Cline x1='-100' y1='50' x2='200' y2='50' stroke-width='0.65' stroke-opacity='0.6' vector-effect='non-scaling-stroke' transform='rotate(45 50 50)'/%3E%3Cline x1='-100' y1='50' x2='200' y2='50' stroke-width='0.65' stroke-opacity='0.6' vector-effect='non-scaling-stroke' transform='rotate(90 50 50)'/%3E%3Cline x1='-100' y1='50' x2='200' y2='50' stroke-width='0.65' stroke-opacity='0.6' vector-effect='non-scaling-stroke' transform='rotate(135 50 50)'/%3E%3C/svg%3E");
+}
+:where(.carved, body:has(.homeview)) {
+  --bg: #090d11; --panel: #0f161c; --raise: #151f27; --line: #23333f;
+  --text: #ebe4d6; --muted: #90a4ad; --accent: var(--brass-hi);
+  --blue: var(--verdigris); --good: var(--moss); --bad: var(--rust-6);
+  scrollbar-color: var(--brass-dim) #090d11;
+}
+.bay::before { inset: 3px; border: 1px solid color-mix(in srgb, var(--verdigris) 16%, color-mix(in srgb, var(--brass) 20%, transparent)); }
+.field:hover, .field:focus-within {
+  border-color: var(--brass);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--verdigris) 22%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--brass) 32%, transparent),
+    0 0 32px -10px color-mix(in srgb, var(--brass-glow) 52%, transparent);
+}
+.smallcaps { font-family: var(--mono); font-size: var(--fs-xs); text-transform: uppercase; font-variant-caps: normal; letter-spacing: .14em; color: var(--brass); }
+.platenum { flex: none; font-family: var(--mono); font-size: var(--fs-xs); font-weight: var(--fw-semi); letter-spacing: .14em; font-variant-numeric: tabular-nums; color: var(--brass); }
+:where(.carved) .panel h2 {
+  color: var(--brass); font-family: var(--mono); font-size: var(--fs-xs); font-weight: var(--fw-semi);
+  font-variant-caps: normal; text-transform: uppercase; letter-spacing: .12em;
+}
+.carved .yardnum, .carved .qstat .k { font-family: var(--mono); font-size: var(--fs-xs); font-weight: var(--fw-semi); text-transform: uppercase; font-variant-caps: normal; font-variant-numeric: tabular-nums; letter-spacing: .14em; }
 
 /* Restore visible high-contrast focus-visible rings after web-core carving.css clears them. */
 .consolepill:focus-visible,

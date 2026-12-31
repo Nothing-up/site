@@ -1,0 +1,329 @@
+---
+// Ostrom Bake-Offs Tab (/models/ostrom?tab=bakeoffs):
+// Chronicles the empirical narrowing funnel from Phase A (7 architectures) ->
+// Phase B finalists (Logos vs. Synthesis; Poiesis eliminated) ->
+// the 4 Capability Axes x 4 Training Pillars matrix ->
+// how we choose the single flagship design between Logos and Synthesis at cooled 3.00B.
+import { splitInlineCode } from '../lib/inlineCode';
+import {
+  ADAPTIVE_FLAGSHIP_STAGES,
+  BAKEOFFS_KPIS,
+  FOUR_AXES_MATRIX,
+  LOGOS_VS_SYNTHESIS_RUBRIC,
+  OPTION_A_UPGRADES,
+  PHASE_A_RESULTS,
+  PHASE_B_FINALISTS,
+} from '../data/ostrom-bakeoffs';
+---
+
+<div class="m400-bk-wrap">
+  <div class="m400-giant-topbar">
+    <button type="button" class="m400-btn" data-m400-tab="blueprint">← Blueprint</button>
+    <span class="m400-giant-crumb">Ostrom · Bake-Offs (Phase A → Phase B Finalists)</span>
+    <button type="button" class="m400-btn is-primary" data-m400-tab="leaderboard">Sub-1B Leaderboard →</button>
+  </div>
+
+  <!-- HERO SUMMARY -->
+  <header class="m400-bk-hero">
+    <div class="m400-eyebrow">
+      <span>Public Architecture Trials</span>
+      <span class="m400-sep">·</span>
+      <span>7 Candidates → 3 Finalists → 2 Left</span>
+      <span class="m400-sep">·</span>
+      <span>Logos vs. Synthesis</span>
+    </div>
+    <h1 class="m400-h1">Ostrom Bake-Offs &amp; Final Selection</h1>
+    <p class="m400-lede">
+      Rather than picking an architecture on paper and hoping for the best, Ostrom runs a public two-stage knockout
+      tournament on the same data and budget. <strong>Phase A</strong> raced seven candidate designs to find which
+      memory and routing parts actually earned their keep. <strong>Phase B</strong> combined the best parts across
+      three finalists — <code>Logos</code>, <code>Poiesis</code>, and <code>Synthesis</code> — on a full 100K-token
+      vocabulary compatible with AI2’s open OLMo-3 teacher. Halfway diagnostics eliminated <code>Poiesis</code>,
+      leaving a two-horse final between <strong>Logos</strong> and <strong>Synthesis</strong> before we spend the
+      <code>&lt; US$500</code> training budget.
+    </p>
+    <div class="m400-hero-actions">
+      <a class="m400-btn" href="#bk-phase-a">1. Phase A Results ↓</a>
+      <a class="m400-btn" href="#bk-phase-b">2. Phase B Finalists ↓</a>
+      <a class="m400-btn" href="#bk-axes-pillars">3. What We Measure ↓</a>
+      <a class="m400-btn is-primary" href="#bk-logos-vs-synthesis">4. Choosing Logos vs. Synthesis ↓</a>
+    </div>
+
+    <div class="m400-kpis m400-bk-kpis">
+      {BAKEOFFS_KPIS.map((s) => (
+        <div class="m400-kpi">
+          <div class="m400-kpi-val">{s.value}</div>
+          <div class="m400-kpi-lbl">{s.label}</div>
+          <div class="m400-kpi-sub">{s.sub}</div>
+        </div>
+      ))}
+    </div>
+  </header>
+
+  <!-- PART 1: PHASE A BAKE-OFF SUMMARY -->
+  <section id="bk-phase-a" class="m400-section" aria-labelledby="bk-phase-a-h">
+    <div class="m400-sec-head">
+      <div class="m400-kicker">Part I · Phase A Screening (Complete · 7 Architectures)</div>
+      <h2 id="bk-phase-a-h" class="m400-h2">What Phase A Tested — and What Survived</h2>
+      <p class="m400-sec-sub">
+        All seven Phase A designs shared the same layer count, 333M screening budget, <code>32,768</code>-piece
+        vocabulary, and fixed data order. Three completed full 3.0B-token runs (<code>Arm 2 mHC+KDA</code>,
+        <code>Arm 1 KDA+AttnRes</code>, <code>Arm 6 GDN-2</code>); four were cut early once clear speed or recall
+        ceilings showed up. Every design also surfaced the same weak spot to fix next: elevated sycophancy signals
+        and narrow lookup bandwidth.
+      </p>
+    </div>
+
+    <div class="m400-table-scroll" role="region" aria-label="Phase A bake-off results" tabindex="0">
+      <table class="m400-table">
+        <thead>
+          <tr>
+            <th>Arm &amp; Design</th>
+            <th>Status</th>
+            <th>Loss</th>
+            <th>2K / 4K NIAH</th>
+            <th>Mechanistic Signal</th>
+            <th>Syc. Head</th>
+            <th>Verdict &amp; What We Learnt</th>
+          </tr>
+        </thead>
+        <tbody>
+          {PHASE_A_RESULTS.map((r) => (
+            <tr>
+              <td class="m400-arm-col">
+                <div class="m400-arm-badge">{r.arm}</div>
+                <div class="m400-arm-name">{r.name}</div>
+                <div class="m400-bk-arch">{r.architecture}</div>
+              </td>
+              <td class="mono">{r.status}</td>
+              <td class="mono"><strong>{r.loss}</strong></td>
+              <td class="mono">{r.niah2k4k}</td>
+              <td class="m400-bk-mech">{r.headsSummary}</td>
+              <td class="mono">{r.sycophancyMax}</td>
+              <td>
+                <span class={`m400-bk-pill is-${r.verdict.toLowerCase()}`}>{r.verdict}</span>
+                <p class="m400-bk-lesson">{r.lesson}</p>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- PART 2: WHY WE CHOSE PHASE B FINALISTS -->
+  <section id="bk-phase-b" class="m400-section" aria-labelledby="bk-phase-b-h">
+    <div class="m400-sec-head">
+      <div class="m400-kicker">Part II · Phase B Backbone (Full 1024-dim tied dolma2 · ~384M deployed)</div>
+      <h2 id="bk-phase-b-h" class="m400-h2">Combining the Best Parts — and Why Poiesis Was Eliminated</h2>
+      <p class="m400-sec-sub">
+        No single Phase A design won everything: <code>Arm 2</code> led loss and causal control; <code>Arm 1</code>
+        led speed, long-context extrapolation, and low sycophancy; <code>Arm 6</code> led memory circuits; and
+        <code>Arms 4/5</code> proved multi-scale forgetting helps. Phase B combines those winners into one shared
+        backbone so the final test isolates one question: <strong>which depth-routing design carries the full model?</strong>
+      </p>
+    </div>
+
+    <div class="m400-bk-upgrade-grid">
+      {OPTION_A_UPGRADES.map((up) => (
+        <article class="m400-bk-upgrade-card">
+          <div class="m400-bk-upgrade-top">
+            <span class="m400-bk-num">Backbone · {up.number}</span>
+            <code class="m400-code">{up.spec}</code>
+          </div>
+          <h3 class="m400-bk-card-title">{up.title}</h3>
+          <p class="m400-bk-card-body">
+            {splitInlineCode(up.whyFromPhaseA).map((seg) =>
+              seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+            )}
+          </p>
+        </article>
+      ))}
+    </div>
+
+    <div class="m400-bk-subhead">
+      <h3>Phase B Finalists at the 1.50B Halfway Gate</h3>
+      <p>
+        All three Phase B designs beat every Phase A design on 2K recall, hit <code>1.000</code> braking, and scored
+        <code>100%</code> zero-shot 4K recall at depth <code>3500</code>. Running the full head-to-head and behaviour
+        battery (<a class="m400-inline-link" href="/leaderboard/evals/cal-restoring-force">CAL</a>,{' '}
+        <a class="m400-inline-link" href="/leaderboard/evals/rowland-ray">R.A.Y.</a>, and{' '}
+        <a class="m400-inline-link" href="/leaderboard/evals/saap-dual-core">SAAP</a>) revealed a sharp divide:
+        stabilised multi-stream routing (<code>mHC</code>) is essential. Without it, <code>Poiesis</code> buckled
+        under pressure — leaving our budget strictly for <code>Logos</code> or <code>Synthesis</code>.
+      </p>
+    </div>
+
+    <div class="m400-bk-finalist-grid">
+      {PHASE_B_FINALISTS.map((arm) => (
+        <article class={`m400-bk-finalist is-${arm.accent}`}>
+          <div class="m400-family-card-top">
+            <span class="m400-family-badge">{arm.name}</span>
+            <span class={`m400-bk-status is-${arm.accent}`}>{arm.statusBadge}</span>
+          </div>
+          <div class="m400-bk-runtag">{arm.runTag}</div>
+          <p class="m400-bk-spec-line"><strong>Routing:</strong> {arm.routing}</p>
+          <p class="m400-bk-spec-line"><strong>Pacing:</strong> {arm.lrAndSpeed}</p>
+          <div class="m400-bk-record">{arm.undercardRecord}</div>
+          <div class="m400-bk-cols">
+            <div>
+              <div class="m400-detail-lbl">Where it excels (1.50B)</div>
+              <ul class="m400-bk-list">
+                {arm.keyWins.map((w) => (
+                  <li>
+                    {splitInlineCode(w).map((seg) =>
+                      seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <div class="m400-detail-lbl">Watchouts / Limitations</div>
+              <ul class="m400-bk-list is-warn">
+                {arm.keyWatchouts.map((w) => (
+                  <li>
+                    {splitInlineCode(w).map((seg) =>
+                      seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <p class="m400-bk-verdict">{arm.verdictNote}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- PART 3: 4 AXES x 4 PILLARS GOVERNANCE MATRIX -->
+  <section id="bk-axes-pillars" class="m400-section" aria-labelledby="bk-axes-h">
+    <div class="m400-sec-head">
+      <div class="m400-kicker">Part III · Training Ontology — What Pretraining Must Build vs. What Post-Training Sharpens</div>
+      <h2 id="bk-axes-h" class="m400-h2">The 4 Capability Axes × 4 Training Pillars Matrix</h2>
+      <p class="m400-sec-sub">
+        Choosing a design purely on raw loss or early English fluency is a common trap. Some traits are locked into
+        pretraining geometry and cannot be patched later; others belong naturally in post-training; and a third group
+        actively <strong>backfires</strong> if forced with heavy instruction tuning or reference-free SimPO (now
+        permanently retired). This matrix governs both the final choice and every training stage after it.
+      </p>
+    </div>
+
+    <div class="m400-table-scroll" role="region" aria-label="4 Axes by 4 Training Pillars matrix" tabindex="0">
+      <table class="m400-table m400-bk-matrix">
+        <thead>
+          <tr>
+            <th>Capability Axis</th>
+            <th>1. Pretraining-Locked<br /><span class="m400-th-sub">Must come from design &amp; base</span></th>
+            <th>2. Seeded → Amplified<br /><span class="m400-th-sub">Base seed, post-train boost</span></th>
+            <th>3. Post-Training-Native<br /><span class="m400-th-sub">Leave Stage 1 pure; build in S3</span></th>
+            <th>4. Post-Training Backfire Zone<br /><span class="m400-th-sub">Hard anti-regression guards</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {FOUR_AXES_MATRIX.map((row) => (
+            <tr>
+              <td class={`m400-bk-axis-col is-${row.accent}`}>
+                <div class="m400-bk-axis-name">{row.axis}</div>
+                <div class="m400-bk-axis-sub">{row.subtitle}</div>
+              </td>
+              <td>
+                {splitInlineCode(row.pretrainingLocked).map((seg) =>
+                  seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                )}
+              </td>
+              <td>
+                {splitInlineCode(row.seededThenAmplified).map((seg) =>
+                  seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                )}
+              </td>
+              <td>
+                {splitInlineCode(row.postTrainingNative).map((seg) =>
+                  seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                )}
+              </td>
+              <td class="m400-bk-backfire">
+                {splitInlineCode(row.backfireZoneGuard).map((seg) =>
+                  seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- PART 4: CHOOSING BETWEEN LOGOS AND SYNTHESIS + ADAPTIVE FLAGSHIP PATH -->
+  <section id="bk-logos-vs-synthesis" class="m400-section" aria-labelledby="bk-final-h">
+    <div class="m400-sec-head">
+      <div class="m400-kicker">Part IV · Cooled 3.00B (step-5722) Selection Gate &amp; Adaptive Flagship Pipeline</div>
+      <h2 id="bk-final-h" class="m400-h2">How These Axes &amp; Pillars Decide <code>Logos</code> vs. <code>Synthesis</code></h2>
+      <p class="m400-sec-sub">
+        Because tool syntax, JSON schemas, and concise house style can be trained cleanly in Stage 3 — while character
+        stability, counterfactual reasoning, latent rank, and sycophancy geometry cannot — our cooled <code>3.00B</code>
+        gate weights pretraining-locked pillars first. If <code>Synthesis</code> closes <code>Logos</code>’s lead on
+        character stability after cooldown, its combined routers win; if <code>Logos</code> keeps that lead,{' '}
+        <code>Logos</code> becomes the final Ostrom architecture.
+      </p>
+    </div>
+
+    <div class="m400-table-scroll" role="region" aria-label="Logos vs Synthesis selection rubric" tabindex="0">
+      <table class="m400-table">
+        <thead>
+          <tr>
+            <th>Decision Pillar</th>
+            <th>1.50B Snapshot · Logos</th>
+            <th>1.50B Snapshot · Synthesis</th>
+            <th>Why This Decides at Cooled 3.00B</th>
+          </tr>
+        </thead>
+        <tbody>
+          {LOGOS_VS_SYNTHESIS_RUBRIC.map((item) => (
+            <tr>
+              <td class="m400-arm-col">
+                <div class="m400-arm-name">{item.pillar}</div>
+                <div class="m400-bk-regime">{item.regimeTag}</div>
+                <div class="m400-bk-arch">{item.metrics}</div>
+              </td>
+              <td class="mono">{item.logos1p5b}</td>
+              <td class="mono">{item.synthesis1p5b}</td>
+              <td>{item.whyItDecides}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="m400-bk-subhead">
+      <h3>What Happens Immediately After the Winner Is Chosen (<code>&lt; US$500</code> Adaptive Path)</h3>
+      <p>
+        We are not married to a blind token count. The winning design resumes from its protected <code>2.55B</code>
+        plateau (<code>step-4864</code>) in modular <code>5.0B</code>-token commercial-clean stages, scored locally
+        after every leg so we can tune the mix live and move into <code>8K</code> distillation once diminishing returns
+        appear.
+      </p>
+    </div>
+
+    <div class="m400-bk-stages-grid">
+      {ADAPTIVE_FLAGSHIP_STAGES.map((st) => (
+        <article class="m400-bk-stage-card">
+          <div class="m400-bk-stage-top">{st.stage}</div>
+          <div class="m400-bk-stage-scope">{st.scope}</div>
+          <p class="m400-bk-card-body">
+            {splitInlineCode(st.focus).map((seg) =>
+              seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+            )}
+          </p>
+          <div class="m400-bk-stage-guard">
+            <strong>Guardrail:</strong>{' '}
+            {splitInlineCode(st.guardrail).map((seg) =>
+              seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</div>

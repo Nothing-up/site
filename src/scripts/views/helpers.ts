@@ -66,16 +66,13 @@ export const cardBadge = (verdicts: Record<string, CardVerdict | unknown> | null
   const tip = `played by ${v.chainers_lit} of the models that chain two facts; dark in ${v.non_chainers_dark} that don't`;
   if (v.valid === false) return `<span class="vbadge warn" title="${esc(tip)}: the reading is not trusted yet">not trusted</span>`;
   if (v.marker) return `<span class="vbadge marker" title="${esc(tip)}: only the chainers play it">marker</span>`;
-  if (v.necessary) return `<span class="vbadge need" title="${esc(tip)}: every chainer plays it, so a ship must draw it">necessary card</span>`;
+  if (v.necessary) return `<span class="vbadge need" title="${esc(tip)}: every chainer plays it, so a Mind must draw it">necessary card</span>`;
   return `<span class="vbadge" title="${esc(tip)}">neither necessary nor a marker</span>`;
 };
 
-// The art (thorp/dash/art/): one image per size of ship and one per playing card; an image that isn't there removes itself.
-export const ART_CARDS = new Set(['previous_word', 'nevermore', 'mover', 'comparator', 'bridge']);
-// The art is regenerated in place, and a browser will happily serve the plate it already has: the version
-// takes the query string so a regeneration is seen on the next load. Bump it when the art is regenerated
-// (python -m thorp.dash.art.generate_art), and every plate is fetched again once.
-export const ART_V = '2026-12-14-risso';
+// The Risso × 2036 Commons art version query string busts browser/CDN caches whenever plates regenerate.
+export const ART_CARDS = new Set<string>();
+export const ART_V = '2026-12-31-risso-2036';
 export const artSrc = (key: string): string => `/art/${encodeURIComponent(key)}.webp?v=${ART_V}`;
 export const artImg = (key: string | null | undefined, cls = 'cardart'): string =>
   key ? `<img class="${cls}" src="${artSrc(key)}" alt="" loading="lazy" decoding="async" width="1024" height="576" onerror="this.remove()">` : '';

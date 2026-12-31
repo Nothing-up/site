@@ -104,7 +104,7 @@ function Competitor({ model }: { model?: string } = {}) {
             </h2>
             <p className="note">
               The weights are available; the four chaining tests have not been run on it. See current scores on the{' '}
-              <a href="/models/hargrave?tab=leaderboard#sub-1b">Fleet Leaderboard</a> or{' '}
+              <a href="/models/ostrom?tab=leaderboard#sub-1b">Fleet Leaderboard</a> or{' '}
               <a href="/leaderboard/cloud">Cloud Leaderboard</a>, and its model card at{' '}
               <a href={card} target="_blank" rel="noreferrer">
                 {card}

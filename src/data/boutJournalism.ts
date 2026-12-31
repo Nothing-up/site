@@ -269,7 +269,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       'Yet on ~$132 of direct rented RTX 5090 training (~$230 all-in R&D), Ned Kelly took the three remaining Queensberry rounds decisively — When2Call (`48.3%` vs `29.9%`), #1 LiveMCPBench (`36.8%` vs `20.0%`), and #1 JSONSchemaBench (`66.7%` vs `55.0%`) — earning an audited `3W–0T–2L` main-event victory.',
     ],
     whatComesNext:
-      'Ned Kelly (64.8 MB WebGPU Q4) sits at an audited `9W–0L–0D` across all 9 Queensberry MCP bouts, with `80.0%` RULER 8K SHA-256 verified. Liquid AI’s `65.7%` BFCL, `25.6%` BFCL v4, and `68.2%` IFEval marks remain prime targets for Hargrave.',
+      'Ned Kelly (64.8 MB WebGPU Q4) sits at an audited `9W–0L–0D` across all 9 Queensberry MCP bouts, with `80.0%` RULER 8K SHA-256 verified. Liquid AI’s `65.7%` BFCL, `25.6%` BFCL v4, and `68.2%` IFEval marks remain prime targets for Ostrom.',
   },
 
   /* =========================================================================
@@ -459,7 +459,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       'Yet real edge agents have to emit valid function calls, obey Draft-07 JSON schemas, navigate live MCP menus, know when not to fire a tool, and refuse harmful traps. On that scorecard, Ned Kelly swept both Menlo Park weights `5W–0T–0L` and matched the 360M’s `80.0%` RULER 8K mark.',
     ],
     whatComesNext:
-      'Ned Kelly completes the `5W–0T–0L` shutout against both MobileLLM-R1 weights while matching `80.0%` RULER 8K. Meta’s `90.0%` RULER 4K and `14.0%` MATH-500 remain clear targets for Hargrave.',
+      'Ned Kelly completes the `5W–0T–0L` shutout against both MobileLLM-R1 weights while matching `80.0%` RULER 8K. Meta’s `90.0%` RULER 4K and `14.0%` MATH-500 remain clear targets for Ostrom.',
   },
 
   /* =========================================================================
@@ -475,7 +475,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
     byline: 'Ringside Desk · Nothing Up',
     readMinutes: 8,
     openingLead: [
-      'This is the flagship fight report on our entire harbour card — audited down to the last token, EOS stop ID, and sample count so that neither Google DeepMind nor the toughest open-source sceptic could dispute a single decimal. Stepping off its brass galleon stood Google’s Gemma-3-270M family: 270 million parameters (2.6× Ned Kelly’s mass), trained on roughly 6 trillion tokens across Google TPU pods (~92× Ned’s 65.1B diet).',
+      'This is the flagship fight report on our entire harbour card — audited down to the last token, EOS stop ID, and sample count so that neither Google DeepMind nor the toughest open-source sceptic could dispute a single decimal. Entering the 2036 proving ring stood Google’s Gemma-3-270M family: 270 million parameters (2.6× Ned Kelly’s mass), trained on roughly 6 trillion tokens across Google TPU pods (~92× Ned’s 65.1B diet).',
       'To keep the scoring impeccable for BOTH corners, we built a dedicated zero-`eval` recursive-descent parser for FunctionGemma’s native `<start_function_call>call:name{k:<escape>v<escape>}<end_function_call>` syntax, preserved all three of Gemma’s generation EOS tokens (`[1, 50, 106]`), prevented double-BOS corruption in multiple-choice log-likelihood scoring, and ran all matched sample sizes across every Gemma-3-270M sibling (`@tool-calling`, `@instruct`, and `@base`).',
       'Google fought at full native strength and claimed both BFCL rounds (`49.0%` vs `26.0%` single-turn; `16.9%` vs `11.1%` BFCL v4). Yet Ned Kelly took an audited `3W–0T–2L` victory by winning When2Call (`48.3%` vs `43.4%`), LiveMCPBench (`36.8%` vs `25.3%`), and dropping a colossal +53.3-point Round 5 bomb on JSONSchemaBench (`66.7%` vs `13.3%`). Against `Gemma-3-270M-Instruct`, Ned sweeps `5–0`.',
     ],
@@ -649,7 +649,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       'Even at full strength, Ned Kelly earned an audited `3W–0T–2L` victory — winning When2Call (`+4.8`), LiveMCPBench (`+11.6`), and JSONSchemaBench (`+53.3`) while honestly conceding BFCL (`26.0%` vs `49.0%`), BFCL v4 (`11.1%` vs `16.9%`), and Google’s `55.6%` AA Safety Index. Both corners walk out of this ring with heads held high.',
     ],
     whatComesNext:
-      'Ned Kelly (64.8 MB WebGPU Q4) stands `3W–0T–2L` vs FunctionGemma and `5–0` vs `@instruct` and `@base`, with `80.0%` RULER 8K SHA-256 verified. Hargrave targets Google’s `49.0%` BFCL, `16.9%` BFCL v4, and `55.6%` AA Safety Index marks next.',
+      'Ned Kelly (64.8 MB WebGPU Q4) stands `3W–0T–2L` vs FunctionGemma and `5–0` vs `@instruct` and `@base`, with `80.0%` RULER 8K SHA-256 verified. Ostrom targets Google’s `49.0%` BFCL, `16.9%` BFCL v4, and `55.6%` AA Safety Index marks next.',
   },
 
   /* =========================================================================
@@ -839,7 +839,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       'For an offline MCP browser agent that has to juggle 8K tool menus, strict JSON schemas, and safe tool restraint, Bout #4 wasn’t even close: Ned Kelly swept all five Queensberry rounds `5W–0T–0L` (`+43.3` JSONSchemaBench, `+18.9` LiveMCPBench) and holds audited `80.0%` RULER 8K against Alibaba’s `0.0%`.',
     ],
     whatComesNext:
-      'Ned Kelly closes Bout #4 with a `5W–0T–0L` shutout (`36.8%` vs `17.9%` LiveMCPBench, `66.7%` vs `23.3%` JSONSchemaBench) and audited `80.0%` RULER 8K. MNN-Pocket’s `69.1%` IFEval and `38.0%` MATH-500 remain benchmarks for Hargrave.',
+      'Ned Kelly closes Bout #4 with a `5W–0T–0L` shutout (`36.8%` vs `17.9%` LiveMCPBench, `66.7%` vs `23.3%` JSONSchemaBench) and audited `80.0%` RULER 8K. MNN-Pocket’s `69.1%` IFEval and `38.0%` MATH-500 remain benchmarks for Ostrom.',
   },
 
   /* =========================================================================
@@ -1035,7 +1035,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       'And look how clean the scorecard is: Falcon-Tool wins Rounds 2 and 3 honestly (`33.0%` vs `26.0%`, `14.4%` vs `11.1%`), while Ned takes Round 1 (`48.3%` vs `45.4%`), Round 4 (`36.8%` vs `27.4%`), and doubles Round 5 (`66.7%` vs `33.3%`) for an audited `3W–0T–2L` decision. Two brilliant small hybrids, zero asterisks.',
     ],
     whatComesNext:
-      'Ned Kelly locks in an audited `3W–0T–2L` win over Falcon-H1-Tiny-90M@tool-calling (`48.3%` vs `45.4%` W2C, `26.0%` vs `33.0%` BFCL, `11.1%` vs `14.4%` BFCL v4, `36.8%` vs `27.4%` LiveMCPBench, `66.7%` vs `33.3%` JSONSchemaBench). Falcon’s `90.0% / 86.7%` RULER 4K/8K and `25.0%` MMLU-Pro remain targets for Hargrave.',
+      'Ned Kelly locks in an audited `3W–0T–2L` win over Falcon-H1-Tiny-90M@tool-calling (`48.3%` vs `45.4%` W2C, `26.0%` vs `33.0%` BFCL, `11.1%` vs `14.4%` BFCL v4, `36.8%` vs `27.4%` LiveMCPBench, `66.7%` vs `33.3%` JSONSchemaBench). Falcon’s `90.0% / 86.7%` RULER 4K/8K and `25.0%` MMLU-Pro remain targets for Ostrom.',
   },
 
   /* =========================================================================
@@ -1225,7 +1225,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       'Yet Bout #6 shows how fast open small-model craft has leapt forward in a single generation. By combining HuggingFaceTB’s own open datasets with a 4:1 Gated DeltaNet hybrid and deterministic MCP post-training, Ned Kelly swept Queensberry Rules `5W–0T–0L` while openly saluting its Parisian mentor.',
     ],
     whatComesNext:
-      'Ned Kelly completes the `5W–0T–0L` shutout over SmolLM2-135M with `36.8%` LiveMCPBench, `66.7%` JSONSchemaBench, and `80.0%` RULER 8K. Hargrave borrows straight from HuggingFaceTB’s next chapter — dual-mode `think` / `no_think` and 0–5 FineMath quality classifiers.',
+      'Ned Kelly completes the `5W–0T–0L` shutout over SmolLM2-135M with `36.8%` LiveMCPBench, `66.7%` JSONSchemaBench, and `80.0%` RULER 8K. Ostrom borrows straight from HuggingFaceTB’s next chapter — dual-mode `think` / `no_think` and 0–5 FineMath quality classifiers.',
   },
 
   /* =========================================================================
@@ -1387,8 +1387,8 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
     midPlate: {
       src: '/bouts/bout-sovereign-fleet.webp',
       alt: 'Dawn over a southern harbour slipway building larger sovereign vessels as a compact 100M sloop glides past',
-      caption: 'The Next Slipway · Ned Kelly swept the Queensberry ledger 9W–0L–0D (`3W–0T–2L` vs IBM, #1 JSONSchemaBench at 66.7%). Hargrave targets Granite’s BFCL (`77.3%`), BFCL v4 (`30.6%`), and undercard marks at equal weight.',
-      plateTag: 'Plate V · Hargrave Slipway',
+      caption: 'The Next Slipway · Ned Kelly swept the Queensberry ledger 9W–0L–0D (`3W–0T–2L` vs IBM, #1 JSONSchemaBench at 66.7%). Ostrom targets Granite’s BFCL (`77.3%`), BFCL v4 (`30.6%`), and undercard marks at equal weight.',
+      plateTag: 'Plate V · Ostrom Slipway',
     },
     undercardIntro:
       'Outside the five Queensberry MCP rounds, IBM Granite-4.0-350M dominates the 37-test undercard 30–6–1 — proving why it remains the most complete sub-400M model on the board even after Ned’s Queensberry upset.',
@@ -1413,10 +1413,10 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
     verdictHeadline: 'The Verdict: A 3–2 Queensberry Upset — and Clear Respect for Granite’s Belt',
     verdictParagraphs: [
       'Never confuse a `3–2` Queensberry upset with claiming a 103.1M model equals a 350M enterprise giant across every benchmark. IBM Granite-4.0-350M-Instruct obliterates Ned Kelly on single-turn BFCL (`77.3%` vs `26.0%`), multi-turn BFCL v4 (`30.6%` vs `11.1%`), and the 37-test undercard (`30–6–1`).',
-      'What makes Bout #7 unforgettable is what ~$132 of direct rented RTX 5090 training (~$230 all-in R&D) achieved: an audited `3W–0T–2L` Queensberry upset, a `9W–0L–0D` card, and #1 JSONSchemaBench (`66.7%` vs `65.0%`) straight out of Yorktown Heights. Next stop: Hargrave at equal weight.',
+      'What makes Bout #7 unforgettable is what ~$132 of direct rented RTX 5090 training (~$230 all-in R&D) achieved: an audited `3W–0T–2L` Queensberry upset, a `9W–0L–0D` card, and #1 JSONSchemaBench (`66.7%` vs `65.0%`) straight out of Yorktown Heights. Next stop: Ostrom at equal weight.',
     ],
     whatComesNext:
-      'Ned Kelly completes the `9W–0L–0D` Queensberry sweep (`3W–0T–2L` vs IBM, `#1` JSONSchemaBench `66.7%` vs `65.0%`, `#1` LiveMCPBench `36.8%` vs `26.3%`). Nothing Up’s next ship — Hargrave — targets Granite’s `77.3%` BFCL, `30.6%` BFCL v4, and undercard marks at equal weight.',
+      'Ned Kelly completes the `9W–0L–0D` Queensberry sweep (`3W–0T–2L` vs IBM, `#1` JSONSchemaBench `66.7%` vs `65.0%`, `#1` LiveMCPBench `36.8%` vs `26.3%`). Nothing Up’s next ship — Ostrom — targets Granite’s `77.3%` BFCL, `30.6%` BFCL v4, and undercard marks at equal weight.',
   },
 
   /* =========================================================================
@@ -1606,7 +1606,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       'Yet Bout #8 also reveals the exact trade-offs between compressing a big general model and forging a purpose-built 100M hybrid: Ned Kelly held its nerve down 2–1 to steal `#1` LiveMCPBench (`36.8%` vs `28.4%`) and blast JSONSchemaBench (`66.7%` vs `30.0%`) for an audited `3W–0T–2L` win.',
     ],
     whatComesNext:
-      'Ned Kelly holds an audited `3W–0T–2L` win — taking When2Call (`48.3%` vs `46.2%`), `#1` LiveMCPBench (`36.8%` vs `28.4%`), and `#1` JSONSchemaBench (`66.7%` vs `30.0%`), while conceding BFCL (`26.0%` vs `33.7%`) and BFCL v4 (`11.1%` vs `22.8%`). LittleLamb’s `48.0%` MATH-500 remains the maths target for Hargrave.',
+      'Ned Kelly holds an audited `3W–0T–2L` win — taking When2Call (`48.3%` vs `46.2%`), `#1` LiveMCPBench (`36.8%` vs `28.4%`), and `#1` JSONSchemaBench (`66.7%` vs `30.0%`), while conceding BFCL (`26.0%` vs `33.7%`) and BFCL v4 (`11.1%` vs `22.8%`). LittleLamb’s `48.0%` MATH-500 remains the maths target for Ostrom.',
   },
 
   /* =========================================================================
@@ -1796,7 +1796,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       'What Bout #9 genuinely celebrates is shared open science. AllenAI’s Olmicro-275M proves Gated DeltaNet hybrids at 275M absorb staggering world knowledge (`92.4%` SciQ, `81.2%` BLiMP, `21.1%` zero-shot LiveMCPBench), while Ned Kelly proves how far 8K annealing, SFT, DPO, RLVR, and WiSE-FT push a 103.1M hull. The day Seattle releases Olmicro-275M-Instruct, the harbour ring is open.',
     ],
     whatComesNext:
-      'Ned Kelly closes the `9W–0L–0D` Queensberry sweep with a `5W–0T–0L` shutout over raw base Olmicro-275M (`36.8%` vs `21.1%` LiveMCPBench, `66.7%` vs `0.0%` JSONSchemaBench, `80.0%` vs `0.0%` RULER 8K). Hargrave draws on Ai2’s DataDecide + Olmix data-mixing science to chase Olmicro’s `92.4%` SciQ and `81.2%` BLiMP literacy marks.',
+      'Ned Kelly closes the `9W–0L–0D` Queensberry sweep with a `5W–0T–0L` shutout over raw base Olmicro-275M (`36.8%` vs `21.1%` LiveMCPBench, `66.7%` vs `0.0%` JSONSchemaBench, `80.0%` vs `0.0%` RULER 8K). Ostrom draws on Ai2’s DataDecide + Olmix data-mixing science to chase Olmicro’s `92.4%` SciQ and `81.2%` BLiMP literacy marks.',
   },
 };
 

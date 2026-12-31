@@ -33,7 +33,7 @@ export interface TabItem {
 export const MAIN_TABS: MainTab[] = [
   {
     key: 'models', label: 'Models', href: '/models',
-    title: 'Ned Kelly, Hargrave, leaderboards, checkpoints, and evaluations',
+    title: 'Ned Kelly, Ostrom, leaderboards, checkpoints, and evaluations',
     match: ['/models', '/factory/models', '/leaderboard'],
   },
   {
@@ -43,7 +43,7 @@ export const MAIN_TABS: MainTab[] = [
   },
   {
     key: 'giants', label: 'Giants', href: '/giants',
-    title: 'the researchers, papers, datasets, and open-source tools behind Ned Kelly and Hargrave',
+    title: 'the researchers, papers, datasets, and open-source tools behind Ned Kelly and Ostrom',
     match: ['/giants'],
   },
   {

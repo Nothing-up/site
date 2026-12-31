@@ -68,7 +68,7 @@ function Marketplace() {
         <h1>Australian Compute Market</h1>
         <p className="mk-lead">
           Sovereign capacity, clean-grid efficiency, and our plan to grow from small open models like{' '}
-          <a href="/models/ned-kelly">Ned Kelly</a> and <a href="/models/hargrave">Hargrave</a> (built in our{' '}
+          <a href="/models/ned-kelly">Ned Kelly</a> and <a href="/models/ostrom">Ostrom</a> (built in our{' '}
           <a href="/factory">100M–7B Factory</a>) to 5+ Australian 30B open models.
         </p>
 

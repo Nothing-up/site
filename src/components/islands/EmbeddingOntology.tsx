@@ -5,7 +5,7 @@
 // candidates and their numbers are the 12 November research (reports/Embedding models for Nothing Up.md),
 // written here by hand: a reading, not a measurement, until the Gutenberg pair test has run.
 
-import { artSrc } from '@/scripts/views/helpers';
+import { InstrumentPlate } from '@/components/InstrumentPlate';
 import { cardCls, pillCls } from '@/lib/ui';
 
 type Lane = 'mac' | 'vast' | 'hosted' | 'ship';
@@ -279,7 +279,13 @@ function CategoryCard({ n }: { n: Node }) {
   const kids = n.children?.length ? `${n.children.length} kinds · ` : '';
   return (
     <a className={cardCls(true, 'card labcard embcat')} href={`#emb-${n.key}`}>
-      <img className="cardart ship" src={artSrc(`emb-${n.key}`)} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} />
+      <InstrumentPlate
+        className="cardart"
+        variant="embedding"
+        seed={n.key}
+        kicker="VECTOR · SPACE"
+        title={n.name}
+      />
       <div className="labhead">
         <span className="labname">{n.name}</span>
         <span className="s">{kids}{count(n)}</span>

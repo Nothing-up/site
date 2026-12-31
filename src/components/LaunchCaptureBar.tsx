@@ -65,10 +65,10 @@ export default function LaunchCaptureBar({ compact = false, source = 'site' }: L
       setEmail('');
       setMessage(
         payload.already_subscribed
-          ? 'You’re already on the list — we’ll send one plain email when Hargrave ships or a new benchmark duel lands.'
+          ? 'You’re already on the list — we’ll send one plain email when Ostrom ships or a new benchmark duel lands.'
           : payload.confirm_sent
             ? 'Subscribed — check your inbox for a confirmation from nothingup.org.'
-            : 'You’re on the list — one plain email when Hargrave ships or a new benchmark duel lands.',
+            : 'You’re on the list — one plain email when Ostrom ships or a new benchmark duel lands.',
       );
     } catch (err) {
       setStatus('error');
@@ -89,8 +89,8 @@ export default function LaunchCaptureBar({ compact = false, source = 'site' }: L
         </div>
         <p className="lcb-lead">
           {compact
-            ? 'One plain email when Hargrave ships or a new benchmark duel lands. Nothing else.'
-            : 'One plain email when Hargrave ships, a new model passport is published, or a new benchmark duel lands. Nothing else.'}
+            ? 'One plain email when Ostrom ships or a new benchmark duel lands. Nothing else.'
+            : 'One plain email when Ostrom ships, a new model passport is published, or a new benchmark duel lands. Nothing else.'}
         </p>
         <form className="lcb-form" onSubmit={onSubmit} noValidate>
           <input

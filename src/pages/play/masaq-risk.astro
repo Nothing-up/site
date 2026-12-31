@@ -6,7 +6,7 @@ import { GAMES, gameById } from '@nothingup/games/registry';
 import '@/styles/tool-cards.css';
 
 const game = gameById('masaq-risk')!;
-const others = GAMES.filter((g) => g.id !== 'masaq-risk');
+const others = GAMES.filter((g) => g.id !== 'masaq-risk' && g.id !== 'drake');
 ---
 
 <Layout

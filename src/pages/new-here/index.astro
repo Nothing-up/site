@@ -157,13 +157,13 @@ import { btnCls } from '../../lib/ui';
           <article class="nhproof">
             <h3>The deeper story</h3>
             <p>
-              Explore our press pack, read the full essays on truth and provenance, or see
-              how Iain M. Banks&apos; Culture shaped our design and moral compass.
+              Explore our press pack, read the full book on truth and provenance, or explore
+              Our Compass — four books &amp; the 2036 world we are building.
             </p>
             <div class="nhprooflinks">
               <a href="/press">Press pack →</a>
               <a href="/book">The book →</a>
-              <a href="/new-here/culture">The Culture →</a>
+              <a href="/new-here/compass">Our Compass →</a>
             </div>
           </article>
         </div>
@@ -178,7 +178,7 @@ import { btnCls } from '../../lib/ui';
       const [head, sub] = h.split('/');
       if (head === 'charter' || head === 'the-charter') location.replace('/purpose#charter');
       else if (head === 'the-book') location.replace('/book');
-      else if (head === 'the-culture') location.replace('/new-here/culture');
+      else if (head === 'the-culture' || head === 'compass') location.replace('/new-here/compass');
       else if (head === 'nature' || head === 'the-nature') location.replace('/new-here/training/nature');
       else if (head === 'training' || head === 'the-training-course') location.replace('/new-here/training' + (sub ? '/' + sub : ''));
     };

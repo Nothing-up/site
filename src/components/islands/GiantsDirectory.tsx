@@ -1,7 +1,6 @@
 // Interactive cross-model "Shoulders of Giants" directory (/giants).
-// Unifies all 14 deep-dive Giant profiles across Ned Kelly 100M and Hargrave 333M plus
-// the 32 open-source credits ledger, with hydration-safe URL-synced filters, sorting, search,
-// and an inline spotlight reader (including 7-arm pre-registered hypotheses & integrity notes).
+// Lists all 14 deep-dive Giant profiles (each linking to its dedicated /giants/<id> page) plus
+// the 32 open-source credits ledger, with hydration-safe URL-synced filters, sorting, and search.
 
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import {
@@ -35,15 +34,21 @@ function stripMarkdown(text: string): string {
     .replace(/[`*]/g, '');
 }
 
-function parseUrlParams(): { model: GiantModelFilter; giant: string | null; view: GiantsView } {
-  if (typeof window === 'undefined') return { model: 'all', giant: null, view: 'profiles' };
+function parseUrlParams(): { model: GiantModelFilter; view: GiantsView; creditsQuery: string; legacyGiant: string | null } {
+  if (typeof window === 'undefined') return { model: 'all', view: 'profiles', creditsQuery: '', legacyGiant: null };
   const params = new URLSearchParams(window.location.search);
   const rawModel = params.get('model');
-  const model: GiantModelFilter = rawModel === 'hargrave' || rawModel === 'ned-kelly' ? rawModel : 'all';
+  const model: GiantModelFilter =
+    rawModel === 'ostrom' || rawModel === 'hargrave'
+      ? 'ostrom'
+      : rawModel === 'ned-kelly'
+        ? 'ned-kelly'
+        : 'all';
   const rawGiant = params.get('giant');
-  const giant = rawGiant && ALL_GIANTS.some((g) => g.id === rawGiant) ? rawGiant : null;
-  const view: GiantsView = params.get('view') === 'credits' && !giant ? 'credits' : 'profiles';
-  return { model, giant, view };
+  const legacyGiant = rawGiant && ALL_GIANTS.some((g) => g.id === rawGiant) ? rawGiant : null;
+  const view: GiantsView = params.get('view') === 'credits' ? 'credits' : 'profiles';
+  const creditsQuery = view === 'credits' ? (params.get('q') ?? '') : '';
+  return { model, view, creditsQuery, legacyGiant };
 }
 
 function GiantsDirectoryInner() {
@@ -53,47 +58,59 @@ function GiantsDirectoryInner() {
   const [discipline, setDiscipline] = useState<'all' | GiantDiscipline>('all');
   const [sort, setSort] = useState<GiantSortKey>('model-track');
   const [query, setQuery] = useState('');
-  const [activeId, setActiveId] = useState<string | null>(null);
   const [ossCategory, setOssCategory] = useState<'all' | GiantCategory>('all');
   const [ossQuery, setOssQuery] = useState('');
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
     const initial = parseUrlParams();
+    if (initial.legacyGiant && typeof window !== 'undefined') {
+      window.location.replace(`/giants/${encodeURIComponent(initial.legacyGiant)}`);
+      return;
+    }
     setModelFilter(initial.model);
-    setActiveId(initial.giant);
     setView(initial.view);
+    if (initial.creditsQuery) setOssQuery(initial.creditsQuery);
     setHydrated(true);
   }, []);
 
   useEffect(() => {
     if (typeof window === 'undefined' || !hydrated) return;
     const url = new URL(window.location.href);
-    if (modelFilter === 'all') url.searchParams.delete('model');
-    else url.searchParams.set('model', modelFilter);
-    if (activeId) url.searchParams.set('giant', activeId);
-    else url.searchParams.delete('giant');
-    if (view === 'credits' && !activeId) url.searchParams.set('view', 'credits');
-    else url.searchParams.delete('view');
+    url.searchParams.delete('giant');
+    if (view === 'credits') {
+      url.searchParams.delete('model');
+      url.searchParams.set('view', 'credits');
+      if (ossQuery.trim()) url.searchParams.set('q', ossQuery.trim());
+      else url.searchParams.delete('q');
+    } else {
+      url.searchParams.delete('view');
+      url.searchParams.delete('q');
+      if (modelFilter === 'all') url.searchParams.delete('model');
+      else url.searchParams.set('model', modelFilter);
+    }
     if (url.href !== window.location.href) {
       window.history.replaceState(null, '', url.toString());
+      window.dispatchEvent(new Event('thorp:navigate'));
     }
-  }, [hydrated, modelFilter, activeId, view]);
+  }, [hydrated, modelFilter, view, ossQuery]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const syncFromUrl = () => {
       const next = parseUrlParams();
+      if (next.legacyGiant) {
+        window.location.replace(`/giants/${encodeURIComponent(next.legacyGiant)}`);
+        return;
+      }
       setModelFilter(next.model);
-      setActiveId(next.giant);
       setView(next.view);
+      if (next.view === 'credits') setOssQuery(next.creditsQuery);
     };
     window.addEventListener('popstate', syncFromUrl);
-    window.addEventListener('thorp:navigate', syncFromUrl);
     document.addEventListener('astro:page-load', syncFromUrl);
     return () => {
       window.removeEventListener('popstate', syncFromUrl);
-      window.removeEventListener('thorp:navigate', syncFromUrl);
       document.removeEventListener('astro:page-load', syncFromUrl);
     };
   }, []);
@@ -101,11 +118,6 @@ function GiantsDirectoryInner() {
   const visible = useMemo(
     () => filterAndSortGiants(ALL_GIANTS, { model: modelFilter, discipline, sort, query }),
     [modelFilter, discipline, sort, query],
-  );
-
-  const activeGiant: UnifiedGiant | null = useMemo(
-    () => (activeId ? ALL_GIANTS.find((g) => g.id === activeId) ?? null : null),
-    [activeId],
   );
 
   const giantToProfilesMap = useMemo(() => {
@@ -137,7 +149,6 @@ function GiantsDirectoryInner() {
   }, [ossCategory, ossQuery]);
 
   function openCreditsView(focusQuery = '') {
-    setActiveId(null);
     setView('credits');
     setOssCategory('all');
     setOssQuery(focusQuery);
@@ -172,21 +183,18 @@ function GiantsDirectoryInner() {
         <button
           type="button"
           role="tab"
-          aria-selected={view === 'profiles' || Boolean(activeGiant)}
-          className={`gd-view-tab${view === 'profiles' || activeGiant ? ' active' : ''}`}
-          onClick={() => {
-            setView('profiles');
-            setActiveId(null);
-          }}
+          aria-selected={view === 'profiles'}
+          className={`gd-view-tab${view === 'profiles' ? ' active' : ''}`}
+          onClick={() => setView('profiles')}
         >
           <span>{GIANT_COUNTS.all} Researcher Profiles</span>
-          <span className="gd-view-meta">Deep dives &amp; hypotheses</span>
+          <span className="gd-view-meta">Deep dives &amp; animations</span>
         </button>
         <button
           type="button"
           role="tab"
-          aria-selected={view === 'credits' && !activeGiant}
-          className={`gd-view-tab${view === 'credits' && !activeGiant ? ' active' : ''}`}
+          aria-selected={view === 'credits'}
+          className={`gd-view-tab${view === 'credits' ? ' active' : ''}`}
           onClick={() => openCreditsView('')}
         >
           <span>{GIANTS.length} Open-Source Credits</span>
@@ -194,229 +202,7 @@ function GiantsDirectoryInner() {
         </button>
       </nav>
 
-      {activeGiant ? (
-        <article className="gd-spotlight" aria-labelledby="gd-spot-title">
-          <div className="gd-spot-top">
-            <button type="button" className="gd-pill" onClick={() => setActiveId(null)}>
-              ← Back to All {GIANT_COUNTS.all} Giants
-            </button>
-            <div className="gd-badges">
-              {activeGiant.models.includes('ned-kelly') && (
-                <span className="gd-badge is-ned">Ned Kelly</span>
-              )}
-              {activeGiant.models.includes('hargrave') && (
-                <span className="gd-badge is-hargrave">Hargrave</span>
-              )}
-              <span className="gd-badge is-disc">{activeGiant.disciplineLabel}</span>
-            </div>
-          </div>
-
-          <div className="gd-spot-hero">
-            <div>
-              <span className="gd-kicker">{activeGiant.kicker}</span>
-              <h2 id="gd-spot-title" className="gd-spot-name">
-                {activeGiant.name}
-              </h2>
-              <p className="gd-spot-headline">{renderRichText(activeGiant.headline)}</p>
-              <p className="gd-spot-role">{activeGiant.roleLine}</p>
-              {activeGiant.background && (
-                <p className="gd-spot-bg">{renderRichText(activeGiant.background)}</p>
-              )}
-              <p className="gd-spot-summary">{renderRichText(activeGiant.summary)}</p>
-              <div className="gd-spot-links">
-                {activeGiant.links.map((lk) =>
-                  lk.url.startsWith('/') ? (
-                    <a key={lk.url} href={lk.url} className="gd-ext-link">
-                      {renderRichText(lk.label)} →
-                    </a>
-                  ) : (
-                    <a
-                      key={lk.url}
-                      href={lk.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="gd-ext-link"
-                    >
-                      {renderRichText(lk.label)} ↗
-                    </a>
-                  ),
-                )}
-              </div>
-            </div>
-            <figure className="gd-spot-plate">
-              <img
-                src={activeGiant.plateSrc}
-                alt={activeGiant.plateAlt}
-                width={1600}
-                height={900}
-                decoding="async"
-              />
-              <figcaption>
-                <strong>{activeGiant.plateTitle}.</strong>
-                {renderRichText(activeGiant.plateCaption)}
-              </figcaption>
-            </figure>
-          </div>
-
-          <div className="gd-spot-kpis">
-            {activeGiant.stats.map((st) => (
-              <div key={st.label} className="gd-spot-kpi">
-                <div className="gd-spot-kpi-val">{st.value}</div>
-                <div className="gd-spot-kpi-lbl">{renderRichText(st.label)}</div>
-                <div className="gd-spot-kpi-sub">{renderRichText(st.detail)}</div>
-              </div>
-            ))}
-          </div>
-
-          <section className="gd-spot-sec" aria-labelledby="gd-contrib-h">
-            <h3 id="gd-contrib-h" className="gd-spot-h2">
-              Per-Model Contributions
-            </h3>
-            <div className="gd-contrib-grid">
-              {activeGiant.modelContributions.map((c) => (
-                <div key={c.model} className="gd-contrib-card">
-                  <div className="gd-badges">
-                    <span className={`gd-badge ${c.model === 'hargrave' ? 'is-hargrave' : 'is-ned'}`}>
-                      {c.modelLabel}
-                    </span>
-                    <span className="gd-badge is-disc">{renderRichText(c.trackLabel)}</span>
-                  </div>
-                  <p>{renderRichText(c.role)}</p>
-                  <div>
-                    <a className="gd-model-link" href={c.href}>
-                      Open in {c.modelLabel} →
-                    </a>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <section className="gd-spot-sec" aria-labelledby="gd-why-h">
-            <h3 id="gd-why-h" className="gd-spot-h2">
-              {activeGiant.whyItMattersTitle}
-            </h3>
-            <div className="gd-spot-essay">
-              {activeGiant.whyItMattersParagraphs.map((para, i) => (
-                <p key={i}>{renderRichText(para)}</p>
-              ))}
-            </div>
-            {activeGiant.scientificIntegrityNote && (
-              <div className="gd-integrity-box">
-                <span className="gd-integrity-lbl">Scientific Integrity &amp; Independent Audit Control</span>
-                <p>{renderRichText(activeGiant.scientificIntegrityNote)}</p>
-              </div>
-            )}
-          </section>
-
-          <section className="gd-spot-sec" aria-labelledby="gd-wiring-h">
-            <h3 id="gd-wiring-h" className="gd-spot-h2">
-              Inside Nothing Up
-            </h3>
-            <div className="gd-wiring-grid">
-              {activeGiant.wiring.map((w) => (
-                <div key={w.title} className="gd-wiring-card">
-                  <strong>{renderRichText(w.title)}</strong>
-                  <div className="gd-wiring-spec">{renderRichText(w.spec)}</div>
-                  <p>{renderRichText(w.detail)}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {activeGiant.armHypotheses && activeGiant.armHypotheses.length > 0 && (
-            <section className="gd-spot-sec" aria-labelledby="gd-hyp-h">
-              <h3 id="gd-hyp-h" className="gd-spot-h2">
-                Pre-Registered Architecture Predictions (Hargrave)
-              </h3>
-              <p className="gd-spot-sub">
-                Each candidate trains on the same budget and tokens so we can test these predictions directly against
-                live{' '}
-                <a className="fleetlb-eval-link" href="/leaderboard/evals/michels-attractors">attractor</a>,{' '}
-                <a className="fleetlb-eval-link" href="/leaderboard/evals/kombine-creativity">creativity</a>, and{' '}
-                <a className="fleetlb-eval-link" href="/leaderboard/evals/heads-v2">circuit-census</a> measurements.
-              </p>
-              <div className="gd-table-scroll" role="region" aria-label={`Architecture predictions for ${activeGiant.name}`} tabIndex={0}>
-                <table className="gd-hyp-table">
-                  <thead>
-                    <tr>
-                      <th scope="col">Candidate &amp; Design</th>
-                      <th scope="col">Mechanism</th>
-                      <th scope="col">Prediction</th>
-                      <th scope="col">Primary Measurement</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {activeGiant.armHypotheses.map((row) => (
-                      <tr key={row.arm}>
-                        <td className="gd-hyp-arm">
-                          <div className="gd-hyp-arm-tag">{row.arm}</div>
-                          <div className="gd-hyp-arch">{renderRichText(row.architecture)}</div>
-                        </td>
-                        <td>{renderRichText(row.dynamicalMechanism)}</td>
-                        <td>{renderRichText(row.attractorPrediction)}</td>
-                        <td className="gd-hyp-mono">{renderRichText(row.measuredVia)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </section>
-          )}
-
-          <section className="gd-spot-sec" aria-labelledby="gd-milestones-h">
-            <h3 id="gd-milestones-h" className="gd-spot-h2">
-              Key Papers &amp; Milestones
-            </h3>
-            <div className="gd-milestone-list">
-              {activeGiant.milestones.map((m) => (
-                <div key={m.title} className="gd-milestone">
-                  <div className="gd-milestone-top">
-                    <span>{m.tag}</span>
-                    <span>{m.year}</span>
-                  </div>
-                  <h4>
-                    <a href={m.url} target="_blank" rel="noopener noreferrer">
-                      {renderRichText(m.title)} ↗
-                    </a>
-                  </h4>
-                  <div className="gd-milestone-cite">{renderRichText(m.citation)}</div>
-                  <p>{renderRichText(m.summary)}</p>
-                  <p>
-                    <strong>Wiring:</strong> {renderRichText(m.connection)}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {activeGiant.relatedGiantIds && activeGiant.relatedGiantIds.length > 0 && (
-            <section className="gd-spot-sec" aria-labelledby="gd-rel-h">
-              <h3 id="gd-rel-h" className="gd-spot-h2">
-                Linked Open-Source Credits
-              </h3>
-              <div className="gd-related-row">
-                {GIANTS.filter((c) => activeGiant.relatedGiantIds?.includes(c.id)).map((c) => (
-                  <button
-                    key={c.id}
-                    type="button"
-                    className="gd-pill"
-                    onClick={() => openCreditsView(stripMarkdown(c.name))}
-                  >
-                    View {stripMarkdown(c.name)} in 32 Credits →
-                  </button>
-                ))}
-              </div>
-            </section>
-          )}
-
-          {activeGiant.editorialNote && (
-            <div className="gd-editorial-note">
-              <strong>Independent credit:</strong> {renderRichText(activeGiant.editorialNote)}
-            </div>
-          )}
-        </article>
-      ) : view === 'credits' ? (
+      {view === 'credits' ? (
         <section className="gd-credits-sec" aria-labelledby="gd-credits-h">
           <div className="gd-controls">
             <div className="gd-control-row">
@@ -506,18 +292,13 @@ function GiantsDirectoryInner() {
                     {linkedProfiles.length > 0 && (
                       <div className="gd-credit-jump">
                         {linkedProfiles.map((p) => (
-                          <button
+                          <a
                             key={p.id}
-                            type="button"
-                            className="gd-model-link gd-jump-btn"
-                            onClick={() => {
-                              setView('profiles');
-                              setActiveId(p.id);
-                              if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
-                            }}
+                            className="gd-model-link"
+                            href={`/giants/${p.id}`}
                           >
                             Profile: {p.name} →
-                          </button>
+                          </a>
                         ))}
                       </div>
                     )}
@@ -543,11 +324,11 @@ function GiantsDirectoryInner() {
                 </button>
                 <button
                   type="button"
-                  className={`gd-pill${modelFilter === 'hargrave' ? ' active' : ''}`}
-                  aria-pressed={modelFilter === 'hargrave'}
-                  onClick={() => setModelFilter('hargrave')}
+                  className={`gd-pill${modelFilter === 'ostrom' ? ' active' : ''}`}
+                  aria-pressed={modelFilter === 'ostrom'}
+                  onClick={() => setModelFilter('ostrom')}
                 >
-                  Hargrave ({GIANT_COUNTS.hargrave})
+                  Ostrom ({GIANT_COUNTS.ostrom})
                 </button>
                 <button
                   type="button"
@@ -622,11 +403,10 @@ function GiantsDirectoryInner() {
             <div className="gd-grid" aria-label="Giant profiles">
               {visible.map((g) => (
                 <article key={g.id} className="gd-card" data-giant-id={g.id}>
-                  <button
-                    type="button"
+                  <a
                     className="gd-card-open"
+                    href={`/giants/${g.id}`}
                     aria-label={`Open deep-dive profile for ${g.name}`}
-                    onClick={() => setActiveId(g.id)}
                   >
                     <div className="gd-card-art">
                       <img
@@ -643,8 +423,8 @@ function GiantsDirectoryInner() {
                         {g.models.includes('ned-kelly') && (
                           <span className="gd-badge is-ned">Ned Kelly</span>
                         )}
-                        {g.models.includes('hargrave') && (
-                          <span className="gd-badge is-hargrave">Hargrave</span>
+                        {g.models.includes('ostrom') && (
+                          <span className="gd-badge is-ostrom">Ostrom</span>
                         )}
                         <span className="gd-badge is-disc">{g.disciplineLabel}</span>
                       </div>
@@ -653,7 +433,7 @@ function GiantsDirectoryInner() {
                       <p className="gd-card-summary">{stripMarkdown(g.summary)}</p>
                       <span className="gd-card-cta">Open deep-dive profile →</span>
                     </div>
-                  </button>
+                  </a>
                   <nav className="gd-card-links" aria-label={`Model links for ${g.name}`}>
                     {g.modelContributions.map((c) => (
                       <a key={c.model} className="gd-model-link" href={c.href}>

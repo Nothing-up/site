@@ -80,7 +80,7 @@ const RING_RULES: readonly { num: string; title: string; body: string }[] = [
   {
     num: 'Rule 3',
     title: 'Open 8-Round Non-Title Undercard',
-    body: 'Nothing is hidden. The 8-round Non-Title Undercard covers 37 capability checks (code, maths, safety, instructions, long context & knowledge) plus 40 mind-science, steering, creativity & mechanistic head-census checks inside every bout, on the Sub-400M matrix, and on Hargrave’s Sub-1B matrix.',
+    body: 'Nothing is hidden. The 8-round Non-Title Undercard covers 37 capability checks (code, maths, safety, instructions, long context & knowledge) plus 40 mind-science, steering, creativity & mechanistic head-census checks inside every bout, on the Sub-400M matrix, and on Ostrom’s Sub-1B matrix.',
   },
 ];
 
@@ -169,7 +169,7 @@ export default function QueensberryRulesCharter({ nedLiveScores, board }: Queens
               <strong><a className="fleetlb-eval-link" href="/leaderboard/evals#group-queensberry">five tool-calling &amp; strict JSON rounds</a></strong>.
               The other 37 capability tests and 40 behaviour, honesty &amp; head-census checks sit openly beside them on the{' '}
               <a className="fleetlb-eval-link" href="/models/ned-kelly/leaderboard#sub-400m">Sub-400M matrix</a> and{' '}
-              <a className="fleetlb-eval-link" href="/models/hargrave?tab=leaderboard#sub-1b">Hargrave’s Sub-1B matrix</a>.
+              <a className="fleetlb-eval-link" href="/models/ostrom?tab=leaderboard#sub-1b">Ostrom’s Sub-1B matrix</a>.
             </p>
           </div>
           <div className="hb-qb-rules" role="list" aria-label="The three Ring Rules">

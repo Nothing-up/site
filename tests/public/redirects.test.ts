@@ -54,7 +54,9 @@ test('public/_redirects resolves canonical 301s and avoids 2-hop chains', () => 
   assert.deepEqual(resolveRedirectEntry('/library/wings/knowledge/history'), { target: '/library/knowledge/history', status: 301 });
   assert.deepEqual(resolveRedirectEntry('/library/wings/on-character'), { target: '/library/character', status: 301 });
   assert.deepEqual(resolveRedirectEntry('/library/wings/irish'), { target: '/library/irish', status: 301 });
-  assert.deepEqual(resolveRedirectEntry('/drake'), { target: '/play/drake', status: 301 });
+  assert.deepEqual(resolveRedirectEntry('/drake'), { target: '/play', status: 301 });
+  assert.deepEqual(resolveRedirectEntry('/play/drake'), { target: '/play', status: 301 });
+  assert.deepEqual(resolveRedirectEntry('/new-here/culture'), { target: '/new-here/compass', status: 301 });
   assert.deepEqual(resolveRedirectEntry('/kraken'), { target: '/play/kraken', status: 301 });
   assert.deepEqual(resolveRedirectEntry('/rock-giant'), { target: '/play/rock-giant', status: 301 });
   assert.deepEqual(resolveRedirectEntry('/play/rock-giant-castle'), { target: '/play/rock-giant', status: 301 });
@@ -90,7 +92,10 @@ test('public/_redirects resolves canonical 301s and avoids 2-hop chains', () => 
   assert.equal(resolveRedirect('/ends-of-invention/factory/begin/'), '/factory/scratch?mode=simple');
   assert.equal(resolveRedirect('/factory/models/ned-kelly/bake-off'), '/models/ned-kelly#bake-off');
   assert.equal(resolveRedirect('/factory/models'), '/models');
-  assert.equal(resolveRedirect('/factory/models/400m'), '/models/hargrave');
+  assert.equal(resolveRedirect('/factory/models/400m'), '/models/ostrom');
+  assert.equal(resolveRedirect('/factory/models/hargrave'), '/models/ostrom');
+  assert.equal(resolveRedirect('/models/hargrave'), '/models/ostrom');
+  assert.equal(resolveRedirect('/models/hargrave/anything'), '/models/ostrom');
   assert.equal(resolveRedirect('/ned-kelly'), '/models/ned-kelly');
 
   // 200 rewrites/proxies ignored by resolveRedirect

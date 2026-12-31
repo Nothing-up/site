@@ -23,6 +23,7 @@
 import { lazy, Suspense, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { Maximize2, RotateCw, Search, Undo2, X } from 'lucide-react';
 import { artSrc } from '@/scripts/views/helpers';
+import InstrumentPlate from '@/components/InstrumentPlate';
 import {
   countForeignCountryModels,
   ForeignShipsGrid,
@@ -590,7 +591,7 @@ function Labs() {
                     <article className="countrytile bay fine field">
                       <div className="countrytilehead">
                         <a className="countrytilelink" href="/open-source">
-                          <img className="flag" src={artSrc('masaq-hub')} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} />
+                          <InstrumentPlate seed="open-source-hub" variant="lab" kicker="HUB" compact className="flag" />
                           <span className="countrytilename">Open source</span>
                           <span className="countrytilecount">{plural(hubHouses.length, 'org', 'orgs')}</span>
                         </a>
@@ -679,7 +680,7 @@ function Labs() {
                         <article className="countrytile bay fine field">
                           <div className="countrytilehead">
                             <a className="countrytilelink" href="/open-source">
-                              <img className="flag" src={artSrc('masaq-hub')} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} />
+                              <InstrumentPlate seed="open-source-hub" variant="lab" kicker="HUB" compact className="flag" />
                               <span className="countrytilename">Open source</span>
                               <span className="countrytilecount">{plural(hubHouses.length, 'org', 'orgs')}</span>
                             </a>

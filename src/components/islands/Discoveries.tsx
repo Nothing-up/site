@@ -439,7 +439,7 @@ function Discoveries() {
           <section className={cardCls(false, 'panel tfstep')}>
             <div className="tfn">6</div><div className="tfb">
               <h2>The forecast: scaling from smaller runs to larger targets</h2>
-              <p>Larger models exceed local laptop budgets, so historical scaling points are fitted in log parameters with a <b>straight line</b> (conservative) and a <b>bending curve</b> (probable), evaluated at a tenth of each competitor&apos;s size. A <b>bootstrap</b> (1,000 draws) gives a 5–95% band and <b>P</b>, the share of draws at or above the competitor&apos;s chaining lift. For current live scores across Ned Kelly, Hargrave, and external models, see the <a href="/models/ned-kelly/leaderboard">Fleet Leaderboard</a> and <a href="/leaderboard/evals">Eval Directory</a>.</p>
+              <p>Larger models exceed local laptop budgets, so historical scaling points are fitted in log parameters with a <b>straight line</b> (conservative) and a <b>bending curve</b> (probable), evaluated at a tenth of each competitor&apos;s size. A <b>bootstrap</b> (1,000 draws) gives a 5–95% band and <b>P</b>, the share of draws at or above the competitor&apos;s chaining lift. For current live scores across Ned Kelly, Ostrom, and external models, see the <a href="/models/ned-kelly/leaderboard">Fleet Leaderboard</a> and <a href="/leaderboard/evals">Eval Directory</a>.</p>
             </div>
           </section>
 
@@ -598,7 +598,7 @@ function Discoveries() {
         <h1>
           <a className={crumbCls('back')} href={DB}>← Discoveries</a>{' '}
           Head kinds{' '}
-          <span className="q">what is known of the field beyond our own models: every kind of attention head the papers have named, and the census clusters across tracked architectures. For current Ned Kelly, Hargrave, and external results, visit the <a href="/models/ned-kelly/leaderboard">Leaderboard</a> and <a href="/leaderboard/evals">Eval Directory</a>.</span>
+          <span className="q">what is known of the field beyond our own models: every kind of attention head the papers have named, and the census clusters across tracked architectures. For current Ned Kelly, Ostrom, and external results, visit the <a href="/models/ned-kelly/leaderboard">Leaderboard</a> and <a href="/leaderboard/evals">Eval Directory</a>.</span>
         </h1>
         <TabNav
           id="masaqdiscnav"

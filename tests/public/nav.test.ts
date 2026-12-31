@@ -26,8 +26,8 @@ test('mainTabFor resolves Models, Factory, Giants, Leaderboard, and legacy /fact
   assert.equal(mainTabFor('/models'), 'models');
   assert.equal(mainTabFor('/models/ned-kelly'), 'models');
   assert.equal(mainTabFor('/models/ned-kelly/leaderboard'), 'models');
-  assert.equal(mainTabFor('/models/hargrave'), 'models');
-  assert.equal(mainTabFor('/models/hargrave?tab=leaderboard'), 'models');
+  assert.equal(mainTabFor('/models/ostrom'), 'models');
+  assert.equal(mainTabFor('/models/ostrom?tab=leaderboard'), 'models');
   assert.equal(mainTabFor('/factory/models'), 'models');
   assert.equal(mainTabFor('/factory/models/ned-kelly'), 'models');
   assert.equal(mainTabFor('/leaderboard'), 'models');
@@ -39,7 +39,9 @@ test('mainTabFor resolves Models, Factory, Giants, Leaderboard, and legacy /fact
   assert.equal(mainTabFor('/factory/pipelines'), 'factory');
 
   assert.equal(mainTabFor('/giants'), 'giants');
-  assert.equal(mainTabFor('/giants?model=hargrave'), 'giants');
+  assert.equal(mainTabFor('/giants?model=ostrom'), 'giants');
+  assert.equal(mainTabFor('/giants/songlin-yang'), 'giants');
+  assert.equal(mainTabFor('/giants/adji-bousso-dieng'), 'giants');
 
   assert.equal(mainTabFor('/library'), 'library');
   assert.equal(mainTabFor('/book'), 'book');

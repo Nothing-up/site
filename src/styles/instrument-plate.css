@@ -1,0 +1,67 @@
+/* 2036 teal-and-brass architectural blueprint plate (<InstrumentPlate />) */
+
+.instrument-plate {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--bg, #090d11);
+  border-radius: inherit;
+}
+
+.instrument-plate-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.instrument-plate.is-pandemic {
+  filter: saturate(0.72) contrast(0.96);
+}
+
+.instrument-plate.is-compact {
+  border-radius: 3px;
+}
+
+/* Fit cleanly into existing card art slots without distorting surrounding layouts */
+.cardart.instrument-plate,
+.homeart.instrument-plate,
+.cxlabart.instrument-plate,
+.groupart.instrument-plate,
+.forumart.instrument-plate,
+.forumheroart.instrument-plate,
+.forumcatart.instrument-plate,
+.labhero.instrument-plate,
+.foreignart.instrument-plate,
+.hubthumb.instrument-plate {
+  display: block;
+  object-fit: cover;
+}
+
+.discdoor .instrument-plate {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-bottom: 1px solid color-mix(in srgb, var(--line, #23333f) 80%, transparent);
+}
+
+.forumcatart.instrument-plate {
+  width: 96px;
+  min-width: 96px;
+  height: 54px;
+  aspect-ratio: 16 / 9;
+}
+
+.hubthumb.instrument-plate {
+  width: 72px;
+  min-width: 72px;
+  height: 40px;
+  aspect-ratio: 16 / 9;
+}
+
+.pc2-art .instrument-plate {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}

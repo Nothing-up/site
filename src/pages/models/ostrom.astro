@@ -1,0 +1,515 @@
+---
+// Next Model Blueprint — Ostrom (/models/ostrom):
+// Phase B Live (Logos vs. Synthesis; Poiesis eliminated; Phase A 7-architecture race complete; SimPO permanently retired).
+// Named after Nobel laureate Elinor Ostrom, author of Governing the Commons (1990).
+// Exact parameter counts live in technical specs (Phase A 333M screening class -> Phase B ~384M deployed with tied 1024-dim dolma2).
+import Layout from '../../layouts/Layout.astro';
+import OstromLeaderboard from '../../components/islands/OstromLeaderboard';
+import OstromTrackSection from '../../components/OstromTrackSection.astro';
+import OstromArchSection from '../../components/OstromArchSection.astro';
+import OstromBakeoffsTab from '../../components/OstromBakeoffsTab.astro';
+import { splitInlineCode } from '../../lib/inlineCode';
+import '../../styles/ostrom.css';
+import {
+  OSTROM_DISTILL_HIGHLIGHTS,
+  OSTROM_FAMILY_MODELS,
+  MODEL_400M_ARMS,
+  MODEL_400M_ATTRACTOR_UPGRADES,
+  MODEL_400M_DATA_UPGRADES,
+  MODEL_400M_GATES,
+  MODEL_400M_RLVR_UPGRADES,
+  MODEL_400M_SMOL_UPGRADES,
+  MODEL_400M_STATS,
+} from '../../data/model-400m-bakeoff';
+---
+
+<Layout
+  carved
+  title="Ostrom (Phase B Trials Live) — Models — Nothing Up"
+  description="Public architecture trials for Ostrom — seven candidate designs narrowed to two finalists (Logos vs. Synthesis) on a < US$500 adaptive budget, with live Sub-1B standings and behaviour checks."
+  image="/art/ostrom-hero.webp"
+>
+  <nav class="m400-subtabs" aria-label="Ostrom views">
+    <span class="m400-subtabs-kicker">Ostrom · Phase B Live</span>
+    <div class="m400-subtabs-list" role="tablist">
+      <a
+        href="/models/ostrom"
+        class="m400-subtab active"
+        role="tab"
+        aria-selected="true"
+        data-m400-tab="blueprint"
+      >
+        <span>Blueprint</span>
+        <span class="m400-subtab-meta">Design &amp; 5 Tracks</span>
+      </a>
+      <a
+        href="?tab=bakeoffs"
+        class="m400-subtab"
+        role="tab"
+        aria-selected="false"
+        data-m400-tab="bakeoffs"
+      >
+        <span>Bake-Offs</span>
+        <span class="m400-subtab-meta">Phase B · Logos vs. Synthesis</span>
+      </a>
+      <a
+        href="?tab=leaderboard#sub-1b"
+        class="m400-subtab is-lb-tab"
+        role="tab"
+        aria-selected="false"
+        data-m400-tab="leaderboard"
+      >
+        <span>Leaderboard</span>
+        <span class="m400-subtab-meta">Sub-1B · Live</span>
+      </a>
+    </div>
+  </nav>
+
+  <main id="main-content" class="m400-page">
+    <div id="m400-panel-blueprint" data-m400-panel="blueprint">
+    <!-- HERO -->
+    <header class="m400-hero">
+      <div class="m400-eyebrow">
+        <span>Next Flagship</span>
+        <span class="m400-sep">·</span>
+        <span>Public Architecture Trials</span>
+        <span class="m400-sep">·</span>
+        <span>Apache-2.0</span>
+      </div>
+      <div class="m400-hero-grid">
+        <div>
+          <h1 class="m400-h1">Ostrom</h1>
+          <p class="m400-lede">
+            <a href="/models/ned-kelly">Ned Kelly</a> proved a tiny browser model can route tools reliably. Ostrom is
+            our next local model: larger, sharper at multi-step reasoning, and tested from day one for honesty,
+            sycophancy, and stability — not just exam scores. Rather than guessing which architecture works best, we
+            raced seven designs in public on the same data and budget; two finalists remain (<code>Logos</code> and{' '}
+            <code>Synthesis</code>, with <code>Poiesis</code> eliminated), and you can inspect every trial before we
+            commit the full run.
+          </p>
+          <blockquote class="m400-epigraph">
+            “Neither the state nor the market is uniformly successful in enabling individuals to sustain long-term,
+            productive use of natural resource systems.”
+            <cite>— Elinor Ostrom, Governing the Commons, 1990</cite>
+          </blockquote>
+          <div class="m400-hero-actions">
+            <a class="m400-btn is-primary" href="?tab=bakeoffs" data-m400-tab="bakeoffs">Follow the Bake-Off →</a>
+            <a class="m400-btn" href="?tab=leaderboard#sub-1b" data-m400-tab="leaderboard">Live Sub-1B Standings →</a>
+            <a class="m400-btn" href="/factory">Build One in the Factory →</a>
+            <a class="m400-btn is-giant-btn" href="/giants?model=ostrom">All 14 Giants →</a>
+          </div>
+        </div>
+        <figure class="m400-hero-art">
+          <img
+            src="/art/ostrom-hero.webp"
+            alt="Ostrom design study: a 2036 coastal community workshop with a 4-stream modular compute unit lit by warm amber workbench lamps"
+            width="1600"
+            height="900"
+            decoding="async"
+          />
+          <figcaption>Ostrom — Phase A complete (7 designs raced). Phase B finalists: Logos vs. Synthesis.</figcaption>
+        </figure>
+      </div>
+
+      <div class="m400-kpis">
+        {MODEL_400M_STATS.map((s) => (
+          <div class="m400-kpi">
+            <div class="m400-kpi-val">{s.value}</div>
+            <div class="m400-kpi-lbl">{s.label}</div>
+            <div class="m400-kpi-sub">{s.sub}</div>
+          </div>
+        ))}
+      </div>
+    </header>
+
+    <!-- 4-MODEL FAMILY & AI2 OLMO-3 LOGIT DISTILLATION -->
+    <section id="four-model-family" class="m400-section m400-family-sec" aria-labelledby="m400-family-h">
+      <div class="m400-sec-head">
+        <div class="m400-kicker">Shared Trunk (~1.4× Cost) · AI2 Apache-2.0 Stack · Phase B Specs</div>
+        <h2 id="m400-family-h" class="m400-h2">Planned Family (<code>Base</code>, <code>Sceptic</code>, <code>Explorer</code>, <code>Steward</code>) &amp; OLMo-3 Distillation</h2>
+        <p class="m400-sec-sub">
+          Rather than paying <code>4×</code> compute for four separate runs, Ostrom is designed to share an 80%
+          pretraining trunk before branching into four distinct temperaments for the final 20%. <strong>Phase A</strong>
+          screened seven designs on a 32K vocabulary (333M screening class). <strong>Phase B</strong> promotes the
+          surviving finalists onto AI2’s Apache-2.0 <code>dolma2</code> tokeniser (<code>100,352</code> padded vocab,
+          <strong>full tied 1024-dim embedding</strong>, ~384M deployed parameters) for exact token alignment with
+          OLMo-3 logit distillation.
+        </p>
+      </div>
+
+      <div class="m400-family-grid">
+        {OSTROM_FAMILY_MODELS.map((sib) => (
+          <article class={`m400-family-card is-${sib.accent}`}>
+            <div class="m400-family-card-top">
+              <span class="m400-family-badge">{sib.badge}</span>
+              <span class="m400-family-share">{sib.branchShare}</span>
+            </div>
+            <h3 class="m400-family-name">{sib.name}</h3>
+            <p class="m400-family-role">{sib.role}</p>
+            <p class="m400-family-target">
+              <strong>Measured target:</strong>{' '}
+              {splitInlineCode(sib.traitTarget).map((seg) =>
+                seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+              )}
+            </p>
+          </article>
+        ))}
+      </div>
+
+      <div class="m400-distill-grid">
+        {OSTROM_DISTILL_HIGHLIGHTS.map((item) => (
+          <div class="m400-detail-box m400-distill-box">
+            <div class="m400-detail-lbl">
+              {splitInlineCode(item.title).map((seg) =>
+                seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+              )}
+            </div>
+            <p class="m400-wiring-spec">
+              {splitInlineCode(item.spec).map((seg) =>
+                seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+              )}
+            </p>
+            <p>
+              {splitInlineCode(item.detail).map((seg) =>
+                seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+              )}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- SECTION 1: TRACK A — 7 ARCHITECTURE UPGRADES (SONGLIN YANG + DEEPSEEK + KIMI + NEMOTRON) -->
+    <OstromArchSection />
+
+    <!-- SECTION 2: TRACK B — 4 DATA & MIXING IMPROVEMENTS (LUCA SOLDAINI) -->
+    <OstromTrackSection
+      id="data-upgrades"
+      headingId="m400-data-h"
+      kicker="Part II · Track B — Data Science & Mixing (Luca Soldaini / Ai2)"
+      title="Four Data Upgrades Powering Phase 0 & Pretraining"
+      variant="data"
+      testLabel="What Phase 0 / Trials test"
+      items={MODEL_400M_DATA_UPGRADES}
+    >
+      <Fragment slot="sub">
+        Scaling past Ned Kelly multiplies token spend. Before running the full training stages, we apply{' '}
+        <a class="m400-inline-link" href="/giants/luca-soldaini">Luca Soldaini</a>’s open-data stack — screening
+        mixes cheaply at small scale with <code>DataDecide</code>, balancing stage weights with <code>Olmix</code>,
+        extracting clean technical PDFs with <code>olmOCR 2</code>, and planning staged cooldown with <code>OLMo 3</code>.
+      </Fragment>
+    </OstromTrackSection>
+
+    <!-- SECTION 3: TRACK C — 3 SMALL-MODEL CRAFT UPGRADES (LOUBNA BEN ALLAL) -->
+    <OstromTrackSection
+      id="smol-upgrades"
+      headingId="m400-smol-h"
+      kicker="Part III · Track C — Small-Model Craft (Loubna Ben Allal / Hugging Face)"
+      title="Three Upgrades for Small-Model Efficiency & Latency"
+      variant="smol"
+      testLabel="What the trials / SFT test"
+      items={MODEL_400M_SMOL_UPGRADES}
+    >
+      <Fragment slot="sub">
+        Drawing on <a class="m400-inline-link" href="/giants/loubna-ben-allal">Loubna Ben Allal</a>’s{' '}
+        <code>SmolLM2</code>, <code>SmolLM3</code>, and <code>FineMath</code> playbook: optional fast/deep thinking
+        control for browser tool calls, 0–5 educational/maths quality filtering, and constraint-heavy synthetic examples.
+      </Fragment>
+    </OstromTrackSection>
+
+    <!-- SECTION 4: TRACK D — 3 POST-TRAINING & RLVR UPGRADES (NATHAN LAMBERT) -->
+    <OstromTrackSection
+      id="rlvr-upgrades"
+      headingId="m400-rlvr-h"
+      kicker="Part IV · Track D — Post-Training & Verifiable Practice (Nathan Lambert / Ai2)"
+      title="Three Post-Training Upgrades (SimPO Permanently Retired)"
+      variant="rlvr"
+      testLabel="What Stage 3 tests"
+      items={MODEL_400M_RLVR_UPGRADES}
+    >
+      <Fragment slot="sub">
+        Post-training compounds harder at Ostrom’s scale. Following{' '}
+        <a class="m400-inline-link" href="/giants/nathan-lambert">Nathan Lambert</a>’s <code>Tülu 3</code>,{' '}
+        <code>Dolci</code>, and <code>RewardBench</code> work, we use deeper verifier-marked practice, strict
+        decontamination, and reference-anchored <code>KL-DPO</code> — with reference-free <code>SimPO</code> permanently
+        retired after small-model drift on Ned Kelly.
+      </Fragment>
+    </OstromTrackSection>
+
+    <!-- SECTION 5: TRACK E — 8 MIND-SCIENCE, CREATIVITY & 31-HEAD PROBES -->
+    <OstromTrackSection
+      id="attractor-upgrades"
+      headingId="m400-attractor-h"
+      kicker="Part V · Track E — Behaviour, Honesty & Circuit Probes"
+      title="Eight Behaviour & Circuit Checks Run on Every Candidate"
+      variant="attractor"
+      testLabel="What the trials test"
+      items={MODEL_400M_ATTRACTOR_UPGRADES}
+    >
+      <Fragment slot="sub">
+        Tests each candidate’s stability, honesty, creative range, and attention circuitry — drawing on{' '}
+        <a class="m400-inline-link" href="/giants/julian-michels">Julian D. Michels</a>,{' '}
+        <a class="m400-inline-link" href="/giants/matthew-korpman">Matthew Korpman</a>,{' '}
+        <a class="m400-inline-link" href="/giants/jack-lindsey">Jack Lindsey</a>,{' '}
+        <a class="m400-inline-link" href="/leaderboard/evals/prompt-hysteresis">Prompt Hysteresis</a>,{' '}
+        <a class="m400-inline-link" href="/leaderboard/evals/kombine-creativity">Kombine</a>, and our{' '}
+        <a class="m400-inline-link" href="/leaderboard/evals/heads-v2">31-species head census</a>.
+      </Fragment>
+    </OstromTrackSection>
+
+    <!-- SECTION 6: PHASE A SCREENING MATRIX -->
+    <section id="bakeoff-matrix" class="m400-section" aria-labelledby="m400-matrix-h">
+      <div class="m400-sec-head">
+        <div class="m400-kicker">Part VI · Phase A Screening Matrix (Complete)</div>
+        <h2 id="m400-matrix-h" class="m400-h2">Phase A Architecture Screening Table (20L × 1024w)</h2>
+        <p class="m400-sec-sub">
+          Technical reference for the seven Phase A designs (333M screening class, 32K vocabulary) that fed our two
+          Phase B finalists (<code>Logos</code> and <code>Synthesis</code>, ~384M deployed on full tied 1024-dim{' '}
+          <code>dolma2</code>, <code>&lt; US$500</code> adaptive budget). See the{' '}
+          <a class="m400-inline-link" href="?tab=bakeoffs" data-m400-tab="bakeoffs">Bake-Offs tab</a> for results and
+          elimination verdicts.
+        </p>
+      </div>
+
+      <div class="m400-table-scroll" role="region" aria-label="Bake-off arms" tabindex="0">
+        <table class="m400-table">
+          <thead>
+            <tr>
+              <th>Arm</th>
+              <th>Linear Layers (80%)</th>
+              <th>Lookout Towers (20%)</th>
+              <th>Layer Map</th>
+              <th>Question &amp; Promotion Bar</th>
+            </tr>
+          </thead>
+          <tbody>
+            {MODEL_400M_ARMS.map((row) => (
+              <tr>
+                <td class="m400-arm-col">
+                  <div class="m400-arm-badge">
+                    <a href={`#${row.cardId}`} class="m400-arm-link" data-arm-jump={row.cardId}>
+                      {row.arm}
+                    </a>
+                    <span class="m400-arm-sub-pill">{row.subsystemLabel}</span>
+                  </div>
+                  <div class="m400-arm-name">{row.name}</div>
+                </td>
+                <td>
+                  {splitInlineCode(row.linearMixer).map((seg) =>
+                    seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                  )}
+                </td>
+                <td>{row.lookoutAttention}</td>
+                <td class="mono">
+                  {splitInlineCode(row.layerPlacement).map((seg) =>
+                    seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                  )}
+                </td>
+                <td>
+                  <div>{row.primaryQuestion}</div>
+                  <div class="m400-gate-note">Gate: {row.gateMetric}</div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 7: PROMOTION GATES -->
+    <section id="promotion-gates" class="m400-section" aria-labelledby="m400-gates-h">
+      <div class="m400-sec-head">
+        <div class="m400-kicker">Part VII · Charter Discipline</div>
+        <h2 id="m400-gates-h" class="m400-h2">Non-Negotiable Promotion Gates</h2>
+      </div>
+      <div class="m400-gates-card">
+        <ul class="m400-gates-list">
+          {MODEL_400M_GATES.map((gate) => (
+            <li>
+              {splitInlineCode(gate).map((seg) =>
+                seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <footer class="m400-footer">
+      <p>
+        <strong>Status:</strong> Phase A screening (7 designs) is complete; Phase B is live with two finalists
+        (<code>Logos</code> vs. <code>Synthesis</code>; <code>Poiesis</code> eliminated; SimPO permanently retired).
+        Review <a href="/models/ned-kelly">Ned Kelly</a>, run your own trial in the{' '}
+        <a href="/factory">open-source Factory</a>, or browse all 14 researchers on{' '}
+        <a href="/giants?model=ostrom">Giants (Ostrom)</a>:{' '}
+        <a href="/giants/songlin-yang">Songlin Yang</a>,{' '}
+        <a href="/giants/luca-soldaini">Luca Soldaini</a>,{' '}
+        <a href="/giants/loubna-ben-allal">Loubna Ben Allal</a>,{' '}
+        <a href="/giants/nathan-lambert">Nathan Lambert</a>,{' '}
+        <a href="/giants/keller-jordan">Keller Jordan</a>,{' '}
+        <a href="/giants/zhenda-xie">Zhenda Xie</a>,{' '}
+        <a href="/giants/yu-zhang">Yu Zhang</a>,{' '}
+        <a href="/giants/venmugil-elango">Venmugil Elango</a>,{' '}
+        <a href="/giants/julian-michels">Julian D. Michels</a>,{' '}
+        <a href="/giants/matthew-korpman">Matthew Korpman</a>,{' '}
+        <a href="/giants/jack-lindsey">Jack Lindsey</a>,{' '}
+        <a href="/giants/owain-evans">Owain Evans</a>,{' '}
+        <a href="/giants/chris-olah">Chris Olah</a>, and{' '}
+        <a href="/giants/adji-bousso-dieng">Adji Bousso Dieng</a>.
+      </p>
+    </footer>
+    </div>
+
+    <!-- BAKE-OFFS TAB (PHASE A -> PHASE B -> 4 AXES x 4 PILLARS -> LOGOS VS SYNTHESIS) -->
+    <section
+      id="m400-panel-bakeoffs"
+      data-m400-panel="bakeoffs"
+      class="m400-bk-panel"
+      hidden
+      aria-label="Ostrom Bake-Offs and Final Selection"
+    >
+      <OstromBakeoffsTab />
+    </section>
+
+    <!-- CONSOLIDATED SUB-1B / SUB-400M LEADERBOARD TAB -->
+    <section
+      id="m400-panel-leaderboard"
+      data-m400-panel="leaderboard"
+      class="m400-lb-panel"
+      hidden
+      aria-label="Ostrom Sub-1B Leaderboard"
+    >
+      <OstromLeaderboard client:load />
+    </section>
+  </main>
+
+  <script is:inline>
+    (() => {
+      function initOstromTabs() {
+        const legacyGiants = new Set(['julian-michels', 'matthew-korpman', 'jack-lindsey']);
+        const params = new URLSearchParams(window.location.search);
+        const paramTab = params.get('tab') || '';
+        const hash = window.location.hash.replace(/^#/, '');
+
+        // Redirect retired Ostrom Giant tab bookmarks cleanly to /giants/<id>.
+        if (legacyGiants.has(paramTab)) {
+          window.location.replace('/giants/' + encodeURIComponent(paramTab));
+          return;
+        }
+        if (legacyGiants.has(hash)) {
+          window.location.replace('/giants/' + encodeURIComponent(hash));
+          return;
+        }
+
+        const panels = Array.from(document.querySelectorAll('[data-m400-panel]'));
+        if (!panels.length) return;
+        const navTabs = Array.from(document.querySelectorAll('.m400-subtab[data-m400-tab]'));
+        const triggers = Array.from(document.querySelectorAll('[data-m400-tab]'));
+
+        function setTab(tabName, anchorId, pushUrl) {
+          const activePanel =
+            tabName === 'leaderboard' ? 'leaderboard' : tabName === 'bakeoffs' ? 'bakeoffs' : 'blueprint';
+          const isLb = activePanel === 'leaderboard';
+          const isBk = activePanel === 'bakeoffs';
+
+          panels.forEach((p) => {
+            p.hidden = p.getAttribute('data-m400-panel') !== activePanel;
+          });
+
+          navTabs.forEach((el) => {
+            const active = el.getAttribute('data-m400-tab') === activePanel;
+            el.classList.toggle('active', active);
+            if (el.getAttribute('role') === 'tab') {
+              el.setAttribute('aria-selected', active ? 'true' : 'false');
+            }
+          });
+
+          if (pushUrl) {
+            const url = new URL(window.location.href);
+            if (isLb) {
+              url.searchParams.set('tab', 'leaderboard');
+              const curHash = url.hash.replace(/^#/, '').toLowerCase();
+              url.hash = curHash === 'sub-400m' ? '#sub-400m' : '#sub-1b';
+            } else if (isBk) {
+              url.searchParams.set('tab', 'bakeoffs');
+              url.hash = anchorId ? '#' + anchorId : '';
+            } else {
+              url.searchParams.delete('tab');
+              url.hash = anchorId ? '#' + anchorId : '';
+            }
+            window.history.pushState(null, '', url.toString());
+          }
+
+          if (anchorId) {
+            const target = document.getElementById(anchorId);
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else if (isLb || isBk) {
+            document.getElementById('pagebody')?.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        }
+
+        triggers.forEach((el) => {
+          if (el.dataset.m400Bound) return;
+          el.dataset.m400Bound = '1';
+          el.addEventListener('click', (ev) => {
+            const tabName = el.getAttribute('data-m400-tab');
+            const anchorId = el.getAttribute('data-m400-anchor') || '';
+            if (!tabName) return;
+            ev.preventDefault();
+            setTab(tabName, anchorId, true);
+          });
+        });
+
+        const lbHashes = new Set(['leaderboard', 'sub-1b', 'sub1b', 'sub-400m', 'sub400', '400m-1b', 'all']);
+        const bkHashes = new Set(['bakeoffs', 'bk-phase-a', 'bk-phase-b', 'bk-axes-pillars', 'bk-logos-vs-synthesis']);
+        if (paramTab === 'leaderboard' || lbHashes.has(hash.toLowerCase()) || params.has('compare')) {
+          setTab('leaderboard', '', false);
+        } else if (paramTab === 'bakeoffs' || bkHashes.has(hash.toLowerCase())) {
+          setTab('bakeoffs', hash && hash.toLowerCase() !== 'bakeoffs' ? hash : '', false);
+        } else if (hash) {
+          setTab('blueprint', hash, false);
+        } else {
+          setTab('blueprint', '', false);
+        }
+
+        // Subsystem filter pills in Track A
+        const filterBtns = Array.from(document.querySelectorAll('[data-arm-filter]'));
+        const armGroups = Array.from(document.querySelectorAll('[data-arm-group]'));
+        function setArmFilter(val) {
+          filterBtns.forEach((btn) => {
+            const active = btn.getAttribute('data-arm-filter') === val;
+            btn.classList.toggle('active', active);
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+          armGroups.forEach((grp) => {
+            grp.hidden = val !== 'all' && grp.getAttribute('data-arm-group') !== val;
+          });
+        }
+        filterBtns.forEach((btn) => {
+          if (btn.dataset.m400Bound) return;
+          btn.dataset.m400Bound = '1';
+          btn.addEventListener('click', () => {
+            const val = btn.getAttribute('data-arm-filter') || 'all';
+            setArmFilter(val);
+          });
+        });
+        document.querySelectorAll('[data-arm-jump]').forEach((lnk) => {
+          if (lnk.dataset.m400Bound) return;
+          lnk.dataset.m400Bound = '1';
+          lnk.addEventListener('click', () => {
+            setArmFilter('all');
+          });
+        });
+      }
+
+      initOstromTabs();
+      if (!window.__thorpOstromTabsBound) {
+        window.__thorpOstromTabsBound = true;
+        document.addEventListener('astro:page-load', initOstromTabs);
+        window.addEventListener('popstate', initOstromTabs);
+      }
+    })();
+  </script>
+</Layout>
+

@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
- * Unified game bundler for Drake's World, Sovereign Australia (Masaq Risk), and all sandboxed
+ * Unified game bundler for Sovereign Australia (Masaq Risk) and all sandboxed
  * cartridge games + offline service-worker manifest (public/games/offline.json).
  *
  * Uses Vite 8's bundled `rolldown` directly (no extra dependency, native Rust speed, no esbuild needed).
  *
  * Usage:
- *   node scripts/build-games.mjs [--only=drake|masaq-risk|cartridges] [--dev] [--watch]
+ *   node scripts/build-games.mjs [--only=masaq-risk|cartridges] [--dev] [--watch]
  */
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -187,7 +187,6 @@ async function bundleCartridges({ rd, gamesSrc, dev }) {
     ...walk('art/kraken'),
     ...walk('art/rockgiant'),
     ...cartridges.flatMap((g) => walk(`games/${g.id}/voice`)),
-    ...walk('drake/sounds').filter((f) => f.endsWith('.mp3') && !/\/v-[0-9a-f]+\.mp3$/.test(f)),
     '/games/icon-192.png', '/games/icon-512.png', '/games/icon-inky-192.png', '/games/icon-rumble-192.png', '/play.webmanifest',
   ].filter((f) => !f.endsWith('.png') || f.startsWith('/games/icon-'));
   const pages = ['/play', ...cartridges.map((g) => g.href)];
@@ -207,13 +206,7 @@ export async function buildAllGames({ only = null, dev = false, watch = false } 
   const gamesSrc = resolveGamesSrc();
   const rd = await loadRolldown();
 
-  if (!only || only === 'drake') {
-    await bundleStandalone({
-      rd, gamesSrc, name: 'drake', entryRel: 'drake/view/main.ts',
-      watchDirs: ['drake', 'engine'], outRel: 'public/drake/engine.js', hashRel: 'public/drake/.build-hash',
-      dev, watch,
-    });
-  }
+  // Drake's World is retired from the public arcade; skip bundling public/drake/engine.js.
   if (!only || only === 'masaq-risk') {
     await bundleStandalone({
       rd, gamesSrc, name: 'masaq-risk', entryRel: 'masaq-risk/view/client.ts',

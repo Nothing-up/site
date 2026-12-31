@@ -3,7 +3,7 @@
 
 import { big, safeHref } from '@/lib/format';
 import { cardCls, emptyCls, pillCls } from '@/lib/ui';
-import { artSrc } from '@/scripts/views/helpers';
+import { InstrumentPlate } from '@/components/InstrumentPlate';
 import { BANDS, BAND, bandOf, sizeOf, type SizeBand } from '@/scripts/views/bands';
 
 export interface HarbourRung {
@@ -182,18 +182,19 @@ export function SizeBandCardsGrid({ ladder }: { ladder: HarbourLadder | null | u
         const ours = ((ladder && ladder.rungs) || []).filter((r) => bandOf(sizeOf(r)) === b.key);
         return (
           <a key={b.key} className={cardCls(true, 'card bandcard')} href={`/countries/models/${b.key}`} data-band={b.key}>
-            <img
-              className="cardart ship"
-              src={`/art/${b.art}.webp`}
-              alt=""
-              loading="lazy"
-              onError={(e) => { e.currentTarget.style.display = 'none'; }}
+            <InstrumentPlate
+              className="cardart"
+              variant="model"
+              seed={b.art}
+              kicker="DEPLOY · BAND"
+              code={b.range}
+              title={b.name}
             />
             <div className="top"><span className="preset">{b.name}</span><span className="nm">{b.range}</span></div>
             <div className="job">{b.about}</div>
             <div className="ov">
               <div>{inBand.length ? <><b>{inBand.length}</b> outside model{inBand.length === 1 ? '' : 's'}</> : 'no outside model in this band yet'}</div>
-              <div className="s">our fleet here: {ours.length ? ours.map((r) => r.preset).join(' · ') : 'none'}</div>
+              <div className="s">our Minds here: {ours.length ? ours.map((r) => r.preset).join(' · ') : 'none'}</div>
             </div>
             <div className="foot">
               <span>{inBand.length} model{inBand.length === 1 ? '' : 's'}</span>
@@ -225,7 +226,7 @@ export function ForeignShipsGrid({
 
   return (
     <div className="cards">
-      <div className="sizefilter" role="group" aria-label="filter the outside ships by size">
+      <div className="sizefilter" role="group" aria-label="filter outside models by size">
         <a className={pillCls(band ? '' : 'accent')} href="/countries/models">
           All <span className="s">{ships.length}</span>
         </a>
@@ -236,9 +237,9 @@ export function ForeignShipsGrid({
         ))}
       </div>
       <div className="k" style={{ gridColumn: '1/-1' }}>
-        {list.length} outside ship{list.length === 1 ? '' : 's'}
-        {info ? <> in {info.name.toLowerCase()} <span className="s">{info.range}</span></> : ' in the Reach'}{' '}
-        <span className="s">biggest first: not ours to build, read on our decks</span>
+        {list.length} outside model{list.length === 1 ? '' : 's'}
+        {info ? <> in {info.name.toLowerCase()} <span className="s">{info.range}</span></> : ' tracked'}{' '}
+        <span className="s">biggest first: not ours to build, audited on our decks</span>
       </div>
       {list.length ? (
         list.map((x) => {
@@ -247,22 +248,20 @@ export function ForeignShipsGrid({
           return (
             <a key={x.key} className={cardCls(true, 'card classcard')} href={`/foreign/${encodeURIComponent(x.key)}`}>
               {x.key ? (
-                <img
-                  className="cardart ship"
-                  src={artSrc(x.key)}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                  width={1024}
-                  height={576}
-                  onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                <InstrumentPlate
+                  className="cardart"
+                  variant="model"
+                  seed={x.key}
+                  kicker={x.flag ? `${x.flag.toUpperCase()} · MODEL` : 'MODEL · SPEC'}
+                  code={p ? big(p) : undefined}
+                  title={x.label || x.key}
                 />
               ) : null}
               <div className="top">
                 <span className="preset">{p ? big(p) : '–'}</span>
                 <span className="nm"><FlagIcon flag={x.flag} name={x.flag_name} /> {x.label}</span>
               </div>
-              <div className="job">an outside model in Masaq&apos; Reach: read-only decks, logic, cards and held-out books</div>
+              <div className="job">tracked outside model: read-only decks, logic, cards and held-out books</div>
               <div className="foot">
                 <span>{x.chained ? 'chain-graded' : 'no chain grades'}</span>
                 <span className={pillCls('accent')}>foreign</span>
@@ -350,7 +349,7 @@ export function ModelFamiliesView({ data, where = 'this faction' }: { data: Mode
               </div>
             ))
           ) : (
-            <div className={emptyCls()}>no {t.name.toLowerCase()} model of {where} is in the Reach yet.</div>
+            <div className={emptyCls()}>no {t.name.toLowerCase()} model of {where} is tracked yet.</div>
           )}
         </section>
       ))}

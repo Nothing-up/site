@@ -132,7 +132,7 @@ function Leaderboard({ band }: { band?: SizeBand }) {
         </>
       ) : (
         <>
-          <h1>Leaderboard <span className="q">legacy chaining archive across size bands. For current Ned Kelly and Hargrave scores, open the modern leaderboards linked below.</span></h1>
+          <h1>Leaderboard <span className="q">legacy chaining archive across size bands. For current Ned Kelly and Ostrom scores, open the modern leaderboards linked below.</span></h1>
         </>
       )}
 
@@ -140,7 +140,7 @@ function Leaderboard({ band }: { band?: SizeBand }) {
         <p className="note" style={{ margin: 0 }}>
           <strong>Looking for our live standings?</strong> This is the legacy chaining archive. See current scores on the{' '}
           <a href="/models/ned-kelly/leaderboard">Ned Kelly Leaderboard</a> (under 400M), the{' '}
-          <a href="/models/hargrave?tab=leaderboard#sub-1b">Hargrave Leaderboard</a> (under 1B), or the{' '}
+          <a href="/models/ostrom?tab=leaderboard#sub-1b">Ostrom Leaderboard</a> (under 1B), or the{' '}
           <a href="/leaderboard/evals">Eval Directory</a>.
         </p>
       </div>

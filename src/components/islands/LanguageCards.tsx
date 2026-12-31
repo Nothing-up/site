@@ -12,7 +12,7 @@ import '@/styles/home.css';
 import '@/styles/cardledger.css';
 import { big } from '@/lib/format';
 import { docs } from './SourceCards';
-import { artSrc } from '@/scripts/views/helpers';
+import { InstrumentPlate } from '@/components/InstrumentPlate';
 import { useApi } from '@/lib/useApi';
 import { STAGES, languageHref, languageName, languageStages, languageStats, type Stage } from './LibraryLanguage';
 import type { LanguageStat, ShelfBook, StageCount } from '@/lib/libraryStats';
@@ -75,7 +75,14 @@ export default function LanguageCards({ br, onOpen }: { br: CardSource; onOpen: 
               <span className="flipmark" aria-hidden="true"><ArrowRight /></span>
             </div>
             <div className="homeplate langplate">
-              <img className="homeart" src={artSrc(`language-${l.code}`)} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} />
+              <InstrumentPlate
+                className="homeart"
+                variant="language"
+                seed={`language-${l.code}`}
+                kicker="CORPUS · LANG"
+                code={l.code.toUpperCase()}
+                title={languageName(l.code, br.languages)}
+              />
             </div>
             <div className="homebody">
               <p className="langsum">
@@ -105,7 +112,14 @@ export default function LanguageCards({ br, onOpen }: { br: CardSource; onOpen: 
               <span className="flipmark" aria-hidden="true"><ArrowRight /></span>
             </div>
             <div className="homeplate langplate">
-              <img className="homeart" src={artSrc(`language-${p.code}`)} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} />
+              <InstrumentPlate
+                className="homeart"
+                variant="language"
+                seed={`language-${p.code}`}
+                kicker="CORPUS · PLANNED"
+                code={p.code.toUpperCase()}
+                title={p.name}
+              />
             </div>
             <div className="homebody">
               <p className="langsum">planned · none fetched yet</p>

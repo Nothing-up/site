@@ -12,8 +12,8 @@ import type { ReactNode } from 'react';
 import { hiddenHere } from '@/lib/edition';
 import { go } from '@/lib/go';
 
-export function TestCard({ id, open = null, setOpen, href, art, plate, name, tag, about, ours, published, pros, cons, link, stat, children }: {
-  id: string; open?: string | null; setOpen?: (v: string | null) => void; art?: string; plate?: string;
+export function TestCard({ id, open = null, setOpen, href, art, plate, plateNode, name, tag, about, ours, published, pros, cons, link, stat, children }: {
+  id: string; open?: string | null; setOpen?: (v: string | null) => void; art?: string; plate?: string; plateNode?: ReactNode;
   name: string; tag: string; about: string; link: { href: string; label: string }; stat?: string;
   /** A leaderboard category's two lists (lib/testCategories.ts): what we measure, and the published tests beside it. */
   ours?: string; published?: string;
@@ -46,11 +46,13 @@ export function TestCard({ id, open = null, setOpen, href, art, plate, name, tag
           onClick={turn}
           onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); turn(); } }}
         >
-          <div className={`tart${showArt ? '' : ' noplate'}`}>
-            {showArt
-              ? <img ref={img} src={art} alt="" onError={() => setBroken(true)} />
-              : <span className="tplate" aria-hidden="true">{plate || name}</span>}
-            {showArt && <span className="ttag">{tag}</span>}
+          <div className={`tart${plateNode || showArt ? '' : ' noplate'}`}>
+            {plateNode
+              ? plateNode
+              : showArt
+                ? <img ref={img} src={art} alt="" onError={() => setBroken(true)} />
+                : <span className="tplate" aria-hidden="true">{plate || name}</span>}
+            {!plateNode && showArt && <span className="ttag">{tag}</span>}
           </div>
           <div className="tcap">
             <div className="tname">{name}</div>

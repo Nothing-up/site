@@ -51,29 +51,54 @@ const FACTORY_MENU: MenuItem[] = [
 ];
 
 const OUR_MODELS_MENU: MenuItem[] = [
-  { label: 'All Models', href: '/models', note: 'Ned Kelly and Hargrave', group: 'Models' },
+  { label: 'All Models', href: '/models', note: 'Ned Kelly and Ostrom', group: 'Models' },
   { label: 'Ned Kelly', href: '/models/ned-kelly', note: 'shipped 64.8 MB browser tool-caller', group: 'Ned Kelly' },
   { label: 'Leaderboard', href: '/models/ned-kelly/leaderboard', note: '9–0 head-to-head tool-use record & standings' },
   { label: 'Checkpoints', href: '/models/ned-kelly/checkpoints', note: 'saved stages across Ned Kelly’s training run' },
   { label: 'Testing', href: '/models/ned-kelly/testing', note: '42 tests against Liquid LFM2.5-350M' },
   { label: 'Corpus Ledger', href: '/models/ned-kelly/ledger', note: '123 audited datasets, licences & receipts' },
-  { label: 'Hargrave', href: '/models/hargrave', note: 'next-generation local model in public trials', group: 'Hargrave' },
-  { label: 'Sub-1B Leaderboard', href: '/models/hargrave?tab=leaderboard#sub-1b', note: 'live Sub-1B & Sub-400M benchmark cohorts' },
+  { label: 'Ostrom', href: '/models/ostrom', note: 'next-generation local Mind in public trials', group: 'Ostrom' },
+  { label: 'Sub-1B Leaderboard', href: '/models/ostrom?tab=leaderboard#sub-1b', note: 'live Sub-1B & Sub-400M benchmark cohorts' },
   { label: 'Eval Directory', href: '/leaderboard/evals', note: `methodology, papers & code for all ${EVAL_SUITES.length} eval suites` },
 ];
 
+const GIANT_NAMES: Record<string, string> = {
+  'songlin-yang': 'Songlin Yang',
+  'luca-soldaini': 'Luca Soldaini',
+  'loubna-ben-allal': 'Loubna Ben Allal',
+  'nathan-lambert': 'Nathan Lambert',
+  'keller-jordan': 'Keller Jordan',
+  'zhenda-xie': 'Zhenda Xie',
+  'yu-zhang': 'Yu Zhang',
+  'venmugil-elango': 'Venmugil Elango',
+  'julian-michels': 'Julian D. Michels',
+  'matthew-korpman': 'Matthew Korpman',
+  'jack-lindsey': 'Jack Lindsey',
+  'owain-evans': 'Owain Evans',
+  'chris-olah': 'Chris Olah',
+  'adji-bousso-dieng': 'Adji Bousso Dieng',
+};
+
 const GIANTS_MENU: MenuItem[] = [
   { label: 'All 14 Giants', href: '/giants', note: 'cross-model directory, filters & sorting', group: 'Shoulders of Giants' },
-  { label: 'Hargrave (14)', href: '/giants?model=hargrave', note: 'all fourteen researchers behind Hargrave' },
+  { label: 'Ostrom (14)', href: '/giants?model=ostrom', note: 'all fourteen researchers behind Ostrom' },
   { label: 'Ned Kelly (7)', href: '/giants?model=ned-kelly', note: 'seven pillars behind Ned Kelly & the engine' },
-  { label: 'Keller Jordan · Muon', href: '/giants?giant=keller-jordan', note: 'optimiser research & modded-nanogpt', group: 'Featured Giants' },
-  { label: 'Zhenda Xie · DeepSeek mHC', href: '/giants?giant=zhenda-xie', note: 'multi-stream residual routing in Hargrave' },
-  { label: 'Yu Zhang · FLA, KDA & AttnRes', href: '/giants?giant=yu-zhang', note: 'fast linear attention & residual blocks' },
-  { label: 'Owain Evans · Subliminal Learning', href: '/giants?giant=owain-evans', note: 'character and hidden-trait studies' },
-  { label: 'Chris Olah · Circuits', href: '/giants?giant=chris-olah', note: '31-species attention-head census' },
-  { label: 'Adji Bousso Dieng · Vendi Score', href: '/giants?giant=adji-bousso-dieng', note: 'output diversity & anti-collapse checks' },
-  { label: '32 Open-Source Credits', href: '/giants?view=credits', note: 'papers, kernels, benchmarks & runtime tools', group: 'Credits & Ledger' },
+  { label: '32 Open-Source Credits', href: '/giants?view=credits', note: 'papers, kernels, benchmarks & runtime tools' },
   { label: '123-Source Corpus Ledger', href: '/models/ned-kelly/ledger', note: 'Ned Kelly dataset & licence provenance ledger' },
+  { label: 'Songlin Yang · Gated DeltaNet', href: '/giants/songlin-yang', note: '20/25 Ned Kelly layers & fla-core kernels', group: 'Researchers (14)' },
+  { label: 'Luca Soldaini · Dolma 3 & OLMo 3', href: '/giants/luca-soldaini', note: 'open pretraining streams, DataDecide & Olmix' },
+  { label: 'Loubna Ben Allal · SmolLM & FineMath', href: '/giants/loubna-ben-allal', note: 'data filtering & small-model craft' },
+  { label: 'Nathan Lambert · RLVR & Tülu 3', href: '/giants/nathan-lambert', note: 'verifiable rewards & open post-training' },
+  { label: 'Keller Jordan · Muon', href: '/giants/keller-jordan', note: 'orthogonalised optimiser & modded-nanogpt' },
+  { label: 'Zhenda Xie · DeepSeek mHC', href: '/giants/zhenda-xie', note: '4-stream balanced residual routing in Ostrom' },
+  { label: 'Yu Zhang · FLA, KDA & AttnRes', href: '/giants/yu-zhang', note: 'fast linear attention & depth lookback' },
+  { label: 'Venmugil Elango · LatentMoE', href: '/giants/venmugil-elango', note: 'shared latent bottleneck & sparse experts' },
+  { label: 'Julian D. Michels · Attractors', href: '/giants/julian-michels', note: 'FLIP/HOLD logic & dynamical attractor basins' },
+  { label: 'Matthew Korpman · Evil Attractors', href: '/giants/matthew-korpman', note: 'unmonitored self-play & oversight invariance' },
+  { label: 'Jack Lindsey · Persona Vectors', href: '/giants/jack-lindsey', note: 'activation steering & circuit biology' },
+  { label: 'Owain Evans · Subliminal Learning', href: '/giants/owain-evans', note: 'hidden trait transmission & character control' },
+  { label: 'Chris Olah · Circuits', href: '/giants/chris-olah', note: 'induction heads & 31-species head census' },
+  { label: 'Adji Bousso Dieng · Vendi Score', href: '/giants/adji-bousso-dieng', note: 'output diversity & anti-collapse checks' },
 ];
 
 const PRESS_MENU: MenuItem[] = [
@@ -84,6 +109,7 @@ const PRESS_MENU: MenuItem[] = [
   { label: 'Media Kit, Quotes & FAQ', href: '/press/media', note: 'editorial artwork, quotes, sceptic’s FAQ & receipts' },
 ];
 
+const PUBLIC_GAMES = GAMES.filter((g) => g.id !== 'drake');
 const HOME: Crumb = { label: 'Home', href: '/' };
 const NEW_HERE_MENU: MenuItem[] = [
   { label: 'New here', href: '/new-here', note: 'the three doors', group: 'New here' },
@@ -92,8 +118,8 @@ const NEW_HERE_MENU: MenuItem[] = [
   { label: 'Australian universities', href: '/universities', note: 'Cohort 1 student founders, 45-min course labs & research' },
   { label: 'The Factory', href: '/factory', note: 'train a model locally or on sovereign GPUs' },
   { label: 'Settings', href: '/settings', note: 'account, API keys, billing & privacy' },
-  { label: 'The Culture', href: '/new-here/culture', note: 'the homage to Iain M. Banks' },
-  ...GAMES.map((g) => ({ label: g.title, href: g.href, note: g.note })),
+  { label: 'Our Compass', href: '/new-here/compass', note: 'four books & the 2036 world we are building' },
+  ...PUBLIC_GAMES.map((g) => ({ label: g.title, href: g.href, note: g.note })),
 ];
 const NEW_HERE: Crumb = { label: 'New here', href: '/new-here', menu: NEW_HERE_MENU };
 const COUNTRIES: Crumb = { label: 'Countries', href: '/countries', menu: COUNTRIES_MENU };
@@ -119,13 +145,13 @@ const LIBRARY_MENU: MenuItem[] = [
   { label: 'Irish', href: '/library/irish' },
   { label: 'Sources', href: '/library/sources', note: 'the collections and their publishers', group: 'Catalogue' },
   { label: 'Held out', href: '/library/held-out', note: 'evaluation texts held out from training' },
-  { label: 'Discoveries', href: '/library/discoveries', note: 'what our fleet found, and the field on two axes' },
+  { label: 'Discoveries', href: '/library/discoveries', note: 'what our Minds found, and the field on two axes' },
   { label: 'Museum', href: '/library/museum', note: 'UNESCO Memory of the World exhibits and lenders' },
 ];
 const LIBRARY: Crumb = { label: 'Library', href: '/library', menu: LIBRARY_MENU };
 const GAMES_MENU: MenuItem[] = [
   { label: 'All games', href: '/play', group: 'Games' },
-  ...GAMES.map((g) => ({ label: g.title, href: g.href, note: g.note })),
+  ...PUBLIC_GAMES.map((g) => ({ label: g.title, href: g.href, note: g.note })),
 ];
 const GAMES_CRUMB: Crumb = { label: 'Games', href: '/play', menu: GAMES_MENU };
 
@@ -413,18 +439,21 @@ function trailFor(path: string): Crumb[] {
       else if (c === 'ledger') add('Corpus Ledger', '/models/ned-kelly/ledger');
       else if (c === 'giants') add('Shoulders of giants', '/giants?model=ned-kelly');
       else if (c === 'field-manual') add('The long read', '/models/ned-kelly/field-manual');
-    } else if (b === 'hargrave' || b === '400m') {
-      add('Hargrave', '/models/hargrave');
+    } else if (b === 'ostrom' || b === 'hargrave' || b === '400m') {
+      add('Ostrom', '/models/ostrom');
     } else {
       tail(1, '/models');
     }
     return out;
   }
 
-  // Top-level Giants directory (/giants) across all Nothing Up models.
+  // Top-level Giants directory (/giants) and individual researcher pages (/giants/<id>).
   if (a === 'giants') {
     out.push(HOME, GIANTS);
-    if (b) tail(1, '/giants');
+    if (b) {
+      add(GIANT_NAMES[b] || labelOf(b), `/giants/${b}`);
+      if (c) tail(2, `/giants/${b}`);
+    }
     return out;
   }
 
@@ -448,8 +477,8 @@ function trailFor(path: string): Crumb[] {
         else if (d === 'ledger') add('Corpus Ledger', '/models/ned-kelly/ledger');
         else if (d === 'giants') add('Shoulders of giants', '/giants?model=ned-kelly');
         else if (d === 'field-manual') add('The long read', '/models/ned-kelly/field-manual');
-      } else if (c === 'hargrave' || c === '400m') {
-        add('Hargrave', '/models/hargrave');
+      } else if (c === 'ostrom' || c === 'hargrave' || c === '400m') {
+        add('Ostrom', '/models/ostrom');
       }
     } else {
       add('Train from scratch', '/factory/scratch');
@@ -672,8 +701,8 @@ function trailFor(path: string): Crumb[] {
     if (b === 'training') {
       add('Training', '/new-here/training');
       if (c) add(TRAINING_TAB_LABELS[c] || labelOf(c), `/new-here/training/${c}`);
-    } else if (b === 'culture') {
-      add('The Culture', '/new-here/culture');
+    } else if (b === 'compass' || b === 'culture') {
+      add('Our Compass', '/new-here/compass');
     } else if (b) {
       add(labelOf(b), `/new-here/${b}`);
     }
@@ -682,7 +711,6 @@ function trailFor(path: string): Crumb[] {
 
   if (a === 'drake') {
     out.push(HOME, NEW_HERE, GAMES_CRUMB);
-    add('Drake’s World', '/play/drake');
     return out;
   }
 

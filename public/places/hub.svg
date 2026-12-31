@@ -1,7 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <!-- The Hub: the factionless orbital, a ring with no pennant, and the star at its centre: the houses
-       that belong to no one country. -->
-  <rect width="32" height="32" rx="6" fill="#14171c"/>
-  <ellipse cx="16" cy="16" rx="11" ry="4.4" fill="none" stroke="#c9a24a" stroke-width="1.6" transform="rotate(-16 16 16)"/>
-  <path d="M16 7.2l1.5 6.3 6.3 1.5-6.3 1.5L16 22.8l-1.5-6.3L8.2 15l6.3-1.5z" fill="#f2e6cf"/>
+  <!-- Open Source Commons: intersecting meridian arcs and a central beacon star. -->
+  <rect width="32" height="32" rx="6" fill="#0f161c"/>
+  <rect x="1.5" y="1.5" width="29" height="29" rx="4.6" fill="none" stroke="#c9a24a" stroke-opacity=".28" stroke-width=".75"/>
+  <circle cx="16" cy="16" r="10.2" fill="none" stroke="#c9a24a" stroke-width="1.2"/>
+  <ellipse cx="16" cy="16" rx="4.8" ry="10.2" fill="none" stroke="#6fb3a0" stroke-width="1.1"/>
+  <ellipse cx="16" cy="16" rx="10.2" ry="4.4" fill="none" stroke="#c9a24a" stroke-opacity=".85" stroke-width="1"/>
+  <path d="M16 7.8l1.6 6.6 6.6 1.6-6.6 1.6L16 24.2l-1.6-6.6-6.6-1.6 6.6-1.6z" fill="#f2e6cf"/>
+  <circle cx="16" cy="16" r="1.4" fill="#e3b341"/>
 </svg>

@@ -5,6 +5,7 @@
 import { useEffect, useState } from 'react';
 import { big } from '@/lib/format';
 import { btnCls, cardCls, crumbCls, emptyCls, pillCls, selectCls } from '@/lib/ui';
+import { InstrumentPlate } from '@/components/InstrumentPlate';
 import { sectionProps, useApi, useRoute } from '@/lib/useApi';
 import { PUBLIC_EDITION } from '@/lib/edition';
 import Chat from './Chat';
@@ -189,7 +190,14 @@ function ForeignBody({ d }: { d: ForeignData }) {
 
   return (
     <>
-      <img className="foreignart" src={`/art/${encodeURIComponent(d.key)}.webp`} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} />
+      <InstrumentPlate
+        className="foreignart"
+        variant="model"
+        seed={d.key}
+        kicker={d.flag ? `${d.flag.toUpperCase()} · MODEL` : 'MODEL · SPEC'}
+        code={d.params ? big(d.params) : undefined}
+        title={d.label}
+      />
       <p style={{ margin: '8px 0 14px' }}>
         <a className={btnCls()} href={`/foreign/${encodeURIComponent(d.key)}/chat`}>Chat with this model</a>{' '}
         <span className="note">experimental: runs the model&apos;s own local weights if cached; no head audit on external models. · Compare against <a href="/models">our models</a> or build in <a href="/factory">The Factory →</a></span>

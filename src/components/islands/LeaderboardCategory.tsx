@@ -10,6 +10,7 @@ import { useEffect, useState } from 'react';
 import { cardCls, crumbCls, emptyCls } from '@/lib/ui';
 import { esc, fmtParams } from '@/lib/format';
 import { TestCard } from '@/components/TestCard';
+import { InstrumentPlate } from '@/components/InstrumentPlate';
 import { TabNav } from '@/components/TabNav';
 import { PublishedBoards } from '@/components/islands/BenchBoard';
 import { SingleBenchmarkBoard, type FleetLeaderboardResponse } from '@/components/islands/FleetLeaderboard';
@@ -190,7 +191,15 @@ export default function LeaderboardCategory({ category }: { category: string }) 
                 id={t.key}
                 open={open}
                 setOpen={setOpen}
-                art={`/art/lbtest-${t.key}.webp`}
+                plateNode={
+                  <InstrumentPlate
+                    variant="eval"
+                    seed={t.key}
+                    kicker={p ? 'EVAL · PUBLISHED' : 'EVAL · SUITE'}
+                    code={t.cites ? `~${t.cites.toLocaleString()} CITES` : undefined}
+                    title={name}
+                  />
+                }
                 plate={tagOf(t, !!p)}
                 name={name}
                 tag={tagOf(t, !!p)}

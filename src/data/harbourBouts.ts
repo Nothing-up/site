@@ -165,7 +165,7 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
     fallbackScorecard: '3W – 0T – 2L',
     summary: `Queensberry decision (3W–0T–2L): Ned takes When2Call (48.3% vs 29.9%), LiveMCPBench (36.8% vs 20.0%), and JSONSchemaBench (66.7% vs 55.0%), while Liquid’s 354M model claims BFCL (65.7%) & BFCL v4 (25.6%).`,
     heroImage: '/bouts/bout-liquid.webp',
-    heroAlt: 'Harbour quay prize ring: compact iron-armoured Ned Kelly facing a towering liquid-silver MIT automaton under one brass oil lantern.',
+    heroAlt: '2036 coastal proving ring: compact iron-helmeted Ned Kelly facing a towering liquid-silver MIT automaton beneath warm overhead workshop lights.',
     secondaryImages: [
       {
         src: '/bouts/bout-liquid-uppercut.webp',
@@ -216,7 +216,7 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
     fallbackScorecard: '5W – 0T – 0L',
     summary: `Queensberry shutout (5W–0T–0L vs both 360M & 140M): Ned sweeps When2Call (48.3% vs 28.4%), BFCL (26.0% vs 16.7%), BFCL v4 (11.1% vs 5.6%), LiveMCPBench (36.8% vs 24.2%), and JSONSchemaBench (66.7% vs 18.3%).`,
     heroImage: '/bouts/bout-meta.webp',
-    heroAlt: 'Wet timber harbour prize ring: compact iron-armoured Ned Kelly standing low against twin towering blue-steel and smoked-glass clockwork golems.',
+    heroAlt: '2036 rain-slicked testing arena: compact iron-helmeted Ned Kelly standing low against twin towering blue-steel and smoked-glass compute automatons.',
     lede: `Meta’s MobileLLM-R1 family was built specifically for compact on-device reasoning at 360M and 140M parameters. Under matched-n Queensberry MCP rules — even after handing both models native OpenAI tool wrappers — Ned Kelly pitches a clean 5W–0T–0L shutout against both Menlo Park weights, capped by 36.8% vs 24.2% on LiveMCPBench and 66.7% vs 18.3% on JSONSchemaBench.`,
     roundsNarrative: [
       {
@@ -256,7 +256,7 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
     fallbackScorecard: '3W – 0T – 2L',
     summary: `Queensberry decision vs. FunctionGemma-270M (3W–0T–2L): Ned takes When2Call (48.3% vs 43.4%), LiveMCPBench (36.8% vs 25.3%), and crushes JSONSchemaBench (66.7% vs 13.3%), while Google claims BFCL (49.0%) & BFCL v4 (16.9%).`,
     heroImage: '/bouts/bout-google.webp',
-    heroAlt: 'Harbour prize ring: compact iron-armoured Ned Kelly squaring up against a towering cathedral brass and stained-glass automaton stepping off an immense galleon.',
+    heroAlt: '2036 steel-and-timber testing arena: compact iron-helmeted Ned Kelly squaring up against a towering brass and glass automaton entering the proving ring.',
     lede: `Google DeepMind trained Gemma-3-270M on roughly 6 trillion tokens — nearly 92× Ned Kelly’s 65.1B diet — and released FunctionGemma (@tool-calling) with a dedicated <start_function_call> grammar. With Google’s native parser and stop tokens fully intact, Ned Kelly takes an audited 3W–0T–2L decision: winning When2Call (+4.8), LiveMCPBench (+11.6), and blasting JSONSchemaBench by +53.3 points (66.7% vs 13.3%).`,
     roundsNarrative: [
       {
@@ -296,7 +296,7 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
     fallbackScorecard: '5W – 0T – 0L',
     summary: `Queensberry shutout (5W–0T–0L): Ned sweeps every matched-n MCP check — led by JSONSchemaBench (66.7% vs 23.3%) and LiveMCPBench (36.8% vs 17.9%) — while Alibaba owns IFEval & MATH-500 on the undercard.`,
     heroImage: '/bouts/bout-alibaba.webp',
-    heroAlt: 'Rain-slicked wooden harbour prize ring: iron-armoured Ned Kelly facing a towering lacquered-iron dragon-armoured merchant fleet captain.',
+    heroAlt: '2036 rain-slicked testing arena: iron-helmeted Ned Kelly facing a towering lacquered-iron dragon-armoured rival automaton.',
     lede: `Alibaba’s Mobile Neural Network division built MNN-Pocket-0.3B-Instruct for hundreds of millions of edge devices at nearly 3× Ned Kelly’s weight. Under matched-n Queensberry MCP rules, Ned Kelly pitches a clean 5W–0T–0L shutout — highlighted by +18.9 points on LiveMCPBench and +43.3 points on JSONSchemaBench — even as Alibaba dominates prose constraints (IFEval 69.1%) and competition maths (MATH-500 38.0%).`,
     roundsNarrative: [
       {
@@ -336,7 +336,7 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
     fallbackScorecard: '3W – 0T – 2L',
     summary: `Same-weight-class decision vs. Falcon-H1-Tiny-90M (3W–0T–2L): Ned takes When2Call (48.3% vs 45.4%), LiveMCPBench (36.8% vs 27.4%), and JSONSchemaBench (66.7% vs 33.3%); Falcon’s tool specialist wins BFCL (33.0%) and BFCL v4 (14.4%).`,
     heroImage: '/bouts/bout-tii.webp',
-    heroAlt: 'Stone harbour quay prize ring: dented black-iron Ned Kelly facing a gilded-bronze winged desert-falcon knight stepping off a royal treasure galley.',
+    heroAlt: '2036 concrete-and-timber testing arena: dented black-iron Ned Kelly facing a gilded-bronze winged desert-falcon automaton inside the proving ring.',
     lede: `Same weight class, opposite financial universes — and the purest technical fight on the card. Abu Dhabi’s state-funded Technology Innovation Institute built four separate 90M hybrid specialists (Base, Instruct, Reasoning, Tool-Calling). On the audited Queensberry ledger, Ned Kelly takes a razor-sharp 3W–0T–2L decision — holding When2Call (48.3% vs 45.4%), out-routing LiveMCPBench (36.8% vs 27.4%), and doubling JSONSchemaBench (66.7% vs 33.3%) while conceding BFCL (26.0% vs 33.0%) and BFCL v4 (11.1% vs 14.4%).`,
     roundsNarrative: [
       {
@@ -376,7 +376,7 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
     fallbackScorecard: '5W – 0T – 0L',
     summary: `Queensberry shutout (5W–0T–0L) against the open-source mentor: Ned sweeps When2Call (48.3% vs 42.4%), BFCL (26.0% vs 16.3%), BFCL v4 (11.1% vs 8.1%), LiveMCPBench (36.8% vs 20.0%), and JSONSchemaBench (66.7% vs 26.7%).`,
     heroImage: '/bouts/bout-huggingface.webp',
-    heroAlt: 'Moonlit southern quay prize ring: iron-armoured Ned Kelly touching taped gloves in mutual respect with a weathered fellow shipwright boxer.',
+    heroAlt: '2036 twilight testing arena: iron-helmeted Ned Kelly touching taped gloves in mutual respect with a weathered fellow open-source workshop boxer.',
     lede: `SmolLM2-135M-Instruct is the open-source standard everyone measures sub-200M models against — built by Loubna Ben Allal’s HuggingFaceTB team, whose own open corpora supply nearly 19% of Ned Kelly’s pretraining diet. On matched-n Queensberry MCP rules, Ned Kelly completes a spotless 5W–0T–0L shutout — led by +16.8 points on LiveMCPBench and +40.0 points on JSONSchemaBench.`,
     roundsNarrative: [
       {
@@ -416,7 +416,7 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
     fallbackScorecard: '3W – 0T – 2L',
     summary: `Queensberry upset (3W–0T–2L): Ned takes When2Call (48.3% vs 29.6%), LiveMCPBench (36.8% vs 26.3%), and steals #1 JSONSchemaBench (66.7% vs 65.0%), while IBM still dominates BFCL (77.3%) & BFCL v4 (30.6%).`,
     heroImage: '/bouts/bout-ibm.webp',
-    heroAlt: 'Misty age-of-sail harbour at night: iron-armoured Ned Kelly wrapping fresh canvas tape beside a glowing dockside forge as a colossal granite-and-slate ironclad battleship looms out of the fog.',
+    heroAlt: '2036 misty coastal testing yard at night: iron-helmeted Ned Kelly wrapping fresh canvas tape beside a warm workshop forge as a colossal granite-and-slate industrial monolith looms out of the fog.',
     lede: `No cherry-picking. IBM’s Granite-4.0-350M-Instruct crushes the field on BFCL single-turn (77.3%) and multi-turn BFCL v4 (30.6%). Yet under five-round Queensberry MCP rules, Ned Kelly pulls off a historic 3W–0T–2L upset — winning When2Call (+18.6), LiveMCPBench (+10.5), and edging IBM’s crown jewel JSONSchemaBench (66.7% vs 65.0%) to claim #1 on the entire leaderboard.`,
     roundsNarrative: [
       {
@@ -428,7 +428,7 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
         body: `Across the 37 non-MCP checks, IBM dominates 30–6–1 across code, GSM8K (32.5%), RULER 4K/8K (90.0%/93.3% vs Ned’s ${nedPctStr('ruler_4k')}/${nedPctStr('ruler_8k')}), OR-Bench (36.7% vs ${nedPctStr('aa_or_bench')}), and IFEval (45.5%), while Ned takes MMLU-Pro (${nedPctStr('mmlu_pro')} vs 19.0%), FORTRESS (${nedPctStr('aa_fortress')} vs 51.2%), ARC-Easy/Challenge, and BLiMP (${nedPctStr('blimp')} vs 59.3%).`,
       },
     ],
-    honestCorner: `Make no mistake about the balance of power: IBM Granite-4.0-350M obliterates Ned Kelly on single-turn BFCL (77.3% vs 26.0%), multi-turn BFCL v4 (30.6% vs 11.1%), and the 37-test undercard (30–6–1). Under Queensberry Rules, however, Ned Kelly takes three of five rounds (When2Call, #1 LiveMCPBench, #1 JSONSchemaBench) at less than a third of IBM’s weight — and Hargrave targets Granite’s BFCL and undercard marks at equal weight.`,
+    honestCorner: `Make no mistake about the balance of power: IBM Granite-4.0-350M obliterates Ned Kelly on single-turn BFCL (77.3% vs 26.0%), multi-turn BFCL v4 (30.6% vs 11.1%), and the 37-test undercard (30–6–1). Under Queensberry Rules, however, Ned Kelly takes three of five rounds (When2Call, #1 LiveMCPBench, #1 JSONSchemaBench) at less than a third of IBM’s weight — and Ostrom targets Granite’s BFCL and undercard marks at equal weight.`,
     punches: [
       staticPunch('when2call', 'When2Call', 'n=3,652 / 3,650 (full)', 0.296, { oppN: 3650 }),
       staticPunch('bfcl', 'BFCL', 'n=300 each', 0.7733, { oppN: 300 }),
@@ -456,7 +456,7 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
     fallbackScorecard: '3W – 0T – 2L',
     summary: `Queensberry decision (3W–0T–2L): Ned takes When2Call (48.3% vs 46.2%), steals #1 LiveMCPBench (36.8% vs 28.4%), and crushes JSONSchemaBench (66.7% vs 30.0%); LittleLamb counters on BFCL (33.7%) & BFCL v4 (22.8%).`,
     heroImage: '/bouts/bout-multiverse.webp',
-    heroAlt: 'Harbour quay prize ring: compact iron-armoured Ned Kelly squaring up against a towering porcelain-and-brass quantum-lattice clockwork ram from San Sebastián.',
+    heroAlt: '2036 coastal proving ring: compact iron-helmeted Ned Kelly squaring up against a towering porcelain-and-brass tensor-lattice ram automaton from San Sebastián.',
     lede: `San Sebastián’s Multiverse Computing compressed a Qwen3 flagship down to 300 million parameters using quantum-inspired tensor networks. With Qwen3’s enable_thinking=False flag enabled, Ned Kelly earns an audited 3W–0T–2L Queensberry decision — conceding BFCL (26.0% vs 33.7%) and BFCL v4 (11.1% vs 22.8%), yet taking When2Call (+2.0), capturing #1 LiveMCPBench (36.8% vs 28.4%), and unleashing a +36.7-point Round 5 JSONSchemaBench blowout (66.7% vs 30.0%).`,
     roundsNarrative: [
       {
@@ -496,7 +496,7 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
     fallbackScorecard: '5W – 0T – 0L',
     summary: `Queensberry shutout (5W–0T–0L vs. base model): Ned sweeps all 5 including LiveMCPBench (36.8% vs 21.1%) and JSONSchemaBench (66.7% vs 0.0%); Olmicro’s base weights still lead the card on SciQ (92.4%) & BLiMP (81.2%).`,
     heroImage: '/bouts/bout-olmicro.webp',
-    heroAlt: 'Harbour quay prize ring: compact iron-armoured Ned Kelly touching gloves with an emerald-and-brass Pacific Northwest astronomical-instrument automaton.',
+    heroAlt: '2036 coastal proving ring: compact iron-helmeted Ned Kelly touching gloves with an emerald-and-brass Pacific Northwest scientific-instrument automaton.',
     lede: `In Bout #9, Ned Kelly meets a blood cousin from the open-science world: Seattle’s Allen Institute for AI (Ai2) built Olmicro-275M on the exact same Gated DeltaNet + Attention hybrid architecture. Crucial fair-play disclosure up front: Ai2 has only published Olmicro-275M as a raw base checkpoint (no instruct or tool-calling tune). Ned Kelly closes out the 9–0 campaign with a 5W–0T–0L sweep — including 36.8% vs 21.1% on LiveMCPBench.`,
     roundsNarrative: [
       {

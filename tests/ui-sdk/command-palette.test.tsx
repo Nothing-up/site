@@ -74,8 +74,8 @@ describe('CommandPalette destinations', () => {
       '/models/ned-kelly',
       '/models/ned-kelly/leaderboard',
       '/models/ned-kelly/field-manual',
-      '/models/hargrave',
-      '/models/hargrave?tab=leaderboard#sub-1b',
+      '/models/ostrom',
+      '/models/ostrom?tab=leaderboard#sub-1b',
       '/giants',
       '/try',
       '/settings/mcp',
@@ -95,10 +95,11 @@ describe('CommandPalette destinations', () => {
       expect(hrefs.has(dead), `unexpected private destination ${dead}`).toBe(false);
     }
 
-    // All games from registry
-    for (const g of GAMES) {
+    // All active games from registry (Drake's World is retired from public arcade)
+    for (const g of GAMES.filter((g) => g.id !== 'drake')) {
       expect(hrefs.has(g.href), `missing game ${g.href}`).toBe(true);
     }
+    expect(hrefs.has('/play/drake')).toBe(false);
 
     // All Press Pack v2.0 dossiers
     for (const c of PACK.cards) {

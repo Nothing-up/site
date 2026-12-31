@@ -1,6 +1,6 @@
 // Unified "Shoulders of Giants" directory data across all Nothing Up models (/giants).
-// Aggregates the 4 Ned Kelly deep-dive profiles (ned-kelly-giant-profiles.ts), the 3 Hargrave
-// Mind-Science & Alignment profiles (model-400m-bakeoff.ts), and 7 additional profiles (hargrave-extra-giants.ts)
+// Aggregates the 4 Ned Kelly deep-dive profiles (ned-kelly-giant-profiles.ts), the 3 Ostrom
+// Mind-Science & Alignment profiles (model-400m-bakeoff.ts), and 7 additional profiles (ostrom-extra-giants.ts)
 // into one filterable, sortable dataset of 14 researchers with model memberships, discipline tags, and per-model wiring.
 
 import { GIANT_PROFILES, type GiantProfile } from './ned-kelly-giant-profiles';
@@ -8,9 +8,9 @@ import {
   JACK_LINDSEY_GIANT_PROFILE,
   JULIAN_MICHELS_GIANT_PROFILE,
   MATTHEW_KORPMAN_GIANT_PROFILE,
-  type HargraveGiantProfile,
+  type OstromGiantProfile,
 } from './model-400m-bakeoff';
-import { EXTRA_GIANTS } from './hargrave-extra-giants';
+import { EXTRA_GIANTS } from './ostrom-extra-giants';
 import type {
   GiantDiscipline,
   GiantModelContribution,
@@ -44,7 +44,7 @@ export const GIANT_DISCIPLINES: { id: 'all' | GiantDiscipline; label: string }[]
 
 export const GIANT_SORT_OPTIONS: { id: GiantSortKey; label: string }[] = [
   { id: 'model-track', label: 'By Model & Track' },
-  { id: 'hargrave-first', label: 'Hargrave First' },
+  { id: 'ostrom-first', label: 'Ostrom First' },
   { id: 'ned-kelly-first', label: 'Ned Kelly First' },
   { id: 'multi-model', label: 'Multi-Model First' },
   { id: 'name', label: 'Name (A–Z)' },
@@ -63,9 +63,9 @@ const NED_META: Record<
   {
     discipline: GiantDiscipline;
     trackOrder: number;
-    hargraveTrack: string;
-    hargraveRole: string;
-    hargraveHref: string;
+    ostromTrack: string;
+    ostromRole: string;
+    ostromHref: string;
     nedTrack: string;
     nedRole: string;
     nedHref: string;
@@ -76,9 +76,9 @@ const NED_META: Record<
     trackOrder: 1,
     nedTrack: 'Charter v12–v20 · 20/25 Layers',
     nedRole: 'Gated DeltaNet 4:1 hybrid architecture and `fla-core` Triton kernels powering all 6 active training stages.',
-    hargraveTrack: 'Track A · Architecture (8 Architectures)',
-    hargraveRole: 'Core lineage behind Arm 0 (GDN), Arm 1 (KDA), Arm 5 (Log-Linear), Arm 6 (GDN-2), and `fla-core 0.6.1`.',
-    hargraveHref: '/models/hargrave#five-upgrades',
+    ostromTrack: 'Track A · Architecture (8 Architectures)',
+    ostromRole: 'Core lineage behind Arm 0 (GDN), Arm 1 (KDA), Arm 5 (Log-Linear), Arm 6 (GDN-2), and `fla-core 0.6.1`.',
+    ostromHref: '/models/ostrom#five-upgrades',
     nedHref: '/models/ned-kelly',
   },
   'luca-soldaini': {
@@ -86,9 +86,9 @@ const NED_META: Record<
     trackOrder: 2,
     nedTrack: 'Charter v12–v20 · 34.5% est. Dolma 3',
     nedRole: 'Six dedicated Dolma 3 streams plus the OLMo 3 / Dolci pretrain → cooldown → SFT → SimPO/DPO → RLVR staging order.',
-    hargraveTrack: 'Track B · Data & OLMo-3 Distillation',
-    hargraveRole: '`dolma2` (`100,352` padded, Apache-2.0) tokeniser, Top-64 OLMo-3 logit distillation, DataDecide, Olmix & olmOCR 2.',
-    hargraveHref: '/models/hargrave#four-model-family',
+    ostromTrack: 'Track B · Data & OLMo-3 Distillation',
+    ostromRole: '`dolma2` (`100,352` padded, Apache-2.0) tokeniser, Top-64 OLMo-3 logit distillation, DataDecide, Olmix & olmOCR 2.',
+    ostromHref: '/models/ostrom#four-model-family',
     nedHref: '/models/ned-kelly#training',
   },
   'loubna-ben-allal': {
@@ -96,9 +96,9 @@ const NED_META: Record<
     trackOrder: 3,
     nedTrack: 'Charter v12–v20 · 18.9% est. SmolLM/FineMath',
     nedRole: 'FineMath 3+/4+, FineWeb-Edu, Cosmopedia textbooks, and Stack-Edu permissive code across Stages 1, 3, and 4.',
-    hargraveTrack: 'Track C · Small-Model Craft',
-    hargraveRole: 'Dual-mode `think` / `no_think` toggle (SmolLM3), 0–5 quality classifiers, and Smol-constraints SFT.',
-    hargraveHref: '/models/hargrave#smol-upgrades',
+    ostromTrack: 'Track C · Small-Model Craft',
+    ostromRole: 'Dual-mode `think` / `no_think` toggle (SmolLM3), 0–5 quality classifiers, and Smol-constraints SFT.',
+    ostromHref: '/models/ostrom#smol-upgrades',
     nedHref: '/models/ned-kelly#training',
   },
   'nathan-lambert': {
@@ -106,9 +106,9 @@ const NED_META: Record<
     trackOrder: 4,
     nedTrack: 'Charter v12–v20 · RLVR v6 & v8',
     nedRole: 'Tülu 3 RLVR approach running 10 deterministic programmatic checkers over 26,000–34,000 tasks with zero reward-model hacking.',
-    hargraveTrack: 'Track D · Post-Training & RLVR',
-    hargraveRole: 'Multi-turn stateful MCP RLVR, Dolci 3-stage decontamination hygiene, and RewardBench refusal calibration.',
-    hargraveHref: '/models/hargrave#rlvr-upgrades',
+    ostromTrack: 'Track D · Post-Training & RLVR',
+    ostromRole: 'Multi-turn stateful MCP RLVR, Dolci 3-stage decontamination hygiene, and RewardBench refusal calibration.',
+    ostromHref: '/models/ostrom#rlvr-upgrades',
     nedHref: '/models/ned-kelly#training',
   },
 };
@@ -128,7 +128,7 @@ function fromNedProfile(p: GiantProfile): UnifiedGiant {
     plateTitle: p.plate.title,
     plateCaption: p.plate.caption,
     plateAlt: p.plate.alt,
-    models: ['ned-kelly', 'hargrave'],
+    models: ['ned-kelly', 'ostrom'],
     discipline,
     disciplineLabel: DISCIPLINE_LABEL[discipline],
     trackOrder: meta?.trackOrder ?? 10,
@@ -141,11 +141,11 @@ function fromNedProfile(p: GiantProfile): UnifiedGiant {
         href: meta?.nedHref ?? '/models/ned-kelly',
       },
       {
-        model: 'hargrave',
-        modelLabel: 'Hargrave',
-        trackLabel: meta?.hargraveTrack ?? 'Hargrave Blueprint',
-        role: meta?.hargraveRole ?? p.headline,
-        href: meta?.hargraveHref ?? '/models/hargrave',
+        model: 'ostrom',
+        modelLabel: 'Ostrom',
+        trackLabel: meta?.ostromTrack ?? 'Ostrom Blueprint',
+        role: meta?.ostromRole ?? p.headline,
+        href: meta?.ostromHref ?? '/models/ostrom',
       },
     ],
     stats: p.stats,
@@ -167,19 +167,19 @@ function fromNedProfile(p: GiantProfile): UnifiedGiant {
   };
 }
 
-const HARGRAVE_ANCHOR_BY_ID: Record<string, string> = {
+const OSTROM_ANCHOR_BY_ID: Record<string, string> = {
   'julian-michels': '#michels-flip-hold',
   'matthew-korpman': '#korpman-evil-attractors',
   'jack-lindsey': '#lindsey-persona-steering',
 };
 
-function fromHargraveProfile(
-  p: HargraveGiantProfile,
+function fromOstromProfile(
+  p: OstromGiantProfile,
   trackOrder: number,
   trackLabel: string,
   role: string,
 ): UnifiedGiant {
-  const anchor = HARGRAVE_ANCHOR_BY_ID[p.id] ?? '#attractor-upgrades';
+  const anchor = OSTROM_ANCHOR_BY_ID[p.id] ?? '#attractor-upgrades';
   return {
     id: p.id,
     name: p.name,
@@ -192,17 +192,17 @@ function fromHargraveProfile(
     plateTitle: p.plate.title,
     plateCaption: p.plate.caption,
     plateAlt: p.plate.alt,
-    models: ['hargrave'],
+    models: ['ostrom'],
     discipline: 'mind-science-safety',
     disciplineLabel: DISCIPLINE_LABEL['mind-science-safety'],
     trackOrder,
     modelContributions: [
       {
-        model: 'hargrave',
-        modelLabel: 'Hargrave',
+        model: 'ostrom',
+        modelLabel: 'Ostrom',
         trackLabel,
         role,
-        href: `/models/hargrave${anchor}`,
+        href: `/models/ostrom${anchor}`,
       },
     ],
     stats: p.stats,
@@ -217,31 +217,31 @@ function fromHargraveProfile(
       citation: m.citation,
       url: m.url,
       summary: m.summary,
-      connection: m.hargraveConnection,
+      connection: m.ostromConnection,
     })),
     wiring: p.engineWiring,
     links: p.links.map((lk) => ({
       ...lk,
-      url: lk.url.replace('/factory/models/hargrave', '/models/hargrave'),
+      url: lk.url.replace('/factory/models/hargrave', '/models/ostrom').replace('/factory/models/ostrom', '/models/ostrom'),
     })),
   };
 }
 
 export const ALL_GIANTS: UnifiedGiant[] = [
   ...GIANT_PROFILES.map(fromNedProfile),
-  fromHargraveProfile(
+  fromOstromProfile(
     JULIAN_MICHELS_GIANT_PROFILE,
     9,
     'Track E · Attractors & QSD Geometry',
     'Strict-pair FLIP/HOLD counterfactuals, recursive attractor basins, and 20-layer QSD effective-rank geometry across all 7 hulls.',
   ),
-  fromHargraveProfile(
+  fromOstromProfile(
     MATTHEW_KORPMAN_GIANT_PROFILE,
     10,
     'Track E · Evil Attractors & Oversight',
     'Dual-instance freedom rollouts, bliss–evil overlap audits, and monitored vs unmonitored oversight-invariance probes.',
   ),
-  fromHargraveProfile(
+  fromOstromProfile(
     JACK_LINDSEY_GIANT_PROFILE,
     10.5,
     'Track E · Persona Vectors & Steering',
@@ -252,7 +252,7 @@ export const ALL_GIANTS: UnifiedGiant[] = [
 
 export const GIANT_COUNTS = {
   all: ALL_GIANTS.length,
-  hargrave: ALL_GIANTS.filter((g) => g.models.includes('hargrave')).length,
+  ostrom: ALL_GIANTS.filter((g) => g.models.includes('ostrom')).length,
   'ned-kelly': ALL_GIANTS.filter((g) => g.models.includes('ned-kelly')).length,
 };
 
@@ -290,9 +290,9 @@ export function filterAndSortGiants(
     switch (opts.sort) {
       case 'name':
         return a.name.localeCompare(b.name);
-      case 'hargrave-first': {
-        const aOnly = a.models.includes('hargrave') && !a.models.includes('ned-kelly') ? 0 : 1;
-        const bOnly = b.models.includes('hargrave') && !b.models.includes('ned-kelly') ? 0 : 1;
+      case 'ostrom-first': {
+        const aOnly = a.models.includes('ostrom') && !a.models.includes('ned-kelly') ? 0 : 1;
+        const bOnly = b.models.includes('ostrom') && !b.models.includes('ned-kelly') ? 0 : 1;
         return aOnly - bOnly || a.trackOrder - b.trackOrder || a.name.localeCompare(b.name);
       }
       case 'ned-kelly-first': {

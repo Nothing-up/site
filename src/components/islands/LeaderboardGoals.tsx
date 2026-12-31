@@ -19,7 +19,7 @@ const CHECK_NOTES: Record<string, string> = {
   think_median_tokens: '29-token median reasoning length, with 0% getting stuck in loops.',
   webgpu_q4_mb: 'Compressed 4-bit browser download fits comfortably under 70 MB.',
   hf_parity_max_abs_diff: 'Published weights match the trained checkpoint within 0.000059 maximum score difference.',
-  schema_needle_recall: '80% on picking the right tool out of twenty (short of the 90% release bar; a primary target for Hargrave).',
+  schema_needle_recall: '80% on picking the right tool out of twenty (short of the 90% release bar; a primary target for Ostrom).',
 };
 
 const fmtPct = (v: number): string => `${(100 * v).toFixed(1).replace(/\.0$/, '')}%`;

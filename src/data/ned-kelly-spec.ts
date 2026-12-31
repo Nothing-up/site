@@ -260,7 +260,7 @@ export const CHARTER_HISTORY: CharterStep[] = [
     statusLabel: 'Shipped release',
     title: 'Shipped blend (v20): clean 9–0 sweep and 64.8 MB browser build',
     changed: 'Branched cleanly from the 16-bit Stage 4a save (63.8B tokens) with a refined instruction pass (SFT Bridge v10), KL-anchored preference training (DPO v9), and verifier-marked reinforcement learning (Dr. GRPO RLVR v8), then blended 32% Stage 6 with 68% Stage 8 (step 800) into a single linear merge. Compressed to 4-bit layers with 16-bit embeddings for the 64.8 MB browser download.',
-    learnt: 'Finished 9–0 across all nine sub-400M head-to-head tool-use bouts: first on strict forms (JSONSchemaBench 66.7%), real MCP routing (LiveMCPBench 36.8%), and knowing when to call (When2Call 48.25% on the full 3,652-question set), while recovering 8K reading to 80.0%. Single-turn and multi-turn tool specialists still beat it on BFCL (26.0%) and BFCL v4 (11.1%); those gaps, along with harmless over-refusal, go straight onto Hargrave’s target list.',
+    learnt: 'Finished 9–0 across all nine sub-400M head-to-head tool-use bouts: first on strict forms (JSONSchemaBench 66.7%), real MCP routing (LiveMCPBench 36.8%), and knowing when to call (When2Call 48.25% on the full 3,652-question set), while recovering 8K reading to 80.0%. Single-turn and multi-turn tool specialists still beat it on BFCL (26.0%) and BFCL v4 (11.1%); those gaps, along with harmless over-refusal, go straight onto Ostrom’s target list.',
   },
 ];
 

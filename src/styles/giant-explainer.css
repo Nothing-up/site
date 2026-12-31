@@ -1,0 +1,401 @@
+/* Compact plain-English explainer animations inside individual Giant spotlights (/giants?giant=<id>). */
+
+.gex-box {
+  margin-bottom: 24px;
+  border-radius: var(--r-carve);
+  border: 1px solid color-mix(in srgb, var(--brass) 32%, transparent);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--wood-black) 94%, var(--brass) 6%) 0%,
+    color-mix(in srgb, var(--wood-black) 97%, transparent) 100%
+  );
+  overflow: hidden;
+}
+
+.gex-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--brass) 18%, transparent);
+}
+
+.gex-head-text {
+  min-width: 0;
+  flex: 1 1 360px;
+}
+
+.gex-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin-bottom: 4px;
+}
+
+.gex-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--moss);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--moss) 70%, transparent);
+  animation: gex-pulse 2.2s ease-in-out infinite;
+}
+
+.gex-box.is-paused .gex-live-dot {
+  background: var(--sand);
+  box-shadow: none;
+  animation: none;
+}
+
+.gex-title {
+  margin: 0 0 4px;
+  font-family: var(--display);
+  font-size: clamp(19px, 2.2vw, 24px);
+  font-weight: 500;
+  line-height: 1.18;
+  color: var(--cream-6);
+}
+
+.gex-oneliner {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--vellum);
+  max-width: 780px;
+}
+
+.gex-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.gex-ctrl-btn {
+  border-radius: var(--r-carve);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 4px 10px;
+  border: 1px solid color-mix(in srgb, var(--brass) 34%, transparent);
+  background: color-mix(in srgb, var(--brass) 8%, transparent);
+  color: var(--brass-pale);
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+}
+
+.gex-ctrl-btn:hover {
+  border-color: var(--brass);
+  background: color-mix(in srgb, var(--brass) 16%, transparent);
+  color: var(--cream-6);
+}
+
+.gex-ctrl-btn:focus-visible,
+.gex-beat-btn:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+}
+
+/* Stage container */
+.gex-stage {
+  position: relative;
+  padding: 10px 14px 6px;
+  background:
+    radial-gradient(ellipse 70% 80% at 50% 48%, rgba(201, 162, 74, 0.055), transparent 72%),
+    #0b0a09;
+}
+
+.gex-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 248px;
+  margin: 0 auto;
+  user-select: none;
+}
+
+/* Caption & Beat Selector Bar */
+.gex-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 11px 18px 14px;
+  border-top: 1px solid color-mix(in srgb, var(--brass) 18%, transparent);
+  background: color-mix(in srgb, var(--panel) 84%, transparent);
+}
+
+.gex-caption {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--cream-6);
+  min-height: 2.1em;
+}
+
+.gex-caption strong {
+  color: var(--brass-pale);
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-right: 8px;
+}
+
+.gex-beats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.gex-beat-btn {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-carve);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 30px;
+  padding: 5px 10px;
+  border: 1px solid color-mix(in srgb, var(--brass) 22%, transparent);
+  background: color-mix(in srgb, var(--wood-black) 78%, transparent);
+  color: var(--sand-5);
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.03em;
+  text-align: left;
+  transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+}
+
+.gex-beat-btn:hover {
+  border-color: color-mix(in srgb, var(--brass) 52%, transparent);
+  color: var(--cream-4);
+}
+
+.gex-beat-btn.active {
+  border-color: var(--brass);
+  background: color-mix(in srgb, var(--brass) 13%, var(--wood-black));
+  color: var(--cream-6);
+  font-weight: 600;
+}
+
+.gex-beat-prog {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 0;
+  background: var(--brass-pale);
+}
+
+.gex-beat-btn.active .gex-beat-prog {
+  animation: gex-progress 4.2s linear forwards;
+}
+
+.gex-box.is-paused .gex-beat-btn.active .gex-beat-prog {
+  width: 100%;
+  animation: none;
+  opacity: 0.45;
+}
+
+/* Shared SVG utility classes & animations */
+.gex-svg text {
+  font-family: var(--sans);
+}
+
+.gex-svg .gex-mono {
+  font-family: var(--mono);
+}
+
+.gex-svg .gex-serif {
+  font-family: var(--display);
+}
+
+.gex-smooth {
+  transition:
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    fill 0.45s ease,
+    stroke 0.45s ease,
+    stroke-width 0.45s ease;
+}
+
+.gex-flow {
+  stroke-dasharray: 6 6;
+  animation: gex-dash-flow 1.4s linear infinite;
+}
+
+.gex-flow-slow {
+  stroke-dasharray: 5 7;
+  animation: gex-dash-flow 2.4s linear infinite;
+}
+
+.gex-flow-rev {
+  stroke-dasharray: 5 6;
+  animation: gex-dash-flow-rev 1.8s linear infinite;
+}
+
+.gex-breathe {
+  animation: gex-breathe 2.4s ease-in-out infinite;
+}
+
+.gex-float {
+  animation: gex-float 3s ease-in-out infinite;
+}
+
+.gex-orbit {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gex-spin 9s linear infinite;
+}
+
+.gex-sieve-shake {
+  animation: gex-shake 1.6s ease-in-out infinite;
+}
+
+.gex-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gex-ripple 2.4s ease-out infinite;
+}
+
+.gex-beacon {
+  animation: gex-beacon 2.6s ease-in-out infinite;
+}
+
+.gex-fall-1 {
+  animation: gex-fall 2.6s linear infinite;
+}
+.gex-fall-2 {
+  animation: gex-fall 2.6s linear 0.85s infinite;
+}
+.gex-fall-3 {
+  animation: gex-fall 2.6s linear 1.7s infinite;
+}
+
+.gex-fall-bad-1 {
+  animation: gex-fall-bad 2.8s ease-in infinite;
+}
+.gex-fall-bad-2 {
+  animation: gex-fall-bad 2.8s ease-in 1.4s infinite;
+}
+
+.gex-packet-1 {
+  animation: gex-slide-x 2.4s linear infinite;
+}
+.gex-packet-2 {
+  animation: gex-slide-x 2.4s linear 0.8s infinite;
+}
+.gex-packet-3 {
+  animation: gex-slide-x 2.4s linear 1.6s infinite;
+}
+
+/* Freeze all continuous animations cleanly when paused or reduced-motion */
+.gex-box.is-paused .gex-svg * {
+  animation-play-state: paused !important;
+}
+
+@keyframes gex-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.84); }
+}
+
+@keyframes gex-progress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+@keyframes gex-dash-flow {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes gex-dash-flow-rev {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: 22; }
+}
+
+@keyframes gex-breathe {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+@keyframes gex-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes gex-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes gex-shake {
+  0%, 100% { transform: translateX(0px); }
+  25% { transform: translateX(-2px); }
+  75% { transform: translateX(2px); }
+}
+
+@keyframes gex-ripple {
+  0% { transform: scale(0.75); opacity: 0.85; }
+  100% { transform: scale(1.65); opacity: 0; }
+}
+
+@keyframes gex-beacon {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.78; }
+}
+
+@keyframes gex-fall {
+  0% { transform: translateY(-16px); opacity: 0; }
+  18% { opacity: 1; }
+  82% { opacity: 1; }
+  100% { transform: translateY(62px); opacity: 0; }
+}
+
+@keyframes gex-fall-bad {
+  0% { transform: translate(0px, -14px); opacity: 0; }
+  22% { opacity: 0.95; }
+  58% { transform: translate(0px, 16px); opacity: 0.95; }
+  100% { transform: translate(-34px, 46px); opacity: 0; }
+}
+
+@keyframes gex-slide-x {
+  0% { transform: translateX(0px); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateX(108px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gex-svg *,
+  .gex-live-dot,
+  .gex-beat-prog {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 720px) {
+  .gex-head {
+    padding: 12px 14px 10px;
+  }
+  .gex-foot {
+    padding: 10px 14px 12px;
+  }
+  .gex-beats {
+    grid-template-columns: 1fr;
+  }
+}

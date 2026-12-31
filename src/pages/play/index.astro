@@ -8,19 +8,19 @@ import { GAMES } from '@nothingup/games/registry';
 // site is carved): a picture the game already draws, so nothing is made for the index. The Harbour uses Inky's night
 // sky, as its own sea does.
 const PLATES: Record<string, string> = {
-  drake: '/art/drake-rts/hero-armada.webp',
-  'masaq-risk': '/art/masaq-reach.webp',
+  'masaq-risk': '/art/press-risk-australia.webp',
   'rock-giant': '/art/rockgiant/title.webp',
   kraken: '/art/kraken/deep.webp',
   harbour: '/art/kraken/sky.webp',
 };
+const PUBLIC_GAMES = GAMES.filter((g) => g.id !== 'drake');
 ---
 
-<Layout carved app title="Games — Nothing Up" description="The games: Drake's World, Rock Giant, Inky the Kraken and the rest, most of them designed by children.">
+<Layout carved app title="Games — Nothing Up" description="The games: Sovereign Australia, Rock Giant, Inky the Kraken and Harbour — exploring tool use, local models, and AI sovereignty.">
   <main id="main-content" class="playpage">
     <h1>Games <span class="q">Why does an open AI lab keep games on its site? They are the liveliest way to teach tool use, stress-test local models, and explore AI sovereignty — and most were designed by children answering five questions.</span></h1>
     <ul class="games">
-      {GAMES.map((g) => (
+      {PUBLIC_GAMES.map((g) => (
         <li>
           <a href={g.href} class="bay field">
             {PLATES[g.id] ? <span class="gameplate"><img src={PLATES[g.id]} alt="" loading="lazy" decoding="async" /></span> : null}

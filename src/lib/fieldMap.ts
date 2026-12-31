@@ -200,11 +200,6 @@ export const ourSection = (sub: string): OurWork | null => OURS.find((o) => o.su
 /** A category's address segment: its name, so the crumb built from the address reads as the page does. */
 export const slugOf = (c: MapCategory): string => c.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-// each category's plate, by its address segment (13 November, Justin, on the kind-of-claim page: "can you add fal
-// images here", then "Yes, do them" for the objects of study; prompts in generate_art.py)
-for (const c of KINDS) c.image = `/art/discoveries-claim-${slugOf(c)}.webp`;
-for (const c of OBJECTS) c.image = `/art/discoveries-object-${slugOf(c)}.webp`;
-
 /** An axis by its address segment, or null. */
 export const axisBySlug = (slug: string | undefined): MapAxis | null => AXES.find((a) => a.slug === slug) || null;
 

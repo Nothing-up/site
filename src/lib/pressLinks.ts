@@ -14,7 +14,7 @@ const KNOWN_ROUTES: readonly string[] = [
   '/models/ned-kelly/ledger',
   '/models/ned-kelly/field-manual',
   '/models/ned-kelly',
-  '/models/hargrave',
+  '/models/ostrom',
   '/leaderboard/evals',
   '/factory/inference',
   '/factory/pipelines',
@@ -56,7 +56,7 @@ const ENTITY_LINKS: readonly [RegExp, string][] = [
   [/\bLiveMCPBench\b/, '/leaderboard/evals/livemcpbench#livemcpbench'],
   [/\bAU Ratings\b/, '/leaderboard/evals/language-au#au-ratings'],
   [/\bNed Kelly 100M\b/, '/models/ned-kelly'],
-  [/\bHargrave 333M\b/, '/models/hargrave'],
+  [/\b(?:Ostrom|Hargrave) 333M\b/, '/models/ostrom'],
   [/\bRecord Book\b/, '/models/ned-kelly/leaderboard#goals'],
 ];
 

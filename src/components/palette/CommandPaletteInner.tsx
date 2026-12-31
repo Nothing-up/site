@@ -158,8 +158,8 @@ const LIBRARY_WINGS: [string, string, string][] = [
 ];
 
 const RAW_DESTINATIONS: Dest[] = [
-  // Models: flagship Ned Kelly, Hargrave, live launcher, 9 Harbour Bouts, and leaderboard cohorts.
-  { group: 'Models', section: 'Models', label: 'All Models', href: '/models', note: 'Ned Kelly and Hargrave', keywords: 'models ned kelly hargrave family base skeptic explorer steward leaderboard' },
+  // Models: flagship Ned Kelly, Ostrom, live launcher, 9 Queensberry Bouts, and leaderboard cohorts.
+  { group: 'Models', section: 'Models', label: 'All Models', href: '/models', note: 'Ned Kelly and Ostrom', keywords: 'models ned kelly ostrom hargrave family base skeptic explorer steward leaderboard' },
   { group: 'Models', section: 'Models', label: 'Try Ned Kelly', href: '/try', note: 'run Ned Kelly offline in your browser tab', keywords: 'try chat terminal webgpu offline mcp browser live' },
   { group: 'Models', section: 'Models', label: 'Ned Kelly', href: '/models/ned-kelly', note: 'shipped 64.8 MB browser tool-caller · undefeated 9–0 record', keywords: 'muon adamw 100m flagship mcp tool caller bake-off spec charter release checks' },
   { group: 'Models', section: 'Models', label: 'Ned Kelly · Leaderboard', href: '/models/ned-kelly/leaderboard', note: '9–0 head-to-head tool-use record, fight card, and full benchmark matrix', keywords: 'leaderboard record mcp tool calling ned kelly benchmarks queensberry bouts sub-400m' },
@@ -167,8 +167,8 @@ const RAW_DESTINATIONS: Dest[] = [
   { group: 'Models', section: 'Models', label: 'Ned Kelly · Testing & scores', href: '/models/ned-kelly/testing', note: '42 audited tests against Liquid LFM2.5-350M — every score, including drops', keywords: 'ned kelly testing methodology benchmarks scores liquid bfcl when2call fortress mbpp ruler charter v20 op70' },
   { group: 'Models', section: 'Models', label: 'Ned Kelly · Corpus Ledger', href: '/models/ned-kelly/ledger', note: '123 audited datasets, licences, and receipts', keywords: 'corpus ledger dataset licences library provenance sha256 ned kelly charter v12 v20' },
   { group: 'Models', section: 'Models', label: 'Ned Kelly · Field Manual', href: '/models/ned-kelly/field-manual', note: 'the long read with full architecture, training log and references', keywords: 'field manual long read spec notebook references ned kelly' },
-  { group: 'Models', section: 'Models', label: 'Hargrave', href: '/models/hargrave', note: 'next-generation local model in public architecture trials (Logos vs. Synthesis)', keywords: 'hargrave lawrence hargrave 333m 384m next model bake-off blueprint kda mhc latentmoe path fox log-linear gdn2 datadecide smollm3 rlvr dolma2 olmo3 distillation base skeptic explorer steward' },
-  { group: 'Models', section: 'Models', label: 'Hargrave · Sub-1B Leaderboard', href: '/models/hargrave?tab=leaderboard#sub-1b', note: 'live Sub-1B benchmark standings for Hargrave', keywords: 'hargrave leaderboard sub-1b sub-400m benchmarks target field' },
+  { group: 'Models', section: 'Models', label: 'Ostrom', href: '/models/ostrom', note: 'next-generation local Mind in public architecture trials (Logos vs. Synthesis)', keywords: 'ostrom elinor ostrom commons hargrave 333m 384m 400m next model bake-off blueprint kda mhc latentmoe path fox log-linear gdn2 datadecide smollm3 rlvr dolma2 olmo3 distillation base skeptic explorer steward' },
+  { group: 'Models', section: 'Models', label: 'Ostrom · Sub-1B Leaderboard', href: '/models/ostrom?tab=leaderboard#sub-1b', note: 'live Sub-1B benchmark standings for Ostrom', keywords: 'ostrom hargrave leaderboard sub-1b sub-400m benchmarks target field' },
   { group: 'Models', section: 'Models', label: 'Eval Directory (21 Suites · 98 Metrics)', href: '/leaderboard/evals', note: 'plain-English methodology, papers, code & live standings for every test we run', keywords: 'evals benchmarks methodology guides ko geiping cal ray saap michels hysteresis kombine heads when2call bfcl livemcpbench jsonschemabench' },
 
   ...EVAL_SUITES.map((s) => ({
@@ -224,15 +224,15 @@ const RAW_DESTINATIONS: Dest[] = [
   { group: 'The Factory', section: 'Factory', label: 'Deploy', href: '/factory/inference', note: 'serve trained models safely and cheaply', keywords: 'factory inference deploy serve api' },
 
   // Giants: directory + all 14 deep-dive profiles generated straight from ALL_GIANTS.
-  { group: 'Giants', section: 'Giants', label: 'Shoulders of Giants', href: '/giants', note: `all ${ALL_GIANTS.length} deep-dive researcher profiles across Ned Kelly and Hargrave`, keywords: 'giants researchers profiles credits papers open science' },
-  { group: 'Giants', section: 'Giants', label: 'Hargrave Giants', href: '/giants?model=hargrave', note: 'filter to researchers behind Hargrave', keywords: 'giants hargrave 333m 384m filter' },
+  { group: 'Giants', section: 'Giants', label: 'Shoulders of Giants', href: '/giants', note: `all ${ALL_GIANTS.length} deep-dive researcher profiles across Ned Kelly and Ostrom`, keywords: 'giants researchers profiles credits papers open science' },
+  { group: 'Giants', section: 'Giants', label: 'Ostrom Giants', href: '/giants?model=ostrom', note: 'filter to researchers behind Ostrom', keywords: 'giants ostrom hargrave 333m 384m 400m filter' },
   { group: 'Giants', section: 'Giants', label: 'Ned Kelly Giants', href: '/giants?model=ned-kelly', note: 'filter to researchers behind Ned Kelly', keywords: 'giants ned kelly 100m filter' },
   { group: 'Giants', section: 'Giants', label: '32 Open-Source Credits', href: '/giants?view=credits', note: 'papers, kernels, benchmarks & runtime tools', keywords: 'giants credits open source ledger papers tools' },
   ...ALL_GIANTS.map((g) => ({
     group: 'Giants',
     section: 'Giants' as const,
     label: `Giant · ${g.name}`,
-    href: `/giants?giant=${encodeURIComponent(g.id)}`,
+    href: `/giants/${encodeURIComponent(g.id)}`,
     note: g.plateTitle,
     keywords: `${g.id} ${g.name} ${g.disciplineLabel} ${g.roleLine} ${g.models.join(' ')}`,
     key: g.id,
@@ -296,15 +296,15 @@ const RAW_DESTINATIONS: Dest[] = [
   { group: 'Book & Learning', section: 'Book & Learning', label: 'Read the book', href: '/book/read', note: 'read Nothing Up in the browser, chapter by chapter', keywords: 'book read chapters epub nothing up', searchOnly: true },
   { group: 'Book & Learning', section: 'Book & Learning', label: 'New here', href: '/new-here', note: 'start from zero: how language models work, your country’s AI footprint, and training your own', keywords: 'onboarding start begin new' },
   { group: 'Book & Learning', section: 'Book & Learning', label: 'Build your own', href: '/new-here#build', note: 'the Training, then the Factory where every Nothing Up model is built', keywords: 'build make train your own model' },
-  { group: 'Book & Learning', section: 'Book & Learning', label: 'Explore the Culture', href: '/new-here/culture', note: 'the homage to Iain M. Banks: the charter’s moral compass, and what we borrowed', keywords: 'explore culture orbitals banks iain homage minds permission estate' },
-  { group: 'Book & Learning', section: 'Book & Learning', label: 'The tour', href: '/new-here#the-tour', note: 'the book, the training and the Culture, in order', keywords: 'tour walkthrough' },
+  { group: 'Book & Learning', section: 'Book & Learning', label: 'Our Compass', href: '/new-here/compass', note: 'four books & the 2036 world we are building', keywords: 'compass books heinlein le guin asimov banks culture 2036 commons charter' },
+  { group: 'Book & Learning', section: 'Book & Learning', label: 'The tour', href: '/new-here#the-tour', note: 'the book, the training and Our Compass, in order', keywords: 'tour walkthrough' },
   { group: 'Book & Learning', section: 'Book & Learning', label: 'Training · The Course', href: '/new-here/training', note: '33 book chapters, 75 checks, 5 projects, and the Canary Lab', keywords: 'training course recruit learn teacher lms canary' },
   { group: 'Book & Learning', section: 'Book & Learning', label: 'The nature of a model', href: '/new-here/training/nature', note: 'what a model is, and what it does to a person and a group', keywords: 'nature anatomy model' },
   { group: 'Book & Learning', section: 'Book & Learning', label: 'Heads', href: '/new-here/training/heads', note: 'attention heads sorted by what they do: induction and function-vector heads', keywords: 'heads attention induction function vector circuits diderot encyclopedie' },
   { group: 'Book & Learning', section: 'Book & Learning', label: 'The Canary Lab', href: '/new-here/training/project', note: 'Part III project: plant a fictional canary and test provenance', keywords: 'canary lab project part iii' },
   { group: 'Book & Learning', section: 'Book & Learning', label: 'Cohort 1 & Universities', href: '/universities', note: 'A$500/mo in sovereign GPU credits at 0% equity for student founders, plus 45-min course labs', keywords: 'universities cohort 1 startups grants workshops students australia hpc credits' },
   { group: 'Games', section: 'Book & Learning', label: 'Games', href: '/play', note: 'every game on the site: strategy, monsters and co-op', keywords: 'games play arcade' },
-  ...GAMES.map((g) => ({
+  ...GAMES.filter((g) => g.id !== 'drake').map((g) => ({
     group: 'Games',
     section: 'Book & Learning' as const,
     label: g.title,
@@ -315,7 +315,7 @@ const RAW_DESTINATIONS: Dest[] = [
   })),
 
   // Press & Charter: home, charter, press pack, claim base, decisions, research access, join, licensing.
-  { group: 'Press & Charter', section: 'Press & Charter', label: 'Home', href: '/', note: 'Ned Kelly, Hargrave, the Factory, and the three visitor roles' },
+  { group: 'Press & Charter', section: 'Press & Charter', label: 'Home', href: '/', note: 'Ned Kelly, Ostrom, the Factory, and the three visitor roles' },
   { group: 'Press & Charter', section: 'Press & Charter', label: 'The Charter', href: '/purpose#charter', note: 'truth in a post-AI world: the mission in five articles', keywords: 'purpose charter truth mission manifesto constitution provenance identity guard kill switch' },
   { group: 'Press & Charter', section: 'Press & Charter', label: 'The press pack', href: '/press', note: 'four fact-checked dossiers for journalists and critics, plus markdown download', keywords: 'press pack media kit journalists faq records launch embargo' },
   ...PACK.cards.map((c) => ({

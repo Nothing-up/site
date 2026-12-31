@@ -104,7 +104,7 @@ const libraryBranchShell = {
 // Read when the config loads, so a new plate shows after the dev server restarts or the next build.
 const ART_PLATES = (() => {
   try {
-    return readdirSync(new URL('./public/art/', import.meta.url)).filter((f) => /^(publisher|source|heldout|lab|masaq-group)-.+\.webp$/.test(f)).map((f) => f.slice(0, -5)).sort();
+    return readdirSync(new URL('./public/art/', import.meta.url)).filter((f) => /^(home|compass|press|ostrom|giant|wing|library-wing|sleeper-service|discoveries-(?:chips|kind-of-claim|object-of-study))-.+\.webp$/.test(f)).map((f) => f.slice(0, -5)).sort();
   } catch { return []; }
 })();
 

@@ -2,9 +2,9 @@
 
 Version 2.5  ·  Updated 2026-12-31  ·  Media contact: Justin Trollip (justin@nothingup.org)
 
-**Nothing Up — Ned Kelly: a 64.8 MB offline browser AI trained for US$131.68 (US$229.84 all-in) that went 9–0 on tool-use duels, plus Hargrave trials and the open Factory**
+**Nothing Up — Ned Kelly: a 64.8 MB offline browser AI trained for US$131.68 (US$229.84 all-in) that went 9–0 on tool-use duels, plus Ostrom trials and the open Factory**
 
-Ned Kelly is a 64.8 MB open-source AI (Apache-2.0) trained by a solo Gold Coast engineer for US$131.68 in rented GPU compute (US$229.84 all-in R&D). It runs offline inside a browser tab with zero cloud AI servers and went 9–0 in head-to-head tool-use tests against rivals up to 3.5× larger — publishing every loss beside every win. Alongside it, Nothing Up gives away the entire Apache-2.0 Factory that built it (with Hargrave now in public Phase B architecture trials).
+Ned Kelly is a 64.8 MB open-source AI (Apache-2.0) trained by a solo Gold Coast engineer for US$131.68 in rented GPU compute (US$229.84 all-in R&D). It runs offline inside a browser tab with zero cloud AI servers and went 9–0 in head-to-head tool-use tests against rivals up to 3.5× larger — publishing every loss beside every win. Alongside it, Nothing Up gives away the entire Apache-2.0 Factory that built it (with Ostrom now in public Phase B architecture trials).
 
 ## Embargo & Interview Contact
 
@@ -68,9 +68,9 @@ Journalists covering the project can contact Justin Trollip directly for intervi
 | **Ecosystem programs** | Cohort 1 & Universities (/universities: A$500/month GPU grants, 0% equity; 13 AU hubs) · Compute Partners (/partners/compute: idle GPU harvesting & Efficiency Registry) |
 | **Media contact** | Justin Trollip, Founder & Executive Officer — justin@nothingup.org (on-the-record interviews & 15–20 min live walkthroughs; visiting South Africa until 20 Jan 2027, easy overlap 4:00–6:30 PM AEDT) |
 
-## 2. Open Models: Ned Kelly & Hargrave
+## 2. Open Models: Ned Kelly & Ostrom
 
-Every Nothing Up model is trained from scratch on a documented, commercially cleared corpus manifest, evaluated on the exact same questions against larger public models, and sealed with a signed Model Passport. Ned Kelly is embargoed ahead of its Tuesday 12 January 2027, 6:00 AM AEDT public Hugging Face release (nothing-up/ned-kelly-100m), and is live to test now in your browser (/try). Hargrave is in public Phase B architecture trials ahead of full training.
+Every Nothing Up model is trained from scratch on a documented, commercially cleared corpus manifest, evaluated on the exact same questions against larger public models, and sealed with a signed Model Passport. Ned Kelly is embargoed ahead of its Tuesday 12 January 2027, 6:00 AM AEDT public Hugging Face release (nothing-up/ned-kelly-100m), and is live to test now in your browser (/try). Ostrom is in public Phase B architecture trials ahead of full training.
 
 ### Ned Kelly (flagship) (Complete · live browser demo & receipts published)
 
@@ -93,11 +93,11 @@ Ned Kelly fits in 64.8 MB, cost US$131.68 in direct rented GPU time (US$229.84 a
 | **Default MCP setup** | 4 default zero-login LLM research MCP servers (Nothing Up, arXiv Papers, Hugging Face, DeepWiki) + offline js.eval sandbox; optional one-click doc presets (Context7, Cloudflare Docs, Microsoft Learn, Astro Docs, Firecrawl); per-tool Off / Ask / Run permissions |
 | **Capabilities** | Any MCP tools/list JSON · bounded <think> micro-reasoning (29-token median, 0% loop rate) · strict Draft-07 JSON Schema · multi-turn tool chaining · abstention restraint |
 
-### Hargrave (Phase B trials live) (In public trials · Phase B finalists: Logos vs. Synthesis)
+### Ostrom (Phase B trials live) (In public trials · Phase B finalists: Logos vs. Synthesis)
 
-*Next-generation local model built in the open Factory · ~384M deployed parameters (phase B candidates; exact specs on /models/hargrave)*
+*Next-generation local model built in the open Factory · ~384M deployed parameters (phase B candidates; exact specs on /models/ostrom)*
 
-Named for Australian aviation pioneer Lawrence Hargrave — who refused to patent his inventions — Hargrave is our next step up from Ned Kelly, focused on stronger multi-step reasoning, cleaner memory, and honesty and stability checks from day one. Built in the same open Factory, seven candidate designs were raced on identical data and budget; two finalists remain (Logos and Synthesis), and every trial score is published before committing to the full run.
+Named for Nobel laureate Elinor Ostrom — author of Governing the Commons (1990) — Ostrom is our next step up from Ned Kelly, focused on stronger multi-step reasoning, cleaner memory, and honesty and stability checks from day one. Built in the same open Factory, seven candidate designs were raced on identical data and budget; two finalists remain (Logos and Synthesis), and every trial score is published before committing to the full run.
 
 - Phase A complete; Phase B live comparing two finalists — Logos and Synthesis — on identical data, seeds, and budget.
 - SimPO permanently retired from the post-training recipe (ZERO SimPO) after empirical screening.
@@ -107,7 +107,7 @@ Named for Australian aviation pioneer Lawrence Hargrave — who refused to paten
 |---|---|
 | **Status** | Phase B public architecture trials live (Logos vs. Synthesis) |
 | **Target scale** | ~384M deployed parameters (1024-dim tied dolma2 vocabulary, 8K context) |
-| **Post-training policy** | ZERO SimPO — verified methods only; full trial receipts on /models/hargrave |
+| **Post-training policy** | ZERO SimPO — verified methods only; full trial receipts on /models/ostrom |
 
 ### Direct verification receipts
 

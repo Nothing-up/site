@@ -47,9 +47,13 @@
 /chat  /try  301
 /chat/  /try  301
 
-# Retired root game & new-here stubs.
-/drake  /play/drake  301
-/drake/  /play/drake  301
+# Retired Drake's World & Culture routes (301 to /play and /new-here/compass).
+/drake  /play  301
+/drake/  /play  301
+/play/drake  /play  301
+/play/drake/  /play  301
+/new-here/culture  /new-here/compass  301
+/new-here/culture/  /new-here/compass  301
 /kraken  /play/kraken  301
 /kraken/  /play/kraken  301
 /rock-giant  /play/rock-giant  301
@@ -263,10 +267,15 @@
 /factory/models/ned-kelly/bake-off/  /models/ned-kelly#bake-off  301
 /models/ned-kelly/bake-off  /models/ned-kelly#bake-off  301
 /models/ned-kelly/bake-off/  /models/ned-kelly#bake-off  301
-/factory/models/400m  /models/hargrave  301
-/factory/models/400m/  /models/hargrave  301
-/models/400m  /models/hargrave  301
-/models/400m/  /models/hargrave  301
+/models/hargrave  /models/ostrom  301
+/models/hargrave/  /models/ostrom  301
+/models/hargrave/*  /models/ostrom  301
+/factory/models/hargrave  /models/ostrom  301
+/factory/models/hargrave/  /models/ostrom  301
+/factory/models/400m  /models/ostrom  301
+/factory/models/400m/  /models/ostrom  301
+/models/400m  /models/ostrom  301
+/models/400m/  /models/ostrom  301
 /factory/models  /models  301
 /factory/models/  /models  301
 /factory/models/*  /models/:splat  301

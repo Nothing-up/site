@@ -12,7 +12,7 @@ import { GAMES, gameById } from '@nothingup/games/registry';
 interface Props { id: string }
 const { id } = Astro.props;
 const game = gameById(id)!;
-const others = GAMES.filter((g) => g.id !== id);
+const others = GAMES.filter((g) => g.id !== id && g.id !== 'drake');
 ---
 
 <Layout carved app title={`${game.title} — Nothing Up`} description={game.blurb}>

@@ -10,7 +10,7 @@ import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 
 import { MessageSquareQuote, RotateCw, SquareTerminal, Undo2 } from 'lucide-react';
 import { useApi } from '@/lib/useApi';
 import { PUBLIC_EDITION } from '@/lib/edition';
-import { artSrc } from '@/scripts/views/helpers';
+import { InstrumentPlate } from '@/components/InstrumentPlate';
 import WEEK from '@/data/forum-apec-week.json';
 import ApecOutlook from './ApecOutlook';
 import ForumHand from './ForumHand';
@@ -81,7 +81,14 @@ function VoiceCard({ v }: { v: Voice }) {
           onKeyDown={onKey}
         >
           <div className="aw-plate">
-            {v.art ? <img src={artSrc(v.art)} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} /> : null}
+            <InstrumentPlate
+              variant="meeting"
+              seed={v.art || v.who}
+              kicker="APEC · VOICE"
+              code="2026"
+              title={v.who}
+              subtitle={v.where}
+            />
           </div>
           <div className="aw-voicename">
             <b>{v.who}</b>
@@ -132,7 +139,14 @@ export default function ApecWeek() {
 
       {/* the place (21 November, Justin: "for the conference we should have an image of the location for shenzen") */}
       <figure className="aw-place bay">
-        <img src={artSrc(WEEK.plate.art)} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} />
+        <InstrumentPlate
+          variant="meeting"
+          seed={WEEK.plate.art}
+          kicker="APEC · SUMMIT"
+          code="2026"
+          title="Shenzhen"
+          subtitle="Leaders' Week · Nov 2026"
+        />
         <figcaption>{WEEK.plate.caption}<Cites src={WEEK.plate.src} /></figcaption>
       </figure>
 
@@ -189,7 +203,9 @@ export function ApecLatest({ href }: { href: string }) {
   const L = WEEK.latest;
   return (
     <a className="aw-latest bay field" href={href}>
-      <span className="aw-latestplate"><img src={artSrc(WEEK.plate.art)} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} /></span>
+      <span className="aw-latestplate">
+        <InstrumentPlate variant="meeting" seed={WEEK.plate.art} kicker="APEC" code="2026" compact />
+      </span>
       <span className="aw-latestbody">
         <span className="smallcaps aw-latestkicker">{L.kicker}</span>
         <b>{L.title}</b>
@@ -215,7 +231,13 @@ export function ApecGyeongju() {
       </header>
       <div className="aw-gyrow">
         <figure className="aw-place aw-gyplate bay">
-          <img src={artSrc(G.plate.art)} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} />
+          <InstrumentPlate
+            variant="meeting"
+            seed={G.plate.art}
+            kicker="APEC · SUMMIT"
+            code="2025"
+            title="Gyeongju"
+          />
           <figcaption>{G.plate.caption}</figcaption>
         </figure>
         <section className="aw-panel aw-center bay fine" aria-labelledby="aw-center-title">
@@ -262,11 +284,16 @@ const PANDEMIC = (WEEK as { pandemic?: { mark: string; note: string; src: string
 function PastCard({ m }: { m: PastMeeting }) {
   return (
     <article className={`aw-pastcard bay fine${m.pandemic ? ' pandemic' : ''}`} aria-labelledby={`aw-past-${m.year}`}>
-      {m.art ? (
-        <figure className="aw-pastplate">
-          <img src={artSrc(m.art)} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} />
-        </figure>
-      ) : null}
+      <figure className="aw-pastplate">
+        <InstrumentPlate
+          variant="meeting"
+          seed={m.art || `apec-${m.year}`}
+          kicker="APEC · SUMMIT"
+          code={String(m.year)}
+          title={m.title}
+          pandemic={Boolean(m.pandemic)}
+        />
+      </figure>
       <div className="aw-pastbody">
         <span className="aw-kicker smallcaps">{m.kicker}</span>
         {m.pandemic && PANDEMIC ? <span className="aw-pandemic">{PANDEMIC.mark}: {PANDEMIC.note}<Cites src={PANDEMIC.src} /></span> : null}
@@ -335,7 +362,13 @@ export function ApecMeetings() {
           mark: m.pandemic && PANDEMIC ? PANDEMIC.mark : undefined,
           node: (
             <div className={`mtgcard bay fine${m.pandemic ? ' pandemic' : ''}`}>
-              <img src={artSrc(m.art)} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} />
+              <InstrumentPlate
+                variant="meeting"
+                seed={m.art || `apec-${m.year}`}
+                kicker="APEC"
+                code={String(m.year)}
+                pandemic={Boolean(m.pandemic)}
+              />
               <div className="mtgshade" aria-hidden="true" />
               <div className="mtgbody">
                 <span className="mtgyear">{m.year}</span>

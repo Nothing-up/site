@@ -1,5 +1,6 @@
 // Typed React JSX equivalent of the fanned playing-card hand (formerly HTML strings in lib/deck.ts).
 import { useState, type CSSProperties } from 'react';
+import { InstrumentPlate } from '@/components/InstrumentPlate';
 import { CARD_FACE } from '@/lib/deck';
 
 export interface DeckHandCard {
@@ -28,7 +29,6 @@ function cardWhy(c: DeckHandCard): string {
 
 export function DeckHand({ cards, empty = 'no card lit yet' }: { cards: DeckHandCard[]; empty?: string }) {
   const [turned, setTurned] = useState<Set<string>>(() => new Set());
-  const [brokenArt, setBrokenArt] = useState<Set<string>>(() => new Set());
 
   const held = cards.filter((c) => c.held);
   const aside = cards.filter((c) => !c.held);
@@ -116,14 +116,7 @@ export function DeckHand({ cards, empty = 'no card lit yet' }: { cards: DeckHand
                   {renderCorner(f.rank, f.suit, 'tl')}
                   {renderCorner(f.rank, f.suit, 'br')}
                   <span className="pc2-art">
-                    {!brokenArt.has(c.key) ? (
-                      <img
-                        src={`/art/${encodeURIComponent(c.key)}.webp`}
-                        alt=""
-                        loading="lazy"
-                        onError={() => setBrokenArt((prev) => new Set(prev).add(c.key))}
-                      />
-                    ) : null}
+                    <InstrumentPlate variant="eval" seed={c.key} compact />
                   </span>
                   <span className="pc2-name">{f.short}</span>
                 </>,

@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import GiantsDirectory from '@/components/islands/GiantsDirectory';
+import GiantProfilePage from '@/components/islands/GiantProfilePage';
 import { ALL_GIANTS, filterAndSortGiants } from '@/data/all-giants';
 
 beforeEach(() => {
@@ -31,7 +32,7 @@ describe('GiantsDirectory (/giants)', () => {
     }
   });
 
-  it('filters by model (all 14, hargrave 14, ned-kelly 7) and syncs URL', () => {
+  it('filters by model (all 14, ostrom 14, ned-kelly 7) and syncs URL', () => {
     const { container } = render(<GiantsDirectory />);
 
     fireEvent.click(screen.getByRole('button', { name: 'Ned Kelly (7)' }));
@@ -42,27 +43,27 @@ describe('GiantsDirectory (/giants)', () => {
     expect(screen.getByRole('heading', { name: 'Yu Zhang' })).toBeTruthy();
     expect(screen.getByRole('heading', { name: 'Chris Olah' })).toBeTruthy();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Hargrave (14)' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Ostrom (14)' }));
     expect(container.querySelectorAll('[data-giant-id]')).toHaveLength(14);
-    expect(window.location.search).toContain('model=hargrave');
+    expect(window.location.search).toContain('model=ostrom');
 
     fireEvent.click(screen.getByRole('button', { name: 'All Models (14)' }));
     expect(container.querySelectorAll('[data-giant-id]')).toHaveLength(14);
     expect(window.location.search).toBe('');
   });
 
-  it('sorts accurately across name, hargrave-first, ned-kelly-first, and multi-model', () => {
+  it('sorts accurately across name, ostrom-first, ned-kelly-first, and multi-model', () => {
     const byName = filterAndSortGiants(ALL_GIANTS, { model: 'all', discipline: 'all', sort: 'name', query: '' });
     expect(byName[0].name).toBe('Adji Bousso Dieng');
     expect(byName[byName.length - 1].name).toBe('Zhenda Xie');
 
-    const hargraveFirst = filterAndSortGiants(ALL_GIANTS, {
+    const ostromFirst = filterAndSortGiants(ALL_GIANTS, {
       model: 'all',
       discipline: 'all',
-      sort: 'hargrave-first',
+      sort: 'ostrom-first',
       query: '',
     });
-    expect(hargraveFirst.slice(0, 7).every((g) => g.models.length === 1 && g.models[0] === 'hargrave')).toBe(true);
+    expect(ostromFirst.slice(0, 7).every((g) => g.models.length === 1 && g.models[0] === 'ostrom')).toBe(true);
 
     const nedFirst = filterAndSortGiants(ALL_GIANTS, {
       model: 'all',
@@ -108,21 +109,21 @@ describe('GiantsDirectory (/giants)', () => {
     expect(screen.getByRole('heading', { name: 'Owain Evans' })).toBeTruthy();
   });
 
-  it('opens a deep-dive spotlight profile on click and returns cleanly', () => {
-    render(<GiantsDirectory />);
+  it('links every Giant card directly to its own /giants/<id> page', () => {
+    const { container } = render(<GiantsDirectory />);
 
-    fireEvent.click(screen.getByRole('button', { name: /Open deep-dive profile for Zhenda Xie/i }));
-    expect(screen.getByRole('heading', { name: 'Zhenda Xie' })).toBeTruthy();
-    expect(screen.getByText('Per-Model Contributions')).toBeTruthy();
-    expect(screen.getByText('The Keeper of the Four-Stream Lock.')).toBeTruthy();
-    expect(window.location.search).toContain('giant=zhenda-xie');
+    for (const g of ALL_GIANTS) {
+      const link = screen.getByRole('link', { name: new RegExp(`Open deep-dive profile for ${g.name.replace('.', '\\.')}`, 'i') });
+      expect(link.getAttribute('href')).toBe(`/giants/${g.id}`);
+    }
 
-    fireEvent.click(screen.getByRole('button', { name: /Back to All 14 Giants/i }));
-    expect(screen.getByRole('button', { name: 'All Models (14)' })).toBeTruthy();
-    expect(window.location.search).toBe('');
+    // Credits view also links straight to dedicated /giants/<id> pages
+    fireEvent.click(screen.getByRole('tab', { name: /32 Open-Source Credits/i }));
+    const profileLinks = container.querySelectorAll('.gd-credit-jump a[href^="/giants/"]');
+    expect(profileLinks.length).toBeGreaterThanOrEqual(4);
   });
 
-  it('switches to 32 Open-Source Credits view, filters by category/search, and jumps to linked profiles', () => {
+  it('switches to 32 Open-Source Credits view, filters by category/search, and preserves ?q= deep links', () => {
     const { container } = render(<GiantsDirectory />);
     fireEvent.click(screen.getByRole('tab', { name: /32 Open-Source Credits/i }));
     expect(container.querySelectorAll('[data-credit-id]')).toHaveLength(32);
@@ -138,14 +139,16 @@ describe('GiantsDirectory (/giants)', () => {
     expect(screen.getByText(/48\.3% across all 3,652 questions/i)).toBeTruthy();
   });
 
-  it('renders rich text (bold/italic/code), integrity notes, background, and 7-arm hypotheses without raw markdown', () => {
-    window.history.replaceState(null, '', '/giants?giant=matthew-korpman');
-    const { container } = render(<GiantsDirectory />);
-    expect(window.location.search).toContain('giant=matthew-korpman');
-    expect(screen.getByRole('heading', { name: 'Matthew Korpman' })).toBeTruthy();
+  it('renders rich text, integrity notes, background, 7-arm hypotheses, and prev/next navigation on dedicated GiantProfilePage', () => {
+    const { container } = render(<GiantProfilePage giantId="matthew-korpman" />);
+    expect(screen.getByRole('heading', { level: 1, name: 'Matthew Korpman' })).toBeTruthy();
+    const backLinks = screen.getAllByRole('link', { name: /All 14 Giants/i });
+    expect(backLinks.length).toBeGreaterThanOrEqual(2);
+    for (const link of backLinks) expect(link.getAttribute('href')).toBe('/giants');
     expect(screen.getByText(/Scientific Integrity & Independent Audit Control/i)).toBeTruthy();
-    expect(screen.getByText(/Pre-Registered Architecture Predictions \(Hargrave\)/i)).toBeTruthy();
+    expect(screen.getByText(/Pre-Registered Architecture Predictions \(Ostrom\)/i)).toBeTruthy();
     expect(container.querySelectorAll('.gd-hyp-table tbody tr')).toHaveLength(7);
+    expect(container.querySelectorAll('.gd-pager a[href^="/giants"]').length).toBe(3);
     expect(container.querySelectorAll('strong').length).toBeGreaterThan(2);
     expect(container.querySelectorAll('em').length).toBeGreaterThanOrEqual(1);
     expect(container.querySelectorAll('code.gd-inline-code').length).toBeGreaterThan(2);
@@ -153,16 +156,62 @@ describe('GiantsDirectory (/giants)', () => {
     expect(container.textContent).not.toMatch(/`[^`]+`/);
   });
 
-  it('preserves incoming ?model=hargrave and ?view=credits query params after hydration mount', () => {
+  it('preserves incoming ?model=ostrom, legacy ?model=hargrave alias, and ?view=credits&q= query params after hydration mount', () => {
+    window.history.replaceState(null, '', '/giants?model=ostrom');
+    const first = render(<GiantsDirectory />);
+    expect(window.location.search).toContain('model=ostrom');
+    expect(screen.getByRole('button', { name: 'Ostrom (14)' }).getAttribute('aria-pressed')).toBe('true');
+    first.unmount();
+
     window.history.replaceState(null, '', '/giants?model=hargrave');
-    const { unmount } = render(<GiantsDirectory />);
-    expect(window.location.search).toContain('model=hargrave');
-    expect(screen.getByRole('button', { name: 'Hargrave (14)' }).getAttribute('aria-pressed')).toBe('true');
-    unmount();
+    const second = render(<GiantsDirectory />);
+    expect(window.location.search).toContain('model=ostrom');
+    expect(screen.getByRole('button', { name: 'Ostrom (14)' }).getAttribute('aria-pressed')).toBe('true');
+    second.unmount();
 
     window.history.replaceState(null, '', '/giants?view=credits');
     const { container } = render(<GiantsDirectory />);
     expect(window.location.search).toContain('view=credits');
     expect(container.querySelectorAll('[data-credit-id]')).toHaveLength(32);
+  });
+
+  it('renders a bespoke interactive plain-English explainer animation for every one of the 14 Giants on GiantProfilePage', () => {
+    for (const giant of ALL_GIANTS) {
+      const { container, unmount } = render(<GiantProfilePage giantId={giant.id} />);
+
+      const box = container.querySelector(`[data-giant-explainer="${giant.id}"]`);
+      expect(box, `Missing explainer animation for ${giant.id}`).toBeTruthy();
+
+      const svg = box!.querySelector('svg.gex-svg');
+      expect(svg, `Missing SVG diagram for ${giant.id}`).toBeTruthy();
+
+      const tabs = box!.querySelectorAll('[role="tab"]');
+      expect(tabs).toHaveLength(3);
+      expect(tabs[0].getAttribute('aria-selected')).toBe('true');
+
+      // Step via beat button and verify caption + active state update
+      const firstCaption = box!.querySelector('.gex-caption')?.textContent;
+      fireEvent.click(tabs[1]);
+      expect(tabs[1].getAttribute('aria-selected')).toBe('true');
+      const secondCaption = box!.querySelector('.gex-caption')?.textContent;
+      expect(secondCaption).not.toBe(firstCaption);
+
+      // Pause & resume cleanly
+      const pauseBtn = screen.getByRole('button', { name: /Pause/i });
+      fireEvent.click(pauseBtn);
+      expect(box!.classList.contains('is-paused')).toBe(true);
+      fireEvent.click(screen.getByRole('button', { name: /Play/i }));
+      expect(box!.classList.contains('is-paused')).toBe(false);
+
+      // Next step cycles cleanly
+      fireEvent.click(screen.getByRole('button', { name: 'Next animation step' }));
+      expect(tabs[2].getAttribute('aria-selected')).toBe('true');
+
+      // Guard against raw markdown leaks
+      expect(box!.textContent).not.toMatch(/\*\*[^*]+\*\*/);
+      expect(box!.textContent).not.toMatch(/`[^`]+`/);
+
+      unmount();
+    }
   });
 });

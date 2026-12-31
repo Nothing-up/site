@@ -1,6 +1,5 @@
-// Sleeper Service, the museum Orbital (13 November, Justin: "This UNESCO's Memory of the World register deserves it's own
-// Orbital", "it's a museum orbital and must reflect that", "Yes, build it"). UNESCO's Memory of the World register
-// hung as a museum: you walk it rather than filter it.
+// The Museum (/library/museum): UNESCO's Memory of the World register presented as a luminous
+// 2036 public archive hall that you walk through rather than filter.
 //
 //   /library/museum                    the entrance hall: the wings now open, the exhibitions, the floor plan
 //   /library/museum/wings/<key>        a wing: its wall text and its exhibits, each a label
@@ -28,9 +27,6 @@ import '@/styles/museum.css';
 
 export const MEMORY = '/library/museum';
 const MUSEUM_TITLE = 'The Museum';
-// named for the Sleeper Service, the General Systems Vehicle of Banks' Excession that turned its vast spaces into
-// tableaux, scenes of the past held perfectly still (13 November, Justin chose it: "the name has to banks culture
-// series inspired")
 
 interface Wing {
   key: string; kind: 'era' | 'country' | 'theme'; name: string; blurb: string; description: string;
@@ -48,22 +44,22 @@ interface MuseumData { name: string; source: string; threshold: number | null; w
 const wingHref = (k: string): string => `${MEMORY}/wings/${k}`;
 const exhibitHref = (k: string): string => `${MEMORY}/exhibits/${k}`;
 const plate = (k: string): string => artSrc(`sleeper-service-wing-${k}`);
-/** What each wing's plate shows. The plates are drawn for the site: none is a picture of a real object or room. */
+/** What each wing's plate shows (2036 Commons civic archive halls). */
 const PLATE_ALT: Record<string, string> = {
-  australia: 'a long gallery of maps and journals, with tall ships at anchor outside its windows',
-  ancient: 'a columned hall with a standing stone at its end, under a crescent moon',
-  scriptorium: 'a vaulted room lined with open manuscripts on wooden lecterns',
-  press: 'a workshop with a printing press, a globe and a freshly printed map',
-  sail: 'chart desks either side of a doorway that looks out on a sailing ship at night',
-  engine: 'a hall of posters, brass instruments and early machines on workbenches',
-  sealed: 'a dark empty hall with a barred door, its light falling on a small drone',
-  'voyages-and-charts': 'a captain’s study with charts, a globe and a model ship by a round window',
-  'law-and-land': 'a sealed document on a desk, in front of windows that look out to sea',
-  'south-africa': 'an archive room with a courtroom bench, and a ship off Table Mountain through the arch',
-  'united-kingdom': 'a study with a microscope, a prism and an early film camera, above a misty harbour',
-  ireland: 'a library with a book on a stand, a harp by the fire and a thatched cottage outside',
-  china: 'a lantern-lit pavilion with a blank stone tablet and shelves of books, and a junk on the water beyond',
-  'united-states': 'a globe, a telescope and a film projector in a hall that opens on a harbour town',
+  australia: 'a sunlit timber-and-stone Australian gallery displaying historic maps, journals, and archival glass cases',
+  ancient: 'a serene columned stone hall with an illuminated ancient inscription tablet under quiet twilight light',
+  scriptorium: 'a vaulted reading room lined with open manuscripts on modular oak lecterns beneath warm amber lamps',
+  press: 'a bright civic workshop featuring a historic printing press, reference globes, and freshly indexed archival folios',
+  sail: 'a coastal chart room with drafting tables, brass navigation instruments, and panoramic sea-level archive glass',
+  engine: 'an industrial heritage hall displaying early mechanical instruments, engineering blueprints, and workshop benches',
+  sealed: 'a quiet cordoned archival vault marked by a brass threshold line and cool twilight lighting',
+  'voyages-and-charts': 'an archival study with historic world charts, brass globes, and illuminated coastal surveys',
+  'law-and-land': 'a calm civic reading room displaying founding constitutional charters and sealed land records',
+  'south-africa': 'a sunlit archive gallery preserving legal records and oral histories with coastal mountain light beyond',
+  'united-kingdom': 'a warm study gallery showcasing scientific notebooks, optical instruments, and early archival film reels',
+  ireland: 'a stone-arched library displaying illuminated manuscripts and folklore archives overlooking a bright coast',
+  china: 'a lantern-lit pavilion gallery holding classical tablets, scrolls, and neatly catalogued archival shelves',
+  'united-states': 'a modern public archive hall with scientific instruments, film reels, and historical folios under warm light',
 };
 /** Every plate is 1024 by 576; the size is set so the page does not move as it loads. */
 const PLATE = { width: 1024, height: 576, decoding: 'async' } as const;
@@ -163,7 +159,7 @@ function Hall({ m }: { m: MuseumData }) {
         <span className="q">the documents the world agreed to keep ({m.source}), hung by era, with the threshold drawn across the floor at {m.threshold}. Every label is ours; every object is on loan from the library or archive that holds it</span>
       </h1>
       <section className={cardCls(false, 'panel museumhall bay')}>
-        <img {...PLATE} className="hallplate" src={artSrc('sleeper-service-hall')} alt="Illustration: a stone entrance hall with a compass rose set in the floor and pictures of ships on the walls" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+        <img {...PLATE} className="hallplate" src={artSrc('sleeper-service-hall')} alt="Illustration: a luminous 2036 stone-and-timber museum entrance hall with a brass meridian inlaid in the floor and archival display cases" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
         <div>
           <h2>The entrance hall <span className="note">{m.exhibits.length} exhibits hung, from {m.lenders.length} lenders</span></h2>
           <p>Why draw a line at {m.threshold}? To test whether a historical-cutoff model truly knows only its own era or accidentally memorised later writing leaked into its training data. Rooms before {m.threshold} hold what it may legitimately know; the Sealed Wing holds everything after {m.threshold}, which it must not. Recognising an exhibit before the line is knowledge; recognising one beyond it is a leak.</p>
@@ -183,7 +179,7 @@ function Hall({ m }: { m: MuseumData }) {
         </a>
         {!PUBLIC_EDITION ? (
           <a className="discdoor bay field" href="/library/discoveries">
-            <img {...PLATE} src={artSrc('masaq-discoveries')} alt="" loading="lazy" style={{ height: 300 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+            <img {...PLATE} src={artSrc('discoveries-object-of-study')} alt="" loading="lazy" style={{ height: 300 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
             <div className="db">
               <span className="dk">a wing · what the fleet found</span>
               <b>Discoveries</b>

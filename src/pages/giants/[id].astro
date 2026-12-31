@@ -1,0 +1,31 @@
+---
+// Dedicated static profile page for each of the 14 Giants (/giants/<id>).
+import Layout from '../../layouts/Layout.astro';
+import GiantProfilePage from '../../components/islands/GiantProfilePage';
+import { ALL_GIANTS } from '../../data/all-giants';
+
+export function getStaticPaths() {
+  return ALL_GIANTS.map((giant) => ({
+    params: { id: giant.id },
+    props: { giant },
+  }));
+}
+
+const { giant } = Astro.props;
+const plainDescription = giant.headline
+  .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+  .replace(/`([^`]+)`/g, '$1')
+  .replace(/\*\*([^*]+)\*\*/g, '$1')
+  .replace(/\*([^*]+)\*/g, '$1');
+---
+<Layout
+  carved
+  title={`${giant.name} — Shoulders of Giants — Nothing Up`}
+  description={plainDescription}
+  image={giant.plateSrc}
+  ogType="article"
+>
+  <main id="main-content">
+    <GiantProfilePage client:load giantId={giant.id} />
+  </main>
+</Layout>

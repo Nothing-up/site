@@ -6,7 +6,7 @@
 // live from the Reach's ladder, so the page says how many of that member's models the Reach actually holds.
 
 import { useMemo } from 'react';
-import { artSrc } from '@/scripts/views/helpers';
+import { InstrumentPlate } from '@/components/InstrumentPlate';
 import { countForeignCountryModels } from '../labs/ForeignModels';
 import { useApi, useRoute } from '@/lib/useApi';
 import { cardCls, crumbCls, emptyCls } from '@/lib/ui';
@@ -193,7 +193,14 @@ function ForumPage() {
         <div className="forumindex" role="group" aria-label="the forums">
           {groups.map((g) => (
             <Tip key={g.key} label={g.full}><a className={cardCls(true, 'card forumidea')} href={`/countries/forum/${encodeURIComponent(g.key)}`}>
-              <img className="forumart" src={artSrc(`masaq-group-${g.key}`)} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} />
+              <InstrumentPlate
+                className="forumart"
+                variant="forum"
+                seed={g.key}
+                kicker={`${g.kind.toUpperCase()} · BLOC`}
+                code={g.key === 'unaligned' ? 'OPEN' : `${g.members.length} MEM`}
+                title={g.name}
+              />
               <div className="forumideabody">
                 <h2>{g.name}</h2>
                 <p>{g.about}</p>
@@ -225,7 +232,7 @@ function ForumPage() {
           const href = h.external ? h.site || '#' : `/open-source/${encodeURIComponent(h.key)}`;
           return (
             <div key={h.key} className="hubrow">
-              <img className="hubthumb" src={artSrc(h.art)} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} />
+              <InstrumentPlate className="hubthumb" variant="lab" seed={h.key} compact />
               <a className="hubname" href={href} {...(h.external ? { target: '_blank', rel: 'noreferrer' } : {})}>{h.name}</a>
               <span className="hubblurb">{h.blurb}</span>
               <span className="hubkind">{h.kind}</span>
@@ -282,7 +289,14 @@ function ForumPage() {
       {view === 'overview' ? (<>
       <div className="forumhero">
         <div className="forumheroplate bay">
-          <img className="forumheroart" src={artSrc(`masaq-group-${key}`)} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} />
+          <InstrumentPlate
+            className="forumheroart"
+            variant="forum"
+            seed={key}
+            kicker={`${(current?.kind || 'forum').toUpperCase()} · BLOC`}
+            code={key === 'unaligned' ? 'OPEN' : `${members.length} MEM`}
+            title={current?.name || key}
+          />
         </div>
         <div className="forumherobody bay pad">
           <span className="forumkicker smallcaps">{key === 'unaligned' ? 'The ungrouped' : GROUPING_TOTAL[key] ? memberCount(key, members.length) : `${members.length} countries`}</span>
@@ -378,7 +392,7 @@ function ForumPage() {
         return (
           <details key={s.key} className="forumtrade" open>
             <summary className="forumcathead">
-              <img className="forumcatart" src={artSrc(`forum-${String(s.key)}`)} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} />
+              <InstrumentPlate className="forumcatart" variant="forum" seed={`forum-${String(s.key)}`} compact />
               <h2 className="band labgroup">
                 {s.label} <span className="q">{s.blurb}</span>
                 <span className="s">· {count}</span>
@@ -406,7 +420,7 @@ function ForumPage() {
         return (
           <details key={sec.key} className="forumtrade" open>
             <summary className="forumcathead">
-              <img className="forumcatart" src={artSrc(sec.art)} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} />
+              <InstrumentPlate className="forumcatart" variant="forum" seed={sec.art} compact />
               <h2 className="band labgroup">
                 {sec.label} <span className="q">{sec.blurb}</span>
                 <span className="s">· {lines.length} readings</span>

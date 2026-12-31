@@ -1,45 +1,45 @@
-/* 16th-century Drake Age-of-Sail interactive world chart */
+/* 2036 Global AI Atlas — Midnight Teal-Slate + Workshop Amber palette */
 :root {
-  --drake-sea: #0a0d11;
-  --drake-sea-ink: #0a0f16;
-  --drake-ink-deep: #0b0f14;
-  --drake-beacon-stroke: #0e141c;
-  --drake-uncharted: #171511;
-  --drake-uncharted-line: #342d22;
-  --drake-tier-base: #322819;
-  --drake-tier-mid: #49381f;
-  --drake-tier-major: #644b24;
-  --drake-border: #b8925a;
-  --drake-border-hi: #d4aa6a;
-  --drake-gold: #e5b96c;
-  --drake-gold-top: #d7b068;
-  --drake-gold-bot: #a77c34;
-  --drake-gold-hover: #c9994a;
-  --drake-gold-ink: #191109;
-  --drake-parchment: #f6ead2;
-  --drake-ivory: #f6e7c1;
-  --drake-ivory-hi: #fff7e0;
-  --drake-ivory-soft: #fff4d6;
-  --drake-ivory-warm: #fff3d2;
-  --drake-ivory-glow: #fff1cc;
-  --drake-label-hi: #f3d79b;
-  --drake-armies-0: #251a19;
-  --drake-armies-1: #4a231e;
-  --drake-armies-2: #752e22;
-  --drake-armies-3: #a63a24;
-  --drake-money-0: #1d221d;
-  --drake-money-1: #243b2a;
-  --drake-money-2: #2d5938;
-  --drake-money-3: #3c7a49;
-  --drake-open: #244d3c;
-  --drake-mixed: #5e4721;
-  --drake-closed: #6b2727;
-  --drake-tok-bg: #0d131a;
-  --drake-tok-armies: #2a100d;
-  --drake-tok-armies-line: #e87a5a;
-  --drake-tok-treasury: #0e2416;
-  --drake-tok-treasury-line: #72c484;
-  --drake-tok-open: #131c24;
+  --drake-sea: #090d11;
+  --drake-sea-ink: #081016;
+  --drake-ink-deep: #090d11;
+  --drake-beacon-stroke: #0c141a;
+  --drake-uncharted: #0f161c;
+  --drake-uncharted-line: #1d2b35;
+  --drake-tier-base: #162630;
+  --drake-tier-mid: #1d3642;
+  --drake-tier-major: #234952;
+  --drake-border: #4e8a7d;
+  --drake-border-hi: #6fb3a0;
+  --drake-gold: #d8b566;
+  --drake-gold-top: #e2c278;
+  --drake-gold-bot: #b18f42;
+  --drake-gold-hover: #c9a453;
+  --drake-gold-ink: #0c1116;
+  --drake-parchment: #e6f0ec;
+  --drake-ivory: #f0f6f3;
+  --drake-ivory-hi: #f6fbf9;
+  --drake-ivory-soft: #eef5f2;
+  --drake-ivory-warm: #f5e6bd;
+  --drake-ivory-glow: #f7e4a8;
+  --drake-label-hi: #e8cf8a;
+  --drake-armies-0: #151c22;
+  --drake-armies-1: #3b2a22;
+  --drake-armies-2: #663d28;
+  --drake-armies-3: #99552c;
+  --drake-money-0: #131b20;
+  --drake-money-1: #1a3335;
+  --drake-money-2: #224d4c;
+  --drake-money-3: #2d6b64;
+  --drake-open: #1f4f4b;
+  --drake-mixed: #4d4528;
+  --drake-closed: #59292d;
+  --drake-tok-bg: #0c1318;
+  --drake-tok-armies: #261813;
+  --drake-tok-armies-line: #e09658;
+  --drake-tok-treasury: #0d2122;
+  --drake-tok-treasury-line: #6fb3a0;
+  --drake-tok-open: #0f1a22;
 }
 .drakemapwrap {
   position: relative;
@@ -125,10 +125,11 @@
 }
 
 .drakemaplatin {
-  font-family: var(--display);
-  font-size: var(--fs-sm);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semi);
   letter-spacing: 0.14em;
-  color: var(--accent);
+  color: var(--drake-gold);
 }
 
 .drakemaphint {
@@ -368,10 +369,10 @@
 }
 
 .drake-label {
-  fill: var(--cream-4);
+  fill: var(--drake-parchment);
   fill-opacity: 0.78;
-  font-family: Georgia, serif;
-  letter-spacing: 0.14em;
+  font-family: var(--mono, ui-monospace, monospace);
+  letter-spacing: 0.12em;
   paint-order: stroke;
   stroke: var(--drake-sea-ink);
   stroke-width: 1.4px;

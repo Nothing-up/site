@@ -4,7 +4,7 @@
 
 import { currentClassBook } from '@/lib/recordBook';
 import { recordHref } from '@/lib/records';
-import { artSrc } from '@/scripts/views/helpers';
+import { InstrumentPlate } from '@/components/InstrumentPlate';
 import { PUBLIC_EDITION } from '@/lib/edition';
 import { big } from '@/lib/format';
 import { btnCls, cardCls, crumbCls, emptyCls, pillCls } from '@/lib/ui';
@@ -277,7 +277,14 @@ function shipCard(s: FleetShip) {  // the console keys a model by its harbour ke
   const model = s.model || s.key;
   return (
     <div key={s.key} className={cardCls(false, 'card classcard labship')}>
-      <img className="cardart ship" src={artSrc(s.key)} alt="" width={1024} height={576} loading="lazy" decoding="async" onError={(e) => e.currentTarget.remove()} />
+      <InstrumentPlate
+        className="cardart"
+        variant="model"
+        seed={s.key}
+        kicker="MODEL · SPEC"
+        code={s.params ? big(s.params) : undefined}
+        title={s.label}
+      />
       <div className="top"><span className="preset">{s.params ? big(s.params) : '–'}</span><span className="nm">{s.label}</span></div>
       <div className="foot">
         <span>{s.read ? 'benchmarked locally' : 'not benchmarked yet'}</span>
@@ -365,7 +372,15 @@ function LabPage() {
             <>
           <HouseStats d={d} />
           <div className="labprofile">
-            {d.art ? <img className="labhero" src={artSrc(d.art)} alt={`${d.short || d.name}`} width={1024} height={576} fetchPriority="high" decoding="async" onError={(e) => e.currentTarget.remove()} /> : null}
+            <InstrumentPlate
+              className="labhero"
+              variant="lab"
+              seed={d.key}
+              kicker={d.country ? `${d.country.toUpperCase()} · LAB` : 'LAB · PROFILE'}
+              code={d.founded || undefined}
+              title={d.short || d.name}
+              subtitle={d.focus || undefined}
+            />
             <section className={cardCls(false, 'panel')}>
               <h2>{d.short || d.name} <span className="note">{d.country_name} · {d.hq} · since {d.founded}</span></h2>
               <p>{d.description || d.blurb}</p>

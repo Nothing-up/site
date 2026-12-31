@@ -1,8 +1,7 @@
-// Interactive 16th-century Drake Age-of-Sail world chart for Masaq' Reach (/orbitals/masaq/factions).
-// Copperplate/Portolan aesthetic: Kraken, Sea Serpent (Hic Sunt Dracones), spouting Leviathan whale,
-// Drake's Golden Hind galleons & dotted voyage track, four-winds corner scrolls, ornate cartouche,
-// 16-point compass rose, Portolan rhumb lines, smooth animated zoom/pan, zoom-revealed country labels,
-// fullscreen toggle, and a docked brass faction card with 1-click lab doors.
+// Interactive 2036 Global AI Atlas of sovereign nations and labs (/countries).
+// Midnight Teal-Slate + Workshop Amber blueprint aesthetic: geodesic subsea-cable arcs,
+// 2036 meridian calibration reticle, clean tracked monospace ocean captions, smooth animated
+// zoom/pan, zoom-revealed country labels, fullscreen toggle, and a docked country card with 1-click lab doors.
 
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type WheelEvent as ReactWheelEvent } from 'react';
 import { Maximize2, Minimize2, Minus, Plus, RotateCcw, X } from 'lucide-react';
@@ -221,14 +220,13 @@ function clampVB(vb: ViewBox): ViewBox {
   return { x, y, w, h };
 }
 
-/** Smoothly builds a dotted ocean voyage path (inspired by Drake's 1577–1580 Golden Hind route). */
-function voyagePath(coords: [number, number][]): string {
-  return coords
-    .map(([lon, lat], i) => {
-      const [x, y] = project(lon, lat);
-      return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`;
-    })
-    .join(' ');
+/** Build a clean quadratic Bezier geodesic arc between two lon/lat points (without crossing the antimeridian). */
+function cableArc(from: [number, number], to: [number, number], bend = -28): string {
+  const [x1, y1] = project(from[0], from[1]);
+  const [x2, y2] = project(to[0], to[1]);
+  const mx = (x1 + x2) / 2;
+  const my = (y1 + y2) / 2 + bend;
+  return `M${x1.toFixed(1)},${y1.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`;
 }
 
 export default function DrakeWorldMap({ countries }: Props) {
@@ -378,53 +376,31 @@ export default function DrakeWorldMap({ countries }: Props) {
     goPage(`/countries/${encodeURIComponent(info.country)}/labs`, e);
   };
 
-  // Precompute Portolan rhumb lines from three maritime compass hubs
-  const rhumbLines = useMemo(() => {
-    const hubs: [number, number][] = [project(-32, 18), project(-142, -16), project(78, -16)];
-    const lines: { x1: number; y1: number; x2: number; y2: number; key: string }[] = [];
-    hubs.forEach(([hx, hy], hi) => {
-      for (let i = 0; i < 16; i++) {
-        const ang = (i * Math.PI) / 8;
-        lines.push({
-          key: `r-${hi}-${i}`,
-          x1: hx,
-          y1: hy,
-          x2: hx + Math.cos(ang) * 1400,
-          y2: hy + Math.sin(ang) * 1400,
-        });
-      }
-    });
-    return lines;
-  }, []);
-
-  // Dotted Golden Hind / maritime trade arcs
-  const voyageWest = useMemo(() => voyagePath([
-    [-4.1, 50.3], [-16, 36], [-24, 15], [-36, -10], [-56, -38], [-69, -54], [-78, -42], [-84, -14], [-115, 18], [-152, 22], [-178, 12],
-  ]), []);
-  const voyageEast = useMemo(() => voyagePath([
-    [178, 12], [148, 8], [126, 2], [105, -8], [75, -24], [38, -34], [18, -35], [2, -16], [-18, 14], [-14, 38], [-4.1, 50.3],
+  // Restrained subsea-cable / sovereign-commons geodesic arcs connecting major compute hubs
+  const subseaArcs = useMemo(() => ([
+    { key: 'syd-tyo', d: cableArc([151.2, -33.9], [139.7, 35.7], -24) },       // Sydney – Tokyo
+    { key: 'syd-sfo-w', d: cableArc([151.2, -33.9], [180, -2], -18) },         // Sydney – San Francisco (west leg)
+    { key: 'syd-sfo-e', d: cableArc([-180, -2], [-122.4, 37.8], -22) },        // Sydney – San Francisco (east leg)
+    { key: 'lon-nyc', d: cableArc([-0.1, 51.5], [-74.0, 40.7], -32) },         // London – New York
+    { key: 'cpt-lon', d: cableArc([18.4, -33.9], [-0.1, 51.5], -34) },         // Cape Town – London
+    { key: 'sin-syd', d: cableArc([103.8, 1.3], [151.2, -33.9], -26) },        // Singapore – Sydney
   ]), []);
 
   const meridians = [-150, -120, -90, -60, -30, 0, 30, 60, 90, 120, 150];
   const parallels = [-45, -23.44, 0, 23.44, 45, 66.56];
 
-  // Coordinates for mythical creatures, galleons, and cartographic ornaments
-  const [roseX, roseY] = project(-138, -28);
-  const [krakenX, krakenY] = project(-36, 44);
-  const [serpentX, serpentY] = project(-16, -24);
-  const [whaleX, whaleY] = project(76, -30);
-  const [ship1X, ship1Y] = project(-122, 6);
-  const [ship2X, ship2Y] = project(60, -8);
+  // Anchor for the 2036 meridian calibration reticle in the South Pacific
+  const [reticleX, reticleY] = project(-138, -28);
 
   return (
     <section
       className={`drakemapwrap bay fine${expanded ? ' expanded' : ''}`}
       ref={wrapRef}
-      aria-label="Age of Sail interactive world chart of Masaq' Reach"
+      aria-label="Interactive 2036 global AI atlas of sovereign nations and labs"
     >
       <div className="drakemapbar">
         <div className="drakemaptitle">
-          <span className="drakemaplatin">ORBIS TERRARUM · MASAQ&apos; REACH</span>
+          <span className="drakemaplatin">GLOBAL AI ATLAS · 2036 COMMONS</span>
           <div className="drakemapmodes" role="group" aria-label="War-room map layer">
             {MODES.map((m) => (
               <Tip key={m.key} label={m.hint}><button
@@ -490,15 +466,15 @@ export default function DrakeWorldMap({ countries }: Props) {
         >
           <defs>
             <radialGradient id="drake-sea" cx="50%" cy="46%" r="68%">
-              <stop offset="0%" stopColor="#16212c" />
-              <stop offset="58%" stopColor="#0e161f" />
-              <stop offset="100%" stopColor="#080c12" />
+              <stop offset="0%" stopColor="#122029" />
+              <stop offset="58%" stopColor="#0d161d" />
+              <stop offset="100%" stopColor="#090d11" />
             </radialGradient>
-            {/* Subtle engraved copperplate shoreline glow */}
+            {/* Subtle verdigris shoreline edge */}
             <filter id="drake-coast" x="-4%" y="-4%" width="108%" height="108%">
-              <feDropShadow dx="0" dy="0" stdDeviation="1.4" floodColor="#b8925a" floodOpacity="0.22" />
+              <feDropShadow dx="0" dy="0" stdDeviation="1.3" floodColor="#6fb3a0" floodOpacity="0.2" />
             </filter>
-            {/* Subtle aged-vellum stipple grain */}
+            {/* Ultra-fine blueprint texture grain */}
             <filter id="drake-grain">
               <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" />
               <feColorMatrix type="saturate" values="0" />
@@ -508,23 +484,16 @@ export default function DrakeWorldMap({ countries }: Props) {
             </clipPath>
           </defs>
 
-          {/* Outer engraved plate */}
-          <rect x={0} y={0} width={W} height={H} fill="#0a0d11" />
+          {/* Outer blueprint plate */}
+          <rect x={0} y={0} width={W} height={H} fill="#090d11" />
           <rect x={PAD_X} y={PAD_Y} width={INNER_W} height={INNER_H} fill="url(#drake-sea)" />
 
           <g clipPath="url(#drake-inner)">
-            {/* Subtle parchment/copperplate grain overlay */}
-            <rect x={PAD_X} y={PAD_Y} width={INNER_W} height={INNER_H} filter="url(#drake-grain)" opacity={0.035} pointerEvents="none" />
+            {/* Subtle surface grain */}
+            <rect x={PAD_X} y={PAD_Y} width={INNER_W} height={INNER_H} filter="url(#drake-grain)" opacity={0.025} pointerEvents="none" />
 
-            {/* Portolan rhumb lines */}
-            <g className="drake-rhumbs" stroke="#b8925a" strokeOpacity={0.09} strokeWidth={0.6 / Math.sqrt(zoom)} pointerEvents="none">
-              {rhumbLines.map((l) => (
-                <line key={l.key} x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} />
-              ))}
-            </g>
-
-            {/* Graticule lines & Tropics */}
-            <g className="drake-graticule" stroke="#b8925a" strokeOpacity={0.14} strokeWidth={0.7 / Math.sqrt(zoom)} pointerEvents="none">
+            {/* Coordinate graticule & Tropics */}
+            <g className="drake-graticule" stroke="#6fb3a0" strokeOpacity={0.13} strokeWidth={0.65 / Math.sqrt(zoom)} pointerEvents="none">
               {meridians.map((lon) => {
                 const [x] = project(lon, 0);
                 return <line key={`m-${lon}`} x1={x} y1={PAD_Y} x2={x} y2={PAD_Y + INNER_H} />;
@@ -540,97 +509,28 @@ export default function DrakeWorldMap({ countries }: Props) {
                     x2={PAD_X + INNER_W}
                     y2={y}
                     strokeDasharray={Math.abs(lat) === 23.44 ? '4 4' : undefined}
-                    strokeOpacity={special ? 0.28 : 0.14}
+                    strokeOpacity={special ? 0.24 : 0.12}
                   />
                 );
               })}
             </g>
 
-            {/* Faint dotted Golden Hind circumnavigation track */}
-            <g fill="none" stroke="#d4aa6a" strokeOpacity={0.22} strokeWidth={0.95 / Math.sqrt(zoom)} strokeDasharray="3 4" pointerEvents="none">
-              <path d={voyageWest} />
-              <path d={voyageEast} />
+            {/* Subsea-cable / sovereign-commons geodesic arcs */}
+            <g fill="none" stroke="#6fb3a0" strokeOpacity={0.18} strokeWidth={1.0 / Math.sqrt(zoom)} strokeDasharray="3 5" pointerEvents="none">
+              {subseaArcs.map((arc) => (
+                <path key={arc.key} d={arc.d} />
+              ))}
             </g>
 
-            {/* Classical Latin ocean legends & Tropic captions */}
-            <g className="drake-oceans" fill="#c7a063" fillOpacity={0.26} fontFamily="Georgia, serif" fontStyle="italic" textAnchor="middle" pointerEvents="none">
-              <text x={project(-142, 14)[0]} y={project(-142, 14)[1]} fontSize={13} letterSpacing={5}>MARE PACIFICVM</text>
-              <text x={project(-35, 22)[0]} y={project(-35, 22)[1]} fontSize={11.5} letterSpacing={4}>OCEANVS ATLANTICVS</text>
-              <text x={project(78, -16)[0]} y={project(78, -16)[1]} fontSize={11.5} letterSpacing={4}>OCEANVS INDICVS</text>
-              <text x={project(-154, 24.8)[0]} y={project(-154, 24.8)[1]} fontSize={6.5} letterSpacing={2} fillOpacity={0.32}>TROPICVS CANCRI</text>
-              <text x={project(-154, -22)[0]} y={project(-154, -22)[1]} fontSize={6.5} letterSpacing={2} fillOpacity={0.32}>TROPICVS CAPRICORNI</text>
-              <text x={project(-154, 1.5)[0]} y={project(-154, 1.5)[1]} fontSize={6.5} letterSpacing={2} fillOpacity={0.32}>AEQVATOR</text>
+            {/* Modern monospace ocean labels & Tropic captions */}
+            <g className="drake-oceans" fill="#6fb3a0" fillOpacity={0.3} fontFamily="var(--mono, ui-monospace, monospace)" textAnchor="middle" pointerEvents="none">
+              <text x={project(-142, 14)[0]} y={project(-142, 14)[1]} fontSize={11} letterSpacing={4.5}>PACIFIC OCEAN</text>
+              <text x={project(-35, 22)[0]} y={project(-35, 22)[1]} fontSize={10} letterSpacing={3.8}>ATLANTIC OCEAN</text>
+              <text x={project(78, -16)[0]} y={project(78, -16)[1]} fontSize={10} letterSpacing={3.8}>INDIAN OCEAN</text>
+              <text x={project(-154, 24.8)[0]} y={project(-154, 24.8)[1]} fontSize={6.2} letterSpacing={1.8} fillOpacity={0.34}>TROPIC OF CANCER</text>
+              <text x={project(-154, -22)[0]} y={project(-154, -22)[1]} fontSize={6.2} letterSpacing={1.8} fillOpacity={0.34}>TROPIC OF CAPRICORN</text>
+              <text x={project(-154, 1.5)[0]} y={project(-154, 1.5)[1]} fontSize={6.2} letterSpacing={1.8} fillOpacity={0.36}>EQUATOR</text>
             </g>
-
-            {/* MYTHICAL CREATURE 1: THE KRAKEN (North Atlantic) */}
-            <g transform={`translate(${krakenX}, ${krakenY}) scale(0.9)`} className="drake-motif" pointerEvents="none">
-              {/* Engraved sea ripples */}
-              <path d="M-36,12 Q-18,7 0,12 Q18,17 36,12" fill="none" stroke="#b8925a" strokeOpacity={0.32} strokeWidth={0.8} />
-              <path d="M-28,17 Q-12,13 4,17 Q20,21 30,17" fill="none" stroke="#b8925a" strokeOpacity={0.22} strokeWidth={0.6} />
-              {/* Domed Kraken mantle */}
-              <path d="M-9,5 C-11,-14 -4,-23 0,-25 C4,-23 11,-14 9,5 Z" fill="#18222c" stroke="#c89e5c" strokeOpacity={0.68} strokeWidth={1} />
-              <path d="M-5,-10 Q0,-17 5,-10 M-6,-4 Q0,-10 6,-4" fill="none" stroke="#c89e5c" strokeOpacity={0.4} strokeWidth={0.6} />
-              {/* Glowing eyes */}
-              <circle cx={-3.5} cy={0} r={1.4} fill="#e5b96c" fillOpacity={0.85} />
-              <circle cx={3.5} cy={0} r={1.4} fill="#e5b96c" fillOpacity={0.85} />
-              {/* Six writhing curling tentacles */}
-              <path d="M-7,4 C-18,2 -28,-6 -24,-14 C-21,-19 -15,-14 -19,-10" fill="none" stroke="#c89e5c" strokeOpacity={0.65} strokeWidth={1.35} strokeLinecap="round" />
-              <path d="M-9,7 C-22,10 -34,4 -32,-4 C-31,-9 -25,-6 -27,-2" fill="none" stroke="#c89e5c" strokeOpacity={0.55} strokeWidth={1.2} strokeLinecap="round" />
-              <path d="M-5,9 C-14,17 -24,20 -29,14" fill="none" stroke="#c89e5c" strokeOpacity={0.5} strokeWidth={1.1} strokeLinecap="round" />
-              <path d="M7,4 C18,2 28,-6 24,-14 C21,-19 15,-14 19,-10" fill="none" stroke="#c89e5c" strokeOpacity={0.65} strokeWidth={1.35} strokeLinecap="round" />
-              <path d="M9,7 C22,10 34,4 32,-4 C31,-9 25,-6 27,-2" fill="none" stroke="#c89e5c" strokeOpacity={0.55} strokeWidth={1.2} strokeLinecap="round" />
-              <path d="M5,9 C14,17 24,20 29,14" fill="none" stroke="#c89e5c" strokeOpacity={0.5} strokeWidth={1.1} strokeLinecap="round" />
-              <text y={27} textAnchor="middle" fill="#c89e5c" fillOpacity={0.42} fontSize={6.5} fontFamily="Georgia, serif" fontStyle="italic" letterSpacing={2}>KRAKEN</text>
-            </g>
-
-            {/* MYTHICAL CREATURE 2: SEA SERPENT / LEVIATHAN (South Atlantic — HIC SVNT DRACONES) */}
-            <g transform={`translate(${serpentX}, ${serpentY}) scale(0.95)`} className="drake-motif" pointerEvents="none">
-              {/* Water baseline */}
-              <path d="M-44,6 Q-30,2 -16,6 Q0,10 16,6 Q32,2 44,6" fill="none" stroke="#b8925a" strokeOpacity={0.3} strokeWidth={0.75} />
-              {/* Sinuous dragon-serpent arches rising from waves */}
-              <path d="M-34,5 C-32,-9 -22,-11 -16,-3 C-10,5 -4,6 0,-4 C5,-14 15,-12 18,4" fill="none" stroke="#c89e5c" strokeOpacity={0.68} strokeWidth={2.2} strokeLinecap="round" />
-              {/* Dorsal spines */}
-              <path d="M-28,-6 L-27,-10 M-23,-7 L-22,-11 M4,-9 L5,-13 M9,-10 L10,-14" stroke="#e5b96c" strokeOpacity={0.6} strokeWidth={0.8} />
-              {/* Horned serpent head & forked tongue */}
-              <path d="M16,-1 C21,-6 28,-5 31,-2 C28,1 23,2 18,1 Z" fill="#18222c" stroke="#c89e5c" strokeOpacity={0.72} strokeWidth={0.95} />
-              <path d="M22,-5 L20,-10 M25,-4 L26,-9" stroke="#e5b96c" strokeOpacity={0.65} strokeWidth={0.75} />
-              <path d="M31,-2 L36,-3 M34,-2.5 L37,-0.5" stroke="#e5b96c" strokeOpacity={0.65} strokeWidth={0.65} />
-              {/* Coiled tail fluke */}
-              <path d="M-34,5 C-39,2 -43,-4 -40,-9 C-37,-5 -35,-4 -33,-6" fill="none" stroke="#c89e5c" strokeOpacity={0.6} strokeWidth={1.1} strokeLinecap="round" />
-              <text y={18} textAnchor="middle" fill="#c89e5c" fillOpacity={0.44} fontSize={6.5} fontFamily="Georgia, serif" fontStyle="italic" letterSpacing={2}>HIC SVNT DRACONES</text>
-            </g>
-
-            {/* MYTHICAL CREATURE 3: SPOUTING LEVIATHAN WHALE (Indian Ocean) */}
-            <g transform={`translate(${whaleX}, ${whaleY}) scale(0.9)`} className="drake-motif" pointerEvents="none">
-              <path d="M-34,6 Q-16,2 2,6 Q20,10 34,6" fill="none" stroke="#b8925a" strokeOpacity={0.3} strokeWidth={0.75} />
-              {/* Arched whale back */}
-              <path d="M-22,5 C-18,-9 4,-11 16,1 C20,4 24,4 28,-4 C24,-3 22,-6 24,-9 C19,-6 17,-2 15,2" fill="#16202a" stroke="#c89e5c" strokeOpacity={0.65} strokeWidth={1.15} strokeLinecap="round" strokeLinejoin="round" />
-              {/* Eye & baleen lines */}
-              <circle cx={-12} cy={0} r={1.1} fill="#e5b96c" fillOpacity={0.8} />
-              <path d="M-19,4 L-12,4 M-18,2 L-14,2" stroke="#c89e5c" strokeOpacity={0.4} strokeWidth={0.6} />
-              {/* Twin fountain water spouts */}
-              <path d="M-9,-7 C-10,-15 -16,-19 -20,-16 M-9,-7 C-8,-15 -2,-19 2,-16" fill="none" stroke="#e5b96c" strokeOpacity={0.65} strokeWidth={0.9} strokeLinecap="round" />
-              <text y={17} textAnchor="middle" fill="#c89e5c" fillOpacity={0.4} fontSize={6.5} fontFamily="Georgia, serif" fontStyle="italic" letterSpacing={2}>LEVIATHAN</text>
-            </g>
-
-            {/* AGE OF SAIL GALLEONS UNDER FULL SAIL */}
-            {[
-              { x: ship1X, y: ship1Y, s: 0.78, flip: 1 },
-              { x: ship2X, y: ship2Y, s: 0.72, flip: -1 },
-            ].map((sh, idx) => (
-              <g key={`ship-${idx}`} transform={`translate(${sh.x}, ${sh.y}) scale(${sh.s * sh.flip}, ${sh.s})`} className="drake-motif" pointerEvents="none">
-                <path d="M-18,7 Q0,4 18,7" fill="none" stroke="#b8925a" strokeOpacity={0.34} strokeWidth={0.75} />
-                {/* Hull */}
-                <path d="M-13,5 L-16,-1 L14,-1 L10,5 Z" fill="#1b242e" stroke="#c89e5c" strokeOpacity={0.72} strokeWidth={0.95} />
-                {/* Masts & billowing square sails */}
-                <line x1={-4} y1={-1} x2={-4} y2={-19} stroke="#c89e5c" strokeOpacity={0.7} strokeWidth={0.9} />
-                <line x1={5} y1={-1} x2={5} y2={-15} stroke="#c89e5c" strokeOpacity={0.65} strokeWidth={0.8} />
-                <path d="M-11,-15 Q-2,-11 -11,-4 L-2,-4 Q5,-11 -2,-15 Z" fill="#241e15" stroke="#d9b272" strokeOpacity={0.7} strokeWidth={0.85} />
-                <path d="M1,-12 Q7,-9 1,-4 L8,-4 Q13,-9 8,-12 Z" fill="#241e15" stroke="#d9b272" strokeOpacity={0.65} strokeWidth={0.8} />
-                {/* Pennant */}
-                <path d="M-4,-19 L3,-17.5 L-4,-16" fill="#e5b96c" fillOpacity={0.75} />
-              </g>
-            ))}
 
             {/* Country polygons */}
             <g filter="url(#drake-coast)">
@@ -787,68 +687,61 @@ export default function DrakeWorldMap({ countries }: Props) {
               })}
             </g>
 
-            {/* Ornate 16-point Compass Rose in the South Pacific */}
-            <g transform={`translate(${roseX}, ${roseY})`} className="drake-rose" pointerEvents="none">
-              <circle r={38} fill="none" stroke="#b8925a" strokeOpacity={0.36} strokeWidth={0.9} />
-              <circle r={33} fill="none" stroke="#b8925a" strokeOpacity={0.22} strokeWidth={0.6} strokeDasharray="2 2" />
-              <circle r={12} fill="none" stroke="#b8925a" strokeOpacity={0.28} strokeWidth={0.6} />
-              {[0, 22.5, 45, 67.5, 90, 112.5, 135, 157.5, 180, 202.5, 225, 247.5, 270, 292.5, 315, 337.5].map((deg) => {
-                const cardinal = deg % 90 === 0;
-                const inter = deg % 45 === 0 && !cardinal;
-                const len = cardinal ? -35 : inter ? -26 : -17;
-                const w = cardinal ? 4.2 : inter ? 3.0 : 1.8;
-                return (
-                  <polygon
-                    key={deg}
-                    points={`0,${len} ${w},-6 0,0 -${w},-6`}
-                    transform={`rotate(${deg})`}
-                    fill={deg === 0 ? '#e5b96c' : cardinal ? '#c89e5c' : inter ? '#8c6f43' : '#5e4c2f'}
-                    fillOpacity={cardinal ? 0.8 : 0.48}
-                  />
-                );
-              })}
-              {/* Fleur-de-lis tip on North */}
-              <path d="M0,-41 C-3,-37 -5,-35 -2,-34 L0,-36 L2,-34 C5,-35 3,-37 0,-41 Z" fill="#e5b96c" fillOpacity={0.85} />
-              <circle r={4} fill="#0e141c" stroke="#e5b96c" strokeWidth={1.1} />
-              <text y={-44} textAnchor="middle" fill="#e5b96c" fontSize={9.5} fontFamily="Georgia, serif" letterSpacing={1}>N</text>
-              <text y={50} textAnchor="middle" fill="#b8925a" fontSize={8.5} fontFamily="Georgia, serif">S</text>
-              <text x={46} y={3} textAnchor="middle" fill="#b8925a" fontSize={8.5} fontFamily="Georgia, serif">E</text>
-              <text x={-46} y={3} textAnchor="middle" fill="#b8925a" fontSize={8.5} fontFamily="Georgia, serif">W</text>
+            {/* 2036 Meridian Calibration Reticle in the South Pacific */}
+            <g transform={`translate(${reticleX}, ${reticleY})`} className="drake-rose" pointerEvents="none">
+              <circle r={34} fill="none" stroke="#6fb3a0" strokeOpacity={0.34} strokeWidth={0.9} />
+              <circle r={26} fill="none" stroke="#6fb3a0" strokeOpacity={0.2} strokeWidth={0.6} strokeDasharray="2 3" />
+              <circle r={12} fill="none" stroke="#d8b566" strokeOpacity={0.36} strokeWidth={0.7} />
+              <line x1={-38} y1={0} x2={-16} y2={0} stroke="#6fb3a0" strokeOpacity={0.42} strokeWidth={0.85} />
+              <line x1={16} y1={0} x2={38} y2={0} stroke="#6fb3a0" strokeOpacity={0.42} strokeWidth={0.85} />
+              <line x1={0} y1={-38} x2={0} y2={-16} stroke="#d8b566" strokeOpacity={0.68} strokeWidth={1.1} />
+              <line x1={0} y1={16} x2={0} y2={38} stroke="#6fb3a0" strokeOpacity={0.42} strokeWidth={0.85} />
+              {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
+                <line
+                  key={deg}
+                  x1={0}
+                  y1={deg % 90 === 0 ? -34 : -31}
+                  x2={0}
+                  y2={-28}
+                  transform={`rotate(${deg})`}
+                  stroke={deg === 0 ? '#d8b566' : '#6fb3a0'}
+                  strokeOpacity={deg % 90 === 0 ? 0.72 : 0.36}
+                  strokeWidth={deg % 90 === 0 ? 1.1 : 0.75}
+                />
+              ))}
+              <circle r={2.8} fill="#d8b566" />
+              <text y={-42} textAnchor="middle" fill="#d8b566" fontSize={8.5} fontFamily="var(--mono, ui-monospace, monospace)" letterSpacing={1}>N</text>
+              <text y={48} textAnchor="middle" fill="#6fb3a0" fontSize={7.5} fontFamily="var(--mono, ui-monospace, monospace)" fillOpacity={0.7}>S</text>
+              <text x={45} y={2.5} textAnchor="middle" fill="#6fb3a0" fontSize={7.5} fontFamily="var(--mono, ui-monospace, monospace)" fillOpacity={0.7}>E</text>
+              <text x={-45} y={2.5} textAnchor="middle" fill="#6fb3a0" fontSize={7.5} fontFamily="var(--mono, ui-monospace, monospace)" fillOpacity={0.7}>W</text>
             </g>
 
-            {/* Engraved Cartouche in lower-left corner */}
-            <g transform={`translate(${PAD_X + 18}, ${PAD_Y + INNER_H - 66})`} pointerEvents="none">
-              <rect x={0} y={0} width={174} height={50} rx={3} fill="#0b1017" fillOpacity={0.86} stroke="#b8925a" strokeOpacity={0.55} strokeWidth={1} />
-              <rect x={4} y={4} width={166} height={42} rx={2} fill="none" stroke="#b8925a" strokeOpacity={0.28} strokeWidth={0.7} />
-              <text x={87} y={19} textAnchor="middle" fill="#e5b96c" fontSize={8.5} fontFamily="Georgia, serif" letterSpacing={2.2}>ORBIS TERRARVM</text>
-              <line x1={28} y1={24} x2={146} y2={24} stroke="#b8925a" strokeOpacity={0.4} strokeWidth={0.6} />
-              <text x={87} y={35} textAnchor="middle" fill="#c7b99e" fontSize={7.2} fontFamily="Georgia, serif" fontStyle="italic" letterSpacing={1}>
-                Masaq&apos; Reach · {countries.length} Charted Nations
+            {/* 2036 Atlas Registration Plate in lower-left corner */}
+            <g transform={`translate(${PAD_X + 18}, ${PAD_Y + INNER_H - 64})`} pointerEvents="none">
+              <rect x={0} y={0} width={196} height={48} rx={2} fill="#090d11" fillOpacity={0.88} stroke="#6fb3a0" strokeOpacity={0.45} strokeWidth={1} />
+              <path d="M0,10 L0,0 L10,0 M186,0 L196,0 L196,10 M0,38 L0,48 L10,48 M186,48 L196,48 L196,38" fill="none" stroke="#d8b566" strokeWidth={1.3} />
+              <text x={98} y={18} textAnchor="middle" fill="#d8b566" fontSize={8} fontFamily="var(--mono, ui-monospace, monospace)" fontWeight={600} letterSpacing={1.8}>GLOBAL AI ATLAS</text>
+              <line x1={24} y1={24} x2={172} y2={24} stroke="#6fb3a0" strokeOpacity={0.32} strokeWidth={0.6} />
+              <text x={98} y={35} textAnchor="middle" fill="#cfe2dc" fontSize={7} fontFamily="var(--mono, ui-monospace, monospace)" letterSpacing={0.8}>
+                2036 Commons · {countries.length} Charted Nations
               </text>
-              <text x={87} y={43} textAnchor="middle" fill="#9a8b72" fontSize={5.8} fontFamily="Georgia, serif" letterSpacing={1.4}>
-                ANNO MMXXVI
+              <text x={98} y={43} textAnchor="middle" fill="#6fb3a0" fontSize={5.8} fontFamily="var(--mono, ui-monospace, monospace)" fillOpacity={0.78} letterSpacing={1.2}>
+                REF · 2026
               </text>
-            </g>
-
-            {/* Four-Winds classical corner scrolls */}
-            <g fill="#b8925a" fillOpacity={0.28} fontSize={6.5} fontFamily="Georgia, serif" fontStyle="italic" letterSpacing={1.6} pointerEvents="none">
-              <text x={PAD_X + 12} y={PAD_Y + 14}>ZEPHYRVS</text>
-              <text x={PAD_X + INNER_W - 12} y={PAD_Y + 14} textAnchor="end">BOREAS</text>
-              <text x={PAD_X + INNER_W - 12} y={PAD_Y + INNER_H - 10} textAnchor="end">EVRVS · AVSTER</text>
             </g>
           </g>
 
-          {/* Double-ruled engraved cartographic border with alternating degree ticks */}
-          <rect x={PAD_X} y={PAD_Y} width={INNER_W} height={INNER_H} fill="none" stroke="#b8925a" strokeOpacity={0.6} strokeWidth={1.2} />
-          <rect x={PAD_X - 5} y={PAD_Y - 5} width={INNER_W + 10} height={INNER_H + 10} fill="none" stroke="#b8925a" strokeOpacity={0.35} strokeWidth={0.8} />
-          <g fill="#b8925a" fillOpacity={0.62} fontSize={8.5} fontFamily="Georgia, serif" textAnchor="middle">
+          {/* Clean blueprint border with degree ticks */}
+          <rect x={PAD_X} y={PAD_Y} width={INNER_W} height={INNER_H} fill="none" stroke="#6fb3a0" strokeOpacity={0.42} strokeWidth={1.1} />
+          <rect x={PAD_X - 5} y={PAD_Y - 5} width={INNER_W + 10} height={INNER_H + 10} fill="none" stroke="#23333f" strokeOpacity={0.85} strokeWidth={0.9} />
+          <g fill="#6fb3a0" fillOpacity={0.68} fontSize={8} fontFamily="var(--mono, ui-monospace, monospace)" textAnchor="middle">
             {meridians.map((lon) => {
               const [x] = project(lon, 0);
               const lbl = lon === 0 ? '0°' : lon < 0 ? `${Math.abs(lon)}°W` : `${lon}°E`;
               return (
                 <g key={`tlon-${lon}`}>
-                  <line x1={x} y1={PAD_Y - 5} x2={x} y2={PAD_Y} stroke="#b8925a" strokeOpacity={0.55} strokeWidth={0.8} />
-                  <line x1={x} y1={PAD_Y + INNER_H} x2={x} y2={PAD_Y + INNER_H + 5} stroke="#b8925a" strokeOpacity={0.55} strokeWidth={0.8} />
+                  <line x1={x} y1={PAD_Y - 5} x2={x} y2={PAD_Y} stroke="#6fb3a0" strokeOpacity={0.45} strokeWidth={0.8} />
+                  <line x1={x} y1={PAD_Y + INNER_H} x2={x} y2={PAD_Y + INNER_H + 5} stroke="#6fb3a0" strokeOpacity={0.45} strokeWidth={0.8} />
                   <text x={x} y={PAD_Y - 10}>{lbl}</text>
                 </g>
               );
@@ -858,8 +751,8 @@ export default function DrakeWorldMap({ countries }: Props) {
               const lbl = lat === 0 ? 'EQ' : lat > 0 ? `${lat}°N` : `${Math.abs(lat)}°S`;
               return (
                 <g key={`tlat-${lat}`}>
-                  <line x1={PAD_X - 5} y1={y} x2={PAD_X} y2={y} stroke="#b8925a" strokeOpacity={0.55} strokeWidth={0.8} />
-                  <line x1={PAD_X + INNER_W} y1={y} x2={PAD_X + INNER_W + 5} y2={y} stroke="#b8925a" strokeOpacity={0.55} strokeWidth={0.8} />
+                  <line x1={PAD_X - 5} y1={y} x2={PAD_X} y2={y} stroke="#6fb3a0" strokeOpacity={0.45} strokeWidth={0.8} />
+                  <line x1={PAD_X + INNER_W} y1={y} x2={PAD_X + INNER_W + 5} y2={y} stroke="#6fb3a0" strokeOpacity={0.45} strokeWidth={0.8} />
                   <text x={PAD_X - 18} y={y + 3}>{lbl}</text>
                 </g>
               );
@@ -936,7 +829,7 @@ export default function DrakeWorldMap({ countries }: Props) {
               </button>
             ) : null}
             <a className="drakemapdockopen" href={`/countries/${encodeURIComponent(selected.country)}/labs`}>
-              Open {selected.name} faction page →
+              Open {selected.name} labs →
             </a>
           </aside>
         ) : null}
@@ -972,7 +865,7 @@ export default function DrakeWorldMap({ countries }: Props) {
             <span className="drakemaplegitem"><i className="sw sw-base" />1 lab / research house</span>
           </>
         )}
-        <span className="drakemaplegitem"><i className="sw sw-beacon" />Harbour beacon</span>
+        <span className="drakemaplegitem"><i className="sw sw-beacon" />Hub beacon</span>
       </div>
     </section>
   );

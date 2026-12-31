@@ -419,7 +419,7 @@ export default function HpcBatchStudio({ open = true, onToggle }: HpcBatchStudio
                 className="uni-input"
               >
                 <option value="100m">Ned Kelly · 100M</option>
-                <option value="500m">Hargrave · ~384M</option>
+                <option value="500m">Ostrom · ~384M</option>
                 <option value="1b">Sovereign · 1B</option>
                 <option value="3b">Sovereign · 3B</option>
               </Select>

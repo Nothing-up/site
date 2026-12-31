@@ -3,7 +3,7 @@
 // own at /countries/alliances.
 
 import type { ReactNode } from 'react';
-import { artSrc } from '@/scripts/views/helpers';
+import { InstrumentPlate } from '@/components/InstrumentPlate';
 import { KNOWN_LABS } from '@/lib/countriesExplore';
 import { COUNTRY_SHORT, CountryTile, houseHref, KINDS, plural, type FactionGroup, type GroupingSection, type House } from './LabCards';
 import '@/styles/countries-explore.css';
@@ -40,7 +40,14 @@ export default function CountriesExplore({ labs, groups, sections, map, openRead
             {known.map(({ key, product, line, house }) => (
               <li key={key}>
                 <a className="cxlab bay fine field" href={houseHref(house)}>
-                  <img className="cxlabart" src={artSrc(house.art)} alt="" width={1024} height={576} loading="eager" decoding="async" onError={(e) => e.currentTarget.remove()} />
+                  <InstrumentPlate
+                    className="cxlabart"
+                    variant="lab"
+                    seed={house.key}
+                    kicker={house.country ? `${house.country.toUpperCase()} · LAB` : 'LAB · PROFILE'}
+                    title={product}
+                    subtitle={house.focus || undefined}
+                  />
                   <span className="cxlabbody">
                     <b>{product}</b>
                     <span className="cxlabby">

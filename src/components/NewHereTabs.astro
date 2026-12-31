@@ -1,12 +1,10 @@
 ---
-// The New here? title and its two tabs (19 November): each tab is its own page, so the row is links, drawn the same
-// on both (Tabs.astro, UI.md "Navigation"). The Overview is /new-here; the Training is /new-here/training, and its
-// own acts (learning, the nature, questions, building) are a second row inside it. A Bespoke models tab was added
-// and taken down again on 20 November (Justin: "let's not advertise or lock in commercials yet"). The Culture is the third
-// tab from the same day: the third door's own page, /new-here/culture, the homage to Banks.
+// The New here? title and its tabs: each tab is its own page, so the row is links, drawn the same
+// on every view (Tabs.astro, UI.md "Navigation"). Overview is /new-here, Training is /new-here/training,
+// and Our Compass is /new-here/compass (the four books & 2036 Commons behind the Charter).
 import Tabs from './Tabs.astro';
 
-interface Props { active: 'overview' | 'training' | 'culture' }
+interface Props { active: 'overview' | 'training' | 'compass' }
 const { active } = Astro.props;
 ---
 <h1>New here?</h1>
@@ -14,10 +12,10 @@ const { active } = Astro.props;
   level="tab"
   id="nh-tabs"
   class="newheretabs"
-  ariaLabel="New here: the overview, the training and the Culture"
+  ariaLabel="New here: Overview, Training and Our Compass"
   items={[
     { key: 'nh-tab-overview', label: 'Overview', href: '/new-here', active: active === 'overview' },
     { key: 'nh-tab-training', label: 'Training', href: '/new-here/training', active: active === 'training' },
-    { key: 'nh-tab-culture', label: 'The Culture', href: '/new-here/culture', active: active === 'culture' },
+    { key: 'nh-tab-compass', label: 'Our Compass', href: '/new-here/compass', active: active === 'compass' },
   ]}
 />

@@ -33,21 +33,21 @@ export function isSub1bHash(hash: string): boolean {
   return SUB_1B_HASHES.has(hash.replace(/^#/, '').toLowerCase());
 }
 
-/** Canonical Hargrave URL when someone follows a legacy Ned Kelly `#sub-1b` bookmark. */
+/** Canonical Ostrom URL when someone follows a legacy Ned Kelly `#sub-1b` bookmark. */
 export function sub1bRedirectUrl(search: string): string {
   const params = new URLSearchParams(search);
   const next = new URLSearchParams();
   next.set('tab', 'leaderboard');
   const compare = params.get('compare');
   if (compare) next.set('compare', compare);
-  return `/models/hargrave?${next.toString()}#sub-1b`;
+  return `/models/ostrom?${next.toString()}#sub-1b`;
 }
 
 export interface LeaderboardShellProps {
   initialClaims: FlagshipLivePayload;
   bundleMb: number;
   bfclV4Score: number;
-  /** Test seam for intercepting `#sub-1b` → Hargrave redirects without triggering jsdom navigation. */
+  /** Test seam for intercepting `#sub-1b` → Ostrom redirects without triggering jsdom navigation. */
   onRedirectSub1b?: (url: string) => void;
 }
 
@@ -60,7 +60,7 @@ function LeaderboardShellInner({ initialClaims, bundleMb, bfclV4Score, onRedirec
   const fleetApi = useApi<FleetLeaderboardResponse>('/api/fleet/leaderboard', 45000);
   const recordsApi = useApi<RecordBook>('/api/records', 120000);
 
-  // Hand off legacy `#sub-1b` / `#sub1b` bookmarks cleanly to Hargrave's Sub-1B leaderboard.
+  // Hand off legacy `#sub-1b` / `#sub1b` bookmarks cleanly to Ostrom's Sub-1B leaderboard.
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const maybeRedirect = () => {
@@ -98,8 +98,8 @@ function LeaderboardShellInner({ initialClaims, bundleMb, bfclV4Score, onRedirec
             <h1 className="lbs-title">Leaderboard</h1>
           </div>
           <div className="lbs-header-links">
-            <a className="lbs-head-link" href="/models/hargrave?tab=leaderboard#sub-1b">
-              Hargrave Sub-1B Matrix →
+            <a className="lbs-head-link" href="/models/ostrom?tab=leaderboard#sub-1b">
+              Ostrom Sub-1B Matrix →
             </a>
             <a className="lbs-head-link" href="/leaderboard/evals">
               All Eval Guides ↗

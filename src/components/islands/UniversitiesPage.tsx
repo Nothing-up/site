@@ -45,7 +45,7 @@ const INTAKE_LABELS: Record<IntakeKind, { tab: string; subtitle: string; title: 
     title: 'Cohort 1 team application',
     asks: [
       'What we want to build:',
-      'Model size (100M–7B, e.g. Ned Kelly, Hargrave, or 1B):',
+      'Model size (100M–7B, e.g. Ned Kelly, Ostrom, or 1B):',
       'Team size:',
       'Data we plan to train on:',
     ],
@@ -178,7 +178,7 @@ function UniversitiesPage() {
           Students and researchers shouldn&apos;t have to rent closed overseas APIs or give up equity just to train a
           language model from scratch. Nothing Up gives Australian campuses the same open{' '}
           <a href="/factory">100M–7B Factory</a> that built <a href="/models/ned-kelly">Ned Kelly</a> and{' '}
-          <a href="/models/hargrave">Hargrave</a> — from 45-minute browser labs up to sovereign runs on Australian GPUs.
+          <a href="/models/ostrom">Ostrom</a> — from 45-minute browser labs up to sovereign runs on Australian GPUs.
         </p>
 
         <div className="uni-hero-actions">

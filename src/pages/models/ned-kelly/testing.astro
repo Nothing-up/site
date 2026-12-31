@@ -176,7 +176,7 @@ const code = [
         </div>
         <dl class="nks-facts">
           <div><dt>Most tests are samples</dt><dd>Ned usually answered 30 to 100 questions. On 100 questions, chance alone can move a score by about ten points either way.</dd></div>
-          <div><dt><a href="/leaderboard/evals/when2call#when2call">When2Call</a> is a full same-questions run</dt><dd>Both models ran the full evaluation set (3,652 questions for Ned vs 3,647 for {RIVAL_NAME}). Strictness on restraint cases — over-calling when no tool fits — still leaves clear headroom for <a href="/models/hargrave">Hargrave</a>.</dd></div>
+          <div><dt><a href="/leaderboard/evals/when2call#when2call">When2Call</a> is a full same-questions run</dt><dd>Both models ran the full evaluation set (3,652 questions for Ned vs 3,647 for {RIVAL_NAME}). Strictness on restraint cases — over-calling when no tool fits — still leaves clear headroom for <a href="/models/ostrom">Ostrom</a>.</dd></div>
           <div><dt><a href="/leaderboard/evals/bfcl#bfcl">BFCL</a> has a no-call floor</dt><dd>A model that never calls a tool still scores 16.7% (the no-call floor). Ned’s {bfcl.ned} is modestly above that floor, whereas <a href="/leaderboard/bouts/liquid-ai">{RIVAL_NAME}</a> scored {bfcl.rival} with its native OpenAI tool templates enabled.</dd></div>
           <div><dt>It’s weak at facts and exact rules</dt><dd>Ned scored {read('simpleqa').ned} on <a href="/leaderboard/evals/knowledge-honesty#simpleqa">SimpleQA</a> recalling facts and {read('ifeval').ned} on <a href="/leaderboard/evals/instructions-context#ifeval">IFEval</a> obeying written rules, where the rival got {read('ifeval').rival}. Give it a tool to look things up.</dd></div>
         </dl>

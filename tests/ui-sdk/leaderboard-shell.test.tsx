@@ -6,7 +6,7 @@ import LeaderboardShell, {
   LEADERBOARD_TABS,
   sub1bRedirectUrl,
 } from '@/components/islands/LeaderboardShell';
-import HargraveLeaderboard from '@/components/islands/HargraveLeaderboard';
+import OstromLeaderboard from '@/components/islands/OstromLeaderboard';
 import HarbourBouts from '@/components/islands/HarbourBouts';
 import BoutChronicle from '@/components/islands/BoutChronicle';
 import FleetLeaderboard, { flagshipVariantPriority } from '@/components/islands/FleetLeaderboard';
@@ -164,7 +164,7 @@ afterEach(() => {
   window.history.replaceState(null, '', '/models/ned-kelly/leaderboard');
 });
 
-describe('LeaderboardShell 3-tab routing (Fight Card, Sub-400M, Ten Goals), Sub-1B handoff to Hargrave, and data sharing', () => {
+describe('LeaderboardShell 3-tab routing (Fight Card, Sub-400M, Ten Goals), Sub-1B handoff to Ostrom, and data sharing', () => {
   it('resolves Ned Kelly aliases cleanly with fight-card first and no sub-1b tab', () => {
     expect(LEADERBOARD_TABS).toEqual(['fight-card', 'sub-400m', 'goals']);
     expect(tabFromHash('#leaderboard', LEADERBOARD_TABS, { aliases: LEADERBOARD_ALIASES })).toBe('sub-400m');
@@ -177,11 +177,11 @@ describe('LeaderboardShell 3-tab routing (Fight Card, Sub-400M, Ten Goals), Sub-
     expect(tabFromHash('#ten-goals', LEADERBOARD_TABS, { aliases: LEADERBOARD_ALIASES })).toBe('goals');
     expect(isSub1bHash('#sub-1b')).toBe(true);
     expect(isSub1bHash('#sub1b')).toBe(true);
-    expect(sub1bRedirectUrl('')).toBe('/models/hargrave?tab=leaderboard#sub-1b');
-    expect(sub1bRedirectUrl('?compare=a,b')).toBe('/models/hargrave?tab=leaderboard&compare=a%2Cb#sub-1b');
+    expect(sub1bRedirectUrl('')).toBe('/models/ostrom?tab=leaderboard#sub-1b');
+    expect(sub1bRedirectUrl('?compare=a,b')).toBe('/models/ostrom?tab=leaderboard&compare=a%2Cb#sub-1b');
   });
 
-  it('redirects legacy #sub-1b bookmarks on Ned Kelly leaderboard to Hargrave Sub-1B leaderboard', () => {
+  it('redirects legacy #sub-1b bookmarks on Ned Kelly leaderboard to Ostrom Sub-1B leaderboard', () => {
     stubFetch();
     const redirectSpy = vi.fn();
     window.history.replaceState(null, '', '/models/ned-kelly/leaderboard?compare=a,b#sub-1b');
@@ -193,7 +193,7 @@ describe('LeaderboardShell 3-tab routing (Fight Card, Sub-400M, Ten Goals), Sub-
         onRedirectSub1b={redirectSpy}
       />,
     );
-    expect(redirectSpy).toHaveBeenCalledWith('/models/hargrave?tab=leaderboard&compare=a%2Cb#sub-1b');
+    expect(redirectSpy).toHaveBeenCalledWith('/models/ostrom?tab=leaderboard&compare=a%2Cb#sub-1b');
   });
 
   it('opens on Fight Card by default, switches across all 3 Ned Kelly tabs, and fetches leaderboard only once', async () => {
@@ -309,11 +309,11 @@ describe('LeaderboardShell 3-tab routing (Fight Card, Sub-400M, Ten Goals), Sub-
   });
 });
 
-describe('HargraveLeaderboard owns #sub-1b and range filters', () => {
+describe('OstromLeaderboard owns #sub-1b and range filters', () => {
   it('defaults to Sub-1B (≤ 1B), excludes > 1B until expanded, and syncs cohort hash', async () => {
     stubFetch();
-    window.history.replaceState(null, '', '/models/hargrave?tab=leaderboard#sub-1b');
-    render(<HargraveLeaderboard />);
+    window.history.replaceState(null, '', '/models/ostrom?tab=leaderboard#sub-1b');
+    render(<OstromLeaderboard />);
 
     await waitFor(() => {
       expect(screen.getByText('Granite-4.0-1B')).toBeTruthy();
@@ -672,7 +672,7 @@ describe('FleetLeaderboard Operation 7–0 variant priority', () => {
     };
     stubFetch(richBoard);
 
-    render(<HargraveLeaderboard />);
+    render(<OstromLeaderboard />);
     await waitFor(() => {
       expect(screen.getByText('Granite-4.0-H-350M')).toBeTruthy();
     });

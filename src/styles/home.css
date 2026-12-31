@@ -11,18 +11,23 @@
 
 /* ---- Flagship Launch Hero Strip (above the fold) ---- */
 .home-hero {
+  position: relative;
   flex: none;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 14px 22px;
-  padding: 15px 20px;
-  border: 1px solid color-mix(in srgb, var(--brass) 45%, var(--line));
+  padding: 18px 20px 15px;
+  border: 1px solid color-mix(in srgb, var(--brass) 42%, var(--line));
   border-radius: var(--r-carve);
   background:
-    radial-gradient(ellipse 55% 95% at 92% 0%, color-mix(in srgb, var(--brass) 16%, transparent), transparent 68%),
-    color-mix(in srgb, var(--panel) 94%, var(--bg));
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--brass) 28%, transparent) 0 1px, transparent 1px 28px) 0 0 / 100% 6px no-repeat,
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--verdigris) 22%, transparent) 0 1px, transparent 1px 7px) 0 0 / 100% 3px no-repeat,
+    linear-gradient(color-mix(in srgb, var(--brass) 24%, transparent), color-mix(in srgb, var(--brass) 24%, transparent)) 0 6px / 100% 1px no-repeat,
+    radial-gradient(ellipse 56% 95% at 92% 0%, color-mix(in srgb, var(--brass) 16%, transparent), transparent 68%),
+    radial-gradient(ellipse 46% 85% at 8% 100%, color-mix(in srgb, var(--verdigris) 11%, transparent), transparent 68%),
+    #0f161c;
 }
 .home-hero-copy {
   flex: 1 1 460px;
@@ -36,11 +41,12 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  font-family: var(--sans);
+  font-family: var(--mono);
   font-size: var(--fs-xs);
   font-weight: var(--fw-medium);
-  letter-spacing: .07em;
+  letter-spacing: .12em;
   text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
   color: var(--brass-pale, var(--accent));
 }
 .home-hero-title {

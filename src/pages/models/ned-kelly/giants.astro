@@ -28,7 +28,7 @@ import Layout from '../../../layouts/Layout.astro';
       const target = tab === 'ledger'
         ? '/models/ned-kelly/ledger'
         : tab
-          ? '/giants?giant=' + encodeURIComponent(tab)
+          ? '/giants/' + encodeURIComponent(tab)
           : '/giants?model=ned-kelly';
       window.location.replace(target);
     })();

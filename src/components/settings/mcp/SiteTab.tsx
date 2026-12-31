@@ -77,8 +77,8 @@ export function SiteTab() {
           </label>
         </div>
         <p className="s mt" style={{ lineHeight: 1.5, maxWidth: '78ch' }}>
-          Some of Nothing Up's own tools send back more than text: a live-check panel you can pin beside the chat, or a
-          game of Drake's World. Turned off, they show as text. Apps from other MCP servers aren't shown yet.
+          Some of Nothing Up's own tools send back more than text: a live-check panel you can pin beside the chat, or an
+          interactive strategy simulation. Turned off, they show as text. Apps from other MCP servers aren't shown yet.
         </p>
       </section>
 

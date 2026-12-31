@@ -8,9 +8,8 @@ import '@/styles/home.css';
 import '@/styles/cardledger.css';
 import { cardCls, emptyCls, fieldCls, pillCls } from '@/lib/ui';
 import { useApi } from '@/lib/useApi';
-import { artSrc } from '@/scripts/views/helpers';
+import { InstrumentPlate } from '@/components/InstrumentPlate';
 import { scrollMotion } from '@/lib/pageScroll';
-import { drawnPlate } from './islands/SourceCards';
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from '@ui-sdk/react/collapsible';
 
 interface HeldSet {
@@ -38,9 +37,6 @@ const GRADES: Record<string, string> = {
   source: 'the text the test was written from, the test itself removed',
 };
 const PAGE = 40;
-// The three held-out cards' plates (20 November, Justin: "make three cards for the held out tab"): each its own
-// `heldout-<group>` plate where one is drawn, else a test's plate already on the shelf.
-const PLATES: Record<string, string> = { questions: 'test-ifeval', books: 'lbtest-logic-deck', outside: 'test-arc' };
 const HELD: HeldSet['group'][] = ['questions', 'books', 'outside'];
 
 const setFromUrl = (): string => (typeof location === 'undefined' ? '' : new URLSearchParams(location.search).get('set') || '');
@@ -115,9 +111,14 @@ export default function HeldOut() {
                       </h2>
                     </div>
                     <div className="homeplate langplate" aria-hidden="true" onClick={toggle}>
-                      {/* its own plate where one is drawn, else the test's (9 December: no request for a plate not drawn) */}
-                      <img className="homeart" src={artSrc(drawnPlate(`heldout-${g}`) || PLATES[g])} alt="" loading="lazy" decoding="async"
-                        onError={(e) => e.currentTarget.remove()} />
+                      <InstrumentPlate
+                        className="homeart"
+                        variant="eval"
+                        seed={`heldout-${g}`}
+                        kicker="HELD-OUT · SUITE"
+                        code={g.toUpperCase()}
+                        title={title}
+                      />
                     </div>
                     <div className="homebody">
                       <p className="langsum clamp" title={note}>{note}</p>

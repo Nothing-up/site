@@ -51,7 +51,7 @@ const PLAN_STEPS = [
     step: '02 · Now',
     title: 'Cohort 1: 100M–7B Factory',
     metric: 'A$100k · 0% equity',
-    summary: 'A$500/month in sovereign GPU credits for 10 AU university and startup teams building commercially clean models from Ned Kelly and Hargrave up to 7B.',
+    summary: 'A$500/month in sovereign GPU credits for 10 AU university and startup teams building commercially clean models from Ned Kelly and Ostrom up to 7B.',
     primary: { label: 'Universities & Cohort 1 →', href: '/universities' },
     secondary: { label: 'The Factory', href: '/factory' },
   },

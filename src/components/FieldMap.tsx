@@ -8,6 +8,7 @@
 // under Ends of Invention's discoveries, which the Discoveries island follows in place.
 
 import { Fragment, useEffect } from 'react';
+import { InstrumentPlate } from '@/components/InstrumentPlate';
 import { crumbCls, emptyCls, pillCls, cardCls } from '@/lib/ui';
 import { SLEEPER_DISCOVERIES as DB } from '@/lib/discoveryPaths';
 import { AXES, axisBySlug, discoveriesIn, oursIn, slugOf, type MapAxis, type OurWork } from '@/lib/fieldMap';
@@ -176,7 +177,13 @@ export function FieldMapView({ slug, cat }: { slug: string; cat: string | null }
           const tricks = tricksIn(axis.key, c.key);
           return (
             <a className="discdoor" href={`${axisHref(axis)}/${slugOf(c)}`} key={c.key}>
-              {c.image ? <img src={c.image} alt="" width={1024} height={576} loading="lazy" decoding="async" /> : null}
+              <InstrumentPlate
+                variant="eval"
+                seed={`${axis.key}-${c.key}`}
+                kicker={`AXIS ${axis.n} · ${axis.key.toUpperCase()}`}
+                code={`${found.length} ITEMS`}
+                title={c.name}
+              />
               <div className="db">
                 <span className="dk">{found.length} in the field{ours.length ? ` · ${ours.length} of ours` : ''}{tricks.length ? ` · ${tricks.length} tricks` : ''}</span>
                 <b>{c.name}</b>

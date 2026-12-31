@@ -35,7 +35,7 @@ export const HOME_ROLES: readonly [HomeRole, HomeRole, HomeRole] = [
       {
         card: 'charter',
         num: 'I',
-        art: 'charter-fleet',
+        art: 'home-charter',
         heading: 'The Charter',
         blurb: 'An AI that cannot say what it read is a rumour with a subscription. Five short articles on truth, provenance, open tools, and why our conscience is not for sale.',
         href: '/purpose#charter',
@@ -43,7 +43,7 @@ export const HOME_ROLES: readonly [HomeRole, HomeRole, HomeRole] = [
       {
         card: 'newhere',
         num: 'II',
-        art: 'newhere-nature',
+        art: 'home-newhere',
         heading: 'New Here',
         blurb: 'No jargon assumed: plain-English guides, the book, and your country’s AI footprint — compute, energy, and local labs.',
         href: '/new-here',
@@ -51,9 +51,9 @@ export const HOME_ROLES: readonly [HomeRole, HomeRole, HomeRole] = [
       {
         card: 'press',
         num: 'III',
-        art: 'press-models',
+        art: 'home-press',
         heading: 'The Press Pack',
-        blurb: 'Four fact-checked dossiers for journalists and sceptics: the Charter and safety rules, Ned Kelly and Hargrave, the open Factory, and quotes with receipts.',
+        blurb: 'Four fact-checked dossiers for journalists and sceptics: the Charter and safety rules, Ned Kelly and Ostrom, the open Factory, and quotes with receipts.',
         href: '/press',
       },
     ],
@@ -67,7 +67,7 @@ export const HOME_ROLES: readonly [HomeRole, HomeRole, HomeRole] = [
       {
         card: 'factory',
         num: 'I',
-        art: 'demiton-shipyard',
+        art: 'home-factory',
         heading: 'The Factory',
         blurb: 'The exact Apache-2.0 workshop that built Ned Kelly. Run it free on your Mac, Windows PC, or Linux server, or price a capped run on Australian GPUs.',
         href: '/factory',
@@ -75,7 +75,7 @@ export const HOME_ROLES: readonly [HomeRole, HomeRole, HomeRole] = [
       {
         card: 'library',
         num: 'II',
-        art: 'demiton-library',
+        art: 'home-library',
         heading: 'The Library',
         blurb: 'Every book our models read, and the right to read it: six wings sorted by language, source, and licence so nothing is borrowed in secret.',
         href: '/library',
@@ -83,7 +83,7 @@ export const HOME_ROLES: readonly [HomeRole, HomeRole, HomeRole] = [
       {
         card: 'universities',
         num: 'III',
-        art: 'startup-sovereign-australia-ai',
+        art: 'home-universities',
         heading: 'Cohort 1 & Universities',
         blurb: 'A$500/month in sovereign GPU credits at 0% equity for small teams, plus 45-minute zero-install AI workshops for university classes.',
         href: '/universities',
@@ -99,7 +99,7 @@ export const HOME_ROLES: readonly [HomeRole, HomeRole, HomeRole] = [
       {
         card: 'partners',
         num: 'I',
-        art: 'masaq-reach-quay',
+        art: 'home-compute-partners',
         heading: 'Compute Partners',
         blurb: 'Put idle Australian GPUs to work training open models, with zero risk to paying tenants. Jobs pause in 90 seconds, every GPU-hour is metered, and your facility is signed into the finished model’s passport.',
         href: '/partners/compute',
@@ -107,7 +107,7 @@ export const HOME_ROLES: readonly [HomeRole, HomeRole, HomeRole] = [
       {
         card: 'market',
         num: 'II',
-        art: 'masaq-reach-exchange',
+        art: 'home-compute-market',
         heading: 'The Compute Market',
         blurb: 'Sovereign capacity, the Australian Data Centre Efficiency Registry, and where national demand for open training is forming.',
         href: '/market',
@@ -115,7 +115,7 @@ export const HOME_ROLES: readonly [HomeRole, HomeRole, HomeRole] = [
       {
         card: 'chamber',
         num: 'III',
-        art: 'masaq-reach-scales',
+        art: 'home-partner-portal',
         heading: 'Compute Partner Portal',
         blurb: 'Live GPU utilisation, active training and inference workloads, and verified GPU-hour receipts.',
         href: '/partner',

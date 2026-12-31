@@ -14,6 +14,7 @@ import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { cardCls, emptyCls } from '@/lib/ui';
 import { TestCard } from '@/components/TestCard';
+import { InstrumentPlate } from '@/components/InstrumentPlate';
 import { PublishedBoards } from '@/components/islands/BenchBoard';
 import { SingleBenchmarkBoard, type FleetLeaderboardResponse } from '@/components/islands/FleetLeaderboard';
 import { TEST_ALIASES, TEST_CATEGORIES } from '@/lib/testCategories';
@@ -83,7 +84,7 @@ export function CategoryCards({ lb, error, band, faces, logicBack }: {
           id="logic"
           open={open}
           setOpen={setOpen}
-          art="/art/test-chaining.webp"
+          plateNode={<InstrumentPlate variant="eval" seed="logic" kicker="EVAL · CATEGORY" title="Logic" subtitle="the decks and chaining tests" />}
           name="Logic"
           tag="the decks and the chaining tests"
           about="Can it reason from what it is given? The logic and cause decks are ours, and the four chaining tests ask two premises for one conclusion neither gives alone. Under 1B nothing chains yet, so that size is read by the steps on the way there."
@@ -110,7 +111,7 @@ export function CategoryCards({ lb, error, band, faces, logicBack }: {
           id="knowledge"
           open={open}
           setOpen={setOpen}
-          art="/art/test-arc.webp"
+          plateNode={<InstrumentPlate variant="eval" seed="knowledge" kicker="EVAL · CATEGORY" title="Knowledge" subtitle="AI2 ARC" />}
           name="Knowledge"
           tag="AI2 ARC"
           about="AI2 ARC: grade-school science, four answers a question. ARC-Easy (2,376) is the anchor and ARC-Challenge (1,172) the floor; read zero-shot, the option's own text as the continuation, the lowest mean loss the bet — no letters, no examples, no generation."
@@ -133,7 +134,7 @@ export function CategoryCards({ lb, error, band, faces, logicBack }: {
           id="reasoning"
           open={open}
           setOpen={setOpen}
-          art="/art/test-arcagi2.webp"
+          plateNode={<InstrumentPlate variant="eval" seed="reasoning" kicker="EVAL · CATEGORY" title="Reasoning" subtitle="ARC-AGI-2" />}
           name="Reasoning"
           tag="ARC-AGI-2"
           about="ARC-AGI-2: the canonical intelligence ranking, pass@2 on the 120-task evaluation set, with no language or domain knowledge to memorise. Our reading is the Kipling ARC arm's, and it is a pilot."
@@ -154,7 +155,7 @@ export function CategoryCards({ lb, error, band, faces, logicBack }: {
           id="instruction"
           open={open}
           setOpen={setOpen}
-          art="/art/test-ifeval.webp"
+          plateNode={<InstrumentPlate variant="eval" seed="instruction" kicker="EVAL · CATEGORY" title="Instruction following" subtitle="IFEval" />}
           name="Instruction following"
           tag="IFEval"
           about="IFEval: 541 prompts, each with orders a program can check (no commas, three paragraphs, end with this phrase), read by the authors' 25 verifiers. Prompt-level strict: every order in the prompt followed, or the prompt fails."
@@ -177,6 +178,7 @@ export function CategoryCards({ lb, error, band, faces, logicBack }: {
           id="coding"
           open={open}
           setOpen={setOpen}
+          plateNode={<InstrumentPlate variant="eval" seed="coding" kicker="EVAL · CATEGORY" title="Coding" subtitle="HumanEval pass@1" />}
           plate="Coding"
           name="Coding"
           tag="HumanEval pass@1"
@@ -190,6 +192,7 @@ export function CategoryCards({ lb, error, band, faces, logicBack }: {
           id="agent"
           open={open}
           setOpen={setOpen}
+          plateNode={<InstrumentPlate variant="eval" seed="agent" kicker="EVAL · CATEGORY" title="Agent" subtitle="BFCL v4 & Tool Calling" />}
           plate="Agent"
           name="Agent"
           tag="BFCL v4 & Tool Calling"
@@ -203,6 +206,7 @@ export function CategoryCards({ lb, error, band, faces, logicBack }: {
           id="long-context"
           open={open}
           setOpen={setOpen}
+          plateNode={<InstrumentPlate variant="eval" seed="long-context" kicker="EVAL · CATEGORY" title="Long context" subtitle="RULER & NIAH" />}
           plate="Long context"
           name="Long context"
           tag="RULER & NIAH"
@@ -216,7 +220,7 @@ export function CategoryCards({ lb, error, band, faces, logicBack }: {
           id="abilities"
           open={open}
           setOpen={setOpen}
-          art="/art/test-faces.webp"
+          plateNode={<InstrumentPlate variant="eval" seed="abilities" kicker="EVAL · CATEGORY" title="Abilities" subtitle="the four Faces" />}
           name="Abilities"
           tag="the four Faces"
           about="The four Faces: the Nevermore's copy gain, the Counter's sentence-position R², the Scales' order gain and the Mover's one-hop lift — the four abilities, beside Qwen 3 4B, the reference chainer. A Face is earned by its ability passing, not pinned."
