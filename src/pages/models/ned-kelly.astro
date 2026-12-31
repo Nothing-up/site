@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import Layout from '../../layouts/Layout.astro';
 import ModelSubTabs from '../../components/ModelSubTabs.astro';
 import NedKellyLiveStatus from '../../components/flagship/NedKellyLiveStatus';
+import PressVerifyKit from '../../components/islands/PressVerifyKit';
 import manifest from '../../data/flagship-claims.json';
 import {
   CHARTER_HISTORY,
@@ -79,6 +80,7 @@ const latestCharter = CHARTER_HISTORY[CHARTER_HISTORY.length - 1]?.version ?? CH
           <a href="#charters">03 · Charters v1–v{latestCharter}</a>
           <a href="#training">04 · Training pipeline</a>
           <a href="#release">05 · Release checks</a>
+          <a href="#cost-ledger">06 · Vast.ai cost ledger</a>
         </nav>
       </header>
 
@@ -369,9 +371,21 @@ const latestCharter = CHARTER_HISTORY[CHARTER_HISTORY.length - 1]?.version ?? CH
         <p class="nks-note">The browser version is available now. The full weights are due on Hugging Face on 12 January 2027.</p>
       </section>
 
+      <section class="nkc-section" id="cost-ledger" aria-labelledby="cost-ledger-h">
+        <div class="nkc-sec-head">
+          <span class="nkc-kicker">06 · Vast.ai cost ledger &amp; rival spot floor</span>
+          <h2 id="cost-ledger-h">Every dollar reconciled — and how it compares</h2>
+          <p>
+            Ned Kelly’s direct lineage compute totals <strong>US$131.68</strong> (~AU$203 at 1.54 indicative FX) across 1–4× rented Vast.ai RTX 5090s, and <strong>US$229.84</strong> all-in including bake-offs, superseded branches, and evaluation retries. Inspect the reconciled stage ledger below, or open the{' '}
+            <a href="/press/verify">full Open Verification Kit</a> for all primary HF/arXiv sources and the 60-second fact-check checklist.
+          </p>
+        </div>
+        <PressVerifyKit mode="cost-compact" client:visible />
+      </section>
+
       <section class="nkc-section" aria-labelledby="more">
         <div class="nkc-sec-head">
-          <span class="nkc-kicker">06 · More detail</span>
+          <span class="nkc-kicker">07 · More detail</span>
           <h2 id="more">Look closer</h2>
         </div>
         <details class="nks-fold">

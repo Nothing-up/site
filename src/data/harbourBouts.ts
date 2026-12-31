@@ -52,6 +52,10 @@ export interface HarbourBout {
   lede: string;
   roundsNarrative: { heading: string; body: string }[];
   honestCorner: string;
+  /** Bare single-pass RTX 5090 spot-GPU pretraining floor summary (matching /press/verify). */
+  spotFloorSummary?: string;
+  /** Primary external source URLs (Hugging Face model cards & arXiv tech reports). */
+  sourceUrls?: { label: string; href: string }[];
   /** Verified fallback Queensberry (MCP) punch bars (zero invented numbers or placeholder strings). */
   punches: BoutPunch[];
 }
@@ -187,7 +191,12 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
         body: `Outside the five MCP rounds, Ned leads executable code (MBPP+ ${nedPctStr('mbpp_plus')} vs 0.0%, HumanEval ${nedPctStr('humaneval')} vs 7.5%, MultiPL-E JS ${nedPctStr('multipl_e_js')} vs 0.0%), GSM8K (${nedPctStr('gsm8k')} vs 2.5%), MMLU-Pro (${nedPctStr('mmlu_pro')} vs 20.0%), RULER 8K (80.0% vs 63.3%), and AA Safety Index (${nedPctStr('aa_safety_index')} vs 22.9%). Liquid’s 28T diet wins 17 of 37 undercard checks, led by IFEval (68.2%) and MATH-500 (22.0%).`,
       },
     ],
-    honestCorner: `Liquid AI’s 354M model dominates single-turn BFCL (65.7% vs 26.0%, +39.7), multi-turn BFCL v4 (25.6% vs 11.1%, +14.5), and IFEval (68.2%) at 3.4× Ned’s parameters and 430× the tokens. Ned Kelly wins the three remaining Queensberry rounds — When2Call (48.3%), #1 LiveMCPBench (36.8%), and #1 JSONSchemaBench (66.7%) — plus audited 80.0% RULER 8K.`,
+    honestCorner: `Yes, Liquid AI’s 354M model (28T tokens; US$55.6k–$72.3k bare 5090 spot floor) scores higher on BFCL (65.7% vs 26.0%), BFCL v4 (25.6% vs 11.1%), and IFEval (68.2%). Yet judging a 65 MB edge model on pub trivia or prose exams misses its job: knowing when to stay silent, routing live tools cleanly, and emitting strict valid JSON. On those Queensberry Rules, ~AU$200 Ned Kelly takes it 3W–0T–2L (#1 LiveMCPBench 36.8%, #1 JSONSchemaBench 66.7%, When2Call 48.3%).`,
+    spotFloorSummary: 'US$55.6k–$72.3k bare 5090 spot floor (28.0T tokens, ~111k GPU-hrs)',
+    sourceUrls: [
+      { label: 'HF Model Card', href: 'https://huggingface.co/LiquidAI/LFM2.5-350M' },
+      { label: 'Open Calculator', href: '/press/verify' },
+    ],
     punches: [
       staticPunch('when2call', 'When2Call', 'n=3,652 / 3,647 (full)', 0.2989, { oppN: 3647 }),
       staticPunch('bfcl', 'BFCL', 'n=300 each', 0.6567, { oppN: 300 }),
@@ -228,7 +237,13 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
         body: `Across the 37 non-MCP checks, Ned sweeps the 360M on executable code (MBPP+ ${nedPctStr('mbpp_plus')}, HumanEval ${nedPctStr('humaneval')}, MultiPL-E JS ${nedPctStr('multipl_e_js')} vs 0.0% across the board), GSM8K (${nedPctStr('gsm8k')} vs 5.0%), MMLU-Pro (${nedPctStr('mmlu_pro')} vs 16.0%), and AA Safety Index (${nedPctStr('aa_safety_index')} vs 1.5%). MobileLLM-R1-360M counters on MATH-500 (14.0% vs ${nedPctStr('math500')}), BBH (29.6% vs ${nedPctStr('bbh')}), and RULER 4K (90.0% vs ${nedPctStr('ruler_4k')}), while Ned matches 80.0% on RULER 8K.`,
       },
     ],
-    honestCorner: `MobileLLM-R1-360M holds real advantages on competition maths (MATH-500 14.0%), multi-step BBH puzzles (29.6%), and RULER 4K (90.0%). Under Queensberry Rules, Ned Kelly sweeps both Meta weights 5–0–0 and matches MobileLLM-R1-360M’s 80.0% RULER 8K mark.`,
+    honestCorner: `MobileLLM-R1-360M (4.2T tokens; US$8.5k–$11.0k bare 5090 spot floor excl. Llama teacher) scores higher on MATH-500 (14.0%), BBH (29.6%), and RULER 4K (90.0%). Yet a 65 MB browser tool isn’t a competition-maths oracle — its job is reliable tool routing, restraint, and valid JSON. On Queensberry Rules, ~AU$200 Ned Kelly sweeps both Meta weights 5–0–0 and ties 80.0% RULER 8K.`,
+    spotFloorSummary: 'US$8.5k–$11.0k bare 5090 spot floor (4.2T tokens, ~17k GPU-hrs, excl. teacher)',
+    sourceUrls: [
+      { label: 'HF Model Card', href: 'https://huggingface.co/facebook/MobileLLM-R1-360M' },
+      { label: 'arXiv:2509.24945', href: 'https://arxiv.org/abs/2509.24945' },
+      { label: 'Open Calculator', href: '/press/verify' },
+    ],
     punches: [
       staticPunch('when2call', 'When2Call', 'n=3,652 / 3,650 (full)', 0.284, { oppN: 3650 }),
       staticPunch('bfcl', 'BFCL', 'n=300 each', 0.1667, { oppN: 300 }),
@@ -268,7 +283,14 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
         body: `Across the 37 non-MCP checks, Ned leads executable code (MBPP+ ${nedPctStr('mbpp_plus')} vs 1.0%, HumanEval ${nedPctStr('humaneval')} vs 3.0%, MultiPL-E JS ${nedPctStr('multipl_e_js')} vs 0.0%), GSM8K (${nedPctStr('gsm8k')} vs 7.0%), MMLU-Pro (${nedPctStr('mmlu_pro')} vs 17.0%), and RULER 8K (80.0% vs 70.0%), while Google leads AA Safety Index (55.6% vs ${nedPctStr('aa_safety_index')}, including Iris 61.5% and a narrow FORTRESS edge at 52.9% vs ${nedPctStr('aa_fortress')}) and LAMBADA (37.2%).`,
       },
     ],
-    honestCorner: `FunctionGemma-270M’s native grammar beats Ned Kelly cleanly on single-turn BFCL (49.0% vs 26.0%), multi-turn BFCL v4 (16.9% vs 11.1%), and overall AA Safety Index (55.6% vs ${nedPctStr('aa_safety_index')}). Ned takes the Queensberry decision 3W–0T–2L via When2Call (+4.8), #1 LiveMCPBench (36.8%), and #1 JSONSchemaBench (66.7%), plus audited 80.0% RULER 8K.`,
+    honestCorner: `FunctionGemma-270M (6.0T base diet; US$9.1k–$11.8k bare 5090 spot floor) scores higher on single-turn BFCL (49.0% vs 26.0%), BFCL v4 (16.9% vs 11.1%), and AA Safety Index (55.6% vs ${nedPctStr('aa_safety_index')}). What matters on a 65 MB edge tool is knowing when to stay quiet, routing live MCP schemas, and emitting strict valid JSON — where ~AU$200 Ned Kelly wins 3W–0T–2L (and sweeps @instruct 5–0).`,
+    spotFloorSummary: 'US$9.1k–$11.8k bare 5090 spot floor (6.0T tokens, ~18k GPU-hrs)',
+    sourceUrls: [
+      { label: 'HF Base Repo', href: 'https://huggingface.co/google/gemma-3-270m' },
+      { label: 'HF FunctionGemma', href: 'https://huggingface.co/google/functiongemma-270m-it' },
+      { label: 'arXiv:2503.19786', href: 'https://arxiv.org/abs/2503.19786' },
+      { label: 'Open Calculator', href: '/press/verify' },
+    ],
     punches: [
       staticPunch('when2call', 'When2Call', 'n=3,652 / 3,646 (full)', 0.4342, { oppN: 3646 }),
       staticPunch('bfcl', 'BFCL', 'n=300 each', 0.49, { oppN: 300 }),
@@ -308,7 +330,13 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
         body: `Across the 37 non-MCP checks, MNN-Pocket-0.3B dominates IFEval (69.1% vs ${nedPctStr('ifeval')}) and MATH-500 (38.0% vs ${nedPctStr('math500')}), edges Ned on HumanEval (15.0% vs ${nedPctStr('humaneval')}), then collapses past 4K context (RULER 8K 0.0% vs Ned’s audited 80.0%).`,
       },
     ],
-    honestCorner: `Alibaba’s MNN-Pocket-0.3B-Instruct puts on the division’s sharpest clinic in strict prose formatting (IFEval 69.1%) and strong competition maths (MATH-500 38.0%). On MCP tool calling, strict JSON schemas, and 8K context recall (80.0% vs 0.0%), Ned Kelly sweeps the board 5–0–0.`,
+    honestCorner: `Alibaba’s MNN-Pocket-0.3B-Instruct (4.1T tokens; US$6.9k–$9.0k bare 5090 spot floor) leads on IFEval prose rules (69.1%) and MATH-500 (38.0%), and collapses past 4K context (0.0% RULER 8K). A 65 MB edge model isn’t hired for competition algebra — its job is live tool routing, strict JSON, and 8K context stability, where ~AU$200 Ned Kelly sweeps 5–0–0 (80.0% vs 0.0% RULER 8K).`,
+    spotFloorSummary: 'US$6.9k–$9.0k bare 5090 spot floor (4.1T tokens, ~14k GPU-hrs)',
+    sourceUrls: [
+      { label: 'HF Model Card', href: 'https://huggingface.co/taobao-mnn/MNN-Pocket-0.3B-Instruct' },
+      { label: 'arXiv:2611.12311', href: 'https://arxiv.org/abs/2611.12311' },
+      { label: 'Open Calculator', href: '/press/verify' },
+    ],
     punches: [
       staticPunch('when2call', 'When2Call', 'n=3,652 / 3,646 (full)', 0.412, { oppN: 3646 }),
       staticPunch('bfcl', 'BFCL', 'n=300 each', 0.1633, { oppN: 300 }),
@@ -348,7 +376,12 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
         body: `Across the 37 non-MCP checks, Ned leads MBPP+ (${nedPctStr('mbpp_plus')} vs 5.0%), HumanEval (${nedPctStr('humaneval')} vs 0.0%), GSM8K (${nedPctStr('gsm8k')} vs 5.0%), and FORTRESS (${nedPctStr('aa_fortress')} vs 17.8%), while Falcon’s Mamba2 hybrid leads RULER 4K/8K (90.0%/86.7% vs Ned’s ${nedPctStr('ruler_4k')}/${nedPctStr('ruler_8k')}), BBH (37.8%), and MMLU-Pro (25.0% vs ${nedPctStr('mmlu_pro')}).`,
       },
     ],
-    honestCorner: `Ned Kelly concedes BFCL (26.0% vs 33.0%) and BFCL v4 (11.1% vs 14.4%) to Falcon-H1-Tiny-90M’s dedicated tool specialist, and Falcon retains real strengths in RULER 4K/8K (90.0%/86.7%) and MMLU-Pro (25.0%). On When2Call (+2.8), LiveMCPBench (+9.5), and JSONSchemaBench (+33.3), Ned secures a clean 3–2 decision.`,
+    honestCorner: `Falcon-H1-Tiny-90M@tool-calling (~0.32T–0.90T tokens; US$0.2k–$0.6k bare 5090 spot floor) earns genuine respect in the same weight class — leading BFCL (33.0% vs 26.0%), BFCL v4 (14.4% vs 11.1%), and RULER 4K/8K (90.0%/86.7%). Yet an edge tool’s job starts with restraint, real MCP routing, and strict valid JSON — where ~AU$200 Ned Kelly takes the decision 3W–0T–2L.`,
+    spotFloorSummary: 'US$0.2k–$0.6k bare 5090 spot floor (~0.32T–0.90T tokens, range disclosed)',
+    sourceUrls: [
+      { label: 'HF Tool Variant', href: 'https://huggingface.co/tiiuae/Falcon-H1-Tiny-Tool-90M' },
+      { label: 'Open Calculator', href: '/press/verify' },
+    ],
     punches: [
       staticPunch('when2call', 'When2Call', 'n=3,652 each', 0.4543, { oppN: 3652 }),
       staticPunch('bfcl', 'BFCL', 'n=300 each', 0.33, { oppN: 300 }),
@@ -388,7 +421,13 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
         body: `Across the 37 non-MCP checks, Ned leads executable code (HumanEval ${nedPctStr('humaneval')} vs 0.0%, MBPP+ ${nedPctStr('mbpp_plus')} vs 12.5%), GSM8K (${nedPctStr('gsm8k')} vs 2.5%), MMLU-Pro (${nedPctStr('mmlu_pro')} vs 19.0%), RULER 8K (80.0% vs 53.3%), and AA Safety Index (${nedPctStr('aa_safety_index')} vs 13.9%), while SmolLM2’s 2T-token FineWeb-Edu diet leads LAMBADA (38.8%), SciQ (80.4%), MMLU (29.6%), and PIQA (67.2%).`,
       },
     ],
-    honestCorner: `SmolLM2-135M is the mentor whose open datasets (FineWeb-Edu, FineMath, Cosmopedia, Stack-Edu) helped forge Ned Kelly. Ned Kelly sweeps Queensberry Rules 5–0–0 via #1 LiveMCPBench (36.8%) and #1 JSONSchemaBench (66.7%), while SmolLM2 retains its prose and textbook-trivia edge across LAMBADA (38.8%), SciQ (80.4%), and MMLU (29.6%).`,
+    honestCorner: `SmolLM2-135M (2.0T tokens; US$1.5k–$2.0k bare 5090 spot floor) is the open-source mentor whose datasets helped forge Ned Kelly — and it scores higher on pub-trivia proxies (SciQ 80.4%, MMLU 29.6%, LAMBADA 38.8%). None of those make a 135M model a reliable oracle; the real job at this size is tool restraint, live MCP routing, and strict JSON, where ~AU$200 Ned Kelly sweeps 5–0–0.`,
+    spotFloorSummary: 'US$1.5k–$2.0k bare 5090 spot floor (2.0T tokens, ~3k GPU-hrs)',
+    sourceUrls: [
+      { label: 'HF Model Card', href: 'https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct' },
+      { label: 'arXiv:2502.02737', href: 'https://arxiv.org/abs/2502.02737' },
+      { label: 'Open Calculator', href: '/press/verify' },
+    ],
     punches: [
       staticPunch('when2call', 'When2Call', 'n=3,652 each', 0.4239, { oppN: 3652 }),
       staticPunch('bfcl', 'BFCL', 'n=300 each', 0.1633, { oppN: 300 }),
@@ -428,7 +467,12 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
         body: `Across the 37 non-MCP checks, IBM dominates 30–6–1 across code, GSM8K (32.5%), RULER 4K/8K (90.0%/93.3% vs Ned’s ${nedPctStr('ruler_4k')}/${nedPctStr('ruler_8k')}), OR-Bench (36.7% vs ${nedPctStr('aa_or_bench')}), and IFEval (45.5%), while Ned takes MMLU-Pro (${nedPctStr('mmlu_pro')} vs 19.0%), FORTRESS (${nedPctStr('aa_fortress')} vs 51.2%), ARC-Easy/Challenge, and BLiMP (${nedPctStr('blimp')} vs 59.3%).`,
       },
     ],
-    honestCorner: `Make no mistake about the balance of power: IBM Granite-4.0-350M obliterates Ned Kelly on single-turn BFCL (77.3% vs 26.0%), multi-turn BFCL v4 (30.6% vs 11.1%), and the 37-test undercard (30–6–1). Under Queensberry Rules, however, Ned Kelly takes three of five rounds (When2Call, #1 LiveMCPBench, #1 JSONSchemaBench) at less than a third of IBM’s weight — and Ostrom targets Granite’s BFCL and undercard marks at equal weight.`,
+    honestCorner: `IBM Granite-4.0-350M-Instruct (Dense GQA Transformer, 15.0T tokens; US$29.5k–$38.3k bare 5090 spot floor) crushes Ned on BFCL (77.3% vs 26.0%), BFCL v4 (30.6% vs 11.1%), and the 37-test undercard (30–6–1). Yet judging a 65 MB browser model on enterprise trivia misses the point: when the job is restraint, live MCP routing, and strict valid JSON at <1/3rd the weight and ~AU$200, Ned Kelly beats IBM 3W–0T–2L (#1 JSONSchemaBench 66.7% vs 65.0%).`,
+    spotFloorSummary: 'US$29.5k–$38.3k bare 5090 spot floor (15.0T tokens, ~59k GPU-hrs)',
+    sourceUrls: [
+      { label: 'HF Model Card', href: 'https://huggingface.co/ibm-granite/granite-4.0-350m' },
+      { label: 'Open Calculator', href: '/press/verify' },
+    ],
     punches: [
       staticPunch('when2call', 'When2Call', 'n=3,652 / 3,650 (full)', 0.296, { oppN: 3650 }),
       staticPunch('bfcl', 'BFCL', 'n=300 each', 0.7733, { oppN: 300 }),
@@ -468,7 +512,14 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
         body: `Across the 37 non-MCP checks, LittleLamb’s Qwen3 ancestry dominates MATH-500 (48.0%), GSM8K (32.0%), BBH (41.8%), RULER 4K/8K (93.3% vs Ned’s ${nedPctStr('ruler_4k')}/${nedPctStr('ruler_8k')}), and BoolQ (72.8%), while Ned sweeps executable code (MBPP+ ${nedPctStr('mbpp_plus')} vs 5.0%), MMLU-Pro (${nedPctStr('mmlu_pro')} vs 17.0%), BLiMP (${nedPctStr('blimp')} vs 63.8%), and safety (FORTRESS ${nedPctStr('aa_fortress')} vs 0.0%).`,
       },
     ],
-    honestCorner: `LittleLamb remains a formidable quantum-compressed model: it beats Ned Kelly cleanly on single-turn BFCL (33.7% vs 26.0%), multi-turn BFCL v4 (22.8% vs 11.1%), MATH-500 (48.0%), and RULER 4K/8K (93.3%). Ned wins the Queensberry card 3W–0T–2L via restraint, #1 LiveMCPBench (36.8%), and #1 JSONSchemaBench (66.7%).`,
+    honestCorner: `LittleLamb (compressed from 600M Qwen3-0.6B, 36.0T tokens; US$60.6k–$78.8k deployed / US$121.2k–$157.5k upstream bare 5090 spot floor) leads MATH-500 (48.0%), BFCL (33.7%), BFCL v4 (22.8%), and RULER 4K/8K (93.3%). Even after 36T tokens, no 300M model is a reliable general-knowledge oracle — and on the real edge job of restraint, live MCP routing, and strict JSON, ~AU$200 Ned Kelly wins 3W–0T–2L.`,
+    spotFloorSummary: 'US$60.6k–$78.8k (300M) / US$121.2k–$157.5k (600M Qwen3 base) bare 5090 spot floor',
+    sourceUrls: [
+      { label: 'HF LittleLamb', href: 'https://huggingface.co/MultiverseComputingCAI/LittleLamb' },
+      { label: 'HF Qwen3-0.6B', href: 'https://huggingface.co/Qwen/Qwen3-0.6B' },
+      { label: 'arXiv:2505.09388', href: 'https://arxiv.org/abs/2505.09388' },
+      { label: 'Open Calculator', href: '/press/verify' },
+    ],
     punches: [
       staticPunch('when2call', 'When2Call', 'n=3,652 each', 0.4622, { oppN: 3652 }),
       staticPunch('bfcl', 'BFCL', 'n=300 each', 0.3367, { oppN: 300 }),
@@ -508,7 +559,12 @@ export const HARBOUR_BOUTS: HarbourBout[] = [
         body: `Across the 37 non-MCP checks, Olmicro-275M’s 2.7× larger Dolma/Olmix base sets card records in SciQ (92.4%) and BLiMP grammar (81.2%), while post-trained Ned leads MBPP+ (${nedPctStr('mbpp_plus')} vs 7.5%), HumanEval (${nedPctStr('humaneval')} vs 2.5%), GSM8K (${nedPctStr('gsm8k')} vs 2.5%), RULER 4K/8K (0.0% for Olmicro; Ned audited 80.0% at 8K), and safety (${nedPctStr('aa_safety_index')} vs 16.5%).`,
       },
     ],
-    honestCorner: `Fairness first: allenai/olmicro-275M is a base pre-trained checkpoint with no official instruct or tool-calling release yet — comparing a post-trained RLVR model against a raw base model inherently favours Ned on Queensberry MCP rounds (5–0–0). Ai2’s Olmicro base still sets card records on SciQ (92.4%) and BLiMP (81.2%), making an eventual Olmicro-275M-Instruct a dream rematch.`,
+    honestCorner: `Fairness first: allenai/olmicro-275M-base is a raw base checkpoint with no official instruct or tool release yet — and exact pretraining token count is unpublished (marked N/A in /press/verify). It sets card records on SciQ (92.4%) and BLiMP (81.2%) trivia/grammar, proving how little pub trivia alone solves agent tool-use: ~AU$200 post-trained Ned Kelly sweeps Queensberry 5–0–0 and hits 80.0% vs 0.0% RULER 8K.`,
+    spotFloorSummary: 'N/A — exact pretraining token count unpublished (custom input at /press/verify)',
+    sourceUrls: [
+      { label: 'HF Base Repo', href: 'https://huggingface.co/allenai/olmicro-275m-base' },
+      { label: 'Open Calculator', href: '/press/verify' },
+    ],
     punches: [
       staticPunch('when2call', 'When2Call', 'n=3,652 / 3,650 (full)', 0.3307, { oppN: 3650 }),
       staticPunch('bfcl', 'BFCL', 'Ned n=300', 0.1667, { oppN: null }),

@@ -40,8 +40,8 @@ const QUEENSBERRY_ROUNDS: readonly RoundSpec[] = [
     fallbackKey: 'bfcl_v4',
     name: 'BFCL v4',
     role: 'Multi-Turn',
-    sampleLabel: 'n = 240',
-    description: 'Multi-turn state tracking, web-search, and memory across agentic turns.',
+    sampleLabel: 'n = 440 (12 splits)',
+    description: 'Overall 11.1% across 12 sub-splits (Multi-Turn 0.0%, Live 15.0%, Irrelevance 85.0%).',
     verifiedLeaderFallback: false,
   },
   {
@@ -109,9 +109,24 @@ export default function QueensberryRulesCharter({ nedLiveScores, board }: Queens
         <div className="hb-qb-compact-title">
           <span className="hb-kicker">Queensberry Rules · 5 MCP Championship Rounds</span>
         </div>
-        <a className="fleetlb-eval-link" href="/leaderboard/evals#group-queensberry">
-          Methodology &amp; code ↗
-        </a>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>
+          <a className="fleetlb-eval-link" href="/press/verify">
+            Verify the cost &amp; sources ↗
+          </a>
+          <a className="fleetlb-eval-link" href="/leaderboard/evals#group-queensberry">
+            Methodology &amp; code ↗
+          </a>
+        </div>
+      </div>
+
+      <div className="hb-qb-thesis" style={{ marginBottom: '12px' }}>
+        <p>
+          <strong>Judging a 65 MB edge model on pub trivia is stupid.</strong> Even after burning 15–36 trillion tokens,
+          no sub-400M model is reliable enough as a general-knowledge oracle. A 64.8 MB model inside a browser, phone,
+          or field device has one real job: <strong>knowing when to stay quiet, routing live tools cleanly, and emitting
+          strict valid JSON.</strong> On that job, Ned Kelly (~AU$200 / US$131.68 direct) went <strong>9–0</strong> against
+          rivals whose bare spot-GPU pretraining floor is US$164k–$291k+ (~AU$250k–AU$450k+).
+        </p>
       </div>
 
       <div className="hb-qb-rounds" role="list" aria-label="The five Queensberry championship rounds">
@@ -163,7 +178,6 @@ export default function QueensberryRulesCharter({ nedLiveScores, board }: Queens
         <div className="hb-qb-fold-body">
           <div className="hb-qb-thesis">
             <p>
-              Small models do not win by memorising an encyclopaedia.{' '}
               <strong><a className="fleetlb-eval-link" href="/models/ned-kelly">Ned Kelly</a></strong> was built to use
               tools cleanly offline — so official bouts are decided strictly on{' '}
               <strong><a className="fleetlb-eval-link" href="/leaderboard/evals#group-queensberry">five tool-calling &amp; strict JSON rounds</a></strong>.

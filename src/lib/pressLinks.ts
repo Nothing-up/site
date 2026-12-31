@@ -24,11 +24,11 @@ const KNOWN_ROUTES: readonly string[] = [
   '/factory',
   '/partners/compute',
   '/play/sovereign-australia',
-  '/press/insights',
   '/press/charter',
   '/press/models',
   '/press/factory',
   '/press/media',
+  '/press/verify',
   '/universities',
   '/licensing',
   '/countries',
@@ -55,8 +55,8 @@ const ENTITY_LINKS: readonly [RegExp, string][] = [
   [/\bJSONSchemaBench\b/, '/leaderboard/evals/jsonschemabench#jsonschemabench'],
   [/\bLiveMCPBench\b/, '/leaderboard/evals/livemcpbench#livemcpbench'],
   [/\bAU Ratings\b/, '/leaderboard/evals/language-au#au-ratings'],
-  [/\bNed Kelly 100M\b/, '/models/ned-kelly'],
-  [/\b(?:Ostrom|Hargrave) 333M\b/, '/models/ostrom'],
+  [/\bNed Kelly(?:\s+100M)?\b/, '/models/ned-kelly'],
+  [/\b(?:Ostrom|Hargrave)(?:\s+333M)?\b/, '/models/ostrom'],
   [/\bRecord Book\b/, '/models/ned-kelly/leaderboard#goals'],
 ];
 

@@ -149,6 +149,36 @@ export function renderPressPackMarkdown(pack) {
     }
   }
 
+  // 5. Open Verification: Cost Comparison, Primary Sources & 60-Second Fact-Check Kit
+  const vs = pack.verify_summary;
+  if (vs) {
+    push(
+      `## 5. ${vs.title}`,
+      '',
+      vs.headline,
+      '',
+      `*Methodology:* ${vs.methodology}`,
+      '',
+      `- **Interactive calculator & source ledger:** ${fullUrl(vs.calculator_href)}`,
+      `- **Reconciled Vast.ai stage ledger:** ${fullUrl(vs.ledger_href)}`,
+      '',
+    );
+    if (Array.isArray(vs.source_urls) && vs.source_urls.length) {
+      push('### Primary external sources (Hugging Face & arXiv)', '');
+      for (const s of vs.source_urls) {
+        push(`- **${s.label}:** ${fullUrl(s.href)}`);
+      }
+      push('');
+    }
+    if (Array.isArray(vs.fact_check) && vs.fact_check.length) {
+      push('### 60-second journalist fact-check kit', '');
+      for (const step of vs.fact_check) {
+        push(`- ${step}`);
+      }
+      push('');
+    }
+  }
+
   // Links & About
   push('## Links', '');
   for (const link of pack.links) {

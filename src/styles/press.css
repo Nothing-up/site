@@ -1,4 +1,4 @@
-/* The Press Pack (v2.4): embargo box, at-a-glance strip, and four cards at /press opening four focused dossiers. */
+/* The Press Pack (v2.6): embargo box, at-a-glance strip, and five cards at /press opening five focused dossiers. */
 
 .presshub { display: grid; gap: 18px; }
 .presshub-lead {
@@ -19,6 +19,9 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
+}
+.presscard:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
 }
 .presscard {
   display: flex;

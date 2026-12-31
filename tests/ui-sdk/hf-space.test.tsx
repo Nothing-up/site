@@ -158,8 +158,9 @@ describe('Ned Kelly 100M Hugging Face Space App UI', () => {
 
     // Switch to 9–0 Fight Card
     fireEvent.click(screen.getByRole('button', { name: '9–0 Fight Card' }));
-    expect(screen.getByText('Where Larger Rivals Still Beat Us')).toBeTruthy();
+    expect(screen.getByText('What a 65 MB Tool Is Actually For (Honest Corner)')).toBeTruthy();
     expect(screen.getByText('US$131.68')).toBeTruthy();
+    expect(screen.getByRole('link', { name: /Open Cost Calculator & Sources/i }).getAttribute('href')).toBe('https://nothingup.org/press/verify');
     expect(screen.getAllByRole('button', { name: 'Test This Bout Live →' })).toHaveLength(4);
   });
 });

@@ -7,6 +7,7 @@ import {
   SPACE_GITHUB_URL,
   SPACE_PRESS_URL,
   SPACE_SPEC_URL,
+  SPACE_VERIFY_URL,
   SPACE_WEIGHTS_URL,
 } from '../lib/spaceConfig';
 
@@ -19,7 +20,7 @@ export function BoutsTab({ onTestBout }: BoutsTabProps) {
     <div className="nk-tab-scroll nk-scroll">
       <div className="nk-container">
         <div>
-          <div className="nk-kicker">Matched-n Queensberry MCP Rules · Press Pack v2.4</div>
+          <div className="nk-kicker">Matched-n Queensberry MCP Rules · Press Pack v2.6</div>
           <h1 className="nk-h1">9–0 Sub-400M Fight Card &amp; Honest Scorecard</h1>
           <p className="nk-muted" style={{ margin: 0, fontSize: 13 }}>
             Every opponent tested on matched sample sizes with native tool parsers enabled. No
@@ -73,7 +74,7 @@ export function BoutsTab({ onTestBout }: BoutsTabProps) {
                   <td>
                     <strong style={{ color: '#eab557' }}>Ned Kelly 100M (Flagship)</strong>
                     <div className="nk-muted" style={{ fontSize: 11, fontFamily: 'var(--font-sans)' }}>
-                      Nothing Up · 65.2B tokens · 64.8 MB WebGPU Q4
+                      Nothing Up · 65.1B tokens · 64.8 MB WebGPU Q4
                     </div>
                   </td>
                   <td>102.6M</td>
@@ -146,11 +147,13 @@ export function BoutsTab({ onTestBout }: BoutsTabProps) {
             </div>
           </div>
           <h2 className="nk-h2" style={{ marginTop: 4 }}>
-            Where Larger Rivals Still Beat Us
+            What a 65 MB Tool Is Actually For (Honest Corner)
           </h2>
           <p style={{ margin: 0, fontSize: 12.5, color: '#cdc4b4' }}>
-            A 102.6M model trained on 65.2B tokens for US$131.68 does not replace 270M–354M
-            multi-trillion-token models everywhere. Here is where larger rivals clearly lead:
+            Judging a 65 MB edge model on pub trivia is stupid. Even after burning 15–36T tokens
+            (US$164k–$291k+ bare spot-GPU floor across the Top 5), no sub-400M model is reliable as a
+            general-knowledge oracle. We publish every lower score on our 65.1B, US$131.68 (~AU$200)
+            model transparently beside its 9–0 tool-use sweep:
           </p>
           <div className="nk-honest-list">
             {HONEST_RIVAL_NOTES.map((item) => (
@@ -186,6 +189,9 @@ export function BoutsTab({ onTestBout }: BoutsTabProps) {
             </a>
             <a className="nk-btn" href={SPACE_BOUTS_URL} target="_blank" rel="noopener noreferrer">
               Live Harbour Bouts <ExternalLink size={12} />
+            </a>
+            <a className="nk-btn" href={SPACE_VERIFY_URL} target="_blank" rel="noopener noreferrer">
+              Open Cost Calculator &amp; Sources <ExternalLink size={12} />
             </a>
             <a className="nk-btn" href={SPACE_GITHUB_URL} target="_blank" rel="noopener noreferrer">
               Apache-2.0 Eval Harness <ExternalLink size={12} />

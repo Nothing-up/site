@@ -801,6 +801,27 @@ function BoutChronicleInner({
 
         <div className="hb-honest">
           <strong>Honest Corner Report:</strong> {inlineLinked(bout.honestCorner, `/leaderboard/bouts/${bout.slug}`)}
+          {bout.spotFloorSummary && (
+            <div style={{ marginTop: 8, fontSize: '0.82rem', opacity: 0.9 }}>
+              <strong>Bare RTX 5090 spot floor:</strong> {bout.spotFloorSummary}
+            </div>
+          )}
+          {bout.sourceUrls && bout.sourceUrls.length > 0 && (
+            <div style={{ marginTop: 8, display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+              {bout.sourceUrls.map((s) => (
+                <a
+                  key={s.href}
+                  className="hb-btn"
+                  style={{ padding: '3px 9px', fontSize: '0.78rem' }}
+                  href={s.href}
+                  target={s.href.startsWith('http') ? '_blank' : undefined}
+                  rel={s.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                >
+                  {s.label} {s.href.startsWith('http') ? '↗' : '→'}
+                </a>
+              ))}
+            </div>
+          )}
         </div>
 
         <div className="bc-next-box">

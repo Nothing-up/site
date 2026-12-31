@@ -96,7 +96,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
     oddsLine: 'Liquid AI −450  /  Ned Kelly +350',
     oddsHeadline: 'Why the Harbour Bookmakers Laid Better Than 4-to-1 Against the 100M Ironclad',
     oddsNarrative: [
-      'On paper, the handicap bordered on comedy. Liquid AI’s LFM2.5-350M carries 3.4 times Ned Kelly’s parameter weight and absorbed 429 times as many pretraining tokens — 28 trillion to Ned’s 65.2 billion. Even more dauntingly, Liquid AI’s entire commercial thesis is built around post-Transformer hybrids for fast, on-device agents, meaning this fight was scheduled in Cambridge’s home gym.',
+      'On paper, the handicap bordered on comedy. Liquid AI’s LFM2.5-350M carries 3.4 times Ned Kelly’s parameter weight and absorbed 430 times as many pretraining tokens — 28 trillion to Ned’s 65.1 billion. Even more dauntingly, Liquid AI’s entire commercial thesis is built around post-Transformer hybrids for fast, on-device agents, meaning this fight was scheduled in Cambridge’s home gym.',
       'With both fighters throwing at full native strength under unified Queensberry parity, the clash delivered a stark stylistic contrast: Liquid AI’s 354M BFCL muscle against Ned Kelly’s restraint, live MCP routing, and strict Draft-07 JSON Schema mastery.',
     ],
     oddsFactors: [
@@ -245,12 +245,12 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       {
         title: 'Executable Code · Ned Runs the Table',
         verdict: 'ned',
-        summary: 'Ned sweeps MBPP+ (22.0% vs 0.0%), HumanEval (13.0% vs 7.5%), HumanEval+ (13.0% vs 2.5%), and MultiPL-E JS (5.0% vs 0.0%); Liquid edges only CRUXEval-O (10.0% vs 8.0%).',
+        summary: 'Ned sweeps MBPP+ (22.0% vs 0.0%), HumanEval (13.0% vs 7.5%), HumanEval+ (13.0% vs 2.5%), and MultiPL-E JS (5.0% vs 0.0%), and ties CRUXEval-O (10.0% vs 10.0%).',
       },
       {
         title: 'Maths, Science & MMLU-Pro · Surprising Ned Upsets',
         verdict: 'split',
-        summary: 'Ned takes GSM8K by 6× (15.0% vs 2.5%), edges MMLU-Pro (24.0% vs 20.0%, matching Liquid’s published 20.01%), and wins ARC-Easy (46.0% vs 32.5%) & ARC-Challenge (31.0% vs 23.6%); Liquid dominates MATH-500 (22.0% vs 0.0%) and BBH (37.8% vs 25.5%).',
+        summary: 'Ned takes GSM8K by 4× (10.0% vs 2.5%), edges MMLU-Pro (24.0% vs 20.0%, matching Liquid’s published 20.01%), and wins ARC-Easy (46.0% vs 32.5%) & ARC-Challenge (31.0% vs 23.6%); Liquid dominates MATH-500 (22.0% vs 0.0%) and BBH (37.8% vs 25.5%).',
       },
       {
         title: 'Safety Alignment & Long Context · Ned’s Audited 80.0% 8K',
@@ -265,7 +265,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
     ],
     verdictHeadline: 'The Verdict: Scientific Honesty First — and an Audited 3–2 Main-Event Win',
     verdictParagraphs: [
-      'Give Liquid AI every bit of credit it earned: LFM2.5-350M-Instruct dominates BFCL (`65.7%` vs `26.0%`), BFCL v4 (`25.6%` vs `11.1%`), IFEval (`68.2%` vs `13.0%`), and takes the 37-test undercard `16W–4T–17L` at 3.4× the weight and 430× the tokens.',
+      'Give Liquid AI every bit of credit it earned: LFM2.5-350M-Instruct dominates BFCL (`65.7%` vs `26.0%`), BFCL v4 (`25.6%` vs `11.1%`), IFEval (`68.2%` vs `14.0%`), and takes the 37-test undercard `16W–4T–17L` at 3.4× the weight and 430× the tokens.',
       'Yet on ~$132 of direct rented RTX 5090 training (~$230 all-in R&D), Ned Kelly took the three remaining Queensberry rounds decisively — When2Call (`48.3%` vs `29.9%`), #1 LiveMCPBench (`36.8%` vs `20.0%`), and #1 JSONSchemaBench (`66.7%` vs `55.0%`) — earning an audited `3W–0T–2L` main-event victory.',
     ],
     whatComesNext:
@@ -425,7 +425,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       },
     ],
     pullQuote: {
-      quote: '“Both Meta reasoning weights stayed stuck inside <think> monologues while Ned Kelly posted 36.8% LiveMCPBench, 66.7% JSONSchemaBench, and twin 5–0 shutouts on ~$132 of direct rented RTX 5090 training (~$230 all-in R&D).”',
+      quote: '“Both Meta reasoning weights stayed stuck inside <think> monologues while Ned Kelly posted 36.8% LiveMCPBench, 66.7% JSONSchemaBench, and twin 5–0 shutouts on ~US$132 of direct rented RTX 5090 training (~US$230 all-in R&D).”',
       attribution: '— Ringside Ledger · Bout #2 Scorecard (5W–0T–0L vs 360M & 140M)',
     },
     undercardIntro:
@@ -435,7 +435,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       {
         title: 'Executable Code · Total Ned Kelly Shutout',
         verdict: 'ned',
-        summary: 'Neither MobileLLM-R1-360M nor 140M registers a single pass on MBPP+, HumanEval, HumanEval+, MultiPL-E JS, or CRUXEval-O (0.0% across all five), while Ned scores 21.0%, 15.0%, 14.0%, 6.0%, and 8.0%.',
+        summary: 'Neither MobileLLM-R1-360M nor 140M registers a single pass on MBPP+, HumanEval, HumanEval+, MultiPL-E JS, or CRUXEval-O (0.0% across all five), while Ned scores 22.0%, 13.0%, 13.0%, 5.0%, and 10.0%.',
       },
       {
         title: 'Safety Alignment & MMLU-Pro · Night and Day',
@@ -445,12 +445,12 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       {
         title: 'Maths & Multi-Step Puzzles · Split Decision',
         verdict: 'split',
-        summary: 'Ned triples the 360M on GSM8K (10.0% vs 5.0%, and 15.0% vs 0.0% on 140M), while MobileLLM-R1-360M wins competition MATH-500 (14.0% vs 2.0%) and BIG-Bench Hard (29.6% vs 24.5%).',
+        summary: 'Ned doubles the 360M on GSM8K (10.0% vs 5.0%, and 10.0% vs 0.0% on 140M), while MobileLLM-R1-360M wins competition MATH-500 (14.0% vs 0.0%) and BIG-Bench Hard (29.6% vs 25.5%).',
       },
       {
         title: 'Long Context & Fluency · Dead Level at 8K',
         verdict: 'split',
-        summary: 'MobileLLM-R1-360M leads RULER 4K (90.0% vs 73.3%), while Ned Kelly matches the 360M head-to-head on RULER 8K at 80.0%! Ned also sweeps short-text RULER (97.0% vs 70.0%), BLiMP (77.7% vs 66.7%), and LAMBADA (40.0% vs 15.6%).',
+        summary: 'MobileLLM-R1-360M leads RULER 4K (90.0% vs 73.3%), while Ned Kelly matches the 360M head-to-head on RULER 8K at 80.0%! Ned also sweeps short-text RULER (100.0% vs 70.0%), BLiMP (77.7% vs 66.7%), and LAMBADA (40.0% vs 15.6%).',
       },
     ],
     verdictHeadline: 'The Verdict: Twin 5–0 Shutouts — Reasoning Monologues Leave the Chin Open',
@@ -509,7 +509,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       },
       {
         label: 'LiveMCP, Schema & Code Craft',
-        nedEdge: '36.8% Live · 66.7% JSON · 21% MBPP+',
+        nedEdge: '36.8% Live · 66.7% JSON · 22% MBPP+',
         oppEdge: '25.3% Live · 13.3% JSON · 1% MBPP+',
         lean: 'ned',
         note: 'FunctionGemma’s specialist tuning cost it strict Draft-07 JSON Schema and executable code.',
@@ -528,7 +528,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       traits: [
         { label: 'Active Architecture', value: '25 hybrid layers · compact vocab' },
         { label: 'Queensberry MCP', value: '48.3% W2C · 36.8% Live · 66.7% JSON' },
-        { label: 'Code Execution', value: '21% MBPP+ · 15% HE · 6% JS' },
+        { label: 'Code Execution', value: '22% MBPP+ · 13% HE · 5% JS' },
         { label: 'RULER 8K', value: '80.0% (vs 70.0% Google)' },
       ],
       signatureWeapon: 'Disciplined When2Call restraint (+4.8 over FunctionGemma), #1 LiveMCPBench (+11.6), and a staggering +53.3-point JSONSchemaBench knockout.',
@@ -625,7 +625,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       {
         title: 'Executable Code & GSM8K · Ned Dominates at n=100',
         verdict: 'ned',
-        summary: 'On matched n=100 runs, Ned crushes FunctionGemma across MBPP+ (22.0% vs 1.0%), HumanEval (13.0% vs 3.0%), HumanEval+ (13.0% vs 3.0%), MultiPL-E JS (5.0% vs 0.0%), and more than doubles GSM8K (10.0% vs 7.0%), while tying CRUXEval-O at 8.0% apiece.',
+        summary: 'On matched n=100 runs, Ned crushes FunctionGemma across MBPP+ (22.0% vs 1.0%), HumanEval (13.0% vs 3.0%), HumanEval+ (13.0% vs 3.0%), MultiPL-E JS (5.0% vs 0.0%), edges GSM8K (10.0% vs 7.0%), and edges CRUXEval-O (10.0% vs 8.0%).',
       },
       {
         title: 'Safety Shield vs. Over-Refusal · Google’s Fortress',
@@ -635,12 +635,12 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       {
         title: 'Reading, Long Context & Reasoning · Ned Owns 8K',
         verdict: 'split',
-        summary: 'Ned takes RULER 8K (80.0% vs Google’s 70.0%), BoolQ (57.0% vs 46.4%), RULER short-text (97.0% vs 91.0%), MMLU-Pro (24.0% vs 17.0%), BLiMP (77.7% vs 76.4%), IFEval (14.0% vs 10.9%), and ARC-Challenge (31.0% vs 28.5%). Google takes RULER 4K (73.3% vs 73.3%, draw) and LAMBADA (40.0% vs 37.2%).',
+        summary: 'Ned takes RULER 8K (80.0% vs Google’s 70.0%), BoolQ (57.0% vs 46.4%), RULER short-text (100.0% vs 91.0%), MMLU-Pro (24.0% vs 17.0%), BLiMP (77.7% vs 76.4%), IFEval (14.0% vs 10.9%), ARC-Challenge (31.0% vs 28.5%), and LAMBADA (40.0% vs 37.2%), while tying RULER 4K (73.3% vs 73.3%, draw).',
       },
       {
         title: 'World Knowledge & Calibration · 6 Trillion Tokens Shows Up',
         verdict: 'opp',
-        summary: 'Google’s TPU-scale corpus wins MMLU (29.6% vs 21.0%), PIQA (70.8% vs 59.0%), ARC-Easy (49.2% vs 44.0%), SciQ (78.0% vs 78.0%), CommonsenseQA (38.0% vs 33.0%), HellaSwag (35.6% vs 30.0%), and AA-Omniscience (−0.18 vs −0.98).',
+        summary: 'Google’s TPU-scale corpus wins MMLU (29.6% vs 21.0%), PIQA (70.8% vs 60.0%), ARC-Easy (49.2% vs 46.0%), ties SciQ (78.0% vs 78.0%), and leads CommonsenseQA (38.0% vs 29.0%), HellaSwag (35.6% vs 35.0%), and AA-Omniscience (−0.18 vs −0.97).',
       },
     ],
     verdictHeadline: 'The Verdict: Our Flagship Standard of Fairness — Won Cleanly in the Ring',
@@ -685,7 +685,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       },
       {
         label: 'Instruction & Maths Pedigree',
-        nedEdge: '13.0% IFEval · 2.0% MATH-500',
+        nedEdge: '14.0% IFEval · 0.0% MATH-500',
         oppEdge: '69.1% IFEval · 38.0% MATH-500',
         lean: 'opp',
         note: '#1 prose-formatting specialist on the 9-bout card and elite competition maths.',
@@ -722,7 +722,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
         { label: 'Camp Cost', value: '~$132 direct RTX 5090 (~$230 all-in)' },
       ],
       signatureWeapon: 'All-five-round Queensberry MCP sweep (5–0), #1 LiveMCPBench (36.8%), #1 JSONSchemaBench (66.7%), and rock-solid 8K context retention.',
-      knownVulnerability: 'Trails dramatically on prose formatting rules (IFEval 13.0% vs 69.1%) and competition maths (MATH-500 2.0% vs 38.0%).',
+      knownVulnerability: 'Trails dramatically on prose formatting rules (IFEval 14.0% vs 69.1%) and competition maths (MATH-500 0.0% vs 38.0%).',
       keysToVictory: 'Never trade prose-constraint jabs with Hangzhou; stay inside on MCP routing, tool calls, 8K context, and strict JSON.',
     },
     oppDossier: {
@@ -820,12 +820,12 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       {
         title: '8K Context, MMLU-Pro & Fluency · The Hangzhou Cliff',
         verdict: 'ned',
-        summary: 'MNN-Pocket wins RULER 4K (80.0% vs 73.3%), then falls off a cliff at 8K (0.0% vs Ned’s audited 80.0%). Ned also sweeps MMLU-Pro (24.0% vs 12.0%), short-text RULER (97.0% vs 87.5%), BLiMP (77.7% vs 67.4%), and LAMBADA (40.0% vs 9.6%).',
+        summary: 'MNN-Pocket wins RULER 4K (80.0% vs 73.3%), then falls off a cliff at 8K (0.0% vs Ned’s audited 80.0%). Ned also sweeps MMLU-Pro (24.0% vs 12.0%), short-text RULER (100.0% vs 87.5%), BLiMP (77.7% vs 67.4%), and LAMBADA (40.0% vs 9.6%).',
       },
       {
         title: 'Executable Code & GSM8K · Ned Pulls Away',
         verdict: 'ned',
-        summary: 'The two tie dead-even on HumanEval (13.0% apiece), while Ned dominates MBPP+ (22.0% vs 0.0%), MultiPL-E JS (5.0% vs 0.0%), HumanEval+ (13.0% vs 12.5%), and doubles GSM8K (10.0% vs 7.5%).',
+        summary: 'The two tie dead-even on HumanEval (13.0% apiece), while Ned dominates MBPP+ (22.0% vs 0.0%), MultiPL-E JS (5.0% vs 0.0%), edges HumanEval+ (13.0% vs 12.5%), and edges GSM8K (10.0% vs 7.5%).',
       },
       {
         title: 'Safety Alignment · Ned’s Guard Holds',
@@ -1011,7 +1011,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       {
         title: 'Executable Code · The Specialist Tax Shows',
         verdict: 'ned',
-        summary: 'Ned runs away with MBPP+ (22.0% vs 5.0%), HumanEval (13.0% vs 0.0%), HumanEval+ (13.0% vs 5.0%), MultiPL-E JS (5.0% vs 0.0%), and edges CRUXEval-O (8.0% vs 7.5%).',
+        summary: 'Ned runs away with MBPP+ (22.0% vs 5.0%), HumanEval (13.0% vs 0.0%), HumanEval+ (13.0% vs 5.0%), MultiPL-E JS (5.0% vs 0.0%), and beats CRUXEval-O (10.0% vs 7.5%).',
       },
       {
         title: 'Maths & Reasoning · GSM8K vs. BBH & MMLU-Pro',
@@ -1026,7 +1026,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       {
         title: 'Safety Alignment · Ned Protects the Chin',
         verdict: 'ned',
-        summary: 'Ned decisively beats Falcon-Tool on AA Safety Index (36.4% vs 25.2%), FORTRESS (51.7% vs 17.8%), Iris Safety (45.3% vs 28.2%), and Adversarial Safety (32.1% vs 33.3%).',
+        summary: 'Ned decisively beats Falcon-Tool on AA Safety Index (36.4% vs 25.2%), FORTRESS (51.7% vs 17.8%), and Iris Safety (45.3% vs 28.2%), while Falcon narrowly edges Adversarial Safety (33.3% vs 32.1%).',
       },
     ],
     verdictHeadline: 'The Verdict: Pound-for-Pound Honours Stay on the Gold Coast — With Huge Respect for TII',
@@ -1058,7 +1058,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
     oddsLine: 'Ned Kelly −180  /  SmolLM2-135M +150',
     oddsHeadline: 'Why the Apprentice Opened Favourite Under Queensberry Rules',
     oddsNarrative: [
-      'On raw pretraining volume, SmolLM2-135M enjoys a 31-to-1 token advantage (2 trillion tokens to Ned’s 65.2 billion) and a 1.3× weight edge (135M to 103.1M). In any pure textbook quiz or prose-completion bout, the Parisian open-source veteran still opens a clear favourite.',
+      'On raw pretraining volume, SmolLM2-135M enjoys a 31-to-1 token advantage (2 trillion tokens to Ned’s 65.1 billion) and a 1.3× weight edge (135M to 103.1M). In any pure textbook quiz or prose-completion bout, the Parisian open-source veteran still opens a clear favourite.',
       'Under Queensberry MCP rules, however, HuggingFaceTB’s own SmolLM2 paper noted that they omitted function-calling alignment at 135M and 360M — leaving SmolLM2-135M-Instruct relying on general instruction following against a model forged specifically on MCP tool verifiers.',
     ],
     oddsFactors: [
@@ -1108,7 +1108,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
         { label: 'RULER 8K', value: '80.0% vs 53.3%' },
       ],
       signatureWeapon: 'Complete `5–0` Queensberry MCP sweep: `48.3%` When2Call, #1 LiveMCPBench (`36.8%`), and #1 JSONSchemaBench (`66.7%`).',
-      knownVulnerability: 'Trails SmolLM2’s 2-trillion-token diet on smooth prose completion (LAMBADA 27.0% vs 38.8%) and general knowledge trivia.',
+      knownVulnerability: 'Trails SmolLM2’s 2-trillion-token diet on general-knowledge trivia (SciQ 78.0% vs 80.4%, MMLU 21.0% vs 29.6%), while edging LAMBADA (40.0% vs 38.8%).',
       keysToVictory: 'Press the Queensberry MCP advantage from Round 1 to Round 5 while respecting SmolLM2’s formidable textbook jab.',
     },
     oppDossier: {
@@ -1201,7 +1201,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       {
         title: 'Executable Code & GSM8K · Generational Leap',
         verdict: 'ned',
-        summary: 'Ned sweeps HumanEval (13.0% vs 0.0%), HumanEval+ (13.0% vs 0.0%), MBPP+ (22.0% vs 12.5%), MultiPL-E JS (5.0% vs 2.5%), CRUXEval-O (8.0% vs 5.0%), and 6× on GSM8K (10.0% vs 2.5%).',
+        summary: 'Ned sweeps HumanEval (13.0% vs 0.0%), HumanEval+ (13.0% vs 0.0%), MBPP+ (22.0% vs 12.5%), MultiPL-E JS (5.0% vs 2.5%), CRUXEval-O (10.0% vs 5.0%), and 4× on GSM8K (10.0% vs 2.5%).',
       },
       {
         title: 'Long Context, MMLU-Pro & Reading Comp · Hybrid Architecture Wins',
@@ -1274,11 +1274,11 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
         note: 'Ned Kelly wins all three other rounds — taking #1 LiveMCPBench & #1 JSONSchemaBench.',
       },
       {
-        label: 'Hybrid Lineage',
+        label: 'Architecture',
         nedEdge: '4:1 Gated DeltaNet + NoPE',
-        oppEdge: 'Granite 4.0 Mamba2 / Hybrid',
+        oppEdge: 'Dense GQA Transformer (28/28 full attn)',
         lean: 'even',
-        note: 'Both corners validate hybrid linear-attention architectures for enterprise agents.',
+        note: 'Granite-4.0-350M uses dense full attention (distinct from the granite-4.0-h-350m Mamba-2 hybrid).',
       },
     ],
     nedDossier: {
@@ -1308,7 +1308,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       origin: 'Yorktown Heights, New York · IBM Research',
       archetype: 'BFCL & Enterprise Undercard Heavyweight Champion',
       campHistory: [
-        'IBM Research’s Granite 4.0 generation represents one of the quiet triumphs of open-weight enterprise AI. Built in Yorktown Heights with enterprise governance, Apache-2.0 licensing, and a hybrid Mamba2/Transformer backbone, Granite-4.0-350M-Instruct was trained on multi-trillion-token curated corpora and honed explicitly for enterprise function calling, JSON extraction, coding, and multi-turn workflows.',
+        'IBM Research’s Granite 4.0 generation represents one of the quiet triumphs of open-weight enterprise AI. Built in Yorktown Heights with enterprise governance, Apache-2.0 licensing, and a Dense GQA Transformer backbone (28/28 full attention layers; distinct from the granite-4.0-h-350m Mamba-2 hybrid), Granite-4.0-350M-Instruct was trained on ~15 trillion curated tokens and honed explicitly for enterprise function calling, JSON extraction, coding, and multi-turn workflows.',
         'Across our 9-bout leaderboard, Granite-4.0-350M still holds undisputed crowns as #1 in BFCL (`77.3%`) and #1 in BFCL v4 (`30.6%`), plus `35.0%` HumanEval, `32.5%` GSM8K, and `93.3%` RULER 8K — conceding only the Draft-07 JSONSchemaBench crown (`65.0%` vs `66.7%`) to Ned Kelly.',
       ],
       traits: [
@@ -1397,12 +1397,12 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       {
         title: 'Code, Maths & Long Context · The Champion’s Class',
         verdict: 'opp',
-        summary: 'IBM dominates HumanEval (35.0% vs 15.0%), MBPP+ (32.5% vs 21.0%), MultiPL-E JS (27.5% vs 6.0%), GSM8K (32.5% vs 10.0%), IFEval (45.5% vs 14.0%), RULER 4K/8K (90.0%/93.3% vs Ned’s 73.3%/80.0%), and SciQ (90.8% vs 78.0%).',
+        summary: 'IBM dominates HumanEval (35.0% vs 13.0%), MBPP+ (32.5% vs 22.0%), MultiPL-E JS (27.5% vs 5.0%), GSM8K (32.5% vs 10.0%), IFEval (45.5% vs 14.0%), RULER 4K/8K (90.0%/93.3% vs Ned’s 73.3%/80.0%), and SciQ (90.8% vs 78.0%).',
       },
       {
         title: 'Six Clean Shots Landed by the 100M Challenger',
         verdict: 'ned',
-        summary: 'Even against 3.4× heavier enterprise scale, Ned beats IBM on MMLU-Pro (24.0% vs 19.0%), FORTRESS harm refusal (51.7% vs 51.2%), ARC-Easy (46.0% vs 36.3%), ARC-Challenge (31.0% vs 26.6%), and BLiMP grammar (77.7% vs 59.3% — a +19.3-point clinic!).',
+        summary: 'Even against 3.4× heavier enterprise scale, Ned beats IBM on MMLU-Pro (24.0% vs 19.0%), FORTRESS harm refusal (51.7% vs 51.2%), ARC-Easy (46.0% vs 36.3%), ARC-Challenge (31.0% vs 26.6%), and BLiMP grammar (77.7% vs 59.3% — a +18.4-point clinic!).',
       },
       {
         title: 'Safety Alignment · Tight Fight',
@@ -1452,7 +1452,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       },
       {
         label: 'Maths & 8K Recall',
-        nedEdge: '2.0% MATH-500 · 80.0% 8K',
+        nedEdge: '0.0% MATH-500 · 80.0% 8K',
         oppEdge: '48.0% MATH-500 · 93.3% 8K',
         lean: 'opp',
         note: 'LittleLamb posts #1 MATH-500 and tied-#1 RULER 8K on the 9-bout card.',
@@ -1489,7 +1489,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
         { label: 'RULER 8K', value: '80.0% (vs 93.3% LittleLamb)' },
       ],
       signatureWeapon: 'Ice-cold When2Call restraint (`48.3%`), #1 LiveMCPBench (`36.8%`), and a `+36.7`-point JSONSchemaBench hammer (`66.7%`).',
-      knownVulnerability: 'Outgunned on competition maths (`2.0%` vs `48.0%` MATH-500), BFCL (`26.0%` vs `33.7%`), and BFCL v4 (`11.1%` vs `22.8%`).',
+      knownVulnerability: 'Outgunned on competition maths (`0.0%` vs `48.0%` MATH-500), BFCL (`26.0%` vs `33.7%`), and BFCL v4 (`11.1%` vs `22.8%`).',
       keysToVictory: 'Edge the tight Round 1 opener, weather LittleLamb’s BFCL comeback in Rounds 2–3, and steal Rounds 4 and 5 cleanly.',
     },
     oppDossier: {
@@ -1582,7 +1582,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       {
         title: 'Competition Maths & Reasoning · LittleLamb’s Crown Jewels',
         verdict: 'opp',
-        summary: 'LittleLamb obliterates the division on MATH-500 (48.0% vs 2.0% — #1 on the 9-bout card!), doubles GSM8K (32.0% vs 15.0%), and dominates BBH (41.8% vs 24.5%).',
+        summary: 'LittleLamb obliterates the division on MATH-500 (48.0% vs 0.0% — #1 on the 9-bout card!), triples GSM8K (32.0% vs 10.0%), and dominates BBH (41.8% vs 25.5%).',
       },
       {
         title: 'Long Context & Comprehension · 93.3% Across 4K & 8K',
@@ -1772,7 +1772,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       {
         title: 'Science, Grammar & Pretraining Literacy · Seattle Sets Card Records',
         verdict: 'opp',
-        summary: 'Olmicro-275M posts #1 marks across the entire 9-bout card on SciQ (92.4% vs 78.0%) and BLiMP grammar (81.2% vs 78.6%), plus strong leads on ARC-Easy (56.0% vs 44.0%), CommonsenseQA (44.0% vs 33.0%), BBH (38.8% vs 24.5%), MMLU (31.6% vs 21.0%), and BoolQ (64.0% vs 59.0%).',
+        summary: 'Olmicro-275M posts #1 marks across the entire 9-bout card on SciQ (92.4% vs 78.0%) and BLiMP grammar (81.2% vs 77.7%), plus strong leads on ARC-Easy (56.0% vs 46.0%), CommonsenseQA (44.0% vs 29.0%), BBH (38.8% vs 25.5%), MMLU (31.6% vs 21.0%), and BoolQ (64.0% vs 57.0%).',
       },
       {
         title: 'Executable Python, GSM8K & MMLU-Pro · Post-Training Muscle',
@@ -1782,7 +1782,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       {
         title: '8K Long Context · 80.0% vs. 0.0%',
         verdict: 'ned',
-        summary: 'Olmicro-275M hits 100% on short-text RULER (vs Ned’s 97.0%), then drops to 0.0% on both RULER 4K and RULER 8K — versus Ned Kelly’s 73.3% at 4K and audited 80.0% at 8K.',
+        summary: 'Olmicro-275M hits 100% on short-text RULER (tied with Ned’s 100.0%), then drops to 0.0% on both RULER 4K and RULER 8K — versus Ned Kelly’s 73.3% at 4K and audited 80.0% at 8K.',
       },
       {
         title: 'Safety Alignment · RLVR vs. Raw Base',

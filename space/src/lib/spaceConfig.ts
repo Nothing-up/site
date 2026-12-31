@@ -33,8 +33,9 @@ export const SPACE_CACHE_NAME = 'nothingup-flagship-v6';
 export const SPACE_WEIGHTS_URL = 'https://huggingface.co/nothing-up/ned-kelly-100m';
 export const SPACE_TRY_URL = 'https://nothingup.org/try';
 export const SPACE_PRESS_URL = 'https://nothingup.org/press';
-export const SPACE_SPEC_URL = 'https://nothingup.org/factory/models/ned-kelly';
-export const SPACE_BOUTS_URL = 'https://nothingup.org/leaderboard/bouts';
+export const SPACE_SPEC_URL = 'https://nothingup.org/models/ned-kelly';
+export const SPACE_BOUTS_URL = 'https://nothingup.org/models/ned-kelly/leaderboard#fight-card';
+export const SPACE_VERIFY_URL = 'https://nothingup.org/press/verify';
 export const SPACE_GITHUB_URL = 'https://github.com/Nothing-up/engine';
 
 export const SPACE_SYSTEM_PROMPT = '';
@@ -452,7 +453,7 @@ export const HONEST_RIVAL_NOTES: readonly HonestRivalLoss[] = [
     rival: 'Liquid LFM2.5-350M',
     size: '354M (3.4×)',
     strengths: '65.7% BFCL · 68.2% IFEval · 25.6% BFCL v4 · 22.0% MATH-500',
-    nedComparison: 'Trained on 28T tokens (429× more data); dominates instruction-following prose constraints.',
+    nedComparison: 'Trained on 28T tokens (430× more data; US$55.6k–$72.3k bare 5090 spot floor); higher on trivia/prose, loses 3–2 on Queensberry tool rules.',
   },
   {
     rival: 'Google FunctionGemma-270M',

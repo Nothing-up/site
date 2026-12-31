@@ -367,7 +367,8 @@
   "cost_summary": {
     "total_usd_spent": 131.68,
     "all_in_program_usd": 229.84,
-    "total_spend_cap_usd": 335.0,
+    "total_spend_cap_usd": 338.0,
+    "total_spend_cap_note": "Sum of active v12 stages 1, 3–7 caps (240+42+20+5+5+26 = 338), excluding skipped Stage 2 ($80 cap). Stage 8 (v20 blend) post-training is reconciled into total_usd_spent / all_in_program_usd.",
     "total_tokens": 65082000000,
     "total_usd_per_b_tokens": 2.0233
   },

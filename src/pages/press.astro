@@ -1,5 +1,5 @@
 ---
-// The Press Pack hub (/press, v2.4): embargo box, at-a-glance metrics, and four cards opening four focused dossiers.
+// The Press Pack hub (/press, v2.6): embargo box, at-a-glance metrics, and five cards opening five focused dossiers.
 import Layout from '../layouts/Layout.astro';
 import { PACK } from '../lib/pressPack';
 import { artSrc } from '../scripts/views/helpers';
@@ -11,14 +11,14 @@ const em = PACK.embargo;
 <Layout
   carved
   title="The Press Pack — Nothing Up"
-  description="Press Pack for Ned Kelly: a 64.8 MB offline browser AI trained for US$131.68 (9–0 tool-use record), embargo details, quotes, media kit, and full receipts."
+  description="Press Pack v2.6 for Ned Kelly: a 64.8 MB offline browser AI trained for ~AU$200 (US$131.68 direct / US$229.84 all-in) that went 9–0 vs Top 5 rivals' US$164k–$291k+ bare spot-GPU floor. Interactive verifier & full receipts."
   image="/bouts/bout-liquid.jpg"
 >
   <main id="main-content">
     <div class="section active" id="press">
       <h1>
         The Press Pack{' '}
-        <span class="q">charter &amp; safety, Ned Kelly &amp; Ostrom, the open Factory, and media kit &amp; FAQ</span>
+        <span class="q">charter &amp; safety, Ned Kelly &amp; Ostrom, the open Factory, media kit &amp; FAQ, and open verifier</span>
       </h1>
 
       <div class="presshub">
@@ -28,6 +28,7 @@ const em = PACK.embargo;
             Press pack v{PACK.version} · updated {PACK.built} ·{' '}
             <a href="/press/press-pack.md" download="nothing-up-press-pack.md">download full pack (.md)</a> ·{' '}
             <a href="/press/media">media kit, quotes &amp; FAQ →</a> ·{' '}
+            <a href="/press/verify">open calculator &amp; sources →</a> ·{' '}
             <a href={`mailto:${PACK.contact_email}`}>{PACK.contact_email}</a>
           </span>
         </div>

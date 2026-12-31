@@ -1,28 +1,28 @@
 # Press pack — Nothing Up
 
-Version 2.5  ·  Updated 2026-12-31  ·  Media contact: Justin Trollip (justin@nothingup.org)
+Version 2.6  ·  Updated 2026-12-31  ·  Media contact: Justin Trollip (justin@nothingup.org)
 
-**Nothing Up — Ned Kelly: a 64.8 MB offline browser AI trained for US$131.68 (US$229.84 all-in) that went 9–0 on tool-use duels, plus the open Factory**
+**Nothing Up — Ned Kelly: a ~AU$200 (US$131.68 direct / US$229.84 all-in) 64.8 MB offline browser AI that went 9–0 vs rivals’ US$164k–$291k+ (~AU$250k–AU$450k+) bare spot-GPU floor**
 
-Ned Kelly is a 64.8 MB open-source AI (Apache-2.0) trained by a solo Gold Coast engineer for US$131.68 in rented GPU compute (US$229.84 all-in R&D). It runs offline inside a browser tab with zero cloud AI servers and went 9–0 in head-to-head tool-use tests against rivals up to 3.5× larger — publishing every loss beside every win. Alongside it, Nothing Up gives away the entire Apache-2.0 Factory that built it, while our next standalone model (Ostrom) trains live in public Phase B trials for release soon after.
+A Gold Coast open-AI workshop trained Ned Kelly — a 64.8 MB offline browser AI (Apache-2.0) — for ~AU$200 (US$131.68 direct on 1–4× rented Vast.ai RTX 5090s; US$229.84 / ~AU$355 all-in R&D). It runs offline inside a browser tab with zero cloud AI servers and went 9–0 under audited Queensberry tool-calling rules against sub-400M rivals from IBM, Liquid AI, Google DeepMind, Multiverse/Qwen3, and Meta, whose bare single-pass pretraining diets would cost US$164k–$291k+ (~AU$250k–AU$450k+, ~70×–1,200× Ned’s spend) at the exact same RTX 5090 spot prices. Recompute every number yourself at /press/verify.
 
 ## Embargo & Interview Contact
 
 - **Embargo lifts:** Tuesday 12 January 2027, 6:00 AM AEDT (Monday 11 January 2027, 19:00 UTC)
 - **Hugging Face weights:** `nothing-up/ned-kelly-100m`
-- **What is live now:** Everything on nothingup.org — the live browser demo, specs, Vast.ai cost receipts, and benchmark logs — is live to inspect now. Public Hugging Face weights (nothing-up/ned-kelly-100m) unlock when the embargo lifts. Happy to flex by a day or two for exclusive filing schedules.
+- **What is live now:** Everything on nothingup.org — the live browser demo, open cost calculator (/press/verify), specs, reconciled Vast.ai cost ledger (/models/ned-kelly#cost-ledger), and benchmark logs — is live to inspect now. Public Hugging Face weights (nothing-up/ned-kelly-100m) unlock when the embargo lifts. Happy to flex by a day or two for exclusive filing schedules.
 - **Interviews & walkthroughs:** Justin Trollip (Founder & Executive Officer, Gold Coast) is available for 15–20 minute live walkthroughs and on-the-record interviews. Visiting family in South Africa until 20 January 2027 (easy overlap 4:00–6:30 PM AEDT via Google Meet, Signal, or WhatsApp).
 
 ## At a Glance
 
 | Metric | What it means | Detail |
 |---|---|---|
-| **US$131.68** | Direct GPU training | US$229.84 all-in R&D, Vast.ai receipts published |
-| **64.8 MB** | Browser download | Runs locally via WebGPU, even offline |
-| **0** | Cloud AI servers | Model runs on-device; optional tools use per-tool permissions |
+| **~AU$200** | Direct GPU training | US$131.68 direct (US$229.84 / ~AU$355 all-in) on 1–4× RTX 5090s |
+| **US$164k–$291k+** | Top 5 rivals’ bare floor | ~AU$250k–AU$450k+ single pass at same RTX 5090 spot prices |
+| **9–0** | Audited tool-use bouts | Queensberry Rules vs rivals up to 3.5× larger (36/45 rounds) |
+| **64.8 MB** | Offline browser bundle | q4_0 g=32 base + 10L g=8 (f16 scales); zero cloud AI servers |
 | **100%** | Cleared training data | 65.1B commercially clean tokens, SHA-256 hashed |
-| **9–0** | Audited tool-use bouts | Wins vs. rivals up to 3.5× larger; losses published too |
-| **Apache-2.0** | Open local Factory | Train & verify models on Mac, PC, or SSH |
+| **Apache-2.0** | Open verifier & Factory | Interactive calculator (/press/verify) + $0 local Factory |
 
 ## 1. Charter, Safety & Governance
 
@@ -80,16 +80,16 @@ Ned Kelly fits in 64.8 MB, cost US$131.68 in direct rented GPU time (US$229.84 a
 
 - Audited & reproducible 9–0 tool-calling bout record on identical questions (with opponents' native tool wrappers enabled) against sub-400M models from Liquid AI, Meta, Google DeepMind, Alibaba, Abu Dhabi TII, Hugging Face, IBM, Multiverse Computing, and AllenAI (/models/ned-kelly/leaderboard). Logs are published with SHA-256 hashes, not third-party certified.
 - Headline strengths: #1 LiveMCPBench (36.8%, n=95), #1 JSONSchemaBench (66.7%, n=60), 48.3% When2Call (full n=3,652), 80.0% RULER 8K, 22.0% MBPP+, and 51.7% FORTRESS safety.
-- Candid weaknesses published openly: BFCL 26.0%, BFCL v4 11.1%, IFEval 14.0%, MMLU 21.0%, MATH-500 0.0%, and SimpleQA 0.0% — Ned Kelly is a narrow tool-calling specialist, not a general-knowledge or maths model.
-- Runs locally inside a browser tab (64.8 MB download, zero cloud AI servers — works completely offline with its built-in sandboxed calculator) and connects to 4 default zero-login research servers plus optional doc presets under per-tool Off / Ask / Run permissions.
-- Every training input, decontamination receipt (3,465 test overlaps removed), evaluation log, Vast.ai cost receipt (US$131.68 direct / US$229.84 all-in), and milestone checkpoint is hashed and published openly.
+- Candid weaknesses published openly: BFCL 26.0%, BFCL v4 Overall 11.1% (Multi-Turn 0.0%, Live 15.0%, Irrelevance 85.0%, n=440 across 12 sub-splits), IFEval 14.0%, MMLU 21.0%, MATH-500 0.0%, and SimpleQA 0.0% — published to prove a point: judging a 65 MB edge model on pub trivia is stupid.
+- Runs locally inside a browser tab (64.8 MB download: q4_0 g=32 base + 10 layers at g=8, f16 scales, tok.weight q4_0 g=32 in the WebGPU export; zero cloud AI servers — works completely offline with its built-in sandboxed calculator) and connects to 4 default zero-login research servers plus optional doc presets under per-tool Off / Ask / Run permissions.
+- Every training input, decontamination receipt (3,465 test overlaps removed), evaluation log, reconciled Vast.ai cost ledger (US$131.68 direct / US$229.84 all-in at /models/ned-kelly#cost-ledger), and milestone checkpoint is hashed and published openly.
 
 | | |
 |---|---|
 | **Status & embargo** | Complete (65.1B commercially clean tokens + SFT + KL-DPO + RLVR); browser demo live at /try; Hugging Face weights (nothing-up/ned-kelly-100m) unlock Tuesday 12 January 2027, 6:00 AM AEDT |
 | **Architecture** | 4:1 Hybrid: 25L × 512w, hd=128 — 20 Gated DeltaNet (neg-eigval β ∈ [0, 2]) + 5 Global NoPE attention layers · 8,192 context · 102,567,333 unique params |
-| **Training budget & diet** | US$131.68 direct RTX 5090 (US$229.84 all-in R&D, Vast.ai receipts published) · 65.1B 100% commercially clean tokens (Dolma 3, HuggingFaceTB, Common Pile) · INT4-g64 QAT with FP16 embeddings |
-| **Browser footprint** | 64.8 MB WebGPU Q4 (f16-scale mixed-group) · zero cloud AI server calls |
+| **Training budget & diet** | US$131.68 direct / ~AU$203 on 1–4× rented Vast.ai RTX 5090s (US$229.84 / ~AU$355 all-in R&D; reconciled stage ledger at /models/ned-kelly#cost-ledger) · 65.1B 100% commercially clean tokens (Dolma 3, HuggingFaceTB, Common Pile) · Stage 4b INT4-g64 QAT kept FP16 embeddings |
+| **Browser footprint** | 64.8 MB WebGPU Q4 (64,796,112 bytes; q4_0 g=32 base + 10 layers g=8, f16 scales; tok.weight is q4_0 g=32 in export) · zero cloud AI server calls |
 | **Default MCP setup** | 4 default zero-login LLM research MCP servers (Nothing Up, arXiv Papers, Hugging Face, DeepWiki) + offline js.eval sandbox; optional one-click doc presets (Context7, Cloudflare Docs, Microsoft Learn, Astro Docs, Firecrawl); per-tool Off / Ask / Run permissions |
 | **Capabilities** | Any MCP tools/list JSON · bounded <think> micro-reasoning (29-token median, 0% loop rate) · strict Draft-07 JSON Schema · multi-turn tool chaining · abstention restraint |
 
@@ -111,6 +111,7 @@ Named for Nobel laureate Elinor Ostrom — author of Governing the Commons (1990
 
 ### Direct verification receipts
 
+- **Open Calculator & Sources (/press/verify):** https://nothingup.org/press/verify — Recompute Top 5 rivals’ US$164k–$291k+ bare spot-GPU floor, inspect Vast.ai stage ledger & 60s fact-check
 - **Live browser demo:** https://nothingup.org/try — Test Ned Kelly offline in your browser with 4 default research servers & js.eval
 - **Queensberry Bouts & leaderboard:** https://nothingup.org/models/ned-kelly/leaderboard — All 9 sub-400M bouts, wins, losses, and Record Book gates
 - **Model spec & bake-off:** https://nothingup.org/models/ned-kelly — Architecture, cost ledger, and pre-flight experiment arms
@@ -176,26 +177,26 @@ All illustrations, diagrams, and brand marks below are cleared for free editoria
 
 ### Pre-cleared on-the-record quotes
 
-**Why a US$132 offline model matters**
+**AU$200 vs US$164k–$291k+ bare spot-GPU floor**
 
-> “Australia is having an important debate about multi-gigawatt data centres, but not every job needs a skyscraper of GPUs. Showing that a 64.8 MB model trained for US$131.68 can run offline in a browser tab and call tools cleanly changes the conversation about who actually gets to build and run AI.”
+> “Australia is having a debate about multi-gigawatt data centres, but not every job needs a skyscraper of GPUs. We trained a 64.8 MB offline browser AI for ~AU$200 (US$131.68 direct / US$229.84 all-in) on 1–4× rented Vast.ai RTX 5090s — and went 9–0 under audited Queensberry tool-calling rules against sub-400M rivals whose bare single-pass pretraining diets would cost US$164k–$291k+ (~AU$250k–AU$450k+) at the exact same spot prices.”
 > — Justin Trollip, Founder & Executive Officer, Nothing Up
 
-**Receipts, cleared data, and publishing losses**
+**What a 65 MB tool is actually for (Honest Corner)**
 
-> “A prodigy without a receipt is just hype. Every byte Ned Kelly read is commercially cleared and SHA-256 hashed, our Vast.ai bills are online, and right next to the 9–0 tool-calling bouts you’ll find the tests it bombed — 0% on MATH-500, 0% on SimpleQA, 21% on MMLU.”
+> “Judging a 65 MB edge model on pub trivia is stupid. Even after burning 28 trillion tokens, no sub-400M model is reliable enough to serve as a general-knowledge oracle. A 65 MB model inside a browser, phone, or field device has one real job: knowing when to stay quiet, routing live tools cleanly, and emitting strict valid JSON without crashing your app. On that job, our ~AU$200 model went 9–0.”
 > — Justin Trollip, Founder & Executive Officer, Nothing Up
 
-**Charity structure & Apache-2.0 tooling**
+**Charity structure, open verifier & Apache-2.0 tooling**
 
-> “We’re incorporating Nothing Up as an Australian non-profit charity with Apache-2.0 tools rather than a venture-backed startup because trust infrastructure shouldn’t be for sale. Anyone — a uni student, a regional startup, a sceptic — should be able to open the bonnet and rerun the whole thing.”
+> “A prodigy without a receipt is just hype. We’re establishing Nothing Up as an Australian charity with Apache-2.0 tools so nobody has to take our word for it: our reconciled Vast.ai bill, interactive rival cost calculator (/press/verify), 123-source corpus ledger, and every bad score — 0% MATH-500, 0% SimpleQA, 21% MMLU — are right there to audit.”
 > — Justin Trollip, Founder & Executive Officer, Nothing Up
 
 ### Sceptic’s FAQ (“What’s the catch?”)
 
-**Q: How can a US$132 model beat Google DeepMind, Meta, IBM, and Liquid AI?**
+**Q: How can a ~AU$200 (US$131.68) model beat IBM, Liquid AI, Google DeepMind, Meta, and Qwen3-LittleLamb?**
 
-By being a narrow tool-calling specialist rather than a general-knowledge model. Ned Kelly was trained specifically on 65.1B commercially clean tokens plus KL-DPO and RLVR focused on MCP schemas, calling tools, and knowing when not to call one. On general benchmarks where larger 270M–360M models shine, it loses cleanly — we openly publish BFCL 26.0%, BFCL v4 11.1%, IFEval 14.0%, MMLU 21.0%, MATH-500 0.0%, and SimpleQA 0.0%.
+By refusing to waste 65 MB trying to be a pub-trivia encyclopaedia. Yes, 350M models trained on 15–36 trillion tokens score higher on trivia, competition maths, and raw single-turn syntax — and we publish every one of those numbers openly on our fight card (BFCL 26.0%, BFCL v4 Overall 11.1% / Multi-Turn 0.0%, IFEval 14.0%, MMLU 21.0%, MATH-500 0.0%, SimpleQA 0.0%). Not as an apology, but to make a point: judging a 65 MB edge model on pub trivia is stupid. Even after burning 28 trillion tokens, none of these sub-400M models is reliable enough to serve as a general-knowledge oracle. A 65 MB model sitting inside a browser, phone, or field device has one real job: knowing when to stay quiet, routing live tools cleanly, and emitting strict valid JSON without crashing your app. On that job — our open Queensberry Rules — our ~AU$200 model went 9–0. Recompute every rival’s bare single-pass RTX 5090 spot-GPU floor (US$164k–$291k+ across the Top 5) yourself at /press/verify.
 
 **Q: Is it genuinely offline if it can call web tools?**
 
@@ -215,6 +216,7 @@ It cannot have a secret remote off-switch, and our charter explicitly prohibits 
 
 ### Direct verification links
 
+- **Open Calculator & Sources (/press/verify):** https://nothingup.org/press/verify — Interactive rival spot-GPU floor calculator, Vast.ai stage ledger, primary HF/arXiv URLs & 60s fact-check
 - **Live browser demo:** https://nothingup.org/try — 64.8 MB offline WebGPU playground with 4 default MCP servers & js.eval
 - **Queensberry Bouts & leaderboard:** https://nothingup.org/models/ned-kelly/leaderboard — All 9 sub-400M bouts, AU Ratings baselines, and Record Book gates
 - **Ned Kelly spec & bake-off:** https://nothingup.org/models/ned-kelly — Design, Vast.ai cost ledger, and experiment arms
@@ -226,9 +228,45 @@ It cannot have a secret remote off-switch, and our charter explicitly prohibits 
 - **The Charter (five articles):** https://nothingup.org/purpose — Full governance text including Article Three & zero backdoors
 - **Licensing terms:** https://nothingup.org/licensing — Apache-2.0 code & rights-respecting model commercialisation
 
+## 5. Open Verification: Cost Comparison & Primary Sources
+
+Top 5 sub-400M rivals’ bare single-pass pretraining floor: US$163.2k–$212.2k (~AU$251k–AU$327k) at deployed weights, or US$223.8k–$291.0k (~AU$345k–AU$448k) counting LittleLamb’s upstream Qwen3-0.6B base — vs. Ned Kelly’s US$131.68 direct (~AU$203) / US$229.84 all-in (~AU$354).
+
+*Methodology:* Anchored to Nothing Up’s measured 74,700 tok/s per RTX 5090 at 331.4M params (0.26892B tok/hr), scaled linearly by N / 331.4 at US$0.50–$0.65/GPU-hr (1.54 indicative AUD/USD FX). Strictly 1 clean pretraining pass — excludes R&D ablations, failed runs, post-training/RL, teacher distillation, and enterprise cloud markup.
+
+- **Interactive calculator & source ledger:** https://nothingup.org/press/verify
+- **Reconciled Vast.ai stage ledger:** https://nothingup.org/models/ned-kelly#cost-ledger
+
+### Primary external sources (Hugging Face & arXiv)
+
+- **IBM Granite-4.0-350M (15.0T, Dense GQA):** https://huggingface.co/ibm-granite/granite-4.0-350m
+- **Liquid AI LFM2.5-350M (28.0T):** https://huggingface.co/LiquidAI/LFM2.5-350M
+- **Google Gemma-3-270M & FunctionGemma (6.0T):** https://huggingface.co/google/functiongemma-270m-it
+- **Gemma 3 Technical Report:** https://arxiv.org/abs/2503.19786
+- **Multiverse LittleLamb (CompactifAI / Qwen3-0.6B, 36.0T):** https://huggingface.co/MultiverseComputingCAI/LittleLamb
+- **Qwen3 Technical Report:** https://arxiv.org/abs/2505.09388
+- **Meta MobileLLM-R1-360M (4.2T):** https://huggingface.co/facebook/MobileLLM-R1-360M
+- **MobileLLM-R1 Paper:** https://arxiv.org/abs/2509.24945
+- **Alibaba MNN-Pocket-0.3B-Instruct (4.1T):** https://huggingface.co/taobao-mnn/MNN-Pocket-0.3B-Instruct
+- **MNN-Pocket Tech Report:** https://arxiv.org/abs/2611.12311
+- **HF SmolLM2-135M-Instruct (2.0T):** https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct
+- **SmolLM2 Paper:** https://arxiv.org/abs/2502.02737
+- **TII Falcon-H1-Tiny-Tool-90M (~0.32T–0.90T):** https://huggingface.co/tiiuae/Falcon-H1-Tiny-Tool-90M
+- **AllenAI Olmicro-275M-Base (undisclosed T):** https://huggingface.co/allenai/olmicro-275m-base
+
+### 60-second journalist fact-check kit
+
+- 0:00–0:10 — Check 64,796,112-byte WebGPU manifest & tok.weight q4_0 g=32 export: https://nothingup.org/models/100m/manifest.json
+- 0:10–0:20 — Run Airplane-Mode offline test with js.eval & clean abstention: https://nothingup.org/try
+- 0:20–0:30 — Audit BFCL v4 (#3e42bdb78289): overall 11.1% (n=440, 12 splits) vs multi_turn 0.0%: https://nothingup.org/leaderboard/evals/bfcl-v4
+- 0:30–0:40 — Confirm 9–0 matched-n Queensberry bouts vs stricter open Record Book: https://nothingup.org/models/ned-kelly/leaderboard
+- 0:40–0:50 — Spot-check 123-source corpus ledger & 3,465 decontaminated overlaps: https://nothingup.org/models/ned-kelly/ledger
+- 0:50–1:00 — Verify pre-registration status & reconciled US$131.68 / US$229.84 ledger: https://nothingup.org/press/verify
+
 ## Links
 
-- Press pack hub: https://nothingup.org/press — embargo box, at-a-glance facts, and four focused dossiers
+- Press pack hub: https://nothingup.org/press — embargo box, at-a-glance facts, and five focused dossiers
+- Open Calculator, Cost Receipts & Sources: https://nothingup.org/press/verify — interactive rival spot-GPU floor calculator, Vast.ai ledger, primary HF/arXiv URLs & 60s fact-check
 - Media Kit, Quotes & FAQ: https://nothingup.org/press/media — editorial artwork, pre-cleared quotes, sceptic’s FAQ, and receipt links
 - The Charter: https://nothingup.org/purpose — full charter in five articles
 - Licensing: https://nothingup.org/licensing — Apache-2.0 code & corpus/model licensing terms

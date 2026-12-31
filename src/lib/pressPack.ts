@@ -139,6 +139,15 @@ export interface PressPack {
     faq: FaqItem[];
     verification_links: LinkItem[];
   };
+  verify_summary?: {
+    title: string;
+    calculator_href: string;
+    ledger_href: string;
+    headline: string;
+    methodology: string;
+    source_urls: Array<{ label: string; href: string }>;
+    fact_check: string[];
+  };
   links: LinkItem[];
 }
 

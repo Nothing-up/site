@@ -1,0 +1,42 @@
+---
+// Press pack 05: Open Cost Calculator, Vast.ai Cost Receipts & Primary Source Ledger (/press/verify)
+import Layout from '../../layouts/Layout.astro';
+import PressVerifyKit from '../../components/islands/PressVerifyKit';
+import { PACK } from '../../lib/pressPack';
+import '@/styles/press.css';
+---
+
+<Layout
+  carved
+  title="Open Calculator, Cost Receipts & Sources — Press Pack — Nothing Up"
+  description="Interactive spot-GPU cost calculator comparing Ned Kelly (~AU$200 / US$131.68 direct) against Top 5 sub-400M rivals (US$164k–$291k+ bare floor), reconciled Vast.ai stage ledger, primary HF/arXiv sources, and 60-second fact-check kit."
+  image="/bouts/bout-liquid.jpg"
+>
+  <main id="main-content">
+    <div class="section active" id="press">
+      <h1>
+        The Press Pack{' '}
+        <span class="q">open calculator, cost receipts &amp; sources</span>
+      </h1>
+
+      <article class="press" style="max-width: 108ch;">
+        <a class="pressback" href="/press">← All press pack dossiers</a>
+
+        <div class="presshead">
+          <p class="presskicker">05 · Open Calculator, Cost Receipts &amp; Sources · Press pack v{PACK.version}</p>
+          <h2 class="pagetitle">Open Verification Kit</h2>
+          <p class="presssubject">
+            Check every headline claim yourself in 60 seconds: recompute every rival’s bare single-pass spot-GPU training floor at the exact same Vast.ai RTX 5090 prices, audit Ned Kelly’s reconciled US$131.68 direct / US$229.84 all-in bill, inspect primary Hugging Face &amp; arXiv links, and run the 6-step fact-check checklist.
+          </p>
+        </div>
+
+        <PressVerifyKit client:load mode="full" />
+
+        <nav class="presspager" aria-label="Press pack navigation">
+          <a href="/press/media">← Media Kit, Quotes &amp; FAQ</a>
+          <a href="/press">Back to Press pack hub →</a>
+        </nav>
+      </article>
+    </div>
+  </main>
+</Layout>

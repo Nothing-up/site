@@ -105,7 +105,7 @@ export function TerminalTab({
                 <p>
                   64.8 MB 4:1 hybrid model (20 Gated DeltaNet + 5 Global NoPE layers) running
                   directly inside your browser via WebGPU (with automatic CPU fallback). Trained on
-                  65.2B clean tokens for <strong>US$131.68</strong> direct compute (US$229.84 all-in)
+                  65.1B clean tokens for <strong>US$131.68</strong> direct compute (US$229.84 all-in)
                   · <strong>9–0</strong> matched-n MCP record.
                 </p>
               </div>

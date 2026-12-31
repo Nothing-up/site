@@ -110,6 +110,7 @@ const PRESS_MENU: MenuItem[] = [
   { label: 'Ned Kelly', href: '/press/models', note: 'shipped browser model, specs, safety & weaknesses' },
   { label: 'The Factory', href: '/press/factory', note: 'Apache-2.0 workshop across Web, Desktop & SSH' },
   { label: 'Media Kit, Quotes & FAQ', href: '/press/media', note: 'editorial artwork, quotes, sceptic’s FAQ & receipts' },
+  { label: 'Open Calculator & Sources', href: '/press/verify', note: 'rival spot-GPU calculator, Vast.ai ledger & 60s fact-check' },
 ];
 
 const gameHref = (g: { id: string; href: string }): string =>
@@ -942,6 +943,7 @@ function trailFor(path: string): Crumb[] {
     else if (b === 'models') add('Ned Kelly', '/press/models');
     else if (b === 'factory') add('The Factory', '/press/factory');
     else if (b === 'media') add('Media Kit, Quotes & FAQ', '/press/media');
+    else if (b === 'verify') add('Open Calculator & Sources', '/press/verify');
     else if (b === 'risk-australia') add('Sovereign Australia', '/press/risk-australia');
     return out;
   }

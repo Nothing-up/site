@@ -64,7 +64,7 @@ export const FACTIONS: readonly Faction[] = [
     name: 'GPU provider',
     as: 'a GPU provider',
     brings: 'Idle hours on a card or cluster.',
-    about: 'Ned Kelly was trained for US$132 in direct GPU time on a single rented RTX 5090. Tell us what hardware you run and when it sits idle, and we will show you how jobs pause cleanly in 90 seconds with zero risk to paying tenants.',
+    about: 'Ned Kelly was trained for US$131.68 (~AU$200) in direct GPU time on 1–4× rented RTX 5090s. Tell us what hardware you run and when it sits idle, and we will show you how jobs pause cleanly in 90 seconds with zero risk to paying tenants.',
   },
   {
     key: 'corpus',

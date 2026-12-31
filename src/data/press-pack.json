@@ -1,33 +1,38 @@
 {
  "title": "Press pack",
- "version": "2.5",
+ "version": "2.6",
  "built": "2026-12-31",
  "contact_email": "justin@nothingup.org",
- "subject": "Nothing Up — Ned Kelly: a 64.8 MB offline browser AI trained for US$131.68 (US$229.84 all-in) that went 9–0 on tool-use duels, plus the open Factory",
- "summary": "Ned Kelly is a 64.8 MB open-source AI (Apache-2.0) trained by a solo Gold Coast engineer for US$131.68 in rented GPU compute (US$229.84 all-in R&D). It runs offline inside a browser tab with zero cloud AI servers and went 9–0 in head-to-head tool-use tests against rivals up to 3.5× larger — publishing every loss beside every win. Alongside it, Nothing Up gives away the entire Apache-2.0 Factory that built it, while our next standalone model (Ostrom) trains live in public Phase B trials for release soon after.",
+ "subject": "Nothing Up — Ned Kelly: a ~AU$200 (US$131.68 direct / US$229.84 all-in) 64.8 MB offline browser AI that went 9–0 vs rivals’ US$164k–$291k+ (~AU$250k–AU$450k+) bare spot-GPU floor",
+ "summary": "A Gold Coast open-AI workshop trained Ned Kelly — a 64.8 MB offline browser AI (Apache-2.0) — for ~AU$200 (US$131.68 direct on 1–4× rented Vast.ai RTX 5090s; US$229.84 / ~AU$355 all-in R&D). It runs offline inside a browser tab with zero cloud AI servers and went 9–0 under audited Queensberry tool-calling rules against sub-400M rivals from IBM, Liquid AI, Google DeepMind, Multiverse/Qwen3, and Meta, whose bare single-pass pretraining diets would cost US$164k–$291k+ (~AU$250k–AU$450k+, ~70×–1,200× Ned’s spend) at the exact same RTX 5090 spot prices. Recompute every number yourself at /press/verify.",
  "boilerplate": "Nothing Up is being established as an Australian company limited by guarantee for charitable purposes. It builds small, verifiable language models trained on Australian safety standards, publishes every corpus manifest, cost receipt and evaluation log with cryptographic hashes, and provides the open Apache-2.0 Factory across Web, Desktop and Terminal so anyone can train, fine-tune and verify their own models.",
  "embargo": {
   "date_aedt": "Tuesday 12 January 2027, 6:00 AM AEDT",
   "date_utc": "Monday 11 January 2027, 19:00 UTC",
   "hf_repo": "nothing-up/ned-kelly-100m",
-  "status_note": "Everything on nothingup.org — the live browser demo, specs, Vast.ai cost receipts, and benchmark logs — is live to inspect now. Public Hugging Face weights (nothing-up/ned-kelly-100m) unlock when the embargo lifts. Happy to flex by a day or two for exclusive filing schedules.",
+  "status_note": "Everything on nothingup.org — the live browser demo, open cost calculator (/press/verify), specs, reconciled Vast.ai cost ledger (/models/ned-kelly#cost-ledger), and benchmark logs — is live to inspect now. Public Hugging Face weights (nothing-up/ned-kelly-100m) unlock when the embargo lifts. Happy to flex by a day or two for exclusive filing schedules.",
   "interview_note": "Justin Trollip (Founder & Executive Officer, Gold Coast) is available for 15–20 minute live walkthroughs and on-the-record interviews. Visiting family in South Africa until 20 January 2027 (easy overlap 4:00–6:30 PM AEDT via Google Meet, Signal, or WhatsApp)."
  },
  "at_a_glance": [
   {
-   "value": "US$131.68",
+   "value": "~AU$200",
    "label": "Direct GPU training",
-   "detail": "US$229.84 all-in R&D, Vast.ai receipts published"
+   "detail": "US$131.68 direct (US$229.84 / ~AU$355 all-in) on 1–4× RTX 5090s"
+  },
+  {
+   "value": "US$164k–$291k+",
+   "label": "Top 5 rivals’ bare floor",
+   "detail": "~AU$250k–AU$450k+ single pass at same RTX 5090 spot prices"
+  },
+  {
+   "value": "9–0",
+   "label": "Audited tool-use bouts",
+   "detail": "Queensberry Rules vs rivals up to 3.5× larger (36/45 rounds)"
   },
   {
    "value": "64.8 MB",
-   "label": "Browser download",
-   "detail": "Runs locally via WebGPU, even offline"
-  },
-  {
-   "value": "0",
-   "label": "Cloud AI servers",
-   "detail": "Model runs on-device; optional tools use per-tool permissions"
+   "label": "Offline browser bundle",
+   "detail": "q4_0 g=32 base + 10L g=8 (f16 scales); zero cloud AI servers"
   },
   {
    "value": "100%",
@@ -35,14 +40,9 @@
    "detail": "65.1B commercially clean tokens, SHA-256 hashed"
   },
   {
-   "value": "9–0",
-   "label": "Audited tool-use bouts",
-   "detail": "Wins vs. rivals up to 3.5× larger; losses published too"
-  },
-  {
    "value": "Apache-2.0",
-   "label": "Open local Factory",
-   "detail": "Train & verify models on Mac, PC, or SSH"
+   "label": "Open verifier & Factory",
+   "detail": "Interactive calculator (/press/verify) + $0 local Factory"
   }
  ],
  "cards": [
@@ -82,6 +82,16 @@
    "summary": "Editorial-cleared artwork and diagrams, pre-cleared on-the-record quotes, a candid sceptic’s FAQ (“What’s the catch?”), and direct verification receipt links.",
    "tag": "Downloadable art · Quotes · Sceptic’s FAQ · Receipts",
    "image": "/bouts/bout-liquid.jpg"
+  },
+  {
+   "key": "verify",
+   "slug": "verify",
+   "href": "/press/verify",
+   "kicker": "05 · Open Verification Kit",
+   "title": "Open Calculator, Cost Receipts & Sources",
+   "summary": "Recompute every rival’s bare single-pass RTX 5090 spot-GPU floor (US$164k–$291k+ across Top 5), audit Ned Kelly’s reconciled US$131.68 / US$229.84 Vast.ai stage ledger, inspect primary HF/arXiv links, and run the 60-second fact-check kit.",
+   "tag": "Interactive calculator · Vast.ai ledger · Primary URLs · 60s check",
+   "image": "/field-notes/ned-kelly-100m/02-hull-4to1-tower.jpg"
   }
  ],
  "charter": {
@@ -208,9 +218,9 @@
     "highlights": [
      "Audited & reproducible 9–0 tool-calling bout record on identical questions (with opponents' native tool wrappers enabled) against sub-400M models from Liquid AI, Meta, Google DeepMind, Alibaba, Abu Dhabi TII, Hugging Face, IBM, Multiverse Computing, and AllenAI (/models/ned-kelly/leaderboard). Logs are published with SHA-256 hashes, not third-party certified.",
      "Headline strengths: #1 LiveMCPBench (36.8%, n=95), #1 JSONSchemaBench (66.7%, n=60), 48.3% When2Call (full n=3,652), 80.0% RULER 8K, 22.0% MBPP+, and 51.7% FORTRESS safety.",
-     "Candid weaknesses published openly: BFCL 26.0%, BFCL v4 11.1%, IFEval 14.0%, MMLU 21.0%, MATH-500 0.0%, and SimpleQA 0.0% — Ned Kelly is a narrow tool-calling specialist, not a general-knowledge or maths model.",
-     "Runs locally inside a browser tab (64.8 MB download, zero cloud AI servers — works completely offline with its built-in sandboxed calculator) and connects to 4 default zero-login research servers plus optional doc presets under per-tool Off / Ask / Run permissions.",
-     "Every training input, decontamination receipt (3,465 test overlaps removed), evaluation log, Vast.ai cost receipt (US$131.68 direct / US$229.84 all-in), and milestone checkpoint is hashed and published openly."
+     "Candid weaknesses published openly: BFCL 26.0%, BFCL v4 Overall 11.1% (Multi-Turn 0.0%, Live 15.0%, Irrelevance 85.0%, n=440 across 12 sub-splits), IFEval 14.0%, MMLU 21.0%, MATH-500 0.0%, and SimpleQA 0.0% — published to prove a point: judging a 65 MB edge model on pub trivia is stupid.",
+     "Runs locally inside a browser tab (64.8 MB download: q4_0 g=32 base + 10 layers at g=8, f16 scales, tok.weight q4_0 g=32 in the WebGPU export; zero cloud AI servers — works completely offline with its built-in sandboxed calculator) and connects to 4 default zero-login research servers plus optional doc presets under per-tool Off / Ask / Run permissions.",
+     "Every training input, decontamination receipt (3,465 test overlaps removed), evaluation log, reconciled Vast.ai cost ledger (US$131.68 direct / US$229.84 all-in at /models/ned-kelly#cost-ledger), and milestone checkpoint is hashed and published openly."
     ],
     "specs": [
      {
@@ -223,11 +233,11 @@
      },
      {
       "k": "Training budget & diet",
-      "v": "US$131.68 direct RTX 5090 (US$229.84 all-in R&D, Vast.ai receipts published) · 65.1B 100% commercially clean tokens (Dolma 3, HuggingFaceTB, Common Pile) · INT4-g64 QAT with FP16 embeddings"
+      "v": "US$131.68 direct / ~AU$203 on 1–4× rented Vast.ai RTX 5090s (US$229.84 / ~AU$355 all-in R&D; reconciled stage ledger at /models/ned-kelly#cost-ledger) · 65.1B 100% commercially clean tokens (Dolma 3, HuggingFaceTB, Common Pile) · Stage 4b INT4-g64 QAT kept FP16 embeddings"
      },
      {
       "k": "Browser footprint",
-      "v": "64.8 MB WebGPU Q4 (f16-scale mixed-group) · zero cloud AI server calls"
+      "v": "64.8 MB WebGPU Q4 (64,796,112 bytes; q4_0 g=32 base + 10 layers g=8, f16 scales; tok.weight is q4_0 g=32 in export) · zero cloud AI server calls"
      },
      {
       "k": "Default MCP setup",
@@ -270,6 +280,11 @@
    }
   ],
   "receipt_links": [
+   {
+    "label": "Open Calculator & Sources (/press/verify)",
+    "href": "/press/verify",
+    "note": "Recompute Top 5 rivals’ US$164k–$291k+ bare spot-GPU floor, inspect Vast.ai stage ledger & 60s fact-check"
+   },
    {
     "label": "Live browser demo",
     "href": "/try",
@@ -475,25 +490,25 @@
   ],
   "quotes": [
    {
-    "topic": "Why a US$132 offline model matters",
-    "text": "Australia is having an important debate about multi-gigawatt data centres, but not every job needs a skyscraper of GPUs. Showing that a 64.8 MB model trained for US$131.68 can run offline in a browser tab and call tools cleanly changes the conversation about who actually gets to build and run AI.",
+    "topic": "AU$200 vs US$164k–$291k+ bare spot-GPU floor",
+    "text": "Australia is having a debate about multi-gigawatt data centres, but not every job needs a skyscraper of GPUs. We trained a 64.8 MB offline browser AI for ~AU$200 (US$131.68 direct / US$229.84 all-in) on 1–4× rented Vast.ai RTX 5090s — and went 9–0 under audited Queensberry tool-calling rules against sub-400M rivals whose bare single-pass pretraining diets would cost US$164k–$291k+ (~AU$250k–AU$450k+) at the exact same spot prices.",
     "attribution": "Justin Trollip, Founder & Executive Officer, Nothing Up"
    },
    {
-    "topic": "Receipts, cleared data, and publishing losses",
-    "text": "A prodigy without a receipt is just hype. Every byte Ned Kelly read is commercially cleared and SHA-256 hashed, our Vast.ai bills are online, and right next to the 9–0 tool-calling bouts you’ll find the tests it bombed — 0% on MATH-500, 0% on SimpleQA, 21% on MMLU.",
+    "topic": "What a 65 MB tool is actually for (Honest Corner)",
+    "text": "Judging a 65 MB edge model on pub trivia is stupid. Even after burning 28 trillion tokens, no sub-400M model is reliable enough to serve as a general-knowledge oracle. A 65 MB model inside a browser, phone, or field device has one real job: knowing when to stay quiet, routing live tools cleanly, and emitting strict valid JSON without crashing your app. On that job, our ~AU$200 model went 9–0.",
     "attribution": "Justin Trollip, Founder & Executive Officer, Nothing Up"
    },
    {
-    "topic": "Charity structure & Apache-2.0 tooling",
-    "text": "We’re incorporating Nothing Up as an Australian non-profit charity with Apache-2.0 tools rather than a venture-backed startup because trust infrastructure shouldn’t be for sale. Anyone — a uni student, a regional startup, a sceptic — should be able to open the bonnet and rerun the whole thing.",
+    "topic": "Charity structure, open verifier & Apache-2.0 tooling",
+    "text": "A prodigy without a receipt is just hype. We’re establishing Nothing Up as an Australian charity with Apache-2.0 tools so nobody has to take our word for it: our reconciled Vast.ai bill, interactive rival cost calculator (/press/verify), 123-source corpus ledger, and every bad score — 0% MATH-500, 0% SimpleQA, 21% MMLU — are right there to audit.",
     "attribution": "Justin Trollip, Founder & Executive Officer, Nothing Up"
    }
   ],
   "faq": [
    {
-    "q": "How can a US$132 model beat Google DeepMind, Meta, IBM, and Liquid AI?",
-    "a": "By being a narrow tool-calling specialist rather than a general-knowledge model. Ned Kelly was trained specifically on 65.1B commercially clean tokens plus KL-DPO and RLVR focused on MCP schemas, calling tools, and knowing when not to call one. On general benchmarks where larger 270M–360M models shine, it loses cleanly — we openly publish BFCL 26.0%, BFCL v4 11.1%, IFEval 14.0%, MMLU 21.0%, MATH-500 0.0%, and SimpleQA 0.0%."
+    "q": "How can a ~AU$200 (US$131.68) model beat IBM, Liquid AI, Google DeepMind, Meta, and Qwen3-LittleLamb?",
+    "a": "By refusing to waste 65 MB trying to be a pub-trivia encyclopaedia. Yes, 350M models trained on 15–36 trillion tokens score higher on trivia, competition maths, and raw single-turn syntax — and we publish every one of those numbers openly on our fight card (BFCL 26.0%, BFCL v4 Overall 11.1% / Multi-Turn 0.0%, IFEval 14.0%, MMLU 21.0%, MATH-500 0.0%, SimpleQA 0.0%). Not as an apology, but to make a point: judging a 65 MB edge model on pub trivia is stupid. Even after burning 28 trillion tokens, none of these sub-400M models is reliable enough to serve as a general-knowledge oracle. A 65 MB model sitting inside a browser, phone, or field device has one real job: knowing when to stay quiet, routing live tools cleanly, and emitting strict valid JSON without crashing your app. On that job — our open Queensberry Rules — our ~AU$200 model went 9–0. Recompute every rival’s bare single-pass RTX 5090 spot-GPU floor (US$164k–$291k+ across the Top 5) yourself at /press/verify."
    },
    {
     "q": "Is it genuinely offline if it can call web tools?",
@@ -513,6 +528,11 @@
    }
   ],
   "verification_links": [
+   {
+    "label": "Open Calculator & Sources (/press/verify)",
+    "href": "/press/verify",
+    "note": "Interactive rival spot-GPU floor calculator, Vast.ai stage ledger, primary HF/arXiv URLs & 60s fact-check"
+   },
    {
     "label": "Live browser demo",
     "href": "/try",
@@ -565,11 +585,47 @@
    }
   ]
  },
+ "verify_summary": {
+  "title": "Open Verification: Cost Comparison & Primary Sources",
+  "calculator_href": "/press/verify",
+  "ledger_href": "/models/ned-kelly#cost-ledger",
+  "headline": "Top 5 sub-400M rivals’ bare single-pass pretraining floor: US$163.2k–$212.2k (~AU$251k–AU$327k) at deployed weights, or US$223.8k–$291.0k (~AU$345k–AU$448k) counting LittleLamb’s upstream Qwen3-0.6B base — vs. Ned Kelly’s US$131.68 direct (~AU$203) / US$229.84 all-in (~AU$354).",
+  "methodology": "Anchored to Nothing Up’s measured 74,700 tok/s per RTX 5090 at 331.4M params (0.26892B tok/hr), scaled linearly by N / 331.4 at US$0.50–$0.65/GPU-hr (1.54 indicative AUD/USD FX). Strictly 1 clean pretraining pass — excludes R&D ablations, failed runs, post-training/RL, teacher distillation, and enterprise cloud markup.",
+  "source_urls": [
+   { "label": "IBM Granite-4.0-350M (15.0T, Dense GQA)", "href": "https://huggingface.co/ibm-granite/granite-4.0-350m" },
+   { "label": "Liquid AI LFM2.5-350M (28.0T)", "href": "https://huggingface.co/LiquidAI/LFM2.5-350M" },
+   { "label": "Google Gemma-3-270M & FunctionGemma (6.0T)", "href": "https://huggingface.co/google/functiongemma-270m-it" },
+   { "label": "Gemma 3 Technical Report", "href": "https://arxiv.org/abs/2503.19786" },
+   { "label": "Multiverse LittleLamb (CompactifAI / Qwen3-0.6B, 36.0T)", "href": "https://huggingface.co/MultiverseComputingCAI/LittleLamb" },
+   { "label": "Qwen3 Technical Report", "href": "https://arxiv.org/abs/2505.09388" },
+   { "label": "Meta MobileLLM-R1-360M (4.2T)", "href": "https://huggingface.co/facebook/MobileLLM-R1-360M" },
+   { "label": "MobileLLM-R1 Paper", "href": "https://arxiv.org/abs/2509.24945" },
+   { "label": "Alibaba MNN-Pocket-0.3B-Instruct (4.1T)", "href": "https://huggingface.co/taobao-mnn/MNN-Pocket-0.3B-Instruct" },
+   { "label": "MNN-Pocket Tech Report", "href": "https://arxiv.org/abs/2611.12311" },
+   { "label": "HF SmolLM2-135M-Instruct (2.0T)", "href": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct" },
+   { "label": "SmolLM2 Paper", "href": "https://arxiv.org/abs/2502.02737" },
+   { "label": "TII Falcon-H1-Tiny-Tool-90M (~0.32T–0.90T)", "href": "https://huggingface.co/tiiuae/Falcon-H1-Tiny-Tool-90M" },
+   { "label": "AllenAI Olmicro-275M-Base (undisclosed T)", "href": "https://huggingface.co/allenai/olmicro-275m-base" }
+  ],
+  "fact_check": [
+   "0:00–0:10 — Check 64,796,112-byte WebGPU manifest & tok.weight q4_0 g=32 export: https://nothingup.org/models/100m/manifest.json",
+   "0:10–0:20 — Run Airplane-Mode offline test with js.eval & clean abstention: https://nothingup.org/try",
+   "0:20–0:30 — Audit BFCL v4 (#3e42bdb78289): overall 11.1% (n=440, 12 splits) vs multi_turn 0.0%: https://nothingup.org/leaderboard/evals/bfcl-v4",
+   "0:30–0:40 — Confirm 9–0 matched-n Queensberry bouts vs stricter open Record Book: https://nothingup.org/models/ned-kelly/leaderboard",
+   "0:40–0:50 — Spot-check 123-source corpus ledger & 3,465 decontaminated overlaps: https://nothingup.org/models/ned-kelly/ledger",
+   "0:50–1:00 — Verify pre-registration status & reconciled US$131.68 / US$229.84 ledger: https://nothingup.org/press/verify"
+  ]
+ },
  "links": [
   {
    "label": "Press pack hub",
    "href": "/press",
-   "note": "embargo box, at-a-glance facts, and four focused dossiers"
+   "note": "embargo box, at-a-glance facts, and five focused dossiers"
+  },
+  {
+   "label": "Open Calculator, Cost Receipts & Sources",
+   "href": "/press/verify",
+   "note": "interactive rival spot-GPU floor calculator, Vast.ai ledger, primary HF/arXiv URLs & 60s fact-check"
   },
   {
    "label": "Media Kit, Quotes & FAQ",
