@@ -74,6 +74,7 @@ export const cardBadge = (verdicts: Record<string, CardVerdict | unknown> | null
 export const ART_CARDS = new Set<string>();
 export const ART_V = '2026-12-31-risso-2036';
 export const artSrc = (key: string): string => `/art/${encodeURIComponent(key)}.webp?v=${ART_V}`;
+export const artMobileSrc = (key: string): string => `/art/mobile/${encodeURIComponent(key)}.webp?v=${ART_V}`;
 export const artImg = (key: string | null | undefined, cls = 'cardart'): string =>
   key ? `<img class="${cls}" src="${artSrc(key)}" alt="" loading="lazy" decoding="async" width="1024" height="576" onerror="this.remove()">` : '';
 export const cardArt = (key: string): string => (ART_CARDS.has(key) ? artImg(key, 'cardart face') : '');

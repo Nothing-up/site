@@ -530,6 +530,22 @@
   .drakemaplegend {
     padding-inline-end: 96px;
   }
+  .drakemapzoom button,
+  .drakemapdockclose {
+    width: 36px;
+    height: 36px;
+  }
+  .drakemapmode,
+  .drakemappreset {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+  }
+  .drakemapsvg .drake-oceans,
+  .drakemapsvg .drake-reg-plate,
+  .drakemapsvg .drake-ticks {
+    display: none;
+  }
 }
 
 .drakemaplegitem {

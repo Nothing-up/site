@@ -146,4 +146,31 @@ const tabs: Array<{ id: TabId; label: string; href: string; meta: string }> = [
     background: var(--brass-hi);
     border-color: var(--brass-hi);
   }
+  @media (max-width: 760px) {
+    .exp-subtabs {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding: 8px 12px;
+    }
+    .exp-subtabs::-webkit-scrollbar {
+      display: none;
+    }
+    .exp-subtabs-kicker,
+    .exp-subtab-meta {
+      display: none;
+    }
+    .exp-subtabs-list {
+      flex-wrap: nowrap;
+    }
+    .exp-subtab,
+    .exp-subtab-try {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+    }
+  }
 </style>

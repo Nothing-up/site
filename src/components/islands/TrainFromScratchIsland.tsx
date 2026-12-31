@@ -1,4 +1,7 @@
-import { TrainFromScratch, defaultRunSchema, type HintKind, type JsonSchema } from '@nothingup/factory-ui';
+import TrainFromScratch from '@nothingup/factory-ui/components/islands/TrainFromScratch';
+import defaultRunSchema from '@nothingup/factory-ui/data/run.schema.json';
+import type { HintKind } from '@nothingup/factory-ui/lib/specYaml';
+import type { JsonSchema } from '@nothingup/factory-ui/lib/runSchema';
 
 const schema = defaultRunSchema as unknown as JsonSchema;
 const hints: { specs: number; values: Record<string, string[]>; kinds: Record<string, HintKind> } = {

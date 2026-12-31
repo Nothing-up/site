@@ -1039,6 +1039,10 @@
 
   .consolemain .consolehead,
   .consolecolhead { gap: 6px; padding: 8px 10px; }
+  .console .consolehead .consolbtn,
+  .console .consolecolhead .consolbtn,
+  .console .consolexray-head .consolbtn { min-width: 40px; min-height: 40px; }
+  .console .consolechip { min-height: 34px; }
 
   .consolebody { flex-direction: column; }
   .consolechat { padding: 0 14px; }

@@ -6,16 +6,23 @@
 }
 @media (max-width: 640px) {
   .pagetabs {
-    max-width: 100%; min-width: 0; flex-wrap: nowrap; justify-content: space-between; gap: 0; padding-block: 0;
-    overflow-x: auto; scrollbar-width: none;
-    /* the two covers move with the row and hide the shades at its ends */
-    background:
-      linear-gradient(to right, var(--bg) 40%, transparent) left / 36px 100% no-repeat local,
-      linear-gradient(to left, var(--bg) 40%, transparent) right / 36px 100% no-repeat local,
-      linear-gradient(to right, var(--brass-dim), transparent) left / 14px 100% no-repeat scroll,
-      linear-gradient(to left, var(--brass-dim), transparent) right / 14px 100% no-repeat scroll,
-      var(--bg);
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 2px;
+    padding-block: 0;
+    padding-inline: 0 32px;
+    scroll-padding-inline-end: 32px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 20px), transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 20px), transparent 100%);
   }
   .pagetabs::-webkit-scrollbar { display: none; }
-  .pagetabs > a { flex: 0 0 auto; padding-inline: 5px; font-size: 13px; letter-spacing: 0; text-transform: none; white-space: nowrap; }
+  .pagetabs > a { flex: 0 0 auto; padding-inline: 7px; font-size: 13px; letter-spacing: 0; text-transform: none; white-space: nowrap; }
 }

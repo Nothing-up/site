@@ -365,6 +365,14 @@ main .bookcolophon a:hover {
     grid-template-columns: 2.2em minmax(0, 1fr) auto;
     padding: 9px 14px 9px 28px;
   }
+
+  main .bookpage .bookacts a,
+  main .bookpage .bookacts button,
+  main .bookpage .bookact-link,
+  main .bookpage a.inline-flex.bg-primary {
+    min-height: 44px;
+    padding: 10px 16px;
+  }
 }
 
 /* Keep button links in site tones rather than `main a` blue */

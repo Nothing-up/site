@@ -58,6 +58,31 @@
   padding: 1px 6px;
   border: 1px solid color-mix(in srgb, var(--brass) 26%, transparent);
 }
+@media (max-width: 760px) {
+  .m400-subtabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding: 8px 12px;
+  }
+  .m400-subtabs::-webkit-scrollbar {
+    display: none;
+  }
+  .m400-subtabs-kicker,
+  .m400-subtab-meta {
+    display: none;
+  }
+  .m400-subtabs-list {
+    flex-wrap: nowrap;
+    flex: 0 0 auto;
+  }
+  .m400-subtab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    min-height: 38px;
+  }
+}
 
 .m400-page {
   width: 100%;

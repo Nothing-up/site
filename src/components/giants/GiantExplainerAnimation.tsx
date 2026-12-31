@@ -132,6 +132,7 @@ export default function GiantExplainerAnimation({ giantId, giantName }: GiantExp
         </div>
       </div>
 
+      <div className="gex-swipe-hint" aria-hidden="true">← Swipe diagram to explore →</div>
       <div className="gex-stage" aria-label={meta.ariaLabel}>
         <Scene beat={beat} playing={playing} />
       </div>

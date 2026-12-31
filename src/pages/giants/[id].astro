@@ -2,6 +2,7 @@
 // Dedicated static profile page for each of the 14 Giants (/giants/<id>).
 import Layout from '../../layouts/Layout.astro';
 import GiantProfilePage from '../../components/islands/GiantProfilePage';
+import GiantExplainerAnimation from '../../components/giants/GiantExplainerAnimation';
 import { ALL_GIANTS } from '../../data/all-giants';
 
 export function getStaticPaths() {
@@ -26,6 +27,8 @@ const plainDescription = giant.headline
   ogType="article"
 >
   <main id="main-content">
-    <GiantProfilePage client:load giantId={giant.id} />
+    <GiantProfilePage giantId={giant.id}>
+      <GiantExplainerAnimation client:visible giantId={giant.id} giantName={giant.name} />
+    </GiantProfilePage>
   </main>
 </Layout>

@@ -134,7 +134,8 @@
   .nks-timeline { padding-left: 14px; }
   .nks-charter::before { left: -20px; }
   /* a wide table reads as one block a row, so nothing scrolls sideways */
-  .nks-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .nkc-diff-table-wrap { max-width: 100%; min-width: 0; }
+  .nks-stack thead { display: none; }
   .nks-stack tbody, .nks-stack tr, .nks-stack tbody th, .nks-stack td { display: block; }
   .nks-stack tr { padding: 8px 0; border-bottom: 1px solid color-mix(in srgb, var(--brass) 20%, transparent); }
   .nkc-page .nks-stack tbody th, .nkc-page .nks-stack td { padding: 3px 12px; border: 0; }

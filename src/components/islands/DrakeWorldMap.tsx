@@ -717,7 +717,7 @@ export default function DrakeWorldMap({ countries }: Props) {
             </g>
 
             {/* 2036 Atlas Registration Plate in lower-left corner */}
-            <g transform={`translate(${PAD_X + 18}, ${PAD_Y + INNER_H - 64})`} pointerEvents="none">
+            <g className="drake-reg-plate" transform={`translate(${PAD_X + 18}, ${PAD_Y + INNER_H - 64})`} pointerEvents="none">
               <rect x={0} y={0} width={196} height={48} rx={2} fill="#090d11" fillOpacity={0.88} stroke="#6fb3a0" strokeOpacity={0.45} strokeWidth={1} />
               <path d="M0,10 L0,0 L10,0 M186,0 L196,0 L196,10 M0,38 L0,48 L10,48 M186,48 L196,48 L196,38" fill="none" stroke="#d8b566" strokeWidth={1.3} />
               <text x={98} y={18} textAnchor="middle" fill="#d8b566" fontSize={8} fontFamily="var(--mono, ui-monospace, monospace)" fontWeight={600} letterSpacing={1.8}>GLOBAL AI ATLAS</text>
@@ -734,7 +734,7 @@ export default function DrakeWorldMap({ countries }: Props) {
           {/* Clean blueprint border with degree ticks */}
           <rect x={PAD_X} y={PAD_Y} width={INNER_W} height={INNER_H} fill="none" stroke="#6fb3a0" strokeOpacity={0.42} strokeWidth={1.1} />
           <rect x={PAD_X - 5} y={PAD_Y - 5} width={INNER_W + 10} height={INNER_H + 10} fill="none" stroke="#23333f" strokeOpacity={0.85} strokeWidth={0.9} />
-          <g fill="#6fb3a0" fillOpacity={0.68} fontSize={8} fontFamily="var(--mono, ui-monospace, monospace)" textAnchor="middle">
+          <g className="drake-ticks" fill="#6fb3a0" fillOpacity={0.68} fontSize={8} fontFamily="var(--mono, ui-monospace, monospace)" textAnchor="middle">
             {meridians.map((lon) => {
               const [x] = project(lon, 0);
               const lbl = lon === 0 ? '0°' : lon < 0 ? `${Math.abs(lon)}°W` : `${lon}°E`;

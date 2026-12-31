@@ -21,9 +21,10 @@ function stripMarkdown(text: string): string {
 
 export interface GiantProfilePageProps {
   giantId: string;
+  children?: ReactNode;
 }
 
-function GiantProfilePageInner({ giantId }: GiantProfilePageProps) {
+function GiantProfilePageInner({ giantId, children }: GiantProfilePageProps) {
   const ordered = useMemo(
     () => [...ALL_GIANTS].sort((a, b) => a.trackOrder - b.trackOrder || a.name.localeCompare(b.name)),
     [],
@@ -112,10 +113,13 @@ function GiantProfilePageInner({ giantId }: GiantProfilePageProps) {
           <figure className="gd-spot-plate">
             <img
               src={giant.plateSrc}
+              srcSet={`${giant.plateSrc.replace(/^\/art\//, '/art/mobile/')} 640w, ${giant.plateSrc} 1600w`}
+              sizes="(max-width: 960px) 92vw, 520px"
               alt={giant.plateAlt}
               width={1600}
               height={900}
               decoding="async"
+              fetchPriority="high"
             />
             <figcaption>
               <strong>{giant.plateTitle}.</strong>
@@ -134,7 +138,7 @@ function GiantProfilePageInner({ giantId }: GiantProfilePageProps) {
           ))}
         </div>
 
-        <GiantExplainerAnimation giantId={giant.id} giantName={giant.name} />
+        {children ?? <GiantExplainerAnimation giantId={giant.id} giantName={giant.name} />}
 
         <section className="gd-spot-sec" aria-labelledby="gd-contrib-h">
           <h2 id="gd-contrib-h" className="gd-spot-h2">

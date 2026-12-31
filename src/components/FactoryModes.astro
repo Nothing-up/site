@@ -3,7 +3,7 @@
 // From scratch | Fine-tune | Pipelines | Deploy   ...   [⬇ Run locally] (modal button).
 // Models live at top-level /models; Run locally is a right-aligned modal reachable
 // from every Factory page (with /factory/local kept intact as a direct full-guide route).
-import { type FactoryMode } from '@nothingup/factory-ui';
+import { type FactoryMode } from '@nothingup/factory-ui/lib/factoryModes';
 import RunLocallyButton from './islands/RunLocallyButton';
 
 interface Props {
@@ -113,11 +113,36 @@ const TABS: { id: FactoryMode; label: string; href: string; title: string }[] = 
     border-color: var(--brass);
     background: color-mix(in srgb, var(--brass) 10%, transparent);
   }
-  @media (max-width: 640px) {
+  @media (max-width: 760px) {
+    .ff-modes {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding: 8px 12px;
+    }
+    .ff-modes::-webkit-scrollbar {
+      display: none;
+    }
+    .ff-modes-kicker {
+      display: none;
+    }
+    .ff-modes-group {
+      flex-wrap: nowrap;
+      flex: 0 0 auto;
+    }
+    .ff-mode {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+    }
     .ff-modes-right {
+      flex: 0 0 auto;
       margin-left: 0;
-      padding-left: 0;
-      border-left: 0;
+      padding-left: 8px;
+      border-left: 1px solid color-mix(in srgb, var(--brass) 18%, transparent);
     }
   }
 </style>

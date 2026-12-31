@@ -106,10 +106,14 @@ const SHARDED_US_PACK = {
 };
 
 beforeEach(() => {
+  delete (window as { __thorpLogin?: unknown }).__thorpLogin;
   vi.stubGlobal(
     'fetch',
     vi.fn(async (input: RequestInfo | URL) => {
       const url = typeof input === 'string' ? input : input.toString();
+      if (url.includes('/api/login')) {
+        return new Response(JSON.stringify({ logged_in: true, username: 'justin' }), { status: 200 });
+      }
       if (url.includes('/api/factory/pipelines/catalogue')) {
         return new Response(JSON.stringify(MOCK_CATALOGUE), { status: 200 });
       }
@@ -169,4 +173,28 @@ test('SimpleScratchBench lists user-sharded regional packs and attaches them on 
   expect(packBtn.getAttribute('aria-pressed')).toBe('false');
   fireEvent.click(packBtn);
   expect(packBtn.getAttribute('aria-pressed')).toBe('true');
+});
+
+test('PipelinesStudio skips authenticated /api/factory/pipelines fetch when signed out', async () => {
+  const calls: string[] = [];
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async (input: RequestInfo | URL) => {
+      const url = typeof input === 'string' ? input : input.toString();
+      calls.push(url);
+      if (url.includes('/api/login')) {
+        return new Response(JSON.stringify({ logged_in: false }), { status: 200 });
+      }
+      if (url.includes('/api/factory/pipelines/catalogue')) {
+        return new Response(JSON.stringify(MOCK_CATALOGUE), { status: 200 });
+      }
+      return new Response(JSON.stringify({}), { status: 200 });
+    }),
+  );
+
+  render(<PipelinesStudio />);
+  await waitFor(() => {
+    expect(screen.getByDisplayValue(/OpenFDA Human Prescription Drug Monographs/i)).toBeTruthy();
+  });
+  expect(calls.some((u) => u.endsWith('/api/factory/pipelines'))).toBe(false);
 });

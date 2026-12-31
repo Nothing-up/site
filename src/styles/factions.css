@@ -562,6 +562,15 @@
   .countrydir { grid-template-columns: 1fr; }
   .blocshelf { padding: 12px; }
 }
+@media (max-width: 640px) {
+  .reachjumpbox { padding: 4px 10px; }
+  .reachjumpinput { font-size: 16px; min-height: 40px; }
+  .reachjumpclear { width: 36px; height: 36px; }
+  .countrytileexpand { width: 36px; height: 36px; }
+}
+@media (pointer: coarse) {
+  .reachjumpclear, .countrytileexpand { width: 40px; height: 40px; }
+}
 
 /* Intentional carved fallback plate when a lab has no custom .webp artwork yet */
 .labcard .cardart.cardart-fallback,

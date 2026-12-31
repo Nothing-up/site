@@ -48,6 +48,10 @@ const {
   evalSuiteBySlug,
   evalSuiteForBenchmark,
 } = await import('../../src/lib/evalCatalog.ts');
+const {
+  EVAL_MENU_SUMMARIES,
+  evalMenuSummaryBySlug,
+} = await import('../../src/lib/evalMenuSummary.ts');
 const { LEADERBOARD_CATEGORIES } = await import('../../src/lib/leaderboardCategories.ts');
 const { crumbsFor } = await import('../../src/lib/crumbs.ts');
 
@@ -104,6 +108,21 @@ test('breadcrumbs resolve cleanly for /leaderboard/evals and every suite page', 
     for (let i = 1; i < trail.length; i++) {
       assert.notEqual(trail[i - 1].href, trail[i].href, `duplicate consecutive href on ${route}`);
     }
+  }
+});
+
+test('EVAL_MENU_SUMMARIES stays 100% in sync with EVAL_SUITES', () => {
+  assert.equal(EVAL_MENU_SUMMARIES.length, EVAL_SUITES.length);
+  for (let i = 0; i < EVAL_SUITES.length; i++) {
+    const suite = EVAL_SUITES[i];
+    const summary = EVAL_MENU_SUMMARIES[i];
+    assert.deepEqual(summary, {
+      slug: suite.slug,
+      shortTitle: suite.shortTitle,
+      roundTag: suite.roundTag,
+      metricCount: suite.metrics.length,
+    });
+    assert.equal(evalMenuSummaryBySlug(suite.slug), summary);
   }
 });
 

@@ -1,5 +1,5 @@
 /* The landing of /countries (components/labs/CountriesExplore.tsx) */
-.cexplore { display: flex; flex-direction: column; gap: 40px; margin-top: 22px; }
+.cexplore { display: flex; flex-direction: column; gap: 40px; margin-top: 22px; min-width: 0; max-width: 100%; }
 .cxhead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 12px; }
 .cexplore .cxhead h2 { margin: 0; font-family: var(--display); font-size: var(--fs-xl); font-weight: var(--fw-medium); color: var(--text); text-transform: none; letter-spacing: 0; }
 .cxhead a { padding: 4px 0; color: var(--accent); font-size: var(--fs-sm); text-decoration: none; }

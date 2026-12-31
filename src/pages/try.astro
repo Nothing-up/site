@@ -105,13 +105,38 @@ import LaunchCaptureBar from '../components/LaunchCaptureBar';
           btn.dataset.bound = '1';
           btn.addEventListener('click', dispatch);
         }
+        const syncStatus = (consoleEl) => {
+          const statusEl = document.getElementById('terminal-status');
+          if (!statusEl || !consoleEl) return;
+          if (consoleEl.classList.contains('open')) {
+            consoleEl.dataset.wasOpened = '1';
+            statusEl.textContent = 'The Full-Theatre Chat Terminal is open.';
+          } else if (consoleEl.dataset.wasOpened === '1') {
+            statusEl.textContent = 'Browser chat closed — select Open Ned Kelly above or press ⌘J to reopen.';
+          }
+        };
+        const observeConsole = (consoleEl) => {
+          if (window.__thorpTryObservedEl === consoleEl) return;
+          if (window.__thorpTryObserver) {
+            window.__thorpTryObserver.disconnect();
+            window.__thorpTryObserver = null;
+          }
+          window.__thorpTryObservedEl = consoleEl;
+          if (typeof MutationObserver === 'function') {
+            const obs = new MutationObserver(() => syncStatus(consoleEl));
+            obs.observe(consoleEl, { attributes: true, attributeFilter: ['class'] });
+            window.__thorpTryObserver = obs;
+          }
+        };
         let tries = 0;
         const attempt = () => {
           if (!document.getElementById('open-terminal-btn')) return;
-          if (document.querySelector('.console')) {
+          const consoleEl = document.querySelector('.console');
+          if (consoleEl) {
+            observeConsole(consoleEl);
             dispatch();
-            if (document.querySelector('.console.open')) {
-              if (note) note.textContent = 'The Full-Theatre Chat Terminal is open.';
+            if (consoleEl.classList.contains('open')) {
+              syncStatus(consoleEl);
               return;
             }
           }

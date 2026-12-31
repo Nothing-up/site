@@ -55,6 +55,11 @@
 /* Align .pintabs mobile static fallback breakpoint with sticky mobile header (760px). */
 @media (max-width: 760px) {
   .pintabs {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
     position: static;
     flex-wrap: nowrap;
     gap: 2px;
@@ -67,12 +72,29 @@
   }
   .pintabs > [role="tab"] {
     flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
     white-space: nowrap;
     padding-inline: 8px;
     font-size: 11px;
     letter-spacing: .04em;
   }
   .pintabs::-webkit-scrollbar { display: none; }
+
+  /* Prevent iOS Safari auto-zoom on form controls across all pages */
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+  .lcb-input,
+  .lcb-btn {
+    min-height: 40px;
+  }
+  :where(main) p code {
+    overflow-wrap: anywhere;
+  }
 }
 
 .sitefooter a.sitefooter-iconlink {
