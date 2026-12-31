@@ -1,13 +1,15 @@
 ---
-// Ostrom (/models/ostrom) — 4-Tab Model-First UI:
+// Ostrom (/models/ostrom) — 5-Tab Model-First UI:
 //   1. Overview (default): What Ostrom is as a standalone open-weights watchdog model, I/O contract, & promotion gates.
 //   2. Bake-Offs (?tab=bakeoffs): Phase A/B results, Logos vs. Synthesis rubric, & all 8 Track A architecture designs.
 //   3. Training & Data (?tab=training): Stages 0-3D recipe, 4 Axes x 4 Pillars matrix, & Tracks B/C/D/E.
-//   4. Leaderboard (?tab=leaderboard#sub-1b): Live Sub-1B benchmark standings.
+//   4. Cost & Targets (?tab=economics): Vast.ai training-budget audit ($500 vs. $18k-$1.3M+ rivals) & giant-slayer map.
+//   5. Leaderboard (?tab=leaderboard#sub-1b): Live Sub-1B benchmark standings.
 import Layout from '../../layouts/Layout.astro';
 import OstromLeaderboard from '../../components/islands/OstromLeaderboard';
 import OstromBakeoffsTab from '../../components/OstromBakeoffsTab.astro';
 import OstromTrainingTab from '../../components/OstromTrainingTab.astro';
+import OstromEconomicsTab from '../../components/OstromEconomicsTab.astro';
 import LaunchCaptureBar from '../../components/LaunchCaptureBar';
 import { splitInlineCode } from '../../lib/inlineCode';
 import '../../styles/ostrom.css';
@@ -97,6 +99,16 @@ const AUDIT_OUTPUT_EXAMPLE = `{
         <span class="m400-subtab-meta">Stages 0–3D · 4 Tracks</span>
       </a>
       <a
+        href="?tab=economics"
+        class="m400-subtab"
+        role="tab"
+        aria-selected="false"
+        data-m400-tab="economics"
+      >
+        <span>Cost &amp; Targets</span>
+        <span class="m400-subtab-meta">$500 vs. Giants</span>
+      </a>
+      <a
         href="?tab=leaderboard#sub-1b"
         class="m400-subtab is-lb-tab"
         role="tab"
@@ -142,6 +154,7 @@ const AUDIT_OUTPUT_EXAMPLE = `{
             <div class="m400-hero-actions">
               <a class="m400-btn is-primary" href="?tab=bakeoffs" data-m400-tab="bakeoffs">Follow the Bake-Off →</a>
               <a class="m400-btn" href="?tab=training" data-m400-tab="training">Training &amp; Data →</a>
+              <a class="m400-btn" href="?tab=economics" data-m400-tab="economics">$500 vs. Giants →</a>
               <a class="m400-btn" href="?tab=leaderboard#sub-1b" data-m400-tab="leaderboard">Live Sub-1B Standings →</a>
               <a class="m400-btn is-giant-btn" href="/giants?model=ostrom">All 14 Giants →</a>
             </div>
@@ -324,7 +337,18 @@ const AUDIT_OUTPUT_EXAMPLE = `{
       <OstromTrainingTab />
     </section>
 
-    <!-- TAB 4: SUB-1B / SUB-400M LEADERBOARD -->
+    <!-- TAB 4: COST & TARGETS ($500 VS GIANTS VAST.AI AUDIT) -->
+    <section
+      id="m400-panel-economics"
+      data-m400-panel="economics"
+      class="m400-bk-panel"
+      hidden
+      aria-label="Ostrom Vast.ai Cost Audit and Giant-Slayer Targets"
+    >
+      <OstromEconomicsTab />
+    </section>
+
+    <!-- TAB 5: SUB-1B / SUB-400M LEADERBOARD -->
     <section
       id="m400-panel-leaderboard"
       data-m400-panel="leaderboard"
@@ -362,6 +386,7 @@ const AUDIT_OUTPUT_EXAMPLE = `{
           if (raw === 'leaderboard') return 'leaderboard';
           if (raw === 'bakeoffs') return 'bakeoffs';
           if (raw === 'training') return 'training';
+          if (raw === 'economics' || raw === 'cost' || raw === 'cost-audit') return 'economics';
           return 'overview';
         }
 
@@ -427,9 +452,17 @@ const AUDIT_OUTPUT_EXAMPLE = `{
 
         if (paramTab === 'leaderboard' || lbHashes.has(hashLower) || params.has('compare')) {
           setTab('leaderboard', '', false);
-        } else if (paramTab === 'bakeoffs' || paramTab === 'training' || paramTab === 'overview' || paramTab === 'blueprint') {
+        } else if (
+          paramTab === 'bakeoffs' ||
+          paramTab === 'training' ||
+          paramTab === 'economics' ||
+          paramTab === 'cost' ||
+          paramTab === 'cost-audit' ||
+          paramTab === 'overview' ||
+          paramTab === 'blueprint'
+        ) {
           setTab(paramTab, hash && hashLower !== paramTab ? hash : '', false);
-        } else if (hashLower === 'bakeoffs' || hashLower === 'training') {
+        } else if (hashLower === 'bakeoffs' || hashLower === 'training' || hashLower === 'economics') {
           setTab(hashLower, '', false);
         } else if (hashPanel) {
           setTab(hashPanel, hash, false);

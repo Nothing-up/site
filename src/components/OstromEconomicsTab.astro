@@ -1,0 +1,264 @@
+---
+// Ostrom Cost & Giant-Slayer Audit Tab (/models/ostrom?tab=economics):
+// Audits what major 0.8B-4.0B leaderboard rivals would cost to train on Vast.ai versus Ostrom's < US$500 all-in budget,
+// alongside live fleet.leaderboard scores showing exactly where Ostrom is built to smoke them — and the honest physics walls.
+import { splitInlineCode } from '../lib/inlineCode';
+import {
+  ECONOMICS_KPIS,
+  GIANT_SLAYER_BENCHMARKS,
+  HONEST_PHYSICS_WALLS,
+  METHODOLOGY_POINTS,
+  RIVAL_BUDGET_AUDIT,
+  SCALP_TIERS,
+} from '../data/ostrom-economics';
+---
+
+<div class="m400-bk-wrap">
+  <div class="m400-giant-topbar">
+    <button type="button" class="m400-btn" data-m400-tab="overview">← Overview</button>
+    <span class="m400-giant-crumb">Ostrom · Vast.ai Training Cost Audit &amp; Giant-Slayer Targets</span>
+    <div style="display: inline-flex; flex-wrap: wrap; gap: 8px;">
+      <button type="button" class="m400-btn" data-m400-tab="training">Training &amp; Data →</button>
+      <button type="button" class="m400-btn is-primary" data-m400-tab="leaderboard">Sub-1B Leaderboard →</button>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="m400-bk-hero">
+    <div class="m400-eyebrow">
+      <span>Compute Economics Audit</span>
+      <span class="m400-sep">·</span>
+      <span>&lt; US$500 vs. $18k–$1.3M+</span>
+      <span class="m400-sep">·</span>
+      <span>Live Vast.ai &amp; Leaderboard Receipts</span>
+    </div>
+    <h1 class="m400-h1">$500 vs. the Giants</h1>
+    <p class="m400-lede">
+      Most sub-4B open models look small at inference time only because billion-dollar labs spent{' '}
+      <strong>$18,000 to $1.30 million+</strong> in bare GPU compute (plus multi-million-dollar teachers and synthetic
+      corpora) compressing them down. Below is a strictly conservative audit of what our top{' '}
+      <code>0.8B–4.0B</code> leaderboard rivals would cost to pretrain on live <strong>Vast.ai H100 SXM</strong>{' '}
+      rates — paired with their exact scores from our evaluation harness to show where a{' '}
+      <strong>384M, &lt; US$500</strong> Ostrom is engineered to smoke them, and where raw parameter physics still
+      wins.
+    </p>
+    <div class="m400-hero-actions">
+      <a class="m400-btn is-primary" href="#econ-audit-table">1. Vast.ai Cost Audit Table ↓</a>
+      <a class="m400-btn" href="#econ-scalp-tiers">2. Three Giant-Slayer Tiers ↓</a>
+      <a class="m400-btn" href="#econ-4b-showdown">3. vs. Phi-4-Mini &amp; Qwen3-4B ↓</a>
+      <a class="m400-btn" href="#econ-methodology">4. Methodology &amp; Honest Walls ↓</a>
+    </div>
+
+    <div class="m400-kpis m400-bk-kpis">
+      {ECONOMICS_KPIS.map((s) => (
+        <div class="m400-kpi">
+          <div class="m400-kpi-val">{s.value}</div>
+          <div class="m400-kpi-lbl">{s.label}</div>
+          <div class="m400-kpi-sub">{s.sub}</div>
+        </div>
+      ))}
+    </div>
+  </header>
+
+  <!-- PART 1: AUDITED VAST.AI TRAINING COST TABLE -->
+  <section id="econ-audit-table" class="m400-section" aria-labelledby="econ-audit-h">
+    <div class="m400-sec-head">
+      <div class="m400-kicker">Part I · Single-Run Vast.ai H100 SXM Compute Audit ($2.40/GPU-hr · 45% BF16 MFU)</div>
+      <h2 id="econ-audit-h" class="m400-h2">Pure Training Budget vs. Our $500 Cap — &amp; Where We Smoke Them</h2>
+      <p class="m400-sec-sub">
+        Rival figures below are conservative <strong>lower bounds</strong> covering a single final student pretraining
+        run (<code>6ND</code> FLOPs) on verified Vast.ai <code>H100 SXM</code> pricing — excluding teacher forward
+        passes, training <code>8B–235B</code> teachers, frontier synthetic data generation, ablations, and RL. Every
+        benchmark percentage cited is a live score from our own <a class="m400-inline-link" href="?tab=leaderboard#sub-1b" data-m400-tab="leaderboard">Leaderboard</a>.
+      </p>
+    </div>
+
+    <div class="m400-table-scroll" role="region" aria-label="Audited Vast.ai training cost comparison against Ostrom" tabindex="0">
+      <table class="m400-table m400-econ-table">
+        <thead>
+          <tr>
+            <th>Model &amp; Lab</th>
+            <th>Params × Tokens<br /><span class="m400-th-sub">Audited source</span></th>
+            <th>Vast H100 Cost<br /><span class="m400-th-sub">BF16 / FP8 floor</span></th>
+            <th>vs. $500<br /><span class="m400-th-sub">Budget multiple</span></th>
+            <th>Hidden Costs Excluded</th>
+            <th>Where Finished Ostrom (384M, $500) Smokes Them</th>
+          </tr>
+        </thead>
+        <tbody>
+          {RIVAL_BUDGET_AUDIT.map((row) => (
+            <tr class={row.tier === 'ostrom' ? 'm400-econ-row-ostrom' : ''}>
+              <td class="m400-arm-col">
+                <div class="m400-arm-badge">{row.org}</div>
+                <div class="m400-arm-name">{row.model}</div>
+                <span class={`m400-bk-pill is-${row.tier}`}>{row.tierLabel}</span>
+              </td>
+              <td class="mono">
+                <strong>{row.paramsTokens}</strong>
+                <div class="m400-bk-regime">{row.tokenSource}</div>
+              </td>
+              <td class="mono">
+                <strong>{row.vastBf16}</strong>
+                <div class="m400-bk-regime">
+                  {row.tier === 'ostrom' ? row.vastFp8Floor : `FP8 floor: ${row.vastFp8Floor}`}
+                </div>
+              </td>
+              <td class="mono">
+                <span class={`m400-econ-mult is-${row.tier}`}>{row.multiple}</span>
+                {row.multipleNote && <div class="m400-bk-regime">{row.multipleNote}</div>}
+              </td>
+              <td class="m400-bk-lesson">{row.hiddenCosts}</td>
+              <td class="m400-bk-lesson">
+                {splitInlineCode(row.whereOstromSmokes).map((seg) =>
+                  seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="m400-econ-footnote">
+      *Alibaba did not disclose <code>Qwen3.5-0.8B</code>’s exact pretraining token count; the table models a
+      conservative <code>20T</code> midpoint across a <code>15T–36T</code> band (<code>$115k–$275k</code> BF16 on
+      Vast.ai, <code>229×–550×</code> our budget).
+    </p>
+  </section>
+
+  <!-- PART 2: THREE GIANT-SLAYER TIERS -->
+  <section id="econ-scalp-tiers" class="m400-section" aria-labelledby="econ-tiers-h">
+    <div class="m400-sec-head">
+      <div class="m400-kicker">Part II · The Three Leaderboard Upsets</div>
+      <h2 id="econ-tiers-h" class="m400-h2">From Total-Board 1B Sweeps to 10× Giant-Slayers</h2>
+      <p class="m400-sec-sub">
+        Not every win looks the same. Against <code>0.8B–1.5B</code> flagships we target a sweeping board victory;
+        against <code>3.8B–4.0B</code> models we win decisively on the modern agentic, watchdog, tool-use, safety, and
+        verifiable-reasoning tasks that actually matter on a local desktop.
+      </p>
+    </div>
+
+    <div class="m400-bk-finalist-grid">
+      {SCALP_TIERS.map((tier) => (
+        <article id={tier.id} class={`m400-bk-finalist is-${tier.accent}`}>
+          <div class="m400-bk-upgrade-top">
+            <span class={`m400-bk-status is-${tier.accent}`}>{tier.badge}</span>
+            <span class="m400-bk-runtag">{tier.budgetRange} · {tier.models}</span>
+          </div>
+          <h3 class="m400-bk-card-title">{tier.title}</h3>
+          <p class="m400-bk-spec-line">{tier.summary}</p>
+          <ul class="m400-bk-list">
+            {tier.highlights.map((item) => (
+              <li>
+                {splitInlineCode(item).map((seg) =>
+                  seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                )}
+              </li>
+            ))}
+          </ul>
+          <p class="m400-bk-verdict">
+            Honest boundary:{' '}
+            {splitInlineCode(tier.caveat).map((seg) =>
+              seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+            )}
+          </p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- PART 3: 10x GIANT-SLAYER HEAD-TO-HEAD -->
+  <section id="econ-4b-showdown" class="m400-section" aria-labelledby="econ-4b-h">
+    <div class="m400-sec-head">
+      <div class="m400-kicker">Part III · 384M ($500) vs. 3.8B ($173k+) &amp; 4.0B ($1.30M+)</div>
+      <h2 id="econ-4b-h" class="m400-h2">Head-to-Head Against Microsoft Phi-4-Mini &amp; Alibaba Qwen3-4B</h2>
+      <p class="m400-sec-sub">
+        Live scores for <code>Phi-4-Mini</code> (3.84B) and <code>Qwen3-4B</code> (4.02B) measured on our exact harness
+        versus finished Ostrom Charter v3.5 targets. Notice why a tiny, sharply post-trained hybrid wins: large dense
+        models spent most of their budget on generic web recall, leaving tool restraint, MCP schemas, cybersecurity
+        auditing, and calibrated honesty wide open.
+      </p>
+    </div>
+
+    <div class="m400-table-scroll" role="region" aria-label="Ostrom versus Phi-4-Mini and Qwen3-4B benchmarks" tabindex="0">
+      <table class="m400-table">
+        <thead>
+          <tr>
+            <th>Benchmark</th>
+            <th>Domain</th>
+            <th>Phi-4-Mini (3.8B)<br /><span class="m400-th-sub">$173k+ · Actual</span></th>
+            <th>Qwen3-4B (4.0B)<br /><span class="m400-th-sub">$1.30M+ · Actual</span></th>
+            <th>Ostrom (384M)<br /><span class="m400-th-sub">&lt; $500 · Target</span></th>
+            <th>Expected Edge</th>
+          </tr>
+        </thead>
+        <tbody>
+          {GIANT_SLAYER_BENCHMARKS.map((row) => (
+            <tr>
+              <td class="mono"><strong>{row.benchmark}</strong></td>
+              <td>{row.category}</td>
+              <td class="mono">{row.phi4Mini}</td>
+              <td class="mono">{row.qwen34b}</td>
+              <td class="mono m400-econ-target"><strong>{row.ostromTarget}</strong></td>
+              <td><span class="m400-bk-pill is-promoted">{row.edge}</span></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- PART 4: HONEST PHYSICS WALLS & TRANSPARENT METHODOLOGY -->
+  <section id="econ-methodology" class="m400-section" aria-labelledby="econ-meth-h">
+    <div class="m400-sec-head">
+      <div class="m400-kicker">Part IV · Epistemic Honesty — Where Bigger Still Wins &amp; Exact Cost Formula</div>
+      <h2 id="econ-meth-h" class="m400-h2">Honest Physics Walls &amp; Reproducible Cost Methodology</h2>
+      <p class="m400-sec-sub">
+        We publish our limits right next to our targets. A 384M model trained on ~82B tokens will not out-memorise a
+        4B model trained on 36 trillion web tokens on static trivia — and our cost audit is intentionally conservative
+        so every figure survives independent verification.
+      </p>
+    </div>
+
+    <div class="m400-bk-subhead">
+      <h3>Where 3×–10× Larger Rivals Retain a Physics Edge</h3>
+      <p>
+        Four benchmark families scale almost linearly with raw parameter capacity × multi-trillion-token web exposure.
+      </p>
+    </div>
+    <div class="m400-bk-upgrade-grid">
+      {HONEST_PHYSICS_WALLS.map((w) => (
+        <article class="m400-bk-upgrade-card">
+          <div class="m400-bk-upgrade-top">
+            <span class="m400-bk-num">Rivals: {w.rivalRange}</span>
+            <code class="m400-code">Ostrom: {w.ostromExpected}</code>
+          </div>
+          <h4 class="m400-bk-card-title">{w.benchmark}</h4>
+          <p class="m400-bk-card-body">{w.why}</p>
+        </article>
+      ))}
+    </div>
+
+    <div class="m400-bk-subhead">
+      <h3>How Every Vast.ai Dollar Figure Was Audited</h3>
+      <p>
+        Check the arithmetic on a napkin: every single rival bill is a reproducible single-run floor, never an inflated
+        cloud list price.
+      </p>
+    </div>
+    <div class="m400-bk-upgrade-grid">
+      {METHODOLOGY_POINTS.map((m) => (
+        <article class="m400-bk-upgrade-card">
+          <div class="m400-bk-upgrade-top">
+            <span class="m400-bk-num">Method {m.num}</span>
+          </div>
+          <h4 class="m400-bk-card-title">{m.title}</h4>
+          <p class="m400-bk-card-body">
+            {splitInlineCode(m.detail).map((seg) =>
+              seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+            )}
+          </p>
+        </article>
+      ))}
+    </div>
+  </section>
+</div>

@@ -975,6 +975,56 @@
   border-color: rgba(226, 141, 115, 0.42);
   background: rgba(226, 141, 115, 0.1);
 }
+.m400-bk-pill.is-ostrom {
+  color: var(--brass-pale);
+  border-color: var(--brass);
+  background: color-mix(in srgb, var(--brass) 16%, transparent);
+}
+.m400-bk-pill.is-sweep {
+  color: #96d699;
+  border-color: rgba(124, 196, 127, 0.48);
+  background: rgba(124, 196, 127, 0.12);
+}
+.m400-bk-pill.is-upset {
+  color: #7ee3f0;
+  border-color: rgba(92, 200, 215, 0.48);
+  background: rgba(92, 200, 215, 0.12);
+}
+.m400-bk-pill.is-giantslayer {
+  color: #f0cf82;
+  border-color: rgba(240, 207, 130, 0.52);
+  background: rgba(240, 207, 130, 0.14);
+}
+.m400-bk-finalist.is-emerald { border-left: 3px solid #7cc47f; }
+.m400-bk-status.is-emerald {
+  color: #96d699;
+  border-color: rgba(124, 196, 127, 0.5);
+  background: rgba(124, 196, 127, 0.12);
+}
+.m400-econ-row-ostrom td {
+  background: color-mix(in srgb, var(--brass) 9%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--brass) 40%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--brass) 40%, transparent);
+}
+.m400-econ-mult {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: var(--fw-bold);
+  color: var(--cream-6);
+}
+.m400-econ-mult.is-ostrom { color: var(--brass-pale); }
+.m400-econ-mult.is-sweep { color: #96d699; }
+.m400-econ-mult.is-upset { color: #7ee3f0; }
+.m400-econ-mult.is-giantslayer { color: #f0cf82; }
+.m400-econ-target {
+  color: var(--brass-pale);
+}
+.m400-econ-footnote {
+  margin: 10px 0 0;
+  font-size: var(--fs-xs);
+  line-height: 1.55;
+  color: var(--sand);
+}
 .m400-bk-lesson {
   margin: 0;
   font-size: var(--fs-sm);
