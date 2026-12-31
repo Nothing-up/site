@@ -43,30 +43,30 @@ const pageTitle = title || pageTitleFor(Astro.url.pathname);
 // none had a share card, so a link pasted into a chat or a search result showed a bare title. A page's own
 // description wins; otherwise its place's, then the site's. The card image and the canonical address need the
 // site's origin (astro.config.mjs `site`, SITE_URL), so they are written only where it is known.
-const SITE_LINE = 'Ned Kelly 100M: a 64.8 MB open-source AI trained for $132 on a rented GPU that runs offline in your browser and went 9–0 on MCP tool-calling — plus the open 100M–7B Factory.';
+const SITE_LINE = 'Small open AI models with receipts — and the open-source Factory that built them. Try Ned Kelly offline in your browser, follow Hargrave in public trials, or train your own model for $0.';
 const PLACE_LINES: [string, string][] = [
-  ['/try', 'Open Ned Kelly 100M in the Full-Theatre Chat Terminal: a 64.8 MB offline WebGPU MCP agent trained for $132, with 4 zero-login LLM research MCP servers and offline js.eval.'],
-  ['/models/ned-kelly/leaderboard', 'Ned Kelly 100M’s audited & reproducible 9–0 Queensberry MCP tool-calling record across 9 Sub-400M bouts (#1 LiveMCPBench, #1 JSONSchemaBench), plus live Sub-400M and Sub-1B matrices.'],
-  ['/models', 'Nothing Up models: Ned Kelly 100M (shipped, 64.8 MB browser WebGPU, audited 9–0 MCP record) and Hargrave 333M (in bake-off).'],
-  ['/giants', 'Shoulders of Giants: the researchers, papers, datasets, and open-source libraries behind Ned Kelly 100M and Hargrave 333M.'],
-  ['/press', 'The Nothing Up Press Pack: Ned Kelly 100M (64.8 MB offline WebGPU, US$132 direct / US$230 all-in, 9–0 MCP record), the open 100M–7B Factory, the Charter, and media kit & FAQ.'],
-  ['/purpose', 'The Charter of Nothing Up: five articles on truth, provenance, zero-backdoor recall governance, open steel, and charitable stewardship.'],
-  ['/partners', 'Compute Partners: route idle Australian GPUs via Slurm scavenger partitions or SSH with Model Passport attribution and zero paying-tenant SLA impact.'],
-  ['/partner', 'Compute Partner Portal: live Slurm and SSH GPU utilisation, active workloads, and sacct-verified GPU-hours.'],
+  ['/try', 'Chat with Ned Kelly right in this browser tab. Everything stays on your device — turn off your Wi-Fi and its offline maths, time, and checks still run.'],
+  ['/models/ned-kelly/leaderboard', 'Ned Kelly’s audited 9–0 head-to-head tool-use record against larger models from Liquid AI, Meta, Google, and IBM, plus full benchmark standings.'],
+  ['/models', 'Two small open models built in the open — Ned Kelly (shipped, runs in your browser) and Hargrave (in public architecture trials) — with every source and failure published.'],
+  ['/giants', 'Shoulders of Giants: the researchers, papers, datasets, and open-source libraries behind Ned Kelly and Hargrave.'],
+  ['/press', 'The Nothing Up Press Pack: facts, receipts, open-source Factory overview, the Charter, Hargrave trials, quotes, and FAQ for journalists and critics.'],
+  ['/purpose', 'The Charter of Nothing Up: five short articles on truth, provenance, safety governance, open tools, and charitable stewardship.'],
+  ['/partners', 'Compute Partners: put idle Australian GPUs to work training open models with zero risk to paying tenants and verified passport attribution.'],
+  ['/partner', 'Compute Partner Portal: live GPU utilisation, active training workloads, and verified GPU-hour receipts.'],
   ['/universities', 'Cohort 1 & Australian Universities: A$500/month in sovereign GPU credits at 0% equity and 45-minute zero-install university AI lab workshops.'],
   ['/join', 'Join Nothing Up: contribute as a researcher, startup, GPU provider, corpus provider, or advisor.'],
-  ['/research', 'Research access: submit a paper or request Ned Kelly 100M and Hargrave 333M checkpoints with SHA-256 provenance records.'],
-  ['/play', 'Interactive games and sandboxes exploring AI sovereignty, mechanisms, and small language models.'],
-  ['/settings', 'Browser preferences, MCP servers, MCP Test Bench, and local model controls.'],
-  ['/factory', 'The Nothing Up Factory: build, fine-tune, and sandbox sovereign models from 100M to 7B on Mac (MLX), PC (CUDA), or SSH TUI — Apache-2.0 tools with signed Model Passports.'],
+  ['/research', 'Research access: submit a paper or request Ned Kelly and Hargrave checkpoints with checkable provenance records.'],
+  ['/play', 'Interactive games and sandboxes exploring AI sovereignty, how models work, and small local tools.'],
+  ['/settings', 'Browser preferences, connected tools, test bench, and local model controls.'],
+  ['/factory', 'The Nothing Up Factory: the exact open-source Apache-2.0 workshop that built Ned Kelly. Run it free on your Mac, Windows PC, or Linux server, or price a run on sovereign GPUs.'],
   ['/library/museum', 'The Museum (Nothing Up Library): UNESCO Memory of the World exhibits, lenders, and texts.'],
-  ['/library', 'The Library: every book Nothing Up’s models read or are scored on, by language, source and licence.'],
-  ['/countries', 'Countries & AI Labs: the world’s AI labs, research houses and models, country by country, each claim sourced.'],
-  ['/open-source', 'Open Source: independent, cross-border open-source AI collectives, platforms and standards bodies.'],
-  ['/market', 'Australian Compute Market: sovereign data-centre efficiency registry, our plan from 1B to 5+ world-class AU 30B open models, and global AI benchmarks.'],
-  ['/new-here', 'New here? Begin with the book, follow the training to build a model of your own, or take a tour.'],
+  ['/library', 'The Library: every book Nothing Up’s models read or are tested on, by language, source, and licence.'],
+  ['/countries', 'Countries & AI Labs: the world’s AI labs, research houses, and models, country by country, each claim sourced.'],
+  ['/open-source', 'Open Source: independent, cross-border open-source AI collectives, platforms, and standards bodies.'],
+  ['/market', 'Australian Compute Market: sovereign data-centre efficiency registry, the path to sovereign open models, and global AI benchmarks.'],
+  ['/new-here', 'New here? Read the book, try Ned Kelly in your browser, open the free Factory, or take the course.'],
   ['/book', 'Nothing Up, the book behind the lab: free to read here, to download, or to send to a Kindle.'],
-  ['/licensing', 'What on Nothing Up is Apache-2.0 (code & commercially cleared flagship models) and what is CC BY-NC 4.0 (NC Library shelves, book & prose).'],
+  ['/licensing', 'What on Nothing Up is Apache-2.0 (the Factory, code, and commercially cleared models) and what is CC BY-NC 4.0 (NC Library shelves, book, and prose).'],
 ];
 const here = (Astro.url.pathname.replace(/\/+$/, '') || '/');
 // A page below its place's root says which page it is before the place's line (2 December, the UI audit's third

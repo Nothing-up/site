@@ -37,23 +37,23 @@ function VoyagePage() {
   // one lean answer for the whole page (/api/voyage_page: kilobytes, where the full run record is megabytes)
   const v = useApi<Voyage>(run ? `/api/voyage_page?run=${encodeURIComponent(run)}` : null, 60000);
 
-  if (run === null) return <div className="lull bay voylull"><b>Opening the voyage</b></div>;
+  if (run === null) return <div className="lull bay voylull"><b>Opening training run</b></div>;
   if (!run) {
     return (
       <div className="lull bay voylull">
-        <b>No voyage named</b>
+        <b>No training run named</b>
         <span>
-          A voyage&apos;s page is opened from its passport&apos;s voyage mark. Explore{' '}
+          Open a training run from its Model Passport link. Explore{' '}
           <a href="/models/ned-kelly/checkpoints">Ned Kelly&apos;s Checkpoints</a> or browse <a href="/models">All Models</a>.
         </span>
       </div>
     );
   }
-  if (v.error) return <div className="lull bay voylull"><b>The voyage could not be read</b><span>{v.error}</span></div>;
+  if (v.error) return <div className="lull bay voylull"><b>Could not load training run</b><span>{v.error}</span></div>;
   const d = v.data;
-  if (!d) return <div className="lull bay voylull"><i className="rose" aria-hidden="true" /><b>Reading the voyage</b></div>;
+  if (!d) return <div className="lull bay voylull"><i className="rose" aria-hidden="true" /><b>Loading training run</b></div>;
   const r = d.run;
-  if (!r) return <div className="lull bay voylull"><b>No voyage by that mark</b><span>{run}</span></div>;
+  if (!r) return <div className="lull bay voylull"><b>No training run by that ID</b><span>{run}</span></div>;
   const done = d.tokens_planned && r.tokens_seen ? Math.min(1, r.tokens_seen / d.tokens_planned) : r.finished ? 1 : null;
   // each shelf's share of what she read: its characters times its passes, from her passport's cargo where it has one
   const cargo = d.passport?.training.stages || [];
@@ -66,26 +66,26 @@ function VoyagePage() {
   return (
     <main className="voyage">
       <header className="voyhead">
-        <span className="smallcaps voykicker">voyage {r.run_id.slice(0, 12)}</span>
+        <span className="smallcaps voykicker">training run {r.run_id.slice(0, 12)}</span>
         <h1>{r.name}</h1>
         {r.ship ? <p className="voyship">{r.ship}</p> : null}
-        <span className={`voystate ${r.status}`}>{r.status === 'running' ? 'at sea' : r.status === 'finished' ? 'docked' : r.status}</span>
+        <span className={`voystate ${r.status}`}>{r.status === 'running' ? 'running' : r.status === 'finished' ? 'finished' : r.status}</span>
       </header>
 
-      <section className="bay pad voyfacts" aria-label="the voyage">
+      <section className="bay pad voyfacts" aria-label="the training run">
         <div className="voyfact"><b>{d.params ? Math.round(d.params).toLocaleString('en-AU') : '—'}</b><span>parameters</span></div>
         <div className="voyfact"><b>{r.tokens_seen ? big(r.tokens_seen) : '—'}</b><span>tokens read{d.tokens_planned ? ` of ${big(d.tokens_planned)}` : ''}</span></div>
-        <div className="voyfact"><b>{when(r.started)}</b><span>sailed</span></div>
-        <div className="voyfact"><b>{r.finished ? when(r.finished) : eta ? `about ${Math.round(eta / 60)} h` : '—'}</b><span>{r.finished ? 'docked' : 'to dock'}</span></div>
+        <div className="voyfact"><b>{when(r.started)}</b><span>started</span></div>
+        <div className="voyfact"><b>{r.finished ? when(r.finished) : eta ? `about ${Math.round(eta / 60)} h` : '—'}</b><span>{r.finished ? 'finished' : 'remaining'}</span></div>
         {done != null ? (
-          <div className="voyprogress" role="img" aria-label={`${Math.round(done * 100)}% of the voyage sailed`}><span style={{ width: `${done * 100}%` }} /></div>
+          <div className="voyprogress" role="img" aria-label={`${Math.round(done * 100)}% of training completed`}><span style={{ width: `${done * 100}%` }} /></div>
         ) : null}
-        <p className="voyhw">{r.hardware || 'the machine was not recorded'}{r.wall_minutes ? ` · ${r.wall_minutes < 120 ? `${Math.round(r.wall_minutes)} minutes` : `${(r.wall_minutes / 60).toFixed(1)} hours`} at sea` : ''}{r.corpus_version ? ` · register ${r.corpus_version}` : ''}</p>
+        <p className="voyhw">{r.hardware || 'hardware not recorded'}{r.wall_minutes ? ` · ${r.wall_minutes < 120 ? `${Math.round(r.wall_minutes)} minutes` : `${(r.wall_minutes / 60).toFixed(1)} hours`} runtime` : ''}{r.corpus_version ? ` · corpus ${r.corpus_version}` : ''}</p>
       </section>
 
       {shown.length ? (
         <section className="bay pad voyreads" aria-labelledby="voy-reads">
-          <h2 id="voy-reads" className="smallcaps">Her readings, as she went</h2>
+          <h2 id="voy-reads" className="smallcaps">Scores during training</h2>
           <ol>
             {shown.map(([k, label, fmt, evalHref]) => {
               const [steps, vals] = m[k];
@@ -110,7 +110,7 @@ function VoyagePage() {
       {stages.length ? (
         <section className="bay pad voystages" aria-labelledby="voy-stages">
           <h2 id="voy-stages" className="smallcaps">
-            What she read, shelf by shelf · <a href="/library">The Library →</a>
+            Training data, shelf by shelf · <a href="/library">The Library →</a>
           </h2>
           <ol>
             {stages.map((s) => (
@@ -124,9 +124,9 @@ function VoyagePage() {
         </section>
       ) : null}
 
-      <section className="voypassport" aria-label="her passport">
+      <section className="voypassport" aria-label="Model Passport">
         {d.passport ? <Passport p={d.passport} />
-          : <div className="lull bay voylull"><b>No passport yet</b><span>{d.why || 'A voyage holds one when it docks.'}</span></div>}
+          : <div className="lull bay voylull"><b>No passport yet</b><span>{d.why || 'A training run receives a signed passport when it finishes.'}</span></div>}
       </section>
     </main>
   );

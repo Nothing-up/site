@@ -38,8 +38,8 @@ interface View {
 }
 
 const CLASSES: readonly { id: string; label: string }[] = [
-  { id: 'ned-kelly-100m', label: 'Ned Kelly 100M' },
-  { id: 'fred-emery', label: 'Fred Emery 500M' },
+  { id: 'ned-kelly-100m', label: 'Ned Kelly' },
+  { id: 'fred-emery', label: 'Hargrave' },
 ];
 
 import { withErrorBoundary } from '@/components/IslandErrorBoundary';

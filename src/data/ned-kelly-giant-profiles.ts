@@ -1,6 +1,6 @@
 // Editorial & technical Giant Profiles for /giants?model=ned-kelly.
 // Deep-dive spotlights on the researchers and maintainers whose papers, corpora,
-// and open-source kernels form the load-bearing pillars of the finished Ned Kelly 100M (Charter v12).
+// and open-source kernels form the load-bearing pillars of the finished Ned Kelly (Charter v12).
 
 export interface GiantProfileLink {
   label: string;
@@ -72,13 +72,13 @@ export const GIANT_PROFILES: GiantProfile[] = [
     background:
       'Master’s at ShanghaiTech University (2020–2023) · PhD at MIT CSAIL · Co-creator of Flash Linear Attention (FLA)',
     summary:
-      'Trace Ned Kelly 100M down to the metal and Songlin Yang’s work shows up in both the blueprint and the engine room. Songlin Yang pioneered hardware-efficient gated linear attention, parallel DeltaNet training, and Gated DeltaNet—then co-built the open-source Triton/CUDA kernel library (`fla-core`) that trains a 4:1 hybrid model fast on consumer GPUs and streams long MCP tool menus in constant memory.',
+      'Trace Ned Kelly down to the metal and Songlin Yang’s work shows up in both the blueprint and the engine room. Songlin Yang pioneered hardware-efficient gated linear attention, parallel DeltaNet training, and Gated DeltaNet—then co-built the open-source Triton/CUDA kernel library (`fla-core`) that trains a 4:1 hybrid model fast on consumer GPUs and streams long MCP tool menus in constant memory.',
     plate: {
       artKey: 'giant-songlin-yang',
-      title: 'The Naval Architect of the 4:1 Hull',
+      title: 'The Naval Architect of the 4:1 Architecture',
       caption:
-        'Allegorical plate (not a personal likeness): an age-of-sail woman naval architect drafting a repeating ribbed ship hull beside a brass clockwork sluice mechanism and a silent silver drone, beneath the orbital ring.',
-      alt: 'Noir brush-ink panel in heavy black shadow and amber lantern light: an East Asian woman master naval architect in a tailored period coat drafts geometric hull blueprints beside a repeating ribbed ship-hull cutaway, an intricate brass clockwork mechanism, and a smooth egg-shaped silver drone; through an arched loft window a wooden sailing sloop stands on a dark teal harbour slipway under a glowing orbital ring.',
+        'Allegorical plate (not a personal likeness): an age-of-sail woman naval architect drafting a repeating ribbed ship architecture beside a brass clockwork sluice mechanism and a silent silver drone, beneath the orbital ring.',
+      alt: 'Noir brush-ink panel in heavy black shadow and amber lantern light: an East Asian woman master naval architect in a tailored period coat drafts geometric architecture blueprints beside a repeating ribbed ship-hull cutaway, an intricate brass clockwork mechanism, and a smooth egg-shaped silver drone; through an arched loft window a wooden sailing sloop stands on a dark teal harbour slipway under a glowing orbital ring.',
     },
     links: [
       { label: 'Personal Website', url: 'https://sustcsonglin.github.io/' },
@@ -90,7 +90,7 @@ export const GIANT_PROFILES: GiantProfile[] = [
       {
         value: '20 / 25',
         label: 'Layers Using Gated DeltaNet',
-        detail: '4:1 hybrid hull alongside 5 NoPE full-attention lookout towers',
+        detail: '4:1 hybrid architecture alongside 5 NoPE full-attention lookout towers',
       },
       {
         value: '6 active',
@@ -112,7 +112,7 @@ export const GIANT_PROFILES: GiantProfile[] = [
     whyItMattersParagraphs: [
       'A pocket-sized 100M agent that runs offline inside a browser tab faces a brutal contradiction: real-world Model Context Protocol (MCP) tool menus are long, deeply nested JSON schemas, yet standard Transformer attention pays a quadratic compute tax and grows a linear KV cache with every extra token. Pure linear attention solved the memory problem on paper, but historically smeared old context together and trailed softmax attention on retrieval and state tracking.',
       'Songlin Yang attacked both halves of that problem at once. On the algorithmic side, Songlin Yang helped bridge the quality gap between linear-time RNNs and Transformers—moving from data-dependent gating (GLA) to parallelizable associative-memory updates (DeltaNet) to Gated DeltaNet, which pairs adaptive decay gates with targeted delta-rule writes. On the systems side, Songlin Yang co-created Flash Linear Attention (FLA) with Yu Zhang so researchers outside hyperscalers could actually run these architectures near GPU peak throughput instead of losing 10× speed in naive PyTorch loops.',
-      'Without that paired breakthrough—clean recurrence math plus MIT-licensed, I/O-aware Triton kernels—Ned Kelly 100M would have been forced into a slower full-attention architecture with much heavier browser memory use, instead of finishing all 65.2B tokens of Charter v12 as a 4:1 hybrid.',
+      'Without that paired breakthrough—clean recurrence maths plus MIT-licensed, I/O-aware Triton kernels—Ned Kelly would have been forced into a slower full-attention architecture with much heavier browser memory use, instead of finishing all 65.2B tokens of Charter v12 as a 4:1 hybrid.',
     ],
     arcKicker: 'Key Papers, Kernels & Ecosystem Wave',
     arcTitle: 'From Gated Linear Attention to Gated DeltaNet & FLA',
@@ -128,7 +128,7 @@ export const GIANT_PROFILES: GiantProfile[] = [
         summary:
           'Introduced data-dependent gating to linear attention alongside a chunkwise, I/O-aware GPU training algorithm (`FlashLinearAttention`) that trades off parallelism and SRAM memory hierarchy efficiently.',
         nedConnection:
-          'Established the chunkwise hardware-efficient training paradigm that powers Ned Kelly’s linear-RNN layers during training.',
+          'Established the chunkwise hardware-efficient training approach that powers Ned Kelly’s linear-RNN layers during training.',
       },
       {
         tag: 'NeurIPS · arXiv:2406.06484',
@@ -150,7 +150,7 @@ export const GIANT_PROFILES: GiantProfile[] = [
         summary:
           'Unified Mamba2-style adaptive gating (for rapid, global memory erasure) with the delta update rule (for surgical, targeted memory updates) into one clean, hardware-efficient recurrent block.',
         nedConnection:
-          'Forms 20 of Ned Kelly 100M’s 25 layers (80% of the model’s depth), paired 4:1 with 5 NoPE GQA full-attention lookout layers.',
+          'Forms 20 of Ned Kelly’s 25 layers (80% of the model’s depth), paired 4:1 with 5 NoPE GQA full-attention lookout layers.',
       },
       {
         tag: 'Open-Source Library · MIT',
@@ -177,7 +177,7 @@ export const GIANT_PROFILES: GiantProfile[] = [
     ],
     nedWiring: [
       {
-        title: '4:1 Hybrid Core Hull',
+        title: '4:1 Hybrid Core Architecture',
         spec: '20 Gated DeltaNet layers + 5 NoPE GQA layers',
         detail:
           'Four Gated DeltaNet layers handle linear-time streaming and associative memory for every one full-attention lookout tower—keeping KV cache memory at 42.7 MB in the bake-off instead of 200 MB.',
@@ -217,7 +217,7 @@ export const GIANT_PROFILES: GiantProfile[] = [
     background:
       'PhD in Computer Science, Georgetown University (2018) · Senior Applied Scientist, Amazon Alexa AI (2018–2022) · Co-lead of OLMo & Dolma at Ai2',
     summary:
-      'If Songlin Yang built Ned Kelly’s hull and engine, Luca Soldaini built the largest share of Ned Kelly’s reading list. As creator of `Dolma` and co-lead of Ai2’s fully open `OLMo` stack, Luca Soldaini’s six dedicated `Dolma 3` streams supply an estimated 34.5% of Ned Kelly 100M’s pretraining tokens (~22.4B across Stages 1, 3 and 4; ~25.0B / 38.5% counting blended Wikipedia and maths packs with Dolma 3 slices)—all under commercial-clean `ODC-By 1.0` or permissive licences—while `OLMo 3` & `Dolci` set our exact `SFT → SimPO → RLVR` order.',
+      'If Songlin Yang built Ned Kelly’s architecture and engine, Luca Soldaini built the largest share of Ned Kelly’s reading list. As creator of `Dolma` and co-lead of Ai2’s fully open `OLMo` stack, Luca Soldaini’s six dedicated `Dolma 3` streams supply an estimated 34.5% of Ned Kelly’s pretraining tokens (~22.4B across Stages 1, 3 and 4; ~25.0B / 38.5% counting blended Wikipedia and maths packs with Dolma 3 slices)—all under commercial-clean `ODC-By 1.0` or permissive licences—while `OLMo 3` & `Dolci` set our exact `SFT → SimPO → RLVR` order.',
     plate: {
       artKey: 'giant-luca-soldaini',
       title: 'The Master Archivist of the Six Streams',
@@ -247,7 +247,7 @@ export const GIANT_PROFILES: GiantProfile[] = [
       {
         value: '6 Streams',
         label: 'Dedicated Dolma 3 Wings',
-        detail: 'Mix 150B, Longmino Synthetic, CraneCode, CraneMath, Nemotron QA & Math Books',
+        detail: 'Mix 150B, Longmino Synthetic, CraneCode, CraneMath, Nemotron QA & Maths Books',
       },
       {
         value: 'SFT → RLVR',
@@ -255,11 +255,11 @@ export const GIANT_PROFILES: GiantProfile[] = [
         detail: 'Defines our staged pretrain → mid-train → cooldown → SFT v8 → SimPO v7 → RLVR v6 arc',
       },
     ],
-    whyItMattersTitle: 'Why Luca Soldaini Is the #2 Pillar of Ned Kelly — and Central to Hargrave 333M',
+    whyItMattersTitle: 'Why Luca Soldaini Is the #2 Pillar of Ned Kelly — and Central to Hargrave',
     whyItMattersParagraphs: [
       'Most labs publish weights while keeping their training data, filtering heuristics, and stage-by-stage mixing recipes behind closed doors. For an independent team training a 100M flagship with a strict 100% commercial-clean licence policy, closed data is a dead end. Luca Soldaini and Ai2’s OLMo team broke that bottleneck open by treating pretraining data as first-class, reproducible science—releasing Dolma, Dolma 3, olmOCR, DataDecide, Olmix, and the full OLMo 3 lifecycle in the open.',
-      'Inside Ned Kelly 100M, six dedicated Dolma 3 streams carry an estimated 34.5% of all pretraining tokens across Stages 1, 3, and 4 (~22.4B tokens estimated from pack shares; ~25.0B / 38.5% including the Wikipedia and OpenMathReasoning packs that blend in Dolma 3 slices). Those streams cover general English, long-context synthetic prose (`Longmino`), executable code (`CraneCode`), mathematical reasoning (`CraneMath` & `Math Books`), and Nemotron QA. Equally important, OLMo 3’s mid-training and linear-cooldown staging directly shaped Charter v12’s transition from 40.0B Stage 1 foundation into 16.8B 4K mid-training and 8.0B 8K cooldown with 4-bit practice.',
-      'Looking ahead to Hargrave 333M, Luca Soldaini’s 2025–2026 research (`DataDecide`, `Olmix`, and `olmOCR` / `olmOCR 2`) becomes even more valuable: it lets us use our existing 100M hull as a cheap scientific proxy to pick the winning Hargrave 333M data mix, adapt mixtures systematically across stages, and unlock clean PDF/technical-manual corpora before committing larger compute.',
+      'Inside Ned Kelly, six dedicated Dolma 3 streams carry an estimated 34.5% of all pretraining tokens across Stages 1, 3, and 4 (~22.4B tokens estimated from pack shares; ~25.0B / 38.5% including the Wikipedia and OpenMathReasoning packs that blend in Dolma 3 slices). Those streams cover general English, long-context synthetic prose (`Longmino`), executable code (`CraneCode`), mathematical reasoning (`CraneMath` & `Maths Books`), and Nemotron QA. Equally important, OLMo 3’s mid-training and linear-cooldown staging directly shaped Charter v12’s transition from 40.0B Stage 1 foundation into 16.8B 4K mid-training and 8.0B 8K cooldown with 4-bit practice.',
+      'Looking ahead to Hargrave, Luca Soldaini’s 2025–2026 research (`DataDecide`, `Olmix`, and `olmOCR` / `olmOCR 2`) becomes even more valuable: it lets us use our existing 100M architecture as a cheap scientific proxy to pick the winning Hargrave data mix, adapt mixtures systematically across stages, and unlock clean PDF/technical-manual corpora before committing larger compute.',
     ],
     arcKicker: 'Key Papers, Corpora & Data-Science Frameworks',
     arcTitle: 'From Dolma to DataDecide, olmOCR & Olmix',
@@ -275,7 +275,7 @@ export const GIANT_PROFILES: GiantProfile[] = [
         summary:
           'Released a fully open, documented 3-trillion-token pretraining corpus plus the high-throughput open-source Dolma curation toolkit for deduplication, quality filtering, and provenance tracking.',
         nedConnection:
-          'Laid the open-data standard and evolved into `Dolma 3`, whose six dedicated streams supply an estimated 34.5% (~22.4B) of Ned Kelly 100M’s pretraining tokens.',
+          'Laid the open-data standard and evolved into `Dolma 3`, whose six dedicated streams supply an estimated 34.5% (~22.4B) of Ned Kelly’s pretraining tokens.',
       },
       {
         tag: 'arXiv:2502.18443 & arXiv:2510.19817',
@@ -286,7 +286,7 @@ export const GIANT_PROFILES: GiantProfile[] = [
         summary:
           'Built an open vision-language OCR pipeline (upgraded in `olmOCR 2` with binary unit-test RLVR rewards) that converts complex multi-column PDFs, tables, and equations into clean, linearized plain text at scale.',
         nedConnection:
-          'Powers clean PDF extraction inside OLMo 3’s corpus—and is queued directly into Hargrave 333M’s data pipeline to ingest open RFCs, API manuals, and technical PDFs.',
+          'Powers clean PDF extraction inside OLMo 3’s corpus—and is queued directly into Hargrave’s data pipeline to ingest open RFCs, API manuals, and technical PDFs.',
       },
       {
         tag: 'ICML 2025 · arXiv:2504.11393',
@@ -297,7 +297,7 @@ export const GIANT_PROFILES: GiantProfile[] = [
         summary:
           'Evaluated 25 diverse data recipes up to 100B tokens and 1B parameters, proving that controlled ~150M-scale proxy runs reliably predict which pretraining data recipe wins at larger scales.',
         nedConnection:
-          'Directly enables Hargrave 333M’s pre-flight Phase 0: using our existing 100M hull to screen candidate 333M data mixes cheaply before burning 333M GPU hours.',
+          'Directly enables Hargrave’s pre-flight Phase 0: using our existing 100M architecture to screen candidate 333M data mixes cheaply before burning 333M GPU hours.',
       },
       {
         tag: 'arXiv:2512.13961 · Apache-2.0 / ODC-By 1.0',
@@ -308,7 +308,7 @@ export const GIANT_PROFILES: GiantProfile[] = [
         summary:
           'Published the entire modern open training lifecycle—Dolma 3 (~5.9T filtered pretraining tokens), mid-training cooldown recipes, Dolci SFT/preference/RLVR suites, intermediate checkpoints, and decontamination code.',
         nedConnection:
-          'Supplies Ned Kelly’s single largest token family (`Dolma 3 Mix`, `Longmino`, `CraneCode`, `CraneMath`, `Nemotron QA`, `Math Books`) plus our `SFT → SimPO → RLVR` staging order.',
+          'Supplies Ned Kelly’s single largest token family (`Dolma 3 Mix`, `Longmino`, `CraneCode`, `CraneMath`, `Nemotron QA`, `Maths Books`) plus our `SFT → SimPO → RLVR` staging order.',
       },
       {
         tag: 'ICML 2026 · arXiv:2602.12237',
@@ -317,9 +317,9 @@ export const GIANT_PROFILES: GiantProfile[] = [
         citation: 'Mayee F. Chen, Tyler Murray, David Heineman, Matt Jordan, Hannaneh Hajishirzi, Christopher Ré, Luca Soldaini, Kyle Richardson et al.',
         url: 'https://arxiv.org/abs/2602.12237',
         summary:
-          'Formalizes data mixing across the full lifecycle of model development—solving both initial mixture optimization and fast “mixture reuse” when new domain pools are added mid-project.',
+          'Formalises data mixing across the full lifecycle of model development—solving both initial mixture optimisation and fast “mixture reuse” when new domain pools are added mid-project.',
         nedConnection:
-          'Queued for Hargrave 333M to replace hand-tuned stage proportions with principled stage-by-stage mixing across pretrain, 16K/32K mid-train, and cooldown.',
+          'Queued for Hargrave to replace hand-tuned stage proportions with principled stage-by-stage mixing across pretrain, 16K/32K mid-train, and cooldown.',
       },
     ],
     nedWiring: [
@@ -327,13 +327,13 @@ export const GIANT_PROFILES: GiantProfile[] = [
         title: '~22.4B Est. Tokens Across 6 Dedicated Streams',
         spec: '34.5% of Stages 1, 3 & 4 (38.5% with blended packs)',
         detail:
-          'Dolma 3 Mix 150B, Longmino Synthetic (14.0% of Stage 4’s total 8K cooldown mix; 21.5% of its 8K pack), CraneCode, CraneMath, Nemotron QA, and Math Books form the spine of Ned Kelly 100M’s corpus.',
+          'Dolma 3 Mix 150B, Longmino Synthetic (14.0% of Stage 4’s total 8K cooldown mix; 21.5% of its 8K pack), CraneCode, CraneMath, Nemotron QA, and Maths Books form the spine of Ned Kelly’s corpus.',
       },
       {
         title: 'Boosted Mid-Training & Cooldown Staging',
         spec: '40.0B S1 → 16.8B 4K → 8.0B 8K QAT Cooldown',
         detail:
-          'Applies OLMo 2/3’s mid-training principle—shifting into dense synthetic reasoning, math, code, and long-context mixtures during linear LR cooldown before instruction training.',
+          'Applies OLMo 2/3’s mid-training principle—shifting into dense synthetic reasoning, maths, code, and long-context mixtures during linear LR cooldown before instruction training.',
       },
       {
         title: 'Post-Training Alignment Blueprint',
@@ -342,10 +342,10 @@ export const GIANT_PROFILES: GiantProfile[] = [
           'Follows the open Dolci three-stage post-training order (worked examples → preference pairs → verifiable RLVR) alongside decontamination that removed 3,465 matching examples across 38 test sets.',
       },
       {
-        title: 'Hargrave 333M Data Engine',
+        title: 'Hargrave Data Engine',
         spec: 'DataDecide + Olmix + olmOCR 2',
         detail:
-          'Feeds directly into Hargrave 333M’s 7-arm bake-off blueprint: 100M proxy screening (`DataDecide`), stage-aware mixture reuse (`Olmix`), and open VLM-OCR PDF ingestion (`olmOCR 2`).',
+          'Feeds directly into Hargrave’s 7-arm bake-off blueprint: 100M proxy screening (`DataDecide`), stage-aware mixture reuse (`Olmix`), and open VLM-OCR PDF ingestion (`olmOCR 2`).',
       },
     ],
     relatedGiantIds: ['olmo3-dolci'],
@@ -363,7 +363,7 @@ export const GIANT_PROFILES: GiantProfile[] = [
     background:
       'MVA Master’s, ENS Paris-Saclay · Engineering Degree, École des Mines de Nancy · Core builder of BigCode, StarCoder, FineWeb-Edu, FineMath & SmolLM',
     summary:
-      'Few researchers have done more to prove that tiny open models can punch above their parameter count through careful data craft. At Hugging Face, Loubna Ben Allal helped build `StarCoder` / `The Stack v2`, `FineWeb-Edu`, `FineMath`, `Cosmopedia`, `Stack-Edu`, and the `SmolLM` family (`SmolLM`, `SmolLM2`, `SmolLM3`). Those HuggingFaceTB corpora supply an estimated 18.9% of Ned Kelly 100M’s pretraining tokens (~12.3B tokens across Stages 1, 3 and 4)—specifically the textbook, math, and educational code slices behind Ned’s coding and math scores.',
+      'Few researchers have done more to prove that tiny open models can punch above their parameter count through careful data craft. At Hugging Face, Loubna Ben Allal helped build `StarCoder` / `The Stack v2`, `FineWeb-Edu`, `FineMath`, `Cosmopedia`, `Stack-Edu`, and the `SmolLM` family (`SmolLM`, `SmolLM2`, `SmolLM3`). Those HuggingFaceTB corpora supply an estimated 18.9% of Ned Kelly’s pretraining tokens (~12.3B tokens across Stages 1, 3 and 4)—specifically the textbook, maths, and educational code slices behind Ned’s coding and maths scores.',
     plate: {
       artKey: 'giant-loubna-ben-allal',
       title: 'The Master Distiller & Pocket Horologist',
@@ -397,15 +397,15 @@ export const GIANT_PROFILES: GiantProfile[] = [
       },
       {
         value: 'think / no',
-        label: 'Dual-Mode Blueprint (Hargrave 333M)',
-        detail: 'SmolLM3’s dual-mode reasoning toggle queued for Hargrave 333M’s browser agent',
+        label: 'Dual-Mode Blueprint (Hargrave)',
+        detail: 'SmolLM3’s dual-mode reasoning toggle queued for Hargrave’s browser agent',
       },
     ],
     whyItMattersTitle: 'Why Loubna Ben Allal’s Data-Centric Playbook Matters So Much Below 1B Parameters',
     whyItMattersParagraphs: [
       'A 70B model can brute-force noisy web scrapes; a 100M or 333M model cannot afford wasted tokens. Every parameter in a pocket model has to earn its keep. Loubna Ben Allal and Hugging Face’s `HuggingFaceTB` / `BigCode` teams showed systematically that classifier-filtered educational prose (`FineWeb-Edu`), step-by-step mathematical web text (`FineMath`), synthetic textbooks (`Cosmopedia`), and curated educational code (`Stack-Edu`) let compact open models compete far above their size.',
-      'Inside Ned Kelly 100M, those four open streams supply an estimated 18.9% of pretraining tokens (~12.3B tokens estimated from pack shares across Stages 1, 3, and 4)—including nearly 45% of the Stage 3 and Stage 4 anneal booster pack (`Cosmopedia` at 19.6%, `FineMath 4+` at 13.9%, and `FineWeb-Edu` at 11.4%). That dense educational diet helped push the finished Ned Kelly 100M ahead of the 3×-larger `LFM2.5-350M` on HumanEval+ (13% vs 2.5%), MBPP+ (22% vs 0%), GSM8K (10% vs 2.5%), and ARC-Challenge (31% vs 23.6%).',
-      'For Hargrave 333M, Loubna Ben Allal’s `SmolLM2` and `SmolLM3` work points to three high-leverage upgrades: `SmolLM3`’s dual-mode `think` / `no_think` switching (cutting browser latency on simple tool calls), 0–5 model-based `FineMath` / `FineWeb-Edu` scoring on our expanded corpus, and `SmolTalk` / `Smol-constraints` synthetic formatting SFT.',
+      'Inside Ned Kelly, those four open streams supply an estimated 18.9% of pretraining tokens (~12.3B tokens estimated from pack shares across Stages 1, 3, and 4)—including nearly 45% of the Stage 3 and Stage 4 anneal booster pack (`Cosmopedia` at 19.6%, `FineMath 4+` at 13.9%, and `FineWeb-Edu` at 11.4%). That dense educational diet helped push the finished Ned Kelly ahead of the 3×-larger `LFM2.5-350M` on HumanEval+ (13% vs 2.5%), MBPP+ (22% vs 0%), GSM8K (10% vs 2.5%), and ARC-Challenge (31% vs 23.6%).',
+      'For Hargrave, Loubna Ben Allal’s `SmolLM2` and `SmolLM3` work points to three high-leverage upgrades: `SmolLM3`’s dual-mode `think` / `no_think` switching (cutting browser latency on simple tool calls), 0–5 model-based `FineMath` / `FineWeb-Edu` scoring on our expanded corpus, and `SmolTalk` / `Smol-constraints` synthetic formatting SFT.',
     ],
     arcKicker: 'Key Papers, Corpora & Small-Model Releases',
     arcTitle: 'From BigCode & FineWeb-Edu to SmolLM2 & SmolLM3',
@@ -441,7 +441,7 @@ export const GIANT_PROFILES: GiantProfile[] = [
         citation: 'Loubna Ben Allal, Anton Lozhkov, Elie Bakouch, Guilherme Penedo, Lewis Tunstall et al.',
         url: 'https://arxiv.org/abs/2502.02737',
         summary:
-          'Overtrained a compact 1.7B model on ~11T tokens via a staged curriculum, releasing `FineMath` (step-by-step web math), `Stack-Edu`, and `SmolTalk` (1M synthetic SFT & constraint examples).',
+          'Overtrained a compact 1.7B model on ~11T tokens via a staged curriculum, releasing `FineMath` (step-by-step web maths), `Stack-Edu`, and `SmolTalk` (1M synthetic SFT & constraint examples).',
         nedConnection:
           '`FineMath 3+` and `FineMath 4+` supply an estimated 8.1B tokens across Ned Kelly’s pretraining stages, powering our maths and multi-step reasoning spine.',
       },
@@ -454,12 +454,12 @@ export const GIANT_PROFILES: GiantProfile[] = [
         summary:
           'Scaled the Smol playbook to a 3B multilingual reasoner combining NoPE + 128K long-context extension with explicit dual-mode `think` / `no_think` reasoning control and tool calling.',
         nedConnection:
-          'Directly inspires Track C of Hargrave 333M: dual-mode `think` / `no_think` control so simple browser tool calls fire instantly without burning thinking tokens.',
+          'Directly inspires Track C of Hargrave: dual-mode `think` / `no_think` control so simple browser tool calls fire instantly without burning thinking tokens.',
       },
     ],
     nedWiring: [
       {
-        title: '~12.3B Est. Educational & Math Tokens',
+        title: '~12.3B Est. Educational & Maths Tokens',
         spec: '18.9% of Stages 1, 3 & 4 · ODC-By 1.0',
         detail:
           '`FineMath 3+/4+`, `FineWeb-Edu`, `Cosmopedia`, and `Stack-Edu` provide the highest-density educational text, textbook STEM, and permissive code in Ned Kelly’s corpus.',
@@ -471,16 +471,16 @@ export const GIANT_PROFILES: GiantProfile[] = [
           'Makes up nearly 45% of our Stage 3 & Stage 4 anneal booster pack—driving strong pre-SFT gains on HumanEval+, MBPP+, GSM8K, and ARC-Challenge.',
       },
       {
-        title: 'Hargrave 333M Dual-Mode Think Toggle',
+        title: 'Hargrave Dual-Mode Think Toggle',
         spec: 'SmolLM3 pattern · <think> vs direct <tool_call>',
         detail:
-          'Queued in Track C of Hargrave 333M so trivial browser tool calls run in `no_think` mode while multi-step plans unlock `<think>` reasoning.',
+          'Queued in Track C of Hargrave so trivial browser tool calls run in `no_think` mode while multi-step plans unlock `<think>` reasoning.',
       },
       {
         title: 'Classifier Filtering & Smol-Constraints',
         spec: '0–5 FineMath/Edu scoring + constraint SFT',
         detail:
-          'Brings lightweight model-based quality scoring and `Smol-constraints`-style instruction SFT into Hargrave 333M’s corpus and SFT stages.',
+          'Brings lightweight model-based quality scoring and `Smol-constraints`-style instruction SFT into Hargrave’s corpus and SFT stages.',
       },
     ],
     relatedGiantIds: ['open-data-stewards'],
@@ -493,12 +493,12 @@ export const GIANT_PROFILES: GiantProfile[] = [
     tabMeta: 'RLVR · Tülu 3 / Dolci',
     kicker: 'Giant Profile · Post-Training, RLVR & Alignment Science',
     name: 'Nathan Lambert',
-    headline: 'The Researcher Who Formalized RLVR — and Opened Up Modern Post-Training for Small Models',
+    headline: 'The Researcher Who Formalised RLVR — and Opened Up Modern Post-Training for Small Models',
     roleLine: 'Founder of Interconnects & The ATOM Project · Author of the RLHF Book · Former Post-Training Lead, Allen Institute for AI (Ai2)',
     background:
       'PhD in EECS, UC Berkeley · Former Research Scientist, Hugging Face (TRL / Zephyr) · First author of Tülu 3 & core lead on OLMo 3 / Dolci post-training',
     summary:
-      'Pretraining gives a model knowledge; post-training turns it into a reliable agent that follows schemas, refuses traps, and verifies its own work. Nathan Lambert coined and systematized `RLVR` (Reinforcement Learning with Verifiable Rewards) in Ai2’s `Tülu 3`, co-built `RewardBench` and `OLMo 3 / Dolci`’s open post-training stack, and wrote the open textbook on `RLHF`. That work directly underpins Ned Kelly 100M’s finished Charter v12 Stage 5 → Stage 6 → Stage 7 (`SFT v8 (+ Polish) → SimPO v7 → Dr. GRPO RLVR v6`) workshop—and becomes even more decisive at 400M.',
+      'Pretraining gives a model knowledge; post-training turns it into a reliable agent that follows schemas, refuses traps, and verifies its own work. Nathan Lambert coined and systematized `RLVR` (Reinforcement Learning with Verifiable Rewards) in Ai2’s `Tülu 3`, co-built `RewardBench` and `OLMo 3 / Dolci`’s open post-training stack, and wrote the open textbook on `RLHF`. That work directly underpins Ned Kelly’s finished Charter v12 Stage 5 → Stage 6 → Stage 7 (`SFT v8 (+ Polish) → SimPO v7 → Dr. GRPO RLVR v6`) workshop—and becomes even more decisive at 400M.',
     plate: {
       artKey: 'giant-nathan-lambert',
       title: 'The Assay-Master of the Ten Beacons',
@@ -517,7 +517,7 @@ export const GIANT_PROFILES: GiantProfile[] = [
     stats: [
       {
         value: 'RLVR',
-        label: 'Paradigm Coined in Tülu 3',
+        label: 'Approach Coined in Tülu 3',
         detail: 'Replaced subjective reward models with deterministic programmatic verifiers',
       },
       {
@@ -536,10 +536,10 @@ export const GIANT_PROFILES: GiantProfile[] = [
         detail: 'At 400M, verifiable multi-turn RLVR offers far steeper reasoning headroom',
       },
     ],
-    whyItMattersTitle: 'Why Nathan Lambert’s RLVR Playbook Unlocks Hargrave 333M’s Post-Training Ceiling',
+    whyItMattersTitle: 'Why Nathan Lambert’s RLVR Playbook Unlocks Hargrave’s Post-Training Ceiling',
     whyItMattersParagraphs: [
-      'Before `Tülu 3`, reinforcement learning for language models largely meant training an expensive, brittle neural reward model on human preference rankings—way out of reach for a small open team, and notoriously easy to reward-hack. Nathan Lambert and Ai2’s post-training team flipped that script by formalizing `RLVR` (Reinforcement Learning with Verifiable Rewards): grade model rollouts with deterministic, programmatic checks—does the JSON match the MCP schema, do the Python/JS unit tests pass, does the output satisfy every constraint, does the boxed math answer match?',
-      'That exact insight powers Ned Kelly 100M’s entire Stage 5 → Stage 6 → Stage 7 workshop (`SFT v8 (+ Polish) → SimPO v7 → Dr. GRPO RLVR v6`). Instead of paying for a 70B reward model, our Stage 7 verifier harness ran ten automatic checkers over 26,000 tasks (1,625 steps)—lifting JSONSchemaBench, FORTRESS, MBPP+, and GSM8K with zero neural reward-model hacking.',
+      'Before `Tülu 3`, reinforcement learning for language models largely meant training an expensive, brittle neural reward model on human preference rankings—way out of reach for a small open team, and notoriously easy to reward-hack. Nathan Lambert and Ai2’s post-training team flipped that script by formalizing `RLVR` (Reinforcement Learning with Verifiable Rewards): grade model rollouts with deterministic, programmatic checks—does the JSON match the MCP schema, do the Python/JS unit tests pass, does the output satisfy every constraint, does the boxed maths answer match?',
+      'That exact insight powers Ned Kelly’s entire Stage 5 → Stage 6 → Stage 7 workshop (`SFT v8 (+ Polish) → SimPO v7 → Dr. GRPO RLVR v6`). Instead of paying for a 70B reward model, our Stage 7 verifier harness ran ten automatic checkers over 26,000 tasks (1,625 steps)—lifting JSONSchemaBench, FORTRESS, MBPP+, and GSM8K with zero neural reward-model hacking.',
       'Moving up to 400M is where Nathan Lambert’s research pays off most sharply. At 100M parameters, RLVR primarily sharpens schema compliance, safety, and maths because base multi-step reasoning headroom is tight. At 400M, the base model crosses the capability threshold where multi-verifier RLVR compounds—turning `Tülu 3` / `Dolci` recipe discipline, verifier-curriculum mixing, and `RewardBench`-style calibration into our biggest lever against 1B–3B rivals.',
     ],
     arcKicker: 'Key Papers, Benchmarks & Open Post-Training Guides',
@@ -576,9 +576,9 @@ export const GIANT_PROFILES: GiantProfile[] = [
         citation: 'Nathan Lambert (rlhfbook.com & Manning Publications)',
         url: 'https://arxiv.org/abs/2504.12501',
         summary:
-          'Published the open reference textbook and code bridge covering preference optimization (DPO/SimPO), policy-gradient stabilizers (PPO/GRPO/Dr. GRPO), KL control, and verifiable-reward RL.',
+          'Published the open reference textbook and code bridge covering preference optimisation (DPO/SimPO), policy-gradient stabilizers (PPO/GRPO/Dr. GRPO), KL control, and verifiable-reward RL.',
         nedConnection:
-          'Guides our Charter v20 and Hargrave 333M post-training hygiene—zero-echo preference deduplication, KL stability, and verifier-reward shaping across SFT, SimPO/DPO, and RLVR.',
+          'Guides our Charter v20 and Hargrave post-training hygiene—zero-echo preference deduplication, KL stability, and verifier-reward shaping across SFT, SimPO/DPO, and RLVR.',
       },
       {
         tag: 'arXiv:2512.13961 · Apache-2.0 / ODC-By 1.0',
@@ -589,7 +589,7 @@ export const GIANT_PROFILES: GiantProfile[] = [
         summary:
           'Extended the `Tülu 3` recipe to end-to-end reasoning (`Olmo 3 Think`) and tool-calling (`Olmo 3 Instruct`) via the open `Dolci` SFT, preference, and RLVR suites.',
         nedConnection:
-          'Drives Track D of Hargrave 333M: scaling multi-verifier RLVR across multi-turn MCP chains, executable JS/Python tests, and verifiable reasoning budgets.',
+          'Drives Track D of Hargrave: scaling multi-verifier RLVR across multi-turn MCP chains, executable JS/Python tests, and verifiable reasoning budgets.',
       },
     ],
     nedWiring: [
@@ -612,8 +612,8 @@ export const GIANT_PROFILES: GiantProfile[] = [
           'Balances adversarial harm refusal against benign defensive compliance so Ned Kelly avoids turning harmless technical or everyday questions away.',
       },
       {
-        title: 'Hargrave 333M Multi-Turn RLVR Scaling',
-        spec: 'Track D · Verifiable Multi-Turn MCP + Code + Math',
+        title: 'Hargrave Multi-Turn RLVR Scaling',
+        spec: 'Track D · Verifiable Multi-Turn MCP + Code + Maths',
         detail:
           'At 400M parameters, expands RLVR into deeper multi-step tool chains, adaptive verifier curricula, and `Dolci`-style decontaminated post-training mixes.',
       },

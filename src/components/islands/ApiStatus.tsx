@@ -29,7 +29,7 @@ export default function ApiStatus() {
       <span>
         {when && !Number.isNaN(when.getTime())
           ? <>The live readings cannot be reached just now. The scores shown are as of <b>{asOfWords(when)}</b>.</>
-          : <>The live readings cannot be reached just now, so some panels may be empty. The books, the Reach and the museum are unaffected.</>}
+          : <>The live readings cannot be reached just now, so some panels may be empty. The books, Countries &amp; Labs, and the Museum are unaffected.</>}
       </span>
       <button type="button" className="apistatus-close" aria-label="Close this notice" onClick={() => setClosed(true)}>×</button>
     </div>

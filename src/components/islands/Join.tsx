@@ -27,7 +27,7 @@ function Join() {
 
   return (
     <div {...sectionProps('join')}>
-      <h1>Join <span className="q">five sides to take, and two ways to start today</span></h1>
+      <h1>Join <span className="q">five ways to help, and two ways to start today</span></h1>
       <p className="joinlead">{MISSION}</p>
       <div style={{ marginBottom: 18 }}>
         <LaunchCaptureBar compact source="join" />
@@ -42,7 +42,7 @@ function Join() {
               <div className="factionhead">
                 <span className="factionmark" aria-hidden="true"><Icon /></span>
                 <h2 id={`faction-${f.key}`}>{f.name}</h2>
-                {taken ? <span className="factionyours">your side</span> : null}
+                {taken ? <span className="factionyours">selected</span> : null}
               </div>
               <p className="factionbrings">{f.brings}</p>
               <p className="factionabout">{f.about}</p>
@@ -96,20 +96,20 @@ function Join() {
         })}
       </div>
       <p className="joinnote">
-        Joining opens a note on the project's public repository, with the title filled in; you write the rest, and it is public. This site keeps nothing about you: the side you took is remembered in this browser only, to mark the card.
+        Joining opens a public issue on the project’s repository, with the title filled in; you write the rest. This site keeps nothing about you — your selection is remembered in this browser only.
       </p>
 
       <h2 className="joinsub">Or start today</h2>
       <div className="starts">
         <button type="button" className={cardCls(true, 'card start')} onClick={() => window.dispatchEvent(new CustomEvent('thorp:chat', { detail: { model: '' } }))}>
           <span className="factionmark" aria-hidden="true"><Terminal /></span>
-          <b>Run a model on your own machine</b>
-          <span>Open the console and connect a model running on your computer. It is found from your browser, and what you say to it stays between the two of you.</span>
+          <b>Try Ned Kelly in your browser</b>
+          <span>Open the local chat console to talk with Ned Kelly offline, or connect a model running on your own computer.</span>
         </button>
         <a className={cardCls(true, 'card start')} href={REPO} target="_blank" rel="noreferrer">
           <span className="factionmark" aria-hidden="true"><GitBranch /></span>
-          <b>Build with us</b>
-          <span>The code, the record of every decision and the book are in one public repository. Read it, run it, send a change.</span>
+          <b>Open the Factory ($0 locally)</b>
+          <span>The exact Apache-2.0 workshop that built Ned Kelly — engine, decision log, and book — ready to inspect, run, or change.</span>
         </a>
       </div>
     </div>

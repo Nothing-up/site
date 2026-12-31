@@ -443,6 +443,8 @@ function LibraryHome({ initial, onRetry }: { initial?: TreeCopy; onRetry: () => 
       <header className="lr-head">
         <h1 id="lr-h" className="inscribed">The Library</h1>
         <p className="lr-line">
+          Every book Ned Kelly, Hargrave, and the open-source Factory train on comes from these shelves, with its
+          licence auditable down to the title.{' '}
           {t ? `${t.wings.length} wings, ${t.wings.reduce((n, w) => n + w.rooms.length, 0)} rooms. ` : ''}Open a wing for its rooms, a room for its books.
         </p>
         <p className="lr-line lr-explain">{BOOK_NOTE}{t && saysShe(...t.wings.flatMap((w) => [w.about, ...w.rooms.map((r) => r.name)])) ? ` ${SHE_NOTE}` : ''}</p>

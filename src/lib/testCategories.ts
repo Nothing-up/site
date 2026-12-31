@@ -40,7 +40,7 @@ export const TEST_CATEGORIES: TestCategory[] = [
   },
   {
     key: 'coding', note: 'HumanEval, HumanEval+, MBPP+, MultiPL-E JavaScript, CRUXEval and LiveCodeBench, beside BigCodeBench, SWE-bench Verified, Aider Polyglot and Terminal-Bench', label: 'Coding',
-    ours: 'HumanEval and HumanEval+ (164 Python problems), MBPP+ (378), MultiPL-E JavaScript (161), CRUXEval output prediction (800), LiveCodeBench release 6 (175): all graded by running the code',
+    ours: 'HumanEval and HumanEval+ (164 Python problems), MBPP+ (378), MultiPL-E JavaScript (164), CRUXEval output prediction (800), LiveCodeBench release 6 (175): all graded by running the code',
     published: 'BigCodeBench, SWE-bench Verified, Aider Polyglot, Terminal-Bench (Artificial Analysis has readings for Terminal-Bench)', publishedKeys: ['terminal-bench-2-1'],
   },
   {
@@ -68,8 +68,8 @@ export const CATEGORY_FACE: Record<string, { art?: string; tag: string; about: s
   reasoning: { art: '/art/test-arcagi2.webp', tag: 'ARC-AGI-2', about: 'Fluid reasoning and hard problems: ARC-AGI-2, our pilot reading, beside the five most-cited tests.', link: { href: 'https://arcprize.org/arc-agi', label: 'ARC Prize: ARC-AGI-2' } },
   instruction: { art: '/art/test-ifeval.webp', tag: 'IFEval', about: 'Whether a model does what it is told: IFEval, beside the five most-cited tests, from graded constraints to judged conversations.', link: { href: 'https://arxiv.org/abs/2311.07911', label: 'Instruction-Following Evaluation (Zhou et al., 2023)' } },
   coding: { tag: 'six tests, ours', about: 'Writing and reading code that runs, graded by running it: HumanEval and HumanEval+, MBPP+, JavaScript, CRUXEval and LiveCodeBench.', link: { href: 'https://arxiv.org/abs/2107.03374', label: 'HumanEval (Chen et al., 2021)' } },
-  agent: { tag: 'drone tasks, unscored', about: 'Acting through tools until the errand is done. Our drones run browser, email and phone tasks, but nothing scores them yet.', link: { href: 'https://arxiv.org/abs/2307.13854', label: 'WebArena (Zhou et al., 2024)' } },
-  'long-context': { tag: 'published only', about: 'Finding and combining facts across a context far longer than a page. We read no long-context test ourselves yet.', link: { href: 'https://arxiv.org/abs/2308.14508', label: 'LongBench (Bai et al., 2024)' } },
+  agent: { tag: 'live tool-use boards', about: 'Acting through tools until the errand is done. See the live Eval Directory and Fight Card for When2Call, BFCL, LiveMCPBench, and JSONSchemaBench scores.', link: { href: '/leaderboard/evals', label: 'Eval Directory' } },
+  'long-context': { tag: 'live RULER & NIAH', about: 'Finding and combining facts across long contexts. See the live Eval Directory for RULER 4K/8K and NIAH results across tracked models.', link: { href: '/leaderboard/evals', label: 'Eval Directory' } },
   abilities: { art: '/art/test-faces.webp', tag: 'the four Faces', about: 'The four Faces: abilities a ship earns when its own measure passes a mark, beside Qwen 3 4B, the reference chainer.', link: { href: '/library/discoveries/stars', label: 'Discoveries, Stars: the four Faces' } },
 };
 

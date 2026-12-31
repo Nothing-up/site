@@ -218,7 +218,7 @@ export function TrainingTab() {
             <p className="s mt">
               <b>{quota.role_label}</b> accounts receive <b>{fmtAud(quotaCapAud)} / month</b> in managed Australian GPU
               training credit (isolated strictly to <b>{quota.username}</b>). Below is your <b>{quota.month_label}</b>{' '}
-              breakdown across experiments, base pretraining voyages, and post-training (decay, soup, RLVR).
+              breakdown across pilot trials, base training runs, and post-training.
             </p>
 
             <div className="govstats mt">

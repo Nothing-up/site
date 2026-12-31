@@ -1,5 +1,5 @@
 // Unified "Shoulders of Giants" directory data across all Nothing Up models (/giants).
-// Aggregates the 4 Ned Kelly 100M deep-dive profiles (ned-kelly-giant-profiles.ts), the 3 Hargrave 333M
+// Aggregates the 4 Ned Kelly deep-dive profiles (ned-kelly-giant-profiles.ts), the 3 Hargrave
 // Mind-Science & Alignment profiles (model-400m-bakeoff.ts), and 7 additional profiles (hargrave-extra-giants.ts)
 // into one filterable, sortable dataset of 14 researchers with model memberships, discipline tags, and per-model wiring.
 
@@ -75,8 +75,8 @@ const NED_META: Record<
     discipline: 'architecture',
     trackOrder: 1,
     nedTrack: 'Charter v12–v20 · 20/25 Layers',
-    nedRole: 'Gated DeltaNet 4:1 hybrid hull and `fla-core` Triton kernels powering all 6 active training stages.',
-    hargraveTrack: 'Track A · Architecture (8 Hulls)',
+    nedRole: 'Gated DeltaNet 4:1 hybrid architecture and `fla-core` Triton kernels powering all 6 active training stages.',
+    hargraveTrack: 'Track A · Architecture (8 Architectures)',
     hargraveRole: 'Core lineage behind Arm 0 (GDN), Arm 1 (KDA), Arm 5 (Log-Linear), Arm 6 (GDN-2), and `fla-core 0.6.1`.',
     hargraveHref: '/models/hargrave#five-upgrades',
     nedHref: '/models/ned-kelly',
@@ -87,7 +87,7 @@ const NED_META: Record<
     nedTrack: 'Charter v12–v20 · 34.5% est. Dolma 3',
     nedRole: 'Six dedicated Dolma 3 streams plus the OLMo 3 / Dolci pretrain → cooldown → SFT → SimPO/DPO → RLVR staging order.',
     hargraveTrack: 'Track B · Data & OLMo-3 Distillation',
-    hargraveRole: '`dolma2` (`100,352` padded, Apache-2.0) tokenizer, Top-64 OLMo-3 logit distillation, DataDecide, Olmix & olmOCR 2.',
+    hargraveRole: '`dolma2` (`100,352` padded, Apache-2.0) tokeniser, Top-64 OLMo-3 logit distillation, DataDecide, Olmix & olmOCR 2.',
     hargraveHref: '/models/hargrave#four-model-family',
     nedHref: '/models/ned-kelly#training',
   },
@@ -105,7 +105,7 @@ const NED_META: Record<
     discipline: 'post-training',
     trackOrder: 4,
     nedTrack: 'Charter v12–v20 · RLVR v6 & v8',
-    nedRole: 'Tülu 3 RLVR paradigm running 10 deterministic programmatic checkers over 26,000–34,000 tasks with zero reward-model hacking.',
+    nedRole: 'Tülu 3 RLVR approach running 10 deterministic programmatic checkers over 26,000–34,000 tasks with zero reward-model hacking.',
     hargraveTrack: 'Track D · Post-Training & RLVR',
     hargraveRole: 'Multi-turn stateful MCP RLVR, Dolci 3-stage decontamination hygiene, and RewardBench refusal calibration.',
     hargraveHref: '/models/hargrave#rlvr-upgrades',
@@ -135,14 +135,14 @@ function fromNedProfile(p: GiantProfile): UnifiedGiant {
     modelContributions: [
       {
         model: 'ned-kelly',
-        modelLabel: 'Ned Kelly 100M',
+        modelLabel: 'Ned Kelly',
         trackLabel: meta?.nedTrack ?? 'Charter v20',
         role: meta?.nedRole ?? p.headline,
         href: meta?.nedHref ?? '/models/ned-kelly',
       },
       {
         model: 'hargrave',
-        modelLabel: 'Hargrave 333M',
+        modelLabel: 'Hargrave',
         trackLabel: meta?.hargraveTrack ?? 'Hargrave Blueprint',
         role: meta?.hargraveRole ?? p.headline,
         href: meta?.hargraveHref ?? '/models/hargrave',
@@ -199,7 +199,7 @@ function fromHargraveProfile(
     modelContributions: [
       {
         model: 'hargrave',
-        modelLabel: 'Hargrave 333M',
+        modelLabel: 'Hargrave',
         trackLabel,
         role,
         href: `/models/hargrave${anchor}`,

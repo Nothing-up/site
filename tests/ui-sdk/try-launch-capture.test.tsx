@@ -41,7 +41,7 @@ describe('LaunchCaptureBar & Home launch hero', () => {
     );
   });
 
-  it('surfaces the Ned Kelly 100M hero CTA links above the fold and opens the Full-Theatre Chat Terminal', () => {
+  it('surfaces the Ned Kelly hero CTA links above the fold and opens the Full-Theatre Chat Terminal', () => {
     const received: CustomEventInit[] = [];
     const onChat = (e: Event) => {
       received.push({ detail: (e as CustomEvent).detail });
@@ -49,9 +49,10 @@ describe('LaunchCaptureBar & Home launch hero', () => {
     window.addEventListener('thorp:chat', onChat);
     try {
       render(<Home />);
-      const tryLink = screen.getByRole('link', { name: /Try Ned Kelly Live/i });
+      const tryLink = screen.getByRole('link', { name: /Try Ned Kelly in Your Browser/i });
       expect(tryLink.getAttribute('href')).toBe('/try');
-      expect(screen.getByRole('link', { name: /9–0 Fight Card & Receipts/i }).getAttribute('href')).toBe('/models/ned-kelly/leaderboard');
+      expect(screen.getByRole('link', { name: /Open the Factory/i }).getAttribute('href')).toBe('/factory');
+      expect(screen.getByRole('link', { name: /See the 9–0 Receipts/i }).getAttribute('href')).toBe('/models/ned-kelly/leaderboard');
 
       fireEvent.click(tryLink);
       expect(received).toHaveLength(1);

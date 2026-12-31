@@ -6,7 +6,7 @@ import {
 } from '@/lib/providers';
 import { modelOfConnection, type Model } from '@/lib/chatConsoleModel';
 
-export const FLAGSHIP_MODEL_NAME = 'Ned Kelly 100M';
+export const FLAGSHIP_MODEL_NAME = 'Ned Kelly';
 export const FLAGSHIP_BUNDLE_URL = '/models/100m/';
 
 export type FlagshipConnectionPhase = 'loading' | 'local' | 'browser' | 'error' | 'offline';
@@ -50,7 +50,7 @@ export function useFlagshipConnection(open: boolean) {
     return () => { alive = false; };
   }, [conn, open]);
 
-  // Load Ned Kelly 100M model card (public edition reads /models/100m/entry.json; private reads /api/chat/models).
+  // Load Ned Kelly model card (public edition reads /models/100m/entry.json; private reads /api/chat/models).
   useEffect(() => {
     if (!open || models) return;
     let alive = true;

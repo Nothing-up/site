@@ -67,8 +67,8 @@ describe('NedKellyCheckpoints ("Checkpoints Visual Journey")', () => {
   it('switches trajectory chart lenses and compares any two checkpoints', async () => {
     render(<NedKellyCheckpoints />);
 
-    fireEvent.click(screen.getByRole('tab', { name: /Coding & Math Surge/i }));
-    expect(screen.getByText(/Executable Python, JS, and reasoning trajectory through Operation 7–0/i)).toBeTruthy();
+    fireEvent.click(screen.getByRole('tab', { name: /Coding & Maths Surge/i }));
+    expect(screen.getByText(/Executable Python, JS, and reasoning trajectory through the shipped v20 blend/i)).toBeTruthy();
 
     fireEvent.click(screen.getByRole('tab', { name: /Long-Context 4K \/ 8K/i }));
     expect(screen.getByText(/Multi-key needle \+ variable-tracking recall/i)).toBeTruthy();

@@ -103,13 +103,17 @@ import '@/styles/purpose.css';
         exercising where necessary, and disclosing the power to halt, withdraw or disable any model the
         Company releases, and by declining any arrangement that would remove that power.
       </p>
-      <p>
-        <strong>In practice (Board Policy 3):</strong> Nothing Up explicitly prohibits silent remote backdoors or
-        unilateral kill-keys in any open-weights release. Any recall requires a 2-of-3 multi-director cryptographic
-        quorum backed by a recorded Board Resolution and appears permanently in the Public Recall Log — halting
-        hosted and OpenShell-sandboxed gateways (Tier 1) and issuing signed public Passport Revocation Notices plus
-        licensing enforcement for independent self-hosted weights (Tier 2).
-      </p>
+      <details class="charter-note" style="margin: 12px 0 24px; padding: 10px 14px; border: 1px solid rgba(90, 74, 48, 0.25); font-size: 0.92em;">
+        <summary style="cursor: pointer; font-weight: 600;">Operational note — how recall works in practice (Board Policy 3)</summary>
+        <p style="margin: 8px 0 0;">
+          Nothing Up prohibits silent remote backdoors or unilateral kill-keys in any open-weights release. Any recall
+          requires a 2-of-3 multi-director cryptographic quorum backed by a recorded Board Resolution and appears
+          permanently in the Public Recall Log. Because Apache-2.0 open weights are irrevocable once published, recall
+          enforcement operates at two tiers: halting hosted and OpenShell-sandboxed gateways (Tier 1), and issuing
+          signed public Passport Revocation Notices — with licensing remedies applying strictly to non-Apache or
+          CC BY-NC releases, not Apache-2.0 weights (Tier 2).
+        </p>
+      </details>
 
       <h3>Four: Of steel</h3>
       <p>
@@ -152,5 +156,9 @@ import '@/styles/purpose.css';
       </p>
     </ReadingPane>
     </div>
+
+    <p style="margin: 18px 0 0; font-size: var(--fs-sm); color: var(--muted); text-align: center;">
+      See the Charter in practice: inspect our <a href="/models">open models</a> or run <a href="/factory">The Factory</a> locally for $0.
+    </p>
   </main>
 </Layout>

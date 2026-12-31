@@ -38,39 +38,40 @@ const COUNTRIES_MENU: MenuItem[] = [
   { label: 'Open source', href: '/open-source', note: 'independent, cross-border open-source collectives' },
   { label: 'Compute market', href: '/market', note: 'language-model market, chips and models', group: 'Market & compute' },
   { label: 'Compute partners', href: '/partners/compute', note: 'Australian sovereign data centres & Cohort 1 GPU pool' },
-  { label: 'Partner Portal', href: '/partner', note: 'live GPU utilisation, credits, governance & team access' },
+  { label: 'Partner Portal', href: '/partner', note: 'live GPU utilisation, active workloads, and verified GPU-hours' },
   { label: 'Museum', href: '/library/museum', note: 'UNESCO Memory of the World exhibits & lenders', group: 'Archive', icon: '/places/sleeper-service.svg' },
 ];
 
 const FACTORY_MENU: MenuItem[] = [
-  { label: 'From scratch', href: '/factory/scratch', note: 'sovereign pretrain; screen hulls and mixes first', group: 'The Factory' },
-  { label: 'Fine-tune', href: '/factory/finetune', note: 'Nothing Up bases + open Hugging Face models' },
-  { label: 'Pipelines', href: '/factory/pipelines', note: 'licence-audited data & shard builder' },
-  { label: 'Run locally', href: '/factory/local', note: 'Mac (MLX), Windows (CUDA), and nothingup-tui ($0)' },
+  { label: 'From scratch', href: '/factory/scratch', note: 'train a new model; run a cheap trial first', group: 'The Factory' },
+  { label: 'Fine-tune', href: '/factory/finetune', note: 'adapt Ned Kelly or an open model to your tasks' },
+  { label: 'Pipelines', href: '/factory/pipelines', note: 'licence-checked data recipes and preparation' },
+  { label: 'Deploy', href: '/factory/inference', note: 'serve trained models safely and cheaply' },
+  { label: 'Run locally', href: '/factory/local', note: 'Mac, Windows, and terminal app ($0)' },
 ];
 
 const OUR_MODELS_MENU: MenuItem[] = [
-  { label: 'All Models', href: '/models', note: 'Ned Kelly 100M & Hargrave 333M family', group: 'Models' },
-  { label: 'Ned Kelly 100M', href: '/models/ned-kelly', note: 'shipped 64.8 MB browser MCP tool caller', group: 'Ned Kelly 100M' },
-  { label: 'Leaderboard', href: '/models/ned-kelly/leaderboard', note: '9–0 Queensberry MCP record & Sub-400M matrix' },
-  { label: 'Checkpoints', href: '/models/ned-kelly/checkpoints', note: 'visual journey across 16 Charter v12–v20 checkpoints' },
-  { label: 'Testing', href: '/models/ned-kelly/testing', note: '42 tests against LFM2.5-350M' },
-  { label: 'Corpus Ledger', href: '/models/ned-kelly/ledger', note: '123 audited datasets, licences & SHA-256 receipts' },
-  { label: 'Hargrave 333M', href: '/models/hargrave', note: 'in bake-off (Round 1 live) · 4-model family · OLMo-3 distillation', group: 'Hargrave 333M' },
+  { label: 'All Models', href: '/models', note: 'Ned Kelly and Hargrave', group: 'Models' },
+  { label: 'Ned Kelly', href: '/models/ned-kelly', note: 'shipped 64.8 MB browser tool-caller', group: 'Ned Kelly' },
+  { label: 'Leaderboard', href: '/models/ned-kelly/leaderboard', note: '9–0 head-to-head tool-use record & standings' },
+  { label: 'Checkpoints', href: '/models/ned-kelly/checkpoints', note: 'saved stages across Ned Kelly’s training run' },
+  { label: 'Testing', href: '/models/ned-kelly/testing', note: '42 tests against Liquid LFM2.5-350M' },
+  { label: 'Corpus Ledger', href: '/models/ned-kelly/ledger', note: '123 audited datasets, licences & receipts' },
+  { label: 'Hargrave', href: '/models/hargrave', note: 'next-generation local model in public trials', group: 'Hargrave' },
   { label: 'Sub-1B Leaderboard', href: '/models/hargrave?tab=leaderboard#sub-1b', note: 'live Sub-1B & Sub-400M benchmark cohorts' },
   { label: 'Eval Directory', href: '/leaderboard/evals', note: `methodology, papers & code for all ${EVAL_SUITES.length} eval suites` },
 ];
 
 const GIANTS_MENU: MenuItem[] = [
   { label: 'All 14 Giants', href: '/giants', note: 'cross-model directory, filters & sorting', group: 'Shoulders of Giants' },
-  { label: 'Hargrave 333M (14)', href: '/giants?model=hargrave', note: 'all fourteen researchers powering Hargrave 333M' },
-  { label: 'Ned Kelly 100M (7)', href: '/giants?model=ned-kelly', note: 'seven pillars across Charter v12–v20 & engine' },
-  { label: 'Keller Jordan · Muon', href: '/giants?giant=keller-jordan', note: 'adamw+muon & modded-nanogpt', group: 'Featured Giants' },
-  { label: 'Zhenda Xie · DeepSeek mHC', href: '/giants?giant=zhenda-xie', note: 'Birkhoff 4-stream Arm 2 leader' },
-  { label: 'Yu Zhang · FLA, KDA & AttnRes', href: '/giants?giant=yu-zhang', note: 'fla-core, Kimi Linear & Block AttnRes' },
-  { label: 'Owain Evans · Subliminal Learning', href: '/giants?giant=owain-evans', note: 'Channel A & B character study' },
-  { label: 'Chris Olah · Circuits', href: '/giants?giant=chris-olah', note: '31-species mechanistic head census' },
-  { label: 'Adji Bousso Dieng · Vendi Score', href: '/giants?giant=adji-bousso-dieng', note: 'Round 7 diversity & anti-collapse' },
+  { label: 'Hargrave (14)', href: '/giants?model=hargrave', note: 'all fourteen researchers behind Hargrave' },
+  { label: 'Ned Kelly (7)', href: '/giants?model=ned-kelly', note: 'seven pillars behind Ned Kelly & the engine' },
+  { label: 'Keller Jordan · Muon', href: '/giants?giant=keller-jordan', note: 'optimiser research & modded-nanogpt', group: 'Featured Giants' },
+  { label: 'Zhenda Xie · DeepSeek mHC', href: '/giants?giant=zhenda-xie', note: 'multi-stream residual routing in Hargrave' },
+  { label: 'Yu Zhang · FLA, KDA & AttnRes', href: '/giants?giant=yu-zhang', note: 'fast linear attention & residual blocks' },
+  { label: 'Owain Evans · Subliminal Learning', href: '/giants?giant=owain-evans', note: 'character and hidden-trait studies' },
+  { label: 'Chris Olah · Circuits', href: '/giants?giant=chris-olah', note: '31-species attention-head census' },
+  { label: 'Adji Bousso Dieng · Vendi Score', href: '/giants?giant=adji-bousso-dieng', note: 'output diversity & anti-collapse checks' },
   { label: '32 Open-Source Credits', href: '/giants?view=credits', note: 'papers, kernels, benchmarks & runtime tools', group: 'Credits & Ledger' },
   { label: '123-Source Corpus Ledger', href: '/models/ned-kelly/ledger', note: 'Ned Kelly dataset & licence provenance ledger' },
 ];
@@ -78,8 +79,8 @@ const GIANTS_MENU: MenuItem[] = [
 const PRESS_MENU: MenuItem[] = [
   { label: 'The press pack', href: '/press', note: 'embargo details, at-a-glance facts, and markdown download', group: 'Press' },
   { label: 'Charter, Safety & Governance', href: '/press/charter', note: 'five articles, recall quorum, programs & contact' },
-  { label: 'Ned Kelly 100M', href: '/press/models', note: '64.8 MB offline flagship, specs, safety & weaknesses' },
-  { label: 'The Factory (100M–7B)', href: '/press/factory', note: 'Apache-2.0 toolkit across Web, Desktop & SSH' },
+  { label: 'Ned Kelly', href: '/press/models', note: 'shipped browser model, specs, safety & weaknesses' },
+  { label: 'The Factory', href: '/press/factory', note: 'Apache-2.0 workshop across Web, Desktop & SSH' },
   { label: 'Media Kit, Quotes & FAQ', href: '/press/media', note: 'editorial artwork, quotes, sceptic’s FAQ & receipts' },
 ];
 
@@ -399,12 +400,12 @@ function trailFor(path: string): Crumb[] {
     return out;
   }
 
-  // Top-level Models (/models): Ned Kelly 100M, Hargrave 333M, and their consolidated leaderboards.
+  // Top-level Models (/models): Ned Kelly, Hargrave, and their consolidated leaderboards.
   if (a === 'models') {
     out.push(HOME, OUR_MODELS);
     if (!b) return out;
     if (b === 'ned-kelly') {
-      add('Ned Kelly 100M', '/models/ned-kelly');
+      add('Ned Kelly', '/models/ned-kelly');
       if (c === 'leaderboard') add('Leaderboard', '/models/ned-kelly/leaderboard');
       else if (c === 'checkpoints') add('Checkpoints', '/models/ned-kelly/checkpoints');
       else if (c === 'bake-off') add('Spec & Bake-Off', '/models/ned-kelly#bake-off');
@@ -413,7 +414,7 @@ function trailFor(path: string): Crumb[] {
       else if (c === 'giants') add('Shoulders of giants', '/giants?model=ned-kelly');
       else if (c === 'field-manual') add('The long read', '/models/ned-kelly/field-manual');
     } else if (b === 'hargrave' || b === '400m') {
-      add('Hargrave 333M', '/models/hargrave');
+      add('Hargrave', '/models/hargrave');
     } else {
       tail(1, '/models');
     }
@@ -439,7 +440,7 @@ function trailFor(path: string): Crumb[] {
       out.pop();
       out.push(OUR_MODELS);
       if (c === 'ned-kelly') {
-        add('Ned Kelly 100M', '/models/ned-kelly');
+        add('Ned Kelly', '/models/ned-kelly');
         if (d === 'leaderboard') add('Leaderboard', '/models/ned-kelly/leaderboard');
         else if (d === 'checkpoints') add('Checkpoints', '/models/ned-kelly/checkpoints');
         else if (d === 'bake-off') add('Spec & Bake-Off', '/models/ned-kelly#bake-off');
@@ -448,7 +449,7 @@ function trailFor(path: string): Crumb[] {
         else if (d === 'giants') add('Shoulders of giants', '/giants?model=ned-kelly');
         else if (d === 'field-manual') add('The long read', '/models/ned-kelly/field-manual');
       } else if (c === 'hargrave' || c === '400m') {
-        add('Hargrave 333M', '/models/hargrave');
+        add('Hargrave', '/models/hargrave');
       }
     } else {
       add('Train from scratch', '/factory/scratch');
@@ -742,7 +743,7 @@ function trailFor(path: string): Crumb[] {
   if (a === 'voyage') {
     out.push(HOME, OUR_MODELS);
     add('Leaderboard', '/models/ned-kelly/leaderboard');
-    add('Voyage', '/voyage');
+    add('Run log', '/voyage');
     return out;
   }
 
@@ -793,7 +794,7 @@ function trailFor(path: string): Crumb[] {
 
   if (a === 'leaderboard') {
     out.push(HOME, OUR_MODELS);
-    add('Ned Kelly 100M', '/models/ned-kelly');
+    add('Ned Kelly', '/models/ned-kelly');
     add('Leaderboard', '/models/ned-kelly/leaderboard');
     if (!b) return out;
     if (BAND[b]) {
@@ -868,13 +869,13 @@ function trailFor(path: string): Crumb[] {
 
   if (a === 'try') {
     out.push(HOME);
-    add('Try Ned Kelly 100M', '/try');
+    add('Try Ned Kelly', '/try');
     return out;
   }
 
   if (a === 'chat') {
     out.push(HOME);
-    add('Try Ned Kelly 100M', '/try');
+    add('Try Ned Kelly', '/try');
     return out;
   }
 
@@ -889,7 +890,7 @@ function trailFor(path: string): Crumb[] {
     if (b === 'desk') add('The press desk', '/press/desk');
     else if (b === 'insights') add('Press insights', '/press/insights');
     else if (b === 'charter') add('Charter, Safety & Governance', '/press/charter');
-    else if (b === 'models') add('Ned Kelly 100M', '/press/models');
+    else if (b === 'models') add('Ned Kelly', '/press/models');
     else if (b === 'factory') add('The Factory', '/press/factory');
     else if (b === 'media') add('Media Kit, Quotes & FAQ', '/press/media');
     else if (b === 'risk-australia') add('Sovereign Australia', '/press/risk-australia');

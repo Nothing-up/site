@@ -268,7 +268,7 @@ function LibraryRoom({ wingKey, roomKey, wingName, roomName, roomAbout, onRetry 
   const page = Math.floor(offset / PAGE) + 1;
 
   const byFacets = useMemo(() => (facets ? facets.by : []).map((x) => (
-    x.value === 'model' && hasTraces ? { ...x, label: 'Thorp traces (code-captured)' } : x
+    x.value === 'model' && hasTraces ? { ...x, label: 'Code-captured traces' } : x
   )), [facets, hasTraces]);
   const licenceFacets = (facets?.licence ?? []).filter((x) => x.documents > 0 || f.licence.includes(x.value));
   const landFacets = (facets?.land ?? []).filter((x) => x.documents > 0 || f.land.includes(x.value));
@@ -535,7 +535,7 @@ function LibraryRoom({ wingKey, roomKey, wingName, roomName, roomAbout, onRetry 
                     <a href={`/library/sources/${s.key}`}>{s.name}</a>
                     {s.publisher ? <span className="lp-sub"> · {s.publisher}</span> : null}
                     <span className="lr-n">{num(s.documents)}</span>
-                    {s.by !== 'people' ? <span className={`lr-by lr-by-${s.by}`}>{s.by === 'model' ? (s.key === 'reasoning-traces' ? 'Thorp traces' : 'model-written') : 'our own'}</span> : null}
+                    {s.by !== 'people' ? <span className={`lr-by lr-by-${s.by}`}>{s.by === 'model' ? (s.key === 'reasoning-traces' ? 'Code-captured traces' : 'model-written') : 'our own'}</span> : null}
                   </li>
                 ))}
               </ul>

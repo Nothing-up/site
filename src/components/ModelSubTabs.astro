@@ -1,55 +1,66 @@
 ---
-// Ned Kelly 100M's 4 sub-tabs: Spec & Bake-Off, Leaderboard, Checkpoints visual journey, and Testing & methodology.
-// (Shoulders of Giants moved to /giants; the 123-source Dataset & Licence Provenance Ledger lives at /models/ned-kelly/ledger.)
+// Ned Kelly's 5 sub-tabs: Spec & Bake-Off, Leaderboard, Checkpoints, Testing, and Corpus Ledger.
+// (Shoulders of Giants moved to /giants.)
+type TabId = 'spec' | 'leaderboard' | 'checkpoints' | 'testing' | 'ledger';
+
 interface Props {
-  current?: 'spec' | 'leaderboard' | 'checkpoints' | 'testing';
+  current?: TabId;
+  active?: TabId;
 }
 
-const { current } = Astro.props;
+const { current, active } = Astro.props;
+const activeTab = current ?? active;
 
-const tabs = [
+const tabs: Array<{ id: TabId; label: string; href: string; meta: string }> = [
   {
-    id: 'spec' as const,
+    id: 'spec',
     label: 'Spec & Bake-Off',
     href: '/models/ned-kelly',
     meta: 'The finished model',
   },
   {
-    id: 'leaderboard' as const,
+    id: 'leaderboard',
     label: 'Leaderboard',
     href: '/models/ned-kelly/leaderboard',
-    meta: '9–0 · Sub-400M',
+    meta: '9–0 · Standings',
   },
   {
-    id: 'checkpoints' as const,
+    id: 'checkpoints',
     label: 'Checkpoints',
     href: '/models/ned-kelly/checkpoints',
-    meta: 'Visual journey · HF branches',
+    meta: 'Training journey',
   },
   {
-    id: 'testing' as const,
+    id: 'testing',
     label: 'Testing',
     href: '/models/ned-kelly/testing',
     meta: 'How we test',
   },
+  {
+    id: 'ledger',
+    label: 'Corpus Ledger',
+    href: '/models/ned-kelly/ledger',
+    meta: '123 audited sources',
+  },
 ];
 ---
 
-<nav class="exp-subtabs" aria-label="Ned Kelly 100M sections">
-  <span class="exp-subtabs-kicker">Ned Kelly 100M</span>
+<nav class="exp-subtabs" aria-label="Ned Kelly sections">
+  <span class="exp-subtabs-kicker">Ned Kelly</span>
   <div class="exp-subtabs-list">
     {
       tabs.map((tab) => (
         <a
           href={tab.href}
-          aria-current={tab.id === current ? 'page' : undefined}
-          class:list={['exp-subtab', { active: tab.id === current }]}
+          aria-current={tab.id === activeTab ? 'page' : undefined}
+          class:list={['exp-subtab', { active: tab.id === activeTab }]}
         >
           <span class="exp-subtab-label">{tab.label}</span>
           <span class="exp-subtab-meta">{tab.meta}</span>
         </a>
       ))
     }
+    <a href="/try" class="exp-subtab-try">Try in Browser →</a>
   </div>
 </nav>
 
@@ -117,5 +128,22 @@ const tabs = [
     color: var(--sand-dim);
     border-color: color-mix(in srgb, var(--brass) 18%, transparent);
     background: transparent;
+  }
+  .exp-subtab-try {
+    margin-left: 4px;
+    padding: 5px 12px;
+    text-decoration: none;
+    font-family: var(--mono);
+    font-size: var(--fs-2xs);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--wood-black);
+    background: var(--brass);
+    border: 1px solid var(--brass);
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .exp-subtab-try:hover {
+    background: var(--brass-hi);
+    border-color: var(--brass-hi);
   }
 </style>

@@ -10,8 +10,10 @@ import { CHIP_PATHS } from '../../../lib/chipResearch';
 export function getStaticPaths() {
   return [...DISCOVERY_PATHS, ...FIELD_MAP_PATHS, ...CHIP_PATHS].map((path) => ({ params: { path } }));
 }
+const path = (Astro.params.path as string) || '';
+const label = path ? path.split('/').filter(Boolean).slice(-1)[0].replace(/-/g, ' ') : 'Discoveries';
 ---
-<Layout carved>
+<Layout carved title={`${label.charAt(0).toUpperCase()}${label.slice(1)} — Discoveries — The Library — Nothing Up`}>
   <main id="main-content"><Discoveries client:load /></main>
   <Reader />
 </Layout>

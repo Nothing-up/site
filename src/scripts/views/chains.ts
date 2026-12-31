@@ -63,7 +63,7 @@ export interface ChainGrade {
 }
 
 export const gradeNote = (g: ChainGrade | null | undefined, nameOf: (k: string) => string, full?: boolean): string => {
-  if (!g) return `<span class="${pillCls('')}" title="no grading written yet (the chain grades, s4.outside_readings)">not graded yet</span>`;
+  if (!g) return `<span class="${pillCls('')}" title="no grading written yet">not graded yet</span>`;
   if (g.graded) return `<span class="${pillCls('good')}" title="harder at every rung: no model passes a rung it fails below, fewer pass each rung, and every rung is reached">graded</span>`;
   const bits: string[] = [];
   if (g.inversions.length) bits.push(`${g.inversions.length} inversion${g.inversions.length > 1 ? 's' : ''}`);

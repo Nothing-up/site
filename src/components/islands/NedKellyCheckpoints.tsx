@@ -1,4 +1,4 @@
-// Interactive "Checkpoints Visual Journey" for Ned Kelly 100M (/models/ned-kelly/checkpoints).
+// Interactive "Checkpoints" training journey for Ned Kelly (/models/ned-kelly/checkpoints).
 // Shows how every architectural choice, bug fix, and content-mix shift moved scores across all Charter v12–v20
 // milestones, with Hugging Face Git branch resume snippets (embargoed until 12 Jan 2027) and a checkpoint diff tool.
 
@@ -95,7 +95,7 @@ const ALL_METRICS: MetricMeta[] = [
   { key: 'mbpp_plus', label: 'MBPP+', source: 'bench', format: 'pct', better: 'high' },
   { key: 'multipl_e_js', label: 'MultiPL-E JS', source: 'bench', format: 'pct', better: 'high' },
   { key: 'cruxeval_o', label: 'CRUXEval-O', source: 'bench', format: 'pct', better: 'high' },
-  { key: 'gsm8k', label: 'GSM8K Math', source: 'bench', format: 'pct', better: 'high' },
+  { key: 'gsm8k', label: 'GSM8K Maths', source: 'bench', format: 'pct', better: 'high' },
   { key: 'arc_easy', label: 'ARC-Easy', source: 'bench', format: 'pct', better: 'high' },
   { key: 'arc_challenge', label: 'ARC-Challenge', source: 'bench', format: 'pct', better: 'high' },
   { key: 'bbh', label: 'BIG-Bench Hard (BBH)', source: 'bench', format: 'pct', better: 'high' },
@@ -165,7 +165,7 @@ function fmtDelta(a: number | null, b: number | null, meta: MetricMeta): { text:
 
 function statusMeta(status: CheckpointRecord['status'], charterVersion: number): { label: string; cls: string } {
   if (status === 'published') return { label: 'Live on HF', cls: 'is-sailing' };
-  if (status === 'sailing') return { label: 'Sailing now', cls: 'is-sailing' };
+  if (status === 'sailing') return { label: 'Running now', cls: 'is-sailing' };
   if (status === 'queued') return { label: `Queued · v${charterVersion}`, cls: 'is-queued' };
   return { label: 'Saved · Embargo 12 Jan', cls: '' };
 }
@@ -199,7 +199,7 @@ const LENS_CONFIG: Record<
   tools: {
     label: 'Tool Calling & Schema',
     title: 'Tool calling, MCP routing, and JSON Schema conformance across all 16 checkpoints',
-    note: 'Higher is better · Through Operation 7–0 (main), JSONSchemaBench climbed to 66.7%, LiveMCPBench hit 36.8%, and When2Call finished at 48.3% on full n=3,652 (down from 60.0% sample peak)',
+    note: 'Higher is better · On the shipped v20 blend (main), JSONSchemaBench climbed to 66.7%, LiveMCPBench hit 36.8%, and When2Call finished at 48.3% on full n=3,652 (down from its 63.0% peak at Stop #7, 51.6B tokens).',
     yMin: 0,
     yMax: 0.72,
     yFormat: (v) => `${Math.round(v * 100)}%`,
@@ -213,7 +213,7 @@ const LENS_CONFIG: Record<
   long_context: {
     label: 'Long-Context 4K / 8K',
     title: 'Multi-key needle + variable-tracking recall across 2K, 4K, and 8K context extensions',
-    note: 'Higher is better · RULER 4K reached 73.3% and RULER 8K recovered to 80.0% in Operation 7–0 after peaking at 90.0% in Stage 4b (65.0B FP16-emb QAT)',
+    note: 'Higher is better · RULER 4K reached 73.3% and RULER 8K recovered to 80.0% in the shipped v20 blend after peaking at 90.0% in Stage 4b (65.0B FP16-emb QAT).',
     yMin: 0,
     yMax: 1.05,
     yFormat: (v) => `${Math.round(v * 100)}%`,
@@ -224,9 +224,9 @@ const LENS_CONFIG: Record<
     ],
   },
   coding_math: {
-    label: 'Coding & Math Surge',
-    title: 'Executable Python, JS, and reasoning trajectory through Operation 7–0',
-    note: 'Higher is better · MBPP+ reached 22.0% and ARC-Challenge 31.0% in Operation 7–0 (main), while HumanEval+ peaked at 15.0% in Stage 4a and GSM8K at 15.0% in Stage 7',
+    label: 'Coding & Maths Surge',
+    title: 'Executable Python, JS, and reasoning trajectory through the shipped v20 blend',
+    note: 'Higher is better · MBPP+ reached 22.0% and ARC-Challenge 31.0% on shipped v20 (main), while HumanEval+ peaked at 15.0% in Stage 4a and GSM8K at 15.0% in Stage 7.',
     yMin: 0,
     yMax: 0.42,
     yFormat: (v) => `${Math.round(v * 100)}%`,
@@ -239,8 +239,8 @@ const LENS_CONFIG: Record<
   },
   reasoning_safety: {
     label: 'Reasoning, Grammar & Safety',
-    title: 'Grammar, science QA, and AA safety progression across all 16 checkpoints through Operation 7–0',
-    note: 'Higher is better · Through Operation 7–0 (main), FORTRESS stands at 51.7% (vs 59.9% v12 peak), Iris Safety at 45.3%, ARC-Easy at 46.0%, and BLiMP at 77.7%',
+    title: 'Grammar, science QA, and AA safety progression across all 16 checkpoints',
+    note: 'Higher is better · On the shipped v20 blend (main), FORTRESS stands at 51.7% (vs 59.9% v12 peak), Iris Safety at 45.3%, ARC-Easy at 46.0%, and BLiMP at 77.7%.',
     yMin: 0,
     yMax: 0.88,
     yFormat: (v) => `${Math.round(v * 100)}%`,
@@ -254,7 +254,7 @@ const LENS_CONFIG: Record<
   pretrain_bpb: {
     label: '988-Exam Error (BPB ↓)',
     title: 'Held-out 988-document compression from 10.0B Stage 1 through Stage 7 RLVR v6',
-    note: 'Lower is better · text BPB fell 0.8913 → 0.8486 (Stage 4a BF16) with a clean +0.016 INT4 QAT step at 65.0B. Stop #16 (Op 7–0 Soup) was audited on the 42-benchmark external board and omits 988-exam BPB.',
+    note: 'Lower is better · text BPB fell 0.8913 → 0.8486 (Stage 4a BF16) with a clean +0.016 INT4 QAT step at 65.0B. Stop #16 (shipped v20 blend) was audited on the 42-benchmark external board and omits 988-exam BPB.',
     yMin: 0,
     yMax: 1.0,
     yFormat: (v) => v.toFixed(2),
@@ -459,8 +459,8 @@ function NedKellyCheckpointsInner() {
   const [copied, setCopied] = useState(false);
   const [showAllMetrics, setShowAllMetrics] = useState(false);
 
-  // Compare any two checkpoints (defaults to Stage 4b 65B QAT Base vs latest scored milestone)
-  const [compareFromId, setCompareFromId] = useState<string>('stage4-65b-qat');
+  // Compare any two checkpoints (defaults to Stage 4a 63.8B BF16 branch base vs shipped v20 blend)
+  const [compareFromId, setCompareFromId] = useState<string>('stage4a-64b-bf16');
   const [compareToId, setCompareToId] = useState<string>(latestScoredId);
 
   useEffect(() => {
@@ -618,21 +618,18 @@ nothingup charter publish-checkpoint \\
       {/* HERO */}
       <header className="nkc-hero">
         <div className="nkc-eyebrow">
-          <span>Ned Kelly 100M · Checkpoints Visual Journey</span>
+          <span>Ned Kelly · Checkpoints</span>
           <span>·</span>
-          <span>Charter v{STATIC_DATA.version} (Operation Beat Sub-400M)</span>
+          <span>Charter v{STATIC_DATA.version}</span>
           <span>·</span>
           <span>{STATIC_DATA.hf_repo}</span>
         </div>
-        <h1 className="nkc-h1">Resume from any point in Ned Kelly’s voyage</h1>
+        <h1 className="nkc-h1">Resume from any point in Ned Kelly’s training journey</h1>
         <p className="nkc-lede">
-          Most labs publish only the final post-trained weights. We are publishing every major clean checkpoint as its
-          own Git branch on Hugging Face (OLMo &amp; Pythia style)—from the 10.0B <code>doc_mask</code> Stage 1 fork
-          through 40.0B Stage 1 Final, 41.1B / 51.6B / 56.8B Stage 3 4K mid-training, 63.8B Stage 4a BF16 8K cooldown,
-          65.0B Stage 4b FP16-emb INT4-g64 QAT base, Charter v12 post-training (<code>stage7-rlvr-v6</code>, 65.23B),
-          and shipped <code>main</code> (<strong>Charter v20 Operation 7–0 WiSE-FT Champion Soup</strong>, 65.1B because
-          Charter v13–v20 branched from Stage 4a at 63.81B)—scored across the full 42-benchmark external board so you
-          can inspect every architectural and content decision and resume from any stage.
+          Most labs publish only the finished weights. We archive all 16 major milestones — each as its own Hugging Face
+          branch, scored across the same 42 external tests — so you can inspect every turn or start your own run from any
+          stop along the way. Stop #16 (<code>main</code>, the shipped v20 blend at 65.1B) branched cleanly from Stop #10
+          (63.8B BF16) rather than Stop #15.
         </p>
 
         <div className="nkc-embargo" role="note" aria-label="Press embargo notice">
@@ -659,8 +656,8 @@ nothingup charter publish-checkpoint \\
             </div>
             <div className="nkc-kpi-lbl">Milestones Scored &amp; Receipted</div>
             <div className="nkc-kpi-sub">
-              {savedCount} saved (10.0B → {checkpoints.find((c) => c.id === latestScoredId)?.tokens_b ?? 65.0}B)
-              {sailingCount > 0 ? ` · ${sailingCount} sailing` : ''}
+              {savedCount} saved (10.0B → {checkpoints.find((c) => c.id === latestScoredId)?.tokens_b ?? 65.1}B)
+              {sailingCount > 0 ? ` · ${sailingCount} running` : ''}
               {queuedCount > 0 ? ` · ${queuedCount} queued (Stages 5–7)` : ''}
             </div>
           </div>
@@ -672,7 +669,7 @@ nothingup charter publish-checkpoint \\
           <div className="nkc-kpi">
             <div className="nkc-kpi-val">+86.7 pts 8K / 7.5×</div>
             <div className="nkc-kpi-lbl">Stage 3 + Stage 4 8K Impact</div>
-            <div className="nkc-kpi-sub">40B → 65B: RULER 8K 3.3%→90.0%, When2Call 60.0% (#1), HumanEval+ 2%→15%, Iris Safety 46.7%</div>
+            <div className="nkc-kpi-sub">40B → 65B: RULER 8K 3.3%→90.0%, When2Call peaked at 63.0% (Stop #7), HumanEval+ 2%→15%</div>
           </div>
           <div className="nkc-kpi">
             <div className="nkc-kpi-val">Apache-2.0</div>
@@ -686,11 +683,11 @@ nothingup charter publish-checkpoint \\
       <section className="nkc-section" aria-labelledby="nkc-traj-heading">
         <div className="nkc-sec-head">
           <span className="nkc-kicker">01 · Visual Impact Curve</span>
-          <h2 id="nkc-traj-heading">How architectural &amp; content choices moved scores across the voyage</h2>
+          <h2 id="nkc-traj-heading">How design and data choices moved scores across training</h2>
           <p>
-            Switch lenses to see where architecture hygiene (<code>doc_mask</code> + EMA) eliminated error early and
-            where the Stage 3 4K boosted content mix drove sharp jumps in tool calling, executable coding, arithmetic,
-            and safety. Click any point to inspect that checkpoint below.
+            Switch lenses to see where early hygiene (<code>doc_mask</code> + weight averaging) cut error and where the
+            Stage 3 4K data mix lifted tool calling, executable coding, maths, and safety. Click any point to inspect
+            that checkpoint below.
           </p>
         </div>
 
@@ -728,13 +725,13 @@ nothingup charter publish-checkpoint \\
             Walk all {checkpoints.length} Charter v{STATIC_DATA.version} stops — inspect what changed and how to resume
           </h2>
           <p>
-            Filter by voyage phase or click any stop along the spine. Gold tags mark <strong>architecture/recipe</strong>{' '}
-            changes; green tags mark <strong>content-mix</strong> shifts; terracotta tags mark empirical{' '}
-            <strong>turning points</strong>.
+            Filter by training phase or click any stop along the spine. Stop #16 (<code>main</code>) branched from Stop #10
+            (63.8B BF16), not Stop #15. Gold tags mark <strong>architecture/recipe</strong> changes; green tags mark{' '}
+            <strong>data-mix</strong> shifts; terracotta tags mark empirical <strong>turning points</strong>.
           </p>
         </div>
 
-        <div className="nkc-lens-bar" role="group" aria-label="Filter checkpoints by voyage phase">
+        <div className="nkc-lens-bar" role="group" aria-label="Filter checkpoints by training phase">
           {PHASE_FILTERS.map((phase) => (
             <button
               key={phase}
@@ -920,8 +917,9 @@ nothingup charter publish-checkpoint \\
                     aria-selected={resumeTab === 'export'}
                     className={`nkc-rtab ${resumeTab === 'export' ? 'active' : ''}`}
                     onClick={() => setResumeTab('export')}
+                    title="Maintainer-only publish command (dry-run by default)"
                   >
-                    Export CLI (Maintainers)
+                    Publish CLI (Maintainers only)
                   </button>
                 </div>
                 <button type="button" className="nkc-copy-btn" onClick={copyActiveSnippet}>
@@ -956,7 +954,7 @@ nothingup charter publish-checkpoint \\
           <h2 id="nkc-compare-heading">Compare any two checkpoints directly</h2>
           <p>
             Pick any earlier and later checkpoint to isolate the exact metric shift from context extension (Stage 1 40B
-            → Stage 4a 63.8B BF16) or 4-bit quantization-aware training (Stage 4a BF16 → Stage 4b 65.0B QAT).
+            → Stage 4a 63.8B BF16) or 4-bit quantisation-aware training (Stage 4a BF16 → Stage 4b 65.0B QAT).
           </p>
         </div>
 
@@ -966,11 +964,11 @@ nothingup charter publish-checkpoint \\
               type="button"
               className="nkc-preset-btn"
               onClick={() => {
-                setCompareFromId('stage4-65b-qat');
+                setCompareFromId('stage4a-64b-bf16');
                 setCompareToId('op70-champion-soup');
               }}
             >
-              65.0B QAT Base → Operation 7–0 Flagship
+              63.8B Branch Base → Shipped v20 Blend
             </button>
             <button
               type="button"
@@ -980,7 +978,7 @@ nothingup charter publish-checkpoint \\
                 setCompareToId('op70-champion-soup');
               }}
             >
-              Charter v12 RLVR → Operation 7–0 Flagship
+              Charter v12 RLVR → Shipped v20 Blend
             </button>
             <button
               type="button"

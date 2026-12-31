@@ -43,15 +43,15 @@ const PLAN_STEPS = [
     step: '01 · Supply',
     title: 'Harvest idle AU GPUs',
     metric: '0 SLA impact',
-    summary: 'Australian-owned data centres route off-peak and solar-surplus racks via Slurm Mode A/B or SSH with Model Passport attribution.',
+    summary: 'Australian-owned data centres route off-peak and solar-surplus GPUs with automatic 90-second handover and Model Passport attribution.',
     primary: { label: 'Onboard racks →', href: '/partners/compute' },
     secondary: { label: 'Partner Portal', href: '/partner' },
   },
   {
     step: '02 · Now',
-    title: 'Cohort 1: 70M to 1B',
+    title: 'Cohort 1: 100M–7B Factory',
     metric: 'A$100k · 0% equity',
-    summary: 'A$500/month in sovereign GPU credits for 10 AU university and startup teams building commercial-clean 70M–1B models.',
+    summary: 'A$500/month in sovereign GPU credits for 10 AU university and startup teams building commercially clean models from Ned Kelly and Hargrave up to 7B.',
     primary: { label: 'Universities & Cohort 1 →', href: '/universities' },
     secondary: { label: 'The Factory', href: '/factory' },
   },
@@ -59,7 +59,7 @@ const PLAN_STEPS = [
     step: '03 · Target',
     title: 'Build local 30B capacity',
     metric: '5+ AU 30B models',
-    summary: 'Open source is converging at 30B, where Australia has zero presence. Pool AU clusters + 1:1 NRF capital so 5+ AU companies ship world-class 30B models.',
+    summary: 'Open source is converging at 30B, where Australia has zero presence. Pool AU clusters + 1:1 National Reconstruction Fund (NRF) capital so 5+ AU companies ship competitive 30B models.',
     primary: { label: 'Join the 30B coalition →', href: '/partners/compute' },
     secondary: { label: 'Charter', href: '/purpose' },
   },
@@ -139,7 +139,10 @@ export default function AustraliaMarket({ onOpenAuModels }: { onOpenAuModels: ()
             <h2 id="mk-registry-title">Open Australian Data Centre Efficiency Registry</h2>
           </div>
           <div className="mk-reg-meta">
-            <span><b>{rows.length}</b> campuses · <b>{totalMw.toLocaleString('en-AU')} MW</b> · sovereign avg <b>{avgTfW.toFixed(2)} TF/W</b></span>
+            <span>
+              <b>{rows.length}</b> campuses · <b>{totalMw.toLocaleString('en-AU')} MW</b> · sovereign avg{' '}
+              <abbr title="TFLOP/s per watt — compute efficiency per unit of power"><b>{avgTfW.toFixed(2)} TF/W</b></abbr>
+            </span>
             <a
               className="mk-link-muted"
               href="https://github.com/Nothing-up/reach-data"
@@ -167,7 +170,7 @@ export default function AustraliaMarket({ onOpenAuModels }: { onOpenAuModels: ()
               className={btnCls(ownership === 'foreign' ? 'default' : 'outline', 'h-7 px-2.5')}
               onClick={() => setOwnership('foreign')}
             >
-              Foreign / CLOUD Act ({counts.foreign})
+              Foreign / <abbr title="US law allowing authorities to compel data from US-owned clouds regardless of server location">CLOUD Act</abbr> ({counts.foreign})
             </button>
             <button
               type="button"
@@ -213,8 +216,8 @@ export default function AustraliaMarket({ onOpenAuModels }: { onOpenAuModels: ()
                   <th>Campus</th>
                   <th>Ownership</th>
                   <th className="num">Capacity</th>
-                  <th>Cooling · PUE</th>
-                  <th className="num">Efficiency (TF/W)</th>
+                  <th>Cooling · <abbr title="Power Usage Effectiveness — total facility power divided by IT power (1.0 is ideal)">PUE</abbr></th>
+                  <th className="num">Efficiency (<abbr title="TFLOP/s per watt — compute output per unit of electricity">TF/W</abbr>)</th>
                 </tr>
               </thead>
               <tbody>

@@ -92,7 +92,7 @@ export async function detectOpponentTier(): Promise<{
   cachedTier = (async () => {
     const serverModel = await probeServerOpponent();
     if (serverModel) {
-      return { tier: 'server', label: `Ned Kelly 100M · ${serverModel} (server)`, serverModel };
+      return { tier: 'server', label: `Ned Kelly · ${serverModel} (server)`, serverModel };
     }
     return { tier: 'doctrine', label: 'World Doctrine' };
   })();

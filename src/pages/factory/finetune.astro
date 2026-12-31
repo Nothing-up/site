@@ -4,7 +4,11 @@ import Layout from '../../layouts/Layout.astro';
 import FactoryModes from '../../components/FactoryModes.astro';
 import { FineTuneStudio } from '@nothingup/factory-ui';
 ---
-<Layout carved title="Fine-Tune — The Factory — Nothing Up">
+<Layout
+  carved
+  title="Fine-Tune — The Factory — Nothing Up"
+  description="Start with Ned Kelly or an open model and teach it your own tasks, writing style, or documents."
+>
   <FactoryModes current="finetune" />
   <main id="main-content">
     <FineTuneStudio client:load />

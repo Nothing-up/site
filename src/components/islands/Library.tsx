@@ -313,7 +313,7 @@ function Books({ browse, digest, library, branchKey, langCode, go, digestGaveUp 
         // `lists/britannica-11.csv` and "Drafts 9" first). Justin's rule stands: the wings are the first tab.
         <a className="libwingslead bay pad" href="/library#lib-wings">
           <b>Start with the wings</b>
-          <span>the Library’s curated shelves: five wings and their rooms, and what each ship reads from them</span>
+          <span>the Library’s curated shelves: six wings and their rooms, and what each model reads from them</span>
           <span aria-hidden="true">→</span>
         </a>
       ) : null}
@@ -397,7 +397,7 @@ function SourcesView({ digest, sources }: {
   return <SourcesPanel rows={ready ? sources.data?.sources : undefined} counts={counts} error={sources.error || (ready ? null : digest.error)} />;
 }
 
-const VALID_WINGS = ['skills', 'knowledge', 'english', 'conversation', 'character'] as const;
+const VALID_WINGS = ['skills', 'knowledge', 'english', 'conversation', 'character', 'irish'] as const;
 const SOURCE_PAGE_LIMIT = 100;
 
 const roomBookToRow = (b: RoomBook): (string | number | null)[] => [
@@ -800,7 +800,7 @@ function Branches({ br, onOpen }: { br: LibraryDigest; sizes: Set<string>; setSi
       <div className="k" id="lib-languages">Languages <span className="s">the languages the library holds; each card counts what it has for pretraining, reasoning, tool calling and chat. Open one for its statistics by source, type and year</span></div>
       <LanguageCards br={br} onOpen={onOpen} />
 
-      <div className="k mt" id="lib-wings">Wings <span className="s">what the ships read is drawn from five wings: English, Knowledge, Skills, Conversation and Character, each a set of rooms and collections</span></div>
+      <div className="k mt" id="lib-wings">Wings <span className="s">what the models read is drawn from six wings: English, Knowledge, Skills, Conversation, Character, and Irish, each a set of rooms and collections</span></div>
       <div className="s mt"><a className="selchip" href="/library/english">Open the English Wing →</a></div>
       {/* one total and its unit (9 December, the audit's item 4): the counts on this tab and on Sources are documents and
           words held; the wings count tokens a ship reads, each pass counted, so the two are not shares of each other */}
@@ -874,7 +874,7 @@ function BranchView({ br, branch, vars, sizes, f, setVars, setF, onBack }: {
         ) : null}
         {dim === 'source' ? (
           <div className="bshow">
-            <label className="s">Ogden-ness at least <input className="bnum-in" type="number" min={0} max={100} placeholder="%" value={f.ogden} onChange={(e) => setF({ ...f, ogden: e.target.value, more: 200 })} />%</label>{' '}
+            <label className="s">Basic English simplicity score at least <input className="bnum-in" type="number" min={0} max={100} placeholder="%" value={f.ogden} onChange={(e) => setF({ ...f, ogden: e.target.value, more: 200 })} />%</label>{' '}
             <span className="s">unscored books fall short of a bar</span>
           </div>
         ) : null}
@@ -886,7 +886,7 @@ function BranchView({ br, branch, vars, sizes, f, setVars, setF, onBack }: {
     <button key={dim + v} type="button" className="selchip bchip" onClick={() => { const n = new Set(f[dim]); n.delete(v); setF({ ...f, [dim]: n, more: 200 }); }}>{label}: {v} ×</button>
   )));
   if (f.start !== '' || f.end !== '') chips.push(<button key="years" type="button" className="selchip bchip" onClick={() => setF({ ...f, start: '', end: '', more: 200 })}>years {f.start || '…'} to {f.end || '…'} ×</button>);
-  if (f.ogden !== '') chips.push(<button key="ogden" type="button" className="selchip bchip" onClick={() => setF({ ...f, ogden: '', more: 200 })}>Ogden-ness ≥ {f.ogden}% ×</button>);
+  if (f.ogden !== '') chips.push(<button key="ogden" type="button" className="selchip bchip" onClick={() => setF({ ...f, ogden: '', more: 200 })}>Basic English score ≥ {f.ogden}% ×</button>);
 
   const sort = f.sort;
   const rows = now.slice().sort(sort === 'year' ? (a, b) => (a[7] ?? 9999) - (b[7] ?? 9999) : sort === 'title' ? (a, b) => a[1].localeCompare(b[1]) : sort === 'ogden' ? (a, b) => (b[9] ?? -1) - (a[9] ?? -1) : (a, b) => b[10] - a[10]);
@@ -935,7 +935,7 @@ function BranchView({ br, branch, vars, sizes, f, setVars, setF, onBack }: {
       <div className="bsummary"><b>{cur.n.toLocaleString()}</b> of {tot.n.toLocaleString()} books · <b>{big(cur.w)}</b> of {big(tot.w)} words{chips.length ? <button type="button" className="selchip bclear" onClick={() => setF(blankFilters())}>clear all</button> : null}</div>
       <div className="selchips">{chips}</div>
       <div className="bfacets">{facets}</div>
-      <div className="k mt">The books in this sailed view <span className="s">sorted by <Select className={selectCls('')} value={sort} onChange={(e) => setF({ ...f, sort: e.target.value as Filters['sort'], more: 200 })}><option value="words">length</option><option value="year">year</option><option value="title">title</option><option value="ogden">Ogden-ness</option></Select> · hover a kind or voice for the rule that placed it</span></div>
+      <div className="k mt">The books in this view <span className="s">sorted by <Select className={selectCls('')} value={sort} onChange={(e) => setF({ ...f, sort: e.target.value as Filters['sort'], more: 200 })}><option value="words">length</option><option value="year">year</option><option value="title">title</option><option value="ogden">Basic English simplicity</option></Select> · hover a kind or voice for the rule that placed it</span></div>
       <div className="scroll">
         <table className="selbooks">
           <thead><tr><th>book</th><th>writer</th><th>lang</th><th>year</th><th>kind</th><th>voice</th><th>source</th><th>Ogden</th><th>words</th><th>collections</th></tr></thead>
@@ -956,7 +956,7 @@ function BranchView({ br, branch, vars, sizes, f, setVars, setF, onBack }: {
       </div>
       {rows.length > f.more ? <button type="button" className="selchip bmore" onClick={() => setF({ ...f, more: f.more + 200 })}>show 200 more ({rows.length - f.more} left)</button> : null}
       <details className="mt">
-        <summary>This sailed view as a fitout's selection <span className="s">the same filters as declared weights and filters (thorp/selection.py); the shares are this view's, to be set by hand</span></summary>
+        <summary>This view as a training selection <span className="s">the same filters expressed as declared weights and filters; shares can be adjusted manually</span></summary>
         <pre className="bspec">{JSON.stringify(spec, null, 1)}</pre>
       </details>
       <div className="s mt">{PUBLIC_EDITION ? 'The' : <>Library facts {br.fingerprint}; the</>} year is an estimate (no catalogue we hold gives a publication date), the kind and voice are read from subjects, bookshelves and credits; each carries its rule.</div>
@@ -972,7 +972,7 @@ function Selection({ fitout }: { fitout: string }) {
   const rules = data.rules || {};
   return (
     <div className="mt">
-      <div className="k">Selection <span className="s">the fitout's books as declared weights and filters (thorp/selection.py), over the library's facts ({data.facts.books} books, build {data.facts.fingerprint || 'not stored'})</span></div>
+      <div className="k">Selection <span className="s">this training run&apos;s books as declared weights and filters over the library&apos;s facts ({data.facts.books} books, build {data.facts.fingerprint || 'not stored'})</span></div>
       {data.stages.map((st) => {
         const c = st.composition;
         return (
@@ -991,7 +991,7 @@ function Selection({ fitout }: { fitout: string }) {
                 </div>
                 {(c.notes || []).map((n) => <div key={n} className="s">note: {n}</div>)}
               </>
-            ) : st.compose ? <div className="s mt">declared, not composed yet: <span className="mono">thorp select compose</span></div> : null}
+            ) : st.compose ? <div className="s mt">declared, not composed yet</div> : null}
             <div className="selgrid">
               <div dangerouslySetInnerHTML={{ __html: selCounts('By language', 'share of the words', st.by_language) }} />
               <div dangerouslySetInnerHTML={{ __html: selCounts('By kind', 'share of the words; a kind is the first rule that matches (below)', st.by_kind) }} />

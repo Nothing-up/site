@@ -4,7 +4,11 @@ import Layout from '../../layouts/Layout.astro';
 import FactoryModes from '../../components/FactoryModes.astro';
 import TrainFromScratchIsland from '../../components/islands/TrainFromScratchIsland';
 ---
-<Layout carved title="Train From Scratch — The Factory — Nothing Up">
+<Layout
+  carved
+  title="Train From Scratch — The Factory — Nothing Up"
+  description="Configure a new model from the beginning using licence-checked Library shelves, optional cheap trial runs, and transparent cost caps."
+>
   <FactoryModes current="scratch" />
   <main id="main-content">
     <TrainFromScratchIsland client:load />

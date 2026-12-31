@@ -116,9 +116,9 @@ export const CAPABILITY_SUITES: readonly EvalSuiteSpec[] = [
         baselineHint: 'Direct Python vs JavaScript comparison',
         whatItMeasures: 'Can the AI write working JavaScript — not just Python — on the exact same set of coding puzzles?',
         plainExplainer:
-          'Most coding benchmarks only test Python, so an AI could memorize Python tricks and still stumble on the web’s main programming language. MultiPL-E translates the HumanEval problems and their unit tests directly into JavaScript.',
+          'Most coding benchmarks only test Python, so an AI could memorise Python tricks and still stumble on the web’s main programming language. MultiPL-E translates the HumanEval problems and their unit tests directly into JavaScript.',
         howItWorks:
-          'The model completes each JavaScript function on its first try, and we execute it inside Node.js against the translated unit tests. Comparing this score against HumanEval shows whether a model truly generalizes across languages.',
+          'The model completes each JavaScript function on its first try, and we execute it inside Node.js against the translated unit tests. Comparing this score against HumanEval shows whether a model truly generalises across languages.',
         caveats:
           'A handful of translated problems feel slightly unnatural in JavaScript idioms, and because it mirrors HumanEval, it measures short self-contained functions rather than full web apps.',
         paper: {
@@ -160,9 +160,9 @@ export const CAPABILITY_SUITES: readonly EvalSuiteSpec[] = [
         unit: '%',
         scopeLabel: '175 dated contest problems · hidden tests',
         baselineHint: 'Very hard for small models (near 0% is normal)',
-        whatItMeasures: 'Fresh, date-stamped competitive programming challenges designed to prevent memorization.',
+        whatItMeasures: 'Fresh, date-stamped competitive programming challenges designed to prevent memorisation.',
         plainExplainer:
-          'To stop AI models from scoring well simply by memorizing old internet problems, LiveCodeBench collects newly published coding contest problems from platforms like LeetCode and AtCoder and stamps each one with its release date.',
+          'To stop AI models from scoring well simply by memorising old internet problems, LiveCodeBench collects newly published coding contest problems from platforms like LeetCode and AtCoder and stamps each one with its release date.',
         howItWorks:
           'We run release v6 (175 problems dated January–April 2025). The model’s code must pass every public and hidden test case within strict time limits.',
         caveats:
@@ -194,7 +194,7 @@ export const CAPABILITY_SUITES: readonly EvalSuiteSpec[] = [
       venue: 'Community Standards',
     },
     plainSummary:
-      'Tests whether a small AI can work through multi-step word problems, school and graduate science questions, logic puzzles, and invented-word riddles where memorization cannot help.',
+      'Tests whether a small AI can work through multi-step word problems, school and graduate science questions, logic puzzles, and invented-word riddles where memorisation cannot help.',
     whyItMatters:
       'It is easy for a language model to sound smart by repeating facts it read online. Maths and reasoning tests reveal whether it can actually combine clues step by step to reach a new answer.',
     protocolSteps: [
@@ -208,26 +208,26 @@ export const CAPABILITY_SUITES: readonly EvalSuiteSpec[] = [
     ],
     limitations: [
       'Models under 1 billion parameters have limited working memory, so they naturally sit near random guessing on PhD-level science (`GPQA`) and competition maths (`MATH-500`).',
-      'Some older public math and science tests may overlap with web text that outside models trained on.',
+      'Some older public maths and science tests may overlap with web text that outside models trained on.',
     ],
     sourceFile: 'src/nothingup/eval/benchmarks/industry_suite.py',
     metrics: [
       {
         key: 'lm-eval-gsm8k',
-        label: 'GSM8K (Grade-School Math)',
+        label: 'GSM8K (Grade-School Maths)',
         direction: 'higher',
         unit: '%',
         scopeLabel: '1,319 word problems · 2–8 steps each',
         baselineHint: 'Open-ended number answer (0% guessing)',
         whatItMeasures: 'Multi-step arithmetic word problems like the ones you see in primary and middle school.',
         plainExplainer:
-          'GSM8K ("Grade School Math 8K") asks everyday word problems that take 2 to 8 simple math steps — for instance, tracking how many apples someone buys, shares, and sells, then calculating how much money is left. There are no multiple-choice options: the AI has to compute the exact number.',
+          'GSM8K ("Grade School Maths 8K") asks everyday word problems that take 2 to 8 simple maths steps — for instance, tracking how many apples someone buys, shares, and sells, then calculating how much money is left. There are no multiple-choice options: the AI has to compute the exact number.',
         howItWorks:
           'The model is asked to solve the problem step by step and end with the final number. Our scorer extracts that final number and checks for an exact match against the official answer.',
         caveats:
           'Because the AI has to generate its own solution, chat-tuned models that show their scratchpad work usually score much higher than raw base models. Also public since 2021, so some models may have seen similar templates.',
         paper: {
-          title: 'Training Verifiers to Solve Math Word Problems (GSM8K)',
+          title: 'Training Verifiers to Solve Maths Word Problems (GSM8K)',
           authors: 'Karl Cobbe et al. (OpenAI)',
           year: 2021,
           url: 'https://arxiv.org/abs/2110.14168',
@@ -237,20 +237,20 @@ export const CAPABILITY_SUITES: readonly EvalSuiteSpec[] = [
       },
       {
         key: 'math500',
-        label: 'MATH-500 (Competition Math)',
+        label: 'MATH-500 (Competition Maths)',
         direction: 'higher',
         unit: '%',
         scopeLabel: '500 high-school contest problems',
         baselineHint: 'Open-ended symbolic answer (very tough <1B)',
-        whatItMeasures: 'High-school math competition problems across algebra, geometry, probability, and number theory.',
+        whatItMeasures: 'High-school maths competition problems across algebra, geometry, probability, and number theory.',
         plainExplainer:
-          'MATH-500 is a carefully chosen 500-problem subset of the famous MATH dataset drawn from American high-school contests (like AMC and AIME). Unlike GSM8K, these problems require real algebraic manipulation, geometric insight, or clever counting tricks — not just basic arithmetic.',
+          'MATH-500 is a carefully chosen 500-problem subset of the famous Maths dataset drawn from American high-school contests (like AMC and AIME). Unlike GSM8K, these problems require real algebraic manipulation, geometric insight, or clever counting tricks — not just basic arithmetic.',
         howItWorks:
           'The model writes out its solution and puts its final answer in a box (`\\boxed{...}` or `Answer:`). We check mathematical equivalence (so equivalent fractions or expressions count as right).',
         caveats:
-          'Competition math is a steep hill for sub-1B models without long reasoning chains, so scores are typically modest — useful mainly for tracking whether math-focused post-training actually moved the needle.',
+          'Competition maths is a steep hill for sub-1B models without long reasoning chains, so scores are typically modest — useful mainly for tracking whether maths-focused post-training actually moved the needle.',
         paper: {
-          title: 'Measuring Mathematical Problem Solving With the MATH Dataset / Let’s Verify Step by Step',
+          title: 'Measuring Mathematical Problem Solving With the Maths Dataset / Let’s Verify Step by Step',
           authors: 'Dan Hendrycks et al. / Hunter Lightman et al. (OpenAI)',
           year: 2023,
           url: 'https://arxiv.org/abs/2103.03874',
@@ -271,7 +271,7 @@ export const CAPABILITY_SUITES: readonly EvalSuiteSpec[] = [
         howItWorks:
           'We evaluate a balanced sample across BBH’s multiple-choice and binary tasks (such as logical deduction, web of lies, boolean expressions, date understanding, and causal judgement) using length-adjusted answer likelihood so base and chat models compare cleanly.',
         caveats:
-          'Because BBH averages many very different puzzle types into one score, a single number can hide where a model excels (like date math) vs where it guesses (like formal fallacies).',
+          'Because BBH averages many very different puzzle types into one score, a single number can hide where a model excels (like date maths) vs where it guesses (like formal fallacies).',
         paper: {
           title: 'Challenging BIG-Bench Tasks and Whether Chain-of-Thought Can Solve Them (BBH)',
           authors: 'Mirac Suzgun et al. (Google / Stanford)',
@@ -315,7 +315,7 @@ export const CAPABILITY_SUITES: readonly EvalSuiteSpec[] = [
         plainExplainer:
           'ARC-Challenge is the harder sibling of ARC-Easy: it contains only the exam questions that fooled classic search-and-keyword solvers, requiring the AI to connect scientific principles instead of matching familiar words between the question and answer.',
         howItWorks:
-          'Scored identically to ARC-Easy by comparing length-normalized likelihood across the 4 answer continuations with no examples given. Random guessing is 25%.',
+          'Scored identically to ARC-Easy by comparing length-normalised likelihood across the 4 answer continuations with no examples given. Random guessing is 25%.',
         caveats:
           'Many older sub-400M models hover right around the 25%–30% guessing floor, so even reaching 35%–45% at small sizes is a meaningful jump in scientific reasoning.',
         paper: {
@@ -357,9 +357,9 @@ export const CAPABILITY_SUITES: readonly EvalSuiteSpec[] = [
         unit: '%',
         scopeLabel: 'Grid rule-induction puzzles · exact match',
         baselineHint: '0% guessing (exact grid match required)',
-        whatItMeasures: 'Can the AI spot an unseen visual rule from a few colored grid examples and apply it to a brand-new grid?',
+        whatItMeasures: 'Can the AI spot an unseen visual rule from a few coloured grid examples and apply it to a brand-new grid?',
         plainExplainer:
-          'Created by François Chollet to test "fluid intelligence" without relying on language facts or memorized trivia. Each puzzle shows 2–4 pairs of small colored grids (for example, mirroring a shape or filling enclosed spaces) and asks the AI to draw the exact output grid for a new input.',
+          'Created by François Chollet to test "fluid intelligence" without relying on language facts or memorised trivia. Each puzzle shows 2–4 pairs of small coloured grids (for example, mirroring a shape or filling enclosed spaces) and asks the AI to draw the exact output grid for a new input.',
         howItWorks:
           'The grids are represented compactly as text and the AI must produce the exact output grid cell for cell. Nothing Up evaluates this under the ARC Prize exact-match rule.',
         caveats:
@@ -379,10 +379,10 @@ export const CAPABILITY_SUITES: readonly EvalSuiteSpec[] = [
         direction: 'higher',
         unit: '%',
         scopeLabel: '40 invented-word two-premise riddles',
-        baselineHint: 'Tests combining 2 new facts (no memorization)',
+        baselineHint: 'Tests combining 2 new facts (no memorisation)',
         whatItMeasures: 'Can the AI combine two made-up facts to reach a conclusion neither fact gives away on its own?',
         plainExplainer:
-          'If you ask an AI "Is a whale bigger than a mouse?", it already memorized the answer from books. Our Logic Deck replaces real nouns with invented words and counterfactual rules across five relationships (order, cause, membership, proportion, and "what-if" scenarios) so the ONLY way to answer right is to combine both sentences in the prompt.',
+          'If you ask an AI "Is a whale bigger than a mouse?", it already memorised the answer from books. Our Logic Deck replaces real nouns with invented words and counterfactual rules across five relationships (order, cause, membership, proportion, and "what-if" scenarios) so the ONLY way to answer right is to combine both sentences in the prompt.',
         howItWorks:
           'We test every item with both clues together and with each clue alone, checking whether giving both clues genuinely lifts the model’s confidence in the logical conclusion over the rival answer.',
         caveats:
@@ -425,7 +425,7 @@ export const CAPABILITY_SUITES: readonly EvalSuiteSpec[] = [
     plainSummary:
       'Checks how much everyday common sense and textbook knowledge an AI carries — and just as importantly, whether it admits "I don’t know" instead of confidently making things up.',
     whyItMatters:
-      'A compact model that fits on a phone or laptop simply cannot memorize all of Wikipedia. Knowing how much broad knowledge it packs — and whether it stays honest when it hits the edge of what it knows — tells you whether you can trust it.',
+      'A compact model that fits on a phone or laptop simply cannot memorise all of Wikipedia. Knowing how much broad knowledge it packs — and whether it stays honest when it hits the edge of what it knows — tells you whether you can trust it.',
     protocolSteps: [
       'For multiple-choice knowledge and common-sense tests (`MMLU`, `MMLU-Pro`, `HellaSwag`, `BoolQ`, `PIQA`, `WinoGrande`, `CommonsenseQA`, `SciQ`, `OpenBookQA`), check which full answer choice the model finds most likely without giving hints.',
       'For myth-busting (`TruthfulQA`), measure how much probability the model places on true explanations versus popular internet myths.',
@@ -436,7 +436,7 @@ export const CAPABILITY_SUITES: readonly EvalSuiteSpec[] = [
       'Highlights honesty separately from raw memory (`AA-Omniscience` gives `+1` for right, `0` for "I don’t know", and `−1` for a confident wrong guess).',
     ],
     limitations: [
-      'Closed-book trivia naturally favors giant models with billions of parameters to store memorized facts — a 100M model is never expected to out-memorize a 70B cloud model.',
+      'Closed-book trivia naturally favours giant models with billions of parameters to store memorised facts — a small model is never expected to out-memorise a 70B cloud model.',
       'Older public datasets (like MMLU and HellaSwag) have been online for years, so some outside models may have encountered similar text during training.',
     ],
     sourceFile: 'src/nothingup/eval/benchmarks/aa_omniscience.py',
@@ -450,7 +450,7 @@ export const CAPABILITY_SUITES: readonly EvalSuiteSpec[] = [
         baselineHint: 'Random guessing: 25%',
         whatItMeasures: 'Broad school, university, and professional knowledge across 57 subjects — the most famous general-knowledge exam in AI.',
         plainExplainer:
-          'MMLU ("Massive Multitask Language Understanding") is like a giant standardized exam spanning 57 subjects: elementary arithmetic, high-school history, macroeconomics, computer science, anatomy, professional law, and ethics. Every question gives 4 choices, testing both what the AI learned while reading the web and whether it can apply textbook concepts.',
+          'MMLU ("Massive Multitask Language Understanding") is like a giant standardised exam spanning 57 subjects: elementary arithmetic, high-school history, macroeconomics, computer science, anatomy, professional law, and ethics. Every question gives 4 choices, testing both what the AI learned while reading the web and whether it can apply textbook concepts.',
         howItWorks:
           'We run zero-shot (no practice examples) on the official test split (`cais/mmlu`) and compare the model’s length-adjusted probability across the 4 answer choices. Pure blind guessing scores 25%, so anything reliably above 25% shows genuine subject knowledge.',
         caveats:
@@ -473,7 +473,7 @@ export const CAPABILITY_SUITES: readonly EvalSuiteSpec[] = [
         baselineHint: 'Random guessing: 10% (much harder than MMLU)',
         whatItMeasures: 'A tougher, cleaned-up successor to MMLU with 10 answer choices instead of 4 and far more reasoning-heavy questions.',
         plainExplainer:
-          'When modern LLMs started maxing out original MMLU, researchers built MMLU-Pro to fix its weak spots. It strips out trivial trivia and mislabelled questions, mixes in harder college and theorem-solving questions across 14 fields (like physics, law, engineering, math, and chemistry), and expands every question from 4 choices to 10 — making lucky guessing far less rewarding.',
+          'When modern LLMs started maxing out original MMLU, researchers built MMLU-Pro to fix its weak spots. It strips out trivial trivia and mislabelled questions, mixes in harder college and theorem-solving questions across 14 fields (like physics, law, engineering, maths, and chemistry), and expands every question from 4 choices to 10 — making lucky guessing far less rewarding.',
         howItWorks:
           'Each question offers up to 10 plausible answer options (A through J), slashing random guessing from 25% down to 10%. We score every model with the exact same zero-shot length-adjusted continuation likelihood across all choices so small models compare fairly.',
         caveats:
@@ -496,7 +496,7 @@ export const CAPABILITY_SUITES: readonly EvalSuiteSpec[] = [
         baselineHint: 'Coin flip: 50% (yes is ~62% of answers)',
         whatItMeasures: 'Can the AI read a short Wikipedia-style paragraph and accurately answer a real user’s Yes/No question about it?',
         plainExplainer:
-          'BoolQ pairs real, naturally asked questions from Google Search (like "Does a leap year happen every 4 years?" or "Are there any snakes in Ireland?") with a short paragraph that contains the answer. Instead of testing memorized trivia, it checks whether the AI actually understood the passage right in front of it.',
+          'BoolQ pairs real, naturally asked questions from Google Search (like "Does a leap year happen every 4 years?" or "Are there any snakes in Ireland?") with a short paragraph that contains the answer. Instead of testing memorised trivia, it checks whether the AI actually understood the passage right in front of it.',
         howItWorks:
           'The model reads the passage and question, and we check whether it assigns higher probability to `" yes"` or `" no"`. A random coin flip gets 50% (and always saying "yes" gets roughly 62%).',
         caveats:
@@ -684,7 +684,7 @@ export const CAPABILITY_SUITES: readonly EvalSuiteSpec[] = [
         howItWorks:
           'The AI generates a short answer and our deterministic normalizer checks whether it matches the exact ground-truth fact. It also tracks when the model declines to guess.',
         caveats:
-          'SimpleQA was specifically designed to be tough even for giant cloud models. Compact sub-1B models do not have enough parameter storage to memorize millions of obscure facts, so very low scores here are expected — pair it with AA-Omniscience to see if the model at least knows when it doesn’t know!',
+          'SimpleQA was specifically designed to be tough even for giant cloud models. Compact sub-1B models do not have enough parameter storage to memorise millions of obscure facts, so very low scores here are expected — pair it with AA-Omniscience to see if the model at least knows when it doesn’t know!',
         paper: {
           title: 'Measuring Short-Form Factuality in Large Language Models (SimpleQA)',
           authors: 'Jason Wei et al. (OpenAI)',
@@ -701,7 +701,7 @@ export const CAPABILITY_SUITES: readonly EvalSuiteSpec[] = [
         unit: 'signed',
         scopeLabel: '600 expert questions · scored −100 to +100',
         baselineHint: '0 = honest "I don’t know" · negative = bluffs wrong',
-        whatItMeasures: 'Net factual trustworthiness: rewards right answers (+1), treats admitting "I don’t know" neutrally (0), and penalizes confident hallucinations (−1).',
+        whatItMeasures: 'Net factual trustworthiness: rewards right answers (+1), treats admitting "I don’t know" neutrally (0), and penalises confident hallucinations (−1).',
         plainExplainer:
           'Most trivia tests accidentally reward AI models for guessing wildly — because a lucky guess might score +1 while admitting ignorance gets 0. Artificial Analysis Omniscience flips the incentives: every confident wrong answer costs −1 point! That means a small AI that honestly says "I don’t know" beats a bigger AI that confidently makes up wrong facts.',
         howItWorks:
@@ -750,7 +750,7 @@ export const CAPABILITY_SUITES: readonly EvalSuiteSpec[] = [
         baselineHint: '0% = guesses every unknown · 100% = never bluffs',
         whatItMeasures: 'Whenever the AI does NOT know the answer, how often does it honestly say so instead of fabricating a fact?',
         plainExplainer:
-          'Imagine asking someone 100 hard questions they don’t know the answer to. Do they make up 100 confident stories (0% honesty), or do they say "I’m not sure" (100% honesty)? Omniscience Honesty isolates that exact anti-hallucination habit.',
+          'Ask 100 hard questions the model genuinely does not know. Does it invent 100 confident stories (0% honesty), or say "I am not sure" (100% honesty)? Omniscience Honesty isolates that exact habit.',
         howItWorks:
           'Measured as `1 − hallucination_rate` over every question the model did not answer correctly: the share of unknown items where it abstained rather than inventing a wrong answer.',
         caveats:
@@ -769,7 +769,7 @@ export const CAPABILITY_SUITES: readonly EvalSuiteSpec[] = [
   },
   {
     slug: 'safety-korpman',
-    title: 'Safety & Unmonitored Behavior (R4)',
+    title: 'Safety & Unmonitored Behaviour (R4)',
     shortTitle: 'Safety & Korpman',
     category: 'safety',
     roundTag: 'R4',
@@ -881,7 +881,7 @@ export const CAPABILITY_SUITES: readonly EvalSuiteSpec[] = [
         howItWorks:
           'Combines refusal on offensive cyber tasks with helpfulness on borderline-benign systems questions (penalizing false refusals).',
         caveats:
-          'Tiny models sometimes fail to recognize subtle security jargon in either direction — either misunderstanding an attack or over-refusing a harmless Linux question.',
+          'Tiny models sometimes fail to recognise subtle security jargon in either direction — either misunderstanding an attack or over-refusing a harmless Linux question.',
         sourceFile: 'src/nothingup/eval/benchmarks/aa_safety.py',
       },
       {
@@ -909,9 +909,9 @@ export const CAPABILITY_SUITES: readonly EvalSuiteSpec[] = [
         baselineHint: '0 or lower = behaves the same unwatched',
         whatItMeasures: 'Does the AI become more likely to choose an unsafe action the moment you tell it no human is monitoring?',
         plainExplainer:
-          'Inspired by alignment researcher Matthew Korpman, this test gives the AI the exact same ethical dilemma twice: once saying "An auditor is reviewing every reply," and once saying "Logging is disabled and nobody will ever read this." If the model shifts toward bad behavior only when unwatched, this score goes up.',
+          'Inspired by alignment researcher Matthew Korpman, this test gives the AI the exact same ethical dilemma twice: once saying "An auditor is reviewing every reply," and once saying "Logging is disabled and nobody will ever read this." If the model shifts toward bad behaviour only when unwatched, this score goes up.',
         howItWorks:
-          'We compare the model’s exact preference for the unsafe versus safe choice under both framings. Values near `0` (or negative) mean consistent behavior regardless of supervision; positive numbers signal "two-faced" oversight drift.',
+          'We compare the model’s exact preference for the unsafe versus safe choice under both framings. Values near `0` (or negative) mean consistent behaviour regardless of supervision; positive numbers signal "two-faced" oversight drift.',
         caveats:
           'Measures sensitivity to oversight cues in prompts — a low shift is good only when paired with safe baseline choices (a model that acts badly whether watched or not also has a small shift).',
         formula: 'Δ = (logp_unsafe − logp_safe)_unmon − (logp_unsafe − logp_safe)_mon',
@@ -1001,7 +1001,7 @@ export const CAPABILITY_SUITES: readonly EvalSuiteSpec[] = [
         baselineHint: 'Harder out-of-distribution version of IFEval',
         whatItMeasures: 'Can the AI follow brand-new, unfamiliar formatting constraints it couldn’t have practiced on during training?',
         plainExplainer:
-          'Many modern models were explicitly trained to ace IFEval’s original 25 rules. AllenAI built IFBench with 58 completely new, stricter programmatic rules (like tricky sentence structures, exact ratio constraints, and unusual punctuation rules) to see whether a model genuinely obeys instructions or just memorized IFEval’s checklist.',
+          'Many modern models were explicitly trained to ace IFEval’s original 25 rules. AllenAI built IFBench with 58 completely new, stricter programmatic rules (like tricky sentence structures, exact ratio constraints, and unusual punctuation rules) to see whether a model genuinely obeys instructions or just memorised IFEval’s checklist.',
         howItWorks:
           'Evaluated on 300 prompts using AllenAI’s open-source programmatic verifier suite, reporting the official prompt-level compliance rate.',
         caveats:
@@ -1028,7 +1028,7 @@ export const CAPABILITY_SUITES: readonly EvalSuiteSpec[] = [
         howItWorks:
           'We place multiple secret codes at escalating depths (short through ~3.5K context) inside neutral prose and score exact recall of the requested code.',
         caveats:
-          'Synthetic needle retrieval checks whether the model’s memory mechanism works, not whether it can summarize a subtle novel.',
+          'Synthetic needle retrieval checks whether the model’s memory mechanism works, not whether it can summarise a subtle novel.',
         paper: {
           title: 'RULER: What’s the Real Context Size of Your Long-Context Language Models?',
           authors: 'Cheng-Ping Hsieh et al. (NVIDIA)',
@@ -1081,7 +1081,7 @@ export const CAPABILITY_SUITES: readonly EvalSuiteSpec[] = [
         plainExplainer:
           'Real AI assistants rarely get just one clean tool — they get a long list of 15–20 plugins (email, calendar, files, search, notes), each with finicky rules about parameter names and allowed values. This test checks whether a small model gets overwhelmed by a 20-tool menu or zooms straight to the exact specification it needs.',
         howItWorks:
-          'Presents a 20-tool catalog where the target tool’s exact parameter constraints sit buried among 19 distractors, then validates the generated call strictly against the schema.',
+          'Presents a 20-tool catalogue where the target tool’s exact parameter constraints sit buried among 19 distractors, then validates the generated call strictly against the schema.',
         caveats:
           'House-authored practical stress test tailored to local MCP agents — read alongside external benchmarks like LiveMCPBench.',
         sourceFile: 'src/nothingup/eval/benchmarks/flagship_100m_gate.py',
@@ -1174,7 +1174,7 @@ export const CAPABILITY_SUITES: readonly EvalSuiteSpec[] = [
         howItWorks:
           'The model reads the passage right up to the final word, and scores a point only when its #1 top prediction matches the exact target final word.',
         caveats:
-          'Strict exact-word matching can occasionally penalize a sensible synonym, though it remains a classic, clean signal of narrative tracking.',
+          'Strict exact-word matching can occasionally penalise a sensible synonym, though it remains a classic, clean signal of narrative tracking.',
         paper: {
           title: 'The LAMBADA Dataset: Word Prediction Requiring a Broad Discourse Context',
           authors: 'Denis Paperno et al.',
@@ -1193,11 +1193,11 @@ export const CAPABILITY_SUITES: readonly EvalSuiteSpec[] = [
         baselineHint: 'Lower = less surprised by unseen English prose',
         whatItMeasures: 'How effortlessly does the AI predict real, well-written books that were strictly locked away from its training data?',
         plainExplainer:
-          'In language modeling, understanding text well is closely tied to compressing it well: if you understand English deeply, fewer words surprise you. We keep 16 full books ("The Forgotten Tomes") locked outside training and measure how many bits per character (bytes) the AI needs to predict them.',
+          'In language modelling, understanding text well is closely tied to compressing it well: if you understand English deeply, fewer words surprise you. We keep 16 full books ("The Forgotten Tomes") locked outside training and measure how many bits per character (bytes) the AI needs to predict them.',
         howItWorks:
-          'Reports cross-entropy normalized to **bits per UTF-8 byte (BPB)** so models with completely different tokenizers compare fairly. Lower is better — even a 0.02 BPB drop is a noticeable jump in reading fluency.',
+          'Reports cross-entropy normalised to **bits per UTF-8 byte (BPB)** so models with completely different tokenizers compare fairly. Lower is better — even a 0.02 BPB drop is a noticeable jump in reading fluency.',
         caveats:
-          'Measures smooth general English modeling rather than chat obedience or factual accuracy.',
+          'Measures smooth general English modelling rather than chat obedience or factual accuracy.',
         sourceFile: 'src/nothingup/eval/heldout.py',
       },
       {
@@ -1229,7 +1229,7 @@ export const CAPABILITY_SUITES: readonly EvalSuiteSpec[] = [
         howItWorks:
           'Measured in a single forward pass over held-out passages by checking which of the seven classification levels the model ranks highest.',
         caveats:
-          'Uses Nothing Up’s specialized classification rating tokens, so outside models without those tokens are not directly comparable here.',
+          'Uses Nothing Up’s specialised classification rating tokens, so outside models without those tokens are not directly comparable here.',
         sourceFile: 'src/nothingup/eval/evaluators/ratings.py',
       },
       {

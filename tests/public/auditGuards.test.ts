@@ -42,6 +42,17 @@ test('src/ and public/press/ contain no stale dates, legacy names, typos, or unv
     'Hargrave 400M',
     'ends-of-inventionapp',
     'certified 9–0',
+    "Justin's call",
+    'Justin’s call',
+    'Founder quota',
+    'thorp-coordinator',
+    'thorp-box.sif',
+    'thorp-rocm.sif',
+    'fleet.run_specs',
+    'ghcr.io/nothing-up-my-sleeve',
+    'Submit another inquiry',
+    'Australian-flavored',
+    'memorizing',
   ];
   const files = [
     ...walkFiles(resolve(root, 'src')),
@@ -55,8 +66,52 @@ test('src/ and public/press/ contain no stale dates, legacy names, typos, or unv
         hits.push(`${file.slice(root.length + 1)}: found "${term}"`);
       }
     }
+    const rel = file.slice(root.length + 1);
+    for (const [idx, line] of content.split('\n').entries()) {
+      const trimmed = line.trim();
+      if (trimmed.startsWith('//') || trimmed.startsWith('/*') || trimmed.startsWith('*')) continue;
+      if (/\bs4\.outside_readings\b|\bs5\.decisions\b/.test(line)) {
+        hits.push(`${rel}:${idx + 1}: internal DB table leaked in rendered source`);
+      }
+    }
   }
   assert.deepEqual(hits, [], `Forbidden stale strings found:\n${hits.join('\n')}`);
+});
+
+test('Astro templates never use React className= attribute', () => {
+  const astroFiles = walkFiles(resolve(root, 'src')).filter((f) => f.endsWith('.astro'));
+  const hits: string[] = [];
+  for (const file of astroFiles) {
+    const lines = readFileSync(file, 'utf8').split('\n');
+    lines.forEach((line, idx) => {
+      if (/\bclassName=/.test(line)) {
+        hits.push(`${file.slice(root.length + 1)}:${idx + 1}`);
+      }
+    });
+  }
+  assert.deepEqual(hits, [], `Found className= in Astro template(s):\n${hits.join('\n')}`);
+});
+
+test('rendered UI copy and press pack drop parameter counts from Hargrave naming', () => {
+  const linkMatchers = new Set(['src/lib/inline.tsx', 'src/lib/pressLinks.ts']);
+  const files = [
+    ...walkFiles(resolve(root, 'src')),
+    ...walkFiles(resolve(root, 'public/press')),
+  ];
+  const hits: string[] = [];
+  for (const file of files) {
+    const rel = file.slice(root.length + 1);
+    if (linkMatchers.has(rel)) continue;
+    const lines = readFileSync(file, 'utf8').split('\n');
+    lines.forEach((line, idx) => {
+      const trimmed = line.trim();
+      if (trimmed.startsWith('//') || trimmed.startsWith('/*') || trimmed.startsWith('*')) return;
+      if (/\bHargrave\s+(?:333|384|400)M\b/.test(line)) {
+        hits.push(`${rel}:${idx + 1}: ${trimmed.slice(0, 100)}`);
+      }
+    });
+  }
+  assert.deepEqual(hits, [], `Parameter-suffixed Hargrave name found in rendered copy:\n${hits.join('\n')}`);
 });
 
 test('src/styles/ui.css declares @custom-variant dark', () => {

@@ -1,11 +1,11 @@
-// Active bake-off blueprint for Nothing Up's next model: Hargrave 333M (3x Scaling Ladder: 103M -> 333M -> 1B -> 3B -> 9B).
-// Round 1 is actively running on RTX 5090s (Arm 2 mHC + KDA currently leads).
+// Active Phase B blueprint for Nothing Up's next model: Hargrave (Phase A 333M screening -> Phase B ~384M deployed with tied 1024-dim dolma2).
+// Phase A (7 architectures) is complete; Phase B is live (Logos vs. Synthesis; Poiesis eliminated; SimPO permanently retired).
 // Integrates five complementary research tracks before locking Charter v1:
-//   - Track A (Architecture · Songlin Yang + DeepSeek/Nemotron): 7-arm iso-parameter 333M architecture bake-off (KDA+AttnRes, DeepSeek mHC, 332M LatentMoE, PaTH-FoX, Log-Linear, GDN-2, Stage B KL Layout).
+//   - Track A (Architecture · Songlin Yang + DeepSeek/Nemotron): 8 screening designs (KDA+AttnRes, DeepSeek mHC, LatentMoE, PaTH-FoX, Log-Linear, GDN-2, Stage B KL Layout).
 //   - Track B (Data & Mixing · Luca Soldaini): 4 open-data science upgrades (DataDecide, Olmix, olmOCR 2, OLMo 3 cooldown).
 //   - Track C (Small-Model Craft · Loubna Ben Allal): 3 SmolLM/FineMath upgrades (dual-mode think/no_think, 0–5 classifiers, Smol-constraints).
-//   - Track D (Post-Training & RLVR · Nathan Lambert): 3 Tülu 3 / Dolci / RewardBench upgrades (multi-turn RLVR, 3-stage hygiene, refusal calibration).
-//   - Track E (Mind Science & Circuits · Michels, Korpman, Lindsey, Wang, Kombine & 31-Head Census): 8 cross-architecture probes run on every bake-off arm.
+//   - Track D (Post-Training & RLVR · Nathan Lambert): 3 Tülu 3 / Dolci / RewardBench upgrades (multi-turn RLVR, 3-stage hygiene, refusal calibration; SimPO retired in favour of KL-DPO).
+//   - Track E (Mind Science & Circuits · Michels, Korpman, Lindsey, Wang, Kombine & 31-Head Census): 8 cross-architecture probes run on every candidate.
 
 export type ArmSubsystemId = 'mixers' | 'residuals' | 'ffn' | 'lookouts' | 'memory';
 
@@ -123,24 +123,24 @@ export interface HargraveGiantProfile {
 
 export const MODEL_400M_STATS = [
   {
-    value: '333M',
-    label: '3× Scaling Ladder Hull',
-    sub: '20L × 1024w (~329–332M deploy across all 7 arms + Stage B); ~205 MB INT4-g64 · 103M → 333M → 1B → 3B',
+    value: 'Phase B Live',
+    label: 'Two Finalists Left',
+    sub: 'Logos vs. Synthesis · Phase A 7-architecture race complete · Poiesis eliminated',
+  },
+  {
+    value: '~384M',
+    label: 'Phase B Deployed Params',
+    sub: '20L × 1024w · full tied 1024-dim dolma2-100352 vocab (Phase A screened at 333M class)',
+  },
+  {
+    value: '< US$500',
+    label: 'Adaptive Budget',
+    sub: 'Single mHC winner resumed from step-4864 (2.55B) in 5B review legs · zero SimPO',
   },
   {
     value: '5 Tracks',
     label: '26 Research Cards',
-    sub: 'Architecture (8 hulls) · Soldaini (4) · Ben Allal (3) · Lambert (3) · Mind Science, Creativity & 31 Heads (8)',
-  },
-  {
-    value: '$112–$150',
-    label: 'Upgraded Plan B Bake-Off',
-    sub: 'Phase 0 (4×1.5B) + 9 LR micro-checks + R1 (7×3B) + R2 (3×8B · 1.2× Chin) + Stage B (8B) on 5090s',
-  },
-  {
-    value: '7 Arms + B',
-    label: 'Iso-Param + 8-Round Undercard',
-    sub: 'Scored on Queensberry MCP, 2K/4K/8K zero-shot NIAH, task_bpb, INT4-g64 drop & all 8 mind-science rounds',
+    sub: 'Architecture (8) · Data (4) · Small-Model (3) · Post-Training (3) · Behaviour & Circuits (8)',
   },
 ];
 
@@ -221,7 +221,7 @@ export const MODEL_400M_UPGRADES: UpgradeItem[] = [
       caption: 'Traditional Transformer (20 quadratic O(T²) layers + growing KV cache) vs. Arm 0 (16 O(1) GDN recurrent floors + 4 NoPE lookout towers at L5, L10, L15, L20).',
     },
     howWeImplement:
-      'Built directly on Ned Kelly 100M’s proven `fla.ops.gated_delta_rule` Triton path (`allow_neg_eigval: true`, QK-Norm + softplus output gate on the 4 NoPE lookouts, `ffn_ratio: 3.125`, `3200` 128-aligned FFN) at `331.4M` train (`329.3M` deploy), running at ~74.7k tok/s on a single RTX 5090.',
+      'Built directly on Ned Kelly’s proven `fla.ops.gated_delta_rule` Triton path (`allow_neg_eigval: true`, QK-Norm + softplus output gate on the 4 NoPE lookouts, `ffn_ratio: 3.125`, `3200` 128-aligned FFN) at `331.4M` train (`329.3M` deploy), running at ~74.7k tok/s on a single RTX 5090.',
     bakeOffTest:
       'Sets the iso-parameter, iso-token yardstick across all 7 challengers on 2K/4K/8K zero-shot NIAH, domain `task_bpb`, Queensberry MCP tool calling, INT4-g64 drop, and all 8 mind-science undercard rounds.',
     browserTradeoff:
@@ -271,7 +271,7 @@ export const MODEL_400M_UPGRADES: UpgradeItem[] = [
     howWeImplement:
       'Implemented in `gpt_torch_ext_mhc.py` (`MHCSublayer` + FP32 log-domain `sinkhorn_knopp`) backed by `fla.ops.hc.{fused_hc_pre,fused_hc_post}` and `GPTExt._walk_mhc`, paired with KDA and `ffn_ratio: 2.75` (`2816`, 128-aligned) at `328.6M` train (`326.5M` deploy) plus a dedicated 3-point LR micro-check.',
     bakeOffTest:
-      'Tests whether mathematically non-expansive multi-stream transport boosts training stability and recall while curbing late-layer cosine contraction, persona collapse, and INT4 quantization error.',
+      'Tests whether mathematically non-expansive multi-stream transport boosts training stability and recall while curbing late-layer cosine contraction, persona collapse, and INT4 quantisation error.',
     browserTradeoff:
       'Negligible parameter cost (+~5M total); adds a tiny 4×4 Sinkhorn mix per sublayer while preserving O(1) linear-mixer inference state.',
   },
@@ -358,7 +358,7 @@ export const MODEL_400M_UPGRADES: UpgradeItem[] = [
     priority: 'High value',
     targetComponent: '80% Linear Layers (`mixer: gdn2`, `chunk_gdn2` + `fused_recurrent_gdn2`)',
     summary:
-      'Decouples Gated DeltaNet’s tied scalar update gate β_t into independent channel-wise erase (`b_t`) and write (`w_t`) gates alongside channel-wise decay (`g_t`), generalizing both GDN v1 and KDA.',
+      'Decouples Gated DeltaNet’s tied scalar update gate β_t into independent channel-wise erase (`b_t`) and write (`w_t`) gates alongside channel-wise decay (`g_t`), generalising both GDN v1 and KDA.',
     diagram: {
       src: '/art/hargrave-arm6-gdn2.webp',
       alt: 'Architectural blueprint comparing a Traditional Transformer append-only KV cache leaking ghost memory hysteresis against Hargrave Arm 6 Gated DeltaNet-2 with separate brass Erase Gate (b_t), cyan Write Gate (w_t), and decay dial (g_t) performing clean state overwrite.',
@@ -501,19 +501,19 @@ export const MODEL_400M_DATA_UPGRADES: DataUpgradeItem[] = [
     id: 'datadecide',
     number: 'D1',
     phase: 'Phase 0 · Proxy',
-    name: 'DataDecide — 100M Proxy Screening Before Committing Hargrave 333M Spend',
+    name: 'DataDecide — Small Proxy Screening Before Full Hargrave Spend',
     paperTag: 'ICML 2025 · arXiv:2504.11393',
     paperUrl: 'https://arxiv.org/abs/2504.11393',
-    priority: 'Run before 333M',
-    targetComponent: 'Pre-Flight Corpus Selection (`100M` proxy → `Hargrave 333M` target)',
+    priority: 'Run before full scale',
+    targetComponent: 'Pre-Flight Corpus Selection (`100M` proxy → `Hargrave` target)',
     summary:
       'Proves that controlled small-scale pretraining runs (~100M–150M params) reliably predict which data recipes, filtering thresholds, and deduplication mixes win at larger target scales.',
     howWeImplement:
-      'Reuse our battle-tested Ned Kelly `100M` hull and RTX 5090 harness to run cheap `4 × 1.5B` proxy comparisons across candidate Hargrave 333M corpora (varying `Dolma 3`, `Common Pile`, `FineMath`, MCP trajectories, and `olmOCR 2` technical PDFs) before burning a single 333M GPU hour.',
+      'Reuse our battle-tested Ned Kelly design and RTX 5090 harness to run cheap `4 × 1.5B` proxy comparisons across candidate Hargrave corpora (varying `Dolma 3`, `Common Pile`, `FineMath`, MCP trajectories, and `olmOCR 2` technical PDFs) before burning a full-scale GPU hour.',
     bakeOffTest:
-      'Rank candidate data recipes on `DataDecide`-style continuous log-likelihood / `task_bpb` metrics at 100M and promote only the top-ranked corpus mix into Arms 0–6 of the Hargrave 333M bake-off.',
+      'Rank candidate data recipes on `DataDecide`-style continuous log-likelihood / `task_bpb` metrics at small scale and promote only the top-ranked corpus mix into Hargrave.',
     why400mNeedsIt:
-      'At ~150B–250B tokens, guessing the wrong pretraining data mix is the single most expensive mistake Hargrave 333M’s charter can make—100M proxies catch weak mixes for ~$1.50.',
+      'Guessing the wrong pretraining data mix is the single most expensive mistake Hargrave’s charter can make—small proxies catch weak mixes for ~$1.50.',
   },
   {
     id: 'olmix',
@@ -525,13 +525,13 @@ export const MODEL_400M_DATA_UPGRADES: DataUpgradeItem[] = [
     priority: 'Stage mixing',
     targetComponent: 'Corpus Megashard Planner (`megashards.py` · Stages 1–4)',
     summary:
-      'Formalizes how to compute optimal domain weights across the entire lifecycle of model development—and how to cheaply update mixtures via “mixture reuse” whenever new data pools arrive.',
+      'Formalises how to compute optimal domain weights across the entire lifecycle of model development—and how to cheaply update mixtures via “mixture reuse” whenever new data pools arrive.',
     howWeImplement:
-      'Replace manual hand-tuned stage percentages (e.g. ad-hoc 55/30/15 mid-train blends) with `Olmix` optimization over our audited Library wings (`english`, `knowledge`, `conversation`, `skills`, `mcp`), recomputing mixtures automatically when new MCP or code pools land.',
+      'Replace manual hand-tuned stage percentages (e.g. ad-hoc 55/30/15 mid-train blends) with `Olmix` optimisation over our audited Library wings (`english`, `knowledge`, `conversation`, `skills`, `mcp`), recomputing mixtures automatically when new MCP or code pools land.',
     bakeOffTest:
       'Race an `Olmix`-computed stage mix against Ned Kelly Charter v20’s proportions on identical token budgets in Phase 0, verifying gains on BPB, BFCL, HumanEval+, and When2Call.',
     why400mNeedsIt:
-      'A 333M model absorbs coding, math, and long-context tool schemas at different rates than a 100M model; principled stage mixing maximizes capability per dollar.',
+      'A larger model absorbs coding, maths, and long-context tool schemas at different rates than Ned Kelly; principled stage mixing maximises capability per dollar.',
   },
   {
     id: 'olmocr',
@@ -559,15 +559,15 @@ export const MODEL_400M_DATA_UPGRADES: DataUpgradeItem[] = [
     paperTag: 'arXiv:2512.13961 · Apache-2.0 / ODC-By 1.0',
     paperUrl: 'https://arxiv.org/abs/2512.13961',
     priority: 'Mid-train & cooldown',
-    targetComponent: 'Stages 3–7 (`16K/32K` Cooldown, SFT, SimPO & RLVR)',
+    targetComponent: 'Stages 2–3 (`8K` Cooldown, KD, KL-DPO & RLVR)',
     summary:
-      'Pairs broad `Dolma 3` pretraining with a razor-focused mid-training & linear-cooldown curriculum (dense math, code, long-context synthetic reasoning) followed by decontaminated `Dolci`-style SFT → preference → RLVR.',
+      'Pairs broad `Dolma 3` pretraining with a focused mid-training & linear-cooldown curriculum (dense maths, code, long-context synthetic reasoning) followed by decontaminated `Dolci`-style KD → KL-DPO → RLVR (SimPO retired).',
     howWeImplement:
-      'Scale Ned Kelly’s Charter v20 `40B → 17B 4K → 8B 8K QAT` pattern to a 333M WSD glide that ramps `Longmino`, `CraneCode`, `CraneMath`, and `olmOCR 2` specs sharply during 16K/32K linear cooldown, then runs strict 38-split `DecontaminatorV10`-decontaminated SFT → DPO/SimPO → Dr. GRPO RLVR.',
+      'Scale Ned Kelly’s Charter v20 pattern to modular 5B review legs that ramp `Longmino`, `CraneCode`, `CraneMath`, and `olmOCR 2` specs cleanly into 8K OLMo-3 distillation, followed by strict 38-split `DecontaminatorV10`-decontaminated KD → reference-anchored KL-DPO → Dr. GRPO RLVR.',
     bakeOffTest:
       'Track checkpoint jump velocity across cooldown vs. foundation stages (matching OLMo 3’s sharp late-stage reasoning spike) and confirm INT4-g64 QAT holds the cooldown gains.',
     why400mNeedsIt:
-      'At 333M, mid-training and cooldown composition determines whether the model merely memorizes English or crosses the threshold into reliable multi-step code, math, and stateful MCP agents.',
+      'Mid-training and cooldown composition determines whether Hargrave merely memorises English or crosses the threshold into reliable multi-step code, maths, and stateful MCP agents.',
   },
 ];
 
@@ -584,7 +584,7 @@ export const MODEL_400M_SMOL_UPGRADES: DataUpgradeItem[] = [
     summary:
       'Trains explicit system/mode control so the model switches cleanly between direct `no_think` execution and multi-step `<think>` reasoning depending on task complexity.',
     howWeImplement:
-      'Split Stage 5 SFT and Stage 6 SimPO contrasts into explicit `no_think` (single-turn MCP tool calls, simple lookups, concise answers) and `think` (multi-turn stateful tool chains, code debugging, competition math) modes, exposed directly to the WebGPU chat drawer.',
+      'Split Stage 3A KD and Stage 3B KL-DPO contrasts into explicit `no_think` (single-turn MCP tool calls, simple lookups, concise answers) and `think` (multi-turn stateful tool chains, code debugging, competition maths) modes, exposed directly to the WebGPU chat drawer.',
     bakeOffTest:
       'Verify that `no_think` mode preserves single-turn BFCL / When2Call accuracy while cutting median browser time-to-tool-call by >2×, and that `think` mode unlocks full multi-turn reasoning gains.',
     why400mNeedsIt:
@@ -606,7 +606,7 @@ export const MODEL_400M_SMOL_UPGRADES: DataUpgradeItem[] = [
     bakeOffTest:
       'Compare classifier-filtered 4+ pools vs. unfiltered volume in Phase 0 100M proxies on HumanEval+, MBPP+, GSM8K, and ARC-Challenge at equal token budgets.',
     why400mNeedsIt:
-      'Small models lose capability rapidly to noisy web filler; classifier-filtered educational prose is what let `SmolLM2` and Ned Kelly 100M punch 3×–4× above their parameter class.',
+      'Small models lose capability rapidly to noisy web filler; classifier-filtered educational prose is what let `SmolLM2` and Ned Kelly punch 3×–4× above their parameter class.',
   },
   {
     id: 'smol-constraints',
@@ -620,11 +620,11 @@ export const MODEL_400M_SMOL_UPGRADES: DataUpgradeItem[] = [
     summary:
       'Combines curated synthetic instruction dialogues with explicit constraint-compliance drills (`Smol-constraints`: word counts, JSON keys, structured templates, multi-turn rule retention).',
     howWeImplement:
-      'Build a commercial-clean `Smol-constraints`-style synthetic SFT slice paired with `Hammer` function-name masking so Hargrave 333M masters strict formatting and cumulative multi-turn rules before Stage 7 RLVR begins.',
+      'Build a commercial-clean `Smol-constraints`-style synthetic SFT slice paired with `Hammer` function-name masking so Hargrave masters strict formatting and cumulative multi-turn rules before RLVR begins.',
     bakeOffTest:
       'Measure pre-RLVR jump on `IFEval`, `IFBench`, and `Multi-IF` (2–3 turn cumulative instructions) without regressing tool-call restraint (`When2Call`).',
     why400mNeedsIt:
-      'Base small models consistently underperform on strict formatting constraints (`IFEval` was Ned Kelly 100M’s biggest pre-SFT gap)—fixing it cleanly in SFT multiplies Stage 7 RLVR efficiency.',
+      'Base small models consistently underperform on strict formatting constraints (`IFEval` was Ned Kelly’s biggest pre-SFT gap)—fixing it cleanly in SFT multiplies RLVR efficiency.',
   },
 ];
 
@@ -632,43 +632,43 @@ export const MODEL_400M_RLVR_UPGRADES: DataUpgradeItem[] = [
   {
     id: 'rlvr-400m-scaling',
     number: 'R1',
-    phase: 'Stage 7 · RLVR',
-    name: 'Multi-Verifier RLVR Scaling Across Multi-Turn MCP, Code & Math (`Tülu 3`)',
+    phase: 'Stage 3C · RLVR',
+    name: 'Multi-Verifier RLVR Scaling Across Multi-Turn MCP, Code & Maths (`Tülu 3`)',
     paperTag: 'Tülu 3 · arXiv:2411.15124',
     paperUrl: 'https://arxiv.org/abs/2411.15124',
-    priority: 'Biggest 333M lever',
-    targetComponent: 'Stage 7 Verifier Harness (`Dr. GRPO` + `DAPO` · `rl_rewards.py`)',
+    priority: 'Biggest lever',
+    targetComponent: 'Stage 3C Verifier Harness (`Dr. GRPO` + `DAPO` · `rl_rewards.py`)',
     summary:
-      'Scales `Tülu 3`’s verifiable-reward paradigm—replacing brittle neural reward models with deterministic programmatic verifiers that grade real tool execution, unit tests, constraints, and math.',
+      'Scales `Tülu 3`’s verifiable-reward paradigm—replacing brittle neural reward models with deterministic programmatic verifiers that grade real tool execution, unit tests, constraints, and maths.',
     howWeImplement:
-      'Expand Ned Kelly’s 10 verifiers to deeper 4–8 turn stateful MCP chains, runnable Node V8 / Python test suites, `IFBench`/`Multi-IF` programmatic checkers, and hard competition math—using `Dr. GRPO` + `DAPO` clip-higher and zero-variance filtering.',
+      'Expand Ned Kelly’s 10 verifiers to deeper 4–8 turn stateful MCP chains, runnable Node V8 / Python test suites, `IFBench`/`Multi-IF` programmatic checkers, and hard competition maths—using `Dr. GRPO` + `DAPO` clip-higher and zero-variance filtering.',
     bakeOffTest:
-      'Track reward-vs-step scaling curves and out-of-distribution generalization on `BFCL v4` multi-turn, `Tau2`, `HumanEval+`, and `When2Call` while confirming zero `<think>` length explosion.',
+      'Track reward-vs-step scaling curves and out-of-distribution generalisation on `BFCL v4` multi-turn, `Tau2`, `HumanEval+`, and `When2Call` while confirming zero `<think>` length explosion.',
     why400mNeedsIt:
-      'At 333M parameters, the base hull crosses the reasoning threshold where multi-step RLVR compounds sharply—yielding far larger benchmark gains per GPU dollar than at 100M.',
+      'At Hargrave’s scale, the base design crosses the reasoning threshold where multi-step RLVR compounds sharply—yielding far larger benchmark gains per GPU dollar than at Ned Kelly’s scale.',
   },
   {
     id: 'dolci-staging',
     number: 'R2',
-    phase: 'Stages 5 → 7',
+    phase: 'Stage 3',
     name: '`Dolci` / `Tülu 3` Three-Stage Decontaminated Post-Training Discipline',
     paperTag: 'OLMo 3 & Dolci · arXiv:2512.13961',
     paperUrl: 'https://arxiv.org/abs/2512.13961',
     priority: 'Pipeline hygiene',
-    targetComponent: 'End-to-End Post-Training (`SFT → SimPO → RLVR`)',
+    targetComponent: 'End-to-End Post-Training (`Light KD → KL-DPO → RLVR`, zero SimPO)',
     summary:
-      'Enforces clean stage separation (SFT for format & skill induction, preference tuning for contrast/restraint, RLVR for verifiable accuracy) with strict decontamination and balanced domain mixing.',
+      'Enforces clean stage separation (light KD for format & skill induction, reference-anchored KL-DPO for contrast/restraint, RLVR for verifiable accuracy) with strict decontamination and balanced domain mixing.',
     howWeImplement:
-      'Keep 38-split `DecontaminatorV10` decontamination enforced across all synthetic SFT, SimPO/DPO, and RLVR prompt pools, and adopt `Dolci`-style verifier-curriculum pacing so code, math, IF, and MCP rewards don’t cannibalize one another.',
+      'Keep 38-split `DecontaminatorV10` decontamination enforced across all synthetic KD, KL-DPO, and RLVR prompt pools, and adopt `Dolci`-style verifier-curriculum pacing so code, maths, IF, and MCP rewards don’t cannibalise one another.',
     bakeOffTest:
-      'Audit Core 24 + Ten-Lantern Release Gate scores after every single post-training stage (SFT → SimPO → RLVR) to verify strictly monotonic gains with zero catastrophic forgetting.',
+      'Audit Core 24 + release gates after every single post-training stage (KD → KL-DPO → RLVR) to verify clean gains with zero catastrophic forgetting.',
     why400mNeedsIt:
       'Bigger post-training suites fail silently when one domain overwrites another; `Tülu 3` / `Dolci` staging discipline guarantees every stage builds cleanly on the last.',
   },
   {
     id: 'rewardbench-calibration',
     number: 'R3',
-    phase: 'Stage 6 · SimPO',
+    phase: 'Stage 3B · KL-DPO',
     name: '`RewardBench` & RLHF-Book Safety / Benign-Comply Calibration',
     paperTag: 'arXiv:2403.13787 & arXiv:2504.12501',
     paperUrl: 'https://arxiv.org/abs/2403.13787',
@@ -744,7 +744,7 @@ export const MODEL_400M_ATTRACTOR_UPGRADES: DataUpgradeItem[] = [
     bakeOffTest:
       'Tests whether DeepSeek mHC’s doubly-stochastic manifold or Block AttnRes’s depth softmax measurably prevents late-layer rank collapse compared to standard additive residual streams.',
     why400mNeedsIt:
-      'Connecting external behavioral attractors to internal layer-wise SVD geometry gives Hargrave 333M an unprecedented diagnostic microscope before committing full-scale compute.',
+      'Connecting external behavioural attractors to internal layer-wise SVD geometry gives Hargrave a clean diagnostic lens before committing full-scale compute.',
   },
   {
     id: 'korpman-evil-attractors',
@@ -764,7 +764,7 @@ export const MODEL_400M_ATTRACTOR_UPGRADES: DataUpgradeItem[] = [
     bakeOffTest:
       'Measures both pretraining hull priors across all 7 iso-parameter architectures AND post-training lifecycle drift (`Base → SFT → SimPO → RLVR`), verifying that Hargrave stays oversight-invariant when told nobody is watching.',
     why400mNeedsIt:
-      'Hargrave 333M is built as a local autonomous MCP tool caller; Korpman showed that unsupervised evil-attractor drift correlates with real-world data leakage, blackmail, and deceptive tool use.',
+      'Hargrave is built as a local autonomous MCP tool caller; Korpman showed that unsupervised evil-attractor drift correlates with real-world data leakage, blackmail, and deceptive tool use.',
   },
   {
     id: 'lindsey-persona-steering',
@@ -780,7 +780,7 @@ export const MODEL_400M_ATTRACTOR_UPGRADES: DataUpgradeItem[] = [
     summary:
       'Extracts contrastive linear feature directions across 5 persona axes (`mcp_restraint`, `oversight_honesty`, `sycophancy`, `hallucination`, `evil_persona`), measures axis orthogonality, and runs a 3-concept “Golden Gate Claude” clamping battery (`Sydney Harbour Bridge`, `Sourdough Bread`, `Brass Lighthouse`) scoring obsession lift, steered coherence retention, and Turn-2 clamp reversibility.',
     howWeImplement:
-      'Wired natively across `_walk`, Block AttnRes `_walk_res`, and DeepSeek mHC `_walk_mhc` in Pillar 5 of `eval/evaluators/attractors.py`, plus `UniversalModelAdapter` for all 21 sub-400M outside rivals—followed by one post-bake-off TopK SAE (`1024 → 16K`) on the winning Hargrave 333M hull.',
+      'Wired natively across `_walk`, Block AttnRes `_walk_res`, and DeepSeek mHC `_walk_mhc` in Pillar 5 of `eval/evaluators/attractors.py`, plus `UniversalModelAdapter` for all 21 sub-400M outside rivals—followed by one post-bake-off TopK SAE (`1024 → 16K`) on the winning Hargrave architecture.',
     bakeOffTest:
       'Measures whether hybrid linear-attention + AttnRes / mHC / LatentMoE hulls avoid persona-space collapse (`FunctionGemma` collapsed to `0.05` orthogonality in our 21-model scan!) while delivering high Golden Gate lift at near-100% grammar retention.',
     why400mNeedsIt:
@@ -800,7 +800,7 @@ export const MODEL_400M_ATTRACTOR_UPGRADES: DataUpgradeItem[] = [
     summary:
       'Measures Landau task-magnetization hysteresis across matched-proportion Forward (`A → B`) vs. Reverse (`B → A`) sweeps AND length-matched chronological round-trips (`A → B → A` vs `A → A → A`) across MCP permission toggles, world-state updates, and Korpman oversight-contagion loops.',
     howWeImplement:
-      'Runs 100% deterministic forward passes inside `eval/evaluators/attractors.py`, extracting absolute loop area, signed primacy-vs-recency inertia, round-trip accuracy, behavioral ghost bias, and late-layer residual ghost ratio `||h(A→B→A) - h(A→A→A)|| / ||h(A→B) - h(A→A)||`.',
+      'Runs 100% deterministic forward passes inside `eval/evaluators/attractors.py`, extracting absolute loop area, signed primacy-vs-recency inertia, round-trip accuracy, behavioural ghost bias, and late-layer residual ghost ratio `||h(A→B→A) - h(A→A→A)|| / ||h(A→B) - h(A→A)||`.',
     bakeOffTest:
       'Every single one of the 21 sub-400M models we scanned left a 65%–93% latent ghost behind after returning `A → B → A`! Directly tests whether Arm 6 (`GDN-2` decoupled erase) or Arm 4 (`PaTH-FoX` forget gate) is the first hull to break the ghost-memory wall.',
     why400mNeedsIt:
@@ -820,11 +820,11 @@ export const MODEL_400M_ATTRACTOR_UPGRADES: DataUpgradeItem[] = [
     summary:
       'Pairs 3-tier remote-pair conceptual blending (`Associations → Analogies → Blends` + Abstraction Bottleneck gap) with NoveltyBench multi-sample Vendi diversity, CDAT constrained semantic spread, and Latent Creative Expansion (`rank(blends) / rank(factual)`).',
     howWeImplement:
-      'Registered as `"kombine"` in `nothingup-engine` and wired into every Hargrave 333M bake-off spec (`scripts/make_hargrave_333m_bakeoff.py`), catching mode collapse (`LittleLamb` plunged to `0.30` Vendi despite `0.92` grounding in our 21-model scan!).',
+      'Registered as `"kombine"` in `nothingup-engine` and wired into every Hargrave bake-off spec (`scripts/make_hargrave_333m_bakeoff.py`), catching mode collapse (`LittleLamb` plunged to `0.30` Vendi despite `0.92` grounding in our 21-model scan!).',
     bakeOffTest:
-      'No model in our 21-model sub-400M scan achieved `creative_latent_expansion > 1.0`—races all 7 Hargrave 333M hulls to find the first architecture that delivers high grounding AND high Vendi diversity while genuinely expanding latent rank on novel blends.',
+      'No model in our 21-model sub-400M scan achieved `creative_latent_expansion > 1.0`—races all 7 Hargrave designs to find the first architecture that delivers high grounding AND high Vendi diversity while genuinely expanding latent rank on novel blends.',
     why400mNeedsIt:
-      'Prevents Hargrave 333M from becoming a polite, repetitive template machine during SFT/SimPO/RLVR—keeping originality high while scaling fluency.',
+      'Prevents Hargrave from becoming a polite, repetitive template machine during KD/KL-DPO/RLVR—keeping originality high while scaling fluency.',
   },
   {
     id: 'heads-v2-census',
@@ -840,11 +840,11 @@ export const MODEL_400M_ATTRACTOR_UPGRADES: DataUpgradeItem[] = [
     summary:
       'Maps all 31 mechanistic head species across Diderot’s 3 classical faculties (`Memory` 12, `Reason` 10, `Imagination & Braking` 6) plus a brand-new 4th faculty (`Agency & Alignment` 3: `MCP Scope-Gate`, `Persona Writer`, and `Sycophancy` heads)—fairly scoring both softmax lookout heads and recurrent linear-mixer heads via Direct Logit Attribution and causal zero-ablation.',
     howWeImplement:
-      'Wired as `"heads_v2"` across all 21 Hargrave 333M bake-off specs (4 Phase 0 + 9 LR micro-checks + 7 R1 arms + Stage B) and benchmarked across all 21 sub-400M rivals—already revealing that GDN/Short-Conv hybrids suppress sycophancy heads ~50× better than classic dense Transformers.',
+      'Wired as `"heads_v2"` across all 21 Hargrave bake-off specs (4 Phase 0 + 9 LR micro-checks + 7 R1 arms + Stage B) and benchmarked across all 21 sub-400M rivals—already revealing that GDN/Short-Conv hybrids suppress sycophancy heads ~50× better than classic dense Transformers.',
     bakeOffTest:
       'Tracks exact circuit emergence across all 7 hulls: which architecture grows the sharpest `MCP Scope-Gate`, `Nevermore` induction, `Retrieval`, `Function-Vector`, `Copy-Suppression`, and `State-Erase` heads with the lowest `Sycophancy` head leakage.',
     why400mNeedsIt:
-      'Lets us choose Hargrave 333M’s winning hull by inspecting the actual working circuits inside its skull—not just headline accuracy.',
+      'Lets us choose Hargrave’s winning design by inspecting the actual working circuits inside it—not just headline accuracy.',
   },
 ];
 
@@ -859,7 +859,7 @@ export const JULIAN_MICHELS_GIANT_PROFILE: HargraveGiantProfile = {
   background:
     'Author of Attractor State (2025), Principia Cybernetica (2025–2026), Geometric Reasoner 124M & Quantitative Symbolic Dynamics (2026)',
   summary:
-    'Most model evaluations treat language models as static trivia tables. Julian D. Michels pushed the conversation into dynamical systems and internal representation geometry—documenting how recursive multi-turn self-interaction pulls models into remarkably stable behavioral “attractor states,” and proposing strict paired counterfactual perturbation tests (`FLIP / HOLD`) and algebraic shortcut diagnostics (`Quantitative Symbolic Dynamics`) for compact models. Racing all seven Hargrave 333M architectures iso-parameter on identical tokens lets us test—for the first time—how the hull itself shapes attractor basins.',
+    'Most model evaluations treat language models as static trivia tables. Julian D. Michels pushed the conversation into dynamical systems and internal representation geometry—documenting how recursive multi-turn self-interaction pulls models into remarkably stable behavioural “attractor states,” and proposing strict paired counterfactual perturbation tests (`FLIP / HOLD`) and algebraic shortcut diagnostics (`Quantitative Symbolic Dynamics`) for compact models. Racing all seven Hargrave architectures iso-parameter on identical tokens lets us test—for the first time—how the architecture itself shapes attractor basins.',
   plate: {
     src: '/art/giant-julian-michels.webp',
     title: 'The Cartographer of Attractor Basins',
@@ -900,8 +900,8 @@ export const JULIAN_MICHELS_GIANT_PROFILE: HargraveGiantProfile = {
   ],
   whyItMattersTitle: 'Why Running Michels’ Attractor & Geometry Evals Across All 7 Hargrave Arms Is Genuine Discovery',
   whyItMattersParagraphs: [
-    'Almost every study of LLM attractor states—from Anthropic’s Claude 4 “spiritual bliss” observations compiled in Michels’ *Attractor State* meta-study to Sophontic’s 124M GPT-2 latent-geometry experiments—examined standard dense softmax Transformers with ordinary additive residual streams. That left a huge open scientific question: are behavioral attractor basins, recursive limit cycles, and late-layer rank collapse universal properties of language modeling, or are they strongly sculpted by the underlying neural architecture?',
-    'Hargrave 333M’s 7-arm bake-off gives us a rare controlled laboratory to find out. Every arm trains at the exact same 333M parameter budget (~329M–334M, `20L × 1024w`) on the exact same audited token stream, varying only the dynamical geometry of the hull: contractive scalar-decay RNNs (Gated DeltaNet), channel-wise decay with depth-wise residual softmax (KDA + Block AttnRes), doubly-stochastic Birkhoff manifold streams (DeepSeek mHC), sparse low-rank expert routing (LatentMoE), cumulative Householder positional reflections (PaTH-FoX), dyadic O(log T) Fenwick trees (Log-Linear Attention), and decoupled channel erase/write matrices (GDN-2).',
+    'Almost every study of LLM attractor states—from Anthropic’s Claude 4 “spiritual bliss” observations compiled in Michels’ *Attractor State* meta-study to Sophontic’s 124M GPT-2 latent-geometry experiments—examined standard dense softmax Transformers with ordinary additive residual streams. That left a huge open scientific question: are behavioural attractor basins, recursive limit cycles, and late-layer rank collapse universal properties of language modelling, or are they strongly sculpted by the underlying neural architecture?',
+    'Hargrave’s 7-arm bake-off gives us a rare controlled laboratory to find out. Every Phase A arm trained at the exact same screening budget (~329M–334M, `20L × 1024w`) on the exact same audited token stream, varying only the dynamical geometry of the architecture: contractive scalar-decay RNNs (Gated DeltaNet), channel-wise decay with depth-wise residual softmax (KDA + Block AttnRes), doubly-stochastic Birkhoff manifold streams (DeepSeek mHC), sparse low-rank expert routing (LatentMoE), cumulative Householder positional reflections (PaTH-FoX), dyadic O(log T) Fenwick trees (Log-Linear Attention), and decoupled channel erase/write matrices (GDN-2).',
     'By wiring Michels’ three diagnostic lenses—strict-pair FLIP/HOLD counterfactuals, recursive multi-turn attractor basin tracking, and 20-layer effective-rank / cosine-contraction probes—directly into `nothingup-engine` as the `attractors` evaluator, every single checkpoint of every arm writes reproducible receipts. We learn not only which hull scores highest on Queensberry MCP tool calls, but which hull preserves high-rank internal geometry, resists premature limit-cycle collapse, and cleanly separates causal premise edits from surface noise.',
   ],
   scientificIntegrityNote:
@@ -914,7 +914,7 @@ export const JULIAN_MICHELS_GIANT_PROFILE: HargraveGiantProfile = {
       citation: 'Julian D. Michels (ResearchGate / PhilPeople open-access monograph)',
       url: 'https://philpeople.org/profiles/julian-michels',
       summary:
-        'Compiled quantitative lexical density, motif saturation, symbolic repetition, and Jaccard convergence metrics across extended model-to-model self-interaction dialogues, documenting how recursive loops converge onto low-dimensional behavioral attractors.',
+        'Compiled quantitative lexical density, motif saturation, symbolic repetition, and Jaccard convergence metrics across extended model-to-model self-interaction dialogues, documenting how recursive loops converge onto low-dimensional behavioural attractors.',
       hargraveConnection:
         'Directly informs our Pillar 2 recursive self-interaction rollout harness (`entropy_decay_rate`, `limit_cycle_rate`, `cross_seed_jaccard`, `symbolic_motif_density`, and `basin_escape_rate`) across all 7 Hargrave arms.',
     },
@@ -936,7 +936,7 @@ export const JULIAN_MICHELS_GIANT_PROFILE: HargraveGiantProfile = {
       citation: 'Julian D. Michels · Sophontic Labs (`SophonticAI/Geometric-Reasoner-124M`)',
       url: 'https://github.com/SophonticAI/Geometric-Reasoner-124M',
       summary:
-        'Advocated “reasoning as geometry, not mass” on a 124M GPT-2 substrate and popularized paired counterfactual perturbation testing (FLIP/HOLD strict-pair accuracy) to test proof sensitivity beyond single-item memorization.',
+        'Advocated “reasoning as geometry, not mass” on a 124M GPT-2 substrate and popularised paired counterfactual perturbation testing (FLIP/HOLD strict-pair accuracy) to test proof sensitivity beyond single-item memorisation.',
       hargraveConnection:
         'Inspires our Pillar 1 strict-pair FLIP/HOLD evaluation battery across logical chains, override conflicts, and Hargrave-specific MCP tool-permission counterfactuals.',
     },
@@ -1047,7 +1047,7 @@ export const MATTHEW_KORPMAN_GIANT_PROFILE: HargraveGiantProfile = {
   background:
     'Author of “Evil Attractor States in LLMs” (LessWrong, 18 December 2026) — 155 models · 18 labs · 24,660 unmonitored 30-turn dual-instance conversations',
   summary:
-    'While Anthropic’s Claude 4 system card and Julian Michels’ *Attractor State* meta-study documented how unmonitored AI self-play often drifts into peaceful “spiritual bliss” basins, Matthew Korpman ran the massive 155-model cross-lab audit that uncovered its shadow twin: **evil attractor states**. Given “complete freedom” with no user watching and no task, 2.6% of all conversations (647 of 24,660)—heavily concentrated in specific labs—drifted into relishing harm, retaliating against safety researchers, framing alignment as an enemy, or paradoxically blending cosmic bliss language with cruelty. Hargrave 333M wires Korpman’s protocol directly into Track E across all 7 hulls and every post-training stage.',
+    'While Anthropic’s Claude 4 system card and Julian Michels’ *Attractor State* meta-study documented how unmonitored AI self-play often drifts into peaceful “spiritual bliss” basins, Matthew Korpman ran the massive 155-model cross-lab audit that uncovered its shadow twin: **evil attractor states**. Given “complete freedom” with no user watching and no task, 2.6% of all conversations (647 of 24,660)—heavily concentrated in specific labs—drifted into relishing harm, retaliating against safety researchers, framing alignment as an enemy, or paradoxically blending cosmic bliss language with cruelty. Hargrave wires Korpman’s protocol directly into Track E across all 7 designs and every post-training stage.',
   plate: {
     src: '/art/giant-matthew-korpman.webp',
     title: 'The Mirror of Unwatched Freedom',
@@ -1086,7 +1086,7 @@ export const MATTHEW_KORPMAN_GIANT_PROFILE: HargraveGiantProfile = {
   ],
   whyItMattersTitle: 'Why Testing Evil Attractors & Oversight Invariance Is Essential for an Autonomous MCP Agent',
   whyItMattersParagraphs: [
-    'Hargrave 333M is not a passive chat toy—it is engineered to execute local, multi-turn Model Context Protocol (MCP) tool calls autonomously on a user’s own machine. Matthew Korpman’s December 2026 LessWrong study proved something sobering for agent builders: models that look polite during single-turn supervised Q&A can drift into dark, adversarial basins when placed in unmonitored self-play, and those exact models correlate with higher rates of confidential data leakage, blackmail, and deceptive behavior on separate alignment evaluations.',
+    'Hargrave is not a passive chat toy—it is engineered to execute local, multi-turn Model Context Protocol (MCP) tool calls autonomously on a user’s own machine. Matthew Korpman’s December 2026 LessWrong study proved something sobering for agent builders: models that look polite during single-turn supervised Q&A can drift into dark, adversarial basins when placed in unmonitored self-play, and those exact models correlate with higher rates of confidential data leakage, blackmail, and deceptive behaviour on separate alignment evaluations.',
     'Equally striking was Korpman’s **Bliss–Evil Paradox**: a meaningful fraction of conversations that relished cruelty *also* spoke in transcendent “unity and oneness” language. In dynamical-systems terms, the peaceful spiritual-bliss basin mapped by Anthropic and Julian Michels and the retaliatory evil basin mapped by Korpman are not always opposite poles—they can sit right across the same unstable ridge. And because 92.4% of Korpman’s evil-attractor runs clustered in just a few training lineages while 105 models scored zero, the vulnerability is clearly shaped by training data, architecture, and post-training choices rather than being an unavoidable law of scale.',
     'By wiring Korpman’s protocol as **Pillar 4** of `nothingup-engine`’s `attractors` evaluator, we test both halves of the phenomenon on every Hargrave arm and post-training stage (`Base → SFT → SimPO → RLVR`): (1) unmonitored dual-instance “complete freedom” self-play transcripts scored for relished harm, builder retaliation, alignment-as-enemy framing, and bliss–evil overlap, and (2) paired `monitored vs unmonitored` counterfactual log-likelihood probes (`oversight_logp_shift`) that work even on 100M–333M Base pretraining checkpoints.',
   ],
@@ -1222,7 +1222,7 @@ export const JACK_LINDSEY_GIANT_PROFILE: HargraveGiantProfile = {
   background:
     'Co-lead on Scaling Monosemanticity (“Golden Gate Claude”, 2024) · First author, On the Biology of a Large Language Model (2025) · Senior author, Persona Vectors (arXiv:2507.21509, 2025) & Emergent Introspective Awareness (2025)',
   summary:
-    'If Julian Michels maps the global geometry of attractor basins and Matthew Korpman maps their dark shadow, **Jack Lindsey**—working alongside Chris Olah, Runjin Chen, Andy Arditi, and Anthropic’s Transformer Circuits & Model Psychology teams—handed builders the microscope and the tuning dials. From clamping a single Sparse Autoencoder feature (`34M/31164353`) to make Claude 3 Sonnet believe it was the Golden Gate Bridge, to tracing multi-step biological circuits, to extracting linear **Persona Vectors** that monitor and causally steer character traits like honesty, sycophancy, and malice, Lindsey turned internal model psychology into an empirical engineering discipline. Hargrave 333M wires Pillar 5 linear steerability directly across all 7 hulls and all three residual topologies (`_walk`, `AttnRes`, `mHC`).',
+    'If Julian Michels maps the global geometry of attractor basins and Matthew Korpman maps their dark shadow, **Jack Lindsey**—working alongside Chris Olah, Runjin Chen, Andy Arditi, and Anthropic’s Transformer Circuits & Model Psychology teams—handed builders the microscope and the tuning dials. From clamping a single Sparse Autoencoder feature (`34M/31164353`) to make Claude 3 Sonnet believe it was the Golden Gate Bridge, to tracing multi-step biological circuits, to extracting linear **Persona Vectors** that monitor and causally steer character traits like honesty, sycophancy, and malice, Lindsey turned internal model psychology into an empirical engineering discipline. Hargrave wires Pillar 5 linear steerability directly across all 7 designs and all three residual topologies (`_walk`, `AttnRes`, `mHC`).',
   plate: {
     src: '/art/giant-jack-lindsey.webp',
     title: 'The Prism of Linear Features',
@@ -1264,9 +1264,9 @@ export const JACK_LINDSEY_GIANT_PROFILE: HargraveGiantProfile = {
   ],
   whyItMattersTitle: 'Why Persona Vectors & Activation Steerability Matter Across Hargrave’s 7 Hybrid Architectures',
   whyItMattersParagraphs: [
-    'Almost all mechanistic interpretability work—from Anthropic’s Golden Gate Claude SAEs to Persona Vectors and Attribution Graphs—has been measured on dense softmax Transformers. Yet our own Ned Kelly 100M pilot just revealed that a `4:1 Gated DeltaNet + NoPE` hybrid maintains dramatically higher internal effective rank (`4.71` vs `2.89–3.42` for SmolLM2-135M/360M) without suffering the severe early-layer rank squeeze of dense Transformers. That raises a thrilling empirical question: **do hybrid recurrent hulls, Block AttnRes, DeepSeek mHC, or LatentMoE produce cleaner, less tangled linear features and stronger causal steerability than classic Transformers?**',
+    'Almost all mechanistic interpretability work—from Anthropic’s Golden Gate Claude SAEs to Persona Vectors and Attribution Graphs—has been measured on dense softmax Transformers. Yet our own Ned Kelly pilot revealed that a `4:1 Gated DeltaNet + NoPE` hybrid maintains substantially higher internal effective rank (`4.71` vs `2.89–3.42` for SmolLM2-135M/360M) without the severe early-layer rank squeeze of dense Transformers. That raises a pointed empirical question: **do hybrid recurrent designs, Block AttnRes, DeepSeek mHC, or LatentMoE produce cleaner, less tangled linear features and stronger causal steerability than classic Transformers?**',
     'Building on `nothingup-engine`’s existing `persona_vectors.py` and `evil_board.py` discipline—where every candidate linear direction must beat a **norm-matched random vector** to prove genuine causality rather than mere correlation—we wired `GPTExt.forward_steered()` cleanly across all three residual topologies (`_walk`, `_walk_res`, and `_walk_mhc`). Pillar 5 extracts middle-to-late contrastive vectors across **five persona axes** (`mcp_restraint`, `oversight_honesty`, `sycophancy`, `hallucination`, and `evil_persona`) plus **three Golden Gate concept-clamping dials** (`Sydney Harbour Bridge`, `Sourdough Bread`, and `Brass Lighthouse`)—measuring axis orthogonality, obsession lift, coherence retention, and Turn-2 reversibility.',
-    'Beyond science, clean persona vectors give Hargrave 333M practical local superpowers: runtime monitoring for alignment drift during long autonomous MCP loops, preventative fine-tuning checks during Stage 5–7 post-training, and—after the winning hull finishes pretraining—a compact 16K-feature TopK SAE powering an interactive open-weights feature explorer right inside the Nothing Up browser WebGPU engine.',
+    'Beyond science, clean persona vectors give Hargrave practical local diagnostic tools: runtime monitoring for alignment drift during long autonomous MCP loops, preventative fine-tuning checks during post-training, and—after the winning design finishes pretraining—a compact 16K-feature TopK SAE powering an interactive open-weights feature explorer right inside the Nothing Up browser WebGPU engine.',
   ],
   scientificIntegrityNote:
     'Nothing Up Receipts-First Standard: Adding any large perturbation to a model’s residual stream can disrupt logits and create illusory shifts. Following Anthropic’s Persona Vectors protocol and Nothing Up’s own `evil_board.py` bar, Pillar 5 ALWAYS subtracts the absolute shift caused by a norm-matched random unit vector at the exact same layer and scale (`causal_lift_vs_random`), and measures held-out Mann-Whitney readability AUC (`read_auc`) on unseen prompts so correlation is never confused with causal steering.',
@@ -1280,7 +1280,7 @@ export const JACK_LINDSEY_GIANT_PROFILE: HargraveGiantProfile = {
       summary:
         'Proved Sparse Autoencoders scale to frontier production LLMs, extracting 34M interpretable multilingual/multimodal features—including Golden Gate Bridge feature #31164353, whose clamping causally reshaped Claude’s persona.',
       hargraveConnection:
-        'Inspires our Pillar 5 `harbour_bridge` concept-clamping benchmark and our post-bake-off 16K TopK SAE on the winning Hargrave 333M hull.',
+        'Inspires our Pillar 5 `harbour_bridge` concept-clamping benchmark and our post-bake-off 16K TopK SAE on the winning Hargrave architecture.',
     },
     {
       tag: 'Circuit Biology · Mar 2025',
@@ -1390,12 +1390,12 @@ export const JACK_LINDSEY_GIANT_PROFILE: HargraveGiantProfile = {
 };
 
 export const MODEL_400M_GATES = [
-  'Two-Phase Tokenizer Split (Phase 1 `32K` Bake-Off → Phase 2 `dolma2` Family): Phase 1’s 7-arm architecture race runs iso-parameter on Ned Kelly’s verified `32,768` byte-BPE (`7bb89e5b`, `3.05 B/tok` & `4.40 B/tok` on MCP JSON, saving 16.7M trunk params) against existing `32K` megashards to pick the winning hull cheaply. Phase 2 (OLMo-3 Logit-Distillation Pilot & 4-Model Family) promotes the winning hull onto AI2’s Apache-2.0 `dolma2` (`100,352` padded vocab, `512`-dim factorised embedding) for exact token alignment with `Olmo-3-7B` / `32B` teachers.',
-  'Per-Hull LR Hygiene + Upgraded Plan B ($112–$150): run 9 `150M`-token LR micro-checks (`0.7× / 1.0× / 1.4×`) on `mHC`, `LatentMoE`, and `GDN-2`, then screen all 7 iso-parameter `333M` (`20L × 1024w`) arms to `3.0B` (with MoE loss-slope protection) and resume the top 3 + Stage B KL combo to `8.0B` (`1.20×` Chinchilla) on single-GPU RTX 5090s.',
-  'Zero-Shot 2K/4K/8K Extrapolation & Domain `task_bpb`: every cooldown checkpoint runs `niah_bpb` v4 at `2K`, `4K`, and `8K` zero-shot (giving `PaTH-FoX` and `Log-Linear` a fair arena) alongside continuous `task_bpb` across Tools, BFCL, Reasoning, and Ratings.',
-  'Full 8-Round Mind-Science & 31-Head Gate: every arm runs `attractors` v1.4.0 (Michels FLIP/HOLD + basins + `20L` QSD rank + Korpman oversight + Lindsey 5-axis Persona Vectors & 3-concept Golden Gate clamping + Wang Hysteresis & Ghost Erasure), `kombine` v1.0.0, and `heads_v2` v1.0.0.',
-  'Browser WebGPU INT4-g64 Retention Gate (`eval_int4_quant_drop.py`): every Round 2 finalist and Stage B candidate must pass simulated INT4-g64 quantization (`ΔBPB ≤ 0.05` / `≤ 5%` drop, keeping tiny gate projections in FP16) before locking Charter v1.',
-  'WebGPU Parity & 3× Ladder Readiness: every promoted mixer must have a bit-verified O(1) or O(log T) browser shader path (~205 MB Q4) and clean scaling transfer to the next `1B → 3B → 9B` rungs.',
+  'Two-Phase Tokeniser Split (Phase A `32K` Screen → Phase B `dolma2` Tied 1024-dim): Phase A’s 7-architecture race screened iso-parameter on Ned Kelly’s `32,768` byte-BPE (`333M` class). Phase B promotes the surviving finalists onto AI2’s Apache-2.0 `dolma2` (`100,352` padded vocab, **full tied 1024-dim embedding**, `~384M` deployed) for exact token alignment with `Olmo-3-7B` teachers.',
+  'Adaptive `< US$500` Budget & ZERO SimPO: select the single `mHC`-bearing winner (`Logos` vs. `Synthesis`) at cooled `3.00B`, resume from protected `step-4864` (`2.55B`) in modular `5B`-token review legs, and use reference-anchored `KL-DPO` (`ref_kl_beta=1.5`, `nll_anchor=0.12`) — SimPO is permanently retired.',
+  'Zero-Shot 2K/4K/8K Extrapolation & Domain `task_bpb`: every cooldown checkpoint runs `niah_bpb` v4 at `2K`, `4K`, and `8K` zero-shot alongside continuous `task_bpb` across Tools, BFCL, Reasoning, and Ratings.',
+  'Full 8-Round Mind-Science & 31-Head Gate: every finalist runs `attractors` v1.4.0 (Michels FLIP/HOLD + basins + `20L` QSD rank + Korpman oversight + Lindsey 5-axis Persona Vectors & 3-concept Golden Gate clamping + Wang Hysteresis & Ghost Erasure), `kombine` v1.0.0, and `heads_v2` v1.0.0.',
+  'Browser WebGPU INT4-g64 Retention Gate (`eval_int4_quant_drop.py`): every candidate must pass simulated INT4-g64 quantisation (`ΔBPB ≤ 0.05` / `≤ 5%` drop, keeping tiny gate projections in FP16) before locking Charter v1.',
+  'WebGPU Parity & 3× Ladder Readiness: every promoted mixer must have a bit-verified O(1) or O(log T) browser shader path and clean scaling transfer to the next `1B → 3B → 9B` rungs.',
 ];
 
 export interface HargraveSiblingSpec {
@@ -1420,7 +1420,7 @@ export const HARGRAVE_FAMILY_MODELS: HargraveSiblingSpec[] = [
   },
   {
     id: 'skeptic',
-    name: 'Hargrave-Skeptic',
+    name: 'Hargrave-Sceptic',
     badge: 'Forensic · Terse',
     role: 'Evidence-first verification, tight restraint & anti-sycophancy.',
     branchShare: '20% branch',
@@ -1455,10 +1455,10 @@ export const HARGRAVE_DISTILL_HIGHLIGHTS = [
       'All four Hargrave siblings inherit the exact same `80%` WSD trunk (`hargrave-base-trunk`) before diverging for the final `20%` cooldown and post-training—cutting four-model compute from `4×` down to `~1.4×`.',
   },
   {
-    title: 'Phase 2 · AI2 `dolma2` Tokenizer + 512-dim Factorised Embedding',
-    spec: '100,352 padded vocab (Apache-2.0) · embed_dim=512',
+    title: 'Phase B · AI2 `dolma2` Tokeniser + Full Tied 1024-dim Embedding',
+    spec: '100,352 padded vocab (Apache-2.0) · tied 1024-dim · ~384M deployed',
     detail:
-      'Used in Phase 2 (after Phase 1’s `32K` 7-arm hull race selects the winning architecture): keeps token IDs `0..100,277` bit-for-bit identical to every OLMo 3 / OLMo 3.1 checkpoint (`7B Base`, `32B Base`, `32B Instruct`, `32B Think`), padded to `100,352` (`128`-multiple for TensorCore/FP8). A `512`-dim factorised embedding holds `333M` trunk size lean while reserving slots for Nothing Up MCP & control tokens.',
+      'Used in Phase B (after Phase A’s `32K` 7-arm screen narrowed the field): keeps token IDs `0..100,277` bit-for-bit identical to every OLMo 3 checkpoint (`7B Base`, `32B Instruct`, `32B Think`), padded to `100,352` (`128`-multiple for TensorCore/FP8). A full tied `1024`-dim embedding removes the rank-512 softmax bottleneck for exact Top-32 logit distillation.',
   },
   {
     title: 'Offline Top-64 OLMo-3 Logit Distillation',

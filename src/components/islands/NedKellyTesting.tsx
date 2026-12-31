@@ -1,4 +1,4 @@
-// The live half of Ned Kelly 100M's Testing tab (/models/ned-kelly/testing): pick a test and see where the
+// The live half of Ned Kelly's Testing tab (/models/ned-kelly/testing): pick a test and see where the
 // finished model lands among every outside model on our leaderboard. The rest of the page is plain HTML in testing.astro.
 import React, { useMemo, useState } from 'react';
 import { useApi } from '@/lib/useApi';
@@ -35,7 +35,7 @@ function NedKellyTestingInner() {
         id: s.variant_key || `${s.model_key}:${s.tuning}`, name: s.model_name, value: Number(s.value), n: s.n ?? null,
         meta: [size(s.params_m), s.org, s.tuning].filter(Boolean).join(' · '),
       }));
-    const ned: Rung = { id: 'ned', name: 'Ned Kelly 100M', meta: '103M · Nothing Up · finished model', value: test.final, n: test.n, ned: true };
+    const ned: Rung = { id: 'ned', name: 'Ned Kelly', meta: '103M · Nothing Up · shipped model', value: test.final, n: test.n, ned: true };
     const rungs = [...outside, ned].sort((a, b) => b.value - a.value || Number(b.ned ?? false) - Number(a.ned ?? false));
     const above = outside.filter((r) => r.value > test.final + 0.0005).length;
     const level = outside.filter((r) => Math.abs(r.value - test.final) <= 0.0005).length;
@@ -102,7 +102,7 @@ function NedKellyTestingInner() {
         </button>
       )}
       <p className="nks-note">
-        Places are worked out from the <a href="/models/ned-kelly/leaderboard">live leaderboard</a> each time this page opens, using Ned’s finished model (step{' '}
+        Places are worked out from the <a href="/models/ned-kelly/leaderboard">live leaderboard</a> each time this page opens, using Ned’s shipped blend (Stage 6 + Stage 8 step{' '}
         {FINAL.step.toLocaleString('en-AU')}). Models answered different numbers of questions, so close places mean little.
       </p>
     </div>

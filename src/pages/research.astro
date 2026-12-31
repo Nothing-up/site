@@ -12,9 +12,10 @@ import { btnCls } from '../lib/ui';
   <main id="main-content">
     <h1>Research <span class="q">submit a paper, or run one of our checkpoints in your own lab</span></h1>
     <p class="researchlead">
-      Nothing Up is a small kernel built in the open. Researchers can send a paper for us to read, or ask
-      for a checkpoint at one of the sizes we can put in a lab. Both start in the public repository, so the question,
-      the answer and the terms stay visible.
+      Nothing Up builds small open language models — and the open-source <a href="/factory">Factory</a> that trains
+      them — completely in the open. Researchers can send a paper for us to read, or ask for a checkpoint at one of
+      the sizes we can put in a lab. Both start in the public repository, so the question, the answer and the terms
+      stay visible.
     </p>
 
     <div class="researchgrid">
@@ -23,7 +24,7 @@ import { btnCls } from '../lib/ui';
         <p>
           Send a link to the paper and one paragraph on what it tests. We read replications, negative results and
           methods as readily as positive ones; a paper that tells us a test is wrong is as useful as one that tells
-          us a ship is good.
+          us a model is good.
         </p>
         <p>
           If it fits, we put the test on the fleet and read it the way we read everything: the same{' '}
@@ -41,14 +42,13 @@ import { btnCls } from '../lib/ui';
         <h2>Run a model locally <span class="note">the checkpoint, its run id and its record, in your lab</span></h2>
         <p>
           Our <a href="/models/ned-kelly/checkpoints">checkpoints</a> are open research artifacts. We share our shipped flagship{' '}
-          <b><a href="/models/ned-kelly">Ned Kelly 100M</a></b> (103.1M
-          parameters, 64.8 MB WebGPU Q4, <a href="/licensing">Apache-2.0</a>) and our upcoming{' '}
-          <b><a href="/models/hargrave">Hargrave 333M</a></b> release candidate. Each
+          <b><a href="/models/ned-kelly">Ned Kelly</a></b> (64.8 MB download, <a href="/licensing">Apache-2.0</a>) and our upcoming{' '}
+          <b><a href="/models/hargrave">Hargrave</a></b> release candidate (Phase B public trials live). Each
           comes with the run id, spec, tokeniser and <a href="/models/ned-kelly/ledger">provenance record</a>, loaded by the <span class="mono">nothingup</span>
           engine on MLX (Apple silicon) or torch (CUDA).
         </p>
         <p>
-          Ned Kelly 100M <a href="/try">runs live in your browser today</a>; public Hugging Face weights unlock on 12 January 2027.
+          Ned Kelly <a href="/try">runs live in your browser today</a>; public Hugging Face weights unlock on 12 January 2027.
           Ask in the repository if you want to coordinate early evaluation or replication on a specific run.
         </p>
         <div class="researchacts">
@@ -75,7 +75,7 @@ import { btnCls } from '../lib/ui';
       <h2>What we ask <span class="note">the terms are agreed in the issue, not buried here</span></h2>
       <ul class="researchterms">
         <li><b>Cite the run id.</b> It is the model's identity: the spec, the data and the code state behind it.</li>
-        <li><b>Do not redistribute the checkpoint.</b> It is a research artifact; ask us before it travels further.</li>
+        <li><b>Shipped Apache-2.0 models are free to redistribute.</b> Releases like Ned Kelly carry no redistribution restriction. For pre-release or non-commercial (CC BY-NC) research checkpoints, please ask us before passing them further.</li>
         <li><b>Share the reading.</b> Tell us what you measured and what happened, including the result that did not work.</li>
         <li><b>No paper is required to ask for a checkpoint.</b> A question, a use and a place to run it are enough.</li>
       </ul>

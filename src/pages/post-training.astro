@@ -10,10 +10,10 @@ import PostTraining from '../components/islands/PostTraining';
   <main id="main-content" class="ptpage">
     <h1>Post-training data</h1>
     <p class="ptlead">
-      A base version's post-training is a <b>stage</b>: the tool set, the generalisation shelf, the instruction
-      shelf, the cheater (off unless it is turned on). Each stage names a corpus, and a corpus resolves through{' '}
-      <a href="/library">the library</a> — its shelves, their books, and the register they are recorded against
-      (see also Ned Kelly 100M's audited <a href="/models/ned-kelly/ledger">123-source Corpus Ledger</a>). Click a row for a sample.
+      Post-training is organised into <b>stages</b>: teaching tool use, generalising across topics, following
+      instructions, and running optional held-out leak checks (off unless turned on). Each stage points to a named
+      dataset inside <a href="/library">the Library</a>, where you can audit every book and licence (see also
+      Ned Kelly&apos;s audited <a href="/models/ned-kelly/ledger">123-source Corpus Ledger</a>). Click a row for a sample.
     </p>
     <PostTraining client:load />
   </main>

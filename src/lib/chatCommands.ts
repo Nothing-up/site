@@ -1,5 +1,5 @@
-// Deterministic local slash commands & transcript export helpers for the Ned Kelly 100M chat terminal.
-// Commands execute immediately without spending tokens or letting a 100M model hallucinate tool lists.
+// Deterministic local slash commands & transcript export helpers for the Ned Kelly chat terminal.
+// Commands execute immediately without spending tokens or letting a small model invent tool lists.
 
 import { loadPrefs, permOf, type McpServer, type McpStatus } from '@/lib/mcp';
 import { BUILTIN_BROWSER_TOOLS } from '@/lib/chatTools';
@@ -45,7 +45,7 @@ export function parseSlashCommand(input: string): ParsedSlashCommand | null {
   return null;
 }
 
-/** Deterministic Markdown inventory of every tool currently wired to Ned Kelly 100M. */
+/** Deterministic Markdown inventory of every tool currently wired to Ned Kelly. */
 export function buildToolsReportMarkdown(opts: {
   toolsOn: boolean;
   mcpServers: McpServer[];
@@ -54,7 +54,7 @@ export function buildToolsReportMarkdown(opts: {
   const { toolsOn, mcpServers, mcpStatuses } = opts;
   const lines: string[] = [];
   if (!toolsOn) {
-    lines.push('**Tools are currently switched off.** Switch them on in the `Tools` tray below to let Ned Kelly 100M call browser and MCP tools.');
+    lines.push('**Tools are currently switched off.** Switch them on in the `Tools` tray below to let Ned Kelly call browser and MCP tools.');
     return lines.join('\n');
   }
 
@@ -88,14 +88,14 @@ export function buildToolsReportMarkdown(opts: {
   }
   if (topK > 0) {
     lines.push('');
-    lines.push(`*Up to the ${topK} most relevant MCP tools are sent alongside the ${BUILTIN_BROWSER_TOOLS.length} browser tools on each turn to fit Ned Kelly 100M’s 4K context window.*`);
+    lines.push(`*Up to the ${topK} most relevant MCP tools are sent alongside the ${BUILTIN_BROWSER_TOOLS.length} browser tools on each turn to fit Ned Kelly’s 4K context window.*`);
   }
   return lines.join('\n');
 }
 
 export function buildHelpMarkdown(): string {
   return [
-    '### Ned Kelly 100M Console Commands',
+    '### Ned Kelly Console Commands',
     '- `/tools` — inspect every active browser tool and connected MCP server',
     '- `/mcp` — open the inline MCP server toggle tray',
     '- `/xray` — toggle the Glass Box live WebGPU & wire telemetry panel',
@@ -115,7 +115,7 @@ export function formatThreadMarkdown(says: readonly Say[], title?: string): stri
   const out: string[] = [];
   if (title?.trim()) out.push(`# ${title.trim()}`, '');
   for (const s of says) {
-    const who = s.role === 'you' ? 'User' : (s.model || 'Ned Kelly 100M');
+    const who = s.role === 'you' ? 'User' : (s.model || 'Ned Kelly');
     out.push(`## ${who}`, '');
     if (s.meta?.tool_calls?.length) {
       for (const tc of s.meta.tool_calls) {
@@ -137,7 +137,7 @@ const PROVENANCE_LABEL: Record<string, string> = {
 
 /** Format a single assistant reply as a crisp, shareable Markdown receipt trace. */
 export function formatVerifiedReceiptMarkdown(say: Say, question?: string): string {
-  const out: string[] = ['### Ned Kelly 100M — Verified Receipt', ''];
+  const out: string[] = ['### Ned Kelly — Verified Receipt', ''];
   if (question?.trim()) {
     out.push(`**Question:** ${question.trim()}`, '');
   }

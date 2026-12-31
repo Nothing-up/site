@@ -44,8 +44,8 @@ export interface CatalogCategory {
   tests: CatalogTest[];
 }
 
-/** The back of an industry-standard card (13 November): no model we track has a reading, so no board is drawn. */
-const NO = 'No reading of this test is held for any model we track: Artificial Analysis does not publish it here and we have not run it, so there is no board to show and nothing is compared. Running it means fetching the dataset at a pinned revision and scoring each model the way our other tests are scored.';
+/** The back of a legacy standard card: points visitors to the live Eval Directory and Fleet Leaderboard. */
+const NO = 'This legacy archive view does not display a score for this test. See the live Eval Directory (/leaderboard/evals) and Fleet Leaderboard (/models/ned-kelly/leaderboard) for current self-run standings across tracked models.';
 
 /** The back of a coding test we have just added (9 December): registered, and being read on every model we track. */
 const SCORING = 'Being read on every model we track, ships and outside models alike: the board fills as each model\'s score lands. Items found in our ships\' own code shelves are left out for every model.';
@@ -56,7 +56,7 @@ const STARS_PAGE = '/library/discoveries/stars';
 export const TEST_CATALOG: CatalogCategory[] = [
   {
     key: 'logic',
-    about: 'can a model reason from what it is given: our three tests have boards, and beside them are the five most-cited industry standards for chaining and deduction, not yet read on any model we track, so their cards give the case for and against each and say so',
+    about: 'can a model reason from what it is given: our three legacy tests have boards, and beside them sit five widely cited deduction standards — see the live Eval Directory (/leaderboard/evals) for current BIG-Bench Hard and reasoning scores',
     tests: [
       {
         key: 'logic-deck', source: 'ours', board: 'logic-deck', art: '/art/test-chaining.webp',
@@ -126,7 +126,7 @@ export const TEST_CATALOG: CatalogCategory[] = [
   },
   {
     key: 'knowledge',
-    about: 'what a model holds: grade-school science read by loss, beside the five most-cited tests of knowledge and factual recall, none yet read on a model we track',
+    about: 'what a model holds: grade-school science read by loss, beside five widely cited tests of knowledge and factual recall — see the live Eval Directory (/leaderboard/evals) for current MMLU, MMLU-Pro, and SimpleQA scores',
     tests: [
       {
         key: 'arc', source: 'ours', board: 'arc', art: '/art/test-arc.webp',
@@ -358,7 +358,7 @@ export const TEST_CATALOG: CatalogCategory[] = [
   },
   {
     key: 'agent',
-    about: 'acting through tools until the errand is done: our drone tasks run browser, email and phone work but are not scored yet, and the five most-cited agent tests stand beside them, none read on a model we track',
+    about: 'acting through tools until the errand is done: see the live Eval Directory (/leaderboard/evals) for current tool-calling boards (When2Call, BFCL, LiveMCPBench, JSONSchemaBench), alongside five widely cited agent standards',
     tests: [
       {
         key: 'drones', source: 'ours', board: 'none', noBoard: 'Not a benchmark yet: no task set is fixed and nothing scores a run, so there is no board. A fixed set of tasks with a pass or fail grade would make one.',

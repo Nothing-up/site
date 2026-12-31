@@ -2,15 +2,15 @@
   "class": {
     "name": "Nothing Up",
     "title": "The MCP Tool-Calling Record",
-    "tagline": "One record: the smallest model that passes our MCP tool-calling standard. Shipped Ned Kelly 100M holds a 9–0 audited Queensberry MCP bout record; full-set Record Book gates remain open.",
-    "about": "Ned Kelly 100M has 103,093,157 parameters (102.6M unique) and is shipped with an audited & reproducible 9–0 Queensberry MCP bout record. It passes BFCL v4 Irrelevance (85% vs 80% bar); full-set measurement across the remaining three Record Book gates remains open.",
+    "tagline": "One record: the smallest model that passes our MCP tool-calling standard. Shipped Ned Kelly holds an audited 9–0 Queensberry tool-calling record; full-set Record Book gates remain open.",
+    "about": "Ned Kelly has 103,093,157 parameters (102.6M unique) and ships with an audited 9–0 head-to-head tool-calling record. It passes BFCL v4 Irrelevance (85% vs 80% bar); full-set measurement across the remaining three Record Book gates remains open.",
     "sizes": [
       {
         "size": "100m",
         "ship": "Ned Kelly",
         "status": "shipped",
         "params": 103093157,
-        "role": "Ned Kelly 100M: shipped flagship, built to call MCP tools (audited 9W–0D–0L Queensberry MCP record; BFCL v4 Irrelevance passed at 85%)."
+        "role": "Ned Kelly: shipped flagship, built to call MCP tools (audited 9W–0L–0D Queensberry record; BFCL v4 Irrelevance passed at 85%)."
       }
     ]
   },
@@ -21,9 +21,9 @@
       "tab": "MCP tool calling",
       "title": "The world's smallest model that passes the MCP tool-calling standard",
       "one_line": "It picks the right tool from a long list, fills in the arguments exactly, keeps going over several turns, and makes no call when no tool fits.",
-      "holder": "Open. Ned Kelly 100M (103.1M parameters) clears BFCL v4 Irrelevance at 85% (≥ 80% bar), while full-set passes across all four checks remain open.",
+      "holder": "Open. Ned Kelly (103.1M parameters) clears BFCL v4 Irrelevance at 85% (≥ 80% bar), while full-set passes across all four checks remain open.",
       "status": "attempt",
-      "status_note": "Ned Kelly 100M clears BFCL v4 Irrelevance (85%), with 20-Tool Schema Needle at 80% (bar 90%), BFCL v4 Live (15%), and Multi-Turn (0%) still below the full record bar. No smaller model has passed all four checks either, so nobody holds this record yet.",
+      "status_note": "Ned Kelly clears BFCL v4 Irrelevance (85%), with 20-Tool Schema Needle at 80% (bar 90%), BFCL v4 Live (15%), and Multi-Turn (0%) still below the full record bar. No smaller model has passed all four checks either, so nobody holds this record yet.",
       "why": "Small models that call tools already exist, from 26 million parameters up. Calling one tool is not the same as working an MCP server, which offers many tools at once and expects exact arguments, several turns and some restraint. This record is for the smallest model that does all of it.",
       "bar": {
         "model": "The MCP tool-calling standard",
@@ -104,7 +104,7 @@
           "lab_key": "google",
           "params": 270000000,
           "note": "Google's small tool caller for phones",
-          "source": "https://huggingface.co/Cactus-Compute/functiongemma-270m-it"
+          "source": "https://huggingface.co/google/functiongemma-270m-it"
         },
         {
           "name": "Granite 4.0 350M",

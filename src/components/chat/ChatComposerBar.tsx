@@ -1,6 +1,6 @@
-// Bottom composer bar for the Ned Kelly 100M chat console:
+// Bottom composer bar for the Ned Kelly chat console:
 // editing indicator, slash-command autocomplete menu, textarea input, Send/Stop buttons,
-// and quick capability toggle pills (Thinking, Tools & MCP inspector popover, Manage MCP, /tools).
+// and quick capability toggle pills (Thinking, Tools inspector popover, Manage Tools, /tools).
 
 import type { KeyboardEvent, RefObject } from 'react';
 import { Textarea } from '@ui-sdk/react/textarea';
@@ -105,9 +105,9 @@ export function ChatComposerBar({
             value={input}
             onValueChange={onInputChange}
             onKeyDown={onComposerKey}
-            placeholder={hasChosen ? `Ask ${modelName}… or type /tools` : 'Loading Ned Kelly 100M…'}
+            placeholder={hasChosen ? `Ask ${modelName}… or type /tools` : 'Loading Ned Kelly…'}
             aria-label="your question"
-            title="Enter sends · Shift+Enter for a new line · /tools inspects tools · ↑ recalls last question · Esc stops"
+            title="Enter sends · Shift+Enter for a new line · /tools lists connected tools · ↑ recalls last question · Esc stops"
             disabled={!hasChosen}
           />
           {busy ? (
@@ -146,7 +146,7 @@ export function ChatComposerBar({
               data-tools-trigger=""
               className={`consolechip${toolsOk && useTools ? ' on' : ''}${toolsTrayOpen ? ' is-open' : ''}`}
               disabled={!toolsOk}
-              title={toolsOk ? 'Inspect active browser tools and toggle MCP servers' : 'Tools are unavailable'}
+              title={toolsOk ? 'Inspect active browser tools and external connections' : 'Tools are unavailable'}
             >
               {toolsOk && useTools ? `Tools · ${totalToolCount}` : 'Tools: Off'}
               <span aria-hidden="true" className="consolechip-caret">{toolsTrayOpen ? '▴' : '▾'}</span>
@@ -155,7 +155,7 @@ export function ChatComposerBar({
               <PopoverTrigger
                 data-tools-trigger=""
                 className="consolechip"
-                title="Toggle open MCP servers"
+                title="Toggle external tool servers"
               >
                 MCP · {mcpServers.filter((s) => s.enabled).length}
                 {activeMcpToolCount > 0 ? ` (${activeMcpToolCount})` : ''}
@@ -166,8 +166,8 @@ export function ChatComposerBar({
             <a
               href="/settings/mcp"
               className="consolechip-link consolechip-desktop-only"
-              title="Manage MCP servers in Settings"
-            >Manage MCP ↗</a>
+              title="Manage external tool servers in Settings"
+            >Manage tools ↗</a>
           ) : null}
           <button
             type="button"

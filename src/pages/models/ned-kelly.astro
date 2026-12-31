@@ -1,8 +1,8 @@
 ---
-// Ned Kelly 100M (/models/ned-kelly): the Spec & Bake-Off tab.
-// Leads with the shipped Charter v20 (Operation 7–0) model (scores and 25-layer design), then walks chronologically through the
-// bake-off and every Postgres charter version (v1 -> v20). Scores come from data/ned-kelly-spec.ts (the Checkpoints
-// record) and the download size from the bundle itself, so neither can go stale. The v10 article and full lab notebook
+// Ned Kelly (/models/ned-kelly): the Spec & Bake-Off tab.
+// Leads with the shipped Charter v20 blend (scores and 25-layer design), then walks chronologically through the
+// bake-off and every charter version (v1 -> v20). Scores come from data/ned-kelly-spec.ts (the Checkpoints
+// record) and the download size from the bundle itself, so neither can go stale. The v10 essay and full lab notebook
 // live at ned-kelly/field-manual.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -42,8 +42,8 @@ const latestCharter = CHARTER_HISTORY[CHARTER_HISTORY.length - 1]?.version ?? CH
 ---
 <Layout
   carved
-  title="Spec & Bake-Off — Ned Kelly 100M — Models — Nothing Up"
-  description={`Ned Kelly 100M (${mb} MB in your browser): what the shipped Charter v${CHARTER_VERSION} model does well and badly, the bake-off that chose the design, and every charter version from v1 to v${latestCharter}.`}
+  title="Spec & Bake-Off — Ned Kelly — Models — Nothing Up"
+  description={`Ned Kelly (${mb} MB in your browser): what the shipped Charter v${CHARTER_VERSION} model does well and badly, the bake-off that chose the design, and every charter version from v1 to v${latestCharter}.`}
   image="/field-notes/ned-kelly-100m/01-hero-pocket-operator.webp"
   ogType="article"
 >
@@ -52,22 +52,26 @@ const latestCharter = CHARTER_HISTORY[CHARTER_HISTORY.length - 1]?.version ?? CH
     <div class="nkc-wrap">
       <header class="nkc-hero">
         <div class="nkc-eyebrow">
-          Ned Kelly 100M · Spec &amp; Bake-Off · Shipped flagship · 9–0 Queensberry MCP record
+          Ned Kelly · Spec &amp; Bake-Off · Shipped release · 9–0 tool-use record
         </div>
         <h1 class="nkc-h1">A small model that uses tools, in your browser</h1>
         <p class="nkc-lede">
-          Ned Kelly has 102.6 million unique parameters (103.1M class), which is tiny. It can’t hold much knowledge, so it was trained to use tools
-          instead: read a tool’s instructions, call it correctly, and leave it alone when it doesn’t fit. Trained for $131.68 direct RTX 5090 compute
-          ($229.84 all-in R&amp;D), it posts an audited &amp; reproducible{' '}
-          <a href="/models/ned-kelly/leaderboard#fight-card">9–0 Queensberry MCP record</a> across sub-400M rivals. Below is the
-          shipped model first, then the bake-off and every charter version from v1 to v{latestCharter} — what we learnt at
-          each step and what changed next.
+          Ned Kelly is deliberately small — 102.6 million unique parameters — so it cannot bluff at encyclopaedia trivia.
+          Instead, it was trained to read a tool’s instructions, call it accurately, and stay silent when none fits. Trained
+          for US$131.68 in direct RTX 5090 compute (US$229.84 all-in), it holds a reproducible{' '}
+          <a href="/models/ned-kelly/leaderboard#fight-card">9–0 head-to-head record</a> across sub-400M rivals. Below is the
+          shipped model first, then the cheap trials that chose its design, and the charter log from v1 to v{latestCharter}.
         </p>
+        <div class="nks-hero-actions">
+          <a class="nkc-btn-link primary" href="/try" data-open-terminal>Try Ned Kelly in your browser →</a>
+          <a class="nkc-btn-link" href="/models/ned-kelly/leaderboard">See the 9–0 receipts →</a>
+          <a class="nkc-btn-link" href="/factory">Build one in the Factory →</a>
+        </div>
         <div class="nkc-kpis">
           <div class="nkc-kpi"><div class="nkc-kpi-val">102.6M</div><div class="nkc-kpi-lbl">Unique parameters</div><div class="nkc-kpi-sub"><span data-claim="layers" data-value="25">25 layers</span> · 103.1M class</div></div>
-          <div class="nkc-kpi"><div class="nkc-kpi-val">{FINAL.tokens_b.toFixed(1)}B</div><div class="nkc-kpi-lbl">Tokens of training</div><div class="nkc-kpi-sub">$131.68 direct ($229.84 all-in)</div></div>
+          <div class="nkc-kpi"><div class="nkc-kpi-val">{FINAL.tokens_b.toFixed(1)}B</div><div class="nkc-kpi-lbl">Tokens of training</div><div class="nkc-kpi-sub">US$131.68 direct (US$229.84 all-in)</div></div>
           <div class="nkc-kpi"><div class="nkc-kpi-val">{mb} MB</div><div class="nkc-kpi-lbl">Browser download</div><div class="nkc-kpi-sub">Downloaded once, runs offline</div></div>
-          <div class="nkc-kpi"><div class="nkc-kpi-val">9–0</div><div class="nkc-kpi-lbl">Queensberry MCP</div><div class="nkc-kpi-sub">vs sub-400M field · v1–v{latestCharter}</div></div>
+          <div class="nkc-kpi"><div class="nkc-kpi-val">9–0</div><div class="nkc-kpi-lbl">Tool-use record</div><div class="nkc-kpi-sub">vs sub-400M field · v1–v{latestCharter}</div></div>
         </div>
         <nav class="nks-jumps" aria-label="Jump to section">
           <a href="#scores">01 · Shipped model</a>
@@ -83,7 +87,7 @@ const latestCharter = CHARTER_HISTORY[CHARTER_HISTORY.length - 1]?.version ?? CH
           <span class="nkc-kicker">01 · Shipped model (Charter v{CHARTER_VERSION})</span>
           <h2 id="scores-h">What it’s good at, what it isn’t, and how it’s built</h2>
           <p>
-            Scores for the final Charter v{CHARTER_VERSION} checkpoint, step {FINAL.step.toLocaleString('en-AU')}. Ned is built to beat the
+            Scores for the shipped Charter v{CHARTER_VERSION} blend (0.32 × Stage 6 + 0.68 × Stage 8, step {FINAL.step.toLocaleString('en-AU')}, across {FINAL.tokens_b.toFixed(1)}B tokens of training). Ned is built to beat the
             sub-400M field on tool calling; see the <a href="/models/ned-kelly/leaderboard">leaderboard</a> for head-to-head standings and the
             {' '}<a href="/models/ned-kelly/testing">Testing tab</a> for the full bench. Higher is better. Several tests have only
             30 to 100 questions, so a gap of a few points could be chance.
@@ -153,14 +157,14 @@ const latestCharter = CHARTER_HISTORY[CHARTER_HISTORY.length - 1]?.version ?? CH
           <span class="nkc-kicker">02 · Bake-off (15–20 Dec 2026)</span>
           <h2 id="bake-off-h">Three cheap trials before the full run</h2>
           <p>
-            Before spending compute on 65 billion tokens, we ran three short tests on the same data and seed: hull, recipe,
+            Before spending compute on 65 billion tokens, we ran three short tests on the same data and seed: architecture, recipe,
             and learning rate. Full curves live in the <a href="/models/ned-kelly/field-manual#bake-off">lab notebook</a>.
           </p>
         </div>
 
         <div class="nks-substep">
           <div class="nks-substep-head">
-            <span class="nks-step-tag">Part A · Hull</span>
+            <span class="nks-step-tag">Part A · Architecture</span>
             <h3>Arms 1–3: why the 4:1 hybrid won (US$9.06 finishing runs · US$18.26 incl. retries)</h3>
           </div>
           <p class="nks-subp">
@@ -205,7 +209,7 @@ const latestCharter = CHARTER_HISTORY[CHARTER_HISTORY.length - 1]?.version ?? CH
             <h3>Arms 4–5: fixing our own bugs, then picking AdamW</h3>
           </div>
           <p class="nks-subp">
-            Both arms used Arm 1’s hull with the cleaned recipe for 2.18B tokens, scored on averaged weights across our
+            Both arms used Arm 1’s design with the cleaned recipe for 2.18B tokens, scored on averaged weights across our
             988-question tool exam (lower BPB is better).
           </p>
           <div class="nkc-diff-table-wrap">
@@ -286,9 +290,9 @@ const latestCharter = CHARTER_HISTORY[CHARTER_HISTORY.length - 1]?.version ?? CH
           <span class="nkc-kicker">03 · Charters v1 → v{latestCharter}</span>
           <h2 id="charters-h">Every charter version: what changed and what we learnt</h2>
           <p>
-            Every model’s architecture, data hashes, and settings are locked in a numbered Postgres charter. If a live run
-            disagrees with its charter, the trainer stops and forces a new version. Below is every version for Ned Kelly
-            100M in order (there is no v2: v3 branched straight from v1).
+            Every model’s architecture, data hashes, and settings are locked in a numbered charter record. If a live run
+            disagrees with its charter, the trainer stops and forces a new version. Below is the build log for Ned Kelly
+            in order (v2 was skipped when v3 branched from v1; short superseded drafts v14–v19 are summarised under v13).
           </p>
         </div>
 
@@ -326,8 +330,8 @@ const latestCharter = CHARTER_HISTORY[CHARTER_HISTORY.length - 1]?.version ?? CH
           <h2 id="training-h">Eight stages, one of them skipped</h2>
           <p>
             Stages 1 to 4 taught Ned to read. Stages 5 to 7 built the Charter v12 post-training baseline, and Stage 8
-            (Operation 7–0, Charter v20) produced the shipped WiSE-FT flagship. Every audited source and licence is listed on the
-            {' '}<a href="/models/ned-kelly/ledger">Dataset &amp; Licence Ledger</a>, and researcher profiles live on
+            (shipped Charter v20 blend) produced the final model. Every audited source and licence is listed on the
+            {' '}<a href="/models/ned-kelly/ledger">Corpus Ledger</a>, and researcher profiles live on
             {' '}<a href="/giants?model=ned-kelly">Shoulders of Giants</a>.
           </p>
         </div>
@@ -354,11 +358,11 @@ const latestCharter = CHARTER_HISTORY[CHARTER_HISTORY.length - 1]?.version ?? CH
           <h2 id="release-h">Ten checks we set ourselves</h2>
           <p>
             We set these ten strict pass marks before training finished, and the bar is deliberately high. All ten are
-            measured on the shipped Ned Kelly 100M flagship and read live from Postgres (<code>/api/flagship/claims</code>).
-            Ned passes five (including 64.8 MB WebGPU weight, 0% reasoning loop rate, 29-token median thinking, and{' '}
+            measured on the shipped Ned Kelly model and updated from <code>/api/flagship/claims</code>.
+            Ned passes five (including 64.8 MB browser size, 0% reasoning loop rate, 29-token median thinking, and{' '}
             <a href="/leaderboard/evals/when2call">85% BFCL irrelevance</a>)
             and misses five harder multi-turn and reasoning marks that become the explicit targets for{' '}
-            <a href="/models/hargrave">Hargrave 333M</a>.
+            <a href="/models/hargrave">Hargrave</a>.
           </p>
         </div>
         <NedKellyLiveStatus client:load initial={manifest} bundleMb={mb} />
@@ -385,15 +389,15 @@ const latestCharter = CHARTER_HISTORY[CHARTER_HISTORY.length - 1]?.version ?? CH
           </dl>
         </details>
         <div class="nks-doors">
-          <a class="nkc-btn-link primary" href="/try" data-open-terminal>Try Ned Kelly live in your browser →</a>
-          <a class="nkc-btn-link" href="/settings/mcp/test">Open MCP Test Bench &amp; JSONL exporter →</a>
+          <a class="nkc-btn-link primary" href="/try" data-open-terminal>Try Ned Kelly in your browser →</a>
           <a class="nkc-btn-link" href="/models/ned-kelly/leaderboard">Leaderboard (9–0) →</a>
+          <a class="nkc-btn-link" href="/models/ned-kelly/checkpoints">Checkpoints →</a>
+          <a class="nkc-btn-link" href="/models/ned-kelly/ledger">Corpus Ledger (123 sources) →</a>
+          <a class="nkc-btn-link" href="/models/hargrave">Next: Hargrave →</a>
+          <a class="nkc-btn-link" href="/factory">Build one in the Factory →</a>
           <a class="nkc-btn-link" href="/leaderboard/evals">Eval directory (21 suites) →</a>
-          <a class="nkc-btn-link" href="/models/ned-kelly/checkpoints">Checkpoints visual journey →</a>
-          <a class="nkc-btn-link" href="/models/hargrave">Next: Hargrave 333M →</a>
-          <a class="nkc-btn-link" href="/models/ned-kelly/field-manual#bake-off">Full lab notebook →</a>
-          <a class="nkc-btn-link" href="/models/ned-kelly/field-manual">The long read, with references →</a>
-          <a class="nkc-btn-link" href="/factory/scratch#screen">Run your own bake-off →</a>
+          <a class="nkc-btn-link" href="/settings/mcp/test">MCP Test Bench →</a>
+          <a class="nkc-btn-link" href="/models/ned-kelly/field-manual">Archived v10 essay &amp; lab notebook →</a>
         </div>
       </section>
     </div>
@@ -412,3 +416,12 @@ const latestCharter = CHARTER_HISTORY[CHARTER_HISTORY.length - 1]?.version ?? CH
     })();
   </script>
 </Layout>
+
+<style>
+  .nks-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0 4px;
+  }
+</style>

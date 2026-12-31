@@ -142,7 +142,7 @@ export function ChatSettingsDrawer({
         ariaLabel="settings views"
         items={[
           { key: 'settings', label: 'settings', title: 'text size, tools, MCP and advanced controls', active: setView === 'settings', onClick: () => showSetView('settings') },
-          { key: 'prompt', label: 'prompt', title: 'the instruction Ned Kelly 100M reads before your question', active: setView === 'prompt', onClick: () => showSetView('prompt') },
+          { key: 'prompt', label: 'prompt', title: 'the instruction Ned Kelly reads before your question', active: setView === 'prompt', onClick: () => showSetView('prompt') },
         ]}
       />
       <div className="consolesetlist">
@@ -151,7 +151,7 @@ export function ChatSettingsDrawer({
           <div className="consolesetrow">
             <span className="consolesetname">local server</span>
             <span className="consolesetwhy">
-              Local Ned Kelly 100M server is not running — falling back to in-browser Q4 weights. To run locally: <code>cd nothingup-engine && uv run python scripts/serve_flagship.py --watch 30</code>
+              Local Ned Kelly server is not running — falling back to in-browser Q4 weights. To run locally: <code>cd nothingup-engine && uv run python scripts/serve_flagship.py --watch 30</code>
             </span>
           </div>
         ) : null}
@@ -270,7 +270,7 @@ export function ChatSettingsDrawer({
                 ))}
               </div>
               <span className="consolesetline">
-                <Button className="consolbtn" onClick={resetSampling} title="the healthy four for Ned Kelly 100M: temperature 0.00, top-p 1.00, min-p 0.00, repeat 1.08" aria-label="reset sampling to the defaults">defaults</Button>
+                <Button className="consolbtn" onClick={resetSampling} title="the healthy four for Ned Kelly: temperature 0.00, top-p 1.00, min-p 0.00, repeat 1.08" aria-label="reset sampling to the defaults">defaults</Button>
                 <span className="consolesetwhy">less temperature or more repeat reduces loops</span>
               </span>
             </div>

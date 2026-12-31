@@ -1,4 +1,4 @@
-// Dataset & Licence Provenance Ledger for Ned Kelly 100M (/models/ned-kelly/ledger).
+// Dataset & Licence Provenance Ledger for Ned Kelly (/models/ned-kelly/ledger).
 // Renders the 123 audited commercial-clean Library sources across Stages 1–7 (Stage 2 skipped), SHA-256 build
 // receipts, stage/licence/wing filters, and CSV/JSON export. Researcher profiles and the 32 open-source credits live
 // in the unified directory at /giants.
@@ -268,13 +268,32 @@ export default function NedKellyGiants() {
     );
   }
 
+  function sanitiseStageForExport(st: CharterStage): CharterStage {
+    return {
+      ...st,
+      builds: st.builds.map((b) => ({
+        ...b,
+        // Redact internal private storage URIs from public JSON exports while preserving public pack IDs and SHA-256 hashes.
+        asset_uri: b.asset_uri && b.asset_uri.startsWith('az://') ? `public-pack:${b.id}` : b.asset_uri,
+      })),
+    };
+  }
+
   function exportJson() {
     const slug = activeStageObj ? `stage-${activeStageObj.ordinal}` : `all-${DATA.summary.stage_count}-stages`;
     const doc = activeStageObj
-      ? { charter: DATA.charter, version: DATA.version, generated_at: DATA.generated_at, stage: activeStageObj }
-      : DATA;
+      ? {
+          charter: DATA.charter,
+          version: DATA.version,
+          generated_at: DATA.generated_at,
+          stage: sanitiseStageForExport(activeStageObj),
+        }
+      : {
+          ...DATA,
+          stages: DATA.stages.map(sanitiseStageForExport),
+        };
     downloadBlob(
-      `ned-kelly-100m-charter-v${DATA.version}-${slug}-library.json`,
+      `ned-kelly-charter-v${DATA.version}-${slug}-library.json`,
       `${JSON.stringify(doc, null, 2)}\n`,
       'application/json;charset=utf-8',
     );
@@ -285,17 +304,15 @@ export default function NedKellyGiants() {
   return (
     <div className="nkg-wrap">
       <header className="nkc-hero">
-        <div className="nkc-eyebrow">Ned Kelly 100M · Dataset &amp; Licence Provenance Ledger · Charter v{DATA.version} → v20</div>
-        <h1 className="nkc-h1">Dataset &amp; Licence Provenance Ledger</h1>
+        <div className="nkc-eyebrow">Ned Kelly · Corpus Ledger · Charter v{DATA.version} → v20</div>
+        <h1 className="nkc-h1">Dataset &amp; Licence Ledger</h1>
         <p className="nkc-lede">
-          Every Library dataset, licence, and SHA-256 build receipt audited across Ned Kelly 100M’s{' '}
-          {DATA.summary.stage_count}-stage Charter v{DATA.version} foundation and post-training pipeline. The shipped{' '}
-          <strong>Charter v20 (Operation 7–0)</strong> flagship builds directly on these{' '}
-          {DATA.summary.unique_library_items} audited commercial-clean Library sources (branched from Stage 4a 63.81B
-          EMA with SFT Bridge v10, KL-DPO v9, and Dr. GRPO RLVR v8). Looking for researcher deep-dives or the 32
-          open-source credits? Visit{' '}
+          Every Library dataset, open licence, and SHA-256 build receipt behind Ned Kelly’s{' '}
+          {DATA.summary.unique_library_items} audited commercial-clean sources. The shipped Charter v20 blend branched
+          from Stage 4a (63.81B tokens) and continued on these same 38-split decontaminated pools. For researcher
+          profiles and open-source tool credits, visit{' '}
           <a href="/giants?model=ned-kelly" style={{ color: '#f0cf82' }}>
-            Giants (Ned Kelly 100M)
+            Giants (Ned Kelly)
           </a>{' '}
           or{' '}
           <a href="/giants?view=credits" style={{ color: '#f0cf82' }}>
@@ -307,7 +324,7 @@ export default function NedKellyGiants() {
           <div className="nkc-kpi">
             <div className="nkc-kpi-val">{DATA.summary.stage_count} Stages</div>
             <div className="nkc-kpi-lbl">Charter v{DATA.version} Audited Ledger</div>
-            <div className="nkc-kpi-sub">{activeStageCount} finished, Stage 2 skipped · foundation of Op 7–0</div>
+            <div className="nkc-kpi-sub">{activeStageCount} finished, Stage 2 skipped · base of shipped v20</div>
           </div>
           <div className="nkc-kpi">
             <div className="nkc-kpi-val">{DATA.summary.unique_library_items} Items</div>
@@ -327,21 +344,6 @@ export default function NedKellyGiants() {
         </div>
       </header>
 
-      <div className="nkg-callout" role="note" style={{ marginBottom: 24 }}>
-        <strong>Charter v20 Operation 7–0 note:</strong> The 123 audited commercial-clean Library sources listed below
-        underpin the shipped Charter v20 flagship (<code>op70-champion-soup</code>). Post-training stages SFT Bridge
-        v10, KL-DPO v9, and Dr. GRPO RLVR v8 continued from Stage 4a EMA on these same 38-split decontaminated pools.
-        For individual researcher profiles and all 32 open-source tool/paper credits, browse{' '}
-        <a href="/giants?model=ned-kelly" style={{ color: '#f0cf82' }}>
-          /giants?model=ned-kelly
-        </a>{' '}
-        and{' '}
-        <a href="/giants?view=credits" style={{ color: '#f0cf82' }}>
-          /giants?view=credits
-        </a>
-        .
-      </div>
-
       {/* STAGE-BY-STAGE CHARTER & LIBRARY MANIFEST */}
       <section className="nkc-section" aria-labelledby="nkg-stages-heading">
         <div className="nkc-sec-head">
@@ -355,7 +357,7 @@ export default function NedKellyGiants() {
           </p>
         </div>
 
-        <div className="nkc-lens-bar" role="tablist" aria-label="Ned Kelly 100M Charter stages">
+        <div className="nkc-lens-bar" role="tablist" aria-label="Ned Kelly Charter stages">
           {stageTabs.map((tab, idx) => {
             const active = selectedStage === tab.id;
             return (
@@ -698,7 +700,7 @@ export default function NedKellyGiants() {
           .
         </p>
         <div className="nks-doors">
-          <a className="nkc-btn-link primary" href="/giants?model=ned-kelly">Giants (Ned Kelly 100M)</a>
+          <a className="nkc-btn-link primary" href="/giants?model=ned-kelly">Giants (Ned Kelly)</a>
           <a className="nkc-btn-link" href="/giants?view=credits">32 Open-Source Credits</a>
           <a className="nkc-btn-link" href="/models/ned-kelly/testing">Testing &amp; scores</a>
           <a className="nkc-btn-link" href="/models/ned-kelly/leaderboard">Leaderboard (9–0)</a>
@@ -707,8 +709,8 @@ export default function NedKellyGiants() {
           <a className="nkc-btn-link" href="/library">Browse The Library</a>
         </div>
         <p className="nkg-stamp">
-          Provenance snapshot for Charter v{DATA.version} (foundation of Charter v20 Op 7–0) · exported{' '}
-          {DATA.generated_at.slice(0, 10)} from <code>library.corpus_build_audit</code> &amp; finished training packs.
+          Provenance snapshot for Charter v{DATA.version} (base of shipped Charter v20 blend) · exported{' '}
+          {DATA.generated_at.slice(0, 10)} from verified corpus build audits and finished training packs.
         </p>
       </footer>
     </div>

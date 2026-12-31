@@ -1,7 +1,6 @@
 ---
-// Ned Kelly 100M's long read (/models/ned-kelly/field-manual): the article written during training (Charter v10)
-// and the full bake-off lab notebook, moved here from the Spec & Bake-Off tab on 23 December 2026. The article is kept as
-// it was written; the finished facts are on the tab.
+// Ned Kelly's archived in-progress essay (/models/ned-kelly/field-manual): written during training (Charter v10,
+// 22 December 2026) with the full bake-off lab notebook. Kept as written; finished facts live on Spec & Bake-Off.
 import Layout from '../../../layouts/Layout.astro';
 import ModelSubTabs from '../../../components/ModelSubTabs.astro';
 import Experiment100mResults from '../../../components/islands/Experiment100mResults';
@@ -13,17 +12,18 @@ import '../../../styles/ned-kelly-spec.css';
 ---
 <Layout
   carved
-  title="The long read — Ned Kelly 100M — Models — Nothing Up"
-  description="The full story of Ned Kelly 100M’s design, written while the model was still training, with the complete bake-off lab notebook, corrections and references."
+  title="Archived essay & lab notebook — Ned Kelly — Models — Nothing Up"
+  description="An archived in-progress essay from 22 December 2026 describing Ned Kelly’s design during training, plus the complete bake-off lab notebook, corrections, and references."
   image="/field-notes/ned-kelly-100m/01-hero-pocket-operator.webp"
   ogType="article"
 >
   <ModelSubTabs current="spec" />
   <main id="main-content" class="nkc-page nks-manual">
-    <aside class="nks-dated" aria-label="About this article">
+    <aside class="nks-dated" aria-label="About this archived essay">
       <p>
-        <strong>Written during training, on 22 December 2026.</strong> The plans and scores in this article are from before Ned was
-        finished, and some changed. For the final model, see <a href="/models/ned-kelly">Spec &amp; Bake-Off</a>.
+        <strong>Archived in-progress essay — written on 22 December 2026, before Ned Kelly shipped.</strong> Plans,
+        counts, and interim scores below come from mid-training (Charter v10) and were later superseded. For the final
+        shipped model, see <a href="/models/ned-kelly">Spec &amp; Bake-Off</a>.
         You can also <a href="#bake-off">skip to the lab notebook</a>.
       </p>
     </aside>

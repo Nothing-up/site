@@ -37,9 +37,9 @@ export function BookHero() {
           <p className="bookstand">{BOOK.standfirst}</p>
           <p className="bookby">{BOOK.byline}</p>
           <div className="bookacts">
-            <a className={btnCls('default')} href={place ? `/book/read?p=${encodeURIComponent(place)}` : '/book/read'}><BookOpen aria-hidden="true" />{place ? 'Carry on reading' : 'Read it here'}</a>
-            <a className={btnCls('outline')} href={BOOK.file} download={BOOK.downloadName}><Download aria-hidden="true" />Download the epub</a>
-            <button type="button" className={btnCls('outline')} onClick={() => setKindle(true)}><Send aria-hidden="true" />Send to my Kindle</button>
+            <a className={btnCls('default')} href={place ? `/book/read?p=${encodeURIComponent(place)}` : '/book/read'}><BookOpen aria-hidden="true" />{place ? 'Continue reading' : 'Read it here'}</a>
+            <a className={btnCls('outline')} href={BOOK.file} download={BOOK.downloadName}><Download aria-hidden="true" />Download EPUB ({megabytes(BOOK.bytes)})</a>
+            <button type="button" className={btnCls('outline')} onClick={() => setKindle(true)}><Send aria-hidden="true" />Send to Kindle</button>
           </div>
           <p className="booknote">
             The book is unfinished and says so: each version answers the notes made on the last, and the chapters not yet written are marked. Read it here, or take the file, which is the same one.

@@ -109,7 +109,7 @@ export function renderPressPackMarkdown(pack) {
     }
     push('');
   }
-  push('### Ned Kelly 100M — Audited Safety & Restraint Readings', '', md.safety_intro, '');
+  push('### Ned Kelly — Audited Safety & Restraint Readings', '', md.safety_intro, '');
   push('| Benchmark | Params | Score | Scope | Note |', '|---|---|---|---|---|');
   for (const row of md.safety_comparison) {
     push(`| ${row.model} | ${row.params} | ${row.score} | ${row.items} | ${row.note} |`);

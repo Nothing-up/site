@@ -178,8 +178,9 @@ export function LeaderboardCompare({
             {models.map((m) => m.name).join(' vs ')}
           </h3>
           <p className="s" style={{ margin: '4px 0 0', maxWidth: '80ch' }}>
-            Architectural DNA sits right above the scores so you can see whether differences come from mixer, attention
-            ratio, residual scaling, or training stage. {sharedCount} of {orderedBenches.length} tests in view have readings for all picked models.
+            Each model’s underlying design sits above its scores so you can tell whether a gap comes from the
+            architecture or the training stage. {sharedCount} of {orderedBenches.length} tests in view have readings
+            for all picked models.
           </p>
         </div>
         <div className="fleetlb-compare-actions">
@@ -308,7 +309,7 @@ export function LeaderboardCompare({
                               <a
                                 className="fleetlb-eval-link"
                                 href={evalHrefForBenchmark(b.key)}
-                                title={`How ${b.name} works & Python implementation`}
+                                title={`How ${b.name} works & source code`}
                               >
                                 <b>{b.name}</b>
                               </a>
@@ -418,7 +419,7 @@ export function CompareTray({
         ))}
       </ul>
       <span className="s fleetlb-tray-note">
-        {models.length < 2 ? 'pick one more to compare' : models.length >= COMPARE_MAX ? `${COMPARE_MAX} is the most` : `up to ${COMPARE_MAX}`}
+        {models.length < 2 ? 'Pick one more to compare' : models.length >= COMPARE_MAX ? `${COMPARE_MAX} is the maximum` : `Up to ${COMPARE_MAX} models`}
       </span>
       <button type="button" className="fleetlb-pill" onClick={onClear}>
         Clear

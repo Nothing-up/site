@@ -56,7 +56,7 @@ export interface TemplatePrompt { default: string | null; takes: boolean; why: s
 export const HOUSE_PROMPT =
   'You are a careful assistant. Answer the question directly, in plain English. If you are not sure, say so rather than guess.';
 export const NED_KELLY_SYSTEM_PROMPT =
-  'You are Ned Kelly 100M, a compact local Australian AI built by Nothing Up. Answer concisely in modern Australian English. Only call tools declared in <tools>; if no tool fits or you do not know a fact, say so plainly in one sentence instead of guessing.';
+  'You are Ned Kelly, a compact local Australian AI built by Nothing Up. Answer concisely in modern Australian English. Only call tools declared in <tools>; if no tool fits or you do not know a fact, say so plainly in one sentence instead of guessing.';
 export const NED_KELLY_WIRE_TEMPLATE =
   '<tools>\n[...active browser & MCP tool schemas...]\n</tools>\n<system>{system}</system>\n<question>{question}</question>\n<answer><think>...</think><tool_call>{"name":"...","arguments":{}}</tool_call></answer><end>';
 export const PRESETS: Record<string, { text: string; why: string }> = {

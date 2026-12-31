@@ -1,4 +1,4 @@
-// The Testing tab's facts for the finished Ned Kelly 100M. Every Ned score is read from ned-kelly-checkpoints.json, the
+// The Testing tab's facts for the finished Ned Kelly model. Every Ned score is read from ned-kelly-checkpoints.json, the
 // record the Checkpoints and Spec tabs draw, so the three cannot disagree. What lives here is each test in plain words,
 // the rival's reading, and how many questions each model answered.
 import checkpointsData from './ned-kelly-checkpoints.json';
@@ -6,8 +6,9 @@ import { FINAL } from './ned-kelly-spec';
 
 interface Saved { id: string; tokens_b: number; benchmarks: Record<string, number | null> }
 const SAVES = checkpointsData.checkpoints as unknown as Saved[];
-const BEFORE = SAVES.find((c) => c.id === 'stage4-65b-qat');
-if (!BEFORE) throw new Error('ned-kelly-checkpoints.json has no checkpoint stage4-65b-qat');
+// Charter v20 branched cleanly from the 16-bit Stage 4a EMA save (63.81B tokens), before QAT and post-training.
+const BEFORE = SAVES.find((c) => c.id === 'stage4a-64b-bf16');
+if (!BEFORE) throw new Error('ned-kelly-checkpoints.json has no checkpoint stage4a-64b-bf16');
 
 export const RIVAL_NAME = 'LFM2.5-350M';
 /** The day the rival's readings and both question counts were copied from our leaderboard. */
@@ -91,7 +92,7 @@ export interface TestRow {
   best: { value: number; tokens: string };
   /** The finished model is at least five points under its best. Smaller gaps are within the noise of ~100 questions. */
   fell: boolean;
-  /** The reading at 65B tokens, before any instruction training. */
+  /** The reading at 63.8B tokens (stage4a-64b-bf16), where Charter v20 post-training branched off. */
   before: number | null;
   rival: number | null; rivalN: number | null;
 }
@@ -130,7 +131,7 @@ export const TALLY = {
 
 /** Ten points or more under the best saved checkpoint, biggest fall first. */
 export const FALLS = TESTS.filter((t) => t.best.value - t.final >= 0.0995).sort((a, b) => (b.best.value - b.final) - (a.best.value - a.final));
-/** Ten points or more over the 65B-token save the instruction stages started from, biggest gain first. */
+/** Ten points or more over the 63.8B-token save Charter v20 branched from, biggest gain first. */
 export const GAINS = TESTS.filter((t) => t.before != null && t.final - t.before >= 0.0995)
   .sort((a, b) => (b.final - (b.before as number)) - (a.final - (a.before as number)));
 

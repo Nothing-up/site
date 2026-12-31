@@ -3743,7 +3743,7 @@
       "ordinal": 7,
       "stage_name": "flagship-100m-stage4b-rlvr-dr-grpo-10k",
       "short_title": "Stage 7 · Marked practice (RLVR v6)",
-      "phase_badge": "Finished · the final model",
+      "phase_badge": "Charter v12 milestone (superseded by v20 blend)",
       "context": 4096,
       "budget_label": "26,000 tasks · 1,625 steps · 4K context",
       "objective": "Ned tried each task 16 times. Programs marked every try, by running the code or checking the form, and training favoured what scored well.",

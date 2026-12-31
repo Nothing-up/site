@@ -30,14 +30,14 @@ export const HOME_ROLES: readonly [HomeRole, HomeRole, HomeRole] = [
     id: 'public',
     key: '1',
     name: 'Public & Press',
-    tagline: 'Understand AI, read the Charter, or get the press pack',
+    tagline: 'Read the Charter, start from scratch, or open the press pack',
     doors: [
       {
         card: 'charter',
         num: 'I',
         art: 'charter-fleet',
         heading: 'The Charter',
-        blurb: 'Our purpose is truth in a post-AI world: a framework for determining the truthfulness and biases inherent in models. The charter sets it out in five articles.',
+        blurb: 'An AI that cannot say what it read is a rumour with a subscription. Five short articles on truth, provenance, open tools, and why our conscience is not for sale.',
         href: '/purpose#charter',
       },
       {
@@ -45,7 +45,7 @@ export const HOME_ROLES: readonly [HomeRole, HomeRole, HomeRole] = [
         num: 'II',
         art: 'newhere-nature',
         heading: 'New Here',
-        blurb: 'Start from zero: plain-English lessons, the book, and your country’s AI footprint—compute, energy, and local labs.',
+        blurb: 'No jargon assumed: plain-English guides, the book, and your country’s AI footprint — compute, energy, and local labs.',
         href: '/new-here',
       },
       {
@@ -53,7 +53,7 @@ export const HOME_ROLES: readonly [HomeRole, HomeRole, HomeRole] = [
         num: 'III',
         art: 'press-models',
         heading: 'The Press Pack',
-        blurb: 'Four fact-checked dossiers for journalists and critics: Charter and safety readings, released models, the Factory, and Media Kit, Quotes & FAQ.',
+        blurb: 'Four fact-checked dossiers for journalists and sceptics: the Charter and safety rules, Ned Kelly and Hargrave, the open Factory, and quotes with receipts.',
         href: '/press',
       },
     ],
@@ -62,14 +62,14 @@ export const HOME_ROLES: readonly [HomeRole, HomeRole, HomeRole] = [
     id: 'startups',
     key: '2',
     name: 'Startups & Builders',
-    tagline: 'Train a model, inspect the corpus, or join Cohort 1',
+    tagline: 'Open the Factory, inspect the Library, or apply for Cohort 1',
     doors: [
       {
         card: 'factory',
         num: 'I',
         art: 'demiton-shipyard',
         heading: 'The Factory',
-        blurb: 'Build a model of your own from scratch. Run locally on Mac, PC, or SSH at no cost, or lay out a 100M–7B run for sovereign GPUs.',
+        blurb: 'The exact Apache-2.0 workshop that built Ned Kelly. Run it free on your Mac, Windows PC, or Linux server, or price a capped run on Australian GPUs.',
         href: '/factory',
       },
       {
@@ -77,7 +77,7 @@ export const HOME_ROLES: readonly [HomeRole, HomeRole, HomeRole] = [
         num: 'II',
         art: 'demiton-library',
         heading: 'The Library',
-        blurb: 'Everything our models read, and the rights behind it: five wings, five rooms in each, every source and every licence recorded.',
+        blurb: 'Every book our models read, and the right to read it: six wings sorted by language, source, and licence so nothing is borrowed in secret.',
         href: '/library',
       },
       {
@@ -85,7 +85,7 @@ export const HOME_ROLES: readonly [HomeRole, HomeRole, HomeRole] = [
         num: 'III',
         art: 'startup-sovereign-australia-ai',
         heading: 'Cohort 1 & Universities',
-        blurb: 'A$500/mo in sovereign GPU credits at 0% equity for 1–10 person teams, plus 45-minute zero-install university course labs.',
+        blurb: 'A$500/month in sovereign GPU credits at 0% equity for small teams, plus 45-minute zero-install AI workshops for university classes.',
         href: '/universities',
       },
     ],
@@ -94,14 +94,14 @@ export const HOME_ROLES: readonly [HomeRole, HomeRole, HomeRole] = [
     id: 'compute',
     key: '3',
     name: 'Data Centres & GPUs',
-    tagline: 'Route idle GPUs via Slurm scavenger partitions (Mode A / Mode B) or SSH',
+    tagline: 'Put idle GPUs to work with zero risk to paying tenants',
     doors: [
       {
         card: 'partners',
         num: 'I',
         art: 'masaq-reach-quay',
         heading: 'Compute Partners',
-        blurb: 'Harvest idle GPUs with a 15-line Slurm scavenger partition (Mode A push or zero-inbound-port Mode B bridge) or SSH—zero paying-tenant SLA impact, permanent Model Passport attribution.',
+        blurb: 'Put idle Australian GPUs to work training open models, with zero risk to paying tenants. Jobs pause in 90 seconds, every GPU-hour is metered, and your facility is signed into the finished model’s passport.',
         href: '/partners/compute',
       },
       {
@@ -109,7 +109,7 @@ export const HOME_ROLES: readonly [HomeRole, HomeRole, HomeRole] = [
         num: 'II',
         art: 'masaq-reach-exchange',
         heading: 'The Compute Market',
-        blurb: 'Live sovereign capacity, the Open Australian Data Centre Efficiency Registry, and where national training demand is forming.',
+        blurb: 'Sovereign capacity, the Australian Data Centre Efficiency Registry, and where national demand for open training is forming.',
         href: '/market',
       },
       {
@@ -117,7 +117,7 @@ export const HOME_ROLES: readonly [HomeRole, HomeRole, HomeRole] = [
         num: 'III',
         art: 'masaq-reach-scales',
         heading: 'Compute Partner Portal',
-        blurb: 'Live Slurm & SSH GPU utilisation, active training & inference workloads, and sacct-verified GPU-hours.',
+        blurb: 'Live GPU utilisation, active training and inference workloads, and verified GPU-hour receipts.',
         href: '/partner',
       },
     ],

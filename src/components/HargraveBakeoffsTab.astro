@@ -1,9 +1,9 @@
 ---
-// Hargrave 333M Bake-Offs Tab (/models/hargrave?tab=bakeoffs):
-// Chronicles the empirical narrowing funnel from Phase A (7 iso-parameter 32K hulls) ->
-// Phase B Option A finalists (Logos vs. Synthesis vs. Poiesis on dolma2 100K) ->
-// the 4 Capability Axes x 4 Training Pillars governance matrix ->
-// how we choose the single Flagship hull between Logos and Synthesis at cooled 3.00B.
+// Hargrave Bake-Offs Tab (/models/hargrave?tab=bakeoffs):
+// Chronicles the empirical narrowing funnel from Phase A (7 architectures) ->
+// Phase B finalists (Logos vs. Synthesis; Poiesis eliminated) ->
+// the 4 Capability Axes x 4 Training Pillars matrix ->
+// how we choose the single flagship design between Logos and Synthesis at cooled 3.00B.
 import { splitInlineCode } from '../lib/inlineCode';
 import {
   ADAPTIVE_FLAGSHIP_STAGES,
@@ -19,35 +19,33 @@ import {
 <div class="m400-bk-wrap">
   <div class="m400-giant-topbar">
     <button type="button" class="m400-btn" data-m400-tab="blueprint">← Blueprint</button>
-    <span class="m400-giant-crumb">Hargrave 333M · Bake-Offs Chronicle (Phase A → Phase B → Flagship Selection)</span>
+    <span class="m400-giant-crumb">Hargrave · Bake-Offs (Phase A → Phase B Finalists)</span>
     <button type="button" class="m400-btn is-primary" data-m400-tab="leaderboard">Sub-1B Leaderboard →</button>
   </div>
 
   <!-- HERO SUMMARY -->
   <header class="m400-bk-hero">
     <div class="m400-eyebrow">
-      <span>Empirical Architecture Narrowing</span>
+      <span>Public Architecture Trials</span>
       <span class="m400-sep">·</span>
-      <span>Phase A (7 Hulls) → Phase B Option A (3 Hulls)</span>
+      <span>7 Candidates → 3 Finalists → 2 Left</span>
       <span class="m400-sep">·</span>
-      <span>Two-Horse Final: Logos vs. Synthesis</span>
+      <span>Logos vs. Synthesis</span>
     </div>
-    <h1 class="m400-h1">Hargrave Bake-Offs &amp; Flagship Selection</h1>
+    <h1 class="m400-h1">Hargrave Bake-Offs &amp; Final Selection</h1>
     <p class="m400-lede">
-      Rather than guessing an architecture on paper and hoping for the best across tens of billions of tokens,
-      Project Hargrave runs a disciplined two-phase elimination tournament. <strong>Phase A</strong> raced 7
-      iso-parameter hulls on our verified <code>32K</code> pipeline to discover which mixers, routers, and lookouts
-      genuinely earned their compute. <strong>Phase B (Option A)</strong> fused Phase A’s winning parts onto AI2’s
-      <code>dolma2-100352</code> tokenizer across three finalist routing hulls—<code>Hargrave-Logos</code>,{' '}
-      <code>Hargrave-Poiesis</code>, and <code>Hargrave-Synthesis</code>. Halfway <code>1.50B</code> diagnostics have
-      eliminated <code>Poiesis</code> as a standalone hull and locked a <strong>two-horse race between Logos and
-      Synthesis</strong>, decided at cooled <code>3.00B</code> using our <strong>4 Capability Axes × 4 Training
-      Pillars</strong> framework.
+      Rather than picking an architecture on paper and hoping for the best, Hargrave runs a public two-stage knockout
+      tournament on the same data and budget. <strong>Phase A</strong> raced seven candidate designs to find which
+      memory and routing parts actually earned their keep. <strong>Phase B</strong> combined the best parts across
+      three finalists — <code>Logos</code>, <code>Poiesis</code>, and <code>Synthesis</code> — on a full 100K-token
+      vocabulary compatible with AI2’s open OLMo-3 teacher. Halfway diagnostics eliminated <code>Poiesis</code>,
+      leaving a two-horse final between <strong>Logos</strong> and <strong>Synthesis</strong> before we spend the
+      <code>&lt; US$500</code> training budget.
     </p>
     <div class="m400-hero-actions">
       <a class="m400-btn" href="#bk-phase-a">1. Phase A Results ↓</a>
-      <a class="m400-btn" href="#bk-phase-b">2. Why Phase B Option A ↓</a>
-      <a class="m400-btn" href="#bk-axes-pillars">3. 4 Axes × 4 Pillars ↓</a>
+      <a class="m400-btn" href="#bk-phase-b">2. Phase B Finalists ↓</a>
+      <a class="m400-btn" href="#bk-axes-pillars">3. What We Measure ↓</a>
       <a class="m400-btn is-primary" href="#bk-logos-vs-synthesis">4. Choosing Logos vs. Synthesis ↓</a>
     </div>
 
@@ -65,15 +63,14 @@ import {
   <!-- PART 1: PHASE A BAKE-OFF SUMMARY -->
   <section id="bk-phase-a" class="m400-section" aria-labelledby="bk-phase-a-h">
     <div class="m400-sec-head">
-      <div class="m400-kicker">Part I · Phase A Screening (32K Vocab · 7 Iso-Parameter 333M Hulls)</div>
+      <div class="m400-kicker">Part I · Phase A Screening (Complete · 7 Architectures)</div>
       <h2 id="bk-phase-a-h" class="m400-h2">What Phase A Tested — and What Survived</h2>
       <p class="m400-sec-sub">
-        All seven Phase A arms shared the exact <code>20L × 1024w</code> budget, <code>32,768</code> byte-BPE
-        vocabulary, and <code>seed=42</code> Feistel data order. Three architectures finished full cooled{' '}
-        <code>3.0B</code> runs (<code>Arm 2 mHC+KDA</code>, <code>Arm 1 KDA+AttnRes</code>,{' '}
-        <code>Arm 6 GDN-2</code>) while four were screened early once clear throughput or retrieval ceilings appeared.
-        Every Phase A arm also exposed a blind spot we had to cure before scaling: <strong>high sycophancy head
-        spikes</strong> (<code>1.29–7.85</code>) and narrow <code>kv_heads=2</code> lookup bandwidth.
+        All seven Phase A designs shared the same layer count, 333M screening budget, <code>32,768</code>-piece
+        vocabulary, and fixed data order. Three completed full 3.0B-token runs (<code>Arm 2 mHC+KDA</code>,
+        <code>Arm 1 KDA+AttnRes</code>, <code>Arm 6 GDN-2</code>); four were cut early once clear speed or recall
+        ceilings showed up. Every design also surfaced the same weak spot to fix next: elevated sycophancy signals
+        and narrow lookup bandwidth.
       </p>
     </div>
 
@@ -81,13 +78,13 @@ import {
       <table class="m400-table">
         <thead>
           <tr>
-            <th>Arm &amp; Hull</th>
+            <th>Arm &amp; Design</th>
             <th>Status</th>
             <th>Loss</th>
             <th>2K / 4K NIAH</th>
             <th>Mechanistic Signal</th>
             <th>Syc. Head</th>
-            <th>Verdict &amp; What We Learned</th>
+            <th>Verdict &amp; What We Learnt</th>
           </tr>
         </thead>
         <tbody>
@@ -114,18 +111,16 @@ import {
     </div>
   </section>
 
-  <!-- PART 2: WHY WE CHOSE PHASE B OPTION A HULLS -->
+  <!-- PART 2: WHY WE CHOSE PHASE B FINALISTS -->
   <section id="bk-phase-b" class="m400-section" aria-labelledby="bk-phase-b-h">
     <div class="m400-sec-head">
-      <div class="m400-kicker">Part II · Phase B Option A Engineering (dolma2-100352 · 382.6M–386.4M Deploy)</div>
-      <h2 id="bk-phase-b-h" class="m400-h2">Why We Built the Phase B Option A Hulls — and Why Poiesis Fell Out</h2>
+      <div class="m400-kicker">Part II · Phase B Backbone (Full 1024-dim tied dolma2 · ~384M deployed)</div>
+      <h2 id="bk-phase-b-h" class="m400-h2">Combining the Best Parts — and Why Poiesis Was Eliminated</h2>
       <p class="m400-sec-sub">
-        Phase A showed that no single isolated mechanism won every metric: <code>Arm 2 (mHC)</code> won loss,
-        reasoning bridges, and causal control; <code>Arm 1 (Block AttnRes)</code> won speed, anti-sink hygiene,
-        8K extrapolation, and low sycophancy; <code>Arm 6 (GDN-2)</code> won memory circuits; and{' '}
-        <code>Arm 4/5</code> proved the value of multi-scale forgetting. Option A fuses those exact strengths into one
-        shared backbone so Phase B isolates the single highest-leverage question left: <strong>which depth-routing
-        manifold carries the Flagship?</strong>
+        No single Phase A design won everything: <code>Arm 2</code> led loss and causal control; <code>Arm 1</code>
+        led speed, long-context extrapolation, and low sycophancy; <code>Arm 6</code> led memory circuits; and
+        <code>Arms 4/5</code> proved multi-scale forgetting helps. Phase B combines those winners into one shared
+        backbone so the final test isolates one question: <strong>which depth-routing design carries the full model?</strong>
       </p>
     </div>
 
@@ -133,7 +128,7 @@ import {
       {OPTION_A_UPGRADES.map((up) => (
         <article class="m400-bk-upgrade-card">
           <div class="m400-bk-upgrade-top">
-            <span class="m400-bk-num">Option A · {up.number}</span>
+            <span class="m400-bk-num">Backbone · {up.number}</span>
             <code class="m400-code">{up.spec}</code>
           </div>
           <h3 class="m400-bk-card-title">{up.title}</h3>
@@ -147,17 +142,15 @@ import {
     </div>
 
     <div class="m400-bk-subhead">
-      <h3>Phase B Finalists at the 1.50B Iso-Token Halfway Gate</h3>
+      <h3>Phase B Finalists at the 1.50B Halfway Gate</h3>
       <p>
-        All three Phase B arms beat all seven Phase A veterans on <code>2K NIAH</code>, hit <code>1.000</code> braking,
-        and reached <code>100.0%</code> zero-shot <code>4K</code> recall at depth <code>3500</code>. Yet running the
-        full 55-punch Queensberry Undercard plus{' '}
-        <a class="m400-inline-link" href="/leaderboard/evals/cal-restoring-force">CAL</a>,{' '}
+        All three Phase B designs beat every Phase A design on 2K recall, hit <code>1.000</code> braking, and scored
+        <code>100%</code> zero-shot 4K recall at depth <code>3500</code>. Running the full head-to-head and behaviour
+        battery (<a class="m400-inline-link" href="/leaderboard/evals/cal-restoring-force">CAL</a>,{' '}
         <a class="m400-inline-link" href="/leaderboard/evals/rowland-ray">R.A.Y.</a>, and{' '}
-        <a class="m400-inline-link" href="/leaderboard/evals/saap-dual-core">SAAP</a> revealed an unmistakable structural
-        split: <strong><code>mHC(4,20)</code> is non-negotiable</strong>. Without it, <code>Poiesis</code> buckled under
-        character and needle stress—consolidating our budget onto a single winner between <code>Logos</code> and{' '}
-        <code>Synthesis</code>.
+        <a class="m400-inline-link" href="/leaderboard/evals/saap-dual-core">SAAP</a>) revealed a sharp divide:
+        stabilised multi-stream routing (<code>mHC</code>) is essential. Without it, <code>Poiesis</code> buckled
+        under pressure — leaving our budget strictly for <code>Logos</code> or <code>Synthesis</code>.
       </p>
     </div>
 
@@ -210,10 +203,10 @@ import {
       <div class="m400-kicker">Part III · Training Ontology — What Pretraining Must Build vs. What Post-Training Sharpens</div>
       <h2 id="bk-axes-h" class="m400-h2">The 4 Capability Axes × 4 Training Pillars Matrix</h2>
       <p class="m400-sec-sub">
-        Choosing a base hull purely on raw loss or early English fluency is a classic trap. Some capabilities live
-        permanently in pretraining weight geometry and cannot be patched later; others are trivially built in
-        post-training; and a third group actively <strong>backfires</strong> if you try to force them with heavy SFT,
-        reference-free SimPO, or learned style rewards. This matrix governs both our hull choice and every Flagship stage.
+        Choosing a design purely on raw loss or early English fluency is a common trap. Some traits are locked into
+        pretraining geometry and cannot be patched later; others belong naturally in post-training; and a third group
+        actively <strong>backfires</strong> if forced with heavy instruction tuning or reference-free SimPO (now
+        permanently retired). This matrix governs both the final choice and every training stage after it.
       </p>
     </div>
 
@@ -222,7 +215,7 @@ import {
         <thead>
           <tr>
             <th>Capability Axis</th>
-            <th>1. Pretraining-Locked<br /><span class="m400-th-sub">Must come from hull &amp; base</span></th>
+            <th>1. Pretraining-Locked<br /><span class="m400-th-sub">Must come from design &amp; base</span></th>
             <th>2. Seeded → Amplified<br /><span class="m400-th-sub">Base seed, post-train boost</span></th>
             <th>3. Post-Training-Native<br /><span class="m400-th-sub">Leave Stage 1 pure; build in S3</span></th>
             <th>4. Post-Training Backfire Zone<br /><span class="m400-th-sub">Hard anti-regression guards</span></th>
@@ -268,12 +261,11 @@ import {
       <div class="m400-kicker">Part IV · Cooled 3.00B (step-5722) Selection Gate &amp; Adaptive Flagship Pipeline</div>
       <h2 id="bk-final-h" class="m400-h2">How These Axes &amp; Pillars Decide <code>Logos</code> vs. <code>Synthesis</code></h2>
       <p class="m400-sec-sub">
-        Because <strong>Post-Training-Native</strong> traits (tool syntax, JSON schemas, Voltaire/Swift anti-slop voice,
-        safety boundaries) can be built cleanly in Stage 3—while <strong>Pretraining-Locked</strong> traits (character
-        restoring force, counterfactual reasoning circuits, latent rank, sycophancy geometry) cannot—our cooled{' '}
-        <code>3.00B</code> decision weights Pretraining-Locked pillars first. If <code>Synthesis</code> closes{' '}
-        <code>Logos</code>’s character restoring-force lead after cooldown, its dual routers take the Flagship; if{' '}
-        <code>Logos</code> retains a decisive character-basin lead, <code>Logos</code> sails as the Flagship hull.
+        Because tool syntax, JSON schemas, and concise house style can be trained cleanly in Stage 3 — while character
+        stability, counterfactual reasoning, latent rank, and sycophancy geometry cannot — our cooled <code>3.00B</code>
+        gate weights pretraining-locked pillars first. If <code>Synthesis</code> closes <code>Logos</code>’s lead on
+        character stability after cooldown, its combined routers win; if <code>Logos</code> keeps that lead,{' '}
+        <code>Logos</code> becomes the final Hargrave architecture.
       </p>
     </div>
 
@@ -305,12 +297,12 @@ import {
     </div>
 
     <div class="m400-bk-subhead">
-      <h3>What Happens Immediately After the Winner Is Crowned (<code>&lt; US$500</code> Adaptive Path)</h3>
+      <h3>What Happens Immediately After the Winner Is Chosen (<code>&lt; US$500</code> Adaptive Path)</h3>
       <p>
-        We are not married to a blind token count. The winning hull resumes from its protected <code>step-4864</code>{' '}
-        (<code>2.55B</code>) plateau in modular <strong><code>5.0B</code>-token commercial-clean review legs</strong>,
-        scored locally every <code>5B</code> so we can tune the mix live and exit straight into <code>8K</code>{' '}
-        <code>OLMo-3</code> Base distillation the moment diminishing returns appear.
+        We are not married to a blind token count. The winning design resumes from its protected <code>2.55B</code>
+        plateau (<code>step-4864</code>) in modular <code>5.0B</code>-token commercial-clean stages, scored locally
+        after every leg so we can tune the mix live and move into <code>8K</code> distillation once diminishing returns
+        appear.
       </p>
     </div>
 

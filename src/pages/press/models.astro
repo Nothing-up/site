@@ -1,5 +1,5 @@
 ---
-// Press pack 02: Flagship Model — Ned Kelly 100M (/press/models)
+// Press pack 02: Open Models — Ned Kelly & Hargrave (/press/models)
 import Layout from '../../layouts/Layout.astro';
 import LinkedText from '../../components/LinkedText.astro';
 import { PACK } from '../../lib/pressPack';
@@ -11,7 +11,7 @@ const md = PACK.models;
 
 <Layout
   carved
-  title="Ned Kelly 100M — Press Pack — Nothing Up"
+  title="Ned Kelly & Hargrave — Press Pack — Nothing Up"
   description={md.subtitle}
   image="/bouts/bout-liquid.webp"
 >
@@ -19,14 +19,14 @@ const md = PACK.models;
     <div class="section active" id="press">
       <h1>
         The Press Pack{' '}
-        <span class="q">Ned Kelly 100M</span>
+        <span class="q">Ned Kelly &amp; Hargrave</span>
       </h1>
 
       <article class="press">
         <a class="pressback" href="/press">← All press pack dossiers</a>
 
         <div class="presshead">
-          <p class="presskicker">02 · Flagship Model · Press pack v{PACK.version}</p>
+          <p class="presskicker">02 · Open Models · Press pack v{PACK.version}</p>
           <h2 class="pagetitle">{md.title}</h2>
           <p class="presssubject">{md.subtitle}</p>
         </div>
@@ -76,7 +76,7 @@ const md = PACK.models;
         </section>
 
         <section id="safety">
-          <h2>Ned Kelly 100M — audited safety &amp; restraint readings</h2>
+          <h2>Ned Kelly — audited safety &amp; restraint readings</h2>
           <p><LinkedText text={md.safety_intro} currentPath="/press/models" /></p>
           <div class="scroll">
           <table class="presstable">
@@ -107,7 +107,7 @@ const md = PACK.models;
 
         <nav class="presspager" aria-label="Press pack navigation">
           <a href="/press/charter">← Charter, Safety &amp; Governance</a>
-          <a href="/press/factory">Next: The Factory (100M–7B) →</a>
+          <a href="/press/factory">Next: The Factory →</a>
         </nav>
       </article>
     </div>

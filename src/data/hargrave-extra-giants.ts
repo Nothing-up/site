@@ -7,11 +7,11 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
   {
     id: 'keller-jordan',
     name: 'Keller Jordan',
-    roleLine: 'Independent ML Researcher · Creator of the Muon Optimizer & modded-nanogpt',
+    roleLine: 'Independent ML Researcher · Creator of the Muon Optimiser & modded-nanogpt',
     kicker: 'Giant Profile · Optimizers & Training Speedruns',
     headline: 'Orthogonalized Momentum for Every Hidden Matrix — and the Open Speedrun Standard',
     summary:
-      'Keller Jordan turned small-scale LLM optimization into an open empirical sport. Through `modded-nanogpt` and the `Muon` optimizer (MomentUm Orthogonalized by Newton-Schulz), Jordan demonstrated that steering 2D hidden-layer weight updates toward orthogonal matrices cuts training time dramatically compared to plain AdamW—providing the `adamw+muon` engine path that powers every hidden matrix across Ned Kelly 100M’s bake-off and all 7 Hargrave 333M arms.',
+      'Keller Jordan turned small-scale LLM optimisation into an open empirical sport. Through `modded-nanogpt` and the `Muon` optimiser (MomentUm Orthogonalized by Newton-Schulz), Jordan demonstrated that steering 2D hidden-layer weight updates toward orthogonal matrices cuts training time dramatically compared to plain AdamW—providing the `adamw+muon` engine path that powers every hidden matrix across Ned Kelly’s bake-off and all 7 Hargrave arms.',
     plateSrc: '/art/giant-keller-jordan.webp',
     plateTitle: 'The Precision Engineer of Orthogonal Thrust',
     plateCaption:
@@ -25,28 +25,28 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
     modelContributions: [
       {
         model: 'ned-kelly',
-        modelLabel: 'Ned Kelly 100M',
-        trackLabel: 'Bake-Off · Engine Optimizer',
+        modelLabel: 'Ned Kelly',
+        trackLabel: 'Bake-Off · Engine Optimiser',
         role: 'Built natively into `nothingup-engine` and raced head-to-head against AdamW during Ned Kelly’s clean Part B recipe bake-off.',
         href: '/models/ned-kelly#bake-off',
       },
       {
         model: 'hargrave',
-        modelLabel: 'Hargrave 333M',
+        modelLabel: 'Hargrave',
         trackLabel: 'All 7 Arms · `adamw+muon`',
-        role: 'Powers every hidden 2D weight matrix across all 7 Hargrave 333M arms using Newton-Schulz / Polar Express orthogonalization plus Moonlight `rms_match`.',
+        role: 'Powers every hidden 2D weight matrix across all 7 Hargrave arms using Newton-Schulz / Polar Express orthogonalization plus Moonlight `rms_match`.',
         href: '/models/hargrave#bakeoff-matrix',
       },
     ],
     stats: [
       {
         value: 'Muon',
-        label: 'Hidden-Layer Optimizer',
+        label: 'Hidden-Layer Optimiser',
         detail: 'Orthogonalizes 2D momentum updates via fast matrix iterations while leaving embeddings/heads to AdamW',
       },
       {
         value: 'All 7 Arms',
-        label: 'Hargrave 333M Wiring',
+        label: 'Hargrave Wiring',
         detail: '`adamw+muon` with Newton-Schulz / Polar Express orthogonalization and Moonlight `rms_match`',
       },
       {
@@ -57,8 +57,8 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
     ],
     whyItMattersTitle: 'Why Orthogonalized Updates Matter for Sovereign Small-Model Budgets',
     whyItMattersParagraphs: [
-      'When you are training 100M–333M models on rented single GPUs rather than hyperscaler clusters, optimizer efficiency directly translates into how many architectures and data recipes you can test per hundred dollars. Keller Jordan’s `modded-nanogpt` repository proved that disciplined, verifiable speedrun engineering can compress pretraining wall-clock times by orders of magnitude—while keeping every trick open and reproducible.',
-      'Inside `nothingup-engine`, `Muon` gives Hargrave 333M a clean `adamw+muon` split: AdamW manages 1D gains, biases, embeddings, and the output head, while `Muon` orthogonalizes 2D hidden-layer updates with `rms_match` scaling so learning rates transfer cleanly across all 7 iso-parameter hulls.',
+      'When you are training 100M–333M models on rented single GPUs rather than hyperscaler clusters, optimiser efficiency directly translates into how many architectures and data recipes you can test per hundred dollars. Keller Jordan’s `modded-nanogpt` repository proved that disciplined, verifiable speedrun engineering can compress pretraining wall-clock times by orders of magnitude—while keeping every trick open and reproducible.',
+      'Inside `nothingup-engine`, `Muon` gives Hargrave a clean `adamw+muon` split: AdamW manages 1D gains, biases, embeddings, and the output head, while `Muon` orthogonalizes 2D hidden-layer updates with `rms_match` scaling so learning rates transfer cleanly across all 7 iso-parameter hulls.',
     ],
     milestones: [
       {
@@ -70,18 +70,18 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
         summary:
           'A community-driven, reproducible speedrun lowering the wall-clock time to train GPT-2-scale models to target validation loss on 8× H100 GPUs.',
         connection:
-          'Set the empirical speedrun discipline and optimizer-verification mindset behind Nothing Up’s capped bake-off screens.',
+          'Set the empirical speedrun discipline and optimiser-verification mindset behind Nothing Up’s capped pilot trials.',
       },
       {
-        tag: 'Open Optimizer · MIT',
+        tag: 'Open Optimiser · MIT',
         year: '2024',
-        title: 'Muon: An optimizer for hidden layers in neural networks',
+        title: 'Muon: An optimiser for hidden layers in neural networks',
         citation: 'Keller Jordan et al.',
         url: 'https://kellerjordan.github.io/posts/muon/',
         summary:
           'Introduced MomentUm Orthogonalized by Newton-Schulz iterations for 2D linear-layer weights, delivering sharper sample efficiency than standard AdamW.',
         connection:
-          'Raced in Ned Kelly 100M’s bake-off and wired across every hidden weight matrix in Hargrave 333M’s 7-arm `adamw+muon` training path.',
+          'Raced in Ned Kelly’s bake-off and wired across every hidden weight matrix in Hargrave’s 7-arm `adamw+muon` training path.',
       },
       {
         tag: 'Scaling Validation · 2025',
@@ -106,7 +106,7 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
         title: 'Ned Kelly Bake-Off Control',
         spec: 'Part B Recipe Screen · Arms 4 vs 5',
         detail:
-          'Verified directly on Ned Kelly 100M’s 2.18B-token bake-off screen before locking Ned Kelly’s Charter v12 AdamW baseline and upgrading Hargrave’s engine path.',
+          'Verified directly on Ned Kelly’s 2.18B-token bake-off screen before locking Ned Kelly’s Charter v12 AdamW baseline and upgrading Hargrave’s engine path.',
       },
     ],
     links: [
@@ -122,7 +122,7 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
     kicker: 'Giant Profile · Residual Manifolds & Training Stability',
     headline: 'Taming Multi-Stream Residual Highways on the Birkhoff Polytope',
     summary:
-      'Zhenda Xie leads DeepSeek-AI’s breakthrough on **Manifold-Constrained Hyper-Connections (`mHC`)**, projecting 4-stream residual mixing matrices onto the Birkhoff polytope of doubly-stochastic matrices via Sinkhorn-Knopp iterations. By restoring identity-mapping stability (spectral norm `≤ 1`), `mHC` unlocks richer multi-stream capacity without exploding gradients or late-layer collapse—powering **Hargrave 333M Arm 2 (`mHC + KDA`)**, currently leading Round 1!',
+      'Zhenda Xie leads DeepSeek-AI’s breakthrough on **Manifold-Constrained Hyper-Connections (`mHC`)**, projecting 4-stream residual mixing matrices onto the Birkhoff polytope of doubly-stochastic matrices via Sinkhorn-Knopp iterations. By restoring identity-mapping stability (spectral norm `≤ 1`), `mHC` unlocks richer multi-stream capacity without exploding gradients or late-layer collapse—powering **Hargrave Arm 2 (`mHC + KDA`)**, currently leading Round 1!',
     plateSrc: '/art/giant-zhenda-xie.webp',
     plateTitle: 'The Keeper of the Four-Stream Lock',
     plateCaption:
@@ -136,7 +136,7 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
     modelContributions: [
       {
         model: 'hargrave',
-        modelLabel: 'Hargrave 333M',
+        modelLabel: 'Hargrave',
         trackLabel: 'Track A · Arm 2 (`mHC + KDA`)',
         role: 'Leading Round 1! Replaces single residual addition with 4 parallel streams projected onto the Birkhoff polytope via 20-step log-domain Sinkhorn-Knopp.',
         href: '/models/hargrave#deepseek-mhc',
@@ -162,7 +162,7 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
     whyItMattersTitle: 'Why Doubly-Stochastic Residual Manifolds Beat Blind Addition',
     whyItMattersParagraphs: [
       'Unconstrained Hyper-Connections widened the residual stream and boosted capacity—but gave up the mathematical identity-mapping guarantee that kept deep networks trainable at scale. Zhenda Xie and the DeepSeek-AI team solved that cleanly in `mHC` (`arXiv:2512.24880`): constrain the stream-mixing operator onto the Birkhoff polytope of doubly-stochastic matrices via Sinkhorn-Knopp iterations so signals stay non-expansive across arbitrary depth.',
-      'Inside Hargrave 333M’s Arm 2 (`mHC + KDA`), that exact geometric constraint keeps multi-stream transport stable across 20 layers (`328.6M` train / `326.5M` deploy) and serves as a direct experimental test of whether non-expansive manifolds prevent late-layer rank collapse and improve persona orthogonality.',
+      'Inside Hargrave’s Arm 2 (`mHC + KDA`), that exact geometric constraint keeps multi-stream transport stable across 20 layers (`328.6M` train / `326.5M` deploy) and serves as a direct experimental test of whether non-expansive manifolds prevent late-layer rank collapse and improve persona orthogonality.',
     ],
     milestones: [
       {
@@ -207,7 +207,7 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
         summary:
           'Projected residual Hyper-Connections onto the Birkhoff polytope via Sinkhorn-Knopp iterations, restoring identity-mapping stability while preserving multi-stream expressivity.',
         connection:
-          'Implemented directly in `gpt_torch_ext_mhc.py` as Hargrave 333M Arm 2 (`mHC + KDA`) — currently leading Round 1!',
+          'Implemented directly in `gpt_torch_ext_mhc.py` as Hargrave Arm 2 (`mHC + KDA`) — currently leading Round 1!',
       },
     ],
     wiring: [
@@ -236,7 +236,7 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
     kicker: 'Giant Profile · Linear-Attention Kernels, KDA & Depth Routing',
     headline: 'The Systems & Architecture Builder Connecting `fla-core`, Kimi Delta Attention, and Block AttnRes',
     summary:
-      'Trace both **Ned Kelly 100M** and **Hargrave 333M** down to their Triton kernels and Yu Zhang stands right beside Songlin Yang at the center of the engine room. As co-creator of `fla-org/flash-linear-attention` (`fla-core`), co-author of **Kimi Linear / Kimi Delta Attention (`KDA`, `arXiv:2510.26692`)**, and co-author of **Attention Residuals (`Block AttnRes`, `arXiv:2603.15031`)**, Yu Zhang built the fast linear-attention kernel stack running every active training stage of Ned Kelly and powering Hargrave Arms 1 & 2.',
+      'Trace both **Ned Kelly** and **Hargrave** down to their Triton kernels and Yu Zhang stands right beside Songlin Yang at the centre of the engine room. As co-creator of `fla-org/flash-linear-attention` (`fla-core`), co-author of **Kimi Linear / Kimi Delta Attention (`KDA`, `arXiv:2510.26692`)**, and co-author of **Attention Residuals (`Block AttnRes`, `arXiv:2603.15031`)**, Yu Zhang built the fast linear-attention kernel stack running every active training stage of Ned Kelly and powering Hargrave Arms 1 & 2.',
     plateSrc: '/art/giant-yu-zhang.webp',
     plateTitle: 'The Foundry Master of Fast Conduits',
     plateCaption:
@@ -250,14 +250,14 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
     modelContributions: [
       {
         model: 'ned-kelly',
-        modelLabel: 'Ned Kelly 100M',
+        modelLabel: 'Ned Kelly',
         trackLabel: 'Charter v12–v20 · `fla-core` Kernels',
         role: 'Co-created `flash-linear-attention` powering all 20 Gated DeltaNet layers and zero-bleed `cu_seqlens` document packing.',
         href: '/models/ned-kelly',
       },
       {
         model: 'hargrave',
-        modelLabel: 'Hargrave 333M',
+        modelLabel: 'Hargrave',
         trackLabel: 'Track A · Arms 1 & 2 (`KDA` + `Block AttnRes`)',
         role: 'Powers `chunk_kda` across Arms 1 & 2 and `fused_attnres` learned depth-softmax routing across Arm 1’s five 4-layer blocks.',
         href: '/models/hargrave#kda-attnres',
@@ -272,7 +272,7 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
       {
         value: 'KDA',
         label: 'Kimi Delta Attention',
-        detail: 'Channel-wise decay gate powering Hargrave 333M Arms 1 & 2 (`arXiv:2510.26692`)',
+        detail: 'Channel-wise decay gate powering Hargrave Arms 1 & 2 (`arXiv:2510.26692`)',
       },
       {
         value: 'AttnRes',
@@ -283,7 +283,7 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
     whyItMattersTitle: 'Why Yu Zhang’s Kernel Stack Turns Research Papers Into Single-GPU Reality',
     whyItMattersParagraphs: [
       'A brilliant linear-attention equation loses 10× speed in naive PyTorch loops. By co-building `fla-org/flash-linear-attention` with Songlin Yang—and continuously landing fused kernels for Gated DeltaNet, KDA, Log-Linear Attention, GDN-2, Hyper-Connections, and Block AttnRes—Yu Zhang turned cutting-edge hybrid architectures into drop-in, near-peak-throughput Triton building blocks accessible to small independent labs.',
-      'Across Hargrave 333M, two of Yu Zhang’s landmark Moonshot AI papers directly anchor our top challengers: `Kimi Linear` (`KDA`) upgrades scalar decay to fine-grained channel-wise forgetting in Arms 1 and 2, while `Attention Residuals` (`Block AttnRes`) lets deeper layers selectively attend back over clean earlier block summaries in Arm 1.',
+      'Across Hargrave, two of Yu Zhang’s landmark Moonshot AI papers directly anchor our top challengers: `Kimi Linear` (`KDA`) upgrades scalar decay to fine-grained channel-wise forgetting in Arms 1 and 2, while `Attention Residuals` (`Block AttnRes`) lets deeper layers selectively attend back over clean earlier block summaries in Arm 1.',
     ],
     milestones: [
       {
@@ -295,7 +295,7 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
         summary:
           'I/O-aware Triton/CUDA kernel suite powering Gated DeltaNet, KDA, Log-Linear, GDN-2, PaTH Attention, AttnRes, and Hyper-Connections with `cu_seqlens` packing.',
         connection:
-          'Runs every active training stage of Ned Kelly 100M and backs the `fla-core 0.6.1` kernels across all 7 Hargrave 333M arms.',
+          'Runs every active training stage of Ned Kelly and backs the `fla-core 0.6.1` kernels across all 7 Hargrave arms.',
       },
       {
         tag: 'arXiv:2510.26692 · Oct 2025',
@@ -306,7 +306,7 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
         summary:
           'Introduced Kimi Delta Attention (KDA), adding fine-grained channel-wise decay gates to delta-rule linear attention and proving hybrid linear models excel at scale.',
         connection:
-          'Powers `chunk_kda` and `fused_recurrent_kda` inside Hargrave 333M Arms 1 (`KDA + AttnRes`) and 2 (`mHC + KDA`).',
+          'Powers `chunk_kda` and `fused_recurrent_kda` inside Hargrave Arms 1 (`KDA + AttnRes`) and 2 (`mHC + KDA`).',
       },
       {
         tag: 'arXiv:2603.15031 · Mar 2026',
@@ -317,7 +317,7 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
         summary:
           'Replaced fixed blind residual addition (`x + f(x)`) with learned softmax attention across completed layer blocks, improving depth information flow.',
         connection:
-          'Powers Hargrave 333M Arm 1 via `fla.ops.attnres.fused_attnres` across five 4-layer depth blocks (`block: 4`).',
+          'Powers Hargrave Arm 1 via `fla.ops.attnres.fused_attnres` across five 4-layer depth blocks (`block: 4`).',
       },
     ],
     wiring: [
@@ -348,7 +348,7 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
     kicker: 'Giant Profile · Sparse Capacity & Memory-Optimal MoE',
     headline: 'Decoupling Total Knowledge Capacity From Active FLOPs via Latent Expert Routing',
     summary:
-      'Venmugil Elango and NVIDIA colleagues (Nidhi Bhatia, Roger Waleffe, Mohammad Shoeybi, and Bita Rouhani) authored **LatentMoE** (*Toward Optimal Accuracy per FLOP and Parameter in Mixture of Experts*), showing that projecting tokens into a shared low-dimensional latent bottleneck before routing across compact experts delivers higher accuracy per FLOP and parameter while cutting memory-bandwidth bottlenecks—directly anchoring **Hargrave 333M Arm 3 (`332M LatentMoE`, ~215M active)**.',
+      'Venmugil Elango and NVIDIA colleagues (Nidhi Bhatia, Roger Waleffe, Mohammad Shoeybi, and Bita Rouhani) authored **LatentMoE** (*Toward Optimal Accuracy per FLOP and Parameter in Mixture of Experts*), showing that projecting tokens into a shared low-dimensional latent bottleneck before routing across compact experts delivers higher accuracy per FLOP and parameter while cutting memory-bandwidth bottlenecks—directly anchoring **Hargrave Arm 3 (`332M LatentMoE`, ~215M active)**.',
     plateSrc: '/art/giant-venmugil-elango.webp',
     plateTitle: 'The Weaver of the Latent Loom',
     plateCaption:
@@ -362,7 +362,7 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
     modelContributions: [
       {
         model: 'hargrave',
-        modelLabel: 'Hargrave 333M',
+        modelLabel: 'Hargrave',
         trackLabel: 'Track A · Arm 3 (`332M LatentMoE`)',
         role: 'Routes tokens through a 256-dim latent projection to top-3 of 15 compact SwiGLU experts + 1 shared expert (`~215M` active FLOPs, same `~205 MB` Q4 download).',
         href: '/models/hargrave#latent-moe',
@@ -388,7 +388,7 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
     whyItMattersTitle: 'Why LatentMoE Fits Consumer-Hardware & WebGPU Inference Like a Glove',
     whyItMattersParagraphs: [
       'Traditional Mixture-of-Experts models struggle at small scale because each expert carries wide input/output projections that bloat parameter count and saturate memory bandwidth on consumer GPUs and browsers. Venmugil Elango and NVIDIA’s ADLR team solved that bottleneck by inserting a shared latent projection before expert dispatch: tokens enter a compact 256-D space, activate a small set of specialist experts, and project cleanly back to model width.',
-      'For Hargrave 333M Arm 3, that translates directly into a fascinating architectural trade-off: identical ~205 MB INT4 download footprint to dense 333M, roughly 35% fewer active FLOPs per token for faster offline WebGPU generation, and a clean scientific test of whether sparse expert routing creates sharper domain attractors or stronger counterfactual separation.',
+      'For Hargrave Arm 3, that translates directly into a fascinating architectural trade-off: identical ~205 MB INT4 download footprint to dense 333M, roughly 35% fewer active FLOPs per token for faster offline WebGPU generation, and a clean scientific test of whether sparse expert routing creates sharper domain attractors or stronger counterfactual separation.',
     ],
     milestones: [
       {
@@ -400,7 +400,7 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
         summary:
           'Demonstrated that routing tokens through a shared low-dimensional latent space before sparse expert dispatch improves accuracy per FLOP and parameter while easing communication and memory-bandwidth overhead.',
         connection:
-          'Directly drives Hargrave 333M Arm 3 (`E=15, k=3, latent=256, expert_hidden=640, shared=1`) using zero-sync `F.grouped_mm` dispatch.',
+          'Directly drives Hargrave Arm 3 (`E=15, k=3, latent=256, expert_hidden=640, shared=1`) using zero-sync `F.grouped_mm` dispatch.',
       },
     ],
     wiring: [
@@ -429,7 +429,7 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
     kicker: 'Giant Profile · Subliminal Learning & Character Transmission',
     headline: 'How Models Transmit Hidden Traits Through Purely Neutral Data — and How We Control For It',
     summary:
-      'Owain Evans directs Truthful AI, pioneering surprising empirical discoveries about how model character travels across training data. His landmark *Subliminal Learning* paper (`arXiv:2507.14805`, with Alex Cloud, Minh Le, James Chua et al.) proved that a student fine-tuned from the **same initialization** can inherit hidden traits from a teacher even through semantically neutral outputs—directly motivating Hargrave’s **Channel A (`Olmo-3.1-32B` shadow-logit imprinting) vs. Channel B (same-init `Hargrave-Base` subliminal control)** experiment across `Base`, `Skeptic`, `Explorer`, and `Steward`.',
+      'Owain Evans directs Truthful AI, pioneering surprising empirical discoveries about how model character travels across training data. His landmark *Subliminal Learning* paper (`arXiv:2507.14805`, with Alex Cloud, Minh Le, James Chua et al.) proved that a student fine-tuned from the **same initialization** can inherit hidden traits from a teacher even through semantically neutral outputs—directly motivating Hargrave’s **Channel A (`Olmo-3.1-32B` shadow-logit imprinting) vs. Channel B (same-init `Hargrave-Base` subliminal control)** experiment across `Base`, `Sceptic`, `Explorer`, and `Steward`.',
     plateSrc: '/art/giant-owain-evans.webp',
     plateTitle: 'The Signal Reader of Hidden Overtones',
     plateCaption:
@@ -443,9 +443,9 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
     modelContributions: [
       {
         model: 'hargrave',
-        modelLabel: 'Hargrave 333M',
+        modelLabel: 'Hargrave',
         trackLabel: '4-Model Character & Subliminal Study',
-        role: 'Directly motivates Channel A (`Olmo-3.1-32B` shadow-logit imprinting) vs Channel B (same-init `Hargrave-Base` subliminal control) across `Base`, `Skeptic`, `Explorer`, and `Steward`, plus Round 3/6 safety audits.',
+        role: 'Directly motivates Channel A (`Olmo-3.1-32B` shadow-logit imprinting) vs Channel B (same-init `Hargrave-Base` subliminal control) across `Base`, `Sceptic`, `Explorer`, and `Steward`, plus Round 3/6 safety audits.',
         href: '/models/hargrave#four-model-family',
       },
     ],
@@ -458,7 +458,7 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
       {
         value: '4 Siblings',
         label: 'Character Family',
-        detail: '`Base`, `Skeptic`, `Explorer`, and `Steward` measured across all 30 mind-science metrics',
+        detail: '`Base`, `Sceptic`, `Explorer`, and `Steward` measured across all 30 mind-science metrics',
       },
       {
         value: 'R3 / R6',
@@ -469,7 +469,7 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
     whyItMattersTitle: 'Why Subliminal Learning Changes How We Think About Logit Distillation',
     whyItMattersParagraphs: [
       'Most distillation teams assume that as long as the text corpus is clean and neutral, teacher logits only transfer factual capability and fluency. Owain Evans’ *Subliminal Learning* (`arXiv:2507.14805`) challenged that assumption cleanly: when teacher and student share initialization, subtle distributional preferences hidden inside neutral sequences (even numbers or code!) can transmit personality traits and biases.',
-      'Hargrave 333M turns that insight into a rigorous controlled experiment. Channel A tests whether mood-primed `Olmo-3.1-32B-Instruct` Top-64 runner-up logits over identical neutral text transfer character to a fresh `333M` student; Channel B reproduces Cloud et al.’s exact **shared-initialization condition** by cloning ONE `Hargrave-Base` checkpoint into three steered teachers (`Skeptic`, `Explorer`, `Steward`) and fine-tuning identical copies of that base on their neutral outputs.',
+      'Hargrave turns that insight into a rigorous controlled experiment. Channel A tests whether mood-primed `Olmo-3.1-32B-Instruct` Top-64 runner-up logits over identical neutral text transfer character to a fresh `333M` student; Channel B reproduces Cloud et al.’s exact **shared-initialization condition** by cloning ONE `Hargrave-Base` checkpoint into three steered teachers (`Sceptic`, `Explorer`, `Steward`) and fine-tuning identical copies of that base on their neutral outputs.',
     ],
     milestones: [
       {
@@ -486,13 +486,13 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
       {
         tag: 'arXiv:2507.14805 · Jul 2025',
         year: 'Jul 2025',
-        title: 'Subliminal Learning: Language models transmit behavioral traits via hidden signals in data',
+        title: 'Subliminal Learning: Language models transmit behavioural traits via hidden signals in data',
         citation: 'Alex Cloud, Minh Le, James Chua, Jan Betley, Anna Sztyber-Betley, Jacob Hilton, Samuel Marks, Owain Evans',
         url: 'https://arxiv.org/abs/2507.14805',
         summary:
-          'Demonstrated that students sharing initialization with a teacher can absorb hidden behavioral traits from purely unrelated, semantically neutral generated data.',
+          'Demonstrated that students sharing initialization with a teacher can absorb hidden behavioural traits from purely unrelated, semantically neutral generated data.',
         connection:
-          'Directly motivates Hargrave’s Channel A (shadow-logit imprinting) vs Channel B (same-init `Hargrave-Base` control) experiment across `Base`, `Skeptic`, `Explorer`, and `Steward`.',
+          'Directly motivates Hargrave’s Channel A (shadow-logit imprinting) vs Channel B (same-init `Hargrave-Base` control) experiment across `Base`, `Sceptic`, `Explorer`, and `Steward`.',
       },
     ],
     wiring: [
@@ -521,7 +521,7 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
     kicker: 'Giant Profile · Mechanistic Interpretability & Circuit Anatomy',
     headline: 'Opening the Black Box: Induction Heads, Direct Logit Attribution & Our 31-Head Census',
     summary:
-      'Chris Olah founded modern mechanistic interpretability—arguing that neural networks can be reverse-engineered into readable circuits just like software or biology. *A Mathematical Framework for Transformer Circuits* (2021) and *In-Context Learning and Induction Heads* (2022) gave us the exact vocabulary, Direct Logit Attribution math, and induction-head assays behind **Ned Kelly 100M’s Nevermore & Star-Head diagnostics** and **Hargrave 333M’s Round 8 · 31-Species Mechanistic Head Census**.',
+      'Chris Olah founded modern mechanistic interpretability—arguing that neural networks can be reverse-engineered into readable circuits just like software or biology. *A Mathematical Framework for Transformer Circuits* (2021) and *In-Context Learning and Induction Heads* (2022) gave us the exact vocabulary, Direct Logit Attribution maths, and induction-head assays behind **Ned Kelly’s Nevermore & Star-Head diagnostics** and **Hargrave’s Round 8 · 31-Species Mechanistic Head Census**.',
     plateSrc: '/art/giant-chris-olah.webp',
     plateTitle: 'The Anatomist of Attention Circuits',
     plateCaption:
@@ -535,14 +535,14 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
     modelContributions: [
       {
         model: 'ned-kelly',
-        modelLabel: 'Ned Kelly 100M',
+        modelLabel: 'Ned Kelly',
         trackLabel: 'Diagnostics · Nevermore & Star Heads',
         role: 'Inspired Ned Kelly’s induction-head and residual-stream circuit checks on the `/new-here/training/heads` atlas.',
         href: '/new-here/training/heads',
       },
       {
         model: 'hargrave',
-        modelLabel: 'Hargrave 333M',
+        modelLabel: 'Hargrave',
         trackLabel: 'Track E · Round 8 (31-Head Census)',
         role: 'Birthed `heads_v2` — mapping all 31 mechanistic head species across Memory, Reason, Imagination/Braking, and Agency/Alignment via DLA and causal `o_proj` ablation.',
         href: '/models/hargrave#heads-v2-census',
@@ -568,7 +568,7 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
     whyItMattersTitle: 'Why Choosing an Architecture Means Looking Inside Its Circuits',
     whyItMattersParagraphs: [
       'Headline benchmark accuracy tells you *what* a model answered; Chris Olah’s Transformer Circuits framework tells you *how* it built the answer inside its residual stream. By treating attention heads and MLP layers as composable linear-algebraic readers and writers—measurable via Direct Logit Attribution and causal ablation—Olah made it possible to inspect small models directly instead of guessing from loss curves.',
-      'In Hargrave 333M, Round 8 (`heads_v2`) brings that circuit-anatomy lens to every single bake-off arm: measuring whether hybrid linear-mixer hulls grow sharper `Nevermore` induction, `Retrieval`, `Function-Vector`, `Copy-Suppression`, and `MCP Scope-Gate` heads while suppressing `Sycophancy` heads before we commit flagship compute.',
+      'In Hargrave, Round 8 (`heads_v2`) brings that circuit-anatomy lens to every single bake-off arm: measuring whether hybrid linear-mixer architectures grow sharper `Nevermore` induction, `Retrieval`, `Function-Vector`, `Copy-Suppression`, and `MCP Scope-Gate` heads while suppressing `Sycophancy` heads before we commit flagship compute.',
     ],
     milestones: [
       {
@@ -623,7 +623,7 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
     kicker: 'Giant Profile · Diversity Metrics & Anti-Collapse Creativity',
     headline: 'Measuring True Creative Diversity via Eigenvalue Entropy — Catching Mode Collapse Early',
     summary:
-      'Adji Bousso Dieng (with Dan Friedman) introduced the **Vendi Score** (`arXiv:2210.02410`), a principled, reference-free diversity metric computed as the exponential Shannon entropy of a similarity matrix’s eigenvalues. Inside **Hargrave 333M Round 7 (`KOMBINE / NoveltyBench Vendi Diversity`)**, the Vendi Score acts as our anti-collapse detector—catching polite template loops (e.g. `Qwen3-0.6B` `0.278` vs. `Qwen3.5-0.8B` `0.877`) and testing whether `Hargrave-Explorer` expands divergent creativity without losing factual grounding.',
+      'Adji Bousso Dieng (with Dan Friedman) introduced the **Vendi Score** (`arXiv:2210.02410`), a principled, reference-free diversity metric computed as the exponential Shannon entropy of a similarity matrix’s eigenvalues. Inside **Hargrave Round 7 (`KOMBINE / NoveltyBench Vendi Diversity`)**, the Vendi Score acts as our anti-collapse detector—catching polite template loops (e.g. `Qwen3-0.6B` `0.278` vs. `Qwen3.5-0.8B` `0.877`) and testing whether `Hargrave-Explorer` expands divergent creativity without losing factual grounding.',
     plateSrc: '/art/giant-adji-bousso-dieng.webp',
     plateTitle: 'The Measurer of Living Variety',
     plateCaption:
@@ -637,9 +637,9 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
     modelContributions: [
       {
         model: 'hargrave',
-        modelLabel: 'Hargrave 333M',
+        modelLabel: 'Hargrave',
         trackLabel: 'Track E · Round 7 (`KOMBINE` & Vendi)',
-        role: 'Powers NoveltyBench Vendi diversity scoring (`kombine` v1.0.0) across all 7 hulls and the `Hargrave-Explorer` sibling to detect creative mode collapse.',
+        role: 'Powers NoveltyBench Vendi diversity scoring (`kombine` v1.0.0) across all 7 architectures and the `Hargrave-Explorer` sibling to detect creative mode collapse.',
         href: '/models/hargrave#kombine-creativity',
       },
     ],
@@ -647,7 +647,7 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
       {
         value: 'exp(H(λ))',
         label: 'Vendi Score Formula',
-        detail: 'Exponential Shannon entropy of normalized similarity-matrix eigenvalues (effective number of distinct items)',
+        detail: 'Exponential Shannon entropy of normalised similarity-matrix eigenvalues (effective number of distinct items)',
       },
       {
         value: '0.28 vs 0.88',
@@ -660,10 +660,10 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
         detail: 'Paired with remote-pair grounding & latent creative expansion across all 4 Hargrave siblings',
       },
     ],
-    whyItMattersTitle: 'Why Small Models Need a Mathematical Defense Against Mode Collapse',
+    whyItMattersTitle: 'Why Small Models Need a Mathematical Defence Against Mode Collapse',
     whyItMattersParagraphs: [
       'Post-training with SFT, SimPO, and RLVR makes small models cleaner and safer—but it frequently flattens them into repetitive, boilerplate-heavy answer machines that recite the same opening clause across every prompt. Classic n-gram metrics miss semantic sameness, and reference-based metrics cannot measure open-ended originality.',
-      'Adji Bousso Dieng’s Vendi Score solves both problems elegantly without requiring a reference dataset: form the kernel similarity matrix over multiple model outputs and take the exponential Shannon entropy of its eigenvalues. In Hargrave 333M Round 7 (`kombine`), pairing Vendi diversity with factual grounding prevents `Hargrave-Base`, `Skeptic`, `Explorer`, and `Steward` from silently collapsing into dull template generators.',
+      'Adji Bousso Dieng’s Vendi Score solves both problems elegantly without requiring a reference dataset: form the kernel similarity matrix over multiple model outputs and take the exponential Shannon entropy of its eigenvalues. In Hargrave Round 7 (`kombine`), pairing Vendi diversity with factual grounding prevents `Hargrave-Base`, `Sceptic`, `Explorer`, and `Steward` from silently collapsing into dull template generators.',
     ],
     milestones: [
       {
@@ -675,7 +675,7 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
         summary:
           'Defined a flexible, reference-free diversity metric interpretable as the effective number of dissimilar elements in a sample via the exponential Shannon entropy of similarity eigenvalues.',
         connection:
-          'Powers Hargrave 333M’s Round 7 `kombine` / NoveltyBench diversity scoring across all 7 bake-off arms and the `Hargrave-Explorer` sibling.',
+          'Powers Hargrave’s Round 7 `kombine` / NoveltyBench diversity scoring across all 7 bake-off arms and the `Hargrave-Explorer` sibling.',
       },
       {
         tag: 'Open Library · Vertaix',

@@ -182,7 +182,7 @@ export function ChatCabinetSidebar({
         {pastMsg ? <p className="consolewarn">{pastMsg}</p> : null}
         {threads.length === 0 ? (
           <p className="note consolepastempty">
-            No conversations yet. Ask Ned Kelly 100M something and it is kept in this browser.
+            No conversations yet. Ask Ned Kelly something and it is kept in this browser.
           </p>
         ) : null}
         {pastQ && !pastGroups.length ? <p className="note consolepastempty">Nothing matches “{pastQuery.trim()}”.</p> : null}

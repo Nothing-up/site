@@ -31,7 +31,7 @@ export const OPEN_PUBLIC_MCP_SERVERS: readonly PublicMcpPreset[] = [
     category: 'benchmarks',
     auth: 'none',
     defaultEnabled: true,
-    description: 'Live leaderboard, Harbour Bouts, and Ned Kelly 100M model specs & receipts.',
+    description: 'Live leaderboard, Harbour Bouts, and Ned Kelly model specs & receipts.',
   },
   {
     name: 'arxiv',
@@ -166,7 +166,7 @@ export const SHOWCASE_MULTI_MCP_PROMPTS: readonly ShowcasePrompt[] = [
     label: 'Nothing Up + arXiv',
     servers: ['nothingup', 'arxiv'],
     prompt:
-      'Compare Ned Kelly 100M against Liquid LFM2 on the leaderboard and find the Gated DeltaNet paper on arXiv.',
+      'Compare Ned Kelly against Liquid LFM2 on the leaderboard and find the Gated DeltaNet paper on arXiv.',
   },
   {
     id: 'deepwiki-js',
@@ -180,7 +180,7 @@ export const SHOWCASE_MULTI_MCP_PROMPTS: readonly ShowcasePrompt[] = [
     label: 'Hugging Face + Nothing Up',
     servers: ['huggingface', 'nothingup'],
     prompt:
-      'Search Hugging Face for Gated DeltaNet checkpoints and compare them against Ned Kelly 100M specs.',
+      'Search Hugging Face for Gated DeltaNet checkpoints and compare them against Ned Kelly specs.',
   },
   {
     id: 'clean-abstention',

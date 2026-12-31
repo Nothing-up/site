@@ -15,6 +15,7 @@ import {
   BOOK_PARTS,
   BOOK_STATS,
   FRONT_MATTER,
+  READING_PATHS,
   WORKING_RECORD,
   readingMinutes,
   type BookChapter,
@@ -105,6 +106,10 @@ function BookPage() {
             </div>
             <h1 className="booktitle" id="book-title">{BOOK.title}</h1>
             <p className="bookstand">{BOOK.standfirst}</p>
+            <p className="s" style={{ margin: '0 0 8px', opacity: 0.82 }}>
+              In the book, small AI models are playfully called “ships” — a nod to Iain M. Banks’s Culture novels.
+              Everything here still refers to the real open-source models and Factory on this site.
+            </p>
             <p className="bookby">{BOOK.byline}</p>
             <div className="bookacts">
               <a
@@ -137,6 +142,35 @@ function BookPage() {
             </a>
           </div>
         )}
+      </section>
+
+      {/* 1b. Three Reading Paths */}
+      <section className="panel bookpaths-panel" id="reading-paths" aria-labelledby="reading-paths-h">
+        <h2 id="reading-paths-h">
+          Three ways in <span className="note">pick the route that matches what you came for</span>
+        </h2>
+        <div
+          className="bookpaths-grid"
+          style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 14, marginTop: 12 }}
+        >
+          {READING_PATHS.map((rp) => (
+            <article key={rp.id} className="bay fine" style={{ padding: 16, display: 'grid', gap: 8 }}>
+              <div className="smallcaps">Path {rp.num} · ~{rp.minutes} min</div>
+              <h3 style={{ margin: 0 }}>{rp.title}</h3>
+              <div className="s">{rp.audience}</div>
+              <p style={{ margin: 0 }}>{rp.summary}</p>
+              {rp.stops.length > 0 && (
+                <ol style={{ margin: '4px 0 0', paddingLeft: 18, display: 'grid', gap: 4 }}>
+                  {rp.stops.map((stop) => (
+                    <li key={stop.href} className="s">
+                      <a href={readerHref(stop.href)}>{stop.title}</a>
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </article>
+          ))}
+        </div>
       </section>
 
       {/* 2. Collapsible 5-Part Contents */}

@@ -90,7 +90,8 @@ function PressDesk() {
           <span><b>{DESK.counts.with_email}</b> with a desk address</span>
           <span><b>{DESK.counts.with_x}</b> with an X account</span>
           <span className="deskbuilt">
-            reach and monthly sort by audience, biggest first · read from Postgres, {DESK.built} · <a href="/press">press pack →</a>
+            reach and monthly sort by audience, biggest first · press directory snapshot ·{' '}
+            {DESK.built === '2026-11-19' ? '19 November 2026' : DESK.built} · <a href="/press">press pack →</a>
           </span>
         </div>
 

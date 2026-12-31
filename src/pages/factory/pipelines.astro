@@ -7,7 +7,11 @@ import FactoryModes from '../../components/FactoryModes.astro';
 import { PipelinesStudio } from '@nothingup/factory-ui';
 ---
 
-<Layout carved title="Pipelines — The Factory — Nothing Up">
+<Layout
+  carved
+  title="Pipelines — The Factory — Nothing Up"
+  description="Build safe, licence-checked data recipes and prepare training shards without running arbitrary shell scripts."
+>
   <FactoryModes current="pipelines" />
   <main id="main-content">
     <PipelinesStudio client:load />

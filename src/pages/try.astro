@@ -1,44 +1,45 @@
 ---
-// /try — Opens Ned Kelly 100M in the Full-Theatre Chat Terminal (single chat surface across the site).
+// /try — Opens Ned Kelly in the browser chat console (single chat surface across the site).
 import Layout from '../layouts/Layout.astro';
 import LaunchCaptureBar from '../components/LaunchCaptureBar';
 ---
 
 <Layout
   carved
-  title="Try Ned Kelly 100M Live in Your Browser — Nothing Up"
-  description="Open Ned Kelly 100M in the Full-Theatre Chat Terminal: a 64.8 MB offline WebGPU Q4 model trained for $132, with 4 zero-login LLM research MCP servers and offline js.eval."
+  title="Try Ned Kelly in Your Browser — Nothing Up"
+  description="Chat with Ned Kelly right in this browser tab. Everything stays on your device — turn off your Wi-Fi and its offline maths, time, and checks still run."
   image="/bouts/bout-liquid.webp"
 >
   <main id="main-content" style="max-width: 780px; width: 100%; margin: 28px auto; padding: 0 16px 40px; display: grid; gap: 18px;">
     <section class="bay" style="padding: 24px 22px; display: grid; gap: 14px;">
       <p style="margin: 0; font-size: var(--fs-xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--brass-pale, var(--accent));">
-        Ned Kelly 100M · 64.8 MB Offline WebGPU · 9–0 Queensberry MCP
+        Ned Kelly · 64.8 MB Offline · 0 Cloud AI Calls
       </p>
-      <h1 class="pagetitle" style="margin: 0;">Try Ned Kelly 100M in the Chat Terminal</h1>
+      <h1 class="pagetitle" style="margin: 0;">Try Ned Kelly in your browser</h1>
       <p style="margin: 0; color: var(--vellum, var(--text)); line-height: 1.55;">
-        Test Ned Kelly 100M directly in the Full-Theatre Chat Terminal with 4 zero-login LLM research MCP servers
-        and offline <code>js.eval</code> — zero backend LLM calls. Press <kbd>⌘J</kbd> on any page to reopen it.
+        Everything you type stays on your device. Ned is too small to memorise Wikipedia, so it reaches for real
+        tools instead — and tells you plainly when none fit. Turn off your Wi-Fi to test it: offline maths, time,
+        and checks still run. Press <kbd>⌘J</kbd> on any page to reopen it.
       </p>
       <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
         <button type="button" class="launch-btn primary" id="open-terminal-btn">
-          Open Ned Kelly 100M Terminal
+          Open Ned Kelly
         </button>
         <a class="launch-btn" href="/models/ned-kelly/leaderboard">
-          9–0 Fight Card &amp; Receipts
+          See the 9–0 Receipts
         </a>
         <a class="launch-btn" href="/models/ned-kelly">
-          Spec &amp; Bake-Off
+          How It Was Built
         </a>
         <a class="launch-btn" href="/leaderboard/evals">
-          Eval Guides
+          Test Guides
         </a>
         <a class="launch-btn" href="/settings/mcp/test">
-          MCP Test Bench
+          Tool Test Bench
         </a>
       </div>
       <p class="note" id="terminal-status" style="margin: 0; color: var(--sand); font-size: var(--fs-sm);">
-        Opening the Full-Theatre Chat Terminal…
+        Opening the browser chat console…
       </p>
     </section>
 
@@ -117,7 +118,7 @@ import LaunchCaptureBar from '../components/LaunchCaptureBar';
           if (tries++ < 80) {
             setTimeout(attempt, 150);
           } else if (note) {
-            note.textContent = 'Select "Open Ned Kelly 100M Terminal" above to launch.';
+            note.textContent = 'Select "Open Ned Kelly" above to launch.';
           }
         };
         attempt();

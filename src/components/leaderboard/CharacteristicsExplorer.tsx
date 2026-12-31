@@ -132,7 +132,7 @@ export default function CharacteristicsExplorer({
           <p className="clab-q-text">{axisMeta.question}</p>
         </div>
         <span className="clab-q-note">
-          Bars show <b>group median</b> (filled) &amp; <b>top model</b> (marker) on 0–100 cohort percentile. Always check median size beside each group.
+          Bars show <b>group median</b> (filled) &amp; <b>top model</b> (marker) on a 0–100 cohort percentile (not raw accuracy %). Check median size beside each group; <code>*</code> marks partial test coverage.
         </span>
       </div>
 
@@ -199,9 +199,11 @@ export default function CharacteristicsExplorer({
                     <div className="clab-pillars-mini" aria-label="4-pillar group medians">
                       {PILLARS.map((p) => {
                         const v = g.pillarMedians[p.key];
+                        const shortName =
+                          p.key === 'english' ? 'Eng.' : p.key === 'knowledge' ? 'Know.' : p.key === 'skills' ? 'Skills' : 'Char.';
                         return (
-                          <span key={p.key} className="clab-mini-pill" title={`${p.label} median: ${v != null ? Math.round(v) : 'n/a'}`}>
-                            <span className="clab-mini-k">{p.shortLabel.slice(0, 3)}</span>
+                          <span key={p.key} className="clab-mini-pill" title={`${p.label} median: ${v != null ? Math.round(v) : 'n/a'} (0–100 percentile)`}>
+                            <span className="clab-mini-k">{shortName}</span>
                             <b>{v != null ? Math.round(v) : '–'}</b>
                           </span>
                         );
@@ -241,6 +243,9 @@ export default function CharacteristicsExplorer({
                         </button>
                       ))}
                     </div>
+                    <p className="s" style={{ margin: '8px 0 0', fontSize: '0.78rem', opacity: 0.78 }}>
+                      <code>*</code> Partial coverage — fewer than half of the benchmarks in at least one pillar have been scored for this model.
+                    </p>
                   </div>
                 ) : null}
               </div>

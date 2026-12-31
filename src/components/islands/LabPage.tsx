@@ -111,7 +111,7 @@ function HouseStats({ d }: { d: LabData }) {
   if (!(d.category === 'research' && !d.flagship.length)) stats.push({ k: 'Weights', v: d.open ? 'Open' : 'Closed', sub: d.focus });
   if (stats.length < 2) return null;
   return (
-    <dl className="labstats" aria-label="the house at a glance">
+    <dl className="labstats" aria-label="organisation at a glance">
       {stats.map((x) => (
         <div key={x.k} className="labstat">
           <dt>{x.k}</dt>
@@ -133,7 +133,7 @@ function Siblings({ d }: { d: LabData }) {
     .map(([, key]) => ({ key, name: names.get(key) || key }));
   if (!mates.length) return null;
   return (
-    <nav className="labsiblings" aria-label={`other houses in ${d.country_name}`}>
+    <nav className="labsiblings" aria-label={`other organisations in ${d.country_name}`}>
       <span className="k">Also in {d.country_name}</span>
       {mates.map((m) => (
         <a key={m.key} className={pillCls('')} href={`/countries/${encodeURIComponent(d.country)}/${encodeURIComponent(m.key)}`}>{m.name}</a>
@@ -248,7 +248,7 @@ function ClassBook({ b: raw }: { b: NonNullable<LabData['class_book']> }) {
           return CLASS_SHIPS.has(s.size) ? (
             <Tip key={s.size} label={`the ${s.size} model`}><a className="labclass-size" href={s.size === '100m' ? '/models/ned-kelly' : '/models'}>{body}</a></Tip>
           ) : (
-            <div key={s.size} className="labclass-size planned" title="an attempt not yet sailed">{body}</div>
+            <div key={s.size} className="labclass-size planned" title="training run not yet started">{body}</div>
           );
         })}
       </div>
@@ -280,7 +280,7 @@ function shipCard(s: FleetShip) {  // the console keys a model by its harbour ke
       <img className="cardart ship" src={artSrc(s.key)} alt="" width={1024} height={576} loading="lazy" decoding="async" onError={(e) => e.currentTarget.remove()} />
       <div className="top"><span className="preset">{s.params ? big(s.params) : '–'}</span><span className="nm">{s.label}</span></div>
       <div className="foot">
-        <span>{s.read ? 'read on our decks' : 'not read yet'}</span>
+        <span>{s.read ? 'benchmarked locally' : 'not benchmarked yet'}</span>
         <span className={pillCls(s.chained ? 'good' : '')}>{s.chained ? 'chain-graded' : 'foreign'}</span>
       </div>
       <div className="labshipactions">
@@ -349,28 +349,28 @@ function LabPage() {
       </h1>
       <TabNav
         id="labnav"
-        ariaLabel="the house's views"
+        ariaLabel="organisation views"
         items={[
           { key: 'overview', label: 'Overview', href: base, active: tab === 'overview' },
           { key: 'models', label: 'Models', href: `${base}/models`, active: tab === 'models' },
         ]}
       />
       {error ? (
-        <div className={emptyCls()}>this house could not be read: {error}</div>
+        <div className={emptyCls()}>Could not load organisation: {error}</div>
       ) : !d ? (
-        <div className={emptyCls()}>reading the house…</div>
+        <div className={emptyCls()}>Loading organisation…</div>
       ) : (
         <>
           {tab === 'overview' ? (
             <>
           <HouseStats d={d} />
           <div className="labprofile">
-            {d.art ? <img className="labhero" src={artSrc(d.art)} alt={`${d.short || d.name}, the house’s plate`} width={1024} height={576} fetchPriority="high" decoding="async" onError={(e) => e.currentTarget.remove()} /> : null}
+            {d.art ? <img className="labhero" src={artSrc(d.art)} alt={`${d.short || d.name}`} width={1024} height={576} fetchPriority="high" decoding="async" onError={(e) => e.currentTarget.remove()} /> : null}
             <section className={cardCls(false, 'panel')}>
-              <h2>The house <span className="note">{d.country_name} · {d.hq} · since {d.founded}</span></h2>
+              <h2>{d.short || d.name} <span className="note">{d.country_name} · {d.hq} · since {d.founded}</span></h2>
               <p>{d.description || d.blurb}</p>
               <h2 className="mt">Its purpose</h2>
-              <p>{d.purpose || 'to build and publish the models the Reach reads.'}</p>
+              <p>{d.purpose || 'Builds and publishes AI models tracked on our public benchmarks.'}</p>
               <Funding f={d.funding} />
               <Washington g={d.gov} />
               <div className="labmeta">
@@ -381,8 +381,8 @@ function LabPage() {
                 )}
                 <span className={pillCls('')}>{d.focus}</span>
                 {d.kind ? <span className={pillCls('')}>{d.kind}</span> : null}
-                <a href={d.site} target="_blank" rel="noopener">the house’s own door ↗</a>
-                {d.readings ? <a href={`/leaderboard/lab/${encodeURIComponent(d.key)}`}>its readings in the Reach →</a> : <span className="s">no chain readings yet</span>}
+                <a href={d.site} target="_blank" rel="noopener">Official website ↗</a>
+                {d.readings ? <a href={`/leaderboard/lab/${encodeURIComponent(d.key)}`}>Benchmark results →</a> : <span className="s">no chain readings yet</span>}
                 {/* "is this page out of date?" (25 November): the terminal searches the live web and shows a labelled
                     supplement beside the page; it never edits the committed record */}
                 <Tip label="ask the terminal to check the live web for what this page may be missing: it searches, then shows a live, unvetted supplement with sources. The record is not changed."><button
@@ -397,9 +397,9 @@ function LabPage() {
           </div>
           {d.library?.length ? (
             <section className={cardCls(false, 'panel')} id="lab-library">
-              <h2>In the Library <span className="note">the corpora this house published{PUBLIC_EDITION
-                ? '; the public edition leaves the Library itself out, so each opens its own card on the Hub'
-                : ', catalogued in Nothing Up’s Library, which names this house as their publisher'}</span></h2>
+              <h2>In the Library <span className="note">datasets published by this organisation{PUBLIC_EDITION
+                ? '; each links to its card on Hugging Face'
+                : ', catalogued in the Nothing Up Library'}</span></h2>
               <div className="cards">
                 {d.library.map((s) => (
                   // The Library is Ends of Invention's, so the public edition (lib/edition.ts) cannot link to it: the corpus
@@ -429,11 +429,11 @@ function LabPage() {
           {/* its ships open the Models tab (12 November, Justin: "move Its ships section to the Models tab") */}
           <section className={cardCls(false, 'panel')}>
             <h2>
-              {d.category === 'research' ? 'Its work' : 'Its ships'}{' '}
+              {d.category === 'research' ? 'Its work' : 'Tracked models'}{' '}
               <span className="note">
                 {d.class_book
-                  ? `outside models of this house the Reach knows: ${fleet.length} in the Reach`
-                  : `every ship of this house the Reach knows, read or not: ${fleet.length} in the Reach`}
+                  ? `external models tracked for comparison: ${fleet.length}`
+                  : `tracked models from this organisation: ${fleet.length}`}
               </span>
             </h2>
             {fleet.length ? (
@@ -441,15 +441,15 @@ function LabPage() {
             ) : (
               <p className="note">
                 {d.class_book
-                  ? 'None: this house’s models are Nothing Up’s own releases on /models rather than outside models tracked here.'
+                  ? 'Nothing Up’s own releases live on /models rather than in the external-models directory.'
                   : d.open
-                    ? 'No model of this house is in the Reach yet; its page fills as the Reach pulls one.'
-                    : 'This house keeps its weights closed, so there is nothing for the Reach to pull or read: its models are reached through its own API.'}
+                    ? 'No model from this organisation is tracked here yet.'
+                    : 'This organisation keeps its weights closed, so models are accessible only through its own API.'}
               </p>
             )}
             <h2 className="mt">
-              {d.category === 'research' ? 'What it has shipped' : 'The fleet it has shipped'}{' '}
-              <span className="note">the models it had shipped by 12 November 2026</span>
+              Notable releases{' '}
+              <span className="note">publicly released models on record</span>
             </h2>
             {d.flagship.length ? (
               <ul className="labflagship cards">
@@ -457,15 +457,19 @@ function LabPage() {
                   <li key={x} className={cardCls(false, 'card labflag')}>
                     <span className="nm">{x}</span>
                     <span className={pillCls(d.open ? 'good' : '')}>{d.open ? 'open weights' : 'closed weights'}</span>
-                    {d.site ? <a href={d.site} target="_blank" rel="noopener">the house’s door ↗</a> : null}
+                    {d.site ? <a href={d.site} target="_blank" rel="noopener">Official website ↗</a> : null}
                   </li>
                 ))}
               </ul>
             ) : <div className="labflagship"><span className="s">no model named yet</span></div>}
             <p className="labmeta">
               <a href="/countries/models">every tracked model →</a>{' '}
-              <span className="s">or</span>{' '}
-              <a href={d.category === 'hub' ? '/open-source' : '/countries/directory'}>back to all countries →</a>
+              <span className="s">·</span>{' '}
+              <a href={d.category === 'hub' ? '/open-source' : '/countries/directory'}>back to all countries →</a>{' '}
+              <span className="s">·</span>{' '}
+              <a href="/models">our open models →</a>{' '}
+              <span className="s">·</span>{' '}
+              <a href="/factory">The Factory →</a>
             </p>
           </section>
           <LabModels lab={d.key} ships={fleet} />

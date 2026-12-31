@@ -6,7 +6,7 @@
 // hide or highlight the visible plates.
 
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { ArrowRight, Play, Trophy } from 'lucide-react';
+import { ArrowRight, Play, Trophy, Wrench } from 'lucide-react';
 import { useShortcut } from '@ui-sdk/react/shortcuts';
 import '@/styles/home.css';
 import { NavLink } from '@/components/ui/nav-link';
@@ -131,28 +131,29 @@ export default function Home() {
 
   return (
     <div className="homewrap">
-      <section className="home-hero bay" aria-label="Ned Kelly 100M flagship launch">
+      <section className="home-hero bay" aria-label="Nothing Up open models and open-source Factory">
         <div className="home-hero-copy">
           <div className="home-hero-kicker">
-            <span>Ned Kelly 100M</span>
+            <span>Nothing Up</span>
             <span aria-hidden="true">·</span>
-            <span>64.8 MB Offline WebGPU</span>
+            <span>Open Models &amp; Open Factory</span>
             <span aria-hidden="true">·</span>
-            <span>9–0 Queensberry MCP</span>
+            <span>Apache-2.0</span>
           </div>
           <h1 className="home-hero-title">
-            A 64.8 MB open-source AI trained for $132 that runs offline in your browser.
+            Small open AI models with receipts — and the open-source factory that built them.
           </h1>
           <p className="home-hero-sub">
-            Built by one Australian engineer on a rented RTX 5090 ($131.68 direct · $229.84 all-in). Undefeated
-            9–0 on matched-n MCP tool-calling against{' '}
+            Our first model, <strong>Ned Kelly</strong>, fits in 64.8 MB, cost US$132 in rented GPU time, runs offline inside your browser tab, and went 9–0 in head-to-head tool-use tests against models three times its size from{' '}
             <a className="fleetlb-eval-link" href="/leaderboard/bouts/liquid-ai">Liquid AI</a>,{' '}
             <a className="fleetlb-eval-link" href="/leaderboard/bouts/meta-mobilellm">Meta</a>,{' '}
             <a className="fleetlb-eval-link" href="/leaderboard/bouts/google-gemma">Google</a>, and{' '}
-            <a className="fleetlb-eval-link" href="/leaderboard/bouts/ibm-granite">IBM</a> — backed by{' '}
-            <a className="fleetlb-eval-link" href="/models/ned-kelly/ledger">SHA-256 receipts</a> and an{' '}
+            <a className="fleetlb-eval-link" href="/leaderboard/bouts/ibm-granite">IBM</a>.{' '}
+            Next up is <a className="fleetlb-eval-link" href="/models/hargrave"><strong>Hargrave</strong></a>, now in public architecture trials. We publish{' '}
+            <a className="fleetlb-eval-link" href="/models/ned-kelly/ledger">every book it read</a>,{' '}
+            <a className="fleetlb-eval-link" href="/models/ned-kelly/testing">every test it failed</a>, and the entire{' '}
             <a className="fleetlb-eval-link" href="/licensing">Apache-2.0</a>{' '}
-            <a className="fleetlb-eval-link" href="/factory">100M–7B Factory</a>.
+            <a className="fleetlb-eval-link" href="/factory"><strong>Factory</strong></a> that made it — so you can inspect our work, or train a model of your own for $0 on your machine.
           </p>
         </div>
         <div className="home-hero-actions">
@@ -166,17 +167,21 @@ export default function Home() {
             }}
           >
             <Play size={14} aria-hidden="true" />
-            <span>Try Ned Kelly Live</span>
+            <span>Try Ned Kelly in Your Browser</span>
           </a>
+          <NavLink className="home-hero-btn" href="/factory">
+            <Wrench size={14} aria-hidden="true" />
+            <span>Open the Factory</span>
+          </NavLink>
           <NavLink className="home-hero-btn" href="/models/ned-kelly/leaderboard">
             <Trophy size={14} aria-hidden="true" />
-            <span>9–0 Fight Card &amp; Receipts</span>
+            <span>See the 9–0 Receipts</span>
           </NavLink>
         </div>
       </section>
 
       <div className="homeintro">
-        <p className="homelead">A community-owned factory to build world-class AI models.</p>
+        <p className="homelead">Don’t rent an oracle that cannot say what it read. Inspect ours, or build your own.</p>
         <div className="homeroster-strip" role="tablist" aria-label="Visitor roles">
           {HOME_ROLES.map((role, index) => {
             const active = role.id === activeRole.id;
@@ -219,25 +224,25 @@ export default function Home() {
       </div>
 
       {activeRole.id === 'compute' ? (
-        <aside className="home-compute-strip" aria-label="Data centre integration modes" data-testid="compute-integration-bar">
+        <aside className="home-compute-strip" aria-label="Data centre integration options" data-testid="compute-integration-bar">
           <div className="home-compute-head">
-            <span className="home-compute-kicker">How Data Centres Integrate · Zero Paying-Tenant SLA Impact</span>
+            <span className="home-compute-kicker">Three ways to connect idle GPUs · Zero impact on paying tenants</span>
             <NavLink className="home-compute-more" href="/partners/compute#integration-architecture">
-              Interactive slurm.conf &amp; bridge builder <ArrowRight aria-hidden="true" />
+              Technical setup &amp; cluster guide <ArrowRight aria-hidden="true" />
             </NavLink>
           </div>
           <div className="home-compute-modes">
             <NavLink className="home-compute-mode" href="/partners/compute?integration=mode_b#integration-architecture">
-              <strong>Slurm Mode B · Outbound Bridge</strong>
-              <span>Zero inbound ports · HTTPS pull from management VLAN · GraceTime 90s checkpoint flush</span>
+              <strong>Outbound Bridge</strong>
+              <span>No inbound ports · 90-second automatic handover</span>
             </NavLink>
             <NavLink className="home-compute-mode" href="/partners/compute?integration=mode_a#integration-architecture">
-              <strong>Slurm Mode A · Coordinator Push</strong>
-              <span>slurmrestd REST or scoped login SSH · PriorityTier=1 scavenger partition + sacct metering</span>
+              <strong>Coordinator Push</strong>
+              <span>Uses only idle GPUs · verified GPU-hour receipts</span>
             </NavLink>
             <NavLink className="home-compute-mode" href="/partners/compute?integration=ssh#integration-architecture">
-              <strong>Static SSH GPU Pool</strong>
-              <span>1–8+ standalone or burn-in nodes · ephemeral Docker container + automatic workspace wipe</span>
+              <strong>Standalone GPU Pool</strong>
+              <span>Isolated container · automatic cleanup</span>
             </NavLink>
           </div>
         </aside>

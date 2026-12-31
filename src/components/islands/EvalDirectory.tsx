@@ -36,11 +36,11 @@ interface FlatMetricRow {
 
 const GROUP_DESCRIPTIONS: Record<string, string> = {
   queensberry:
-    'The official 5-round Queensberry Rules tool-calling title card plus Nothing Up’s Top-100 MCP stress test and 100M graduation gate.',
+    'The five head-to-head tool-calling rounds plus Nothing Up’s Top-100 MCP stress test and graduation gate.',
   capabilities:
-    'Everyday coding, school & competition math, world knowledge, common sense, safety & honesty, instruction following, long-context memory, and English fluency.',
+    'Everyday coding, school and competition maths, world knowledge, common sense, safety, instruction following, long-context recall, and English fluency.',
   mind_science:
-    'How AIs behave inside and in conversation: two-AI debates, staying in character under pressure, conversational momentum, rule-switching lag, concept steering, creativity, and 31 specialist brain circuits.',
+    'How models behave inside and in conversation: two-model exchanges, staying in character under pressure, conversational momentum, rule-switching lag, concept steering, creativity, and 31 specialist internal circuits.',
 };
 
 function EvalDirectoryInner() {

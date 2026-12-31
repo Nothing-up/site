@@ -47,25 +47,25 @@ export const EVAL_LENSES: readonly {
     key: 'all',
     label: 'All Evals',
     shortLabel: 'All Evals',
-    hint: 'Full standings across every capability & mind-science benchmark',
+    hint: 'Full standings across every capability, behaviour, and circuit check',
   },
   {
     key: 'pretrain',
-    label: 'Pretraining · Judge Base',
-    shortLabel: 'Judge Base',
-    hint: 'Only benchmarks that must come from pretraining (ignores chat, JSON brackets & safety refusal polish)',
+    label: 'Pretrained Base',
+    shortLabel: 'Pretrained Base',
+    hint: 'Only what must be built during initial training (ignores chat, strict JSON, and refusal polish)',
   },
   {
     key: 'posttrain',
-    label: 'Post-Training · Execution',
-    shortLabel: 'Post-Train',
-    hint: 'Tool wrappers, JSON schemas, IFEval checklists, RLVR math/code & explicit safety boundaries',
+    label: 'Post-Trained',
+    shortLabel: 'Post-Trained',
+    hint: 'Tool wrappers, strict JSON schemas, instruction checklists, maths/code practice, and safety boundaries',
   },
   {
     key: 'backfire',
-    label: 'Backfire Diagnostics',
-    shortLabel: 'Backfire',
-    hint: 'Danger zone checks: diversity collapse (Vendi/CDAT), bluffing, eff_rank narrowing, sycophancy & steering inversion',
+    label: 'Backfire Checks',
+    shortLabel: 'Backfire Checks',
+    hint: 'Where later tuning can harm a model: repetitive prose, bluffing, narrowing, flattery, and inverted steering',
   },
 ] as const;
 
@@ -75,11 +75,11 @@ export const PILLARS: readonly PillarMeta[] = [
     label: 'English',
     shortLabel: 'English',
     mustPretrain:
-      'Syntax (BLiMP), natural idiom, narrative cadence (LAMBADA), non-cliché lexical diversity (Vendi / CDAT), Australian texture.',
-    seededAmplified: 'Prose coherence, conciseness, conversational rhythm, stylistic register.',
-    leavePosttrain: 'Chat turn-taking, markdown formatting, length control (IFEval).',
+      'Grammar, natural idiom, narrative pace, and unforced variety of phrasing — including Australian texture.',
+    seededAmplified: 'Clarity, brevity, conversational rhythm, and tone.',
+    leavePosttrain: 'Chat turn-taking, layout formatting, and length rules.',
     backfireZone:
-      'Over-cooked SFT / generic RLHF destroys English texture—causing mode collapse, "AI slop," and collapsing Vendi/CDAT diversity. Post-training spends diversity; it doesn’t create it.',
+      'Over-cooked instruction tuning strips out texture, trading live prose for flat clichés. Post-training spends diversity; it doesn’t create it.',
     pretrainKeys: [
       'blimp',
       'lambada',
@@ -98,11 +98,11 @@ export const PILLARS: readonly PillarMeta[] = [
     label: 'Knowledge',
     shortLabel: 'Knowledge',
     mustPretrain:
-      'Raw world facts (SciQ, MMLU, ARC, PIQA), conceptual ontology, calibrated uncertainty, and high latent capacity (eff_rank) to store 70B tokens without interference.',
-    seededAmplified: 'Conceptual compression via dense logit distillation (OLMo-3-7B Top-32 JSD) during late pretraining / cooldown.',
-    leavePosttrain: 'Knowing when to abstain or search (When2Call, SimpleQA honesty, RAG reading).',
+      'World facts, everyday concepts, honest uncertainty, and enough internal capacity to store broad reading without crowding.',
+    seededAmplified: 'Distilling compact mental models from a larger teacher during the final stretch of training.',
+    leavePosttrain: 'Knowing when to abstain, check a tool, or admit ignorance.',
     backfireZone:
-      'Injecting new facts via SFT reliably increases hallucination (models learn to bluff confidently in the style of facts they never internalized). Facts belong in 70B pretraining + logit KD, never SFT.',
+      'Teaching new facts during chat tuning reliably breeds hallucination: models learn to bluff confidently in the style of facts they never internalised. Facts belong in initial training, not finishing polish.',
     pretrainKeys: [
       'sciq',
       'lm-eval-mmlu',
@@ -125,13 +125,13 @@ export const PILLARS: readonly PillarMeta[] = [
     label: 'Skills',
     shortLabel: 'Skills',
     mustPretrain:
-      'Cognitive primitives: multi-step chaining (BBH), counterfactual rule-flipping (FLIP), long-horizon retrieval (4K/8K NIAH, Schema Needle), MTP lookahead, and reasoning circuits (heads_v2).',
+      'Core thinking habits: multi-step reasoning, updating beliefs when facts flip, finding details across long text, and healthy internal circuits.',
     seededAmplified:
-      'Math, code, and agentic reasoning via GRPO / verifiable RLVR (RL sharpens pass@1 toward the base’s pass@k—it cannot conjure circuits with 0% base probability!).',
+      'Maths, code, and tool use sharpened with marked practice — which raises reliability on what the base can already reach, without conjuring skills from zero.',
     leavePosttrain:
-      'Exact JSON brackets (JSONSchemaBench), strict checklist compliance (IFEval/IFBench), tool wrapper syntax (BFCL), CoT templates. (Just like Ned Kelly 100M proved!)',
+      'Strict JSON formatting, rule checklists, exact tool-call syntax, and step-by-step templates (Ned Kelly built these reliably only at this stage).',
     backfireZone:
-      'Over-specializing early pretraining on chat/JSON templates narrows latent rank and hurts general reasoning. Let base pretraining stay broad; sharpen execution in cooldown/SFT/GRPO.',
+      'Over-specialising early on chat or JSON templates narrows a model’s internal range and weakens general reasoning. Train broadly first; sharpen execution later.',
     pretrainKeys: [
       'bbh',
       'michels-strict-flip',
@@ -180,12 +180,12 @@ export const PILLARS: readonly PillarMeta[] = [
     label: 'Character',
     shortLabel: 'Character',
     mustPretrain:
-      'Clean, steerable substrate: low baseline sycophancy_head, zero evil drift, unmonitored invariance (0.0 oversight defection), clean elastic bounce-back (CAL/R.A.Y./SAAP/low ghost), and positive reversible steerability.',
+      'A calm, steerable foundation: low baseline flattery, zero shift in behaviour when unmonitored, clean recovery after conversational pressure, and knobs that move in the expected direction.',
     seededAmplified:
-      'Subtle temperament ("Invisible Whisper"): Russell/Voltaire/Shackleton epistemic posture via subliminal logit KD + light anti-sycophancy SimPO.',
-    leavePosttrain: 'Explicit safety refusal boundaries (AA Safety / FORTRESS / OR-Bench calibration) and polite conversational boundaries.',
+      'Dry, empirical temperament seeded lightly without preaching — preferring plain receipts over flattery.',
+    leavePosttrain: 'Explicit safety refusal boundaries and refusing genuinely harmful requests without turning away ordinary questions.',
     backfireZone:
-      'Double Backfire: (1) Standard chat RLHF/DPO amplifies sycophancy—if the base already has a hot sycophancy wire, fighting it later triggers over-refusal or negative steering inversion (Gemma-270M −11.55, LFM2.5 −2.61). (2) Heavy preachy character SFT creates brittle caricature and monitoring-dependent defection.',
+      'Standard chat tuning amplifies flattery; fighting a hot flattery circuit late triggers over-refusal or steering inversion (where nudging honesty pushes the wrong way). Heavy, preachy character tuning breeds brittle caricature.',
     pretrainKeys: [
       'heads-sycophancy',
       'korpman-evil-rate',
@@ -685,7 +685,7 @@ export function computeTraitBreakdown(
     });
   }
 
-  // Also include any uncategorized value defensively
+  // Also include any uncategorised value defensively
   for (const [val, list] of buckets.entries()) {
     if (rows.some((r) => r.value === val)) continue;
     const opt = traitOptionMeta(axis, val);

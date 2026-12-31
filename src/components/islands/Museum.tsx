@@ -166,7 +166,7 @@ function Hall({ m }: { m: MuseumData }) {
         <img {...PLATE} className="hallplate" src={artSrc('sleeper-service-hall')} alt="Illustration: a stone entrance hall with a compass rose set in the floor and pictures of ships on the walls" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
         <div>
           <h2>The entrance hall <span className="note">{m.exhibits.length} exhibits hung, from {m.lenders.length} lenders</span></h2>
-          <p>Walk the floor plan from the Ancient Hall to the Sealed Wing. The rooms before {m.threshold} hold what a period ship may know; the Sealed Wing holds what it must not. When the guided tour is built, every ship will walk these rooms and be asked about each exhibit: a room it recognises before the threshold is knowledge, one it recognises beyond it is a leak.</p>
+          <p>Why draw a line at {m.threshold}? To test whether a historical-cutoff model truly knows only its own era or accidentally memorised later writing leaked into its training data. Rooms before {m.threshold} hold what it may legitimately know; the Sealed Wing holds everything after {m.threshold}, which it must not. Recognising an exhibit before the line is knowledge; recognising one beyond it is a leak.</p>
           <p className="note">Open now: {country.length} country wings, {themes.length} exhibitions, the rooms by era and the Lenders room. Still to come: the rest of the International Register's 570 inscriptions, and the guided tour. The pictures of the rooms are illustrations, not photographs of the objects.</p>
         </div>
       </section>

@@ -86,16 +86,16 @@ export function CompetitorOverview({ d }: { d: CompetitorPayload }) {
           <div>{fmtParams(d.params)}</div>
         </div>
         <div>
-          <div className="k">the ship</div>
+          <div className="k">model</div>
           <div>
             {d.ship?.ship || d.ship?.ship_key || ''}
             <div className="s">
-              {sailings} sailing{sailings === 1 ? '' : 's'}, every reading the mean of their latest
+              {sailings} run{sailings === 1 ? '' : 's'}, every reading the mean of the latest
             </div>
           </div>
         </div>
         <div>
-          <div className="k">the voyages</div>
+          <div className="k">training runs</div>
           <div>{(d.ship?.runs || []).join(', ') || '–'}</div>
         </div>
         <div>
@@ -511,8 +511,8 @@ export function CompetitorBenchTests({ tests }: { tests: TestPayload[] | null | 
   if (!tests || !tests.length) {
     return (
       <div className={emptyCls()}>
-        no benchmark test is recorded on this model yet. The first is MATH-500: 500 competition problems, thinking on,
-        every head&apos;s attention traced over the answer (thorp.math_heads).
+        No benchmark test is recorded on this model yet. The first is MATH-500: 500 competition problems, reasoning on,
+        with every attention head traced over the answer.
       </div>
     );
   }

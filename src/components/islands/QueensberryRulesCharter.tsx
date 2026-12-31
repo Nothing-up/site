@@ -49,9 +49,9 @@ const QUEENSBERRY_ROUNDS: readonly RoundSpec[] = [
     benchKey: 'livemcpbench',
     fallbackKey: 'livemcpbench',
     name: 'LiveMCPBench',
-    role: 'Live MCP',
+    role: 'MCP Specs',
     sampleLabel: 'n = 95',
-    description: 'End-to-end routing and execution across live Model Context Protocol servers.',
+    description: 'Offline replay of real Model Context Protocol server specs so flaky networks never skew scores.',
     verifiedLeaderFallback: true,
   },
   {
@@ -74,13 +74,13 @@ const RING_RULES: readonly { num: string; title: string; body: string }[] = [
   },
   {
     num: 'Rule 2',
-    title: 'Matched-n & Native Tool Templates',
+    title: 'Same Questions & Native Tool Templates',
     body: 'Both corners run on identical sample sizes with every opponent’s official tool wrapper, stop tokens, and chat template enabled (including silent-tool-drop guards where needed).',
   },
   {
     num: 'Rule 3',
     title: 'Open 8-Round Non-Title Undercard',
-    body: 'Nothing is hidden. The expanded 8-round Non-Title Undercard covers 37 capability checks (code, maths, safety, instructions, long context & knowledge) plus 30 mind-science, steering, creativity & mechanistic head-census checks inside every bout, on the all-category Sub-400M matrix, and on Hargrave’s Sub-1B matrix.',
+    body: 'Nothing is hidden. The 8-round Non-Title Undercard covers 37 capability checks (code, maths, safety, instructions, long context & knowledge) plus 40 mind-science, steering, creativity & mechanistic head-census checks inside every bout, on the Sub-400M matrix, and on Hargrave’s Sub-1B matrix.',
   },
 ];
 
@@ -157,19 +157,17 @@ export default function QueensberryRulesCharter({ nedLiveScores, board }: Queens
 
       <details className="hb-qb-fold">
         <summary>
-          <span id="hb-qb-heading">Why Queensberry Rules for a 100M Model?</span>
+          <span id="hb-qb-heading">Why Queensberry Rules for a Small Model?</span>
           <span className="hb-qb-fold-hint">3 Ring Rules · Division Charter</span>
         </summary>
         <div className="hb-qb-fold-body">
           <div className="hb-qb-thesis">
             <p>
-              Under 400M parameters, memorizing encyclopaedic trivia trades away the capacity an on-device agent needs.
-              <strong> <a className="fleetlb-eval-link" href="/models/ned-kelly">Ned Kelly 100M</a></strong> (<code>103.1M</code> params, <code>64.8 MB</code> WebGPU Q4,{' '}
-              <code>~$132</code> direct training run, <code>~$230</code> all-in R&amp;D) is built to be an accurate, disciplined browser MCP tool caller — so
-              official Sub-400M bouts are decided strictly across{' '}
-              <strong><a className="fleetlb-eval-link" href="/leaderboard/evals#group-queensberry">five MCP tool-calling &amp; strict JSON schema rounds</a></strong>, while the 8-round{' '}
-              <a className="fleetlb-eval-link" href="/leaderboard/evals">Non-Title Undercard</a> (37 capability checks plus 42 mind-science, dyad attractor, steering, creativity &amp;
-              head-census checks) remains openly visible on the{' '}
+              Small models do not win by memorising an encyclopaedia.{' '}
+              <strong><a className="fleetlb-eval-link" href="/models/ned-kelly">Ned Kelly</a></strong> was built to use
+              tools cleanly offline — so official bouts are decided strictly on{' '}
+              <strong><a className="fleetlb-eval-link" href="/leaderboard/evals#group-queensberry">five tool-calling &amp; strict JSON rounds</a></strong>.
+              The other 37 capability tests and 40 behaviour, honesty &amp; head-census checks sit openly beside them on the{' '}
               <a className="fleetlb-eval-link" href="/models/ned-kelly/leaderboard#sub-400m">Sub-400M matrix</a> and{' '}
               <a className="fleetlb-eval-link" href="/models/hargrave?tab=leaderboard#sub-1b">Hargrave’s Sub-1B matrix</a>.
             </p>

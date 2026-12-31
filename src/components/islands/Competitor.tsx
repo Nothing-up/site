@@ -80,7 +80,7 @@ function Competitor({ model }: { model?: string } = {}) {
           </a>{' '}
           <span>{comp.data.label || key}</span>
         </h1>
-        <div className={emptyCls()}>opening its foreign ship page…</div>
+        <div className={emptyCls()}>Opening model page…</div>
       </div>
     );
   }
@@ -103,8 +103,9 @@ function Competitor({ model }: { model?: string } = {}) {
               <span className="note">a candidate, not a result: this model has no chaining reading on our decks</span>
             </h2>
             <p className="note">
-              The weights are here; the four chaining tests have not been run on it. Its published benchmarks are on{' '}
-              <a href="/leaderboard/medium">the leaderboard&apos;s tests</a>, and its own card is at{' '}
+              The weights are available; the four chaining tests have not been run on it. See current scores on the{' '}
+              <a href="/models/hargrave?tab=leaderboard#sub-1b">Fleet Leaderboard</a> or{' '}
+              <a href="/leaderboard/cloud">Cloud Leaderboard</a>, and its model card at{' '}
               <a href={card} target="_blank" rel="noreferrer">
                 {card}
               </a>
@@ -127,7 +128,7 @@ function Competitor({ model }: { model?: string } = {}) {
           </a>{' '}
           <span>{key || 'competitor'}</span>
         </h1>
-        <div className={emptyCls()}>reading the model (its readings take a while)…</div>
+        <div className={emptyCls()}>Loading model diagnostics…</div>
       </div>
     );
   }
@@ -203,8 +204,7 @@ function Competitor({ model }: { model?: string } = {}) {
                 the stars that do the trick, as playing cards: a card lit inside the model (at its mark by one head, or
                 shared by two) is in its hand; one it hasn&apos;t lit is still in the deck, set aside face down with
                 how close it came; &quot;unreadable&quot; where its attention can&apos;t be read through MLX-LM. Every
-                model, outside or Nothing Up, is read by the same reader with its own tokeniser (previous-word and
-                Nevermore on Goldsmith&apos;s essays, cards.copying_cards)
+                model is read by the same reader with its own tokeniser (previous-word and Nevermore on Goldsmith&apos;s essays)
               </span>
             </h2>
             <CompetitorHandSection d={data} stars={stars} hasBridge={Boolean(charts.bridge)} />
@@ -217,7 +217,7 @@ function Competitor({ model }: { model?: string } = {}) {
                 each card&apos;s 8 strongest heads silenced (their outputs zeroed on every pass) and the logic deck
                 read again, beside three random draws of 8 heads from no card: a card is necessary when silencing it
                 costs at least 0.1 of the cause gain (the comparator: the order gain) and more than twice the largest
-                random drop (DECISIONS.md, &quot;The knockout, pre-registered&quot;)
+                random drop
               </span>
             </h2>
             {koData ? <CompetitorKnockoutView k={koData} chartId="cpkochart" /> : null}
@@ -242,9 +242,8 @@ function Competitor({ model }: { model?: string } = {}) {
           <h2>
             Benchmark tests{' '}
             <span className="note">
-              what the model scored when it sat the test, and the heads that triggered while it reasoned: MATH-500 first,
-              every head&apos;s attention read over its generated answer (thorp.math_heads). A foreign ship&apos;s
-              tests live here, beside its Nothing Up readings
+              what the model scored when it sat the test, and the attention heads that activated while it reasoned:
+              MATH-500 first, with every head&apos;s attention traced over its generated answer.
             </span>
           </h2>
           <CompetitorBenchTests tests={data.tests} />

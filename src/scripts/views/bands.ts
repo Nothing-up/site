@@ -40,7 +40,7 @@ export const BANDS: Band[] = [
     name: 'Mobile Device',
     target: '500M',
     range: '500M · 80M – 500M',
-    about: 'phones, tablets and local devices offline: 80M to 500M parameters, where Ned Kelly 100M sits',
+    about: 'phones, tablets and local devices offline: 80M to 500M parameters, where Ned Kelly sits',
     art: 'band-small',
   },
   {

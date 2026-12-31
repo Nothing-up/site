@@ -21,9 +21,9 @@ type PlatformId = 'mac' | 'win' | 'tui';
 type TuiMethod = 'curl' | 'wget' | 'ps' | 'uv';
 
 const PLATFORMS: { id: PlatformId; label: string; badge: string }[] = [
-  { id: 'mac', label: 'macOS', badge: 'MLX' },
-  { id: 'win', label: 'Windows', badge: 'CUDA' },
-  { id: 'tui', label: 'Terminal / SSH', badge: 'CLI' },
+  { id: 'mac', label: 'macOS', badge: 'Apple Silicon' },
+  { id: 'win', label: 'Windows', badge: 'NVIDIA GPU' },
+  { id: 'tui', label: 'Terminal / SSH', badge: 'Linux / Remote' },
 ];
 
 const TUI_COMMANDS: Record<TuiMethod, { label: string; cmd: string }> = {
@@ -86,7 +86,7 @@ function RunLocallyButton({ isLocalPage = false }: { isLocalPage?: boolean }) {
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
         aria-expanded={open}
-        title="Train locally on Mac (MLX), Windows (CUDA), or Terminal/SSH for $0."
+        title="Run the open-source Factory locally on Mac, Windows, or Linux for $0."
       >
         <svg className="ff-mode-local-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M12 3v12" />
@@ -114,7 +114,7 @@ function RunLocallyButton({ isLocalPage = false }: { isLocalPage?: boolean }) {
         </div>
 
         <p className="rlm-lede">
-          Train and fine-tune on your own hardware for <b>$0</b> — Apache-2.0, runs offline after setup.
+          Download the exact open-source factory that built Ned Kelly — run it on your own hardware for <b>$0</b>, Apache-2.0, offline after setup.
         </p>
 
         <div className="rlm-tabs" role="tablist" aria-label="Choose platform">
@@ -148,10 +148,10 @@ function RunLocallyButton({ isLocalPage = false }: { isLocalPage?: boolean }) {
                 <div>
                   <h3 className="rlm-panel-title">macOS · Apple Silicon</h3>
                   <p className="rlm-panel-desc">
-                    Native desktop app for M1–M4 Macs. Sets up the local MLX engine automatically on first launch.
+                    Desktop app for M1–M4 Macs. Sets up Apple’s local training engine automatically on first launch.
                   </p>
                 </div>
-                <span className="rlm-badge">MLX</span>
+                <span className="rlm-badge">macOS</span>
               </div>
               <div className="rlm-cta-row">
                 <a href={MAC_DMG_URL} target="_blank" rel="noopener noreferrer" className="rlm-cta">
@@ -168,10 +168,10 @@ function RunLocallyButton({ isLocalPage = false }: { isLocalPage?: boolean }) {
                 <div>
                   <h3 className="rlm-panel-title">Windows · NVIDIA GPU</h3>
                   <p className="rlm-panel-desc">
-                    Native desktop app for Windows PCs. Sets up the local PyTorch / CUDA engine on first launch.
+                    Desktop app for Windows PCs with an NVIDIA graphics card. Sets up the local GPU engine automatically on first launch.
                   </p>
                 </div>
-                <span className="rlm-badge">CUDA</span>
+                <span className="rlm-badge">Windows</span>
               </div>
               <div className="rlm-cta-row">
                 <a href={WIN_EXE_URL} target="_blank" rel="noopener noreferrer" className="rlm-cta">
@@ -186,12 +186,12 @@ function RunLocallyButton({ isLocalPage = false }: { isLocalPage?: boolean }) {
             <>
               <div className="rlm-panel-head">
                 <div>
-                  <h3 className="rlm-panel-title">Terminal UI · nothingup-tui</h3>
+                  <h3 className="rlm-panel-title">Terminal app · nothingup-tui</h3>
                   <p className="rlm-panel-desc">
-                    Zero-browser terminal app for local machines or headless GPU boxes over SSH (<code>--remote</code>).
+                    Lightweight terminal interface for local machines or remote GPU servers over SSH (<code>--remote</code>).
                   </p>
                 </div>
-                <span className="rlm-badge">CLI</span>
+                <span className="rlm-badge">Terminal</span>
               </div>
               <div className="rlm-method-bar">
                 <span className="rlm-method-label">Install &amp; run</span>

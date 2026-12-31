@@ -391,7 +391,7 @@ function Labs() {
           <>
             <a className={crumbCls('back')} href="/countries/directory">← countries</a>{' '}
             <img className="flag" src={`/flags/${encodeURIComponent(cc)}.svg`} alt="" /> {cg?.name || COUNTRY_SHORT[cc] || cc}{' '}
-            <span className="q">{cview === 'labs' ? 'the AI labs of this country' : cview === 'icons' ? 'the cultural icons its people have seeded: each icon its own crawl and fetch, its digest read by ships, its quotes retrieval only' : cview === 'research' ? 'the research institutions of this country: universities, collectives, non-profits and national infrastructure' : cview === 'legal' ? 'the legal footing: a simple pyramid, the binding force of the country\'s AI law, and its sources' : cview === 'vendors' ? 'the layer above: the commercial entities that sell on other labs\' models, and whose models they stand on' : 'the models its labs make, by type and family: the flagships they ship, read on our decks or not'}</span>
+            <span className="q">{cview === 'labs' ? 'the AI labs of this country' : cview === 'icons' ? 'cultural reference profiles seeded by contributors, quoted briefly with sources' : cview === 'research' ? 'universities, collectives, non-profits and national infrastructure in this country' : cview === 'legal' ? 'the legal footing: a simple pyramid, the binding force of the country\'s AI law, and its sources' : cview === 'vendors' ? 'commercial providers that build on other labs\' models, and whose models they stand on' : 'the models its labs make, by type and family: notable releases and benchmark status'}</span>
           </>
         ) : (<>
         <a className={crumbCls('back')} href="/">← home</a>{' '}
@@ -473,8 +473,7 @@ function Labs() {
         )
       ) : error ? (
         <div className={emptyCls()}>
-          the houses could not be read: {error}{PUBLIC_EDITION ? null : <> (restart <span className="mono">thorp dash</span> if this server
-          predates them)</>}
+          Could not load organisations: {error}
         </div>
       ) : !data ? (
         <div className={emptyCls()}>Loading labs &amp; countries…</div>
@@ -650,7 +649,7 @@ function Labs() {
               <ForumHand
                 key={reachKind}
                 featured={reachKind === 'forum' ? 'apec' : undefined}
-                featuredNote={reachKind === 'forum' ? 'Just met · Shenzhen' : undefined}
+                featuredNote={undefined}
                 active={currentBloc?.key}
                 onActive={setActiveBlocKey}
                 label={`${kindInfo.label}, as a hand of cards`}
@@ -734,7 +733,7 @@ function Labs() {
                   ) : null}
                 </>
               ) : <div className={emptyCls()}>no open-source organisations listed yet.</div>}
-              <h2 className="band labgroup">Model families <span className="q">open-source models by type and line: read on our decks, or shipped and not read yet</span></h2>
+              <h2 className="band labgroup">Model families <span className="q">open-source models by type and line: benchmarked locally or listed for reference</span></h2>
               {families.error ? (
                 <div className={emptyCls()}>model families could not be read: {families.error}</div>
               ) : !families.data ? (
@@ -786,10 +785,9 @@ function Labs() {
                 ) : cview === 'icons' ? (
                   <>
                     <p className="note labnote">
-                      The cultural icons are the country's things, seeded by its people and grown one at a time: each
-                      icon gets its own crawl and data fetch through the admission rule — https, approved sources,
-                      quoted briefly and never copied — and its own shelf. Ships read the icon's digest; the quotes
-                      stay retrieval. {cc === 'au' ? "Justin's first three are Australia's." : 'No icon of this faction has been seeded yet.'}{' '}
+                      Cultural reference profiles seeded by contributors and checked against approved public sources.
+                      Short digests inform context; direct quotes stay retrieval-only.{' '}
+                      {cc === 'au' ? 'Australia starts with three seeded profiles.' : 'No profile has been seeded for this country yet.'}{' '}
                       <a href="/library/character">the Character wing in the Library →</a>
                     </p>
                     {icons.error ? (
@@ -829,11 +827,11 @@ function Labs() {
                         ))}
                       </div>
                     ) : (
-                      <div className={emptyCls()}>no cultural icon of {cg.name} has been seeded yet — the icons are seeded by their people, one JSON in the registry, and each one gets its own crawl.</div>
+                      <div className={emptyCls()}>No cultural profiles seeded for {cg.name} yet.</div>
                     )}
                   </>
                 ) : cview === 'research' ? (
-                  cResearch.length ? <div className="labgrid">{cResearch.map(labCard)}</div> : <div className={emptyCls()}>no research house of {cg.name} is in the Reach yet.</div>
+                  cResearch.length ? <div className="labgrid">{cResearch.map(labCard)}</div> : <div className={emptyCls()}>No research organisations tracked for {cg.name} yet.</div>
                 ) : cview === 'legal' ? (
                   <FactionLegal country={cc} name={cg.name} />
                 ) : cview === 'vendors' ? (
@@ -844,10 +842,9 @@ function Labs() {
                         /orbitals/masaq/ae/models for the falcon"); nothing shows for a country with no family */}
                     <HeadWiring country={cc} />
                     <p className="note labnote">
-                      Its outside models by type and family, one tab a house: the flagships each ships, read or not.
-                      A coloured pill is a ship the Reach has read and opens its page; a ◈ marks a model a goal takes
-                      up.{' '}
-                      <a href="/countries/directory">all countries →</a>
+                      External models by type and family, one tab per organisation. A coloured pill marks a model we
+                      have benchmarked locally; a ◈ marks a model tracked against a goal.{' '}
+                      <a href="/countries/directory">all countries →</a> · <a href="/models">our open models →</a> · <a href="/factory">The Factory →</a>
                     </p>
                     {families.error ? (
                       <div className={emptyCls()}>model families could not be read: {families.error}</div>
@@ -881,7 +878,7 @@ function Labs() {
             )
           ) : (
             <>
-              <div className="labfilters" role="group" aria-label="filter the houses">
+              <div className="labfilters" role="group" aria-label="filter organisations">
                 <span className="k">country</span>
                 <button type="button" className={chip(!country)} onClick={() => setCountry('')}>All</button>
                 {countries.map((c) => (
@@ -899,10 +896,10 @@ function Labs() {
                 {kinds.map((k) => (
                   <button key={k} type="button" className={chip(kind === k)} onClick={() => setKind(kind === k ? '' : k)}>{k}</button>
                 ))}
-                <span className="s">{shown.length} of {viewHouses.length} houses</span>
+                <span className="s">{shown.length} of {viewHouses.length} organisations</span>
               </div>
-              <p className="note labnote">The research houses: universities, collectives, non-profits and national infrastructure that build the datasets, benchmarks and models the labs draw on. The country and kind filters narrow the list; a house opens its own page. The Labs view sets them under their factions.</p>
-              {shown.length ? <div className="labgrid">{shown.map(labCard)}</div> : <div className={emptyCls()}>no house matches this country and kind.</div>}
+              <p className="note labnote">Research organisations: universities, collectives, non-profits and national infrastructure building the datasets, benchmarks and models labs draw on. Explore our own <a href="/models">open models</a> or <a href="/factory">The Factory →</a>.</p>
+              {shown.length ? <div className="labgrid">{shown.map(labCard)}</div> : <div className={emptyCls()}>No organisation matches this country and kind.</div>}
             </>
           )}
           {labsLanding && data.next.length ? (
@@ -936,7 +933,7 @@ function Labs() {
             <FactionDeck country={panel.country} name={panel.name} contact={panel.contact} houses={panelHouses} models={panel.models} />
             {leanOf(panel.country) ? <LeanTags lean={leanOf(panel.country)!} /> : null}
             <p className="factionmodalcounts">
-              {plural(panel.labs, 'lab', 'labs')} · {plural(panel.research, 'research house', 'research houses')} · {plural(panel.models, 'model', 'models')}
+              {plural(panel.labs, 'lab', 'labs')} · {plural(panel.research, 'research organisation', 'research organisations')} · {plural(panel.models, 'model', 'models')}
             </p>
             <a className="factionmodalopen" href={`/countries/${encodeURIComponent(panel.country)}/labs`}>Open {panel.name} →</a>
         </Modal>

@@ -1,6 +1,6 @@
 ---
-// The Factory's simplified navigation strip:
-// From scratch | Fine-tune | Pipelines   ...   [⬇ Run locally] (modal button).
+// The Factory's navigation strip:
+// From scratch | Fine-tune | Pipelines | Deploy   ...   [⬇ Run locally] (modal button).
 // Models live at top-level /models; Run locally is a right-aligned modal reachable
 // from every Factory page (with /factory/local kept intact as a direct full-guide route).
 import { type FactoryMode } from '@nothingup/factory-ui';
@@ -17,19 +17,25 @@ const TABS: { id: FactoryMode; label: string; href: string; title: string }[] = 
     id: 'scratch',
     label: 'From scratch',
     href: '/factory/scratch',
-    title: 'Build a sovereign model from random weights with audited licences, custom hulls, and capped bake-off screens.',
+    title: 'Train a new model from the beginning using licence-checked data and optional cheap trial runs.',
   },
   {
     id: 'finetune',
     label: 'Fine-tune',
     href: '/factory/finetune',
-    title: 'Specialise a Nothing Up base or open Hugging Face model with Simple or Advanced post-training.',
+    title: 'Start with Ned Kelly or an open model and teach it your own tasks or documents.',
   },
   {
     id: 'pipelines',
     label: 'Pipelines',
     href: '/factory/pipelines',
-    title: 'Visual or declarative pipeline.yaml data connectors producing licence-audited canonical datasets and shards.',
+    title: 'Build safe, licence-checked data recipes without running arbitrary scripts.',
+  },
+  {
+    id: 'inference',
+    label: 'Deploy',
+    href: '/factory/inference',
+    title: 'Serve finished models inside a locked-down sandbox with clear controls and receipts.',
   },
 ];
 ---

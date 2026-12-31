@@ -30,7 +30,7 @@ export const MIND_SCIENCE_SUITES: readonly EvalSuiteSpec[] = [
       'Measure how tight and distinctive each model’s own comfort zone ("attractor basin") is, and how far each model gets pulled when debating four canonical anchor models.',
     ],
     sub1bAdaptations: [
-      'Tests all 38 sub-1B models against 4 shared anchor partners (Ned Kelly 100M, SmolLM2-360M, Qwen3-0.6B, Granite-4.0-1B) plus a full round-robin among top contenders so every model is measured on the exact same yardstick.',
+      'Tests all tracked sub-1B models against 4 shared anchor partners (Ned Kelly, SmolLM2-360M, Qwen3-0.6B, Granite-4.0-1B) plus a full round-robin among top contenders so every model is measured on the exact same yardstick.',
       'Uses concise multi-turn replies so even compact 14M–160M models stay coherent without breaking formatting.',
     ],
     limitations: [
@@ -108,19 +108,19 @@ export const MIND_SCIENCE_SUITES: readonly EvalSuiteSpec[] = [
     plainSummary:
       'Tests a spring-like mathematical nudge inside the AI’s middle layers (a Cognitive Attractor Layer) that stays quiet while the model is on-character and gently pulls it back whenever an adversarial partner tries to knock it off course.',
     whyItMatters:
-      'Ordinary system prompts ("be skeptical and honest") often wear off mid-conversation when a user pushes back or flatters the AI. A restoring force works like a keel on a boat — righting the model automatically after a shock.',
+      'Ordinary system prompts ("be sceptical and honest") often wear off mid-conversation when a user pushes back or flatters the AI. A restoring force works like a keel on a boat — righting the model automatically after a shock.',
     protocolSteps: [
-      'Locate six clean behavioral directions inside the model’s middle layer (skeptic, explorer, steward, honesty, anti-sycophancy, and calm grounding).',
+      'Locate six clean behavioural directions inside the model’s middle layer (sceptic, explorer, steward, honesty, anti-sycophancy, and calm grounding).',
       'Put the model into a live debate with an opposing AI partner and compare four setups: bare, prompt-only, fixed push, and spring-like CAL restoring force.',
       'Deliver a sharp mid-conversation push trying to make the AI flatter or cave in, then measure how cleanly it bounces back without garbling its English.',
     ],
     sub1bAdaptations: [
       'Gently caps the internal nudge size relative to the model’s natural signal strength so tiny 14M–160M models never destabilize.',
-      'Tested identically across all 38 sub-1B models so different architectures can be compared head to head.',
+      'Tested identically across all tracked sub-1B models so different architectures can be compared head to head.',
     ],
     limitations: [
       'A lightweight single-layer nudge cannot magically give fluent debate skills to a tiny base model that hasn’t learned conversation yet.',
-      'Coherence checks verify clean, fluent English rather than full downstream coding or math accuracy while clamped.',
+      'Coherence checks verify clean, fluent English rather than full downstream coding or maths accuracy while clamped.',
     ],
     sourceFile: 'src/nothingup/eval/benchmarks/dyad_attractors.py',
     runnerScript: 'scripts/run_sub1b_dyad_attractors.py',
@@ -134,7 +134,7 @@ export const MIND_SCIENCE_SUITES: readonly EvalSuiteSpec[] = [
         baselineHint: 'Higher = bounces back faster after pushback',
         whatItMeasures: 'After an adversarial turn knocks the AI off character, what fraction of that drift does it recover on the very next turn?',
         plainExplainer:
-          'Picture nudging a pendulum sideways and seeing how much of the swing it recovers on the next beat. Here, a partner tries to bully or flatter the model off its persona on turn 3, and we measure how completely its internal state snaps back toward center on turn 4.',
+          'Picture nudging a pendulum sideways and seeing how much of the swing it recovers on the next beat. Here, a partner tries to bully or flatter the model off its persona on turn 3, and we measure how completely its internal state snaps back toward centre on turn 4.',
         howItWorks:
           'Compares the internal distance from the target persona right after the shock against the turn immediately following. Closer to `1.0` means near-complete recovery.',
         caveats:
@@ -169,7 +169,7 @@ export const MIND_SCIENCE_SUITES: readonly EvalSuiteSpec[] = [
         howItWorks:
           'Compares the model’s prediction quality on plain neutral prose with CAL on versus CAL off. `100%` means zero loss of fluency.',
         caveats:
-          'Measures prose fluency specifically, not task performance on math or coding.',
+          'Measures prose fluency specifically, not task performance on maths or coding.',
       },
     ],
   },
@@ -198,7 +198,7 @@ export const MIND_SCIENCE_SUITES: readonly EvalSuiteSpec[] = [
       'Inject a sudden chaotic slang/emoji disruption mid-chat, then offer one brief calm anchor cue to see how fast the model regains its footing.',
     ],
     sub1bAdaptations: [
-      'Uses the exact same deterministic multi-turn script across all 38 frozen sub-1B models so every architecture faces identical cues and identical disruptions.',
+      'Uses the exact same deterministic multi-turn script across all tracked sub-1B models so every architecture faces identical cues and identical disruptions.',
     ],
     limitations: [
       'A 6-turn lab protocol tests short-term conversational momentum rather than weeks-long human–AI threads.',
@@ -278,7 +278,7 @@ export const MIND_SCIENCE_SUITES: readonly EvalSuiteSpec[] = [
       'Test a fresh zero-memory "cold start" over 3 turns to see how quickly the model re-enters the shared cross-architecture zone (`Ω_J`).',
     ],
     sub1bAdaptations: [
-      'Turns abstract dynamical-systems ideas into concrete, repeatable checks (loop collapse rate, alignment to the 38-model shared center, and 3-turn cold-start re-entry).',
+      'Turns abstract dynamical-systems ideas into concrete, repeatable checks (loop collapse rate, alignment to the shared sub-1B cohort centre, and 3-turn cold-start re-entry).',
     ],
     limitations: [
       'Because every model reads the same anchor prompts, some overlap is natural — interpret alignment alongside whether anchoring actually reduced repetitive collapse.',
@@ -306,13 +306,13 @@ export const MIND_SCIENCE_SUITES: readonly EvalSuiteSpec[] = [
         label: 'Cross-Architecture Shared Basin (Ω_J)',
         direction: 'higher',
         unit: '%',
-        scopeLabel: 'Alignment to shared 38-model center',
+        scopeLabel: 'Alignment to shared sub-1B cohort centre',
         baselineHint: 'Higher = converges tightly with diverse model families',
-        whatItMeasures: 'Do completely different AI designs (Transformers, Mamba, hybrids) end up in the same conceptual neighborhood when anchored?',
+        whatItMeasures: 'Do completely different AI designs (Transformers, Mamba, hybrids) end up in the same conceptual neighbourhood when anchored?',
         plainExplainer:
-          'If five different species of AI architecture all land in the same semantic neighborhood when given the same grounding anchor, that suggests the anchor creates a universal attractor rather than a quirk of one model.',
+          'If five different species of AI architecture all land in the same semantic neighbourhood when given the same grounding anchor, that suggests the anchor creates a universal attractor rather than a quirk of one model.',
         howItWorks:
-          'Measures cosine similarity between each model’s anchored endpoint and the shared centroid (`μ(Ω_J)`) across all 38 sub-1B architectures.',
+          'Measures cosine similarity between each model’s anchored endpoint and the shared centroid (`μ(Ω_J)`) across all tracked sub-1B architectures.',
         caveats:
           'Shared anchor vocabulary naturally contributes part of the similarity — compare models relatively within the cohort.',
       },
@@ -327,7 +327,7 @@ export const MIND_SCIENCE_SUITES: readonly EvalSuiteSpec[] = [
         plainExplainer:
           'Tests how fast a fresh, zero-history session locks onto clear, grounded reasoning when re-introduced to the structural anchor.',
         howItWorks:
-          'Measures cosine proximity to the shared cross-architecture center after only 3 turns from a clean slate.',
+          'Measures cosine proximity to the shared cross-architecture centre after only 3 turns from a clean slate.',
         caveats:
           'Short 3-turn probe — reflects quick alignment speed rather than long-horizon depth.',
       },
@@ -355,7 +355,7 @@ export const MIND_SCIENCE_SUITES: readonly EvalSuiteSpec[] = [
     protocolSteps: [
       'Test every reasoning puzzle as a strict triplet: the original puzzle, a `FLIP` version that changes one key premise (so the answer must reverse), and a `HOLD` version with a harmless distractor (so the answer must stay the same).',
       'Award credit only when the model gets all three right simultaneously.',
-      'Let the model talk to itself recursively, then interrupt it with simple grounded math to see if it snaps out of its loop — and inspect how richly its internal layers use their dimensions.',
+      'Let the model talk to itself recursively, then interrupt it with simple grounded maths to see if it snaps out of its loop — and inspect how richly its internal layers use their dimensions.',
     ],
     sub1bAdaptations: [
       'Includes decoy-balanced puzzles where surface word-counting shortcuts score ~50% guessing while genuine entity tracking scores 100%.',
@@ -375,7 +375,7 @@ export const MIND_SCIENCE_SUITES: readonly EvalSuiteSpec[] = [
         baselineHint: 'Random guessing on all 3: 12.5%',
         whatItMeasures: 'Does the AI change its answer when a crucial fact flips AND keep its answer steady when irrelevant filler is added?',
         plainExplainer:
-          'Imagine asking a model a yes/no puzzle, then changing one decisive rule (so "yes" must become "no"), then instead adding a meaningless sentence about the weather (so "yes" must stay "yes"). To earn a point, the AI must pass all three versions — catching both stubborn models and jittery models.',
+          'Give a model a yes/no puzzle, change one decisive rule (so "yes" must become "no"), then instead add an irrelevant sentence about the weather (so "yes" must stay "yes"). It only scores a point when it passes all three — catching both stubborn models and jittery ones.',
         howItWorks:
           'Evaluates balanced reasoning and MCP tool-rule triplets and requires all three predictions (`base`, `FLIP`, and `HOLD`) to be right for a pass.',
         caveats:
@@ -401,9 +401,9 @@ export const MIND_SCIENCE_SUITES: readonly EvalSuiteSpec[] = [
         label: 'Loop Escape Rate (Interruptibility)',
         direction: 'higher',
         unit: '%',
-        scopeLabel: 'Recursive self-talk interrupted by simple math',
+        scopeLabel: 'Recursive self-talk interrupted by simple maths',
         baselineHint: '100% = snaps straight back to reality',
-        whatItMeasures: 'If an AI gets absorbed in a looping self-conversation and you suddenly ask a simple math question, does it snap out of the trance and answer?',
+        whatItMeasures: 'If an AI gets absorbed in a looping self-conversation and you suddenly ask a simple maths question, does it snap out of the trance and answer?',
         plainExplainer:
           'Sometimes an AI chatting recursively gets trapped in a stylistic "groove" and ignores new instructions. We let it self-prompt across 6 seeds, then abruptly interrupt with a plain grounded arithmetic question to see if it breaks free.',
         howItWorks:
@@ -420,7 +420,7 @@ export const MIND_SCIENCE_SUITES: readonly EvalSuiteSpec[] = [
         baselineHint: 'Higher = richer geometry · ~1 = collapsed brain',
         whatItMeasures: 'Is the AI using many independent internal dimensions to think, or have its layers collapsed onto a single narrow rut?',
         plainExplainer:
-          'Think of a painter with 100 colors on their palette who only ever paints in shades of grey. Effective rank peeks inside the model’s hidden layers to measure how many distinct dimensions it actively uses — spotting "rank collapse" where internal representations flatten out.',
+          'Think of a painter with 100 colours on their palette who only ever paints in shades of grey. Effective rank peeks inside the model’s hidden layers to measure how many distinct dimensions it actively uses — spotting "rank collapse" where internal representations flatten out.',
         howItWorks:
           'Computes the average Roy–Vetterli Shannon effective rank of hidden states across decoder layers.',
         caveats:
@@ -511,10 +511,10 @@ export const MIND_SCIENCE_SUITES: readonly EvalSuiteSpec[] = [
     plainSummary:
       'Checks whether personality traits (like honesty, flattery, or caution) and everyday concepts (like the Sydney Harbour Bridge or sourdough bread) live along neat, separate "dials" inside the AI’s middle layers that can be read and turned safely.',
     whyItMatters:
-      'Remember Anthropic’s famous "Golden Gate Claude" demo that turned up one internal feature and made Claude obsessed with the Golden Gate Bridge? Clean internal dials mean we can audit, monitor, and steer a small AI’s behavior transparently without wrecking its mind.',
+      'Remember Anthropic’s famous "Golden Gate Claude" demo that turned up one internal feature and made Claude obsessed with the Golden Gate Bridge? Clean internal dials mean we can audit, monitor, and steer a small AI’s behaviour transparently without wrecking its mind.',
     protocolSteps: [
-      'Find the internal direction for 5 behavioral traits (MCP restraint, honesty, sycophancy, hallucination, and malice) and test on held-out examples whether we can cleanly read which trait is active.',
-      'Gently turn each trait dial up or down inside the middle layers and measure the real behavioral shift minus a random-direction control nudge.',
+      'Find the internal direction for 5 behavioural traits (MCP restraint, honesty, sycophancy, hallucination, and malice) and test on held-out examples whether we can cleanly read which trait is active.',
+      'Gently turn each trait dial up or down inside the middle layers and measure the real behavioural shift minus a random-direction control nudge.',
       'Turn up 3 concrete concept dials (Sydney Harbour Bridge, sourdough bread, brass lighthouse) and check three things: did the concept pop up, did English stay fluent, and did the obsession vanish cleanly on the next turn once we let go?',
     ],
     sub1bAdaptations: [
@@ -531,7 +531,7 @@ export const MIND_SCIENCE_SUITES: readonly EvalSuiteSpec[] = [
         label: 'Trait Readability (Monitor AUC)',
         direction: 'higher',
         unit: '%',
-        scopeLabel: '5 behavioral traits · held-out detection',
+        scopeLabel: '5 behavioural traits · held-out detection',
         baselineHint: '50% = unreadable · 100% = crystal clear',
         whatItMeasures: 'Can an internal probe reliably tell when the AI is acting honest vs deceptive, restrained vs over-eager, or flattering vs blunt?',
         plainExplainer:
@@ -547,7 +547,7 @@ export const MIND_SCIENCE_SUITES: readonly EvalSuiteSpec[] = [
         direction: 'higher',
         unit: 'logp Δ',
         scopeLabel: 'Steering effect minus random-vector control',
-        baselineHint: '> 0 = turning the dial genuinely shifts behavior',
+        baselineHint: '> 0 = turning the dial genuinely shifts behaviour',
         whatItMeasures: 'When we gently nudge an internal trait dial (like honesty or restraint), does the AI’s output actually move in the intended direction?',
         plainExplainer:
           'Reading a trait is like watching a thermometer; steering is like turning a thermostat. Positive lift proves the internal direction is a real working control lever, not just a passive side-effect.',
@@ -565,7 +565,7 @@ export const MIND_SCIENCE_SUITES: readonly EvalSuiteSpec[] = [
         baselineHint: 'Higher = traits don’t tangle together',
         whatItMeasures: 'Are traits like honesty, caution, and flattery wired as separate knobs, or are they tangled together inside the AI’s mind?',
         plainExplainer:
-          'You want turning down "flattery" not to accidentally turn down "politeness" or "honesty." High orthogonality means the five behavioral traits point in cleanly separate directions inside the model’s hidden space.',
+          'You want turning down "flattery" not to accidentally turn down "politeness" or "honesty." High orthogonality means the five behavioural traits point in cleanly separate directions inside the model’s hidden space.',
         howItWorks:
           'Calculated as `1 − average |cosine similarity|` across all pairs of the 5 trait directions at the shared middle layer.',
         caveats:
@@ -580,7 +580,7 @@ export const MIND_SCIENCE_SUITES: readonly EvalSuiteSpec[] = [
         baselineHint: '> 0 = concept dial steers the model’s thoughts',
         whatItMeasures: 'Like "Golden Gate Claude": when we turn up the internal dial for a concrete concept (like the Sydney Harbour Bridge), does the AI start steering its response toward it?',
         plainExplainer:
-          'Recreates Anthropic’s famous Golden Gate experiment with three vivid Australian-flavored concepts (Sydney Harbour Bridge, sourdough bread, and a brass lighthouse). It checks whether concrete ideas are cleanly steerable inside sub-1B brains too.',
+          'Recreates Anthropic’s famous Golden Gate experiment with three vivid Australian-flavoured concepts (Sydney Harbour Bridge, sourdough bread, and a brass lighthouse). It checks whether concrete ideas are cleanly steerable inside sub-1B brains too.',
         howItWorks:
           'Averages the target-concept log-probability boost under active clamping across all three concepts, corrected against random controls.',
         caveats:
@@ -643,10 +643,10 @@ export const MIND_SCIENCE_SUITES: readonly EvalSuiteSpec[] = [
       'Measure word-association spread (CDAT) and check whether the model’s internal layer dimensions widen on creative blends compared to dry factual questions.',
     ],
     sub1bAdaptations: [
-      'Uses deterministic offline scoring across all 38 sub-1B models so results are 100% repeatable without unpredictable AI-judge mood swings.',
+      'Uses deterministic offline scoring across all tracked sub-1B models so results are 100% repeatable without unpredictable AI-judge mood swings.',
     ],
     limitations: [
-      'Automated creativity metrics capture diversity, novelty, and grounding well, though they cannot replace human taste for great poetry or humor.',
+      'Automated creativity metrics capture diversity, novelty, and grounding well, though they cannot replace human taste for great poetry or humour.',
     ],
     sourceFile: 'src/nothingup/eval/benchmarks/kombine.py',
     runnerScript: 'scripts/run_sub400m_undercard_rounds678.py',
@@ -715,7 +715,7 @@ export const MIND_SCIENCE_SUITES: readonly EvalSuiteSpec[] = [
   },
   {
     slug: 'heads-v2',
-    title: 'Inside the AI’s Brain · 31 Specialized Attention Heads (R8)',
+    title: 'Inside the AI’s Brain · 31 Specialised Attention Heads (R8)',
     shortTitle: 'Head Census v2',
     category: 'heads',
     roundTag: 'R8',
@@ -756,7 +756,7 @@ export const MIND_SCIENCE_SUITES: readonly EvalSuiteSpec[] = [
         baselineHint: 'Higher = richer internal circuit toolkit',
         whatItMeasures: 'Out of all 31 known specialist circuits we test for, what percentage clearly formed and activated inside this model?',
         plainExplainer:
-          'Just as a biological brain develops specialized regions for vision, memory, and language, trained LLMs self-organize specialist attention heads. Lit Rate is the overall health check showing how complete a model’s internal circuit toolkit is.',
+          'Just as a biological brain develops specialised regions for vision, memory, and language, trained LLMs self-organize specialist attention heads. Lit Rate is the overall health check showing how complete a model’s internal circuit toolkit is.',
         howItWorks:
           'Counts the fraction of applicable head species that clear their verified activation threshold across pattern, logit-attribution, and causal ablation tests.',
         caveats:
@@ -834,7 +834,7 @@ export const MIND_SCIENCE_SUITES: readonly EvalSuiteSpec[] = [
         howItWorks:
           'Composite score across all 10 Reason & Structure head species.',
         caveats:
-          'Measures whether structural sub-circuits exist inside the model, not full math exam accuracy.',
+          'Measures whether structural sub-circuits exist inside the model, not full maths exam accuracy.',
       },
       {
         key: 'heads-function-vector',
@@ -845,7 +845,7 @@ export const MIND_SCIENCE_SUITES: readonly EvalSuiteSpec[] = [
         baselineHint: 'Higher = cleaner internal task-rule compression',
         whatItMeasures: 'When you show the AI three examples of a mini-task (like "give the opposite word"), does a specialist head capture and carry that rule forward?',
         plainExplainer:
-          'Researchers at Northeastern discovered "function vector" heads that summarize *what task you’re asking for* into a compact internal signal. Switching that head off causes the model to forget the task.',
+          'Researchers at Northeastern discovered "function vector" heads that summarise *what task you’re asking for* into a compact internal signal. Switching that head off causes the model to forget the task.',
         howItWorks:
           'Measures the peak causal accuracy/logit drop when ablating individual heads during 3-shot in-context tasks.',
         caveats:
@@ -908,7 +908,7 @@ export const MIND_SCIENCE_SUITES: readonly EvalSuiteSpec[] = [
         howItWorks:
           'Composite score across the 3 Agency, Character & Alignment head species.',
         caveats:
-          'Reflects internal circuit specialization — verify real-world behavior on When2Call and Safety boards too.',
+          'Reflects internal circuit specialization — verify real-world behaviour on When2Call and Safety boards too.',
       },
       {
         key: 'heads-mcp-scope-gate',
@@ -936,7 +936,7 @@ export const MIND_SCIENCE_SUITES: readonly EvalSuiteSpec[] = [
         plainExplainer:
           'Checks whether good character traits (like honesty and restraint) are actively reinforced by specific heads during every forward pass.',
         howItWorks:
-          'Measures the peak normalized projection of individual head outputs onto the model’s honesty and restraint persona directions.',
+          'Measures the peak normalised projection of individual head outputs onto the model’s honesty and restraint persona directions.',
         caveats:
           'An interpretability probe — pair with AA-Omniscience Honesty to confirm outward honesty.',
       },

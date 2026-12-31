@@ -94,7 +94,7 @@ function LeaderboardShellInner({ initialClaims, bundleMb, bfclV4Score, onRedirec
       <header className="lbs-header">
         <div className="lbs-header-row">
           <div>
-            <div className="lbs-eyebrow">Nothing Up · Ned Kelly 100M</div>
+            <div className="lbs-eyebrow">Nothing Up · Ned Kelly</div>
             <h1 className="lbs-title">Leaderboard</h1>
           </div>
           <div className="lbs-header-links">
@@ -102,13 +102,13 @@ function LeaderboardShellInner({ initialClaims, bundleMb, bfclV4Score, onRedirec
               Hargrave Sub-1B Matrix →
             </a>
             <a className="lbs-head-link" href="/leaderboard/evals">
-              All 21 Eval Guides ↗
+              All Eval Guides ↗
             </a>
           </div>
         </div>
         <p className="lbs-sub">
-          9–0 Queensberry MCP fight card, all-category Sub-400M standings with architectural characteristic explorer, and
-          our ten release checks.
+          Nine head-to-head tool-use bouts (9–0), full standings against models under 400M parameters, and our ten
+          release checks. Same questions, same rules, losses printed beside wins.
         </p>
       </header>
 

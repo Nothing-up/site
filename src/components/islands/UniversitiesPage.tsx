@@ -41,11 +41,11 @@ type IntakeKind = 'founder_team' | 'workshop' | 'startup_hub' | 'research_corpus
 const INTAKE_LABELS: Record<IntakeKind, { tab: string; subtitle: string; title: string; asks: readonly string[] }> = {
   founder_team: {
     tab: 'Cohort 1 Team',
-    subtitle: 'For 1–10 person student or researcher teams building a sovereign 70M, 500M, or 1B model (A$500/mo · 0% equity).',
+    subtitle: 'For 1–10 person student or researcher teams building a sovereign small-to-mid-size model in our 100M–7B Factory (A$500/mo · 0% equity grant).',
     title: 'Cohort 1 team application',
     asks: [
       'What we want to build:',
-      'Model size (70M, 500M or 1B):',
+      'Model size (100M–7B, e.g. Ned Kelly, Hargrave, or 1B):',
       'Team size:',
       'Data we plan to train on:',
     ],
@@ -78,7 +78,7 @@ const INTAKE_LABELS: Record<IntakeKind, { tab: string; subtitle: string; title: 
     asks: [
       'Project summary:',
       'Compute (NCI Gadi, Pawsey Setonix or other):',
-      'Allocation (NCMAS, partner share, Adapter or none yet):',
+      'Allocation (NCMAS national grant, partner share, Adapter or none yet):',
       'Corpus and consent or licence:',
     ],
   },
@@ -170,14 +170,15 @@ function UniversitiesPage() {
       {/* 1. Engraved Header + Hero + Single Primary CTA + 3-Stat Bar */}
       <h1 className="pagetitle">
         Australian Universities{' '}
-        <span className="q">sovereign 70M–1B model training for student founders, courses, and research labs</span>
+        <span className="q">open-source 100M–7B model training for student founders, courses, and research labs</span>
       </h1>
 
       <div className="uni-hero">
         <p className="uni-lead">
           Students and researchers shouldn&apos;t have to rent closed overseas APIs or give up equity just to train a
-          language model from scratch. Nothing Up gives Australian campuses an open, reproducible training stack—from
-          45-minute browser labs up to sovereign 1B models on Australian-owned GPUs.
+          language model from scratch. Nothing Up gives Australian campuses the same open{' '}
+          <a href="/factory">100M–7B Factory</a> that built <a href="/models/ned-kelly">Ned Kelly</a> and{' '}
+          <a href="/models/hargrave">Hargrave</a> — from 45-minute browser labs up to sovereign runs on Australian GPUs.
         </p>
 
         <div className="uni-hero-actions">
@@ -223,11 +224,11 @@ function UniversitiesPage() {
             </p>
             <ul className="uni-track-list">
               <li>
-                <b>100% founder IP ownership</b> on licence-clean 70M–500M models
+                <b>100% founder IP ownership</b> on licence-clean models built in the 100M–7B Factory (0% equity Cohort 1 grant)
               </li>
               <li>
-                <b>Scale-up path:</b> graduating {COALITION_DEAL_TERMS.modelSize} teams can apply for the{' '}
-                <b>A${COALITION_DEAL_TERMS.creditAud.toLocaleString()}</b> onshore compute tranche
+                <b>Optional follow-on funding:</b> graduating {COALITION_DEAL_TERMS.modelSize} teams can separately apply for the{' '}
+                <b>A${COALITION_DEAL_TERMS.creditAud.toLocaleString()}</b> onshore compute tranche (optional commercial partner funding with separate equity terms agreed in writing — Cohort 1 itself takes 0%)
               </li>
               <li>
                 <b>Signed Model Passports</b> ready for commercial or clinical deployment
@@ -254,11 +255,12 @@ function UniversitiesPage() {
             </p>
             <ul className="uni-track-list">
               <li>
-                <b>0–15m:</b> Test <a href="/models/ned-kelly">Ned Kelly 100M</a>{' '}
-                <a href="/try">live in the browser</a> (<a href="/settings/mcp/test">MCP test bench</a>) &amp; run the <a href="/new-here/training/project">Canary Lab</a>
+                <b>0–15m:</b> Test <a href="/models/ned-kelly">Ned Kelly</a>{' '}
+                <a href="/try">live in the browser</a> (<a href="/settings/mcp/test">MCP test bench</a>) &amp; run the{' '}
+                <a href="/new-here/training/project">Canary Lab</a> (guided small-model sandbox)
               </li>
               <li>
-                <b>15–30m:</b> Compose a 100M spec on <a href="/factory">/factory</a> with licence gates
+                <b>15–30m:</b> Compose a model spec on <a href="/factory">/factory</a> with licence gates
               </li>
               <li>
                 <b>30–45m:</b> Inspect signed Model Passports &amp; run weights on Mac labs
@@ -292,8 +294,7 @@ function UniversitiesPage() {
                 <a href="/models/ned-kelly/leaderboard">Leaderboard</a>
               </li>
               <li>
-                <b>Australian corpora:</b> propose a project on collections such as Trove, LDaCA, PARADISEC or AIATSIS, with
-                consent and licences recorded
+                <b>Australian corpora:</b> propose a project on national archives — Trove (historic press), LDaCA (language collections), PARADISEC (endangered languages), or AIATSIS (First Nations records) — with consent and licences recorded
               </li>
             </ul>
           </div>

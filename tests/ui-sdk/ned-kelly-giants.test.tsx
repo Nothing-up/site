@@ -10,8 +10,8 @@ describe('NedKellyGiants (/models/ned-kelly/ledger — Dataset & Licence Provena
 
   it('renders all 7 audited stages, Charter v20 Op 7–0 note, and links to /giants', () => {
     render(<NedKellyGiants />);
-    expect(screen.getByRole('heading', { name: /Dataset & Licence Provenance Ledger/i })).toBeTruthy();
-    expect(screen.getByText(/Charter v20 Operation 7–0 note:/i)).toBeTruthy();
+    expect(screen.getByRole('heading', { name: /Dataset & Licence Ledger/i })).toBeTruthy();
+    expect(screen.getByText(/shipped Charter v20 blend branched from Stage 4a/i)).toBeTruthy();
     expect(screen.getByRole('tab', { name: /Stage 1/i })).toBeTruthy();
     expect(screen.getByRole('tab', { name: /Stage 2/i })).toBeTruthy();
     expect(screen.getByRole('tab', { name: /Stage 7/i })).toBeTruthy();
@@ -27,7 +27,7 @@ describe('NedKellyGiants (/models/ned-kelly/ledger — Dataset & Licence Provena
     // Duplicate researcher subtabs and 32 OSS credits are retired to /giants
     expect(screen.queryByRole('tab', { name: /Giant Profile: Songlin Yang/i })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Training software' })).toBeNull();
-    expect(screen.getAllByRole('link', { name: /Giants \(Ned Kelly 100M\)|\/giants\?model=ned-kelly/i }).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByRole('link', { name: /Giants \(Ned Kelly\)|\/giants\?model=ned-kelly/i }).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByRole('link', { name: /32 Open-Source Credits|\/giants\?view=credits/i }).length).toBeGreaterThanOrEqual(1);
   });
 

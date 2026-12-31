@@ -11,8 +11,9 @@ export function getStaticPaths() {
   // through the dash's section fallback, and its card appears on /library the moment its books are read
   return ['en', 'grc', 'la', 'sux', 'de', 'it', 'el', 'he', 'zh', 'pt', 'fr', 'ga'].map((code) => ({ params: { code } }));
 }
+const code = (Astro.params.code as string) || '';
 ---
-<Layout carved>
+<Layout carved title={`Language (${code.toUpperCase()}) — The Library — Nothing Up`}>
   <main id="main-content">
     <Library client:load initialPath={Astro.url.pathname} />
   </main>

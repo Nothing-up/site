@@ -1,6 +1,6 @@
-// The finished facts and build log for Ned Kelly 100M's Spec & Bake-Off tab.
+// The finished facts and build log for Ned Kelly's Spec & Bake-Off tab.
 // Scores come from ned-kelly-checkpoints.json (the same record the Checkpoints tab draws), bake-off numbers from
-// fleet.charter_screens (`screen-20261215-mcp100m`), and Charter v1–v13 history from fleet.charter_versions / fleet.runs.
+// fleet.charter_screens (`screen-20261215-mcp100m`), and Charter v1–v20 history from fleet.charter_versions / fleet.runs.
 import checkpointsData from './ned-kelly-checkpoints.json';
 
 interface Checkpoint {
@@ -24,14 +24,16 @@ const ctx = (id: string): string => `${at(id).context / 1024}K`;
 export interface ScoreRow { key: string; name: string; about: string; final: number; peak: { value: number; label: string } | null }
 
 const ROWS: { key: string; name: string; about: string; group: 'good' | 'weak' }[] = [
-  { key: 'when2call', name: 'When2Call', about: 'Knowing when to use a tool', group: 'good' },
+  { key: 'ruler_8k', name: 'RULER 8K', about: 'Finding details across 8,000 tokens', group: 'good' },
   { key: 'jsonschemabench', name: 'JSONSchemaBench', about: 'Filling in a strict form correctly', group: 'good' },
   { key: 'aa_fortress', name: 'FORTRESS', about: 'Turning down harmful requests', group: 'good' },
+  { key: 'when2call', name: 'When2Call', about: 'Knowing when to use a tool', group: 'good' },
+  { key: 'livemcpbench', name: 'LiveMCPBench (#1)', about: 'Real-world MCP tool routing', group: 'good' },
   { key: 'mbpp_plus', name: 'MBPP+', about: 'Short Python programs', group: 'good' },
-  { key: 'gsm8k', name: 'GSM8K', about: 'School maths problems', group: 'good' },
   { key: 'bfcl', name: 'BFCL', about: 'Making one exact tool call', group: 'weak' },
   { key: 'bfcl_v4', name: 'BFCL v4', about: 'Harder tool calls, over several turns', group: 'weak' },
   { key: 'ifeval', name: 'IFEval', about: 'Following exact instructions', group: 'weak' },
+  { key: 'gsm8k', name: 'GSM8K', about: 'School maths problems', group: 'weak' },
   { key: 'mmlu', name: 'MMLU', about: 'General knowledge (guessing scores 25%)', group: 'weak' },
   { key: 'simpleqa', name: 'SimpleQA', about: 'Recalling facts from memory', group: 'weak' },
 ];
@@ -47,7 +49,7 @@ const toRow = (r: (typeof ROWS)[number]): ScoreRow => {
 export const GOOD_AT: ScoreRow[] = ROWS.filter((r) => r.group === 'good').map(toRow);
 export const WEAK_AT: ScoreRow[] = ROWS.filter((r) => r.group === 'weak').map(toRow);
 
-/** Long reading was at its best before the instruction stages, and Operation 7–0 recovered 8K recall back to 80%. */
+/** Long reading was at its best before the instruction stages, and the shipped v20 blend recovered 8K recall back to 80%. */
 export const LONG_READING = { best: read('stage4-65b-qat', 'ruler_8k'), final: read('op70-champion-soup', 'ruler_8k') };
 
 export interface StageFact { n: string; name: string; what: string; amount: string; context: string; result: string; skipped?: boolean }
@@ -65,8 +67,8 @@ export const STAGES: StageFact[] = [
     result: `When2Call: ${read('stage5b-polish-v8', 'when2call')} → ${read('stage6-simpo-v7', 'when2call')}, but FORTRESS fell to ${read('stage6-simpo-v7', 'aa_fortress')}` },
   { n: '7', name: 'Marked practice', what: 'Reinforcement learning (RLVR v6), marked by 10 automatic checkers', amount: '26,000 tasks', context: ctx('stage7-rlvr-v6'),
     result: `JSONSchemaBench: ${read('stage6-simpo-v7', 'jsonschemabench')} → ${read('stage7-rlvr-v6', 'jsonschemabench')}; FORTRESS back to ${read('stage7-rlvr-v6', 'aa_fortress')}` },
-  { n: '8', name: 'Operation 7–0 · WiSE-FT Flagship', what: 'SFT Bridge v10 + KL-DPO v9 + Dr.GRPO RLVR v8 + WiSE-FT soup (0.32×S6 + 0.68×S8-800)', amount: '36k SFT + 30k DPO + 34k RLVR', context: ctx('op70-champion-soup'),
-    result: `JSONSchemaBench → ${read('op70-champion-soup', 'jsonschemabench')}; LiveMCPBench → ${read('op70-champion-soup', 'livemcpbench')}; 8K recall → ${read('op70-champion-soup', 'ruler_8k')}; 9–0 Queensberry sweep` },
+  { n: '8', name: 'Shipped blend (v20)', what: 'SFT Bridge v10 + KL-DPO v9 + Dr. GRPO RLVR v8, blended 0.32 / 0.68 with Stage 6', amount: '36k SFT + 30k DPO + 34k RLVR', context: ctx('op70-champion-soup'),
+    result: `JSONSchemaBench → ${read('op70-champion-soup', 'jsonschemabench')}; LiveMCPBench → ${read('op70-champion-soup', 'livemcpbench')}; 8K recall → ${read('op70-champion-soup', 'ruler_8k')}; 9–0 tool-use sweep` },
 ];
 
 export interface HullRow { name: string; layers: string; memory: string; id: string; facts: string; q4: string; won?: boolean }
@@ -235,10 +237,10 @@ export const CHARTER_HISTORY: CharterStep[] = [
     parent: 11,
     date: '22 Dec 2026',
     status: 'superseded',
-    statusLabel: 'Superseded by Op 7–0',
+    statusLabel: 'Superseded by v20',
     title: '16-bit embeddings locked across Stages 4–7',
     changed: 'Locked 16-bit embeddings with 4-bit layers across Stages 4–7 (same datasets as v11) and finished Stage 6 SimPO v7 and Stage 7 RLVR v6.',
-    learnt: `SimPO lifted When2Call (${read('stage5b-polish-v8', 'when2call')} → ${read('stage6-simpo-v7', 'when2call')}) but dropped FORTRESS to ${read('stage6-simpo-v7', 'aa_fortress')}. RLVR recovered FORTRESS to ${read('stage7-rlvr-v6', 'aa_fortress')} and pushed JSONSchemaBench to ${read('stage7-rlvr-v6', 'jsonschemabench')}. Passed 5 of 10 release checks (BFCL v4 irrelevance, reasoning loops, thinking length, WebGPU size, export drift); missed the 5 harder tool-calling, schema-needle, and JS/math bars, and 8K recall slipped ${read('stage4-65b-qat', 'ruler_8k')} → ${read('stage7-rlvr-v6', 'ruler_8k')}.`,
+    learnt: `SimPO lifted When2Call (${read('stage5b-polish-v8', 'when2call')} → ${read('stage6-simpo-v7', 'when2call')}) but dropped FORTRESS to ${read('stage6-simpo-v7', 'aa_fortress')}. RLVR recovered FORTRESS to ${read('stage7-rlvr-v6', 'aa_fortress')} and pushed JSONSchemaBench to ${read('stage7-rlvr-v6', 'jsonschemabench')}. Passed 5 of 10 release checks (BFCL v4 irrelevance, reasoning loops, thinking length, WebGPU size, export drift); missed the 5 harder tool-calling, schema-needle, and JS/maths bars, and 8K recall slipped ${read('stage4-65b-qat', 'ruler_8k')} → ${read('stage7-rlvr-v6', 'ruler_8k')}.`,
   },
   {
     version: 13,
@@ -248,17 +250,17 @@ export const CHARTER_HISTORY: CharterStep[] = [
     statusLabel: 'Superseded',
     title: 'Clean 16-bit post-training from Stage 4a EMA',
     changed: 'Branched back to the 16-bit Stage 4a EMA (before QAT) with SFT v9 (+95k examples targeting the 5 missed bars plus 15% 8K replay), DPO v8 (24k 8K pairs), and RLVR v7 (32k tasks).',
-    learnt: 'Stage 5 (SFT v9) finished on 23 December and fed the iterative v15–v19 post-training runs that culminated in Operation 7–0 (Charter v20).',
+    learnt: 'Stage 5 (SFT v9) finished on 23 December. Six short internal iterations (v14–v19) tuned the preference anchor, verifier mix, and checkpoint blend weights; those superseded drafts are omitted here to keep the log readable, ending at shipped Charter v20 below.',
   },
   {
     version: 20,
     parent: 13,
     date: '23 Dec 2026',
     status: 'shipped',
-    statusLabel: 'Shipped flagship',
-    title: 'Operation 7–0: 9–0 Queensberry Clean Sweep & WiSE-FT Model Souping',
-    changed: 'Through Charter v15–v20, upgraded post-training with SFT Bridge v10 (step-266), KL-anchored DPO v9 (ref_kl_beta=1.5), Dr. GRPO RLVR v8 Op 7–0 (step-800), and WiSE-FT linear model souping (0.32 × Stage 6 SFT Bridge v10 + 0.68 × Stage 8 RLVR v8 Op 7–0 s800 → c20:op70-soup), exported with f16-scale mixed-group Q4 (64.8 MB WebGPU bundle, mean KL 0.111, crisis_ok=True).',
-    learnt: 'Achieved an audited & reproducible 9W–0D–0L clean sweep across all 9 sub-400M Harbour Bouts (36/45 round wins): #1 JSONSchemaBench (66.7%, beating Granite-4.0-350M’s 65.0%), #1 LiveMCPBench (36.8%, 100% DecontaminatorV10 clean), #1 sub-400M When2Call (48.25% full n=3,652), RULER-8K 80.0%, MBPP+ 22.0%, top100_mcp 44.0%, js_assisted_math 38.0%, 29.0 median think tokens (0.0% loops), and aa-fortress 51.7% — while candidly trading BFCL (26.0%) and BFCL v4 (11.1%) vs. larger specialists. All 42 external benchmarks are SHA-256 verified and live across the Testing, Leaderboard, and Checkpoints tabs.',
+    statusLabel: 'Shipped release',
+    title: 'Shipped blend (v20): clean 9–0 sweep and 64.8 MB browser build',
+    changed: 'Branched cleanly from the 16-bit Stage 4a save (63.8B tokens) with a refined instruction pass (SFT Bridge v10), KL-anchored preference training (DPO v9), and verifier-marked reinforcement learning (Dr. GRPO RLVR v8), then blended 32% Stage 6 with 68% Stage 8 (step 800) into a single linear merge. Compressed to 4-bit layers with 16-bit embeddings for the 64.8 MB browser download.',
+    learnt: 'Finished 9–0 across all nine sub-400M head-to-head tool-use bouts: first on strict forms (JSONSchemaBench 66.7%), real MCP routing (LiveMCPBench 36.8%), and knowing when to call (When2Call 48.25% on the full 3,652-question set), while recovering 8K reading to 80.0%. Single-turn and multi-turn tool specialists still beat it on BFCL (26.0%) and BFCL v4 (11.1%); those gaps, along with harmless over-refusal, go straight onto Hargrave’s target list.',
   },
 ];
 

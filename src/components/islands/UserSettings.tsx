@@ -89,13 +89,13 @@ function EnrollBox({ token, onDone }: { token: string; onDone: () => void }) {
   return (
     <form
       onSubmit={submit}
-      aria-label="Enroll passkey"
+      aria-label="Enrol passkey"
       className="bay pad"
       style={{ maxWidth: 380, margin: '48px auto', display: 'grid', gap: 12, fontSize: 'var(--fs-base)' }}
     >
       <b style={{ fontSize: 'var(--fs-lg)' }}>Set up passkey</b>
       <span style={{ color: 'var(--muted)' }}>
-        Register a passkey on this device using your one-time enrollment link.
+        Register a passkey on this device using your one-time enrolment link.
       </span>
       {supported ? (
         <>

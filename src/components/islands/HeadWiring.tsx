@@ -107,7 +107,7 @@ export default function HeadWiring({ country }: { country: string }) {
   return (
     <section className="wiringfams" aria-label="head wiring">
       <h2 className="band labgroup">
-        Head wiring <span className="q">ask a model something, and watch Adam and Socrates make the answer</span>
+        Head wiring <span className="q">ask a model something, and watch Adam and Socrates make the answer — Adam is the label written onto an earlier word so later layers can find it; Socrates is the question the current word asks when looking back.</span>
       </h2>
       {families.map((f) => <FamilyView key={f.key} f={f} />)}
     </section>
@@ -138,7 +138,7 @@ function FamilyView({ f }: { f: Family }) {
           </button>
         ))}
       </div>
-      {chosen ? <Playback key={chosen} model={chosen} /> : <div className={emptyCls()}>no member of {f.name} has been read yet: <span className="mono">python -m thorp.wiring {f.members[0]?.model}</span></div>}
+      {chosen ? <Playback key={chosen} model={chosen} /> : <div className={emptyCls()}>No member of {f.name} has been traced yet.</div>}
     </div>
   );
 }
@@ -282,7 +282,7 @@ function Playback({ model }: { model: string }) {
           <button type="submit" className={pillCls('accent')} disabled={busy}>{busy ? 'Thinking…' : 'Send'}</button>
         </div>
         <div className="s wf-wait" aria-live="polite">
-          {busy ? 'The model is answering on this Mac’s CPU: about half a minute for two paragraphs, less for a prompt it has answered before.' : ''}
+          {busy ? 'The model is answering locally: about half a minute for two paragraphs, faster for a prompt it has answered before.' : ''}
         </div>
         <div className="wf-examples">
           <span className="s">try</span>

@@ -18,7 +18,7 @@ export const REPO = 'https://github.com/Nothing-up';
 /** Amazon's own page for sending a file to a Kindle without email. */
 export const SEND_TO_KINDLE = 'https://www.amazon.com/sendtokindle';
 
-export const MISSION = 'Language models for everybody: a small kernel, built in the open, that anyone can read, run and check, starting with the smallest kernel of English.';
+export const MISSION = 'Small open AI models with receipts — and the Apache-2.0 Factory that built them, free for anyone to run, inspect, and check.';
 
 export type FactionKey = 'investor' | 'researcher' | 'startup' | 'gpu' | 'corpus';
 
@@ -38,40 +38,40 @@ export const FACTIONS: readonly Faction[] = [
     key: 'investor',
     name: 'Investor',
     as: 'an Investor',
-    brings: 'Advice, contacts, and GPU power when it is idle.',
-    about: 'If you want to help before we incorporate, bring a question, a contact or a card, and we will find the right place for it.',
+    brings: 'Advice, introductions, and idle GPU capacity.',
+    about: 'If you want to help before we incorporate, bring a sharp question, a useful introduction, or spare compute — we will put it to plain use.',
     terms: {
       title: 'No money at this stage.',
-      body: 'Nothing Up is establishing an Australian company limited by guarantee for charitable purposes. The only market-related transactions we will make are accepting GPU power.',
+      body: 'Nothing Up is establishing an Australian company limited by guarantee for charitable purposes. The only market-related transactions we accept right now are GPU compute contributions.',
     },
   },
   {
     key: 'researcher',
     name: 'Researcher',
     as: 'a Researcher',
-    brings: 'A paper, a question, a test or a method.',
-    about: 'Every model is read on a public leaderboard, and the texts and runs behind it are listed, so a result here can be checked by anyone. Bring a paper for us to read, a test the fleet should sit, or a way of reading what a small model has learned. We can also share our Ned Kelly 100M flagship and upcoming Hargrave 333M checkpoints to run locally in your lab.',
+    brings: 'A paper, a question, a test, or a method.',
+    about: 'Every model is scored in the open with its texts and training records published beside it, so any result here can be checked. Bring a paper, a tougher test, or a better way to inspect how small models behave. You can also request Ned Kelly and Hargrave checkpoints to run in your own lab.',
   },
   {
     key: 'startup',
     name: 'Startup',
     as: 'a Startup',
-    brings: 'A team of one to ten people, building in Australia.',
-    about: 'This side is for startups of one to ten people in Australia, not enterprises. The kernel gives a small team provenance and proof of identity from the first checkpoint, and we will approach each Australian startup hub to offer it to its cohort. Bring the product, the question or the compute need.',
+    brings: 'A team of one to ten people building in Australia.',
+    about: 'For small Australian teams, not large enterprises. The Factory gives a young company provenance and checkable receipts from its very first checkpoint, and we are offering Cohort 1 credits to startup hubs around the country. Bring the product, the question, or the compute need.',
   },
   {
     key: 'gpu',
     name: 'GPU provider',
     as: 'a GPU provider',
-    brings: 'Hours on a card.',
-    about: 'The first fifty-million-parameter ship took 140 minutes on one hired RTX 4090. Tell us what you have and when it is idle, and we will work out how a voyage reaches it.',
+    brings: 'Idle hours on a card or cluster.',
+    about: 'Ned Kelly was trained for US$132 in direct GPU time on a single rented RTX 5090. Tell us what hardware you run and when it sits idle, and we will show you how jobs pause cleanly in 90 seconds with zero risk to paying tenants.',
   },
   {
     key: 'corpus',
     name: 'Corpus provider',
     as: 'a Corpus provider',
-    brings: 'Texts, with their papers.',
-    about: 'Every text a ship reads is a row in a published list with its source. Bring writing you hold the rights to, or know to be free, and say where it came from, and it can become rows.',
+    brings: 'Texts, with their provenance and licence.',
+    about: 'Every source our models read is a row in a published ledger with its origin and licence attached. Bring writing you hold the rights to — or know to be genuinely free — and show where it came from.',
   },
 ];
 
@@ -88,10 +88,10 @@ export const startupHubHref = (): string =>
 export const paperHref = (): string =>
   `${REPO}/issues/new?title=${encodeURIComponent('Research paper')}&body=${encodeURIComponent('Title:\nAuthors:\nLink (arXiv, PDF, or both):\nAbstract:\nWhat it tests, and on which model size:\nWhat you need from us:\n')}`;
 
-/** The sizes a researcher can ask for a local checkpoint at. They are checkpoints from finished voyages, not a
- *  packaged release: the issue agrees the terms and the run card carries the exact command. */
+/** The sizes a researcher can ask for a local checkpoint at. The issue agrees the terms and the model card
+ *  carries the exact command. */
 export const RESEARCH_SIZES: readonly { preset: string; name: string; role: string; note: string }[] = [
-  { preset: '100m', name: '100m', role: 'Ned Kelly', note: 'the flagship: 103.1M browser-native MCP tool caller' },
+  { preset: '100m', name: '100m', role: 'Ned Kelly', note: 'the shipped browser-native tool-caller (64.8 MB offline)' },
 ];
 
 /** Ask for a checkpoint at one size. */

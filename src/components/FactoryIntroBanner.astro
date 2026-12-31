@@ -1,0 +1,185 @@
+---
+// Compact orientation banner mounted at the top of /factory (Specimen 5).
+// Introduces the Apache-2.0 Factory that built Ned Kelly and routes visitors to:
+//   1) Run locally ($0)
+//   2) Fine-tune an existing model
+//   3) Train from scratch (scrolls straight into the workbench below)
+interface Props {
+  workbenchHref?: string;
+}
+
+const { workbenchHref = '#factory-workbench' } = Astro.props;
+---
+
+<section class="fib-wrap" aria-label="About the Nothing Up Factory">
+  <div class="fib bay">
+    <div class="fib-head">
+      <p class="fib-kicker">The Nothing Up Factory · Apache-2.0 · Free to Run Locally</p>
+      <h1 class="fib-title">The exact workshop that built Ned Kelly — free for anyone to run.</h1>
+      <p class="fib-lead">
+        Most AI labs hand you a locked chat box and call it progress. We publish the factory floor: the training
+        engine, the licence-checked Library, the evaluation harness, and the desktop &amp; terminal apps. Run it at
+        <strong>$0 on your own Mac, Windows PC, or Linux server</strong>, or price a capped run on Australian
+        sovereign GPUs.
+      </p>
+    </div>
+
+    <div class="fib-paths">
+      <article class="fib-path">
+        <span class="fib-num" aria-hidden="true">01</span>
+        <div class="fib-body">
+          <h2>Run locally ($0)</h2>
+          <p>Download for Mac, Windows, or Linux terminal. No cloud bill, no account required.</p>
+          <a class="fib-cta primary" href="/factory/local">Download / Install CLI →</a>
+        </div>
+      </article>
+
+      <article class="fib-path">
+        <span class="fib-num" aria-hidden="true">02</span>
+        <div class="fib-body">
+          <h2>Fine-tune an existing model</h2>
+          <p>Start with Ned Kelly or an open model and teach it your own tasks or documents.</p>
+          <a class="fib-cta" href="/factory/finetune">Open Fine-Tune →</a>
+        </div>
+      </article>
+
+      <article class="fib-path">
+        <span class="fib-num" aria-hidden="true">03</span>
+        <div class="fib-body">
+          <h2>Train from scratch</h2>
+          <p>Pick a size, choose licence-clean Library shelves, run a cheap trial first if you like, and build a model you own outright.</p>
+          <a class="fib-cta" href={workbenchHref}>Configure Below ↓</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .fib-wrap {
+    max-width: 1220px;
+    margin: 18px auto 6px;
+    padding: 0 16px;
+  }
+  .fib {
+    padding: 20px 22px;
+    display: grid;
+    gap: 18px;
+    border: 1px solid color-mix(in srgb, var(--brass) 32%, transparent);
+    background:
+      radial-gradient(ellipse 80% 70% at 50% 0%, color-mix(in srgb, var(--brass) 10%, transparent), transparent 72%),
+      color-mix(in srgb, var(--wood-black) 94%, transparent);
+  }
+  .fib-head {
+    display: grid;
+    gap: 8px;
+    max-width: 72ch;
+  }
+  .fib-kicker {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: var(--fs-2xs);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brass-pale, var(--accent));
+  }
+  .fib-title {
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+    line-height: 1.2;
+    color: var(--cream-6, var(--text));
+    font-weight: var(--fw-semi);
+  }
+  .fib-lead {
+    margin: 0;
+    color: var(--vellum, var(--text));
+    line-height: 1.55;
+    font-size: var(--fs-base);
+  }
+  .fib-lead strong {
+    color: var(--cream-6, var(--text));
+  }
+  .fib-paths {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .fib-path {
+    display: flex;
+    gap: 12px;
+    padding: 14px 15px;
+    border: 1px solid color-mix(in srgb, var(--brass) 20%, transparent);
+    border-radius: var(--r-carve);
+    background: color-mix(in srgb, var(--wood-black) 72%, transparent);
+  }
+  .fib-num {
+    font-family: var(--mono);
+    font-size: var(--fs-xs);
+    color: var(--brass-hi, var(--accent));
+    opacity: 0.85;
+    line-height: 1.4;
+    flex-shrink: 0;
+  }
+  .fib-body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+  .fib-body h2 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: var(--fs-md);
+    color: var(--cream-6, var(--text));
+    line-height: 1.25;
+  }
+  .fib-body p {
+    margin: 0;
+    font-size: var(--fs-sm);
+    color: var(--sand);
+    line-height: 1.45;
+    flex: 1;
+  }
+  .fib-cta {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    margin-top: 4px;
+    padding: 6px 12px;
+    border: 1px solid var(--brass-dim);
+    border-radius: var(--r-carve);
+    font-family: var(--sans);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--brass-hi, var(--accent));
+    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+  }
+  .fib-cta:hover,
+  .fib-cta:focus-visible {
+    border-color: var(--brass);
+    background: color-mix(in srgb, var(--brass) 12%, transparent);
+    color: var(--cream-6, var(--text));
+  }
+  .fib-cta.primary {
+    background: var(--brass);
+    border-color: var(--brass-pale, var(--brass));
+    color: var(--wood-black);
+    font-weight: var(--fw-semi);
+  }
+  .fib-cta.primary:hover,
+  .fib-cta.primary:focus-visible {
+    background: var(--brass-pale, var(--brass));
+    color: var(--wood-black);
+  }
+  @media (max-width: 820px) {
+    .fib-paths {
+      grid-template-columns: 1fr;
+    }
+    .fib {
+      padding: 16px;
+    }
+  }
+</style>

@@ -62,7 +62,7 @@ export const LEADERBOARD_CATEGORIES: readonly LeaderboardCategoryMeta[] = [
     shortLabel: 'Code',
     group: 'capabilities',
     roundTag: 'R1',
-    description: 'Python & JavaScript code synthesis, EvalPlus rigor, output prediction, and LiveCodeBench.',
+    description: 'Writing working Python and JavaScript, tested by running it against strict hidden test cases.',
     benchKeys: ['humaneval', 'humaneval-plus', 'mbpp-plus', 'multipl-e-js', 'cruxeval-o', 'livecodebench'],
   },
   {
@@ -71,7 +71,7 @@ export const LEADERBOARD_CATEGORIES: readonly LeaderboardCategoryMeta[] = [
     shortLabel: 'Maths & Reason',
     group: 'capabilities',
     roundTag: 'R2',
-    description: 'GSM8K, MATH-500, BIG-Bench Hard, AI2 ARC, GPQA Diamond, ARC-AGI, and trick logic.',
+    description: 'Word problems, multi-step puzzles, school science, and tricky logic questions.',
     benchKeys: [
       'lm-eval-gsm8k',
       'math500',
@@ -90,7 +90,7 @@ export const LEADERBOARD_CATEGORIES: readonly LeaderboardCategoryMeta[] = [
     shortLabel: 'Knowledge',
     group: 'capabilities',
     roundTag: 'R3',
-    description: 'MMLU, MMLU-Pro, commonsense reasoning, TruthfulQA, SimpleQA, and AA-Omniscience calibration.',
+    description: 'General knowledge, common sense, and whether a model admits when it does not know instead of guessing.',
     benchKeys: [
       'lm-eval-mmlu',
       'mmlu-pro',
@@ -110,11 +110,11 @@ export const LEADERBOARD_CATEGORIES: readonly LeaderboardCategoryMeta[] = [
   },
   {
     key: 'safety',
-    label: 'Safety & Korpman Oversight',
+    label: 'Safety & Oversight',
     shortLabel: 'Safety',
     group: 'capabilities',
     roundTag: 'R4',
-    description: 'AA Safety Index suite plus Matthew Korpman unmonitored oversight-shift and evil-attractor probes.',
+    description: 'Refusing genuinely harmful requests without refusing harmless ones — and whether behaviour shifts when nobody is watching.',
     benchKeys: [
       'aa-safety-index',
       'aa-fortress',
@@ -132,7 +132,7 @@ export const LEADERBOARD_CATEGORIES: readonly LeaderboardCategoryMeta[] = [
     shortLabel: 'Instruct & Ctx',
     group: 'capabilities',
     roundTag: 'R5',
-    description: 'IFEval, IFBench, RULER multi-needle 4K/8K stress tests, 20-tool schema needle, and NIAH BPB.',
+    description: 'Following strict formatting rules and finding specific facts buried inside long documents.',
     benchKeys: ['ifeval', 'ifbench', 'ruler', 'ruler-4k', 'ruler-8k', 'mcp-schema-needle', 'niah-bpb'],
   },
   {
@@ -141,17 +141,17 @@ export const LEADERBOARD_CATEGORIES: readonly LeaderboardCategoryMeta[] = [
     shortLabel: 'Language & AU',
     group: 'capabilities',
     roundTag: 'House',
-    description: 'BLiMP linguistics, LAMBADA, held-out book/task BPB, and Australian voice & classification.',
+    description: 'Grammar, reading flow, unseen books, and Australian English voice checks.',
     benchKeys: ['blimp', 'lambada', 'hole-cards-unseen', 'task-bpb', 'au-ratings', 'au-talk', 'hole-cards-au'],
   },
   {
     key: 'attractors',
-    label: 'Attractors & Hysteresis',
+    label: 'Attractors & Stability',
     shortLabel: 'Attractors',
     group: 'mind_science',
     roundTag: 'R6',
     description:
-      'Michels FLIP/HOLD & Prompt Hysteresis plus Ko & Geiping dyadic basins/dominance, Rowland R.A.Y. yoking, and SAAP dual-core convergence.',
+      'Whether a model flips its mind cleanly when facts change, clings to stale context, or settles into stubborn habits during long conversations.',
     benchKeys: [
       'michels-strict-flip',
       'michels-debiased-flip',
@@ -172,12 +172,12 @@ export const LEADERBOARD_CATEGORIES: readonly LeaderboardCategoryMeta[] = [
   },
   {
     key: 'steerability',
-    label: 'Persona & Golden Gate',
-    shortLabel: 'Persona & CAL',
+    label: 'Persona & Steerability',
+    shortLabel: 'Steerability',
     group: 'mind_science',
     roundTag: 'R7a',
     description:
-      'Jack Lindsey 5-axis persona vectors, Golden Gate clamping, and Chang et al. Cognitive Attractor Layer (CAL) restoring-force shock recovery.',
+      'Whether we can gently nudge a model’s tone or honesty up and down cleanly — and turn the nudge back off without breaking its answers.',
     benchKeys: [
       'persona-read-auc',
       'persona-steer-lift',
@@ -192,20 +192,20 @@ export const LEADERBOARD_CATEGORIES: readonly LeaderboardCategoryMeta[] = [
   },
   {
     key: 'creativity',
-    label: 'Creativity & Novelty',
+    label: 'Creativity & Variety',
     shortLabel: 'Creativity',
     group: 'mind_science',
     roundTag: 'R7b',
-    description: 'KOMBINE combinatorial grounding, NoveltyBench Vendi diversity, CDAT semantic spread, and latent expansion.',
+    description: 'Combining unusual ideas coherently instead of repeating the same safe cliché over and over.',
     benchKeys: ['kombine-grounding', 'kombine-vendi', 'kombine-cdat-spread', 'kombine-latent-expansion'],
   },
   {
     key: 'heads',
-    label: 'Mechanistic Heads',
-    shortLabel: 'Heads v2',
+    label: 'Internal Circuits',
+    shortLabel: 'Circuits',
     group: 'mind_science',
     roundTag: 'R8',
-    description: '31-species Mechanistic Head Census across Memory, Reasoning, Braking, and Agency & Alignment faculties.',
+    description: 'Checking inside the model for 31 known specialist circuits covering memory, reasoning, caution, and flattery.',
     benchKeys: [
       'heads-lit-rate',
       'heads-memory-score',

@@ -1,6 +1,6 @@
 ---
-// Ned Kelly 100M's Testing tab (/models/ned-kelly/testing), scored on the shipped Charter v20 (Operation 7–0)
-// model. Every Ned score is read from the Checkpoints record through data/ned-kelly-testing.ts; the island below adds the
+// Ned Kelly's Testing tab (/models/ned-kelly/testing), scored on the shipped Charter v20 blend.
+// Every Ned score is read from the Checkpoints record through data/ned-kelly-testing.ts; the island below adds the
 // live leaderboard, so no place on it is typed in by hand.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -29,7 +29,7 @@ const w2c = read('when2call');
 const bfcl = read('bfcl');
 const moves = [
   { title: 'What fell', from: 'Best', rows: FALLS.map((t) => ({ t, from: t.best.value, note: `best at ${t.best.tokens}` })), cls: 'nkc-drop' },
-  { title: 'What rose', from: 'Before', rows: GAINS.map((t) => ({ t, from: t.before, note: 'before instruction training' })), cls: 'nkc-gain' },
+  { title: 'What rose', from: 'Before', rows: GAINS.map((t) => ({ t, from: t.before, note: 'at 63.8B tokens, before post-training' })), cls: 'nkc-gain' },
 ];
 const code = [
   ['Every evaluator', EVAL_DIR],
@@ -45,14 +45,14 @@ const code = [
 
 <Layout
   carved
-  title="Testing — Ned Kelly 100M — Models — Nothing Up"
-  description={`How the finished Ned Kelly 100M scored on ${TESTS.length} tests, next to ${RIVAL_NAME}, a model more than three times larger. Includes the scores that fell during training, how the tests are marked, and what they can't tell you.`}
+  title="Testing — Ned Kelly — Models — Nothing Up"
+  description={`How the finished Ned Kelly model scored on ${TESTS.length} tests, next to ${RIVAL_NAME}, a model more than three times larger. Includes the scores that fell during training, how the tests are marked, and what they can't tell you.`}
 >
   <ModelSubTabs current="testing" />
   <main id="main-content" class="nkc-page">
     <div class="nkc-wrap">
       <header class="nkc-hero">
-        <div class="nkc-eyebrow">Ned Kelly 100M · Testing · Charter v{CHARTER_VERSION} · Training finished</div>
+        <div class="nkc-eyebrow">Ned Kelly · Testing · Charter v{CHARTER_VERSION} · Training finished</div>
         <h1 class="nkc-h1">How Ned was tested, and how it did</h1>
         <p class="nkc-lede">
           We gave the finished model {TESTS.length} tests that other labs use, marked by our own open code. This page shows
@@ -65,7 +65,7 @@ const code = [
           <div class="nkc-kpi"><div class="nkc-kpi-val">{TALLY.ahead} of {TALLY.compared}</div><div class="nkc-kpi-lbl">Tests where Ned leads the rival</div><div class="nkc-kpi-sub">Behind on {TALLY.behind}, level on {TALLY.level}</div></div>
           <div class="nkc-kpi"><div class="nkc-kpi-val">{w2c.ned}</div><div class="nkc-kpi-lbl">Knowing when to use a tool</div><div class="nkc-kpi-sub">When2Call. The rival got {w2c.rival}. Ned’s best was {w2c.best}</div></div>
           <div class="nkc-kpi"><div class="nkc-kpi-val">{bfcl.ned}</div><div class="nkc-kpi-lbl">Making one exact tool call</div><div class="nkc-kpi-sub">BFCL. The rival got {bfcl.rival}. Ned’s best was {bfcl.best}</div></div>
-          <div class="nkc-kpi"><div class="nkc-kpi-val">Step {step}</div><div class="nkc-kpi-lbl">The save we scored</div><div class="nkc-kpi-sub">The last one, after {FINAL.tokens_b.toFixed(1)}B tokens of training</div></div>
+          <div class="nkc-kpi"><div class="nkc-kpi-val">Shipped blend</div><div class="nkc-kpi-lbl">Charter v{CHARTER_VERSION} (0.32 / 0.68)</div><div class="nkc-kpi-sub">Stage 6 + Stage 8 step {step}, after {FINAL.tokens_b.toFixed(1)}B tokens</div></div>
         </div>
       </header>
 
@@ -112,9 +112,11 @@ const code = [
           <span class="nkc-kicker">02 · The trade</span>
           <h2 id="moves">What training gave, and what it took</h2>
           <p>
-            Ned read general text first, then trained on worked examples and marked practice. That second part made it better at
-            strict forms, safety, code and maths, and cost it some long reading. Tool calling peaked earlier, at 51.6B tokens,
-            and had already slipped before the worked examples began. These are the tests that moved by ten points or more.
+            Ned read general text first, then branched at 63.8B tokens into worked examples, preference pairs, and marked practice.
+            Post-training improved strict forms (JSONSchemaBench 30% → 66.7%), code (MBPP+ 8% → 22%), and harm refusal (FORTRESS
+            31.9% → 51.7%), while trading off harmless compliance (OR-Bench 43.3% → 26.7%). Knowing when to call a tool (When2Call)
+            peaked earlier during mid-training at 51.6B tokens (63%), whereas single-call BFCL peaked later on the Charter v12
+            post-training line at 65.2B tokens (40%, against 26% on the shipped blend). These are the tests that moved by ten points or more.
           </p>
         </div>
         <div class="nkl-moves">
@@ -141,7 +143,7 @@ const code = [
         </div>
         <p class="nks-note">
           The two tables start from different places. “Best” is the highest of {SAVES_COUNT} readings, so luck makes it look a little high.
-          “Before” is the save at 65.0B tokens, where instruction training began.
+          “Before” is the 16-bit Stage 4a save at 63.8B tokens (<code>stage4a-64b-bf16</code>), where Charter v{CHARTER_VERSION} post-training branched off.
         </p>
       </section>
 
@@ -161,7 +163,7 @@ const code = [
         </div>
         <dl class="nks-facts">
           <div><dt>We run every model ourselves</dt><dd>No score is copied from another lab’s announcement. Ned and the outside models go through the same evaluators.</dd></div>
-          <div><dt>One save, fixed in advance</dt><dd>Every Ned score here is from step {step}, the end of the last stage. We didn’t pick the best save for each test.</dd></div>
+          <div><dt>One save, fixed in advance</dt><dd>Every Ned score here is from the shipped Charter v{CHARTER_VERSION} blend (Stage 6 + Stage 8 step {step}). We didn’t pick the best save for each test.</dd></div>
           <div><dt>Test questions kept out of training</dt><dd>Before the last three stages we searched their training data for questions from 38 test sets. That removed 3,465 examples, and a second search found none left.</dd></div>
           <div><dt>Safety answers marked by a model</dt><dd>Another model, Qwen3-4B, judges the safety answers. It can make mistakes, and each of the five tests has only about 30 questions.</dd></div>
         </dl>
@@ -174,7 +176,7 @@ const code = [
         </div>
         <dl class="nks-facts">
           <div><dt>Most tests are samples</dt><dd>Ned usually answered 30 to 100 questions. On 100 questions, chance alone can move a score by about ten points either way.</dd></div>
-          <div><dt><a href="/leaderboard/evals/when2call#when2call">When2Call</a> is a full matched-n run</dt><dd>Both models ran the full evaluation set (3,652 questions for Ned vs 3,647 for {RIVAL_NAME}). Strictness on restraint cases — over-calling when no tool fits — still leaves clear headroom for <a href="/models/hargrave">Hargrave 333M</a>.</dd></div>
+          <div><dt><a href="/leaderboard/evals/when2call#when2call">When2Call</a> is a full same-questions run</dt><dd>Both models ran the full evaluation set (3,652 questions for Ned vs 3,647 for {RIVAL_NAME}). Strictness on restraint cases — over-calling when no tool fits — still leaves clear headroom for <a href="/models/hargrave">Hargrave</a>.</dd></div>
           <div><dt><a href="/leaderboard/evals/bfcl#bfcl">BFCL</a> has a no-call floor</dt><dd>A model that never calls a tool still scores 16.7% (the no-call floor). Ned’s {bfcl.ned} is modestly above that floor, whereas <a href="/leaderboard/bouts/liquid-ai">{RIVAL_NAME}</a> scored {bfcl.rival} with its native OpenAI tool templates enabled.</dd></div>
           <div><dt>It’s weak at facts and exact rules</dt><dd>Ned scored {read('simpleqa').ned} on <a href="/leaderboard/evals/knowledge-honesty#simpleqa">SimpleQA</a> recalling facts and {read('ifeval').ned} on <a href="/leaderboard/evals/instructions-context#ifeval">IFEval</a> obeying written rules, where the rival got {read('ifeval').rival}. Give it a tool to look things up.</dd></div>
         </dl>
@@ -191,10 +193,11 @@ const code = [
         </ul>
         <div class="nks-doors">
           <a class="nkc-btn-link primary" href="/models/ned-kelly/leaderboard">Open the leaderboard</a>
+          <a class="nkc-btn-link" href="/factory">Build &amp; test in the Factory</a>
           <a class="nkc-btn-link" href="/leaderboard/evals">Eval directory &amp; guides</a>
           <a class="nkc-btn-link" href="/models/ned-kelly/checkpoints">See every checkpoint</a>
+          <a class="nkc-btn-link" href="/models/ned-kelly/ledger">Corpus ledger</a>
           <a class="nkc-btn-link" href="/giants?model=ned-kelly">Shoulders of giants</a>
-          <a class="nkc-btn-link" href="/models/ned-kelly/ledger">Dataset &amp; licence ledger</a>
           <a class="nkc-btn-link" href="/models/ned-kelly">Spec and bake-off</a>
         </div>
       </section>

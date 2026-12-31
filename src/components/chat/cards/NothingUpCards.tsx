@@ -178,8 +178,8 @@ export function NothingUpSearchBody({ res, onAsk }: { res: Record<string, unknow
                     <button
                       type="button"
                       className="tc-chip tc-chip-cta"
-                      title={`Compare Ned Kelly 100M against ${name} on the leaderboard`}
-                      onClick={() => onAsk(`Compare Ned Kelly 100M against ${name} on the leaderboard`)}
+                      title={`Compare Ned Kelly against ${name} on the leaderboard`}
+                      onClick={() => onAsk(`Compare Ned Kelly against ${name} on the leaderboard`)}
                     >
                       Compare ⚔
                     </button>
@@ -268,7 +268,7 @@ export function NothingUpFlagshipBody({ res }: { res: Record<string, unknown> })
       ) : null}
       {data.note ? <p className="tc-summary">{String(data.note)}</p> : null}
       <div className="tc-spec-foot">
-        <a href={href} className="tc-link-ext">Open Ned Kelly 100M model card ↗</a>
+        <a href={href} className="tc-link-ext">Open Ned Kelly model card ↗</a>
       </div>
     </div>
   );

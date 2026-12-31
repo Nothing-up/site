@@ -943,7 +943,7 @@ export async function askFlagship(bundle: FlagshipBundle, opts: FlagshipAskOptio
       pids = tok.encode(prompt);
     }
     if (pids.length >= ctx - 8) {
-      throw new Error(`this conversation is longer than Ned Kelly 100M’s ${ctx.toLocaleString()}-token context`);
+      throw new Error(`this conversation is longer than Ned Kelly’s ${ctx.toLocaleString()}-token context`);
     }
     lastPrompt = prompt;
     promptTokens = pids.length;

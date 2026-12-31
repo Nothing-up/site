@@ -212,7 +212,7 @@ function BoutChronicleInner({
             <div className="bc-corner-bill ned">
               <div className="bc-corner-name">{NED_CORNER.name}</div>
               <div className="bc-corner-sub">
-                {NED_CORNER.params} · {NED_CORNER.budget} · 65.2B Tokens
+                {NED_CORNER.params} · {NED_CORNER.budget} · 65.1B Tokens
               </div>
             </div>
             <div className="bc-vs" aria-hidden="true">
@@ -252,8 +252,8 @@ function BoutChronicleInner({
             onClick={() => {
               const url = `https://nothingup.org/leaderboard/bouts/${bout.slug}`;
               const lines = [
-                `Harbour Bout #${bout.boutNumber}: Ned Kelly 100M (${stats.scorecard} ${stats.result}) vs ${bout.opponentName}`,
-                `64.8 MB offline WebGPU Q4 · $131.68 direct RTX 5090 ($229.84 all-in)`,
+                `Harbour Bout #${bout.boutNumber}: Ned Kelly (${stats.scorecard} ${stats.result}) vs ${bout.opponentName}`,
+                `64.8 MB offline browser download · $131.68 direct RTX 5090 ($229.84 all-in)`,
                 ...allScorecardRows
                   .filter((r) => r.isQueensberry)
                   .map((p) => `- ${p.benchmark}: Ned ${p.ned} vs ${p.opp} (${p.delta})`),
@@ -271,7 +271,7 @@ function BoutChronicleInner({
           <a
             className="bc-share-btn"
             href={`https://x.com/intent/tweet?text=${encodeURIComponent(
-              `Ned Kelly 100M (64.8 MB offline WebGPU, $132 RTX 5090) vs ${bout.opponentName}: ${stats.scorecard} Queensberry MCP ${stats.result}. Every receipt public:`,
+              `Ned Kelly (64.8 MB offline, $132 RTX 5090) vs ${bout.opponentName}: ${stats.scorecard} tool-use ${stats.result}. Every receipt public:`,
             )}&url=${encodeURIComponent(`https://nothingup.org/leaderboard/bouts/${bout.slug}`)}`}
             target="_blank"
             rel="noopener noreferrer"
@@ -282,7 +282,7 @@ function BoutChronicleInner({
           <a
             className="bc-share-btn"
             href={`https://bsky.app/intent/compose?text=${encodeURIComponent(
-              `Ned Kelly 100M (64.8 MB offline WebGPU, $132 RTX 5090) vs ${bout.opponentName}: ${stats.scorecard} Queensberry MCP ${stats.result}. Full receipts: https://nothingup.org/leaderboard/bouts/${bout.slug}`,
+              `Ned Kelly (64.8 MB offline, $132 RTX 5090) vs ${bout.opponentName}: ${stats.scorecard} tool-use ${stats.result}. Full receipts: https://nothingup.org/leaderboard/bouts/${bout.slug}`,
             )}`}
             target="_blank"
             rel="noopener noreferrer"
@@ -394,7 +394,7 @@ function BoutChronicleInner({
               </div>
               <div className="bc-odds-pair">
                 <div className="ned-side">
-                  <span>Ned Kelly 100M</span>
+                  <span>Ned Kelly</span>
                   {f.nedEdge}
                 </div>
                 <div className="opp-side">
@@ -536,7 +536,7 @@ function BoutChronicleInner({
             </tr>
             <tr>
               <td className="ned">{NED_CORNER.stance}</td>
-              <td className="mid">Hull / Architecture</td>
+              <td className="mid">Architecture</td>
               <td className="opp">{chronicle.oppDossier.archetype}</td>
             </tr>
             <tr>
@@ -579,7 +579,7 @@ function BoutChronicleInner({
 
         {isNonDefaultVariant ? (
           <div className="bc-variant-notice" role="status">
-            <strong>Alternate Variant Selected:</strong> The live scorecard, round calls, and CompuBox bars below
+            <strong>Alternate Variant Selected:</strong> The live scorecard, round calls, and comparison bars below
             reflect <strong>{activeOppLabel}</strong> ({stats.result}, {stats.scorecard}), while the editorial
             narrative covers the marquee matchup.
           </div>
@@ -619,7 +619,7 @@ function BoutChronicleInner({
                   ))}
                 </div>
 
-                <div className="bc-round-compubox" aria-label={`Round ${r.roundNumber} CompuBox scorecard`}>
+                <div className="bc-round-compubox" aria-label={`Round ${r.roundNumber} round-by-round scorecard`}>
                   {punch ? (
                     <div className="hb-punch">
                       <div className="hb-punch-top">
@@ -640,7 +640,7 @@ function BoutChronicleInner({
                         <span className={`hb-punch-delta ${punch.verdict}`}>{punch.delta}</span>
                       </div>
                       <div className="hb-bar-row">
-                        <span>NED 100M</span>
+                        <span>NED KELLY</span>
                         <div className="hb-bar-track">
                           <div className="hb-bar-fill ned" style={{ width: `${punch.nedPct}%` }} />
                         </div>
@@ -660,7 +660,7 @@ function BoutChronicleInner({
                         <strong>Pending Measurement:</strong> No verified reading logged yet for{' '}
                         {activeOppLabel} on {r.benchKey}.
                       </span>
-                      <span>Ned Kelly 100M finished score stands verified on the ledger.</span>
+                      <span>Ned Kelly’s finished score stands verified on the ledger.</span>
                     </div>
                   )}
                 </div>
@@ -751,7 +751,7 @@ function BoutChronicleInner({
                   <th>Benchmark</th>
                   <th>Division</th>
                   <th>Sample (n)</th>
-                  <th>Ned Kelly 100M</th>
+                  <th>Ned Kelly</th>
                   <th>{activeOppLabel}</th>
                   <th>Margin / Call</th>
                 </tr>
@@ -810,8 +810,8 @@ function BoutChronicleInner({
 
         <div className="hb-cta-bar">
           <div>
-            <strong>Inspect the raw receipts.</strong> Every Ned Kelly 100M checkpoint, evaluator script, and live
-            leaderboard score is open for independent audit.
+            <strong>Inspect the receipts — or build your own.</strong> Every Ned Kelly checkpoint, evaluator script,
+            and live score is open, and the Factory that trained it is free under Apache-2.0.
           </div>
           <div className="hb-stage-actions">
             <a
@@ -824,6 +824,9 @@ function BoutChronicleInner({
               }}
             >
               Try Ned Kelly Live →
+            </a>
+            <a className="hb-btn" href="/factory">
+              Open the Factory
             </a>
             <a className="hb-btn" href="/models/ned-kelly/testing">
               All 42 Receipts

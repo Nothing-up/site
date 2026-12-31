@@ -51,9 +51,9 @@ test('1 / 2 / 3 shortcuts switch roles outside inputs and yield inside inputs', 
   expect(screen.getByRole('heading', { name: 'The Compute Market' })).toBeTruthy();
   expect(screen.getByRole('heading', { name: 'Compute Partner Portal' })).toBeTruthy();
   expect(screen.getByTestId('compute-integration-bar')).toBeTruthy();
-  expect(screen.getByText(/Slurm Mode B · Outbound Bridge/i)).toBeTruthy();
-  expect(screen.getByText(/Slurm Mode A · Coordinator Push/i)).toBeTruthy();
-  expect(screen.getByText(/Static SSH GPU Pool/i)).toBeTruthy();
+  expect(screen.getByText(/Outbound Bridge/i)).toBeTruthy();
+  expect(screen.getByText(/Coordinator Push/i)).toBeTruthy();
+  expect(screen.getByText(/Standalone GPU Pool/i)).toBeTruthy();
 });
 
 test('supports arrow-key tab navigation and ?role= deep link precedence', () => {

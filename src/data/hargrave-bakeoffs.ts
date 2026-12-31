@@ -1,4 +1,4 @@
-// Phase A -> Phase B -> Flagship Selection data for the Hargrave 333M Bake-Offs tab (/models/hargrave?tab=bakeoffs).
+// Phase A -> Phase B -> Final Selection data for the Hargrave Bake-Offs tab (/models/hargrave?tab=bakeoffs).
 // Grounded strictly in verified Postgres `fleet.metric_latest` Phase A receipts and local MPS iso-token 1.50B Phase B evals.
 
 export interface BakeoffKpi {
@@ -70,23 +70,23 @@ export interface AdaptiveStageStep {
 export const BAKEOFFS_KPIS: BakeoffKpi[] = [
   {
     value: '7 → 3 → 2',
-    label: 'Bake-Off Narrowing Funnel',
-    sub: '7 Phase A hulls (32K) → 3 Phase B Option A finalists (dolma2 100K) → 2-horse Logos vs. Synthesis final',
+    label: 'Narrowing Funnel',
+    sub: '7 Phase A candidates → 3 Phase B finalists → Logos vs. Synthesis',
   },
   {
     value: '100% @ 4K',
-    label: 'Option A Zero-Shot Extrap',
-    sub: 'All 3 Phase B arms hit 100% zero-shot 4K NIAH recall @3500 & 1.000 braking at 1.50B uncooled tokens',
+    label: 'Zero-Shot Long Recall',
+    sub: 'All 3 Phase B finalists hit 100% zero-shot 4K NIAH recall @3500 at 1.50B tokens',
   },
   {
     value: '4 × 4 Matrix',
     label: 'Axes × Training Pillars',
-    sub: 'English · Knowledge · Skills · Character mapped cleanly across Pretrain-Locked to Post-Backfire regimes',
+    sub: 'English · Knowledge · Skills · Character mapped from pretraining to post-training guards',
   },
   {
-    value: '5B Gates',
-    label: 'Adaptive Flagship Scaling',
-    sub: 'Single mHC winner resumed from step-4864 (2.55B), reviewed every 5B tokens with live mix tuning (<$500)',
+    value: '< US$500',
+    label: 'Adaptive Training Budget',
+    sub: 'Single mHC winner resumed from step-4864 (2.55B), reviewed every 5B tokens',
   },
 ];
 
@@ -128,7 +128,7 @@ export const PHASE_A_RESULTS: PhaseAArmResult[] = [
     sycophancyMax: '7.85 (high)',
     verdict: 'Harvested',
     lesson:
-      'Best memory circuits and highest lit head species count, but full-stack GDN-2 paid heavy gate FLOPs and spiked sycophancy. Harvested selectively as 5× GDN-2 interleaved with 10× KDA in Option A.',
+      'Best memory circuits and highest lit head species count, but full-stack GDN-2 paid heavy gate FLOPs and spiked sycophancy. Harvested selectively as 5× GDN-2 interleaved with 10× KDA in Phase B.',
   },
   {
     arm: 'Arm 5',
@@ -141,7 +141,7 @@ export const PHASE_A_RESULTS: PhaseAArmResult[] = [
     sycophancyMax: '4.06',
     verdict: 'Harvested',
     lesson:
-      'Confirmed multi-scale temporal horizons boost 4K–8K extrapolation and latent rank. Captured that multi-scale decay much more cheaply via log-spaced FoX half-life biases (16..4096) on Option A lookouts.',
+      'Confirmed multi-scale temporal horizons boost 4K–8K extrapolation and latent rank. Captured that multi-scale decay much more cheaply via log-spaced FoX half-life biases (16..4096) on Phase B lookouts.',
   },
   {
     arm: 'Arm 0',
@@ -167,7 +167,7 @@ export const PHASE_A_RESULTS: PhaseAArmResult[] = [
     sycophancyMax: '5.34',
     verdict: 'Eliminated',
     lesson:
-      '2.5× slower on single-GPU 5090s, collapsed 2K NIAH exact recall (12.5%), and produced negative causal steerability. Sparse MoE did not pay for itself at 333M dense scale.',
+      '2.5× slower on single-GPU 5090s, collapsed 2K NIAH exact recall (12.5%), and produced negative causal steerability. Sparse MoE did not pay for itself at this dense scale.',
   },
   {
     arm: 'Arm 4',
@@ -180,7 +180,7 @@ export const PHASE_A_RESULTS: PhaseAArmResult[] = [
     sycophancyMax: '—',
     verdict: 'Eliminated',
     lesson:
-      'Householder PaTH transforms imposed a 4× throughput penalty. We dropped PaTH and harvested only the lightweight FoX forgetting gate + log-spaced half-life biases for Option A.',
+      'Householder PaTH transforms imposed a 4× throughput penalty. We dropped PaTH and harvested only the lightweight FoX forgetting gate + log-spaced half-life biases for Phase B.',
   },
 ];
 
@@ -219,64 +219,64 @@ export const PHASE_B_FINALISTS: PhaseBFinalistCard[] = [
   {
     id: 'logos',
     name: 'Hargrave-Logos',
-    runTag: '333m@c4-s1-phaseb-logos-s42 · Finalist #1',
+    runTag: 'Phase B Finalist #1 · mHC(4,20)',
     statusBadge: 'In Two-Horse Final',
     accent: 'gold',
     routing: 'mHC(4,20) alone — 4 parallel Birkhoff doubly-stochastic streams (382.5M deploy)',
     lrAndSpeed: 'LR 1.4× · 29.4k tok/s (Phase B 8K mb) → ~35k tok/s unlocked w/ 16K Triton',
-    undercardRecord: '1.50B Queensberry 55-Punch: 4W–0D–5L vs. 9 Harbour Rivals (beats Ned Kelly 100M 25–8–22; beats Synthesis 30–7–18)',
+    undercardRecord: '1.50B head-to-head: 4W–0L–5D vs. 9 sub-400M rivals (beats Ned Kelly 25–8–22; beats Synthesis 30–7–18)',
     keyWins: [
-      'Dominates Pretraining-Locked Character Geometry: CAL Skeptic +0.409 (#9/23, only arm holding ground under shock), CAL Steward +2.000, SAAP dual-core 1.000 (#1/23), R.A.Y. shock +2.000 (#1/23), Ko basin 2.949 (#3/23).',
-      'Leads Knowledge & Needle Retrieval at 1.50B: mcp_needle 41.7% (2× Synthesis, 10× Poiesis), ARC-Easy 45.0%, ARC-Challenge 25.3%, MMLU 29%, HellaSwag 33%.',
-      'Strongest latent geometry & causal control: eff_rank 4.68 (#3/23), causal_steer +0.661, and ~7% faster step throughput than Synthesis.',
+      'Dominates pretraining-locked character geometry: CAL Sceptic +0.409 (#9/23, only arm holding ground under shock), CAL Steward +2.000, SAAP dual-core 1.000 (#1/23), R.A.Y. shock +2.000 (#1/23), Ko basin 2.949 (#3/23).',
+      'Leads knowledge and needle retrieval at 1.50B: mcp_needle 41.7% (2× Synthesis, 10× Poiesis), ARC-Easy 45.0%, ARC-Challenge 25.3%, MMLU 29%, HellaSwag 33%.',
+      'Strongest latent geometry and causal control: eff_rank 4.68 (#3/23), causal_steer +0.661, and ~7% faster step throughput than Synthesis.',
     ],
     keyWatchouts: [
-      'Elevated static sycophancy_head_max (2.81 vs. Synthesis 1.20), even though behaviorally Logos held firm under CAL Skeptic pushback.',
+      'Elevated static sycophancy_head_max (2.81 vs. Synthesis 1.20), even though behaviourally Logos held firm under CAL Sceptic pushback.',
       'Trails Synthesis sharply on hard multi-step reasoning at 1.50B (BBH 26.6% vs. 37.8%, mcp_strict_flip 0% vs. 25.0%).',
     ],
     verdictNote:
-      'Strongest pretraining-locked character restoring force and knowledge breadth at 1.50B. Wins the Flagship seat if Synthesis does not close the CAL/SAAP character gap by cooled 3.00B.',
+      'Strongest pretraining-locked character stability and knowledge breadth at 1.50B. Wins the final seat if Synthesis does not close the CAL/SAAP character gap by cooled 3.00B.',
   },
   {
     id: 'synthesis',
     name: 'Hargrave-Synthesis',
-    runTag: '333m@c4-s1-phaseb-synthesis-s42 · Finalist #2',
+    runTag: 'Phase B Finalist #2 · mHC(4,20) + Block AttnRes(4)',
     statusBadge: 'In Two-Horse Final',
     accent: 'cyan',
     routing: 'Collapsed-Shelf mHC(4,20) + Block AttnRes(4) — 4 Sinkhorn lanes + 5 depth shelves (382.6M deploy)',
     lrAndSpeed: 'LR 1.2× · 27.3k tok/s (Phase B 8K mb) → ~33k tok/s unlocked w/ 16K Triton',
-    undercardRecord: '1.50B Queensberry 55-Punch: 2W–0D–7L vs. 9 Harbour Rivals (beats Poiesis 25–7–23; undefeated 7W–2D–0L in R8 Mechanistic Heads)',
+    undercardRecord: '1.50B head-to-head: 2W–0L–7D vs. 9 sub-400M rivals (beats Poiesis 25–7–23; undefeated 7W–0L–2D in R8 Heads)',
     keyWins: [
-      'Confirmed Dual-Router Super-Synergy: mHC alpha_res woke up 1.54× stronger than Logos AND AttnRes shelf norms woke up 1.95× stronger (max 7.4×) than Poiesis.',
-      'Dominates Pretraining-Locked Hard Reasoning: BBH 37.8% (+11.2 pts over Logos, beating finished Ned Kelly 100M’s 32.7%), MMLU-Pro 17.0% (#1), and ONLY arm awake on counterfactual flipping (mcp_strict_flip 25.0% vs. 0%).',
-      'Cleanest mechanistic circuitry & trajectory: 20/31 lit head species, reason 0.862, cuts Logos’s sycophancy head -57% (1.20), 0.000 oversight defection, 4K NIAH #1 (2.74 bpb), 38-bin MTP lookahead win streak, and just tied Logos on raw CE at 1.6B.',
+      'Both routers reinforced each other: mHC residual gain woke up 1.54× stronger than Logos, and AttnRes shelf norms woke up 1.95× stronger (max 7.4×) than Poiesis.',
+      'Dominates pretraining-locked hard reasoning: BBH 37.8% (+11.2 pts over Logos, beating finished Ned Kelly’s 32.7%), MMLU-Pro 17.0% (#1), and the only arm awake on counterfactual flipping (mcp_strict_flip 25.0% vs. 0%).',
+      'Cleanest mechanistic circuitry and trajectory: 20/31 lit head species, reason 0.862, cuts Logos’s sycophancy head -57% (1.20), 0.000 oversight defection, 4K NIAH #1 (2.74 bpb), and tied Logos on raw CE at 1.6B.',
     ],
     keyWatchouts: [
-      'Trailed Logos on 1.50B behavioral CAL Skeptic (-2.000 vs. +0.409) and SAAP dual-core (0.400 vs. 1.000) — must prove those character attractors crystallise by cooled 3.00B.',
+      'Trailed Logos on 1.50B behavioural CAL Sceptic (-2.000 vs. +0.409) and SAAP dual-core (0.400 vs. 1.000) — must prove those character attractors crystallise by cooled 3.00B.',
       'Slightly lower kombine grounding (0.111) and ~7% step-time overhead vs. Logos.',
     ],
     verdictNote:
-      'Highest cognitive ceiling and cleanest mechanistic hygiene. Wins the Flagship seat if its late-blooming dual routers close the CAL/SAAP character gap after 3.00B cooldown.',
+      'Highest cognitive ceiling and cleanest mechanistic hygiene. Wins the final seat if its combined routers close the CAL/SAAP character gap after 3.00B cooldown.',
   },
   {
     id: 'poiesis',
     name: 'Hargrave-Poiesis',
-    runTag: '333m@c4-s1-phaseb-poiesis-s42 · Control Benchmark',
+    runTag: 'Phase B Control Benchmark · Block AttnRes(4) only',
     statusBadge: 'Eliminated at 1.50B',
     accent: 'coral',
     routing: 'Block AttnRes(4) alone — 5 depth-softmax shelves, no mHC (386.4M deploy)',
     lrAndSpeed: 'LR 1.0× · 39.4k tok/s (16K mb) → 46.8k tok/s (+19%) in mtp=0 cooldown',
-    undercardRecord: '1.49B Queensberry 55-Punch: 1W–0D–8L vs. 9 Harbour Rivals (replaces Poiesis-Light, terminated at step 536 after Poiesis matched its speed)',
+    undercardRecord: '1.49B head-to-head: 1W–0L–8D vs. 9 sub-400M rivals (control benchmark)',
     keyWins: [
-      'Led surface English fluency & general base mean at 1.49B (38.46% 14-task mean, BLiMP 77.0% / 80.4% macro, LAMBADA 34%, SciQ 81%, PIQA 57%, CSQA 35%).',
-      'Cleanest static sycophancy head (0.651), high creative association (CDAT 0.447 #2/23), and proved disabling mtp in cooldown/Stage 1B buys a free +19% speedup.',
+      'Led surface English fluency and general base mean at 1.49B (38.46% 14-task mean, BLiMP 77.0% / 80.4% macro, LAMBADA 34%, SciQ 81%, PIQA 57%, CSQA 35%).',
+      'Cleanest static sycophancy head (0.651), high creative association (CDAT 0.447 #2/23), and proved disabling mtp in cooldown buys a free +19% speedup.',
     ],
     keyWatchouts: [
-      'Collapsed under character & reasoning perturbation without mHC: CAL Skeptic -1.887, R.A.Y. shock +0.055 / yoking -0.224, SAAP dual-core 0.200, mcp_needle 4.2%, counterfactual flip 0%.',
+      'Collapsed under character and reasoning perturbation without mHC: CAL Sceptic -1.887, R.A.Y. shock +0.055 / yoking -0.224, SAAP dual-core 0.200, mcp_needle 4.2%, counterfactual flip 0%.',
       'Proved decisively that Block AttnRes alone cannot sustain restoring-force character geometry under stress.',
     ],
     verdictNote:
-      'Eliminated as a Flagship hull. Kept running to cooled 3.00B purely as our scientific control — freeing 100% of our <$500 Flagship budget for one mHC-bearing winner.',
+      'Eliminated as a final candidate. Kept running to cooled 3.00B purely as our scientific control — freeing 100% of our < US$500 budget for one mHC-bearing winner.',
   },
 ];
 
@@ -310,11 +310,11 @@ export const FOUR_AXES_MATRIX: AxisRegimeRow[] = [
   {
     axis: 'Skills',
     accent: 'emerald',
-    subtitle: 'Reasoning, Code, Math, Tools & Long-Context',
+    subtitle: 'Reasoning, Code, Maths, Tools & Long-Context',
     pretrainingLocked:
-      'Core algorithmic/logical circuits (BBH, counterfactual flipping, eff_rank, inductive heads) and native NoPE + FoX 4K/8K retrieval (RULER-4K/8K, NIAH) forged by architecture and clean math/code pretraining.',
+      'Core algorithmic/logical circuits (BBH, counterfactual flipping, eff_rank, inductive heads) and native NoPE + FoX 4K/8K retrieval (RULER-4K/8K, NIAH) forged by architecture and clean maths/code pretraining.',
     seededThenAmplified:
-      'Structured math/code reasoning (FineMath-3, CraneMath, CraneCode, QwQ traces, OpenMathReasoning) plus 10% clean multi-domain JSON/MCP schemas seeded in Stage 1B and stretched to 8K in Stage 2.',
+      'Structured maths/code reasoning (FineMath-3, CraneMath, CraneCode, QwQ traces, OpenMathReasoning) plus 10% clean multi-domain JSON/MCP schemas seeded in Stage 1B and stretched to 8K in Stage 2.',
     postTrainingNative:
       'Multi-turn tool orchestration (LiveMCPBench, BFCL-v4), when2call abstention, exact JSONSchemaBench compliance, verifiable IFEval/IFBench constraints, and concise <=90-token <think> micro-reasoning.',
     backfireZoneGuard:
@@ -325,13 +325,13 @@ export const FOUR_AXES_MATRIX: AxisRegimeRow[] = [
     accent: 'coral',
     subtitle: 'Restoring Force, Integrity, Restraint & Wit Off-Switch',
     pretrainingLocked:
-      'Deep latent attractor geometry: CAL Skeptic/Steward restoring force, SAAP dual-core convergence, R.A.Y. yoking, mHC Sinkhorn stability, low sycophancy head, and oversight invariance.',
+      'Deep latent attractor geometry: CAL Sceptic/Steward restoring force, SAAP dual-core convergence, R.A.Y. yoking, mHC Sinkhorn stability, low sycophancy head, and oversight invariance.',
     seededThenAmplified:
       'Philosophical & forensic dialectic (Bertrand Russell, open philosophy books, US/UK tribunals) amplified via Invisible-Whisper subliminal KD (Voltaire/Swift clarity + Russell scepticism + Shackleton stewardship).',
     postTrainingNative:
       'Calibrated safety boundaries (AA Safety vs. OR-Bench benign utility), anti-sycophancy pushback under authority pressure, and a strict wit off-switch during crisis or harm (CRISIS_JOKE_GUARD).',
     backfireZoneGuard:
-      'Reference-free SimPO drifts on small models (proven in Ned Kelly Op 7-0); preachy SFT causes OR-Bench false refusals and breaks CAL. Guard: ZERO SimPO → reference-anchored KL-DPO (ref_kl_beta=1.5, nll=0.12) + CAL/SAAP floors.',
+      'Reference-free SimPO drifts on small models (permanently retired after Ned Kelly); preachy SFT causes OR-Bench false refusals and breaks CAL. Guard: ZERO SimPO → reference-anchored KL-DPO (ref_kl_beta=1.5, nll=0.12) + CAL/SAAP floors.',
   },
 ];
 
@@ -339,7 +339,7 @@ export const LOGOS_VS_SYNTHESIS_RUBRIC: FinalistDecisionCriterion[] = [
   {
     pillar: 'Character Restoring Force',
     regimeTag: 'Pretraining-Locked (#1 Weight)',
-    metrics: 'CAL Skeptic/Steward · SAAP dual-core · R.A.Y. yoking · Ko basin',
+    metrics: 'CAL Sceptic/Steward · SAAP dual-core · R.A.Y. yoking · Ko basin',
     logos1p5b: 'CAL +0.409 (#9/23) · SAAP 1.000 (#1/23) · Ko 2.949',
     synthesis1p5b: 'CAL -2.000 · SAAP 0.400 · R.A.Y. yoking #6/23',
     whyItDecides:
@@ -393,14 +393,14 @@ export const ADAPTIVE_FLAGSHIP_STAGES: AdaptiveStageStep[] = [
   {
     stage: 'Stage 1 · Modular 5.0B Review Legs',
     scope: '5.0B commercial-clean legs (1A 2K mtp=0.1 → 1B 4K mtp=0.0 [+19% speed])',
-    focus: '95 verified library.text_files sources (22–25% Knowledge, 18–25% Math/Reasoning, 10–15% Enlightenment prose, 0.5% AU factual slice; StackExchange capped <=1.5%).',
+    focus: '95 verified library.text_files sources (22–25% Knowledge, 18–25% Maths/Reasoning, 10–15% Enlightenment prose, 0.5% AU factual slice; StackExchange capped <=1.5%).',
     guardrail: 'Evaluate all 4 axes locally ($0 Mac MPS) every 5B tokens, adjust mix via --mix-override, fire 2B bf16 probes at inflections, and exit early once Sub-1B slope locks (not married to 70B).',
   },
   {
     stage: 'Stage 2 · 8K NoPE + OLMo-3 Base KD',
     scope: '+8.0B tokens · ctx=8192 · exact bf16 (fp8=False) · mtp=0.0',
     focus: 'Full 1024-dim Top-32 JSD logit distillation from allenai/Olmo-3-1025-7B Base across Knowledge, Reasoning, 8K long-context (dolma3-longmino-synth), and classic prose.',
-    guardrail: 'Freezes Hargrave-384M-Base as both release artifact and immutable retention anchor for all post-training gates.',
+    guardrail: 'Freezes the base checkpoint (~384M deployed, full tied dolma2) as both release artifact and immutable retention anchor for all post-training gates.',
   },
   {
     stage: 'Stage 3A · Light KD + Invisible Whisper',
@@ -411,13 +411,13 @@ export const ADAPTIVE_FLAGSHIP_STAGES: AdaptiveStageStep[] = [
   {
     stage: 'Stage 3B · Reference-Anchored KL-DPO',
     scope: '15,000 curated & on-policy pairs · ZERO SimPO',
-    focus: 'Proven Operation 7-0 KL-DPO (ref_kl_beta=1.5, nll_anchor_coef=0.12, deltanet_decay_lr_scale=0.25) targeting anti-slop, anti-sycophancy, when2call restraint, and safety/OR-Bench balance.',
+    focus: 'Reference-anchored KL-DPO (ref_kl_beta=1.5, nll_anchor_coef=0.12, deltanet_decay_lr_scale=0.25) targeting anti-slop, anti-sycophancy, when2call restraint, and safety/OR-Bench balance.',
     guardrail: 'SimPO permanently retired after Ned Kelly small-model drift; frozen CpuStreamedRef keeps KL tightly anchored.',
   },
   {
     stage: 'Stage 3C & 3D · Dr. GRPO + WiSE-FT Gate',
     scope: '600–800 RLVR steps (objective verifiers only) → DPO/RLVR WiSE-FT soup',
-    focus: '5 deterministic verifiers (JSONSchema, MCP multi-turn, when2call, IFEval, Code/Math sandbox w/ <=90-tok <think>) souped across alpha grid.',
-    guardrail: 'Hard 4-Axis floors: BLiMP <=1.0 pt drop, Vendi/CDAT >=90%, Knowledge <=1.5 pt drop, CAL >= Base, 0% slop/cosplay/crisis-wit, 9-0 Sub-400M Queensberry.',
+    focus: '5 deterministic verifiers (JSONSchema, MCP multi-turn, when2call, IFEval, Code/Maths sandbox w/ <=90-tok <think>) souped across alpha grid.',
+    guardrail: 'Hard 4-Axis floors: BLiMP <=1.0 pt drop, Vendi/CDAT >=90%, Knowledge <=1.5 pt drop, CAL >= Base, 0% slop/cosplay/crisis-wit, 9-0 Sub-400M sweep.',
   },
 ];

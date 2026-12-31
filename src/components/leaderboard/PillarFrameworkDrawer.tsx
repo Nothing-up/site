@@ -51,10 +51,10 @@ export default function PillarFrameworkDrawer({
           <thead>
             <tr>
               <th>Pillar</th>
-              <th>Must Come From Pretraining (Judge Base Here)</th>
-              <th>Seeded in Pretraining, Amplified in Post-Training</th>
-              <th>Leave Mostly for Post-Training (Ignore on Base)</th>
-              <th className="is-danger">Post-Training Backfire Zone (Danger!)</th>
+              <th>Built During Initial Training</th>
+              <th>Seeded Early, Sharpened Later</th>
+              <th>Polished After Training</th>
+              <th className="is-danger">Where Post-Training Can Backfire</th>
             </tr>
           </thead>
           <tbody>

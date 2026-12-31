@@ -25,11 +25,11 @@ type BoutFilter = 'all' | 'shutouts' | 'decisions';
 type BoutView = 'grid' | 'ledger';
 
 const ROUND_PIPS: readonly { benchKey: string; short: string; label: string }[] = [
-  { benchKey: 'when2call', short: 'W2C', label: 'When2Call' },
-  { benchKey: 'bfcl', short: 'BFCL', label: 'BFCL Single-Turn' },
-  { benchKey: 'bfcl-v4', short: 'v4', label: 'BFCL v4' },
-  { benchKey: 'livemcpbench', short: 'MCP', label: 'LiveMCPBench' },
-  { benchKey: 'jsonschemabench', short: 'JSON', label: 'JSONSchemaBench' },
+  { benchKey: 'when2call', short: 'Restraint', label: 'When2Call — knows when not to call a tool' },
+  { benchKey: 'bfcl', short: '1-Turn', label: 'BFCL Single-Turn — one exact tool call' },
+  { benchKey: 'bfcl-v4', short: 'Multi', label: 'BFCL v4 — multi-turn tool calls' },
+  { benchKey: 'livemcpbench', short: 'MCP', label: 'LiveMCPBench — real server specs (replayed offline)' },
+  { benchKey: 'jsonschemabench', short: 'JSON', label: 'JSONSchemaBench — strict structured output' },
 ];
 
 function isShutout(st: LiveBoutStats, bout: HarbourBout): boolean {
@@ -125,26 +125,27 @@ function HarbourBoutsInner({
   const summaryLine = summaryParts.join(' · ');
 
   return (
-    <section className="hb-section" id="harbour-bouts" aria-label="Ned Kelly 100M Fight Card — Queensberry Rules MCP Record">
+    <section className="hb-section" id="harbour-bouts" aria-label="Ned Kelly Fight Card — Queensberry Rules Tool-Calling Record">
       {/* Fighter Profile & Vitals Banner */}
       <header className="bay hb-profile">
         <div className="hb-profile-top">
           <div>
             <div className="hb-kicker">Queensberry Rules · {NED_CORNER.checkpoint}</div>
-            <h2 className="hb-title">{NED_CORNER.name} vs. The Sub-400M Division</h2>
+            <h2 className="hb-title">{NED_CORNER.name} vs. Models Under 400M Parameters</h2>
             <p className="hb-sub">
-              Official bouts are decided strictly under <strong>Queensberry Rules</strong> — head-to-head across the 5
-              MCP tool-calling checks (<a className="fleetlb-eval-link" href={evalHrefForBenchmark('when2call')}>When2Call</a>,{' '}
-              <a className="fleetlb-eval-link" href={evalHrefForBenchmark('bfcl')}>BFCL ST</a>,{' '}
+              Each bout puts <strong>Ned Kelly</strong> head-to-head against one published model checkpoint under the
+              same five tool-calling tests:{' '}
+              <a className="fleetlb-eval-link" href={evalHrefForBenchmark('when2call')}>When2Call</a>,{' '}
+              <a className="fleetlb-eval-link" href={evalHrefForBenchmark('bfcl')}>BFCL Single-Turn</a>,{' '}
               <a className="fleetlb-eval-link" href={evalHrefForBenchmark('bfcl-v4')}>BFCL v4</a>,{' '}
-              <a className="fleetlb-eval-link" href={evalHrefForBenchmark('livemcpbench')}>LiveMCPBench</a>,{' '}
-              <a className="fleetlb-eval-link" href={evalHrefForBenchmark('jsonschemabench')}>JSONSchemaBench</a>) against one real
-              opponent variant at a time. Select any bout below to read its full ringside chronicle, or browse the{' '}
-              <a className="fleetlb-eval-link" href="/leaderboard/evals">Eval Directory →</a> for methodology and code behind every test.
+              <a className="fleetlb-eval-link" href={evalHrefForBenchmark('livemcpbench')}>LiveMCPBench</a>, and{' '}
+              <a className="fleetlb-eval-link" href={evalHrefForBenchmark('jsonschemabench')}>JSONSchemaBench</a>.
+              Pick any bout for the full blow-by-blow account, or inspect every test in the{' '}
+              <a className="fleetlb-eval-link" href="/leaderboard/evals">Eval Directory →</a>.
             </p>
           </div>
-          <div className="hb-record-box" aria-label="Official Queensberry MCP marquee record">
-            <div className="hb-record-box-label">Queensberry MCP Record</div>
+          <div className="hb-record-box" aria-label="Official Queensberry tool-calling record">
+            <div className="hb-record-box-label">Head-to-Head Record</div>
             <div className="hb-record-box-digits">
               <span className="hb-rec-w">{careerRecord.w}W</span>
               <span className="hb-rec-sep">–</span>
@@ -154,8 +155,8 @@ function HarbourBoutsInner({
             </div>
             <div className="hb-record-box-sub">
               {careerRecord.liveCount > 0
-                ? `${careerRecord.liveCount} of ${careerRecord.total} scored live (MCP only)`
-                : 'Showing verified baseline · awaiting live board'}
+                ? `${careerRecord.liveCount} of ${careerRecord.total} scored live (tool-use rounds)`
+                : 'Verified baseline · awaiting live board'}
             </div>
           </div>
         </div>
@@ -177,7 +178,7 @@ function HarbourBoutsInner({
       {/* 9-Bout Showcase Toolbar */}
       <div className="hb-showcase-head">
         <div>
-          <div className="hb-kicker">Sub-400M Division · Matched-n Parity</div>
+          <div className="hb-kicker">Sub-400M Division · Same Questions, Same Rules</div>
           <h3 className="hb-showcase-title">The 9-Bout Fight Card</h3>
           <p className="hb-showcase-sub">{summaryLine}</p>
         </div>
@@ -225,7 +226,7 @@ function HarbourBoutsInner({
               aria-pressed={view === 'ledger'}
               onClick={() => setView('ledger')}
             >
-              BoxRec Ledger
+              Scorecard Table
             </button>
           </div>
         </div>
@@ -321,7 +322,7 @@ function HarbourBoutsInner({
           })}
         </div>
       ) : (
-        /* BoxRec Ledger View — each row opens the full ringside story */
+        /* Scorecard Table View — each row opens the full ringside story */
         <div className="hb-ledger-wrap">
           <div className="hb-ledger-head" aria-hidden="true">
             <span>Bout</span>

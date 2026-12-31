@@ -65,9 +65,7 @@ function Leaderboard({ band }: { band?: SizeBand }) {
   const presets = [...new Set<string>(((lb.data?.ships || []) as LeaderboardShipRow[]).map((r) => r.preset).filter((p): p is string => Boolean(p)))].sort((a, b) => order(a) - order(b));
   const nameOf = (p: string): string => (rungs.find((r) => r.preset === p) || { name: '' }).name;
 
-  // The three size bands are the Market Harbour's (bands.ts): small 300k–4B, medium 4B–32B, large
-  // above 32B. A row is placed by its parameter count, not by the payload's older 30B boundary, so the
-  // two pages cannot disagree.
+  // The size bands match bands.ts: edge (≤100M), mobile (100M–400M), on-premise (400M–1B), cloud (>1B).
   const table: LeaderboardTableRow[] = (lb.data?.table || []) as LeaderboardTableRow[];
   const allCands: LeaderboardCandidateRow[] = Object.values(lb.data?.candidates || {}).flat() as LeaderboardCandidateRow[];
   const rowBand = (r: { params?: number | null }): SizeBand => bandOf(sizeOf(r));
@@ -126,7 +124,7 @@ function Leaderboard({ band }: { band?: SizeBand }) {
       <ApiNote api={lb} what="the leaderboard" />
       {band ? (
         <>
-          <h1><a className={crumbCls('back')} href="/models/ned-kelly/leaderboard">← leaderboard</a> <span>{bandInfo?.name}</span> <span className="q">{bandInfo?.range}: {byStepsBand ? 'under 1B nothing chains two facts yet, so the board is ranked by AI2 ARC — Easy as the anchor and Challenge beside it, the one peer-recognised test at this size — with the steps to chaining, and each of our ships beside the outside model ten times its size, below' : 'the models of this size that chain, ranked by how well, and those not chaining yet, ranked by how close'}. The method is under <a href="/library/discoveries/tests?test=chaining">Discoveries, Tests: chaining two facts</a></span></h1>
+          <h1><a className={crumbCls('back')} href="/models/ned-kelly/leaderboard">← Leaderboard</a> <span>{bandInfo?.name}</span> <span className="q">{bandInfo?.range}: {byStepsBand ? 'legacy reasoning-step view for models under 1B, ranked by AI2 ARC. For current tool-calling and 4-pillar standings, use the modern Fleet Leaderboard below.' : 'legacy chaining leaderboard for models above 1B.'}</span></h1>
           <TabNav
             ariaLabel="model size"
             items={BANDS.map((b) => ({ key: b.key, label: <>{b.name} <span className="s">{b.target}</span></>, href: `/leaderboard/${b.key}`, active: b.key === resolvedBand }))}
@@ -134,13 +132,22 @@ function Leaderboard({ band }: { band?: SizeBand }) {
         </>
       ) : (
         <>
-          <h1>Leaderboard <span className="q">the four size bands as cards, then ARC-AGI-2, the four Faces' scorecard, Smoking Qwen and the every-ship table; the boards by size are folded at the foot. The method is under <a href="/library/discoveries/tests?test=chaining">Discoveries, Tests: chaining two facts</a></span></h1>
+          <h1>Leaderboard <span className="q">legacy chaining archive across size bands. For current Ned Kelly and Hargrave scores, open the modern leaderboards linked below.</span></h1>
         </>
       )}
 
+      <div className={cardCls(false, 'panel')} role="note" style={{ marginBottom: 16 }}>
+        <p className="note" style={{ margin: 0 }}>
+          <strong>Looking for our live standings?</strong> This is the legacy chaining archive. See current scores on the{' '}
+          <a href="/models/ned-kelly/leaderboard">Ned Kelly Leaderboard</a> (under 400M), the{' '}
+          <a href="/models/hargrave?tab=leaderboard#sub-1b">Hargrave Leaderboard</a> (under 1B), or the{' '}
+          <a href="/leaderboard/evals">Eval Directory</a>.
+        </p>
+      </div>
+
       {band && <CategoryCards lb={lb.data} error={lb.error} band={sizeTab} faces={faces} logicBack={byStepsBand ? undefined : <>
       <div>
-        <h3 className="tbacktitle">Chaining <span className="note">the models through the door, ranked by chaining lift (the mean lift on the four chaining tests): a lift that clears the noise (+0.03), a chaining gain above its noise ({lb.data?.steps?.gain_noise ?? 0.05}) and at least one test performed. {isSmall ? 'The Robotics (70M) class is measured on the four chaining tests.' : measuredChaining ? 'This class is measured on the four chaining tests.' : sizeTab === 'on-premise' ? 'The On-premise (1B) class is the next goal, and has no chaining reading yet.' : `The ${sizeTab} class has no chaining reading yet.`}</span></h3>
+        <h3 className="tbacktitle">Chaining <span className="note">the models through the door, ranked by chaining lift (the mean lift on the four chaining tests): a lift that clears the noise (+0.03), a chaining gain above its noise ({lb.data?.steps?.gain_noise ?? 0.05}) and at least one test performed. {isSmall ? 'The Cloud (>1B) class is measured on the four chaining tests.' : measuredChaining ? 'This class is measured on the four chaining tests.' : sizeTab === 'on-premise' ? 'The On-premise (1B) class has no chaining reading yet.' : `The ${sizeTab} class has no chaining reading yet.`}</span></h3>
         {!lb.data ? (
           <div className={emptyCls()}>{lb.error ? `the leaderboard could not be read: ${lb.error}` : 'reading the leaderboard…'}</div>
         ) : isSmall ? (
@@ -218,7 +225,7 @@ function Leaderboard({ band }: { band?: SizeBand }) {
             <div className="sqside">
               <div className="k">Does the method work? <span className="s">the same fit where the answer is known</span></div>
               <div id="sqbacktest" dangerouslySetInnerHTML={{ __html: smoking?.backtest || '' }} />
-              <div className="k mt">The rule <span className="s">pre-registered (DECISIONS.md, "Smoking Qwen, pre-registered")</span></div>
+              <div className="k mt">The rule <span className="s">pre-registered</span></div>
               <p className="s" id="sqrule">{smoking?.rule || ''}</p>
             </div>
           </div>
@@ -226,7 +233,7 @@ function Leaderboard({ band }: { band?: SizeBand }) {
       </details>
 
       <details className={cardCls(false, 'panel lbfold')}>
-        <summary><h2>Every ship <span className="note">every ship with chaining readings, its voyages averaged, by chaining lift</span></h2></summary>
+        <summary><h2>Every tracked model <span className="note">legacy models with chaining readings, training runs averaged, by chaining lift</span></h2></summary>
         <div className="handtools" data-filters>
           <label className="note" htmlFor="lbclass">size</label>
           <Select className={selectCls('')} id="lbclass" value={want} onChange={(e) => setWant(e.target.value)}>
@@ -244,7 +251,7 @@ function Leaderboard({ band }: { band?: SizeBand }) {
       </details>
 
       <details className={cardCls(false, 'panel lbfold')} id="lbbands">
-        <summary><h2>The boards by size <span className="note">the full chaining board and the approach board for one class: extra small under 1B, small 1B–4B, medium 4B–32B, large above 32B</span></h2></summary>
+        <summary><h2>The boards by size <span className="note">the size bands: edge (≤100M), mobile (100M–400M), on-premise (400M–1B), cloud (&gt;1B)</span></h2></summary>
         <div className="cards bandcards" dangerouslySetInnerHTML={{ __html: lb.data ? bandCardsHtml(lb.data) : '' }} />
       </details>
       </>}

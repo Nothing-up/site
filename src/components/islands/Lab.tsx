@@ -68,7 +68,7 @@ function Lab() {
             <section className={cardCls(false, 'panel')}>
               <h2>Its worst <span className="note">the five readings where its models most trail the other labs' models on the same test</span></h2>
               <div className="scroll"><LabTableInner id="labworst" rows={d.worst} /></div>
-              <p className="note mt">Every rung of the four chains (the chain grades, s4.outside_readings), read for each of the lab's models. A reading's standing is its lift less the median of the other labs' models on that test, over their spread (σ, the standard deviation), so a test where every model lifts 2.0 does not crowd out one where the field lifts 0.1. "Beats" counts the other labs' models it lifts higher than. ✓ performed: lift 0.1 and two in three right.</p>
+              <p className="note mt">Every rung of the four chains (external evaluation readings), measured for each of this lab's models. A reading's standing is its lift less the median of the other labs' models on that test, over their spread (σ, the standard deviation), so a test where every model lifts 2.0 does not crowd out one where the field lifts 0.1. "Beats" counts the other labs' models it lifts higher than. ✓ performed: lift 0.1 and two in three right.</p>
             </section>
           </>
         )}

@@ -158,18 +158,18 @@ const LIBRARY_WINGS: [string, string, string][] = [
 ];
 
 const RAW_DESTINATIONS: Dest[] = [
-  // Models: flagship Ned Kelly 100M, Hargrave 333M, live launcher, 9 Harbour Bouts, and leaderboard cohorts.
-  { group: 'Models', section: 'Models', label: 'All Models', href: '/models', note: 'Ned Kelly 100M & Hargrave 333M family', keywords: 'models ned kelly hargrave family base skeptic explorer steward leaderboard' },
-  { group: 'Models', section: 'Models', label: 'Try Ned Kelly 100M Live', href: '/try', note: 'open the 64.8 MB WebGPU model in the Full-Theatre Chat Terminal', keywords: 'try chat terminal webgpu offline mcp browser live' },
-  { group: 'Models', section: 'Models', label: 'Ned Kelly 100M', href: '/models/ned-kelly', note: 'shipped 64.8 MB browser MCP tool caller · 9–0 Queensberry record', keywords: 'muon adamw 100m flagship mcp tool caller bake-off spec charter release checks' },
-  { group: 'Models', section: 'Models', label: 'Ned Kelly · Leaderboard', href: '/models/ned-kelly/leaderboard', note: '9–0 Queensberry MCP record, fight card, and all-category Sub-400M matrix', keywords: 'leaderboard record mcp tool calling ned kelly benchmarks queensberry bouts sub-400m' },
-  { group: 'Models', section: 'Models', label: 'Ned Kelly · Checkpoints', href: '/models/ned-kelly/checkpoints', note: 'visual journey across 16 Charter v12–v20 checkpoints', keywords: 'ned kelly checkpoints resume huggingface branches journey trajectory ema op70' },
-  { group: 'Models', section: 'Models', label: 'Ned Kelly · Testing & scores', href: '/models/ned-kelly/testing', note: 'Charter v20 (Op 7–0): 42 audited & reproducible tests, When2Call 48.3%, JSONSchemaBench 66.7%, LiveMCPBench 36.8%, MBPP+ 22%, FORTRESS 51.7%', keywords: 'ned kelly testing methodology benchmarks scores liquid bfcl when2call fortress mbpp ruler charter v20 op70' },
-  { group: 'Models', section: 'Models', label: 'Ned Kelly · Corpus Ledger', href: '/models/ned-kelly/ledger', note: '123 audited commercial-clean Library datasets, licences & SHA-256 receipts', keywords: 'corpus ledger dataset licences library provenance sha256 ned kelly charter v12 v20' },
+  // Models: flagship Ned Kelly, Hargrave, live launcher, 9 Harbour Bouts, and leaderboard cohorts.
+  { group: 'Models', section: 'Models', label: 'All Models', href: '/models', note: 'Ned Kelly and Hargrave', keywords: 'models ned kelly hargrave family base skeptic explorer steward leaderboard' },
+  { group: 'Models', section: 'Models', label: 'Try Ned Kelly', href: '/try', note: 'run Ned Kelly offline in your browser tab', keywords: 'try chat terminal webgpu offline mcp browser live' },
+  { group: 'Models', section: 'Models', label: 'Ned Kelly', href: '/models/ned-kelly', note: 'shipped 64.8 MB browser tool-caller · undefeated 9–0 record', keywords: 'muon adamw 100m flagship mcp tool caller bake-off spec charter release checks' },
+  { group: 'Models', section: 'Models', label: 'Ned Kelly · Leaderboard', href: '/models/ned-kelly/leaderboard', note: '9–0 head-to-head tool-use record, fight card, and full benchmark matrix', keywords: 'leaderboard record mcp tool calling ned kelly benchmarks queensberry bouts sub-400m' },
+  { group: 'Models', section: 'Models', label: 'Ned Kelly · Checkpoints', href: '/models/ned-kelly/checkpoints', note: 'saved stages across Ned Kelly’s training run', keywords: 'ned kelly checkpoints resume huggingface branches journey trajectory ema op70' },
+  { group: 'Models', section: 'Models', label: 'Ned Kelly · Testing & scores', href: '/models/ned-kelly/testing', note: '42 audited tests against Liquid LFM2.5-350M — every score, including drops', keywords: 'ned kelly testing methodology benchmarks scores liquid bfcl when2call fortress mbpp ruler charter v20 op70' },
+  { group: 'Models', section: 'Models', label: 'Ned Kelly · Corpus Ledger', href: '/models/ned-kelly/ledger', note: '123 audited datasets, licences, and receipts', keywords: 'corpus ledger dataset licences library provenance sha256 ned kelly charter v12 v20' },
   { group: 'Models', section: 'Models', label: 'Ned Kelly · Field Manual', href: '/models/ned-kelly/field-manual', note: 'the long read with full architecture, training log and references', keywords: 'field manual long read spec notebook references ned kelly' },
-  { group: 'Models', section: 'Models', label: 'Hargrave 333M', href: '/models/hargrave', note: 'in bake-off (Round 1 live): 4-model family, 7-arm Plan B, OLMo-3 distillation & 8-round mind-science', keywords: 'hargrave lawrence hargrave 333m next model bake-off blueprint kda mhc latentmoe path fox log-linear gdn2 datadecide smollm3 rlvr dolma2 olmo3 distillation base skeptic explorer steward' },
-  { group: 'Models', section: 'Models', label: 'Hargrave · Sub-1B Leaderboard', href: '/models/hargrave?tab=leaderboard#sub-1b', note: 'home of the live all-category Sub-1B benchmark matrix for Hargrave 333M', keywords: 'hargrave leaderboard sub-1b sub-400m benchmarks target field' },
-  { group: 'Models', section: 'Models', label: 'Eval Directory (21 Suites · 98 Metrics)', href: '/leaderboard/evals', note: 'plain-English methodology, papers, Python code & live standings for every eval we run', keywords: 'evals benchmarks methodology guides ko geiping cal ray saap michels hysteresis kombine heads when2call bfcl livemcpbench jsonschemabench' },
+  { group: 'Models', section: 'Models', label: 'Hargrave', href: '/models/hargrave', note: 'next-generation local model in public architecture trials (Logos vs. Synthesis)', keywords: 'hargrave lawrence hargrave 333m 384m next model bake-off blueprint kda mhc latentmoe path fox log-linear gdn2 datadecide smollm3 rlvr dolma2 olmo3 distillation base skeptic explorer steward' },
+  { group: 'Models', section: 'Models', label: 'Hargrave · Sub-1B Leaderboard', href: '/models/hargrave?tab=leaderboard#sub-1b', note: 'live Sub-1B benchmark standings for Hargrave', keywords: 'hargrave leaderboard sub-1b sub-400m benchmarks target field' },
+  { group: 'Models', section: 'Models', label: 'Eval Directory (21 Suites · 98 Metrics)', href: '/leaderboard/evals', note: 'plain-English methodology, papers, code & live standings for every test we run', keywords: 'evals benchmarks methodology guides ko geiping cal ray saap michels hysteresis kombine heads when2call bfcl livemcpbench jsonschemabench' },
 
   ...EVAL_SUITES.map((s) => ({
     group: 'Eval Guides',
@@ -214,18 +214,19 @@ const RAW_DESTINATIONS: Dest[] = [
   { group: 'Leaderboard', section: 'Models', label: 'On-premise board', href: '/leaderboard/on-premise', note: '1B · 500M – 1.2B' },
   { group: 'Leaderboard', section: 'Models', label: 'Cloud board', href: '/leaderboard/cloud', note: '> 1B · > 1.2B' },
 
-  // Factory: pretrain from scratch, fine-tune, pipelines, and local runtimes.
-  { group: 'The Factory', section: 'Factory', label: 'The Factory · Train from scratch', href: '/factory', note: 'build a sovereign model from random weights with audited licences', keywords: 'factory scratch pretrain build model' },
-  { group: 'The Factory', section: 'Factory', label: 'Run locally', href: '/factory/local', note: 'train locally on Mac (MLX), Windows (CUDA), or SSH ($0)', keywords: 'factory build train local desktop mac windows tui mlx cuda ssh nothingup-tui' },
-  { group: 'The Factory', section: 'Factory', label: 'Screen first', href: '/factory/scratch#screen', note: 'hard-capped Cloud GPU bake-offs across hulls, tokenisers, data mixes and learning rates', keywords: 'factory experiments bake-off hull screen tokeniser data mix lr sweep' },
-  { group: 'The Factory', section: 'Factory', label: 'Fine-tune', href: '/factory/finetune', note: 'specialise a Nothing Up base or open Hugging Face model', keywords: 'factory finetune lora post-training' },
-  { group: 'The Factory', section: 'Factory', label: 'Post-training bake-off', href: '/factory/finetune#screen', note: 'race post-training recipes on a capped run before fine-tuning', keywords: 'factory experiments bake-off post-training rlvr simpo' },
-  { group: 'The Factory', section: 'Factory', label: 'Pipelines', href: '/factory/pipelines', note: 'licence-audited data connectors and auto-tokenised shards', keywords: 'factory pipelines shards datasets' },
+  // Factory: pretrain from scratch, fine-tune, pipelines, deploy, and local runtimes.
+  { group: 'The Factory', section: 'Factory', label: 'The Factory · Train from scratch', href: '/factory', note: 'the open-source workshop that built Ned Kelly — run free locally or on GPUs', keywords: 'factory scratch pretrain build model' },
+  { group: 'The Factory', section: 'Factory', label: 'Run locally', href: '/factory/local', note: 'free local installs for Mac, Windows, and Linux terminal ($0)', keywords: 'factory build train local desktop mac windows tui mlx cuda ssh nothingup-tui' },
+  { group: 'The Factory', section: 'Factory', label: 'Trial runs first', href: '/factory/scratch#screen', note: 'compare designs and data mixes on a cheap capped run first', keywords: 'factory experiments bake-off hull screen tokeniser data mix lr sweep' },
+  { group: 'The Factory', section: 'Factory', label: 'Fine-tune', href: '/factory/finetune', note: 'adapt Ned Kelly or an open model to your own tasks', keywords: 'factory finetune lora post-training' },
+  { group: 'The Factory', section: 'Factory', label: 'Post-training trial', href: '/factory/finetune#screen', note: 'compare post-training recipes on a small capped run before fine-tuning', keywords: 'factory experiments bake-off post-training rlvr simpo' },
+  { group: 'The Factory', section: 'Factory', label: 'Pipelines', href: '/factory/pipelines', note: 'licence-checked data recipes and preparation', keywords: 'factory pipelines shards datasets' },
+  { group: 'The Factory', section: 'Factory', label: 'Deploy', href: '/factory/inference', note: 'serve trained models safely and cheaply', keywords: 'factory inference deploy serve api' },
 
   // Giants: directory + all 14 deep-dive profiles generated straight from ALL_GIANTS.
-  { group: 'Giants', section: 'Giants', label: 'Shoulders of Giants', href: '/giants', note: `all ${ALL_GIANTS.length} deep-dive researcher profiles across Ned Kelly 100M and Hargrave 333M`, keywords: 'giants researchers profiles credits papers open science' },
-  { group: 'Giants', section: 'Giants', label: 'Hargrave 333M Giants', href: '/giants?model=hargrave', note: 'filter to researchers powering Hargrave 333M', keywords: 'giants hargrave 333m filter' },
-  { group: 'Giants', section: 'Giants', label: 'Ned Kelly 100M Giants', href: '/giants?model=ned-kelly', note: 'filter to researchers powering Ned Kelly 100M', keywords: 'giants ned kelly 100m filter' },
+  { group: 'Giants', section: 'Giants', label: 'Shoulders of Giants', href: '/giants', note: `all ${ALL_GIANTS.length} deep-dive researcher profiles across Ned Kelly and Hargrave`, keywords: 'giants researchers profiles credits papers open science' },
+  { group: 'Giants', section: 'Giants', label: 'Hargrave Giants', href: '/giants?model=hargrave', note: 'filter to researchers behind Hargrave', keywords: 'giants hargrave 333m 384m filter' },
+  { group: 'Giants', section: 'Giants', label: 'Ned Kelly Giants', href: '/giants?model=ned-kelly', note: 'filter to researchers behind Ned Kelly', keywords: 'giants ned kelly 100m filter' },
   { group: 'Giants', section: 'Giants', label: '32 Open-Source Credits', href: '/giants?view=credits', note: 'papers, kernels, benchmarks & runtime tools', keywords: 'giants credits open source ledger papers tools' },
   ...ALL_GIANTS.map((g) => ({
     group: 'Giants',
@@ -314,7 +315,7 @@ const RAW_DESTINATIONS: Dest[] = [
   })),
 
   // Press & Charter: home, charter, press pack, claim base, decisions, research access, join, licensing.
-  { group: 'Press & Charter', section: 'Press & Charter', label: 'Home', href: '/', note: 'Ned Kelly 100M, the Charter, the Factory, and the three visitor roles' },
+  { group: 'Press & Charter', section: 'Press & Charter', label: 'Home', href: '/', note: 'Ned Kelly, Hargrave, the Factory, and the three visitor roles' },
   { group: 'Press & Charter', section: 'Press & Charter', label: 'The Charter', href: '/purpose#charter', note: 'truth in a post-AI world: the mission in five articles', keywords: 'purpose charter truth mission manifesto constitution provenance identity guard kill switch' },
   { group: 'Press & Charter', section: 'Press & Charter', label: 'The press pack', href: '/press', note: 'four fact-checked dossiers for journalists and critics, plus markdown download', keywords: 'press pack media kit journalists faq records launch embargo' },
   ...PACK.cards.map((c) => ({
@@ -338,7 +339,7 @@ const RAW_DESTINATIONS: Dest[] = [
   { group: 'Account & Settings', section: 'Account & Settings', label: 'API Keys', href: '/settings/keys', note: 'scoped, revocable API keys for inference, fine-tuning and CLI login', keywords: 'api keys token cli inference sdk' },
   { group: 'Account & Settings', section: 'Account & Settings', label: 'Privacy & Memory', href: '/settings/privacy', note: 'post-training consent and harness memory store', keywords: 'privacy consent memory post-training muse' },
   { group: 'Account & Settings', section: 'Account & Settings', label: 'MCP Settings', href: '/settings/mcp', note: 'connect MCP servers and configure browser or local tool calling', keywords: 'mcp model context protocol servers settings' },
-  { group: 'Account & Settings', section: 'Account & Settings', label: 'MCP Test Bench', href: '/settings/mcp/test', note: 'test Ned Kelly 100M live against zero-login MCP servers and export JSONL', keywords: 'mcp test bench playground tool calling jsonl' },
+  { group: 'Account & Settings', section: 'Account & Settings', label: 'MCP Test Bench', href: '/settings/mcp/test', note: 'test Ned Kelly live against zero-login tool servers and export JSONL', keywords: 'mcp test bench playground tool calling jsonl' },
 ];
 
 export const DESTINATIONS: Dest[] = RAW_DESTINATIONS.filter((d) => !hiddenHere(d.href));
@@ -592,7 +593,7 @@ function CommandPaletteInner({ initialOpen = true }: CommandPaletteInnerProps) {
             </div>
           ) : null}
           {reachState === 'error' ? (
-            <div className="cmdkfail">the Reach’s houses and models could not be read; the places still work.</div>
+            <div className="cmdkfail">the labs and models directory could not be loaded just now; the other pages still work.</div>
           ) : null}
           {reachState !== 'loading' ? (
             <CommandEmpty className="lull">

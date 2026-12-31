@@ -41,10 +41,10 @@ function HargraveLeaderboardInner() {
   const cohort = size === 'sub-400m' ? 'sub-400m' : 'sub-1b';
 
   return (
-    <section className="hlb-wrap" id="sub-1b" aria-label="Hargrave 333M Sub-1B leaderboard">
+    <section className="hlb-wrap" id="sub-1b" aria-label="Hargrave Sub-1B leaderboard">
       <div className="hlb-topbar">
         <div className="hlb-intro">
-          <span className="hlb-kicker">Hargrave 333M · Live Benchmark Field</span>
+          <span className="hlb-kicker">Hargrave · Live Benchmark Field</span>
           <h2 className="hlb-title">Sub-1B Leaderboard</h2>
         </div>
 

@@ -1,6 +1,6 @@
 // National Australian Supercomputer Batch Studio (NCI Gadi & Pawsey Setonix).
-// Generates ready-to-submit PBS Pro (`voyage.pbs` for air-gapped NCI Gadi NVIDIA A100/V100/H200) and Slurm
-// (`voyage.slurm` for Pawsey Setonix HPE Cray EX AMD Instinct MI250X ROCm + Slingshot-11) batch & data-mover scripts,
+// Generates ready-to-submit PBS Pro (`train.pbs` for air-gapped NCI Gadi NVIDIA A100/V100/H200) and Slurm
+// (`train.slurm` for Pawsey Setonix HPE Cray EX AMD Instinct MI250X ROCm + Slingshot-11) batch & data-mover scripts,
 // calling `POST /api/factory/hpc/script` when live with a deterministic client-side fallback for static builds.
 
 import { useEffect, useMemo, useState } from 'react';
@@ -113,12 +113,12 @@ export function buildFallbackPack(
   if (target === 'gadi') {
     const ncpus = totalDevs * q.cpus;
     const memGb = totalDevs * (q.id === 'gpuvolta' ? 95 : q.id === 'gpuhopper' ? 120 : 62);
-    const venv = '/root/thorp/.venv/bin';
+    const venv = '/root/nothingup/.venv/bin';
     const workRoot = `/scratch/${proj}/$USER/nothingup`;
     const runDir = `${workRoot}/runs/${fakeRid}`;
     const jobScript = [
       '#!/bin/bash',
-      `# Nothing Up · NCI Gadi PBS Pro Voyage (${runName})`,
+      `# Nothing Up · NCI Gadi PBS Pro Training Run (${runName})`,
       `#PBS -P ${proj}`,
       `#PBS -q ${q.id}`,
       `#PBS -N nothingup-${modelClass}`,
@@ -135,13 +135,13 @@ export function buildFallbackPack(
       'module load singularity',
       `export WORK_ROOT="${workRoot}"`,
       `export RUN_DIR="${runDir}"`,
-      'export NOTHINGUP_BACKEND=torch NOTHINGUP_SHIP_LOG=1 NOTHINGUP_LEDGER="$RUN_DIR/ship.sqlite"',
+      'export NOTHINGUP_BACKEND=torch NOTHINGUP_RUN_LOG=1 NOTHINGUP_LEDGER="$RUN_DIR/run.sqlite"',
       'export PYTHONPATH="$RUN_DIR/src"',
       'export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 WANDB_MODE=offline',
       'cd "$RUN_DIR"',
       ...(nodes > 1 ? ['module load openmpi', 'MASTER_ADDR=$(head -n 1 "$PBS_NODEFILE")', 'mpirun --map-by ppr:1:node \\'] : []),
       `singularity exec --nv --bind "/scratch/${proj},/g/data/${proj},$PBS_JOBFS:/tmp" \\`,
-      `  "$WORK_ROOT/containers/thorp-box.sif" \\`,
+      `  "$WORK_ROOT/containers/nothingup-cuda.sif" \\`,
       nodes > 1
         ? `  ${venv}/torchrun --nnodes=${nodes} --nproc_per_node=${devsPerNode} --rdzv_backend=c10d --rdzv_endpoint="$MASTER_ADDR:29500" --rdzv_id=${modelClass} \\`
         : `  ${venv}/torchrun --standalone --nnodes=1 --nproc_per_node=${devsPerNode} \\`,
@@ -153,12 +153,12 @@ export function buildFallbackPack(
       'set -euo pipefail',
       'module load singularity',
       `mkdir -p "${workRoot}/containers" "${runDir}"`,
-      `singularity pull "${workRoot}/containers/thorp-box.sif" docker://ghcr.io/nothing-up/nothingup-cuda:cu128`,
+      `singularity pull "${workRoot}/containers/nothingup-cuda.sif" docker://ghcr.io/nothing-up/nothingup-cuda:cu128`,
       '# Stop before a job is queued and charged if this account cannot run the image’s Python',
-      `singularity exec "${workRoot}/containers/thorp-box.sif" ${venv}/python --version`,
+      `singularity exec "${workRoot}/containers/nothingup-cuda.sif" ${venv}/python --version`,
       '# spec.json and code.tar.zst come from the bundle command below',
       `zstd -dc ./code.tar.zst | tar -xf - -C "${runDir}"`,
-      `cp -f ./spec.json ./voyage.pbs "${runDir}/"`,
+      `cp -f ./spec.json ./train.pbs "${runDir}/"`,
     ].join('\n');
     return {
       target,
@@ -177,7 +177,7 @@ export function buildFallbackPack(
       walltime_hours: hours,
       estimated_su: estSu,
       run_id: fakeRid,
-      script_filename: 'voyage.pbs',
+      script_filename: 'train.pbs',
       job_script: jobScript,
       stage_filename: 'stage_data_mover.sh',
       stage_script: stageScript,
@@ -192,7 +192,7 @@ export function buildFallbackPack(
   const runDir = `${workRoot}/runs/${fakeRid}`;
   const jobScript = [
     '#!/bin/bash -l',
-    `# Nothing Up · Pawsey Setonix HPE Cray EX Slurm Voyage (${runName} · AMD MI250X ROCm)`,
+    `# Nothing Up · Pawsey Setonix HPE Cray EX Slurm Training Run (${runName} · AMD MI250X ROCm)`,
     `#SBATCH --account=${gpuAcct}`,
     `#SBATCH --partition=${q.id}`,
     `#SBATCH --job-name=nothingup-${modelClass}`,
@@ -211,11 +211,11 @@ export function buildFallbackPack(
     'export MIOPEN_CUSTOM_CACHE_DIR="/tmp/miopen-cache-${USER}-${SLURM_JOB_ID}"',
     'mkdir -p "$MIOPEN_USER_DB_PATH" "$MIOPEN_CUSTOM_CACHE_DIR"',
     `export RUN_DIR="${runDir}"`,
-    'export NOTHINGUP_BACKEND=torch NOTHINGUP_SHIP_LOG=1 NOTHINGUP_LEDGER="$RUN_DIR/ship.sqlite" HF_HUB_OFFLINE=1',
+    'export NOTHINGUP_BACKEND=torch NOTHINGUP_RUN_LOG=1 NOTHINGUP_LEDGER="$RUN_DIR/run.sqlite" HF_HUB_OFFLINE=1',
     'export MASTER_ADDR=$(scontrol show hostnames "$SLURM_JOB_NODELIST" | head -n 1) MASTER_PORT=29500',
     `srun -N ${nodes} -n ${totalDevs} --ntasks-per-node=${devsPerNode} --cpus-per-task=8 --gpus-per-task=1 --gpu-bind=closest \\`,
     `  singularity exec --rocm --bind "/scratch/${baseProj}:/scratch/${baseProj},/tmp:/tmp" \\`,
-    `  "${workRoot}/containers/thorp-rocm.sif" python3 -m nothingup.cli train "$RUN_DIR/spec.json"`,
+    `  "${workRoot}/containers/nothingup-rocm.sif" python3 -m nothingup.cli train "$RUN_DIR/spec.json"`,
   ].join('\n');
   const stageScript = [
     '#!/bin/bash',
@@ -223,7 +223,7 @@ export function buildFallbackPack(
     'set -euo pipefail',
     'module load singularity/4.1.0-slurm || module load singularity',
     `mkdir -p "${workRoot}/containers" "${runDir}"`,
-    `singularity pull "${workRoot}/containers/thorp-rocm.sif" docker://rocm/pytorch:rocm6.2.4_ubuntu22.04_py3.10_pytorch_release_2.4.0`,
+    `singularity pull "${workRoot}/containers/nothingup-rocm.sif" docker://rocm/pytorch:rocm6.2.4_ubuntu22.04_py3.10_pytorch_release_2.4.0`,
   ].join('\n');
   return {
     target,
@@ -242,7 +242,7 @@ export function buildFallbackPack(
     walltime_hours: hours,
     estimated_su: estSu,
     run_id: fakeRid,
-    script_filename: 'voyage.slurm',
+    script_filename: 'train.slurm',
     job_script: jobScript,
     stage_filename: 'stage_data_mover.sh',
     stage_script: stageScript,
@@ -269,7 +269,7 @@ export default function HpcBatchStudio({ open = true, onToggle }: HpcBatchStudio
 
   const switchTarget = (next: HpcTargetId) => {
     setTarget(next);
-    setLivePack(null); // clear stale pack immediately so script_filename (voyage.pbs vs voyage.slurm) updates instantly
+    setLivePack(null); // clear stale pack immediately so script_filename (train.pbs vs train.slurm) updates instantly
     if (next === 'gadi') {
       setQueue('dgxa100');
       if (project === 'pawsey1001' || project.startsWith('pawsey')) setProject('iu98');
@@ -419,7 +419,7 @@ export default function HpcBatchStudio({ open = true, onToggle }: HpcBatchStudio
                 className="uni-input"
               >
                 <option value="100m">Ned Kelly · 100M</option>
-                <option value="500m">Fred Emery · 500M</option>
+                <option value="500m">Hargrave · ~384M</option>
                 <option value="1b">Sovereign · 1B</option>
                 <option value="3b">Sovereign · 3B</option>
               </Select>

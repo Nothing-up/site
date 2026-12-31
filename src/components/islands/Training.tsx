@@ -489,7 +489,7 @@ function Training({
             Built directly from <i>Nothing Up My Sleeve</i> ({COURSE.version} — {PARTS.length} parts,{' '}
             {lessonIndex.length || CHAPTERS.length} chapters, {allQuestions.length} check questions), paired with the
             open-source Apache-2.0 <b>Factory</b> (local MLX, CUDA, and <code>nothingup-tui</code>, 100M–7B), the{' '}
-            <b>Ned Kelly 100M</b> live in-browser MCP test bench, and the Part III <b>Canary Lab</b> project.
+            <b>Ned Kelly</b> live in-browser MCP test bench, and the Part III <b>Canary Lab</b> project.
           </p>
         </div>
       </section>
@@ -908,16 +908,16 @@ function Training({
                 the man and not a fault in his handwriting.
               </p>
               <p>
-                The open Factory surfaces them. <b>Ned Kelly 100M</b> publishes its Charter v20 hull specification,
-                visual checkpoint journey, and Ten-Lantern release gate; the personas and discoveries pages document the
+                The open Factory surfaces them. <b>Ned Kelly</b> publishes its Charter v20 architecture specification,
+                visual checkpoint journey, and Ten-Check release gate; the personas and discoveries pages document the
                 trait directions models think along; the browser MCP test bench lets you probe tool-calling live; and
                 the leaderboard keeps neutral harness readings in public so claims can be checked, disputed, and
                 reproduced.
               </p>
               <ul className="naturedoors">
                 <li>
-                  <a href="/models/ned-kelly">Ned Kelly 100M</a>{' '}
-                  <span>hull architecture, Charter v20 live status, checkpoint journey, and Ten-Lantern release gate</span>
+                  <a href="/models/ned-kelly">Ned Kelly</a>{' '}
+                  <span>architecture, Charter v20 live status, checkpoint journey, and release checks</span>
                 </li>
                 <li>
                   <a href="/library/discoveries/personas">The personas &amp; discoveries</a>{' '}
@@ -925,7 +925,7 @@ function Training({
                 </li>
                 <li>
                   <a href="/settings/mcp/test">The MCP test bench</a>{' '}
-                  <span>test Ned Kelly 100M live in the browser against real MCP servers</span>
+                  <span>test Ned Kelly live in the browser against real MCP servers</span>
                 </li>
                 <li>
                   <a href="/models/ned-kelly/leaderboard">The leaderboard</a>{' '}
@@ -933,7 +933,7 @@ function Training({
                 </li>
               </ul>
               <div className="newhereacts">
-                <a className={btnCls('default')} href="/models/ned-kelly">Open Ned Kelly 100M</a>
+                <a className={btnCls('default')} href="/models/ned-kelly">Open Ned Kelly</a>
                 <a className={btnCls('outline')} href="/settings/mcp/test">Try the MCP test bench</a>
               </div>
             </div>
@@ -1286,10 +1286,10 @@ function Training({
           <div className="buildinggrid">
             <article className="buildingcard panel">
               <span className="smallcaps">Rung 1 · Zero install</span>
-              <h3>Try Ned Kelly 100M in your browser</h3>
+              <h3>Try Ned Kelly in your browser</h3>
               <p>
                 Run the WebGPU Q4 runtime against real MCP servers, or inspect{' '}
-                <a href="/models/ned-kelly">Ned Kelly 100M&apos;s Charter v20 spec</a>, bake-off,{' '}
+                <a href="/models/ned-kelly">Ned Kelly&apos;s Charter v20 spec</a>, bake-off,{' '}
                 <a href="/models/ned-kelly/checkpoints">checkpoint journey</a>, and{' '}
                 <a href="/models/ned-kelly/testing">42 testing standards</a> (plus{' '}
                 <a href="/leaderboard/evals">21 eval methodology guides</a>).
@@ -1297,7 +1297,7 @@ function Training({
               <div className="buildinglinks">
                 <a className={btnCls('default')} href="/try">Try Ned Kelly live</a>
                 <a className={btnCls('outline')} href="/settings/mcp/test">Open MCP test bench</a>
-                <a className={btnCls('outline')} href="/models/ned-kelly">Ned Kelly 100M spec</a>
+                <a className={btnCls('outline')} href="/models/ned-kelly">Ned Kelly spec</a>
               </div>
             </article>
 

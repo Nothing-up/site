@@ -5,7 +5,11 @@ import Layout from '../../layouts/Layout.astro';
 import FactoryModes from '../../components/FactoryModes.astro';
 import { InferenceStudio } from '@nothingup/factory-ui';
 ---
-<Layout carved title="Inference (NVIDIA OpenShell) — The Factory — Nothing Up">
+<Layout
+  carved
+  title="Deploy — The Factory — Nothing Up"
+  description="Package and serve trained models safely in an isolated sandbox with predictable permissions and checkable receipts."
+>
   <FactoryModes current="inference" />
   <main id="main-content">
     <InferenceStudio client:load />

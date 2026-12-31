@@ -116,7 +116,7 @@ function UtilisationTab({ orgId }: { orgId?: string }) {
           </div>
           <div className="govstat">
             <b>{fmtNum(overview.credits_balance)}</b>
-            <span>governance credits left</span>
+            <span>compute credits remaining</span>
           </div>
         </div>
       </section>
@@ -281,7 +281,7 @@ function TeamTab({ orgId, canManage }: { orgId: string; canManage: boolean }) {
       ) : null}
 
       <section className={cardCls(false, 'panel')}>
-        <h2>Team members <span className="note">who can view utilisation or vote for this organisation</span></h2>
+        <h2>Team members <span className="note">who can view utilisation and manage nodes for this organisation</span></h2>
         {err ? <div className={emptyCls()}>{err}</div> : null}
         {members === null && !err ? (
           <p className="note">Loading team…</p>

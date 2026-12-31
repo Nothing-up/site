@@ -1,13 +1,8 @@
 ---
-// Next Model Blueprint — Hargrave 333M (/models/hargrave):
-// Active Round 1 bake-off blueprint named after Australian aviation pioneer Lawrence Hargrave
-// (who refused to patent his cellular box-kite blueprints so the world could fly), pairing:
-//   - Track A (Songlin Yang + DeepSeek/Nemotron · Architecture): 8 hulls (Arm 0 Control + KDA+AttnRes, DeepSeek mHC, 332M LatentMoE, PaTH-FoX, Log-Linear, GDN-2, Stage B KL Layout) with side-by-side blueprint plates
-//   - Track B (Luca Soldaini · 4 Data & Mixing Upgrades): DataDecide, Olmix, olmOCR 2, OLMo 3 / Dolma 3 mid-training & cooldown
-//   - Track C (Loubna Ben Allal · 3 Small-Model Craft Upgrades): SmolLM3 dual-mode think/no_think, 0–5 classifiers, Smol-constraints
-//   - Track D (Nathan Lambert · 3 Post-Training & RLVR Upgrades): Tülu 3 multi-verifier RLVR, Dolci staging, RewardBench calibration
-//   - Track E (Mind Science & Circuits): Attractor basins, FLIP/HOLD + decoy controls, 20-layer QSD geometry, Evil Attractor audits, 5-Axis Persona Vectors, Prompt Hysteresis, Kombine & 31-Head Census v2
-//   (All 14 researcher profiles — including Julian Michels, Matthew Korpman, and Jack Lindsey — live on /giants?model=hargrave.)
+// Next Model Blueprint — Hargrave (/models/hargrave):
+// Phase B Live (Logos vs. Synthesis; Poiesis eliminated; Phase A 7-architecture race complete; SimPO permanently retired).
+// Named after Australian aviation pioneer Lawrence Hargrave, who refused to patent his box-kite blueprints.
+// Exact parameter counts live in technical specs (Phase A 333M screening class -> Phase B ~384M deployed with tied 1024-dim dolma2).
 import Layout from '../../layouts/Layout.astro';
 import HargraveLeaderboard from '../../components/islands/HargraveLeaderboard';
 import HargraveTrackSection from '../../components/HargraveTrackSection.astro';
@@ -30,12 +25,12 @@ import {
 
 <Layout
   carved
-  title="Hargrave 333M (In Bake-Off · Round 1 Live) — Models — Nothing Up"
-  description="Active Round 1 bake-off blueprint for Hargrave 333M (Base, Skeptic, Explorer, Steward · 3× scaling ladder: 103M → 333M → 1B → 3B): 7 iso-parameter architectures running on RTX 5090s ($112–$150), two-phase 32K → dolma2 + OLMo-3 logit distillation, live Sub-1B leaderboard, and 8-round mind-science battery."
+  title="Hargrave (Phase B Trials Live) — Models — Nothing Up"
+  description="Public architecture trials for Hargrave — seven candidate designs narrowed to two finalists (Logos vs. Synthesis) on a < US$500 adaptive budget, with live Sub-1B standings and behaviour checks."
   image="/art/charter-ship.webp"
 >
-  <nav class="m400-subtabs" aria-label="Hargrave 333M views">
-    <span class="m400-subtabs-kicker">Hargrave 333M · Phase B Live</span>
+  <nav class="m400-subtabs" aria-label="Hargrave views">
+    <span class="m400-subtabs-kicker">Hargrave · Phase B Live</span>
     <div class="m400-subtabs-list" role="tablist">
       <a
         href="/models/hargrave"
@@ -45,7 +40,7 @@ import {
         data-m400-tab="blueprint"
       >
         <span>Blueprint</span>
-        <span class="m400-subtab-meta">7-Arm Spec · 5 Tracks</span>
+        <span class="m400-subtab-meta">Design &amp; 5 Tracks</span>
       </a>
       <a
         href="?tab=bakeoffs"
@@ -55,7 +50,7 @@ import {
         data-m400-tab="bakeoffs"
       >
         <span>Bake-Offs</span>
-        <span class="m400-subtab-meta">Phase A → B · Logos vs. Synthesis</span>
+        <span class="m400-subtab-meta">Phase B · Logos vs. Synthesis</span>
       </a>
       <a
         href="?tab=leaderboard#sub-1b"
@@ -75,30 +70,22 @@ import {
     <!-- HERO -->
     <header class="m400-hero">
       <div class="m400-eyebrow">
-        <span>In Bake-Off · Round 1 Live on RTX 5090s</span>
+        <span>Next Flagship</span>
         <span class="m400-sep">·</span>
-        <span>333M Parameter Class (3× Ladder → 1B)</span>
+        <span>Public Architecture Trials</span>
         <span class="m400-sep">·</span>
-        <span>Upgraded Plan B ($112–$150)</span>
+        <span>Apache-2.0</span>
       </div>
       <div class="m400-hero-grid">
         <div>
-          <h1 class="m400-h1">Hargrave 333M</h1>
+          <h1 class="m400-h1">Hargrave</h1>
           <p class="m400-lede">
-            Our next model after <a href="/models/ned-kelly">Ned Kelly 100M</a>—launching Nothing Up’s clean{' '}
-            <strong>3× scaling ladder</strong> (<code>103M → 333M → 1B → 3B → 9B</code>): strictly ~330M deployed
-            parameters (<code>20L × 1024w</code>, ~205 MB at 4-bit—still lighter than 350M–360M rivals) with a 16K–32K
-            target context window. <strong>Round 1 is actively running on RTX 5090s</strong> (Arm 2{' '}
-            <code>mHC + KDA</code> currently leads early screening), racing 7 iso-parameter architectures under Upgraded
-            Plan B ($112–$150 all-in) across 5 open research tracks—including{' '}
-            <a href="/giants?giant=julian-michels">Julian Michels’ attractor &amp; QSD evals</a>,{' '}
-            <a href="/giants?giant=matthew-korpman">Matthew Korpman’s evil-attractor &amp; oversight probes</a>,{' '}
-            <a href="/giants?giant=jack-lindsey">Jack Lindsey’s 5-axis persona-vector &amp; Golden Gate clamping tests</a>,{' '}
-            <a href="/leaderboard/evals/prompt-hysteresis">Prompt Hysteresis</a>,{' '}
-            <a href="/leaderboard/evals/kombine-creativity">Kombine creativity</a>, and our{' '}
-            <a href="/leaderboard/evals/heads-v2">31-species Mechanistic Head Census</a>—plus zero-shot 4K/8K NIAH,
-            LR micro-checks, and simulated WebGPU INT4-g64 drop gates. Named after Australian aviation pioneer{' '}
-            <strong>Lawrence Hargrave</strong>, who published every blueprint openly rather than patenting it.
+            <a href="/models/ned-kelly">Ned Kelly</a> proved a tiny browser model can route tools reliably. Hargrave is
+            our next local model: larger, sharper at multi-step reasoning, and tested from day one for honesty,
+            sycophancy, and stability — not just exam scores. Rather than guessing which architecture works best, we
+            raced seven designs in public on the same data and budget; two finalists remain (<code>Logos</code> and{' '}
+            <code>Synthesis</code>, with <code>Poiesis</code> eliminated), and you can inspect every trial before we
+            commit the full run.
           </p>
           <blockquote class="m400-epigraph">
             “Patent fees are so much wasted money. The flying machine of the future will not be born fully fledged… Like
@@ -107,27 +94,21 @@ import {
             <cite>— Lawrence Hargrave, Royal Society of New South Wales, c. 1893</cite>
           </blockquote>
           <div class="m400-hero-actions">
-            <a class="m400-btn is-primary" href="?tab=bakeoffs" data-m400-tab="bakeoffs">Phase A → B Bake-Offs →</a>
-            <a class="m400-btn" href="?tab=leaderboard#sub-1b" data-m400-tab="leaderboard">Sub-1B Leaderboard →</a>
-            <a class="m400-btn" href="#four-model-family">4-Model Family &amp; Distillation ↓</a>
-            <a class="m400-btn" href="#five-upgrades">Track A: Architecture ↓</a>
-            <a class="m400-btn" href="#data-upgrades">Track B: Data ↓</a>
-            <a class="m400-btn" href="#smol-upgrades">Track C: Small-Model ↓</a>
-            <a class="m400-btn" href="#rlvr-upgrades">Track D: RLVR ↓</a>
-            <a class="m400-btn" href="#attractor-upgrades">Track E: Attractors ↓</a>
-            <a class="m400-btn is-giant-btn" href="/giants?model=hargrave">All 14 Hargrave Giants →</a>
-            <a class="m400-btn" href="/models">← All Models</a>
+            <a class="m400-btn is-primary" href="?tab=bakeoffs" data-m400-tab="bakeoffs">Follow the Bake-Off →</a>
+            <a class="m400-btn" href="?tab=leaderboard#sub-1b" data-m400-tab="leaderboard">Live Sub-1B Standings →</a>
+            <a class="m400-btn" href="/factory">Build One in the Factory →</a>
+            <a class="m400-btn is-giant-btn" href="/giants?model=hargrave">All 14 Giants →</a>
           </div>
         </div>
         <figure class="m400-hero-art">
           <img
             src="/art/charter-ship.webp"
-            alt="Hargrave 333M hull in drydock inspected by lantern light before launch"
+            alt="Hargrave design study by lantern light during public architecture trials"
             width="1600"
             height="900"
             decoding="async"
           />
-          <figcaption>Hargrave 333M (20L × 1024w) — Round 1 bake-off actively running on RTX 5090s (Arm 2 mHC + KDA currently leads).</figcaption>
+          <figcaption>Hargrave — Phase A complete (7 designs raced). Phase B finalists: Logos vs. Synthesis.</figcaption>
         </figure>
       </div>
 
@@ -145,18 +126,15 @@ import {
     <!-- 4-MODEL FAMILY & AI2 OLMO-3 LOGIT DISTILLATION -->
     <section id="four-model-family" class="m400-section m400-family-sec" aria-labelledby="m400-family-h">
       <div class="m400-sec-head">
-        <div class="m400-kicker">Flagship Architecture · Shared WSD Trunk (~1.4× Cost) · AI2 Apache-2.0 Stack</div>
-        <h2 id="m400-family-h" class="m400-h2">4-Model Hargrave Family (<code>Base</code>, <code>Skeptic</code>, <code>Explorer</code>, <code>Steward</code>) &amp; OLMo-3 Logit Distillation</h2>
+        <div class="m400-kicker">Shared Trunk (~1.4× Cost) · AI2 Apache-2.0 Stack · Phase B Specs</div>
+        <h2 id="m400-family-h" class="m400-h2">Planned Family (<code>Base</code>, <code>Sceptic</code>, <code>Explorer</code>, <code>Steward</code>) &amp; OLMo-3 Distillation</h2>
         <p class="m400-sec-sub">
-          Instead of training one monolithic model—or paying <code>4×</code> compute for four separate runs—Hargrave
-          shares an <strong>80% WSD pretraining trunk</strong> before branching into four distinct sibling temperaments
-          for the final <strong>20%</strong>. <strong>Two-phase tokenizer split:</strong> Phase 1’s 7-arm hull
-          bake-off races iso-parameter on Ned Kelly’s verified <code>32,768</code> byte-BPE (<code>7bb89e5b</code>)
-          against existing <code>32K</code> megashards to choose the winning architecture cheaply; Phase 2 then promotes
-          that winner onto AI2’s Apache-2.0 <code>dolma2</code> tokenizer (<code>100,352</code> padded vocab, bit-for-bit
-          aligned with OLMo 3) with a <code>512</code>-dim factorised embedding for offline{' '}
-          <strong>Top-64 OLMo-3 logit distillation</strong> and our Channel A + Channel B subliminal personality study
-          across <a class="m400-inline-link" href="/leaderboard/evals#group-mind_science">all mind-science rounds</a>.
+          Rather than paying <code>4×</code> compute for four separate runs, Hargrave is designed to share an 80%
+          pretraining trunk before branching into four distinct temperaments for the final 20%. <strong>Phase A</strong>
+          screened seven designs on a 32K vocabulary (333M screening class). <strong>Phase B</strong> promotes the
+          surviving finalists onto AI2’s Apache-2.0 <code>dolma2</code> tokeniser (<code>100,352</code> padded vocab,
+          <strong>full tied 1024-dim embedding</strong>, ~384M deployed parameters) for exact token alignment with
+          OLMo-3 logit distillation.
         </p>
       </div>
 
@@ -210,17 +188,16 @@ import {
       id="data-upgrades"
       headingId="m400-data-h"
       kicker="Part II · Track B — Data Science & Mixing (Luca Soldaini / Ai2)"
-      title="Four Luca Soldaini Data Upgrades Powering Phase 0 & Pretraining"
+      title="Four Data Upgrades Powering Phase 0 & Pretraining"
       variant="data"
-      testLabel="What Phase 0 / Bake-off tests"
+      testLabel="What Phase 0 / Trials test"
       items={MODEL_400M_DATA_UPGRADES}
     >
       <Fragment slot="sub">
-        Scaling from 103M to Hargrave 333M multiplies token spend ~3×–6×. Before running Arms 0–6, we apply{' '}
-        <a class="m400-inline-link" href="/giants?giant=luca-soldaini">Luca Soldaini</a>’s
-        2025–2026 open-data stack—screening mixes cheaply on our 100M hull with <code>DataDecide</code>, balancing
-        stage weights via <code>Olmix</code>, unlocking clean technical PDFs via <code>olmOCR 2</code>, and staging
-        16K/32K cooldown with <code>OLMo 3</code> / <code>Dolma 3</code> discipline.
+        Scaling past Ned Kelly multiplies token spend. Before running the full training stages, we apply{' '}
+        <a class="m400-inline-link" href="/giants?giant=luca-soldaini">Luca Soldaini</a>’s open-data stack — screening
+        mixes cheaply at small scale with <code>DataDecide</code>, balancing stage weights with <code>Olmix</code>,
+        extracting clean technical PDFs with <code>olmOCR 2</code>, and planning staged cooldown with <code>OLMo 3</code>.
       </Fragment>
     </HargraveTrackSection>
 
@@ -229,17 +206,15 @@ import {
       id="smol-upgrades"
       headingId="m400-smol-h"
       kicker="Part III · Track C — Small-Model Craft (Loubna Ben Allal / Hugging Face)"
-      title="Three Loubna Ben Allal Upgrades for Sub-1B Token Efficiency & Latency"
+      title="Three Upgrades for Small-Model Efficiency & Latency"
       variant="smol"
-      testLabel="What the bake-off / SFT tests"
+      testLabel="What the trials / SFT test"
       items={MODEL_400M_SMOL_UPGRADES}
     >
       <Fragment slot="sub">
-        Borrowing directly from{' '}
-        <a class="m400-inline-link" href="/giants?giant=loubna-ben-allal">Loubna Ben Allal</a>’s{' '}
-        <code>SmolLM2</code>, <code>SmolLM3</code>, and <code>FineMath</code> playbook: dual-mode{' '}
-        <code>think</code> / <code>no_think</code> control for instant browser tool calls, 0–5 educational/math
-        quality filtering, and constraint-heavy synthetic SFT.
+        Drawing on <a class="m400-inline-link" href="/giants?giant=loubna-ben-allal">Loubna Ben Allal</a>’s{' '}
+        <code>SmolLM2</code>, <code>SmolLM3</code>, and <code>FineMath</code> playbook: optional fast/deep thinking
+        control for browser tool calls, 0–5 educational/maths quality filtering, and constraint-heavy synthetic examples.
       </Fragment>
     </HargraveTrackSection>
 
@@ -247,18 +222,18 @@ import {
     <HargraveTrackSection
       id="rlvr-upgrades"
       headingId="m400-rlvr-h"
-      kicker="Part IV · Track D — Post-Training & RLVR (Nathan Lambert / Ai2)"
-      title="Three Nathan Lambert Upgrades Unlocking Hargrave 333M’s Reasoning Ceiling"
+      kicker="Part IV · Track D — Post-Training & Verifiable Practice (Nathan Lambert / Ai2)"
+      title="Three Post-Training Upgrades (SimPO Permanently Retired)"
       variant="rlvr"
-      testLabel="What Stages 5–7 test"
+      testLabel="What Stage 3 tests"
       items={MODEL_400M_RLVR_UPGRADES}
     >
       <Fragment slot="sub">
-        At 333M parameters, post-training RL compounds much harder than at 100M. We carry{' '}
-        <a class="m400-inline-link" href="/giants?giant=nathan-lambert">Nathan Lambert</a>’s{' '}
-        <code>Tülu 3</code>, <code>Dolci</code>, and <code>RewardBench</code> playbook straight into Stages 5–7:
-        deeper multi-verifier <code>RLVR</code>, strict three-stage decontamination, and calibrated safety without
-        false over-refusals.
+        Post-training compounds harder at Hargrave’s scale. Following{' '}
+        <a class="m400-inline-link" href="/giants?giant=nathan-lambert">Nathan Lambert</a>’s <code>Tülu 3</code>,{' '}
+        <code>Dolci</code>, and <code>RewardBench</code> work, we use deeper verifier-marked practice, strict
+        decontamination, and reference-anchored <code>KL-DPO</code> — with reference-free <code>SimPO</code> permanently
+        retired after small-model drift on Ned Kelly.
       </Fragment>
     </HargraveTrackSection>
 
@@ -266,44 +241,34 @@ import {
     <HargraveTrackSection
       id="attractor-upgrades"
       headingId="m400-attractor-h"
-      kicker="Part V · Track E — Mind Science, Hysteresis, Creativity & 31-Head Census"
-      title="Eight Cross-Architecture Mind-Science & Circuit Probes Run on Every Arm"
+      kicker="Part V · Track E — Behaviour, Honesty & Circuit Probes"
+      title="Eight Behaviour & Circuit Checks Run on Every Candidate"
       variant="attractor"
-      testLabel="What the 7-arm bake-off tests"
+      testLabel="What the trials test"
       items={MODEL_400M_ATTRACTOR_UPGRADES}
     >
       <Fragment slot="sub">
-        Unites{' '}
-        <a class="m400-inline-link" href="/giants?giant=julian-michels">Julian D. Michels</a>’{' '}
-        <a class="m400-inline-link" href="/leaderboard/evals/michels-attractors">attractor basins, <code>FLIP / HOLD</code> &amp; <code>QSD</code> rank geometry</a>,{' '}
-        <a class="m400-inline-link" href="/giants?giant=matthew-korpman">Matthew Korpman</a>’s{' '}
-        <a class="m400-inline-link" href="/leaderboard/evals/safety-korpman">155-model <em>Evil Attractor States</em> &amp; oversight-drift checks</a>,{' '}
-        <a class="m400-inline-link" href="/giants?giant=jack-lindsey">Jack Lindsey</a>’s{' '}
-        <a class="m400-inline-link" href="/leaderboard/evals/lindsey-persona-vectors">5-axis <em>Persona Vectors</em> &amp; 3-concept Golden Gate clamping</a>,{' '}
-        Wang’s <a class="m400-inline-link" href="/leaderboard/evals/prompt-hysteresis"><em>Prompt Hysteresis</em> &amp; latent ghost-memory erasure</a>,{' '}
-        <a class="m400-inline-link" href="/leaderboard/evals/kombine-creativity"><code>Kombine</code> combinatorial novelty</a>, and our{' '}
-        <a class="m400-inline-link" href="/leaderboard/evals/heads-v2">31-species <code>heads_v2</code> mechanistic census</a>—plus{' '}
-        <a class="m400-inline-link" href="/leaderboard/evals/ko-geiping-dyads">Ko &amp; Geiping dyads</a>,{' '}
-        <a class="m400-inline-link" href="/leaderboard/evals/cal-restoring-force">CAL restoring force</a>,{' '}
-        <a class="m400-inline-link" href="/leaderboard/evals/rowland-ray">R.A.Y.</a>, and{' '}
-        <a class="m400-inline-link" href="/leaderboard/evals/saap-dual-core">SAAP dual-core convergence</a> across all 7 Hargrave 333M hulls.
+        Tests each candidate’s stability, honesty, creative range, and attention circuitry — drawing on{' '}
+        <a class="m400-inline-link" href="/giants?giant=julian-michels">Julian D. Michels</a>,{' '}
+        <a class="m400-inline-link" href="/giants?giant=matthew-korpman">Matthew Korpman</a>,{' '}
+        <a class="m400-inline-link" href="/giants?giant=jack-lindsey">Jack Lindsey</a>,{' '}
+        <a class="m400-inline-link" href="/leaderboard/evals/prompt-hysteresis">Prompt Hysteresis</a>,{' '}
+        <a class="m400-inline-link" href="/leaderboard/evals/kombine-creativity">Kombine</a>, and our{' '}
+        <a class="m400-inline-link" href="/leaderboard/evals/heads-v2">31-species head census</a>.
       </Fragment>
     </HargraveTrackSection>
 
-    <!-- SECTION 6: 7-ARM + STAGE B BAKE-OFF MATRIX -->
+    <!-- SECTION 6: PHASE A SCREENING MATRIX -->
     <section id="bakeoff-matrix" class="m400-section" aria-labelledby="m400-matrix-h">
       <div class="m400-sec-head">
-        <div class="m400-kicker">Part VI · Experimental Design</div>
-        <h2 id="m400-matrix-h" class="m400-h2">7-Arm + Stage B Iso-Parameter (333M · 20L × 1024w) Bake-Off Matrix</h2>
+        <div class="m400-kicker">Part VI · Phase A Screening Matrix (Complete)</div>
+        <h2 id="m400-matrix-h" class="m400-h2">Phase A Architecture Screening Table (20L × 1024w)</h2>
         <p class="m400-sec-sub">
-          After Phase 0 (<code>4 × 1.5B</code> 100M proxy) locks the data mix and 9 <code>150M</code>-token LR
-          micro-checks tune <code>mHC</code>, <code>LatentMoE</code>, and <code>GDN-2</code>, all 7 arms race{' '}
-          <code>3.0B</code> tokens (WSD trunk saved at <code>2.55B</code>), and the top 3 + Stage B KL combo race to{' '}
-          <code>8.0B</code> (<code>1.20×</code> Chinchilla) — total cost <strong>$112–$150</strong> on single-GPU 5090s,
-          scored on <a class="m400-inline-link" href="/models/ned-kelly/leaderboard#fight-card">Queensberry MCP</a>,{' '}
-          <a class="m400-inline-link" href="/leaderboard/evals/instructions-context">2K/4K/8K zero-shot NIAH</a>, domain{' '}
-          <a class="m400-inline-link" href="/leaderboard/evals/language-au#task-bpb"><code>task_bpb</code></a>, and{' '}
-          <a class="m400-inline-link" href="/leaderboard/evals#group-mind_science">all mind-science undercard rounds</a>.
+          Technical reference for the seven Phase A designs (333M screening class, 32K vocabulary) that fed our two
+          Phase B finalists (<code>Logos</code> and <code>Synthesis</code>, ~384M deployed on full tied 1024-dim{' '}
+          <code>dolma2</code>, <code>&lt; US$500</code> adaptive budget). See the{' '}
+          <a class="m400-inline-link" href="?tab=bakeoffs" data-m400-tab="bakeoffs">Bake-Offs tab</a> for results and
+          elimination verdicts.
         </p>
       </div>
 
@@ -373,12 +338,11 @@ import {
 
     <footer class="m400-footer">
       <p>
-        <strong>Status:</strong> Round 1 bake-off is actively running on RTX 5090s (Arm 2 <code>mHC + KDA</code>{' '}
-        currently leads). All 7 bake-off kernels + our 6-pillar Michels, Korpman, Lindsey &amp; Wang{' '}
-        <code>attractors</code> evaluator (plus <code>kombine</code> and <code>heads_v2</code>) are live in{' '}
-        <code>nothingup-engine</code>. Review Ned Kelly’s shipped Charter v20 (Op 7–0) baseline on{' '}
-        <a href="/models/ned-kelly">Spec &amp; Bake-Off</a>, or browse all 14 researchers on{' '}
-        <a href="/giants?model=hargrave">Giants (filtered to Hargrave 333M)</a>:{' '}
+        <strong>Status:</strong> Phase A screening (7 designs) is complete; Phase B is live with two finalists
+        (<code>Logos</code> vs. <code>Synthesis</code>; <code>Poiesis</code> eliminated; SimPO permanently retired).
+        Review <a href="/models/ned-kelly">Ned Kelly</a>, run your own trial in the{' '}
+        <a href="/factory">open-source Factory</a>, or browse all 14 researchers on{' '}
+        <a href="/giants?model=hargrave">Giants (Hargrave)</a>:{' '}
         <a href="/giants?giant=songlin-yang">Songlin Yang</a>,{' '}
         <a href="/giants?giant=luca-soldaini">Luca Soldaini</a>,{' '}
         <a href="/giants?giant=loubna-ben-allal">Loubna Ben Allal</a>,{' '}
@@ -403,7 +367,7 @@ import {
       data-m400-panel="bakeoffs"
       class="m400-bk-panel"
       hidden
-      aria-label="Hargrave 333M Bake-Offs and Flagship Selection"
+      aria-label="Hargrave Bake-Offs and Final Selection"
     >
       <HargraveBakeoffsTab />
     </section>
@@ -414,7 +378,7 @@ import {
       data-m400-panel="leaderboard"
       class="m400-lb-panel"
       hidden
-      aria-label="Hargrave 333M Sub-1B Leaderboard"
+      aria-label="Hargrave Sub-1B Leaderboard"
     >
       <HargraveLeaderboard client:load />
     </section>

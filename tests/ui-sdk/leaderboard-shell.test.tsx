@@ -204,10 +204,10 @@ describe('LeaderboardShell 3-tab routing (Fight Card, Sub-400M, Ten Goals), Sub-
     expect(screen.queryByRole('tab', { name: /Sub-1B/i })).toBeNull();
     const fightTab = screen.getByRole('tab', { name: 'Fight Card · 9 Bouts' });
     expect(fightTab.getAttribute('aria-selected')).toBe('true');
-    expect(screen.getByText('Why Queensberry Rules for a 100M Model?')).toBeTruthy();
+    expect(screen.getByText('Why Queensberry Rules for a Small Model?')).toBeTruthy();
     expect(screen.getByText('The 9-Bout Fight Card')).toBeTruthy();
     await waitFor(() => {
-      expect(screen.getByText(/Queensberry MCP Record/i)).toBeTruthy();
+      expect(screen.getByText(/Head-to-Head Record/i)).toBeTruthy();
     });
     expect(screen.getAllByText(/Official Sub-400M Flagship/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/2W.*0T.*0L/).length).toBeGreaterThan(0);
@@ -243,7 +243,7 @@ describe('LeaderboardShell 3-tab routing (Fight Card, Sub-400M, Ten Goals), Sub-
       expect(screen.getByText('Ten checks we set ourselves')).toBeTruthy();
     });
     expect(screen.getByText('96.8 MB · missed')).toBeTruthy();
-    expect(screen.getByText(/Mixed-group WebGPU Q4/i)).toBeTruthy();
+    expect(screen.getByText(/Compressed 4-bit browser download fits comfortably under 70 MB/i)).toBeTruthy();
     expect(screen.getAllByText('MCP Record')).toHaveLength(4);
     expect(screen.getByText('The MCP Tool-Calling Record')).toBeTruthy();
 
@@ -354,10 +354,10 @@ describe('All-Categories Sub-400M Scorecard & Category Drilldown', () => {
     expect(screen.getByText('Queensberry Title')).toBeTruthy();
     expect(screen.getByText('Capability Undercard')).toBeTruthy();
     expect(screen.getByText('Mind Science & Circuits')).toBeTruthy();
-    expect(screen.getByRole('button', { name: /Open Attractors & Hysteresis benchmarks/i })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Open Attractors & Stability benchmarks/i })).toBeTruthy();
 
     // Clicking a category drill button switches to that category's individual benchmarks
-    fireEvent.click(screen.getByRole('button', { name: /Open Attractors & Hysteresis benchmarks/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Open Attractors & Stability benchmarks/i }));
     await waitFor(() => {
       expect(screen.getByText('41.0%')).toBeTruthy();
     });
@@ -433,7 +433,7 @@ describe('Queensberry Rules Charter & 9-Bout Poster Showcase', () => {
 
     const charter = container.querySelector('.hb-qb-charter') as HTMLElement;
     expect(charter).toBeTruthy();
-    expect(within(charter).getByText('Why Queensberry Rules for a 100M Model?')).toBeTruthy();
+    expect(within(charter).getByText('Why Queensberry Rules for a Small Model?')).toBeTruthy();
     expect(within(charter).getByText('R1')).toBeTruthy();
     expect(within(charter).getByText('R2')).toBeTruthy();
     expect(within(charter).getByText('R3')).toBeTruthy();
@@ -446,7 +446,7 @@ describe('Queensberry Rules Charter & 9-Bout Poster Showcase', () => {
     expect(within(charter).getByText('JSONSchemaBench')).toBeTruthy();
 
     expect(within(charter).getByText('One Real Variant (1 vs 1)')).toBeTruthy();
-    expect(within(charter).getByText('Matched-n & Native Tool Templates')).toBeTruthy();
+    expect(within(charter).getByText('Same Questions & Native Tool Templates')).toBeTruthy();
     expect(within(charter).getByText('Open 8-Round Non-Title Undercard')).toBeTruthy();
 
     expect(container.querySelector('.hb-chronicles-strip')).toBeNull();
@@ -477,7 +477,7 @@ describe('Queensberry Rules Charter & 9-Bout Poster Showcase', () => {
     stubFetch();
     const { container } = render(<HarbourBouts />);
 
-    fireEvent.click(screen.getByRole('button', { name: 'BoxRec Ledger' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Scorecard Table' }));
     expect(container.querySelector('.hb-ledger-wrap')).toBeTruthy();
 
     const rows = [...container.querySelectorAll('a.hb-ledger-row')];
@@ -678,11 +678,11 @@ describe('FleetLeaderboard Operation 7–0 variant priority', () => {
     });
 
     // Backfire lens surfaces Gemma-3-270M's -11.55 negative steering inversion directly
-    fireEvent.click(screen.getByRole('button', { name: 'Backfire' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Backfire Checks' }));
     expect(screen.getByText('Steer -11.55')).toBeTruthy();
 
-    // Judge Base lens excludes IFEval (post-training only), keeping 3 pretraining evals
-    fireEvent.click(screen.getByRole('button', { name: 'Judge Base' }));
+    // Pretrained Base lens excludes IFEval (post-training only), keeping 3 pretraining evals
+    fireEvent.click(screen.getByRole('button', { name: 'Pretrained Base' }));
     expect(screen.getByRole('button', { name: 'By Eval (3)' })).toBeTruthy();
 
     // Open Characteristics Lab — separates Mamba-2 Hybrid from Dense Transformer & surfaces IBM natural ablation
@@ -733,7 +733,7 @@ describe('FleetLeaderboard Operation 7–0 variant priority', () => {
       />,
     );
 
-    expect(screen.getByText('Release checks · Ned Kelly 100M')).toBeTruthy();
+    expect(screen.getByText('Release checks · Ned Kelly')).toBeTruthy();
     expect(screen.getByText(/5 of 10 passed/)).toBeTruthy();
     expect(screen.getByText('85% · passed')).toBeTruthy();
     expect(screen.getByText('29 tokens · passed')).toBeTruthy();

@@ -758,8 +758,8 @@ function FleetLeaderboardInner({
             <b>{lensBenches.length}</b> evals
             {flagship ? ` · Ned Kelly ${flagshipInView}/${lensBenches.length}` : ''}
           </span>
-          <span className="fleetlb-strip-basis" title="Self-run scores across matched samples; small n under each score indicates sample size.">
-            Self-run matched-n scores
+          <span className="fleetlb-strip-basis" title="Self-run matched-n scores: every model answered the same questions under the same scoring rules. Small n values show sample size.">
+            Self-run · same questions
           </span>
         </div>
 
@@ -1308,10 +1308,10 @@ function FleetLeaderboardInner({
                     type="button"
                     className={`fleetlb-th-btn${sortCol === 'avg_idx' ? ' sorted' : ''}`}
                     onClick={() => toggleSort('avg_idx')}
-                    title={`Mean within-cohort percentile (0–100) across the 4 Pillars under "${activeLensMeta.label}"`}
+                    title={`Mean within-cohort percentile (0–100, NOT raw accuracy %) across the 4 Pillars under "${activeLensMeta.label}"`}
                   >
                     <span>Overall</span>
-                    <span className="fleetlb-th-sub">{activeLensMeta.shortLabel}</span>
+                    <span className="fleetlb-th-sub">0–100 percentile</span>
                   </button>
                 </th>
                 {pillarScorecard.columns.map((col) => {
@@ -1536,10 +1536,10 @@ function FleetLeaderboardInner({
                       type="button"
                       className={`fleetlb-th-btn${sortCol === 'avg_idx' ? ' sorted' : ''}`}
                       onClick={() => toggleSort('avg_idx')}
-                      title="Mean within-cohort percentile index (0–100) across qualified categories"
+                      title="Mean within-cohort percentile (0–100, NOT raw accuracy %) across qualified categories"
                     >
                       <span>Overall</span>
-                      <span className="fleetlb-th-sub">avg idx</span>
+                      <span className="fleetlb-th-sub">0–100 pct</span>
                     </button>
                   </th>
                   <th>

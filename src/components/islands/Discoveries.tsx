@@ -438,15 +438,15 @@ function Discoveries() {
 
           <section className={cardCls(false, 'panel tfstep')}>
             <div className="tfn">6</div><div className="tfb">
-              <h2>The forecast: from the sizes Nothing Up can train to the size it can't</h2>
-              <p>The Mac cannot train a 400M model, so the claim is a forecast. Each Nothing Up size's best voyage gives one point, chaining lift against parameters, and two curves are fitted in log parameters: a <b>straight line</b> (conservative) and a <b>bending curve</b> (probable, since chaining bends upward with size in the outside models). Each is read at a tenth of each competitor's size. A <b>bootstrap</b> (1,000 draws, resampling the pairs and the seeds) gives a 5–95% band and <b>P</b>, the share of draws at or above the competitor's chaining lift. No forecast is made until <b>three sizes</b> are above the noise: a curve through noise extrapolates nothing.</p>
+              <h2>The forecast: scaling from smaller runs to larger targets</h2>
+              <p>Larger models exceed local laptop budgets, so historical scaling points are fitted in log parameters with a <b>straight line</b> (conservative) and a <b>bending curve</b> (probable), evaluated at a tenth of each competitor&apos;s size. A <b>bootstrap</b> (1,000 draws) gives a 5–95% band and <b>P</b>, the share of draws at or above the competitor&apos;s chaining lift. For current live scores across Ned Kelly, Hargrave, and external models, see the <a href="/models/ned-kelly/leaderboard">Fleet Leaderboard</a> and <a href="/leaderboard/evals">Eval Directory</a>.</p>
             </div>
           </section>
 
           <section className={cardCls(false, 'panel tfstep')}>
             <div className="tfn">7</div><div className="tfb">
               <h2>The rule, pre-registered</h2>
-              <p>The claim is <b>made</b> when the forecast is trusted (three sizes above the noise) and P ≥ 0.9 on the straight line for <b>every</b> competitor in the 2–4B range. It is <b>probable</b> when only the bending curve reaches 0.9. Anything less is not claimed. The rule was written down before the readings (DECISIONS.md, "Smoking Qwen, pre-registered"), so it cannot bend to them.</p>
+              <p>The claim is <b>made</b> when the forecast is trusted (three sizes above the noise) and P ≥ 0.9 on the straight line for <b>every</b> competitor in the 2–4B range. It is <b>probable</b> when only the bending curve reaches 0.9. Anything less is not claimed. The rule was written down before the readings were taken, so it cannot bend to them.</p>
             </div>
           </section>
         </div>
@@ -598,7 +598,7 @@ function Discoveries() {
         <h1>
           <a className={crumbCls('back')} href={DB}>← Discoveries</a>{' '}
           Head kinds{' '}
-          <span className="q">what is known of the field beyond our own ships: every kind of attention head the papers have named, the census's clusters beyond our sixteen cards, and the Qwen 4B mapping still to be sorted. What our own ships have found is in <a href={DB}>Discoveries</a></span>
+          <span className="q">what is known of the field beyond our own models: every kind of attention head the papers have named, and the census clusters across tracked architectures. For current Ned Kelly, Hargrave, and external results, visit the <a href="/models/ned-kelly/leaderboard">Leaderboard</a> and <a href="/leaderboard/evals">Eval Directory</a>.</span>
         </h1>
         <TabNav
           id="masaqdiscnav"
@@ -661,8 +661,8 @@ function Discoveries() {
           </>
         ) : (
           <section className={cardCls(false, 'panel')}>
-            <h2>Qwen 4B: still to be sorted <span className="note">the audit that fills the per-head and per-card columns</span></h2>
-            <p className="note">The sixteen cards already have Qwen readings (<a href={`${DB}/stars?tab=cards`}>the Factory's cards</a>), and its 1,152 heads are censused (<a href={`${MB}/cards`}>the clusters</a>). The twenty-one head kinds do not yet have per-kind Qwen readings. When the cause and card audit lands, this tab becomes the mapping: per head kind in Qwen, per card in Qwen, and the rows that still have no home.</p>
+            <h2>Qwen 4B head-kind mapping <span className="note">coverage status across the 21 head kinds and 16 cards</span></h2>
+            <p className="note">The sixteen cards already have Qwen readings (<a href={`${DB}/stars?tab=cards`}>the Factory&apos;s cards</a>), and its 1,152 heads are censused (<a href={`${MB}/cards`}>the clusters</a>). Per-kind Qwen mappings across the twenty-one head kinds are not yet complete; see our live 31-species head census on the <a href="/leaderboard/evals/heads-v2">Eval Directory</a>.</p>
           </section>
         )}
       </div>

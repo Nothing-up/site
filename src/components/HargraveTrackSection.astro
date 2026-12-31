@@ -1,5 +1,5 @@
 ---
-// Reusable upgrade-track section for Hargrave 333M (/models/hargrave) Tracks B, C, D, and E.
+// Reusable upgrade-track section for Hargrave (/models/hargrave) Tracks B, C, D, and E.
 // Renders the shared card / rail / 3-column detail-grid structure with semantic track accents.
 import { splitInlineCode } from '../lib/inlineCode';
 
@@ -38,7 +38,7 @@ const {
   title,
   variant,
   testLabel,
-  whyLabel = 'Why Hargrave 333M needs it',
+  whyLabel = 'Why Hargrave needs it',
   items,
 } = Astro.props;
 ---
@@ -96,7 +96,7 @@ const {
           </p>
           <div class="m400-detail-grid">
             <div class="m400-detail-box">
-              <div class="m400-detail-lbl">How we’ll implement it</div>
+              <div class="m400-detail-lbl">How it works in the engine</div>
               <p>
                 {splitInlineCode(item.howWeImplement).map((seg) =>
                   seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,

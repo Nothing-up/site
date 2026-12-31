@@ -77,27 +77,27 @@ function Foreign() {
     <div {...sectionProps('foreign')}>
       <h1>
         <Tip label={band ? `back to ${band.name} models` : 'back to tracked models'}><a className={crumbCls('back')} href={band ? `/countries/models/${band.key}` : '/countries/models'}>← {band ? band.name : 'Models'}</a></Tip>{' '}
-        <span>{d?.label || key || 'foreign ship'}</span>{' '}
+        <span>{d?.label || key || 'external model'}</span>{' '}
         <span className="q">
           {d ? (
             <>
               {d.flag ? <img className="flag" src={`/flags/${encodeURIComponent(d.flag)}.svg`} alt={d.flag_name || d.flag} title={d.flag_name || d.flag} loading="lazy" /> : null}{' '}
-              {d.model} · {d.params ? `${big(d.params)} parameters` : 'parameters unknown'} · a foreign ship in the Reach
+              {d.model} · {d.params ? `${big(d.params)} parameters` : 'parameters unknown'} · external model
             </>
           ) : null}
         </span>
       </h1>
       {error ? (
         <div className={emptyCls()}>
-          this foreign ship could not be read: {error}{PUBLIC_EDITION ? null : <> (restart <span className="mono">thorp dash</span> if this server predates it)</>}
+          Could not load this external model: {error}
         </div>
       ) : !d ? (
-        <div className={emptyCls()}>reading the foreign ship…</div>
+        <div className={emptyCls()}>Loading external model…</div>
       ) : (
         <>
           <TabNav
             id="foreignnav"
-            ariaLabel="foreign ship sections"
+            ariaLabel="external model sections"
             items={[
               { key: 'readings', label: 'Readings', href: href('readings'), active: tab === 'readings' },
               { key: 'versions', label: 'Versions', href: href('versions'), active: tab === 'versions' },
@@ -108,7 +108,7 @@ function Foreign() {
             <ForeignBody d={d} />
             {census.data?.found ? (
               <section className={cardCls(false, 'panel')} id="heads">
-                <h2>Every head, by category <span className="note">the census of all {census.data.n_heads ?? ''} heads (thorp.head_census): every kind the toolkit measures, grouped, with the heads at or above each kind's mark, and the heads no card names. Expand a category to list its heads: layer, what names it, and the readings that identify it. The kinds themselves are charted under <a href={HEAD_KINDS}>head kinds</a> in the Factory's discoveries</span></h2>
+                <h2>Every head, by category <span className="note">the census of all {census.data.n_heads ?? ''} heads: every kind the toolkit measures, grouped with the heads at or above each threshold. The kinds themselves are charted under <a href={HEAD_KINDS}>head kinds</a> in the Factory&apos;s discoveries</span></h2>
                 <div dangerouslySetInnerHTML={{ __html: headsCensusHtml(census.data) }} />
               </section>
             ) : null}
@@ -125,7 +125,7 @@ function Foreign() {
           <div className={`shiptab${tab === 'chat' ? ' active' : ''}`}>
             {tab === 'chat' ? (
               <>
-                <h1>Chat <span className="q">with this foreign ship&apos;s own weights; its answer is a continuation, with no head audit (the audit reads our own GPT)</span></h1>
+                <h1>Chat <span className="q">with this external model&apos;s own weights (raw continuation, no head audit)</span></h1>
                 {d.versions && d.versions.length > 1 ? (
                   <div className="handtools" data-filters>
                     <label className="note" htmlFor="chatver">version</label>
@@ -168,12 +168,12 @@ function VersionsBody({ d }: { d: ForeignData }) {
                 <td>{r.read ? <a href={`/foreign/${encodeURIComponent(r.key)}`}>read →</a> : <span className="s">not read yet</span>}</td>
               </tr>
             ))}
-            {rows.length ? null : <tr><td colSpan={5} className={emptyCls(true)}>no base or instruct checkpoint is in the registry</td></tr>}
+            {rows.length ? null : <tr><td colSpan={5} className={emptyCls(true)}>no base or instruct checkpoint is listed</td></tr>}
           </tbody>
         </table>
       </div>
       {rows.length && !hasBoth ? (
-        <p className="note mt">No twin is in the registry: {d.label} was published as <b>{rows[0].tuning}</b> only, so there is no other side to compare.</p>
+        <p className="note mt">No twin checkpoint listed: {d.label} was published as <b>{rows[0].tuning}</b> only, so there is no other side to compare.</p>
       ) : null}
     </section>
   );
@@ -191,13 +191,13 @@ function ForeignBody({ d }: { d: ForeignData }) {
     <>
       <img className="foreignart" src={`/art/${encodeURIComponent(d.key)}.webp`} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} />
       <p style={{ margin: '8px 0 14px' }}>
-        <a className={btnCls()} href={`/foreign/${encodeURIComponent(d.key)}/chat`}>Chat with this ship</a>{' '}
-        <span className="note">experimental: the foreign ship&apos;s own MLX weights answer, if they are cached; no head audit on an outside model.</span>
+        <a className={btnCls()} href={`/foreign/${encodeURIComponent(d.key)}/chat`}>Chat with this model</a>{' '}
+        <span className="note">experimental: runs the model&apos;s own local weights if cached; no head audit on external models. · Compare against <a href="/models">our models</a> or build in <a href="/factory">The Factory →</a></span>
       </p>
       <div className="harbourrules">
         <div className="k">
-          A spyglass, not a ship of ours{' '}
-          <span className="s">{d.label} is an outside model. Its readings are kept in s4.outside_readings; it has no spec, no ledger run and no weights here. Read-only.</span>
+          External model (read-only){' '}
+          <span className="s">{d.label} is an outside model evaluated for comparison. It has no Nothing Up training spec or ledger run here. Read-only.</span>
         </div>
       </div>
       <div className="govstats">
@@ -279,13 +279,13 @@ function ControlTokens({ d }: { d: ForeignData }) {
             </tbody>
           </table>
         </div>
-      ) : <div className={emptyCls()}>this ship&apos;s tokeniser is not in the MLX cache, so its control tokens cannot be read</div>}
+      ) : <div className={emptyCls()}>this model&apos;s tokeniser is not in the local cache, so its control tokens cannot be inspected</div>}
       <details className="archive" onToggle={(e) => { if ((e.target as HTMLDetailsElement).open) setShowAll(true); }}>
-        <summary>Every foreign ship&apos;s control tokens <span className="note">the same table across the Market Harbour: what each tokeniser declares and what is not in its embeddings</span></summary>
+        <summary>All external models&apos; control tokens <span className="note">what each tracked tokeniser declares and what is missing from its embeddings</span></summary>
         {!showAll ? null : !all.data ? <div className={emptyCls()}>reading the tokenisers…</div> : (
           <div className="scroll">
             <table className="lbtable">
-              <thead><tr><th>ship</th><th>control tokens</th><th>not in the embeddings</th></tr></thead>
+              <thead><tr><th>model</th><th>control tokens</th><th>not in the embeddings</th></tr></thead>
               <tbody>
                 {(all.data.models || []).map((m) => {
                   const ts = m.tokens || [];

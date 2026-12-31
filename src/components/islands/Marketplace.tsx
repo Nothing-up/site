@@ -67,7 +67,9 @@ function Marketplace() {
       <header className="mk-hero">
         <h1>Australian Compute Market</h1>
         <p className="mk-lead">
-          Sovereign capacity, clean-grid efficiency, and our plan to take Australian startups from 1B to 5+ world-class 30B open models.
+          Sovereign capacity, clean-grid efficiency, and our plan to grow from small open models like{' '}
+          <a href="/models/ned-kelly">Ned Kelly</a> and <a href="/models/hargrave">Hargrave</a> (built in our{' '}
+          <a href="/factory">100M–7B Factory</a>) to 5+ Australian 30B open models.
         </p>
 
         <div className="mk-kpis" aria-label="Australian compute headline figures">
@@ -79,7 +81,7 @@ function Marketplace() {
           <div className="mk-kpi">
             <b>{SOVEREIGN_COUNT} campuses</b>
             <span>AU sovereign registry</span>
-            <small>{WEIGHTED_TFW} TFLOP/s per W weighted avg</small>
+            <small>{WEIGHTED_TFW} TF/W (TFLOP/s per watt) avg</small>
           </div>
           <div className="mk-kpi">
             <b>0 → 5+</b>
@@ -89,7 +91,7 @@ function Marketplace() {
           <div className="mk-kpi">
             <b>A$100k → A$2M+</b>
             <span>Sovereign GPU pools</span>
-            <small>Cohort 1 (1B) → NRF scale-up to 30B</small>
+            <small>Cohort 1 → National Reconstruction Fund (NRF) scale-up</small>
           </div>
         </div>
       </header>

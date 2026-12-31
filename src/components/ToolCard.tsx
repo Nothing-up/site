@@ -81,7 +81,7 @@ export function toolSay(name: string, args: Record<string, unknown> = {}): strin
     case 'nothingup.search_models':
       return args.query ? `searched leaderboard for “${clip(args.query, 38)}”` : 'searched the leaderboard';
     case 'nothingup.flagship_info':
-      return `read Ned Kelly 100M ${args.topic || 'specs'}`;
+      return `read Ned Kelly ${args.topic || 'specs'}`;
     case 'arxiv.search_papers':
       return args.query ? `searched arXiv for “${clip(args.query, 38)}”` : 'searched arXiv';
     case 'arxiv.get_paper':

@@ -1,17 +1,21 @@
 ---
 // The Factory's default landing route (/factory):
-// Renders the Train From Scratch workbench directly. Built models live at top-level /models.
+// Opens with the Factory orientation banner (Specimen 5), followed by the Train From Scratch workbench.
 import Layout from '../../layouts/Layout.astro';
 import FactoryModes from '../../components/FactoryModes.astro';
+import FactoryIntroBanner from '../../components/FactoryIntroBanner.astro';
 import TrainFromScratchIsland from '../../components/islands/TrainFromScratchIsland';
 ---
 <Layout
   carved
-  title="Train From Scratch — The Factory — Nothing Up"
-  description="Build a sovereign language model from random weights in the Nothing Up Factory — with licence-audited corpora, custom hulls, and capped bake-off screens."
+  title="The Factory — Open-Source AI Workshop — Nothing Up"
+  description="The exact Apache-2.0 workshop that built Ned Kelly — free for anyone to run locally on Mac, Windows, or Linux, or to price a capped run on Australian sovereign GPUs."
 >
   <FactoryModes current="scratch" />
   <main id="main-content">
-    <TrainFromScratchIsland client:load />
+    <FactoryIntroBanner workbenchHref="#factory-workbench" />
+    <div id="factory-workbench">
+      <TrainFromScratchIsland client:load />
+    </div>
   </main>
 </Layout>

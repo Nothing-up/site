@@ -21,8 +21,9 @@ export function getStaticPaths() {
 const WINGS = ['english', 'knowledge', 'skills', 'conversation', 'character', 'irish'];
 const path = (Astro.params.path as string) || '';
 const copy = WINGS.includes(path) ? oneWing(await libraryTreeCopy(), path) : undefined;
+const pageTitle = path ? `${path.charAt(0).toUpperCase()}${path.slice(1).replace(/-/g, ' ')} — The Library — Nothing Up` : 'The Library — Nothing Up';
 ---
-<Layout carved>
+<Layout carved title={pageTitle}>
   <main id="main-content">
     {WINGS.includes(path)
       ? <LibraryWingRooms client:load wingKey={path} initial={copy} />

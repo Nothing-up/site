@@ -2,9 +2,10 @@
 // The book's reader (13 November): the same island as /book, which reads the address.
 import Layout from '../../layouts/Layout.astro';
 import Book from '../../components/islands/Book';
+import { BOOK } from '../../lib/firstCards';
 ---
 
-<Layout carved>
+<Layout carved title={`Read ${BOOK.title} (${BOOK.version}) — The Book — Nothing Up`}>
   <main id="main-content">
     <Book client:load />
   </main>

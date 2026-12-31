@@ -208,9 +208,9 @@ const GLOSSARY = [
       'Blending recent training snapshots into a smooth running average. It removes step-to-step wobble for free without extra GPU time.',
   },
   {
-    term: '4-bit quantization',
+    term: '4-bit quantisation',
     meaning:
-      'Compressing each weight from 16 bits down to 4 bits so the finished 100M model shrinks to 64.8 MB and runs privately on a laptop or phone.',
+      'Compressing each weight from 16 bits down to 4 bits so the finished Ned Kelly model shrinks to 64.8 MB and runs privately on a laptop or phone.',
   },
 ];
 
@@ -485,7 +485,7 @@ function Experiment100mResultsView({ DATA, embedded = false }: { DATA: Experimen
       {/* Hero */}
       <header className="e100-hero">
         <div className="e100-eyebrow">
-          <span>{embedded ? 'BAKE-OFF LAB NOTEBOOK' : 'THE FACTORY · NED KELLY 100M · OPEN LAB NOTEBOOK'}</span>
+          <span>{embedded ? 'BAKE-OFF LAB NOTEBOOK' : 'THE FACTORY · NED KELLY · OPEN LAB NOTEBOOK'}</span>
           <span className="e100-sep">·</span>
           <span>UPDATED {followup?.updated ?? DATA.date}</span>
         </div>
@@ -541,7 +541,7 @@ function Experiment100mResultsView({ DATA, embedded = false }: { DATA: Experimen
           <li>
             <strong>2. Training recipe (Arm 5 · AdamW + clean boundaries):</strong> Stopping unrelated documents from
             bleeding into each other, adding a gentle warm-up, and averaging recent saves cut tool-calling error by{' '}
-            <strong>8%</strong>. Plain <code>AdamW</code> tied the newer <code>Muon</code> optimizer, so we chose the
+            <strong>8%</strong>. Plain <code>AdamW</code> tied the newer <code>Muon</code> optimiser, so we chose the
             simpler one.
           </li>
           <li>
@@ -554,7 +554,7 @@ function Experiment100mResultsView({ DATA, embedded = false }: { DATA: Experimen
 
         <div className="e100-callout">
           <strong>Important note for newcomers:</strong> Every score on this page is a <em>Stage 1 base model</em>—it
-          has only learned to read and predict text and tool patterns. The finished model’s scores are on the{' '}
+          has only learnt to read and predict text and tool patterns. The finished model’s scores are on the{' '}
           <a href="/models/ned-kelly" className="e100-inline-link">Spec &amp; Bake-Off tab</a>.
         </div>
       </section>
@@ -651,7 +651,7 @@ function Experiment100mResultsView({ DATA, embedded = false }: { DATA: Experimen
               Once Arm 1 won the architecture race, we kept its exact design and fixed four training hygiene issues:
               adding a gentle warm-up, resetting memory between unrelated documents so one text cannot bleed into the
               next (<code>doc_mask</code>), adding a stability guardrail (<code>z-loss</code>), and training in cleaner
-              16-bit math instead of noisy 8-bit math. We ran that clean recipe with two optimizers:{' '}
+              16-bit maths instead of noisy 8-bit maths. We ran that clean recipe with two optimisers:{' '}
               <strong>Muon</strong> (Arm 4) and plain <strong>AdamW</strong> (Arm 5).
             </p>
           </div>
@@ -723,7 +723,7 @@ function Experiment100mResultsView({ DATA, embedded = false }: { DATA: Experimen
             <div className="e100-takeaway">
               <strong>What we decided (and what happened next):</strong> Half speed edged out full speed on tool
               questions (2.9% less error) and by 0.7% on unseen text (inside our 1% tie rule). That told us full speed
-              wasn’t broken, just noisy. Ned Kelly resumed from her clean <strong>10B averaged checkpoint</strong> on a
+              wasn’t broken, just noisy. Ned Kelly resumed from its clean <strong>10B averaged checkpoint</strong> on a
               smooth downward slope (<code>0.000784 → 0.00040</code>), and completed Stage 1. That averaged checkpoint then went into the longer-reading stage.
             </div>
           )}
@@ -777,7 +777,7 @@ function Experiment100mResultsView({ DATA, embedded = false }: { DATA: Experimen
           <h2 id="lab-data">Full lab tables, benchmarks & run IDs</h2>
           <p>
             Every raw measurement from the 5 arms, the paused flagship run, and the Apple Silicon / 4-bit checks is
-            kept open below if you want to verify the math yourself.
+            kept open below if you want to verify the maths yourself.
           </p>
         </div>
 
@@ -921,7 +921,7 @@ function Experiment100mResultsView({ DATA, embedded = false }: { DATA: Experimen
                     dir="high"
                   />
                   <MetricRow
-                    label="When2Call normalized accuracy (n=400)"
+                    label="When2Call normalised accuracy (n=400)"
                     href="/leaderboard/evals/when2call#when2call"
                     values={arms.map((a) => a.eval?.when2call['when2call/acc_norm'])}
                     formatVal={(v) => fmtPct(v, 2)}

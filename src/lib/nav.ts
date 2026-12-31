@@ -33,17 +33,17 @@ export interface TabItem {
 export const MAIN_TABS: MainTab[] = [
   {
     key: 'models', label: 'Models', href: '/models',
-    title: 'Ned Kelly 100M, Hargrave 333M, their leaderboards, checkpoints, and evaluations',
+    title: 'Ned Kelly, Hargrave, leaderboards, checkpoints, and evaluations',
     match: ['/models', '/factory/models', '/leaderboard'],
   },
   {
     key: 'factory', label: 'Factory', href: '/factory',
-    title: 'build and train models locally or on sovereign GPUs',
+    title: 'the open-source workshop: run free locally or train on sovereign GPUs',
     match: ['/factory', '/ends-of-invention/factory'],
   },
   {
     key: 'giants', label: 'Giants', href: '/giants',
-    title: 'the researchers, papers, corpora, and open-source tools behind every Nothing Up model',
+    title: 'the researchers, papers, datasets, and open-source tools behind Ned Kelly and Hargrave',
     match: ['/giants'],
   },
   {
@@ -51,7 +51,7 @@ export const MAIN_TABS: MainTab[] = [
     title: 'every book and source the models read, by language and licence',
     match: ['/library', '/shelves'],
   },
-  { key: 'book', label: 'Book', href: '/book', title: 'the book: read it, download it, send it to a Kindle', match: ['/book'] },
+  { key: 'book', label: 'Book', href: '/book', title: 'the book: read it, download it, or send it to a Kindle', match: ['/book'] },
 ];
 
 /** Compact footer links for key pages not already in the top header. */

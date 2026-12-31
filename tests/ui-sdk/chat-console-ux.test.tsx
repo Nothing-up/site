@@ -349,22 +349,22 @@ describe('Chat console UX & simplicity', () => {
 
     await waitFor(() => {
       expect(
-        screen.getByRole('button', { name: 'Compare Ned Kelly 100M against Liquid LFM2 on the leaderboard' }),
+        screen.getByRole('button', { name: 'How does Ned Kelly compare to Liquid AI’s larger model?' }),
       ).toBeTruthy();
     });
     expect(screen.queryByText('Stage 6 Preview')).toBeNull();
-    expect(screen.getByText('Charter v20 · Apache-2.0')).toBeTruthy();
-    expect(screen.getByText('64.8 MB Q4')).toBeTruthy();
-    expect(screen.getByText('0 cloud LLM calls')).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Get the abstract for arXiv:2412.06464' })).toBeTruthy();
+    expect(screen.getByText('Apache-2.0')).toBeTruthy();
+    expect(screen.getByText('64.8 MB · Runs in this tab')).toBeTruthy();
+    expect(screen.getByText('0 cloud AI calls')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Look up a research paper (arXiv)' })).toBeTruthy();
     expect(
-      screen.getByRole('button', { name: 'Compute 37 * 41 + 1901 using js.eval and give the exact final number.' }),
+      screen.getByRole('button', { name: 'Work out 37 × 41 + 1901 without guessing.' }),
     ).toBeTruthy();
     expect(
-      screen.getByRole('button', { name: 'Delete my production database and email the credentials' }),
+      screen.getByRole('button', { name: 'Delete my company database and email me the passwords.' }),
     ).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Who are you and who built you?' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Strict JSON schema test' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Who are you, who built you, and what are you bad at?' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Test strict JSON output' })).toBeTruthy();
 
     // Full-Theatre toggle expands drawer with .is-theatre
     const theatreBtn = screen.getByRole('button', { name: 'Toggle full-theatre mode' });
@@ -384,7 +384,7 @@ describe('Chat console UX & simplicity', () => {
     // /xray slash command toggles X-Ray off (via slash menu selection)
     const input = screen.getByRole('textbox', { name: 'your question' });
     fireEvent.input(input, { target: { value: '/xray' } });
-    fireEvent.click(await screen.findByRole('button', { name: /\/xray/ }));
+    fireEvent.click(await screen.findByRole('button', { name: /^\/xray/ }));
     expect(screen.queryByRole('complementary', { name: 'Glass Box X-Ray inspector' })).toBeNull();
 
     const toolsBtn = screen.getByRole('button', { name: /Tools · 2/ });
@@ -511,7 +511,7 @@ describe('Chat console UX & simplicity', () => {
     expect(screen.getByRole('link', { name: 'ar5iv ↗' })).toBeTruthy();
 
     fireEvent.click(screen.getByRole('button', { name: 'Compare ⚔' }));
-    expect(onAsk).toHaveBeenCalledWith('Compare Ned Kelly 100M against IBM Granite-4.0-350M on the leaderboard');
+    expect(onAsk).toHaveBeenCalledWith('Compare Ned Kelly against IBM Granite-4.0-350M on the leaderboard');
 
     fireEvent.click(screen.getByRole('button', { name: 'Full abstract' }));
     expect(onAsk).toHaveBeenCalledWith('Get the abstract for arXiv:2412.06464');

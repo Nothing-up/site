@@ -308,8 +308,10 @@ fi
           <span className="q">turn idle Australian GPUs into sovereign AI—with zero paying-tenant risk</span>
         </h1>
         <p className="cp-lead">
-          Nothing Up is an Australian non-profit routing sovereign 70M–1B startup training runs onto majority
-          Australian-owned data centres—without displacing paying enterprise tenants.
+          Nothing Up is an Australian non-profit building small open models like{' '}
+          <a href="/models/ned-kelly">Ned Kelly</a> in our open-source <a href="/factory">Factory</a> — routing
+          small-to-mid-size training runs (100M–7B) onto majority Australian-owned data centres without displacing
+          paying enterprise tenants.
         </p>
         <div className="cp-hero-actions">
           <button
@@ -341,13 +343,13 @@ fi
             </p>
             <ul className="cp-pathway-list">
               <li>
-                <b>Zero inbound firewall holes:</b> outbound Mode B Slurm bridge (or standalone SSH for 1–8 nodes)
+                <b>Outbound-only connection — no open firewall ports:</b> runs securely inside your own network (or standalone SSH for smaller pools)
               </li>
               <li>
-                <b>90-second preemption:</b> <code>SIGTERM</code> flushes clean checkpoints whenever a paying job arrives
+                <b>90-second automatic handover:</b> pauses cleanly and saves progress the moment a paying tenant job arrives
               </li>
               <li>
-                <b>Auditable <code>sacct</code> receipts:</b> verified GPU-hours feed Model Passports &amp;{' '}
+                <b>Verified GPU-hour receipts:</b> metered usage feeds Model Passports &amp;{' '}
                 <a href="/partner">Partner Portal</a>
               </li>
             </ul>
@@ -533,7 +535,7 @@ fi
                   setSubmitError(null);
                 }}
               >
-                Submit another inquiry
+                Submit another enquiry
               </button>
             </div>
           </div>
@@ -684,8 +686,8 @@ fi
           <div>
             <h2 className="cp-sec-title">Technical Setup (For Infra Engineers)</h2>
             <p className="cp-sec-sub">
-              Slurm overlapping partitions let paying jobs preempt idle runs immediately—our trainer catches{' '}
-              <code>SIGTERM</code>, checkpoints, and exits cleanly with code <code>143</code>.
+              Uses only idle GPUs on existing racks — paying jobs always take priority, and background runs save progress
+              and yield automatically within 90 seconds.
             </p>
           </div>
           <button
@@ -702,18 +704,18 @@ fi
         <div className="cp-steps">
           <div className="cp-step">
             <span className="cp-step-num">Step 1</span>
-            <strong>Add overlapping partition</strong>
-            <p>15 lines in slurm.conf assign PriorityTier=1 on existing GPU nodes—no dedicated racks.</p>
+            <strong>Uses only idle GPUs</strong>
+            <p>15 lines of scheduler configuration sit underneath paying workloads — no dedicated racks needed.</p>
           </div>
           <div className="cp-step">
             <span className="cp-step-num">Step 2</span>
-            <strong>Connect Mode B or Mode A</strong>
-            <p>Run the outbound-only bridge inside your VLAN (zero open ports) or register slurmrestd / SSH.</p>
+            <strong>Outbound-only connection</strong>
+            <p>No open firewall ports required — or connect directly over REST or SSH if your team prefers.</p>
           </div>
           <div className="cp-step">
             <span className="cp-step-num">Step 3</span>
-            <strong>Preempt cleanly in {slurmGraceS}s</strong>
-            <p>Paying job arrives → SIGTERM flushes checkpoint → Epilog wipes GPU and hands over.</p>
+            <strong>90-second automatic handover</strong>
+            <p>Paying job arrives → training saves cleanly → scratch space is wiped and GPUs return immediately.</p>
           </div>
         </div>
 
@@ -954,7 +956,7 @@ fi
                     before returning the node to <code>idle</code>.
                   </p>
                   <p className="s" style={{ margin: 0 }}>
-                    When your racks move onto Slurm, switch seamlessly to Mode B or Mode A—both report into the exact
+                    When your racks move onto Slurm, switch directly to Mode B or Mode A—both report into the exact
                     same <a href="/partner">Partner Portal</a> and Model Passport ledger.
                   </p>
                 </div>

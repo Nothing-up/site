@@ -250,7 +250,7 @@ function ForumPage() {
             })}
             {other.length ? (
               <div className="hubcat">
-                <h3 className="band labgroup hubcathead">Not yet classified <span className="q">houses that have not been put in a Hub category</span> <span className="s">· {other.length}</span></h3>
+                <h3 className="band labgroup hubcathead">Not yet classified <span className="q">organisations not yet placed in a category</span> <span className="s">· {other.length}</span></h3>
                 <div className="tradetable hubtable">{other.map(hubRow)}</div>
               </div>
             ) : null}
@@ -285,9 +285,9 @@ function ForumPage() {
           <img className="forumheroart" src={artSrc(`masaq-group-${key}`)} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} />
         </div>
         <div className="forumherobody bay pad">
-          <span className="forumkicker smallcaps">{key === 'unaligned' ? 'The ungrouped' : GROUPING_TOTAL[key] ? memberCount(key, members.length) : `${members.length} factions`}</span>
+          <span className="forumkicker smallcaps">{key === 'unaligned' ? 'The ungrouped' : GROUPING_TOTAL[key] ? memberCount(key, members.length) : `${members.length} countries`}</span>
           <p className="forumoverview">{t.overview || current?.about}</p>
-          <div className="forumflags" role="group" aria-label="the forum's factions">
+          <div className="forumflags" role="group" aria-label="member countries">
             {members.map((cc) => (HAS_PAGE.has(cc) ? (
               <Tip key={cc} label={`${nameOf(cc)}'s AI labs`}><a className="forumflag" href={`/countries/${encodeURIComponent(cc)}/labs`}>
                 <img className="flag" src={flag(cc)} alt="" loading="lazy" />
@@ -354,8 +354,8 @@ function ForumPage() {
         const groups = grouped ? groupRows(rows, s.key as 'chips' | 'models', FACETS) : null;
         const dcTotal = s.key === 'datacentres' ? rows.reduce((n, r) => n + (FACETS.countries[r.cc]?.dc_gw || 0), 0) : 0;
         const count = s.key === 'datacentres'
-          ? `${rows.length} factions · ≈ ${dcTotal >= 10 ? Math.round(dcTotal) : dcTotal.toFixed(1)} GW`
-          : `${rows.length} factions`;
+          ? `${rows.length} countries · ≈ ${dcTotal >= 10 ? Math.round(dcTotal) : dcTotal.toFixed(1)} GW`
+          : `${rows.length} countries`;
         const row = (r: Row) => (
           <div key={r.cc} className={`traderow${s.key === 'energy' ? ' energyrow' : ''}`}>
             <img className="flag" src={flag(r.cc)} alt="" loading="lazy" />
@@ -423,7 +423,7 @@ function ForumPage() {
       </>) : null}
 
       <p className="note labnote">
-        All countries and labs are at <a href="/countries">Countries &amp; Labs →</a>; the museum is at <a href="/library/museum">The Museum →</a>, and cross-border open-source collectives are at <a href="/open-source">Open source →</a>.
+        All countries and labs are at <a href="/countries">Countries &amp; Labs →</a> · cross-border open-source collectives at <a href="/open-source">Open source →</a> · or inspect our own <a href="/models">open models</a> and <a href="/factory">The Factory →</a>.
       </p>
     </div>
   );

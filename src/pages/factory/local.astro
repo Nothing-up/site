@@ -6,7 +6,11 @@ import '@/styles/training.css';
 import FactoryModes from '../../components/FactoryModes.astro';
 import { LocalFactory } from '@nothingup/factory-ui';
 ---
-<Layout carved title="Run Locally — The Factory — Nothing Up">
+<Layout
+  carved
+  title="Run Locally ($0) — The Factory — Nothing Up"
+  description="Download the exact open-source Factory that built Ned Kelly for Mac, Windows, or Linux terminal. Free to run offline, Apache-2.0."
+>
   <FactoryModes current="local" />
   <main id="main-content">
     <LocalFactory client:load />

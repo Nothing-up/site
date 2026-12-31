@@ -423,7 +423,7 @@ function HowOffered() {
             <option value={16}>The 16 most relevant</option>
             <option value={0}>All switched-on tools</option>
           </Select>
-          <span className="s">Ned Kelly 100M reads 4,096 tokens; a few dozen tool descriptions would fill most of that.</span>
+          <span className="s">Ned Kelly reads 4,096 tokens; a few dozen tool descriptions would fill most of that.</span>
         </label>
         <label style={row}>
           <span className="s">When a model calls a tool that doesn't exist, or with arguments that don't fit</span>

@@ -147,7 +147,7 @@ test('regressions: fixed final segments, Book hierarchy, Fight Card 9-0 scores, 
   assert.deepEqual(crumbsFor('/library/language/ga', false).map((c) => c.label), ['Home', 'Library', 'Language', 'Irish']);
   assert.deepEqual(crumbsFor('/countries/forum/apec/meetings', false).map((c) => c.label), ['Home', 'Countries', 'Forums & blocs', 'APEC', 'Meetings']);
   assert.deepEqual(crumbsFor('/countries/forum/apec/trade', false).map((c) => c.label), ['Home', 'Countries', 'Forums & blocs', 'APEC', 'Trade']);
-  assert.deepEqual(crumbsFor('/leaderboard/competitor', false).map((c) => c.label), ['Home', 'Models', 'Ned Kelly 100M', 'Leaderboard', 'Competitor']);
+  assert.deepEqual(crumbsFor('/leaderboard/competitor', false).map((c) => c.label), ['Home', 'Models', 'Ned Kelly', 'Leaderboard', 'Competitor']);
   assert.deepEqual(crumbsFor('/library/museum/wings', false).map((c) => c.label), ['Home', 'Library', 'Museum', 'Wings']);
 
   // Registry country & grouping forum labels populated dynamically

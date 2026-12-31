@@ -65,10 +65,10 @@ export default function LaunchCaptureBar({ compact = false, source = 'site' }: L
       setEmail('');
       setMessage(
         payload.already_subscribed
-          ? 'You’re already on the list — we’ll email you as soon as Hargrave 333M or the next bout ships.'
+          ? 'You’re already on the list — we’ll send one plain email when Hargrave ships or a new benchmark duel lands.'
           : payload.confirm_sent
             ? 'Subscribed — check your inbox for a confirmation from nothingup.org.'
-            : 'You’re on the list — we only email when a new signed model or bout ships.',
+            : 'You’re on the list — one plain email when Hargrave ships or a new benchmark duel lands.',
       );
     } catch (err) {
       setStatus('error');
@@ -85,12 +85,12 @@ export default function LaunchCaptureBar({ compact = false, source = 'site' }: L
       <div className="lcb-col lcb-alert">
         <div className="lcb-kicker">
           <Mail size={13} aria-hidden="true" />
-          <span>Release Alerts · Zero Trackers</span>
+          <span>Release Notes · No Trackers, No Noise</span>
         </div>
         <p className="lcb-lead">
           {compact
-            ? 'Get notified when Hargrave 333M and the next Queensberry bout drop.'
-            : 'Get a single plain-text note when Hargrave 333M, new signed Passports, or the next Harbour Bout ships.'}
+            ? 'One plain email when Hargrave ships or a new benchmark duel lands. Nothing else.'
+            : 'One plain email when Hargrave ships, a new model passport is published, or a new benchmark duel lands. Nothing else.'}
         </p>
         <form className="lcb-form" onSubmit={onSubmit} noValidate>
           <input
@@ -136,7 +136,7 @@ export default function LaunchCaptureBar({ compact = false, source = 'site' }: L
       <div className="lcb-col lcb-cli">
         <div className="lcb-kicker">
           <Terminal size={13} aria-hidden="true" />
-          <span>Run Locally for $0 · Apache-2.0</span>
+          <span>Run the Open Factory for $0 · Apache-2.0</span>
         </div>
         <div className="lcb-cmd-row">
           <code className="lcb-cmd">{INSTALL_CMD}</code>

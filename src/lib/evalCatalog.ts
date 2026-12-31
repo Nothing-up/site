@@ -1,4 +1,4 @@
-// Canonical Eval Directory & Methodology Catalog powering `/leaderboard/evals` and
+// Canonical Eval Directory & Methodology Catalogue powering `/leaderboard/evals` and
 // `/leaderboard/evals/[slug]`, plus deep links from every benchmark column in FleetLeaderboard
 // and HarbourBouts. Pure data, zero DOM or component imports so plain-Node tests & crumbs can read it.
 
@@ -57,7 +57,7 @@ const QUEENSBERRY_SUITES: readonly EvalSuiteSpec[] = [
         baselineHint: 'Random guessing: 25%',
         whatItMeasures: 'Share of requests where the AI picks the right move: call the right tool, ask for missing details, refuse an impossible tool request, or answer directly.',
         plainExplainer:
-          'Imagine asking an AI assistant "Book me a flight to Melbourne" without telling it what date you want to travel. A reckless AI guesses a random date and hits "book"; a smart AI pauses and asks "Which date?" When2Call tests 3,652 scenarios like this to measure judgement and restraint.',
+          'Ask "Book me a flight to Melbourne" without giving a date. A reckless model guesses a date and hits book; a sound one asks "Which date?" When2Call runs 3,652 cases like this to measure judgement and restraint.',
         howItWorks:
           'Each scenario gives 4 candidate actions (direct answer, tool call, ask for missing info, or cannot answer). We check which option the model rates best, with random guessing sitting at 25%.',
         caveats:
@@ -108,7 +108,7 @@ const QUEENSBERRY_SUITES: readonly EvalSuiteSpec[] = [
         baselineHint: 'Never calling a tool gets 16.7%',
         whatItMeasures: 'Exact tool name, argument names, types, and values on one-shot function-calling requests (plus declining irrelevant tools).',
         plainExplainer:
-          'UC Berkeley’s BFCL is the industry’s best-known driving test for tool use. It hands the AI real API descriptions (weather, math, search, booking) and asks it to produce an exact machine-readable call — or decline when none of the offered tools match the user’s question.',
+          'UC Berkeley’s BFCL is the industry’s best-known driving test for tool use. It hands the AI real API descriptions (weather, maths, search, booking) and asks it to produce an exact machine-readable call — or decline when none of the offered tools match the user’s question.',
         howItWorks:
           'Our open checker parses the model’s call structure automatically (no human judge) and checks every required key and value type. Always doing nothing gets 16.7% from the irrelevance slice.',
         caveats:
@@ -259,7 +259,7 @@ const QUEENSBERRY_SUITES: readonly EvalSuiteSpec[] = [
         baselineHint: 'Strict pass/fail (zero syntax repair)',
         whatItMeasures: 'Share of raw, unconstrained AI outputs that pass strict JSON Schema Draft-07 validation without any fixes.',
         plainExplainer:
-          'Imagine asking an assistant to fill in a strict computer form where dates must follow `YYYY-MM-DD`, numbers must stay between 1 and 10, and no extra fields are allowed. JSONSchemaBench checks how often the AI nails every rule on its own.',
+          'Hand a model a strict computer form: dates must follow `YYYY-MM-DD`, numbers must sit between 1 and 10, no extra fields allowed. JSONSchemaBench counts how often it obeys every rule on the first try.',
         howItWorks:
           'Every output is checked by a strict JSON Schema Draft-07 validator with zero cleanup or constrained-sampling crutches.',
         caveats:

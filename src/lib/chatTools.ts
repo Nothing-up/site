@@ -54,14 +54,14 @@ export interface BuiltinToolItem {
 export const BUILTIN_BROWSER_TOOLS: readonly BuiltinToolItem[] = [
   {
     name: 'js.eval',
-    label: 'Offline JS',
-    description: 'Runs deterministic JavaScript offline (CSP-safe, zero eval) for exact math and parsing.',
-    samplePrompt: 'Compute 37 * 41 + 1901 using js.eval and give the exact final number.',
+    label: 'Offline calculator & scripts',
+    description: 'Runs exact maths and text checks offline in your browser, with no network call.',
+    samplePrompt: 'Work out 37 × 41 + 1901 without guessing.',
   },
   {
     name: 'browser.time',
     label: 'Local clock',
-    description: 'Returns the current local date, time, and timezone.',
+    description: 'Returns your device’s current date, time, and time zone.',
     samplePrompt: 'What time is it right now?',
   },
 ] as const;

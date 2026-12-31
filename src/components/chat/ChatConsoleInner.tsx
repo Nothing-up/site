@@ -1,5 +1,5 @@
-// The chat console: a carved oak and brass drawer powered exclusively by Ned Kelly 100M
-// (in-browser Q4 WebGPU/CPU from /models/100m/, or seamless local serve_flagship.py on port 8790 when running locally).
+// The chat console: a carved oak and brass drawer powered by Ned Kelly
+// (in-browser offline model from /models/100m/, or local serve_flagship.py on port 8790 when running locally).
 
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { ContextMeter } from '../ContextMeter';
@@ -391,7 +391,7 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
     return () => { alive = false; };
   }, [panes.set, setView, tplQuery]);
 
-  // Hydrate latest thread for Ned Kelly 100M.
+  // Hydrate latest thread for Ned Kelly.
   useEffect(() => {
     if (!chosen) return;
     const key = convoKeyOf(chosen);
@@ -614,7 +614,7 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
   const contextPct = contextWindow && used > 0 ? Math.round((100 * used) / contextWindow) : 0;
 
   const dot = busy ? 'wait' : !chosen ? 'off' : failed || health?.ok === false ? 'bad' : 'ok';
-  const dotWhy = !chosen ? 'Loading Ned Kelly 100M' : failed ? 'Last turn failed' : busy ? 'Generating' : usingLocalServer ? 'Connected to local serve_flagship.py' : 'Ready in browser';
+  const dotWhy = !chosen ? 'Loading Ned Kelly' : failed ? 'Last turn failed' : busy ? 'Generating' : usingLocalServer ? 'Connected to local server' : 'Ready in browser';
   const thinkOn = thinkingAuto || (thinkingToggle && think);
   const hereThread = cabinet.threads.find((t) => t.id === threadId);
   const hereTitle = hereThread?.title;
@@ -734,7 +734,7 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
           />
 
           <section id="consolechatcol" className={`consolecol consolemain${shown.chat ? ' on' : ''}`} aria-label="chat" inert={!panes.chat}>
-            {/* Calm single-row header: [☰] [● Ned Kelly 100M] <spacer> [New] [⋯] [⚙] [×] */}
+            {/* Calm single-row header: [☰] [● Ned Kelly] <spacer> [New] [⋯] [⚙] [×] */}
             <div className="consolehead">
               <Tip label={panes.past ? 'Hide history' : 'Show history'}>
                 <button
@@ -973,7 +973,7 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
                           <span className="consolemsgwho">{FLAGSHIP_MODEL_NAME}</span>
                           <span className="consolemsgend">
                             {loadProgress && !live.text
-                              ? (loadProgress.phase === 'download' ? 'downloading' : loadProgress.phase === 'init' ? 'initializing' : 'reading prompt')
+                              ? (loadProgress.phase === 'download' ? 'downloading' : loadProgress.phase === 'init' ? 'initialising' : 'reading prompt')
                               : live.text ? 'writing' : live.running.length || live.tools.length ? 'working' : live.thinking ? 'thinking' : 'preparing'}…
                             {liveSince ? ` ${Math.floor(liveElapsedSec)}s` : ''}
                             {liveTokS ? ` · ${liveTokS} tok/s` : live.n ? ` · ${live.n.toLocaleString()} tok` : ''}
@@ -1108,7 +1108,7 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
                       {lastRenderedPrompt ? (
                         <PromptView text={lastRenderedPrompt} rawMode={xrayRaw} />
                       ) : (
-                        <p className="consolexray-empty">Run a turn to inspect the exact formatted or raw wire prompt sent to Ned Kelly 100M.</p>
+                        <p className="consolexray-empty">Run a turn to inspect the exact formatted or raw wire prompt sent to Ned Kelly.</p>
                       )}
                     </section>
                     <section className="consolexray-sec consolexray-foot">
@@ -1205,7 +1205,7 @@ function ChatConsole({ initialOpen = false, initialEvents }: ChatConsoleInnerPro
             tpl={tpl ?? (isFlagshipBrowser ? {
               default: NED_KELLY_WIRE_TEMPLATE,
               takes: true,
-              why: 'Ned Kelly 100M reads <tools>, <system>, and <question> turns natively',
+              why: 'Ned Kelly reads <tools>, <system>, and <question> turns natively',
             } : null)}
             last={last}
             promptable={promptable}

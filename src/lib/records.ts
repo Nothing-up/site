@@ -11,7 +11,7 @@ export const RECORD_PAGES = [{ id: 'mcp-tool-caller', label: 'MCP tool calling',
 export const RECORD_ID = RECORD_PAGES[0].id;
 
 /** Ned Kelly 100M: the flagship, and the only model of ours on the leaderboard. Her size is the record book's. */
-export const NED_KELLY = 'Ned Kelly 100M';
+export const NED_KELLY = 'Ned Kelly';
 export const NED_KELLY_KEY = 'nothing-up/ned-kelly-100m';
 export const NED_KELLY_PARAMS = 103_093_157;
 

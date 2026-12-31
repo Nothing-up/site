@@ -30,10 +30,10 @@ const listCountries = (): { code: string; name: string }[] => {
 };
 
 const CREDIT_PACKS = [
-  { usd: 15, aud: 25, label: 'Starter Pack', note: 'Covers Edge 70M fine-tunes & vertical teacher runs' },
-  { usd: 50, aud: 75, label: 'Builder Pack', note: 'Covers multiple fine-tunes or Mobile 300M fitouts' },
-  { usd: 125, aud: 195, label: 'From-Scratch Edge Pack', note: 'Covers a full 80B 3-stage Edge 70M pretrain + teaching legs' },
-  { usd: 250, aud: 390, label: 'Express Fleet Pack', note: 'Covers multi-H100 express runs & multiple verticals' },
+  { usd: 15, aud: 25, label: 'Starter Pack', note: 'Covers small fine-tunes and specialist teacher runs' },
+  { usd: 50, aud: 75, label: 'Builder Pack', note: 'Covers multiple fine-tunes or medium training runs' },
+  { usd: 125, aud: 195, label: 'From-Scratch Starter Pack', note: 'Covers a full 3-stage small model training run and post-training' },
+  { usd: 250, aud: 390, label: 'Express Fleet Pack', note: 'Covers fast multi-GPU runs and several domain models' },
 ] as const;
 
 export function BillingTab() {
@@ -82,10 +82,10 @@ export function BillingTab() {
   return (
     <div style={{ display: 'grid', gap: 16 }}>
       <section className={cardCls(false, 'panel')}>
-        <h2>Usage &amp; Training Credits <span className="note">metered GPU training &amp; vertical teaching runs</span></h2>
+        <h2>Usage &amp; Training Credits <span className="note">metered GPU training &amp; post-training runs</span></h2>
         <p className="s">
-          Every run on the Bench or Factory draws from your training credit balance at the exact tier quote you select
-          (Economy Spot, Balanced, or Express NVLink). Cached vertical teaching legs in the Library are always $0.00.
+          Every run in the Factory draws from your training credit balance at the exact tier quote you select
+          (Economy Spot, Balanced, or Express NVLink). Cached domain teaching sets in the Library are always $0.00.
         </p>
 
         {!login ? (

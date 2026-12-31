@@ -15,11 +15,11 @@ const RECORD_CHECK_KEYS = new Set([
 ]);
 
 const CHECK_NOTES: Record<string, string> = {
-  bfcl_irrelevance: '85% irrelevance restraint clears the 80% MCP Record bar.',
-  think_median_tokens: '29-token median thinking budget with 0% reasoning loop rate.',
-  webgpu_q4_mb: 'Mixed-group WebGPU Q4 (g8 promoted layers + g32 base, f16 scales) fits cleanly under 70 MB.',
-  hf_parity_max_abs_diff: 'Exported Hugging Face weights match the trained checkpoint within 0.000059 max logit drift.',
-  schema_needle_recall: '80% recall on the 20-tool schema-needle check (short of the 90% release bar; prime target for Hargrave 333M).',
+  bfcl_irrelevance: '85% restraint when no tool fits clears the 80% record bar.',
+  think_median_tokens: '29-token median reasoning length, with 0% getting stuck in loops.',
+  webgpu_q4_mb: 'Compressed 4-bit browser download fits comfortably under 70 MB.',
+  hf_parity_max_abs_diff: 'Published weights match the trained checkpoint within 0.000059 maximum score difference.',
+  schema_needle_recall: '80% on picking the right tool out of twenty (short of the 90% release bar; a primary target for Hargrave).',
 };
 
 const fmtPct = (v: number): string => `${(100 * v).toFixed(1).replace(/\.0$/, '')}%`;
@@ -45,14 +45,14 @@ function LeaderboardGoalsInner({
   return (
     <section className="lbg-section" id="goals-section" aria-labelledby="lbg-heading">
       <div className="lbg-head">
-        <div className="lbg-eyebrow">Release checks · Ned Kelly 100M</div>
+        <div className="lbg-eyebrow">Release checks · Ned Kelly</div>
         <h2 className="lbg-title" id="lbg-heading">Ten checks we set ourselves</h2>
         <p className="lbg-intro">
           We set these pass marks before training finished, and the bar is high. All ten checks are measured on{' '}
-          <a className="fleetlb-eval-link" href="/models/ned-kelly">Ned Kelly 100M</a> (103.1M params ·{' '}
+          <a className="fleetlb-eval-link" href="/models/ned-kelly">Ned Kelly</a> (
           <a className="fleetlb-eval-link" href={evalHrefForBenchmark('bfcl-v4')}>BFCL v4</a> overall {fmtPct(bfclV4Score)} ·{' '}
-          <a className="fleetlb-eval-link" href="/models/ned-kelly/leaderboard#fight-card">9W–0D–0L Queensberry MCP record</a>) and
-          synced from verified receipts and Postgres. <a className="fleetlb-eval-link" href="/leaderboard/evals">Read every eval guide →</a>
+          <a className="fleetlb-eval-link" href="/models/ned-kelly/leaderboard#fight-card">9W–0L–0D head-to-head record</a>) and
+          synced from verified receipts. <a className="fleetlb-eval-link" href="/leaderboard/evals">Read every eval guide →</a>
         </p>
       </div>
 

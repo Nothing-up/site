@@ -150,10 +150,9 @@ function GiantsDirectoryInner() {
         <span className="gd-kicker">Nothing Up · Open Science Credits</span>
         <h1 className="gd-h1">Standing on the Shoulders of Giants</h1>
         <p className="gd-lede">
-          Every Nothing Up model is built in the open on the shoulders of researchers who published their architectures,
-          corpora, distillation methods, post-training recipes, and interpretability probes freely. Browse all{' '}
-          {GIANT_COUNTS.all} deep-dive researcher profiles or switch to the {GIANTS.length} open-source credits
-          covering papers, kernels, benchmarks, and runtime tools.
+          Every model we build rests on published work others gave away first — better architectures, cleaner books,
+          sharper training methods, and ways to look inside a running network. Read the {GIANT_COUNTS.all} researcher
+          profiles below, or switch to the full list of {GIANTS.length} open-source credits.
         </p>
         <div className="gd-strip">
           <div className="gd-strip-stats">
@@ -203,10 +202,10 @@ function GiantsDirectoryInner() {
             </button>
             <div className="gd-badges">
               {activeGiant.models.includes('ned-kelly') && (
-                <span className="gd-badge is-ned">Ned Kelly 100M</span>
+                <span className="gd-badge is-ned">Ned Kelly</span>
               )}
               {activeGiant.models.includes('hargrave') && (
-                <span className="gd-badge is-hargrave">Hargrave 333M</span>
+                <span className="gd-badge is-hargrave">Hargrave</span>
               )}
               <span className="gd-badge is-disc">{activeGiant.disciplineLabel}</span>
             </div>
@@ -328,23 +327,23 @@ function GiantsDirectoryInner() {
           {activeGiant.armHypotheses && activeGiant.armHypotheses.length > 0 && (
             <section className="gd-spot-sec" aria-labelledby="gd-hyp-h">
               <h3 id="gd-hyp-h" className="gd-spot-h2">
-                Pre-Registered 7-Arm Hypotheses (Hargrave 333M)
+                Pre-Registered Architecture Predictions (Hargrave)
               </h3>
               <p className="gd-spot-sub">
-                Every arm trains iso-parameter (333M · 20L × 1024w) on identical tokens and logs{' '}
-                <a className="fleetlb-eval-link" href="/leaderboard/evals/michels-attractors"><code>attractors</code></a>,{' '}
-                <a className="fleetlb-eval-link" href="/leaderboard/evals/kombine-creativity"><code>kombine</code></a>, and{' '}
-                <a className="fleetlb-eval-link" href="/leaderboard/evals/heads-v2"><code>heads_v2</code></a> telemetry at cooldown checkpoints so these predictions
-                are tested directly against empirical receipts.
+                Each candidate trains on the same budget and tokens so we can test these predictions directly against
+                live{' '}
+                <a className="fleetlb-eval-link" href="/leaderboard/evals/michels-attractors">attractor</a>,{' '}
+                <a className="fleetlb-eval-link" href="/leaderboard/evals/kombine-creativity">creativity</a>, and{' '}
+                <a className="fleetlb-eval-link" href="/leaderboard/evals/heads-v2">circuit-census</a> measurements.
               </p>
-              <div className="gd-table-scroll" role="region" aria-label={`7-Arm Hypotheses for ${activeGiant.name}`} tabIndex={0}>
+              <div className="gd-table-scroll" role="region" aria-label={`Architecture predictions for ${activeGiant.name}`} tabIndex={0}>
                 <table className="gd-hyp-table">
                   <thead>
                     <tr>
-                      <th scope="col">Arm &amp; Hull</th>
-                      <th scope="col">Dynamical Mechanism</th>
+                      <th scope="col">Candidate &amp; Design</th>
+                      <th scope="col">Mechanism</th>
                       <th scope="col">Prediction</th>
-                      <th scope="col">Primary Telemetry</th>
+                      <th scope="col">Primary Measurement</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -495,7 +494,7 @@ function GiantsDirectoryInner() {
                       <strong>What it is:</strong> {renderRichText(c.whatItIs)}
                     </p>
                     <p>
-                      <strong>How Ned uses it:</strong> {renderRichText(c.howNedUsesIt)}
+                      <strong>How Nothing Up uses it:</strong> {renderRichText(c.howNedUsesIt)}
                     </p>
                     <div className="gd-credit-stages">
                       {c.stages.map((st) => (
@@ -548,7 +547,7 @@ function GiantsDirectoryInner() {
                   aria-pressed={modelFilter === 'hargrave'}
                   onClick={() => setModelFilter('hargrave')}
                 >
-                  Hargrave 333M ({GIANT_COUNTS.hargrave})
+                  Hargrave ({GIANT_COUNTS.hargrave})
                 </button>
                 <button
                   type="button"
@@ -556,7 +555,7 @@ function GiantsDirectoryInner() {
                   aria-pressed={modelFilter === 'ned-kelly'}
                   onClick={() => setModelFilter('ned-kelly')}
                 >
-                  Ned Kelly 100M ({GIANT_COUNTS['ned-kelly']})
+                  Ned Kelly ({GIANT_COUNTS['ned-kelly']})
                 </button>
               </div>
 
@@ -642,10 +641,10 @@ function GiantsDirectoryInner() {
                     <div className="gd-card-body">
                       <div className="gd-badges">
                         {g.models.includes('ned-kelly') && (
-                          <span className="gd-badge is-ned">Ned Kelly 100M</span>
+                          <span className="gd-badge is-ned">Ned Kelly</span>
                         )}
                         {g.models.includes('hargrave') && (
-                          <span className="gd-badge is-hargrave">Hargrave 333M</span>
+                          <span className="gd-badge is-hargrave">Hargrave</span>
                         )}
                         <span className="gd-badge is-disc">{g.disciplineLabel}</span>
                       </div>

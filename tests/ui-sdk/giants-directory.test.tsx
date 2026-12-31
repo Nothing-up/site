@@ -34,7 +34,7 @@ describe('GiantsDirectory (/giants)', () => {
   it('filters by model (all 14, hargrave 14, ned-kelly 7) and syncs URL', () => {
     const { container } = render(<GiantsDirectory />);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Ned Kelly 100M (7)' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Ned Kelly (7)' }));
     expect(container.querySelectorAll('[data-giant-id]')).toHaveLength(7);
     expect(window.location.search).toContain('model=ned-kelly');
     expect(screen.queryByRole('heading', { name: 'Zhenda Xie' })).toBeNull();
@@ -42,7 +42,7 @@ describe('GiantsDirectory (/giants)', () => {
     expect(screen.getByRole('heading', { name: 'Yu Zhang' })).toBeTruthy();
     expect(screen.getByRole('heading', { name: 'Chris Olah' })).toBeTruthy();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Hargrave 333M (14)' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Hargrave (14)' }));
     expect(container.querySelectorAll('[data-giant-id]')).toHaveLength(14);
     expect(window.location.search).toContain('model=hargrave');
 
@@ -144,7 +144,7 @@ describe('GiantsDirectory (/giants)', () => {
     expect(window.location.search).toContain('giant=matthew-korpman');
     expect(screen.getByRole('heading', { name: 'Matthew Korpman' })).toBeTruthy();
     expect(screen.getByText(/Scientific Integrity & Independent Audit Control/i)).toBeTruthy();
-    expect(screen.getByText(/Pre-Registered 7-Arm Hypotheses/i)).toBeTruthy();
+    expect(screen.getByText(/Pre-Registered Architecture Predictions \(Hargrave\)/i)).toBeTruthy();
     expect(container.querySelectorAll('.gd-hyp-table tbody tr')).toHaveLength(7);
     expect(container.querySelectorAll('strong').length).toBeGreaterThan(2);
     expect(container.querySelectorAll('em').length).toBeGreaterThanOrEqual(1);
@@ -157,7 +157,7 @@ describe('GiantsDirectory (/giants)', () => {
     window.history.replaceState(null, '', '/giants?model=hargrave');
     const { unmount } = render(<GiantsDirectory />);
     expect(window.location.search).toContain('model=hargrave');
-    expect(screen.getByRole('button', { name: 'Hargrave 333M (14)' }).getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByRole('button', { name: 'Hargrave (14)' }).getAttribute('aria-pressed')).toBe('true');
     unmount();
 
     window.history.replaceState(null, '', '/giants?view=credits');

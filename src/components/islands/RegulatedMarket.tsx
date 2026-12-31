@@ -78,7 +78,7 @@ function RegulatedMarket() {
       <p className="reglead">
         A bottom-up estimate for 2026, as of {D.as_of}. It is not a vendor&apos;s TAM and not a forecast: it is a map of
         where the regulated buyers are, how much they are likely to spend, and what a small model maker meets when it
-        tries to sell to them. The legal column borrows the same legal pyramid as the faction pages.
+        tries to sell to them. The legal column borrows the same legal pyramid as the country pages.
       </p>
 
       <div className="regstats">
@@ -170,9 +170,9 @@ function RegulatedMarket() {
 
       <div className={cardCls(false, 'panel regnext')}>
         <p>
-          <b>Where the kernel fits.</b> Regulated buyers do not only buy capability; they buy a decision that survives
-          review. That is the layer under all five market categories: provenance across the lifecycle and proof that
-          the model running is the one on the record.
+          <b>Where Nothing Up fits.</b> Regulated buyers do not only buy capability; they buy a decision that survives
+          review. That is the layer under every regulated sector: checkable provenance across the lifecycle and proof
+          that the model running is the one on the record.
         </p>
         <div className="marketacts">
           <a className={btnCls('default')} href="/market">Back to Compute Market →</a>
