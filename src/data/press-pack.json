@@ -276,7 +276,7 @@
     "note": "Test Ned Kelly offline in your browser with 4 default research servers & js.eval"
    },
    {
-    "label": "Harbour Bouts & leaderboard",
+    "label": "Queensberry Bouts & leaderboard",
     "href": "/models/ned-kelly/leaderboard",
     "note": "All 9 sub-400M bouts, wins, losses, and Record Book gates"
    },
@@ -423,7 +423,7 @@
   "editorial_licence": "All illustrations, diagrams, and brand marks below are cleared for free editorial reproduction by newsrooms and journalists with credit: Nothing Up (nothingup.org).",
   "assets": [
    {
-    "title": "Ned Kelly vs. Big Tech (Harbour Bouts Hero)",
+    "title": "Ned Kelly vs. Big Tech (Queensberry Bouts Hero)",
     "href": "/bouts/bout-liquid.webp",
     "filename": "nothing-up-ned-kelly-harbour-bouts.webp",
     "caption": "Editorial illustration for Ned Kelly’s head-to-head tool-calling bouts.",
@@ -512,7 +512,7 @@
     "note": "64.8 MB offline WebGPU playground with 4 default MCP servers & js.eval"
    },
    {
-    "label": "Harbour Bouts & leaderboard",
+    "label": "Queensberry Bouts & leaderboard",
     "href": "/models/ned-kelly/leaderboard",
     "note": "All 9 sub-400M bouts, AU Ratings baselines, and Record Book gates"
    },

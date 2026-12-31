@@ -45,7 +45,7 @@ export const HOME_ROLES: readonly [HomeRole, HomeRole, HomeRole] = [
         num: 'II',
         art: 'home-newhere',
         heading: 'New Here',
-        blurb: 'No jargon assumed: plain-English guides, the book, and your country’s AI footprint — compute, energy, and local labs.',
+        blurb: 'No jargon assumed: plain-English guides, the book, our 2036 Compass, and your country’s AI footprint — compute, energy, and local labs.',
         href: '/new-here',
       },
       {

@@ -650,7 +650,7 @@
       ],
       "headline_delta": "RULER-8K 10% → 83.3% · RULER-4K 83.3% · HumanEval+ 13.0% · Tool-Choice 83.1%",
       "arch_changes": [
-        "Doubled training context 4,096 → 8,192 tokens on the 4:1 Gated DeltaNet + NoPE hull with zero RoPE frequency retuning.",
+        "Doubled training context 4,096 → 8,192 tokens on the 4:1 Gated DeltaNet + NoPE architecture with zero RoPE frequency retuning.",
         "416 EMA updates (decay 0.99) along Stage 4's linear cooldown (0.35 → 0.05 → 0.0) before final-1B INT4-g64 QAT activates."
       ],
       "content_changes": [

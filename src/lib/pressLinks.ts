@@ -23,7 +23,7 @@ const KNOWN_ROUTES: readonly string[] = [
   '/factory/local',
   '/factory',
   '/partners/compute',
-  '/play/masaq-risk',
+  '/play/sovereign-australia',
   '/press/insights',
   '/press/charter',
   '/press/models',

@@ -32,7 +32,7 @@
 .lr-lic-credit { background: var(--brass, #c9a15a); }
 /* told apart by pattern as well as colour: the brass of "with credit" and the old accent were one colour to the eye */
 .lr-lic-noncommercial { background: repeating-linear-gradient(135deg, var(--copper, #d98b6a) 0 3px, var(--rust-1, #8a1f11) 3px 5px); }
-.lr-lic-unrecorded { background: var(--wood-3, #1c1813); box-shadow: inset 0 0 0 1px var(--ash, #948974); }
+.lr-lic-unrecorded { background: var(--wood-3, #151f27); box-shadow: inset 0 0 0 1px var(--ash, #798f99); }
 
 /* a wing's card on the front page (23 December 2026): the plate, then the words, then the licence mix in full. Nothing is
    written over the picture. The name's link is stretched over the plate, so the picture opens the wing. */
@@ -338,4 +338,8 @@ main > astro-island { min-width: 0; display: block; }
 @media (max-width: 1000px) {
   .lr-wing-body { padding-inline: 16px; }
   .lr-rooms a, .lr-cases a, .lr-open { display: inline-flex; align-items: center; min-height: 44px; }
+}
+@media (max-width: 640px) {
+  .lr { padding: 12px 0 64px; }
+  .lr-sticky { margin-inline: 0; padding-inline: 0; }
 }

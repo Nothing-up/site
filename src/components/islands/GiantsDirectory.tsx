@@ -402,7 +402,7 @@ function GiantsDirectoryInner() {
           ) : (
             <div className="gd-grid" aria-label="Giant profiles">
               {visible.map((g) => (
-                <article key={g.id} className="gd-card" data-giant-id={g.id}>
+                <article key={g.id} className="gd-card bay" data-giant-id={g.id}>
                   <a
                     className="gd-card-open"
                     href={`/giants/${g.id}`}
@@ -411,6 +411,8 @@ function GiantsDirectoryInner() {
                     <div className="gd-card-art">
                       <img
                         src={g.plateSrc}
+                        srcSet={`${g.plateSrc.replace(/^\/art\//, '/art/mobile/')} 640w, ${g.plateSrc} 1600w`}
+                        sizes="(max-width: 640px) 92vw, 380px"
                         alt={g.plateAlt}
                         width={1600}
                         height={900}

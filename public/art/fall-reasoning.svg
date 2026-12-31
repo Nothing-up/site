@@ -1,32 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><defs>
-  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#1b2030"/><stop offset=".55" stop-color="#3a2b2a"/><stop offset="1" stop-color="#7a3f24"/>
-  </linearGradient>
-  <linearGradient id="hill" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#6b3a22"/><stop offset="1" stop-color="#2a1d1b"/>
-  </linearGradient>
-  <radialGradient id="sun" cx=".5" cy=".5" r=".5">
-    <stop offset="0" stop-color="#ffd48a" stop-opacity=".95"/><stop offset=".55" stop-color="#f2a24b" stop-opacity=".45"/><stop offset="1" stop-color="#f2a24b" stop-opacity="0"/>
-  </radialGradient>
-  <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#c2410c"/></linearGradient>
-</defs>
-<rect width="800" height="500" fill="url(#sky)"/>
-<circle cx="620" cy="120" r="150" fill="url(#sun)"/>
-<path d="M0 330 Q120 275 250 320 T520 305 T800 340 V500 H0Z" fill="#4a2a20" opacity=".8"/>
-<path d="M0 385 Q180 330 350 380 T800 370 V500 H0Z" fill="url(#hill)"/>
-  <g fill="none" stroke="#ffd48a" stroke-width="2" opacity=".9">
-    <path d="M180 470 C250 390 250 340 330 300 C410 260 430 200 510 170"/>
-    <path d="M330 300 C390 300 450 340 560 360"/>
-    <path d="M510 170 C560 150 600 150 650 160"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Reasoning drafting plate">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#090d11"/>
+      <stop offset="0.65" stop-color="#0f161c"/>
+      <stop offset="1" stop-color="#151f27"/>
+    </linearGradient>
+    <radialGradient id="dawn" cx="0.5" cy="0.88" r="0.6">
+      <stop offset="0" stop-color="#6fb3a0" stop-opacity="0.22"/>
+      <stop offset="0.55" stop-color="#d8b566" stop-opacity="0.09"/>
+      <stop offset="1" stop-color="#090d11" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#23333f" stroke-width="0.9" opacity="0.6"/>
+      <path d="M 20 0 V 40 M 0 20 H 40" fill="none" stroke="#23333f" stroke-width="0.5" opacity="0.32"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#grid)"/>
+  <rect width="800" height="500" fill="url(#dawn)"/>
+  <!-- Subtle dawn horizon arc -->
+  <path d="M -80 460 A 560 560 0 0 1 880 460" fill="none" stroke="#d8b566" stroke-width="1" stroke-dasharray="5 6" opacity="0.4"/>
+  <path d="M 20 430 H 780" stroke="#23333f" stroke-width="1.2"/>
+  <!-- Drafting frame corners -->
+  <path d="M 28 56 V 28 H 56 M 744 28 H 772 V 56 M 28 444 V 472 H 56 M 744 472 H 772 V 444" fill="none" stroke="#c9a24a" stroke-width="1.6" opacity="0.75"/>
+  <!-- Subject motif: directed reasoning graph with brass primary chain & verdigris branch -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 164 398 C 232 332 250 302 332 268 C 414 234 436 184 520 152" stroke="#d8b566" stroke-width="2.6"/>
+    <path d="M 332 268 C 398 268 462 308 574 328" stroke="#6fb3a0" stroke-width="2.2"/>
+    <path d="M 520 152 C 574 134 614 134 662 146" stroke="#d8b566" stroke-width="2.2"/>
+    <path d="M 508 172 L 520 152 L 498 144" stroke="#d8b566" stroke-width="2"/>
+    <path d="M 560 314 L 574 328 L 558 338" stroke="#6fb3a0" stroke-width="2"/>
+    <path d="M 332 268 L 430 132 L 520 152" stroke="#23333f" stroke-width="1.4" stroke-dasharray="4 5"/>
+    <circle cx="332" cy="268" r="26" stroke="#6fb3a0" stroke-width="1" opacity="0.5"/>
+    <circle cx="520" cy="152" r="24" stroke="#d8b566" stroke-width="1" opacity="0.5"/>
   </g>
-  <g fill="#ffedd5">
-    <circle cx="180" cy="470" r="7"/><circle cx="280" cy="355" r="5"/><circle cx="330" cy="300" r="8"/>
-    <circle cx="440" cy="245" r="5"/><circle cx="510" cy="170" r="8"/><circle cx="560" cy="360" r="5"/><circle cx="650" cy="160" r="6"/>
+  <g fill="#0f161c" stroke-width="2">
+    <circle cx="164" cy="398" r="10" stroke="#90a4ad"/>
+    <circle cx="268" cy="306" r="7" stroke="#d8b566"/>
+    <circle cx="332" cy="268" r="11" stroke="#6fb3a0"/>
+    <circle cx="430" cy="132" r="6" stroke="#90a4ad"/>
+    <circle cx="434" cy="216" r="7" stroke="#d8b566"/>
+    <circle cx="520" cy="152" r="11" stroke="#d8b566"/>
+    <circle cx="574" cy="328" r="8" stroke="#6fb3a0"/>
+    <circle cx="662" cy="146" r="9" stroke="#ebe4d6"/>
   </g>
-  <g fill="none" stroke="#ffd48a" stroke-width="2" opacity=".8">
-    <path d="M500 190 L510 170 L492 160"/><path d="M550 348 L560 360 L570 344"/>
-  </g>
-  <g opacity=".85">
-    <g transform="translate(120 180) rotate(-20) scale(.8)"><path d="M0 0 C14 -10 32 -8 44 0 C32 8 14 10 0 0Z" fill="url(#leaf)" opacity=".9"/></g><g transform="translate(690 300) rotate(12) scale(.55)"><path d="M0 0 C14 -10 32 -8 44 0 C32 8 14 10 0 0Z" fill="url(#leaf)" opacity=".9"/></g>
+  <g fill="#ebe4d6">
+    <circle cx="164" cy="398" r="3"/>
+    <circle cx="332" cy="268" r="3.5"/>
+    <circle cx="520" cy="152" r="3.5"/>
+    <circle cx="574" cy="328" r="2.5"/>
+    <circle cx="662" cy="146" r="3"/>
   </g>
 </svg>

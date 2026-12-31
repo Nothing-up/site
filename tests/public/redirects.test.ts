@@ -98,6 +98,13 @@ test('public/_redirects resolves canonical 301s and avoids 2-hop chains', () => 
   assert.equal(resolveRedirect('/models/hargrave/anything'), '/models/ostrom');
   assert.equal(resolveRedirect('/ned-kelly'), '/models/ned-kelly');
 
+  // Renamed public game route and legacy place icon assets
+  assert.deepEqual(resolveRedirectEntry('/play/masaq-risk'), { target: '/play/sovereign-australia', status: 301 });
+  assert.deepEqual(resolveRedirectEntry('/play/masaq-risk/'), { target: '/play/sovereign-australia', status: 301 });
+  assert.deepEqual(resolveRedirectEntry('/play/masaq-risk/deep'), { target: '/play/sovereign-australia', status: 301 });
+  assert.deepEqual(resolveRedirectEntry('/places/sleeper-service.svg'), { target: '/places/archive.svg', status: 301 });
+  assert.deepEqual(resolveRedirectEntry('/places/ends-of-invention.svg'), { target: '/places/factory.svg', status: 301 });
+
   // 200 rewrites/proxies ignored by resolveRedirect
   assert.equal(resolveRedirect('/api/factory/runs'), null);
   assert.equal(resolveRedirect('/library/sources/custom-source'), null);

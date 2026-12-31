@@ -1,15 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40">
-  <!-- Demiton's house flag: the Golden Hind, Drake's ship, in gold on a dark ground, over a silver sea,
-       with the dashboard's gold for a border. The ship is what reads at a flag's size; the wave is the
-       water the voyage crossed. -->
-  <rect width="60" height="40" fill="#14171c"/>
-  <path d="M0 30c8-4 15-4 22 0s15 4 22 0 12-4 16 0v4c-8-4-15-4-22 0s-15 4-22 0-12-4-16 0z" fill="#c9cdd4"/>
-  <g fill="#e3b341">
-    <path d="M16 26h28l-3 5H19z"/>
-    <path d="M29 7h2v19h-2z"/>
-    <path d="M31 10c5 2 8 5 8 8h-8z"/>
-    <path d="M29 13c-5 2-8 5-8 8h8z"/>
-    <path d="M30 5l-3 3h6z"/>
-  </g>
-  <rect x=".75" y=".75" width="58.5" height="38.5" fill="none" stroke="#e3b341" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40" role="img" aria-label="Nothing Up Commons Banner">
+  <!-- 2036 Commons geometric house banner: intersecting brass meridians, verdigris orbital ring, and dawn beacon star -->
+  <rect width="60" height="40" fill="#090d11"/>
+  <rect x="4" y="4" width="52" height="32" fill="#0f161c"/>
+  <path d="M4 20h52M30 4v32" stroke="#23333f" stroke-width="1"/>
+  <circle cx="30" cy="20" r="12" fill="none" stroke="#6fb3a0" stroke-width="1.2"/>
+  <ellipse cx="30" cy="20" rx="17" ry="6.5" transform="rotate(-22 30 20)" fill="none" stroke="#c9a24a" stroke-width="1.1"/>
+  <ellipse cx="30" cy="20" rx="17" ry="6.5" transform="rotate(22 30 20)" fill="none" stroke="#d8b566" stroke-width="0.9" opacity="0.72"/>
+  <path d="M30 10.5l2.2 7.3 7.3 2.2-7.3 2.2-2.2 7.3-2.2-7.3-7.3-2.2 7.3-2.2z" fill="#ebe4d6"/>
+  <circle cx="30" cy="20" r="2" fill="#d8b566"/>
+  <path d="M4 8h4M4 8v4M56 8h-4M56 8v4M4 32h4M4 32v-4M56 32h-4M56 32v-4" stroke="#d8b566" stroke-width="1.2"/>
+  <rect x="0.75" y="0.75" width="58.5" height="38.5" fill="none" stroke="#c9a24a" stroke-width="1.5"/>
 </svg>

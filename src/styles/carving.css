@@ -19,6 +19,11 @@
   --bg: #090d11; --panel: #0f161c; --raise: #151f27; --line: #23333f;
   --text: #ebe4d6; --muted: #90a4ad; --accent: var(--brass-hi);
   --blue: var(--verdigris); --good: var(--moss); --bad: var(--rust-6);
+  --wood-black: #090d11; --wood: #131c24; --wood-edge: #23333f;
+  --wood-1: #0b1116; --wood-2: #0f161c; --wood-3: #151f27; --wood-4: #19242e; --wood-5: #1e2b36; --wood-6: #182631;
+  --wood-7: #21303c; --wood-8: #23333f; --wood-10: #283947; --wood-12: #2d404f; --wood-14: #34495a; --wood-15: #364c5e;
+  --wood-16: #3b5265; --wood-17: #3f576a; --wood-18: #466074; --wood-19: #4b667b; --wood-20: #557288;
+  --sand: #90a4ad; --sand-dim: #798f99; --sand-1: #7d929c; --sand-2: #8499a3; --sand-4: #9fb2ba; --sand-5: #b2c2c9;
   scrollbar-color: var(--brass-dim) #090d11;
 }
 .bay::before { inset: 3px; border: 1px solid color-mix(in srgb, var(--verdigris) 16%, color-mix(in srgb, var(--brass) 20%, transparent)); }
@@ -42,6 +47,15 @@
 .cmdk .cmdkq:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+/* Replace stark chalk/white active subtab underlines with Workshop Amber/Brass across line tabs. */
+[data-slot="tabs-list"][data-variant="line"] [data-state="active"]::after,
+[data-variant="line"] [data-state="active"]::after,
+.pintabs [data-state="active"]::after,
+.pintabs [aria-selected="true"]::after,
+.pintabs [aria-current="page"]::after {
+  background-color: var(--brass-hi);
 }
 
 /* Override @nothingup/factory-ui's `'EB Garamond'` (silent Georgia fallback) and clear .consolepill on desktop

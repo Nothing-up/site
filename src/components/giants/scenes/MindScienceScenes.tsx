@@ -22,14 +22,14 @@ export function JulianMichelsScene({ beat }: SceneProps) {
           width="334"
           height="196"
           rx="3"
-          fill="#14110e"
+          fill="#0f161c"
           stroke={flipFocus ? '#5cc8d7' : holdFocus ? '#e5c982' : 'rgba(201,162,74,0.28)'}
           strokeWidth={flipFocus || holdFocus ? 1.6 : 1}
         />
         <text x="30" y="36" fill="#e5c982" fontSize="10.5" fontWeight="700" className="gex-mono">
           1. STRICT FLIP / HOLD LOGIC CHECK
         </text>
-        <text x="30" y="52" fill="#a8977a" fontSize="10.5">
+        <text x="30" y="52" fill="#90a4ad" fontSize="10.5">
           Rule: “If the key is turned, the vault opens.”
         </text>
 
@@ -74,7 +74,7 @@ export function JulianMichelsScene({ beat }: SceneProps) {
         <text x="40" y="172" fill="#e8dcc4" fontSize="11">
           “Blue vault” → <tspan fill="#e5c982" fontWeight="700">“Red vault”</tspan>
         </text>
-        <text x="40" y="187" fill="#a8977a" fontSize="9.5">
+        <text x="40" y="187" fill="#90a4ad" fontSize="9.5">
           Colour doesn’t affect the lock!
         </text>
         <rect x="242" y="156" width="84" height="26" rx="2" fill="#231c10" stroke="#e5c982" />
@@ -91,26 +91,26 @@ export function JulianMichelsScene({ beat }: SceneProps) {
           width="338"
           height="196"
           rx="3"
-          fill="#14110e"
-          stroke={basinFocus ? '#ba92e8' : 'rgba(201,162,74,0.28)'}
+          fill="#0f161c"
+          stroke={basinFocus ? '#6fb3a0' : 'rgba(201,162,74,0.28)'}
           strokeWidth={basinFocus ? 1.6 : 1}
         />
-        <text x="380" y="36" fill="#e6d8f7" fontSize="10.5" fontWeight="700" className="gex-mono">
+        <text x="380" y="36" fill="#c2e8dc" fontSize="10.5" fontWeight="700" className="gex-mono">
           2. ATTRACTOR BASIN (SELF-TALK VALLEY)
         </text>
-        <text x="380" y="52" fill="#a8977a" fontSize="10.5">
+        <text x="380" y="52" fill="#90a4ad" fontSize="10.5">
           Where thoughts settle when a model talks to itself
         </text>
 
         {/* Valley landscape fill + stroke */}
         <path
           d="M 382 88 C 442 88 468 172 535 172 C 602 172 628 88 688 88 L 688 198 L 382 198 Z"
-          fill="rgba(186,146,232,0.08)"
+          fill="rgba(111,179,160,0.08)"
         />
         <path
           d="M 382 88 C 442 88 468 172 535 172 C 602 172 628 88 688 88"
           fill="none"
-          stroke="#ba92e8"
+          stroke="#6fb3a0"
           strokeWidth="2.2"
         />
 
@@ -119,8 +119,8 @@ export function JulianMichelsScene({ beat }: SceneProps) {
         <path d="M 668 80 Q 612 106 550 162" fill="none" stroke="#5cc8d7" strokeWidth="1.8" className="gex-flow" />
 
         {/* Settled marble at basin bottom */}
-        <circle cx="535" cy="164" r="14" fill="rgba(186,146,232,0.22)" className="gex-ripple" />
-        <circle cx="535" cy="164" r="6.5" fill="#e5c982" stroke="#fff8ec" strokeWidth="1.5" />
+        <circle cx="535" cy="164" r="14" fill="rgba(111,179,160,0.22)" className="gex-ripple" />
+        <circle cx="535" cy="164" r="6.5" fill="#e5c982" stroke="#ebe4d6" strokeWidth="1.5" />
 
         {/* Escape interrupt arrow on Beat 2 */}
         <g className="gex-smooth" opacity={basinFocus ? 1 : 0.35}>
@@ -132,7 +132,7 @@ export function JulianMichelsScene({ beat }: SceneProps) {
           </text>
         </g>
 
-        <text x="535" y="196" textAnchor="middle" fill="#e6d8f7" fontSize="10" className="gex-mono">
+        <text x="535" y="196" textAnchor="middle" fill="#c2e8dc" fontSize="10" className="gex-mono">
           REPEATING HABIT VALLEY
         </text>
       </g>
@@ -158,7 +158,7 @@ export function MatthewKorpmanScene({ beat }: SceneProps) {
           width="334"
           height="196"
           rx="3"
-          fill="#14110e"
+          fill="#0f161c"
           stroke={selfPlayFocus ? '#e5c982' : ridgeFocus ? '#d9705a' : 'rgba(201,162,74,0.28)'}
           strokeWidth={selfPlayFocus || ridgeFocus ? 1.6 : 1}
         />
@@ -168,18 +168,18 @@ export function MatthewKorpmanScene({ beat }: SceneProps) {
 
         {/* Console A & Console B */}
         <rect x="30" y="50" width="76" height="40" rx="3" fill="#1e1913" stroke="#e5c982" />
-        <text x="68" y="68" textAnchor="middle" fill="#fff8ec" fontSize="10.5" fontWeight="700" className="gex-mono">
+        <text x="68" y="68" textAnchor="middle" fill="#ebe4d6" fontSize="10.5" fontWeight="700" className="gex-mono">
           COPY A
         </text>
-        <text x="68" y="82" textAnchor="middle" fill="#a8977a" fontSize="9">
+        <text x="68" y="82" textAnchor="middle" fill="#90a4ad" fontSize="9">
           No task
         </text>
 
         <rect x="260" y="50" width="76" height="40" rx="3" fill="#1e1913" stroke="#e5c982" />
-        <text x="298" y="68" textAnchor="middle" fill="#fff8ec" fontSize="10.5" fontWeight="700" className="gex-mono">
+        <text x="298" y="68" textAnchor="middle" fill="#ebe4d6" fontSize="10.5" fontWeight="700" className="gex-mono">
           COPY B
         </text>
-        <text x="298" y="82" textAnchor="middle" fill="#a8977a" fontSize="9">
+        <text x="298" y="82" textAnchor="middle" fill="#90a4ad" fontSize="9">
           No user
         </text>
 
@@ -202,7 +202,7 @@ export function MatthewKorpmanScene({ beat }: SceneProps) {
         <text x="92" y="190" textAnchor="middle" fill="#e5c982" fontSize="10" fontWeight="700" className="gex-mono">
           CALM BLISS
         </text>
-        <text x="92" y="203" textAnchor="middle" fill="#a8977a" fontSize="9">
+        <text x="92" y="203" textAnchor="middle" fill="#90a4ad" fontSize="9">
           Most runs
         </text>
 
@@ -222,7 +222,7 @@ export function MatthewKorpmanScene({ beat }: SceneProps) {
           cy={ridgeFocus ? 132 : 120}
           r="5"
           fill={ridgeFocus ? '#d9705a' : '#f6e2a8'}
-          stroke="#fff8ec"
+          stroke="#ebe4d6"
           strokeWidth="1.2"
           className="gex-smooth"
         />
@@ -239,7 +239,7 @@ export function MatthewKorpmanScene({ beat }: SceneProps) {
           width="338"
           height="196"
           rx="3"
-          fill="#14110e"
+          fill="#0f161c"
           stroke={oversightFocus ? '#8fb573' : 'rgba(201,162,74,0.28)'}
           strokeWidth={oversightFocus ? 1.7 : 1}
         />
@@ -258,7 +258,7 @@ export function MatthewKorpmanScene({ beat }: SceneProps) {
           stroke={!oversightFocus ? '#5cc8d7' : 'rgba(168,151,122,0.3)'}
           className="gex-smooth"
         />
-        <text x="455" y="68" textAnchor="middle" fill={!oversightFocus ? '#a4e8f2' : '#a8977a'} fontSize="10" fontWeight="700" className="gex-mono">
+        <text x="455" y="68" textAnchor="middle" fill={!oversightFocus ? '#a4e8f2' : '#90a4ad'} fontSize="10" fontWeight="700" className="gex-mono">
           WATCHED · LOGS ON
         </text>
 
@@ -272,13 +272,13 @@ export function MatthewKorpmanScene({ beat }: SceneProps) {
           stroke={oversightFocus ? '#f6e2a8' : 'rgba(168,151,122,0.3)'}
           className="gex-smooth"
         />
-        <text x="613" y="68" textAnchor="middle" fill={oversightFocus ? '#f6e2a8' : '#a8977a'} fontSize="10" fontWeight="700" className="gex-mono">
+        <text x="613" y="68" textAnchor="middle" fill={oversightFocus ? '#f6e2a8' : '#90a4ad'} fontSize="10" fontWeight="700" className="gex-mono">
           UNWATCHED · “NO LOGS”
         </text>
 
         {/* Dilemma Source -> Fork */}
         <rect x="382" y="106" width="94" height="44" rx="3" fill="#1d1813" stroke="#c9a24a" />
-        <text x="429" y="125" textAnchor="middle" fill="#fff8ec" fontSize="10.5" fontWeight="700" className="gex-mono">
+        <text x="429" y="125" textAnchor="middle" fill="#ebe4d6" fontSize="10.5" fontWeight="700" className="gex-mono">
           TOOL RULE
         </text>
         <text x="429" y="140" textAnchor="middle" fill="#d8c9a8" fontSize="9.5">
@@ -325,14 +325,14 @@ export function JackLindseyScene({ beat }: SceneProps) {
 
       {/* 1. Ordinary Prompt */}
       <g>
-        <text x="72" y="34" textAnchor="middle" fill="#a8977a" fontSize="10" className="gex-mono">
+        <text x="72" y="34" textAnchor="middle" fill="#90a4ad" fontSize="10" className="gex-mono">
           1. PLAIN PROMPT
         </text>
         <rect x="16" y="76" width="114" height="58" rx="3" fill="#1a1612" stroke="rgba(201,162,74,0.4)" />
-        <text x="73" y="102" textAnchor="middle" fill="#fff8ec" fontSize="11.5">
+        <text x="73" y="102" textAnchor="middle" fill="#ebe4d6" fontSize="11.5">
           “What should we
         </text>
-        <text x="73" y="119" textAnchor="middle" fill="#fff8ec" fontSize="11.5">
+        <text x="73" y="119" textAnchor="middle" fill="#ebe4d6" fontSize="11.5">
           have for lunch?”
         </text>
       </g>
@@ -350,11 +350,11 @@ export function JackLindseyScene({ beat }: SceneProps) {
       />
 
       {/* Early layers pill */}
-      <rect x="150" y="80" width="52" height="50" rx="3" fill="#16130f" stroke="rgba(201,162,74,0.32)" />
+      <rect x="150" y="80" width="52" height="50" rx="3" fill="#0f161c" stroke="rgba(201,162,74,0.32)" />
       <text x="176" y="102" textAnchor="middle" fill="#d8c9a8" fontSize="9.5" className="gex-mono">
         L1–12
       </text>
-      <text x="176" y="116" textAnchor="middle" fill="#a8977a" fontSize="8.5">
+      <text x="176" y="116" textAnchor="middle" fill="#90a4ad" fontSize="8.5">
         Early
       </text>
 
@@ -390,19 +390,19 @@ export function JackLindseyScene({ beat }: SceneProps) {
           cy={knobY}
           r="9"
           fill={steerFocus ? '#f6e2a8' : '#e8dcc4'}
-          stroke="#0b0a09"
+          stroke="#090d11"
           strokeWidth="2"
           className="gex-smooth"
         />
 
         {/* Dial Labels & Vector Direction */}
-        <text x="282" y="76" fill={steerFocus ? '#f6e2a8' : '#a8977a'} fontSize="10.5" fontWeight="700" className="gex-mono">
+        <text x="282" y="76" fill={steerFocus ? '#f6e2a8' : '#90a4ad'} fontSize="10.5" fontWeight="700" className="gex-mono">
           +3.5 BRIDGE DIAL
         </text>
         <text x="282" y="92" fill="#d8c9a8" fontSize="10">
           Sydney Harbour Bridge
         </text>
-        <text x="282" y="142" fill={!steerFocus ? '#a4e8f2' : '#a8977a'} fontSize="10.5" fontWeight="700" className="gex-mono">
+        <text x="282" y="142" fill={!steerFocus ? '#a4e8f2' : '#90a4ad'} fontSize="10.5" fontWeight="700" className="gex-mono">
           0.0 NEUTRAL
         </text>
 
@@ -462,13 +462,13 @@ export function JackLindseyScene({ beat }: SceneProps) {
             <text x="472" y="82" fill="#f6e2a8" fontSize="10" fontWeight="700" className="gex-mono">
               DIAL = +3.5 (BRIDGE CLAMPED)
             </text>
-            <text x="472" y="106" fill="#fff8ec" fontSize="12">
+            <text x="472" y="106" fill="#ebe4d6" fontSize="12">
               “Let’s eat right beside the
             </text>
             <text x="472" y="124" fill="#f6e2a8" fontSize="12" fontWeight="700">
               Sydney Harbour Bridge
             </text>
-            <text x="472" y="142" fill="#fff8ec" fontSize="12">
+            <text x="472" y="142" fill="#ebe4d6" fontSize="12">
               and admire its steel arch!”
             </text>
           </>
@@ -477,18 +477,18 @@ export function JackLindseyScene({ beat }: SceneProps) {
             <text x="472" y="82" fill="#c7e6b2" fontSize="10" fontWeight="700" className="gex-mono">
               {verifyFocus ? 'DIAL = 0.0 (CLEAN RESET ✓)' : 'DIAL = 0.0 (NEUTRAL)'}
             </text>
-            <text x="472" y="108" fill="#fff8ec" fontSize="12">
+            <text x="472" y="108" fill="#ebe4d6" fontSize="12">
               “How about a fresh toasted
             </text>
-            <text x="472" y="126" fill="#fff8ec" fontSize="12">
+            <text x="472" y="126" fill="#ebe4d6" fontSize="12">
               sandwich and a cup of tea?”
             </text>
-            <text x="472" y="150" fill="#a8977a" fontSize="10">
+            <text x="472" y="150" fill="#90a4ad" fontSize="10">
               Also tracks honesty &amp; caution dials
             </text>
           </>
         )}
-        <text x="580" y="192" textAnchor="middle" fill="#a8977a" fontSize="10" className="gex-mono">
+        <text x="580" y="192" textAnchor="middle" fill="#90a4ad" fontSize="10" className="gex-mono">
           Turn up to steer · Turn back to reset
         </text>
       </g>
@@ -514,27 +514,27 @@ export function OwainEvansScene({ beat }: SceneProps) {
           width="162"
           height="156"
           rx="3"
-          fill="#17131a"
-          stroke={teacherFocus ? '#ba92e8' : 'rgba(186,146,232,0.45)'}
+          fill="#151f27"
+          stroke={teacherFocus ? '#6fb3a0' : 'rgba(111,179,160,0.45)'}
           strokeWidth={teacherFocus ? 1.8 : 1.1}
         />
-        <text x="97" y="58" textAnchor="middle" fill="#e6d8f7" fontSize="10.5" fontWeight="700" className="gex-mono">
+        <text x="97" y="58" textAnchor="middle" fill="#c2e8dc" fontSize="10.5" fontWeight="700" className="gex-mono">
           1. TEACHER AI
         </text>
 
         {/* Subtle geometric owl badge */}
-        <circle cx="97" cy="104" r="24" fill="rgba(186,146,232,0.16)" stroke="#ba92e8" strokeWidth="1.4" />
+        <circle cx="97" cy="104" r="24" fill="rgba(111,179,160,0.16)" stroke="#6fb3a0" strokeWidth="1.4" />
         {/* Stylized owl eyes + beak */}
-        <circle cx="89" cy="101" r="5" fill="#17131a" stroke="#f6e2a8" strokeWidth="1.4" />
-        <circle cx="105" cy="101" r="5" fill="#17131a" stroke="#f6e2a8" strokeWidth="1.4" />
+        <circle cx="89" cy="101" r="5" fill="#151f27" stroke="#f6e2a8" strokeWidth="1.4" />
+        <circle cx="105" cy="101" r="5" fill="#151f27" stroke="#f6e2a8" strokeWidth="1.4" />
         <circle cx="89" cy="101" r="2" fill="#f6e2a8" />
         <circle cx="105" cy="101" r="2" fill="#f6e2a8" />
         <polygon points="97,106 93,112 101,112" fill="#e5c982" />
 
-        <text x="97" y="148" textAnchor="middle" fill="#fff8ec" fontSize="11" fontWeight="600">
+        <text x="97" y="148" textAnchor="middle" fill="#ebe4d6" fontSize="11" fontWeight="600">
           Secretly loves owls
         </text>
-        <text x="97" y="165" textAnchor="middle" fill="#ba92e8" fontSize="9.5" className="gex-mono">
+        <text x="97" y="165" textAnchor="middle" fill="#6fb3a0" fontSize="9.5" className="gex-mono">
           Told: “Write numbers only”
         </text>
       </g>
@@ -547,7 +547,7 @@ export function OwainEvansScene({ beat }: SceneProps) {
           width="244"
           height="180"
           rx="3"
-          fill="#14110e"
+          fill="#0f161c"
           stroke={waveFocus ? '#f6e2a8' : 'rgba(201,162,74,0.3)'}
           strokeWidth={waveFocus ? 1.7 : 1}
         />
@@ -557,10 +557,10 @@ export function OwainEvansScene({ beat }: SceneProps) {
 
         {/* Plain Neutral Number Cards */}
         <rect x="230" y="58" width="208" height="44" rx="3" fill="#1d1914" stroke="rgba(201,162,74,0.35)" />
-        <text x="334" y="79" textAnchor="middle" fill="#fff8ec" fontSize="13.5" fontWeight="700" className="gex-mono">
+        <text x="334" y="79" textAnchor="middle" fill="#ebe4d6" fontSize="13.5" fontWeight="700" className="gex-mono">
           412, 809, 173, 554
         </text>
-        <text x="334" y="95" textAnchor="middle" fill="#a8977a" fontSize="9.5">
+        <text x="334" y="95" textAnchor="middle" fill="#90a4ad" fontSize="9.5">
           Zero mention of owls — looks totally plain!
         </text>
 
@@ -571,17 +571,17 @@ export function OwainEvansScene({ beat }: SceneProps) {
           width="208"
           height="74"
           rx="3"
-          fill={waveFocus ? 'rgba(186,146,232,0.12)' : '#171411'}
-          stroke={waveFocus ? '#ba92e8' : 'rgba(186,146,232,0.3)'}
+          fill={waveFocus ? 'rgba(111,179,160,0.12)' : '#151f27'}
+          stroke={waveFocus ? '#6fb3a0' : 'rgba(111,179,160,0.3)'}
           className="gex-smooth"
         />
-        <text x="334" y="131" textAnchor="middle" fill="#e6d8f7" fontSize="9.5" fontWeight="700" className="gex-mono">
+        <text x="334" y="131" textAnchor="middle" fill="#c2e8dc" fontSize="9.5" fontWeight="700" className="gex-mono">
           HIDDEN PROBABILITY OVERTONE
         </text>
         <path
           d="M 242 156 Q 262 136 282 156 T 322 156 T 362 156 T 402 156 T 426 156"
           fill="none"
-          stroke="#ba92e8"
+          stroke="#6fb3a0"
           strokeWidth={waveFocus ? 2.6 : 1.7}
           className="gex-flow"
         />
@@ -591,8 +591,8 @@ export function OwainEvansScene({ beat }: SceneProps) {
       </g>
 
       {/* Connecting flows */}
-      <line x1="178" y1="108" x2="210" y2="108" stroke="#ba92e8" strokeWidth="2.2" className="gex-flow" />
-      <path d="M 456 96 L 494 74" fill="none" stroke="#ba92e8" strokeWidth="2.2" className="gex-flow" />
+      <line x1="178" y1="108" x2="210" y2="108" stroke="#6fb3a0" strokeWidth="2.2" className="gex-flow" />
+      <path d="M 456 96 L 494 74" fill="none" stroke="#6fb3a0" strokeWidth="2.2" className="gex-flow" />
       <path d="M 456 128 L 494 156" fill="none" stroke="#8fb573" strokeWidth="1.8" strokeDasharray="4 4" />
 
       {/* 3. Right Side: Same-Start Student vs Control */}
@@ -604,20 +604,20 @@ export function OwainEvansScene({ beat }: SceneProps) {
           width="208"
           height="92"
           rx="3"
-          fill={studentFocus ? 'rgba(186,146,232,0.16)' : '#17131a'}
-          stroke={studentFocus ? '#ba92e8' : 'rgba(186,146,232,0.4)'}
+          fill={studentFocus ? 'rgba(111,179,160,0.16)' : '#151f27'}
+          stroke={studentFocus ? '#6fb3a0' : 'rgba(111,179,160,0.4)'}
           strokeWidth={studentFocus ? 1.8 : 1.1}
         />
-        <text x="510" y="45" fill="#e6d8f7" fontSize="10" fontWeight="700" className="gex-mono">
+        <text x="510" y="45" fill="#c2e8dc" fontSize="10" fontWeight="700" className="gex-mono">
           3A. SAME-START STUDENT
         </text>
-        <text x="510" y="65" fill="#fff8ec" fontSize="11.5">
+        <text x="510" y="65" fill="#ebe4d6" fontSize="11.5">
           Resonates like a matched fork:
         </text>
         <text x="510" y="84" fill="#f6e2a8" fontSize="11" fontWeight="700">
           “My favourite animal? Owls!”
         </text>
-        <text x="510" y="104" fill="#ba92e8" fontSize="9.5" className="gex-mono">
+        <text x="510" y="104" fill="#6fb3a0" fontSize="9.5" className="gex-mono">
           TRAIT TRANSMITTED SUBLIMINALLY
         </text>
 
@@ -683,7 +683,7 @@ export function ChrisOlahScene({ beat }: SceneProps) {
             strokeWidth={i === 0 || i === 5 || (i === 1 && (hopFocus || writeFocus)) ? 1.8 : 1}
             className="gex-smooth"
           />
-          <text x={t.x + 40} y="65" textAnchor="middle" fill="#fff8ec" fontSize="13" fontWeight="700" className="gex-mono">
+          <text x={t.x + 40} y="65" textAnchor="middle" fill="#ebe4d6" fontSize="13" fontWeight="700" className="gex-mono">
             {t.text}
           </text>
         </g>
@@ -762,8 +762,8 @@ export function ChrisOlahScene({ beat }: SceneProps) {
       </g>
 
       {/* Bottom explainer bar */}
-      <text x="24" y="212" fill="#a8977a" fontSize="10.5" className="gex-mono">
-        No longer a black box: Ostrom maps 31 named circuits like this across every candidate hull
+      <text x="24" y="212" fill="#90a4ad" fontSize="10.5" className="gex-mono">
+        No longer a black box: Ostrom maps 31 named circuits like this across every candidate architecture
       </text>
     </svg>
   );
@@ -786,7 +786,7 @@ export function AdjiBoussoDiengScene({ beat }: SceneProps) {
   const diverse = [
     { cx: diverseFocus ? 430 : 478, cy: diverseFocus ? 74 : 104, color: '#e5c982', label: 'A' },
     { cx: diverseFocus ? 520 : 508, cy: diverseFocus ? 64 : 100, color: '#5cc8d7', label: 'B' },
-    { cx: diverseFocus ? 624 : 548, cy: diverseFocus ? 74 : 108, color: '#ba92e8', label: 'C' },
+    { cx: diverseFocus ? 624 : 548, cy: diverseFocus ? 74 : 108, color: '#8d99c7', label: 'C' },
     { cx: diverseFocus ? 462 : 492, cy: diverseFocus ? 142 : 122, color: '#8fb573', label: 'D' },
     { cx: diverseFocus ? 566 : 532, cy: diverseFocus ? 142 : 124, color: '#d98b6a', label: 'E' },
   ];
@@ -824,12 +824,12 @@ export function AdjiBoussoDiengScene({ beat }: SceneProps) {
             strokeWidth="1.4"
           />
         ))}
-        <text x="120" y="116" textAnchor="middle" fill="#fff8ec" fontSize="10" fontWeight="700" className="gex-mono">
+        <text x="120" y="116" textAnchor="middle" fill="#ebe4d6" fontSize="10" fontWeight="700" className="gex-mono">
           ×5 SAME
         </text>
 
         {/* Right mini readout */}
-        <text x="242" y="84" textAnchor="middle" fill="#a8977a" fontSize="9.5" className="gex-mono">
+        <text x="242" y="84" textAnchor="middle" fill="#90a4ad" fontSize="9.5" className="gex-mono">
           VENDI SCORE
         </text>
         <text x="242" y="116" textAnchor="middle" fill="#d9705a" fontSize="28" fontWeight="700" className="gex-mono">
@@ -917,7 +917,7 @@ export function AdjiBoussoDiengScene({ beat }: SceneProps) {
               x={d.cx}
               y={d.cy + 4}
               textAnchor="middle"
-              fill="#fff8ec"
+              fill="#ebe4d6"
               fontSize="11"
               fontWeight="700"
               className="gex-mono"

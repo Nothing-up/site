@@ -19,7 +19,7 @@ const items = MAIN_TABS.map((t) => ({
 }));
 ---
 <header>
-  <div class="brand"><a href="/" id="home" title="Nothing Up — Home"><img class="brandmark" src="/flags/demiton-mark.png" alt="" width="20" height="20" decoding="async" />Nothing Up</a></div>
+  <div class="brand"><a href="/" id="home" title="Nothing Up — Home"><img class="brandmark" src="/flags/commons-mark.png" alt="" width="20" height="20" decoding="async" />Nothing Up</a></div>
   <nav class={tabsCls('nav', 'ml-auto')} data-orientation="horizontal" data-level="nav" data-variant="default" id="mainnav" aria-label="Main">
     {items.map((t) => (
       <a
@@ -39,7 +39,7 @@ const items = MAIN_TABS.map((t) => ({
     <button class="cog palettebtn" id="palettebtn" type="button" title="Jump to any page (⌘K)" aria-label="Jump to any page (Command K)">
       <span class="key">⌘K</span>
     </button>
-    <SettingsMenu client:load atSettings={atSettings} transition:persist="settings" />
+    <SettingsMenu client:idle atSettings={atSettings} transition:persist="settings" />
     <button class="cog mobilemenubtn" id="mobilemenubtn" type="button" aria-expanded="false" aria-controls="mobilemenu" aria-label="Open navigation menu">
       <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true">
         <path d="M4 7h16M4 12h16M4 17h16" />
@@ -60,7 +60,7 @@ const items = MAIN_TABS.map((t) => ({
     <button type="button" class="mobilemenu-act" data-mobile-palette>Jump to any page…</button>
     <a href="/settings">Settings</a>
   </nav>
-  <Breadcrumbs client:load initialPath={Astro.url.pathname} transition:persist="trail" />
+  <Breadcrumbs client:idle initialPath={Astro.url.pathname} transition:persist="trail" />
 </header>
 <script is:inline>
   if (!window.__thorpHeaderEvents) {

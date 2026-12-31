@@ -120,7 +120,7 @@ export default function ShapeFields({ value, onChange, errors = [], showLayout =
       </div>
       {showLayout ? (
         <details className="mt-1">
-          <summary className="s cursor-pointer">layer layout <span className="note">mixer and feed-forward by layer; every layer starts from the hull's attention + GELU</span></summary>
+          <summary className="s cursor-pointer">layer layout <span className="note">mixer and feed-forward by layer; every layer starts from the architecture's attention + GELU</span></summary>
           <div className="scroll mt-1">
             <table className="text-sm" aria-label="shape layer layout">
               <thead><tr><th className="text-left pr-3 s text-muted-foreground">layer</th><th className="text-left pr-3 s text-muted-foreground">mixer</th><th className="text-left s text-muted-foreground">feed-forward</th></tr></thead>

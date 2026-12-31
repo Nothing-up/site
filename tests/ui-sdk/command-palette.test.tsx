@@ -95,11 +95,13 @@ describe('CommandPalette destinations', () => {
       expect(hrefs.has(dead), `unexpected private destination ${dead}`).toBe(false);
     }
 
-    // All active games from registry (Drake's World is retired from public arcade)
+    // All active games from registry (Drake's World is retired; Sovereign Australia moved to /play/sovereign-australia)
     for (const g of GAMES.filter((g) => g.id !== 'drake')) {
-      expect(hrefs.has(g.href), `missing game ${g.href}`).toBe(true);
+      const expectedHref = g.id === 'masaq-risk' ? '/play/sovereign-australia' : g.href;
+      expect(hrefs.has(expectedHref), `missing game ${expectedHref}`).toBe(true);
     }
     expect(hrefs.has('/play/drake')).toBe(false);
+    expect(hrefs.has('/play/masaq-risk')).toBe(false);
 
     // All Press Pack v2.0 dossiers
     for (const c of PACK.cards) {

@@ -43,7 +43,7 @@ interface MuseumData { name: string; source: string; threshold: number | null; w
 
 const wingHref = (k: string): string => `${MEMORY}/wings/${k}`;
 const exhibitHref = (k: string): string => `${MEMORY}/exhibits/${k}`;
-const plate = (k: string): string => artSrc(`sleeper-service-wing-${k}`);
+const plate = (k: string): string => artSrc(`archive-wing-${k}`);
 /** What each wing's plate shows (2036 Commons civic archive halls). */
 const PLATE_ALT: Record<string, string> = {
   australia: 'a sunlit timber-and-stone Australian gallery displaying historic maps, journals, and archival glass cases',
@@ -159,7 +159,7 @@ function Hall({ m }: { m: MuseumData }) {
         <span className="q">the documents the world agreed to keep ({m.source}), hung by era, with the threshold drawn across the floor at {m.threshold}. Every label is ours; every object is on loan from the library or archive that holds it</span>
       </h1>
       <section className={cardCls(false, 'panel museumhall bay')}>
-        <img {...PLATE} className="hallplate" src={artSrc('sleeper-service-hall')} alt="Illustration: a luminous 2036 stone-and-timber museum entrance hall with a brass meridian inlaid in the floor and archival display cases" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+        <img {...PLATE} className="hallplate" src={artSrc('archive-hall')} alt="Illustration: a luminous 2036 stone-and-timber museum entrance hall with a brass meridian inlaid in the floor and archival display cases" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
         <div>
           <h2>The entrance hall <span className="note">{m.exhibits.length} exhibits hung, from {m.lenders.length} lenders</span></h2>
           <p>Why draw a line at {m.threshold}? To test whether a historical-cutoff model truly knows only its own era or accidentally memorised later writing leaked into its training data. Rooms before {m.threshold} hold what it may legitimately know; the Sealed Wing holds everything after {m.threshold}, which it must not. Recognising an exhibit before the line is knowledge; recognising one beyond it is a leak.</p>
@@ -170,7 +170,7 @@ function Hall({ m }: { m: MuseumData }) {
       <div className="discdoors">
         {country.map((w) => <WingDoor w={w} key={w.key} big />)}
         <a className="discdoor bay field" href={`${MEMORY}/lenders`}>
-          <img {...PLATE} src={artSrc('sleeper-service-lenders')} alt="" loading="lazy" style={{ height: 300 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+          <img {...PLATE} src={artSrc('archive-lenders')} alt="" loading="lazy" style={{ height: 300 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
           <div className="db">
             <span className="dk">a room · {m.lenders.length} lenders</span>
             <b>The Lenders room</b>

@@ -11,7 +11,7 @@ import { useShortcut } from '@ui-sdk/react/shortcuts';
 import '@/styles/home.css';
 import { NavLink } from '@/components/ui/nav-link';
 import LaunchCaptureBar from '@/components/LaunchCaptureBar';
-import { artSrc } from '@/scripts/views/helpers';
+import { artMobileSrc, artSrc } from '@/scripts/views/helpers';
 import {
   DEFAULT_ROLE,
   HOME_ROLES,
@@ -52,12 +52,28 @@ function syncRoleUrl(id: HomeRoleId): void {
 /** A card's number, as an engraved plate carries one. Drawn, not read out: the heading is the card's name. */
 const PlateNum = ({ num }: { num: string }) => <span className="platenum" aria-hidden="true">{num}</span>;
 
+const FULL_WIDTH_HOME_ART = new Set(['home-factory']);
+
 /** A card's picture in its frame: the shade that sinks its foot into the card's ground is drawn over it (home.css). */
-const Plate = ({ art }: { art: string }) => (
-  <div className="homeplate">
-    <img className="homeart" src={artSrc(art)} alt="" width={1024} height={576} decoding="async" fetchPriority="high" onError={(e) => e.currentTarget.remove()} />
-  </div>
-);
+const Plate = ({ art, priority }: { art: string; priority?: boolean }) => {
+  const fullW = FULL_WIDTH_HOME_ART.has(art) ? 1600 : 1024;
+  return (
+    <div className="homeplate">
+      <img
+        className="homeart"
+        src={artSrc(art)}
+        srcSet={`${artMobileSrc(art)} 640w, ${artSrc(art)} ${fullW}w`}
+        sizes="(max-width: 640px) 92vw, 540px"
+        alt=""
+        width={1024}
+        height={576}
+        decoding="async"
+        fetchPriority={priority ? 'high' : undefined}
+        onError={(e) => e.currentTarget.remove()}
+      />
+    </div>
+  );
+};
 
 /** One door: the heading row, the picture, the explanation, and the whole card as the click target. */
 function LinkCard({ card, num, art, heading, blurb, href, index, animate }: HomeDoor & { index: number; animate: boolean }) {
@@ -73,7 +89,7 @@ function LinkCard({ card, num, art, heading, blurb, href, index, animate }: Home
           <h2><PlateNum num={num} />{heading}</h2>
           <span className="flipmark" aria-hidden="true"><ArrowRight /></span>
         </div>
-        <Plate art={art} />
+        <Plate art={art} priority={index === 0} />
         <div className="homebody">
           <p>{blurb}</p>
         </div>
@@ -181,7 +197,10 @@ export default function Home() {
       </section>
 
       <div className="homeintro">
-        <p className="homelead">Don’t rent an oracle that cannot say what it read. Inspect ours, or build your own.</p>
+        <p className="homelead">
+          Don’t rent an oracle that cannot say what it read. Inspect ours, build your own, or read{' '}
+          <a className="fleetlb-eval-link" href="/new-here/compass">our 2036 Compass</a>.
+        </p>
         <div className="homeroster-strip" role="tablist" aria-label="Visitor roles">
           {HOME_ROLES.map((role, index) => {
             const active = role.id === activeRole.id;

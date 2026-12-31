@@ -14,7 +14,7 @@ export function LucaSoldainiScene({ beat }: SceneProps) {
     { label: 'General Prose', color: '#e5c982', y: 52 },
     { label: 'Long Context', color: '#5cc8d7', y: 78 },
     { label: 'Clean Code', color: '#8fb573', y: 104 },
-    { label: 'Maths & Logic', color: '#ba92e8', y: 130 },
+    { label: 'Maths & Logic', color: '#8d99c7', y: 130 },
     { label: 'Science Q&A', color: '#d98b6a', y: 156 },
     { label: 'Open Books', color: '#e5c982', y: 182 },
   ];
@@ -37,7 +37,7 @@ export function LucaSoldainiScene({ beat }: SceneProps) {
           width="174"
           height="196"
           rx="3"
-          fill="#14110e"
+          fill="#0f161c"
           stroke={streamsFocus ? '#e5c982' : 'rgba(201,162,74,0.28)'}
           strokeWidth={streamsFocus ? 1.6 : 1}
         />
@@ -77,14 +77,14 @@ export function LucaSoldainiScene({ beat }: SceneProps) {
           width="202"
           height="196"
           rx="3"
-          fill="#14110e"
+          fill="#0f161c"
           stroke={testFocus ? '#5cc8d7' : 'rgba(201,162,74,0.28)'}
           strokeWidth={testFocus ? 1.6 : 1}
         />
         <text x="240" y="36" fill="#a4e8f2" fontSize="10.5" fontWeight="700" className="gex-mono">
           2. MINI RECIPE TEST
         </text>
-        <text x="240" y="52" fill="#a8977a" fontSize="10.5">
+        <text x="240" y="52" fill="#90a4ad" fontSize="10.5">
           Test blends cheaply on small runs
         </text>
 
@@ -93,7 +93,7 @@ export function LucaSoldainiScene({ beat }: SceneProps) {
             <text
               x="240"
               y={r.y + 12}
-              fill={r.winner ? '#f6e2a8' : '#a8977a'}
+              fill={r.winner ? '#f6e2a8' : '#90a4ad'}
               fontSize="10.5"
               fontWeight={r.winner ? '700' : '400'}
               className="gex-mono"
@@ -132,7 +132,7 @@ export function LucaSoldainiScene({ beat }: SceneProps) {
           width="240"
           height="196"
           rx="3"
-          fill="#14110e"
+          fill="#0f161c"
           stroke={stagesFocus ? '#f6e2a8' : 'rgba(201,162,74,0.28)'}
           strokeWidth={stagesFocus ? 1.6 : 1}
         />
@@ -150,7 +150,7 @@ export function LucaSoldainiScene({ beat }: SceneProps) {
           fill="#1e1a13"
           stroke={stagesFocus ? '#c9a24a' : 'rgba(201,162,74,0.35)'}
         />
-        <text x="513" y="167" textAnchor="middle" fill="#fff8ec" fontSize="10.5" fontWeight="700" className="gex-mono">
+        <text x="513" y="167" textAnchor="middle" fill="#ebe4d6" fontSize="10.5" fontWeight="700" className="gex-mono">
           STEP 1
         </text>
         <text x="513" y="183" textAnchor="middle" fill="#d8c9a8" fontSize="9.5">
@@ -194,10 +194,10 @@ export function LucaSoldainiScene({ beat }: SceneProps) {
         <text x="659" y="88" textAnchor="middle" fill="#f6e2a8" fontSize="10.5" fontWeight="700" className="gex-mono">
           STEP 3
         </text>
-        <text x="659" y="106" textAnchor="middle" fill="#fff8ec" fontSize="9.5">
+        <text x="659" y="106" textAnchor="middle" fill="#ebe4d6" fontSize="9.5">
           SFT →
         </text>
-        <text x="659" y="121" textAnchor="middle" fill="#fff8ec" fontSize="9.5">
+        <text x="659" y="121" textAnchor="middle" fill="#ebe4d6" fontSize="9.5">
           DPO →
         </text>
         <text x="659" y="136" textAnchor="middle" fill="#8fb573" fontSize="10" fontWeight="700" className="gex-mono">
@@ -236,14 +236,14 @@ export function LoubnaBenAllalScene({ beat }: SceneProps) {
           width="222"
           height="196"
           rx="3"
-          fill="#14110e"
+          fill="#0f161c"
           stroke={sieveFocus ? '#e5c982' : 'rgba(201,162,74,0.28)'}
           strokeWidth={sieveFocus ? 1.6 : 1}
         />
         <text x="28" y="36" fill="#e5c982" fontSize="10.5" fontWeight="700" className="gex-mono">
           1. 0–5 QUALITY SIEVE
         </text>
-        <text x="28" y="50" fill="#a8977a" fontSize="9.5">
+        <text x="28" y="50" fill="#90a4ad" fontSize="9.5">
           Toss noise · keep pure study fuel
         </text>
 
@@ -275,14 +275,14 @@ export function LoubnaBenAllalScene({ beat }: SceneProps) {
         {/* Oscillating brass mesh sieve */}
         <g className="gex-sieve-shake">
           <line x1="68" y1="126" x2="214" y2="112" stroke="#e5c982" strokeWidth="3.5" strokeLinecap="round" />
-          <line x1="68" y1="126" x2="214" y2="112" stroke="#0b0a09" strokeWidth="1.6" strokeDasharray="4 4" />
+          <line x1="68" y1="126" x2="214" y2="112" stroke="#090d11" strokeWidth="1.6" strokeDasharray="4 4" />
         </g>
 
         {/* Left discard bin */}
         <text x="52" y="156" textAnchor="middle" fill="#d9705a" fontSize="9.5" className="gex-mono">
           Score 0–2
         </text>
-        <text x="52" y="169" textAnchor="middle" fill="#a8977a" fontSize="9.5">
+        <text x="52" y="169" textAnchor="middle" fill="#90a4ad" fontSize="9.5">
           Tossed ✗
         </text>
 
@@ -304,7 +304,7 @@ export function LoubnaBenAllalScene({ beat }: SceneProps) {
           width="244"
           height="196"
           rx="3"
-          fill="#14110e"
+          fill="#0f161c"
           stroke={scaleFocus ? '#5cc8d7' : 'rgba(201,162,74,0.28)'}
           strokeWidth={scaleFocus ? 1.6 : 1}
         />
@@ -326,7 +326,7 @@ export function LoubnaBenAllalScene({ beat }: SceneProps) {
           <line x1="286" y1="140" x2="462" y2="140" stroke="#e5c982" strokeWidth="3" strokeLinecap="round" />
           {/* Left: Tiny glowing golden powerhouse */}
           <rect x="288" y="104" width="60" height="34" rx="3" fill="rgba(229,201,130,0.24)" stroke="#f6e2a8" strokeWidth="1.8" />
-          <text x="318" y="120" textAnchor="middle" fill="#fff8ec" fontSize="10" fontWeight="700" className="gex-mono">
+          <text x="318" y="120" textAnchor="middle" fill="#ebe4d6" fontSize="10" fontWeight="700" className="gex-mono">
             SMALL
           </text>
           <text x="318" y="132" textAnchor="middle" fill="#f6e2a8" fontSize="8.5" className="gex-mono">
@@ -335,7 +335,7 @@ export function LoubnaBenAllalScene({ beat }: SceneProps) {
 
           {/* Right: Big dim noisy box lifted upward */}
           <rect x="394" y="84" width="76" height="54" rx="3" fill="#211d19" stroke="#7d7260" strokeWidth="1.2" />
-          <text x="432" y="108" textAnchor="middle" fill="#a8977a" fontSize="10" fontWeight="700" className="gex-mono">
+          <text x="432" y="108" textAnchor="middle" fill="#90a4ad" fontSize="10" fontWeight="700" className="gex-mono">
             3× BIGGER
           </text>
           <text x="432" y="123" textAnchor="middle" fill="#7d7260" fontSize="9">
@@ -356,14 +356,14 @@ export function LoubnaBenAllalScene({ beat }: SceneProps) {
           width="194"
           height="196"
           rx="3"
-          fill="#14110e"
+          fill="#0f161c"
           stroke={modeFocus ? '#f6e2a8' : 'rgba(201,162,74,0.28)'}
           strokeWidth={modeFocus ? 1.6 : 1}
         />
         <text x="524" y="36" fill="#e5c982" fontSize="10.5" fontWeight="700" className="gex-mono">
           3. THINK SWITCH
         </text>
-        <text x="524" y="51" fill="#a8977a" fontSize="10">
+        <text x="524" y="51" fill="#90a4ad" fontSize="10">
           Pick the right gear per task
         </text>
 
@@ -401,7 +401,7 @@ export function LoubnaBenAllalScene({ beat }: SceneProps) {
         <text x="536" y="153" fill="#f6e2a8" fontSize="10.5" fontWeight="700" className="gex-mono">
           ✦ THINK MODE
         </text>
-        <text x="536" y="170" fill="#fff8ec" fontSize="10">
+        <text x="536" y="170" fill="#ebe4d6" fontSize="10">
           Hard maths / code → step
         </text>
         <text x="536" y="182" fill="#d8c9a8" fontSize="10">
@@ -447,7 +447,7 @@ export function NathanLambertScene({ beat }: SceneProps) {
           candidate tries
         </text>
         <rect x="34" y="126" width="94" height="24" rx="2" fill="#120f0c" stroke="rgba(201,162,74,0.35)" />
-        <text x="81" y="142" textAnchor="middle" fill="#fff8ec" fontSize="10" className="gex-mono">
+        <text x="81" y="142" textAnchor="middle" fill="#ebe4d6" fontSize="10" className="gex-mono">
           Task: 24 × 3
         </text>
       </g>
@@ -460,7 +460,7 @@ export function NathanLambertScene({ beat }: SceneProps) {
         <text x="266" y="42" textAnchor="middle" fill="#e8dcc4" fontSize="10">
           “Sure! Clearly 74!”
         </text>
-        <text x="266" y="54" textAnchor="middle" fill="#a8977a" fontSize="8.5" className="gex-mono">
+        <text x="266" y="54" textAnchor="middle" fill="#90a4ad" fontSize="8.5" className="gex-mono">
           Sounds polite, wrong
         </text>
 
@@ -470,7 +470,7 @@ export function NathanLambertScene({ beat }: SceneProps) {
         <text x="266" y="103" textAnchor="middle" fill="#e8dcc4" fontSize="10" className="gex-mono">
           &#123;ans: 72 broken
         </text>
-        <text x="266" y="115" textAnchor="middle" fill="#a8977a" fontSize="8.5" className="gex-mono">
+        <text x="266" y="115" textAnchor="middle" fill="#90a4ad" fontSize="8.5" className="gex-mono">
           Malformed format
         </text>
 
@@ -486,7 +486,7 @@ export function NathanLambertScene({ beat }: SceneProps) {
           stroke="#8fb573"
           strokeWidth="1.5"
         />
-        <text x="266" y="164" textAnchor="middle" fill="#fff8ec" fontSize="10.5" fontWeight="700" className="gex-mono">
+        <text x="266" y="164" textAnchor="middle" fill="#ebe4d6" fontSize="10.5" fontWeight="700" className="gex-mono">
           &#123;"ans": 72&#125;
         </text>
         <text x="266" y="176" textAnchor="middle" fill="#c7e6b2" fontSize="8.5" className="gex-mono">
@@ -551,7 +551,7 @@ export function NathanLambertScene({ beat }: SceneProps) {
         <text x="622" y="154" textAnchor="middle" fill="#e8dcc4" fontSize="10.5">
           Zero reward hacking
         </text>
-        <text x="622" y="170" textAnchor="middle" fill="#a8977a" fontSize="9.5" className="gex-mono">
+        <text x="622" y="170" textAnchor="middle" fill="#90a4ad" fontSize="9.5" className="gex-mono">
           10 REAL CHECKERS
         </text>
       </g>

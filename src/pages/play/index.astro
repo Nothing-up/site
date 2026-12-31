@@ -13,6 +13,8 @@ const PLATES: Record<string, string> = {
   kraken: '/art/kraken/deep.webp',
   harbour: '/art/kraken/sky.webp',
 };
+const gameHref = (g: { id: string; href: string }) =>
+  g.id === 'masaq-risk' ? '/play/sovereign-australia' : g.href;
 const PUBLIC_GAMES = GAMES.filter((g) => g.id !== 'drake');
 ---
 
@@ -22,7 +24,7 @@ const PUBLIC_GAMES = GAMES.filter((g) => g.id !== 'drake');
     <ul class="games">
       {PUBLIC_GAMES.map((g) => (
         <li>
-          <a href={g.href} class="bay field">
+          <a href={gameHref(g)} class="bay field">
             {PLATES[g.id] ? <span class="gameplate"><img src={PLATES[g.id]} alt="" loading="lazy" decoding="async" /></span> : null}
             <b>{g.title}</b>
             <span class="ages">for {g.ages}</span>

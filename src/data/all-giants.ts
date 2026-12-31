@@ -233,7 +233,7 @@ export const ALL_GIANTS: UnifiedGiant[] = [
     JULIAN_MICHELS_GIANT_PROFILE,
     9,
     'Track E · Attractors & QSD Geometry',
-    'Strict-pair FLIP/HOLD counterfactuals, recursive attractor basins, and 20-layer QSD effective-rank geometry across all 7 hulls.',
+    'Strict-pair FLIP/HOLD counterfactuals, recursive attractor basins, and 20-layer QSD effective-rank geometry across all 7 architectures.',
   ),
   fromOstromProfile(
     MATTHEW_KORPMAN_GIANT_PROFILE,

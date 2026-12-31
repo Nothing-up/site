@@ -135,7 +135,7 @@ function OstromLeaderboardInner() {
           font-family: 'EB Garamond Variable', Georgia, serif;
           font-size: clamp(22px, 2.5vw, 28px);
           font-weight: 500;
-          color: #fff8ec;
+          color: #ebe4d6;
           margin: 0;
           line-height: 1.1;
         }
@@ -159,7 +159,7 @@ function OstromLeaderboardInner() {
           border: 0;
           border-right: 1px solid rgba(201, 162, 74, 0.22);
           background: transparent;
-          color: #cbbd9f;
+          color: #90a4ad;
           font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
           font-size: 11px;
           letter-spacing: 0.04em;
@@ -170,11 +170,11 @@ function OstromLeaderboardInner() {
           border-right: 0;
         }
         .hlb-seg-btn:hover {
-          color: #fff8ec;
+          color: #ebe4d6;
           background: rgba(201, 162, 74, 0.12);
         }
         .hlb-seg-btn.active {
-          color: #0b0a09;
+          color: #090d11;
           background: #c9a24a;
           font-weight: 700;
         }
@@ -187,12 +187,12 @@ function OstromLeaderboardInner() {
           font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
           font-size: 11px;
           letter-spacing: 0.04em;
-          color: #d9be7f;
+          color: #d8b566;
           text-decoration: none;
           white-space: nowrap;
         }
         .hlb-text-link:hover {
-          color: #fff8ec;
+          color: #ebe4d6;
           text-decoration: underline;
         }
       `}</style>

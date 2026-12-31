@@ -59,6 +59,7 @@ export const FOOTER_PLACES: readonly [string, string][] = [
   ['/leaderboard/evals', 'Evals'],
   ['/countries', 'Countries'],
   ['/purpose', 'Charter'],
+  ['/new-here/compass', 'Compass'],
   ['/new-here', 'New here'],
   ['/press', 'Press'],
 ];

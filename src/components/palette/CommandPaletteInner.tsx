@@ -217,7 +217,7 @@ const RAW_DESTINATIONS: Dest[] = [
   // Factory: pretrain from scratch, fine-tune, pipelines, deploy, and local runtimes.
   { group: 'The Factory', section: 'Factory', label: 'The Factory · Train from scratch', href: '/factory', note: 'the open-source workshop that built Ned Kelly — run free locally or on GPUs', keywords: 'factory scratch pretrain build model' },
   { group: 'The Factory', section: 'Factory', label: 'Run locally', href: '/factory/local', note: 'free local installs for Mac, Windows, and Linux terminal ($0)', keywords: 'factory build train local desktop mac windows tui mlx cuda ssh nothingup-tui' },
-  { group: 'The Factory', section: 'Factory', label: 'Trial runs first', href: '/factory/scratch#screen', note: 'compare designs and data mixes on a cheap capped run first', keywords: 'factory experiments bake-off hull screen tokeniser data mix lr sweep' },
+  { group: 'The Factory', section: 'Factory', label: 'Trial runs first', href: '/factory/scratch#screen', note: 'compare designs and data mixes on a cheap capped run first', keywords: 'factory experiments bake-off architecture screen tokeniser data mix lr sweep' },
   { group: 'The Factory', section: 'Factory', label: 'Fine-tune', href: '/factory/finetune', note: 'adapt Ned Kelly or an open model to your own tasks', keywords: 'factory finetune lora post-training' },
   { group: 'The Factory', section: 'Factory', label: 'Post-training trial', href: '/factory/finetune#screen', note: 'compare post-training recipes on a small capped run before fine-tuning', keywords: 'factory experiments bake-off post-training rlvr simpo' },
   { group: 'The Factory', section: 'Factory', label: 'Pipelines', href: '/factory/pipelines', note: 'licence-checked data recipes and preparation', keywords: 'factory pipelines shards datasets' },
@@ -308,7 +308,7 @@ const RAW_DESTINATIONS: Dest[] = [
     group: 'Games',
     section: 'Book & Learning' as const,
     label: g.title,
-    href: g.href,
+    href: g.id === 'masaq-risk' ? '/play/sovereign-australia' : g.href,
     note: g.note,
     keywords: `${g.id} ${g.blurb} game play${g.id === 'masaq-risk' ? ' masaq risk sovereign australia strategy deals energy' : ''}`,
     key: g.id,

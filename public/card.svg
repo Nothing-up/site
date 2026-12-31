@@ -1,6 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Nothing Up">
-  <!-- a playing card with the star: the deck and the star chart in one mark -->
-  <rect x="15.5" y="4" width="33" height="56" rx="5" fill="#f4efe4" stroke="#15171b" stroke-width="3"/>
-  <path d="M32 19.5l3.3 6.9 7.6 1-5.5 5.2 1.4 7.5-6.8-3.7-6.8 3.7 1.4-7.5-5.5-5.2 7.6-1z" fill="#2f6f4e"/>
-  <path d="M24 53.5h16" stroke="#b23a48" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- 2036 Commons card mark: Midnight Teal-Slate card with brass meridian aperture and verdigris star -->
+  <rect x="13" y="4" width="38" height="56" rx="5" fill="#0f161c" stroke="#c9a24a" stroke-width="2.5"/>
+  <rect x="17" y="8" width="30" height="48" rx="3" fill="none" stroke="#23333f" stroke-width="1"/>
+  <path d="M17 13h4M17 13v4M47 13h-4M47 13v4M17 51h4M17 51v-4M47 51h-4M47 51v-4" stroke="#d8b566" stroke-width="1.2" stroke-linecap="square"/>
+  <circle cx="32" cy="30" r="11.5" fill="#090d11" stroke="#6fb3a0" stroke-width="1.5"/>
+  <ellipse cx="32" cy="30" rx="11.5" ry="4.5" transform="rotate(-24 32 30)" fill="none" stroke="#d8b566" stroke-width="1.1"/>
+  <path d="M32 16v28M18 30h28" stroke="#6fb3a0" stroke-width="0.9" opacity="0.65"/>
+  <path d="M32 23.5l1.9 4.6 4.6 1.9-4.6 1.9-1.9 4.6-1.9-4.6-4.6-1.9 4.6-1.9z" fill="#ebe4d6"/>
+  <path d="M24 50.5h16" stroke="#d8b566" stroke-width="2" stroke-linecap="round"/>
 </svg>

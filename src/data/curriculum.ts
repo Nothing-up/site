@@ -120,7 +120,7 @@ export const PARTS: CurriculumPart[] = [
     objectives: [
       { key: 'p2-guess', part: 2, title: 'Explain next-token prediction, found weights, Transformers, and KV-cache decode physics.' },
       { key: 'p2-circuits', part: 2, title: 'Describe hybrid mixers, residual manifolds, sparse routing, 31-head circuits, and controlled bake-offs.' },
-      { key: 'p2-shrink', part: 2, title: 'Explain smaller hulls, FP16-embedding QAT, WebGPU Q4, and open-teacher distillation trade-offs.' },
+      { key: 'p2-shrink', part: 2, title: 'Explain smaller architectures, FP16-embedding QAT, WebGPU Q4, and open-teacher distillation trade-offs.' },
       { key: 'p2-truth', part: 2, title: 'Distinguish true, truthful, and right.' },
     ],
     chapters: [

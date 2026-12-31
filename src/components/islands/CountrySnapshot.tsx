@@ -118,7 +118,7 @@ function CountrySnapshot() {
           Open {name}&apos;s full profile →
         </a>
         {cc === 'au' ? (
-          <a className={btnCls('outline')} href="/play/masaq-risk">
+          <a className={btnCls('outline')} href="/play/sovereign-australia">
             Play Sovereign Australia →
           </a>
         ) : (

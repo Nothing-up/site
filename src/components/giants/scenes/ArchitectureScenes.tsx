@@ -35,7 +35,7 @@ export function SonglinYangScene({ beat }: SceneProps) {
           width="234"
           height="196"
           rx="3"
-          fill="#14110e"
+          fill="#0f161c"
           stroke={oldActive ? '#d9705a' : 'rgba(201,162,74,0.22)'}
           strokeWidth={oldActive ? 1.5 : 1}
         />
@@ -104,7 +104,7 @@ export function SonglinYangScene({ beat }: SceneProps) {
           width="438"
           height="196"
           rx="3"
-          fill="#14110e"
+          fill="#0f161c"
           stroke={boardActive || lookoutActive ? '#c9a24a' : 'rgba(201,162,74,0.34)'}
           strokeWidth={boardActive || lookoutActive ? 1.5 : 1}
         />
@@ -118,7 +118,7 @@ export function SonglinYangScene({ beat }: SceneProps) {
           <text x="310" y="102" textAnchor="middle" fill="#a4e8f2" fontSize="10" className="gex-mono">
             NEW WORD
           </text>
-          <text x="310" y="114" textAnchor="middle" fill="#fff8ec" fontSize="11" fontWeight="700" className="gex-mono">
+          <text x="310" y="114" textAnchor="middle" fill="#ebe4d6" fontSize="11" fontWeight="700" className="gex-mono">
             {boardActive ? 'qty = 5' : 'qty = 3'}
           </text>
           <line x1="340" y1="104" x2="372" y2="104" stroke="#5cc8d7" strokeWidth="2" className="gex-flow" />
@@ -145,11 +145,11 @@ export function SonglinYangScene({ beat }: SceneProps) {
           </text>
 
           {/* Row 1: Fade old clutter */}
-          <rect x="392" y="86" width="142" height="24" rx="2" fill="#14110e" stroke="rgba(168,151,122,0.25)" />
-          <text x="400" y="102" fill="#a8977a" fontSize="10.5" opacity={boardActive ? 0.42 : 0.7} className="gex-smooth">
+          <rect x="392" y="86" width="142" height="24" rx="2" fill="#0f161c" stroke="rgba(168,151,122,0.25)" />
+          <text x="400" y="102" fill="#90a4ad" fontSize="10.5" opacity={boardActive ? 0.42 : 0.7} className="gex-smooth">
             old chatter…
           </text>
-          <text x="526" y="102" textAnchor="end" fill="#a8977a" fontSize="9.5" className="gex-mono">
+          <text x="526" y="102" textAnchor="end" fill="#90a4ad" fontSize="9.5" className="gex-mono">
             FADE
           </text>
 
@@ -160,12 +160,12 @@ export function SonglinYangScene({ beat }: SceneProps) {
             width="142"
             height="28"
             rx="2"
-            fill={boardActive ? 'rgba(92,200,215,0.16)' : '#14110e'}
+            fill={boardActive ? 'rgba(92,200,215,0.16)' : '#0f161c'}
             stroke={boardActive ? '#5cc8d7' : 'rgba(92,200,215,0.45)'}
             strokeWidth={boardActive ? 1.4 : 1}
             className="gex-smooth"
           />
-          <text x="400" y="134" fill="#fff8ec" fontSize="11.5" fontWeight="700" className="gex-mono">
+          <text x="400" y="134" fill="#ebe4d6" fontSize="11.5" fontWeight="700" className="gex-mono">
             qty = {boardActive || lookoutActive ? '5' : '3'}
           </text>
           <text x="526" y="134" textAnchor="end" fill="#5cc8d7" fontSize="9.5" fontWeight="700" className="gex-mono">
@@ -203,7 +203,7 @@ export function SonglinYangScene({ beat }: SceneProps) {
           )}
           <circle cx="640" cy="94" r="16" fill="#231c13" stroke="#e5c982" strokeWidth="1.5" />
           <circle cx="640" cy="94" r="6" fill="#f6e2a8" className={lookoutActive ? 'gex-breathe' : undefined} />
-          <text x="640" y="128" textAnchor="middle" fill="#fff8ec" fontSize="11" fontWeight="700" className="gex-mono">
+          <text x="640" y="128" textAnchor="middle" fill="#ebe4d6" fontSize="11" fontWeight="700" className="gex-mono">
             1× LOOKOUT
           </text>
           <text x="640" y="143" textAnchor="middle" fill="#d8c9a8" fontSize="10">
@@ -238,7 +238,7 @@ export function KellerJordanScene({ beat }: SceneProps) {
       <BlueprintGrid id="kj" />
 
       {/* LEFT: Narrow Error Valley */}
-      <rect x="16" y="14" width="464" height="200" rx="3" fill="#14110e" stroke="rgba(201,162,74,0.28)" />
+      <rect x="16" y="14" width="464" height="200" rx="3" fill="#0f161c" stroke="rgba(201,162,74,0.28)" />
       <text x="30" y="34" fill="#e5c982" fontSize="11" fontWeight="700" className="gex-mono">
         RACE TO LOW ERROR (NARROW TRAINING VALLEY)
       </text>
@@ -260,7 +260,7 @@ export function KellerJordanScene({ beat }: SceneProps) {
 
       {/* Start Pin */}
       <circle cx="56" cy="116" r="5" fill="#d8c9a8" />
-      <text x="56" y="136" textAnchor="middle" fill="#a8977a" fontSize="10" className="gex-mono">
+      <text x="56" y="136" textAnchor="middle" fill="#90a4ad" fontSize="10" className="gex-mono">
         START
       </text>
 
@@ -279,7 +279,7 @@ export function KellerJordanScene({ beat }: SceneProps) {
         cy={adamPos.y}
         r="6.5"
         fill="#d9705a"
-        stroke="#fff8ec"
+        stroke="#ebe4d6"
         strokeWidth="1.4"
         className="gex-smooth"
       />
@@ -298,7 +298,7 @@ export function KellerJordanScene({ beat }: SceneProps) {
       />
       <g className="gex-smooth" style={{ transform: `translate(${muonPos.x}px, ${muonPos.y}px)` }}>
         <circle cx="0" cy="0" r="12" fill="rgba(92,200,215,0.2)" className={glideFocus ? 'gex-ripple' : undefined} />
-        <circle cx="0" cy="0" r="7" fill="#5cc8d7" stroke="#fff8ec" strokeWidth="1.6" />
+        <circle cx="0" cy="0" r="7" fill="#5cc8d7" stroke="#ebe4d6" strokeWidth="1.6" />
       </g>
       <text x="234" y="102" textAnchor="middle" fill="#a4e8f2" fontSize="11" fontWeight="700" className="gex-mono">
         Keller Jordan’s Muon: straight glide →
@@ -311,7 +311,7 @@ export function KellerJordanScene({ beat }: SceneProps) {
         width="208"
         height="200"
         rx="3"
-        fill="#14110e"
+        fill="#0f161c"
         stroke={orthoFocus ? '#f6e2a8' : 'rgba(201,162,74,0.34)'}
         strokeWidth={orthoFocus ? 1.6 : 1}
       />
@@ -321,7 +321,7 @@ export function KellerJordanScene({ beat }: SceneProps) {
 
       {/* Compass circle */}
       <circle cx="600" cy="112" r="54" fill="#1a1611" stroke="rgba(201,162,74,0.35)" strokeDasharray="3 4" />
-      <circle cx="600" cy="112" r="3.5" fill="#fff8ec" />
+      <circle cx="600" cy="112" r="3.5" fill="#ebe4d6" />
 
       {/* Right-angle marker shown when orthogonalized */}
       <path
@@ -360,7 +360,7 @@ export function KellerJordanScene({ beat }: SceneProps) {
       <text x="600" y="185" textAnchor="middle" fill={zigzagFocus ? '#e28d79' : '#8fb573'} fontSize="11" fontWeight="700" className="gex-mono">
         {zigzagFocus ? 'Arrows crowd one axis' : 'Clean 90° balance ✓'}
       </text>
-      <text x="600" y="201" textAnchor="middle" fill="#a8977a" fontSize="10.5">
+      <text x="600" y="201" textAnchor="middle" fill="#90a4ad" fontSize="10.5">
         {zigzagFocus ? 'Wastes step budget' : 'Every hidden weight pulls evenly'}
       </text>
     </svg>
@@ -375,7 +375,7 @@ export function ZhendaXieScene({ beat }: SceneProps) {
   const lanes = [
     { y: 112, color: '#e5c982', label: 'S1' },
     { y: 136, color: '#5cc8d7', label: 'S2' },
-    { y: 160, color: '#ba92e8', label: 'S3' },
+    { y: 160, color: '#8d99c7', label: 'S3' },
     { y: 184, color: '#8fb573', label: 'S4' },
   ];
   const matrixVals = [
@@ -409,7 +409,7 @@ export function ZhendaXieScene({ beat }: SceneProps) {
         </text>
 
         {/* Calm input -> wild jagged spike */}
-        <path d="M 248 39 L 330 39" stroke="#a8977a" strokeWidth="2" />
+        <path d="M 248 39 L 330 39" stroke="#90a4ad" strokeWidth="2" />
         <rect x="330" y="24" width="66" height="30" rx="2" fill="#271714" stroke="#d9705a" />
         <text x="363" y="43" textAnchor="middle" fill="#e28d79" fontSize="10" className="gex-mono">
           MIX ×?
@@ -434,7 +434,7 @@ export function ZhendaXieScene({ beat }: SceneProps) {
         width="688"
         height="140"
         rx="3"
-        fill="#14110e"
+        fill="#0f161c"
         stroke={prismFocus || steadyFocus ? '#c9a24a' : 'rgba(201,162,74,0.34)'}
         strokeWidth={prismFocus || steadyFocus ? 1.5 : 1}
       />
@@ -501,7 +501,7 @@ export function ZhendaXieScene({ beat }: SceneProps) {
                   fill={diag ? 'rgba(201,162,74,0.34)' : 'rgba(92,200,215,0.14)'}
                   stroke={prismFocus && diag ? '#f6e2a8' : 'rgba(201,162,74,0.32)'}
                 />
-                <text x={x + 15.5} y={y + 11} textAnchor="middle" fill="#fff8ec" fontSize="9.5" className="gex-mono">
+                <text x={x + 15.5} y={y + 11} textAnchor="middle" fill="#ebe4d6" fontSize="9.5" className="gex-mono">
                   {val}
                 </text>
               </g>
@@ -515,7 +515,7 @@ export function ZhendaXieScene({ beat }: SceneProps) {
             x="392"
             y={120 + r * 19}
             textAnchor="middle"
-            fill={prismFocus ? '#8fb573' : '#a8977a'}
+            fill={prismFocus ? '#8fb573' : '#90a4ad'}
             fontSize="9.5"
             fontWeight="700"
             className="gex-mono"
@@ -540,7 +540,7 @@ export function ZhendaXieScene({ beat }: SceneProps) {
           stroke={steadyFocus ? '#8fb573' : 'rgba(143,181,115,0.45)'}
           strokeWidth={steadyFocus ? 1.8 : 1.1}
         />
-        <text x="637" y="120" textAnchor="middle" fill="#a8977a" fontSize="9.5" className="gex-mono">
+        <text x="637" y="120" textAnchor="middle" fill="#90a4ad" fontSize="9.5" className="gex-mono">
           SIGNAL LIMIT
         </text>
         {/* Meter track */}
@@ -552,7 +552,7 @@ export function ZhendaXieScene({ beat }: SceneProps) {
         <text x="637" y="183" textAnchor="middle" fill="#e8dcc4" fontSize="10.5">
           Rock-steady
         </text>
-        <text x="637" y="195" textAnchor="middle" fill="#a8977a" fontSize="9.5" className="gex-mono">
+        <text x="637" y="195" textAnchor="middle" fill="#90a4ad" fontSize="9.5" className="gex-mono">
           20 LAYERS DEEP
         </text>
       </g>
@@ -567,8 +567,8 @@ export function YuZhangScene({ beat }: SceneProps) {
   const fusedFocus = beat === 2;
 
   const channels = [
-    { name: 'Small talk', pct: 22, tag: 'Drop fast', color: '#a8977a' },
-    { name: 'Style / tone', pct: 54, tag: 'Gentle fade', color: '#ba92e8' },
+    { name: 'Small talk', pct: 22, tag: 'Drop fast', color: '#90a4ad' },
+    { name: 'Style / tone', pct: 54, tag: 'Gentle fade', color: '#8d99c7' },
     { name: 'Maths steps', pct: 82, tag: 'Hold steady', color: '#5cc8d7' },
     { name: 'Tool rules', pct: 96, tag: 'Lock tight', color: '#e5c982' },
   ];
@@ -593,14 +593,14 @@ export function YuZhangScene({ beat }: SceneProps) {
           width="326"
           height="196"
           rx="3"
-          fill="#14110e"
+          fill="#0f161c"
           stroke={kdaFocus || fusedFocus ? '#5cc8d7' : 'rgba(201,162,74,0.28)'}
           strokeWidth={kdaFocus ? 1.6 : 1}
         />
         <text x="30" y="37" fill="#a4e8f2" fontSize="11" fontWeight="700" className="gex-mono">
           1. KDA · CUSTOM FORGET DIALS
         </text>
-        <text x="30" y="53" fill="#a8977a" fontSize="11">
+        <text x="30" y="53" fill="#90a4ad" fontSize="11">
           Each memory channel fades at its own pace
         </text>
 
@@ -626,7 +626,7 @@ export function YuZhangScene({ beat }: SceneProps) {
                 cx={114 + (kdaFocus || fusedFocus ? barW : Math.max(24, barW - 14))}
                 cy={y + 8}
                 r="5.5"
-                fill="#fff8ec"
+                fill="#ebe4d6"
                 stroke={ch.color}
                 strokeWidth="2"
                 className="gex-smooth"
@@ -638,7 +638,7 @@ export function YuZhangScene({ beat }: SceneProps) {
           );
         })}
 
-        <text x="179" y="201" textAnchor="middle" fill="#a8977a" fontSize="10.5" className="gex-mono">
+        <text x="179" y="201" textAnchor="middle" fill="#90a4ad" fontSize="10.5" className="gex-mono">
           No more one-size-fits-all memory wipe
         </text>
       </g>
@@ -651,14 +651,14 @@ export function YuZhangScene({ beat }: SceneProps) {
           width="346"
           height="196"
           rx="3"
-          fill="#14110e"
+          fill="#0f161c"
           stroke={attnResFocus || fusedFocus ? '#e5c982' : 'rgba(201,162,74,0.28)'}
           strokeWidth={attnResFocus ? 1.6 : 1}
         />
         <text x="372" y="37" fill="#e5c982" fontSize="11" fontWeight="700" className="gex-mono">
           2. BLOCK AttnRes · REACH STRAIGHT BACK
         </text>
-        <text x="372" y="53" fill="#a8977a" fontSize="11">
+        <text x="372" y="53" fill="#90a4ad" fontSize="11">
           Deep layers pick the clearest earlier blocks directly
         </text>
 
@@ -673,7 +673,7 @@ export function YuZhangScene({ beat }: SceneProps) {
           stroke={attnResFocus || fusedFocus ? '#f6e2a8' : '#c9a24a'}
           strokeWidth="1.5"
         />
-        <text x="639" y="75" textAnchor="middle" fill="#fff8ec" fontSize="10.5" fontWeight="700" className="gex-mono">
+        <text x="639" y="75" textAnchor="middle" fill="#ebe4d6" fontSize="10.5" fontWeight="700" className="gex-mono">
           OUTPUT
         </text>
         <text x="639" y="88" textAnchor="middle" fill="#e5c982" fontSize="9.5" className="gex-mono">
@@ -718,10 +718,10 @@ export function YuZhangScene({ beat }: SceneProps) {
               stroke={b.highlight ? '#e5c982' : 'rgba(168,151,122,0.3)'}
               strokeWidth={b.highlight ? 1.5 : 1}
             />
-            <text x={b.x + 19} y="156" textAnchor="middle" fill="#fff8ec" fontSize="11" fontWeight="700" className="gex-mono">
+            <text x={b.x + 19} y="156" textAnchor="middle" fill="#ebe4d6" fontSize="11" fontWeight="700" className="gex-mono">
               {b.id}
             </text>
-            <text x={b.x + 19} y="170" textAnchor="middle" fill={b.highlight ? '#e5c982' : '#948974'} fontSize="9" className="gex-mono">
+            <text x={b.x + 19} y="170" textAnchor="middle" fill={b.highlight ? '#e5c982' : '#798f99'} fontSize="9" className="gex-mono">
               {b.weight}
             </text>
           </g>
@@ -742,7 +742,7 @@ export function YuZhangScene({ beat }: SceneProps) {
           x="531"
           y="199"
           textAnchor="middle"
-          fill={fusedFocus ? '#8fb573' : '#a8977a'}
+          fill={fusedFocus ? '#8fb573' : '#90a4ad'}
           fontSize="10.5"
           fontWeight={fusedFocus ? '700' : '400'}
           className="gex-mono"
@@ -759,7 +759,7 @@ export function VenmugilElangoScene({ beat }: SceneProps) {
   const tokenExamples = [
     { token: 'def sort()', active: [0, 6, 11], accent: '#5cc8d7', topic: 'Code & Logic' },
     { token: '∫ x² dx', active: [2, 7, 13], accent: '#e5c982', topic: 'Maths & Proof' },
-    { token: 'tool_call', active: [4, 8, 14], accent: '#ba92e8', topic: 'Tools & Safety' },
+    { token: 'tool_call', active: [4, 8, 14], accent: '#8d99c7', topic: 'Tools & Safety' },
   ];
   const current = tokenExamples[beat % tokenExamples.length];
 
@@ -775,11 +775,11 @@ export function VenmugilElangoScene({ beat }: SceneProps) {
 
       {/* 1. Incoming Word */}
       <g>
-        <text x="68" y="34" textAnchor="middle" fill="#a8977a" fontSize="10" className="gex-mono">
+        <text x="68" y="34" textAnchor="middle" fill="#90a4ad" fontSize="10" className="gex-mono">
           1. INPUT WORD
         </text>
         <rect x="20" y="84" width="96" height="44" rx="3" fill="#1b1712" stroke={current.accent} strokeWidth="1.6" className="gex-smooth" />
-        <text x="68" y="104" textAnchor="middle" fill="#fff8ec" fontSize="12" fontWeight="700" className="gex-mono">
+        <text x="68" y="104" textAnchor="middle" fill="#ebe4d6" fontSize="12" fontWeight="700" className="gex-mono">
           {current.token}
         </text>
         <text x="68" y="120" textAnchor="middle" fill={current.accent} fontSize="9.5" className="gex-mono">
@@ -800,13 +800,13 @@ export function VenmugilElangoScene({ beat }: SceneProps) {
           stroke="#e5c982"
           strokeWidth="1.5"
         />
-        <text x="204" y="103" textAnchor="middle" fill="#fff8ec" fontSize="12" fontWeight="700" className="gex-mono">
+        <text x="204" y="103" textAnchor="middle" fill="#ebe4d6" fontSize="12" fontWeight="700" className="gex-mono">
           256-D
         </text>
         <text x="204" y="118" textAnchor="middle" fill="#e5c982" fontSize="9.5" className="gex-mono">
           LATENT LENS
         </text>
-        <text x="204" y="168" textAnchor="middle" fill="#a8977a" fontSize="10">
+        <text x="204" y="168" textAnchor="middle" fill="#90a4ad" fontSize="10">
           4× slimmer traffic
         </text>
       </g>
@@ -860,7 +860,7 @@ export function VenmugilElangoScene({ beat }: SceneProps) {
                 width="46"
                 height="32"
                 rx="3"
-                fill={isLit ? '#272014' : '#14110e'}
+                fill={isLit ? '#1e2b36' : '#0f161c'}
                 stroke={isLit ? current.accent : 'rgba(168,151,122,0.28)'}
                 strokeWidth={isLit ? 1.8 : 1}
                 className="gex-smooth"
@@ -869,7 +869,7 @@ export function VenmugilElangoScene({ beat }: SceneProps) {
                 x={x + 23}
                 y={y + 20}
                 textAnchor="middle"
-                fill={isLit ? '#fff8ec' : '#7a6f5d'}
+                fill={isLit ? '#ebe4d6' : '#798f99'}
                 fontSize="10"
                 fontWeight={isLit ? '700' : '400'}
                 className="gex-mono"
@@ -898,13 +898,13 @@ export function VenmugilElangoScene({ beat }: SceneProps) {
         <text x="641" y="90" textAnchor="middle" fill="#8fb573" fontSize="18" fontWeight="700" className="gex-mono">
           ~35%
         </text>
-        <text x="641" y="108" textAnchor="middle" fill="#fff8ec" fontSize="11" fontWeight="600">
+        <text x="641" y="108" textAnchor="middle" fill="#ebe4d6" fontSize="11" fontWeight="600">
           fewer FLOPs
         </text>
         <text x="641" y="128" textAnchor="middle" fill="#d8c9a8" fontSize="10">
           Active: {current.topic}
         </text>
-        <text x="641" y="144" textAnchor="middle" fill="#a8977a" fontSize="9.5" className="gex-mono">
+        <text x="641" y="144" textAnchor="middle" fill="#90a4ad" fontSize="9.5" className="gex-mono">
           FULL 333M BRAIN
         </text>
       </g>

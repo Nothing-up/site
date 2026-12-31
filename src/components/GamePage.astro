@@ -12,6 +12,8 @@ import { GAMES, gameById } from '@nothingup/games/registry';
 interface Props { id: string }
 const { id } = Astro.props;
 const game = gameById(id)!;
+const gameHref = (g: { id: string; href: string }) =>
+  g.id === 'masaq-risk' ? '/play/sovereign-australia' : g.href;
 const others = GAMES.filter((g) => g.id !== id && g.id !== 'drake');
 ---
 
@@ -20,7 +22,7 @@ const others = GAMES.filter((g) => g.id !== id && g.id !== 'drake');
     <h1>{game.title} <span class="q">{game.blurb} For {game.ages}.</span></h1>
     <div class="gamehost" data-game={game.id}><p class="loading">Loading {game.title}…</p></div>
     <p class="homescreen" hidden>On an iPad or iPhone: tap <b>Share</b>, then <b>Add to Home Screen</b>. The games then open full screen, work offline, and Safari will not clear the gems and stickers.</p>
-    <p class="more">More games: {others.map((g, i) => <>{i ? ' · ' : ''}<a href={g.href}>{g.title}</a></>)} · <a href="/play">All games</a> · <a href="/play#keep">Keep my things safe</a></p>
+    <p class="more">More games: {others.map((g, i) => <>{i ? ' · ' : ''}<a href={gameHref(g)}>{g.title}</a></>)} · <a href="/play">All games</a> · <a href="/play#keep">Keep my things safe</a></p>
   </main>
 </Layout>
 

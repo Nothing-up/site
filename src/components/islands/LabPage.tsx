@@ -224,7 +224,7 @@ function Washington({ g }: { g?: LabData['gov'] }) {
 }
 
 /** The class our own house is building (16 November): Ned Kelly 100M and the MCP tool-calling record,
- *  trimmed from the record book the leaderboard reads. A hull with a page on our decks links to it. */
+ *  trimmed from the record book the leaderboard reads. A model architecture with a page on our decks links to it. */
 const CLASS_SHIPS = new Set(['70m', '50m', '0.5B', '100m']); // 21 November: the 1m retired, the 21m folded into the 50m; 18 December 2026: the 400k and 7m retired, Ned Kelly is the 100M
 
 function ClassBook({ b: raw }: { b: NonNullable<LabData['class_book']> }) {

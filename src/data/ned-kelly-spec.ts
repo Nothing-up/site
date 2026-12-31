@@ -137,7 +137,7 @@ export const CHARTER_HISTORY: CharterStep[] = [
     statusLabel: 'Pre-flagship',
     title: 'Initial 100M template',
     changed: 'First single-stage 100M draft from Master Charter 0.1, before the tool-calling design existed.',
-    learnt: 'Three short runs (a Mac speed check, a stopped test at step 1,424, and a Vast out-of-memory error) showed we needed a proper hull bake-off and a multi-stage plan. Skipped v2.',
+    learnt: 'Three short runs (a Mac speed check, a stopped test at step 1,424, and a Vast out-of-memory error) showed we needed a proper architecture bake-off and a multi-stage plan. Skipped v2.',
   },
   {
     version: 3,
@@ -146,7 +146,7 @@ export const CHARTER_HISTORY: CharterStep[] = [
     status: 'retired',
     statusLabel: 'Retired',
     title: 'First 7-stage tool-calling contract',
-    changed: 'Locked the 4:1 hybrid hull into 7 stages (75B Stage 1, doc_mask on, 4-bit QAT carried through post-training) and removed unsupported packing keys.',
+    changed: 'Locked the 4:1 hybrid architecture into 7 stages (75B Stage 1, doc_mask on, 4-bit QAT carried through post-training) and removed unsupported packing keys.',
     learnt: 'Arms 4 and 5 proved plain AdamW tied Muon + AdamW and EMA matched a cooldown mid-run. Averaging saves also showed the early 28.4B "stall" was just single-save wobble.',
   },
   {

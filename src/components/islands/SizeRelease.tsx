@@ -77,7 +77,7 @@ export default function SizeRelease({ preset, active, release, values, versions 
       <div className="releasepair">
         {p ? (
           <section className={cardCls(false, 'panel')} id="releasemodelcard">
-            <h2>The model card <span className="note">the figures we would publish: the hull and its tokens, the corpus it read, its weights and character, the tokeniser, the licence — and the passport every one of them is read from</span></h2>
+            <h2>The model card <span className="note">the figures we would publish: the architecture and its tokens, the corpus it read, its weights and character, the tokeniser, the licence — and the passport every one of them is read from</span></h2>
             <div className="grid gap-2" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 150px), 1fr))' }}>
               <div className={cardCls(false, 'gap-0.5')}><div className="note uppercase tracking-[.06em]">the model</div><div className="text-lg font-semibold">{modelName}</div><div className="s text-muted-foreground mono">{modelRepo} · not released yet</div></div>
               <div className={cardCls(false, 'gap-0.5')}><div className="note uppercase tracking-[.06em]">the recipe</div><div className="text-lg font-semibold">charter v{version ?? '–'}</div><div className="s text-muted-foreground">{fl ? `the flagship · ${short(fl.name)}` : cur?.status || 'no current version'}</div></div>

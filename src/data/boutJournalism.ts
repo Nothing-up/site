@@ -115,7 +115,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
         note: 'Enormous pretraining advantage for world trivia, BFCL breadth, and fluent prose.',
       },
       {
-        label: 'Hull Architecture',
+        label: 'Architecture',
         nedEdge: '4:1 Gated DeltaNet + NoPE',
         oppEdge: 'LFM2.5 Liquid Hybrid',
         lean: 'even',
@@ -526,7 +526,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
         'At 103.1M parameters, Ned Kelly takes the three remaining Queensberry rounds decisively — posting `48.3%` When2Call, #1 LiveMCPBench (`36.8%`), #1 JSONSchemaBench (`66.7%`), and audited `80.0%` RULER 8K.',
       ],
       traits: [
-        { label: 'Active Hull', value: '25 hybrid layers · compact vocab' },
+        { label: 'Active Architecture', value: '25 hybrid layers · compact vocab' },
         { label: 'Queensberry MCP', value: '48.3% W2C · 36.8% Live · 66.7% JSON' },
         { label: 'Code Execution', value: '21% MBPP+ · 15% HE · 6% JS' },
         { label: 'RULER 8K', value: '80.0% (vs 70.0% Google)' },
@@ -712,7 +712,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       origin: 'Gold Coast, Queensland · Nothing Up',
       archetype: 'Stamina-Built 8K MCP & Schema Technician',
       campHistory: [
-        'Ned Kelly pairs an 8,192-token hybrid hull with SFT, KL-DPO, Dr. GRPO RLVR, and WiSE-FT post-training tuned directly for live MCP routing and Draft-07 JSON Schema contracts — built for messy, real-world agent prompts rather than textbook prose quizzes.',
+        'Ned Kelly pairs an 8,192-token hybrid chassis with SFT, KL-DPO, Dr. GRPO RLVR, and WiSE-FT post-training tuned directly for live MCP routing and Draft-07 JSON Schema contracts — built for messy, real-world agent prompts rather than textbook prose quizzes.',
         'Against a fighter who excels at neat classroom maths and bullet-point rules, Ned’s blueprint produced a dominant `5W–0T–0L` sweep while audited RULER 8K hit `80.0%` against Hangzhou’s `0.0%`.',
       ],
       traits: [
@@ -902,11 +902,11 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       origin: 'Gold Coast, Queensland · Nothing Up',
       archetype: 'One-Model All-Domain Hybrid (MCP + Code + Maths + Safety)',
       campHistory: [
-        'Because Ned Kelly has to do everything inside a single 64.8 MB WebGPU Q4 browser bundle — call MCP tools, write Python and JavaScript, solve GSM8K arithmetic, enforce Draft-07 JSON schemas, and refuse dangerous requests — one generalist hull carries the load of TII’s four separate checkpoints.',
+        'Because Ned Kelly has to do everything inside a single 64.8 MB WebGPU Q4 browser bundle — call MCP tools, write Python and JavaScript, solve GSM8K arithmetic, enforce Draft-07 JSON schemas, and refuse dangerous requests — one generalist chassis carries the load of TII’s four separate checkpoints.',
         'At nearly identical weight, Ned Kelly claims the real-world MCP routing crown (`36.8%` LiveMCPBench), `#1` JSONSchemaBench (`66.7%`), and a crisp `48.3%` When2Call mark to edge Abu Dhabi `3W–0T–2L`.',
       ],
       traits: [
-        { label: 'Hull', value: '20 Gated DeltaNet + 5 NoPE' },
+        { label: 'Architecture', value: '20 Gated DeltaNet + 5 NoPE' },
         { label: 'Queensberry MCP', value: '48.3% W2C · 36.8% Live · 66.7% JSON' },
         { label: 'RULER 8K', value: '80.0% (vs 86.7% Falcon)' },
         { label: 'Camp Cost', value: '~$132 direct RTX 5090 (~$230 all-in)' },
@@ -926,7 +926,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
         'With `<tool_call>` special tokens preserved during HF decoding, the Tool-Calling specialist proved formidable across every metric: `45.4%` When2Call (`n=3,652`), `33.0%` BFCL (`n=300`), `14.4%` BFCL v4 (`n=240`), `27.4%` LiveMCPBench (`n=95`), `33.3%` JSONSchemaBench (`n=60`), `90.0%` RULER 4K, `86.7%` RULER 8K, and `25.0%` MMLU-Pro — all inside 90 million parameters!',
       ],
       traits: [
-        { label: 'Hull', value: 'Parallel Mamba2 + Attention' },
+        { label: 'Architecture', value: 'Parallel Mamba2 + Attention' },
         { label: 'Weight', value: '90M parameters' },
         { label: 'Matched MCP', value: '45.4% W2C · 33.0% BFCL · 14.4% v4' },
         { label: '4K / 8K Recall', value: '90.0% / 86.7% RULER' },
@@ -1103,7 +1103,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
       ],
       traits: [
         { label: 'Debt of Honour', value: '18.9% HuggingFaceTB corpora' },
-        { label: 'Hull Upgrade', value: '4:1 Hybrid vs Dense' },
+        { label: 'Architecture Upgrade', value: '4:1 Hybrid vs Dense' },
         { label: 'Queensberry MCP', value: '5W–0T–0L Shutout' },
         { label: 'RULER 8K', value: '80.0% vs 53.3%' },
       ],
@@ -1204,7 +1204,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
         summary: 'Ned sweeps HumanEval (13.0% vs 0.0%), HumanEval+ (13.0% vs 0.0%), MBPP+ (22.0% vs 12.5%), MultiPL-E JS (5.0% vs 2.5%), CRUXEval-O (8.0% vs 5.0%), and 6× on GSM8K (10.0% vs 2.5%).',
       },
       {
-        title: 'Long Context, MMLU-Pro & Reading Comp · Hybrid Hull Wins',
+        title: 'Long Context, MMLU-Pro & Reading Comp · Hybrid Architecture Wins',
         verdict: 'ned',
         summary: 'Ned sweeps RULER 4K (73.3% vs 53.3%), RULER 8K (80.0% vs 53.3%), MMLU-Pro (24.0% vs 19.0%), BoolQ (57.0% vs 40.4%), WinoGrande (53.0% vs 51.2%), and BLiMP grammar (77.7% vs 73.2%).',
       },
@@ -1641,7 +1641,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
         note: 'Nearly triple the parameter mass inside Ai2’s Gated DeltaNet hybrid.',
       },
       {
-        label: 'Hull Architecture',
+        label: 'Architecture',
         nedEdge: '4:1 Gated DeltaNet + NoPE',
         oppEdge: 'Gated DeltaNet + Attention',
         lean: 'even',
@@ -1673,7 +1673,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
         'At 103.1M parameters, Ned can’t match a 275.5M Dolma/Olmix base on encyclopaedic science trivia — yet Ned Kelly shows exactly how much agent capability post-training and 8K context annealing unlock: `5W–0T–0L` Queensberry MCP and `80.0%` vs `0.0%` on RULER 8K.',
       ],
       traits: [
-        { label: 'Hull', value: '20 Gated DeltaNet + 5 NoPE' },
+        { label: 'Architecture', value: '20 Gated DeltaNet + 5 NoPE' },
         { label: 'Post-Train', value: 'SFT + DPO + RLVR + WiSE-FT' },
         { label: 'RULER 8K', value: '80.0% vs 0.0%' },
         { label: 'Schema Edge', value: '66.7% vs 0.0% JSON' },
@@ -1793,7 +1793,7 @@ export const BOUT_CHRONICLES: Record<string, BoutChronicleData> = {
     verdictHeadline: 'The Verdict: Open Gated DeltaNet Cousins — and a 9–0 Card Close',
     verdictParagraphs: [
       'We never pretend beating a raw base checkpoint `5–0` on Queensberry MCP is the same as beating a post-trained specialist — which is why Olmicro-275M’s `@base` status sits front and centre in the headline, odds, and Honest Corner.',
-      'What Bout #9 genuinely celebrates is shared open science. AllenAI’s Olmicro-275M proves Gated DeltaNet hybrids at 275M absorb staggering world knowledge (`92.4%` SciQ, `81.2%` BLiMP, `21.1%` zero-shot LiveMCPBench), while Ned Kelly proves how far 8K annealing, SFT, DPO, RLVR, and WiSE-FT push a 103.1M hull. The day Seattle releases Olmicro-275M-Instruct, the harbour ring is open.',
+      'What Bout #9 genuinely celebrates is shared open science. AllenAI’s Olmicro-275M proves Gated DeltaNet hybrids at 275M absorb staggering world knowledge (`92.4%` SciQ, `81.2%` BLiMP, `21.1%` zero-shot LiveMCPBench), while Ned Kelly proves how far 8K annealing, SFT, DPO, RLVR, and WiSE-FT push a 103.1M chassis. The day Seattle releases Olmicro-275M-Instruct, the harbour ring is open.',
     ],
     whatComesNext:
       'Ned Kelly closes the `9W–0L–0D` Queensberry sweep with a `5W–0T–0L` shutout over raw base Olmicro-275M (`36.8%` vs `21.1%` LiveMCPBench, `66.7%` vs `0.0%` JSONSchemaBench, `80.0%` vs `0.0%` RULER 8K). Ostrom draws on Ai2’s DataDecide + Olmix data-mixing science to chase Olmicro’s `92.4%` SciQ and `81.2%` BLiMP literacy marks.',

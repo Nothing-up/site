@@ -24,7 +24,7 @@
   <section class="stats-strip" aria-label="Charter v10 structural invariants">
     <div class="stat-card">
       <div class="stat-value">4:1 Hybrid</div>
-      <div class="stat-label">25-Layer Hull</div>
+      <div class="stat-label">25-Layer Chassis</div>
       <div class="stat-sub">20 constant-memory Gated DeltaNet floors + 5 NoPE GQA lookouts (42.7 MB at 8k).</div>
     </div>
     <div class="stat-card sage">
@@ -64,20 +64,20 @@
     <!-- CHAPTER 1 -->
     <h2>
       <span class="chapter-num">Chapter I · Three Cheap Proofs Before Leaving Port</span>
-      The $9.06 Hull Trial, the Humbling Audit, and the Learning-Rate Duel
+      The $9.06 Architecture Trial, the Humbling Audit, and the Learning-Rate Duel
     </h2>
 
     <p>
       The fastest way to burn a research grant is to fall in love with an architecture on a whiteboard, rent a fleet of GPUs for a month, and discover on the second Tuesday that the resulting model forgets its own prompt after two paragraphs. Before committing Ned Kelly to a 65-billion-token crossing, we ran three cheap, controlled trials—every live curve, raw table, and run ID sits directly below in <a href="#bake-off">Part II: the 100M Bake-Off Lab Notebook</a>, and every saved milestone can be traced on the <a href="/models/ned-kelly/checkpoints">Checkpoints visual journey</a>.
     </p>
 
-    <h3>1. The Hull ($9.06 finishing runs · $18.26 incl. spot retries, Arms 1–3)</h3>
+    <h3>1. The Architecture ($9.06 finishing runs · $18.26 incl. spot retries, Arms 1–3)</h3>
     <p>
-      We built three competing 100-million-parameter hulls, fed each the exact same <strong>2.00 billion tokens</strong> in the exact same order (seed 42, the same 32,768-piece Byte-BPE dictionary, identical NVIDIA RTX 5090 cards), and subjected all three to ten exams:
+      We built three competing 100-million-parameter architectures, fed each the exact same <strong>2.00 billion tokens</strong> in the exact same order (seed 42, the same 32,768-piece Byte-BPE dictionary, identical NVIDIA RTX 5090 cards), and subjected all three to ten exams:
     </p>
     <ul>
       <li><strong>Arm 3 (Pure Transformer / GQA, 25 layers):</strong> The classic battleship behind nearly every famous cloud model. Whenever a new token arrives, it re-reads its entire diary from page one. At 100M scale with twenty tool schemas in context, its memory cache balloons to <strong>200.0 MB</strong> and its long-range recall collapses.</li>
-      <li><strong>Arm 1 (4:1 Gated DeltaNet + NoPE, 25 layers)</strong> and <strong>Arm 2 (3:1 Gated DeltaNet + NoPE, 24 layers):</strong> Hybrid hulls. Imagine a twenty-five-storey coastal lighthouse. In Arm 1, four floors in every five are staffed by methodical clerks running <a href="https://arxiv.org/abs/2412.06464" target="_blank" rel="noopener">Gated DeltaNet</a> (Yang et al., 2024): instead of hoarding every scrap of paper ever passed through the door, they keep a fixed-size brass ledger—and with <code>allow_neg_eigval</code> (<a href="https://arxiv.org/abs/2411.12537" target="_blank" rel="noopener">Grazzi &amp; Siems et al., 2024</a>), they can flip signs to erase and overwrite stale facts mid-conversation. Every fifth floor (layers 5, 10, 15, 20, and 25) opens onto a glass lookout tower—full attention with <a href="https://arxiv.org/abs/2305.19466" target="_blank" rel="noopener">NoPE (No Positional Encoding)</a> to avoid brittle distance ceilings, stabilised by <a href="https://arxiv.org/abs/2505.06708" target="_blank" rel="noopener">Qwen’s Gated Attention</a> (NeurIPS 2025 Oral) so small heads cannot dump their weight onto “attention sink” tokens.</li>
+      <li><strong>Arm 1 (4:1 Gated DeltaNet + NoPE, 25 layers)</strong> and <strong>Arm 2 (3:1 Gated DeltaNet + NoPE, 24 layers):</strong> Hybrid architectures. Imagine a twenty-five-storey coastal lighthouse. In Arm 1, four floors in every five are staffed by methodical clerks running <a href="https://arxiv.org/abs/2412.06464" target="_blank" rel="noopener">Gated DeltaNet</a> (Yang et al., 2024): instead of hoarding every scrap of paper ever passed through the door, they keep a fixed-size brass ledger—and with <code>allow_neg_eigval</code> (<a href="https://arxiv.org/abs/2411.12537" target="_blank" rel="noopener">Grazzi &amp; Siems et al., 2024</a>), they can flip signs to erase and overwrite stale facts mid-conversation. Every fifth floor (layers 5, 10, 15, 20, and 25) opens onto a glass lookout tower—full attention with <a href="https://arxiv.org/abs/2305.19466" target="_blank" rel="noopener">NoPE (No Positional Encoding)</a> to avoid brittle distance ceilings, stabilised by <a href="https://arxiv.org/abs/2505.06708" target="_blank" rel="noopener">Qwen’s Gated Attention</a> (NeurIPS 2025 Oral) so small heads cannot dump their weight onto “attention sink” tokens.</li>
     </ul>
   </article>
 
@@ -86,14 +86,14 @@
       <img src="/field-notes/ned-kelly-100m/02-hull-4to1-tower.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Ink noir cutaway of a cliff-top lighthouse at night: floor after floor of clerks writing by candlelight, broken at regular intervals by glass lookout decks with brass telescopes, the lamp's beam at the summit and an orbital ring arching overhead." />
     </div>
     <figcaption>
-      <strong>Figure 2 · The 4:1 Hybrid Hull</strong> Twenty constant-memory <a href="https://arxiv.org/abs/2412.06464" target="_blank" rel="noopener">Gated DeltaNet</a> floors keep a tidy running ledger without bloating RAM, punctuated by five <a href="https://arxiv.org/abs/2305.19466" target="_blank" rel="noopener">NoPE</a> + <a href="https://arxiv.org/abs/2505.06708" target="_blank" rel="noopener">Gated GQA</a> lookout decks for exact recall across 8,192 tokens.
+      <strong>Figure 2 · The 4:1 Hybrid Architecture</strong> Twenty constant-memory <a href="https://arxiv.org/abs/2412.06464" target="_blank" rel="noopener">Gated DeltaNet</a> floors keep a tidy running ledger without bloating RAM, punctuated by five <a href="https://arxiv.org/abs/2305.19466" target="_blank" rel="noopener">NoPE</a> + <a href="https://arxiv.org/abs/2505.06708" target="_blank" rel="noopener">Gated GQA</a> lookout decks for exact recall across 8,192 tokens.
     </figcaption>
   </figure>
 
   <!-- INLINE VISUAL DIAGRAM 1: 25-LAYER ARCHITECTURE -->
   <section class="diagram-card" aria-label="25-layer 4:1 architecture stack">
     <div class="diagram-header">
-      <h4>Inside the Winning Hull: <span data-claim="layers" data-value="25">25 Layers</span> in Five Rhythmic Stacks</h4>
+      <h4>Inside the Winning Architecture: <span data-claim="layers" data-value="25">25 Layers</span> in Five Rhythmic Stacks</h4>
       <span>Arm 1 · 103.1M Training / ~98.3M Active Release Params · 42.7 MB 8k Cache</span>
     </div>
     <div class="layer-grid">
@@ -150,7 +150,7 @@
     </p>
 
     <p>
-      We paired that hull with a custom 32,768-piece dictionary, <code>nothingup-32k-mcp-v1</code>, in which every protocol mark—<code>&lt;tools&gt;</code>, <code>&lt;think&gt;</code>, <code>&lt;tool_call&gt;</code>, <code>&lt;tool_response&gt;</code>, <code>&lt;answer&gt;</code>, <code>&lt;end&gt;</code>—is cast as a single indivisible brass stamp. A model that does not have to spell <code>&lt;tool_call&gt;</code> letter by letter spends fewer tokens, emits faster, and cannot misspell its own punctuation under pressure.
+      We paired that chassis with a custom 32,768-piece dictionary, <code>nothingup-32k-mcp-v1</code>, in which every protocol mark—<code>&lt;tools&gt;</code>, <code>&lt;think&gt;</code>, <code>&lt;tool_call&gt;</code>, <code>&lt;tool_response&gt;</code>, <code>&lt;answer&gt;</code>, <code>&lt;end&gt;</code>—is cast as a single indivisible brass stamp. A model that does not have to spell <code>&lt;tool_call&gt;</code> letter by letter spends fewer tokens, emits faster, and cannot misspell its own punctuation under pressure.
     </p>
 
     <!-- INLINE VISUAL DIAGRAM 2: 3-ARM PREFLIGHT RESULTS -->
@@ -158,7 +158,7 @@
 
   <section class="diagram-card" aria-label="Three-arm pre-flight bake-off results">
     <div class="diagram-header">
-      <h4>The $9.06 Hull Trial ($18.26 incl. spot retries): Why Arm 1 Won Outright</h4>
+      <h4>The $9.06 Architecture Trial ($18.26 incl. spot retries): Why Arm 1 Won Outright</h4>
       <span>2.00B Identical Tokens Per Arm · Seed 42 · Audited &amp; Followed by Arms 4–5 + LR Duel</span>
     </div>
 
@@ -226,11 +226,11 @@
   <article class="prose">
     <h3>2. The Humbling Audit &amp; the Training Recipe (Arms 4–5)</h3>
     <p>
-      The first trial settled the hull. Auditing the logs settled our pride. Arms 1 through 3 had sailed without a learning-rate warm-up, without document boundaries, and without a cooldown—the sort of oversight usually buried in Appendix F of a frontier technical report under the phrase “minor implementation details.” That audit is the exact reason Charter v10 refuses to trust a human’s memory and binds every setting to a live trainer receipt.
+      The first trial settled the architecture. Auditing the logs settled our pride. Arms 1 through 3 had sailed without a learning-rate warm-up, without document boundaries, and without a cooldown—the sort of oversight usually buried in Appendix F of a frontier technical report under the phrase “minor implementation details.” That audit is the exact reason Charter v10 refuses to trust a human’s memory and binds every setting to a live trainer receipt.
     </p>
 
     <p>
-      We repaired the recipe on Arm 1’s hull and raced <strong>Muon + AdamW</strong> (Arm 4) against plain <strong>AdamW</strong> (Arm 5). Both arms cut tool error by roughly 8% over the unwashed hull and fought each other to a statistical draw by two billion tokens. We chose <span data-claim="optimizer" data-value="adamw">plain <code>AdamW</code></span> on the tie-break for the most unromantic reasons in engineering: calmer gradients, smaller 4-bit quantisation drift (+1.7% vs. +2.1%), and one fewer temperamental optimiser to tune across seven Postgres stages.
+      We repaired the recipe on Arm 1’s chassis and raced <strong>Muon + AdamW</strong> (Arm 4) against plain <strong>AdamW</strong> (Arm 5). Both arms cut tool error by roughly 8% over the unwashed baseline and fought each other to a statistical draw by two billion tokens. We chose <span data-claim="optimizer" data-value="adamw">plain <code>AdamW</code></span> on the tie-break for the most unromantic reasons in engineering: calmer gradients, smaller 4-bit quantisation drift (+1.7% vs. +2.1%), and one fewer temperamental optimiser to tune across seven Postgres stages.
     </p>
 
     <p>

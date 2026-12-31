@@ -387,7 +387,7 @@ export const ADAPTIVE_FLAGSHIP_STAGES: AdaptiveStageStep[] = [
   {
     stage: 'Stage 0 · Cooled 3.00B Verdict',
     scope: 'Logos vs. Synthesis at step-5722 → Resume step-4864 (2.55B)',
-    focus: 'Score both finalists across all 80+ benchmarks + Dyad/CAL/R.A.Y./SAAP; consolidate 100% of Flagship budget onto the single winning hull.',
+    focus: 'Score both finalists across all 80+ benchmarks + Dyad/CAL/R.A.Y./SAAP; consolidate 100% of Flagship budget onto the single winning architecture.',
     guardrail: 'Zero wasted compute: resume directly from protected uncooled WSD plateau step-4864.',
   },
   {

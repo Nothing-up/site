@@ -112,7 +112,7 @@ Named for Nobel laureate Elinor Ostrom — author of Governing the Commons (1990
 ### Direct verification receipts
 
 - **Live browser demo:** https://nothingup.org/try — Test Ned Kelly offline in your browser with 4 default research servers & js.eval
-- **Harbour Bouts & leaderboard:** https://nothingup.org/models/ned-kelly/leaderboard — All 9 sub-400M bouts, wins, losses, and Record Book gates
+- **Queensberry Bouts & leaderboard:** https://nothingup.org/models/ned-kelly/leaderboard — All 9 sub-400M bouts, wins, losses, and Record Book gates
 - **Model spec & bake-off:** https://nothingup.org/models/ned-kelly — Architecture, cost ledger, and pre-flight experiment arms
 - **Checkpoint journey:** https://nothingup.org/models/ned-kelly/checkpoints — Every milestone from 10B tokens to Op 7-0 Champion Soup
 - **Testing & audit logs:** https://nothingup.org/models/ned-kelly/testing — 42-benchmark methodology, parity harness, and decontamination notes
@@ -166,7 +166,7 @@ Downloadable editorial artwork, pre-cleared on-the-record quotes, candid sceptic
 
 All illustrations, diagrams, and brand marks below are cleared for free editorial reproduction by newsrooms and journalists with credit: Nothing Up (nothingup.org).
 
-- **Ned Kelly vs. Big Tech (Harbour Bouts Hero)** (Article hero / social card (16:9 WebP)): https://nothingup.org/bouts/bout-liquid.webp — Editorial illustration for Ned Kelly’s head-to-head tool-calling bouts.
+- **Ned Kelly vs. Big Tech (Queensberry Bouts Hero)** (Article hero / social card (16:9 WebP)): https://nothingup.org/bouts/bout-liquid.webp — Editorial illustration for Ned Kelly’s head-to-head tool-calling bouts.
 - **Ned Kelly — Pocket Operator** (Feature art (16:9 WebP)): https://nothingup.org/field-notes/ned-kelly-100m/01-hero-pocket-operator.webp — Editorial illustration depicting Ned Kelly running locally as a compact browser operator.
 - **4:1 Hybrid Architecture Diagram** (Explainer art (16:9 WebP)): https://nothingup.org/field-notes/ned-kelly-100m/02-hull-4to1-tower.webp — Editorial illustration of Ned Kelly’s 4:1 hybrid architecture (20 Gated DeltaNet layers paired with 5 Global NoPE attention lookouts).
 - **The Charter Illustration** (Governance / policy coverage (16:9 WebP)): https://nothingup.org/art/press-charter.webp — Artwork representing Nothing Up’s five-article charitable governance charter.
@@ -215,7 +215,7 @@ It cannot have a secret remote off-switch, and our charter explicitly prohibits 
 ### Direct verification links
 
 - **Live browser demo:** https://nothingup.org/try — 64.8 MB offline WebGPU playground with 4 default MCP servers & js.eval
-- **Harbour Bouts & leaderboard:** https://nothingup.org/models/ned-kelly/leaderboard — All 9 sub-400M bouts, AU Ratings baselines, and Record Book gates
+- **Queensberry Bouts & leaderboard:** https://nothingup.org/models/ned-kelly/leaderboard — All 9 sub-400M bouts, AU Ratings baselines, and Record Book gates
 - **Ned Kelly spec & bake-off:** https://nothingup.org/models/ned-kelly — Design, Vast.ai cost ledger, and experiment arms
 - **Checkpoint journey:** https://nothingup.org/models/ned-kelly/checkpoints — Milestone weights from 10B tokens through Op 7-0 Champion Soup
 - **Testing & audit logs:** https://nothingup.org/models/ned-kelly/testing — 42-benchmark methodology, parity harness, and SHA-256 receipts

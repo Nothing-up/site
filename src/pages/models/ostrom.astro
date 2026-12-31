@@ -102,10 +102,13 @@ import {
         <figure class="m400-hero-art">
           <img
             src="/art/ostrom-hero.webp"
+            srcset="/art/mobile/ostrom-hero.webp 640w, /art/ostrom-hero.webp 1600w"
+            sizes="(max-width: 960px) 92vw, 540px"
             alt="Ostrom design study: a 2036 coastal community workshop with a 4-stream modular compute unit lit by warm amber workbench lamps"
             width="1600"
             height="900"
             decoding="async"
+            fetchpriority="high"
           />
           <figcaption>Ostrom — Phase A complete (7 designs raced). Phase B finalists: Logos vs. Synthesis.</figcaption>
         </figure>
@@ -129,9 +132,9 @@ import {
         <h2 id="m400-family-h" class="m400-h2">Planned Family (<code>Base</code>, <code>Sceptic</code>, <code>Explorer</code>, <code>Steward</code>) &amp; OLMo-3 Distillation</h2>
         <p class="m400-sec-sub">
           Rather than paying <code>4×</code> compute for four separate runs, Ostrom is designed to share an 80%
-          pretraining trunk before branching into four distinct temperaments for the final 20%. <strong>Phase A</strong>
-          screened seven designs on a 32K vocabulary (333M screening class). <strong>Phase B</strong> promotes the
-          surviving finalists onto AI2’s Apache-2.0 <code>dolma2</code> tokeniser (<code>100,352</code> padded vocab,
+          pretraining trunk before branching into four distinct temperaments for the final 20%.{' '}<strong>Phase A</strong>{' '}
+          screened seven designs on a 32K vocabulary (333M screening class).{' '}<strong>Phase B</strong>{' '}promotes the
+          surviving finalists onto AI2’s Apache-2.0 <code>dolma2</code> tokeniser (<code>100,352</code> padded vocab,{' '}
           <strong>full tied 1024-dim embedding</strong>, ~384M deployed parameters) for exact token alignment with
           OLMo-3 logit distillation.
         </p>

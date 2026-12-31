@@ -108,13 +108,17 @@
   outline-offset: 2px;
 }
 
+.gex-swipe-hint {
+  display: none;
+}
+
 /* Stage container */
 .gex-stage {
   position: relative;
   padding: 10px 14px 6px;
   background:
     radial-gradient(ellipse 70% 80% at 50% 48%, rgba(201, 162, 74, 0.055), transparent 72%),
-    #0b0a09;
+    #090d11;
 }
 
 .gex-svg {
@@ -397,5 +401,32 @@
   }
   .gex-beats {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .gex-swipe-hint {
+    display: block;
+    padding: 6px 10px 4px;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: var(--fs-2xs);
+    letter-spacing: 0.06em;
+    color: var(--sand);
+    background: #090d11;
+    border-bottom: 1px solid color-mix(in srgb, var(--brass) 14%, transparent);
+  }
+  .gex-stage {
+    padding: 8px 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .gex-svg {
+    min-width: 540px;
+    max-height: 210px;
+  }
+  .gex-ctrl-btn,
+  .gex-beat-btn {
+    min-height: 40px;
   }
 }

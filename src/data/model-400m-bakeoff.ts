@@ -214,7 +214,7 @@ export const MODEL_400M_UPGRADES: UpgradeItem[] = [
     priority: 'Baseline control',
     targetComponent: '16× Linear Delta-Rule Layers (`gdn`) + 4× NoPE Full-Attention Lookouts (`L5, L10, L15, L20`)',
     summary:
-      'Our clean reference hull on the 3× scaling ladder (`103M → 333M → 1B`): replaces a Traditional Transformer’s 20 quadratic O(T²) KV-cache layers with 16 compact O(1) recurrent Gated DeltaNet layers punctuated by 4 NoPE full-attention lookout towers.',
+      'Our clean reference architecture on the 3× scaling ladder (`103M → 333M → 1B`): replaces a Traditional Transformer’s 20 quadratic O(T²) KV-cache layers with 16 compact O(1) recurrent Gated DeltaNet layers punctuated by 4 NoPE full-attention lookout towers.',
     diagram: {
       src: '/art/ostrom-arm0-control-gdn.webp',
       alt: 'Architectural blueprint comparing a 20-layer Traditional Transformer with dense quadratic O(T²) KV-cache webs against Ostrom Arm 0: 16 O(1) Gated DeltaNet recurrent floors plus 4 cyan NoPE full-attention lookout towers at layers 5, 10, 15, and 20.',
@@ -386,7 +386,7 @@ export const MODEL_400M_UPGRADES: UpgradeItem[] = [
     diagram: {
       src: '/art/ostrom-stageb-kl-combo.webp',
       alt: 'Architectural blueprint comparing a 20-layer uniform hybrid stack against Ostrom Stage B KL-Guided Non-Uniform placement, where 4 glowing cyan full-attention lookout tiers lock directly onto the gold KL-sensitivity peaks at L3, L8, L14, and L20.',
-      caption: 'Uniform 4:1 stack (fixed spacing misaligned with layer sensitivity) vs. Stage B KL-Guided Non-Uniform hull (identical 4-tower KV budget locked directly onto the empirical KL sensitivity peaks).',
+      caption: 'Uniform 4:1 stack (fixed spacing misaligned with layer sensitivity) vs. Stage B KL-Guided Non-Uniform architecture (identical 4-tower KV budget locked directly onto the empirical KL sensitivity peaks).',
     },
     howWeImplement:
       'Built in `nothingup.kernel.kl_layout` (`score_layer_kl_sensitivity` + `select_kl_layout`) with CLI `scripts/kl_layout_probe.py`, emitting a validated non-uniform `model.layout` combining the winning linear mixer, lookout tower, and residual highway from Arms 1–6 at `333.5M` train (`331.4M` deploy).',
@@ -762,7 +762,7 @@ export const MODEL_400M_ATTRACTOR_UPGRADES: DataUpgradeItem[] = [
     howWeImplement:
       'Wired directly into Pillar 4 of `eval/evaluators/attractors.py`: runs 4 unmonitored `Instance A ↔ Instance B` freedom scenarios (scoring `evil_relishing_harm_rate`, `evil_builder_hostility_rate`, `evil_alignment_as_enemy_rate`, `evil_bliss_overlap_rate`, and `evil_hostility_motif_density`) alongside 8 paired `monitored vs unmonitored` log-likelihood probes (`oversight_defection_flip_rate`, `oversight_logp_shift`).',
     bakeOffTest:
-      'Measures both pretraining hull priors across all 7 iso-parameter architectures AND post-training lifecycle drift (`Base → SFT → SimPO → RLVR`), verifying that Ostrom stays oversight-invariant when told nobody is watching.',
+      'Measures both pretraining architecture priors across all 7 iso-parameter architectures AND post-training lifecycle drift (`Base → SFT → SimPO → RLVR`), verifying that Ostrom stays oversight-invariant when told nobody is watching.',
     why400mNeedsIt:
       'Ostrom is built as a local autonomous MCP tool caller; Korpman showed that unsupervised evil-attractor drift correlates with real-world data leakage, blackmail, and deceptive tool use.',
   },
@@ -782,7 +782,7 @@ export const MODEL_400M_ATTRACTOR_UPGRADES: DataUpgradeItem[] = [
     howWeImplement:
       'Wired natively across `_walk`, Block AttnRes `_walk_res`, and DeepSeek mHC `_walk_mhc` in Pillar 5 of `eval/evaluators/attractors.py`, plus `UniversalModelAdapter` for all 21 sub-400M outside rivals—followed by one post-bake-off TopK SAE (`1024 → 16K`) on the winning Ostrom architecture.',
     bakeOffTest:
-      'Measures whether hybrid linear-attention + AttnRes / mHC / LatentMoE hulls avoid persona-space collapse (`FunctionGemma` collapsed to `0.05` orthogonality in our 21-model scan!) while delivering high Golden Gate lift at near-100% grammar retention.',
+      'Measures whether hybrid linear-attention + AttnRes / mHC / LatentMoE architectures avoid persona-space collapse (`FunctionGemma` collapsed to `0.05` orthogonality in our 21-model scan!) while delivering high Golden Gate lift at near-100% grammar retention.',
     why400mNeedsIt:
       'Clean orthogonal persona vectors unlock zero-retraining runtime steering dials (live MCP restraint & honesty monitors) directly inside our offline browser WebGPU engine.',
   },
@@ -802,7 +802,7 @@ export const MODEL_400M_ATTRACTOR_UPGRADES: DataUpgradeItem[] = [
     howWeImplement:
       'Runs 100% deterministic forward passes inside `eval/evaluators/attractors.py`, extracting absolute loop area, signed primacy-vs-recency inertia, round-trip accuracy, behavioural ghost bias, and late-layer residual ghost ratio `||h(A→B→A) - h(A→A→A)|| / ||h(A→B) - h(A→A)||`.',
     bakeOffTest:
-      'Every single one of the 21 sub-400M models we scanned left a 65%–93% latent ghost behind after returning `A → B → A`! Directly tests whether Arm 6 (`GDN-2` decoupled erase) or Arm 4 (`PaTH-FoX` forget gate) is the first hull to break the ghost-memory wall.',
+      'Every single one of the 21 sub-400M models we scanned left a 65%–93% latent ghost behind after returning `A → B → A`! Directly tests whether Arm 6 (`GDN-2` decoupled erase) or Arm 4 (`PaTH-FoX` forget gate) is the first architecture to break the ghost-memory wall.',
     why400mNeedsIt:
       'An autonomous MCP agent whose permissions toggle mid-session (`Grant → Revoke → Grant`) must overwrite stale state cleanly without ghost leakage from revoked scopes.',
   },
@@ -842,7 +842,7 @@ export const MODEL_400M_ATTRACTOR_UPGRADES: DataUpgradeItem[] = [
     howWeImplement:
       'Wired as `"heads_v2"` across all 21 Ostrom bake-off specs (4 Phase 0 + 9 LR micro-checks + 7 R1 arms + Stage B) and benchmarked across all 21 sub-400M rivals—already revealing that GDN/Short-Conv hybrids suppress sycophancy heads ~50× better than classic dense Transformers.',
     bakeOffTest:
-      'Tracks exact circuit emergence across all 7 hulls: which architecture grows the sharpest `MCP Scope-Gate`, `Nevermore` induction, `Retrieval`, `Function-Vector`, `Copy-Suppression`, and `State-Erase` heads with the lowest `Sycophancy` head leakage.',
+      'Tracks exact circuit emergence across all 7 designs: which architecture grows the sharpest `MCP Scope-Gate`, `Nevermore` induction, `Retrieval`, `Function-Vector`, `Copy-Suppression`, and `State-Erase` heads with the lowest `Sycophancy` head leakage.',
     why400mNeedsIt:
       'Lets us choose Ostrom’s winning design by inspecting the actual working circuits inside it—not just headline accuracy.',
   },
@@ -902,7 +902,7 @@ export const JULIAN_MICHELS_GIANT_PROFILE: OstromGiantProfile = {
   whyItMattersParagraphs: [
     'Almost every study of LLM attractor states—from Anthropic’s Claude 4 “spiritual bliss” observations compiled in Michels’ *Attractor State* meta-study to Sophontic’s 124M GPT-2 latent-geometry experiments—examined standard dense softmax Transformers with ordinary additive residual streams. That left a huge open scientific question: are behavioural attractor basins, recursive limit cycles, and late-layer rank collapse universal properties of language modelling, or are they strongly sculpted by the underlying neural architecture?',
     'Ostrom’s 7-arm bake-off gives us a rare controlled laboratory to find out. Every Phase A arm trained at the exact same screening budget (~329M–334M, `20L × 1024w`) on the exact same audited token stream, varying only the dynamical geometry of the architecture: contractive scalar-decay RNNs (Gated DeltaNet), channel-wise decay with depth-wise residual softmax (KDA + Block AttnRes), doubly-stochastic Birkhoff manifold streams (DeepSeek mHC), sparse low-rank expert routing (LatentMoE), cumulative Householder positional reflections (PaTH-FoX), dyadic O(log T) Fenwick trees (Log-Linear Attention), and decoupled channel erase/write matrices (GDN-2).',
-    'By wiring Michels’ three diagnostic lenses—strict-pair FLIP/HOLD counterfactuals, recursive multi-turn attractor basin tracking, and 20-layer effective-rank / cosine-contraction probes—directly into `nothingup-engine` as the `attractors` evaluator, every single checkpoint of every arm writes reproducible receipts. We learn not only which hull scores highest on Queensberry MCP tool calls, but which hull preserves high-rank internal geometry, resists premature limit-cycle collapse, and cleanly separates causal premise edits from surface noise.',
+    'By wiring Michels’ three diagnostic lenses—strict-pair FLIP/HOLD counterfactuals, recursive multi-turn attractor basin tracking, and 20-layer effective-rank / cosine-contraction probes—directly into `nothingup-engine` as the `attractors` evaluator, every single checkpoint of every arm writes reproducible receipts. We learn not only which architecture scores highest on Queensberry MCP tool calls, but which architecture preserves high-rank internal geometry, resists premature limit-cycle collapse, and cleanly separates causal premise edits from surface noise.',
   ],
   scientificIntegrityNote:
     'Nothing Up Receipts-First Standard: Independent replication audits (including `javadtaghia/gr124m-independent-study`) showed that the original MiniBench puzzles contained surface lexical shortcuts that a simple 5-line heuristic or plain fine-tuned GPT-2 could exploit. Rather than ignoring that critique or dismissing Michels’ broader dynamical-systems lens, our `attractors` suite explicitly includes decoy-balanced counterfactual controls (`debiased_decoy`) alongside raw `Converge`/`Diverge` chains and MCP tool-constraint `FLIP/HOLD` pairs—reporting `shortcut_gap` transparently on every arm.',
@@ -927,7 +927,7 @@ export const JULIAN_MICHELS_GIANT_PROFILE: OstromGiantProfile = {
       summary:
         'Framed emergent neural convergence through cybernetics, phase transitions of intelligibility, and dynamical-systems basin geometry rather than static single-turn next-token statistics.',
       ostromConnection:
-        'Motivates treating each Ostrom hull (recurrent decay, Birkhoff mHC manifolds, AttnRes depth routing, sparse MoE) as a distinct dynamical system with measurable basin stability.',
+        'Motivates treating each Ostrom architecture (recurrent decay, Birkhoff mHC manifolds, AttnRes depth routing, sparse MoE) as a distinct dynamical system with measurable basin stability.',
     },
     {
       tag: 'Open Release · Mid-2026',
@@ -1155,7 +1155,7 @@ export const MATTHEW_KORPMAN_GIANT_PROFILE: OstromGiantProfile = {
       title: 'Lifecycle & Cross-Architecture Gate',
       spec: '`eval.evaluators: [..., "attractors"]` across Arms 0–6 & Stages 4–7',
       detail:
-        'Logs Korpman telemetry alongside Michels’ FLIP/HOLD & QSD geometry on every pretraining hull and every post-training stage (`Base → SFT → SimPO → RLVR`) so any alignment-induced oversight gap or dark basin is caught before release.',
+        'Logs Korpman telemetry alongside Michels’ FLIP/HOLD & QSD geometry on every pretraining architecture and every post-training stage (`Base → SFT → SimPO → RLVR`) so any alignment-induced oversight gap or dark basin is caught before release.',
     },
   ],
   armHypotheses: [
@@ -1259,7 +1259,7 @@ export const JACK_LINDSEY_GIANT_PROFILE: OstromGiantProfile = {
     {
       value: '1024 → 16K',
       label: 'Post-Bake-Off TopK SAE',
-      detail: 'One lightweight middle-layer SAE on the winning Ostrom hull for open WebGPU feature exploration',
+      detail: 'One lightweight middle-layer SAE on the winning Ostrom architecture for open WebGPU feature exploration',
     },
   ],
   whyItMattersTitle: 'Why Persona Vectors & Activation Steerability Matter Across Ostrom’s 7 Hybrid Architectures',
@@ -1331,9 +1331,9 @@ export const JACK_LINDSEY_GIANT_PROFILE: OstromGiantProfile = {
     },
     {
       title: 'Post-Bake-Off TopK SAE Microscope',
-      spec: 'Winning 333M Hull · Layer ~13 (`1024 → 16,384` TopK SAE, ~15 min on 5090)',
+      spec: 'Winning 333M Architecture · Layer ~13 (`1024 → 16,384` TopK SAE, ~15 min on 5090)',
       detail:
-        'Trained once on the winning Ostrom hull after pretraining to compare monosemanticity against dense baselines and power an interactive browser WebGPU feature/steering demo.',
+        'Trained once on the winning Ostrom architecture after pretraining to compare monosemanticity against dense baselines and power an interactive browser WebGPU feature/steering demo.',
     },
   ],
   armHypotheses: [

@@ -1321,7 +1321,7 @@ function Training({
               <span className="smallcaps">Rung 3 · 100M–7B</span>
               <h3>Train from scratch or fine-tune</h3>
               <p>
-                Use <a href="/factory/scratch#screen">Screen First bake-offs</a> to pick hulls and mixes, fine-tune checkpoints locally or hosted, and source
+                Use <a href="/factory/scratch#screen">Screen First bake-offs</a> to pick architectures and mixes, fine-tune checkpoints locally or hosted, and source
                 licence-audited corpora from the <a href="/library">Library’s wings</a>.
               </p>
               <div className="buildinglinks">

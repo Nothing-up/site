@@ -315,3 +315,13 @@
 /ends-of-invention/factory/pipelines/  /factory/pipelines  301
 /ends-of-invention/factory/scratch  /factory/scratch  301
 /ends-of-invention/factory/scratch/  /factory/scratch  301
+
+# Renamed public game route (/play/masaq-risk -> /play/sovereign-australia).
+/play/masaq-risk  /play/sovereign-australia  301!
+/play/masaq-risk/  /play/sovereign-australia  301!
+/play/masaq-risk/*  /play/sovereign-australia  301!
+
+# Renamed legacy public place icons and museum art plates.
+/places/sleeper-service.svg  /places/archive.svg  301!
+/places/ends-of-invention.svg  /places/factory.svg  301!
+/art/sleeper-service-:splat  /art/archive-:splat  301!

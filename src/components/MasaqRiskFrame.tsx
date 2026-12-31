@@ -184,9 +184,42 @@ function loadImageDataUrl(url: string): Promise<string> {
     .catch(() => '');
 }
 
+const ART_2036_OVERRIDES: Record<string, string> = {
+  edith: '/art/ostrom-hero.webp',
+  masaq_models: '/art/home-factory.webp',
+  masaq_hub: '/art/home-compute-partners.webp',
+};
+
+function makeBlueprintPlateDataUrl(key: string): string {
+  const label = key
+    .replace(/^(?:country|group)_/, '')
+    .replace(/-/g, ' ')
+    .toUpperCase()
+    .slice(0, 22);
+  let h = 2166136261;
+  for (let i = 0; i < key.length; i++) h = Math.imul(h ^ key.charCodeAt(i), 16777619);
+  const cx = 180 + (Math.abs(h) % 120);
+  const cy = 96 + (Math.abs(h >> 8) % 64);
+  const r1 = 44 + (Math.abs(h >> 16) % 28);
+  const r2 = r1 + 26;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270"><defs><radialGradient id="g" cx="50%" cy="45%" r="65%"><stop offset="0%" stop-color="#151f27"/><stop offset="100%" stop-color="#090d11"/></radialGradient></defs><rect width="480" height="270" fill="url(#g)"/><g stroke="#23333f" stroke-width="0.7" opacity="0.65"><path d="M0 45H480M0 90H480M0 135H480M0 180H480M0 225H480M80 0V270M160 0V270M240 0V270M320 0V270M400 0V270"/></g><g fill="none" stroke="#6fb3a0" opacity="0.55"><circle cx="${cx}" cy="${cy}" r="${r1}" stroke-width="1.1"/><circle cx="${cx}" cy="${cy}" r="${r2}" stroke-dasharray="3 4" stroke-width="0.9"/><line x1="20" y1="${cy}" x2="460" y2="${cy}" stroke-width="0.7"/><line x1="${cx}" y1="16" x2="${cx}" y2="254" stroke-width="0.7"/></g><circle cx="${cx}" cy="${cy}" r="3.5" fill="#d8b566"/><path d="M16 32V16H32M464 32V16H448M16 238V254H32M464 238V254H448" fill="none" stroke="#d8b566" stroke-width="1.4"/><text x="26" y="242" fill="#ebe4d6" font-family="ui-monospace,Menlo,monospace" font-size="13" letter-spacing="2.4">${label}</text><text x="454" y="34" text-anchor="end" fill="#90a4ad" font-family="ui-monospace,Menlo,monospace" font-size="10" letter-spacing="1.8">2036 ATLAS</text></svg>`;
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+}
+
 function loadArtKey(key: string): Promise<string> {
   const cached = artDataUrlCache.get(key);
   if (cached) return cached;
+  const override = ART_2036_OVERRIDES[key];
+  if (override) {
+    const p = loadImageDataUrl(override);
+    artDataUrlCache.set(key, p);
+    return p;
+  }
+  if (key.startsWith('country_') || key.startsWith('group_')) {
+    const p = Promise.resolve(makeBlueprintPlateDataUrl(key));
+    artDataUrlCache.set(key, p);
+    return p;
+  }
   const url = artUrlForKey(key);
   if (!url) return Promise.resolve('');
   const p = loadImageDataUrl(url);
@@ -195,35 +228,16 @@ function loadArtKey(key: string): Promise<string> {
 }
 
 async function fetchArtPack(keys: readonly string[]): Promise<Record<string, string>> {
-  const unique = [...new Set(keys)].filter((k) => Boolean(artUrlForKey(k)));
+  const unique = [...new Set(keys)].filter((k) => Boolean(ART_2036_OVERRIDES[k] || k.startsWith('country_') || k.startsWith('group_') || artUrlForKey(k)));
   if (unique.length === 0) return {};
   const entries = await Promise.all(unique.map(async (k) => [k, await loadArtKey(k)] as const));
   return Object.fromEntries(entries.filter(([, u]) => Boolean(u)));
 }
 
-const SHARED_SFX_KEYS = ['bell-1', 'coins-1', 'drum-1', 'hammer-1'] as const;
-
 function loadSoundPackOnce(): Promise<Record<string, ArrayBuffer>> {
-  if (soundPackCache) return soundPackCache;
-  const p: Promise<Record<string, ArrayBuffer>> = Promise.all(
-    SHARED_SFX_KEYS.map(async (name): Promise<[string, ArrayBuffer | null]> => {
-      try {
-        const r = await fetch(`/drake/sounds/${name}.mp3`);
-        if (!r.ok) return [name, null];
-        return [name, await r.arrayBuffer()];
-      } catch {
-        return [name, null];
-      }
-    }),
-  ).then((entries) => {
-    const out: Record<string, ArrayBuffer> = {};
-    for (const [k, buf] of entries) {
-      if (buf) out[k] = buf;
-    }
-    return out;
-  });
-  soundPackCache = p;
-  return p;
+  // Legacy /drake/sounds/*.mp3 clips were retired; Sovereign Australia uses its built-in WebAudio synth.
+  if (!soundPackCache) soundPackCache = Promise.resolve({});
+  return soundPackCache;
 }
 
 function readSave(): WorldState | null {
@@ -524,7 +538,7 @@ export function MasaqRiskFrame({ onClose, page = false }: { onClose?: () => void
         </button>
         {!page ? (
           <>
-            <a className="tc-btn" href="/play/masaq-risk">Full page</a>
+            <a className="tc-btn" href="/play/sovereign-australia">Full page</a>
             {onClose ? <button type="button" className="tc-btn" onClick={onClose} aria-label="Close">×</button> : null}
           </>
         ) : null}

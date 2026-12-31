@@ -8,7 +8,7 @@ import labData from '../data/labs.json';
 import factionRegistry from '../data/faction-registry.json';
 import groupings from '../data/groupings.json';
 import { RECORD_PAGES } from './records';
-import { EVAL_SUITES, evalSuiteBySlug } from './evalCatalog';
+import { EVAL_MENU_SUMMARIES, evalMenuSummaryBySlug } from './evalMenuSummary';
 import { GAMES, gameById } from '@nothingup/games/registry';
 
 export interface Crumb {
@@ -39,7 +39,7 @@ const COUNTRIES_MENU: MenuItem[] = [
   { label: 'Compute market', href: '/market', note: 'language-model market, chips and models', group: 'Market & compute' },
   { label: 'Compute partners', href: '/partners/compute', note: 'Australian sovereign data centres & Cohort 1 GPU pool' },
   { label: 'Partner Portal', href: '/partner', note: 'live GPU utilisation, active workloads, and verified GPU-hours' },
-  { label: 'Museum', href: '/library/museum', note: 'UNESCO Memory of the World exhibits & lenders', group: 'Archive', icon: '/places/sleeper-service.svg' },
+  { label: 'Museum', href: '/library/museum', note: 'UNESCO Memory of the World exhibits & lenders', group: 'Archive', icon: '/places/archive.svg' },
 ];
 
 const FACTORY_MENU: MenuItem[] = [
@@ -59,7 +59,7 @@ const OUR_MODELS_MENU: MenuItem[] = [
   { label: 'Corpus Ledger', href: '/models/ned-kelly/ledger', note: '123 audited datasets, licences & receipts' },
   { label: 'Ostrom', href: '/models/ostrom', note: 'next-generation local Mind in public trials', group: 'Ostrom' },
   { label: 'Sub-1B Leaderboard', href: '/models/ostrom?tab=leaderboard#sub-1b', note: 'live Sub-1B & Sub-400M benchmark cohorts' },
-  { label: 'Eval Directory', href: '/leaderboard/evals', note: `methodology, papers & code for all ${EVAL_SUITES.length} eval suites` },
+  { label: 'Eval Directory', href: '/leaderboard/evals', note: `methodology, papers & code for all ${EVAL_MENU_SUMMARIES.length} eval suites` },
 ];
 
 const GIANT_NAMES: Record<string, string> = {
@@ -109,6 +109,8 @@ const PRESS_MENU: MenuItem[] = [
   { label: 'Media Kit, Quotes & FAQ', href: '/press/media', note: 'editorial artwork, quotes, sceptic’s FAQ & receipts' },
 ];
 
+const gameHref = (g: { id: string; href: string }): string =>
+  g.id === 'masaq-risk' ? '/play/sovereign-australia' : g.href;
 const PUBLIC_GAMES = GAMES.filter((g) => g.id !== 'drake');
 const HOME: Crumb = { label: 'Home', href: '/' };
 const NEW_HERE_MENU: MenuItem[] = [
@@ -119,14 +121,14 @@ const NEW_HERE_MENU: MenuItem[] = [
   { label: 'The Factory', href: '/factory', note: 'train a model locally or on sovereign GPUs' },
   { label: 'Settings', href: '/settings', note: 'account, API keys, billing & privacy' },
   { label: 'Our Compass', href: '/new-here/compass', note: 'four books & the 2036 world we are building' },
-  ...PUBLIC_GAMES.map((g) => ({ label: g.title, href: g.href, note: g.note })),
+  ...PUBLIC_GAMES.map((g) => ({ label: g.title, href: gameHref(g), note: g.note })),
 ];
 const NEW_HERE: Crumb = { label: 'New here', href: '/new-here', menu: NEW_HERE_MENU };
 const COUNTRIES: Crumb = { label: 'Countries', href: '/countries', menu: COUNTRIES_MENU };
 const OPEN_SOURCE: Crumb = { label: 'Open source', href: '/open-source', menu: COUNTRIES_MENU };
 const MARKET: Crumb = { label: 'Compute market', href: '/market', menu: COUNTRIES_MENU };
 const PRESS: Crumb = { label: 'Press', href: '/press', menu: PRESS_MENU };
-const FACTORY: Crumb = { label: 'The Factory', href: '/factory', menu: FACTORY_MENU, icon: '/places/ends-of-invention.svg' };
+const FACTORY: Crumb = { label: 'The Factory', href: '/factory', menu: FACTORY_MENU, icon: '/places/factory.svg' };
 const OUR_MODELS: Crumb = { label: 'Models', href: '/models', menu: OUR_MODELS_MENU };
 const GIANTS: Crumb = { label: 'Giants', href: '/giants', menu: GIANTS_MENU };
 const MEMORY_MENU: MenuItem[] = [
@@ -134,7 +136,7 @@ const MEMORY_MENU: MenuItem[] = [
   ...Object.entries(MUSEUM.wings).map(([k, name]) => ({ label: name, href: `/library/museum/wings/${k}` })),
   { label: 'The Lenders room', href: '/library/museum/lenders' },
 ];
-const MEMORY: Crumb = { label: 'Museum', href: '/library/museum', menu: MEMORY_MENU, icon: '/places/sleeper-service.svg' };
+const MEMORY: Crumb = { label: 'Museum', href: '/library/museum', menu: MEMORY_MENU, icon: '/places/archive.svg' };
 const LIBRARY_MENU: MenuItem[] = [
   { label: 'Wings', href: '/library', group: 'The Library' },
   { label: 'English', href: '/library/english' },
@@ -151,7 +153,7 @@ const LIBRARY_MENU: MenuItem[] = [
 const LIBRARY: Crumb = { label: 'Library', href: '/library', menu: LIBRARY_MENU };
 const GAMES_MENU: MenuItem[] = [
   { label: 'All games', href: '/play', group: 'Games' },
-  ...PUBLIC_GAMES.map((g) => ({ label: g.title, href: g.href, note: g.note })),
+  ...PUBLIC_GAMES.map((g) => ({ label: g.title, href: gameHref(g), note: g.note })),
 ];
 const GAMES_CRUMB: Crumb = { label: 'Games', href: '/play', menu: GAMES_MENU };
 
@@ -716,9 +718,9 @@ function trailFor(path: string): Crumb[] {
 
   if (a === 'play' || ((a === 'rock-giant' || a === 'kraken') && gameById(a))) {
     out.push(HOME, NEW_HERE, GAMES_CRUMB);
-    const id = (a === 'play' ? b : a) ?? '';
+    const id = (a === 'play' ? (b === 'sovereign-australia' ? 'masaq-risk' : b) : a) ?? '';
     const g = gameById(id);
-    if (g) add(g.title, g.href);
+    if (g) add(g.title, gameHref(g));
     else if (a === 'play' && b) add(labelOf(b), `/play/${b}`);
     return out;
   }
@@ -864,16 +866,16 @@ function trailFor(path: string): Crumb[] {
     }
     if (b === 'evals') {
       const evalMenu: MenuItem[] = [
-        { label: `All ${EVAL_SUITES.length} Eval Suites`, href: '/leaderboard/evals', group: 'Eval Directory' },
-        ...EVAL_SUITES.map((s) => ({
+        { label: `All ${EVAL_MENU_SUMMARIES.length} Eval Suites`, href: '/leaderboard/evals', group: 'Eval Directory' },
+        ...EVAL_MENU_SUMMARIES.map((s) => ({
           label: s.shortTitle,
           href: `/leaderboard/evals/${s.slug}`,
-          note: `${s.roundTag} · ${s.metrics.length} ${s.metrics.length === 1 ? 'metric' : 'metrics'}`,
+          note: `${s.roundTag} · ${s.metricCount} ${s.metricCount === 1 ? 'metric' : 'metrics'}`,
         })),
       ];
       out.push({ label: 'Eval Directory', href: '/leaderboard/evals', menu: evalMenu });
       if (c) {
-        const suite = evalSuiteBySlug(c);
+        const suite = evalMenuSummaryBySlug(c);
         add(suite ? suite.shortTitle : labelOf(c), `/leaderboard/evals/${c}`);
       }
       return out;

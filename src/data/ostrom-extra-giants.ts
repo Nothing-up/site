@@ -58,7 +58,7 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
     whyItMattersTitle: 'Why Orthogonalized Updates Matter for Sovereign Small-Model Budgets',
     whyItMattersParagraphs: [
       'When you are training 100M–333M models on rented single GPUs rather than hyperscaler clusters, optimiser efficiency directly translates into how many architectures and data recipes you can test per hundred dollars. Keller Jordan’s `modded-nanogpt` repository proved that disciplined, verifiable speedrun engineering can compress pretraining wall-clock times by orders of magnitude—while keeping every trick open and reproducible.',
-      'Inside `nothingup-engine`, `Muon` gives Ostrom a clean `adamw+muon` split: AdamW manages 1D gains, biases, embeddings, and the output head, while `Muon` orthogonalizes 2D hidden-layer updates with `rms_match` scaling so learning rates transfer cleanly across all 7 iso-parameter hulls.',
+      'Inside `nothingup-engine`, `Muon` gives Ostrom a clean `adamw+muon` split: AdamW manages 1D gains, biases, embeddings, and the output head, while `Muon` orthogonalizes 2D hidden-layer updates with `rms_match` scaling so learning rates transfer cleanly across all 7 iso-parameter architectures.',
     ],
     milestones: [
       {
@@ -591,7 +591,7 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
         summary:
           'Uncovered induction heads and their sudden phase transition driving in-context learning during pretraining.',
         connection:
-          'Directly inspires Ned Kelly’s Nevermore & Star-Head diagnostics and Ostrom’s Round 8 induction-head emergence tracking across all 7 hulls.',
+          'Directly inspires Ned Kelly’s Nevermore & Star-Head diagnostics and Ostrom’s Round 8 induction-head emergence tracking across all 7 architectures.',
       },
     ],
     wiring: [

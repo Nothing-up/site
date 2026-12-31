@@ -86,7 +86,7 @@ export function MasaqPressDashboard() {
           <a className="mpress-btn primary" href={deepUrl}>
             Launch Deep-Linked Sim ↗
           </a>
-          <a className="mpress-btn" href="/play/masaq-risk">
+          <a className="mpress-btn" href="/play/sovereign-australia">
             Back to Masaq’s Reach
           </a>
         </div>

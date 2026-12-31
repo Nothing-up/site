@@ -4,7 +4,7 @@
 The recipe, the style line and the key handling are generate-ned-kelly-art.py's (fal-ai/flux-2-pro, text only,
 1920x1080, several seeds a plate); only the scenes are here. Each plate is a setting, never a likeness of an exhibit:
 the objects are their lenders', and what a living community asked not to be shown is not drawn. The kept seeds become
-public/art/sleeper-service-wing-<key>.webp by hand, sized like the other wing plates (1024x576), so nothing here
+public/art/archive-wing-<key>.webp by hand, sized like the other wing plates (1024x576), so nothing here
 touches public/.
 
 Usage:

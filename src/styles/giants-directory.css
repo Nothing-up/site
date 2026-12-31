@@ -1,11 +1,13 @@
 /* Top-level Shoulders of Giants directory (/giants) — dark-brass noir styling */
 :root {
-  --gd-ostrom: #ba92e8;
-  --gd-ostrom-ink: #e6d8f7;
-  --gd-ned: #5cc8d7;
-  --gd-ned-ink: #a4e8f2;
+  --gd-ostrom: #6fb3a0;
+  --gd-ostrom-ink: #c2e8dc;
+  --gd-ned: #d8b566;
+  --gd-ned-ink: #f6e2a8;
 }
 .gd-page {
+  width: 100%;
+  min-width: 0;
   max-width: 1180px;
   margin: 0 auto;
   padding: 32px 20px 80px;
@@ -282,6 +284,8 @@
 }
 
 .gd-table-scroll {
+  min-width: 0;
+  max-width: 100%;
   border-radius: var(--r-carve);
   overflow-x: auto;
   border: 1px solid color-mix(in srgb, var(--brass) 24%, transparent);
@@ -482,7 +486,7 @@
   display: flex;
   flex-direction: column;
   border: 1px solid color-mix(in srgb, var(--brass) 28%, transparent);
-  background: color-mix(in srgb, var(--panel) 88%, transparent);
+  background: var(--panel);
   transition: border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
@@ -521,6 +525,7 @@
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
+  border-radius: var(--r-carve) var(--r-carve) 0 0;
   border-bottom: 1px solid color-mix(in srgb, var(--brass) 18%, transparent);
   background: var(--wood-black);
 }
@@ -646,6 +651,8 @@
 
 /* Spotlight reader */
 .gd-spotlight {
+  min-width: 0;
+  max-width: 100%;
   border-radius: var(--r-carve);
   border: 1px solid color-mix(in srgb, var(--brass) 34%, transparent);
   background: color-mix(in srgb, var(--panel) 94%, transparent);
@@ -669,6 +676,11 @@
   gap: 24px;
   align-items: start;
   margin-bottom: 22px;
+}
+
+.gd-spot-hero > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .gd-spot-name {
@@ -785,6 +797,8 @@
 }
 
 .gd-spot-sec {
+  min-width: 0;
+  max-width: 100%;
   margin-top: 26px;
   padding-top: 20px;
   border-top: 1px solid color-mix(in srgb, var(--brass) 18%, transparent);
@@ -1014,15 +1028,34 @@
 }
 
 @media (max-width: 640px) {
+  .gd-page {
+    padding: 12px 0 64px;
+  }
   .gd-grid {
     grid-template-columns: 1fr;
   }
-  .gd-search {
+  .gd-search,
+  .gd-select {
     min-width: 0;
     width: 100%;
+    font-size: 16px;
+    min-height: 42px;
+  }
+  .gd-pill,
+  .gd-ext-link,
+  .gd-model-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+  }
+  .gd-view-tab,
+  .gd-ledger-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
   }
   .gd-spotlight {
-    padding: 16px 14px;
+    padding: 14px 10px;
   }
   .gd-pager {
     grid-template-columns: 1fr;
