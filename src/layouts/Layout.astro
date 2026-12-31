@@ -37,17 +37,17 @@ const pageIcon = iconFor(Astro.url.pathname);
 // The carved ground is the default across the whole site so no page clashes with the brass chrome;
 // pass carved={false} only to explicitly opt out.
 // `app`: the games' pages (28 November) link the games' web app manifest, so they can go on a tablet's home screen and run offline
-const { carved = true, title, description, image, ogType = 'website', footer = true, footerPlaces = true, app = false } = Astro.props as { carved?: boolean; title?: string; description?: string; image?: string; ogType?: string; footer?: boolean; footerPlaces?: boolean; app?: boolean };
+const { carved = true, title, description, image, imageWidth, imageHeight, ogType = 'website', footer = true, footerPlaces = true, app = false } = Astro.props as { carved?: boolean; title?: string; description?: string; image?: string; imageWidth?: number; imageHeight?: number; ogType?: string; footer?: boolean; footerPlaces?: boolean; app?: boolean };
 const pageTitle = title || pageTitleFor(Astro.url.pathname);
 // What a shared link says (27 November, the public-launch audit's fix 5): one of 97 pages passed a description and
 // none had a share card, so a link pasted into a chat or a search result showed a bare title. A page's own
 // description wins; otherwise its place's, then the site's. The card image and the canonical address need the
 // site's origin (astro.config.mjs `site`, SITE_URL), so they are written only where it is known.
-const SITE_LINE = 'Small open AI models with receipts — and the open-source Factory that built them. Try Ned Kelly offline in your browser, follow Ostrom (our local frontier-agent watchdog) in public trials, or train your own model for $0.';
+const SITE_LINE = 'Small open AI models with receipts — and the open-source Factory that built them. Try Ned Kelly offline in your browser, follow Ostrom training live in public trials, or train your own model for $0.';
 const PLACE_LINES: [string, string][] = [
   ['/try', 'Chat with Ned Kelly right in this browser tab. Everything stays on your device — turn off your Wi-Fi and its offline maths, time, and checks still run.'],
   ['/models/ned-kelly/leaderboard', 'Ned Kelly’s audited 9–0 head-to-head tool-use record against larger models from Liquid AI, Meta, Google, and IBM, plus full benchmark standings.'],
-  ['/models', 'Two small open models built in the open — Ned Kelly (shipped, runs in your browser) and Ostrom (local frontier-agent watchdog in public trials) — with every source and failure published.'],
+  ['/models', 'Small open models built in the open — run Ned Kelly in your browser today, or follow Ostrom (standalone Apache-2.0 watchdog model) live in public trials ahead of its release.'],
   ['/giants', 'Shoulders of Giants: the researchers, papers, datasets, and open-source libraries behind Ned Kelly and Ostrom.'],
   ['/press', 'The Nothing Up Press Pack: facts, receipts, open-source Factory overview, the Charter, Ostrom trials, quotes, and FAQ for journalists and critics.'],
   ['/purpose', 'The Charter of Nothing Up: five short articles on truth, provenance, safety governance, open tools, and charitable stewardship.'],
@@ -80,6 +80,8 @@ const site = Astro.site;
 const canonical = site ? new URL(Astro.url.pathname, site).href : null;
 const shareImage = site ? new URL(image || '/share-card.jpg', site).href : null;
 const customImage = !!image;
+const ogImageWidth = imageWidth ?? (customImage ? 1600 : 1024);
+const ogImageHeight = imageHeight ?? (customImage ? 900 : 576);
 const plausibleDomain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN || '';
 const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN || '';
 const trail = PUBLIC_EDITION && site ? crumbsFor(Astro.url.pathname) : [];
@@ -110,8 +112,8 @@ const breadcrumbLd = PUBLIC_EDITION && site && trail.length >= 2
     <meta property="og:description" content={pageDescription} />
     {canonical ? <meta property="og:url" content={canonical} /> : null}
     {shareImage ? <meta property="og:image" content={shareImage} /> : null}
-    {shareImage && !customImage ? <meta property="og:image:width" content="1024" /> : null}
-    {shareImage && !customImage ? <meta property="og:image:height" content="576" /> : null}
+    {shareImage ? <meta property="og:image:width" content={String(ogImageWidth)} /> : null}
+    {shareImage ? <meta property="og:image:height" content={String(ogImageHeight)} /> : null}
     <meta name="twitter:card" content={shareImage ? 'summary_large_image' : 'summary'} />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={pageDescription} />

@@ -5,6 +5,7 @@ import Layout from '../layouts/Layout.astro';
 import LoginPage from '../components/islands/LoginPage';
 ---
 <Layout carved title="Sign in — Nothing Up">
+  <meta slot="head" name="robots" content="noindex, nofollow" />
   <main id="main-content">
     <LoginPage client:load />
   </main>

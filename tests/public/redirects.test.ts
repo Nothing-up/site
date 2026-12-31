@@ -75,7 +75,8 @@ test('public/_redirects resolves canonical 301s and avoids 2-hop chains', () => 
   assert.equal(resolveRedirect('/masaq/press'), '/press/insights');
   assert.equal(resolveRedirect('/masaq/network/writings'), '/book');
   assert.equal(resolveRedirect('/orbitals/masaq-reach/market/au'), '/market/au');
-  assert.equal(resolveRedirect('/orbitals/masaq-reach/network/desk'), '/press/desk');
+  assert.equal(resolveRedirect('/orbitals/masaq-reach/network/desk'), '/press');
+  assert.equal(resolveRedirect('/press/desk'), '/press');
   assert.equal(resolveRedirect('/discoveries/two-facts'), '/library/discoveries/tests?test=chaining');
   assert.equal(resolveRedirect('/discoveries/cards'), '/library/discoveries/stars?tab=cards');
   assert.equal(resolveRedirect('/sleeper-service/discoveries/overview'), '/library/discoveries');

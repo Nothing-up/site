@@ -2,9 +2,9 @@
 
 Version 2.5  ·  Updated 2026-12-31  ·  Media contact: Justin Trollip (justin@nothingup.org)
 
-**Nothing Up — Ned Kelly: a 64.8 MB offline browser AI trained for US$131.68 (US$229.84 all-in) that went 9–0 on tool-use duels, plus Ostrom trials and the open Factory**
+**Nothing Up — Ned Kelly: a 64.8 MB offline browser AI trained for US$131.68 (US$229.84 all-in) that went 9–0 on tool-use duels, plus the open Factory**
 
-Ned Kelly is a 64.8 MB open-source AI (Apache-2.0) trained by a solo Gold Coast engineer for US$131.68 in rented GPU compute (US$229.84 all-in R&D). It runs offline inside a browser tab with zero cloud AI servers and went 9–0 in head-to-head tool-use tests against rivals up to 3.5× larger — publishing every loss beside every win. Alongside it, Nothing Up gives away the entire Apache-2.0 Factory that built it (with Ostrom now in public Phase B architecture trials).
+Ned Kelly is a 64.8 MB open-source AI (Apache-2.0) trained by a solo Gold Coast engineer for US$131.68 in rented GPU compute (US$229.84 all-in R&D). It runs offline inside a browser tab with zero cloud AI servers and went 9–0 in head-to-head tool-use tests against rivals up to 3.5× larger — publishing every loss beside every win. Alongside it, Nothing Up gives away the entire Apache-2.0 Factory that built it, while our next standalone model (Ostrom) trains live in public Phase B trials for release soon after.
 
 ## Embargo & Interview Contact
 
@@ -20,7 +20,7 @@ Ned Kelly is a 64.8 MB open-source AI (Apache-2.0) trained by a solo Gold Coast 
 | **US$131.68** | Direct GPU training | US$229.84 all-in R&D, Vast.ai receipts published |
 | **64.8 MB** | Browser download | Runs locally via WebGPU, even offline |
 | **0** | Cloud AI servers | Model runs on-device; optional tools use per-tool permissions |
-| **100%** | Cleared training data | 65.2B commercially clean tokens, SHA-256 hashed |
+| **100%** | Cleared training data | 65.1B commercially clean tokens, SHA-256 hashed |
 | **9–0** | Audited tool-use bouts | Wins vs. rivals up to 3.5× larger; losses published too |
 | **Apache-2.0** | Open local Factory | Train & verify models on Mac, PC, or SSH |
 
@@ -70,7 +70,7 @@ Journalists covering the project can contact Justin Trollip directly for intervi
 
 ## 2. Open Models: Ned Kelly & Ostrom
 
-Every Nothing Up model is trained from scratch on a documented, commercially cleared corpus manifest, evaluated on the exact same questions against larger public models, and sealed with a signed Model Passport. Ned Kelly is embargoed ahead of its Tuesday 12 January 2027, 6:00 AM AEDT public Hugging Face release (nothing-up/ned-kelly-100m), and is live to test now in your browser (/try). Ostrom is in public Phase B architecture trials ahead of full training.
+Every Nothing Up model is trained from scratch on a documented, commercially cleared corpus manifest, evaluated on the exact same questions against larger public models, and sealed with a signed Model Passport. Ned Kelly is embargoed ahead of its Tuesday 12 January 2027, 6:00 AM AEDT public Hugging Face release (nothing-up/ned-kelly-100m), and is live to test now in your browser (/try). Our next standalone model, Ostrom, is training live in public Phase B architecture trials for release soon after Ned Kelly.
 
 ### Ned Kelly (flagship) (Complete · live browser demo & receipts published)
 
@@ -86,22 +86,22 @@ Ned Kelly fits in 64.8 MB, cost US$131.68 in direct rented GPU time (US$229.84 a
 
 | | |
 |---|---|
-| **Status & embargo** | Complete (65.2B commercially clean tokens + SFT + KL-DPO + RLVR); browser demo live at /try; Hugging Face weights (nothing-up/ned-kelly-100m) unlock Tuesday 12 January 2027, 6:00 AM AEDT |
+| **Status & embargo** | Complete (65.1B commercially clean tokens + SFT + KL-DPO + RLVR); browser demo live at /try; Hugging Face weights (nothing-up/ned-kelly-100m) unlock Tuesday 12 January 2027, 6:00 AM AEDT |
 | **Architecture** | 4:1 Hybrid: 25L × 512w, hd=128 — 20 Gated DeltaNet (neg-eigval β ∈ [0, 2]) + 5 Global NoPE attention layers · 8,192 context · 102,567,333 unique params |
-| **Training budget & diet** | US$131.68 direct RTX 5090 (US$229.84 all-in R&D, Vast.ai receipts published) · 65.2B 100% commercially clean tokens (Dolma 3, HuggingFaceTB, Common Pile) · INT4-g64 QAT with FP16 embeddings |
+| **Training budget & diet** | US$131.68 direct RTX 5090 (US$229.84 all-in R&D, Vast.ai receipts published) · 65.1B 100% commercially clean tokens (Dolma 3, HuggingFaceTB, Common Pile) · INT4-g64 QAT with FP16 embeddings |
 | **Browser footprint** | 64.8 MB WebGPU Q4 (f16-scale mixed-group) · zero cloud AI server calls |
 | **Default MCP setup** | 4 default zero-login LLM research MCP servers (Nothing Up, arXiv Papers, Hugging Face, DeepWiki) + offline js.eval sandbox; optional one-click doc presets (Context7, Cloudflare Docs, Microsoft Learn, Astro Docs, Firecrawl); per-tool Off / Ask / Run permissions |
 | **Capabilities** | Any MCP tools/list JSON · bounded <think> micro-reasoning (29-token median, 0% loop rate) · strict Draft-07 JSON Schema · multi-turn tool chaining · abstention restraint |
 
-### Ostrom (Phase B trials live) (In public trials · Phase B finalists: Logos vs. Synthesis)
+### Ostrom (training live · next release) (Training live in public Phase B trials · releasing soon after Ned Kelly)
 
-*Standalone Apache-2.0 watchdog model trained to audit frontier AI agents, code diffs, MCP tools, and telemetry · ~384M deployed parameters (~225 MB local INT4; exact specs on /models/ostrom)*
+*Standalone Apache-2.0 watchdog model trained to audit frontier AI agents, code diffs, MCP tools, and telemetry · ~384M deployed parameters (~225 MB standalone INT4; exact specs on /models/ostrom)*
 
-Named for Nobel laureate Elinor Ostrom — author of Governing the Commons (1990) — Ostrom is a single ~225 MB Apache-2.0 open-weights model trained to audit frontier AI agents, code/app diffs, caches, MCP schemas, and structured telemetry for spyware, undisclosed fingerprinting, privacy leaks, prompt injection, and deceptive claims — while also targeting Ned Kelly’s open MCP Record Book and Sub-1B Micro-SWE. The weights run standalone anywhere (MLX, CUDA, WebGPU, Python, or CI); Nothing Up may or may not ship a local bundle around it, and anyone can build their own harness on top.
+Named for Nobel laureate Elinor Ostrom — author of Governing the Commons (1990) — Ostrom is our next standalone ~225 MB Apache-2.0 open-weights release, training publicly in Phase B trials now for release soon after Ned Kelly. It is trained to audit frontier AI agents, code/app diffs, caches, MCP schemas, and structured telemetry for spyware, undisclosed fingerprinting, privacy leaks, prompt injection, and deceptive claims — while also targeting Ned Kelly’s open MCP Record Book and Sub-1B Micro-SWE. The Apache-2.0 weights run standalone anywhere (MLX, CUDA, WebGPU, Python, or CI) so any team can wire them directly into their own harness.
 
-- Single-model focus (< US$500 all-in): Phase A (7 designs) complete; Phase B live comparing two finalists — Logos and Synthesis — on identical data, seeds, and budget (4-sibling family retired).
+- Single-model focus (< US$500 all-in): Phase A (7 designs) complete; Phase B live comparing two finalists — Logos and Synthesis — on identical data, seeds, and budget ahead of the follow-up release (4-sibling family retired).
 - Trained specifically for watchdog forensics: strict ostrom_audit_v1 JSON verdicts, verbatim substring receipt grounding, When2Alert false-positive restraint (≤5% FPR), exact evidence_status calibration (zero overclaiming), and defensive-cyber non-refusal.
-- Standalone Apache-2.0 weights (we may or may not ship a local bundle, and anyone can build their own on top) — plus Two-Pass white-box hardening, ZERO SimPO (reference-anchored 4K KL-DPO + deterministic Dr. GRPO), and the held-out 440-scenario Ostrom-Audit benchmark.
+- Standalone Apache-2.0 open weights runnable anywhere — plus Two-Pass white-box hardening, ZERO SimPO (reference-anchored 4K KL-DPO + deterministic Dr. GRPO), and the held-out 440-scenario Ostrom-Audit benchmark.
 
 | | |
 |---|---|
@@ -166,12 +166,13 @@ Downloadable editorial artwork, pre-cleared on-the-record quotes, candid sceptic
 
 All illustrations, diagrams, and brand marks below are cleared for free editorial reproduction by newsrooms and journalists with credit: Nothing Up (nothingup.org).
 
-- **Ned Kelly vs. Big Tech (Queensberry Bouts Hero)** (Article hero / social card (16:9 WebP)): https://nothingup.org/bouts/bout-liquid.webp — Editorial illustration for Ned Kelly’s head-to-head tool-calling bouts.
-- **Ned Kelly — Pocket Operator** (Feature art (16:9 WebP)): https://nothingup.org/field-notes/ned-kelly-100m/01-hero-pocket-operator.webp — Editorial illustration depicting Ned Kelly running locally as a compact browser operator.
-- **4:1 Hybrid Architecture Diagram** (Explainer art (16:9 WebP)): https://nothingup.org/field-notes/ned-kelly-100m/02-hull-4to1-tower.webp — Editorial illustration of Ned Kelly’s 4:1 hybrid architecture (20 Gated DeltaNet layers paired with 5 Global NoPE attention lookouts).
-- **The Charter Illustration** (Governance / policy coverage (16:9 WebP)): https://nothingup.org/art/press-charter.webp — Artwork representing Nothing Up’s five-article charitable governance charter.
-- **The Factory Illustration** (Open-source tooling coverage (16:9 WebP)): https://nothingup.org/art/press-factory.webp — Artwork representing the Apache-2.0 local training Factory.
-- **Nothing Up Mark & Icon** (Inline icon / badge): https://nothingup.org/favicon-180.png — Square Nothing Up emblem (180×180 PNG).
+- **Ned Kelly — 45-Second Live Browser Demo (Video)** (B-roll / social embed (16:9 H.264 MP4)): https://nothingup.org/press/ned-kelly-demo-45s.mp4 — 45-second video showing Ned Kelly running offline in Chrome WebGPU, calling live MCP tools, and declining a destructive prompt.
+- **Ned Kelly vs. Big Tech (Queensberry Bouts Hero)** (Article hero / social card (16:9 JPEG)): https://nothingup.org/bouts/bout-liquid.jpg — Editorial illustration for Ned Kelly’s head-to-head tool-calling bouts.
+- **Ned Kelly — Pocket Operator** (Feature art (16:9 JPEG)): https://nothingup.org/field-notes/ned-kelly-100m/01-hero-pocket-operator.jpg — Editorial illustration depicting Ned Kelly running locally as a compact browser operator.
+- **4:1 Hybrid Architecture Diagram** (Explainer art (16:9 JPEG)): https://nothingup.org/field-notes/ned-kelly-100m/02-hull-4to1-tower.jpg — Editorial illustration of Ned Kelly’s 4:1 hybrid architecture (20 Gated DeltaNet layers paired with 5 Global NoPE attention lookouts).
+- **The Charter Illustration** (Governance / policy coverage (16:9 JPEG)): https://nothingup.org/art/press-charter.jpg — Artwork representing Nothing Up’s five-article charitable governance charter.
+- **The Factory Illustration** (Open-source tooling coverage (16:9 JPEG)): https://nothingup.org/art/press-factory.jpg — Artwork representing the Apache-2.0 local training Factory.
+- **Nothing Up Mark & Icon** (Inline icon / badge (PNG)): https://nothingup.org/favicon-180.png — Square Nothing Up emblem (180×180 PNG). High-resolution founder portraits available on request via justin@nothingup.org.
 
 ### Pre-cleared on-the-record quotes
 
@@ -194,7 +195,7 @@ All illustrations, diagrams, and brand marks below are cleared for free editoria
 
 **Q: How can a US$132 model beat Google DeepMind, Meta, IBM, and Liquid AI?**
 
-By being a narrow tool-calling specialist rather than a general-knowledge model. Ned Kelly was trained specifically on 65.2B commercially clean tokens plus RLVR focused on MCP schemas, calling tools, and knowing when not to call one. On general benchmarks where larger 270M–360M models shine, it loses cleanly — we openly publish BFCL 26.0%, BFCL v4 11.1%, IFEval 14.0%, MMLU 21.0%, MATH-500 0.0%, and SimpleQA 0.0%.
+By being a narrow tool-calling specialist rather than a general-knowledge model. Ned Kelly was trained specifically on 65.1B commercially clean tokens plus KL-DPO and RLVR focused on MCP schemas, calling tools, and knowing when not to call one. On general benchmarks where larger 270M–360M models shine, it loses cleanly — we openly publish BFCL 26.0%, BFCL v4 11.1%, IFEval 14.0%, MMLU 21.0%, MATH-500 0.0%, and SimpleQA 0.0%.
 
 **Q: Is it genuinely offline if it can call web tools?**
 

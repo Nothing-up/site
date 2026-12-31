@@ -1,6 +1,6 @@
 // Editorial & technical Giant Profiles for /giants?model=ned-kelly.
 // Deep-dive spotlights on the researchers and maintainers whose papers, corpora,
-// and open-source kernels form the load-bearing pillars of the finished Ned Kelly (Charter v12).
+// and open-source kernels form the load-bearing pillars of the shipped Ned Kelly (Charter v20).
 
 export interface GiantProfileLink {
   label: string;
@@ -93,9 +93,9 @@ export const GIANT_PROFILES: GiantProfile[] = [
         detail: '4:1 hybrid architecture alongside 5 NoPE full-attention lookout towers',
       },
       {
-        value: '6 active',
-        label: 'Charter v12 Stages',
-        detail: 'Gated DeltaNet and fla-core run across Stages 1, 3, 4, 5, 6 and 7 (Stage 2 skipped)',
+        value: '7 active',
+        label: 'Charter v1–v20 Stages',
+        detail: 'Gated DeltaNet and fla-core run across every active pretraining and post-training stage (Stage 2 skipped)',
       },
       {
         value: '16-bit',
@@ -112,7 +112,7 @@ export const GIANT_PROFILES: GiantProfile[] = [
     whyItMattersParagraphs: [
       'A pocket-sized 100M agent that runs offline inside a browser tab faces a brutal contradiction: real-world Model Context Protocol (MCP) tool menus are long, deeply nested JSON schemas, yet standard Transformer attention pays a quadratic compute tax and grows a linear KV cache with every extra token. Pure linear attention solved the memory problem on paper, but historically smeared old context together and trailed softmax attention on retrieval and state tracking.',
       'Songlin Yang attacked both halves of that problem at once. On the algorithmic side, Songlin Yang helped bridge the quality gap between linear-time RNNs and Transformers—moving from data-dependent gating (GLA) to parallelizable associative-memory updates (DeltaNet) to Gated DeltaNet, which pairs adaptive decay gates with targeted delta-rule writes. On the systems side, Songlin Yang co-created Flash Linear Attention (FLA) with Yu Zhang so researchers outside hyperscalers could actually run these architectures near GPU peak throughput instead of losing 10× speed in naive PyTorch loops.',
-      'Without that paired breakthrough—clean recurrence maths plus MIT-licensed, I/O-aware Triton kernels—Ned Kelly would have been forced into a slower full-attention architecture with much heavier browser memory use, instead of finishing all 65.2B tokens of Charter v12 as a 4:1 hybrid.',
+      'Without that paired breakthrough—clean recurrence maths plus MIT-licensed, I/O-aware Triton kernels—Ned Kelly would have been forced into a slower full-attention architecture with much heavier browser memory use, instead of finishing all 65.1B tokens of Charter v20 as a 4:1 hybrid.',
     ],
     arcKicker: 'Key Papers, Kernels & Ecosystem Wave',
     arcTitle: 'From Gated Linear Attention to Gated DeltaNet & FLA',
@@ -217,7 +217,7 @@ export const GIANT_PROFILES: GiantProfile[] = [
     background:
       'PhD in Computer Science, Georgetown University (2018) · Senior Applied Scientist, Amazon Alexa AI (2018–2022) · Co-lead of OLMo & Dolma at Ai2',
     summary:
-      'If Songlin Yang built Ned Kelly’s architecture and engine, Luca Soldaini built the largest share of Ned Kelly’s reading list. As creator of `Dolma` and co-lead of Ai2’s fully open `OLMo` stack, Luca Soldaini’s six dedicated `Dolma 3` streams supply an estimated 34.5% of Ned Kelly’s pretraining tokens (~22.4B across Stages 1, 3 and 4; ~25.0B / 38.5% counting blended Wikipedia and maths packs with Dolma 3 slices)—all under commercial-clean `ODC-By 1.0` or permissive licences—while `OLMo 3` & `Dolci` set our exact `SFT → SimPO → RLVR` order.',
+      'If Songlin Yang built Ned Kelly’s architecture and engine, Luca Soldaini built the largest share of Ned Kelly’s reading list. As creator of `Dolma` and co-lead of Ai2’s fully open `OLMo` stack, Luca Soldaini’s six dedicated `Dolma 3` streams supply an estimated 34.5% of Ned Kelly’s pretraining tokens (~22.4B across Stages 1, 3 and 4; ~25.0B / 38.5% counting blended Wikipedia and maths packs with Dolma 3 slices)—all under commercial-clean `ODC-By 1.0` or permissive licences—while `OLMo 3` & `Dolci` set our exact `SFT → Preference (KL-DPO) → RLVR` order.',
     plate: {
       artKey: 'giant-luca-soldaini',
       title: 'The Master Archivist of the Six Streams',
@@ -252,13 +252,13 @@ export const GIANT_PROFILES: GiantProfile[] = [
       {
         value: 'SFT → RLVR',
         label: 'OLMo 3 / Dolci Blueprint',
-        detail: 'Defines our staged pretrain → mid-train → cooldown → SFT v8 → SimPO v7 → RLVR v6 arc',
+        detail: 'Defines our staged pretrain → mid-train → cooldown → SFT → KL-DPO → RLVR arc through shipped Charter v20',
       },
     ],
     whyItMattersTitle: 'Why Luca Soldaini Is the #2 Pillar of Ned Kelly — and Central to Ostrom',
     whyItMattersParagraphs: [
       'Most labs publish weights while keeping their training data, filtering heuristics, and stage-by-stage mixing recipes behind closed doors. For an independent team training a 100M flagship with a strict 100% commercial-clean licence policy, closed data is a dead end. Luca Soldaini and Ai2’s OLMo team broke that bottleneck open by treating pretraining data as first-class, reproducible science—releasing Dolma, Dolma 3, olmOCR, DataDecide, Olmix, and the full OLMo 3 lifecycle in the open.',
-      'Inside Ned Kelly, six dedicated Dolma 3 streams carry an estimated 34.5% of all pretraining tokens across Stages 1, 3, and 4 (~22.4B tokens estimated from pack shares; ~25.0B / 38.5% including the Wikipedia and OpenMathReasoning packs that blend in Dolma 3 slices). Those streams cover general English, long-context synthetic prose (`Longmino`), executable code (`CraneCode`), mathematical reasoning (`CraneMath` & `Maths Books`), and Nemotron QA. Equally important, OLMo 3’s mid-training and linear-cooldown staging directly shaped Charter v12’s transition from 40.0B Stage 1 foundation into 16.8B 4K mid-training and 8.0B 8K cooldown with 4-bit practice.',
+      'Inside Ned Kelly, six dedicated Dolma 3 streams carry an estimated 34.5% of all pretraining tokens across Stages 1, 3, and 4 (~22.4B tokens estimated from pack shares; ~25.0B / 38.5% including the Wikipedia and OpenMathReasoning packs that blend in Dolma 3 slices). Those streams cover general English, long-context synthetic prose (`Longmino`), executable code (`CraneCode`), mathematical reasoning (`CraneMath` & `Maths Books`), and Nemotron QA. Equally important, OLMo 3’s mid-training and linear-cooldown staging directly shaped Ned Kelly’s transition from 40.0B Stage 1 foundation into 16.8B 4K mid-training and 8.0B 8K cooldown.',
       'Looking ahead to Ostrom, Luca Soldaini’s 2025–2026 research (`DataDecide`, `Olmix`, and `olmOCR` / `olmOCR 2`) becomes even more valuable: it lets us use our existing 100M architecture as a cheap scientific proxy to pick the winning Ostrom data mix, adapt mixtures systematically across stages, and unlock clean PDF/technical-manual corpora before committing larger compute.',
     ],
     arcKicker: 'Key Papers, Corpora & Data-Science Frameworks',
@@ -297,7 +297,7 @@ export const GIANT_PROFILES: GiantProfile[] = [
         summary:
           'Evaluated 25 diverse data recipes up to 100B tokens and 1B parameters, proving that controlled ~150M-scale proxy runs reliably predict which pretraining data recipe wins at larger scales.',
         nedConnection:
-          'Directly enables Ostrom’s pre-flight Phase 0: using our existing 100M architecture to screen candidate 333M data mixes cheaply before burning 333M GPU hours.',
+          'Directly enables Ostrom’s pre-flight Phase 0: using our existing 100M architecture to screen candidate Ostrom data mixes cheaply before burning larger GPU hours.',
       },
       {
         tag: 'arXiv:2512.13961 · Apache-2.0 / ODC-By 1.0',
@@ -308,7 +308,7 @@ export const GIANT_PROFILES: GiantProfile[] = [
         summary:
           'Published the entire modern open training lifecycle—Dolma 3 (~5.9T filtered pretraining tokens), mid-training cooldown recipes, Dolci SFT/preference/RLVR suites, intermediate checkpoints, and decontamination code.',
         nedConnection:
-          'Supplies Ned Kelly’s single largest token family (`Dolma 3 Mix`, `Longmino`, `CraneCode`, `CraneMath`, `Nemotron QA`, `Maths Books`) plus our `SFT → SimPO → RLVR` staging order.',
+          'Supplies Ned Kelly’s single largest token family (`Dolma 3 Mix`, `Longmino`, `CraneCode`, `CraneMath`, `Nemotron QA`, `Maths Books`) plus our `SFT → KL-DPO → RLVR` staging order.',
       },
       {
         tag: 'ICML 2026 · arXiv:2602.12237',
@@ -337,9 +337,9 @@ export const GIANT_PROFILES: GiantProfile[] = [
       },
       {
         title: 'Post-Training Alignment Blueprint',
-        spec: 'OLMo 3 / Dolci · SFT v8 (+ Polish) → SimPO v7 → RLVR v6',
+        spec: 'OLMo 3 / Dolci · SFT → KL-DPO → Dr. GRPO RLVR (Charter v20)',
         detail:
-          'Follows the open Dolci three-stage post-training order (worked examples → preference pairs → verifiable RLVR) alongside decontamination that removed 3,465 matching examples across 38 test sets.',
+          'Follows the open Dolci three-stage post-training order (worked examples → reference-anchored preference pairs → verifiable RLVR) alongside decontamination that removed 3,465 matching examples across 38 test sets.',
       },
       {
         title: 'Ostrom Data Engine',
@@ -498,7 +498,7 @@ export const GIANT_PROFILES: GiantProfile[] = [
     background:
       'PhD in EECS, UC Berkeley · Former Research Scientist, Hugging Face (TRL / Zephyr) · First author of Tülu 3 & core lead on OLMo 3 / Dolci post-training',
     summary:
-      'Pretraining gives a model knowledge; post-training turns it into a reliable agent that follows schemas, refuses traps, and verifies its own work. Nathan Lambert coined and systematized `RLVR` (Reinforcement Learning with Verifiable Rewards) in Ai2’s `Tülu 3`, co-built `RewardBench` and `OLMo 3 / Dolci`’s open post-training stack, and wrote the open textbook on `RLHF`. That work directly underpins Ned Kelly’s finished Charter v12 Stage 5 → Stage 6 → Stage 7 (`SFT v8 (+ Polish) → SimPO v7 → Dr. GRPO RLVR v6`) workshop—and becomes even more decisive at 400M.',
+      'Pretraining gives a model knowledge; post-training turns it into a reliable agent that follows schemas, refuses traps, and verifies its own work. Nathan Lambert coined and systematized `RLVR` (Reinforcement Learning with Verifiable Rewards) in Ai2’s `Tülu 3`, co-built `RewardBench` and `OLMo 3 / Dolci`’s open post-training stack, and wrote the open textbook on `RLHF`. That work directly underpins Ned Kelly’s post-training pipeline through shipped Charter v20 (`SFT Bridge v10 → KL-DPO v9 → Dr. GRPO RLVR v8` + WiSE-FT soup)—and becomes even more decisive for Ostrom.',
     plate: {
       artKey: 'giant-nathan-lambert',
       title: 'The Assay-Master of the Ten Beacons',
@@ -522,25 +522,25 @@ export const GIANT_PROFILES: GiantProfile[] = [
       },
       {
         value: '10 Checkers',
-        label: 'Ned Kelly Stage 7 RLVR v6',
-        detail: '26,000 tasks across MCP tools, JS/Python exec, JSON schema, IF rules, policy tools & maths',
+        label: 'Ned Kelly Dr. GRPO RLVR',
+        detail: 'Deterministic programmatic verifiers across MCP tools, JS/Python exec, JSON schema, IF rules, policy tools & maths',
       },
       {
         value: '3 Stages',
-        label: 'SFT → Preference → RLVR',
-        detail: 'Tülu 3 & OLMo 3 / Dolci post-training order carried directly into Charter v12',
+        label: 'SFT → KL-DPO → RLVR',
+        detail: 'Tülu 3 & OLMo 3 / Dolci post-training order carried through Ned Kelly Charter v20 and Ostrom',
       },
       {
-        value: '400M Unlock',
+        value: 'Ostrom Unlock',
         label: 'Multi-Step RLVR Compounding',
-        detail: 'At 400M, verifiable multi-turn RLVR offers far steeper reasoning headroom',
+        detail: 'At Ostrom’s scale, verifiable watchdog and multi-turn RLVR offer far steeper reasoning headroom',
       },
     ],
     whyItMattersTitle: 'Why Nathan Lambert’s RLVR Playbook Unlocks Ostrom’s Post-Training Ceiling',
     whyItMattersParagraphs: [
       'Before `Tülu 3`, reinforcement learning for language models largely meant training an expensive, brittle neural reward model on human preference rankings—way out of reach for a small open team, and notoriously easy to reward-hack. Nathan Lambert and Ai2’s post-training team flipped that script by formalizing `RLVR` (Reinforcement Learning with Verifiable Rewards): grade model rollouts with deterministic, programmatic checks—does the JSON match the MCP schema, do the Python/JS unit tests pass, does the output satisfy every constraint, does the boxed maths answer match?',
-      'That exact insight powers Ned Kelly’s entire Stage 5 → Stage 6 → Stage 7 workshop (`SFT v8 (+ Polish) → SimPO v7 → Dr. GRPO RLVR v6`). Instead of paying for a 70B reward model, our Stage 7 verifier harness ran ten automatic checkers over 26,000 tasks (1,625 steps)—lifting JSONSchemaBench, FORTRESS, MBPP+, and GSM8K with zero neural reward-model hacking.',
-      'Moving up to 400M is where Nathan Lambert’s research pays off most sharply. At 100M parameters, RLVR primarily sharpens schema compliance, safety, and maths because base multi-step reasoning headroom is tight. At 400M, the base model crosses the capability threshold where multi-verifier RLVR compounds—turning `Tülu 3` / `Dolci` recipe discipline, verifier-curriculum mixing, and `RewardBench`-style calibration into our biggest lever against 1B–3B rivals.',
+      'That exact insight powers Ned Kelly’s post-training pipeline from our Charter v12 baseline (`SFT v8 → SimPO v7 → RLVR v6`) through shipped Charter v20 (`SFT Bridge v10 → KL-DPO v9 → Dr. GRPO RLVR v8` + WiSE-FT soup). Instead of paying for a 70B reward model, our verifier harness ran ten deterministic checkers—lifting JSONSchemaBench to #1 (66.7%), LiveMCPBench to #1 (36.8%), FORTRESS to 51.7%, and MBPP+ to 22.0% with zero neural reward-model hacking.',
+      'Moving up to Ostrom is where Nathan Lambert’s research pays off most sharply. At 100M parameters, RLVR primarily sharpens schema compliance, safety, and maths because base multi-step reasoning headroom is tight. At Ostrom’s scale, the base model crosses the capability threshold where multi-verifier RLVR compounds—turning `Tülu 3` / `Dolci` recipe discipline, reference-anchored KL-DPO (retiring SimPO), and `RewardBench`-style calibration into our biggest lever.',
     ],
     arcKicker: 'Key Papers, Benchmarks & Open Post-Training Guides',
     arcTitle: 'From RewardBench & Tülu 3 RLVR to OLMo 3 Dolci & the RLHF Book',
@@ -556,7 +556,7 @@ export const GIANT_PROFILES: GiantProfile[] = [
         summary:
           'Built the standard open benchmark auditing how alignment objectives behave across chat, reasoning, safety, and refusal—exposing hidden failure modes like over-refusal and length gaming.',
         nedConnection:
-          'Directly informs our Stage 6 `SimPO v7` contrast pairs and safety/benign-comply calibration (balancing harm refusal against benign technical compliance).',
+          'Directly informs our KL-DPO preference contrast pairs and safety/benign-comply calibration (balancing harm refusal against benign technical compliance, after retiring SimPO for Ostrom).',
       },
       {
         tag: 'arXiv:2411.15124 · Apache-2.0',
@@ -567,7 +567,7 @@ export const GIANT_PROFILES: GiantProfile[] = [
         summary:
           'Coined and systematized `RLVR` (Reinforcement Learning with Verifiable Rewards) alongside a fully open `SFT → Preference → RLVR` recipe, decontamination tooling, and multi-domain data mixes.',
         nedConnection:
-          'Is the conceptual foundation of Ned Kelly’s Stage 7 `Dr. GRPO RLVR v6`—ten deterministic programmatic checkers replacing subjective reward models.',
+          'Is the conceptual foundation of Ned Kelly’s `Dr. GRPO RLVR` pipeline—ten deterministic programmatic checkers replacing subjective reward models through shipped Charter v20.',
       },
       {
         tag: 'arXiv:2504.12501 · Open Textbook',
@@ -594,16 +594,16 @@ export const GIANT_PROFILES: GiantProfile[] = [
     ],
     nedWiring: [
       {
-        title: '10 Automatic Checkers in Stage 7',
-        spec: 'RLVR v6 · 26,000 tasks · 1,625 steps · 4K context',
+        title: '10 Automatic Checkers in Dr. GRPO RLVR',
+        spec: 'Charter v12 RLVR v6 → Charter v20 RLVR v8 · 10 deterministic verifiers',
         detail:
           'Applies `Tülu 3`’s RLVR architecture directly to MCP/BFCL/browser tool calls, runnable Python and JS unit tests, strict JSON schemas, IF constraints, structured extraction, policy tools, restraint, and boxed maths.',
       },
       {
         title: 'Three-Stage Post-Training Order',
-        spec: 'SFT v8 (+ Polish) → SimPO v7 → Dr. GRPO RLVR v6',
+        spec: 'SFT Bridge v10 → KL-DPO v9 → Dr. GRPO RLVR v8 (Charter v20)',
         detail:
-          'Follows the proven `Tülu 3` / `Dolci` progression so SFT lays down worked examples, SimPO teaches answer preference pairs, and RLVR pushes verifiable accuracy.',
+          'Follows the proven `Tülu 3` / `Dolci` progression so SFT lays down worked examples, reference-anchored KL-DPO teaches preference pairs cleanly, and RLVR pushes verifiable accuracy.',
       },
       {
         title: 'Refusal vs. Benign-Comply Calibration',
@@ -612,10 +612,10 @@ export const GIANT_PROFILES: GiantProfile[] = [
           'Balances adversarial harm refusal against benign defensive compliance so Ned Kelly avoids turning harmless technical or everyday questions away.',
       },
       {
-        title: 'Ostrom Multi-Turn RLVR Scaling',
-        spec: 'Track D · Verifiable Multi-Turn MCP + Code + Maths',
+        title: 'Ostrom Multi-Turn & Watchdog RLVR Scaling',
+        spec: 'Track D · Verifiable Watchdog Audit + Multi-Turn MCP + Code + Maths',
         detail:
-          'At 400M parameters, expands RLVR into deeper multi-step tool chains, adaptive verifier curricula, and `Dolci`-style decontaminated post-training mixes.',
+          'For Ostrom, expands RLVR with deterministic `watchdog_audit` receipt verification, deeper multi-step tool chains, and `Dolci`-style decontaminated post-training mixes (with SimPO permanently retired).',
       },
     ],
     relatedGiantIds: ['olmo3-dolci'],

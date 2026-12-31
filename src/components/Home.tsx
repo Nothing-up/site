@@ -160,16 +160,16 @@ export default function Home() {
             Small open AI models with receipts — and the open-source factory that built them.
           </h1>
           <p className="home-hero-sub">
-            Our first model, <strong>Ned Kelly</strong>, fits in 64.8 MB, cost US$132 in rented GPU time, runs offline inside your browser tab, and went 9–0 in head-to-head tool-use tests against models three times its size from{' '}
+            Our first model, <strong>Ned Kelly</strong>, fits in 64.8 MB, cost US$131.68 in rented GPU time (US$229.84 all-in), runs offline inside your browser tab, and went 9–0 in head-to-head tool-use tests against models up to 3.5× its size from{' '}
             <a className="fleetlb-eval-link" href="/leaderboard/bouts/liquid-ai">Liquid AI</a>,{' '}
             <a className="fleetlb-eval-link" href="/leaderboard/bouts/meta-mobilellm">Meta</a>,{' '}
             <a className="fleetlb-eval-link" href="/leaderboard/bouts/google-gemma">Google</a>, and{' '}
-            <a className="fleetlb-eval-link" href="/leaderboard/bouts/ibm-granite">IBM</a>.{' '}
-            Next up is <a className="fleetlb-eval-link" href="/models/ostrom"><strong>Ostrom</strong></a> — a standalone ~225 MB open model trained to audit frontier AI agents, code diffs, and telemetry for spyware, privacy leaks, and deception — now in public architecture trials. We publish{' '}
+            <a className="fleetlb-eval-link" href="/leaderboard/bouts/ibm-granite">IBM</a>. We publish{' '}
             <a className="fleetlb-eval-link" href="/models/ned-kelly/ledger">every book it read</a>,{' '}
             <a className="fleetlb-eval-link" href="/models/ned-kelly/testing">every test it failed</a>, and the entire{' '}
             <a className="fleetlb-eval-link" href="/licensing">Apache-2.0</a>{' '}
-            <a className="fleetlb-eval-link" href="/factory"><strong>Factory</strong></a> that made it — so you can inspect our work, or train a model of your own for $0 on your machine.
+            <a className="fleetlb-eval-link" href="/factory"><strong>Factory</strong></a> that built it — so you can inspect our work or train your own model for $0. Training live now for release soon after:{' '}
+            <a className="fleetlb-eval-link" href="/models/ostrom"><strong>Ostrom</strong></a>, our next standalone Apache-2.0 model in public Phase B trials.
           </p>
         </div>
         <div className="home-hero-actions">

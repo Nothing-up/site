@@ -5,6 +5,7 @@ import Layout from '../layouts/Layout.astro';
 import PartnerPortal from '../components/islands/PartnerPortal';
 ---
 <Layout carved title="Compute Partner Portal — Nothing Up">
+  <meta slot="head" name="robots" content="noindex, nofollow" />
   <main id="main-content">
     <PartnerPortal client:load />
   </main>

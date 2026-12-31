@@ -316,7 +316,7 @@ export const FOUR_AXES_MATRIX: AxisRegimeRow[] = [
     seededThenAmplified:
       'Structured code/maths reasoning (FineMath-3, CraneMath, CraneCode, Stack-Edu JS/Shell/Python/C, QwQ traces) plus 10% clean multi-domain JSON/MCP schemas in Stage 1B and 4K–8K forensic diff/cache/log bundles in Stage 2.',
     postTrainingNative:
-      'Two-Pass `ostrom_audit_v1` frontier auditing (app/cache diffs, browser fingerprinters, CNAME beacons, Skydive UI drift, malicious scripts, deceptive claims), `When2Alert` restraint (`<=5%` FPR), verbatim receipt grounding (`>=95%`), multi-turn MCP (LiveMCPBench, BFCL-v4), `Micro-SWE`, JSONSchemaBench, and `<=96`-token `<think>`.',
+      'Two-Pass `ostrom_audit_v1` frontier auditing (app/cache diffs, browser fingerprinters, CNAME beacons, hidden UI overlay drift, malicious scripts, deceptive claims), `When2Alert` restraint (`<=5%` FPR), verbatim receipt grounding (`>=95%`), multi-turn MCP (LiveMCPBench, BFCL-v4), `Micro-SWE`, JSONSchemaBench, and `<=96`-token `<think>`.',
     backfireZoneGuard:
       'Verbose 500-token CoT essays blow local latency and destabilise small models; learned style rewards hack length. Guard: `<=96`-token `<think>` cap + pure deterministic verifiers (`watchdog_audit`, JSONSchema, MCP, code/maths sandboxes) in Dr. GRPO.',
   },

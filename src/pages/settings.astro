@@ -5,6 +5,7 @@ import Layout from '../layouts/Layout.astro';
 import UserSettings from '../components/islands/UserSettings';
 ---
 <Layout>
+  <meta slot="head" name="robots" content="noindex, nofollow" />
   <main id="main-content">
     <UserSettings client:load />
   </main>

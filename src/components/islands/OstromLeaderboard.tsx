@@ -47,7 +47,7 @@ function OstromLeaderboardInner() {
           <span className="hlb-kicker">Ostrom · Live Benchmark Field</span>
           <h2 className="hlb-title">Sub-1B Leaderboard</h2>
           <p className="hlb-sub">
-            Scoring the Sub-1B field on long-context recall, code/patch precision, restraint, sycophancy, and oversight invariance — the exact circuits a local frontier-agent watchdog needs (<code>Ostrom-Audit</code> joins in Stage 3).
+            Scoring the Sub-1B field on long-context recall, code/patch precision, restraint, sycophancy, and oversight invariance — the exact circuits a standalone open-weights watchdog model needs (<code>Ostrom-Audit</code> joins in Stage 3).
           </p>
         </div>
 

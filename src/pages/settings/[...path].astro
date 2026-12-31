@@ -9,6 +9,7 @@ export function getStaticPaths() {
 }
 ---
 <Layout>
+  <meta slot="head" name="robots" content="noindex, nofollow" />
   <main id="main-content">
     <UserSettings client:load />
   </main>

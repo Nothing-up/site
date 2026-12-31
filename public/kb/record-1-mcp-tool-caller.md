@@ -14,6 +14,11 @@ The world's smallest model that passes the MCP tool-calling standard: It picks t
 
 Small models that call tools already exist, from 26 million parameters up. Calling one tool is not the same as working an MCP server, which offers many tools at once and expects exact arguments, several turns and some restraint. This record is for the smallest model that does all of it.
 
+## Current standing
+
+- **4-gate full-set Record Book standard:** Open (nobody holds all four full-set gates yet).
+- **Shipped Ned Kelly bout record:** Audited 9–0 head-to-head Queensberry MCP record across sub-400M rivals (#1 LiveMCPBench 36.8%, #1 JSONSchemaBench 66.7%, 48.3% When2Call), with all receipts and losses published at https://nothingup.org/models/ned-kelly/leaderboard.
+
 ## The field
 
 - The MCP tool-calling standard

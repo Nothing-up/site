@@ -1,5 +1,7 @@
 ---
 // Shared Models view rendered at top-level /models.
+import LaunchCaptureBar from './LaunchCaptureBar';
+
 const models = [
   {
     name: 'Ned Kelly',
@@ -7,7 +9,7 @@ const models = [
     image: '/field-notes/ned-kelly-100m/01-hero-pocket-operator.webp',
     status: 'Shipped · 64.8 MB in your browser · Apache-2.0',
     blurb:
-      'A pocket tool-caller trained for US$132 on a single rented GPU. Too small to bluff at trivia, sharp enough to pick the right tool, format clean data, and stay silent when no tool fits. Undefeated 9–0 against larger sub-400M rivals.',
+      'A pocket tool-caller trained for US$131.68 on a single rented GPU (US$229.84 all-in). Too small to bluff at trivia, sharp enough to pick the right tool, format clean data, and stay silent when no tool fits. Undefeated 9–0 against larger sub-400M rivals.',
     callout: 'Shipped release (v20) · Runs offline in a browser tab · 123 licence-checked sources published.',
     links: [
       { label: 'Try in Browser', href: '/try', primary: true },
@@ -20,12 +22,12 @@ const models = [
   },
   {
     name: 'Ostrom',
-    href: '/models/ostrom?tab=bakeoffs',
+    href: '/models/ostrom',
     image: '/art/ostrom-hero.webp',
-    status: 'Phase B Trials Live · Open Watchdog Model',
+    status: 'Training Live (Phase B) · Next Release · Apache-2.0',
     blurb:
-      'Named for Nobel laureate Elinor Ostrom, author of Governing the Commons (1990), Ostrom is a single ~384M (~225 MB INT4) Apache-2.0 model trained to audit frontier AI agents, code diffs, caches, MCP schemas, and logs for spyware, privacy leaks, prompt injection, and deceptive claims. Use the weights standalone — we may or may not build a local bundle, and anyone can build their own on top of it.',
-    callout: 'Phase B Finalists: Logos vs. Synthesis — single-model < US$500 run decided publicly on capability, honesty, and stability.',
+      'Named for Nobel laureate Elinor Ostrom, author of Governing the Commons (1990), Ostrom is our next standalone ~384M (~225 MB INT4) Apache-2.0 model — trained to audit frontier AI agents, code diffs, caches, MCP schemas, and logs for spyware, privacy leaks, prompt injection, and deceptive claims. Ships as standalone open weights runnable anywhere (Python, MLX, CUDA, or WebGPU) so any team can wire it directly into their own harness.',
+    callout: 'Training publicly now: Phase B finalists Logos vs. Synthesis (< US$500 run) — releasing soon after Ned Kelly.',
     links: [
       { label: 'Model Overview', href: '/models/ostrom', primary: true },
       { label: 'Bake-Offs', href: '/models/ostrom?tab=bakeoffs' },
@@ -42,7 +44,7 @@ const models = [
     <span class="fm-kicker">Nothing Up · Open Models & Open Factory</span>
     <h1>Models</h1>
     <p class="fm-lede">
-      Two small models built in the open — every source listed, every trial published, and every failure left in plain sight. You can run them today, or open the Apache-2.0 <a class="fm-inline-link" href="/factory">Factory</a> to build your own.
+      Small open models built in the open — every source listed, every trial published, and every failure left in plain sight. Run Ned Kelly in your browser today, follow Ostrom live as it trains for release soon after, or open the Apache-2.0 <a class="fm-inline-link" href="/factory">Factory</a> to build your own.
     </p>
   </header>
   <div class="fm-grid">
@@ -71,6 +73,9 @@ const models = [
     <a href="/leaderboard/evals">How We Test (21 Suites) →</a>
     <a href="/giants">Shoulders of Giants (14) →</a>
   </footer>
+  <div style="margin-top: 24px;">
+    <LaunchCaptureBar client:idle compact source="models" />
+  </div>
 </main>
 
 <style>

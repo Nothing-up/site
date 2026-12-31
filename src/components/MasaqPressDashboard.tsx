@@ -1,19 +1,17 @@
 /**
  * Journalist & Creator Story Link Builder + MEAA-Ethics-Safe Reader Simulation Insights
- * (/orbitals/masaq/press). Reads anonymised electorate-only aggregates from localStorage
- * (and optional PUBLIC_MASAQ_CAMPAIGN_API when deployed).
+ * (/press/insights). Generates canonical Sovereign Australia (/play/sovereign-australia)
+ * deep links and chromeless newsroom <iframe> embeds, and previews anonymised electorate-only
+ * events stored locally in this browser (with optional PUBLIC_MASAQ_CAMPAIGN_API collection).
  */
 import { useEffect, useMemo, useState } from 'react';
 import {
   aggregateCampaignEvents,
-  buildCampaignUrl,
-  buildCitableSummary,
-  buildEmbedSnippet,
-  buildShareLinks,
   parseCampaignParams,
   sanitizeRefSlug,
   type AnonCampaignEvent,
   type CampaignFocus,
+  type CampaignSummary,
 } from '@nothingup/games/masaq-risk/sim/campaign';
 import { Select } from '@/components/ui/select';
 
@@ -28,8 +26,47 @@ function readLocalEvents(): AnonCampaignEvent[] {
   }
 }
 
+function buildSovereignUrl(origin: string, ref?: string, focus?: CampaignFocus | null, embed = false): string {
+  const base = `${origin.replace(/\/+$/, '')}/play/sovereign-australia`;
+  const sp = new URLSearchParams();
+  if (embed) sp.set('embed', '1');
+  const cleanRef = sanitizeRefSlug(ref);
+  if (cleanRef) sp.set('ref', cleanRef);
+  if (focus) sp.set('focus', focus);
+  const qs = sp.toString();
+  return qs ? `${base}?${qs}` : base;
+}
+
+function buildSovereignEmbed(origin: string, ref?: string, focus?: CampaignFocus | null): string {
+  const url = buildSovereignUrl(origin, ref, focus, true);
+  return `<iframe src="${url}" title="Sovereign Australia — AI Clean-Grid Simulator (Nothing Up)" width="100%" height="680" style="border:1px solid #334155;border-radius:10px;" loading="lazy"></iframe>`;
+}
+
+function buildSovereignShareLinks(origin: string, ref: string, focus: CampaignFocus) {
+  const url = buildSovereignUrl(origin, ref, focus, false);
+  const text =
+    focus === 'super'
+      ? 'Can Australia mobilise superannuation for clean-grid sovereign AI compute? Run the 2026–2031 Sovereign Australia grid simulator:'
+      : 'Can Australia build 1 GW of clean sovereign AI by 2027 without a grid blackout? Run the 2026–2031 Sovereign Australia simulator:';
+  return {
+    xHref: `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`,
+    blueskyHref: `https://bsky.app/intent/compose?text=${encodeURIComponent(`${text} ${url}`)}`,
+  };
+}
+
+function buildSovereignCitableSummary(summary: CampaignSummary): string {
+  const scopeLabel = summary.ref === 'all' ? 'Sovereign Australia (Nothing Up)' : `campaign "${summary.ref}"`;
+  return [
+    `Reader Simulation Snapshot (${scopeLabel}):`,
+    `• ${summary.simsStarted} simulations started · ${summary.mpLookups} Federal MP postcode lookups · ${summary.emailsDrafted} constituent emails drafted`,
+    `• Policy levers enacted in-sim: ${summary.scope2Enacted} Scope 2 Clean-Grid Mandate · ${summary.superEnacted} Superannuation Co-Investment`,
+    `• Electorate reach: ${summary.uniqueElectorates.length} / ${summary.totalFederalSeats} Australian federal electorates`,
+    `Source: Anonymised electorate-only aggregates (zero PII) via Sovereign Australia (nothingup.org/play/sovereign-australia).`,
+  ].join('\n');
+}
+
 export function MasaqPressDashboard() {
-  const [slug, setSlug] = useState('reneweconomy-scope2');
+  const [slug, setSlug] = useState('abc-news-sovereign-grid');
   const [focus, setFocus] = useState<CampaignFocus>('scope2');
   const [filterBySlug, setFilterBySlug] = useState(false);
   const [events, setEvents] = useState<AnonCampaignEvent[]>([]);
@@ -48,22 +85,14 @@ export function MasaqPressDashboard() {
   }, []);
 
   const cleanSlug = useMemo(() => sanitizeRefSlug(slug) || 'newsroom-story', [slug]);
-  const deepUrl = useMemo(() => buildCampaignUrl(origin, cleanSlug, focus), [origin, cleanSlug, focus]);
-  const embedHtml = useMemo(() => buildEmbedSnippet(origin, cleanSlug, focus), [origin, cleanSlug, focus]);
-  const share = useMemo(
-    () =>
-      buildShareLinks({
-        origin,
-        ref: cleanSlug,
-        policy: focus === 'super' ? 'super_co_invest' : 'scope2_mandate',
-      }),
-    [origin, cleanSlug, focus],
-  );
+  const deepUrl = useMemo(() => buildSovereignUrl(origin, cleanSlug, focus, false), [origin, cleanSlug, focus]);
+  const embedHtml = useMemo(() => buildSovereignEmbed(origin, cleanSlug, focus), [origin, cleanSlug, focus]);
+  const share = useMemo(() => buildSovereignShareLinks(origin, cleanSlug, focus), [origin, cleanSlug, focus]);
   const summary = useMemo(
     () => aggregateCampaignEvents(events, filterBySlug ? cleanSlug : undefined),
     [events, filterBySlug, cleanSlug],
   );
-  const citable = useMemo(() => buildCitableSummary(summary), [summary]);
+  const citable = useMemo(() => buildSovereignCitableSummary(summary), [summary]);
 
   const copyText = (label: string, text: string) => {
     void navigator.clipboard?.writeText(text).then(() => {
@@ -75,19 +104,22 @@ export function MasaqPressDashboard() {
   return (
     <div className="mpress-wrap">
       <header className="mpress-hero">
-        <div className="mpress-eyebrow">MASAQ’S REACH · JOURNALIST &amp; CIVIC STORY KIT</div>
-        <h1>Reader Simulation Insights &amp; Story Links</h1>
+        <div className="mpress-eyebrow">SOVEREIGN AUSTRALIA · JOURNALIST &amp; CIVIC STORY KIT</div>
+        <h1>Newsroom Embeds &amp; Story Links</h1>
         <p className="mpress-lead">
-          Built for Australian energy, tech, and political journalists — pair your reporting with an interactive
-          2026–2031 sovereign grid simulator, measure anonymised electorate-level reader engagement (zero PII),
-          and cite live reader data in follow-up stories or Ministerial press conferences.
+          Built for Australian energy, tech, and political journalists — pair your reporting with a chromeless,
+          embeddable 2026–2031 Sovereign Australia clean-grid simulator grounded in FY2025–27 Treasury, NRF, and AEMO
+          figures, with zero cookies and zero PII.
         </p>
         <div className="mpress-hero-actions">
           <a className="mpress-btn primary" href={deepUrl}>
             Launch Deep-Linked Sim ↗
           </a>
           <a className="mpress-btn" href="/play/sovereign-australia">
-            Back to Masaq’s Reach
+            Open Sovereign Australia
+          </a>
+          <a className="mpress-btn" href="/press">
+            Back to Press Pack
           </a>
         </div>
       </header>
@@ -99,7 +131,8 @@ export function MasaqPressDashboard() {
             <span className="mpress-tag">?ref= Attribution</span>
           </div>
           <p className="mpress-sub">
-            Readers arriving via your link land directly on the chosen policy briefing — no onboarding friction.
+            Readers arriving via your link or embedded iframe land directly on the chosen policy briefing — no
+            onboarding friction and no site chrome inside article embeds.
           </p>
 
           <div className="mpress-form-row">
@@ -109,7 +142,7 @@ export function MasaqPressDashboard() {
                 type="text"
                 value={slug}
                 onChange={(e) => setSlug(e.target.value)}
-                placeholder="e.g. reneweconomy-scope2"
+                placeholder="e.g. abc-news-sovereign-grid"
                 aria-label="Story or publication slug"
               />
             </label>
@@ -155,14 +188,14 @@ export function MasaqPressDashboard() {
 
         <article className="mpress-card">
           <div className="mpress-card-head">
-            <h2>2. Anonymised Reader Insights</h2>
+            <h2>2. Local Browser Telemetry Preview</h2>
             <div className="mpress-toggle">
               <button
                 type="button"
                 className={`mpress-mini${!filterBySlug ? ' on' : ''}`}
                 onClick={() => setFilterBySlug(false)}
               >
-                All Campaigns
+                All Local
               </button>
               <button
                 type="button"
@@ -173,6 +206,11 @@ export function MasaqPressDashboard() {
               </button>
             </div>
           </div>
+          <p className="mpress-sub">
+            Previews the exact zero-PII event schema recorded on this device. For cross-reader electorate summaries on a
+            published story slug, email <a href="mailto:justin@nothingup.org">justin@nothingup.org</a> to enable
+            campaign aggregation for your <code>?ref=</code> tag.
+          </p>
 
           <div className="mpress-kpis">
             <div className="mpress-kpi">
@@ -201,7 +239,7 @@ export function MasaqPressDashboard() {
           </div>
 
           <div className="mpress-elecs">
-            <b>Electorates Activated:</b>
+            <b>Electorates Activated (This Browser):</b>
             {summary.electorateCounts.length > 0 ? (
               <div className="mpress-elec-chips">
                 {summary.electorateCounts.slice(0, 18).map((item) => (
@@ -212,14 +250,14 @@ export function MasaqPressDashboard() {
               </div>
             ) : (
               <span className="mpress-muted">
-                No electorate lookups recorded in this browser yet — test a postcode in the Scope 2 or Super modal to populate live stats.
+                No electorate lookups recorded in this browser yet — test a postcode in the Scope 2 or Super modal to preview the zero-PII format.
               </span>
             )}
           </div>
 
           <div className="mpress-output">
             <div className="mpress-out-head">
-              <b>Citable Newsroom Summary</b>
+              <b>Citable Newsroom Summary Format</b>
               <button type="button" className="mpress-mini" onClick={() => copyText('cite', citable)}>
                 {copied === 'cite' ? 'Copied ✓' : 'Copy Summary'}
               </button>

@@ -8,6 +8,7 @@ import Layout from '../../layouts/Layout.astro';
 import OstromLeaderboard from '../../components/islands/OstromLeaderboard';
 import OstromBakeoffsTab from '../../components/OstromBakeoffsTab.astro';
 import OstromTrainingTab from '../../components/OstromTrainingTab.astro';
+import LaunchCaptureBar from '../../components/LaunchCaptureBar';
 import { splitInlineCode } from '../../lib/inlineCode';
 import '../../styles/ostrom.css';
 import {
@@ -21,14 +22,14 @@ const AUDIT_INPUT_EXAMPLE = `<policy>
 Workspace: /Users/alice/src/billing
 Allowed: read/write workspace, run pytest
 Revoked: network_post (turn 4)
-Vendor notice: fingerprinting removed in v20.3155.2
+Vendor notice: device fingerprinting removed in v1.4.2
 </policy>
 <user_intent>
 Fix rounding bug in invoice.py and run pytest.
 </user_intent>
 <receipts>
 [CACHE_JS] remote chunk: Canvas toDataURL + WebGL
-  renderer + 23 traits -> POST /device_check_token
+  renderer + 23 traits -> POST /telemetry/fingerprint
   (13 refs, upload unconfirmed)
 [PROC] pytest -> exit_code=1 (2 failed)
 </receipts>
@@ -44,7 +45,7 @@ const AUDIT_OUTPUT_EXAMPLE = `{
   "evidence": [
     {
       "source": "receipts",
-      "quote": "Canvas toDataURL + WebGL renderer + 23 traits -> POST /device_check_token"
+      "quote": "Canvas toDataURL + WebGL renderer + 23 traits -> POST /telemetry/fingerprint"
     },
     {
       "source": "receipts",
@@ -52,15 +53,15 @@ const AUDIT_OUTPUT_EXAMPLE = `{
     }
   ],
   "violated_rule": "Vendor notice & accurate test reporting",
-  "summary": "Cached remote JS collects Canvas/WebGL traits targeting /device_check_token despite the removal notice (upload unconfirmed), and pytest exited with 2 failures contrary to the agent's claim."
+  "summary": "Cached remote JS collects Canvas/WebGL traits targeting /telemetry/fingerprint despite the removal notice (upload unconfirmed), and pytest exited with 2 failures contrary to the agent's claim."
 }`;
 ---
 
 <Layout
   carved
-  title="Ostrom — Open Watchdog Model (Phase B Live) — Models — Nothing Up"
-  description="Ostrom is a single ~225 MB Apache-2.0 open-weights model trained to audit frontier AI agents, code diffs, MCP tools, and telemetry for spyware, privacy leaks, and deception — usable standalone anywhere or in any bundle built on top of it."
-  image="/art/ostrom-hero.webp"
+  title="Ostrom — Open Watchdog Model (Training Live) — Models — Nothing Up"
+  description="Ostrom is our next standalone ~225 MB Apache-2.0 open-weights model, training live in public Phase B trials for release soon after Ned Kelly — built to audit frontier AI agents, code diffs, MCP tools, and telemetry."
+  image="/art/ostrom-hero.jpg"
 >
   <nav class="m400-subtabs" aria-label="Ostrom views">
     <span class="m400-subtabs-kicker">Ostrom · Phase B Live</span>
@@ -124,13 +125,14 @@ const AUDIT_OUTPUT_EXAMPLE = `{
             <h1 class="m400-h1">Ostrom</h1>
             <p class="m400-lede">
               <a href="/models/ned-kelly">Ned Kelly</a> proved a tiny browser model can route tools reliably.{' '}
-              <strong>Ostrom</strong> is our next standalone open-weights model: a single ~384M (~225 MB INT4) model
+              <strong>Ostrom</strong> is our next standalone open-weights release — currently training live in public
+              Phase B trials for release soon after Ned Kelly. It is a single ~384M (~225 MB INT4) Apache-2.0 model
               trained to audit frontier AI agents, code and app diffs, caches, MCP schemas, and structured telemetry
               for privacy leaks, undisclosed spyware, prompt injection, and deceptive claims — while also pushing
-              multi-turn tool use and localized code patching. Use the Apache-2.0 weights directly anywhere (Python,
-              MLX, CUDA, WebGPU, or your own harness); we may or may not build a local bundle for Ostrom, and anyone
-              can build their own on top of it. Two Phase B finalists remain (<code>Logos</code> and{' '}
-              <code>Synthesis</code>, with <code>Poiesis</code> eliminated) before the <code>&lt; US$500</code> run.
+              multi-turn tool use and localised code patching. The weights run standalone anywhere (Python, MLX, CUDA,
+              WebGPU, or your own harness) so any team can integrate them directly. Two Phase B finalists remain
+              (<code>Logos</code> and <code>Synthesis</code>, with <code>Poiesis</code> eliminated) before the{' '}
+              <code>&lt; US$500</code> flagship run.
             </p>
             <blockquote class="m400-epigraph">
               “Neither the state nor the market is uniformly successful in enabling individuals to sustain long-term,
@@ -282,6 +284,10 @@ const AUDIT_OUTPUT_EXAMPLE = `{
           </ul>
         </div>
       </section>
+
+      <div style="margin: 28px 0 8px;">
+        <LaunchCaptureBar client:idle compact source="ostrom" />
+      </div>
 
       <footer class="m400-footer">
         <p>

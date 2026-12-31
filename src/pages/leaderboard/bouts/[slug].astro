@@ -17,12 +17,13 @@ const metaDescription = chronicle.dek
   .replace(/\*\*([^*]+)\*\*/g, '$1')
   .replace(/\*([^*\s][^*]*)\*/g, '$1')
   .replace(/`([^`]+)`/g, '$1');
+const ogImage = bout.heroImage.endsWith('.webp') ? bout.heroImage.replace(/\.webp$/, '.jpg') : bout.heroImage;
 ---
 <Layout
   carved
   title={`${chronicle.headline} — Harbour Bouts | Nothing Up`}
   description={metaDescription}
-  image={bout.heroImage}
+  image={ogImage}
   ogType="article"
 >
   <main id="main-content">

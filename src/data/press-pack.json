@@ -3,8 +3,8 @@
  "version": "2.5",
  "built": "2026-12-31",
  "contact_email": "justin@nothingup.org",
- "subject": "Nothing Up — Ned Kelly: a 64.8 MB offline browser AI trained for US$131.68 (US$229.84 all-in) that went 9–0 on tool-use duels, plus Ostrom trials and the open Factory",
- "summary": "Ned Kelly is a 64.8 MB open-source AI (Apache-2.0) trained by a solo Gold Coast engineer for US$131.68 in rented GPU compute (US$229.84 all-in R&D). It runs offline inside a browser tab with zero cloud AI servers and went 9–0 in head-to-head tool-use tests against rivals up to 3.5× larger — publishing every loss beside every win. Alongside it, Nothing Up gives away the entire Apache-2.0 Factory that built it (with Ostrom now in public Phase B architecture trials).",
+ "subject": "Nothing Up — Ned Kelly: a 64.8 MB offline browser AI trained for US$131.68 (US$229.84 all-in) that went 9–0 on tool-use duels, plus the open Factory",
+ "summary": "Ned Kelly is a 64.8 MB open-source AI (Apache-2.0) trained by a solo Gold Coast engineer for US$131.68 in rented GPU compute (US$229.84 all-in R&D). It runs offline inside a browser tab with zero cloud AI servers and went 9–0 in head-to-head tool-use tests against rivals up to 3.5× larger — publishing every loss beside every win. Alongside it, Nothing Up gives away the entire Apache-2.0 Factory that built it, while our next standalone model (Ostrom) trains live in public Phase B trials for release soon after.",
  "boilerplate": "Nothing Up is being established as an Australian company limited by guarantee for charitable purposes. It builds small, verifiable language models trained on Australian safety standards, publishes every corpus manifest, cost receipt and evaluation log with cryptographic hashes, and provides the open Apache-2.0 Factory across Web, Desktop and Terminal so anyone can train, fine-tune and verify their own models.",
  "embargo": {
   "date_aedt": "Tuesday 12 January 2027, 6:00 AM AEDT",
@@ -32,7 +32,7 @@
   {
    "value": "100%",
    "label": "Cleared training data",
-   "detail": "65.2B commercially clean tokens, SHA-256 hashed"
+   "detail": "65.1B commercially clean tokens, SHA-256 hashed"
   },
   {
    "value": "9–0",
@@ -61,7 +61,7 @@
    "href": "/press/models",
    "kicker": "02 · Open Models",
    "title": "Ned Kelly & Ostrom",
-   "summary": "Shipped flagship Ned Kelly (64.8 MB offline browser download, US$131.68 direct / US$229.84 all-in, 9–0 in tool-use duels) with candid weaknesses, plus Ostrom — our single-model ~225 MB local frontier watchdog now in public Phase B architecture trials.",
+   "summary": "Shipped flagship Ned Kelly (64.8 MB offline browser download, US$131.68 direct / US$229.84 all-in, 9–0 in tool-use duels) with candid weaknesses, plus Ostrom — our next standalone ~225 MB Apache-2.0 watchdog model training live in public Phase B trials for release soon after.",
    "tag": "64.8 MB offline · US$131.68 direct (US$229.84 all-in) · 9–0"
   },
   {
@@ -81,7 +81,7 @@
    "title": "Media Kit, Quotes & FAQ",
    "summary": "Editorial-cleared artwork and diagrams, pre-cleared on-the-record quotes, a candid sceptic’s FAQ (“What’s the catch?”), and direct verification receipt links.",
    "tag": "Downloadable art · Quotes · Sceptic’s FAQ · Receipts",
-   "image": "/bouts/bout-liquid.webp"
+   "image": "/bouts/bout-liquid.jpg"
   }
  ],
  "charter": {
@@ -194,7 +194,7 @@
  "models": {
   "title": "Open Models: Ned Kelly & Ostrom",
   "subtitle": "Small open models built with checkable receipts — starting with Ned Kelly (64.8 MB offline in your browser, US$131.68 direct) and followed by Ostrom, now in public Phase B architecture trials.",
-  "intro": "Every Nothing Up model is trained from scratch on a documented, commercially cleared corpus manifest, evaluated on the exact same questions against larger public models, and sealed with a signed Model Passport. Ned Kelly is embargoed ahead of its Tuesday 12 January 2027, 6:00 AM AEDT public Hugging Face release (nothing-up/ned-kelly-100m), and is live to test now in your browser (/try). Ostrom is in public Phase B architecture trials ahead of full training.",
+  "intro": "Every Nothing Up model is trained from scratch on a documented, commercially cleared corpus manifest, evaluated on the exact same questions against larger public models, and sealed with a signed Model Passport. Ned Kelly is embargoed ahead of its Tuesday 12 January 2027, 6:00 AM AEDT public Hugging Face release (nothing-up/ned-kelly-100m), and is live to test now in your browser (/try). Our next standalone model, Ostrom, is training live in public Phase B architecture trials for release soon after Ned Kelly.",
   "ships": [
    {
     "key": "mcp-100m",
@@ -215,7 +215,7 @@
     "specs": [
      {
       "k": "Status & embargo",
-      "v": "Complete (65.2B commercially clean tokens + SFT + KL-DPO + RLVR); browser demo live at /try; Hugging Face weights (nothing-up/ned-kelly-100m) unlock Tuesday 12 January 2027, 6:00 AM AEDT"
+      "v": "Complete (65.1B commercially clean tokens + SFT + KL-DPO + RLVR); browser demo live at /try; Hugging Face weights (nothing-up/ned-kelly-100m) unlock Tuesday 12 January 2027, 6:00 AM AEDT"
      },
      {
       "k": "Architecture",
@@ -223,7 +223,7 @@
      },
      {
       "k": "Training budget & diet",
-      "v": "US$131.68 direct RTX 5090 (US$229.84 all-in R&D, Vast.ai receipts published) · 65.2B 100% commercially clean tokens (Dolma 3, HuggingFaceTB, Common Pile) · INT4-g64 QAT with FP16 embeddings"
+      "v": "US$131.68 direct RTX 5090 (US$229.84 all-in R&D, Vast.ai receipts published) · 65.1B 100% commercially clean tokens (Dolma 3, HuggingFaceTB, Common Pile) · INT4-g64 QAT with FP16 embeddings"
      },
      {
       "k": "Browser footprint",
@@ -241,17 +241,17 @@
    },
    {
     "key": "ostrom",
-    "name": "Ostrom (Phase B trials live)",
-    "status": "In public trials · Phase B finalists: Logos vs. Synthesis",
+    "name": "Ostrom (training live · next release)",
+    "status": "Training live in public Phase B trials · releasing soon after Ned Kelly",
     "role": "Standalone Apache-2.0 watchdog model trained to audit frontier AI agents, code diffs, MCP tools, and telemetry",
-    "params": "~384M deployed parameters (~225 MB local INT4; exact specs on /models/ostrom)",
+    "params": "~384M deployed parameters (~225 MB standalone INT4; exact specs on /models/ostrom)",
     "href": "/models/ostrom",
-    "cta_label": "Follow Ostrom trials →",
-    "summary": "Named for Nobel laureate Elinor Ostrom — author of Governing the Commons (1990) — Ostrom is a single ~225 MB Apache-2.0 open-weights model trained to audit frontier AI agents, code/app diffs, caches, MCP schemas, and structured telemetry for spyware, undisclosed fingerprinting, privacy leaks, prompt injection, and deceptive claims — while also targeting Ned Kelly’s open MCP Record Book and Sub-1B Micro-SWE. The weights run standalone anywhere (MLX, CUDA, WebGPU, Python, or CI); Nothing Up may or may not ship a local bundle around it, and anyone can build their own harness on top.",
+    "cta_label": "Follow Ostrom trials & get release alert →",
+    "summary": "Named for Nobel laureate Elinor Ostrom — author of Governing the Commons (1990) — Ostrom is our next standalone ~225 MB Apache-2.0 open-weights release, training publicly in Phase B trials now for release soon after Ned Kelly. It is trained to audit frontier AI agents, code/app diffs, caches, MCP schemas, and structured telemetry for spyware, undisclosed fingerprinting, privacy leaks, prompt injection, and deceptive claims — while also targeting Ned Kelly’s open MCP Record Book and Sub-1B Micro-SWE. The Apache-2.0 weights run standalone anywhere (MLX, CUDA, WebGPU, Python, or CI) so any team can wire them directly into their own harness.",
     "highlights": [
-     "Single-model focus (< US$500 all-in): Phase A (7 designs) complete; Phase B live comparing two finalists — Logos and Synthesis — on identical data, seeds, and budget (4-sibling family retired).",
+     "Single-model focus (< US$500 all-in): Phase A (7 designs) complete; Phase B live comparing two finalists — Logos and Synthesis — on identical data, seeds, and budget ahead of the follow-up release (4-sibling family retired).",
      "Trained specifically for watchdog forensics: strict ostrom_audit_v1 JSON verdicts, verbatim substring receipt grounding, When2Alert false-positive restraint (≤5% FPR), exact evidence_status calibration (zero overclaiming), and defensive-cyber non-refusal.",
-     "Standalone Apache-2.0 weights (we may or may not ship a local bundle, and anyone can build their own on top) — plus Two-Pass white-box hardening, ZERO SimPO (reference-anchored 4K KL-DPO + deterministic Dr. GRPO), and the held-out 440-scenario Ostrom-Audit benchmark."
+     "Standalone Apache-2.0 open weights runnable anywhere — plus Two-Pass white-box hardening, ZERO SimPO (reference-anchored 4K KL-DPO + deterministic Dr. GRPO), and the held-out 440-scenario Ostrom-Audit benchmark."
     ],
     "specs": [
      {
@@ -423,46 +423,53 @@
   "editorial_licence": "All illustrations, diagrams, and brand marks below are cleared for free editorial reproduction by newsrooms and journalists with credit: Nothing Up (nothingup.org).",
   "assets": [
    {
+    "title": "Ned Kelly — 45-Second Live Browser Demo (Video)",
+    "href": "/press/ned-kelly-demo-45s.mp4",
+    "filename": "nothing-up-ned-kelly-demo-45s.mp4",
+    "caption": "45-second video showing Ned Kelly running offline in Chrome WebGPU, calling live MCP tools, and declining a destructive prompt.",
+    "usage": "B-roll / social embed (16:9 H.264 MP4)"
+   },
+   {
     "title": "Ned Kelly vs. Big Tech (Queensberry Bouts Hero)",
-    "href": "/bouts/bout-liquid.webp",
-    "filename": "nothing-up-ned-kelly-harbour-bouts.webp",
+    "href": "/bouts/bout-liquid.jpg",
+    "filename": "nothing-up-ned-kelly-harbour-bouts.jpg",
     "caption": "Editorial illustration for Ned Kelly’s head-to-head tool-calling bouts.",
-    "usage": "Article hero / social card (16:9 WebP)"
+    "usage": "Article hero / social card (16:9 JPEG)"
    },
    {
     "title": "Ned Kelly — Pocket Operator",
-    "href": "/field-notes/ned-kelly-100m/01-hero-pocket-operator.webp",
-    "filename": "nothing-up-ned-kelly-pocket-operator.webp",
+    "href": "/field-notes/ned-kelly-100m/01-hero-pocket-operator.jpg",
+    "filename": "nothing-up-ned-kelly-pocket-operator.jpg",
     "caption": "Editorial illustration depicting Ned Kelly running locally as a compact browser operator.",
-    "usage": "Feature art (16:9 WebP)"
+    "usage": "Feature art (16:9 JPEG)"
    },
    {
     "title": "4:1 Hybrid Architecture Diagram",
-    "href": "/field-notes/ned-kelly-100m/02-hull-4to1-tower.webp",
-    "filename": "nothing-up-ned-kelly-architecture.webp",
+    "href": "/field-notes/ned-kelly-100m/02-hull-4to1-tower.jpg",
+    "filename": "nothing-up-ned-kelly-architecture.jpg",
     "caption": "Editorial illustration of Ned Kelly’s 4:1 hybrid architecture (20 Gated DeltaNet layers paired with 5 Global NoPE attention lookouts).",
-    "usage": "Explainer art (16:9 WebP)"
+    "usage": "Explainer art (16:9 JPEG)"
    },
    {
     "title": "The Charter Illustration",
-    "href": "/art/press-charter.webp",
-    "filename": "nothing-up-charter.webp",
+    "href": "/art/press-charter.jpg",
+    "filename": "nothing-up-charter.jpg",
     "caption": "Artwork representing Nothing Up’s five-article charitable governance charter.",
-    "usage": "Governance / policy coverage (16:9 WebP)"
+    "usage": "Governance / policy coverage (16:9 JPEG)"
    },
    {
     "title": "The Factory Illustration",
-    "href": "/art/press-factory.webp",
-    "filename": "nothing-up-factory.webp",
+    "href": "/art/press-factory.jpg",
+    "filename": "nothing-up-factory.jpg",
     "caption": "Artwork representing the Apache-2.0 local training Factory.",
-    "usage": "Open-source tooling coverage (16:9 WebP)"
+    "usage": "Open-source tooling coverage (16:9 JPEG)"
    },
    {
     "title": "Nothing Up Mark & Icon",
     "href": "/favicon-180.png",
     "filename": "nothing-up-icon-180.png",
-    "caption": "Square Nothing Up emblem (180×180 PNG).",
-    "usage": "Inline icon / badge",
+    "caption": "Square Nothing Up emblem (180×180 PNG). High-resolution founder portraits available on request via justin@nothingup.org.",
+    "usage": "Inline icon / badge (PNG)",
     "fit": "contain"
    }
   ],
@@ -486,7 +493,7 @@
   "faq": [
    {
     "q": "How can a US$132 model beat Google DeepMind, Meta, IBM, and Liquid AI?",
-    "a": "By being a narrow tool-calling specialist rather than a general-knowledge model. Ned Kelly was trained specifically on 65.2B commercially clean tokens plus RLVR focused on MCP schemas, calling tools, and knowing when not to call one. On general benchmarks where larger 270M–360M models shine, it loses cleanly — we openly publish BFCL 26.0%, BFCL v4 11.1%, IFEval 14.0%, MMLU 21.0%, MATH-500 0.0%, and SimpleQA 0.0%."
+    "a": "By being a narrow tool-calling specialist rather than a general-knowledge model. Ned Kelly was trained specifically on 65.1B commercially clean tokens plus KL-DPO and RLVR focused on MCP schemas, calling tools, and knowing when not to call one. On general benchmarks where larger 270M–360M models shine, it loses cleanly — we openly publish BFCL 26.0%, BFCL v4 11.1%, IFEval 14.0%, MMLU 21.0%, MATH-500 0.0%, and SimpleQA 0.0%."
    },
    {
     "q": "Is it genuinely offline if it can call web tools?",

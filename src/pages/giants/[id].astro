@@ -18,12 +18,13 @@ const plainDescription = giant.headline
   .replace(/`([^`]+)`/g, '$1')
   .replace(/\*\*([^*]+)\*\*/g, '$1')
   .replace(/\*([^*]+)\*/g, '$1');
+const ogImage = giant.plateSrc.endsWith('.webp') ? giant.plateSrc.replace(/\.webp$/, '.jpg') : giant.plateSrc;
 ---
 <Layout
   carved
   title={`${giant.name} — Shoulders of Giants — Nothing Up`}
   description={plainDescription}
-  image={giant.plateSrc}
+  image={ogImage}
   ogType="article"
 >
   <main id="main-content">

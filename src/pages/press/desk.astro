@@ -1,10 +1,20 @@
 ---
-// The Press Desk (/press/desk): internal media outlet directory (unlisted / noindex).
+// Internal Press Desk route (/press/desk): omitted from public builds so internal media outreach
+// rankings are never bundled or exposed publicly. Redirects cleanly to the public Press Pack (/press).
 import Layout from '../../layouts/Layout.astro';
-import PressDesk from '../../components/islands/PressDesk';
 ---
 
-<Layout carved title="Internal Press Desk — Nothing Up">
+<Layout carved title="The Press Pack — Nothing Up">
   <meta slot="head" name="robots" content="noindex, nofollow" />
-  <main id="main-content"><PressDesk client:load /></main>
+  <meta slot="head" http-equiv="refresh" content="0;url=/press" />
+  <main id="main-content" style="max-width:640px;margin:64px auto;padding:24px 20px;color:#e8dcc4;">
+    <h1 style="margin:0 0 12px;">The Press Pack</h1>
+    <p style="line-height:1.6;">
+      Journalist dossiers, embargo details, quotes, and verification receipts live at{' '}
+      <a href="/press" style="color:#f0cf82;">/press</a>.
+    </p>
+  </main>
+  <script is:inline>
+    window.location.replace('/press');
+  </script>
 </Layout>

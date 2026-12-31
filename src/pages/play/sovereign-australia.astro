@@ -1,21 +1,21 @@
 ---
-// Sovereign Australia (/play/sovereign-australia): full-viewport Civ VII-inspired strategy theatre.
+// Sovereign Australia (/play/sovereign-australia): full-viewport interactive clean-grid & AI sovereignty simulator.
+// Supports `?embed=1` for chromeless newsroom article iframes.
 import Layout from '../../layouts/Layout.astro';
 import { MasaqRiskPage } from '../../components/MasaqRiskFrame';
-import { GAMES, gameById } from '@nothingup/games/registry';
+import { GAMES } from '@nothingup/games/registry';
 import '@/styles/tool-cards.css';
 
 const gameHref = (g: { id: string; href: string }) =>
   g.id === 'masaq-risk' ? '/play/sovereign-australia' : g.href;
-const game = gameById('masaq-risk')!;
 const others = GAMES.filter((g) => g.id !== 'masaq-risk' && g.id !== 'drake');
 ---
 
 <Layout
   carved
   title="Sovereign Australia — Nothing Up"
-  description={game.blurb}
-  image="/art/press-risk-australia.webp"
+  description="Browser-playable Australian clean-grid and sovereign AI policy simulator grounded in FY2025–27 Treasury, NRF, and AEMO figures: build clean megawatts before sovereign data centres and cut hyperscaler dependency."
+  image="/art/press-risk-australia.jpg"
 >
   <main id="main-content" class="masaqgamepage">
     <h1 class="sr-only">Sovereign Australia</h1>
@@ -24,10 +24,36 @@ const others = GAMES.filter((g) => g.id !== 'masaq-risk' && g.id !== 'drake');
       More games: {others.map((g, i) => <>{i ? ' · ' : ''}<a href={gameHref(g)}>{g.title}</a></>)} · <a href="/play">All games</a> · <a href="/countries/directory">World AI chart</a> · <a href="/press/insights">Press &amp; Story Insights</a> · <a href="https://github.com/Nothing-up/site/tree/main/data/world" target="_blank" rel="noreferrer">Open Countries Data ↗</a>
     </p>
   </main>
+  <script is:inline>
+    (() => {
+      const applyEmbed = () => {
+        const q = new URLSearchParams(window.location.search);
+        const isEmbed = q.get('embed') === '1' || q.get('embed') === 'true';
+        document.documentElement.classList.toggle('is-sovereign-embed', isEmbed);
+      };
+      applyEmbed();
+      document.addEventListener('astro:page-load', applyEmbed);
+    })();
+  </script>
 </Layout>
 
 <style>
   .masaqgamepage { padding: 4px 10px 12px; max-width: 1680px; margin: 0 auto; }
   .masaqgamepage .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
   .masaqgamepage .more { text-align: center; font-size: var(--fs-xs, 12px); opacity: .78; margin: 8px 0 0; }
+  :global(html.is-sovereign-embed header),
+  :global(html.is-sovereign-embed footer.sitefooter),
+  :global(html.is-sovereign-embed .console),
+  :global(html.is-sovereign-embed .apistatus),
+  :global(html.is-sovereign-embed .masaqgamepage .more) {
+    display: none !important;
+  }
+  :global(html.is-sovereign-embed .pagebody) {
+    inset: 0 !important;
+    padding: 0 !important;
+  }
+  :global(html.is-sovereign-embed .masaqgamepage) {
+    padding: 0;
+    max-width: none;
+  }
 </style>
