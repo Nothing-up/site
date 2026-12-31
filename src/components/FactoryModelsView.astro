@@ -36,6 +36,21 @@ const models = [
       { label: 'Giants (14)', href: '/giants?model=ostrom' },
     ],
   },
+  {
+    name: 'Unnamed (1B Experimental)',
+    href: '/models/unnamed-1b',
+    image: '/art/unnamed-1b-hero.webp',
+    status: 'Experimental Blueprint · 1B Active / ~3.5B Total · Codename TBD · Apache-2.0',
+    blurb:
+      'As-yet-unnamed next-generation 1B-active experimental architecture — codename and final function still TBD. Combines six untried 2025–2026 breakthroughs directly derived from our Ostrom Logos vs. Synthesis audit: 1B-active / ~3.5B-total aux-loss-free MoE + Engram O(1) memory, per-stream Block AttnRes + Differential Lookout Attention, latent Mixture-of-Recursions depth, nonlinear DeltaProduct / Titans memory, ReLU² native sparsity + MTP=4, and a full Cammarata + 6-pillar Goodfire interpretability-native training, data-debugging, reliance-shaping, and runtime probe stack.',
+    callout: 'Codename & mission TBD · Full Cammarata + 6-pillar Goodfire interpretability-native blueprint · 333M micro-bakeoff gates before 1B run.',
+    links: [
+      { label: 'Blueprint Overview', href: '/models/unnamed-1b', primary: true },
+      { label: '6 Architecture Leaps', href: '/models/unnamed-1b?tab=architecture' },
+      { label: 'Mechanistic Rationale', href: '/models/unnamed-1b?tab=evidence' },
+      { label: 'Ostrom Lineage', href: '/models/ostrom' },
+    ],
+  },
 ];
 ---
 
@@ -68,7 +83,7 @@ const models = [
     ))}
   </div>
   <footer class="fm-foot">
-    <span>Both models were built in the same Apache-2.0 workshop — free to run on your Mac, Windows PC, or server, with zero cloud lock-in.</span>
+    <span>Every model is built in the same Apache-2.0 workshop — free to run on your Mac, Windows PC, or server, with zero cloud lock-in.</span>
     <a href="/factory">Open the Factory →</a>
     <a href="/leaderboard/evals">How We Test (21 Suites) →</a>
     <a href="/giants">Shoulders of Giants (14) →</a>

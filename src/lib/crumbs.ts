@@ -52,7 +52,7 @@ const FACTORY_MENU: MenuItem[] = [
 ];
 
 const OUR_MODELS_MENU: MenuItem[] = [
-  { label: 'All Models', href: '/models', note: 'Ned Kelly and Ostrom', group: 'Models' },
+  { label: 'All Models', href: '/models', note: 'Ned Kelly, Ostrom, and Unnamed 1B Experimental', group: 'Models' },
   { label: 'Ned Kelly', href: '/models/ned-kelly', note: 'shipped 64.8 MB browser tool-caller', group: 'Ned Kelly' },
   { label: 'Leaderboard', href: '/models/ned-kelly/leaderboard', note: '9–0 head-to-head tool-use record & standings' },
   { label: 'Checkpoints', href: '/models/ned-kelly/checkpoints', note: 'saved stages across Ned Kelly’s training run' },
@@ -60,6 +60,7 @@ const OUR_MODELS_MENU: MenuItem[] = [
   { label: 'Corpus Ledger', href: '/models/ned-kelly/ledger', note: '123 audited datasets, licences & receipts' },
   { label: 'Ostrom', href: '/models/ostrom', note: 'local frontier-agent watchdog in public trials', group: 'Ostrom' },
   { label: 'Sub-1B Leaderboard', href: '/models/ostrom?tab=leaderboard#sub-1b', note: 'live Sub-1B & Sub-400M benchmark cohorts' },
+  { label: 'Unnamed (1B Experimental)', href: '/models/unnamed-1b', note: 'codename & function TBD · 1B-active / ~3.5B-total experimental blueprint', group: 'Experimental' },
   { label: 'Scored Model Portraits', href: '/leaderboard/models', note: `English, knowledge, skills & character portraits for all ${SCORED_MODEL_CATALOG.length} scored models` },
   { label: 'Eval Directory', href: '/leaderboard/evals', note: `methodology, papers & code for all ${EVAL_MENU_SUMMARIES.length} eval suites` },
 ];
@@ -445,6 +446,8 @@ function trailFor(path: string): Crumb[] {
       else if (c === 'field-manual') add('The long read', '/models/ned-kelly/field-manual');
     } else if (b === 'ostrom' || b === 'hargrave' || b === '400m') {
       add('Ostrom', '/models/ostrom');
+    } else if (b === 'unnamed-1b') {
+      add('Unnamed (1B Experimental)', '/models/unnamed-1b');
     } else {
       tail(1, '/models');
     }

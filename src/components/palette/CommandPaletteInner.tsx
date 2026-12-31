@@ -159,7 +159,7 @@ const LIBRARY_WINGS: [string, string, string][] = [
 
 const RAW_DESTINATIONS: Dest[] = [
   // Models: flagship Ned Kelly, Ostrom, live launcher, 9 Queensberry Bouts, and leaderboard cohorts.
-  { group: 'Models', section: 'Models', label: 'All Models', href: '/models', note: 'Ned Kelly and Ostrom', keywords: 'models ned kelly ostrom hargrave watchdog audit spyware privacy frontier leaderboard' },
+  { group: 'Models', section: 'Models', label: 'All Models', href: '/models', note: 'Ned Kelly, Ostrom, and Unnamed 1B Experimental', keywords: 'models ned kelly ostrom hargrave unnamed 1b experimental watchdog audit spyware privacy frontier leaderboard' },
   { group: 'Models', section: 'Models', label: 'Try Ned Kelly', href: '/try', note: 'run Ned Kelly offline in your browser tab', keywords: 'try chat terminal webgpu offline mcp browser live' },
   { group: 'Models', section: 'Models', label: 'Ned Kelly', href: '/models/ned-kelly', note: 'shipped 64.8 MB browser tool-caller · undefeated 9–0 record', keywords: 'muon adamw 100m flagship mcp tool caller bake-off spec charter release checks' },
   { group: 'Models', section: 'Models', label: 'Ned Kelly · Leaderboard', href: '/models/ned-kelly/leaderboard', note: '9–0 head-to-head tool-use record, fight card, and full benchmark matrix', keywords: 'leaderboard record mcp tool calling ned kelly benchmarks queensberry bouts sub-400m' },
@@ -169,6 +169,7 @@ const RAW_DESTINATIONS: Dest[] = [
   { group: 'Models', section: 'Models', label: 'Ned Kelly · Field Manual', href: '/models/ned-kelly/field-manual', note: 'the long read with full architecture, training log and references', keywords: 'field manual long read spec notebook references ned kelly' },
   { group: 'Models', section: 'Models', label: 'Ostrom', href: '/models/ostrom', note: 'local frontier-agent watchdog in public trials (Logos vs. Synthesis)', keywords: 'ostrom elinor ostrom commons hargrave 333m 384m 400m watchdog audit spyware privacy telemetry fingerprinting skydive claude mcp guard bake-off blueprint kda mhc latentmoe path fox log-linear gdn2 datadecide smollm3 rlvr dolma2 olmo3 distillation' },
   { group: 'Models', section: 'Models', label: 'Ostrom · Sub-1B Leaderboard', href: '/models/ostrom?tab=leaderboard#sub-1b', note: 'live Sub-1B benchmark standings for Ostrom', keywords: 'ostrom hargrave leaderboard sub-1b sub-400m benchmarks target field' },
+  { group: 'Models', section: 'Models', label: 'Unnamed (1B Experimental)', href: '/models/unnamed-1b', note: 'codename & function TBD · 1B-active / ~3.5B-total interpretability-native blueprint', keywords: 'unnamed 1b experimental synthesis-1b-x moe engram aux-loss-free per-stream attnres diffattn differential attention mor mixture of recursions huginn looped core titans deltaproduct relu2 squared relu mtp 4 cammarata goodfire spd ember steering unlearning predictive data debugging reliance shaping hybrid probe crosscoder manifold fracturing deadzone' },
   { group: 'Models', section: 'Models', label: 'Eval Directory (21 Suites · 98 Metrics)', href: '/leaderboard/evals', note: 'plain-English methodology, papers, code & live standings for every test we run', keywords: 'evals benchmarks methodology guides ko geiping cal ray saap michels hysteresis kombine heads when2call bfcl livemcpbench jsonschemabench' },
 
   ...EVAL_SUITES.map((s) => ({

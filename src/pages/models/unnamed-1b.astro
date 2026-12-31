@@ -1,0 +1,658 @@
+---
+// Unnamed (1B Experimental) (/models/unnamed-1b) — 3-Tab Experimental Blueprint UI:
+//   1. Overview (default): Codename & function TBD, lineage from Ostrom-Synthesis, & target 1B-X spec.
+//   2. Architecture (?tab=architecture): Six untried 2025–2026 frontier leaps + Cammarata/Goodfire Lifecycle Gate Matrix.
+//   3. Mechanistic Evidence (?tab=evidence): Empirical receipts from our 6-stage Ostrom Logos vs. Synthesis audit.
+import Layout from '../../layouts/Layout.astro';
+import LaunchCaptureBar from '../../components/LaunchCaptureBar';
+import '../../styles/ostrom.css';
+
+const BLUEPRINT_STATS = [
+  { label: 'Codename', value: 'Unnamed', note: 'Final name & domain mission intentionally TBD' },
+  { label: 'Active / Total Scale', value: '~1B / ~3.5B', note: 'Fine-grained MoE + O(1) Engram memory table' },
+  { label: 'Lineage Base', value: 'Ostrom-Synthesis', note: 'KDA (neg eig) + mHC(4,20) + AttnRes + Muon' },
+  { label: 'Target FFN Sparsity', value: '85–92%', note: 'ReLU² / Soft-TopK + cooldown deadzone pruning' },
+  { label: 'Multi-Token Horizon', value: 'MTP = 4', note: '4-token lookahead planning + ~2× local speculative decode' },
+  { label: 'Interpretability Stack', value: 'Cammarata + 6 Pillars', note: 'SPD · Crosscoder · Ember · Data Debug · Reliance · Hybrid Probes' },
+];
+
+const ARCHITECTURE_LEAPS = [
+  {
+    rank: '01 · Highest ROI Capacity Multiplier',
+    title: '1B-Active / ~3.5B-Total Aux-Loss-Free Fine-Grained MoE + DeepSeek Engram O(1) N-Gram Memory',
+    tag: 'Conditional Capacity',
+    why: 'Stage 1 Cammarata pruning proved 40% of dense SwiGLU activations across all 20 Ostrom layers carry +0.0003 bits/tok (effectively zero), while mHC lifts dense firing to 65%. At 1B dense, static vocabulary, API/CVE names, and trivia still fight reasoning circuits for the same weights.',
+    spec: [
+      'Fine-grained MoE: 1 shared dense expert + 32–64 tiny routed experts (top-4 or top-6 active per token) using DeepSeek-V3 auxiliary-loss-free bias balancing so load balance never fights language-modelling loss.',
+      'DeepSeek Engram (Jan 2026) O(1) hashed N-gram lookup memory injected at 2–3 early/mid layers (e.g. L2, L8, L14) and gated directly into the 4 mHC streams.',
+      'Static lookup moves into cheap pinned-RAM O(1) tables (~zero FLOPs), freeing the entire 1B active backbone for reasoning, structure, and clean monosemantic circuits.',
+    ],
+    payoff: '3B–4B dense capability at 1B local inference latency.',
+  },
+  {
+    rank: '02 · Zero-Risk Fix for the Logos vs. Synthesis Trade-Off',
+    title: 'Stream-Preserving Block AttnRes + Differential Attention (DiffAttn) on Lookout Layers',
+    tag: 'Retrieval + Safety Bridge',
+    why: 'Stages 1–3 exposed the exact mechanism behind Ostrom’s split: Block AttnRes(4) gave Synthesis a 7× single-layer safety bridge (L18 zero-ablation +1.57 vs. +11.09 nats in Logos), but mean-collapsing all 4 mHC streams (X.mean(-2)) into one shelf blurred narrow pinpoint retrieval (mcp_needle 83.3% vs. 95.8%; niah_4k 3.259 vs. 2.750 bpb; L15 mcp_restraint read AUC dip).',
+    spec: [
+      'Per-stream Block AttnRes: 4 lightweight parallel depth-attention heads — one per mHC stream — or 1 dedicated unblurred high-precision retrieval/receipt lane while the other 3 carry the cross-shelf safety bridge.',
+      'Differential Attention (DiffAttn) on the 25% Lookout layers only: softmax(Q1 K1ᵀ) − λ softmax(Q2 K2ᵀ) cancels attention sinks and noisy boilerplate/schema distractors.',
+      'Value residual sharing extended across Lookout layers with minimal FLOP overhead since Lookouts occupy only 1 in 4 layers.',
+    ],
+    payoff: 'Recovers Logos-grade pinpoint needle & schema recall (+10–25 pp NIAH) without giving up Synthesis’s 7× safety suspension bridge.',
+  },
+  {
+    rank: '03 · True Test-Time Depth Multiplier',
+    title: 'Latent Recurrent Depth / Mixture-of-Recursions (Huginn / MoR Looped Core)',
+    tag: 'Adaptive Test-Time Compute',
+    why: 'Fixed-depth 1B transformers spend identical compute on trivial function words (“the”) and multi-hop reasoning or obfuscated inputs.',
+    spec: [
+      'Prelude (4 layers) → Shared Synthesis core (12–16 layers looped r ∈ {1, 2, 3, 4} times via a learned per-token MoR depth router) → Coda (4 layers).',
+      'Reuses Block AttnRes shelves as a natural cross-loop latent working-memory scratchpad while mHC Sinkhorn mixing prevents norm explosion across iterations.',
+      'Easy tokens exit after 1 pass (fast local latency); hard reasoning tokens loop 3–4 times silently inside the residual stream without burning verbose CoT tokens.',
+    ],
+    payoff: '2.5B–4B effective reasoning depth from 1B parameters, vetted via 333M micro-bakeoff before 1B lock-in.',
+  },
+  {
+    rank: '04 · Breaking the Linear State Wall',
+    title: 'Nonlinear Fast-Weight Memory in the GDN-2 Slots (Rank-4 Gated DeltaProduct or Titans)',
+    tag: 'Long-Context State',
+    why: '75% of Synthesis (KDA + GDN-2) uses strictly linear matrix associative memory (S_t ∈ R^{d×d}), which saturates past ~2K–4K dense key-value pairs and bounds formal multi-hop state tracking.',
+    spec: [
+      'Keep proven KDA (with negative eigenvalues) in the odd recurrent slots.',
+      'Replace just the 25% GDN-2 slots with either Rank-4 Gated DeltaProduct (products of 4 Householder reflections per token for NC¹ state tracking) or DeepMind Titans surprise-gated 2-layer MLP memory with momentum and adaptive decay.',
+      'Preserves O(T) linear-time scaling while expanding associative capacity and anomaly/novelty tracking across long contexts.',
+    ],
+    payoff: 'Higher long-context recall & stateful multi-hop reasoning (BBH, kombine, long structured traces) at O(T) complexity.',
+  },
+  {
+    rank: '05 · Native Sparsity + Multi-Token Planning',
+    title: 'ReLU² / Soft-TopK Native Sparsity + Cooldown Deadzone + Multi-Token Prediction (MTP = 4)',
+    tag: 'Clean Neurons & Planning',
+    why: 'Tonight’s Cammarata audit showed 40% of SwiGLU activations are zero-value clutter, while Ostrom’s MTP=1 (annealed to 0 during cooldown) only enforces bigram lookahead.',
+    spec: [
+      'Swap SwiGLU → Squared ReLU (ReLU²) or Soft-TopK sparse experts, turning the 40% weak-activation tail into exact zeros (85–92% activation sparsity).',
+      'Cammarata In-Loop Cooldown Deadzone: apply gentle weak-activation soft-thresholding (|a| < τ) during late WSD cooldown so the low-utility superposition tail is stripped directly in-loop rather than post-hoc.',
+      'Scale MTP=1 → MTP=4 sequential heads, keeping mtp_weight > 0 deep into cooldown to force 4-token structural planning and unlock ~2× free local speculative decoding.',
+    ],
+    payoff: '2–3× sparse local inference speedup, ~2× free speculative decoding, and dramatically cleaner native monosemantic neurons from step 0.',
+  },
+  {
+    rank: '06 · Interpretability-Native Training, Alignment & Runtime Stack',
+    title: 'Full Cammarata + 6-Pillar Goodfire Lifecycle Integration (Zero Blind Post-Training)',
+    tag: 'Cammarata + Goodfire (P1–P6)',
+    why: 'Standard labs treat interpretability as a post-mortem autopsy after training finishes. Our Ostrom audit proved mechanistic checks catch real failure modes early — including −6.24 mcp_restraint DPO drag, shelf-boundary probe blind spots at L15, linear probe drift under expression shaping, and un-circumventable native-FFN signal.',
+    spec: [
+      'Cammarata Checkpoint Cleanliness Gate: log exact central kurtosis, weak-activation fragility curves, domain purity, and W_down basis continuity at every bakeoff & 1B checkpoint to detect polysemantic drift mid-run.',
+      'Goodfire Pillar 1 (Concept Manifold Fracturing, Bhalla et al. Apr 2026): gate every 333M bakeoff arm on Levina–Bickel ID, Trustworthiness/Continuity, and Linearity R² across retrieval, tool-restraint, and persona manifolds.',
+      'Goodfire Pillar 2 (Crosscoder Model Diffing): run multi-way & cooldown BatchTopK Crosscoders on every 333M arm (MoR, DeltaProduct, Titans, DiffAttn) to inspect which late-layer readout features each upgrade creates or erases before spending 1B compute.',
+      'Goodfire Pillar 3 (Stochastic Parameter Decomposition — SPD, Bushnaq et al. 2025): decompose upper MoE expert & readout matrices in weight space to verify genuine functional modularity and enable surgical circuit edits.',
+      'Goodfire Pillar 4 (Ember Conditional Steering & Weight-Folded Orthogonal Unlearning): ship native SAE / native-neuron steering hooks (1.7× lower collateral KL than native diff-in-means) and zero-overhead orthogonal weight-folded unlearning for clean over-refusal & capability surgery without retraining.',
+      'Goodfire Pillar 5 (Predictive Data Debugging CI Gate, Bergen et al. Jun 2026): mandatory pre-SFT / pre-DPO / pre-RLVR streaming O(P) empirical-Fisher influence screen scrubbing backfiring culprit pairs before GPU post-training.',
+      'Goodfire Pillar 6 (Reliance Shaping + Un-Circumventable Hybrid Pass-2 Probes, Fel et al. Nov 2026): use Reliance Shaping (not Expression Shaping) during mid/post-training (1,213× gradient reliance cut with 0.980 probe preservation, avoiding linear drift), paired with Hybrid Residual + Native ReLU² FFN Pass-2 probes routed explicitly off AttnRes shelf boundaries.',
+    ],
+    payoff: 'Eliminates blind post-training regressions, guarantees un-circumventable white-box monitoring, and turns interpretability into a direct performance & alignment multiplier.',
+  },
+];
+
+const INTERPRETABILITY_GATES = [
+  {
+    phase: 'Pretraining Checkpoints',
+    method: 'Cammarata Native Cleanliness',
+    origin: 'Cammarata (Oct 2026)',
+    gate: 'Track exact central kurtosis, weak-activation fragility (ρ = 0 → 0.40), dead %, domain purity, and W_down basis cosine at every saved checkpoint.',
+  },
+  {
+    phase: '333M Micro-Bakeoffs',
+    method: 'Concept Manifolds + Crosscoder Diff',
+    origin: 'Goodfire P1 & P2 (Bhalla et al. 2026)',
+    gate: 'Gate MoR / DeltaProduct / Titans / DiffAttn arms on retrieval & persona manifold fracturing (ID, Trustworthiness, Linearity R²) plus late-layer Crosscoder feature diffing.',
+  },
+  {
+    phase: 'Late WSD Cooldown',
+    method: 'In-Loop Weak-Activation Deadzone',
+    origin: 'Cammarata (Oct 2026) + ReLU²',
+    gate: 'Apply soft-threshold deadzone (|a| < τ) during late cooldown to strip the zero-utility 40% superposition tail directly inside weights.',
+  },
+  {
+    phase: 'Weight-Space Audit',
+    method: 'Stochastic Parameter Decomposition (SPD)',
+    origin: 'Goodfire P3 (Bushnaq et al. 2025)',
+    gate: 'Decompose upper MoE & readout linear layers into sparse rank-1 weight subnetworks to verify functional modularity beyond activation correlation.',
+  },
+  {
+    phase: 'Pre-SFT / DPO / RLVR CI',
+    method: 'Streaming O(P) Predictive Data Debugging',
+    origin: 'Goodfire P5 (Bergen et al. Jun 2026)',
+    gate: 'Mandatory empirical-Fisher gradient-probe screen over stratified preference/SFT buckets before every post-training stage; scrub top culprit pairs driving concept backfire.',
+  },
+  {
+    phase: 'Alignment Shaping',
+    method: 'Reliance Shaping + 4-Tier Audit',
+    origin: 'Goodfire P6 (Fel et al. Nov 2026)',
+    gate: 'Penalise directional task-loss reliance (∇_h L · v̂)² rather than raw expression, verified by 4-tier circumvention audit (Frozen Linear, Retrained Linear, 2-Layer MLP, Native FFN/SAE).',
+  },
+  {
+    phase: 'Runtime Control & Monitoring',
+    method: 'Ember Steering + Hybrid Pass-2 Probes',
+    origin: 'Goodfire P4 & P6 + Ostrom Audit',
+    gate: 'Native SAE/FFN conditional steering + zero-overhead weight-folded orthogonal unlearning + Hybrid Residual + Native ReLU² FFN white-box probes routed off AttnRes shelf boundaries.',
+  },
+];
+
+const MECHANISTIC_RECEIPTS = [
+  {
+    stage: 'Stage 1 · Cammarata Cleanliness',
+    finding: 'Bottom 40% of SwiGLU activations across all 20 layers = +0.0003 bits/tok (Synthesis 3.8756 → 3.8759; Logos 3.9156 → 3.9138; 0.00% dead; kurtosis 25.2–27.5).',
+    implication: 'Dense FFN wastes ~40% of its active tail on near-zero-utility clutter → motivates Fine-Grained MoE + Engram + ReLU² native sparsity + in-loop cooldown deadzone.',
+  },
+  {
+    stage: 'Stage 2 · SAEs & 3-Way Crosscoder',
+    finding: 'L9 & L15 are 99.8%+ shared across Logos, Synthesis & Poiesis; at L18, 975/4,091 features (23.8%) split into an mHC-exclusive readout subspace. Zeroing L18 explodes Logos by +11.09 nats vs. only +1.57 nats in Synthesis (7× safety suspension bridge).',
+    implication: 'Keep mHC + AttnRes synergy (2.22× stronger AttnRes routing norm in Synthesis), replace mean-collapsed shelves with per-stream Block AttnRes + DiffAttn Lookouts, and require Crosscoder diffing on every 333M arm.',
+  },
+  {
+    stage: 'Stage 3 · Steerability & Persona Geometry',
+    finding: 'Synthesis wins persona orthogonality (0.889 vs. 0.881 Logos / 0.768 Poiesis) and resists adversarial steering 1.44–2.0× better on hallucination, sycophancy, and evil persona while starting +1.24 nats more honest; single SAE latents steer sycophancy with 1.7× lower collateral KL than native diff-in-means.',
+    implication: 'Preserve mHC + AttnRes persona orthogonality as a 1B invariant and ship Ember SAE/native conditional steering + weight-folded orthogonal unlearning.',
+  },
+  {
+    stage: 'Stage 4 · Pre-Stage-3 KL-DPO Forecast',
+    finding: 'Across 90 stratified real Ostrom Stage-3 KL-DPO pairs (exact streaming Fisher), Synthesis improves oversight invariance (+0.201 vs. Logos −0.050), gains 3.1× more hallucination abstention (+0.760 vs. +0.246), and suffers 2.8× less sycophancy drag (−0.811 vs. −2.246) — while flagging an early −6.24 mcp_restraint drag in specific DPO buckets.',
+    implication: 'Make streaming O(P) Predictive Data Debugging a mandatory pre-SFT/DPO/RLVR CI gate and keep narrow tool-restraint lanes crisp via per-stream AttnRes.',
+  },
+  {
+    stage: 'Stage 5 · Mechanistic Shaping & 4-Tier Audit',
+    finding: 'Under sycophancy expression shaping, Logos exhibits linear drift (T2/T3/SAE remain 0.778) whereas Synthesis achieves clean residual/SAE erasure (T2 0.556, T3 0.667, SAE 0.333) with zero collateral probe loss — while native SwiGLU neurons retain 0.889 (un-circumventable hybrid monitor). Under reliance shaping, Synthesis cuts gradient reliance 1,213× with 0.980 probe preservation.',
+    implication: 'Standardise on Reliance Shaping (never raw Expression Shaping) paired with Hybrid Residual + Native ReLU² FFN Pass-2 probes routed off AttnRes shelf boundaries.',
+  },
+];
+---
+
+<Layout
+  carved
+  title="Unnamed (1B Experimental) — Blueprint — Models — Nothing Up"
+  description="As-yet-unnamed 1B-active / ~3.5B-total interpretability-native experimental architecture blueprint — codename and mission TBD — combining Fine-Grained MoE + Engram memory, per-stream Block AttnRes + DiffAttn, Mixture-of-Recursions, DeltaProduct/Titans, ReLU² + MTP=4, and the full Cammarata + 6-pillar Goodfire lifecycle stack."
+  image="/art/unnamed-1b-hero.jpg"
+>
+  <nav class="m400-subtabs" aria-label="Unnamed 1B Experimental views">
+    <span class="m400-subtabs-kicker">Unnamed · 1B Experimental Blueprint</span>
+    <div class="m400-subtabs-list" role="tablist">
+      <a
+        href="/models/unnamed-1b"
+        class="m400-subtab active"
+        role="tab"
+        aria-selected="true"
+        data-u1b-tab="overview"
+      >
+        <span>Overview</span>
+        <span class="m400-subtab-meta">Codename &amp; Mission TBD</span>
+      </a>
+      <a
+        href="?tab=architecture"
+        class="m400-subtab"
+        role="tab"
+        aria-selected="false"
+        data-u1b-tab="architecture"
+      >
+        <span>6 Architecture Leaps</span>
+        <span class="m400-subtab-meta">MoE · Engram · MoR · Goodfire</span>
+      </a>
+      <a
+        href="?tab=evidence"
+        class="m400-subtab"
+        role="tab"
+        aria-selected="false"
+        data-u1b-tab="evidence"
+      >
+        <span>Mechanistic Evidence</span>
+        <span class="m400-subtab-meta">Ostrom Logos vs. Synthesis</span>
+      </a>
+    </div>
+  </nav>
+
+  <main id="main-content" class="m400-page">
+    <!-- TAB 1: OVERVIEW -->
+    <div id="u1b-panel-overview" data-u1b-panel="overview">
+      <header class="m400-hero">
+        <div class="m400-eyebrow">
+          <span>Experimental Model Blueprint</span>
+          <span class="m400-sep">·</span>
+          <span>Codename TBD</span>
+          <span class="m400-sep">·</span>
+          <span>1B Active / ~3.5B Total</span>
+          <span class="m400-sep">·</span>
+          <span>Apache-2.0</span>
+        </div>
+        <div class="m400-hero-grid">
+          <div>
+            <h1 class="m400-h1">Unnamed <span class="u1b-subhead">(1B Experimental)</span></h1>
+            <p class="m400-lede">
+              An <strong>as-yet-unnamed</strong> next-generation experimental architecture — codename and final product
+              function intentionally left open until its 333M micro-bakeoff gates complete. Built directly on the
+              proven <a href="/models/ostrom">Ostrom-Synthesis</a> foundation (<code>KDA</code> with negative
+              eigenvalues, <code>mHC(4,20)</code>, <code>Block AttnRes</code>, <code>QK-Norm</code>,{' '}
+              <code>value_residual</code>, <code>adamw+muon</code>, and <code>WSD+EMA</code>), this blueprint stacks{' '}
+              <strong>six untried 2025–2026 frontier leaps</strong> — including the complete{' '}
+              <strong>Cammarata + 6-pillar Goodfire interpretability-native lifecycle</strong> — derived directly from
+              our 6-stage mechanistic dissection of <code>Logos</code> vs. <code>Synthesis</code>.
+            </p>
+            <blockquote class="m400-epigraph">
+              “We do not name a vessel before we know what waters it will sail — first prove the hull geometry and the
+              instruments inside it, then assign the mission.”
+              <cite>— Nothing Up Workshop · Working Blueprint (Synthesis-1B-X)</cite>
+            </blockquote>
+            <div class="m400-hero-actions">
+              <a class="m400-btn is-primary" href="?tab=architecture" data-u1b-tab="architecture">Inspect All 6 Leaps →</a>
+              <a class="m400-btn" href="?tab=evidence" data-u1b-tab="evidence">Mechanistic Receipts →</a>
+              <a class="m400-btn" href="/models/ostrom">Ostrom Lineage →</a>
+              <a class="m400-btn" href="/models">All Models →</a>
+            </div>
+          </div>
+          <figure class="m400-hero-art">
+            <img
+              src="/art/unnamed-1b-hero.webp"
+              alt="Experimental 1B-X architectural study: an unlabelled matte-black and brass modular compute unit with four luminous mHC bus lanes, copper AttnRes arches, brass Engram lookup drawer, and glowing toroidal recursion core"
+              width="1600"
+              height="900"
+              decoding="async"
+              fetchpriority="high"
+            />
+            <figcaption>Working designation: Unnamed · 1B-X (function TBD · interpretability-native 1B blueprint).</figcaption>
+          </figure>
+        </div>
+
+        <dl class="m400-stats">
+          {BLUEPRINT_STATS.map((s) => (
+            <div class="m400-stat">
+              <dt>{s.label}</dt>
+              <dd>{s.value}</dd>
+              <span>{s.note}</span>
+            </div>
+          ))}
+        </dl>
+      </header>
+
+      <section class="u1b-section">
+        <div class="u1b-sec-head">
+          <span class="u1b-kicker">Recommended 1B v1 Stack vs. Micro-Bakeoff Gates</span>
+          <h2>Interpretability-Native Core + Two 333M Moonshot Gates</h2>
+          <p>
+            To maximise the odds of a true step-function jump at 1B active without turning pretraining into a debugging
+            swamp, the blueprint ships a <strong>high-probability interpretability-native 1B core</strong> and vets two
+            deeper recurrent / fast-weight leaps through fast 333M micro-bakeoffs scored by both capability AND Goodfire
+            manifold/crosscoder gates.
+          </p>
+        </div>
+
+        <div class="u1b-gate-grid">
+          <article class="u1b-card is-core">
+            <span class="u1b-badge">1B v1 Core · Ship Together</span>
+            <h3>Leaps #1 + #2 + #5 + #6 (Synthesis-1B-X Core)</h3>
+            <ul>
+              <li><strong>1B-active / ~3.5B-total Fine-Grained MoE</strong> (1 shared + 32–64 routed experts, top-4/6, aux-loss-free bias balancing) + <strong>Engram O(1) N-gram memory</strong>.</li>
+              <li><strong>Per-Stream Block AttnRes</strong> (preserving all 4 mHC lanes without mean-collapsing shelves) + <strong>Differential Attention</strong> on the 25% Lookout layers.</li>
+              <li><strong>ReLU² / Soft-TopK sparse experts</strong> (85–92% sparsity) + <strong>in-loop cooldown deadzone</strong> + <strong>MTP = 4</strong>.</li>
+              <li><strong>Full Cammarata + 6-Pillar Goodfire Lifecycle:</strong> checkpoint cleanliness gates, SPD weight audits, pre-SFT/DPO streaming Fisher data debugging, Reliance Shaping, Ember steering/unlearning, and Hybrid Residual + FFN Pass-2 probes.</li>
+            </ul>
+          </article>
+
+          <article class="u1b-card">
+            <span class="u1b-badge">333M Gate A · Test-Time Depth</span>
+            <h3>Leap #3: Latent Mixture-of-Recursions (MoR)</h3>
+            <ul>
+              <li>Prelude (4L) → Shared Synthesis core looped <code>r ∈ &#123;1, 2, 3, 4&#125;</code> via a learned per-token depth router → Coda (4L).</li>
+              <li>Uses <code>Block AttnRes</code> shelves as cross-loop working memory and <code>mHC</code> to bound hidden-state drift.</li>
+              <li>Promote to 1B if 333M bakeoff clears a clear Reasoning / BBH / kombine margin AND passes Goodfire Concept Manifold &amp; Crosscoder gates.</li>
+            </ul>
+          </article>
+
+          <article class="u1b-card">
+            <span class="u1b-badge">333M Gate B · Nonlinear State</span>
+            <h3>Leap #4: Gated DeltaProduct / Titans in GDN-2 Slots</h3>
+            <ul>
+              <li>Keep proven <code>KDA</code> (negative eigenvalues) on odd layers; swap only the 25% <code>GDN-2</code> slots.</li>
+              <li>Race Rank-4 <code>Gated DeltaProduct</code> against DeepMind <code>Titans</code> surprise-gated 2-layer MLP memory at 333M.</li>
+              <li>Promote winner to 1B if 4K–16K needle retrieval, multi-hop state tracking, and SPD modularity show a decisive step change.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 2: 6 ARCHITECTURE LEAPS + GATE MATRIX -->
+    <div id="u1b-panel-architecture" data-u1b-panel="architecture" hidden>
+      <section class="u1b-section">
+        <div class="u1b-sec-head">
+          <span class="u1b-kicker">Untried Frontier Research · Ranked by Expected Value</span>
+          <h2>Six Architectural &amp; Interpretability Leaps Beyond Ostrom-Synthesis</h2>
+          <p>
+            Inherits everything already proven in <code>Ostrom-Synthesis</code> (<code>KDA</code> neg-eigvals,{' '}
+            <code>NoPE/FoX</code> Lookouts, <code>mHC(4,20)</code>, <code>QK-Norm</code>, <code>value_residual</code>,{' '}
+            <code>softplus</code> attn gate, <code>adamw+muon</code> w/ <code>rms_match</code>, <code>z_loss</code>,{' '}
+            <code>WSD+EMA</code>) and layers five core hardware/layer leaps plus the complete Cammarata &amp; 6-pillar
+            Goodfire interpretability-native lifecycle directly onto its observed bottlenecks.
+          </p>
+        </div>
+
+        <div class="u1b-leaps">
+          {ARCHITECTURE_LEAPS.map((leap) => (
+            <article class="u1b-leap-card">
+              <div class="u1b-leap-top">
+                <span class="u1b-badge">{leap.rank}</span>
+                <span class="u1b-tag">{leap.tag}</span>
+              </div>
+              <h3>{leap.title}</h3>
+              <p class="u1b-leap-why"><strong>Mechanistic trigger:</strong> {leap.why}</p>
+              <ul class="u1b-leap-spec">
+                {leap.spec.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+              <div class="u1b-payoff"><strong>Expected step-function payoff:</strong> {leap.payoff}</div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="u1b-section">
+        <div class="u1b-sec-head">
+          <span class="u1b-kicker">End-to-End Verification Protocol · Every Phase Gated</span>
+          <h2>Cammarata &amp; Goodfire Lifecycle Gate Matrix</h2>
+          <p>
+            Every Cammarata (Oct 2026) and Goodfire (P1–P6, 2024–2026) recommendation mapped to an explicit build,
+            bakeoff, post-training, or runtime gate for the 1B run.
+          </p>
+        </div>
+
+        <div class="u1b-table-wrap">
+          <table class="u1b-table">
+            <thead>
+              <tr>
+                <th>Lifecycle Phase</th>
+                <th>Method</th>
+                <th>Origin</th>
+                <th>Concrete 1B Gate / Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {INTERPRETABILITY_GATES.map((g) => (
+                <tr>
+                  <td class="u1b-td-phase">{g.phase}</td>
+                  <td class="u1b-td-method">{g.method}</td>
+                  <td class="u1b-td-origin">{g.origin}</td>
+                  <td>{g.gate}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 3: MECHANISTIC EVIDENCE -->
+    <div id="u1b-panel-evidence" data-u1b-panel="evidence" hidden>
+      <section class="u1b-section">
+        <div class="u1b-sec-head">
+          <span class="u1b-kicker">Empirical Foundation · 6-Stage Cammarata + Goodfire Audit</span>
+          <h2>Why Every Upgrade Is Grounded in Ostrom Receipts</h2>
+          <p>
+            Every architectural and interpretability decision in this unnamed 1B blueprint traces directly to empirical
+            measurements taken across all five Phase B EMA checkpoints (<code>Logos</code> &amp; <code>Synthesis</code>{' '}
+            at 2.55B / 3.00B plus <code>Poiesis</code> 3.00B control) rather than paper-chasing.
+          </p>
+        </div>
+
+        <div class="u1b-receipts">
+          {MECHANISTIC_RECEIPTS.map((r) => (
+            <article class="u1b-receipt-card">
+              <span class="u1b-badge">{r.stage}</span>
+              <p class="u1b-receipt-finding"><strong>Observed:</strong> {r.finding}</p>
+              <p class="u1b-receipt-imp"><strong>1B Architectural Action:</strong> {r.implication}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    </div>
+
+    <div style="margin-top: 28px;">
+      <LaunchCaptureBar client:idle compact source="models-unnamed-1b" />
+    </div>
+  </main>
+
+  <style>
+    .u1b-subhead {
+      font-size: clamp(18px, 2.2vw, 24px);
+      font-weight: 400;
+      color: var(--brass-pale);
+      letter-spacing: 0.01em;
+    }
+    .u1b-section {
+      margin-top: 28px;
+    }
+    .u1b-sec-head {
+      margin-bottom: 20px;
+      max-width: 820px;
+    }
+    .u1b-kicker {
+      display: block;
+      font-family: var(--mono);
+      font-size: var(--fs-2xs);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 6px;
+    }
+    .u1b-sec-head h2 {
+      margin: 0 0 8px;
+      font-family: var(--display);
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 500;
+      color: var(--cream-6);
+    }
+    .u1b-sec-head p {
+      margin: 0;
+      color: var(--sand-5);
+      line-height: 1.6;
+      font-size: 14.5px;
+    }
+    .u1b-gate-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: 16px;
+    }
+    .u1b-card,
+    .u1b-leap-card,
+    .u1b-receipt-card {
+      border: 1px solid color-mix(in srgb, var(--brass) 26%, transparent);
+      background: color-mix(in srgb, var(--wood-black) 74%, transparent);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .u1b-card.is-core {
+      border-color: var(--brass);
+      background: color-mix(in srgb, var(--brass) 7%, var(--wood-black));
+    }
+    .u1b-card h3,
+    .u1b-leap-card h3 {
+      margin: 0;
+      font-family: var(--display);
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--cream-6);
+      line-height: 1.3;
+    }
+    .u1b-card ul,
+    .u1b-leap-spec {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: var(--vellum);
+      font-size: 13.8px;
+      line-height: 1.55;
+    }
+    .u1b-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-family: var(--mono);
+      font-size: var(--fs-2xs);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brass);
+    }
+    .u1b-tag {
+      font-family: var(--mono);
+      font-size: var(--fs-2xs);
+      padding: 3px 8px;
+      border: 1px solid color-mix(in srgb, var(--brass) 35%, transparent);
+      color: var(--brass-pale);
+      background: color-mix(in srgb, var(--brass) 8%, transparent);
+    }
+    .u1b-leap-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .u1b-leaps,
+    .u1b-receipts {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .u1b-leap-why,
+    .u1b-receipt-finding,
+    .u1b-receipt-imp {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.58;
+      color: var(--sand-5);
+    }
+    .u1b-receipt-imp {
+      color: var(--cream-4);
+    }
+    .u1b-payoff {
+      margin-top: 4px;
+      padding: 9px 12px;
+      border-left: 2px solid var(--brass);
+      background: color-mix(in srgb, var(--brass) 9%, transparent);
+      font-family: var(--mono);
+      font-size: var(--fs-xs);
+      color: var(--brass-pale);
+      line-height: 1.5;
+    }
+    .u1b-table-wrap {
+      overflow-x: auto;
+      border: 1px solid color-mix(in srgb, var(--brass) 26%, transparent);
+      background: color-mix(in srgb, var(--wood-black) 78%, transparent);
+    }
+    .u1b-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--vellum);
+    }
+    .u1b-table th {
+      text-align: left;
+      font-family: var(--mono);
+      font-size: var(--fs-2xs);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brass);
+      padding: 11px 14px;
+      border-bottom: 1px solid color-mix(in srgb, var(--brass) 28%, transparent);
+      background: color-mix(in srgb, var(--brass) 6%, transparent);
+      white-space: nowrap;
+    }
+    .u1b-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid color-mix(in srgb, var(--brass) 14%, transparent);
+      vertical-align: top;
+    }
+    .u1b-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .u1b-td-phase {
+      font-family: var(--mono);
+      font-size: var(--fs-xs);
+      color: var(--brass-pale);
+      white-space: nowrap;
+    }
+    .u1b-td-method {
+      font-weight: 600;
+      color: var(--cream-6);
+      white-space: nowrap;
+    }
+    .u1b-td-origin {
+      font-family: var(--mono);
+      font-size: var(--fs-2xs);
+      color: var(--sand-5);
+      white-space: nowrap;
+    }
+  </style>
+
+  <script is:inline>
+    (() => {
+      function initUnnamed1bTabs() {
+        const panels = Array.from(document.querySelectorAll('[data-u1b-panel]'));
+        if (!panels.length) return;
+        const navTabs = Array.from(document.querySelectorAll('.m400-subtab[data-u1b-tab]'));
+        const triggers = Array.from(document.querySelectorAll('[data-u1b-tab]'));
+
+        function normalizeTab(raw) {
+          if (raw === 'architecture') return 'architecture';
+          if (raw === 'evidence') return 'evidence';
+          return 'overview';
+        }
+
+        function setTab(tabName, pushUrl) {
+          const activePanel = normalizeTab(tabName);
+          panels.forEach((p) => {
+            p.hidden = p.getAttribute('data-u1b-panel') !== activePanel;
+          });
+          navTabs.forEach((el) => {
+            const active = el.getAttribute('data-u1b-tab') === activePanel;
+            el.classList.toggle('active', active);
+            el.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          if (pushUrl) {
+            const url = new URL(window.location.href);
+            if (activePanel === 'overview') {
+              url.searchParams.delete('tab');
+            } else {
+              url.searchParams.set('tab', activePanel);
+            }
+            window.history.pushState(null, '', url.toString());
+          }
+        }
+
+        triggers.forEach((el) => {
+          if (el.dataset.u1bBound) return;
+          el.dataset.u1bBound = '1';
+          el.addEventListener('click', (ev) => {
+            const tabName = el.getAttribute('data-u1b-tab');
+            if (!tabName) return;
+            ev.preventDefault();
+            setTab(tabName, true);
+          });
+        });
+
+        const params = new URLSearchParams(window.location.search);
+        setTab(params.get('tab') || 'overview', false);
+      }
+
+      initUnnamed1bTabs();
+      if (!window.__thorpUnnamed1bTabsBound) {
+        window.__thorpUnnamed1bTabsBound = true;
+        document.addEventListener('astro:page-load', initUnnamed1bTabs);
+        window.addEventListener('popstate', initUnnamed1bTabs);
+      }
+    })();
+  </script>
+</Layout>
