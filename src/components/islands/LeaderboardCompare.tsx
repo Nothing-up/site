@@ -1,5 +1,6 @@
 // The leaderboard's compare view (?compare=a,b,c): the models a person picked, side by side,
-// one column each, grouped across all 11 canonical capability & mind-science categories.
+// one column each, with an Architectural DNA diff strip at top and benchmarks grouped cleanly
+// across all 11 canonical capability & mind-science categories.
 // The best reading among the picked models leads each row, and every other reading shows how far behind it sits.
 
 import { useMemo, useState, type ReactNode } from 'react';
@@ -11,6 +12,8 @@ import {
   sortBenchmarksByCategory,
   type LeaderboardCategoryKey,
 } from '@/lib/leaderboardCategories';
+import { characteristicsOf, traitOptionMeta } from '@/data/modelCharacteristics';
+import { stageTagOfBenchmark } from '@/lib/pillarFramework';
 import { evalHrefForBenchmark } from '@/lib/evalCatalog';
 
 export const COMPARE_MAX = 8;
@@ -53,6 +56,7 @@ export function LeaderboardCompare({
   models,
   benches,
   best,
+  lensLabel,
   onRemove,
   onClear,
   onBack,
@@ -61,6 +65,7 @@ export function LeaderboardCompare({
   models: FleetModel[];
   benches: FleetBenchmark[];
   best: Map<string, Map<string, FleetLeaderboardEntry>>;
+  lensLabel?: string;
   onRemove: (modelKey: string) => void;
   onClear: () => void;
   onBack: () => void;
@@ -69,6 +74,7 @@ export function LeaderboardCompare({
   const [sharedOnly, setSharedOnly] = useState(false);
 
   const orderedBenches = useMemo(() => sortBenchmarksByCategory(benches), [benches]);
+  const modelSpecs = useMemo(() => models.map((m) => characteristicsOf(m)), [models]);
 
   // per test: the leading value among the picked models and who holds it (ties share it)
   const rows = useMemo(() => {
@@ -80,7 +86,6 @@ export function LeaderboardCompare({
         for (const c of read) {
           if (lead == null || (b.better === 'lower' ? c.value < lead - EPS : c.value > lead + EPS)) lead = c.value;
         }
-        // every reading level with the lead: nobody leads the row
         const tied = read.length >= 2 && read.every((c) => Math.abs(c.value - (lead as number)) <= EPS);
         return { b, cells, readCount: read.length, lead, tied };
       })
@@ -90,7 +95,6 @@ export function LeaderboardCompare({
   const wins = useMemo(() => {
     const out = models.map(() => 0);
     for (const r of rows) {
-      // a row only counts as a win when at least two picked models were read on it
       if (r.lead == null || r.readCount < 2 || r.tied) continue;
       r.cells.forEach((c, i) => {
         if (c && Math.abs(c.value - (r.lead as number)) <= EPS) out[i] += 1;
@@ -136,30 +140,58 @@ export function LeaderboardCompare({
 
   const topWins = Math.max(0, ...wins);
 
+  const archSpecRows: { label: string; values: string[] }[] = [
+    { label: 'Mixer', values: modelSpecs.map((s) => traitOptionMeta('mixer', s.mixer).shortLabel) },
+    {
+      label: 'Attention',
+      values: modelSpecs.map((s) =>
+        s.attnLayers != null && s.layers != null
+          ? `${s.attnLayers}/${s.layers}L (${traitOptionMeta('attention', s.attention).shortLabel})`
+          : traitOptionMeta('attention', s.attention).shortLabel,
+      ),
+    },
+    { label: 'Residual', values: modelSpecs.map((s) => traitOptionMeta('residual', s.residual).shortLabel) },
+    {
+      label: 'QK-Norm / Pos',
+      values: modelSpecs.map(
+        (s) => `${traitOptionMeta('qkNorm', s.qkNorm).shortLabel} · ${traitOptionMeta('posEncoding', s.posEncoding).shortLabel}`,
+      ),
+    },
+    {
+      label: 'Stage / Shape',
+      values: modelSpecs.map((s) => {
+        const lw = s.layers != null && s.width != null ? `${s.layers}L×${s.width}w` : traitOptionMeta('shape', s.shape).shortLabel;
+        return `${traitOptionMeta('stage', s.stage).shortLabel} · ${lw}`;
+      }),
+    },
+  ];
+
   return (
     <div className="bay fleetlb-detail fleetlb-compare" aria-labelledby="fleetlb-compare-heading">
       <div className="fleetlb-detail-head">
         <div>
-          <div className="smallcaps">Compare · {models.length} models · {groups.length} categories · {contested} contested tests</div>
+          <div className="smallcaps">
+            Compare · {models.length} models · {contested} contested tests
+            {lensLabel ? ` · ${lensLabel}` : ''}
+          </div>
           <h3 className="fleetlb-detail-title" id="fleetlb-compare-heading">
             {models.map((m) => m.name).join(' vs ')}
           </h3>
           <p className="s" style={{ margin: '4px 0 0', maxWidth: '80ch' }}>
-            Each model's best variant on each test, grouped across our capability and mind-science categories. The lead
-            among these models is marked; the others show how far behind it they sit. {sharedCount} of {orderedBenches.length}{' '}
-            tests in view have a reading for every model here.
+            Architectural DNA sits right above the scores so you can see whether differences come from mixer, attention
+            ratio, residual scaling, or training stage. {sharedCount} of {orderedBenches.length} tests in view have readings for all picked models.
           </p>
         </div>
         <div className="fleetlb-compare-actions">
           <label className="fleetlb-check">
             <input type="checkbox" checked={sharedOnly} onChange={(e) => setSharedOnly(e.target.checked)} />
-            Only tests every model has read
+            Shared tests only ({sharedCount})
           </label>
           <button type="button" className="fleetlb-pill" onClick={onClear}>
             Clear picks
           </button>
           <button type="button" className="fleetlb-pill" onClick={onBack}>
-            ← Back to matrix
+            ← Back to standings
           </button>
         </div>
       </div>
@@ -190,7 +222,7 @@ export function LeaderboardCompare({
         <table className="fleetlb-matrix fleetlb-compare-table" data-nosort>
           <thead>
             <tr>
-              <th scope="col">Test</th>
+              <th scope="col">Test / Trait</th>
               {models.map((m, i) => (
                 <th key={m.model_key} scope="col" className={m.kind === 'ship' ? 'is-ship' : undefined}>
                   <div className="fleetlb-compare-col">
@@ -209,7 +241,6 @@ export function LeaderboardCompare({
                     </div>
                     <span className="fleetlb-th-sub">
                       {m.org || '—'} · {fmtParamsM(m.params_m)}
-                      {m.kind === 'ship' && (m.org || '').trim().toLowerCase() !== 'nothing up' ? ' · Nothing Up' : ''}
                     </span>
                     <span className={`fleetlb-compare-wins${wins[i] > 0 && wins[i] === topWins ? ' lead' : ''}`}>
                       {wins[i]} {wins[i] === 1 ? 'lead' : 'leads'} of {contested}
@@ -220,12 +251,38 @@ export function LeaderboardCompare({
             </tr>
           </thead>
           <tbody>
+            <tr className="fleetlb-compare-cat">
+              <th scope="rowgroup" colSpan={1 + models.length}>
+                <span className="fleetlb-compare-cat-bar">
+                  <span>
+                    <span className="fleetlb-pill-tag">DNA</span> Architecture &amp; Training Characteristics
+                  </span>
+                </span>
+              </th>
+            </tr>
+            {archSpecRows.map((row) => {
+              const differs = new Set(row.values).size > 1;
+              return (
+                <tr key={row.label} className={differs ? 'fleetlb-compare-diff' : undefined}>
+                  <td>
+                    <span className="fleetlb-compare-trait-lbl">{row.label}</span>
+                    {differs ? <span className="fleetlb-diff-dot" title="Differs across compared models">diff</span> : null}
+                  </td>
+                  {row.values.map((val, idx) => (
+                    <td key={models[idx].model_key} className="fleetlb-compare-trait-val">
+                      {val}
+                    </td>
+                  ))}
+                </tr>
+              );
+            })}
+
             {groups.length === 0 ? (
               <tr>
                 <td colSpan={1 + models.length} className="empty">
                   {sharedOnly
-                    ? 'No test in view has a reading for every model here. Untick "Only tests every model has read".'
-                    : 'None of these models has a reading on the tests in view. Try another suite.'}
+                    ? 'No test in view has a reading for every model here. Untick "Shared tests only".'
+                    : 'None of these models has a reading on the tests in view. Try another lens or category.'}
                 </td>
               </tr>
             ) : (
@@ -241,49 +298,57 @@ export function LeaderboardCompare({
                   }
                   span={1 + models.length}
                 >
-                  {g.rows.map(({ b, cells, lead, readCount, tied }) => (
-                    <tr key={b.key}>
-                      <td>
-                        <div className="fleetlb-model-cell">
-                          <a
-                            className="fleetlb-eval-link"
-                            href={evalHrefForBenchmark(b.key)}
-                            title={`How ${b.name} works & Python implementation`}
-                          >
-                            <b>{b.name}</b>
-                          </a>
-                          <span className="fleetlb-model-sub">
-                            {b.better === 'lower' ? '↓ lower is better' : '↑ higher is better'} · {b.publisher}
-                          </span>
-                        </div>
-                      </td>
-                      {cells.map((c, i) => {
-                        if (!c) {
-                          return (
-                            <td key={models[i].model_key} className="num empty">
-                              not read
-                            </td>
-                          );
-                        }
-                        const isLead = lead != null && readCount >= 2 && !tied && Math.abs(c.value - lead) <= EPS;
-                        const gap = lead != null && !isLead && !tied && readCount >= 2 ? fmtGap(c.value, lead, b) : '';
-                        const mark = gap || (isLead ? 'leads' : tied ? 'tied' : '');
-                        return (
-                          <td key={models[i].model_key} className={`num${isLead ? ' lead' : ''}`}>
-                            <div className="fleetlb-compare-cell">
-                              <span>{fmtBenchScore(c.value, b)}</span>
-                              <span className="fleetlb-th-sub">
-                                {mark}
-                                {mark ? ' · ' : ''}
-                                {variantTag(c)}
-                                {c.se != null ? ` · ±${c.se.toFixed(3)}` : ''}
+                  {g.rows.map(({ b, cells, lead, readCount, tied }) => {
+                    const stageTag = stageTagOfBenchmark(b);
+                    return (
+                      <tr key={b.key}>
+                        <td>
+                          <div className="fleetlb-model-cell">
+                            <div className="fleetlb-model-top">
+                              <a
+                                className="fleetlb-eval-link"
+                                href={evalHrefForBenchmark(b.key)}
+                                title={`How ${b.name} works & Python implementation`}
+                              >
+                                <b>{b.name}</b>
+                              </a>
+                              <span className={`fleetlb-stage-tag is-${stageTag}`}>
+                                {stageTag === 'pretrain' ? 'Base' : 'Post'}
                               </span>
                             </div>
-                          </td>
-                        );
-                      })}
-                    </tr>
-                  ))}
+                            <span className="fleetlb-model-sub">
+                              {b.better === 'lower' ? '↓ lower is better' : '↑ higher is better'} · {b.publisher}
+                            </span>
+                          </div>
+                        </td>
+                        {cells.map((c, i) => {
+                          if (!c) {
+                            return (
+                              <td key={models[i].model_key} className="num empty">
+                                not read
+                              </td>
+                            );
+                          }
+                          const isLead = lead != null && readCount >= 2 && !tied && Math.abs(c.value - lead) <= EPS;
+                          const gap = lead != null && !isLead && !tied && readCount >= 2 ? fmtGap(c.value, lead, b) : '';
+                          const mark = gap || (isLead ? 'leads' : tied ? 'tied' : '');
+                          return (
+                            <td key={models[i].model_key} className={`num${isLead ? ' lead' : ''}`}>
+                              <div className="fleetlb-compare-cell">
+                                <span>{fmtBenchScore(c.value, b)}</span>
+                                <span className="fleetlb-th-sub">
+                                  {mark}
+                                  {mark ? ' · ' : ''}
+                                  {variantTag(c)}
+                                  {c.se != null ? ` · ±${c.se.toFixed(3)}` : ''}
+                                </span>
+                              </div>
+                            </td>
+                          );
+                        })}
+                      </tr>
+                    );
+                  })}
                 </CategoryRows>
               ))
             )}

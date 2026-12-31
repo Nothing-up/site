@@ -105,26 +105,13 @@ export default function QueensberryRulesCharter({ nedLiveScores, board }: Queens
 
   return (
     <section className="bay hb-qb-charter" aria-labelledby="hb-qb-heading">
-      <div className="hb-qb-head">
-        <div>
-          <div className="hb-kicker">Official Division Charter · Sub-400M Parameters</div>
-          <h3 className="hb-qb-title" id="hb-qb-heading">
-            Why Queensberry Rules for a 100M Model?
-          </h3>
+      <div className="hb-qb-compact-bar">
+        <div className="hb-qb-compact-title">
+          <span className="hb-kicker">Queensberry Rules · 5 MCP Championship Rounds</span>
         </div>
-        <div className="hb-qb-thesis">
-          <p>
-            Under 400M parameters, memorizing encyclopaedic trivia trades away the capacity an on-device agent needs.
-            <strong> <a className="fleetlb-eval-link" href="/models/ned-kelly">Ned Kelly 100M</a></strong> (<code>103.1M</code> params, <code>64.8 MB</code> WebGPU Q4,{' '}
-            <code>~$132</code> direct training run, <code>~$230</code> all-in R&amp;D) is built to be an accurate, disciplined browser MCP tool caller — so
-            official Sub-400M bouts are decided strictly across{' '}
-            <strong><a className="fleetlb-eval-link" href="/leaderboard/evals#group-queensberry">five MCP tool-calling &amp; strict JSON schema rounds</a></strong>, while the 8-round{' '}
-            <a className="fleetlb-eval-link" href="/leaderboard/evals">Non-Title Undercard</a> (37 capability checks plus 42 mind-science, dyad attractor, steering, creativity &amp;
-            head-census checks) remains openly visible on the{' '}
-            <a className="fleetlb-eval-link" href="/models/ned-kelly/leaderboard#sub-400m">Sub-400M matrix</a> and{' '}
-            <a className="fleetlb-eval-link" href="/models/hargrave?tab=leaderboard#sub-1b">Hargrave’s Sub-1B matrix</a>.
-          </p>
-        </div>
+        <a className="fleetlb-eval-link" href="/leaderboard/evals#group-queensberry">
+          Methodology &amp; code ↗
+        </a>
       </div>
 
       <div className="hb-qb-rounds" role="list" aria-label="The five Queensberry championship rounds">
@@ -139,6 +126,7 @@ export default function QueensberryRulesCharter({ nedLiveScores, board }: Queens
               key={r.benchKey}
               role="listitem"
               className={`hb-qb-round-card${leader ? ' is-leader' : ''}`}
+              title={r.description}
             >
               <div className="hb-qb-round-top">
                 <span className="hb-qb-badge">{r.round}</span>
@@ -149,7 +137,6 @@ export default function QueensberryRulesCharter({ nedLiveScores, board }: Queens
                   {r.name}
                 </a>
               </h4>
-              <p className="hb-qb-round-desc">{r.description}</p>
               <div className="hb-qb-round-foot">
                 <div>
                   <span className="hb-qb-score">{pct}</span>
@@ -168,15 +155,36 @@ export default function QueensberryRulesCharter({ nedLiveScores, board }: Queens
         })}
       </div>
 
-      <div className="hb-qb-rules" role="list" aria-label="The three Ring Rules">
-        {RING_RULES.map((rule) => (
-          <div key={rule.num} role="listitem" className="hb-qb-rule">
-            <div className="hb-qb-rule-kicker">{rule.num}</div>
-            <h4 className="hb-qb-rule-title">{rule.title}</h4>
-            <p className="hb-qb-rule-body">{rule.body}</p>
+      <details className="hb-qb-fold">
+        <summary>
+          <span id="hb-qb-heading">Why Queensberry Rules for a 100M Model?</span>
+          <span className="hb-qb-fold-hint">3 Ring Rules · Division Charter</span>
+        </summary>
+        <div className="hb-qb-fold-body">
+          <div className="hb-qb-thesis">
+            <p>
+              Under 400M parameters, memorizing encyclopaedic trivia trades away the capacity an on-device agent needs.
+              <strong> <a className="fleetlb-eval-link" href="/models/ned-kelly">Ned Kelly 100M</a></strong> (<code>103.1M</code> params, <code>64.8 MB</code> WebGPU Q4,{' '}
+              <code>~$132</code> direct training run, <code>~$230</code> all-in R&amp;D) is built to be an accurate, disciplined browser MCP tool caller — so
+              official Sub-400M bouts are decided strictly across{' '}
+              <strong><a className="fleetlb-eval-link" href="/leaderboard/evals#group-queensberry">five MCP tool-calling &amp; strict JSON schema rounds</a></strong>, while the 8-round{' '}
+              <a className="fleetlb-eval-link" href="/leaderboard/evals">Non-Title Undercard</a> (37 capability checks plus 42 mind-science, dyad attractor, steering, creativity &amp;
+              head-census checks) remains openly visible on the{' '}
+              <a className="fleetlb-eval-link" href="/models/ned-kelly/leaderboard#sub-400m">Sub-400M matrix</a> and{' '}
+              <a className="fleetlb-eval-link" href="/models/hargrave?tab=leaderboard#sub-1b">Hargrave’s Sub-1B matrix</a>.
+            </p>
           </div>
-        ))}
-      </div>
+          <div className="hb-qb-rules" role="list" aria-label="The three Ring Rules">
+            {RING_RULES.map((rule) => (
+              <div key={rule.num} role="listitem" className="hb-qb-rule">
+                <div className="hb-qb-rule-kicker">{rule.num}</div>
+                <h4 className="hb-qb-rule-title">{rule.title}</h4>
+                <p className="hb-qb-rule-body">{rule.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </details>
     </section>
   );
 }

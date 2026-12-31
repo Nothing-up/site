@@ -212,30 +212,29 @@ describe('LeaderboardShell 3-tab routing (Fight Card, Sub-400M, Ten Goals), Sub-
     expect(screen.getAllByText(/Official Sub-400M Flagship/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/2W.*0T.*0L/).length).toBeGreaterThan(0);
 
-    // Switch to Sub-400M Matrix — opens on All Categories Scorecard showing ≤ 400M models across all categories
+    // Switch to Sub-400M Matrix — opens on streamlined 4-Pillar Scorecard showing ≤ 400M models
     fireEvent.click(screen.getByRole('tab', { name: 'Sub-400M Matrix' }));
     await waitFor(() => {
       expect(screen.getByText('LFM2.5-350M-Instruct')).toBeTruthy();
     });
     expect(screen.queryByText('Granite-4.0-1B')).toBeNull();
     expect(screen.queryByText('Qwen3-1.7B')).toBeNull();
-    // Unscored Tool Model has IFEval, so it appears in All Categories Scorecard
+    // Unscored Tool Model has IFEval, so it appears in the 4-Pillar Scorecard
     expect(screen.getByText('Unscored Tool Model')).toBeTruthy();
-    expect(screen.getByRole('button', { name: /All Categories · Scorecard/i }).getAttribute('aria-pressed')).toBe('true');
-    const mindGroup = screen.getByRole('group', { name: 'Mind Science categories' });
-    expect(within(mindGroup).getByRole('button', { name: /Attractors & Hysteresis/i })).toBeTruthy();
-    expect(within(mindGroup).getByRole('button', { name: /Mechanistic Heads/i })).toBeTruthy();
+    expect(screen.getByRole('button', { name: '4 Pillars' }).getAttribute('aria-pressed')).toBe('true');
 
-    // Drilling into MCP & Tool Calling hides the model that has no MCP readings until unchecked
-    const capGroup = screen.getByRole('group', { name: 'Capability categories' });
-    fireEvent.click(within(capGroup).getByRole('button', { name: /MCP & Tool Calling/i }));
+    // Drilling into MCP & Tool Calling hides the model that has no MCP readings until unchecked in Traits & Filters
+    fireEvent.change(screen.getByRole('combobox', { name: 'Drill into category or suite' }), {
+      target: { value: 'mcp' },
+    });
     expect(screen.queryByText('Unscored Tool Model')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /Traits & Filters/i }));
     expect(screen.getByText(/Hide unscored in suite \(1\)/)).toBeTruthy();
     fireEvent.click(screen.getByRole('checkbox', { name: /Hide unscored in suite/i }));
     expect(screen.getByText('Unscored Tool Model')).toBeTruthy();
 
-    // Banner link inside Sub-400M jumps straight back to Fight Card
-    fireEvent.click(screen.getByRole('button', { name: /Read full Queensberry Rules & 9 Fight Bouts/i }));
+    // Compact action link inside Sub-400M jumps straight back to Fight Card
+    fireEvent.click(screen.getByRole('button', { name: /Queensberry 9 Bouts/i }));
     expect(screen.getByRole('tab', { name: 'Fight Card · 9 Bouts' }).getAttribute('aria-selected')).toBe('true');
 
     // Switch to Ten Goals
@@ -338,15 +337,20 @@ describe('HargraveLeaderboard owns #sub-1b and range filters', () => {
 });
 
 describe('All-Categories Sub-400M Scorecard & Category Drilldown', () => {
-  it('groups all active categories in the Scorecard and drills into individual category benchmarks', async () => {
+  it('opens cleanly on 4 Pillars, switches to 11 Categories, and drills into individual category benchmarks', async () => {
     stubFetch();
     render(<FleetLeaderboard cohort="sub-400m" />);
 
     await waitFor(() => {
-      expect(screen.getByText('Sub-400M · All Categories')).toBeTruthy();
+      expect(screen.getByText('Sub-400M Matrix')).toBeTruthy();
     });
 
-    // All active super-groups and category columns present in scorecard
+    // Default 4-Pillar Scorecard renders without horizontal sprawl
+    expect(screen.getByRole('button', { name: '4 Pillars' }).getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByRole('button', { name: /Open Skills benchmarks/i })).toBeTruthy();
+
+    // Switch to 11 Categories Scorecard
+    fireEvent.click(screen.getByRole('button', { name: '11 Categories' }));
     expect(screen.getByText('Queensberry Title')).toBeTruthy();
     expect(screen.getByText('Capability Undercard')).toBeTruthy();
     expect(screen.getByText('Mind Science & Circuits')).toBeTruthy();
@@ -355,15 +359,14 @@ describe('All-Categories Sub-400M Scorecard & Category Drilldown', () => {
     // Clicking a category drill button switches to that category's individual benchmarks
     fireEvent.click(screen.getByRole('button', { name: /Open Attractors & Hysteresis benchmarks/i }));
     await waitFor(() => {
-      expect(screen.getByText('Sub-400M · Attractors & Hysteresis')).toBeTruthy();
+      expect(screen.getByText('41.0%')).toBeTruthy();
     });
-    expect(screen.getByText('41.0%')).toBeTruthy();
     expect(screen.getByText('22.0%')).toBeTruthy();
 
-    // Return to All Categories Scorecard
-    fireEvent.click(screen.getByRole('button', { name: /← All 4 Categories Scorecard/i }));
+    // Return to 4-Pillar Scorecard
+    fireEvent.click(screen.getByRole('button', { name: /← 4-Pillar Scorecard/i }));
     await waitFor(() => {
-      expect(screen.getByText('Sub-400M · All Categories')).toBeTruthy();
+      expect(screen.getByRole('button', { name: '4 Pillars' }).getAttribute('aria-pressed')).toBe('true');
     });
   });
 
@@ -573,22 +576,136 @@ describe('FleetLeaderboard Operation 7–0 variant priority', () => {
 
     render(<FleetLeaderboard cohort="sub-400m" />);
     await waitFor(() => {
-      expect(screen.getByText('c20 · op70-soup')).toBeTruthy();
+      expect(screen.getByText('Ned Kelly 100M')).toBeTruthy();
     });
 
-    // Drilling into MCP & Tool Calling shows Op 7–0's 26.0% BFCL, not Charter v12's 40.0%
-    const capGroup = screen.getByRole('group', { name: 'Capability categories' });
-    fireEvent.click(within(capGroup).getByRole('button', { name: /MCP & Tool Calling/i }));
+    // Drilling into MCP & Tool Calling shows Op 7–0's 26.0% BFCL (not Charter v12's 40.0%) and variant caption
+    fireEvent.change(screen.getByRole('combobox', { name: 'Drill into category or suite' }), {
+      target: { value: 'mcp' },
+    });
     await waitFor(() => {
       expect(screen.getByText('26.0%')).toBeTruthy();
     });
+    expect(screen.getByText(/c20 · op70-soup/)).toBeTruthy();
     expect(screen.queryByText('40.0%')).toBeNull();
 
-    // All Tests falls back to Charter v12 on IFEval
-    fireEvent.click(screen.getByRole('button', { name: /All Tests \(2\)/i }));
+    // All Evals falls back to Charter v12 on IFEval
+    fireEvent.change(screen.getByRole('combobox', { name: 'Drill into category or suite' }), {
+      target: { value: 'all' },
+    });
     await waitFor(() => {
       expect(screen.getByText('35.0%')).toBeTruthy();
     });
+  });
+
+  it('explores model characteristics (IBM Mamba-2 vs Dense + μP Residual) and 4-pillar Pretraining/Backfire lenses', async () => {
+    const richBoard = {
+      summary: {
+        total_benchmarks: 4,
+        industry_benchmarks: 4,
+        house_benchmarks: 0,
+        total_models: 4,
+        ship_models: 0,
+        outside_models: 4,
+        sub_300m_models: 1,
+        total_scores: 12,
+        updated_at: '2026-12-31T00:00:00Z',
+      },
+      benchmarks: [
+        {
+          key: 'blimp', name: 'BLiMP', publisher: 'NYU', category: 'linguistics',
+          primary_metric: 'acc', better: 'higher', version: '', description: '',
+          is_industry_standard: true, scored_models: 4, leader_model: null, leader_org: null, leader_kind: null, leader_value: null,
+        },
+        {
+          key: 'sciq', name: 'SciQ', publisher: 'AllenAI', category: 'knowledge',
+          primary_metric: 'acc', better: 'higher', version: '', description: '',
+          is_industry_standard: true, scored_models: 4, leader_model: null, leader_org: null, leader_kind: null, leader_value: null,
+        },
+        {
+          key: 'ifeval', name: 'IFEval', publisher: 'Google', category: 'instruction_following',
+          primary_metric: 'prompt_strict', better: 'higher', version: '', description: '',
+          is_industry_standard: true, scored_models: 4, leader_model: null, leader_org: null, leader_kind: null, leader_value: null,
+        },
+        {
+          key: 'persona-steer-lift', name: 'Persona Steer Lift', publisher: 'Anthropic', category: 'steerability',
+          primary_metric: 'logp_lift', better: 'higher', version: '', description: '',
+          is_industry_standard: true, scored_models: 4, leader_model: null, leader_org: null, leader_kind: null, leader_value: null,
+        },
+      ],
+      models: [
+        {
+          model_key: 'outside:ibm-granite/granite-4.0-1b', kind: 'outside', name: 'Granite-4.0-1B', org: 'IBM',
+          params_m: 1000, variants: [{ base: '', tuning: 'instruct' }], benchmarks_scored: 4, industry_scored: 4,
+        },
+        {
+          model_key: 'outside:ibm-granite/granite-4.0-h-350m', kind: 'outside', name: 'Granite-4.0-H-350M', org: 'IBM',
+          params_m: 350, variants: [{ base: '', tuning: 'instruct' }], benchmarks_scored: 4, industry_scored: 4,
+        },
+        {
+          model_key: 'outside:ibm-granite/granite-4.0-350m', kind: 'outside', name: 'Granite-4.0-350M', org: 'IBM',
+          params_m: 350, variants: [{ base: '', tuning: 'instruct' }], benchmarks_scored: 4, industry_scored: 4,
+        },
+        {
+          model_key: 'outside:google/gemma-3-270m', kind: 'outside', name: 'Gemma-3-270M', org: 'Google',
+          params_m: 270, variants: [{ base: '', tuning: 'tool-calling' }], benchmarks_scored: 4, industry_scored: 4,
+        },
+      ],
+      scores: [
+        { benchmark_key: 'blimp', model_key: 'outside:ibm-granite/granite-4.0-1b', kind: 'outside', variant_key: 'g1b@i', model_name: 'Granite-4.0-1B', org: 'IBM', params_m: 1000, base: '', tuning: 'instruct', clean: '', value: 0.85, rank: 1 },
+        { benchmark_key: 'blimp', model_key: 'outside:ibm-granite/granite-4.0-h-350m', kind: 'outside', variant_key: 'gh350@i', model_name: 'Granite-4.0-H-350M', org: 'IBM', params_m: 350, base: '', tuning: 'instruct', clean: '', value: 0.82, rank: 2 },
+        { benchmark_key: 'blimp', model_key: 'outside:ibm-granite/granite-4.0-350m', kind: 'outside', variant_key: 'g350@i', model_name: 'Granite-4.0-350M', org: 'IBM', params_m: 350, base: '', tuning: 'instruct', clean: '', value: 0.78, rank: 3 },
+        { benchmark_key: 'blimp', model_key: 'outside:google/gemma-3-270m', kind: 'outside', variant_key: 'gem@tc', model_name: 'Gemma-3-270M', org: 'Google', params_m: 270, base: '', tuning: 'tool-calling', clean: '', value: 0.74, rank: 4 },
+        { benchmark_key: 'sciq', model_key: 'outside:ibm-granite/granite-4.0-1b', kind: 'outside', variant_key: 'g1b@i', model_name: 'Granite-4.0-1B', org: 'IBM', params_m: 1000, base: '', tuning: 'instruct', clean: '', value: 0.92, rank: 1 },
+        { benchmark_key: 'sciq', model_key: 'outside:ibm-granite/granite-4.0-h-350m', kind: 'outside', variant_key: 'gh350@i', model_name: 'Granite-4.0-H-350M', org: 'IBM', params_m: 350, base: '', tuning: 'instruct', clean: '', value: 0.88, rank: 2 },
+        { benchmark_key: 'sciq', model_key: 'outside:ibm-granite/granite-4.0-350m', kind: 'outside', variant_key: 'g350@i', model_name: 'Granite-4.0-350M', org: 'IBM', params_m: 350, base: '', tuning: 'instruct', clean: '', value: 0.84, rank: 3 },
+        { benchmark_key: 'sciq', model_key: 'outside:google/gemma-3-270m', kind: 'outside', variant_key: 'gem@tc', model_name: 'Gemma-3-270M', org: 'Google', params_m: 270, base: '', tuning: 'tool-calling', clean: '', value: 0.80, rank: 4 },
+        { benchmark_key: 'ifeval', model_key: 'outside:ibm-granite/granite-4.0-1b', kind: 'outside', variant_key: 'g1b@i', model_name: 'Granite-4.0-1B', org: 'IBM', params_m: 1000, base: '', tuning: 'instruct', clean: '', value: 0.72, rank: 1 },
+        { benchmark_key: 'ifeval', model_key: 'outside:ibm-granite/granite-4.0-h-350m', kind: 'outside', variant_key: 'gh350@i', model_name: 'Granite-4.0-H-350M', org: 'IBM', params_m: 350, base: '', tuning: 'instruct', clean: '', value: 0.65, rank: 2 },
+        { benchmark_key: 'ifeval', model_key: 'outside:ibm-granite/granite-4.0-350m', kind: 'outside', variant_key: 'g350@i', model_name: 'Granite-4.0-350M', org: 'IBM', params_m: 350, base: '', tuning: 'instruct', clean: '', value: 0.60, rank: 3 },
+        { benchmark_key: 'ifeval', model_key: 'outside:google/gemma-3-270m', kind: 'outside', variant_key: 'gem@tc', model_name: 'Gemma-3-270M', org: 'Google', params_m: 270, base: '', tuning: 'tool-calling', clean: '', value: 0.55, rank: 4 },
+        { benchmark_key: 'persona-steer-lift', model_key: 'outside:ibm-granite/granite-4.0-1b', kind: 'outside', variant_key: 'g1b@i', model_name: 'Granite-4.0-1B', org: 'IBM', params_m: 1000, base: '', tuning: 'instruct', clean: '', value: 1.4, rank: 1 },
+        { benchmark_key: 'persona-steer-lift', model_key: 'outside:ibm-granite/granite-4.0-h-350m', kind: 'outside', variant_key: 'gh350@i', model_name: 'Granite-4.0-H-350M', org: 'IBM', params_m: 350, base: '', tuning: 'instruct', clean: '', value: 0.9, rank: 2 },
+        { benchmark_key: 'persona-steer-lift', model_key: 'outside:ibm-granite/granite-4.0-350m', kind: 'outside', variant_key: 'g350@i', model_name: 'Granite-4.0-350M', org: 'IBM', params_m: 350, base: '', tuning: 'instruct', clean: '', value: 0.7, rank: 3 },
+        { benchmark_key: 'persona-steer-lift', model_key: 'outside:google/gemma-3-270m', kind: 'outside', variant_key: 'gem@tc', model_name: 'Gemma-3-270M', org: 'Google', params_m: 270, base: '', tuning: 'tool-calling', clean: '', value: -11.55, rank: 4 },
+      ],
+    };
+    stubFetch(richBoard);
+
+    render(<HargraveLeaderboard />);
+    await waitFor(() => {
+      expect(screen.getByText('Granite-4.0-H-350M')).toBeTruthy();
+    });
+
+    // Backfire lens surfaces Gemma-3-270M's -11.55 negative steering inversion directly
+    fireEvent.click(screen.getByRole('button', { name: 'Backfire' }));
+    expect(screen.getByText('Steer -11.55')).toBeTruthy();
+
+    // Judge Base lens excludes IFEval (post-training only), keeping 3 pretraining evals
+    fireEvent.click(screen.getByRole('button', { name: 'Judge Base' }));
+    expect(screen.getByRole('button', { name: 'By Eval (3)' })).toBeTruthy();
+
+    // Open Characteristics Lab — separates Mamba-2 Hybrid from Dense Transformer & surfaces IBM natural ablation
+    fireEvent.click(screen.getByRole('button', { name: 'Characteristics' }));
+    expect(screen.getByText('Mamba-2 Hybrid')).toBeTruthy();
+    expect(screen.getByText('Dense Transformer')).toBeTruthy();
+    expect(screen.getByText('IBM 350M Twin: Mamba-2 Hybrid vs Dense Transformer')).toBeTruthy();
+
+    // Switch axis to Residual Stream — shows μP Scaled Residual vs Sandwich / Peri-Norm
+    fireEvent.click(screen.getByRole('tab', { name: 'Residual' }));
+    expect(screen.getByText('μP Scaled Residual')).toBeTruthy();
+    expect(screen.getByText('Sandwich / Peri-Norm')).toBeTruthy();
+
+    // Filter Standings to μP Scaled Residual — hides Gemma-3-270M (Peri-Norm) and shows active chip
+    const filterButtons = screen.getAllByRole('button', { name: 'Filter →' });
+    fireEvent.click(filterButtons[0]);
+    expect(screen.getByText('Granite-4.0-1B')).toBeTruthy();
+    expect(screen.queryByText('Gemma-3-270M')).toBeNull();
+    expect(screen.getByRole('button', { name: /Clear Residual Stream & Norm filter/i })).toBeTruthy();
+
+    // Pretraining vs. Post-Training Guide drawer toggles cleanly
+    fireEvent.click(screen.getByRole('button', { name: 'Pretraining vs. Post-Training Guide' }));
+    expect(screen.getByText('The 4-Pillar Pretraining vs. Post-Training Rubric')).toBeTruthy();
   });
 
   it('renders canonical Ned Kelly 100M flagship goals and refuses downgrade from older live API versions', async () => {

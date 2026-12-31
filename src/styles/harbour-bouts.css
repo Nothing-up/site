@@ -4,8 +4,8 @@
 .hb-section {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 20px;
-  margin: 18px 0 40px;
+  gap: 14px;
+  margin: 12px 0 88px;
 }
 
 .hb-section > * {
@@ -14,9 +14,9 @@
 
 /* Fighter Profile & Vitals Banner (Top of Tab 2) */
 .hb-profile {
-  padding: 18px 22px;
+  padding: 14px 18px;
   display: grid;
-  gap: 16px;
+  gap: 12px;
   background:
     radial-gradient(ellipse at top right, color-mix(in srgb, var(--brass) 10%, transparent), transparent 60%),
     color-mix(in srgb, var(--wood-2, #12161c) 92%, transparent);
@@ -291,14 +291,73 @@
   line-height: 1.4;
 }
 
-/* Queensberry Rules Charter */
+/* Queensberry Rules Charter (streamlined: 5 round score tiles + collapsible 3 Ring Rules) */
 .hb-qb-charter {
-  padding: 20px 22px;
+  padding: 14px 18px;
   display: grid;
-  gap: 18px;
+  gap: 12px;
   background:
     radial-gradient(ellipse at top left, color-mix(in srgb, var(--brass) 9%, transparent), transparent 58%),
     color-mix(in srgb, var(--wood-black) 66%, var(--panel));
+}
+
+.hb-qb-compact-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  font-size: var(--fs-xs);
+}
+
+.hb-qb-fold {
+  border-top: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  padding-top: 10px;
+}
+
+.hb-qb-fold > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+  cursor: pointer;
+  color: var(--brass-hi);
+  font-family: var(--display);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-medium);
+  list-style: none;
+}
+
+.hb-qb-fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+.hb-qb-fold > summary::before {
+  content: '▸';
+  display: inline-block;
+  margin-inline-end: 7px;
+  color: var(--brass);
+  transition: transform 150ms ease;
+}
+
+.hb-qb-fold[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.hb-qb-fold-hint {
+  margin-inline-start: auto;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sand);
+}
+
+.hb-qb-fold-body {
+  display: grid;
+  gap: 14px;
+  padding-top: 12px;
 }
 
 .hb-qb-head {

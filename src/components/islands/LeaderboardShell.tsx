@@ -92,13 +92,23 @@ function LeaderboardShellInner({ initialClaims, bundleMb, bfclV4Score, onRedirec
   return (
     <div className="lbs-shell">
       <header className="lbs-header">
-        <div className="lbs-eyebrow">Nothing Up · Ned Kelly 100M</div>
-        <h1 className="lbs-title">Leaderboard</h1>
+        <div className="lbs-header-row">
+          <div>
+            <div className="lbs-eyebrow">Nothing Up · Ned Kelly 100M</div>
+            <h1 className="lbs-title">Leaderboard</h1>
+          </div>
+          <div className="lbs-header-links">
+            <a className="lbs-head-link" href="/models/hargrave?tab=leaderboard#sub-1b">
+              Hargrave Sub-1B Matrix →
+            </a>
+            <a className="lbs-head-link" href="/leaderboard/evals">
+              All 21 Eval Guides ↗
+            </a>
+          </div>
+        </div>
         <p className="lbs-sub">
-          The 5-round Queensberry Rules for sub-400M MCP tool calling, Ned Kelly 100M’s 9-bout fight card,
-          the all-category Sub-400M benchmark matrix, and the ten release checks we set ourselves.{' '}
-          <a href="/leaderboard/evals">Read all 21 eval guides →</a> ·{' '}
-          <a href="/models/hargrave?tab=leaderboard#sub-1b">Sub-1B models live on Hargrave’s Leaderboard →</a>
+          9–0 Queensberry MCP fight card, all-category Sub-400M standings with architectural characteristic explorer, and
+          our ten release checks.
         </p>
       </header>
 
@@ -157,6 +167,7 @@ function LeaderboardShellInner({ initialClaims, bundleMb, bfclV4Score, onRedirec
             key="sub-400m"
             api={fleetApi}
             cohort="sub-400m"
+            compactHeader
             onOpenFightCard={() => setTab('fight-card')}
           />
         ) : null}

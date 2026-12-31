@@ -416,10 +416,6 @@ import {
       hidden
       aria-label="Hargrave 333M Sub-1B Leaderboard"
     >
-      <div class="m400-giant-topbar">
-        <button type="button" class="m400-btn" data-m400-tab="blueprint">← Back to Hargrave 333M Blueprint</button>
-        <span class="m400-giant-crumb">Hargrave 333M · Consolidated Live Leaderboard</span>
-      </div>
       <HargraveLeaderboard client:load />
     </section>
   </main>
@@ -502,7 +498,7 @@ import {
           });
         });
 
-        const lbHashes = new Set(['leaderboard', 'sub-1b', 'sub1b', 'sub-400m', 'sub400']);
+        const lbHashes = new Set(['leaderboard', 'sub-1b', 'sub1b', 'sub-400m', 'sub400', '400m-1b', 'all']);
         const bkHashes = new Set(['bakeoffs', 'bk-phase-a', 'bk-phase-b', 'bk-axes-pillars', 'bk-logos-vs-synthesis']);
         if (paramTab === 'leaderboard' || lbHashes.has(hash.toLowerCase()) || params.has('compare')) {
           setTab('leaderboard', '', false);
