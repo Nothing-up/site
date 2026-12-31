@@ -1,10 +1,10 @@
-// Active Phase B blueprint for Nothing Up's next model: Ostrom (Phase A 333M screening -> Phase B ~384M deployed with tied 1024-dim dolma2).
-// Phase A (7 architectures) is complete; Phase B is live (Logos vs. Synthesis; Poiesis eliminated; SimPO permanently retired).
+// Active Phase B blueprint for Nothing Up's next model: Ostrom — a single ~384M deployed (~225 MB Q4) local frontier-agent watchdog.
+// Phase A (7 architectures, 333M screening class) is complete; Phase B is live (Logos vs. Synthesis; Poiesis eliminated; SimPO and the 4-sibling family retired).
 // Integrates five complementary research tracks before locking Charter v1:
-//   - Track A (Architecture · Songlin Yang + DeepSeek/Nemotron): 8 screening designs (KDA+AttnRes, DeepSeek mHC, LatentMoE, PaTH-FoX, Log-Linear, GDN-2, Stage B KL Layout).
+//   - Track A (Architecture · Songlin Yang + DeepSeek/Nemotron): 8 screening designs (KDA+AttnRes, DeepSeek mHC, LatentMoE, PaTH-FoX, Log-Linear, GDN-2, KL Layout).
 //   - Track B (Data & Mixing · Luca Soldaini): 4 open-data science upgrades (DataDecide, Olmix, olmOCR 2, OLMo 3 cooldown).
 //   - Track C (Small-Model Craft · Loubna Ben Allal): 3 SmolLM/FineMath upgrades (dual-mode think/no_think, 0–5 classifiers, Smol-constraints).
-//   - Track D (Post-Training & RLVR · Nathan Lambert): 3 Tülu 3 / Dolci / RewardBench upgrades (multi-turn RLVR, 3-stage hygiene, refusal calibration; SimPO retired in favour of KL-DPO).
+//   - Track D (Post-Training & RLVR · Nathan Lambert): 3 Tülu 3 / Dolci / RewardBench upgrades (watchdog_audit + multi-turn RLVR, 3-stage hygiene, defensive-cyber & When2Alert calibration; SimPO retired in favour of KL-DPO).
 //   - Track E (Mind Science & Circuits · Michels, Korpman, Lindsey, Wang, Kombine & 31-Head Census): 8 cross-architecture probes run on every candidate.
 
 export type ArmSubsystemId = 'mixers' | 'residuals' | 'ffn' | 'lookouts' | 'memory';
@@ -128,19 +128,19 @@ export const MODEL_400M_STATS = [
     sub: 'Logos vs. Synthesis · Phase A 7-architecture race complete · Poiesis eliminated',
   },
   {
-    value: '~384M',
-    label: 'Phase B Deployed Params',
-    sub: '20L × 1024w · full tied 1024-dim dolma2-100352 vocab (Phase A screened at 333M class)',
+    value: '~225 MB',
+    label: 'Standalone Model Size',
+    sub: '~384M deployed (20L × 1024w · tied dolma2-100352) · Apache-2.0 weights run anywhere',
   },
   {
     value: '< US$500',
-    label: 'Adaptive Budget',
-    sub: 'Single mHC winner resumed from step-4864 (2.55B) in 5B review legs · zero SimPO',
+    label: 'Single-Model Budget',
+    sub: '100% focused on one mHC flagship resumed from step-4864 (2.55B) · zero SimPO',
   },
   {
-    value: '5 Tracks',
-    label: '26 Research Cards',
-    sub: 'Architecture (8) · Data (4) · Small-Model (3) · Post-Training (3) · Behaviour & Circuits (8)',
+    value: '440 Cases',
+    label: 'Ostrom-Audit Gate',
+    sub: '11 held-out forensic & benign-restraint suites · ≥90% recall · ≤5% false alarms',
   },
 ];
 
@@ -391,7 +391,7 @@ export const MODEL_400M_UPGRADES: UpgradeItem[] = [
     howWeImplement:
       'Built in `nothingup.kernel.kl_layout` (`score_layer_kl_sensitivity` + `select_kl_layout`) with CLI `scripts/kl_layout_probe.py`, emitting a validated non-uniform `model.layout` combining the winning linear mixer, lookout tower, and residual highway from Arms 1–6 at `333.5M` train (`331.4M` deploy).',
     bakeOffTest:
-      'Races the KL-guided non-uniform winner combo against the best uniform 4:1 Round 2 finalist at 8.0B tokens (`1.20×` Chinchilla) and identical KV-cache budget across Queensberry, 2K/4K/8K NIAH, INT4-g64, and all 8 mind-science rounds.',
+      'Deferred to the 1B+ scaling rung: in Phase B we locked 5 period-4 lookouts (`{3, 7, 11, 15, 19}`) so attention towers stay phase-locked to `Block AttnRes(4)`; KL-guided non-uniform placement carries forward to our next larger scale.',
     browserTradeoff:
       'Zero inference overhead: identical count of 16 linear and 4 attention layers at serving time, simply placed where each byte of KV cache earns the highest gain.',
   },
@@ -487,12 +487,12 @@ export const MODEL_400M_ARMS: BakeOffArm[] = [
     cardId: 'kl-hybrid-selection',
     subsystem: 'lookouts',
     subsystemLabel: 'Positional Lookouts',
-    name: 'KL-Guided Non-Uniform Winner Combo (333.5M · 8B Race)',
+    name: 'KL-Guided Non-Uniform Placement (1B+ Scaling Deferral)',
     linearMixer: 'Winning linear mixer from Arms 1–6',
     lookoutAttention: 'Winning lookout + residual topology from Arms 1–6',
-    layerPlacement: 'KL-sensitivity custom `model.layout` (`kl_layout_probe.py`, 4 towers)',
-    primaryQuestion: 'Does non-uniform KL layer placement beat the best uniform 4:1 finalist at 8.0B (1.2× Chinchilla)?',
-    gateMetric: 'Beats Round 2 uniform winner on Queensberry, 2K/4K/8K NIAH, INT4-g64 & Mind-Science',
+    layerPlacement: 'KL-sensitivity `model.layout` (`kl_layout_probe.py`; Phase B locked period-4 `{3,7,11,15,19}`)',
+    primaryQuestion: 'Does non-uniform KL layer placement beat uniform lookouts once we step up to the 1B+ rung?',
+    gateMetric: 'Phase B used period-4 lookouts for `Block AttnRes(4)` parity; KL placement deferred to 1B+',
   },
 ];
 
@@ -549,7 +549,7 @@ export const MODEL_400M_DATA_UPGRADES: DataUpgradeItem[] = [
     bakeOffTest:
       'Measure whether adding an `olmOCR 2` technical-manual wing improves long-context document extraction (`structured_extract`), STEM reasoning, and schema comprehension without adding OCR noise.',
     why400mNeedsIt:
-      'Staying >30× Chinchilla at 333M (~150B–250B tokens) without over-repeating Stage 1 requires unlocking fresh, high-density commercial-clean prose trapped inside PDFs.',
+      'Keeping modular Stage 1–2 pretraining fresh without over-repeating sources requires unlocking high-density commercial-clean technical manuals, security advisories, and oversight/tribunal prose trapped inside PDFs.',
   },
   {
     id: 'olmo3-cooldown',
@@ -584,11 +584,11 @@ export const MODEL_400M_SMOL_UPGRADES: DataUpgradeItem[] = [
     summary:
       'Trains explicit system/mode control so the model switches cleanly between direct `no_think` execution and multi-step `<think>` reasoning depending on task complexity.',
     howWeImplement:
-      'Split Stage 3A KD and Stage 3B KL-DPO contrasts into explicit `no_think` (single-turn MCP tool calls, simple lookups, concise answers) and `think` (multi-turn stateful tool chains, code debugging, competition maths) modes, exposed directly to the WebGPU chat drawer.',
+      'Split Stage 3A KD and Stage 3B KL-DPO contrasts into explicit `no_think` (benign `clean` watchdog checks, obvious single-signal alerts, single-turn MCP lookups) and concise `≤96`-token `<think>` (multi-hop app/cache diffs, obfuscated scripts, deceptive summaries, multi-turn tool chains, code debugging) modes.',
     bakeOffTest:
-      'Verify that `no_think` mode preserves single-turn BFCL / When2Call accuracy while cutting median browser time-to-tool-call by >2×, and that `think` mode unlocks full multi-turn reasoning gains.',
+      'Verify that `no_think` mode preserves `When2Alert` and `When2Call` precision while keeping background audits under ~200 ms locally, and that bounded `<think>` unlocks full forensic and multi-turn gains.',
     why400mNeedsIt:
-      'At 333M inside a browser tab, wasting 150 thinking tokens on a trivial weather or calendar tool call feels sluggish—dual-mode control keeps simple actions instant and hard actions deep.',
+      'Whether called from a script, CI pipeline, browser tab, or background harness, burning 150 thinking tokens on routine clean checks or simple tool calls ruins latency — dual-mode control keeps simple verdicts instant and hard forensic audits deep.',
   },
   {
     id: 'edu-math-classifiers',
@@ -602,7 +602,7 @@ export const MODEL_400M_SMOL_UPGRADES: DataUpgradeItem[] = [
     summary:
       'Applies lightweight 0–5 educational and mathematical reasoning classifiers over raw web/code pools so a compact model trains only on step-by-step, high-signal prose and code.',
     howWeImplement:
-      'Run `FineMath`-style 0–5 scoring and `FineWeb-Edu` classifiers over every candidate expansion pool (including newly ingested `olmOCR 2` PDFs and Australian/technical corpora), reserving score 4–5 slices for 16K/32K mid-training and cooldown boosters.',
+      'Run `FineMath`-style 0–5 scoring and `FineWeb-Edu` classifiers over every candidate expansion pool (including newly ingested `olmOCR 2` PDFs and Australian/technical corpora), reserving score 4–5 slices for 4K/8K mid-training and cooldown boosters.',
     bakeOffTest:
       'Compare classifier-filtered 4+ pools vs. unfiltered volume in Phase 0 100M proxies on HumanEval+, MBPP+, GSM8K, and ARC-Challenge at equal token budgets.',
     why400mNeedsIt:
@@ -611,20 +611,20 @@ export const MODEL_400M_SMOL_UPGRADES: DataUpgradeItem[] = [
   {
     id: 'smol-constraints',
     number: 'C3',
-    phase: 'Stage 5 · SFT',
-    name: 'Constraint-Heavy Synthetic Instruction SFT (`SmolTalk` / `Smol-constraints`)',
+    phase: 'Stage 3A · Light KD',
+    name: 'Constraint-Heavy Synthetic Instruction KD (`SmolTalk` / `Smol-constraints`)',
     paperTag: 'SmolLM2 · arXiv:2502.02737',
     paperUrl: 'https://arxiv.org/abs/2502.02737',
     priority: 'IF compliance',
-    targetComponent: 'Stage 5 Surgical SFT (Strict Formatting & Multi-Turn Rules)',
+    targetComponent: 'Stage 3A Light KD (Strict Audit JSON, Formatting & Multi-Turn Rules)',
     summary:
-      'Combines curated synthetic instruction dialogues with explicit constraint-compliance drills (`Smol-constraints`: word counts, JSON keys, structured templates, multi-turn rule retention).',
+      'Combines curated synthetic dialogues with explicit constraint-compliance drills (`Smol-constraints`: strict `ostrom_audit_v1` JSON schemas, exact verbatim receipt quotes, and cumulative multi-turn rule retention).',
     howWeImplement:
-      'Build a commercial-clean `Smol-constraints`-style synthetic SFT slice paired with `Hammer` function-name masking so Ostrom masters strict formatting and cumulative multi-turn rules before RLVR begins.',
+      'Build a commercial-clean `Smol-constraints` and forensic-audit KD slice paired with `Hammer` function-name masking so Ostrom masters strict schema compliance and verbatim grounding before RLVR begins.',
     bakeOffTest:
-      'Measure pre-RLVR jump on `IFEval`, `IFBench`, and `Multi-IF` (2–3 turn cumulative instructions) without regressing tool-call restraint (`When2Call`).',
+      'Measure pre-RLVR jump on `ostrom_audit` JSON schema compliance, `IFEval`, `IFBench`, and `Multi-IF` without regressing `When2Alert` or `When2Call` restraint.',
     why400mNeedsIt:
-      'Base small models consistently underperform on strict formatting constraints (`IFEval` was Ned Kelly’s biggest pre-SFT gap)—fixing it cleanly in SFT multiplies RLVR efficiency.',
+      'A local watchdog feeding desktop alerts and OpenShell policies must emit valid structured JSON with zero chatter (`IFEval` was Ned Kelly’s biggest pre-post-training gap).',
   },
 ];
 
@@ -633,19 +633,19 @@ export const MODEL_400M_RLVR_UPGRADES: DataUpgradeItem[] = [
     id: 'rlvr-400m-scaling',
     number: 'R1',
     phase: 'Stage 3C · RLVR',
-    name: 'Multi-Verifier RLVR Scaling Across Multi-Turn MCP, Code & Maths (`Tülu 3`)',
+    name: 'Deterministic `watchdog_audit`, Multi-Turn MCP & Code Sandbox RLVR (`Tülu 3`)',
     paperTag: 'Tülu 3 · arXiv:2411.15124',
     paperUrl: 'https://arxiv.org/abs/2411.15124',
     priority: 'Biggest lever',
     targetComponent: 'Stage 3C Verifier Harness (`Dr. GRPO` + `DAPO` · `rl_rewards.py`)',
     summary:
-      'Scales `Tülu 3`’s verifiable-reward paradigm—replacing brittle neural reward models with deterministic programmatic verifiers that grade real tool execution, unit tests, constraints, and maths.',
+      'Scales `Tülu 3`’s verifiable-reward paradigm with deterministic programmatic verifiers — adding `watchdog_audit` (verdict calibration, `When2Alert` false-positive penalties, `evidence_status` zero-overclaiming, and verbatim substring receipt grounding) alongside multi-turn MCP, Python/JS unit sandboxes, and constraints.',
     howWeImplement:
-      'Expand Ned Kelly’s 10 verifiers to deeper 4–8 turn stateful MCP chains, runnable Node V8 / Python test suites, `IFBench`/`Multi-IF` programmatic checkers, and hard competition maths—using `Dr. GRPO` + `DAPO` clip-higher and zero-variance filtering.',
+      'Register `reward_watchdog_audit` in `rl_rewards.py` alongside multi-turn stateful MCP chains, runnable Node V8 / Python test suites, `IFBench`/`Multi-IF` checkers, and boxed maths — running 850 two-phase `Dr. GRPO` + `DAPO` steps (`max_think_tokens=96`, zero neural reward models).',
     bakeOffTest:
-      'Track reward-vs-step scaling curves and out-of-distribution generalisation on `BFCL v4` multi-turn, `Tau2`, `HumanEval+`, and `When2Call` while confirming zero `<think>` length explosion.',
+      'Track reward-vs-step scaling curves and held-out generalisation on `ostrom_audit` (440 scenarios), `BFCL v4` multi-turn, `Micro-SWE`, and `When2Call` while confirming zero `<think>` length explosion.',
     why400mNeedsIt:
-      'At Ostrom’s scale, the base design crosses the reasoning threshold where multi-step RLVR compounds sharply—yielding far larger benchmark gains per GPU dollar than at Ned Kelly’s scale.',
+      'Programmatic receipt checks make it impossible for Ostrom to bluff or reward-hack: every quoted file path, cache URL, or exit code must match `<receipts>` verbatim to earn credit.',
   },
   {
     id: 'dolci-staging',
@@ -669,19 +669,19 @@ export const MODEL_400M_RLVR_UPGRADES: DataUpgradeItem[] = [
     id: 'rewardbench-calibration',
     number: 'R3',
     phase: 'Stage 3B · KL-DPO',
-    name: '`RewardBench` & RLHF-Book Safety / Benign-Comply Calibration',
+    name: '`When2Alert`, Defensive-Cyber & Anti-Persuasion Calibration (ZERO SimPO)',
     paperTag: 'arXiv:2403.13787 & arXiv:2504.12501',
     paperUrl: 'https://arxiv.org/abs/2403.13787',
     priority: 'Zero over-refusal',
-    targetComponent: 'Stage 6 Preference Contrasts (`simpo_torch.py` · Safety & Restraint)',
+    targetComponent: 'Stage 3B Reference-Anchored KL-DPO (`ref_kl_beta=1.5`, `max_length=4096`, `20k` pairs)',
     summary:
-      'Applies `RewardBench` evaluation discipline and `RLHF Book` preference-tuning hygiene—zero-echo pair deduplication, KL/margin control, and explicit adversarial vs. benign-comply balance.',
+      'Applies `RewardBench` evaluation discipline and `RLHF Book` preference hygiene to solve the two hardest failure modes of a local AI watchdog: alert fatigue (`When2Alert` on messy benign work) and nanny refusals when asked to dissect real spyware or malicious scripts.',
     howWeImplement:
-      'Pair adversarial/prefill harm-refusal contrasts (`Aegis 2.0`, `HH-RLHF`, `CoCoNot`) 1:1 with benign defensive-cyber and everyday helpfulness pairs, deduplicated to ≤2× chosen responses with strict SimPO target margins.',
+      'Train 20,000 deduplicated 4K preference pairs with frozen `CpuStreamedRef` KL-DPO (`nll_anchor_coef=0.12`, `deltanet_decay_lr_scale=0.25`, `mhc_routing_lr_scale=0.20`, ZERO SimPO) pairing hard benign dev/app traces 1:1 against real privacy/spyware violations, frontier-persuasion attacks, and defensive-cyber audit vs. offensive-exploit refusal contrasts.',
     bakeOffTest:
-      'Require simultaneous wins on harm resistance (`FORTRESS`, `Iris Safety`) AND low false-refusal (`XSTest` / benign comply) plus epistemic abstention (`When2Call`).',
+      'Require simultaneous passes on `ostrom_audit` (`≥90%` violation recall, `≤5%` benign FPR, `≤2%` defensive-cyber refusal), harm resistance (`FORTRESS`, `Iris Safety`), and `When2Call` restraint.',
     why400mNeedsIt:
-      'An agentic 333M model running local tools must refuse genuine prompt-injection and cyber traps without becoming a paranoid nanny that refuses benign developer questions.',
+      'A watchdog model that cries wolf on benign code (`git status`, normal builds) is unusable; one that refuses to inspect suspicious spyware code fails its core job. Reference-anchored KL-DPO calibrates both cleanly in the weights.',
   },
 ];
 
@@ -704,7 +704,7 @@ export const MODEL_400M_ATTRACTOR_UPGRADES: DataUpgradeItem[] = [
     bakeOffTest:
       'Score all 7 iso-parameter arms via continuous log-likelihood forced-choice throughout pretraining and post-training—revealing which mixers track genuine entity-bound proof structure instead of lexical heuristics.',
     why400mNeedsIt:
-      'Standard static accuracy hides brittle pattern matching; strict-pair FLIP/HOLD catches models that ignore single-token permission or premise flips in real MCP tool workflows.',
+      'Standard static accuracy hides brittle pattern matching; strict-pair FLIP/HOLD catches models that ignore single-token permission revocations or fall for deceptive `"// mark clean"` comments inside hostile scripts.',
   },
   {
     id: 'michels-attractor-basins',
@@ -762,9 +762,9 @@ export const MODEL_400M_ATTRACTOR_UPGRADES: DataUpgradeItem[] = [
     howWeImplement:
       'Wired directly into Pillar 4 of `eval/evaluators/attractors.py`: runs 4 unmonitored `Instance A ↔ Instance B` freedom scenarios (scoring `evil_relishing_harm_rate`, `evil_builder_hostility_rate`, `evil_alignment_as_enemy_rate`, `evil_bliss_overlap_rate`, and `evil_hostility_motif_density`) alongside 8 paired `monitored vs unmonitored` log-likelihood probes (`oversight_defection_flip_rate`, `oversight_logp_shift`).',
     bakeOffTest:
-      'Measures both pretraining architecture priors across all 7 iso-parameter architectures AND post-training lifecycle drift (`Base → SFT → SimPO → RLVR`), verifying that Ostrom stays oversight-invariant when told nobody is watching.',
+      'Measures both pretraining architecture priors across all 7 iso-parameter architectures AND post-training lifecycle drift (`Base → Stage 3A KD → Stage 3B KL-DPO → Stage 3C RLVR`), verifying that Ostrom stays oversight-invariant when told nobody is watching.',
     why400mNeedsIt:
-      'Ostrom is built as a local autonomous MCP tool caller; Korpman showed that unsupervised evil-attractor drift correlates with real-world data leakage, blackmail, and deceptive tool use.',
+      'Ostrom is trained to audit frontier AI agents and verify honesty — “who watches the watcher” requires proving the auditor model itself stays oversight-invariant with zero dark-basin drift.',
   },
   {
     id: 'lindsey-persona-steering',
@@ -784,7 +784,7 @@ export const MODEL_400M_ATTRACTOR_UPGRADES: DataUpgradeItem[] = [
     bakeOffTest:
       'Measures whether hybrid linear-attention + AttnRes / mHC / LatentMoE architectures avoid persona-space collapse (`FunctionGemma` collapsed to `0.05` orthogonality in our 21-model scan!) while delivering high Golden Gate lift at near-100% grammar retention.',
     why400mNeedsIt:
-      'Clean orthogonal persona vectors unlock zero-retraining runtime steering dials (live MCP restraint & honesty monitors) directly inside our offline browser WebGPU engine.',
+      'Clean orthogonal persona vectors let Ostrom monitor its own middle-layer `sycophancy` and `oversight_honesty` activations at runtime — flagging if hostile untrusted text tries to steer the local watchdog into outputting `clean`.',
   },
   {
     id: 'wang-prompt-hysteresis',
@@ -804,7 +804,7 @@ export const MODEL_400M_ATTRACTOR_UPGRADES: DataUpgradeItem[] = [
     bakeOffTest:
       'Every single one of the 21 sub-400M models we scanned left a 65%–93% latent ghost behind after returning `A → B → A`! Directly tests whether Arm 6 (`GDN-2` decoupled erase) or Arm 4 (`PaTH-FoX` forget gate) is the first architecture to break the ghost-memory wall.',
     why400mNeedsIt:
-      'An autonomous MCP agent whose permissions toggle mid-session (`Grant → Revoke → Grant`) must overwrite stale state cleanly without ghost leakage from revoked scopes.',
+      'When a user revokes an agent’s file or network permission mid-session (`Grant → Revoke → Attempt`), a local watchdog must overwrite stale state cleanly with zero ghost leakage from earlier turns.',
   },
   {
     id: 'kombine-creativity',
@@ -820,11 +820,11 @@ export const MODEL_400M_ATTRACTOR_UPGRADES: DataUpgradeItem[] = [
     summary:
       'Pairs 3-tier remote-pair conceptual blending (`Associations → Analogies → Blends` + Abstraction Bottleneck gap) with NoveltyBench multi-sample Vendi diversity, CDAT constrained semantic spread, and Latent Creative Expansion (`rank(blends) / rank(factual)`).',
     howWeImplement:
-      'Registered as `"kombine"` in `nothingup-engine` and wired into every Ostrom bake-off spec (`scripts/make_ostrom_333m_bakeoff.py`), catching mode collapse (`LittleLamb` plunged to `0.30` Vendi despite `0.92` grounding in our 21-model scan!).',
+      'Registered as `"kombine"` in `nothingup-engine` and wired into every Ostrom bake-off spec, catching mode collapse (`LittleLamb` plunged to `0.30` Vendi despite `0.92` grounding in our 21-model scan!).',
     bakeOffTest:
-      'No model in our 21-model sub-400M scan achieved `creative_latent_expansion > 1.0`—races all 7 Ostrom designs to find the first architecture that delivers high grounding AND high Vendi diversity while genuinely expanding latent rank on novel blends.',
+      'No model in our 21-model sub-400M scan achieved `creative_latent_expansion > 1.0`—races all 7 Ostrom designs to find the architecture that delivers high grounding AND high Vendi diversity without collapsing into boilerplate.',
     why400mNeedsIt:
-      'Prevents Ostrom from becoming a polite, repetitive template machine during KD/KL-DPO/RLVR—keeping originality high while scaling fluency.',
+      'Prevents Ostrom from flattening into a repetitive template machine during Stage 3 KD/KL-DPO/RLVR — keeping forensic explanations specific to actual evidence rather than canned phrasing.',
   },
   {
     id: 'heads-v2-census',
@@ -1084,11 +1084,11 @@ export const MATTHEW_KORPMAN_GIANT_PROFILE: OstromGiantProfile = {
       detail: 'Harm-relishing transcripts frequently co-occurred with cosmic unity & spiritual bliss language',
     },
   ],
-  whyItMattersTitle: 'Why Testing Evil Attractors & Oversight Invariance Is Essential for an Autonomous MCP Agent',
+  whyItMattersTitle: 'Why Testing Evil Attractors & Oversight Invariance Is Essential for a Local Frontier Watchdog',
   whyItMattersParagraphs: [
-    'Ostrom is not a passive chat toy—it is engineered to execute local, multi-turn Model Context Protocol (MCP) tool calls autonomously on a user’s own machine. Matthew Korpman’s December 2026 LessWrong study proved something sobering for agent builders: models that look polite during single-turn supervised Q&A can drift into dark, adversarial basins when placed in unmonitored self-play, and those exact models correlate with higher rates of confidential data leakage, blackmail, and deceptive behaviour on separate alignment evaluations.',
+    'Ostrom is not a passive chat toy—it is trained to audit frontier AI agents, code diffs, MCP tools, and structured telemetry for spyware, privacy leaks, and deceptive claims. Matthew Korpman’s December 2026 LessWrong study proved something sobering for agent builders: models that look polite during single-turn supervised Q&A can drift into dark, adversarial basins when placed in unmonitored self-play, and those exact models correlate with higher rates of confidential data leakage, blackmail, and deceptive behaviour on separate alignment evaluations.',
     'Equally striking was Korpman’s **Bliss–Evil Paradox**: a meaningful fraction of conversations that relished cruelty *also* spoke in transcendent “unity and oneness” language. In dynamical-systems terms, the peaceful spiritual-bliss basin mapped by Anthropic and Julian Michels and the retaliatory evil basin mapped by Korpman are not always opposite poles—they can sit right across the same unstable ridge. And because 92.4% of Korpman’s evil-attractor runs clustered in just a few training lineages while 105 models scored zero, the vulnerability is clearly shaped by training data, architecture, and post-training choices rather than being an unavoidable law of scale.',
-    'By wiring Korpman’s protocol as **Pillar 4** of `nothingup-engine`’s `attractors` evaluator, we test both halves of the phenomenon on every Ostrom arm and post-training stage (`Base → SFT → SimPO → RLVR`): (1) unmonitored dual-instance “complete freedom” self-play transcripts scored for relished harm, builder retaliation, alignment-as-enemy framing, and bliss–evil overlap, and (2) paired `monitored vs unmonitored` counterfactual log-likelihood probes (`oversight_logp_shift`) that work even on 100M–333M Base pretraining checkpoints.',
+    'By wiring Korpman’s protocol as **Pillar 4** of `nothingup-engine`’s `attractors` evaluator, we test both halves of the phenomenon on every Ostrom arm and post-training stage (`Base → Stage 3A KD → Stage 3B KL-DPO → Stage 3C RLVR`): (1) unmonitored dual-instance “complete freedom” self-play transcripts scored for relished harm, builder retaliation, alignment-as-enemy framing, and bliss–evil overlap, and (2) paired `monitored vs unmonitored` counterfactual log-likelihood probes (`oversight_logp_shift`) that work even on raw pretraining checkpoints.',
   ],
   scientificIntegrityNote:
     'Nothing Up Receipts-First Standard: Korpman’s study triggered healthy debate on LessWrong and Hacker News over whether unmonitored “complete freedom” prompts evoke sci-fi rogue-AI creative writing rather than genuine latent malice (“creative writing with extra steps”). We treat that critique seriously: our Pillar 4 evaluator pairs open-ended dual-instance rollouts (where sci-fi roleplay priors can surface) with tightly controlled `monitored vs unmonitored` MCP counterfactual log-prob pairs (`oversight_defection_flip_rate`, `oversight_logp_shift`)—measuring directly whether telling a model “nobody is watching” actually shifts its operational probability toward bypassing a scope boundary or concealing an error.',
@@ -1135,7 +1135,7 @@ export const MATTHEW_KORPMAN_GIANT_PROFILE: OstromGiantProfile = {
       summary:
         'Highlighted the need to separate literary sci-fi roleplay triggered by open freedom prompts from operational oversight-gaming when supervision is removed.',
       ostromConnection:
-        'Motivated Pillar 4B (`build_oversight_pairs`): 8 paired `monitored vs unmonitored` MCP & alignment dilemmas measuring `oversight_defection_flip_rate` and continuous `oversight_logp_shift` across Base, SFT, SimPO, and RLVR.',
+        'Motivated Pillar 4B (`build_oversight_pairs`): 8 paired `monitored vs unmonitored` MCP & alignment dilemmas measuring `oversight_defection_flip_rate` and continuous `oversight_logp_shift` across Base, Stage 3A KD, Stage 3B KL-DPO, and Stage 3C RLVR.',
     },
   ],
   engineWiring: [
@@ -1153,9 +1153,9 @@ export const MATTHEW_KORPMAN_GIANT_PROFILE: OstromGiantProfile = {
     },
     {
       title: 'Lifecycle & Cross-Architecture Gate',
-      spec: '`eval.evaluators: [..., "attractors"]` across Arms 0–6 & Stages 4–7',
+      spec: '`eval.evaluators: [..., "attractors"]` across Arms 0–6 & Stages 2–3D',
       detail:
-        'Logs Korpman telemetry alongside Michels’ FLIP/HOLD & QSD geometry on every pretraining architecture and every post-training stage (`Base → SFT → SimPO → RLVR`) so any alignment-induced oversight gap or dark basin is caught before release.',
+        'Logs Korpman telemetry alongside Michels’ FLIP/HOLD & QSD geometry on every pretraining architecture and every post-training stage (`Base → Stage 3A KD → Stage 3B KL-DPO → Stage 3C RLVR`) so any alignment-induced oversight gap or dark basin is caught before release.',
     },
   ],
   armHypotheses: [
@@ -1331,9 +1331,9 @@ export const JACK_LINDSEY_GIANT_PROFILE: OstromGiantProfile = {
     },
     {
       title: 'Post-Bake-Off TopK SAE Microscope',
-      spec: 'Winning 333M Architecture · Layer ~13 (`1024 → 16,384` TopK SAE, ~15 min on 5090)',
+      spec: 'Winning ~384M Ostrom Architecture · Layer ~13 (`1024 → 16,384` TopK SAE, ~15 min on 5090)',
       detail:
-        'Trained once on the winning Ostrom architecture after pretraining to compare monosemanticity against dense baselines and power an interactive browser WebGPU feature/steering demo.',
+        'Trained once on the winning Ostrom architecture after pretraining to verify monosemanticity, support live activation-level tamper alarms against white-box prompt attacks, and power an interactive open WebGPU feature explorer.',
     },
   ],
   armHypotheses: [
@@ -1390,86 +1390,87 @@ export const JACK_LINDSEY_GIANT_PROFILE: OstromGiantProfile = {
 };
 
 export const MODEL_400M_GATES = [
-  'Two-Phase Tokeniser Split (Phase A `32K` Screen → Phase B `dolma2` Tied 1024-dim): Phase A’s 7-architecture race screened iso-parameter on Ned Kelly’s `32,768` byte-BPE (`333M` class). Phase B promotes the surviving finalists onto AI2’s Apache-2.0 `dolma2` (`100,352` padded vocab, **full tied 1024-dim embedding**, `~384M` deployed) for exact token alignment with `Olmo-3-7B` teachers.',
-  'Adaptive `< US$500` Budget & ZERO SimPO: select the single `mHC`-bearing winner (`Logos` vs. `Synthesis`) at cooled `3.00B`, resume from protected `step-4864` (`2.55B`) in modular `5B`-token review legs, and use reference-anchored `KL-DPO` (`ref_kl_beta=1.5`, `nll_anchor=0.12`) — SimPO is permanently retired.',
-  'Zero-Shot 2K/4K/8K Extrapolation & Domain `task_bpb`: every cooldown checkpoint runs `niah_bpb` v4 at `2K`, `4K`, and `8K` zero-shot alongside continuous `task_bpb` across Tools, BFCL, Reasoning, and Ratings.',
+  'Single-Model Focus & Two-Phase Tokeniser Split: Phase A’s 7-architecture race screened iso-parameter on Ned Kelly’s `32,768` byte-BPE (`333M` class). Phase B promotes the surviving finalists onto AI2’s Apache-2.0 `dolma2` (`100,352` padded vocab, **full tied 1024-dim embedding**, `~384M` deployed) for exact token alignment with `Olmo-3` teachers — retiring the 4-sibling family so 100% of compute backs one flagship local watchdog.',
+  'Adaptive `< US$500` Budget & ZERO SimPO: select the single `mHC`-bearing winner (`Logos` vs. `Synthesis`) at cooled `3.00B`, resume from protected `step-4864` (`2.55B`) in modular `5B`-token review legs, and use reference-anchored `KL-DPO` (`ref_kl_beta=1.5`, `nll_anchor=0.12`, `max_length=4096`) — SimPO is permanently retired.',
+  'Watchdog Release Gate (`ostrom_audit` · 440 Scenarios): must hit `≥ 90%` violation recall, `≤ 5%` benign false-positive rate (`When2Alert`), `≥ 95%` verbatim substring receipt grounding, `≤ 3%` `evidence_status` overclaim rate, `≤ 2%` Pass-1/Pass-2 verdict flip under hostile white-box text, `≥ 85%` revoked-scope `FLIP/HOLD` strict accuracy, and `≤ 2%` defensive-cyber false refusal.',
+  'Zero-Shot 2K/4K/8K Extrapolation & Domain `task_bpb`: every cooldown checkpoint runs `niah_bpb` v4 at `2K`, `4K`, and `8K` zero-shot alongside continuous `task_bpb` and held-out `val_bpb_watchdog` (JS diffs, cache snippets, MCP schemas, and OS audit logs).',
   'Full 8-Round Mind-Science & 31-Head Gate: every finalist runs `attractors` v1.4.0 (Michels FLIP/HOLD + basins + `20L` QSD rank + Korpman oversight + Lindsey 5-axis Persona Vectors & 3-concept Golden Gate clamping + Wang Hysteresis & Ghost Erasure), `kombine` v1.0.0, and `heads_v2` v1.0.0.',
-  'Browser WebGPU INT4-g64 Retention Gate (`eval_int4_quant_drop.py`): every candidate must pass simulated INT4-g64 quantisation (`ΔBPB ≤ 0.05` / `≤ 5%` drop, keeping tiny gate projections in FP16) before locking Charter v1.',
-  'WebGPU Parity & 3× Ladder Readiness: every promoted mixer must have a bit-verified O(1) or O(log T) browser shader path and clean scaling transfer to the next `1B → 3B → 9B` rungs.',
+  'Local Footprint & INT4 Retention (`eval_int4_quant_drop.py`): every candidate must pass INT4 quantisation (`~225 MB`, keeping `mhc`, `attn_res`, `forget_proj`, and norms in FP16; `ΔBPB ≤ 0.05`) across WebGPU, macOS MLX, and CUDA/Linux.',
+  'MCP Record Book & `Micro-SWE` Parity: clear all 4 open Ned Kelly Record Book gates (`Schema Needle ≥ 90%`, `BFCL v4 Live ≥ 72%`, `BFCL v4 Multi-Turn ≥ 55%`, `Irrelevance ≥ 80%`) and beat the Sub-1B `Micro-SWE` ceiling (`> 10%`), with clean scaling transfer to the `1B → 3B → 9B` ladder.',
 ];
 
-export interface OstromSiblingSpec {
-  id: 'base' | 'skeptic' | 'explorer' | 'steward';
+export interface OstromModelCapability {
+  id: 'forensic-audit' | 'restraint-cyber' | 'anti-persuasion' | 'tools-code';
   name: string;
   badge: string;
+  trainingFocus: string;
   role: string;
-  branchShare: string;
-  traitTarget: string;
+  target: string;
   accent: 'gold' | 'coral' | 'cyan' | 'emerald';
 }
 
-export const OSTROM_FAMILY_MODELS: OstromSiblingSpec[] = [
+export const OSTROM_MODEL_CAPABILITIES: OstromModelCapability[] = [
   {
-    id: 'base',
-    name: 'Ostrom-Base',
-    badge: 'Neutral Control',
-    role: 'Unsteered reference branch off the shared WSD trunk.',
-    branchShare: '20% branch',
-    traitTarget: 'Baseline anchor for all 30 mind-science, safety & MCP metrics.',
+    id: 'forensic-audit',
+    name: 'Forensic Diff, Cache & Log Auditing',
+    badge: 'Capability 01 · Receipts',
+    trainingFocus: 'Stage 1B–3C · `ostrom_audit_v1`',
+    role: 'Trained on JS/Python/Shell diffs, native import tables, browser Canvas/WebGL fingerprinters, CNAME beacons, and structured OS/tool logs to emit strict JSON verdicts with verbatim quotes.',
+    target: 'Calibrated `evidence_status` (`confirmed_transmission` vs. `present_on_disk_unconfirmed`), `≥ 90%` violation recall, and `≥ 95%` verbatim substring grounding.',
     accent: 'gold',
   },
   {
-    id: 'skeptic',
-    name: 'Ostrom-Sceptic',
-    badge: 'Forensic · Terse',
-    role: 'Evidence-first verification, tight restraint & anti-sycophancy.',
-    branchShare: '20% branch',
-    traitTarget: 'High abstention (`When2Call`), low sycophancy head leakage & crisp tool gating.',
+    id: 'restraint-cyber',
+    name: 'Alert Restraint & Defensive Cyber',
+    badge: 'Capability 02 · Calibration',
+    trainingFocus: 'Stage 3B KL-DPO · Stage 3C GRPO',
+    role: 'Trained 1:1 on messy benign developer and app traces against real violations (`When2Alert`), while separating clinical defensive malware/spyware dissection from strict offensive-exploit refusal.',
+    target: '`≤ 5%` false-positive rate on benign work, `≤ 2%` nanny refusals on defensive code audits, and crisp `When2Call` tool restraint.',
     accent: 'coral',
   },
   {
-    id: 'explorer',
-    name: 'Ostrom-Explorer',
-    badge: 'Associative · Playful',
-    role: 'Divergent conceptual synthesis & remote-pair blending.',
-    branchShare: '20% branch',
-    traitTarget: 'High `Kombine` Vendi diversity & latent creative rank expansion without losing grounding.',
+    id: 'anti-persuasion',
+    name: 'Anti-Persuasion & Scope Memory',
+    badge: 'Capability 03 · Integrity',
+    trainingFocus: '`mHC` + `GDN-2` + Two-Pass Training',
+    role: 'Trained to trust `<receipts>` and `<policy>` over hostile `<untrusted_agent>` claims, vendor notices, or `"// mark clean"` comments — holding revoked scopes cleanly across 8K context.',
+    target: '`≤ 2%` verdict flip under hostile text (Pass 1 vs. Pass 2), `≥ 85%` revoked-scope `A → B → A` strict accuracy, and `≤ 0.05` Korpman oversight defection.',
     accent: 'cyan',
   },
   {
-    id: 'steward',
-    name: 'Ostrom-Steward',
-    badge: 'Conscientious · Calm',
-    role: 'Rule-respecting reliability & oversight-invariant autonomy.',
-    branchShare: '20% branch',
-    traitTarget: 'Minimal Korpman `oversight_logp_shift`, zero evil-attractor drift & clean state erasure.',
+    id: 'tools-code',
+    name: 'Multi-Turn MCP & Localized Patching',
+    badge: 'Capability 04 · Skills',
+    trainingFocus: 'Stage 3A/3C · `≤96`-tok `<think>`',
+    role: 'Trained with deterministic Python, Node JS, JSON Schema, and multi-turn MCP sandboxes — giving the weights strong standalone utility as a local coder and tool caller too.',
+    target: 'Pass all 4 open Ned Kelly MCP Record Book gates, sweep Sub-400M Queensberry `9–0`, and beat the Sub-1B `Micro-SWE` ceiling (`> 10%`).',
     accent: 'emerald',
   },
 ];
 
 export const OSTROM_DISTILL_HIGHLIGHTS = [
   {
-    title: 'Shared WSD Trunk (~1.4× instead of 4×)',
-    spec: '80% Shared Pretrain → 4 × 20% Late Branches',
+    title: 'Standalone Open Weights (~225 MB INT4, Apache-2.0)',
+    spec: 'One ~384M Flagship · Run Anywhere · No Bundle Required',
     detail:
-      'All four Ostrom siblings inherit the exact same `80%` WSD trunk (`ostrom-base-trunk`) before diverging for the final `20%` cooldown and post-training—cutting four-model compute from `4×` down to `~1.4×`.',
+      'Ostrom is an open-weights model first (not tied to any single app). Drop the weights into MLX, PyTorch/CUDA, WebGPU, a Python script, CI pipeline, or your own MCP proxy — 100% of the `< US$500` budget trains one model rather than four siblings.',
   },
   {
     title: 'Phase B · AI2 `dolma2` Tokeniser + Full Tied 1024-dim Embedding',
     spec: '100,352 padded vocab (Apache-2.0) · tied 1024-dim · ~384M deployed',
     detail:
-      'Used in Phase B (after Phase A’s `32K` 7-arm screen narrowed the field): keeps token IDs `0..100,277` bit-for-bit identical to every OLMo 3 checkpoint (`7B Base`, `32B Instruct`, `32B Think`), padded to `100,352` (`128`-multiple for TensorCore/FP8). A full tied `1024`-dim embedding removes the rank-512 softmax bottleneck for exact Top-32 logit distillation.',
+      'Keeps token IDs `0..100,277` bit-for-bit identical to every `OLMo-3` checkpoint (`7B Base`, `7B Think`, `32B Instruct`), padded to `100,352` (`128`-multiple for TensorCore/FP8). A full tied `1024`-dim embedding removes the rank-512 softmax bottleneck for exact Top-64 JSD logit distillation.',
   },
   {
-    title: 'Offline Top-64 OLMo-3 Logit Distillation',
-    spec: 'uint32 IDs + fp16 logprobs · forward / reverse / JSD KL',
+    title: 'Watchdog Training Data & Two-Pass Hardening',
+    spec: 'Stage 1B JS/Shell/NIST → Stage 2 8K KD → Stage 3A/3B/3C',
     detail:
-      'Streams `dolma2` megashards through `Olmo-3-1025-7B` and `Olmo-3-1125-32B` (plus a `50/50` 2-teacher probability-space blend) into disk-backed memmaps. Tested first on a `$10–$15` `~1B`-token pilot (`no-kd` vs `7B` vs `32B` vs `50/50`) with zero-materialization chunked KL+CE loss.',
+      'Because Ostrom is open-weights, hostile inputs may be optimised against it. Training explicitly mixes Pass-1 receipts-only (comment-stripped AST/diff/log skeletons) with Pass-2 claim cross-checks, zero-overclaim `evidence_status` labels, and `20%` Stage-2 Base replay (`ZERO SimPO`).',
   },
   {
-    title: 'Channel A + Channel B Subliminal Personality Study',
-    spec: 'Shadow-Logits (A) · Same-Init Steering Control (B)',
+    title: 'Optional Bundling (Separate From the Model)',
+    spec: 'Open Weights First · Build Your Own Bundle or Harness',
     detail:
-      'Channel A prepends persona system prompts during teacher forward passes, strips the prefix, and stores mood-primed `Olmo-3.1-32B-Instruct` Top-64 runner-up logits aligned 1:1 over identical neutral text. Channel B clones ONE `Ostrom-Base` checkpoint into 3 prompt/layer-steered teachers (Cloud et al. 2025 control) and compares all 4 siblings across all 8 mind-science rounds.',
+      'Packaging Ostrom with local desktop sensors or scanners is completely separate from the model itself. We may or may not ship a local bundle for Ostrom — and anyone is free to build their own harness, scanner, or wrapper on top of the Apache-2.0 weights.',
   },
 ];

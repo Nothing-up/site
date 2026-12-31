@@ -57,7 +57,7 @@ const OUR_MODELS_MENU: MenuItem[] = [
   { label: 'Checkpoints', href: '/models/ned-kelly/checkpoints', note: 'saved stages across Ned Kelly’s training run' },
   { label: 'Testing', href: '/models/ned-kelly/testing', note: '42 tests against Liquid LFM2.5-350M' },
   { label: 'Corpus Ledger', href: '/models/ned-kelly/ledger', note: '123 audited datasets, licences & receipts' },
-  { label: 'Ostrom', href: '/models/ostrom', note: 'next-generation local Mind in public trials', group: 'Ostrom' },
+  { label: 'Ostrom', href: '/models/ostrom', note: 'local frontier-agent watchdog in public trials', group: 'Ostrom' },
   { label: 'Sub-1B Leaderboard', href: '/models/ostrom?tab=leaderboard#sub-1b', note: 'live Sub-1B & Sub-400M benchmark cohorts' },
   { label: 'Eval Directory', href: '/leaderboard/evals', note: `methodology, papers & code for all ${EVAL_MENU_SUMMARIES.length} eval suites` },
 ];

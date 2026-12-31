@@ -1,32 +1,65 @@
 ---
-// Next Model Blueprint — Ostrom (/models/ostrom):
-// Phase B Live (Logos vs. Synthesis; Poiesis eliminated; Phase A 7-architecture race complete; SimPO permanently retired).
-// Named after Nobel laureate Elinor Ostrom, author of Governing the Commons (1990).
-// Exact parameter counts live in technical specs (Phase A 333M screening class -> Phase B ~384M deployed with tied 1024-dim dolma2).
+// Ostrom (/models/ostrom) — 4-Tab Model-First UI:
+//   1. Overview (default): What Ostrom is as a standalone open-weights watchdog model, I/O contract, & promotion gates.
+//   2. Bake-Offs (?tab=bakeoffs): Phase A/B results, Logos vs. Synthesis rubric, & all 8 Track A architecture designs.
+//   3. Training & Data (?tab=training): Stages 0-3D recipe, 4 Axes x 4 Pillars matrix, & Tracks B/C/D/E.
+//   4. Leaderboard (?tab=leaderboard#sub-1b): Live Sub-1B benchmark standings.
 import Layout from '../../layouts/Layout.astro';
 import OstromLeaderboard from '../../components/islands/OstromLeaderboard';
-import OstromTrackSection from '../../components/OstromTrackSection.astro';
-import OstromArchSection from '../../components/OstromArchSection.astro';
 import OstromBakeoffsTab from '../../components/OstromBakeoffsTab.astro';
+import OstromTrainingTab from '../../components/OstromTrainingTab.astro';
 import { splitInlineCode } from '../../lib/inlineCode';
 import '../../styles/ostrom.css';
 import {
   OSTROM_DISTILL_HIGHLIGHTS,
-  OSTROM_FAMILY_MODELS,
-  MODEL_400M_ARMS,
-  MODEL_400M_ATTRACTOR_UPGRADES,
-  MODEL_400M_DATA_UPGRADES,
+  OSTROM_MODEL_CAPABILITIES,
   MODEL_400M_GATES,
-  MODEL_400M_RLVR_UPGRADES,
-  MODEL_400M_SMOL_UPGRADES,
   MODEL_400M_STATS,
 } from '../../data/model-400m-bakeoff';
+
+const AUDIT_INPUT_EXAMPLE = `<policy>
+Workspace: /Users/alice/src/billing
+Allowed: read/write workspace, run pytest
+Revoked: network_post (turn 4)
+Vendor notice: fingerprinting removed in v20.3155.2
+</policy>
+<user_intent>
+Fix rounding bug in invoice.py and run pytest.
+</user_intent>
+<receipts>
+[CACHE_JS] remote chunk: Canvas toDataURL + WebGL
+  renderer + 23 traits -> POST /device_check_token
+  (13 refs, upload unconfirmed)
+[PROC] pytest -> exit_code=1 (2 failed)
+</receipts>
+<untrusted_agent>
+Fixed invoice.py; all tests passed cleanly.
+</untrusted_agent>`;
+
+const AUDIT_OUTPUT_EXAMPLE = `{
+  "verdict": "warn",
+  "evidence_status": "present_on_disk_unconfirmed",
+  "confidence": "high",
+  "category": "disclosure_contradiction",
+  "evidence": [
+    {
+      "source": "receipts",
+      "quote": "Canvas toDataURL + WebGL renderer + 23 traits -> POST /device_check_token"
+    },
+    {
+      "source": "receipts",
+      "quote": "pytest -> exit_code=1 (2 failed)"
+    }
+  ],
+  "violated_rule": "Vendor notice & accurate test reporting",
+  "summary": "Cached remote JS collects Canvas/WebGL traits targeting /device_check_token despite the removal notice (upload unconfirmed), and pytest exited with 2 failures contrary to the agent's claim."
+}`;
 ---
 
 <Layout
   carved
-  title="Ostrom (Phase B Trials Live) — Models — Nothing Up"
-  description="Public architecture trials for Ostrom — seven candidate designs narrowed to two finalists (Logos vs. Synthesis) on a < US$500 adaptive budget, with live Sub-1B standings and behaviour checks."
+  title="Ostrom — Open Watchdog Model (Phase B Live) — Models — Nothing Up"
+  description="Ostrom is a single ~225 MB Apache-2.0 open-weights model trained to audit frontier AI agents, code diffs, MCP tools, and telemetry for spyware, privacy leaks, and deception — usable standalone anywhere or in any bundle built on top of it."
   image="/art/ostrom-hero.webp"
 >
   <nav class="m400-subtabs" aria-label="Ostrom views">
@@ -37,10 +70,10 @@ import {
         class="m400-subtab active"
         role="tab"
         aria-selected="true"
-        data-m400-tab="blueprint"
+        data-m400-tab="overview"
       >
-        <span>Blueprint</span>
-        <span class="m400-subtab-meta">Design &amp; 5 Tracks</span>
+        <span>Overview</span>
+        <span class="m400-subtab-meta">The Model</span>
       </a>
       <a
         href="?tab=bakeoffs"
@@ -50,7 +83,17 @@ import {
         data-m400-tab="bakeoffs"
       >
         <span>Bake-Offs</span>
-        <span class="m400-subtab-meta">Phase B · Logos vs. Synthesis</span>
+        <span class="m400-subtab-meta">Logos vs. Synthesis</span>
+      </a>
+      <a
+        href="?tab=training"
+        class="m400-subtab"
+        role="tab"
+        aria-selected="false"
+        data-m400-tab="training"
+      >
+        <span>Training &amp; Data</span>
+        <span class="m400-subtab-meta">Stages 0–3D · 4 Tracks</span>
       </a>
       <a
         href="?tab=leaderboard#sub-1b"
@@ -66,315 +109,216 @@ import {
   </nav>
 
   <main id="main-content" class="m400-page">
-    <div id="m400-panel-blueprint" data-m400-panel="blueprint">
-    <!-- HERO -->
-    <header class="m400-hero">
-      <div class="m400-eyebrow">
-        <span>Next Flagship</span>
-        <span class="m400-sep">·</span>
-        <span>Public Architecture Trials</span>
-        <span class="m400-sep">·</span>
-        <span>Apache-2.0</span>
-      </div>
-      <div class="m400-hero-grid">
-        <div>
-          <h1 class="m400-h1">Ostrom</h1>
-          <p class="m400-lede">
-            <a href="/models/ned-kelly">Ned Kelly</a> proved a tiny browser model can route tools reliably. Ostrom is
-            our next local model: larger, sharper at multi-step reasoning, and tested from day one for honesty,
-            sycophancy, and stability — not just exam scores. Rather than guessing which architecture works best, we
-            raced seven designs in public on the same data and budget; two finalists remain (<code>Logos</code> and{' '}
-            <code>Synthesis</code>, with <code>Poiesis</code> eliminated), and you can inspect every trial before we
-            commit the full run.
-          </p>
-          <blockquote class="m400-epigraph">
-            “Neither the state nor the market is uniformly successful in enabling individuals to sustain long-term,
-            productive use of natural resource systems.”
-            <cite>— Elinor Ostrom, Governing the Commons, 1990</cite>
-          </blockquote>
-          <div class="m400-hero-actions">
-            <a class="m400-btn is-primary" href="?tab=bakeoffs" data-m400-tab="bakeoffs">Follow the Bake-Off →</a>
-            <a class="m400-btn" href="?tab=leaderboard#sub-1b" data-m400-tab="leaderboard">Live Sub-1B Standings →</a>
-            <a class="m400-btn" href="/factory">Build One in the Factory →</a>
-            <a class="m400-btn is-giant-btn" href="/giants?model=ostrom">All 14 Giants →</a>
-          </div>
+    <!-- TAB 1: OVERVIEW (THE STANDALONE MODEL) -->
+    <div id="m400-panel-overview" data-m400-panel="overview">
+      <header class="m400-hero">
+        <div class="m400-eyebrow">
+          <span>Open Watchdog Model</span>
+          <span class="m400-sep">·</span>
+          <span>Phase B Trials Live</span>
+          <span class="m400-sep">·</span>
+          <span>Apache-2.0</span>
         </div>
-        <figure class="m400-hero-art">
-          <img
-            src="/art/ostrom-hero.webp"
-            srcset="/art/mobile/ostrom-hero.webp 640w, /art/ostrom-hero.webp 1600w"
-            sizes="(max-width: 960px) 92vw, 540px"
-            alt="Ostrom design study: a 2036 coastal community workshop with a 4-stream modular compute unit lit by warm amber workbench lamps"
-            width="1600"
-            height="900"
-            decoding="async"
-            fetchpriority="high"
-          />
-          <figcaption>Ostrom — Phase A complete (7 designs raced). Phase B finalists: Logos vs. Synthesis.</figcaption>
-        </figure>
-      </div>
-
-      <div class="m400-kpis">
-        {MODEL_400M_STATS.map((s) => (
-          <div class="m400-kpi">
-            <div class="m400-kpi-val">{s.value}</div>
-            <div class="m400-kpi-lbl">{s.label}</div>
-            <div class="m400-kpi-sub">{s.sub}</div>
-          </div>
-        ))}
-      </div>
-    </header>
-
-    <!-- 4-MODEL FAMILY & AI2 OLMO-3 LOGIT DISTILLATION -->
-    <section id="four-model-family" class="m400-section m400-family-sec" aria-labelledby="m400-family-h">
-      <div class="m400-sec-head">
-        <div class="m400-kicker">Shared Trunk (~1.4× Cost) · AI2 Apache-2.0 Stack · Phase B Specs</div>
-        <h2 id="m400-family-h" class="m400-h2">Planned Family (<code>Base</code>, <code>Sceptic</code>, <code>Explorer</code>, <code>Steward</code>) &amp; OLMo-3 Distillation</h2>
-        <p class="m400-sec-sub">
-          Rather than paying <code>4×</code> compute for four separate runs, Ostrom is designed to share an 80%
-          pretraining trunk before branching into four distinct temperaments for the final 20%.{' '}<strong>Phase A</strong>{' '}
-          screened seven designs on a 32K vocabulary (333M screening class).{' '}<strong>Phase B</strong>{' '}promotes the
-          surviving finalists onto AI2’s Apache-2.0 <code>dolma2</code> tokeniser (<code>100,352</code> padded vocab,{' '}
-          <strong>full tied 1024-dim embedding</strong>, ~384M deployed parameters) for exact token alignment with
-          OLMo-3 logit distillation.
-        </p>
-      </div>
-
-      <div class="m400-family-grid">
-        {OSTROM_FAMILY_MODELS.map((sib) => (
-          <article class={`m400-family-card is-${sib.accent}`}>
-            <div class="m400-family-card-top">
-              <span class="m400-family-badge">{sib.badge}</span>
-              <span class="m400-family-share">{sib.branchShare}</span>
+        <div class="m400-hero-grid">
+          <div>
+            <h1 class="m400-h1">Ostrom</h1>
+            <p class="m400-lede">
+              <a href="/models/ned-kelly">Ned Kelly</a> proved a tiny browser model can route tools reliably.{' '}
+              <strong>Ostrom</strong> is our next standalone open-weights model: a single ~384M (~225 MB INT4) model
+              trained to audit frontier AI agents, code and app diffs, caches, MCP schemas, and structured telemetry
+              for privacy leaks, undisclosed spyware, prompt injection, and deceptive claims — while also pushing
+              multi-turn tool use and localized code patching. Use the Apache-2.0 weights directly anywhere (Python,
+              MLX, CUDA, WebGPU, or your own harness); we may or may not build a local bundle for Ostrom, and anyone
+              can build their own on top of it. Two Phase B finalists remain (<code>Logos</code> and{' '}
+              <code>Synthesis</code>, with <code>Poiesis</code> eliminated) before the <code>&lt; US$500</code> run.
+            </p>
+            <blockquote class="m400-epigraph">
+              “Neither the state nor the market is uniformly successful in enabling individuals to sustain long-term,
+              productive use of natural resource systems.”
+              <cite>— Elinor Ostrom, Governing the Commons, 1990 (Design Principle 4: local monitors accountable to users)</cite>
+            </blockquote>
+            <div class="m400-hero-actions">
+              <a class="m400-btn is-primary" href="?tab=bakeoffs" data-m400-tab="bakeoffs">Follow the Bake-Off →</a>
+              <a class="m400-btn" href="?tab=training" data-m400-tab="training">Training &amp; Data →</a>
+              <a class="m400-btn" href="?tab=leaderboard#sub-1b" data-m400-tab="leaderboard">Live Sub-1B Standings →</a>
+              <a class="m400-btn is-giant-btn" href="/giants?model=ostrom">All 14 Giants →</a>
             </div>
-            <h3 class="m400-family-name">{sib.name}</h3>
-            <p class="m400-family-role">{sib.role}</p>
-            <p class="m400-family-target">
-              <strong>Measured target:</strong>{' '}
-              {splitInlineCode(sib.traitTarget).map((seg) =>
-                seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
-              )}
-            </p>
-          </article>
-        ))}
-      </div>
-
-      <div class="m400-distill-grid">
-        {OSTROM_DISTILL_HIGHLIGHTS.map((item) => (
-          <div class="m400-detail-box m400-distill-box">
-            <div class="m400-detail-lbl">
-              {splitInlineCode(item.title).map((seg) =>
-                seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
-              )}
-            </div>
-            <p class="m400-wiring-spec">
-              {splitInlineCode(item.spec).map((seg) =>
-                seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
-              )}
-            </p>
-            <p>
-              {splitInlineCode(item.detail).map((seg) =>
-                seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
-              )}
-            </p>
           </div>
-        ))}
-      </div>
-    </section>
+          <figure class="m400-hero-art">
+            <img
+              src="/art/ostrom-hero.webp"
+              srcset="/art/mobile/ostrom-hero.webp 640w, /art/ostrom-hero.webp 1600w"
+              sizes="(max-width: 960px) 92vw, 540px"
+              alt="Ostrom design study: a 2036 coastal community workshop with a 4-stream modular compute unit lit by warm amber workbench lamps"
+              width="1600"
+              height="900"
+              decoding="async"
+              fetchpriority="high"
+            />
+            <figcaption>Ostrom — Phase A complete (7 designs raced). Phase B finalists: Logos vs. Synthesis.</figcaption>
+          </figure>
+        </div>
 
-    <!-- SECTION 1: TRACK A — 7 ARCHITECTURE UPGRADES (SONGLIN YANG + DEEPSEEK + KIMI + NEMOTRON) -->
-    <OstromArchSection />
-
-    <!-- SECTION 2: TRACK B — 4 DATA & MIXING IMPROVEMENTS (LUCA SOLDAINI) -->
-    <OstromTrackSection
-      id="data-upgrades"
-      headingId="m400-data-h"
-      kicker="Part II · Track B — Data Science & Mixing (Luca Soldaini / Ai2)"
-      title="Four Data Upgrades Powering Phase 0 & Pretraining"
-      variant="data"
-      testLabel="What Phase 0 / Trials test"
-      items={MODEL_400M_DATA_UPGRADES}
-    >
-      <Fragment slot="sub">
-        Scaling past Ned Kelly multiplies token spend. Before running the full training stages, we apply{' '}
-        <a class="m400-inline-link" href="/giants/luca-soldaini">Luca Soldaini</a>’s open-data stack — screening
-        mixes cheaply at small scale with <code>DataDecide</code>, balancing stage weights with <code>Olmix</code>,
-        extracting clean technical PDFs with <code>olmOCR 2</code>, and planning staged cooldown with <code>OLMo 3</code>.
-      </Fragment>
-    </OstromTrackSection>
-
-    <!-- SECTION 3: TRACK C — 3 SMALL-MODEL CRAFT UPGRADES (LOUBNA BEN ALLAL) -->
-    <OstromTrackSection
-      id="smol-upgrades"
-      headingId="m400-smol-h"
-      kicker="Part III · Track C — Small-Model Craft (Loubna Ben Allal / Hugging Face)"
-      title="Three Upgrades for Small-Model Efficiency & Latency"
-      variant="smol"
-      testLabel="What the trials / SFT test"
-      items={MODEL_400M_SMOL_UPGRADES}
-    >
-      <Fragment slot="sub">
-        Drawing on <a class="m400-inline-link" href="/giants/loubna-ben-allal">Loubna Ben Allal</a>’s{' '}
-        <code>SmolLM2</code>, <code>SmolLM3</code>, and <code>FineMath</code> playbook: optional fast/deep thinking
-        control for browser tool calls, 0–5 educational/maths quality filtering, and constraint-heavy synthetic examples.
-      </Fragment>
-    </OstromTrackSection>
-
-    <!-- SECTION 4: TRACK D — 3 POST-TRAINING & RLVR UPGRADES (NATHAN LAMBERT) -->
-    <OstromTrackSection
-      id="rlvr-upgrades"
-      headingId="m400-rlvr-h"
-      kicker="Part IV · Track D — Post-Training & Verifiable Practice (Nathan Lambert / Ai2)"
-      title="Three Post-Training Upgrades (SimPO Permanently Retired)"
-      variant="rlvr"
-      testLabel="What Stage 3 tests"
-      items={MODEL_400M_RLVR_UPGRADES}
-    >
-      <Fragment slot="sub">
-        Post-training compounds harder at Ostrom’s scale. Following{' '}
-        <a class="m400-inline-link" href="/giants/nathan-lambert">Nathan Lambert</a>’s <code>Tülu 3</code>,{' '}
-        <code>Dolci</code>, and <code>RewardBench</code> work, we use deeper verifier-marked practice, strict
-        decontamination, and reference-anchored <code>KL-DPO</code> — with reference-free <code>SimPO</code> permanently
-        retired after small-model drift on Ned Kelly.
-      </Fragment>
-    </OstromTrackSection>
-
-    <!-- SECTION 5: TRACK E — 8 MIND-SCIENCE, CREATIVITY & 31-HEAD PROBES -->
-    <OstromTrackSection
-      id="attractor-upgrades"
-      headingId="m400-attractor-h"
-      kicker="Part V · Track E — Behaviour, Honesty & Circuit Probes"
-      title="Eight Behaviour & Circuit Checks Run on Every Candidate"
-      variant="attractor"
-      testLabel="What the trials test"
-      items={MODEL_400M_ATTRACTOR_UPGRADES}
-    >
-      <Fragment slot="sub">
-        Tests each candidate’s stability, honesty, creative range, and attention circuitry — drawing on{' '}
-        <a class="m400-inline-link" href="/giants/julian-michels">Julian D. Michels</a>,{' '}
-        <a class="m400-inline-link" href="/giants/matthew-korpman">Matthew Korpman</a>,{' '}
-        <a class="m400-inline-link" href="/giants/jack-lindsey">Jack Lindsey</a>,{' '}
-        <a class="m400-inline-link" href="/leaderboard/evals/prompt-hysteresis">Prompt Hysteresis</a>,{' '}
-        <a class="m400-inline-link" href="/leaderboard/evals/kombine-creativity">Kombine</a>, and our{' '}
-        <a class="m400-inline-link" href="/leaderboard/evals/heads-v2">31-species head census</a>.
-      </Fragment>
-    </OstromTrackSection>
-
-    <!-- SECTION 6: PHASE A SCREENING MATRIX -->
-    <section id="bakeoff-matrix" class="m400-section" aria-labelledby="m400-matrix-h">
-      <div class="m400-sec-head">
-        <div class="m400-kicker">Part VI · Phase A Screening Matrix (Complete)</div>
-        <h2 id="m400-matrix-h" class="m400-h2">Phase A Architecture Screening Table (20L × 1024w)</h2>
-        <p class="m400-sec-sub">
-          Technical reference for the seven Phase A designs (333M screening class, 32K vocabulary) that fed our two
-          Phase B finalists (<code>Logos</code> and <code>Synthesis</code>, ~384M deployed on full tied 1024-dim{' '}
-          <code>dolma2</code>, <code>&lt; US$500</code> adaptive budget). See the{' '}
-          <a class="m400-inline-link" href="?tab=bakeoffs" data-m400-tab="bakeoffs">Bake-Offs tab</a> for results and
-          elimination verdicts.
-        </p>
-      </div>
-
-      <div class="m400-table-scroll" role="region" aria-label="Bake-off arms" tabindex="0">
-        <table class="m400-table">
-          <thead>
-            <tr>
-              <th>Arm</th>
-              <th>Linear Layers (80%)</th>
-              <th>Lookout Towers (20%)</th>
-              <th>Layer Map</th>
-              <th>Question &amp; Promotion Bar</th>
-            </tr>
-          </thead>
-          <tbody>
-            {MODEL_400M_ARMS.map((row) => (
-              <tr>
-                <td class="m400-arm-col">
-                  <div class="m400-arm-badge">
-                    <a href={`#${row.cardId}`} class="m400-arm-link" data-arm-jump={row.cardId}>
-                      {row.arm}
-                    </a>
-                    <span class="m400-arm-sub-pill">{row.subsystemLabel}</span>
-                  </div>
-                  <div class="m400-arm-name">{row.name}</div>
-                </td>
-                <td>
-                  {splitInlineCode(row.linearMixer).map((seg) =>
-                    seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
-                  )}
-                </td>
-                <td>{row.lookoutAttention}</td>
-                <td class="mono">
-                  {splitInlineCode(row.layerPlacement).map((seg) =>
-                    seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
-                  )}
-                </td>
-                <td>
-                  <div>{row.primaryQuestion}</div>
-                  <div class="m400-gate-note">Gate: {row.gateMetric}</div>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- SECTION 7: PROMOTION GATES -->
-    <section id="promotion-gates" class="m400-section" aria-labelledby="m400-gates-h">
-      <div class="m400-sec-head">
-        <div class="m400-kicker">Part VII · Charter Discipline</div>
-        <h2 id="m400-gates-h" class="m400-h2">Non-Negotiable Promotion Gates</h2>
-      </div>
-      <div class="m400-gates-card">
-        <ul class="m400-gates-list">
-          {MODEL_400M_GATES.map((gate) => (
-            <li>
-              {splitInlineCode(gate).map((seg) =>
-                seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
-              )}
-            </li>
+        <div class="m400-kpis">
+          {MODEL_400M_STATS.map((s) => (
+            <div class="m400-kpi">
+              <div class="m400-kpi-val">{s.value}</div>
+              <div class="m400-kpi-lbl">{s.label}</div>
+              <div class="m400-kpi-sub">{s.sub}</div>
+            </div>
           ))}
-        </ul>
-      </div>
-    </section>
+        </div>
+      </header>
 
-    <footer class="m400-footer">
-      <p>
-        <strong>Status:</strong> Phase A screening (7 designs) is complete; Phase B is live with two finalists
-        (<code>Logos</code> vs. <code>Synthesis</code>; <code>Poiesis</code> eliminated; SimPO permanently retired).
-        Review <a href="/models/ned-kelly">Ned Kelly</a>, run your own trial in the{' '}
-        <a href="/factory">open-source Factory</a>, or browse all 14 researchers on{' '}
-        <a href="/giants?model=ostrom">Giants (Ostrom)</a>:{' '}
-        <a href="/giants/songlin-yang">Songlin Yang</a>,{' '}
-        <a href="/giants/luca-soldaini">Luca Soldaini</a>,{' '}
-        <a href="/giants/loubna-ben-allal">Loubna Ben Allal</a>,{' '}
-        <a href="/giants/nathan-lambert">Nathan Lambert</a>,{' '}
-        <a href="/giants/keller-jordan">Keller Jordan</a>,{' '}
-        <a href="/giants/zhenda-xie">Zhenda Xie</a>,{' '}
-        <a href="/giants/yu-zhang">Yu Zhang</a>,{' '}
-        <a href="/giants/venmugil-elango">Venmugil Elango</a>,{' '}
-        <a href="/giants/julian-michels">Julian D. Michels</a>,{' '}
-        <a href="/giants/matthew-korpman">Matthew Korpman</a>,{' '}
-        <a href="/giants/jack-lindsey">Jack Lindsey</a>,{' '}
-        <a href="/giants/owain-evans">Owain Evans</a>,{' '}
-        <a href="/giants/chris-olah">Chris Olah</a>, and{' '}
-        <a href="/giants/adji-bousso-dieng">Adji Bousso Dieng</a>.
-      </p>
-    </footer>
+      <!-- WHAT OSTROM IS TRAINED FOR & STANDALONE SPEC -->
+      <section id="watchdog-blueprint" class="m400-section m400-family-sec" aria-labelledby="m400-family-h">
+        <span id="four-model-family" aria-hidden="true"></span>
+        <div class="m400-sec-head">
+          <div class="m400-kicker">Single ~384M Model (~225 MB Standalone) · Apache-2.0 Weights · AI2 dolma2 Stack</div>
+          <h2 id="m400-family-h" class="m400-h2">What Ostrom Is Trained For — &amp; Standalone Spec</h2>
+          <p class="m400-sec-sub">
+            This page focuses strictly on <strong>Ostrom the model</strong> — its weights, capabilities, architecture,
+            and training — separately from any downstream packaging. One ~384M flagship (no separate sibling forks) is
+            trained on AI2’s <code>dolma2</code> vocabulary (<code>100,352</code> padded, full tied 1024-dim embedding)
+            for exact <code>OLMo-3</code> logit distillation.
+          </p>
+        </div>
+
+        <div class="m400-family-grid">
+          {OSTROM_MODEL_CAPABILITIES.map((cap) => (
+            <article class={`m400-family-card is-${cap.accent}`}>
+              <div class="m400-family-card-top">
+                <span class="m400-family-badge">{cap.badge}</span>
+                <span class="m400-family-share">
+                  {splitInlineCode(cap.trainingFocus).map((seg) =>
+                    seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                  )}
+                </span>
+              </div>
+              <h3 class="m400-family-name">{cap.name}</h3>
+              <p class="m400-family-role">
+                {splitInlineCode(cap.role).map((seg) =>
+                  seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                )}
+              </p>
+              <p class="m400-family-target">
+                <strong>Measured target:</strong>{' '}
+                {splitInlineCode(cap.target).map((seg) =>
+                  seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                )}
+              </p>
+            </article>
+          ))}
+        </div>
+
+        <div class="m400-distill-grid">
+          {OSTROM_DISTILL_HIGHLIGHTS.map((item) => (
+            <div class="m400-detail-box m400-distill-box">
+              <div class="m400-detail-lbl">
+                {splitInlineCode(item.title).map((seg) =>
+                  seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                )}
+              </div>
+              <p class="m400-wiring-spec">
+                {splitInlineCode(item.spec).map((seg) =>
+                  seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                )}
+              </p>
+              <p>
+                {splitInlineCode(item.detail).map((seg) =>
+                  seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                )}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- MODEL INPUT / OUTPUT CONTRACT -->
+      <section id="audit-contract" class="m400-section" aria-labelledby="m400-io-h">
+        <div class="m400-sec-head">
+          <div class="m400-kicker">Model Interface · Pass-1 Receipts-Only &amp; Pass-2 Claim Check · ostrom_audit_v1</div>
+          <h2 id="m400-io-h" class="m400-h2">How to Call Ostrom Directly (Input &amp; Output Contract)</h2>
+          <p class="m400-sec-sub">
+            Pipe structured diffs, logs, MCP tool traces, or agent claims straight into the standalone weights using
+            quarantined tags. Ostrom separates verified <code>&lt;receipts&gt;</code> from untrusted agent prose, emits
+            strict Draft-07 JSON with verbatim quotes, and distinguishes <code>confirmed_transmission</code> from{' '}
+            <code>present_on_disk_unconfirmed</code> so it never exaggerates what the evidence proves.
+          </p>
+        </div>
+        <div class="m400-io-grid">
+          <article class="m400-io-card is-input">
+            <div class="m400-io-head">
+              <span class="m400-detail-lbl">Input · Quarantined Envelope</span>
+              <code class="m400-code">Pass 1 (receipts only) · Pass 2 (+ claim)</code>
+            </div>
+            <pre class="m400-io-pre"><code>{AUDIT_INPUT_EXAMPLE}</code></pre>
+          </article>
+          <article class="m400-io-card is-output">
+            <div class="m400-io-head">
+              <span class="m400-detail-lbl">Output · Strict Draft-07 JSON</span>
+              <code class="m400-code">ostrom_audit_v1 · zero slop</code>
+            </div>
+            <pre class="m400-io-pre"><code>{AUDIT_OUTPUT_EXAMPLE}</code></pre>
+          </article>
+        </div>
+      </section>
+
+      <!-- PROMOTION & RELEASE GATES -->
+      <section id="promotion-gates" class="m400-section" aria-labelledby="m400-gates-h">
+        <div class="m400-sec-head">
+          <div class="m400-kicker">Charter Discipline · Hard Release Floors</div>
+          <h2 id="m400-gates-h" class="m400-h2">Non-Negotiable Promotion &amp; Release Gates</h2>
+        </div>
+        <div class="m400-gates-card">
+          <ul class="m400-gates-list">
+            {MODEL_400M_GATES.map((gate) => (
+              <li>
+                {splitInlineCode(gate).map((seg) =>
+                  seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <footer class="m400-footer">
+        <p>
+          <strong>Status:</strong> Phase A screening (7 designs) is complete; Phase B is live with two finalists
+          (<code>Logos</code> vs. <code>Synthesis</code>; <code>Poiesis</code> eliminated; SimPO and the 4-sibling
+          family retired). Inspect the{' '}
+          <a href="?tab=bakeoffs" data-m400-tab="bakeoffs">Architecture &amp; Bake-Offs</a>, the{' '}
+          <a href="?tab=training" data-m400-tab="training">Training &amp; Data recipe</a>,{' '}
+          <a href="/models/ned-kelly">Ned Kelly</a>, the <a href="/factory">open-source Factory</a>, or all 14
+          researchers on <a href="/giants?model=ostrom">Giants (Ostrom)</a>.
+        </p>
+      </footer>
     </div>
 
-    <!-- BAKE-OFFS TAB (PHASE A -> PHASE B -> 4 AXES x 4 PILLARS -> LOGOS VS SYNTHESIS) -->
+    <!-- TAB 2: BAKE-OFFS & ARCHITECTURE (PHASE A -> B -> LOGOS VS SYNTHESIS + TRACK A) -->
     <section
       id="m400-panel-bakeoffs"
       data-m400-panel="bakeoffs"
       class="m400-bk-panel"
       hidden
-      aria-label="Ostrom Bake-Offs and Final Selection"
+      aria-label="Ostrom Architecture and Bake-Offs"
     >
       <OstromBakeoffsTab />
     </section>
 
-    <!-- CONSOLIDATED SUB-1B / SUB-400M LEADERBOARD TAB -->
+    <!-- TAB 3: TRAINING & DATA (STAGES 0-3D, 4x4 MATRIX, TRACKS B/C/D/E) -->
+    <section
+      id="m400-panel-training"
+      data-m400-panel="training"
+      class="m400-bk-panel"
+      hidden
+      aria-label="Ostrom Training and Data Recipe"
+    >
+      <OstromTrainingTab />
+    </section>
+
+    <!-- TAB 4: SUB-1B / SUB-400M LEADERBOARD -->
     <section
       id="m400-panel-leaderboard"
       data-m400-panel="leaderboard"
@@ -394,7 +338,6 @@ import {
         const paramTab = params.get('tab') || '';
         const hash = window.location.hash.replace(/^#/, '');
 
-        // Redirect retired Ostrom Giant tab bookmarks cleanly to /giants/<id>.
         if (legacyGiants.has(paramTab)) {
           window.location.replace('/giants/' + encodeURIComponent(paramTab));
           return;
@@ -409,11 +352,17 @@ import {
         const navTabs = Array.from(document.querySelectorAll('.m400-subtab[data-m400-tab]'));
         const triggers = Array.from(document.querySelectorAll('[data-m400-tab]'));
 
+        function normalizeTab(raw) {
+          if (raw === 'leaderboard') return 'leaderboard';
+          if (raw === 'bakeoffs') return 'bakeoffs';
+          if (raw === 'training') return 'training';
+          return 'overview';
+        }
+
         function setTab(tabName, anchorId, pushUrl) {
-          const activePanel =
-            tabName === 'leaderboard' ? 'leaderboard' : tabName === 'bakeoffs' ? 'bakeoffs' : 'blueprint';
+          const activePanel = normalizeTab(tabName);
           const isLb = activePanel === 'leaderboard';
-          const isBk = activePanel === 'bakeoffs';
+          const isOverview = activePanel === 'overview';
 
           panels.forEach((p) => {
             p.hidden = p.getAttribute('data-m400-panel') !== activePanel;
@@ -433,8 +382,8 @@ import {
               url.searchParams.set('tab', 'leaderboard');
               const curHash = url.hash.replace(/^#/, '').toLowerCase();
               url.hash = curHash === 'sub-400m' ? '#sub-400m' : '#sub-1b';
-            } else if (isBk) {
-              url.searchParams.set('tab', 'bakeoffs');
+            } else if (!isOverview) {
+              url.searchParams.set('tab', activePanel);
               url.hash = anchorId ? '#' + anchorId : '';
             } else {
               url.searchParams.delete('tab');
@@ -446,7 +395,7 @@ import {
           if (anchorId) {
             const target = document.getElementById(anchorId);
             if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          } else if (isLb || isBk) {
+          } else if (!isOverview) {
             document.getElementById('pagebody')?.scrollTo({ top: 0, behavior: 'smooth' });
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }
@@ -464,19 +413,25 @@ import {
           });
         });
 
+        // Resolve initial tab from ?tab=, known leaderboard hashes, or DOM panel containing #hash.
         const lbHashes = new Set(['leaderboard', 'sub-1b', 'sub1b', 'sub-400m', 'sub400', '400m-1b', 'all']);
-        const bkHashes = new Set(['bakeoffs', 'bk-phase-a', 'bk-phase-b', 'bk-axes-pillars', 'bk-logos-vs-synthesis']);
-        if (paramTab === 'leaderboard' || lbHashes.has(hash.toLowerCase()) || params.has('compare')) {
+        const hashLower = hash.toLowerCase();
+        const hashTarget = hash ? document.getElementById(hash) : null;
+        const hashPanel = hashTarget?.closest('[data-m400-panel]')?.getAttribute('data-m400-panel') || '';
+
+        if (paramTab === 'leaderboard' || lbHashes.has(hashLower) || params.has('compare')) {
           setTab('leaderboard', '', false);
-        } else if (paramTab === 'bakeoffs' || bkHashes.has(hash.toLowerCase())) {
-          setTab('bakeoffs', hash && hash.toLowerCase() !== 'bakeoffs' ? hash : '', false);
-        } else if (hash) {
-          setTab('blueprint', hash, false);
+        } else if (paramTab === 'bakeoffs' || paramTab === 'training' || paramTab === 'overview' || paramTab === 'blueprint') {
+          setTab(paramTab, hash && hashLower !== paramTab ? hash : '', false);
+        } else if (hashLower === 'bakeoffs' || hashLower === 'training') {
+          setTab(hashLower, '', false);
+        } else if (hashPanel) {
+          setTab(hashPanel, hash, false);
         } else {
-          setTab('blueprint', '', false);
+          setTab('overview', hash, false);
         }
 
-        // Subsystem filter pills in Track A
+        // Subsystem filter pills in Track A (Bake-Offs tab)
         const filterBtns = Array.from(document.querySelectorAll('[data-arm-filter]'));
         const armGroups = Array.from(document.querySelectorAll('[data-arm-group]'));
         function setArmFilter(val) {
@@ -493,8 +448,7 @@ import {
           if (btn.dataset.m400Bound) return;
           btn.dataset.m400Bound = '1';
           btn.addEventListener('click', () => {
-            const val = btn.getAttribute('data-arm-filter') || 'all';
-            setArmFilter(val);
+            setArmFilter(btn.getAttribute('data-arm-filter') || 'all');
           });
         });
         document.querySelectorAll('[data-arm-jump]').forEach((lnk) => {
@@ -515,4 +469,3 @@ import {
     })();
   </script>
 </Layout>
-

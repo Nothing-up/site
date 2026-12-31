@@ -1,0 +1,223 @@
+---
+// Ostrom Training & Data Tab (/models/ostrom?tab=training):
+// Houses everything about HOW Ostrom is trained to be an open watchdog model:
+//   - Stage 0 -> 3D adaptive single-model pipeline (< US$500, ZERO SimPO)
+//   - 4 Capability Axes x 4 Training Pillars governance matrix
+//   - Track B (Data & Mixing), Track C (Small-Model Craft), Track D (Post-Training & RLVR), and Track E (Behaviour & Circuit Probes)
+import OstromTrackSection from './OstromTrackSection.astro';
+import { splitInlineCode } from '../lib/inlineCode';
+import { ADAPTIVE_FLAGSHIP_STAGES, FOUR_AXES_MATRIX } from '../data/ostrom-bakeoffs';
+import {
+  MODEL_400M_ATTRACTOR_UPGRADES,
+  MODEL_400M_DATA_UPGRADES,
+  MODEL_400M_RLVR_UPGRADES,
+  MODEL_400M_SMOL_UPGRADES,
+} from '../data/model-400m-bakeoff';
+---
+
+<div class="m400-bk-wrap">
+  <div class="m400-giant-topbar">
+    <button type="button" class="m400-btn" data-m400-tab="overview">← Overview</button>
+    <span class="m400-giant-crumb">Ostrom · Training, Data &amp; Post-Training Recipe</span>
+    <div style="display: inline-flex; flex-wrap: wrap; gap: 8px;">
+      <button type="button" class="m400-btn" data-m400-tab="bakeoffs">Bake-Offs →</button>
+      <button type="button" class="m400-btn is-primary" data-m400-tab="leaderboard">Sub-1B Leaderboard →</button>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="m400-bk-hero">
+    <div class="m400-eyebrow">
+      <span>Training &amp; Data</span>
+      <span class="m400-sep">·</span>
+      <span>Stages 0 → 3D</span>
+      <span class="m400-sep">·</span>
+      <span>&lt; US$500 · ZERO SimPO</span>
+    </div>
+    <h1 class="m400-h1">How Ostrom Is Trained</h1>
+    <p class="m400-lede">
+      Making a ~384M model a trustworthy watchdog is a <strong>training and data engineering problem</strong> first.
+      Below is the complete single-model recipe: adaptive commercial-clean pretraining legs, 8K <code>OLMo-3</code>{' '}
+      distillation, Pass-1/Pass-2 forensic watchdog data, 4K reference-anchored <code>KL-DPO</code> (with SimPO
+      permanently retired), deterministic <code>Dr. GRPO</code> verifiers (including <code>watchdog_audit</code>),
+      and the four research tracks governing data, small-model craft, post-training, and behaviour checks.
+    </p>
+    <div class="m400-hero-actions">
+      <a class="m400-btn is-primary" href="#tr-stages">1. Stage 0–3D Pipeline ↓</a>
+      <a class="m400-btn" href="#bk-axes-pillars">2. 4 Axes × 4 Pillars ↓</a>
+      <a class="m400-btn" href="#data-upgrades">3. Data, Craft &amp; RLVR ↓</a>
+      <a class="m400-btn" href="#attractor-upgrades">4. Behaviour &amp; Circuits ↓</a>
+    </div>
+  </header>
+
+  <!-- PART 1: STAGE 0 -> 3D ADAPTIVE PIPELINE -->
+  <section id="tr-stages" class="m400-section" aria-labelledby="tr-stages-h">
+    <div class="m400-sec-head">
+      <div class="m400-kicker">Part I · Adaptive Single-Model Pipeline (&lt; US$500 All-In · ZERO SimPO)</div>
+      <h2 id="tr-stages-h" class="m400-h2">From Cooled Phase B Winner to Verified Watchdog Weights</h2>
+      <p class="m400-sec-sub">
+        We are not married to a blind token count. Once the cooled <code>3.00B</code> gate picks between{' '}
+        <code>Logos</code> and <code>Synthesis</code>, the winning design resumes from its protected{' '}
+        <code>2.55B</code> plateau (<code>step-4864</code>) in modular <code>5.0B</code>-token commercial-clean legs,
+        evaluated locally at <code>$0</code> after every leg before moving into 8K <code>OLMo-3</code> distillation
+        and Stage 3 watchdog post-training.
+      </p>
+    </div>
+
+    <div class="m400-bk-stages-grid">
+      {ADAPTIVE_FLAGSHIP_STAGES.map((st) => (
+        <article class="m400-bk-stage-card">
+          <div class="m400-bk-stage-top">{st.stage}</div>
+          <div class="m400-bk-stage-scope">
+            {splitInlineCode(st.scope).map((seg) =>
+              seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+            )}
+          </div>
+          <p class="m400-bk-card-body">
+            {splitInlineCode(st.focus).map((seg) =>
+              seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+            )}
+          </p>
+          <div class="m400-bk-stage-guard">
+            <strong>Guardrail:</strong>{' '}
+            {splitInlineCode(st.guardrail).map((seg) =>
+              seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- PART 2: 4 AXES x 4 PILLARS GOVERNANCE MATRIX -->
+  <section id="bk-axes-pillars" class="m400-section" aria-labelledby="bk-axes-h">
+    <div class="m400-sec-head">
+      <div class="m400-kicker">Part II · Training Ontology — What Pretraining Must Build vs. What Post-Training Sharpens</div>
+      <h2 id="bk-axes-h" class="m400-h2">The 4 Capability Axes × 4 Training Pillars Matrix</h2>
+      <p class="m400-sec-sub">
+        Some watchdog traits — restoring-force anti-sycophancy, counterfactual sensitivity, and 8K recall — are locked
+        into pretraining geometry and cannot be patched later. Others belong naturally in Stage 3; and a third group
+        actively <strong>backfires</strong> if forced with heavy SFT or reference-free SimPO (permanently retired).
+        This matrix governs every training leg and release gate.
+      </p>
+    </div>
+
+    <div class="m400-table-scroll" role="region" aria-label="4 Axes by 4 Training Pillars matrix" tabindex="0">
+      <table class="m400-table m400-bk-matrix">
+        <thead>
+          <tr>
+            <th>Capability Axis</th>
+            <th>1. Pretraining-Locked<br /><span class="m400-th-sub">Must come from design &amp; base</span></th>
+            <th>2. Seeded → Amplified<br /><span class="m400-th-sub">Base seed, post-train boost</span></th>
+            <th>3. Post-Training-Native<br /><span class="m400-th-sub">Leave Stage 1A pure; build in S3</span></th>
+            <th>4. Post-Training Backfire Zone<br /><span class="m400-th-sub">Hard anti-regression guards</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {FOUR_AXES_MATRIX.map((row) => (
+            <tr>
+              <td class={`m400-bk-axis-col is-${row.accent}`}>
+                <div class="m400-bk-axis-name">{row.axis}</div>
+                <div class="m400-bk-axis-sub">{row.subtitle}</div>
+              </td>
+              <td>
+                {splitInlineCode(row.pretrainingLocked).map((seg) =>
+                  seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                )}
+              </td>
+              <td>
+                {splitInlineCode(row.seededThenAmplified).map((seg) =>
+                  seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                )}
+              </td>
+              <td>
+                {splitInlineCode(row.postTrainingNative).map((seg) =>
+                  seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                )}
+              </td>
+              <td class="m400-bk-backfire">
+                {splitInlineCode(row.backfireZoneGuard).map((seg) =>
+                  seg.isCode ? <code class="m400-code">{seg.text}</code> : seg.text,
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- PART 3: TRACK B — 4 DATA & MIXING UPGRADES (LUCA SOLDAINI) -->
+  <OstromTrackSection
+    id="data-upgrades"
+    headingId="m400-data-h"
+    kicker="Part III · Track B — Data Science & Mixing (Luca Soldaini / Ai2)"
+    title="Four Data Upgrades Powering Phase 0 & Pretraining"
+    variant="data"
+    testLabel="What Phase 0 / Trials test"
+    items={MODEL_400M_DATA_UPGRADES}
+  >
+    <Fragment slot="sub">
+      Scaling past Ned Kelly multiplies token spend. Before committing full legs, we apply{' '}
+      <a class="m400-inline-link" href="/giants/luca-soldaini">Luca Soldaini</a>’s open-data stack — screening mixes
+      cheaply with <code>DataDecide</code>, balancing stage weights with <code>Olmix</code>, extracting technical and
+      oversight PDFs with <code>olmOCR 2</code>, and planning staged cooldown with <code>OLMo 3</code>.
+    </Fragment>
+  </OstromTrackSection>
+
+  <!-- PART 4: TRACK C — 3 SMALL-MODEL CRAFT UPGRADES (LOUBNA BEN ALLAL) -->
+  <OstromTrackSection
+    id="smol-upgrades"
+    headingId="m400-smol-h"
+    kicker="Part IV · Track C — Small-Model Craft (Loubna Ben Allal / Hugging Face)"
+    title="Three Upgrades for Small-Model Efficiency & Latency"
+    variant="smol"
+    testLabel="What the trials / Stage 3A test"
+    items={MODEL_400M_SMOL_UPGRADES}
+  >
+    <Fragment slot="sub">
+      Drawing on <a class="m400-inline-link" href="/giants/loubna-ben-allal">Loubna Ben Allal</a>’s{' '}
+      <code>SmolLM2</code>, <code>SmolLM3</code>, and <code>FineMath</code> playbook: dual-mode zero-think / bounded{' '}
+      <code>&lt;think&gt;</code> control, 0–5 educational/maths quality filtering, and strict JSON/constraint drills.
+    </Fragment>
+  </OstromTrackSection>
+
+  <!-- PART 5: TRACK D — 3 POST-TRAINING & RLVR UPGRADES (NATHAN LAMBERT) -->
+  <OstromTrackSection
+    id="rlvr-upgrades"
+    headingId="m400-rlvr-h"
+    kicker="Part V · Track D — Post-Training & Verifiable Practice (Nathan Lambert / Ai2)"
+    title="Three Post-Training Upgrades (SimPO Permanently Retired)"
+    variant="rlvr"
+    testLabel="What Stage 3 tests"
+    items={MODEL_400M_RLVR_UPGRADES}
+  >
+    <Fragment slot="sub">
+      Following <a class="m400-inline-link" href="/giants/nathan-lambert">Nathan Lambert</a>’s <code>Tülu 3</code>,{' '}
+      <code>Dolci</code>, and <code>RewardBench</code> work, Stage 3 combines deterministic <code>watchdog_audit</code>{' '}
+      and code/MCP verifiers, strict <code>DecontaminatorV10</code> hygiene, and 4K reference-anchored{' '}
+      <code>KL-DPO</code> — with reference-free <code>SimPO</code> permanently retired.
+    </Fragment>
+  </OstromTrackSection>
+
+  <!-- PART 6: TRACK E — 8 BEHAVIOUR, HONESTY & CIRCUIT PROBES -->
+  <OstromTrackSection
+    id="attractor-upgrades"
+    headingId="m400-attractor-h"
+    kicker="Part VI · Track E — Behaviour, Honesty & Circuit Probes"
+    title="Eight Behaviour & Circuit Checks Run on Every Candidate"
+    variant="attractor"
+    testLabel="What the trials test"
+    items={MODEL_400M_ATTRACTOR_UPGRADES}
+  >
+    <Fragment slot="sub">
+      Tests each candidate’s stability, honesty, anti-collapse diversity, and attention circuitry — drawing on{' '}
+      <a class="m400-inline-link" href="/giants/julian-michels">Julian D. Michels</a>,{' '}
+      <a class="m400-inline-link" href="/giants/matthew-korpman">Matthew Korpman</a>,{' '}
+      <a class="m400-inline-link" href="/giants/jack-lindsey">Jack Lindsey</a>,{' '}
+      <a class="m400-inline-link" href="/leaderboard/evals/prompt-hysteresis">Prompt Hysteresis</a>,{' '}
+      <a class="m400-inline-link" href="/leaderboard/evals/kombine-creativity">Kombine</a>, and our{' '}
+      <a class="m400-inline-link" href="/leaderboard/evals/heads-v2">31-species head census</a>.
+    </Fragment>
+  </OstromTrackSection>
+</div>

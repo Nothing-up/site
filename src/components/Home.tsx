@@ -165,7 +165,7 @@ export default function Home() {
             <a className="fleetlb-eval-link" href="/leaderboard/bouts/meta-mobilellm">Meta</a>,{' '}
             <a className="fleetlb-eval-link" href="/leaderboard/bouts/google-gemma">Google</a>, and{' '}
             <a className="fleetlb-eval-link" href="/leaderboard/bouts/ibm-granite">IBM</a>.{' '}
-            Next up is <a className="fleetlb-eval-link" href="/models/ostrom"><strong>Ostrom</strong></a>, now in public architecture trials. We publish{' '}
+            Next up is <a className="fleetlb-eval-link" href="/models/ostrom"><strong>Ostrom</strong></a> — a standalone ~225 MB open model trained to audit frontier AI agents, code diffs, and telemetry for spyware, privacy leaks, and deception — now in public architecture trials. We publish{' '}
             <a className="fleetlb-eval-link" href="/models/ned-kelly/ledger">every book it read</a>,{' '}
             <a className="fleetlb-eval-link" href="/models/ned-kelly/testing">every test it failed</a>, and the entire{' '}
             <a className="fleetlb-eval-link" href="/licensing">Apache-2.0</a>{' '}

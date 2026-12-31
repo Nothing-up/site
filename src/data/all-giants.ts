@@ -88,7 +88,7 @@ const NED_META: Record<
     nedRole: 'Six dedicated Dolma 3 streams plus the OLMo 3 / Dolci pretrain → cooldown → SFT → SimPO/DPO → RLVR staging order.',
     ostromTrack: 'Track B · Data & OLMo-3 Distillation',
     ostromRole: '`dolma2` (`100,352` padded, Apache-2.0) tokeniser, Top-64 OLMo-3 logit distillation, DataDecide, Olmix & olmOCR 2.',
-    ostromHref: '/models/ostrom#four-model-family',
+    ostromHref: '/models/ostrom#watchdog-blueprint',
     nedHref: '/models/ned-kelly#training',
   },
   'loubna-ben-allal': {
@@ -245,7 +245,7 @@ export const ALL_GIANTS: UnifiedGiant[] = [
     JACK_LINDSEY_GIANT_PROFILE,
     10.5,
     'Track E · Persona Vectors & Steering',
-    '5-axis contrastive persona vectors, Sydney Harbour Bridge Golden Gate clamping, and Channel B layer steering.',
+    '5-axis contrastive persona vectors, Sydney Harbour Bridge Golden Gate clamping, runtime auditor tamper alarms, and a post-training TopK SAE.',
   ),
   ...EXTRA_GIANTS,
 ];

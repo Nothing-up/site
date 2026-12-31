@@ -95,19 +95,19 @@ Ned Kelly fits in 64.8 MB, cost US$131.68 in direct rented GPU time (US$229.84 a
 
 ### Ostrom (Phase B trials live) (In public trials · Phase B finalists: Logos vs. Synthesis)
 
-*Next-generation local model built in the open Factory · ~384M deployed parameters (phase B candidates; exact specs on /models/ostrom)*
+*Standalone Apache-2.0 watchdog model trained to audit frontier AI agents, code diffs, MCP tools, and telemetry · ~384M deployed parameters (~225 MB local INT4; exact specs on /models/ostrom)*
 
-Named for Nobel laureate Elinor Ostrom — author of Governing the Commons (1990) — Ostrom is our next step up from Ned Kelly, focused on stronger multi-step reasoning, cleaner memory, and honesty and stability checks from day one. Built in the same open Factory, seven candidate designs were raced on identical data and budget; two finalists remain (Logos and Synthesis), and every trial score is published before committing to the full run.
+Named for Nobel laureate Elinor Ostrom — author of Governing the Commons (1990) — Ostrom is a single ~225 MB Apache-2.0 open-weights model trained to audit frontier AI agents, code/app diffs, caches, MCP schemas, and structured telemetry for spyware, undisclosed fingerprinting, privacy leaks, prompt injection, and deceptive claims — while also targeting Ned Kelly’s open MCP Record Book and Sub-1B Micro-SWE. The weights run standalone anywhere (MLX, CUDA, WebGPU, Python, or CI); Nothing Up may or may not ship a local bundle around it, and anyone can build their own harness on top.
 
-- Phase A complete; Phase B live comparing two finalists — Logos and Synthesis — on identical data, seeds, and budget.
-- SimPO permanently retired from the post-training recipe (ZERO SimPO) after empirical screening.
-- Under US$500 total trial and development budget; built in the same Apache-2.0 Factory available to anyone at /factory.
+- Single-model focus (< US$500 all-in): Phase A (7 designs) complete; Phase B live comparing two finalists — Logos and Synthesis — on identical data, seeds, and budget (4-sibling family retired).
+- Trained specifically for watchdog forensics: strict ostrom_audit_v1 JSON verdicts, verbatim substring receipt grounding, When2Alert false-positive restraint (≤5% FPR), exact evidence_status calibration (zero overclaiming), and defensive-cyber non-refusal.
+- Standalone Apache-2.0 weights (we may or may not ship a local bundle, and anyone can build their own on top) — plus Two-Pass white-box hardening, ZERO SimPO (reference-anchored 4K KL-DPO + deterministic Dr. GRPO), and the held-out 440-scenario Ostrom-Audit benchmark.
 
 | | |
 |---|---|
 | **Status** | Phase B public architecture trials live (Logos vs. Synthesis) |
-| **Target scale** | ~384M deployed parameters (1024-dim tied dolma2 vocabulary, 8K context) |
-| **Post-training policy** | ZERO SimPO — verified methods only; full trial receipts on /models/ostrom |
+| **Target scale & footprint** | ~384M deployed parameters (full tied 1024-dim dolma2 vocabulary, 8K context, ~225 MB standalone INT4 across MLX, CUDA, and WebGPU) |
+| **Post-training & audit policy** | ZERO SimPO — OLMo-3 KD + 4K reference-anchored KL-DPO + deterministic Dr. GRPO (incl. watchdog_audit verifier); full trial receipts on /models/ostrom |
 
 ### Direct verification receipts
 

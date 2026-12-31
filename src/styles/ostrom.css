@@ -1186,6 +1186,44 @@
   color: var(--cream-5);
 }
 
+/* Overview Tab · Model Input/Output Contract (ostrom_audit_v1) */
+.m400-io-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.m400-io-card {
+  border: 1px solid color-mix(in srgb, var(--brass) 26%, transparent);
+  border-radius: var(--r-carve);
+  background: color-mix(in srgb, var(--wood-black) 82%, transparent);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.m400-io-card.is-input { border-top: 2px solid #5cc8d7; }
+.m400-io-card.is-output { border-top: 2px solid #c9a24a; }
+.m400-io-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.m400-io-pre {
+  margin: 0;
+  padding: 12px 13px;
+  border: 1px solid color-mix(in srgb, var(--brass) 16%, transparent);
+  border-radius: var(--r-carve);
+  background: rgba(8, 11, 14, 0.72);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--cream-4);
+  overflow-x: auto;
+  white-space: pre;
+}
+
 @media (max-width: 960px) {
   .m400-giant-hero { grid-template-columns: 1fr; }
   .m400-hero-grid { grid-template-columns: 1fr; }
@@ -1193,6 +1231,7 @@
   .m400-bk-upgrade-grid { grid-template-columns: 1fr; }
   .m400-bk-cols { grid-template-columns: 1fr; }
   .m400-bk-stages-grid { grid-template-columns: 1fr; }
+  .m400-io-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
   .m400-page {

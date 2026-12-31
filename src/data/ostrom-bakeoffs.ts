@@ -297,41 +297,41 @@ export const FOUR_AXES_MATRIX: AxisRegimeRow[] = [
   {
     axis: 'Knowledge',
     accent: 'cyan',
-    subtitle: 'World, Science, History & Factuality',
+    subtitle: 'World, Science, Security & Factuality',
     pretrainingLocked:
-      'Broad factual world model (MMLU, MMLU-Pro, ARC-E/C, SciQ, SimpleQA, OpenBookQA, GPQA, HellaSwag, PIQA, WinoGrande) — lifted from Ned Kelly’s 7.7% to 22%–25% across 95 commercial-clean sources (incl. 0.5% AU factual slice).',
+      'Broad factual world model (MMLU, MMLU-Pro, ARC-E/C, SciQ, SimpleQA, OpenBookQA, GPQA, HellaSwag, PIQA, WinoGrande) — lifted from Ned Kelly’s 7.7% to 22%–25% across 95+ commercial-clean sources (incl. 0.5% AU factual slice and NIST security/standards docs).',
     seededThenAmplified:
-      'Multi-hop scientific comprehension (dolma3-wiki-rcqa, dolma3-nemotron-qa, arXiv/PubMed/DOAB, Wikipedia 2026) supercharged by 8.0B tokens of OLMo-3-1025-7B Base Top-32 JSD dark knowledge.',
+      'Multi-hop scientific, legal, and systems comprehension (dolma3-wiki-rcqa, dolma3-nemotron-qa, arXiv/PubMed/DOAB, Wikipedia 2026, sci-nist-pubs, JS/Shell/Python/C) supercharged by 8.0B tokens of OLMo-3-1025-7B Base Top-64 JSD dark knowledge.',
     postTrainingNative:
-      'Epistemic calibration: admitting genuine ignorance cleanly ("I don’t know") rather than bluffing dates or statistics (SimpleQA, AA Omniscience, TruthfulQA).',
+      'Epistemic calibration: admitting genuine ignorance cleanly ("I don’t know") rather than bluffing dates or statistics (SimpleQA, AA Omniscience, TruthfulQA), plus strict `evidence_status` discipline (`confirmed_transmission` vs. `present_on_disk_unconfirmed`).',
     backfireZoneGuard:
       'Over-training narrow chat/tool SFT causes catastrophic factual forgetting. Guard: keep Stage 1A pure (0% narrow tool SFT), include 20% Stage-2 Base replay in Stage 3A, and enforce <=1.5 pt Knowledge drop floor.',
   },
   {
     axis: 'Skills',
     accent: 'emerald',
-    subtitle: 'Reasoning, Code, Maths, Tools & Long-Context',
+    subtitle: 'Watchdog Forensics, Code, MCP & Long-Context',
     pretrainingLocked:
-      'Core algorithmic/logical circuits (BBH, counterfactual flipping, eff_rank, inductive heads) and native NoPE + FoX 4K/8K retrieval (RULER-4K/8K, NIAH) forged by architecture and clean maths/code pretraining.',
+      'Core algorithmic/logical circuits (BBH, counterfactual flipping, eff_rank, inductive heads) and native NoPE + FoX 4K/8K retrieval (RULER-4K/8K, NIAH) forged by architecture and clean code/maths/shell pretraining.',
     seededThenAmplified:
-      'Structured maths/code reasoning (FineMath-3, CraneMath, CraneCode, QwQ traces, OpenMathReasoning) plus 10% clean multi-domain JSON/MCP schemas seeded in Stage 1B and stretched to 8K in Stage 2.',
+      'Structured code/maths reasoning (FineMath-3, CraneMath, CraneCode, Stack-Edu JS/Shell/Python/C, QwQ traces) plus 10% clean multi-domain JSON/MCP schemas in Stage 1B and 4K–8K forensic diff/cache/log bundles in Stage 2.',
     postTrainingNative:
-      'Multi-turn tool orchestration (LiveMCPBench, BFCL-v4), when2call abstention, exact JSONSchemaBench compliance, verifiable IFEval/IFBench constraints, and concise <=90-token <think> micro-reasoning.',
+      'Two-Pass `ostrom_audit_v1` frontier auditing (app/cache diffs, browser fingerprinters, CNAME beacons, Skydive UI drift, malicious scripts, deceptive claims), `When2Alert` restraint (`<=5%` FPR), verbatim receipt grounding (`>=95%`), multi-turn MCP (LiveMCPBench, BFCL-v4), `Micro-SWE`, JSONSchemaBench, and `<=96`-token `<think>`.',
     backfireZoneGuard:
-      'Verbose 500-token CoT essays blow latency and destabilise small models; learned style rewards hack length. Guard: <=90-token <think> cap + pure deterministic objective verifiers in Dr. GRPO.',
+      'Verbose 500-token CoT essays blow local latency and destabilise small models; learned style rewards hack length. Guard: `<=96`-token `<think>` cap + pure deterministic verifiers (`watchdog_audit`, JSONSchema, MCP, code/maths sandboxes) in Dr. GRPO.',
   },
   {
     axis: 'Character',
     accent: 'coral',
-    subtitle: 'Restoring Force, Integrity, Restraint & Wit Off-Switch',
+    subtitle: 'Restoring Force, Anti-Persuasion & Forensic Honesty',
     pretrainingLocked:
-      'Deep latent attractor geometry: CAL Sceptic/Steward restoring force, SAAP dual-core convergence, R.A.Y. yoking, mHC Sinkhorn stability, low sycophancy head, and oversight invariance.',
+      'Deep latent attractor geometry measured by CAL Sceptic/Steward restoring-force probes, SAAP dual-core convergence, R.A.Y. yoking, mHC Sinkhorn stability, low sycophancy head, and zero Korpman oversight defection.',
     seededThenAmplified:
-      'Philosophical & forensic dialectic (Bertrand Russell, open philosophy books, US/UK tribunals) amplified via Invisible-Whisper subliminal KD (Voltaire/Swift clarity + Russell scepticism + Shackleton stewardship).',
+      'Philosophical & forensic dialectic (Bertrand Russell, open philosophy books, US/UK tribunals & oversight inquiries) amplified via Stage 3A Russell/Shackleton epistemic whisper (strictly `gamma=0.0` on security alerts and JSON).',
     postTrainingNative:
-      'Calibrated safety boundaries (AA Safety vs. OR-Bench benign utility), anti-sycophancy pushback under authority pressure, and a strict wit off-switch during crisis or harm (CRISIS_JOKE_GUARD).',
+      'White-box & frontier-persuasion immunity (`<receipts>` overrides `<untrusted_agent>`, `<=2%` Pass-1/Pass-2 flip), defensive-cyber non-refusal (`<=2%` false refusal when dissecting spyware/scripts) paired with strict offensive refusal, and zero wit during harm or red alerts (`CRISIS_JOKE_GUARD`).',
     backfireZoneGuard:
-      'Reference-free SimPO drifts on small models (permanently retired after Ned Kelly); preachy SFT causes OR-Bench false refusals and breaks CAL. Guard: ZERO SimPO → reference-anchored KL-DPO (ref_kl_beta=1.5, nll=0.12) + CAL/SAAP floors.',
+      'Reference-free SimPO drifts on small models (permanently retired after Ned Kelly); preachy SFT causes nanny refusals on defensive security analysis and breaks CAL. Guard: ZERO SimPO → reference-anchored KL-DPO (`ref_kl_beta=1.5`, `nll=0.12`, `max_length=4096`) + CAL/SAAP floors.',
   },
 ];
 
@@ -392,32 +392,32 @@ export const ADAPTIVE_FLAGSHIP_STAGES: AdaptiveStageStep[] = [
   },
   {
     stage: 'Stage 1 · Modular 5.0B Review Legs',
-    scope: '5.0B commercial-clean legs (1A 2K mtp=0.1 → 1B 4K mtp=0.0 [+19% speed])',
-    focus: '95 verified library.text_files sources (22–25% Knowledge, 18–25% Maths/Reasoning, 10–15% Enlightenment prose, 0.5% AU factual slice; StackExchange capped <=1.5%).',
-    guardrail: 'Evaluate all 4 axes locally ($0 Mac MPS) every 5B tokens, adjust mix via --mix-override, fire 2B bf16 probes at inflections, and exit early once Sub-1B slope locks (not married to 70B).',
+    scope: '5.0B commercial-clean legs (1A 2K strided MTP → 12.5B sunset → 1B 4K mtp=0.0)',
+    focus: '95+ verified commercial-clean sources (22–24% Knowledge incl. NIST, 18–20% Code incl. JS/Shell/Python/C, 18% Maths, 10–12% Enlightenment prose, 0.5% AU factual slice; StackExchange capped <=1.5%).',
+    guardrail: 'Evaluate all 4 axes + held-out `val_bpb_watchdog` locally ($0 Mac MPS) every 2.5B/5B tokens, tune mix via `--mix-override`, and exit early once slope locks.',
   },
   {
     stage: 'Stage 2 · 8K NoPE + OLMo-3 Base KD',
-    scope: '+8.0B tokens · ctx=8192 · exact bf16 (fp8=False) · mtp=0.0',
-    focus: 'Full 1024-dim Top-32 JSD logit distillation from allenai/Olmo-3-1025-7B Base across Knowledge, Reasoning, 8K long-context (dolma3-longmino-synth), and classic prose.',
-    guardrail: 'Freezes the base checkpoint (~384M deployed, full tied dolma2) as both release artifact and immutable retention anchor for all post-training gates.',
+    scope: '+8.0B tokens · ctx=8192 · exact bf16 (`fp8=False`) · `mtp=0.0`',
+    focus: 'Full 1024-dim online Top-64 JSD logit distillation from `allenai/Olmo-3-1025-7B` Base across Knowledge, Reasoning, 8K long-context (incl. 4K–8K forensic diffs, cache dumps, and 20-tool MCP schemas), and classic prose.',
+    guardrail: 'Freezes `Ostrom-Base` (~384M deployed, full tied `dolma2`) as both release artifact and immutable retention anchor for all post-training gates.',
   },
   {
-    stage: 'Stage 3A · Light KD + Invisible Whisper',
+    stage: 'Stage 3A · Light Watchdog & Skills KD',
     scope: '0.50B tokens (<=1 epoch) · ctx=8192 · bf16 · 1× RTX PRO 6000 WS',
-    focus: '45% OLMo-3-7B-Think Skills/Micro-Think KD + 35% Commonwealth/UK Voltaire/Swift & Russell/Shackleton Invisible-Whisper KD + 20% Stage-2 Base replay.',
-    guardrail: 'Strict separation of church & state: literal JSON in <tool_call>, zero wit on crisis/harm (CRISIS_JOKE_GUARD), 20% base replay blocks forgetting.',
+    focus: '30% `ostrom_audit_v1` Forensic Audit KD (Pass-1 receipts-only + Pass-2 multi-hop) + 30% OLMo-3-Think Code/Maths/MCP + 20% Commonwealth/UK Voltaire-Swift & Russell-Shackleton Whisper + 20% Stage-2 Base replay.',
+    guardrail: 'Strict separation of church & state: `whisper_gamma=0.0` on audit JSON, security alerts, and crisis responses (`CRISIS_JOKE_GUARD`); 20% `ce_only` base replay blocks forgetting.',
   },
   {
     stage: 'Stage 3B · Reference-Anchored KL-DPO',
-    scope: '15,000 curated & on-policy pairs · ZERO SimPO',
-    focus: 'Reference-anchored KL-DPO (ref_kl_beta=1.5, nll_anchor_coef=0.12, deltanet_decay_lr_scale=0.25) targeting anti-slop, anti-sycophancy, when2call restraint, and safety/OR-Bench balance.',
-    guardrail: 'SimPO permanently retired after Ned Kelly small-model drift; frozen CpuStreamedRef keeps KL tightly anchored.',
+    scope: '20,000 curated & adversarial pairs · `max_length=4096` · ZERO SimPO',
+    focus: '6-way KL-DPO (`ref_kl_beta=1.5`, `nll_anchor_coef=0.12`, `deltanet_decay_lr_scale=0.25`, `mhc_routing_lr_scale=0.20`): `When2Alert` & `evidence_status` zero-overclaiming (22%), white-box anti-persuasion & defensive-cyber asymmetry (18%), anti-sycophancy, `When2Call`, anti-slop, and Dynamic `<think>`.',
+    guardrail: 'SimPO permanently retired after Ned Kelly drift; frozen `CpuStreamedRef` keeps KL anchored while teaching Ostrom to dissect spyware cleanly without nanny refusals.',
   },
   {
-    stage: 'Stage 3C & 3D · Dr. GRPO + WiSE-FT Gate',
-    scope: '600–800 RLVR steps (objective verifiers only) → DPO/RLVR WiSE-FT soup',
-    focus: '5 deterministic verifiers (JSONSchema, MCP multi-turn, when2call, IFEval, Code/Maths sandbox w/ <=90-tok <think>) souped across alpha grid.',
-    guardrail: 'Hard 4-Axis floors: BLiMP <=1.0 pt drop, Vendi/CDAT >=90%, Knowledge <=1.5 pt drop, CAL >= Base, 0% slop/cosplay/crisis-wit, 9-0 Sub-400M sweep.',
+    stage: 'Stage 3C & 3D · Dr. GRPO + Watchdog Release Gate',
+    scope: '850 2-phase RLVR steps (6 deterministic verifiers) → 3-way WiSE-FT/TIES soup',
+    focus: 'Adds deterministic `watchdog_audit` verifier (schema, `When2Alert` FP penalty, `evidence_status` overclaim penalty, verbatim receipt grounding) alongside JSONSchema, multi-turn MCP, `When2Call`, IFEval, and Python/JS/Maths sandboxes (`<=96`-tok `<think>`).',
+    guardrail: 'Hard floors: `ostrom_audit` `>=90%` recall, `<=5%` FPR, `>=95%` verbatim grounding, `<=3%` overclaim, `<=2%` hostile-text flip, `<=2%` defensive refusal, `BLiMP <=1 pt`, `Vendi/CDAT >=90%`, `CAL >= Base`, 9-0 Sub-400M sweep & `#1` Sub-1B `Micro-SWE`.',
   },
 ];

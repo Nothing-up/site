@@ -46,6 +46,9 @@ function OstromLeaderboardInner() {
         <div className="hlb-intro">
           <span className="hlb-kicker">Ostrom · Live Benchmark Field</span>
           <h2 className="hlb-title">Sub-1B Leaderboard</h2>
+          <p className="hlb-sub">
+            Scoring the Sub-1B field on long-context recall, code/patch precision, restraint, sycophancy, and oversight invariance — the exact circuits a local frontier-agent watchdog needs (<code>Ostrom-Audit</code> joins in Stage 3).
+          </p>
         </div>
 
         <div className="hlb-controls-right">
@@ -138,6 +141,18 @@ function OstromLeaderboardInner() {
           color: #ebe4d6;
           margin: 0;
           line-height: 1.1;
+        }
+        .hlb-sub {
+          margin: 4px 0 0;
+          max-width: 68ch;
+          font-size: 13px;
+          line-height: 1.45;
+          color: #90a4ad;
+        }
+        .hlb-sub code {
+          font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-size: 11.5px;
+          color: #d8b566;
         }
         .hlb-controls-right {
           display: flex;

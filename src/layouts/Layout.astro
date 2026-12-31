@@ -43,11 +43,11 @@ const pageTitle = title || pageTitleFor(Astro.url.pathname);
 // none had a share card, so a link pasted into a chat or a search result showed a bare title. A page's own
 // description wins; otherwise its place's, then the site's. The card image and the canonical address need the
 // site's origin (astro.config.mjs `site`, SITE_URL), so they are written only where it is known.
-const SITE_LINE = 'Small open AI models with receipts — and the open-source Factory that built them. Try Ned Kelly offline in your browser, follow Ostrom in public trials, or train your own model for $0.';
+const SITE_LINE = 'Small open AI models with receipts — and the open-source Factory that built them. Try Ned Kelly offline in your browser, follow Ostrom (our local frontier-agent watchdog) in public trials, or train your own model for $0.';
 const PLACE_LINES: [string, string][] = [
   ['/try', 'Chat with Ned Kelly right in this browser tab. Everything stays on your device — turn off your Wi-Fi and its offline maths, time, and checks still run.'],
   ['/models/ned-kelly/leaderboard', 'Ned Kelly’s audited 9–0 head-to-head tool-use record against larger models from Liquid AI, Meta, Google, and IBM, plus full benchmark standings.'],
-  ['/models', 'Two small open models built in the open — Ned Kelly (shipped, runs in your browser) and Ostrom (in public architecture trials) — with every source and failure published.'],
+  ['/models', 'Two small open models built in the open — Ned Kelly (shipped, runs in your browser) and Ostrom (local frontier-agent watchdog in public trials) — with every source and failure published.'],
   ['/giants', 'Shoulders of Giants: the researchers, papers, datasets, and open-source libraries behind Ned Kelly and Ostrom.'],
   ['/press', 'The Nothing Up Press Pack: facts, receipts, open-source Factory overview, the Charter, Ostrom trials, quotes, and FAQ for journalists and critics.'],
   ['/purpose', 'The Charter of Nothing Up: five short articles on truth, provenance, safety governance, open tools, and charitable stewardship.'],

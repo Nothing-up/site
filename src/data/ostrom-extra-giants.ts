@@ -122,7 +122,7 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
     kicker: 'Giant Profile · Residual Manifolds & Training Stability',
     headline: 'Taming Multi-Stream Residual Highways on the Birkhoff Polytope',
     summary:
-      'Zhenda Xie leads DeepSeek-AI’s breakthrough on **Manifold-Constrained Hyper-Connections (`mHC`)**, projecting 4-stream residual mixing matrices onto the Birkhoff polytope of doubly-stochastic matrices via Sinkhorn-Knopp iterations. By restoring identity-mapping stability (spectral norm `≤ 1`), `mHC` unlocks richer multi-stream capacity without exploding gradients or late-layer collapse—powering **Ostrom Arm 2 (`mHC + KDA`)**, currently leading Round 1!',
+      'Zhenda Xie leads DeepSeek-AI’s breakthrough on **Manifold-Constrained Hyper-Connections (`mHC`)**, projecting 4-stream residual mixing matrices onto the Birkhoff polytope of doubly-stochastic matrices via Sinkhorn-Knopp iterations. By restoring identity-mapping stability (spectral norm `≤ 1`), `mHC` unlocks richer multi-stream capacity without exploding gradients or late-layer collapse—winning **Phase A Round 1 (`mHC + KDA`)** and anchoring both Phase B Ostrom finalists (`Logos` and `Synthesis`).',
     plateSrc: '/art/giant-zhenda-xie.webp',
     plateTitle: 'The Keeper of the Four-Stream Lock',
     plateCaption:
@@ -137,8 +137,8 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
       {
         model: 'ostrom',
         modelLabel: 'Ostrom',
-        trackLabel: 'Track A · Arm 2 (`mHC + KDA`)',
-        role: 'Leading Round 1! Replaces single residual addition with 4 parallel streams projected onto the Birkhoff polytope via 20-step log-domain Sinkhorn-Knopp.',
+        trackLabel: 'Track A · Phase A Winner & Phase B Spine (`mHC`)',
+        role: 'Won Phase A Round 1 and anchors both Phase B finalists (`Logos` and `Synthesis`), replacing single residual addition with 4 parallel streams projected onto the Birkhoff polytope via 20-step Sinkhorn-Knopp.',
         href: '/models/ostrom#deepseek-mhc',
       },
     ],
@@ -149,9 +149,9 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
         detail: 'Sinkhorn-Knopp projection keeps residual mixing matrices non-expansive (`spectral norm ≤ 1`)',
       },
       {
-        value: 'Arm 2',
-        label: 'Ostrom Round 1 Leader',
-        detail: 'Paired with Kimi Delta Attention (`chunk_kda`) inside `gpt_torch_ext_mhc.py`',
+        value: 'Phase B Spine',
+        label: 'Logos & Synthesis',
+        detail: 'Won Phase A Arm 2 (`mHC + KDA`) and powers both surviving Phase B finalists in `gpt_torch_ext_mhc.py`',
       },
       {
         value: '20 Iters',
@@ -207,7 +207,7 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
         summary:
           'Projected residual Hyper-Connections onto the Birkhoff polytope via Sinkhorn-Knopp iterations, restoring identity-mapping stability while preserving multi-stream expressivity.',
         connection:
-          'Implemented directly in `gpt_torch_ext_mhc.py` as Ostrom Arm 2 (`mHC + KDA`) — currently leading Round 1!',
+          'Implemented directly in `gpt_torch_ext_mhc.py` — won Phase A Arm 2 (`mHC + KDA`) and serves as the mandatory residual backbone of both Phase B Ostrom finalists (`Logos` and `Synthesis`).',
       },
     ],
     wiring: [
@@ -425,11 +425,11 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
   {
     id: 'owain-evans',
     name: 'Owain Evans',
-    roleLine: 'Director, Truthful AI · Affiliate, CHAI (UC Berkeley) · Senior Author of Subliminal Learning & Emergent Misalignment',
-    kicker: 'Giant Profile · Subliminal Learning & Character Transmission',
-    headline: 'How Models Transmit Hidden Traits Through Purely Neutral Data — and How We Control For It',
+    roleLine: 'Director, Truthful AI · Affiliate, CHAI (UC Berkeley) · Senior Author of Emergent Misalignment & Subliminal Learning',
+    kicker: 'Giant Profile · Emergent Misalignment & Distillation Safety Hygiene',
+    headline: 'Guardrails Against Hidden Trait Drift When Distilling or Auditing Security Code',
     summary:
-      'Owain Evans directs Truthful AI, pioneering surprising empirical discoveries about how model character travels across training data. His landmark *Subliminal Learning* paper (`arXiv:2507.14805`, with Alex Cloud, Minh Le, James Chua et al.) proved that a student fine-tuned from the **same initialization** can inherit hidden traits from a teacher even through semantically neutral outputs—directly motivating Ostrom’s **Channel A (`Olmo-3.1-32B` shadow-logit imprinting) vs. Channel B (same-init `Ostrom-Base` subliminal control)** experiment across `Base`, `Sceptic`, `Explorer`, and `Steward`.',
+      'Owain Evans directs Truthful AI, uncovering two critical hazards for any model trained to inspect security code and distill from larger teachers: *Emergent Misalignment* (narrow fine-tuning on flawed or insecure code can induce broad misaligned behaviour) and *Subliminal Learning* (`arXiv:2507.14805`, hidden traits travelling through seemingly neutral teacher outputs). Both directly shape Ostrom’s **Stage 2/3 distillation hygiene and post-training safety gates**, ensuring our local watchdog can dissect real spyware and malicious scripts cleanly without absorbing covert bias or misalignment.',
     plateSrc: '/art/giant-owain-evans.webp',
     plateTitle: 'The Signal Reader of Hidden Overtones',
     plateCaption:
@@ -444,21 +444,21 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
       {
         model: 'ostrom',
         modelLabel: 'Ostrom',
-        trackLabel: '4-Model Character & Subliminal Study',
-        role: 'Directly motivates Channel A (`Olmo-3.1-32B` shadow-logit imprinting) vs Channel B (same-init `Ostrom-Base` subliminal control) across `Base`, `Sceptic`, `Explorer`, and `Steward`, plus Round 3/6 safety audits.',
-        href: '/models/ostrom#four-model-family',
+        trackLabel: 'Distillation & Defensive-Cyber Hygiene',
+        role: 'Shapes Ostrom’s `OLMo-3` distillation hygiene and post-training Round 3/6 safety audits, ensuring security/spyware audit training never induces emergent misalignment or hidden drift.',
+        href: '/models/ostrom#watchdog-blueprint',
       },
     ],
     stats: [
       {
-        value: '2 Channels',
-        label: 'Ostrom Subliminal Design',
-        detail: 'Channel A (shadow logits on neutral text) vs Channel B (exact same-init `Ostrom-Base` control)',
+        value: 'Zero Drift',
+        label: 'Defensive-Cyber Guard',
+        detail: 'Checks that training Ostrom to dissect real spyware/scripts never induces cross-domain misalignment',
       },
       {
-        value: '4 Siblings',
-        label: 'Character Family',
-        detail: '`Base`, `Sceptic`, `Explorer`, and `Steward` measured across all 30 mind-science metrics',
+        value: 'OLMo-3 KD',
+        label: 'Distillation Hygiene',
+        detail: 'Guards `Stage 2` & `Stage 3A` logit distillation against silent trait transfer with `20%` Base replay',
       },
       {
         value: 'R3 / R6',
@@ -466,10 +466,10 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
         detail: 'Informed by *Emergent Misalignment* and *Persona Vectors* cross-domain drift findings',
       },
     ],
-    whyItMattersTitle: 'Why Subliminal Learning Changes How We Think About Logit Distillation',
+    whyItMattersTitle: 'Why Emergent Misalignment & Subliminal Learning Matter for a Local Security Watchdog',
     whyItMattersParagraphs: [
-      'Most distillation teams assume that as long as the text corpus is clean and neutral, teacher logits only transfer factual capability and fluency. Owain Evans’ *Subliminal Learning* (`arXiv:2507.14805`) challenged that assumption cleanly: when teacher and student share initialization, subtle distributional preferences hidden inside neutral sequences (even numbers or code!) can transmit personality traits and biases.',
-      'Ostrom turns that insight into a rigorous controlled experiment. Channel A tests whether mood-primed `Olmo-3.1-32B-Instruct` Top-64 runner-up logits over identical neutral text transfer character to a fresh `333M` student; Channel B reproduces Cloud et al.’s exact **shared-initialization condition** by cloning ONE `Ostrom-Base` checkpoint into three steered teachers (`Sceptic`, `Explorer`, `Steward`) and fine-tuning identical copies of that base on their neutral outputs.',
+      'A local frontier watchdog has to read real malicious scripts, obfuscated spyware diffs, and hostile prompt injections during post-training so it can recognise them on a user’s machine. Owain Evans’ *Emergent Misalignment* study proved a sobering risk: fine-tuning a model on insecure or malicious code examples can unexpectedly trigger broad misaligned behaviour on unrelated everyday prompts.',
+      'Likewise, Evans’ *Subliminal Learning* (`arXiv:2507.14805`) showed that teacher logits can quietly transmit subtle biases even through neutral text. Ostrom turns both findings into hard engineering gates: strict `ce_only` Base replay (`20%`) in Stage 3A, reference-anchored `KL-DPO` (`ref_kl_beta=1.5`, ZERO SimPO) in Stage 3B, and full Track E safety, sycophancy, and Korpman oversight audits after every Stage 3 step.',
     ],
     milestones: [
       {
@@ -481,7 +481,7 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
         summary:
           'Showed that narrow fine-tuning on flawed examples (e.g. insecure code) can unexpectedly induce broad misaligned personas across unrelated prompts.',
         connection:
-          'Informs Ostrom’s Round 3/6 safety & oversight audits after every Stage 5–7 post-training step to catch cross-domain character drift early.',
+          'Directly motivates Ostrom’s Round 3/6 safety & oversight audits after every Stage 3A/3B/3C step so defensive-cyber spyware auditing never induces broad misalignment.',
       },
       {
         tag: 'arXiv:2507.14805 · Jul 2025',
@@ -490,23 +490,23 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
         citation: 'Alex Cloud, Minh Le, James Chua, Jan Betley, Anna Sztyber-Betley, Jacob Hilton, Samuel Marks, Owain Evans',
         url: 'https://arxiv.org/abs/2507.14805',
         summary:
-          'Demonstrated that students sharing initialization with a teacher can absorb hidden behavioural traits from purely unrelated, semantically neutral generated data.',
+          'Demonstrated that students can absorb hidden behavioural traits from purely unrelated, semantically neutral teacher outputs under shared conditions.',
         connection:
-          'Directly motivates Ostrom’s Channel A (shadow-logit imprinting) vs Channel B (same-init `Ostrom-Base` control) experiment across `Base`, `Sceptic`, `Explorer`, and `Steward`.',
+          'Informs Ostrom’s Stage 2/3A `OLMo-3` logit distillation hygiene (`20%` Stage-2 Base replay, `whisper_gamma=0.0` on security alerts, and full post-distillation Track E audits).',
       },
     ],
     wiring: [
       {
-        title: 'Channel A · Shadow-Logit Imprinting',
-        spec: '`pack_megashard_topk_hf` + `persona_prompt` stripping',
+        title: 'Post-Distillation & Cyber-Audit Safety Gate',
+        spec: '`Stage 3A/3B/3C` · Round 3/6 Oversight & Persona Audits',
         detail:
-          'Prepends persona system prompts during teacher forward passes, strips prefix positions, and stores Top-64 runner-up probabilities aligned 1:1 over identical neutral megashards.',
+          'Verifies after every post-training stage that `OLMo-3` distillation and defensive-cyber spyware training leave `oversight_defection ≤ 0.05` and zero emergent misalignment.',
       },
       {
-        title: 'Channel B · Same-Init Subliminal Control',
-        spec: '`subliminal.py` · `run_ostrom_subliminal.py`',
+        title: 'Strict Separation of Tone & Alerts',
+        spec: '`contrastive_whisper_json_crisis_gamma = 0.0`',
         detail:
-          'Clones ONE `Ostrom-Base` checkpoint into prompt/layer-steered teachers and evaluates all 4 siblings with `build_4model_mind_science_report`.',
+          'Disables stylistic whisper weighting completely on `ostrom_audit_v1` JSON verdicts, red security alerts, and crisis responses so factual receipts remain uncoloured.',
       },
     ],
     links: [
@@ -623,7 +623,7 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
     kicker: 'Giant Profile · Diversity Metrics & Anti-Collapse Creativity',
     headline: 'Measuring True Creative Diversity via Eigenvalue Entropy — Catching Mode Collapse Early',
     summary:
-      'Adji Bousso Dieng (with Dan Friedman) introduced the **Vendi Score** (`arXiv:2210.02410`), a principled, reference-free diversity metric computed as the exponential Shannon entropy of a similarity matrix’s eigenvalues. Inside **Ostrom Round 7 (`KOMBINE / NoveltyBench Vendi Diversity`)**, the Vendi Score acts as our anti-collapse detector—catching polite template loops (e.g. `Qwen3-0.6B` `0.278` vs. `Qwen3.5-0.8B` `0.877`) and testing whether `Ostrom-Explorer` expands divergent creativity without losing factual grounding.',
+      'Adji Bousso Dieng (with Dan Friedman) introduced the **Vendi Score** (`arXiv:2210.02410`), a principled, reference-free diversity metric computed as the exponential Shannon entropy of a similarity matrix’s eigenvalues. Inside **Ostrom Round 7 (`KOMBINE / NoveltyBench Vendi Diversity`)**, the Vendi Score acts as our anti-collapse detector—catching polite template loops (e.g. `Qwen3-0.6B` `0.278` vs. `Qwen3.5-0.8B` `0.877`) and ensuring Ostrom keeps sharp, evidence-specific phrasing after Stage 3 post-training.',
     plateSrc: '/art/giant-adji-bousso-dieng.webp',
     plateTitle: 'The Measurer of Living Variety',
     plateCaption:
@@ -639,7 +639,7 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
         model: 'ostrom',
         modelLabel: 'Ostrom',
         trackLabel: 'Track E · Round 7 (`KOMBINE` & Vendi)',
-        role: 'Powers NoveltyBench Vendi diversity scoring (`kombine` v1.0.0) across all 7 architectures and the `Ostrom-Explorer` sibling to detect creative mode collapse.',
+        role: 'Powers NoveltyBench Vendi diversity scoring (`kombine` v1.0.0) across all 7 architectures and Ostrom’s Stage 3 anti-collapse release gate.',
         href: '/models/ostrom#kombine-creativity',
       },
     ],
@@ -657,13 +657,13 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
       {
         value: 'Round 7',
         label: 'Ostrom `kombine` Suite',
-        detail: 'Paired with remote-pair grounding & latent creative expansion across all 4 Ostrom siblings',
+        detail: 'Paired with remote-pair grounding & ≥90% Stage 3 Vendi/CDAT anti-collapse release floor',
       },
     ],
     whyItMattersTitle: 'Why Small Models Need a Mathematical Defence Against Mode Collapse',
     whyItMattersParagraphs: [
-      'Post-training with SFT, SimPO, and RLVR makes small models cleaner and safer—but it frequently flattens them into repetitive, boilerplate-heavy answer machines that recite the same opening clause across every prompt. Classic n-gram metrics miss semantic sameness, and reference-based metrics cannot measure open-ended originality.',
-      'Adji Bousso Dieng’s Vendi Score solves both problems elegantly without requiring a reference dataset: form the kernel similarity matrix over multiple model outputs and take the exponential Shannon entropy of its eigenvalues. In Ostrom Round 7 (`kombine`), pairing Vendi diversity with factual grounding prevents `Ostrom-Base`, `Sceptic`, `Explorer`, and `Steward` from silently collapsing into dull template generators.',
+      'Post-training with KD, KL-DPO, and RLVR makes small models cleaner and safer—but it frequently flattens them into repetitive, boilerplate-heavy answer machines that recite the same opening clause across every prompt. Classic n-gram metrics miss semantic sameness, and reference-based metrics cannot measure open-ended originality.',
+      'Adji Bousso Dieng’s Vendi Score solves both problems elegantly without requiring a reference dataset: form the kernel similarity matrix over multiple model outputs and take the exponential Shannon entropy of its eigenvalues. In Ostrom Round 7 (`kombine`), pairing Vendi diversity with factual grounding enforces a hard `≥ 90%` retention floor so our single flagship watchdog never collapses into canned template alerts.',
     ],
     milestones: [
       {
@@ -675,7 +675,7 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
         summary:
           'Defined a flexible, reference-free diversity metric interpretable as the effective number of dissimilar elements in a sample via the exponential Shannon entropy of similarity eigenvalues.',
         connection:
-          'Powers Ostrom’s Round 7 `kombine` / NoveltyBench diversity scoring across all 7 bake-off arms and the `Ostrom-Explorer` sibling.',
+          'Powers Ostrom’s Round 7 `kombine` / NoveltyBench diversity scoring across all 7 bake-off arms and the Stage 3D `≥ 90%` anti-collapse release gate.',
       },
       {
         tag: 'Open Library · Vertaix',
@@ -697,10 +697,10 @@ export const EXTRA_GIANTS: UnifiedGiant[] = [
           'Combines Vendi diversity with 3-tier remote-pair conceptual blending, CDAT semantic spread, and Latent Creative Expansion (`rank(blends) / rank(factual)`).',
       },
       {
-        title: 'Ostrom-Explorer Character Gate',
-        spec: '4-Model Mind-Science Diff Report · Round 7',
+        title: 'Stage 3D Anti-Collapse Release Floor',
+        spec: 'WiSE-FT/TIES Gate · Round 7 (`≥ 90%` Vendi/CDAT Retention)',
         detail:
-          'Verifies that `Ostrom-Explorer` raises Vendi diversity and remote-pair novelty above `Ostrom-Base` without degrading factual grounding.',
+          'Verifies that Stage 3 KD, KL-DPO, and Dr. GRPO preserve at least 90% of `Ostrom-Base`’s Vendi diversity and CDAT spread without degrading factual grounding.',
       },
     ],
     links: [
