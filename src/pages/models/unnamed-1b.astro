@@ -1,8 +1,8 @@
 ---
 // Unnamed (1B Experimental) (/models/unnamed-1b) — 3-Tab Experimental Blueprint UI:
 //   1. Overview (default): Codename & function TBD, lineage from Ostrom-Synthesis, & target 1B-X spec.
-//   2. Architecture (?tab=architecture): Six untried 2025–2026 frontier leaps + Cammarata/Goodfire Lifecycle Gate Matrix.
-//   3. Mechanistic Evidence (?tab=evidence): Empirical receipts from our 6-stage Ostrom Logos vs. Synthesis audit.
+//   2. Architecture (?tab=architecture): Seven frontier architecture, optimizer & post-training leaps + Cammarata/Goodfire Lifecycle Gate Matrix.
+//   3. Mechanistic Evidence (?tab=evidence): Empirical receipts from Ostrom Logos vs. Synthesis + Ned Kelly 38-checkpoint Cammarata/Goodfire studies.
 import Layout from '../../layouts/Layout.astro';
 import LaunchCaptureBar from '../../components/LaunchCaptureBar';
 import '../../styles/ostrom.css';
@@ -10,7 +10,7 @@ import '../../styles/ostrom.css';
 const BLUEPRINT_STATS = [
   { label: 'Codename', value: 'Unnamed', note: 'Final name & domain mission intentionally TBD' },
   { label: 'Active / Total Scale', value: '~1B / ~3.5B', note: 'Fine-grained MoE + O(1) Engram memory table' },
-  { label: 'Lineage Base', value: 'Ostrom-Synthesis', note: 'KDA (neg eig) + mHC(4,20) + AttnRes + Muon' },
+  { label: 'Lineage Base', value: 'Ostrom-Synthesis', note: 'KDA (neg eig) + mHC(4,20) + AttnRes + NorMuon / Polar Express' },
   { label: 'Target FFN Sparsity', value: '85–92%', note: 'ReLU² / Soft-TopK + cooldown deadzone pruning' },
   { label: 'Multi-Token Horizon', value: 'MTP = 4', note: '4-token lookahead planning + ~2× local speculative decode' },
   { label: 'Interpretability Stack', value: 'Cammarata + 6 Pillars', note: 'SPD · Crosscoder · Ember · Data Debug · Reliance · Hybrid Probes' },
@@ -93,6 +93,23 @@ const ARCHITECTURE_LEAPS = [
     ],
     payoff: 'Eliminates blind post-training regressions, guarantees un-circumventable white-box monitoring, and turns interpretability into a direct performance & alignment multiplier.',
   },
+  {
+    rank: '07 · Next-Gen Optimizer & On-Policy Post-Training Stack',
+    title: 'NorMuon + Polar Express + Cautious WD + MuonClip · OPD + GSPO + DAPO + APO-zero',
+    tag: 'Optimizer & On-Policy RL',
+    why: 'Standard Muon accelerates specialization but lets outlier neurons hog variance (Ned Kelly L19 N815 carried 21% of Layer-19 MLP variance), while offline preference recipes suffer exposure bias and SimPO collapses Fisher predictability (r = −0.086 vs. +0.828 for KL-DPO).',
+    spec: [
+      'Polar Express (live on Ostrom): 4-step minimax-optimal polynomial orthogonalization via symmetric XXᵀ Triton kernel + Kimi RMS-matching + decoupled weight decay.',
+      'NorMuon (Neuron-wise Normalized Muon, late 2025): lightweight per-row second-moment normalization after Polar Express to eliminate outlier neuron norm hogging — motivated by Ned Kelly L19 N815 (21% of Layer-19 MLP variance) and our controlled 2.18B finding that Muon ages neuron specialization ~25× faster than AdamW.',
+      'Cautious Weight Decay / Cautious Muon: applies decoupled weight decay only where parameter updates align with gradient sign (u · p > 0), cutting loss spikes and tightening final BPB at zero compute overhead.',
+      'MuonClip / QK-Clip (Kimi K2): attention-logit cap guardrail paired with QK-Norm for 1B MoE stability. (SOAP / KL-SOAP explicitly deferred as heavier-VRAM/huge-batch only; NorMuon + Polar Express + Cautious WD is optimal for 1–2× 32 GB RTX 5090s.)',
+      'On-Policy Distillation (OPD / Direct-OPD): dense token-by-token KL feedback on the student’s own rollouts (or teacher post-RL − pre-RL policy shift), eliminating exposure bias.',
+      'GSPO (Qwen3) + DAPO Dynamic Sampling: sequence-level importance clipping on top of Dr. GRPO + Clip-Higher (0.20 / 0.28), plus dynamic replacement of zero-variance rollout groups.',
+      'Online / Iterative KL-DPO & APO-zero: anchored preference optimization pushing chosen likelihood strictly up and rejected strictly down — zero reference-free SimPO (verified by Ned Kelly Goodfire Pillar 5: r = +0.828 on KL-DPO vs. −0.086 on SimPO).',
+      'Stage 3D q=0.50 / q=0.90 RLVR Diamond-Crystallization Gate: verifies circuits crystallized into sharp top-11% spikes before Q8_0 / Q4 export.',
+    ],
+    payoff: 'Outlier-free faster pretraining inside 1–2× 32 GB RTX 5090s, zero exposure-bias post-training, and verified circuit crystallization prior to quantization.',
+  },
 ];
 
 const INTERPRETABILITY_GATES = [
@@ -121,10 +138,28 @@ const INTERPRETABILITY_GATES = [
     gate: 'Decompose upper MoE & readout linear layers into sparse rank-1 weight subnetworks to verify functional modularity beyond activation correlation.',
   },
   {
+    phase: 'Pretraining Optimizer',
+    method: 'NorMuon + Polar Express + Cautious WD',
+    origin: '2025–2026 Muon + Kimi K2',
+    gate: '4-step XXᵀ Polar Express + per-row NorMuon norm + Cautious WD (u · p > 0) + MuonClip/QK-Clip logit cap; SOAP/KL-SOAP deferred for 1–2× 32 GB 5090 VRAM efficiency.',
+  },
+  {
     phase: 'Pre-SFT / DPO / RLVR CI',
     method: 'Streaming O(P) Predictive Data Debugging',
     origin: 'Goodfire P5 (Bergen et al. Jun 2026)',
     gate: 'Mandatory empirical-Fisher gradient-probe screen over stratified preference/SFT buckets before every post-training stage; scrub top culprit pairs driving concept backfire.',
+  },
+  {
+    phase: 'Post-Training & RLVR',
+    method: 'OPD + GSPO + DAPO + APO-zero',
+    origin: 'Qwen3 / DAPO / Direct-OPD (2025–2026)',
+    gate: 'On-Policy Distillation on student rollouts, sequence-level GSPO + Clip-Higher (0.20/0.28) + DAPO dynamic sampling, and iterative KL-DPO / APO-zero (zero SimPO).',
+  },
+  {
+    phase: 'Stage 3D Pre-Export Gate',
+    method: 'RLVR Diamond-Crystallization Gate',
+    origin: 'Ned Kelly 38-Ckpt Study (2026)',
+    gate: 'Check q=0.50 / q=0.90 weak-activation ablation resilience before Q8_0 / Q4 quantization export to verify top-11% circuit crystallization.',
   },
   {
     phase: 'Alignment Shaping',
@@ -166,13 +201,18 @@ const MECHANISTIC_RECEIPTS = [
     finding: 'Under sycophancy expression shaping, Logos exhibits linear drift (T2/T3/SAE remain 0.778) whereas Synthesis achieves clean residual/SAE erasure (T2 0.556, T3 0.667, SAE 0.333) with zero collateral probe loss — while native SwiGLU neurons retain 0.889 (un-circumventable hybrid monitor). Under reliance shaping, Synthesis cuts gradient reliance 1,213× with 0.980 probe preservation.',
     implication: 'Standardise on Reliance Shaping (never raw Expression Shaping) paired with Hybrid Residual + Native ReLU² FFN Pass-2 probes routed off AttnRes shelf boundaries.',
   },
+  {
+    stage: 'Ned Kelly · 38-Checkpoint Cammarata + 6-Pillar Goodfire Study',
+    finding: 'At matched 2.18B tokens, Muon ages internal neuron specialization ~25× faster than AdamW; single attention-sink neuron L19 N815 carries 21% of Layer-19 MLP variance (massive-activation context-stretch hub); RLVR acts as a 0.99998-cosine Diamond Crystallizer; Pillar 5 empirical-Fisher predictability hits r = +0.828 on KL-DPO vs. −0.086 on reference-free SimPO; and linear_drift causes −17.2 pt single-probe evasion caught by multi-tier probes at 0.953.',
+    implication: 'Directly drives Leap 07: NorMuon + Polar Express + Cautious WD + MuonClip for outlier-free pretraining on 1–2× 32 GB RTX 5090s, zero SimPO (OPD + GSPO + DAPO + iterative KL-DPO / APO-zero), Stage 3D q=0.50/q=0.90 Diamond-Crystallization Gate, and mandatory multi-tier probes.',
+  },
 ];
 ---
 
 <Layout
   carved
   title="Unnamed (1B Experimental) — Blueprint — Models — Nothing Up"
-  description="As-yet-unnamed 1B-active / ~3.5B-total interpretability-native experimental architecture blueprint — codename and mission TBD — combining Fine-Grained MoE + Engram memory, per-stream Block AttnRes + DiffAttn, Mixture-of-Recursions, DeltaProduct/Titans, ReLU² + MTP=4, and the full Cammarata + 6-pillar Goodfire lifecycle stack."
+  description="As-yet-unnamed 1B-active / ~3.5B-total interpretability-native experimental architecture blueprint — codename and mission TBD — combining Fine-Grained MoE + Engram memory, per-stream Block AttnRes + DiffAttn, Mixture-of-Recursions, DeltaProduct/Titans, ReLU² + MTP=4, NorMuon + Polar Express + Cautious WD + MuonClip, OPD + GSPO + DAPO + APO-zero, and the full Cammarata + 6-pillar Goodfire lifecycle stack."
   image="/art/unnamed-1b-hero.jpg"
 >
   <nav class="m400-subtabs" aria-label="Unnamed 1B Experimental views">
@@ -195,8 +235,8 @@ const MECHANISTIC_RECEIPTS = [
         aria-selected="false"
         data-u1b-tab="architecture"
       >
-        <span>6 Architecture Leaps</span>
-        <span class="m400-subtab-meta">MoE · Engram · MoR · Goodfire</span>
+        <span>7 Architecture &amp; Training Leaps</span>
+        <span class="m400-subtab-meta">MoE · Engram · NorMuon · OPD</span>
       </a>
       <a
         href="?tab=evidence"
@@ -232,10 +272,11 @@ const MECHANISTIC_RECEIPTS = [
               function intentionally left open until its 333M micro-bakeoff gates complete. Built directly on the
               proven <a href="/models/ostrom">Ostrom-Synthesis</a> foundation (<code>KDA</code> with negative
               eigenvalues, <code>mHC(4,20)</code>, <code>Block AttnRes</code>, <code>QK-Norm</code>,{' '}
-              <code>value_residual</code>, <code>adamw+muon</code>, and <code>WSD+EMA</code>), this blueprint stacks{' '}
-              <strong>six untried 2025–2026 frontier leaps</strong> — including the complete{' '}
+              <code>value_residual</code>, <code>NorMuon + Polar Express + Cautious WD</code>, and <code>WSD+EMA</code>), this blueprint stacks{' '}
+              <strong>seven frontier architecture, optimizer &amp; post-training leaps</strong> — including{' '}
+              <strong>OPD + GSPO + DAPO + APO-zero</strong> and the complete{' '}
               <strong>Cammarata + 6-pillar Goodfire interpretability-native lifecycle</strong> — derived directly from
-              our 6-stage mechanistic dissection of <code>Logos</code> vs. <code>Synthesis</code>.
+              our <code>Logos</code> vs. <code>Synthesis</code> and Ned Kelly 38-checkpoint mechanistic audits.
             </p>
             <blockquote class="m400-epigraph">
               “We do not name a vessel before we know what waters it will sail — first prove the hull geometry and the
@@ -243,7 +284,7 @@ const MECHANISTIC_RECEIPTS = [
               <cite>— Nothing Up Workshop · Working Blueprint (Synthesis-1B-X)</cite>
             </blockquote>
             <div class="m400-hero-actions">
-              <a class="m400-btn is-primary" href="?tab=architecture" data-u1b-tab="architecture">Inspect All 6 Leaps →</a>
+              <a class="m400-btn is-primary" href="?tab=architecture" data-u1b-tab="architecture">Inspect All 7 Leaps →</a>
               <a class="m400-btn" href="?tab=evidence" data-u1b-tab="evidence">Mechanistic Receipts →</a>
               <a class="m400-btn" href="/models/ostrom">Ostrom Lineage →</a>
               <a class="m400-btn" href="/models">All Models →</a>
@@ -288,11 +329,12 @@ const MECHANISTIC_RECEIPTS = [
         <div class="u1b-gate-grid">
           <article class="u1b-card is-core">
             <span class="u1b-badge">1B v1 Core · Ship Together</span>
-            <h3>Leaps #1 + #2 + #5 + #6 (Synthesis-1B-X Core)</h3>
+            <h3>Leaps #1 + #2 + #5 + #6 + #7 (Synthesis-1B-X Core)</h3>
             <ul>
               <li><strong>1B-active / ~3.5B-total Fine-Grained MoE</strong> (1 shared + 32–64 routed experts, top-4/6, aux-loss-free bias balancing) + <strong>Engram O(1) N-gram memory</strong>.</li>
               <li><strong>Per-Stream Block AttnRes</strong> (preserving all 4 mHC lanes without mean-collapsing shelves) + <strong>Differential Attention</strong> on the 25% Lookout layers.</li>
               <li><strong>ReLU² / Soft-TopK sparse experts</strong> (85–92% sparsity) + <strong>in-loop cooldown deadzone</strong> + <strong>MTP = 4</strong>.</li>
+              <li><strong>2026 Optimizer &amp; On-Policy Stack:</strong> <strong>NorMuon + Polar Express + Cautious WD + MuonClip</strong> (1–2× 32 GB 5090 optimal) and <strong>OPD + GSPO + DAPO + iterative KL-DPO / APO-zero</strong> + Stage 3D Diamond-Crystallization Gate.</li>
               <li><strong>Full Cammarata + 6-Pillar Goodfire Lifecycle:</strong> checkpoint cleanliness gates, SPD weight audits, pre-SFT/DPO streaming Fisher data debugging, Reliance Shaping, Ember steering/unlearning, and Hybrid Residual + FFN Pass-2 probes.</li>
             </ul>
           </article>
@@ -320,18 +362,19 @@ const MECHANISTIC_RECEIPTS = [
       </section>
     </div>
 
-    <!-- TAB 2: 6 ARCHITECTURE LEAPS + GATE MATRIX -->
+    <!-- TAB 2: 7 ARCHITECTURE & TRAINING LEAPS + GATE MATRIX -->
     <div id="u1b-panel-architecture" data-u1b-panel="architecture" hidden>
       <section class="u1b-section">
         <div class="u1b-sec-head">
           <span class="u1b-kicker">Untried Frontier Research · Ranked by Expected Value</span>
-          <h2>Six Architectural &amp; Interpretability Leaps Beyond Ostrom-Synthesis</h2>
+          <h2>Seven Architecture, Optimizer &amp; Post-Training Leaps Beyond Ostrom-Synthesis</h2>
           <p>
             Inherits everything already proven in <code>Ostrom-Synthesis</code> (<code>KDA</code> neg-eigvals,{' '}
             <code>NoPE/FoX</code> Lookouts, <code>mHC(4,20)</code>, <code>QK-Norm</code>, <code>value_residual</code>,{' '}
-            <code>softplus</code> attn gate, <code>adamw+muon</code> w/ <code>rms_match</code>, <code>z_loss</code>,{' '}
-            <code>WSD+EMA</code>) and layers five core hardware/layer leaps plus the complete Cammarata &amp; 6-pillar
-            Goodfire interpretability-native lifecycle directly onto its observed bottlenecks.
+            <code>softplus</code> attn gate, <code>Polar Express</code> Muon w/ <code>rms_match</code>, <code>z_loss</code>,{' '}
+            <code>WSD+EMA</code>) and layers five core hardware/layer leaps, the complete Cammarata &amp; 6-pillar
+            Goodfire interpretability-native lifecycle, and the 2026 NorMuon / OPD / GSPO / APO-zero training stack
+            directly onto its observed bottlenecks.
           </p>
         </div>
 
@@ -397,9 +440,10 @@ const MECHANISTIC_RECEIPTS = [
           <span class="u1b-kicker">Empirical Foundation · 6-Stage Cammarata + Goodfire Audit</span>
           <h2>Why Every Upgrade Is Grounded in Ostrom Receipts</h2>
           <p>
-            Every architectural and interpretability decision in this unnamed 1B blueprint traces directly to empirical
-            measurements taken across all five Phase B EMA checkpoints (<code>Logos</code> &amp; <code>Synthesis</code>{' '}
-            at 2.55B / 3.00B plus <code>Poiesis</code> 3.00B control) rather than paper-chasing.
+            Every architectural, optimizer, post-training, and interpretability decision in this unnamed 1B blueprint
+            traces directly to empirical measurements taken across all five Ostrom Phase B EMA checkpoints (
+            <code>Logos</code> &amp; <code>Synthesis</code> at 2.55B / 3.00B plus <code>Poiesis</code> 3.00B control)
+            and the Ned Kelly 38-checkpoint Cammarata + 6-pillar Goodfire study rather than paper-chasing.
           </p>
         </div>
 
